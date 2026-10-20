@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 
 from schemas.conditions import Condition
 from schemas.effects import Effect
+from schemas.stats import Attribute
 
 
 @dataclass(frozen=True, slots=True)
@@ -24,7 +25,7 @@ class Background:
     id: str
     name: str
     description: str
-    attributes: dict[str, int]
+    attributes: dict[Attribute, int]
     job: str
     relation_name: str
     relation_role: str

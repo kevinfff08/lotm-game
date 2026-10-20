@@ -2,6 +2,8 @@
 
 from dataclasses import dataclass, field
 
+from schemas.stats import Attribute, Stat
+
 
 @dataclass(frozen=True, slots=True)
 class Effect:
@@ -11,8 +13,8 @@ class Effect:
     值为增减量；资源不足时由结算方先阻止支付，不在此截零。
     """
 
-    stats: dict[str, int] = field(default_factory=dict)
-    attributes: dict[str, int] = field(default_factory=dict)
+    stats: dict[Stat, int] = field(default_factory=dict)
+    attributes: dict[Attribute, int] = field(default_factory=dict)
     set_flags: tuple[str, ...] = ()
     clear_flags: tuple[str, ...] = ()
     add_items: dict[str, int] = field(default_factory=dict)

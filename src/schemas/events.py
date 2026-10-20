@@ -6,17 +6,7 @@ from dataclasses import dataclass, field
 from schemas.behavior import BehaviorFact
 from schemas.conditions import Condition
 from schemas.effects import Effect
-
-
-class Attribute(enum.StrEnum):
-    """六项基础属性。"""
-
-    PHYSIQUE = "体魄"
-    AGILITY = "身手"
-    LEARNING = "学识"
-    PERCEPTION = "察觉"
-    CHARISMA = "交涉"
-    WILL = "意志"
+from schemas.stats import Attribute
 
 
 class EventCategory(enum.StrEnum):
