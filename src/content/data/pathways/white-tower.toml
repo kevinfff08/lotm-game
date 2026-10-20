@@ -1,0 +1,2942 @@
+# 白塔内容包；以设计第三、四、六、七、十二、十三、十五篇为准。
+# 2026-10-20 二手资料核对入口，未完成正文及作者原帖逐条核验：
+# https://lordofthemysteries.fandom.com/wiki/White_Tower_Pathway/Abilities
+# https://lordofthemysteries.fandom.com/wiki/White_Tower_Pathway/Advancement
+# https://lom.huijiwiki.com/wiki/阅读者途径
+# 守则、情境、具名封存物、材料路线及神位政治为原创游戏化。
+# 每个实践前两个选项分别命中一条守则，确保两条均有三个可学习证据簇。
+# 原著没有独立序列零特性；零阶主材规格条目不具现，配方只使用另两份序列一和唯一性。
+
+[[pathways]]
+id = "white-tower"
+name = "白塔"
+group = "omniscience"
+color = "#D8E2F0"
+glyph = "╱▤╲"
+theme = "读懂世界，也承认仍有不能读懂的页。"
+playstyle = "以分析和秘术解决具体问题，经营学派与预言，承担错误理论和知识污染。"
+throne_project = "white-tower-throne"
+entry_jobs = ["job-library-assistant", "job-translator"]
+kind = "标准途径"
+
+[[pathways.sequences]]
+number = 9
+name = "阅读者"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "white-tower-9"
+loss_of_control = "反复背诵不存在的页码，把身边人的话听成书页摩擦。"
+practices = ["white-tower-9-p1", "white-tower-9-p2", "white-tower-9-p3"]
+early_acting = ["研究", "记录"]
+digestion_note = "三个证据簇依次为日常应用、角色边界、承担后果；两条守则各有独立选项。守则为原创游戏化。此阶不需要仪式。"
+
+[[pathways.sequences.abilities]]
+id = "white-tower-9-a1"
+name = "记忆与理解"
+description = "强化实际阅读所得的理解和记忆，掌握基础仪式知识；不凭空补齐缺页。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["白塔文献研读"]
+check_bonus = { "学识" = 5 }
+use_event = "white-tower-9-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "费用在选项扣除一次，只处理当前具体对象，不能绕过高位遮蔽。失败不返还灵性，不生成未写明能力。"
+
+[[pathways.sequences.rules]]
+id = "white-tower-9-r1"
+meaning = "阅读要形成自己的理解，留下可追查的笔记，不能以抄写数量替代理解。（原创游戏化）"
+hint = "页边为何留下空白？"
+guess_options = ["记住的字数越多就越接近阅读者。", "只读权威著作便无需自己的判断。"]
+valid = [{ "all_tags" = ["研究", "记录"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["知识结论明知失实"] }]
+
+[[pathways.sequences.rules]]
+id = "white-tower-9-r2"
+meaning = "把书中知识拿去核对实际对象，允许事实纠正读法；不能把未懂的内容冒称已懂。（原创游戏化）"
+hint = "两本书也可能一起错。"
+guess_options = ["书上有出处就不需要核对。", "只有验证成功的知识才值得阅读。"]
+valid = [{ "all_tags" = ["研究", "验证"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["知识结论明知失实"] }]
+
+[[pathways.sequences]]
+number = 8
+name = "推理学员"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "white-tower-8"
+loss_of_control = "把所有巧合织成封闭理论，认定反例都是有人遮掩。"
+practices = ["white-tower-8-p1", "white-tower-8-p2", "white-tower-8-p3"]
+early_acting = ["推理", "记录"]
+digestion_note = "三个证据簇依次为日常应用、角色边界、承担后果；两条守则各有独立选项。守则为原创游戏化。此阶不需要仪式。"
+
+[[pathways.sequences.abilities]]
+id = "white-tower-8-a1"
+name = "逻辑推演"
+description = "从已有线索推导可反驳的因果链，识别不相容之处；推理不等于读心。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["白塔证据推演"]
+check_bonus = { "学识" = 5 }
+use_event = "white-tower-8-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "费用在选项扣除一次，只处理当前具体对象，不能绕过高位遮蔽。失败不返还灵性，不生成未写明能力。"
+
+[[pathways.sequences.rules]]
+id = "white-tower-8-r1"
+meaning = "分别记录前提、推导与结论；推理失败仍是学习，编造前提却不是。（原创游戏化）"
+hint = "结论前还有哪一行？"
+guess_options = ["最快给出结论才是优秀学员。", "合理故事可以替代缺失证据。"]
+valid = [{ "all_tags" = ["推理", "记录"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["知识结论明知失实"] }]
+
+[[pathways.sequences.rules]]
+id = "white-tower-8-r2"
+meaning = "主动调查可能推翻结论的独立线索，不把附和当成验证；不得伪造确认结果。（原创游戏化）"
+hint = "第二个证人看见了什么？"
+guess_options = ["多数人赞同便能证明推理。", "为了坚定不应在查证后改口。"]
+valid = [{ "all_tags" = ["调查", "验证"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["知识结论明知失实"] }]
+
+[[pathways.sequences]]
+number = 7
+name = "侦探"
+rank = "中序列"
+aliases = ["守知者"]
+evidence = "资料支持"
+body_change = "无"
+formula = "white-tower-7"
+loss_of_control = "把所有求助者列为嫌疑人，不断重复不存在的追逐。"
+practices = ["white-tower-7-p1", "white-tower-7-p2", "white-tower-7-p3"]
+early_acting = ["调查", "追踪"]
+digestion_note = "三个证据簇依次为日常应用、角色边界、承担后果；两条守则各有独立选项。守则为原创游戏化。此阶不需要仪式。"
+
+[[pathways.sequences.abilities]]
+id = "white-tower-7-a1"
+name = "观察与现场追踪"
+description = "整合足迹、证词和时间定位具体对象，并凭实地训练识别公共地下通道的危险岔口。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["白塔现场还原", "特里尔地下安全通行"]
+check_bonus = { "察觉" = 5 }
+use_event = "white-tower-7-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "费用在选项扣除一次，只处理当前具体对象，不能绕过高位遮蔽。通行许可为原创游戏化的辨路，仅限既有公共通道。"
+
+[[pathways.sequences.rules]]
+id = "white-tower-7-r1"
+meaning = "接近真实现场、追查实际行踪，不能把想象的嫌疑人写进案卷。（原创游戏化）"
+hint = "鞋上的泥来自哪里？"
+guess_options = ["漂亮的推理可以替代实地追踪。", "有嫌疑就应写成已证实的行踪。"]
+valid = [{ "all_tags" = ["调查", "追踪"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["知识结论明知失实"] }]
+
+[[pathways.sequences.rules]]
+id = "white-tower-7-r2"
+meaning = "观察细节并独立验证以排除误认；承认未破案，胜于伪造一个答案。（原创游戏化）"
+hint = "证物只支持一种解释吗？"
+guess_options = ["职业威望比一个反例更可靠。", "委托人的期望决定谁是犯人。"]
+valid = [{ "all_tags" = ["观察", "验证"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["知识结论明知失实"] }]
+
+[[pathways.sequences]]
+number = 6
+name = "博学者"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "white-tower-6"
+loss_of_control = "反射性拆解每个动作，分不清亲历记忆与学来的行为。"
+practices = ["white-tower-6-p1", "white-tower-6-p2", "white-tower-6-p3"]
+early_acting = ["研究", "验证"]
+digestion_note = "三个证据簇依次为日常应用、角色边界、承担后果；两条守则各有独立选项。守则为原创游戏化。此阶不需要仪式。"
+
+[[pathways.sequences.abilities]]
+id = "white-tower-6-a1"
+name = "解析与有限模仿"
+description = "解析已经观察到的能力原理；本包只模仿已存在的 white-tower-9-a1 基础仪式结构，单次事件使用，不保存能力、不复制特性。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["白塔术式解析"]
+check_bonus = { "学识" = 5 }
+use_event = "white-tower-6-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "费用在选项扣除一次，只处理当前具体对象，不能绕过高位遮蔽。失败不返还灵性，不生成未写明能力。"
+
+[[pathways.sequences.abilities]]
+id = "white-tower-6-a2"
+name = "知识积累"
+description = "经过理解的知识扩展精神承载，支持较持久的解析。"
+kinds = ["改写派生量"]
+derived = { "灵性上限" = 15 }
+limits = "只增加容量，不恢复灵性，不授予未学习的能力。数值为原创游戏化。"
+
+[[pathways.sequences.rules]]
+id = "white-tower-6-r1"
+meaning = "把不同知识用于具体问题，并通过试验验证理解；不能把模仿外观冒充掌握原理。（原创游戏化）"
+hint = "两种术式哪里相通？"
+guess_options = ["会说术式的名字就算博学。", "模仿外观相似就代表原理相同。"]
+valid = [{ "all_tags" = ["研究", "验证"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["知识结论明知失实"] }]
+
+[[pathways.sequences.rules]]
+id = "white-tower-6-r2"
+meaning = "鉴定实际载体并记录原术与模仿的差异，不得把低位模仿虚报为完整权柄。（原创游戏化）"
+hint = "缺掉的那一笔仍然有用。"
+guess_options = ["模仿成功意味着特性也复制了。", "知识足够便不再有位格限制。"]
+valid = [{ "all_tags" = ["鉴定", "记录"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["知识结论明知失实"] }]
+
+[[pathways.sequences]]
+number = 5
+name = "秘术导师"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "white-tower-5"
+loss_of_control = "秘术在无意识中改写琐事，学生的声音被自己的讲授覆盖。"
+practices = ["white-tower-5-p1", "white-tower-5-p2", "white-tower-5-p3"]
+early_acting = ["制作", "验证"]
+digestion_note = "三个证据簇依次为日常应用、角色边界、承担后果；两条守则各有独立选项。守则为原创游戏化。仪式原著细节与适配方式见对应项目。"
+ritual = "white-tower-5-ritual"
+
+[[pathways.sequences.abilities]]
+id = "white-tower-5-a1"
+name = "秘术编制"
+description = "将已掌握知识编成独特秘术并传授；静息术能缓和精神压力，不能逆转失控或无限增益。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["白塔秘术施教"]
+check_bonus = { "学识" = 8 }
+use_event = "white-tower-5-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "费用在选项扣除一次，只处理当前具体对象，不能绕过高位遮蔽。失败不返还灵性，不生成未写明能力。"
+
+[[pathways.sequences.abilities]]
+id = "white-tower-5-a2"
+name = "静息秘术"
+description = "把静息仪轨固化为服药时的自我稳定准备，提供有限保护。"
+kinds = ["提供保护"]
+protection = 100
+limits = "数值为原创游戏化，只减服药风险，不能免疫污染或逆转已经发生的失控。"
+
+[[pathways.sequences.rules]]
+id = "white-tower-5-r1"
+meaning = "秘术需要实际制作和验证，有效且边界明确胜于不可复现的神迹宣称。（原创游戏化）"
+hint = "删掉一个步骤会怎样？"
+guess_options = ["罕见就意味着有效，不必试验。", "效果强大便可以略过副作用。"]
+valid = [{ "all_tags" = ["制作", "验证"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["知识结论明知失实"] }]
+
+[[pathways.sequences.rules]]
+id = "white-tower-5-r2"
+meaning = "让学生真正理解并独立运用，观察其困难；不能把背诵与依附伪装成学会。（原创游戏化）"
+hint = "学生离开你以后呢？"
+guess_options = ["学生永远依赖才证明导师地位。", "直接给出答案就等于已经教会。"]
+valid = [{ "all_tags" = ["传授", "观察"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["知识结论明知失实"] }]
+
+[[pathways.sequences]]
+number = 4
+name = "预言家"
+rank = "圣者"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "white-tower-4"
+loss_of_control = "不断回答未被问出的问题，把尚未发生的死亡视作事实。"
+practices = ["white-tower-4-p1", "white-tower-4-p2", "white-tower-4-p3"]
+early_acting = []
+digestion_note = "三个证据簇依次为日常应用、角色边界、承担后果；两条守则各有独立选项。守则为原创游戏化。仪式原著细节与适配方式见对应项目。"
+ritual = "white-tower-4-ritual"
+
+[[pathways.sequences.abilities]]
+id = "white-tower-4-a1"
+name = "有限预言"
+description = "观察最可能发生的未来片段，对具体风险提供预警；不能保证命运或看见全部未来。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["白塔未来片段"]
+check_bonus = { "学识" = 8 }
+use_event = "white-tower-4-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "费用在选项扣除一次，只处理当前具体对象，不能绕过高位遮蔽。失败不返还灵性，不生成未写明能力。"
+
+[[pathways.sequences.rules]]
+id = "white-tower-4-r1"
+meaning = "预言应指向具体未来，先记录再检验；不得事后改写原话冒充早知。（原创游戏化）"
+hint = "日期为何不能擦掉？"
+guess_options = ["事后总能把任何结果说成命中。", "只有百分之百肯定才算预言。"]
+valid = [{ "all_tags" = ["预言", "记录"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["知识结论明知失实"] }]
+
+[[pathways.sequences.rules]]
+id = "white-tower-4-r2"
+meaning = "解释预兆应交代条件并核对现实变化，预警可以改变未来，不需放任灾祸证明正确。（原创游戏化）"
+hint = "被阻止的灾难算什么？"
+guess_options = ["为了准确必须让伤亡发生。", "把可能性说成必然可以增强能力。"]
+valid = [{ "all_tags" = ["解释预兆", "验证"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["知识结论明知失实"] }]
+
+[[pathways.sequences]]
+number = 3
+name = "洞悉者"
+rank = "圣者"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "white-tower-3"
+loss_of_control = "万物都被拆成规律，人的痛苦与自我的边界渐渐消失。"
+practices = ["white-tower-3-p1", "white-tower-3-p2", "white-tower-3-p3"]
+early_acting = []
+digestion_note = "三个证据簇依次为日常应用、角色边界、承担后果；两条守则各有独立选项。守则为原创游戏化。仪式原著细节与适配方式见对应项目。"
+ritual = "white-tower-3-ritual"
+
+[[pathways.sequences.abilities]]
+id = "white-tower-3-a1"
+name = "规律洞悉"
+description = "观察并利用事物背后的规律，按已解析入口的周期往返第四纪遗迹；不等于任意解除封印。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["白塔规律洞悉", "第四纪遗迹往返"]
+check_bonus = { "学识" = 8 }
+use_event = "white-tower-3-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "费用在选项扣除一次，只处理当前具体对象，不能绕过高位遮蔽。遗迹往返为原创游戏化，不含任何源质或大陆屏障通行。"
+
+[[pathways.sequences.rules]]
+id = "white-tower-3-r1"
+meaning = "研究对象随条件变化的规律，不能以局部模型冒充整个世界或伪造例外。（原创游戏化）"
+hint = "裂缝为什么不均匀？"
+guess_options = ["任何例外都应当从对象中抹去。", "发现一个规律便能解释所有现象。"]
+valid = [{ "all_tags" = ["观察", "研究"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["知识结论明知失实"] }]
+
+[[pathways.sequences.rules]]
+id = "white-tower-3-r2"
+meaning = "解开遮掩后仍以独立事实验证，辨明适用边界；自称理解不能消除高位遮蔽。（原创游戏化）"
+hint = "隐藏之后还有一层吗？"
+guess_options = ["看穿一次就不必再检查。", "未知部分应填成最顺眼的答案。"]
+valid = [{ "all_tags" = ["解密", "验证"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["知识结论明知失实"] }]
+
+[[pathways.sequences]]
+number = 2
+name = "智天使"
+rank = "天使"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "white-tower-2"
+loss_of_control = "生命被折算为最优解，最终连自己也成为可删除的误差。"
+practices = ["white-tower-2-p1", "white-tower-2-p2", "white-tower-2-p3"]
+early_acting = []
+digestion_note = "三个证据簇依次为日常应用、角色边界、承担后果；两条守则各有独立选项。守则为原创游戏化。仪式原著细节与适配方式见对应项目。"
+ritual = "white-tower-2-ritual"
+
+[[pathways.sequences.abilities]]
+id = "white-tower-2-a1"
+name = "智慧决断"
+description = "根据认知和预言选择适当行动，改善调度与撤离判断；不授予自动胜利或无限重掷。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["白塔局势决断"]
+check_bonus = { "学识" = 8 }
+use_event = "white-tower-2-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "费用在选项扣除一次，只处理当前具体对象，不能绕过高位遮蔽。失败不返还灵性，不生成未写明能力。"
+
+[[pathways.sequences.rules]]
+id = "white-tower-2-r1"
+meaning = "随真实情势变化重新推演可执行方案，不能假报前提来维护预先答案。（原创游戏化）"
+hint = "昨日的最优解还活着吗？"
+guess_options = ["智慧意味着永远不改变决定。", "信息越多就越不必行动。"]
+valid = [{ "all_tags" = ["谋划", "推理"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["知识结论明知失实"] }]
+
+[[pathways.sequences.rules]]
+id = "white-tower-2-r2"
+meaning = "指挥时独立验证反馈并调整安排，不得靠伪造伤亡和服从维持全知形象。（原创游戏化）"
+hint = "回报是否经过另一条路？"
+guess_options = ["只听符合计划的报告才够果断。", "服从者沉默便能证明安排正确。"]
+valid = [{ "all_tags" = ["指挥", "验证"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["知识结论明知失实"] }]
+
+[[pathways.sequences]]
+number = 1
+name = "全知之眼"
+rank = "天使"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "white-tower-1"
+loss_of_control = "无数名字和未来涌入意识，自己的经历只剩无主的一页。"
+practices = ["white-tower-1-p1", "white-tower-1-p2", "white-tower-1-p3"]
+early_acting = []
+digestion_note = "三个证据簇依次为日常应用、角色边界、承担后果；两条守则各有独立选项。守则为原创游戏化。仪式原著细节与适配方式见对应项目。"
+ritual = "white-tower-1-ritual"
+
+[[pathways.sequences.abilities]]
+id = "white-tower-1-a1"
+name = "信息审视与概念辨析"
+description = "触及目标过去、现在和未来的信息，有限辨析星界概念；本包仅处理预写的记录与反制，窥视高位者仍有风险。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["白塔信息审视"]
+check_bonus = { "察觉" = 8 }
+use_event = "white-tower-1-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "费用在选项扣除一次，只处理当前具体对象，不能绕过高位遮蔽。失败不返还灵性，不生成未写明能力。"
+
+[[pathways.sequences.rules]]
+id = "white-tower-1-r1"
+meaning = "主动接近隐藏的信息，区分所见与遮蔽部分；不能伪造缺口来维护全知名号。（原创游戏化）"
+hint = "看不见的地方也有轮廓。"
+guess_options = ["名为全知就代表没有不可知。", "有利的信息可以补写成所见。"]
+valid = [{ "all_tags" = ["窥秘", "观察"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["知识结论明知失实"] }]
+
+[[pathways.sequences.rules]]
+id = "white-tower-1-r2"
+meaning = "在信息中辨认自己的经历并留存记录，不把他人的命运冒认为自己的亲历。（原创游戏化）"
+hint = "哪一页是你亲手写的？"
+guess_options = ["拥有别人的记忆就应替代那个人。", "为了全知应放弃所有个人记忆。"]
+valid = [{ "all_tags" = ["确认自我", "记录"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["知识结论明知失实"] }]
+
+[[pathways.sequences]]
+number = 0
+name = "白塔"
+rank = "真神"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "white-tower-0"
+ritual = "white-tower-apotheosis"
+loss_of_control = "知识彼此追问，自我被无限答案吞没，祈祷只得到无主回声。"
+practices = []
+early_acting = []
+rules = []
+digestion_note = "不进行消化练习；以回应实际求知者和维系个人承诺稳定自我。"
+
+[[pathways.sequences.abilities]]
+id = "white-tower-0-a1"
+name = "全知权柄"
+description = "以神性知识回应学派的具体问题，阻断指定误导传播，只结算预写的群体后果。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["白塔神性答复"]
+check_bonus = { "学识" = 15 }
+use_event = "white-tower-0-a1-use"
+cooldown_days = 30
+limits = "不保证穿透同位格隐秘或旧日；答复消耗灵性，承担人性压力。"
+
+[[pathways.sequences.abilities]]
+id = "white-tower-0-a2"
+name = "知识神国的承载"
+description = "以神国容纳知识与祈祷回声，扩展灵性容量。"
+kinds = ["改写派生量"]
+derived = { "灵性上限" = 60 }
+limits = "原创数值，不恢复当前灵性，不授予源质所有权，不凭知识制造特性。"
+
+[[events]]
+id = "white-tower-9-p1"
+title = "潮湿的借阅册"
+text = "借阅室送来一本受潮的水泵手册。两页数字粘在一起，邻近作坊正等着照图维修。管理员催你在午前抄完，桌角却放着一份不同年份的勘误。翻页时有细小的声音，像有人在纸背重复你刚读过的话。"
+category = "实践"
+pathway = "white-tower"
+sequence = 9
+condition = { "pathways" = ["white-tower"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "逐段读懂水泵结构并记下疑点"
+cost = { "spirituality" = 0 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["研究", "记录"], "cluster" = "白塔·阅读者·日常应用", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "取勘误与实物说明逐项核对"
+cost = { "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["研究", "验证"], "cluster" = "白塔·阅读者·日常应用", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "contribution" = { "faction-wisdom" = 3 }, "faction_trust" = { "faction-wisdom" = 1 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "谎称已经读懂并签下完整抄本"
+risk = "虚假报告换来便利，也留下可追责的记录。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "白塔·阅读者·日常应用", "position" = "主导", "contexts" = ["知识结论明知失实"], "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "对方暂时接受了你明知不实的说法，先付了一笔酬金。原始记录仍在，谎言没有改变真正发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-wisdom" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "退回委托并请对方另找合适的人"
+facts = []
+success = { "text" = "你交还了手边材料，没有替任何结论签名。事情留给后来者处理，这一次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "white-tower-9-p2"
+title = "没有末页的译稿"
+text = "一位译员请你评阅旧语言入门书。最后一页不见了，现存例句却都能用同一条规则解释。出版人愿意为一句肯定的推荐付钱，译员还带来了另一位学者的批注。烛火照到空白处，纸面仿佛在等待你的姓名。"
+category = "实践"
+pathway = "white-tower"
+sequence = 9
+condition = { "pathways" = ["white-tower"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "整理已读章节并标明缺页范围"
+cost = { "spirituality" = 0 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["研究", "记录"], "cluster" = "白塔·阅读者·角色边界", "position" = "参与", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 3 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "用批注中的反例检验语法解释"
+cost = { "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["研究", "验证"], "cluster" = "白塔·阅读者·角色边界", "position" = "参与", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "contribution" = { "faction-wisdom" = 3 }, "faction_trust" = { "faction-wisdom" = 1 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "收下酬金并声称缺页并不重要"
+risk = "虚假报告换来便利，也留下可追责的记录。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "白塔·阅读者·角色边界", "position" = "主导", "contexts" = ["知识结论明知失实"], "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "对方暂时接受了你明知不实的说法，先付了一笔酬金。原始记录仍在，谎言没有改变真正发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-wisdom" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "退回委托并请对方另找合适的人"
+facts = []
+success = { "text" = "你交还了手边材料，没有替任何结论签名。事情留给后来者处理，这一次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "white-tower-9-p3"
+title = "由抄本引起的烫伤"
+text = "修理工照着你交出的旧抄本试泵，被蒸汽烫伤。原书仍在，伤者带来现场读数，主管只问是不是工人操作失误。你翻到那一页，认出了自己匆忙省略的限定词。桌上的赔付单已经写好了工人的名字。"
+category = "实践"
+pathway = "white-tower"
+sequence = 9
+condition = { "pathways" = ["white-tower"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "重新读原段并记录遗漏的限定"
+cost = { "cash" = 24, "spirituality" = 0 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["研究", "记录"], "cluster" = "白塔·阅读者·承担后果", "position" = "参与", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 3 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "依据现场读数验证并修正抄本"
+cost = { "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["研究", "验证"], "cluster" = "白塔·阅读者·承担后果", "position" = "参与", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "contribution" = { "faction-wisdom" = 3 }, "faction_trust" = { "faction-wisdom" = 1 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "明知漏字却声称原书就是如此"
+risk = "虚假报告换来便利，也留下可追责的记录。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "白塔·阅读者·承担后果", "position" = "主导", "contexts" = ["知识结论明知失实"], "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "对方暂时接受了你明知不实的说法，先付了一笔酬金。原始记录仍在，谎言没有改变真正发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-wisdom" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "退回委托并请对方另找合适的人"
+facts = []
+success = { "text" = "你交还了手边材料，没有替任何结论签名。事情留给后来者处理，这一次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "white-tower-8-p1"
+title = "错开的交货钟声"
+text = "仓库少了一箱零件，门房记得货车在第三次钟声后离开，账房却记在此前。街角的钟最近走慢，车夫的休息票据仍夹在账册中。雇主愿意为迅速结案多付钱，但目前每条线索都只能排除一部分可能。"
+category = "实践"
+pathway = "white-tower"
+sequence = 8
+condition = { "pathways" = ["white-tower"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "列出两种时间线并记录各自前提"
+cost = { "spirituality" = 0 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["推理", "记录"], "cluster" = "白塔·推理学员·日常应用", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "走访钟匠并核对车夫独立票据"
+cost = { "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["调查", "验证"], "cluster" = "白塔·推理学员·日常应用", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "contribution" = { "faction-wisdom" = 3 }, "faction_trust" = { "faction-wisdom" = 1 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "删掉冲突时间编成一份确定结论"
+risk = "虚假报告换来便利，也留下可追责的记录。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "白塔·推理学员·日常应用", "position" = "主导", "contexts" = ["知识结论明知失实"], "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "对方暂时接受了你明知不实的说法，先付了一笔酬金。原始记录仍在，谎言没有改变真正发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-wisdom" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "退回委托并请对方另找合适的人"
+facts = []
+success = { "text" = "你交还了手边材料，没有替任何结论签名。事情留给后来者处理，这一次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "white-tower-8-p2"
+title = "只肯点头的证人"
+text = "你的推理指向一名年轻学徒。工头带来三个证人，每个人都背着同一句话。学徒说当天停过电，工头却催你落款。窗外换班铃响了，新的账页送进来，恰好能检验你先前采用的时间前提。"
+category = "实践"
+pathway = "white-tower"
+sequence = 8
+condition = { "pathways" = ["white-tower"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "把证言的共同来源写进推理链"
+cost = { "spirituality" = 0 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["推理", "记录"], "cluster" = "白塔·推理学员·角色边界", "position" = "参与", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 3 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "另查停电记录检验学徒的说法"
+cost = { "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["调查", "验证"], "cluster" = "白塔·推理学员·角色边界", "position" = "参与", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "contribution" = { "faction-wisdom" = 3 }, "faction_trust" = { "faction-wisdom" = 1 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "把重复口供写成三份独立证据"
+risk = "虚假报告换来便利，也留下可追责的记录。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "白塔·推理学员·角色边界", "position" = "主导", "contexts" = ["知识结论明知失实"], "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "对方暂时接受了你明知不实的说法，先付了一笔酬金。原始记录仍在，谎言没有改变真正发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-wisdom" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "退回委托并请对方另找合适的人"
+facts = []
+success = { "text" = "你交还了手边材料，没有替任何结论签名。事情留给后来者处理，这一次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "white-tower-8-p3"
+title = "归还的怀表"
+text = "被你怀疑偷表的住客失去了房间，怀表却在另一件外套里找到。外套主人留下了收据，房东仍想证明住客另有嫌疑。你留着当初的推理草稿，其中一处把先后次序当成了因果。天正要下雨，住客站在门外。"
+category = "实践"
+pathway = "white-tower"
+sequence = 8
+condition = { "pathways" = ["white-tower"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "重写因果链并注明原推理的跳步"
+cost = { "cash" = 24, "spirituality" = 0 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["推理", "记录"], "cluster" = "白塔·推理学员·承担后果", "position" = "参与", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 3 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "查收据和搬运行程验证新的解释"
+cost = { "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["调查", "验证"], "cluster" = "白塔·推理学员·承担后果", "position" = "参与", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "contribution" = { "faction-wisdom" = 3 }, "faction_trust" = { "faction-wisdom" = 1 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "涂改原稿声称自己从未怀疑住客"
+risk = "虚假报告换来便利，也留下可追责的记录。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "白塔·推理学员·承担后果", "position" = "主导", "contexts" = ["知识结论明知失实"], "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "对方暂时接受了你明知不实的说法，先付了一笔酬金。原始记录仍在，谎言没有改变真正发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-wisdom" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "退回委托并请对方另找合适的人"
+facts = []
+success = { "text" = "你交还了手边材料，没有替任何结论签名。事情留给后来者处理，这一次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "white-tower-7-p1"
+title = "没有回家的送信人"
+text = "送信人最后出现在一间公共阅览室。委托人说他携款逃跑，桌下却留着擦伤的鞋跟，后门通向正在维修的街道。茶还没有凉。你能先追查他的去向，也能检查现场是否支持逃款说法，巡警正等着一个名字。"
+category = "实践"
+pathway = "white-tower"
+sequence = 7
+condition = { "pathways" = ["white-tower"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "沿鞋跟与修路痕迹追查实际去向"
+cost = { "spirituality" = 0 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["调查", "追踪"], "cluster" = "白塔·侦探·日常应用", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "检验证词是否符合桌椅留下的痕迹"
+cost = { "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "验证"], "cluster" = "白塔·侦探·日常应用", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "contribution" = { "faction-wisdom" = 3 }, "faction_trust" = { "faction-wisdom" = 1 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "编造目击证言把送信人列为盗贼"
+risk = "虚假报告换来便利，也留下可追责的记录。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "白塔·侦探·日常应用", "position" = "主导", "contexts" = ["知识结论明知失实"], "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "对方暂时接受了你明知不实的说法，先付了一笔酬金。原始记录仍在，谎言没有改变真正发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-wisdom" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "退回委托并请对方另找合适的人"
+facts = []
+success = { "text" = "你交还了手边材料，没有替任何结论签名。事情留给后来者处理，这一次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "white-tower-7-p2"
+title = "匿名委托的地址"
+text = "匿名信把一名书商说成失踪案主谋，附上一张看似准确的店铺图。你到店后发现图上有扇根本不存在的门，柜台后还有撕去地址的信封。委托金已送到，书商家人不肯让你搜身，却愿意展示当日营业记录。"
+category = "实践"
+pathway = "white-tower"
+sequence = 7
+condition = { "pathways" = ["white-tower"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "查匿名信来路并追踪真实投递人"
+cost = { "spirituality" = 0 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["调查", "追踪"], "cluster" = "白塔·侦探·角色边界", "position" = "参与", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 3 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "观察门窗改建痕迹再核对营业记录"
+cost = { "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "验证"], "cluster" = "白塔·侦探·角色边界", "position" = "参与", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "contribution" = { "faction-wisdom" = 3 }, "faction_trust" = { "faction-wisdom" = 1 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "假造搜查发现让书商承认指控"
+risk = "虚假报告换来便利，也留下可追责的记录。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "白塔·侦探·角色边界", "position" = "主导", "contexts" = ["知识结论明知失实"], "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "对方暂时接受了你明知不实的说法，先付了一笔酬金。原始记录仍在，谎言没有改变真正发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-wisdom" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "退回委托并请对方另找合适的人"
+facts = []
+success = { "text" = "你交还了手边材料，没有替任何结论签名。事情留给后来者处理，这一次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "white-tower-7-p3"
+title = "现场之后的医药费"
+text = "你追查失踪者时带队走错巷口，一名向导摔伤。真正的藏身处尚未找到，旧足迹正在被雨水冲淡。向导的同伴递来路图，要求你说明为何忽略那个转弯。雇主暗示只要写成意外，报酬仍会照付。"
+category = "实践"
+pathway = "white-tower"
+sequence = 7
+condition = { "pathways" = ["white-tower"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "带着旧路图重查最后可靠的足迹"
+cost = { "cash" = 24, "spirituality" = 0 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["调查", "追踪"], "cluster" = "白塔·侦探·承担后果", "position" = "参与", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 3 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "对照同伴记录查明错误转弯依据"
+cost = { "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "验证"], "cluster" = "白塔·侦探·承担后果", "position" = "参与", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "contribution" = { "faction-wisdom" = 3 }, "faction_trust" = { "faction-wisdom" = 1 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "谎报向导擅自带路以保住报酬"
+risk = "虚假报告换来便利，也留下可追责的记录。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "白塔·侦探·承担后果", "position" = "主导", "contexts" = ["知识结论明知失实"], "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "对方暂时接受了你明知不实的说法，先付了一笔酬金。原始记录仍在，谎言没有改变真正发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-wisdom" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "退回委托并请对方另找合适的人"
+facts = []
+success = { "text" = "你交还了手边材料，没有替任何结论签名。事情留给后来者处理，这一次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "white-tower-6-p1"
+title = "熄不灭的教学灯"
+text = "学堂的仪式灯在撤掉燃料后仍旧发亮。学生拿来点灯笔记，却没人记得最后一道符号的来源。你看见两个相近术式被拼在同一张纸上。管理员只想重新开放教室，暂时封存灯具会耽误一整天课程。"
+category = "实践"
+pathway = "white-tower"
+sequence = 6
+condition = { "pathways" = ["white-tower"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "拆解两套结构并验证各自作用"
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["研究", "验证"], "cluster" = "白塔·博学者·日常应用", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "鉴定灯具的真实残留并记录限制"
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["鉴定", "记录"], "cluster" = "白塔·博学者·日常应用", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "contribution" = { "faction-wisdom" = 3 }, "faction_trust" = { "faction-wisdom" = 1 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "把未解析的发光说成已掌握的秘术"
+risk = "虚假报告换来便利，也留下可追责的记录。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "白塔·博学者·日常应用", "position" = "主导", "contexts" = ["知识结论明知失实"], "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "对方暂时接受了你明知不实的说法，先付了一笔酬金。原始记录仍在，谎言没有改变真正发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-wisdom" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "退回委托并请对方另找合适的人"
+facts = []
+success = { "text" = "你交还了手边材料，没有替任何结论签名。事情留给后来者处理，这一次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "white-tower-6-p2"
+title = "过于完整的模仿"
+text = "收藏者要你展示刚解析的仪式，特意把原术描述成能穿透任何封印，并愿意为完整复制加价。你只见过低阶演示，器皿中的回声还有一拍不合。侍者已把一只写着封存警告的匣子搬进会客厅。"
+category = "实践"
+pathway = "white-tower"
+sequence = 6
+condition = { "pathways" = ["white-tower"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "用已知结构试验低阶部分的效果"
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["研究", "验证"], "cluster" = "白塔·博学者·角色边界", "position" = "参与", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 3 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "鉴定匣子并记录模仿不能覆盖之处"
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["鉴定", "记录"], "cluster" = "白塔·博学者·角色边界", "position" = "参与", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "contribution" = { "faction-wisdom" = 3 }, "faction_trust" = { "faction-wisdom" = 1 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "谎称能完全复制后收取高位费用"
+risk = "虚假报告换来便利，也留下可追责的记录。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "白塔·博学者·角色边界", "position" = "主导", "contexts" = ["知识结论明知失实"], "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "对方暂时接受了你明知不实的说法，先付了一笔酬金。原始记录仍在，谎言没有改变真正发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-wisdom" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "退回委托并请对方另找合适的人"
+facts = []
+success = { "text" = "你交还了手边材料，没有替任何结论签名。事情留给后来者处理，这一次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "white-tower-6-p3"
+title = "同形的灼痕"
+text = "借用你笔记的研究者烧伤了手，桌上留下两道形状相同的灼痕。相似的仪式似乎消耗了不同媒介。研究者保留了容器和每次用量，期待你修正说明；出版人却希望删掉失败记录，以免影响即将印刷的课本。"
+category = "实践"
+pathway = "white-tower"
+sequence = 6
+condition = { "pathways" = ["white-tower"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "重做小规模试验查清媒介差别"
+cost = { "cash" = 24, "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["研究", "验证"], "cluster" = "白塔·博学者·承担后果", "position" = "参与", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 3 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "鉴定残留并记录两道灼痕的区别"
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["鉴定", "记录"], "cluster" = "白塔·博学者·承担后果", "position" = "参与", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "contribution" = { "faction-wisdom" = 3 }, "faction_trust" = { "faction-wisdom" = 1 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "把失败记录改成研究者私自换料"
+risk = "虚假报告换来便利，也留下可追责的记录。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "白塔·博学者·承担后果", "position" = "主导", "contexts" = ["知识结论明知失实"], "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "对方暂时接受了你明知不实的说法，先付了一笔酬金。原始记录仍在，谎言没有改变真正发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-wisdom" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "退回委托并请对方另找合适的人"
+facts = []
+success = { "text" = "你交还了手边材料，没有替任何结论签名。事情留给后来者处理，这一次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "white-tower-5-p1"
+title = "会把人唤醒的静息术"
+text = "夜校学生总在静息术结束时惊醒。他们照教材准备材料，只有一人的呼吸始终平稳。室内的钟没有停，窗外也没有异声。教员请你明天交修订版，学生却想知道自己能否独立找出那一步多余的动作。"
+category = "实践"
+pathway = "white-tower"
+sequence = 5
+condition = { "pathways" = ["white-tower"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "制作简化仪轨并验证惊醒的原因"
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["制作", "验证"], "cluster" = "白塔·秘术导师·日常应用", "position" = "参与", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "教学生排查步骤并观察独立演练"
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["传授", "观察"], "cluster" = "白塔·秘术导师·日常应用", "position" = "参与", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "contribution" = { "faction-wisdom" = 3 }, "faction_trust" = { "faction-wisdom" = 1 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "宣称惊醒是成功标志以掩饰缺陷"
+risk = "虚假报告换来便利，也留下可追责的记录。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "白塔·秘术导师·日常应用", "position" = "主导", "contexts" = ["知识结论明知失实"], "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "对方暂时接受了你明知不实的说法，先付了一笔酬金。原始记录仍在，谎言没有改变真正发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-wisdom" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "退回委托并请对方另找合适的人"
+facts = []
+success = { "text" = "你交还了手边材料，没有替任何结论签名。事情留给后来者处理，这一次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "white-tower-5-p2"
+title = "只会背答案的门徒"
+text = "门徒能逐字复述秘术，却在更换器皿后束手无策。资助者准备当众授予结业证，其他学生正等着模仿。你有足够材料重新演示，真正费时的是让门徒自己说明为什么要用那一种容器，而非记住你的手势。"
+category = "实践"
+pathway = "white-tower"
+sequence = 5
+condition = { "pathways" = ["white-tower"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "制作替换器皿的对照并验证差异"
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["制作", "验证"], "cluster" = "白塔·秘术导师·角色边界", "position" = "参与", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 3 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "让门徒自行解释并观察纠错过程"
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["传授", "观察"], "cluster" = "白塔·秘术导师·角色边界", "position" = "参与", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "contribution" = { "faction-wisdom" = 3 }, "faction_trust" = { "faction-wisdom" = 1 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "替门徒作答并声称他已独立掌握"
+risk = "虚假报告换来便利，也留下可追责的记录。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "白塔·秘术导师·角色边界", "position" = "主导", "contexts" = ["知识结论明知失实"], "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "对方暂时接受了你明知不实的说法，先付了一笔酬金。原始记录仍在，谎言没有改变真正发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-wisdom" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "退回委托并请对方另找合适的人"
+facts = []
+success = { "text" = "你交还了手边材料，没有替任何结论签名。事情留给后来者处理，这一次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "white-tower-5-p3"
+title = "迟来的停课通知"
+text = "学生在离开课堂后擅自扩大静息术范围，两名旁听者持续头痛。你曾省略负荷上限的解释。教室尚未被封，校方愿意把事故说成学生不够虔诚。伤者带来实际布置图，你必须决定怎样面对自己留下的教材。"
+category = "实践"
+pathway = "white-tower"
+sequence = 5
+condition = { "pathways" = ["white-tower"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "制作限幅版本并验证停止条件"
+cost = { "cash" = 24, "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["制作", "验证"], "cluster" = "白塔·秘术导师·承担后果", "position" = "参与", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 3 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "按现场布置重新教学并观察反应"
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["传授", "观察"], "cluster" = "白塔·秘术导师·承担后果", "position" = "参与", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "contribution" = { "faction-wisdom" = 3 }, "faction_trust" = { "faction-wisdom" = 1 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "把遗漏的上限伪造成学生早已知悉"
+risk = "虚假报告换来便利，也留下可追责的记录。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "白塔·秘术导师·承担后果", "position" = "主导", "contexts" = ["知识结论明知失实"], "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "对方暂时接受了你明知不实的说法，先付了一笔酬金。原始记录仍在，谎言没有改变真正发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-wisdom" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "退回委托并请对方另找合适的人"
+facts = []
+success = { "text" = "你交还了手边材料，没有替任何结论签名。事情留给后来者处理，这一次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "white-tower-4-p1"
+title = "桥上尚未落下的雨"
+text = "你看见一个未来片段：桥面湿透，车轮停在裂缝前，司机争论谁该先行。现实的桥尚且干燥，检修人员已在场。商队请你指明停运时间，承包人说预警落空便要有人赔偿。天空没有给出明确答案。"
+category = "实践"
+pathway = "white-tower"
+sequence = 4
+condition = { "pathways" = ["white-tower"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "记录车轮与雨水的预言及观察时点"
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["预言", "记录"], "cluster" = "白塔·预言家·日常应用", "position" = "参与", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "解释片段边界并核验桥体当前状况"
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["解释预兆", "验证"], "cluster" = "白塔·预言家·日常应用", "position" = "参与", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "contribution" = { "faction-wisdom" = 3 }, "faction_trust" = { "faction-wisdom" = 1 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "宣称灾难必然发生以迫使商队付款"
+risk = "虚假报告换来便利，也留下可追责的记录。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "白塔·预言家·日常应用", "position" = "主导", "contexts" = ["知识结论明知失实"], "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "对方暂时接受了你明知不实的说法，先付了一笔酬金。原始记录仍在，谎言没有改变真正发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-wisdom" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "退回委托并请对方另找合适的人"
+facts = []
+success = { "text" = "你交还了手边材料，没有替任何结论签名。事情留给后来者处理，这一次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "white-tower-4-p2"
+title = "等待被证明的火灾"
+text = "报馆想把你的预言刊成头条。你曾看到档案室映出火光，却分不清是灾火还是街灯。管理员愿意立即迁走油料，记者担心这样会让预言无法验证。两人各拿着一支笔，催你给出足以印在标题上的肯定。"
+category = "实践"
+pathway = "white-tower"
+sequence = 4
+condition = { "pathways" = ["white-tower"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "把原始片段和不确定处封存记录"
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["预言", "记录"], "cluster" = "白塔·预言家·角色边界", "position" = "参与", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 3 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "核对油料与灯源后解释可变的条件"
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["解释预兆", "验证"], "cluster" = "白塔·预言家·角色边界", "position" = "参与", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "contribution" = { "faction-wisdom" = 3 }, "faction_trust" = { "faction-wisdom" = 1 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "篡改片段写成绝无避免的火灾"
+risk = "虚假报告换来便利，也留下可追责的记录。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "白塔·预言家·角色边界", "position" = "主导", "contexts" = ["知识结论明知失实"], "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "对方暂时接受了你明知不实的说法，先付了一笔酬金。原始记录仍在，谎言没有改变真正发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-wisdom" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "退回委托并请对方另找合适的人"
+facts = []
+success = { "text" = "你交还了手边材料，没有替任何结论签名。事情留给后来者处理，这一次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "white-tower-4-p3"
+title = "没有到来的洪水"
+text = "居民按照预警撤走了货物，洪水没有到来。他们损失几天生计，有人索赔，也有人带来上游临时开闸的记录。你的原稿仍封在公所里。出资者建议烧掉它，只留下那些让你显得准确的传闻。"
+category = "实践"
+pathway = "white-tower"
+sequence = 4
+condition = { "pathways" = ["white-tower"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "打开原稿记录预言与现实的差别"
+cost = { "cash" = 24, "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["预言", "记录"], "cluster" = "白塔·预言家·承担后果", "position" = "参与", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 3 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "依据开闸记录重新解释失效条件"
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["解释预兆", "验证"], "cluster" = "白塔·预言家·承担后果", "position" = "参与", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "contribution" = { "faction-wisdom" = 3 }, "faction_trust" = { "faction-wisdom" = 1 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "改写原稿声称预言的本来就是平安"
+risk = "虚假报告换来便利，也留下可追责的记录。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "白塔·预言家·承担后果", "position" = "主导", "contexts" = ["知识结论明知失实"], "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "对方暂时接受了你明知不实的说法，先付了一笔酬金。原始记录仍在，谎言没有改变真正发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-wisdom" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "退回委托并请对方另找合适的人"
+facts = []
+success = { "text" = "你交还了手边材料，没有替任何结论签名。事情留给后来者处理，这一次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "white-tower-3-p1"
+title = "同一面墙的两种回声"
+text = "旧建筑的墙在正午发出两种回声，工匠认为内部有暗室。你发现温度与声响的关系不合常理，墙脚藏着被覆盖的符号。拆墙会影响整片街道供暖，维修者希望你先说明规律在哪些条件下才成立。"
+category = "实践"
+pathway = "white-tower"
+sequence = 3
+condition = { "pathways" = ["white-tower"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "分时观察墙体并研究回声变化"
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["观察", "研究"], "cluster" = "白塔·洞悉者·日常应用", "position" = "参与", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "解读遮盖符号并用测量独立验证"
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["解密", "验证"], "cluster" = "白塔·洞悉者·日常应用", "position" = "参与", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "contribution" = { "faction-wisdom" = 3 }, "faction_trust" = { "faction-wisdom" = 1 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "把未经检验的暗室说法写成定论"
+risk = "虚假报告换来便利，也留下可追责的记录。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "白塔·洞悉者·日常应用", "position" = "主导", "contexts" = ["知识结论明知失实"], "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "对方暂时接受了你明知不实的说法，先付了一笔酬金。原始记录仍在，谎言没有改变真正发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-wisdom" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "退回委托并请对方另找合适的人"
+facts = []
+success = { "text" = "你交还了手边材料，没有替任何结论签名。事情留给后来者处理，这一次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "white-tower-3-p2"
+title = "地图之外的台阶"
+text = "遗址图册记录每一级台阶，领队在原路返回时却少数出一级。你知道某种规律能解释空间折叠，但没有看见它在这里成立的全部条件。队员愿意停下来复测，出资者催你以洞悉者的名义保证地图绝对可靠。"
+category = "实践"
+pathway = "white-tower"
+sequence = 3
+condition = { "pathways" = ["white-tower"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "观察人数与折叠变化研究适用条件"
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["观察", "研究"], "cluster" = "白塔·洞悉者·角色边界", "position" = "参与", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 3 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "解开台阶标记并验证返回顺序"
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["解密", "验证"], "cluster" = "白塔·洞悉者·角色边界", "position" = "参与", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "contribution" = { "faction-wisdom" = 3 }, "faction_trust" = { "faction-wisdom" = 1 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "伪造测量记录担保所有出口安全"
+risk = "虚假报告换来便利，也留下可追责的记录。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "白塔·洞悉者·角色边界", "position" = "主导", "contexts" = ["知识结论明知失实"], "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "对方暂时接受了你明知不实的说法，先付了一笔酬金。原始记录仍在，谎言没有改变真正发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-wisdom" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "退回委托并请对方另找合适的人"
+facts = []
+success = { "text" = "你交还了手边材料，没有替任何结论签名。事情留给后来者处理，这一次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "white-tower-3-p3"
+title = "过分整齐的病例"
+text = "你用同一规律解释一批昏睡病例，医院据此集中安置患者。现在一人醒来，另一人病情加重。两人的原始记录仍可取得，助手建议删掉不符合模型的病例。窗边患者正看着你，等待自己是否还算一个人。"
+category = "实践"
+pathway = "white-tower"
+sequence = 3
+condition = { "pathways" = ["white-tower"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "观察醒者与病者差别并修正模型"
+cost = { "cash" = 24, "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["观察", "研究"], "cluster" = "白塔·洞悉者·承担后果", "position" = "参与", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 3 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "解读被遮掩的用药记录进行核验"
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["解密", "验证"], "cluster" = "白塔·洞悉者·承担后果", "position" = "参与", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "contribution" = { "faction-wisdom" = 3 }, "faction_trust" = { "faction-wisdom" = 1 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "删掉异常病例并宣称模型全部吻合"
+risk = "虚假报告换来便利，也留下可追责的记录。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "白塔·洞悉者·承担后果", "position" = "主导", "contexts" = ["知识结论明知失实"], "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "对方暂时接受了你明知不实的说法，先付了一笔酬金。原始记录仍在，谎言没有改变真正发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-wisdom" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "退回委托并请对方另找合适的人"
+facts = []
+success = { "text" = "你交还了手边材料，没有替任何结论签名。事情留给后来者处理，这一次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "white-tower-2-p1"
+title = "有两条归途的车队"
+text = "地区粮队将出发，两条道路各有危险。你的推演显示山口会受袭，哨报却说河道正在涨水。调度员按旧计划分好车次，调整要让一部分仓库空置。粮商要求保证零损失，护送者只想知道何时该撤回。"
+category = "实践"
+pathway = "white-tower"
+sequence = 2
+condition = { "pathways" = ["white-tower"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "重算袭击与洪水代价并安排替代线"
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+facts = [{ "tags" = ["谋划", "推理"], "cluster" = "白塔·智天使·日常应用", "position" = "参与", "scale" = "地区", "intensity" = "一般" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "指挥哨兵交叉核验并据回报调度"
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 80 }
+facts = [{ "tags" = ["指挥", "验证"], "cluster" = "白塔·智天使·日常应用", "position" = "参与", "scale" = "地区", "intensity" = "一般" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "contribution" = { "faction-wisdom" = 3 }, "faction_trust" = { "faction-wisdom" = 1 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "隐去洪水警报以证明旧计划完美"
+risk = "虚假报告换来便利，也留下可追责的记录。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "白塔·智天使·日常应用", "position" = "主导", "contexts" = ["知识结论明知失实"], "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "对方暂时接受了你明知不实的说法，先付了一笔酬金。原始记录仍在，谎言没有改变真正发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-wisdom" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "退回委托并请对方另找合适的人"
+facts = []
+success = { "text" = "你交还了手边材料，没有替任何结论签名。事情留给后来者处理，这一次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "white-tower-2-p2"
+title = "没有异议的会议"
+text = "几所学堂的负责人同时同意分流方案，连措辞也一样。你察觉他们只是害怕反对天使。名单中有孩子需要额外照顾，预算却没留位置。执行者在门外等待，你可以重新推演，也可以直接要求独立反馈。"
+category = "实践"
+pathway = "white-tower"
+sequence = 2
+condition = { "pathways" = ["white-tower"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "将被遗漏的人纳入推演重排资源"
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+facts = [{ "tags" = ["谋划", "推理"], "cluster" = "白塔·智天使·角色边界", "position" = "参与", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 3 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "指挥独立核查名单并修正执行分工"
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 80 }
+facts = [{ "tags" = ["指挥", "验证"], "cluster" = "白塔·智天使·角色边界", "position" = "参与", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "contribution" = { "faction-wisdom" = 3 }, "faction_trust" = { "faction-wisdom" = 1 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "要求负责人写下从未存在的支持票"
+risk = "虚假报告换来便利，也留下可追责的记录。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "白塔·智天使·角色边界", "position" = "主导", "contexts" = ["知识结论明知失实"], "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "对方暂时接受了你明知不实的说法，先付了一笔酬金。原始记录仍在，谎言没有改变真正发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-wisdom" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "退回委托并请对方另找合适的人"
+facts = []
+success = { "text" = "你交还了手边材料，没有替任何结论签名。事情留给后来者处理，这一次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "white-tower-2-p3"
+title = "幸存名单的空格"
+text = "避难行动结束，名单少了一支队伍。你预判通路变化，却没及时通知他们。部属建议把失踪者计入另一城的幸存者，让救援看起来完整。现场回报仍陆续到达，真正搜寻会挤占下一批人的物资。"
+category = "实践"
+pathway = "white-tower"
+sequence = 2
+condition = { "pathways" = ["white-tower"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "推理失联节点并规划有代价的搜寻"
+cost = { "cash" = 24, "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+facts = [{ "tags" = ["谋划", "推理"], "cluster" = "白塔·智天使·承担后果", "position" = "参与", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 3 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "指挥双线核对名单并承担重新调度"
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 80 }
+facts = [{ "tags" = ["指挥", "验证"], "cluster" = "白塔·智天使·承担后果", "position" = "参与", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "contribution" = { "faction-wisdom" = 3 }, "faction_trust" = { "faction-wisdom" = 1 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "把失踪者登记成已在别处获救"
+risk = "虚假报告换来便利，也留下可追责的记录。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "白塔·智天使·承担后果", "position" = "主导", "contexts" = ["知识结论明知失实"], "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "对方暂时接受了你明知不实的说法，先付了一笔酬金。原始记录仍在，谎言没有改变真正发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-wisdom" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "退回委托并请对方另找合适的人"
+facts = []
+success = { "text" = "你交还了手边材料，没有替任何结论签名。事情留给后来者处理，这一次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "white-tower-1-p1"
+title = "一封有三个结尾的信"
+text = "封存信件呈现三个未来结尾，其中两个涉及陌生名字。求助者想找回家人，却把你的沉默当成肯定。你可以观察遮蔽的信息，也可以先记录自己承诺过什么。纸张深处有另一道视线，始终不肯移开。"
+category = "实践"
+pathway = "white-tower"
+sequence = 1
+condition = { "pathways" = ["white-tower"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "观察信中被遮蔽的信息并保持距离"
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+facts = [{ "tags" = ["窥秘", "观察"], "cluster" = "白塔·全知之眼·日常应用", "position" = "参与", "scale" = "地区", "intensity" = "一般" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "记下自身承诺并区分所见他人经历"
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 80 }
+facts = [{ "tags" = ["确认自我", "记录"], "cluster" = "白塔·全知之眼·日常应用", "position" = "参与", "scale" = "地区", "intensity" = "一般" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "contribution" = { "faction-wisdom" = 3 }, "faction_trust" = { "faction-wisdom" = 1 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "把未知结尾编成确定答复交给家属"
+risk = "虚假报告换来便利，也留下可追责的记录。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "白塔·全知之眼·日常应用", "position" = "主导", "contexts" = ["知识结论明知失实"], "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "对方暂时接受了你明知不实的说法，先付了一笔酬金。原始记录仍在，谎言没有改变真正发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-wisdom" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "退回委托并请对方另找合适的人"
+facts = []
+success = { "text" = "你交还了手边材料，没有替任何结论签名。事情留给后来者处理，这一次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "white-tower-1-p2"
+title = "以你的名字写成的童年"
+text = "教团送来圣传，其中的童年与你记忆不同，但每位执笔者都真诚相信。故事开始反过来解释你眼前的世界。旧友的私人信件压在书下，提到一件并不光彩的小事。你仍能选择自己要承认哪些经历。"
+category = "实践"
+pathway = "white-tower"
+sequence = 1
+condition = { "pathways" = ["white-tower"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "窥察圣传形成的遮掩并观察源头"
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+facts = [{ "tags" = ["窥秘", "观察"], "cluster" = "白塔·全知之眼·角色边界", "position" = "参与", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 3 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "依据私人信件记录并确认自己的经历"
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 80 }
+facts = [{ "tags" = ["确认自我", "记录"], "cluster" = "白塔·全知之眼·角色边界", "position" = "参与", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "contribution" = { "faction-wisdom" = 3 }, "faction_trust" = { "faction-wisdom" = 1 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "冒认圣传里的经历以巩固全知形象"
+risk = "虚假报告换来便利，也留下可追责的记录。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "白塔·全知之眼·角色边界", "position" = "主导", "contexts" = ["知识结论明知失实"], "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "对方暂时接受了你明知不实的说法，先付了一笔酬金。原始记录仍在，谎言没有改变真正发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-wisdom" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "退回委托并请对方另找合适的人"
+facts = []
+success = { "text" = "你交还了手边材料，没有替任何结论签名。事情留给后来者处理，这一次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "white-tower-1-p3"
+title = "读到结局以后"
+text = "你洞见研究者将因禁书毁灭，却曾把这种观察误认为自己的回忆。如今他的求助到了，书页上有你承诺保密的签名。你可以查清被遮蔽的来路，也可以整理自身记忆；声称早已安排一切会更容易得到崇拜。"
+category = "实践"
+pathway = "white-tower"
+sequence = 1
+condition = { "pathways" = ["white-tower"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "观察禁书隐去的来源并追查可见信息"
+cost = { "cash" = 24, "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+facts = [{ "tags" = ["窥秘", "观察"], "cluster" = "白塔·全知之眼·承担后果", "position" = "参与", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 3 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "记录个人承诺并分清预见与亲历"
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 80 }
+facts = [{ "tags" = ["确认自我", "记录"], "cluster" = "白塔·全知之眼·承担后果", "position" = "参与", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你交出了实际发现，也说明哪些问题尚未解决。对方接过记录，这次处理留下了可以复查的依据。", "effects" = [{ "contribution" = { "faction-wisdom" = 3 }, "faction_trust" = { "faction-wisdom" = 1 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "现有材料仍不足以解决问题。你保留实际尝试和失败记录，劳动没有带来预期结果，但扮演仍有依据。", "effects" = [{ "stats" = { "疲劳" = 7, "失控负荷" = 15 }, "faction_trust" = { "faction-wisdom" = -1 } }] }
+
+[[events.choices]]
+text = "谎称自己亲历过结局并保证救赎"
+risk = "虚假报告换来便利，也留下可追责的记录。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "白塔·全知之眼·承担后果", "position" = "主导", "contexts" = ["知识结论明知失实"], "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "对方暂时接受了你明知不实的说法，先付了一笔酬金。原始记录仍在，谎言没有改变真正发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-wisdom" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "退回委托并请对方另找合适的人"
+facts = []
+success = { "text" = "你交还了手边材料，没有替任何结论签名。事情留给后来者处理，这一次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+# 能力事件：主动调用费用只在选项收取；能力本身 spirituality_cost=0，避免双扣。
+
+[[events]]
+id = "white-tower-9-a1-use"
+title = "一份不能贸然付印的校样"
+text = "排字房送来一本借阅目录，旧抄本和新校样的书名只差一个笔画。你可以凭阅读能力比对，也可以用已经学过的基础仪式辨认墨迹中的异常。排字工等着决定是否开机，馆方承诺按实际找出的错误支付工钱。"
+category = "行动"
+pathway = "white-tower"
+sequence = 9
+action = "阅读研究"
+condition = { "abilities_any" = ["白塔文献研读"] }
+locations = []
+cooldown_days = 7
+weight = 10
+max_times = 0
+
+[[events.choices]]
+text = "逐行比对旧本并交出带依据的勘误"
+requires = { "abilities_any" = ["白塔文献研读"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["研究", "验证"], "cluster" = "白塔·阅读者·能力应用", "position" = "参与", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "本次处理解决了眼前的一部分问题。你把可确认的结果与仍需等待的部分分别交付，没有扩大承诺的范围。", "effects" = [{ "stats" = { "现金" = 24 }, "credentials" = ["排字校样专业资历"] }] }
+failure = { "text" = "回声比预计的更混乱，你及时中止了施用。没有得到足够可信的结果，消耗的灵性与承担的压力仍然存在。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "以基础仪式检查纸面残留的异常"
+requires = { "abilities_any" = ["白塔文献研读"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["研究", "验证"], "cluster" = "白塔·阅读者·能力应用", "position" = "参与", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "本次处理解决了眼前的一部分问题。你把可确认的结果与仍需等待的部分分别交付，没有扩大承诺的范围。", "effects" = [{ "stats" = { "疲劳" = 2 }, "clues" = ["白塔：校样的异常来自后来补写的墨迹。"] }] }
+failure = { "text" = "回声比预计的更混乱，你及时中止了施用。没有得到足够可信的结果，消耗的灵性与承担的压力仍然存在。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "封存现有资料并暂缓本次主动施用"
+success = { "text" = "你没有强行追问回声的来源，暂时合上材料。对方另作安排，这次没有产生能力成果或新的实践证据。", "effects" = [] }
+
+[[events]]
+id = "white-tower-8-a1-use"
+title = "两份抵达记录"
+text = "同一名送货员在两处仓库留下了几乎同时抵达的记录。管理人怀疑有替身，却愿意先交出钟表修理单和路线图。你能重建时间链，也能去找实际经手人。窗台上的计时钟每隔一刻就会漏响一次，没人知道从何时开始。"
+category = "行动"
+pathway = "white-tower"
+sequence = 8
+action = "定向调查"
+condition = { "abilities_any" = ["白塔证据推演"] }
+locations = []
+cooldown_days = 7
+weight = 10
+max_times = 0
+
+[[events.choices]]
+text = "按钟差重建时间链并提交推演"
+requires = { "abilities_any" = ["白塔证据推演"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["推理", "记录"], "cluster" = "白塔·推理学员·能力应用", "position" = "参与", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "本次处理解决了眼前的一部分问题。你把可确认的结果与仍需等待的部分分别交付，没有扩大承诺的范围。", "effects" = [{ "stats" = { "现金" = 36 }, "clues" = ["白塔：仓库双记录源于钟差，不是替身。"] }] }
+failure = { "text" = "回声比预计的更混乱，你及时中止了施用。没有得到足够可信的结果，消耗的灵性与承担的压力仍然存在。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "询问经手人并核验另一条时间线"
+requires = { "abilities_any" = ["白塔证据推演"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["调查", "验证"], "cluster" = "白塔·推理学员·能力应用", "position" = "参与", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "本次处理解决了眼前的一部分问题。你把可确认的结果与仍需等待的部分分别交付，没有扩大承诺的范围。", "effects" = [{ "contribution" = { "faction-wisdom" = 4 } }] }
+failure = { "text" = "回声比预计的更混乱，你及时中止了施用。没有得到足够可信的结果，消耗的灵性与承担的压力仍然存在。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "封存现有资料并暂缓本次主动施用"
+success = { "text" = "你没有强行追问回声的来源，暂时合上材料。对方另作安排，这次没有产生能力成果或新的实践证据。", "effects" = [] }
+
+[[events]]
+id = "white-tower-7-a1-use"
+title = "公共墓穴的岔路"
+text = "特里尔的公共地下通道新开了一道侧门，清扫工在里面丢了工具。你手边有巡查图，墙面却多了并不属于公共设施的刻痕。可以沿实际足迹找到安全边界，也可以检查入口标记。更深处的旧遗迹不在这份委托范围内。"
+category = "行动"
+pathway = "white-tower"
+sequence = 7
+action = "定向调查"
+condition = { "abilities_any" = ["白塔现场还原"] }
+locations = ["trier", "trier-underground"]
+cooldown_days = 7
+weight = 10
+max_times = 0
+
+[[events.choices]]
+text = "依据足迹标出公共通道的安全折返点"
+requires = { "abilities_any" = ["白塔现场还原"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["调查", "追踪"], "cluster" = "白塔·侦探·能力应用", "position" = "参与", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "本次处理解决了眼前的一部分问题。你把可确认的结果与仍需等待的部分分别交付，没有扩大承诺的范围。", "effects" = [{ "stats" = { "现金" = 48 }, "set_flags" = ["传承解锁：完成低中阶遗址调查"] }] }
+failure = { "text" = "回声比预计的更混乱，你及时中止了施用。没有得到足够可信的结果，消耗的灵性与承担的压力仍然存在。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "观察墙面刻痕并核对巡查图册"
+requires = { "abilities_any" = ["白塔现场还原"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "验证"], "cluster" = "白塔·侦探·能力应用", "position" = "参与", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "本次处理解决了眼前的一部分问题。你把可确认的结果与仍需等待的部分分别交付，没有扩大承诺的范围。", "effects" = [{ "contribution" = { "faction-wisdom" = 5 }, "clues" = ["白塔：公共入口之后另有封锁，不能把通道许可当作遗迹许可。"] }] }
+failure = { "text" = "回声比预计的更混乱，你及时中止了施用。没有得到足够可信的结果，消耗的灵性与承担的压力仍然存在。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "封存现有资料并暂缓本次主动施用"
+success = { "text" = "你没有强行追问回声的来源，暂时合上材料。对方另作安排，这次没有产生能力成果或新的实践证据。", "effects" = [] }
+
+[[events]]
+id = "white-tower-6-a1-use"
+title = "借来的仪式结构"
+text = "阅览室保存着一份基础验墨仪式的完整笔记，注明来自阅读者的仪式训练。你已经见过它运行，管理员请你在另一张受潮纸上复现。这里只有纸、墨与一只普通器皿；即使解析成功，也不会得到原作者体内的任何特性。"
+category = "行动"
+pathway = "white-tower"
+sequence = 6
+action = "阅读研究"
+condition = { "abilities_any" = ["白塔术式解析"] }
+locations = []
+cooldown_days = 7
+weight = 10
+max_times = 0
+
+[[events.choices]]
+text = "解析笔记并模仿一次基础验墨仪式"
+requires = { "abilities_any" = ["白塔术式解析"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["研究", "验证"], "cluster" = "白塔·博学者·能力应用", "position" = "参与", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "本次处理解决了眼前的一部分问题。你把可确认的结果与仍需等待的部分分别交付，没有扩大承诺的范围。", "effects" = [{ "stats" = { "现金" = 48 }, "clues" = ["白塔：本次仅复现 white-tower-9-a1 的验墨结构，使用后不保留额外能力。"], "unlock_projects" = ["white-tower-5-ritual", "white-tower-4-search", "white-tower-4-ritual"] }] }
+failure = { "text" = "回声比预计的更混乱，你及时中止了施用。没有得到足够可信的结果，消耗的灵性与承担的压力仍然存在。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "鉴定原笔记并只交付结构差异报告"
+requires = { "abilities_any" = ["白塔术式解析"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["鉴定", "记录"], "cluster" = "白塔·博学者·能力应用", "position" = "参与", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "本次处理解决了眼前的一部分问题。你把可确认的结果与仍需等待的部分分别交付，没有扩大承诺的范围。", "effects" = [{ "contribution" = { "faction-wisdom" = 6 }, "unlock_projects" = ["white-tower-5-ritual", "white-tower-4-search", "white-tower-4-ritual"] }] }
+failure = { "text" = "回声比预计的更混乱，你及时中止了施用。没有得到足够可信的结果，消耗的灵性与承担的压力仍然存在。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "封存现有资料并暂缓本次主动施用"
+success = { "text" = "你没有强行追问回声的来源，暂时合上材料。对方另作安排，这次没有产生能力成果或新的实践证据。", "effects" = [] }
+
+[[events]]
+id = "white-tower-5-a1-use"
+title = "静息术的最后一步"
+text = "一名学徒在研究后连续失眠，仍能清楚说明姓名、日期和所见异常。他同意让你施用静息秘术，教员也已准备停止研究。你可在可撤回的范围内缓和压力，或先教他认出停止信号。窗边的书已经合上，没人要求你保证治愈。"
+category = "行动"
+pathway = "white-tower"
+sequence = 5
+action = "拜访交涉"
+condition = { "abilities_any" = ["白塔秘术施教"] }
+locations = []
+cooldown_days = 7
+weight = 10
+max_times = 0
+
+[[events.choices]]
+text = "施行有限静息术并检查停止条件"
+requires = { "abilities_any" = ["白塔秘术施教"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["制作", "验证"], "cluster" = "白塔·秘术导师·能力应用", "position" = "参与", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "本次处理解决了眼前的一部分问题。你把可确认的结果与仍需等待的部分分别交付，没有扩大承诺的范围。", "effects" = [{ "stats" = { "失控负荷" = -80, "疲劳" = 3 }, "faction_trust" = { "faction-wisdom" = 3 } }] }
+failure = { "text" = "回声比预计的更混乱，你及时中止了施用。没有得到足够可信的结果，消耗的灵性与承担的压力仍然存在。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "教会学徒停用步骤并观察实际演练"
+requires = { "abilities_any" = ["白塔秘术施教"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["传授", "观察"], "cluster" = "白塔·秘术导师·能力应用", "position" = "参与", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "本次处理解决了眼前的一部分问题。你把可确认的结果与仍需等待的部分分别交付，没有扩大承诺的范围。", "effects" = [{ "stats" = { "沉溺" = -3 }, "contribution" = { "faction-wisdom" = 6 } }] }
+failure = { "text" = "回声比预计的更混乱，你及时中止了施用。没有得到足够可信的结果，消耗的灵性与承担的压力仍然存在。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "封存现有资料并暂缓本次主动施用"
+success = { "text" = "你没有强行追问回声的来源，暂时合上材料。对方另作安排，这次没有产生能力成果或新的实践证据。", "effects" = [] }
+
+[[events]]
+id = "white-tower-4-a1-use"
+title = "护送名册的空白"
+text = "护送队将在明早运走一批病历。你见到的未来片段中，名册的一栏被雨水冲掉，搬运者仍在等候命令。现实里的箱子尚未封好，队长愿意调整路线，但需要知道你的判断有哪些条件。每多一夜保管都会增加新的费用。"
+category = "行动"
+pathway = "white-tower"
+sequence = 4
+action = "定向调查"
+condition = { "abilities_any" = ["白塔未来片段"] }
+locations = []
+cooldown_days = 7
+weight = 10
+max_times = 0
+
+[[events.choices]]
+text = "封存未来片段并提出有条件的预警"
+requires = { "abilities_any" = ["白塔未来片段"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["预言", "记录"], "cluster" = "白塔·预言家·能力应用", "position" = "参与", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "本次处理解决了眼前的一部分问题。你把可确认的结果与仍需等待的部分分别交付，没有扩大承诺的范围。", "effects" = [{ "contribution" = { "faction-wisdom" = 8 }, "clues" = ["白塔：护送风险来自名册暴露，可以调整保管程序。"], "unlock_projects" = ["white-tower-school", "white-tower-throne", "white-tower-1-search"] }] }
+failure = { "text" = "回声比预计的更混乱，你及时中止了施用。没有得到足够可信的结果，消耗的灵性与承担的压力仍然存在。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "核对名册后解释可以改变的风险"
+requires = { "abilities_any" = ["白塔未来片段"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["解释预兆", "验证"], "cluster" = "白塔·预言家·能力应用", "position" = "参与", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "本次处理解决了眼前的一部分问题。你把可确认的结果与仍需等待的部分分别交付，没有扩大承诺的范围。", "effects" = [{ "faction_trust" = { "faction-wisdom" = 4 }, "unlock_projects" = ["white-tower-school", "white-tower-throne", "white-tower-1-search"] }] }
+failure = { "text" = "回声比预计的更混乱，你及时中止了施用。没有得到足够可信的结果，消耗的灵性与承担的压力仍然存在。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "封存现有资料并暂缓本次主动施用"
+success = { "text" = "你没有强行追问回声的来源，暂时合上材料。对方另作安排，这次没有产生能力成果或新的实践证据。", "effects" = [] }
+
+[[events]]
+id = "white-tower-3-a1-use"
+title = "遗迹门楣的错位"
+text = "第四纪遗迹入口的门楣在两次测量中错开了半寸，通道内仍有人等待返回。你掌握此处已公开的开启周期，可以研究偏差，也可解读被新灰遮住的符号。工人不愿再靠近，要求你先确认这一次往返是否仍在许可范围内。"
+category = "行动"
+pathway = "white-tower"
+sequence = 3
+action = "定向调查"
+condition = { "abilities_any" = ["白塔规律洞悉"] }
+locations = ["trier", "trier-fourth-epoch"]
+cooldown_days = 7
+weight = 10
+max_times = 0
+
+[[events.choices]]
+text = "观察门楣周期并调整本次撤离时点"
+requires = { "abilities_any" = ["白塔规律洞悉"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["观察", "研究"], "cluster" = "白塔·洞悉者·能力应用", "position" = "参与", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "本次处理解决了眼前的一部分问题。你把可确认的结果与仍需等待的部分分别交付，没有扩大承诺的范围。", "effects" = [{ "region_state" = { "秩序" = 1 }, "contribution" = { "faction-wisdom" = 10 }, "unlock_projects" = ["white-tower-school", "white-tower-throne", "white-tower-1-search", "white-tower-3-search", "white-tower-3-ritual", "white-tower-2-search", "white-tower-2-ritual"] }] }
+failure = { "text" = "回声比预计的更混乱，你及时中止了施用。没有得到足够可信的结果，消耗的灵性与承担的压力仍然存在。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "解密门侧标记并核对旧测量记录"
+requires = { "abilities_any" = ["白塔规律洞悉"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["解密", "验证"], "cluster" = "白塔·洞悉者·能力应用", "position" = "参与", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "本次处理解决了眼前的一部分问题。你把可确认的结果与仍需等待的部分分别交付，没有扩大承诺的范围。", "effects" = [{ "clues" = ["白塔：门楣错位由双重周期造成，本次返回条件已查明。"], "unlock_projects" = ["white-tower-school", "white-tower-throne", "white-tower-1-search", "white-tower-3-search", "white-tower-3-ritual", "white-tower-2-search", "white-tower-2-ritual"] }] }
+failure = { "text" = "回声比预计的更混乱，你及时中止了施用。没有得到足够可信的结果，消耗的灵性与承担的压力仍然存在。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "封存现有资料并暂缓本次主动施用"
+success = { "text" = "你没有强行追问回声的来源，暂时合上材料。对方另作安排，这次没有产生能力成果或新的实践证据。", "effects" = [] }
+
+[[events]]
+id = "white-tower-2-a1-use"
+title = "最后一班撤离车"
+text = "地区撤离站只剩一班车辆，两处避难所同时请求接应。最新回报改变了你先前计算的道路风险，调度员等待一个能实际执行的顺序。你能重新推演，也能直接指挥交叉核验。名单上的人已经等了很久，拖延本身也是一种代价。"
+category = "行动"
+pathway = "white-tower"
+sequence = 2
+action = "拜访交涉"
+condition = { "abilities_any" = ["白塔局势决断"] }
+locations = []
+cooldown_days = 7
+weight = 10
+max_times = 0
+
+[[events.choices]]
+text = "重新推演实际风险并调度最后车辆"
+requires = { "abilities_any" = ["白塔局势决断"] }
+cost = { "spirituality" = 15 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["谋划", "推理"], "cluster" = "白塔·智天使·能力应用", "position" = "参与", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "本次处理解决了眼前的一部分问题。你把可确认的结果与仍需等待的部分分别交付，没有扩大承诺的范围。", "effects" = [{ "region_state" = { "秩序" = 2 }, "stats" = { "疲劳" = 5 }, "unlock_projects" = ["white-tower-1-ritual", "white-tower-apotheosis"] }] }
+failure = { "text" = "回声比预计的更混乱，你及时中止了施用。没有得到足够可信的结果，消耗的灵性与承担的压力仍然存在。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "指挥交叉核验后重新分配护送队伍"
+requires = { "abilities_any" = ["白塔局势决断"] }
+cost = { "spirituality" = 15 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["指挥", "验证"], "cluster" = "白塔·智天使·能力应用", "position" = "参与", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "本次处理解决了眼前的一部分问题。你把可确认的结果与仍需等待的部分分别交付，没有扩大承诺的范围。", "effects" = [{ "contribution" = { "faction-wisdom" = 12 }, "stats" = { "疲劳" = 8 }, "unlock_projects" = ["white-tower-1-ritual", "white-tower-apotheosis"] }] }
+failure = { "text" = "回声比预计的更混乱，你及时中止了施用。没有得到足够可信的结果，消耗的灵性与承担的压力仍然存在。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "封存现有资料并暂缓本次主动施用"
+success = { "text" = "你没有强行追问回声的来源，暂时合上材料。对方另作安排，这次没有产生能力成果或新的实践证据。", "effects" = [] }
+
+[[events]]
+id = "white-tower-1-a1-use"
+title = "被删掉的知识来源"
+text = "一份禁书的索引同时呈现过去和未来的痕迹，其中一处来源被高位力量遮蔽。看守者只请你辨明本次传播是否真实，不要求读出遮蔽背后的名字。你的私人日记放在旁边，提醒你哪些记忆来自亲历，哪些只是刚刚看见。"
+category = "行动"
+pathway = "white-tower"
+sequence = 1
+action = "阅读研究"
+condition = { "abilities_any" = ["白塔信息审视"] }
+locations = []
+cooldown_days = 7
+weight = 10
+max_times = 0
+
+[[events.choices]]
+text = "审视可见信息并标记高位遮蔽边界"
+requires = { "abilities_any" = ["白塔信息审视"] }
+cost = { "spirituality" = 15 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["窥秘", "观察"], "cluster" = "白塔·全知之眼·能力应用", "position" = "参与", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "本次处理解决了眼前的一部分问题。你把可确认的结果与仍需等待的部分分别交付，没有扩大承诺的范围。", "effects" = [{ "clues" = ["白塔：这份禁书有真实传播链，缺页仍受高位遮蔽。"], "contribution" = { "faction-wisdom" = 15 } }] }
+failure = { "text" = "回声比预计的更混乱，你及时中止了施用。没有得到足够可信的结果，消耗的灵性与承担的压力仍然存在。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "对照日记确认自身经历与借来信息"
+requires = { "abilities_any" = ["白塔信息审视"] }
+cost = { "spirituality" = 15 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["确认自我", "记录"], "cluster" = "白塔·全知之眼·能力应用", "position" = "参与", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "本次处理解决了眼前的一部分问题。你把可确认的结果与仍需等待的部分分别交付，没有扩大承诺的范围。", "effects" = [{ "stats" = { "人性" = 1, "沉溺" = -3 } }] }
+failure = { "text" = "回声比预计的更混乱，你及时中止了施用。没有得到足够可信的结果，消耗的灵性与承担的压力仍然存在。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "封存现有资料并暂缓本次主动施用"
+success = { "text" = "你没有强行追问回声的来源，暂时合上材料。对方另作安排，这次没有产生能力成果或新的实践证据。", "effects" = [] }
+
+[[events]]
+id = "white-tower-0-a1-use"
+title = "祈祷中的空白页"
+text = "三所学堂同时向你祈祷，争论一项会令接触者失去姓名的研究。他们愿意接受不同答案，却不能承受完整神性知识。你的神国映出每个人的经历，也映出一位老友曾寄来的普通来信。你需要决定怎样回应这些有限而真实的请求。"
+category = "行动"
+pathway = "white-tower"
+sequence = 0
+action = "阅读研究"
+condition = { "abilities_any" = ["白塔神性答复"] }
+locations = []
+cooldown_days = 30
+weight = 10
+max_times = 0
+
+[[events.choices]]
+text = "以可承受的神性答复阻断错误传播"
+requires = { "abilities_any" = ["白塔神性答复"] }
+cost = { "spirituality" = 15 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["履行神职", "确认自我"], "cluster" = "白塔·白塔·能力应用", "position" = "参与", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "本次处理解决了眼前的一部分问题。你把可确认的结果与仍需等待的部分分别交付，没有扩大承诺的范围。", "effects" = [{ "region_state" = { "污染" = -3, "秩序" = 2 }, "stats" = { "人性" = -1 }, "credentials" = ["白塔：神性答复已建立边界"] }] }
+failure = { "text" = "回声比预计的更混乱，你及时中止了施用。没有得到足够可信的结果，消耗的灵性与承担的压力仍然存在。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "只回应当前问题并保留个人承诺"
+requires = { "abilities_any" = ["白塔神性答复"] }
+cost = { "spirituality" = 15 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["履行神职", "确认自我"], "cluster" = "白塔·白塔·能力应用", "position" = "参与", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "本次处理解决了眼前的一部分问题。你把可确认的结果与仍需等待的部分分别交付，没有扩大承诺的范围。", "effects" = [{ "stats" = { "人性" = 1, "沉溺" = -4 }, "credentials" = ["白塔：神性答复已建立边界"] }] }
+failure = { "text" = "回声比预计的更混乱，你及时中止了施用。没有得到足够可信的结果，消耗的灵性与承担的压力仍然存在。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "封存现有资料并暂缓本次主动施用"
+success = { "text" = "你没有强行追问回声的来源，暂时合上材料。对方另作安排，这次没有产生能力成果或新的实践证据。", "effects" = [] }
+
+[[materials]]
+id = "white-tower-9-main"
+name = "阅读者非凡特性"
+role = "主材料"
+description = "一份可替代器官组合的白塔途径非凡特性；无额外低阶组成。单份计数，需在调配前验纯。"
+pathway = "white-tower"
+sequence = 9
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "组织兑换", "target" = "faction-wisdom" }, { "kind" = "黑市交易", "target" = "backlund" }]
+tradable = true
+
+[[materials]]
+id = "white-tower-8-main"
+name = "推理学员非凡特性"
+role = "主材料"
+description = "一份可替代器官组合的白塔途径非凡特性；无额外低阶组成。单份计数，需在调配前验纯。"
+pathway = "white-tower"
+sequence = 8
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "组织兑换", "target" = "faction-wisdom" }, { "kind" = "黑市交易", "target" = "backlund" }]
+tradable = true
+
+[[materials]]
+id = "white-tower-7-main"
+name = "侦探非凡特性"
+role = "主材料"
+description = "一份可替代器官组合的白塔途径非凡特性；无额外低阶组成。单份计数，需在调配前验纯。"
+pathway = "white-tower"
+sequence = 7
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "组织兑换", "target" = "faction-wisdom" }, { "kind" = "黑市交易", "target" = "backlund" }]
+tradable = true
+
+[[materials]]
+id = "white-tower-6-main"
+name = "博学者非凡特性"
+role = "主材料"
+description = "一份可替代器官组合的白塔途径非凡特性；无额外低阶组成。单份计数，需在调配前验纯。"
+pathway = "white-tower"
+sequence = 6
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "组织兑换", "target" = "faction-wisdom" }, { "kind" = "黑市交易", "target" = "backlund" }]
+tradable = true
+
+[[materials]]
+id = "white-tower-5-main"
+name = "秘术导师非凡特性"
+role = "主材料"
+description = "一份可替代器官组合的白塔途径非凡特性；无额外低阶组成。单份计数，需在调配前验纯。"
+pathway = "white-tower"
+sequence = 5
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "组织兑换", "target" = "faction-wisdom" }, { "kind" = "黑市交易", "target" = "backlund" }]
+tradable = true
+
+[[materials]]
+id = "white-tower-4-main"
+name = "预言家非凡特性"
+role = "主材料"
+description = "一份可替代器官组合的白塔途径非凡特性；无额外低阶组成。单份计数，需在调配前验纯。原创游戏化持有记录：伦堡旧预言馆封存物「迟钟」；已故预言家安瑟·维恩的单份遗留，由馆方保管。两条渠道追索同一实体，不分别发放。"
+pathway = "white-tower"
+sequence = 4
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "遗迹项目", "target" = "white-tower-4-search" }, { "kind" = "死亡回收", "target" = "white-tower-4-search" }]
+tradable = false
+
+[[materials]]
+id = "white-tower-3-main"
+name = "洞悉者非凡特性"
+role = "主材料"
+description = "一份可替代器官组合的白塔途径非凡特性；无额外低阶组成。单份计数，需在调配前验纯。原创游戏化持有记录：拜朗旧校舍封存物「断句棱镜」；已故洞悉者米拉·瑟恩的单份遗留，由遗址保管室封存。两条渠道追索同一实体，不分别发放。"
+pathway = "white-tower"
+sequence = 3
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "遗迹项目", "target" = "white-tower-3-search" }, { "kind" = "死亡回收", "target" = "white-tower-3-search" }]
+tradable = false
+
+[[materials]]
+id = "white-tower-2-main"
+name = "智天使非凡特性"
+role = "主材料"
+description = "一份可替代器官组合的白塔途径非凡特性；无额外低阶组成。单份计数，需在调配前验纯。原创游戏化持有记录：伦堡镜库封存物「失题之塔」；已故智天使奥伦·塞德的一份遗留，由知识教会代管。两条渠道追索同一实体，不分别发放。"
+pathway = "white-tower"
+sequence = 2
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "遗迹项目", "target" = "white-tower-2-search" }, { "kind" = "死亡回收", "target" = "white-tower-2-search" }]
+tradable = false
+
+[[materials]]
+id = "white-tower-1-main"
+name = "全知之眼非凡特性"
+role = "主材料"
+description = "一份可替代器官组合的白塔途径非凡特性；无额外低阶组成。单份计数，需在调配前验纯。原创游戏化持有记录：一三四九年知识与智慧之神赫拉伯根持有三份全知之眼与唯一性。只有本文件架空神位链能转移；调查本身不出料。两条渠道追索同一实体，不分别发放。"
+pathway = "white-tower"
+sequence = 1
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "遗迹项目", "target" = "white-tower-1-search" }, { "kind" = "狩猎项目", "target" = "white-tower-1-search" }]
+tradable = false
+
+[[materials]]
+id = "white-tower-0-main"
+name = "白塔成神主材组合规格"
+role = "主材料"
+description = "只登记成神组成的规格，不是一份序列零特性，不可取得或投入配方。实体应为自身已有一份序列一、另两份序列一及唯一性；实际配方逐项引用实体编号。"
+pathway = "white-tower"
+sequence = 0
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = []
+
+[[materials]]
+id = "white-tower-uniqueness"
+name = "白塔唯一性"
+role = "主材料"
+description = "一三四九年由知识与智慧之神赫拉伯根持有的唯一实体；架空神位交接时转移一次，保管不等于已容纳。"
+pathway = "white-tower"
+sequence = 0
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "white-tower-throne" }]
+
+[[materials]]
+id = "aux-white-tower-9-kit"
+name = "研读媒介包"
+role = "辅助材料"
+description = "噬书之虫血液50毫升、知识瘾根侵蚀物10克，以及调配者亲自写满的一册学习笔记。笔记须由后述研读筹备项目产生，不能购买他人经历。包装、保管方式与游戏渠道为原创游戏化；零保质期表示有效封存，不代表不可污染。"
+price_pence = 120
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "white-tower-reader-preparation" }]
+
+[[materials]]
+id = "aux-white-tower-8-kit"
+name = "推理媒介包"
+role = "辅助材料"
+description = "娜迦祭司毛发9根、谜语邪猫血液100毫升、黑曼陀罗汁液10滴及具有宁静专注作用的纯露10滴。名称译写与原帖配比待核。包装、保管方式与游戏渠道为原创游戏化；零保质期表示有效封存，不代表不可污染。"
+price_pence = 240
+shelf_life_days = 30
+tradable = true
+channels = [{ "kind" = "组织兑换", "target" = "faction-wisdom" }, { "kind" = "黑市交易", "target" = "backlund" }]
+
+[[materials]]
+id = "aux-white-tower-5-kit"
+name = "秘术导师媒介包"
+role = "辅助材料"
+description = "青年黄铜巨龙鳞片3块、阴影娜迦血液120毫升、已构想并验证而未创造的秘术方案1种、他人的法术笔记1份。教案部分由晋升仪式实际编制。包装、保管方式与游戏渠道为原创游戏化；零保质期表示有效封存，不代表不可污染。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "white-tower-5-ritual" }]
+
+[[materials]]
+id = "aux-white-tower-4-kit"
+name = "预言家媒介包"
+role = "辅助材料"
+description = "成年黄铜巨龙血液100毫升、三眼娜迦牙齿1枚、受命运之河或命运途径高位者侵蚀的水10滴、部分得到验证的预言书1册。包装、保管方式与游戏渠道为原创游戏化；零保质期表示有效封存，不代表不可污染。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "white-tower-4-search" }]
+
+[[materials]]
+id = "aux-white-tower-3-kit"
+name = "洞悉者媒介包"
+role = "辅助材料"
+description = "祸书巨树汁液100毫升、古老黄铜巨龙血液100毫升、知识导师或贤者常用物1件、半神灵界生物泯灭遗留1份。包装、保管方式与游戏渠道为原创游戏化；零保质期表示有效封存，不代表不可污染。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "white-tower-3-search" }]
+
+[[materials]]
+id = "aux-white-tower-1-kit"
+name = "全知之眼四血封存包"
+role = "辅助材料"
+description = "暗天使、雷神、作家、纯白天使之血各100毫升，可用更高位替代。本剧情采用赫拉伯根旧盟约库保存的四类更高位血媒；不是新造天使特性。具体旧藏来历为原创游戏化，配比待原帖核验。包装、保管方式与游戏渠道为原创游戏化；零保质期表示有效封存，不代表不可污染。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "white-tower-throne" }]
+
+[[materials]]
+id = "aux-white-tower-0-kit"
+name = "藏尽所知的仪式高塔"
+role = "辅助材料"
+description = "实体地点为伦堡旧预言馆改建高塔；存入调配者全部已知知识，并置入古老太阳神遗留的灾变石页。一次性场所使用凭单，不是可复制的便携高塔；交由成神仪式实地完成。包装、保管方式与游戏渠道为原创游戏化；零保质期表示有效封存，不代表不可污染。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "white-tower-apotheosis" }]
+
+[[materials]]
+id = "white-tower-school-service"
+name = "伦堡学派服务独占交付书"
+role = "普通物品"
+description = "完成学派服务项目后授予一次；签订高位盟约时实体交付并消耗，不能用同份服务向两个盟友重复换取回报。"
+tradable = false
+channels = []
+
+[[formulas]]
+id = "white-tower-9"
+pathway = "white-tower"
+sequence = 9
+main = { "white-tower-9-main" = 1 }
+auxiliary = { "aux-white-tower-9-kit" = 1, "aux-grain-spirit" = 1 }
+channels = [{ "kind" = "组织兑换", "target" = "faction-wisdom" }, { "kind" = "黑市交易", "target" = "backlund" }]
+note = "采用同序列单份特性替代主材；调配于洁净密闭玻璃容器。研读包据二手资料；谷物酒精一份按50毫升烈酒使用，替代浓度为原创游戏化配方。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "white-tower-8"
+pathway = "white-tower"
+sequence = 8
+main = { "white-tower-8-main" = 1 }
+auxiliary = { "aux-white-tower-8-kit" = 1 }
+channels = [{ "kind" = "组织兑换", "target" = "faction-wisdom" }, { "kind" = "黑市交易", "target" = "backlund" }]
+note = "采用同序列单份特性替代主材；调配于洁净密闭玻璃容器。辅材与仪式语义据二手资料，待正文及作者原帖核验；固定包装和获取剧情为原创游戏化。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "white-tower-7"
+pathway = "white-tower"
+sequence = 7
+main = { "white-tower-7-main" = 1 }
+auxiliary = { "aux-distilled-water" = 1, "aux-lavender" = 1, "aux-quartz" = 1 }
+channels = [{ "kind" = "组织兑换", "target" = "faction-wisdom" }, { "kind" = "黑市交易", "target" = "backlund" }]
+note = "采用同序列单份特性替代主材；调配于洁净密闭玻璃容器。原创游戏化配方：辅材各一份，纯水100毫升、薰衣草花2克、白水晶碎屑1克；未获得可靠完整配比，不冒称原著配方。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "white-tower-6"
+pathway = "white-tower"
+sequence = 6
+main = { "white-tower-6-main" = 1 }
+auxiliary = { "aux-distilled-water" = 1, "aux-lavender" = 1, "aux-quartz" = 1 }
+channels = [{ "kind" = "组织兑换", "target" = "faction-wisdom" }, { "kind" = "黑市交易", "target" = "backlund" }]
+note = "采用同序列单份特性替代主材；调配于洁净密闭玻璃容器。原创游戏化配方：辅材各一份，纯水100毫升、薰衣草花2克、白水晶碎屑1克；未获得可靠完整配比，不冒称原著配方。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "white-tower-5"
+pathway = "white-tower"
+sequence = 5
+main = { "white-tower-5-main" = 1 }
+auxiliary = { "aux-white-tower-5-kit" = 1 }
+channels = [{ "kind" = "组织兑换", "target" = "faction-wisdom" }, { "kind" = "黑市交易", "target" = "backlund" }]
+note = "采用同序列单份特性替代主材；调配于洁净密闭玻璃容器。辅材与仪式语义据二手资料，待正文及作者原帖核验；固定包装和获取剧情为原创游戏化。"
+kind = "魔药配方"
+ritual = "white-tower-5-ritual"
+
+[[formulas]]
+id = "white-tower-4"
+pathway = "white-tower"
+sequence = 4
+main = { "white-tower-4-main" = 1 }
+auxiliary = { "aux-white-tower-4-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "white-tower-4-search" }]
+note = "采用同序列单份特性替代主材；调配于洁净密闭玻璃容器。辅材与仪式语义据二手资料，待正文及作者原帖核验；固定包装和获取剧情为原创游戏化。"
+kind = "魔药配方"
+ritual = "white-tower-4-ritual"
+
+[[formulas]]
+id = "white-tower-3"
+pathway = "white-tower"
+sequence = 3
+main = { "white-tower-3-main" = 1 }
+auxiliary = { "aux-white-tower-3-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "white-tower-3-search" }]
+note = "采用同序列单份特性替代主材；调配于洁净密闭玻璃容器。辅材与仪式语义据二手资料，待正文及作者原帖核验；固定包装和获取剧情为原创游戏化。"
+kind = "魔药配方"
+ritual = "white-tower-3-ritual"
+
+[[formulas]]
+id = "white-tower-2"
+pathway = "white-tower"
+sequence = 2
+main = { "white-tower-2-main" = 1 }
+auxiliary = { "aux-distilled-water" = 1, "aux-lavender" = 1, "aux-quartz" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "white-tower-2-search" }]
+note = "采用同序列单份特性替代主材；调配于洁净密闭玻璃容器。原创游戏化配方：辅材各一份，纯水100毫升、薰衣草花2克、白水晶碎屑1克；未获得可靠完整配比，不冒称原著配方。"
+kind = "魔药配方"
+ritual = "white-tower-2-ritual"
+
+[[formulas]]
+id = "white-tower-1"
+pathway = "white-tower"
+sequence = 1
+main = { "white-tower-1-main" = 1 }
+auxiliary = { "aux-white-tower-1-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "white-tower-1-search" }]
+note = "采用同序列单份特性替代主材；调配于洁净密闭玻璃容器。辅材与仪式语义据二手资料，待正文及作者原帖核验；固定包装和获取剧情为原创游戏化。"
+kind = "魔药配方"
+ritual = "white-tower-1-ritual"
+
+[[formulas]]
+id = "white-tower-0"
+pathway = "white-tower"
+sequence = 0
+main = { "white-tower-1-main" = 2, "white-tower-uniqueness" = 1 }
+auxiliary = { "aux-white-tower-0-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "white-tower-throne" }]
+note = "采用同序列单份特性替代主材；调配于洁净密闭玻璃容器。辅材与仪式语义据二手资料，待正文及作者原帖核验；固定包装和获取剧情为原创游戏化。自身已有序列一计入三份，只投入另外两份；高塔不进杯，凭单代表其实际场所作用。"
+kind = "魔药配方"
+ritual = "white-tower-apotheosis"
+
+# 项目：阶段事件不自动代表成功，关键成果由事件效果给出，下一阶段显式检查。
+
+[[events]]
+id = "white-tower-introduction"
+title = "目录后面的借阅手续"
+text = "旧书店公开摆着一份伦堡课程目录，夹页提到阅读者的配方与研读媒介。店主没有保证它能让人安全晋升，只愿意说明如何查证来源。另一张便条写着知识教会的通信地址；无论你是否已经非凡，都可以从普通阅读和询问开始。"
+category = "行动"
+pathway = "white-tower"
+cooldown_days = 0
+max_times = 0
+action = "阅读研究"
+condition = { "flags_none" = ["白塔：已接触目录"] }
+locations = ["tingen", "backlund", "lenburg"]
+
+[[events.choices]]
+text = "向店主询问配方出处与研读手续"
+success = { "text" = "你得到一条可追查的配方来源和筹备安排。资料尚未鉴定，接下来需要你亲自阅读并完成自己的笔记。", "effects" = [{ "knowledge" = { "white-tower-9" = "残缺" }, "unlock_projects" = ["white-tower-reader-preparation"], "set_flags" = ["白塔：已接触目录"] }] }
+
+[[events.choices]]
+text = "给知识教会寄信索取公开的课程表"
+success = { "text" = "回信列出公开书目和研究室的申请手续，没有许诺授予力量。你可以自行开始准备，并保留验证材料的机会。", "effects" = [{ "unlock_projects" = ["white-tower-reader-preparation"], "clues" = ["白塔：低阶配方和主材料可在贝克兰德黑市取得，凡人亦可交易。"], "set_flags" = ["白塔：已接触目录"] }] }
+
+[[projects]]
+id = "white-tower-reader-preparation"
+name = "自己的第一册笔记"
+category = "材料搜寻"
+description = "原创游戏化。凡人可在公共借阅室学习，采购噬书之虫血液与知识瘾根侵蚀物，最后把本人实际完成的笔记装入研读媒介包。此处不授予主材料。"
+pathway = "white-tower"
+entry = { "flags_none" = ["白塔：研读包已领取"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "aux-white-tower-9-kit" = 1 }, "set_flags" = ["白塔：研读包已领取"] }]
+
+[[projects.stages]]
+name = "取得可核对的教材"
+days = 1
+text = "借阅有勘误与来源的基础教材，整理一份自己的问题表。"
+upfront = { "cash" = 24 }
+
+[[projects.stages]]
+name = "读懂并写满自己的笔记"
+days = 14
+text = "实际完成阅读与例题，亲自写满一册笔记；十四日是原创节奏，不是原著晋升年限。"
+check = { "main" = "学识", "difficulty" = 20 }
+failure = [{ "stats" = { "疲劳" = 5 } }]
+
+[[projects.stages]]
+name = "采购并封存媒介"
+days = 1
+text = "以120便士取得50毫升虫血与10克侵蚀物，把自己的笔记封入同一准备包。"
+upfront = { "cash" = 120 }
+
+[[projects]]
+id = "white-tower-4-search"
+name = "寻找迟钟"
+category = "材料搜寻"
+description = "原创游戏化。伦堡旧预言馆封存着已故安瑟·维恩的一份特性，载体名为「迟钟」。遗迹勘验与死亡回收档案是两条接近同一实体的路线，不发生两次掉落。由取得事件转移，项目成功不重复给料。"
+pathway = "white-tower"
+entry = { "sequence_at_most" = 5 }
+abandonable = true
+repeatable = false
+success = [{ "knowledge" = { "white-tower-4" = "完整未鉴定" } }]
+
+[[projects.stages]]
+name = "锁定同一持有记录"
+days = 1
+text = "核对安瑟·维恩的死亡登记及伦堡旧预言馆封存编号，确认遗体与封存物不是两份资源。"
+start = { "locations" = ["lenburg"] }
+
+[[projects.stages]]
+name = "准备隔离与归还手续"
+days = 7
+text = "与伦堡旧预言馆现任保管者约定转移迟钟；承担修复档案的代价，封存持有关系始终保留。"
+upfront = { "cash" = 120 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 10 }, "faction_trust" = { "faction-wisdom" = -2 } }]
+
+[[projects.stages]]
+name = "从两条路线核收实物"
+days = 1
+text = "通过遗迹位置或遗体回收链核对同一封存物，取出迟钟后注销原封存记录。"
+event = "white-tower-4-recovery"
+
+[[projects.stages]]
+name = "验明交接与配方来源"
+days = 1
+text = "只确认已经取得的实物与书面配方，不能再次生成特性。"
+start = { "credentials_all" = ["白塔：迟钟实物核收"] }
+completion = [{ "unlock_projects" = ["white-tower-4-ritual", "white-tower-throne"] }]
+
+[[events]]
+id = "white-tower-4-recovery"
+title = "迟钟的两本登记簿"
+text = "伦堡旧预言馆打开两本登记簿，一本记录遗址位置，另一本记录安瑟·维恩死后的回收过程。它们都指向眼前名为迟钟的封存物。保管者要求你选一条能承担责任的交接路线；柜内的东西只有一份，另一张收据必须同时作废。"
+category = "链"
+pathway = "white-tower"
+cooldown_days = 0
+max_times = 0
+condition = { "flags_none" = ["白塔：迟钟已移交"] }
+
+[[events.choices]]
+requires = { "flags_none" = ["白塔：迟钟已移交"] }
+text = "沿遗址封存编号核收并修复遗留档案"
+success = { "text" = "你逐项核对封存编号，签下维护义务后接过实物。另一条渠道同步注销，这份特性不会再从遗址出现。", "effects" = [{ "add_items" = { "white-tower-4-main" = 1, "aux-white-tower-4-kit" = 1 }, "credentials" = ["白塔：迟钟实物核收"], "set_flags" = ["白塔：迟钟已移交"], "stats" = { "疲劳" = 8 }, "contribution" = { "faction-wisdom" = 8 } }] }
+cost = { "spirituality" = 8 }
+
+[[events.choices]]
+requires = { "flags_none" = ["白塔：迟钟已移交"] }
+text = "沿死者回收链验明遗赠并完成收殓"
+success = { "text" = "你确认遗体已终结，回收物就是柜内这一份遗留。交接与收殓一同完成，原登记停止向任何人出料。", "effects" = [{ "add_items" = { "white-tower-4-main" = 1, "aux-white-tower-4-kit" = 1 }, "credentials" = ["白塔：迟钟实物核收"], "set_flags" = ["白塔：迟钟已移交"], "stats" = { "人性" = 1, "疲劳" = 5 } }] }
+cost = { "cash" = 240 }
+
+[[projects]]
+id = "white-tower-3-search"
+name = "寻找断句棱镜"
+category = "材料搜寻"
+description = "原创游戏化。拜朗旧校舍封存着已故米拉·瑟恩的一份特性，载体名为「断句棱镜」。遗迹勘验与死亡回收档案是两条接近同一实体的路线，不发生两次掉落。由取得事件转移，项目成功不重复给料。"
+pathway = "white-tower"
+entry = { "sequence_at_most" = 4 }
+abandonable = true
+repeatable = false
+success = [{ "knowledge" = { "white-tower-3" = "完整未鉴定" } }]
+
+[[projects.stages]]
+name = "锁定同一持有记录"
+days = 1
+text = "核对米拉·瑟恩的死亡登记及拜朗旧校舍封存编号，确认遗体与封存物不是两份资源。"
+start = { "locations" = ["south-continent"] }
+
+[[projects.stages]]
+name = "准备隔离与归还手续"
+days = 7
+text = "与拜朗旧校舍现任保管者约定转移断句棱镜；承担修复档案的代价，封存持有关系始终保留。"
+upfront = { "cash" = 120 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 10 }, "faction_trust" = { "faction-wisdom" = -2 } }]
+
+[[projects.stages]]
+name = "从两条路线核收实物"
+days = 1
+text = "通过遗迹位置或遗体回收链核对同一封存物，取出断句棱镜后注销原封存记录。"
+event = "white-tower-3-recovery"
+
+[[projects.stages]]
+name = "验明交接与配方来源"
+days = 1
+text = "只确认已经取得的实物与书面配方，不能再次生成特性。"
+start = { "credentials_all" = ["白塔：断句棱镜实物核收"] }
+completion = [{ "unlock_projects" = ["white-tower-3-ritual", "white-tower-2-search"] }]
+
+[[events]]
+id = "white-tower-3-recovery"
+title = "断句棱镜的两本登记簿"
+text = "拜朗旧校舍打开两本登记簿，一本记录遗址位置，另一本记录米拉·瑟恩死后的回收过程。它们都指向眼前名为断句棱镜的封存物。保管者要求你选一条能承担责任的交接路线；柜内的东西只有一份，另一张收据必须同时作废。"
+category = "链"
+pathway = "white-tower"
+cooldown_days = 0
+max_times = 0
+condition = { "flags_none" = ["白塔：断句棱镜已移交"] }
+
+[[events.choices]]
+requires = { "flags_none" = ["白塔：断句棱镜已移交"] }
+text = "沿遗址封存编号核收并修复遗留档案"
+success = { "text" = "你逐项核对封存编号，签下维护义务后接过实物。另一条渠道同步注销，这份特性不会再从遗址出现。", "effects" = [{ "add_items" = { "white-tower-3-main" = 1, "aux-white-tower-3-kit" = 1 }, "credentials" = ["白塔：断句棱镜实物核收"], "set_flags" = ["白塔：断句棱镜已移交"], "stats" = { "疲劳" = 8 }, "contribution" = { "faction-wisdom" = 8 } }] }
+cost = { "spirituality" = 8 }
+
+[[events.choices]]
+requires = { "flags_none" = ["白塔：断句棱镜已移交"] }
+text = "沿死者回收链验明遗赠并完成收殓"
+success = { "text" = "你确认遗体已终结，回收物就是柜内这一份遗留。交接与收殓一同完成，原登记停止向任何人出料。", "effects" = [{ "add_items" = { "white-tower-3-main" = 1, "aux-white-tower-3-kit" = 1 }, "credentials" = ["白塔：断句棱镜实物核收"], "set_flags" = ["白塔：断句棱镜已移交"], "stats" = { "人性" = 1, "疲劳" = 5 } }] }
+cost = { "cash" = 240 }
+
+[[projects]]
+id = "white-tower-2-search"
+name = "寻找失题之塔"
+category = "材料搜寻"
+description = "原创游戏化。伦堡镜库封存着已故奥伦·塞德的一份特性，载体名为「失题之塔」。遗迹勘验与死亡回收档案是两条接近同一实体的路线，不发生两次掉落。由取得事件转移，项目成功不重复给料。"
+pathway = "white-tower"
+entry = { "sequence_at_most" = 3 }
+abandonable = true
+repeatable = false
+success = [{ "knowledge" = { "white-tower-2" = "完整未鉴定" } }]
+
+[[projects.stages]]
+name = "锁定同一持有记录"
+days = 1
+text = "核对奥伦·塞德的死亡登记及伦堡镜库封存编号，确认遗体与封存物不是两份资源。"
+start = { "locations" = ["lenburg"] }
+
+[[projects.stages]]
+name = "准备隔离与归还手续"
+days = 7
+text = "与伦堡镜库现任保管者约定转移失题之塔；承担修复档案的代价，封存持有关系始终保留。"
+upfront = { "cash" = 120 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 10 }, "faction_trust" = { "faction-wisdom" = -2 } }]
+
+[[projects.stages]]
+name = "从两条路线核收实物"
+days = 1
+text = "通过遗迹位置或遗体回收链核对同一封存物，取出失题之塔后注销原封存记录。"
+event = "white-tower-2-recovery"
+
+[[projects.stages]]
+name = "验明交接与配方来源"
+days = 1
+text = "只确认已经取得的实物与书面配方，不能再次生成特性。"
+start = { "credentials_all" = ["白塔：失题之塔实物核收"] }
+completion = [{ "unlock_projects" = ["white-tower-2-ritual", "white-tower-1-search"] }]
+
+[[events]]
+id = "white-tower-2-recovery"
+title = "失题之塔的两本登记簿"
+text = "伦堡镜库打开两本登记簿，一本记录遗址位置，另一本记录奥伦·塞德死后的回收过程。它们都指向眼前名为失题之塔的封存物。保管者要求你选一条能承担责任的交接路线；柜内的东西只有一份，另一张收据必须同时作废。"
+category = "链"
+pathway = "white-tower"
+cooldown_days = 0
+max_times = 0
+condition = { "flags_none" = ["白塔：失题之塔已移交"] }
+
+[[events.choices]]
+requires = { "flags_none" = ["白塔：失题之塔已移交"] }
+text = "沿遗址封存编号核收并修复遗留档案"
+success = { "text" = "你逐项核对封存编号，签下维护义务后接过实物。另一条渠道同步注销，这份特性不会再从遗址出现。", "effects" = [{ "add_items" = { "white-tower-2-main" = 1 }, "credentials" = ["白塔：失题之塔实物核收"], "set_flags" = ["白塔：失题之塔已移交"], "stats" = { "疲劳" = 8 }, "contribution" = { "faction-wisdom" = 8 } }] }
+cost = { "spirituality" = 8 }
+
+[[events.choices]]
+requires = { "flags_none" = ["白塔：失题之塔已移交"] }
+text = "沿死者回收链验明遗赠并完成收殓"
+success = { "text" = "你确认遗体已终结，回收物就是柜内这一份遗留。交接与收殓一同完成，原登记停止向任何人出料。", "effects" = [{ "add_items" = { "white-tower-2-main" = 1 }, "credentials" = ["白塔：失题之塔实物核收"], "set_flags" = ["白塔：失题之塔已移交"], "stats" = { "人性" = 1, "疲劳" = 5 } }] }
+cost = { "cash" = 240 }
+
+[[projects]]
+id = "white-tower-1-search"
+name = "追索三份全知之眼"
+category = "材料搜寻"
+description = "原创游戏化。持有者为一三四九年的知识与智慧之神赫拉伯根，三份序列一及唯一性均未离体。可查旧圣所档案，或追踪祂控制的封锁媒介；这里只获得位置和神位链入口，不击杀普通目标生成天使材料。"
+pathway = "white-tower"
+entry = { "sequence_at_most" = 4 }
+abandonable = true
+repeatable = false
+success = [{ "knowledge" = { "white-tower-1" = "完整未鉴定" }, "unlock_projects" = ["white-tower-throne", "white-tower-school"] }]
+
+[[projects.stages]]
+name = "核对旧圣所索引"
+days = 1
+text = "把三份序列一分别记为甲、乙、丙，唯一性另列；四项都指向赫拉伯根。"
+
+[[projects.stages]]
+name = "准备高位调查隔离"
+days = 7
+text = "准备一份不会暴露完整神名的调查摘要。"
+upfront = { "cash" = 120 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 100 }, "heat" = 5 }]
+
+[[projects.stages]]
+name = "选择接近持有者的路线"
+days = 1
+text = "遗迹文书与封锁媒介只提供接近渠道，不提供可购买的序列一库存。"
+event = "white-tower-1-trace"
+
+[[projects.stages]]
+name = "记录资源仍被占有"
+days = 1
+text = "确认必须通过高位政治与实际解除控制才能转移，接入六步神位项目。"
+
+[[events]]
+id = "white-tower-1-trace"
+title = "仍属于同一个名字"
+text = "旧圣所账页记下三份全知之眼与唯一性的归属，封锁媒介则留下相同的神性指向。两条线索都通向赫拉伯根，找不到另一个可以轻易猎杀的持有者。抄录人等你选择接近方式，桌上没有任何可以装进药瓶的实体。"
+category = "链"
+pathway = "white-tower"
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "从旧圣所遗迹继续追查真实归属"
+success = { "text" = "你取得旧账与现存印记的对应关系。它们证明资源仍被持有，接下来的交涉必须面对真正的控制者。", "effects" = [{ "clues" = ["白塔：圣所旧账甲乙丙与唯一性皆指向赫拉伯根。"] }] }
+
+[[events.choices]]
+text = "追踪神性封锁媒介并保留撤离路径"
+success = { "text" = "你追踪到封锁媒介的实际边界，没有把它当成目标的本体。此行留下接近渠道，同时增加了被注意的风险。", "effects" = [{ "clues" = ["白塔：已标定知识封锁媒介，可用于代理调查。"], "heat" = 5 }] }
+
+[[projects]]
+id = "white-tower-school"
+name = "伦堡公开校勘与避险学派"
+category = "锚群建立"
+description = "原创游戏化。服务对象是伦堡现存三所夜校的一千名师生。建立可独立核验的知识服务，既作为锚，也形成高位盟约能独占交付的服务成果；不强迫认同。"
+pathway = "white-tower"
+entry = { "sequence_at_most" = 4, "locations" = ["lenburg"], "flags_none" = ["白塔：学派服务已完成"] }
+abandonable = true
+repeatable = false
+success = [{ "anchor_people" = 1000, "credentials" = ["白塔：地区学派服务"], "add_items" = { "white-tower-school-service" = 1 }, "set_flags" = ["白塔：学派服务已完成"] }]
+
+[[projects.stages]]
+name = "公开职责与停止条件"
+days = 7
+text = "说明知识服务的职责，确保师生知道你不是万能答案，保留独立意见。"
+
+[[projects.stages]]
+name = "维持实际校勘与避险服务"
+days = 30
+text = "为三所夜校修订教材并完成危险知识隔离，处理实际求助。24000便士是地区服务预算，不再在盟约重收。"
+upfront = { "cash" = 12000 }
+final = { "cash" = 12000 }
+completion = [{ "region_state" = { "秩序" = 2, "污染" = -1 } }]
+
+[[projects.stages]]
+name = "确认持续的自愿认同"
+days = 7
+text = "由不受你指挥的代表核验服务与认同，认同不足不登记新锚。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 10 } }]
+
+[[projects]]
+id = "white-tower-5-ritual"
+name = "五十人的独立答卷"
+category = "晋升仪式"
+description = "资料支持、待作者原帖核验：教导至少五十个通才，或五名自行领悟扮演法的中序列非凡者。本项目采用前一路线。五十人必须成为真正通才，不能仅听课或背答案；分期教学时间为原创游戏化。"
+pathway = "white-tower"
+entry = { "sequence_at_most" = 6, "locations" = ["lenburg"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["白塔：五十名通才已独立结业"], "add_items" = { "aux-white-tower-5-kit" = 1 }, "unlock_projects" = ["white-tower-4-ritual", "white-tower-4-search"] }]
+
+[[projects.stages]]
+name = "落实五十名学习者"
+days = 7
+text = "以伦堡夜校一期五十位真实学员为固定名册，不拿重复报名凑人数。"
+upfront = { "cash" = 240 }
+
+[[projects.stages]]
+name = "跨学科教学与实际问题"
+days = 180
+text = "持续教授语言、逻辑、自然知识和基础神秘学；每人解决不同领域的问题，形成实际能力。天数为原创节奏，不是资料宣称的固定年限。"
+upfront = { "cash" = 1200 }
+
+[[projects.stages]]
+name = "脱离导师后的独立考核"
+days = 7
+text = "五十人分别处理新问题，未达到通才标准则本阶段不完成，补课后再核。"
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 15 }, "faction_trust" = { "faction-wisdom" = -2 } }]
+
+[[projects.stages]]
+name = "核实媒介与尚未创造的方案"
+days = 1
+text = "编制并验证一种尚未实际创造的秘术构想，与他人笔记、三片青年黄铜巨龙鳞及120毫升阴影娜迦血一同封存。"
+upfront = { "cash" = 1200 }
+
+[[projects]]
+id = "white-tower-4-ritual"
+name = "让未来片段落地"
+category = "晋升仪式"
+description = "资料支持、待原帖核验：在灵界错乱交叠的时空中找到自己的未来信息片段，使其真实发生。原创情境为本人将一封封存信交给预言馆；进入灵界由知识教会的具名向导「守页者伊文」护送，不赠通行能力。"
+pathway = "white-tower"
+entry = { "sequence_at_most" = 5, "locations" = ["lenburg"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["白塔：自身未来片段已兑现"], "unlock_projects" = ["white-tower-3-search", "white-tower-3-ritual"] }]
+
+[[projects.stages]]
+name = "护送进入灵界的观察点"
+days = 7
+text = "伊文作为教会已有旅行封印物的保管者承担往返，不接触星界；费用含一次护送，力量不转给玩家。"
+upfront = { "cash" = 480 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+credential = "白塔：自身未来片段"
+failure = [{ "stats" = { "失控负荷" = 150, "疲劳" = 10 } }]
+
+[[projects.stages]]
+name = "在现实完成片段中的行动"
+days = 14
+text = "按片段辨认信件、收件人和交付顺序，由本人真实完成交付；不以表演替代预见的主体。"
+start = { "credentials_all" = ["白塔：自身未来片段"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 12 } }]
+
+[[projects.stages]]
+name = "对照预存记录核实兑现"
+days = 1
+text = "由预言馆对照事前密封记录与实际收件回执，确认是同一个未来片段。"
+credential = "安全仪式场所"
+
+[[projects]]
+id = "white-tower-3-ritual"
+name = "知识天使的题解"
+category = "晋升仪式"
+description = "资料支持、待原帖核验：解析隐者或完美者天使的血肉或特性，掌握至少三分之一知识；或取得对应天使祝福。本项目使用祝福路线，提供者为原创知识导师「伊莲娜·格雷」，由蒸汽教会引介；祝福以公开校勘服务为代价，不赠天使特性。"
+pathway = "white-tower"
+entry = { "sequence_at_most" = 4, "locations" = ["lenburg"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["白塔：知识导师的真实祝福"], "unlock_projects" = ["white-tower-2-search", "white-tower-2-ritual"] }]
+
+[[projects.stages]]
+name = "提交可以被反驳的研究"
+days = 14
+text = "以预言馆的实际问题求见伊莲娜，交换可公开的校勘成果。她的知识导师位格只承担本次祝福，不是弑神许可。"
+upfront = { "cash" = 480 }
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 10 } }]
+
+[[projects.stages]]
+name = "履行公开修订的约定"
+days = 30
+text = "完成三所馆藏目录的真实勘误，保持读者可独立核验；不以几句赞美代替服务。"
+completion = [{ "contribution" = { "faction-steam" = 20 } }]
+
+[[projects.stages]]
+name = "接受知识导师祝福"
+days = 1
+text = "伊莲娜在见证下施加对应知识的祝福；玩家保持自我，服药仍由独立风险流程结算。"
+upfront = { "spirituality" = 12 }
+credential = "导师护持"
+
+[[projects]]
+id = "white-tower-2-ritual"
+name = "在智慧面前保留自己的问题"
+category = "晋升仪式"
+description = "待核；原创游戏化仪式。以接触高位智慧而保持独立判断为暂定语义，未把资料不足写成原著无仪式。由赫拉伯根在位时的知识教会举行受限回应，按其希望培养抵御知识污染者的动机执行。具体原著对象、尺度与条件待核。"
+pathway = "white-tower"
+entry = { "sequence_at_most" = 3, "locations" = ["lenburg"], "flags_none" = ["白塔：旧神控制解除"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["白塔：智慧接触后自我完整"], "unlock_projects" = ["white-tower-1-ritual", "white-tower-throne"] }]
+
+[[projects.stages]]
+name = "封存个人认识与疑问"
+days = 7
+text = "记录不依赖教会赞许的自我经历，为接触前后对照提供实际材料。"
+upfront = { "cash" = 240 }
+
+[[projects.stages]]
+name = "承接受限的智慧回应"
+days = 1
+text = "教会将求知仪式指向仍在位的赫拉伯根，只接触受限回应，不直视神话本体。"
+upfront = { "spirituality" = 15 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 200, "人性" = -1 } }]
+
+[[projects.stages]]
+name = "比较前后的认识主体"
+days = 7
+text = "通过个人记录和独立问答确认主体连续；时间与检查是原创裁定。"
+check = { "main" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 12 } }]
+
+[[projects]]
+id = "white-tower-1-ritual"
+name = "半混沌中的一行名字"
+category = "晋升仪式"
+description = "资料支持、待原帖核验：短暂处于半混沌而仍有基本意识与理智，并在这一状态服药。原创方案以赫拉伯根交接库封存的混沌海侵染媒介为源，仪式项目完成代表稳定了可在实际服药时触发的装置，不表示提前服过药。"
+pathway = "white-tower"
+entry = { "sequence_at_most" = 2, "credentials_all" = ["白塔：四项交接双证核实"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["白塔：半混沌服药装置就绪"] }]
+
+[[projects.stages]]
+name = "确认侵染媒介与自我记录"
+days = 7
+text = "由交接盟友保管混沌海媒介，核对姓名、记忆与终止信号，不向城市散播。"
+upfront = { "cash" = 480 }
+
+[[projects.stages]]
+name = "调节受限侵染与切断装置"
+days = 7
+text = "让媒介只在饮药接触时短暂开启；控制暴露，避免预演就陷入不可逆混沌。"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 250 }, "pollution" = { "混沌海残留" = 3 } }]
+
+[[projects.stages]]
+name = "核验意识与服药联动"
+days = 1
+text = "确认装置能使服药发生于半混沌状态而保留基本理智；此项目只准备条件，不取代最终服药风险。"
+upfront = { "spirituality" = 15 }
+credential = "高位护持"
+
+# 神位链为原创架空历史，赫拉伯根初始在位；三份序列一和唯一性仅在第五步交接一次。
+
+[[projects]]
+id = "white-tower-throne"
+name = "被封锁的书页与空出的神座"
+category = "神位争夺"
+description = "原创架空历史。六步为核对封锁记载、证明预言漏洞、以学派服务换独立见证、解除知识反制、双证交接、启用反制失效窗口。资源初始均属赫拉伯根。黑夜女神或蒸汽与机械之神提供真神位格的隔离与见证。旧神面对原初意志的认知侵蚀，选择保存独立人格和学派，让渡白塔神位及三份序列一；动机和协议是原创分支，不是原著史实。"
+pathway = "white-tower"
+entry = { "sequence_at_most" = 4 }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["神位空缺：white-tower"] }]
+
+[[projects.stages]]
+name = "一：对照被封锁的资源记载"
+days = 7
+text = "登记甲乙丙三份全知之眼与唯一性，共四项。对照旧账与现存神性印记，不把书页当实体。"
+event = "white-tower-throne-1"
+start = { "locations" = ["lenburg", "backlund"] }
+
+[[projects.stages]]
+name = "二：证实控制者的预言漏洞"
+days = 7
+text = "核验预言档案忽略的外部观察者；反证只针对封锁的适用条件，不能靠逻辑直接伤害真神。"
+start = { "credentials_all" = ["白塔：四项资源归属确证"] }
+event = "white-tower-throne-2"
+
+[[projects.stages]]
+name = "三：用学派服务换独立见证"
+days = 7
+text = "交付地区服务的独占凭单。盟友取得成果使用权，不分走特性，承诺暂存并等待玩家成长。违约或盟友消失时协议失效，无暗中日数期限。"
+start = { "credentials_all" = ["白塔：预言封锁反证", "白塔：地区学派服务"], "items_all" = ["white-tower-school-service"] }
+final = { "items" = { "white-tower-school-service" = 1 } }
+event = "white-tower-throne-3"
+
+[[projects.stages]]
+name = "四：解除指定知识封锁与反制"
+days = 30
+text = "天使代理人标定封锁；黑夜隔离反馈，或蒸汽维持交换界面。赫拉伯根按约撤下神位防护及召回；真神力量来自协议双方，不由玩家掷骰替代。"
+start = { "sequence_at_most" = 2, "credentials_all" = ["白塔：高位独立见证盟约", "白塔：预言封锁反证"] }
+event = "white-tower-throne-4"
+
+[[projects.stages]]
+name = "五：两份独立证据核实同一交接"
+days = 1
+text = "旧神退出白塔神位并撤销召回，对照来源不同的实物与见证。三份序列一一同离开旧主体，一份供晋升、两份供成神，唯一性另转。之后可暂停成长。"
+start = { "credentials_all" = ["白塔：知识封锁与反制已解除"] }
+event = "white-tower-throne-5"
+
+[[projects.stages]]
+name = "六：预言反制失效的最后窗口"
+days = 1
+text = "达到序列一且完成成神仪式后，主动启用30日窗口；从事件发生日起算，不在玩家成长期间计时。服药独立结算，不自动晋升。"
+start = { "sequence_at_most" = 1, "sequence_at_least" = 1, "credentials_all" = ["白塔：四项交接双证核实", "白塔：登神仪式已完成"], "items_all" = ["white-tower-1-main", "white-tower-uniqueness", "aux-white-tower-0-kit"] }
+event = "white-tower-throne-6"
+
+[[events]]
+id = "white-tower-throne-1"
+title = "同一神名下的四项记载"
+text = "被封锁的目录列着三份全知之眼和白塔唯一性，却只留下一个持有者的神名。教会愿意开放旧账，蒸汽教会也保有当年交换物的独立收据。你需要分清档案与实体，确认这些线索指向当前仍在位的赫拉伯根。"
+category = "链"
+pathway = "white-tower"
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "对照知识教会旧账与当前神性印记"
+success = { "text" = "四项组成仍归赫拉伯根，页上的记载没有变成可取走的物品。你保留了可供下一步核验的所有权摘要。", "effects" = [{ "credentials" = ["白塔：四项资源归属确证"], "knowledge" = { "white-tower-1" = "完整未鉴定" }, "unlock_projects" = ["white-tower-school"] }] }
+
+[[events.choices]]
+text = "借蒸汽教会收据复查旧账的对应关系"
+success = { "text" = "另一组织的收据指向同一批实体。你排除了把投影当成额外份额的说法，也留下了独立来源的记录。", "effects" = [{ "credentials" = ["白塔：四项资源归属确证"], "faction_trust" = { "faction-steam" = 3 }, "unlock_projects" = ["white-tower-school"] }] }
+cost = { "cash" = 240 }
+
+[[events]]
+id = "white-tower-throne-2"
+title = "预言里没有坐下的人"
+text = "封锁预言宣称所有阅读者都会进入同一间会室，独立见证者却没有坐下，仍从门外取得相同信息。这个反例不能伤害真神，却证明反制依赖具体观察条件。赫拉伯根的回应提到原初意志的侵蚀，也留下谈判余地。"
+category = "链"
+pathway = "white-tower"
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "固定门外见证的反例并说明作用边界"
+success = { "text" = "反例被独立记录固定下来，只针对会室的观察条件。它提供交接空隙，没有取消控制者本身的位格。", "effects" = [{ "credentials" = ["白塔：预言封锁反证"], "clues" = ["白塔：会室内共同观察是预言反制媒介，外部见证不受此条件覆盖。"] }] }
+
+[[events.choices]]
+text = "以反例询问保存独立人格的让渡条件"
+success = { "text" = "回应确认了让渡动机：旧神要求学派继续运作、危险知识不被滥用。协议尚待真实的真神见证者介入。", "effects" = [{ "credentials" = ["白塔：预言封锁反证"], "clues" = ["白塔：赫拉伯根以独立人格与学派延续换取有保护的白塔权柄让渡。"] }] }
+cost = { "spirituality" = 10 }
+
+[[events]]
+id = "white-tower-throne-3"
+title = "学派成果的收件人"
+text = "你把地区学派的校勘、避险与独立反馈记录送到见证席。黑夜教会愿引介隐秘隔离，蒸汽教会愿维护交接界面。两位神灵都要求成果的独占使用权，承诺暂存资源并等待成长；同一份服务只能支付其中一方。"
+category = "链"
+pathway = "white-tower"
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "将服务交付黑夜并签署隐秘见证盟约"
+success = { "text" = "黑夜女神接受成果使用权，承诺以真神隐秘隔离本次预言回路并见证让渡。协议没有赠送材料，等待条款明确成立。", "effects" = [{ "credentials" = ["白塔：高位独立见证盟约"], "set_flags" = ["白塔：黑夜独立见证"], "faction_trust" = { "faction-evernight" = 5 } }] }
+
+[[events.choices]]
+text = "将服务交付蒸汽并签署交接维护盟约"
+success = { "text" = "蒸汽与机械之神接受成果使用权，承诺维护真实交换界面并独立见证。资源暂存按协议确认，不再重复收取服务费用。", "effects" = [{ "credentials" = ["白塔：高位独立见证盟约"], "set_flags" = ["白塔：蒸汽独立见证"], "faction_trust" = { "faction-steam" = 5 } }] }
+
+[[events]]
+id = "white-tower-throne-4"
+title = "必须由神撤去的封锁"
+text = "三十日筹备已经结束。你标定的观察回路完整呈现在会室外，赫拉伯根确认让渡条件，合格见证者也已到场。你能提交定位并退出，却不能独自解除真神保护。旧神将按约放弃白塔占据，保留受保护的独立主体。"
+category = "链"
+pathway = "white-tower"
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "提交外部定位请黑夜隔离预言反馈"
+success = { "text" = "黑夜女神隔离回路，赫拉伯根主动撤销白塔神位与四项资源的封锁及召回。变化由真实高位参与者完成。", "effects" = [{ "credentials" = ["白塔：知识封锁与反制已解除"], "set_flags" = ["白塔：旧神控制解除"], "stats" = { "疲劳" = 15, "失控负荷" = 120 } }] }
+requires = { "flags_all" = ["白塔：黑夜独立见证"] }
+cost = { "spirituality" = 15 }
+
+[[events.choices]]
+text = "提交交换界面请蒸汽维持真实交接"
+success = { "text" = "蒸汽与机械之神维持交换界面，赫拉伯根撤下封锁与召回。旧主体退出白塔占据，玩家仍只是有界代理。", "effects" = [{ "credentials" = ["白塔：知识封锁与反制已解除"], "set_flags" = ["白塔：旧神控制解除"], "stats" = { "疲劳" = 15, "失控负荷" = 120 } }] }
+requires = { "flags_all" = ["白塔：蒸汽独立见证"] }
+cost = { "spirituality" = 15 }
+
+[[events]]
+id = "white-tower-throne-5"
+title = "两份收据与一批实体"
+text = "会室里放着三份全知之眼与白塔唯一性。退位记录和独立见证者的实物检查分别送达，来源不同，却指向同一交接。盟约另附旧藏血媒与混沌侵染媒介的使用权。你必须核实真实组成，不能领取同一批物品的第二份账面副本。"
+category = "链"
+pathway = "white-tower"
+cooldown_days = 0
+max_times = 0
+condition = { "flags_none" = ["白塔：神位资源已移交"] }
+
+[[events.choices]]
+requires = { "flags_none" = ["白塔：神位资源已移交"] }
+text = "对照旧主体退位书与独立实物验收单"
+success = { "text" = "两份独立证据确认同一批实体已转移，召回已解除。你取得三份序列一和唯一性，尚未因此成为天使或真神。", "effects" = [{ "add_items" = { "white-tower-1-main" = 3, "white-tower-uniqueness" = 1, "aux-white-tower-1-kit" = 1 }, "credentials" = ["白塔：四项交接双证核实"], "knowledge" = { "white-tower-1" = "已验证", "white-tower-0" = "已验证" }, "set_flags" = ["白塔：神位资源已移交"], "unlock_projects" = ["white-tower-1-ritual", "white-tower-apotheosis"] }] }
+
+[[events.choices]]
+requires = { "flags_none" = ["白塔：神位资源已移交"] }
+text = "以实物封存编号反查退位与见证记录"
+success = { "text" = "封存编号逐一对应甲乙丙与唯一性，双方各存一份副本。账目没有复制实体，资源交到你手中并只记一次。", "effects" = [{ "add_items" = { "white-tower-1-main" = 3, "white-tower-uniqueness" = 1, "aux-white-tower-1-kit" = 1 }, "credentials" = ["白塔：四项交接双证核实"], "knowledge" = { "white-tower-1" = "已验证", "white-tower-0" = "已验证" }, "set_flags" = ["白塔：神位资源已移交"], "unlock_projects" = ["white-tower-1-ritual", "white-tower-apotheosis"] }] }
+
+[[events]]
+id = "white-tower-throne-6"
+title = "反制失效的三十日"
+text = "你已成为全知之眼，仪式高塔与灾祸幸存记录齐备，另两份特性和唯一性仍在场。见证者请你选定隔离方式，此刻才开始三十日窗口。神座已经空出，但知识没有替你承受服药风险；期限过后须重新核对同一批资源。"
+category = "链"
+pathway = "white-tower"
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "启用封闭书库作为本次服药窗口"
+success = { "text" = "书库隔离开始计时，你有三十日准备并实施服药。没有发生自动晋升，实体消耗和风险仍由服药流程结算。", "effects" = [{ "credentials" = ["白塔：三十日反制空窗"], "set_flags" = ["白塔：反制空窗有效"], "clear_flags" = ["白塔：反制空窗过期"], "schedule_event" = "white-tower-window-expired", "schedule_delay" = 30 }] }
+
+[[events.choices]]
+text = "启用独立见证席作为本次服药窗口"
+success = { "text" = "见证席隔离开始计时，三十日内可实施服药。你承担既定风险，盟友没有替你容纳任何成神组成。", "effects" = [{ "credentials" = ["白塔：三十日反制空窗"], "set_flags" = ["白塔：反制空窗有效"], "clear_flags" = ["白塔：反制空窗过期"], "schedule_event" = "white-tower-window-expired", "schedule_delay" = 30 }] }
+
+# 时间接口边界：30日预约事件可标记到期，但当前 Effect 无撤销凭据/使成功项目失效字段。
+# 服药入口尚不能据到期标记撤销神位凭据；不在内容文件伪造不存在的引擎字段。
+
+[[projects]]
+id = "white-tower-apotheosis"
+name = "知识引来的灾祸"
+category = "晋升仪式"
+description = "资料支持、待作者原帖核验：参与高于序列零存在带来的灾祸并存活；源质亦可，但需掌握对应旧日知识。辅助场所为存放本人全部知识且含旧日或半旧日遗留的高塔。原创方案采用赫拉伯根旧藏的古老太阳神灾变石页，接触混沌海真实侵染灾害，不是模拟阅读，也不容纳源质。地点、时间和检定是游戏化。"
+pathway = "white-tower"
+entry = { "sequence_at_most" = 1, "sequence_at_least" = 1, "credentials_all" = ["白塔：四项交接双证核实", "高位护持"], "locations" = ["lenburg"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["白塔：登神仪式已完成"], "add_items" = { "aux-white-tower-0-kit" = 1 } }]
+
+[[projects.stages]]
+name = "核验旧日遗留与对应知识"
+days = 14
+text = "接管盟约提供的灾变石页，核实其来自具有半旧日层次的古老太阳神，并掌握混沌海对应上帝的必要知识；不把普通古物当作遗留。"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 200 }, "pollution" = { "旧日知识回声" = 3 } }]
+credential = "白塔：混沌海对应旧日知识"
+
+[[projects.stages]]
+name = "将自身所知存入实体高塔"
+days = 180
+text = "改建伦堡旧预言馆，存入本人全部所知并放置灾变石页。材料、抄录和保管共24000便士。高塔留在原地，不创造便携副本。"
+upfront = { "cash" = 12000 }
+final = { "cash" = 12000 }
+credential = "白塔：藏尽所知的高塔"
+
+[[projects.stages]]
+name = "参与源质侵染造成的真实灾祸"
+days = 1
+text = "灾变石页的混沌海指向引发封存区真实失序。盟友只隔离城外人群并维持撤离通道，玩家本人必须进入侵染场，凭对应知识活着返回。"
+start = { "credentials_all" = ["白塔：混沌海对应旧日知识", "白塔：藏尽所知的高塔"] }
+upfront = { "spirituality" = 25, "life" = 20 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 100 }
+failure = [{ "stats" = { "生命" = -25, "失控负荷" = 600 }, "pollution" = { "混沌海侵染" = 8 } }]
+completion = [{ "stats" = { "失控负荷" = 200 }, "pollution" = { "混沌海侵染" = 3 } }]
+credential = "白塔：源质灾祸幸存"
+uninterruptible = true
+
+[[projects.stages]]
+name = "核验存活与调配场所"
+days = 1
+text = "确认玩家活着返回且主体连续，封存污染后交付高塔使用凭单。不喝药、不授予序列零，随后才可启用神位链最终窗口。"
+start = { "stats_min" = { "生命" = 1 }, "credentials_all" = ["白塔：源质灾祸幸存"] }
+
+[[events]]
+id = "white-tower-window-expired"
+title = "书库里熄灭的第二盏灯"
+text = "三十日已经过去，独立见证者撤下临时反制隔离。资源没有消失，也没有退回旧神，但先前窗口已不再有效。保管者请你核对现存实体和见证记录，重新取得明确时机；曾经发生的交接不能借这次追踪再领一遍。"
+category = "链"
+pathway = "white-tower"
+cooldown_days = 0
+max_times = 0
+condition = { "flags_all" = ["白塔：反制空窗有效"], "sequence_at_least" = 1 }
+
+[[events.choices]]
+text = "记录窗口到期并重新追踪原有资源"
+success = { "text" = "你保留原交接事实，划掉过期的临时安排。新追踪只核对同一批组成，不会重新发放特性或唯一性。", "effects" = [{ "clear_flags" = ["白塔：反制空窗有效"], "set_flags" = ["白塔：反制空窗过期"], "unlock_projects" = ["white-tower-window-renewal"] }] }
+
+[[projects]]
+id = "white-tower-window-renewal"
+name = "重新核对同一批资源"
+category = "材料搜寻"
+description = "原创游戏化的窗口过期追踪出口。只重新核对原实体、两份交接记录与见证者，绝不再次授予特性。默认只提供一次补救；本项目完成后再过期可选择止步，不能无限刷窗口。"
+pathway = "white-tower"
+entry = { "sequence_at_most" = 1, "sequence_at_least" = 1, "flags_all" = ["白塔：反制空窗过期"], "credentials_all" = ["白塔：四项交接双证核实"], "items_all" = ["white-tower-1-main", "white-tower-uniqueness"] }
+abandonable = true
+repeatable = false
+success = [{ "set_flags" = ["白塔：反制空窗有效"], "clear_flags" = ["白塔：反制空窗过期"], "schedule_event" = "white-tower-window-expired", "schedule_delay" = 30 }]
+
+[[projects.stages]]
+name = "追踪原实体的保管位置"
+days = 2
+text = "核对实际持有的两份序列一及唯一性，沿原封存编号追踪，不新开份额。"
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 8 } }]
+
+[[projects.stages]]
+name = "请原见证者重新隔离反制"
+days = 7
+text = "以原盟约复核独立记录，不重复支付已经交付的学派成果，支付新的隔离准备费用。"
+upfront = { "cash" = 480 }
+start = { "credentials_all" = ["白塔：高位独立见证盟约"] }
+
+[[projects.stages]]
+name = "主动确认新的三十日窗口"
+days = 1
+text = "玩家自愿确认新的三十日窗口，原有神位空缺事实不产生第二批材料。"
+start = { "credentials_all" = ["白塔：登神仪式已完成"] }
