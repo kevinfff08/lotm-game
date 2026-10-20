@@ -1,0 +1,209 @@
+"""日结：每天的生活、恢复、消化、失控、衰老与期限结算，并推进一天（设计第八篇）。"""
+
+from dataclasses import dataclass, field
+
+from content.library import ContentLibrary
+from engine.acting import ActingEvaluator
+from engine.anchors import AnchorCalculator
+from engine.calendar import Calendar
+from engine.control import WEAKNESS_FLAG, ControlSystem, Relief
+from engine.derived import DerivedStats
+from engine.effects import EffectApplier
+from schemas.character import CharacterState, LifeStatus
+from schemas.config import GameConfig
+from schemas.stats import Stat
+from schemas.world_state import RunState
+
+PERCENT = 100
+AGING_KEY = "衰老步数"
+EXHAUSTION_KEY = "寿命衰竭"
+LOAN_FLAG = "借款违约"
+DEATH_OLD_AGE = "寿终"
+DEATH_INJURY = "伤病"
+DEATH_MADNESS = "彻底失控"
+
+
+@dataclass(slots=True)
+class DayContext:
+    """当天行动的性质。"""
+
+    rested: bool = False
+    danger: bool = False
+    relief: Relief | None = None
+    injury_cause: str = DEATH_INJURY
+
+
+@dataclass(slots=True)
+class DaySummary:
+    """一天的结算摘要。"""
+
+    notes: list[str] = field(default_factory=list)
+    ended: bool = False
+
+
+class DaySettler:
+    """执行日结。"""
+
+    def __init__(
+        self,
+        content: ContentLibrary,
+        config: GameConfig,
+        calendar: Calendar,
+        derived: DerivedStats,
+        effects: EffectApplier,
+        acting: ActingEvaluator,
+        control: ControlSystem,
+        anchors: AnchorCalculator,
+    ) -> None:
+        self._content = content
+        self._config = config
+        self._calendar = calendar
+        self._derived = derived
+        self._effects = effects
+        self._acting = acting
+        self._control = control
+        self._anchors = anchors
+
+    def settle(self, run: RunState, context: DayContext) -> DaySummary:
+        """结算今天并推进到明天。"""
+        summary = DaySummary()
+        character = run.character
+        fed = self._living(character, summary)
+        self._recover(character, context, fed)
+        gained = self._acting.natural(run)
+        if gained:
+            summary.notes.append("魔药在体内缓慢沉淀")
+        self._pressure(run, context)
+        self._aging(run, summary)
+        self._periodic(run, summary)
+        self._potions(run, summary)
+        self._judge(run, context, summary)
+        run.world.day += 1
+        return summary
+
+    def _living(self, character: CharacterState, summary: DaySummary) -> bool:
+        living = self._config.living
+        residence = self._content.residences.get(character.residence)
+        cost = (
+            residence.daily_cost if residence is not None else living.daily_living_cost
+        )
+        if character.cash >= cost:
+            character.cash -= cost
+            return True
+        self._effects.change_stat(character, Stat.LIFE, -living.starving_life_loss)
+        self._effects.change_stat(character, Stat.FATIGUE, living.starving_fatigue)
+        summary.notes.append("你付不起今天的食宿")
+        return False
+
+    def _recover(
+        self, character: CharacterState, context: DayContext, fed: bool
+    ) -> None:
+        rec = self._config.recovery
+        if character.life <= 0:
+            return
+        spirit_max = self._derived.spirit_max(character)
+        if context.rested and fed:
+            self._effects.change_stat(character, Stat.FATIGUE, -rec.fatigue_rest)
+            self._effects.change_stat(character, Stat.LIFE, rec.rest_life)
+            gain = spirit_max * rec.rest_spirit_percent // PERCENT
+        else:
+            daily = rec.fatigue_danger if context.danger else rec.fatigue_daily
+            self._effects.change_stat(character, Stat.FATIGUE, daily)
+            gain = spirit_max * rec.sleep_spirit_percent // PERCENT
+        self._effects.change_stat(character, Stat.SPIRITUALITY, gain)
+
+    def _pressure(self, run: RunState, context: DayContext) -> None:
+        character = run.character
+        cfg = self._config.control
+        load = self._control.daily_pressure(
+            character, self._anchors.strength(character)
+        )
+        spirit_max = self._derived.spirit_max(character)
+        if character.spirituality * PERCENT < spirit_max * cfg.low_spirit_percent:
+            load += cfg.low_spirit_load
+            if character.spirituality == 0:
+                load += cfg.zero_spirit_load
+        if character.fatigue >= cfg.fatigue_load_threshold:
+            load += cfg.fatigue_load
+        self._effects.change_stat(character, Stat.LOAD, load)
+        if context.relief is not None:
+            self._control.relieve(run, context.relief)
+        self._control.settle_floor(character)
+
+    def _aging(self, run: RunState, summary: DaySummary) -> None:
+        character = run.character
+        living = self._config.living
+        age = self._calendar.full_years(character.birth_day, run.world.day)
+        if age >= living.aging_start_years and character.sequence is None:
+            steps = (age - living.aging_start_years) // living.aging_step_years + 1
+            done = character.training.get(AGING_KEY, 0)
+            if steps > done:
+                character.training[AGING_KEY] = steps
+                floor = living.aging_life_max_floor
+                character.life_max = max(
+                    character.life_max - living.aging_life_max_loss, floor
+                )
+                character.life = min(character.life, self._derived.life_max(character))
+                summary.notes.append("你感到岁月压在了身上")
+        if (
+            run.world.day >= character.lifespan_day
+            and EXHAUSTION_KEY not in character.cooldowns
+        ):
+            character.cooldowns[EXHAUSTION_KEY] = run.world.day + living.exhaustion_days
+            summary.notes.append("你的身体正走向最后的衰竭")
+
+    def _periodic(self, run: RunState, summary: DaySummary) -> None:
+        character = run.character
+        day = run.world.day
+        factions = self._config.factions
+        if day % factions.heat_decay_days == 0:
+            for region, heat in list(character.heat.items()):
+                character.heat[region] = max(heat - factions.heat_decay, 0)
+        relations = self._config.relations
+        if day % relations.neglect_days == 0:
+            for relation in character.relations.values():
+                if day - relation.last_contact_day >= relations.neglect_days:
+                    relation.closeness -= (relation.closeness > 0) - (
+                        relation.closeness < 0
+                    )
+        if day % self._anchors.decay_days == 0:
+            self._anchors.decay(character)
+        if (
+            WEAKNESS_FLAG in character.flags
+            and character.cooldowns.get(WEAKNESS_FLAG, 0) <= day
+        ):
+            character.flags.discard(WEAKNESS_FLAG)
+        loan = character.loan
+        if loan is not None and day > loan.due_day and LOAN_FLAG not in character.flags:
+            character.flags.add(LOAN_FLAG)
+            summary.notes.append("借款已经逾期")
+
+    def _potions(self, run: RunState, summary: DaySummary) -> None:
+        fuse = self._config.advancement.potion_fuse_days
+        character = run.character
+        kept = []
+        for potion in character.potions:
+            if run.world.day + 1 - potion.brewed_day >= fuse:
+                summary.notes.append("一瓶未服用的魔药与容器融合，失去了药性")
+            else:
+                kept.append(potion)
+        character.potions = kept
+
+    def _judge(self, run: RunState, context: DayContext, summary: DaySummary) -> None:
+        character = run.character
+        if run.death_cause is not None:
+            character.status = LifeStatus.ENDED
+        if character.status is LifeStatus.ENDED:
+            summary.ended = True
+            return
+        if self._control.in_crisis(character) and not self._control.resolve_crisis(run):
+            run.death_cause = run.death_cause or DEATH_MADNESS
+        elif character.life <= 0:
+            character.status = LifeStatus.ENDED
+            run.death_cause = run.death_cause or context.injury_cause
+        elif (
+            character.cooldowns.get(EXHAUSTION_KEY, run.world.day + 1) <= run.world.day
+        ):
+            character.status = LifeStatus.ENDED
+            run.death_cause = run.death_cause or DEATH_OLD_AGE
+        summary.ended = character.status is LifeStatus.ENDED
