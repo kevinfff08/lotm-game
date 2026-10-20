@@ -54,6 +54,8 @@ def _convert(raw: object, annotation: object, where: str) -> object:
         return _convert_union(raw, annotation, where)
     if origin is tuple:
         return _convert_tuple(raw, annotation, where)
+    if origin is list or origin is set:
+        return _convert_collection(raw, annotation, origin, where)
     if origin is dict:
         return _convert_dict(raw, annotation, where)
     if isinstance(annotation, type):
@@ -93,6 +95,19 @@ def _convert_tuple(raw: object, annotation: object, where: str) -> tuple[object,
         _convert(item, arg, f"{where}[{i}]")
         for i, (item, arg) in enumerate(zip(items, args, strict=True))
     )
+
+
+def _convert_collection(
+    raw: object, annotation: object, origin: object, where: str
+) -> object:
+    if not isinstance(raw, list):
+        raise TypedTomlError(f"{where}: 需要数组，实际是 {type(raw).__name__}")
+    items = typing.cast(list[object], raw)
+    (item_type,) = typing.get_args(annotation)
+    converted = [
+        _convert(item, item_type, f"{where}[{i}]") for i, item in enumerate(items)
+    ]
+    return set(converted) if origin is set else converted
 
 
 def _convert_dict(raw: object, annotation: object, where: str) -> dict[object, object]:
