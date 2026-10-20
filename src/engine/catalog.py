@@ -5,6 +5,8 @@ from dataclasses import dataclass
 
 from engine.assembly import Engine
 from engine.projects import ACTIVE, DISCOVERED, PAUSED
+from schemas.character_parts import FormulaStage
+from schemas.materials import FormulaKind
 from schemas.stats import Attribute
 from schemas.world_state import RunState
 
@@ -41,6 +43,9 @@ class ActionId(enum.StrEnum):
     BREW = "调配魔药"
     DRINK = "服用魔药"
     ABILITY = "运用能力"
+    GRANT = "请求授予"
+    OBLIGATION = "履行恩赐义务"
+    FOCUS = "设定实践目标"
     TRAVEL = "普通旅行"
     PROJECT = "项目推进"
     CLOSURE = "结束人生叙事"
@@ -65,6 +70,9 @@ ENTRY_OF = {
     ActionId.BREW: Entry.PATHWAY,
     ActionId.DRINK: Entry.PATHWAY,
     ActionId.ABILITY: Entry.PATHWAY,
+    ActionId.GRANT: Entry.PATHWAY,
+    ActionId.OBLIGATION: Entry.PATHWAY,
+    ActionId.FOCUS: Entry.PATHWAY,
     ActionId.TRAVEL: Entry.TRAVEL,
     ActionId.PROJECT: Entry.GOALS,
     ActionId.CLOSURE: Entry.GOALS,
@@ -82,6 +90,7 @@ REPEATABLE = frozenset(
     }
 )
 PLAN_LENGTHS = (1, 7, 30)
+USABLE = (FormulaStage.UNVERIFIED, FormulaStage.VERIFIED)
 
 
 @dataclass(frozen=True, slots=True)
@@ -237,9 +246,12 @@ class ActionCatalog:
         if character.sequence is None:
             reasons = ["你还不是非凡者"]
         options = [self._option(ActionId.PRACTICE, "途径实践", None, reasons)]
+        options += self._boon_options(run)
         for formula_id in character.formulas:
-            blockers = engine.market.brew_blockers(run, formula_id)
             formula = engine.content.formulas[formula_id]
+            if formula.kind is FormulaKind.GRANT:
+                continue
+            blockers = engine.market.brew_blockers(run, formula_id)
             name = engine.content.sequence(formula.pathway, formula.sequence).name
             options.append(
                 self._option(ActionId.BREW, f"调配：{name}", formula_id, blockers)
@@ -259,6 +271,50 @@ class ActionCatalog:
             options.append(
                 self._option(ActionId.ABILITY, ability.name, ability.id, reasons)
             )
+        return options
+
+    def _boon_options(self, run: RunState) -> list[ActionOption]:
+        engine = self._engine
+        character = run.character
+        options: list[ActionOption] = []
+        for formula_id, stage in character.formulas.items():
+            formula = engine.content.formulas[formula_id]
+            if formula.kind is not FormulaKind.GRANT or stage not in USABLE:
+                continue
+            report = engine.boons.assess(run, formula)
+            name = engine.content.sequence(formula.pathway, formula.sequence).name
+            options.append(
+                self._option(
+                    ActionId.GRANT, f"请求授予：{name}", formula_id, report.blockers
+                )
+            )
+        active = engine.boons.active(character)
+        for pathway_id, contract in active.items():
+            pathway = engine.content.pathways[pathway_id]
+            due = engine.calendar.text(contract.obligation_day)
+            options.append(
+                self._option(
+                    ActionId.OBLIGATION,
+                    f"履行对{pathway.provider}的义务（期限{due}）",
+                    pathway_id,
+                    [],
+                )
+            )
+        if active:
+            current = character.focus
+            label = "实践目标：体内魔药" + ("（当前）" if current is None else "")
+            options.append(self._option(ActionId.FOCUS, label, None, []))
+            for pathway_id in active:
+                pathway = engine.content.pathways[pathway_id]
+                mark = "（当前）" if current == pathway_id else ""
+                options.append(
+                    self._option(
+                        ActionId.FOCUS,
+                        f"实践目标：{pathway.name}{mark}",
+                        pathway_id,
+                        [],
+                    )
+                )
         return options
 
     def _travel(self, run: RunState) -> list[ActionOption]:
@@ -286,7 +342,8 @@ class ActionCatalog:
             options.append(self._option(ActionId.PROJECT, label, project_id, reasons))
         world = engine.config.world
         lived = engine.calendar.full_years(engine.calendar.start_day, run.world.day)
-        high = (
+        milestones = set(engine.config.ascension.milestones) & character.credentials
+        high = bool(milestones) or (
             character.sequence is not None
             and character.sequence <= world.stop_min_sequence
         )

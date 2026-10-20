@@ -21,6 +21,7 @@ LOAN_FLAG = "借款违约"
 DEATH_OLD_AGE = "寿终"
 DEATH_INJURY = "伤病"
 DEATH_MADNESS = "彻底失控"
+APOTHEOSIS_KEY = "成神稳定"
 
 
 @dataclass(slots=True)
@@ -173,10 +174,24 @@ class DaySettler:
             and character.cooldowns.get(WEAKNESS_FLAG, 0) <= day
         ):
             character.flags.discard(WEAKNESS_FLAG)
+        self._apotheosis(run, summary)
         loan = character.loan
         if loan is not None and day > loan.due_day and LOAN_FLAG not in character.flags:
             character.flags.add(LOAN_FLAG)
             summary.notes.append("借款已经逾期")
+
+    def _apotheosis(self, run: RunState, summary: DaySummary) -> None:
+        character = run.character
+        credential = self._config.ascension.apotheosis_credential
+        if character.sequence != 0 or credential in character.credentials:
+            return
+        day = run.world.day
+        due = character.cooldowns.setdefault(
+            APOTHEOSIS_KEY, day + self._config.world.apotheosis_days
+        )
+        if day >= due and character.humanity > 0:
+            character.credentials.add(credential)
+            summary.notes.append("神性与自我的拉扯平息下来：你在神座上站稳了")
 
     def _potions(self, run: RunState, summary: DaySummary) -> None:
         fuse = self._config.advancement.potion_fuse_days

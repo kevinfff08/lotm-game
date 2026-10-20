@@ -204,6 +204,10 @@ class GameSession:
             self._plan = Plan(action, option.target, max(stage.days, 1))
             self._advance(report)
             return True
+        if action is ActionId.FOCUS:
+            run.character.focus = option.target
+            report.notes.append("你调整了修习的重心")
+            return True
         if action is ActionId.CLOSURE:
             ending = engine.endings
             run.ending = self._stopped_ending()
@@ -256,6 +260,7 @@ class GameSession:
         run = self._run
         plan = self._plan
         assert plan is not None
+        report.notes += engine.boons.daily(run)
         summary = engine.days.settle(run, plan.context)
         report.notes += summary.notes
         self._day_open = False
@@ -349,6 +354,15 @@ class GameSession:
             for note in outcome.notes:
                 self._log(note)
             return outcome.notes, None
+        if action is ActionId.GRANT and target is not None:
+            granted = engine.boons.grant(run, engine.content.formulas[target])
+            if granted.success:
+                run.character.focus = engine.content.formulas[target].pathway
+            for note in granted.notes:
+                self._log(note)
+            return granted.notes, None
+        if action is ActionId.OBLIGATION and target is not None:
+            return engine.boons.fulfil(run, target), None
         if action is ActionId.ABILITY and target is not None:
             return self._use_ability(target)
         return [], None
@@ -400,10 +414,18 @@ class GameSession:
         raise ValueError("这条守则不属于当前序列")
 
     def _stopped_ending(self) -> str:
+        category = EndingCategory.STOPPED
+        milestones = self._engine.config.ascension.milestones
+        reached = [
+            EndingCategory(milestones[c])
+            for c in milestones
+            if c in self._run.character.credentials
+        ]
+        if reached:
+            order = list(EndingCategory)
+            category = max(reached, key=order.index)
         endings = [
-            e
-            for e in self._engine.content.endings.values()
-            if e.category is EndingCategory.STOPPED
+            e for e in self._engine.content.endings.values() if e.category is category
         ]
         if not endings:
             raise ValueError("内容缺少自愿止步结局")

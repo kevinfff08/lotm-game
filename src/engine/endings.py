@@ -10,6 +10,7 @@ CAUSE_CATEGORIES = {
     "晋升陨落": EndingCategory.ADVANCEMENT_DEATH,
     "晋升失控": EndingCategory.LOST_CONTROL,
     "彻底失控": EndingCategory.LOST_CONTROL,
+    "融合失控": EndingCategory.LOST_CONTROL,
     "伤病": EndingCategory.ACCIDENT,
     "饥困": EndingCategory.ACCIDENT,
 }

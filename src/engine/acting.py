@@ -7,7 +7,7 @@ from content.library import ContentLibrary
 from engine.effects import EffectApplier
 from schemas.behavior import ActingRule, BehaviorFact, FactResult, RuleBranch
 from schemas.character import CharacterState
-from schemas.character_parts import Absorbed, RuleKnowledge, RuleStage
+from schemas.character_parts import BOON_ACTIVE, Absorbed, RuleKnowledge, RuleStage
 from schemas.config import GameConfig
 from schemas.stats import Stat
 from schemas.world_state import RunState
@@ -50,15 +50,23 @@ class ActingEvaluator:
         self._digestion = config.digestion
         self._acting = config.acting
         self._control = config.control
+        self._boons = config.boons
         self._effects = effects
 
     def settle(self, run: RunState, facts: list[SettledFact]) -> ActingReport:
         """结算同一行动产生的全部行为事实。"""
         report = ActingReport()
         character = run.character
-        if character.pathway is None or character.sequence is None or not facts:
+        boon = self.focused_boon(character)
+        if not facts:
             return report
-        rules = self._content.sequence(character.pathway, character.sequence).rules
+        if boon is not None:
+            level = character.boons[boon].level
+            rules = self._content.sequence(boon, level).rules
+        elif character.pathway is not None and character.sequence is not None:
+            rules = self._content.sequence(character.pathway, character.sequence).rules
+        else:
+            return report
         valid_hits: list[tuple[ActingRule, SettledFact]] = []
         violated = False
         for settled in facts:
@@ -74,6 +82,15 @@ class ActingEvaluator:
         if valid_hits:
             self._practice(run, valid_hits, report)
         return report
+
+    def focused_boon(self, character: CharacterState) -> str | None:
+        """当前主要实践目标若为生效中的恩赐契约，返回其体系编号。"""
+        focus = character.focus
+        if focus is None or focus not in character.boons:
+            return None
+        if character.boons[focus].status != BOON_ACTIVE:
+            return None
+        return focus
 
     def natural(self, run: RunState) -> int:
         """日终自然消化：只作用于一份符合条件的未完成份额。"""
@@ -136,17 +153,23 @@ class ActingEvaluator:
         report: ActingReport,
     ) -> None:
         character = run.character
-        portion = self._target_portion(character, natural=False)
+        boon = self.focused_boon(character)
+        portion = None if boon else self._target_portion(character, natural=False)
         best = max(
             hits,
             key=lambda hit: self._digestion.intensity_factors[hit[1].fact.intensity],
         )
         rule, settled = best
         self._learn(character, rule, settled.fact.cluster)
-        if portion is None:
+        if boon is not None:
+            base = self._digestion.practice_base_by_sequence[
+                character.boons[boon].level
+            ]
+        elif portion is not None:
+            base = self._digestion.practice_base_by_sequence[portion.sequence]
+        else:
             report.echo = ECHO_NONE
             return
-        base = self._digestion.practice_base_by_sequence[portion.sequence]
         novelty = self._novelty(run, settled.fact.cluster)
         gain = math.floor(
             base
@@ -165,7 +188,10 @@ class ActingEvaluator:
         room = base * self._digestion.daily_cap_multiplier - character.practice_gain
         gain = max(min(gain, room), 0)
         character.practice_gain += gain
-        self._advance(run, portion, gain, report)
+        if boon is not None:
+            self._adapt(character, boon, gain, report)
+        elif portion is not None:
+            self._advance(run, portion, gain, report)
         report.gained += gain
         report.echo = (
             ECHO_CLEAR if gain >= base else ECHO_FAINT if gain > 0 else ECHO_NONE
@@ -182,6 +208,27 @@ class ActingEvaluator:
             )
             report.completed = True
             report.notes.append("消化完成：力量与你之间的隔膜消失了")
+
+    def _adapt(
+        self, character: CharacterState, boon: str, gain: int, report: ActingReport
+    ) -> None:
+        contract = character.boons[boon]
+        full = self._digestion.full
+        before = contract.adaptation
+        contract.adaptation = min(before + gain, full)
+        crossed = sum(
+            1 for s in self._boons.mark_steps if before < s <= contract.adaptation
+        )
+        if crossed:
+            pathway = self._content.pathways[boon]
+            self._effects.change_pollution(
+                character, pathway.provider or pathway.name, crossed
+            )
+            contract.marks_given += crossed
+            report.notes.append("提供者的印记更深了一些")
+        if before < full <= contract.adaptation:
+            report.completed = True
+            report.notes.append("适应完成：这一层授予已完全属于你的运用")
 
     def _violate(self, run: RunState, report: ActingReport) -> None:
         character = run.character

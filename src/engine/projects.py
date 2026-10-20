@@ -1,5 +1,6 @@
 """项目：阶段推进、成本、检定、凭据与成败（设计第十五篇）。"""
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from content.library import ContentLibrary
@@ -41,9 +42,18 @@ class ProjectRunner:
         effects: EffectApplier,
     ) -> None:
         self._content = content
+        self._risk: Callable[[RunState, Stage], tuple[bool, tuple[str, ...]]] | None = (
+            None
+        )
         self._conditions = conditions
         self._checks = checks
         self._effects = effects
+
+    def attach_risk(
+        self, resolver: Callable[[RunState, Stage], tuple[bool, tuple[str, ...]]]
+    ) -> None:
+        """接入阶段专属风险的裁决方（源质融合、承接、容纳、授予）。"""
+        self._risk = resolver
 
     def stage(self, run: RunState, project_id: str) -> Stage:
         """项目当前阶段。"""
@@ -116,9 +126,12 @@ class ProjectRunner:
             return ["无法支付阶段末尾的费用，项目暂停"]
         self._pay(run, stage.final)
         success = True
-        if stage.check is not None:
-            success = self._checks.roll(stage.check, run).success
         notes: list[str] = []
+        if stage.risk is not None and self._risk is not None:
+            success, risk_notes = self._risk(run, stage)
+            notes += list(risk_notes)
+        elif stage.check is not None:
+            success = self._checks.roll(stage.check, run).success
         if not success:
             for effect in stage.failure:
                 notes += self._effects.apply(effect, run)

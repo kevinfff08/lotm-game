@@ -4,6 +4,7 @@ from content.library import ContentLibrary
 from engine.abilities import AbilityRegistry
 from engine.conditions import ConditionEvaluator
 from engine.dice import Dice
+from schemas.character_parts import BOON_ACTIVE
 from schemas.config import GameConfig
 from schemas.events import Event, EventCategory
 from schemas.world_state import EventRecord, RunState
@@ -79,15 +80,9 @@ class EventDirector:
         return self._weighted(run, pools[category])
 
     def practice(self, run: RunState) -> Event | None:
-        """从当前序列的实践情境中按新颖度抽取一个。"""
-        character = run.character
-        if character.pathway is None or character.sequence in (None, 0):
-            return None
-        assert character.sequence is not None
+        """从当前主要实践目标（实体序列或恩赐层）的情境中按新颖度抽取一个。"""
         candidates = [
-            e
-            for e in self._content.practices_for(character.pathway, character.sequence)
-            if self.eligible_practice(e, run)
+            e for e in self._practice_pool(run) if self.eligible_practice(e, run)
         ]
         weights = [self._novelty(run, e) for e in candidates]
         if not candidates or sum(weights) <= 0:
@@ -96,14 +91,27 @@ class EventDirector:
 
     def practice_available(self, run: RunState) -> bool:
         """是否存在新颖度不为零的实践情境（不消耗随机数）。"""
-        character = run.character
-        if character.pathway is None or character.sequence in (None, 0):
-            return False
-        assert character.sequence is not None
         return any(
             self.eligible_practice(e, run) and self._novelty(run, e) > 0
-            for e in self._content.practices_for(character.pathway, character.sequence)
+            for e in self._practice_pool(run)
         )
+
+    def _practice_pool(self, run: RunState) -> tuple[Event, ...]:
+        character = run.character
+        focus = character.focus
+        contract = character.boons.get(focus) if focus is not None else None
+        if (
+            focus is not None
+            and contract is not None
+            and contract.status == BOON_ACTIVE
+        ):
+            if contract.level == 0:
+                return ()
+            return self._content.practices_for(focus, contract.level)
+        if character.pathway is None or character.sequence in (None, 0):
+            return ()
+        assert character.sequence is not None
+        return self._content.practices_for(character.pathway, character.sequence)
 
     def eligible_practice(self, event: Event, run: RunState) -> bool:
         """实践情境的条件与地点是否满足（冷却由新颖度体现）。"""
