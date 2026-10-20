@@ -64,10 +64,9 @@ class GameSession:
         self._plan: Plan | None = None
         self._queue: list[str] = []
         self._day_open = False
-        self._phase = (
-            Phase.ENDED if run.character.status is LifeStatus.ENDED else Phase.IDLE
-        )
-        if run.pending_event is not None:
+        ended = run.character.status is LifeStatus.ENDED or run.death_cause is not None
+        self._phase = Phase.ENDED if ended else Phase.IDLE
+        if run.pending_event is not None and not ended:
             self._queue.append(run.pending_event)
             self._phase = Phase.EVENT
 

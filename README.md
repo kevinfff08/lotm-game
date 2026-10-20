@@ -10,6 +10,8 @@
     content/              内容库与校验（加载并检查全部内容数据）
       data/               游戏内容数据（途径、事件、材料、势力等 TOML）
     engine/               规则引擎（纯逻辑组件：检定、扮演、失控、晋升、日结等）
+    persistence/          运行数据：存档与跨局卷宗（位于 LOTM_GAME_HOME）
+    ui/                   终端界面（Textual）
   configs/                运行参数（经类型化配置加载，代码中无魔法数字）
   scripts/                薄入口脚本，只解析参数并调用包内代码
   tests/                  fast / slow 测试
