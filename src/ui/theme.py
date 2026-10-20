@@ -22,7 +22,7 @@ Screen {{ background: {p.background}; color: {p.text}; }}
 .muted {{ color: {p.muted}; }}
 .danger {{ color: {p.danger}; }}
 #header {{ height: 1; background: {p.panel}; color: {p.focus}; padding: 0 1; }}
-#status {{ height: 2; background: {p.panel}; padding: 0 1; }}
+#status {{ height: 3; background: {p.panel}; padding: 0 1; }}
 #body {{ height: 1fr; }}
 #entries {{ width: 22; }}
 #center {{ width: 1fr; }}

@@ -37,5 +37,6 @@ class Effect:
     travel_to: str | None = None
     join_faction: str | None = None
     anchor_people: int = 0
+    living_covered_days: int = 0
     death: str | None = None
     ending: str | None = None

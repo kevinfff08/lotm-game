@@ -25,6 +25,7 @@ FORMULA_ORDER = (
 PROJECT_DISCOVERED = "可筹备"
 ANCHOR_START_STABILITY = 60
 MEMBER_RANK = 1
+LIVING_COVERED = "食宿供给"
 REGION_FIELDS = {
     RegionKey.ORDER: "order",
     RegionKey.SUPPLY: "supply",
@@ -216,6 +217,11 @@ class EffectApplier:
             run.world.scheduled.append(
                 ScheduledEvent(day=day, event=effect.schedule_event)
             )
+        if effect.living_covered_days:
+            run.character.cooldowns[LIVING_COVERED] = (
+                run.world.day + effect.living_covered_days
+            )
+            notes.append(f"接下来{effect.living_covered_days}日的食宿有了着落")
         if effect.travel_to is not None:
             run.character.location = effect.travel_to
             notes.append(f"来到{self._content.locations[effect.travel_to].name}")
