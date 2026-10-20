@@ -1,0 +1,3249 @@
+# 红祭司内容包；以设计第三、四、六、七、十二、十三、十五篇为准。
+# 资料：https://lordofthemysteries.fandom.com/wiki/Red_Priest_Pathway/Advancement
+# 能力：https://lordofthemysteries.fandom.com/wiki/Red_Priest_Pathway/Abilities
+# 中文交叉核对：https://lom.huijiwiki.com/wiki/猎人途径
+# 证据为读者整理，尚未逐章核验正文及作者原帖。数值、判例、持有分配与战争剧情为原创游戏化。
+# 1349基线没有在位红祭司，梅迪奇是竞争者。具名封存物是架空持有快照，不宣称原著资源归属。
+# 序列零不创造 red-priest-0-main 这种虚构序列零特性，使用两份额外征服者与唯一性。
+# 主材料采用同阶纯特性替代方案；配方规格见各条 note。高阶同物双路线共用领取标记。
+# 实践均为一日片段，可重访，不能将一次选择虚记多日消化。每条守则有三个固定证据簇。
+# 引擎限制：无法撤销已成功仪式或复核已调配药液窗口；到期撤回未投入的窗口封签，使到期后无法按齐备配方调配；引擎仍允许缺辅材冒险，不把封签当成硬性服药锁。
+
+[[pathways]]
+id = "red-priest"
+name = "红祭司"
+group = "calamity"
+color = "#FF9A83"
+glyph = "╳▲╳"
+theme = "在猎人与猎物之间保持清醒，将火焰、谋略与军团推向战争权柄。"
+playstyle = "侦察并制造战机，以团队协同取得优势；升级冲突会留下伤亡、追索和军约债务。"
+throne_project = "red-priest-throne"
+entry_jobs = ["job-guard", "job-watch-helper"]
+kind = "标准途径"
+
+[[pathways.sequences]]
+number = 9
+name = "猎人"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "red-priest-9"
+loss_of_control = "将熟人闻成猎物，确信自己永远在追逐的一端。"
+practices = ["red-priest-9-p1", "red-priest-9-p2", "red-priest-9-p3"]
+early_acting = ["观察", "追踪", "布置陷阱"]
+digestion_note = "两条守则分别由红祭司9：日常应用、红祭司9：角色边界、红祭司9：承担后果支持。每次一日，可重访；不因重访生成新簇。不需要晋升仪式。"
+
+[[pathways.sequences.abilities]]
+id = "red-priest-9-a1"
+name = "猎人感官与陷阱"
+description = "依据气味、足迹和地形寻找目标，把实际环境变为捕猎条件。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["猎人侦察"]
+check_bonus = { "察觉" = 5, "布置陷阱" = 5 }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "费用由事件选项收取一次，只作用于明确对象、地域和时限；不能凭许可越位解除神灵控制。"
+
+[[pathways.sequences.rules]]
+id = "red-priest-9-r1"
+meaning = "观察环境并落实捕猎准备，弱小猎人也能利用地形威胁强敌。"
+hint = "足迹之外还留下了什么？"
+guess_options = ["只要正面取胜就是最好的狩猎。", "没有真实猎物也能靠准备消化。"]
+valid = [{ "all_tags" = ["观察", "布置陷阱"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["狩猎"], "contexts" = ["红祭司9：放弃战术边界"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "red-priest-9-r2"
+meaning = "猎人也可能成为猎物；追踪中保持冷静，识别反猎杀的信号。"
+hint = "追逐时也有人看着你的背影。"
+guess_options = ["猎人永远不需要撤退。", "完全放弃捕猎才是正确扮演。"]
+valid = [{ "all_tags" = ["追踪", "克制欲望"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["狩猎"], "contexts" = ["红祭司9：放弃战术边界"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 8
+name = "挑衅者"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "red-priest-8"
+loss_of_control = "不断激怒自己和旁人，再无判断局势的间隙。"
+practices = ["red-priest-8-p1", "red-priest-8-p2", "red-priest-8-p3"]
+early_acting = ["挑衅"]
+digestion_note = "两条守则分别由红祭司8：日常应用、红祭司8：角色边界、红祭司8：承担后果支持。每次一日，可重访；不因重访生成新簇。不需要晋升仪式。"
+
+[[pathways.sequences.abilities]]
+id = "red-priest-8-a1"
+name = "挑衅"
+description = "针对已知弱点引出敌人的反应；失态只形成可利用的行动机会。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["定向挑衅"]
+check_bonus = { "挑衅" = 8 }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "费用由事件选项收取一次，只作用于明确对象、地域和时限；不能凭许可越位解除神灵控制。"
+
+[[pathways.sequences.rules]]
+id = "red-priest-8-r1"
+meaning = "先了解对象，再针对其弱点挑衅；泛泛辱骂不能代替制造有用的失态。"
+hint = "那句话应当刺痛一个地方。"
+guess_options = ["侮辱人数越多扮演越充分。", "只有对方动手才算挑衅。"]
+valid = [{ "all_tags" = ["挑衅", "观察"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["挑衅"], "contexts" = ["红祭司8：放弃战术边界"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "red-priest-8-r2"
+meaning = "挑衅应引导对方进入安排，而非让自己被激怒后替对方完成计划。（原创游戏化）"
+hint = "谁在决定下一步？"
+guess_options = ["对方愤怒后就不用考虑后果。", "挑衅者不该提前准备退路。"]
+valid = [{ "all_tags" = ["挑衅", "谋划"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["挑衅"], "contexts" = ["红祭司8：放弃战术边界"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 7
+name = "纵火家"
+rank = "中序列"
+aliases = ["火法师"]
+evidence = "资料支持"
+body_change = "无"
+formula = "red-priest-7"
+loss_of_control = "火从皮下溢出，把每种情绪当作燃料。"
+practices = ["red-priest-7-p1", "red-priest-7-p2", "red-priest-7-p3"]
+early_acting = []
+digestion_note = "两条守则分别由红祭司7：日常应用、红祭司7：角色边界、红祭司7：承担后果支持。每次一日，可重访；不因重访生成新簇。不需要晋升仪式。"
+
+[[pathways.sequences.abilities]]
+id = "red-priest-7-a1"
+name = "火焰塑形"
+description = "将火焰塑为火鸦、火枪或信号处理障碍与追兵；耐火不等于抗爆炸。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["火焰塑形", "特里尔地下安全通行"]
+check_bonus = { "威慑" = 8 }
+spirituality_cost = 0
+cooldown_days = 7
+limits = "费用由事件选项收取一次，只作用于明确对象、地域和时限；不能凭许可越位解除神灵控制。地下许可包含猎人定向、火焰照明和返回入口，仅用于公共通道，不开放深层遗迹。"
+use_event = "red-priest-7-a1-use"
+
+[[pathways.sequences.rules]]
+id = "red-priest-7-r1"
+meaning = "火焰可以成为信号、威慑和陷阱的一部分，纵火须服务于明确目标，不只追求烧毁数量。"
+hint = "亮起来的不一定是猎物。"
+guess_options = ["烧掉越多建筑越有效。", "没有烧死敌人的火焰毫无意义。"]
+valid = [{ "all_tags" = ["威慑", "布置陷阱"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["播撒灾祸"], "contexts" = ["红祭司7：放弃战术边界"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "red-priest-7-r2"
+meaning = "点燃他人的意志也须亲自承担行动代价，不能躲在空洞的煽动之后。（原创游戏化）"
+hint = "火先照见举火的人。"
+guess_options = ["别人冒险，自己永远安全最好。", "承担痛苦要求主动伤害自己。"]
+valid = [{ "all_tags" = ["说服", "承受痛苦"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["播撒灾祸"], "contexts" = ["红祭司7：放弃战术边界"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 6
+name = "阴谋家"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "red-priest-6"
+loss_of_control = "把无关巧合编入阴谋，先毁掉自己的退路。"
+practices = ["red-priest-6-p1", "red-priest-6-p2", "red-priest-6-p3"]
+early_acting = ["谋划"]
+digestion_note = "两条守则分别由红祭司6：日常应用、红祭司6：角色边界、红祭司6：承担后果支持。每次一日，可重访；不因重访生成新簇。不需要晋升仪式。"
+
+[[pathways.sequences.abilities]]
+id = "red-priest-6-a1"
+use_event = "red-priest-6-a1-use"
+name = "阴谋洞察"
+description = "分析隐瞒和行动链的薄弱处，制定可被反证的计划，不直接读取思想。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["阴谋洞察"]
+check_bonus = { "谋划" = 10, "察觉" = 5 }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "费用由事件选项收取一次，只作用于明确对象、地域和时限；不能凭许可越位解除神灵控制。"
+
+[[pathways.sequences.rules]]
+id = "red-priest-6-r1"
+meaning = "阴谋围绕真实目标组织欺骗与步骤，无目的的谎话不是布局。"
+hint = "每条假线索应当通向某处。"
+guess_options = ["越复杂的谎言越有效。", "只想出阴谋而不实施也能消化。"]
+valid = [{ "all_tags" = ["谋划", "欺骗"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["揭露"], "contexts" = ["红祭司6：放弃战术边界"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "red-priest-6-r2"
+meaning = "验证可能失败的环节并保留后手，不为炫耀提前揭开尚未奏效的阴谋。（原创游戏化）"
+hint = "留一条能推翻自己的证据。"
+guess_options = ["计划确定后不能修正。", "敌人的赞赏比实现目标重要。"]
+valid = [{ "all_tags" = ["谋划", "验证"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["揭露"], "contexts" = ["红祭司6：放弃战术边界"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 5
+name = "收割者"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "red-priest-5"
+loss_of_control = "眼中只剩薄弱处，无法停止攻击。"
+practices = ["red-priest-5-p1", "red-priest-5-p2", "red-priest-5-p3"]
+early_acting = []
+digestion_note = "两条守则分别由红祭司5：日常应用、红祭司5：角色边界、红祭司5：承担后果支持。每次一日，可重访；不因重访生成新簇。仪式日数为原创游戏化预算。"
+ritual = "red-priest-5-ritual"
+
+[[pathways.sequences.abilities]]
+id = "red-priest-5-a1"
+name = "弱点侦测与致命攻击"
+description = "侦测身体、防御和环境弱点，把攻击集中于可作用的节点；不是收割灵魂。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["弱点收割"]
+check_bonus = { "狩猎" = 12 }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "费用由事件选项收取一次，只作用于明确对象、地域和时限；不能凭许可越位解除神灵控制。"
+
+[[pathways.sequences.rules]]
+id = "red-priest-5-r1"
+meaning = "收割应辨明弱点，把破坏集中于能取得战果的要害，而非漫无目的摧毁。（原创游戏化）"
+hint = "最脆的地方未必最显眼。"
+guess_options = ["击中次数比战果重要。", "任何毁坏都是收获。"]
+valid = [{ "all_tags" = ["观察", "狩猎"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["播撒灾祸"], "contexts" = ["红祭司5：放弃战术边界"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "red-priest-5-r2"
+meaning = "以实际所得结束狩猎，克制无益的追杀冲动，保住已经取得的目标。（原创游戏化）"
+hint = "追逐也会丢掉收获。"
+guess_options = ["所有在场者都必须被收割。", "停手就代表失败。"]
+valid = [{ "all_tags" = ["狩猎", "克制欲望"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["播撒灾祸"], "contexts" = ["红祭司5：放弃战术边界"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 4
+name = "铁血骑士"
+rank = "圣者"
+aliases = []
+evidence = "资料支持"
+body_change = "转为男性身体；不自动改变姓名、称谓或自我认同。"
+formula = "red-priest-4"
+loss_of_control = "躯体铁化并燃烧，与同伴混成无法区分的战场回响。"
+practices = ["red-priest-4-p1", "red-priest-4-p2", "red-priest-4-p3"]
+early_acting = []
+digestion_note = "两条守则分别由红祭司4：日常应用、红祭司4：角色边界、红祭司4：承担后果支持。每次一日，可重访；不因重访生成新簇。仪式日数为原创游戏化预算。"
+ritual = "red-priest-4-ritual"
+
+[[pathways.sequences.abilities]]
+id = "red-priest-4-a1"
+name = "钢铁之躯与团队联结"
+description = "联结真实队伍，协调力量和伤害分担；保护受威胁的队列，代价由实际参与者承担。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["军团联结"]
+check_bonus = { "指挥" = 12 }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "费用由事件选项收取一次，只作用于明确对象、地域和时限；不能凭许可越位解除神灵控制。"
+
+[[pathways.sequences.rules]]
+id = "red-priest-4-r1"
+meaning = "铁血骑士在危险中指挥并与队伍承担压力，不能只把伤害推给下属。（原创游戏化）"
+hint = "同一阵列里也有你的位置。"
+guess_options = ["军队只为指挥者承受伤害。", "个人勇猛能代替真实队伍。"]
+valid = [{ "all_tags" = ["指挥", "守护"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["违约"], "contexts" = ["红祭司4：放弃战术边界"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "red-priest-4-r2"
+meaning = "团队联结来自共同经历与兑现军约，不能把同伴当作随时替换的消耗品。（原创游戏化）"
+hint = "活下来的人记得你的承诺。"
+guess_options = ["服从就是友谊。", "胜利可以取消对同伴的承诺。"]
+valid = [{ "all_tags" = ["指挥", "履约"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["违约"], "contexts" = ["红祭司4：放弃战术边界"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 3
+name = "战争主教"
+rank = "圣者"
+aliases = []
+evidence = "资料支持"
+body_change = "转为男性身体；不自动改变姓名、称谓或自我认同。"
+formula = "red-priest-3"
+loss_of_control = "把所有人的呼吸听成命令，队伍的痛苦混入意识。"
+practices = ["red-priest-3-p1", "red-priest-3-p2", "red-priest-3-p3"]
+early_acting = []
+digestion_note = "两条守则分别由红祭司3：日常应用、红祭司3：角色边界、红祭司3：承担后果支持。每次一日，可重访；不因重访生成新簇。仪式日数为原创游戏化预算。"
+ritual = "red-priest-3-ritual"
+
+[[pathways.sequences.abilities]]
+id = "red-priest-3-a1"
+name = "战争聚众"
+description = "将已有军队汇成可以调度的整体，把力量用于明确战线；不创造士兵或特性。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["战争聚众", "第四纪遗迹往返"]
+check_bonus = { "指挥" = 15, "谋划" = 8 }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "费用由事件选项收取一次，只作用于明确对象、地域和时限；不能凭许可越位解除神灵控制。遗迹许可包含团队护送和登记过的返回路径，不准深入未隔离的高位封印。"
+
+[[pathways.sequences.rules]]
+id = "red-priest-3-r1"
+meaning = "汇集真实力量，协调多支队伍，不以个人战绩代替全局推进。（原创游戏化）"
+hint = "每面旗应知道另一面旗在哪里。"
+guess_options = ["亲手杀敌最多才是指挥。", "拆散部队最能体现英雄气概。"]
+valid = [{ "all_tags" = ["指挥", "谋划"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["违约"], "contexts" = ["红祭司3：放弃战术边界"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "red-priest-3-r2"
+meaning = "战争依赖后勤和军约，指挥者应落实承诺的轮换与补给，不能用空头胜利掩盖指挥崩解。（原创游戏化）"
+hint = "旗帜后面还有粮车。"
+guess_options = ["一次胜利足以代替补给。", "服从者没有资格要求履约。"]
+valid = [{ "all_tags" = ["指挥", "履约"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["违约"], "contexts" = ["红祭司3：放弃战术边界"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 2
+name = "天气术士"
+rank = "天使"
+aliases = []
+evidence = "资料支持"
+body_change = "转为男性身体；不自动改变姓名、称谓或自我认同。"
+formula = "red-priest-2"
+loss_of_control = "身体散成风暴，忘记云下真实的人。"
+practices = ["red-priest-2-p1", "red-priest-2-p2", "red-priest-2-p3"]
+early_acting = []
+digestion_note = "两条守则分别由红祭司2：日常应用、红祭司2：角色边界、红祭司2：承担后果支持。每次一日，可重访；不因重访生成新簇。仪式日数为原创游戏化预算。"
+ritual = "red-priest-2-ritual"
+
+[[pathways.sequences.abilities]]
+id = "red-priest-2-a1"
+name = "天气权柄"
+description = "改变地区风雨、雷暴和浓雾，为行动创造窗口，也承担气象变化的外溢后果。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["战场天气"]
+check_bonus = { "威慑" = 15 }
+spirituality_cost = 0
+cooldown_days = 7
+limits = "费用由事件选项收取一次，只作用于明确对象、地域和时限；不能凭许可越位解除神灵控制。"
+use_event = "red-priest-2-a1-use"
+
+[[pathways.sequences.rules]]
+id = "red-priest-2-r1"
+meaning = "观察真实天气的边界，以气象变化制造可信威慑，不把无目标灾害等同掌控。（原创游戏化）"
+hint = "风也有越不过去的边。"
+guess_options = ["灾害越大越能体现掌控。", "天空改变后地面后果便无关紧要。"]
+valid = [{ "all_tags" = ["观察", "威慑"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["播撒灾祸"], "contexts" = ["红祭司2：放弃战术边界"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "red-priest-2-r2"
+meaning = "让天气变化与队伍行动同拍，将力量用于可执行战略，不被壮观天象夺去判断。（原创游戏化）"
+hint = "雷声需要有人听懂。"
+guess_options = ["雷暴能代替全部后勤。", "不通知己方也能完美配合。"]
+valid = [{ "all_tags" = ["指挥", "谋划"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["播撒灾祸"], "contexts" = ["红祭司2：放弃战术边界"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 1
+name = "征服者"
+rank = "天使"
+aliases = []
+evidence = "资料支持"
+body_change = "转为男性身体；不自动改变姓名、称谓或自我认同。"
+formula = "red-priest-1"
+loss_of_control = "将独立意志全部视为叛乱，被征服欲支配。"
+practices = ["red-priest-1-p1", "red-priest-1-p2", "red-priest-1-p3"]
+early_acting = []
+digestion_note = "两条守则分别由红祭司1：日常应用、红祭司1：角色边界、红祭司1：承担后果支持。每次一日，可重访；不因重访生成新簇。仪式日数为原创游戏化预算。"
+ritual = "red-priest-1-ritual"
+
+[[pathways.sequences.abilities]]
+id = "red-priest-1-a1"
+name = "征服权柄"
+description = "向有抵抗能力的对象施加服从压力并夺取控制；强制服从不等于自愿信仰。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["征服意志"]
+check_bonus = { "威慑" = 18, "指挥" = 10 }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "费用由事件选项收取一次，只作用于明确对象、地域和时限；不能凭许可越位解除神灵控制。"
+
+[[pathways.sequences.rules]]
+id = "red-priest-1-r1"
+meaning = "指挥真实抵抗中的力量转变，使战果成为可维持的控制；空头领土宣称不算征服。（原创游戏化）"
+hint = "旗插下后谁还在抵抗？"
+guess_options = ["宣布领土归属就能消化。", "一次战术胜利等于永久统治。"]
+valid = [{ "all_tags" = ["指挥", "谋划"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["违约"], "contexts" = ["红祭司1：放弃战术边界"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "red-priest-1-r2"
+meaning = "以可信力量推动服从，也兑现自己提出的受降条件，使控制能够持续。（原创游戏化）"
+hint = "降书也约束执印的人。"
+guess_options = ["受降之后承诺全部失效。", "恐惧必然等于自愿信仰。"]
+valid = [{ "all_tags" = ["威慑", "履约"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["违约"], "contexts" = ["红祭司1：放弃战术边界"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 0
+name = "红祭司"
+rules = []
+rank = "真神"
+aliases = []
+evidence = "资料支持"
+body_change = "转为男性身体；不自动改变姓名、称谓或自我认同。"
+formula = "red-priest-0"
+loss_of_control = "把每个祈求都听成开战号角，神性抹去自己的姓名。"
+practices = []
+early_acting = []
+digestion_note = "序列零没有消化练习；履行神职并维持自我，成神稳定由通用规则结算。"
+ritual = "red-priest-apotheosis"
+
+[[pathways.sequences.abilities]]
+id = "red-priest-0-a1"
+name = "战争与征服神权"
+description = "以真神权柄统合战场，回应军团的真实祈求；具体效果由有限神性行动结算。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["战争神职"]
+check_bonus = { "指挥" = 20 }
+spirituality_cost = 0
+cooldown_days = 7
+limits = "费用由事件选项收取一次，只作用于明确对象、地域和时限；不能凭许可越位解除神灵控制。"
+use_event = "red-priest-0-a1-use"
+
+[[events]]
+id = "red-priest-9-p1"
+title = "仓门外的爪印"
+text = "仓库连着两夜丢失肉食，门锁却完好。搬运工在排水沟找到带血的毛，坚称是同伴偷吃后栽赃。今晚又有抓挠声沿墙移动，沟口旁还留着一串较轻的脚印。雇主只付找回货物的钱，没有答应替你处理伤口。"
+category = "实践"
+pathway = "red-priest"
+sequence = 9
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "观察沟口足迹并布置捕捉陷阱"
+cost = { "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 40, "ability_bonus" = { "观察" = 5 } }
+facts = [{ "tags" = ["观察", "布置陷阱"], "cluster" = "红祭司9：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+requires = { "abilities_any" = ["猎人侦察"] }
+
+[events.choices.success]
+text = "你利用沟道的狭口找回了失物，绕行的同伙也留下可以追查的痕迹。"
+effects = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "循着轻脚印追踪并压下追击冲动"
+cost = { "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 40, "ability_bonus" = { "追踪" = 5 } }
+facts = [{ "tags" = ["追踪", "克制欲望"], "cluster" = "红祭司9：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+
+[events.choices.success]
+text = "你利用沟道的狭口找回了失物，绕行的同伙也留下可以追查的痕迹。"
+effects = [{ "faction_trust" = { "faction-iron-cross" = 2 }, "contribution" = { "faction-iron-cross" = 3 }, "stats" = { "疲劳" = 4 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "无视第二串脚印独自冲入暗沟"
+risk = "会放弃既有战术边界，可能损失信任并引来追索。"
+facts = [{ "tags" = ["狩猎"], "cluster" = "红祭司9：日常应用", "position" = "主导", "contexts" = ["红祭司9：放弃战术边界"] }]
+
+[events.choices.success]
+text = "你放弃原定边界，冲动确实改变了现场，却把原先可以控制的代价留给自己和旁人。有人记下了你的名字。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4 }, "faction_trust" = { "faction-iron-cross" = -3 }, "heat" = 5 }]
+
+[[events.choices]]
+text = "暂且退出现场并自行支付返程费用"
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明自己暂不承担这次行动，支付返程费用后离开。现场由留下的人继续处理，这次没有形成扮演证据。"
+effects = []
+
+[[events]]
+id = "red-priest-9-p2"
+title = "倒挂的诱饵"
+text = "护送队在岔路发现被吊起的行囊，里面装着昨日失踪者的外套。树下泥地干净得异样，远处却有人故意折断树枝。同行者催你证明猎人的本事。你知道取回外套不等于救回人，也知道自己正站在别人选择的位置。"
+category = "实践"
+pathway = "red-priest"
+sequence = 9
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "观察树下异常并在侧路布置陷阱"
+cost = { "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 40, "ability_bonus" = { "观察" = 5 } }
+facts = [{ "tags" = ["观察", "布置陷阱"], "cluster" = "红祭司9：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+requires = { "abilities_any" = ["猎人侦察"] }
+
+[events.choices.success]
+text = "侧路的痕迹暴露了埋伏者，护送队从尚未封死的出口离开。"
+effects = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "追查外围脚印并克制取饵冲动"
+cost = { "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 40, "ability_bonus" = { "追踪" = 5 } }
+facts = [{ "tags" = ["追踪", "克制欲望"], "cluster" = "红祭司9：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+
+[events.choices.success]
+text = "侧路的痕迹暴露了埋伏者，护送队从尚未封死的出口离开。"
+effects = [{ "faction_trust" = { "faction-iron-cross" = 2 }, "contribution" = { "faction-iron-cross" = 3 }, "stats" = { "疲劳" = 4 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "明知自己暴露仍径直追向诱饵"
+risk = "会放弃既有战术边界，可能损失信任并引来追索。"
+facts = [{ "tags" = ["狩猎"], "cluster" = "红祭司9：角色边界", "position" = "主导", "contexts" = ["红祭司9：放弃战术边界"] }]
+
+[events.choices.success]
+text = "你放弃原定边界，冲动确实改变了现场，却把原先可以控制的代价留给自己和旁人。有人记下了你的名字。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4 }, "faction_trust" = { "faction-iron-cross" = -3 }, "heat" = 5 }]
+
+[[events.choices]]
+text = "暂且退出现场并自行支付返程费用"
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明自己暂不承担这次行动，支付返程费用后离开。现场由留下的人继续处理，这次没有形成扮演证据。"
+effects = []
+
+[[events]]
+id = "red-priest-9-p3"
+title = "漏掉的一头狼"
+text = "受伤的牲畜被拖回院中，委托人拿着破损的栅栏来找你。昨日你追走了狼，却没看见它折回的路线。今夜不能只展示染血的刀，孩子们仍要睡在院后。留下守夜意味着放弃另一份酬劳，离开也必须现在说清。"
+category = "实践"
+pathway = "red-priest"
+sequence = 9
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "观察折返路线并重新布置陷阱"
+cost = { "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 40, "ability_bonus" = { "观察" = 5 } }
+facts = [{ "tags" = ["观察", "布置陷阱"], "cluster" = "红祭司9：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+requires = { "abilities_any" = ["猎人侦察"] }
+
+[events.choices.success]
+text = "狼群的第二条进路被堵住，你把仍能走动的牲畜带回了围栏。"
+effects = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "追踪狼的退路并克制冒进冲动"
+cost = { "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 40, "ability_bonus" = { "追踪" = 5 } }
+facts = [{ "tags" = ["追踪", "克制欲望"], "cluster" = "红祭司9：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+
+[events.choices.success]
+text = "狼群的第二条进路被堵住，你把仍能走动的牲畜带回了围栏。"
+effects = [{ "faction_trust" = { "faction-iron-cross" = 2 }, "contribution" = { "faction-iron-cross" = 3 }, "stats" = { "疲劳" = 4 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "不查狼群位置便独自追入山林"
+risk = "会放弃既有战术边界，可能损失信任并引来追索。"
+facts = [{ "tags" = ["狩猎"], "cluster" = "红祭司9：承担后果", "position" = "主导", "contexts" = ["红祭司9：放弃战术边界"] }]
+
+[events.choices.success]
+text = "你放弃原定边界，冲动确实改变了现场，却把原先可以控制的代价留给自己和旁人。有人记下了你的名字。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4 }, "faction_trust" = { "faction-iron-cross" = -3 }, "heat" = 5 }]
+
+[[events.choices]]
+text = "暂且退出现场并自行支付返程费用"
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明自己暂不承担这次行动，支付返程费用后离开。现场由留下的人继续处理，这次没有形成扮演证据。"
+effects = []
+
+[[events]]
+id = "red-priest-8-p1"
+title = "赌桌上的旧勋章"
+text = "酒馆守门人把一枚旧勋章摆在桌上，凡提起当年败仗的人都被赶出去。他的同伙趁争执收取双份过路钱。一个商贩请你把他引开片刻，却没有答应跟你打架。你能听见守门人在吹嘘，也能看见他一直避开哪张椅子。"
+category = "实践"
+pathway = "red-priest"
+sequence = 8
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "观察他的反应再点破勋章来历"
+cost = { "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 40, "ability_bonus" = { "挑衅" = 5 } }
+facts = [{ "tags" = ["挑衅", "观察"], "cluster" = "红祭司8：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+requires = { "abilities_any" = ["定向挑衅"] }
+
+[events.choices.success]
+text = "守门人离开了收费位置，商贩趁你制造的短暂空隙取回了货单。"
+effects = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "安排商贩退路后用话语引开守门人"
+cost = { "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 40, "ability_bonus" = { "挑衅" = 5 } }
+facts = [{ "tags" = ["挑衅", "谋划"], "cluster" = "红祭司8：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+
+[events.choices.success]
+text = "守门人离开了收费位置，商贩趁你制造的短暂空隙取回了货单。"
+effects = [{ "faction_trust" = { "faction-iron-cross" = 2 }, "contribution" = { "faction-iron-cross" = 3 }, "stats" = { "疲劳" = 4 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "被反讥激怒后放弃退路当众叫阵"
+risk = "会放弃既有战术边界，可能损失信任并引来追索。"
+facts = [{ "tags" = ["挑衅"], "cluster" = "红祭司8：日常应用", "position" = "主导", "contexts" = ["红祭司8：放弃战术边界"] }]
+
+[events.choices.success]
+text = "你放弃原定边界，冲动确实改变了现场，却把原先可以控制的代价留给自己和旁人。有人记下了你的名字。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4 }, "faction_trust" = { "faction-iron-cross" = -3 }, "heat" = 5 }]
+
+[[events.choices]]
+text = "暂且退出现场并自行支付返程费用"
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明自己暂不承担这次行动，支付返程费用后离开。现场由留下的人继续处理，这次没有形成扮演证据。"
+effects = []
+
+[[events]]
+id = "red-priest-8-p2"
+title = "紧闭的谈判门"
+text = "两名谈判代表隔门互骂，护卫却迟迟不肯离开走廊。你被请来让其中一方露出口风，对方也知道你以挑衅为生。他故意提起你的旧败绩。门后的人没有授权你动武，而走廊尽头的脚步正在向这里靠近。"
+category = "实践"
+pathway = "red-priest"
+sequence = 8
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "观察代表的避讳并针对性反问"
+cost = { "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 40, "ability_bonus" = { "挑衅" = 5 } }
+facts = [{ "tags" = ["挑衅", "观察"], "cluster" = "红祭司8：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+requires = { "abilities_any" = ["定向挑衅"] }
+
+[events.choices.success]
+text = "一句针对旧账的反问打乱了口径，你获得了可供核对的谈判线索。"
+effects = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "布置接应位置后激他离开门口"
+cost = { "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 40, "ability_bonus" = { "挑衅" = 5 } }
+facts = [{ "tags" = ["挑衅", "谋划"], "cluster" = "红祭司8：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+
+[events.choices.success]
+text = "一句针对旧账的反问打乱了口径，你获得了可供核对的谈判线索。"
+effects = [{ "faction_trust" = { "faction-iron-cross" = 2 }, "contribution" = { "faction-iron-cross" = 3 }, "stats" = { "疲劳" = 4 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "受辱后弃掉安排只顾与他争吵"
+risk = "会放弃既有战术边界，可能损失信任并引来追索。"
+facts = [{ "tags" = ["挑衅"], "cluster" = "红祭司8：角色边界", "position" = "主导", "contexts" = ["红祭司8：放弃战术边界"] }]
+
+[events.choices.success]
+text = "你放弃原定边界，冲动确实改变了现场，却把原先可以控制的代价留给自己和旁人。有人记下了你的名字。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4 }, "faction_trust" = { "faction-iron-cross" = -3 }, "heat" = 5 }]
+
+[[events.choices]]
+text = "暂且退出现场并自行支付返程费用"
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明自己暂不承担这次行动，支付返程费用后离开。现场由留下的人继续处理，这次没有形成扮演证据。"
+effects = []
+
+[[events]]
+id = "red-priest-8-p3"
+title = "被激怒的不止敌人"
+text = "你昨日让一名队长在街上失态，他今天带人寻找那个替你传话的学徒。学徒蜷在店铺后门，仍攥着没送出的信。队长在路口扬言要讨回面子。你有机会再引走他的注意，也有机会把责任推给已经无处可去的人。"
+category = "实践"
+pathway = "red-priest"
+sequence = 8
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "观察队长的反应并把挑衅引向自己"
+cost = { "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 40, "ability_bonus" = { "挑衅" = 5 } }
+facts = [{ "tags" = ["挑衅", "观察"], "cluster" = "红祭司8：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+requires = { "abilities_any" = ["定向挑衅"] }
+
+[events.choices.success]
+text = "追兵的注意被引离后门，学徒带着原信离开，你也留下了自己的行踪。"
+effects = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "谋划学徒出口再用话语牵制追兵"
+cost = { "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 40, "ability_bonus" = { "挑衅" = 5 } }
+facts = [{ "tags" = ["挑衅", "谋划"], "cluster" = "红祭司8：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+
+[events.choices.success]
+text = "追兵的注意被引离后门，学徒带着原信离开，你也留下了自己的行踪。"
+effects = [{ "faction_trust" = { "faction-iron-cross" = 2 }, "contribution" = { "faction-iron-cross" = 3 }, "stats" = { "疲劳" = 4 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "为了争回面子当街叫阵忘记学徒"
+risk = "会放弃既有战术边界，可能损失信任并引来追索。"
+facts = [{ "tags" = ["挑衅"], "cluster" = "红祭司8：承担后果", "position" = "主导", "contexts" = ["红祭司8：放弃战术边界"] }]
+
+[events.choices.success]
+text = "你放弃原定边界，冲动确实改变了现场，却把原先可以控制的代价留给自己和旁人。有人记下了你的名字。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4 }, "faction_trust" = { "faction-iron-cross" = -3 }, "heat" = 5 }]
+
+[[events.choices]]
+text = "暂且退出现场并自行支付返程费用"
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明自己暂不承担这次行动，支付返程费用后离开。现场由留下的人继续处理，这次没有形成扮演证据。"
+effects = []
+
+[[events]]
+id = "red-priest-7-p1"
+title = "粮仓边的火光"
+text = "夜巡员发现一伙纵火者躲在粮仓后，他们的油罐已经开封。木门内还有值守的人，仓顶悬着报险铜铃。附近工人怕火，不肯靠近。你可以让敌人看见足够明确的威胁，也可以亲自承担暴露的位置，把慌乱的人组织起来。"
+category = "实践"
+pathway = "red-priest"
+sequence = 7
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "用受控火线威慑并封住敌人退路"
+cost = { "spirituality" = 3 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 40, "ability_bonus" = { "威慑" = 5 } }
+facts = [{ "tags" = ["威慑", "布置陷阱"], "cluster" = "红祭司7：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+requires = { "abilities_any" = ["火焰塑形"] }
+
+[events.choices.success]
+text = "火光把敌人逼离油罐，粮仓的值守者获得了打开侧门的时间。"
+effects = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "顶住热浪说服工人接力转移粮袋"
+cost = { "spirituality" = 3 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 40, "ability_bonus" = { "说服" = 5 } }
+facts = [{ "tags" = ["说服", "承受痛苦"], "cluster" = "红祭司7：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+
+[events.choices.success]
+text = "火光把敌人逼离油罐，粮仓的值守者获得了打开侧门的时间。"
+effects = [{ "faction_trust" = { "faction-iron-cross" = 2 }, "contribution" = { "faction-iron-cross" = 3 }, "stats" = { "疲劳" = 4 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "只求火势壮观而点燃整片粮仓"
+risk = "会放弃既有战术边界，可能损失信任并引来追索。"
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "红祭司7：日常应用", "position" = "主导", "contexts" = ["红祭司7：放弃战术边界"] }]
+
+[events.choices.success]
+text = "你放弃原定边界，冲动确实改变了现场，却把原先可以控制的代价留给自己和旁人。有人记下了你的名字。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4 }, "faction_trust" = { "faction-iron-cross" = -3 }, "heat" = 5 }]
+
+[[events.choices]]
+text = "暂且退出现场并自行支付返程费用"
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明自己暂不承担这次行动，支付返程费用后离开。现场由留下的人继续处理，这次没有形成扮演证据。"
+effects = []
+
+[[events]]
+id = "red-priest-7-p2"
+title = "不能点燃的帷幕"
+text = "临时集会的帷幕后堆着廉价灯油，几名愤怒工人要用火焰回应拖欠工钱的人。真正掌管账本的管事站在后门，台前却都是同样受雇的帮工。你已被推到众人面前，第一团火落在哪里，将决定今夜谁还能继续说话。"
+category = "实践"
+pathway = "red-priest"
+sequence = 7
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "以火焰威慑管事并封锁后门路线"
+cost = { "spirituality" = 3 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 40, "ability_bonus" = { "威慑" = 5 } }
+facts = [{ "tags" = ["威慑", "布置陷阱"], "cluster" = "红祭司7：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+requires = { "abilities_any" = ["火焰塑形"] }
+
+[events.choices.success]
+text = "管事放下了账本，工人们留在可以撤离的位置，争执仍有实际对象。"
+effects = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "承担被围堵的风险说服工人留守"
+cost = { "spirituality" = 3 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 40, "ability_bonus" = { "说服" = 5 } }
+facts = [{ "tags" = ["说服", "承受痛苦"], "cluster" = "红祭司7：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+
+[events.choices.success]
+text = "管事放下了账本，工人们留在可以撤离的位置，争执仍有实际对象。"
+effects = [{ "faction_trust" = { "faction-iron-cross" = 2 }, "contribution" = { "faction-iron-cross" = 3 }, "stats" = { "疲劳" = 4 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "放任怒火把没有出口的大厅烧毁"
+risk = "会放弃既有战术边界，可能损失信任并引来追索。"
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "红祭司7：角色边界", "position" = "主导", "contexts" = ["红祭司7：放弃战术边界"] }]
+
+[events.choices.success]
+text = "你放弃原定边界，冲动确实改变了现场，却把原先可以控制的代价留给自己和旁人。有人记下了你的名字。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4 }, "faction_trust" = { "faction-iron-cross" = -3 }, "heat" = 5 }]
+
+[[events.choices]]
+text = "暂且退出现场并自行支付返程费用"
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明自己暂不承担这次行动，支付返程费用后离开。现场由留下的人继续处理，这次没有形成扮演证据。"
+effects = []
+
+[[events]]
+id = "red-priest-7-p3"
+title = "灰烬里的信号"
+text = "前次设下的火障阻住追兵，也烧断了街口的警铃绳。如今浓烟里传来两组呼声，一组在求救，另一组在催你追击。救援者看不见你的位置，只能等待信号。你知道自己还有力量，却不能假装这些灰烬与昨日的决定无关。"
+category = "实践"
+pathway = "red-priest"
+sequence = 7
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "调整火障威慑追兵并设置信号陷阱"
+cost = { "spirituality" = 3 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 40, "ability_bonus" = { "威慑" = 5 } }
+facts = [{ "tags" = ["威慑", "布置陷阱"], "cluster" = "红祭司7：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+requires = { "abilities_any" = ["火焰塑形"] }
+
+[events.choices.success]
+text = "信号给救援者标出了出口，追兵没有再越过你留下的受控火障。"
+effects = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "承担烟热说服救援者跟随信号"
+cost = { "spirituality" = 3 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 40, "ability_bonus" = { "说服" = 5 } }
+facts = [{ "tags" = ["说服", "承受痛苦"], "cluster" = "红祭司7：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+
+[events.choices.success]
+text = "信号给救援者标出了出口，追兵没有再越过你留下的受控火障。"
+effects = [{ "faction_trust" = { "faction-iron-cross" = 2 }, "contribution" = { "faction-iron-cross" = 3 }, "stats" = { "疲劳" = 4 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "忽略救援者继续无目标扩大火场"
+risk = "会放弃既有战术边界，可能损失信任并引来追索。"
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "红祭司7：承担后果", "position" = "主导", "contexts" = ["红祭司7：放弃战术边界"] }]
+
+[events.choices.success]
+text = "你放弃原定边界，冲动确实改变了现场，却把原先可以控制的代价留给自己和旁人。有人记下了你的名字。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4 }, "faction_trust" = { "faction-iron-cross" = -3 }, "heat" = 5 }]
+
+[[events.choices]]
+text = "暂且退出现场并自行支付返程费用"
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明自己暂不承担这次行动，支付返程费用后离开。现场由留下的人继续处理，这次没有形成扮演证据。"
+effects = []
+
+[[events]]
+id = "red-priest-6-p1"
+title = "换班表上的空格"
+text = "运输行的换班表每逢月底就空出半个钟头，丢货也总发生在那时。管事愿意出钱查清，却坚持让所有人知道正在调查。一个车夫悄悄递来旧表，问你是不是也会把他当成诱饵。账面规律很整齐，现实却还没有给出答案。"
+category = "实践"
+pathway = "red-priest"
+sequence = 6
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "谋划假换班表并向窃贼散布消息"
+cost = { "spirituality" = 3 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 40, "ability_bonus" = { "谋划" = 5 } }
+facts = [{ "tags" = ["谋划", "欺骗"], "cluster" = "红祭司6：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+requires = { "abilities_any" = ["阴谋洞察"] }
+
+[events.choices.success]
+text = "被调换的货箱留下真实去向，你的安排得到可以独立核对的结果。"
+effects = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "安排对照货箱验证缺口真实位置"
+cost = { "spirituality" = 3 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 40, "ability_bonus" = { "谋划" = 5 } }
+facts = [{ "tags" = ["谋划", "验证"], "cluster" = "红祭司6：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+
+[events.choices.success]
+text = "被调换的货箱留下真实去向，你的安排得到可以独立核对的结果。"
+effects = [{ "faction_trust" = { "faction-iron-cross" = 2 }, "contribution" = { "faction-iron-cross" = 3 }, "stats" = { "疲劳" = 4 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "为炫耀聪明提前公开全部诱捕计划"
+risk = "会放弃既有战术边界，可能损失信任并引来追索。"
+facts = [{ "tags" = ["揭露"], "cluster" = "红祭司6：日常应用", "position" = "主导", "contexts" = ["红祭司6：放弃战术边界"] }]
+
+[events.choices.success]
+text = "你放弃原定边界，冲动确实改变了现场，却把原先可以控制的代价留给自己和旁人。有人记下了你的名字。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4 }, "faction_trust" = { "faction-iron-cross" = -3 }, "heat" = 5 }]
+
+[[events.choices]]
+text = "暂且退出现场并自行支付返程费用"
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明自己暂不承担这次行动，支付返程费用后离开。现场由留下的人继续处理，这次没有形成扮演证据。"
+effects = []
+
+[[events]]
+id = "red-priest-6-p2"
+title = "过于听话的线人"
+text = "线人记住了你交代的每句话，甚至主动补上你没问过的细节。今晚的会面地点就在他选中的小院。他保证对方毫无防备，还催你带齐全部同伴。你桌上已有一份漂亮计划，但院墙外的退路至今没有任何人亲眼确认。"
+category = "实践"
+pathway = "red-priest"
+sequence = 6
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "改动会面消息并安排另一处诱饵"
+cost = { "spirituality" = 3 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 40, "ability_bonus" = { "谋划" = 5 } }
+facts = [{ "tags" = ["谋划", "欺骗"], "cluster" = "红祭司6：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+requires = { "abilities_any" = ["阴谋洞察"] }
+
+[events.choices.success]
+text = "两份口径的差异暴露了线人的隐瞒，队伍没有按原计划走进小院。"
+effects = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "派人验证退路再调整各自任务"
+cost = { "spirituality" = 3 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 40, "ability_bonus" = { "谋划" = 5 } }
+facts = [{ "tags" = ["谋划", "验证"], "cluster" = "红祭司6：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+
+[events.choices.success]
+text = "两份口径的差异暴露了线人的隐瞒，队伍没有按原计划走进小院。"
+effects = [{ "faction_trust" = { "faction-iron-cross" = 2 }, "contribution" = { "faction-iron-cross" = 3 }, "stats" = { "疲劳" = 4 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "向线人完整解释布局以证明信任"
+risk = "会放弃既有战术边界，可能损失信任并引来追索。"
+facts = [{ "tags" = ["揭露"], "cluster" = "红祭司6：角色边界", "position" = "主导", "contexts" = ["红祭司6：放弃战术边界"] }]
+
+[events.choices.success]
+text = "你放弃原定边界，冲动确实改变了现场，却把原先可以控制的代价留给自己和旁人。有人记下了你的名字。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4 }, "faction_trust" = { "faction-iron-cross" = -3 }, "heat" = 5 }]
+
+[[events.choices]]
+text = "暂且退出现场并自行支付返程费用"
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明自己暂不承担这次行动，支付返程费用后离开。现场由留下的人继续处理，这次没有形成扮演证据。"
+effects = []
+
+[[events]]
+id = "red-priest-6-p3"
+title = "提前送出的密信"
+text = "一个执行者把密信早送了一天，你安排的空车还没有进入仓场。收信人突然开始转移货物，其他同伴以为计划仍照旧进行。此刻承认破绽会损失订金，强装无事也许还能维持你的名声。门外有人等着最后的口令。"
+category = "实践"
+pathway = "red-priest"
+sequence = 6
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "散布新的假撤离消息并重排接应"
+cost = { "spirituality" = 3 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 40, "ability_bonus" = { "谋划" = 5 } }
+facts = [{ "tags" = ["谋划", "欺骗"], "cluster" = "红祭司6：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+requires = { "abilities_any" = ["阴谋洞察"] }
+
+[events.choices.success]
+text = "你重新确认了货物路线，把已经失效的一环从行动安排中撤掉。"
+effects = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "验证对方转运路线后缩减行动目标"
+cost = { "spirituality" = 3 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 40, "ability_bonus" = { "谋划" = 5 } }
+facts = [{ "tags" = ["谋划", "验证"], "cluster" = "红祭司6：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+
+[events.choices.success]
+text = "你重新确认了货物路线，把已经失效的一环从行动安排中撤掉。"
+effects = [{ "faction_trust" = { "faction-iron-cross" = 2 }, "contribution" = { "faction-iron-cross" = 3 }, "stats" = { "疲劳" = 4 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "把尚未执行的阴谋公布来挽回颜面"
+risk = "会放弃既有战术边界，可能损失信任并引来追索。"
+facts = [{ "tags" = ["揭露"], "cluster" = "红祭司6：承担后果", "position" = "主导", "contexts" = ["红祭司6：放弃战术边界"] }]
+
+[events.choices.success]
+text = "你放弃原定边界，冲动确实改变了现场，却把原先可以控制的代价留给自己和旁人。有人记下了你的名字。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4 }, "faction_trust" = { "faction-iron-cross" = -3 }, "heat" = 5 }]
+
+[[events.choices]]
+text = "暂且退出现场并自行支付返程费用"
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明自己暂不承担这次行动，支付返程费用后离开。现场由留下的人继续处理，这次没有形成扮演证据。"
+effects = []
+
+[[events]]
+id = "red-priest-5-p1"
+title = "裂缝不在盾面"
+text = "拦路的护卫持盾站在狭窄桥头，商队几次冲击都被挡回。他的盾面完整，桥侧支架却随每次踏步轻响。委托只要求打通货车通道，不要求杀光守桥的人。远处的弓手已经注意到你，留给观察的时间不多了。"
+category = "实践"
+pathway = "red-priest"
+sequence = 5
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "侦测承力弱点后集中攻击桥头障碍"
+cost = { "spirituality" = 3 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 60, "ability_bonus" = { "观察" = 5 } }
+facts = [{ "tags" = ["观察", "狩猎"], "cluster" = "红祭司5：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+requires = { "abilities_any" = ["弱点收割"] }
+
+[events.choices.success]
+text = "桥头障碍被精确移开，货车有了通路，战果没有随多余的追击丢失。"
+effects = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "取得通道后克制继续追杀的冲动"
+cost = { "spirituality" = 3 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 60, "ability_bonus" = { "狩猎" = 5 } }
+facts = [{ "tags" = ["狩猎", "克制欲望"], "cluster" = "红祭司5：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+
+[events.choices.success]
+text = "桥头障碍被精确移开，货车有了通路，战果没有随多余的追击丢失。"
+effects = [{ "faction_trust" = { "faction-iron-cross" = 2 }, "contribution" = { "faction-iron-cross" = 3 }, "stats" = { "疲劳" = 4 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "不分目标地摧毁桥面和全部货车"
+risk = "会放弃既有战术边界，可能损失信任并引来追索。"
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "红祭司5：日常应用", "position" = "主导", "contexts" = ["红祭司5：放弃战术边界"] }]
+
+[events.choices.success]
+text = "你放弃原定边界，冲动确实改变了现场，却把原先可以控制的代价留给自己和旁人。有人记下了你的名字。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4 }, "faction_trust" = { "faction-iron-cross" = -3 }, "heat" = 5 }]
+
+[[events.choices]]
+text = "暂且退出现场并自行支付返程费用"
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明自己暂不承担这次行动，支付返程费用后离开。现场由留下的人继续处理，这次没有形成扮演证据。"
+effects = []
+
+[[events]]
+id = "red-priest-5-p2"
+title = "落在药箱旁的刀"
+text = "受雇追捕的敌人躲进药房，他的武器落在一只开着的药箱旁。后窗有人走动，可能是接应，也可能只是药师。对方的呼吸暴露出旧伤，你能够趁机结束战斗。但整条街还要靠这里取药，目标也不是药房里的每一个人。"
+category = "实践"
+pathway = "red-priest"
+sequence = 5
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "观察旧伤位置并集中攻击持械目标"
+cost = { "spirituality" = 3 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 60, "ability_bonus" = { "观察" = 5 } }
+facts = [{ "tags" = ["观察", "狩猎"], "cluster" = "红祭司5：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+requires = { "abilities_any" = ["弱点收割"] }
+
+[events.choices.success]
+text = "你控制了持械的目标，药箱和未参与冲突的人仍留在可辨认的位置。"
+effects = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "控制持械目标后停止追击不明人影"
+cost = { "spirituality" = 3 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 60, "ability_bonus" = { "狩猎" = 5 } }
+facts = [{ "tags" = ["狩猎", "克制欲望"], "cluster" = "红祭司5：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+
+[events.choices.success]
+text = "你控制了持械的目标，药箱和未参与冲突的人仍留在可辨认的位置。"
+effects = [{ "faction_trust" = { "faction-iron-cross" = 2 }, "contribution" = { "faction-iron-cross" = 3 }, "stats" = { "疲劳" = 4 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "为求彻底摧毁药房和周围住户"
+risk = "会放弃既有战术边界，可能损失信任并引来追索。"
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "红祭司5：角色边界", "position" = "主导", "contexts" = ["红祭司5：放弃战术边界"] }]
+
+[events.choices.success]
+text = "你放弃原定边界，冲动确实改变了现场，却把原先可以控制的代价留给自己和旁人。有人记下了你的名字。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4 }, "faction_trust" = { "faction-iron-cross" = -3 }, "heat" = 5 }]
+
+[[events.choices]]
+text = "暂且退出现场并自行支付返程费用"
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明自己暂不承担这次行动，支付返程费用后离开。现场由留下的人继续处理，这次没有形成扮演证据。"
+effects = []
+
+[[events]]
+id = "red-priest-5-p3"
+title = "胜利后的第二声枪响"
+text = "你夺回了被劫的工资袋，逃走的劫匪却又开了一枪。身旁的车夫已经受伤，还能指认取钱的人。追过去可能抓住主谋，也可能让钱袋和证人一同落回敌手。委托人要的是能够发下去的工资，不是一串漂亮的战斗经过。"
+category = "实践"
+pathway = "red-priest"
+sequence = 5
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "观察枪声位置并打掉再次进攻的支点"
+cost = { "spirituality" = 3 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 60, "ability_bonus" = { "观察" = 5 } }
+facts = [{ "tags" = ["观察", "狩猎"], "cluster" = "红祭司5：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+requires = { "abilities_any" = ["弱点收割"] }
+
+[events.choices.success]
+text = "新的袭击被截断，工资袋交还给车夫，仍有后续追踪主谋的线索。"
+effects = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "护住战果并克制无把握的追杀冲动"
+cost = { "spirituality" = 3 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 60, "ability_bonus" = { "狩猎" = 5 } }
+facts = [{ "tags" = ["狩猎", "克制欲望"], "cluster" = "红祭司5：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+
+[events.choices.success]
+text = "新的袭击被截断，工资袋交还给车夫，仍有后续追踪主谋的线索。"
+effects = [{ "faction_trust" = { "faction-iron-cross" = 2 }, "contribution" = { "faction-iron-cross" = 3 }, "stats" = { "疲劳" = 4 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -3, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "抛下工资袋对整条街无差别攻击"
+risk = "会放弃既有战术边界，可能损失信任并引来追索。"
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "红祭司5：承担后果", "position" = "主导", "contexts" = ["红祭司5：放弃战术边界"] }]
+
+[events.choices.success]
+text = "你放弃原定边界，冲动确实改变了现场，却把原先可以控制的代价留给自己和旁人。有人记下了你的名字。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4 }, "faction_trust" = { "faction-iron-cross" = -3 }, "heat" = 5 }]
+
+[[events.choices]]
+text = "暂且退出现场并自行支付返程费用"
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明自己暂不承担这次行动，支付返程费用后离开。现场由留下的人继续处理，这次没有形成扮演证据。"
+effects = []
+
+[[events]]
+id = "red-priest-4-p1"
+title = "雨中的缺口"
+text = "护送队被截在泥路上，最前面的两个人已经负伤。与你联结的队员能感到彼此的惊惧，有人请求你把伤害全压给新来的替补。撤退口还在，但必须有人带队转向。昨日立下的轮换约定，此刻第一次需要付出真正代价。"
+category = "实践"
+pathway = "red-priest"
+sequence = 4
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "联结队伍守住缺口并亲自承担压力"
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60, "ability_bonus" = { "指挥" = 5 } }
+facts = [{ "tags" = ["指挥", "守护"], "cluster" = "红祭司4：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+requires = { "abilities_any" = ["军团联结"] }
+
+[events.choices.success]
+text = "队伍保持了联系，伤员被带到退路，承担压力的人也得到实际轮换。"
+effects = [{ "stats" = { "现金" = 60, "疲劳" = 3 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -6, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "指挥轮换并兑现撤出伤员的承诺"
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60, "ability_bonus" = { "指挥" = 5 } }
+facts = [{ "tags" = ["指挥", "履约"], "cluster" = "红祭司4：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+
+[events.choices.success]
+text = "队伍保持了联系，伤员被带到退路，承担压力的人也得到实际轮换。"
+effects = [{ "faction_trust" = { "faction-iron-cross" = 2 }, "contribution" = { "faction-iron-cross" = 3 }, "stats" = { "疲劳" = 4 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -6, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "违背轮换约定把全部伤害推给替补"
+risk = "会放弃既有战术边界，可能损失信任并引来追索。"
+facts = [{ "tags" = ["违约"], "cluster" = "红祭司4：日常应用", "position" = "主导", "contexts" = ["红祭司4：放弃战术边界"] }]
+
+[events.choices.success]
+text = "你放弃原定边界，冲动确实改变了现场，却把原先可以控制的代价留给自己和旁人。有人记下了你的名字。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4 }, "faction_trust" = { "faction-iron-cross" = -3 }, "heat" = 5 }]
+
+[[events.choices]]
+text = "暂且退出现场并自行支付返程费用"
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明自己暂不承担这次行动，支付返程费用后离开。现场由留下的人继续处理，这次没有形成扮演证据。"
+effects = []
+
+[[events]]
+id = "red-priest-4-p2"
+title = "没有回答的联结"
+text = "新队员迟迟没有回应联结，其他人怀疑他打算临阵脱逃。他刚从上一支全灭的小队回来，听见军号便握不稳武器。今晚守桥的职责已经排好，你答应过不会把没有准备的人塞进最前排。桥外的敌人正在试探水深。"
+category = "实践"
+pathway = "red-priest"
+sequence = 4
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "带队承担试探并保护未稳的队员"
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60, "ability_bonus" = { "指挥" = 5 } }
+facts = [{ "tags" = ["指挥", "守护"], "cluster" = "红祭司4：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+requires = { "abilities_any" = ["军团联结"] }
+
+[events.choices.success]
+text = "你把队伍重新排成能相互照看的阵列，新队员完成了真实的协同任务。"
+effects = [{ "stats" = { "现金" = 60, "疲劳" = 3 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -6, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "调整队列兑现先训练再上阵的承诺"
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60, "ability_bonus" = { "指挥" = 5 } }
+facts = [{ "tags" = ["指挥", "履约"], "cluster" = "红祭司4：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+
+[events.choices.success]
+text = "你把队伍重新排成能相互照看的阵列，新队员完成了真实的协同任务。"
+effects = [{ "faction_trust" = { "faction-iron-cross" = 2 }, "contribution" = { "faction-iron-cross" = 3 }, "stats" = { "疲劳" = 4 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -6, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "违背原定安排强迫新队员独自承伤"
+risk = "会放弃既有战术边界，可能损失信任并引来追索。"
+facts = [{ "tags" = ["违约"], "cluster" = "红祭司4：角色边界", "position" = "主导", "contexts" = ["红祭司4：放弃战术边界"] }]
+
+[events.choices.success]
+text = "你放弃原定边界，冲动确实改变了现场，却把原先可以控制的代价留给自己和旁人。有人记下了你的名字。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4 }, "faction_trust" = { "faction-iron-cross" = -3 }, "heat" = 5 }]
+
+[[events.choices]]
+text = "暂且退出现场并自行支付返程费用"
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明自己暂不承担这次行动，支付返程费用后离开。现场由留下的人继续处理，这次没有形成扮演证据。"
+effects = []
+
+[[events]]
+id = "red-priest-4-p3"
+title = "名单上少了一个名字"
+text = "撤退后清点人数，名单比昨天少了一行。负责抄录的人说是笔误，队员却认得那张空床。你答应过不把失联者当作已经交付的损耗。山口还在交火，回去寻找会拖慢行军，也会让所有人看见联结究竟意味着什么。"
+category = "实践"
+pathway = "red-priest"
+sequence = 4
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "组织掩护搜索并保护仍活着的队员"
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60, "ability_bonus" = { "指挥" = 5 } }
+facts = [{ "tags" = ["指挥", "守护"], "cluster" = "红祭司4：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+requires = { "abilities_any" = ["军团联结"] }
+
+[events.choices.success]
+text = "搜索队找到了可核对的撤离痕迹，你把搜救责任和实际伤亡写入军报。"
+effects = [{ "stats" = { "现金" = 60, "疲劳" = 3 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -6, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "指挥接应队履行找回失联者的军约"
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60, "ability_bonus" = { "指挥" = 5 } }
+facts = [{ "tags" = ["指挥", "履约"], "cluster" = "红祭司4：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+
+[events.choices.success]
+text = "搜索队找到了可核对的撤离痕迹，你把搜救责任和实际伤亡写入军报。"
+effects = [{ "faction_trust" = { "faction-iron-cross" = 2 }, "contribution" = { "faction-iron-cross" = 3 }, "stats" = { "疲劳" = 4 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -6, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "违背搜救约定并删除失联者的名字"
+risk = "会放弃既有战术边界，可能损失信任并引来追索。"
+facts = [{ "tags" = ["违约"], "cluster" = "红祭司4：承担后果", "position" = "主导", "contexts" = ["红祭司4：放弃战术边界"] }]
+
+[events.choices.success]
+text = "你放弃原定边界，冲动确实改变了现场，却把原先可以控制的代价留给自己和旁人。有人记下了你的名字。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4 }, "faction_trust" = { "faction-iron-cross" = -3 }, "heat" = 5 }]
+
+[[events.choices]]
+text = "暂且退出现场并自行支付返程费用"
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明自己暂不承担这次行动，支付返程费用后离开。现场由留下的人继续处理，这次没有形成扮演证据。"
+effects = []
+
+[[events]]
+id = "red-priest-3-p1"
+title = "不同步的三面旗"
+text = "三支部队收到的口令来自不同时间，前锋要渡河，后队却准备撤桥。敌军正在上游集结，任何一支单独行动都可能被截断。你掌握聚众的力量，却没有多出一辆粮车。昨日许诺给后队的休整，也正在这一刻到期。"
+category = "实践"
+pathway = "red-priest"
+sequence = 3
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "汇集联络并为三队重新分派战术"
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60, "ability_bonus" = { "指挥" = 5 } }
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "红祭司3：日常应用", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+requires = { "abilities_any" = ["战争聚众"] }
+
+[events.choices.success]
+text = "三面旗重新围绕同一目标行动，粮车进入队列，前锋没有独自渡河。"
+effects = [{ "stats" = { "现金" = 60, "疲劳" = 3 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -6, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "落实轮换军约后指挥预备队接替"
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60, "ability_bonus" = { "指挥" = 5 } }
+facts = [{ "tags" = ["指挥", "履约"], "cluster" = "红祭司3：日常应用", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+
+[events.choices.success]
+text = "三面旗重新围绕同一目标行动，粮车进入队列，前锋没有独自渡河。"
+effects = [{ "faction_trust" = { "faction-iron-cross" = 2 }, "contribution" = { "faction-iron-cross" = 3 }, "stats" = { "疲劳" = 4 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -6, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "违背轮换与补给承诺让后队独守"
+risk = "会放弃既有战术边界，可能损失信任并引来追索。"
+facts = [{ "tags" = ["违约"], "cluster" = "红祭司3：日常应用", "position" = "主导", "contexts" = ["红祭司3：放弃战术边界"] }]
+
+[events.choices.success]
+text = "你放弃原定边界，冲动确实改变了现场，却把原先可以控制的代价留给自己和旁人。有人记下了你的名字。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4 }, "faction_trust" = { "faction-iron-cross" = -3 }, "heat" = 5 }]
+
+[[events.choices]]
+text = "暂且退出现场并自行支付返程费用"
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明自己暂不承担这次行动，支付返程费用后离开。现场由留下的人继续处理，这次没有形成扮演证据。"
+effects = []
+
+[[events]]
+id = "red-priest-3-p2"
+title = "被要求牺牲的侧翼"
+text = "盟军要你把侧翼留在旧阵地，以换取他们声称即将到来的突破。观察员发现对方的预备队根本没有出发。侧翼与你并肩作战数月，按军约应当收到可验证的支援。你可以争取另一个协同方案，也可以用命令掩盖这个缺口。"
+category = "实践"
+pathway = "red-priest"
+sequence = 3
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "核对各队位置并重新部署协同攻势"
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60, "ability_bonus" = { "指挥" = 5 } }
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "红祭司3：角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+requires = { "abilities_any" = ["战争聚众"] }
+
+[events.choices.success]
+text = "你把侧翼接回能够得到支援的位置，联军接受了新的行动时刻表。"
+effects = [{ "stats" = { "现金" = 60, "疲劳" = 3 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -6, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "组织接替力量兑现侧翼的支援军约"
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60, "ability_bonus" = { "指挥" = 5 } }
+facts = [{ "tags" = ["指挥", "履约"], "cluster" = "红祭司3：角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+
+[events.choices.success]
+text = "你把侧翼接回能够得到支援的位置，联军接受了新的行动时刻表。"
+effects = [{ "faction_trust" = { "faction-iron-cross" = 2 }, "contribution" = { "faction-iron-cross" = 3 }, "stats" = { "疲劳" = 4 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -6, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "明知支援不来仍违约把侧翼留下"
+risk = "会放弃既有战术边界，可能损失信任并引来追索。"
+facts = [{ "tags" = ["违约"], "cluster" = "红祭司3：角色边界", "position" = "主导", "contexts" = ["红祭司3：放弃战术边界"] }]
+
+[events.choices.success]
+text = "你放弃原定边界，冲动确实改变了现场，却把原先可以控制的代价留给自己和旁人。有人记下了你的名字。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4 }, "faction_trust" = { "faction-iron-cross" = -3 }, "heat" = 5 }]
+
+[[events.choices]]
+text = "暂且退出现场并自行支付返程费用"
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明自己暂不承担这次行动，支付返程费用后离开。现场由留下的人继续处理，这次没有形成扮演证据。"
+effects = []
+
+[[events]]
+id = "red-priest-3-p3"
+title = "胜仗之后的粮道"
+text = "军报宣布夺下一处据点，运粮队却在昨日失去护送。士兵在空锅旁等新的命令，前线又送来要求追击的急信。你承诺过据点到手就恢复粮道。一次胜仗的余温还在，但任何聚合力量都不能让空袋里生出粮食。"
+category = "实践"
+pathway = "red-priest"
+sequence = 3
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "重排防线和护送队并落实粮道计划"
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60, "ability_bonus" = { "指挥" = 5 } }
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "红祭司3：承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+requires = { "abilities_any" = ["战争聚众"] }
+
+[events.choices.success]
+text = "粮道恢复到可以通行的状态，前线得到真实补给，追击窗口则已经过去。"
+effects = [{ "stats" = { "现金" = 60, "疲劳" = 3 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -6, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "指挥停止追击并兑现恢复补给军约"
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60, "ability_bonus" = { "指挥" = 5 } }
+facts = [{ "tags" = ["指挥", "履约"], "cluster" = "红祭司3：承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+
+[events.choices.success]
+text = "粮道恢复到可以通行的状态，前线得到真实补给，追击窗口则已经过去。"
+effects = [{ "faction_trust" = { "faction-iron-cross" = 2 }, "contribution" = { "faction-iron-cross" = 3 }, "stats" = { "疲劳" = 4 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -6, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "违背补给约定继续让疲惫军队追击"
+risk = "会放弃既有战术边界，可能损失信任并引来追索。"
+facts = [{ "tags" = ["违约"], "cluster" = "红祭司3：承担后果", "position" = "主导", "contexts" = ["红祭司3：放弃战术边界"] }]
+
+[events.choices.success]
+text = "你放弃原定边界，冲动确实改变了现场，却把原先可以控制的代价留给自己和旁人。有人记下了你的名字。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4 }, "faction_trust" = { "faction-iron-cross" = -3 }, "heat" = 5 }]
+
+[[events.choices]]
+text = "暂且退出现场并自行支付返程费用"
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明自己暂不承担这次行动，支付返程费用后离开。现场由留下的人继续处理，这次没有形成扮演证据。"
+effects = []
+
+[[events]]
+id = "red-priest-2-p1"
+title = "河口压低的云"
+text = "河口的敌船等待涨潮，岸上的撤离队却只有一条可用道路。阴云从内陆压来，第一阵逆风已经让帆索绷紧。你能让天气成为威慑，也能使它与队伍行动同步；若只追求最响的雷声，雨水会先淹掉自己承诺保住的路。"
+category = "实践"
+pathway = "red-priest"
+sequence = 2
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "观察风向后以局部雷暴威慑敌船"
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60, "ability_bonus" = { "观察" = 5 } }
+facts = [{ "tags" = ["观察", "威慑"], "cluster" = "红祭司2：日常应用", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+requires = { "abilities_any" = ["战场天气"] }
+
+[events.choices.success]
+text = "敌船没有靠岸，撤离队通过尚能通行的路段，你仍需处理被改变的水位。"
+effects = [{ "stats" = { "现金" = 60, "疲劳" = 3 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -6, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "指挥撤离队按预设雾隙同步通过"
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60, "ability_bonus" = { "指挥" = 5 } }
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "红祭司2：日常应用", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+
+[events.choices.success]
+text = "敌船没有靠岸，撤离队通过尚能通行的路段，你仍需处理被改变的水位。"
+effects = [{ "faction_trust" = { "faction-iron-cross" = 2 }, "contribution" = { "faction-iron-cross" = 3 }, "stats" = { "疲劳" = 4 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -6, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "无视撤离道路放出无目标的暴雨"
+risk = "会放弃既有战术边界，可能损失信任并引来追索。"
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "红祭司2：日常应用", "position" = "主导", "contexts" = ["红祭司2：放弃战术边界"] }]
+
+[events.choices.success]
+text = "你放弃原定边界，冲动确实改变了现场，却把原先可以控制的代价留给自己和旁人。有人记下了你的名字。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4 }, "faction_trust" = { "faction-iron-cross" = -3 }, "heat" = 5 }]
+
+[[events.choices]]
+text = "暂且退出现场并自行支付返程费用"
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明自己暂不承担这次行动，支付返程费用后离开。现场由留下的人继续处理，这次没有形成扮演证据。"
+effects = []
+
+[[events]]
+id = "red-priest-2-p2"
+title = "同一场雪的两端"
+text = "守军请求用暴雪封山，山另一侧却还有与你约好撤离时间的运输队。气象边界在两处营地之间来回移动，任何命令都必须说明何时停雪。士兵仰头等你决定，仿佛天气只是一面新的旗，而不是会吞掉道路的真实力量。"
+category = "实践"
+pathway = "red-priest"
+sequence = 2
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "观察雪线后以可控风墙威慑追兵"
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60, "ability_bonus" = { "观察" = 5 } }
+facts = [{ "tags" = ["观察", "威慑"], "cluster" = "红祭司2：角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+requires = { "abilities_any" = ["战场天气"] }
+
+[events.choices.success]
+text = "风墙限制了追兵，运输队找到约定的通行间隙，雪线停在可识别的边界。"
+effects = [{ "stats" = { "现金" = 60, "疲劳" = 3 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -6, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "安排运输队次序并按计划移动雪线"
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60, "ability_bonus" = { "指挥" = 5 } }
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "红祭司2：角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+
+[events.choices.success]
+text = "风墙限制了追兵，运输队找到约定的通行间隙，雪线停在可识别的边界。"
+effects = [{ "faction_trust" = { "faction-iron-cross" = 2 }, "contribution" = { "faction-iron-cross" = 3 }, "stats" = { "疲劳" = 4 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -6, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "只为展示天威让暴雪覆盖全部山路"
+risk = "会放弃既有战术边界，可能损失信任并引来追索。"
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "红祭司2：角色边界", "position" = "主导", "contexts" = ["红祭司2：放弃战术边界"] }]
+
+[events.choices.success]
+text = "你放弃原定边界，冲动确实改变了现场，却把原先可以控制的代价留给自己和旁人。有人记下了你的名字。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4 }, "faction_trust" = { "faction-iron-cross" = -3 }, "heat" = 5 }]
+
+[[events.choices]]
+text = "暂且退出现场并自行支付返程费用"
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明自己暂不承担这次行动，支付返程费用后离开。现场由留下的人继续处理，这次没有形成扮演证据。"
+effects = []
+
+[[events]]
+id = "red-priest-2-p3"
+title = "被改道的雨"
+text = "上一次调动风雨救下了前线，却让下游村落承受了新的洪水。当地联络员带来水位记录，不肯接受一句天意。军队明日仍要经过那片田地。你可以重新测量并调整天气，也可以统筹路线；洪水不会因为战报写着胜利就退去。"
+category = "实践"
+pathway = "red-priest"
+sequence = 2
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "观察水位并以局部风墙威慑截路者"
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60, "ability_bonus" = { "观察" = 5 } }
+facts = [{ "tags" = ["观察", "威慑"], "cluster" = "红祭司2：承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+requires = { "abilities_any" = ["战场天气"] }
+
+[events.choices.success]
+text = "你把变化后的水位交给联络员，军队按可行路线移动，受灾地得到补给。"
+effects = [{ "stats" = { "现金" = 60, "疲劳" = 3 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -6, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "协调军队绕行并按计划疏导新降雨"
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60, "ability_bonus" = { "指挥" = 5 } }
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "红祭司2：承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+
+[events.choices.success]
+text = "你把变化后的水位交给联络员，军队按可行路线移动，受灾地得到补给。"
+effects = [{ "faction_trust" = { "faction-iron-cross" = 2 }, "contribution" = { "faction-iron-cross" = 3 }, "stats" = { "疲劳" = 4 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -6, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "掩盖失误而继续扩大无目标的降雨"
+risk = "会放弃既有战术边界，可能损失信任并引来追索。"
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "红祭司2：承担后果", "position" = "主导", "contexts" = ["红祭司2：放弃战术边界"] }]
+
+[events.choices.success]
+text = "你放弃原定边界，冲动确实改变了现场，却把原先可以控制的代价留给自己和旁人。有人记下了你的名字。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4 }, "faction_trust" = { "faction-iron-cross" = -3 }, "heat" = 5 }]
+
+[[events.choices]]
+text = "暂且退出现场并自行支付返程费用"
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明自己暂不承担这次行动，支付返程费用后离开。现场由留下的人继续处理，这次没有形成扮演证据。"
+effects = []
+
+[[events]]
+id = "red-priest-1-p1"
+title = "不肯降旗的堡垒"
+text = "战线已经越过堡垒，守军仍控制着两条交通线。他们拒绝承认你的新辖区，也不相信军使送去的受降条件。外围村庄开始断粮，你的军团要求立即破城。征服可以使人畏惧，却不能把地图上的颜色自动变成持续有效的控制。"
+category = "实践"
+pathway = "red-priest"
+sequence = 1
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "指挥封锁关键通道并组织接管计划"
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60, "ability_bonus" = { "指挥" = 5 } }
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "红祭司1：日常应用", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+requires = { "abilities_any" = ["征服意志"] }
+
+[events.choices.success]
+text = "堡垒接受实际接管，交通线恢复开放；你留下的驻守责任不会自行消失。"
+effects = [{ "stats" = { "现金" = 60, "疲劳" = 3 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -6, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "以权柄威慑守军并兑现受降保障"
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60, "ability_bonus" = { "威慑" = 5 } }
+facts = [{ "tags" = ["威慑", "履约"], "cluster" = "红祭司1：日常应用", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+
+[events.choices.success]
+text = "堡垒接受实际接管，交通线恢复开放；你留下的驻守责任不会自行消失。"
+effects = [{ "faction_trust" = { "faction-iron-cross" = 2 }, "contribution" = { "faction-iron-cross" = 3 }, "stats" = { "疲劳" = 4 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -6, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "诱其降旗后违背事先公开的保障"
+risk = "会放弃既有战术边界，可能损失信任并引来追索。"
+facts = [{ "tags" = ["违约"], "cluster" = "红祭司1：日常应用", "position" = "主导", "contexts" = ["红祭司1：放弃战术边界"] }]
+
+[events.choices.success]
+text = "你放弃原定边界，冲动确实改变了现场，却把原先可以控制的代价留给自己和旁人。有人记下了你的名字。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4 }, "faction_trust" = { "faction-iron-cross" = -3 }, "heat" = 5 }]
+
+[[events.choices]]
+text = "暂且退出现场并自行支付返程费用"
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明自己暂不承担这次行动，支付返程费用后离开。现场由留下的人继续处理，这次没有形成扮演证据。"
+effects = []
+
+[[events]]
+id = "red-priest-1-p2"
+title = "臣服并非祈祷"
+text = "新接受控制的城镇照例敲钟，广场上的人却只看着军靴。部下提议把所有居民记为你的信徒，以便庆祝征服。城议会仍在要求你兑现粮食通行条款。这里已有服从，但每一次命令都在提醒你，恐惧与认同并不是一回事。"
+category = "实践"
+pathway = "red-priest"
+sequence = 1
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "指挥交接防务并制定可执行的接管计划"
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60, "ability_bonus" = { "指挥" = 5 } }
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "红祭司1：角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+requires = { "abilities_any" = ["征服意志"] }
+
+[events.choices.success]
+text = "接管职责被实际分派，粮车进入城中；服从者的名字没有被冒记为信徒。"
+effects = [{ "stats" = { "现金" = 60, "疲劳" = 3 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -6, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "保持威慑同时履行粮食通行承诺"
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60, "ability_bonus" = { "威慑" = 5 } }
+facts = [{ "tags" = ["威慑", "履约"], "cluster" = "红祭司1：角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+
+[events.choices.success]
+text = "接管职责被实际分派，粮车进入城中；服从者的名字没有被冒记为信徒。"
+effects = [{ "faction_trust" = { "faction-iron-cross" = 2 }, "contribution" = { "faction-iron-cross" = 3 }, "stats" = { "疲劳" = 4 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -6, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "违背通行军约并封锁居民的粮车"
+risk = "会放弃既有战术边界，可能损失信任并引来追索。"
+facts = [{ "tags" = ["违约"], "cluster" = "红祭司1：角色边界", "position" = "主导", "contexts" = ["红祭司1：放弃战术边界"] }]
+
+[events.choices.success]
+text = "你放弃原定边界，冲动确实改变了现场，却把原先可以控制的代价留给自己和旁人。有人记下了你的名字。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4 }, "faction_trust" = { "faction-iron-cross" = -3 }, "heat" = 5 }]
+
+[[events.choices]]
+text = "暂且退出现场并自行支付返程费用"
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明自己暂不承担这次行动，支付返程费用后离开。现场由留下的人继续处理，这次没有形成扮演证据。"
+effects = []
+
+[[events]]
+id = "red-priest-1-p3"
+title = "重新升起的旧旗"
+text = "你离开的第二个月，边地再次升起旧旗。驻军声称是当地人忘恩，收到的账册却显示粮税超过了受降条款。你能够迅速压下抵抗，也必须决定如何处置以你名义下令的人。若只留下更大的恐惧，下次升旗时未必还会有人报告。"
+category = "实践"
+pathway = "red-priest"
+sequence = 1
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "指挥切断叛军补给并重建接管秩序"
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60, "ability_bonus" = { "指挥" = 5 } }
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "红祭司1：承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+requires = { "abilities_any" = ["征服意志"] }
+
+[events.choices.success]
+text = "抵抗被压回可控制的范围，错误征收得到纠正，驻军接受了明确的新职责。"
+effects = [{ "stats" = { "现金" = 60, "疲劳" = 3 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -6, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "威慑抵抗者并履行纠正超额征收的军约"
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60, "ability_bonus" = { "威慑" = 5 } }
+facts = [{ "tags" = ["威慑", "履约"], "cluster" = "红祭司1：承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+
+[events.choices.success]
+text = "抵抗被压回可控制的范围，错误征收得到纠正，驻军接受了明确的新职责。"
+effects = [{ "faction_trust" = { "faction-iron-cross" = 2 }, "contribution" = { "faction-iron-cross" = 3 }, "stats" = { "疲劳" = 4 } }]
+
+[events.choices.failure]
+text = "行动已按安排展开，现场变化却快于判断，目标没能达成。你保留了真实经过，也承担了这次尝试的损失。"
+effects = [{ "stats" = { "生命" = -6, "疲劳" = 6 }, "heat" = 2 }]
+
+[[events.choices]]
+text = "明知条款遭破坏仍公开违背受降军约"
+risk = "会放弃既有战术边界，可能损失信任并引来追索。"
+facts = [{ "tags" = ["违约"], "cluster" = "红祭司1：承担后果", "position" = "主导", "contexts" = ["红祭司1：放弃战术边界"] }]
+
+[events.choices.success]
+text = "你放弃原定边界，冲动确实改变了现场，却把原先可以控制的代价留给自己和旁人。有人记下了你的名字。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4 }, "faction_trust" = { "faction-iron-cross" = -3 }, "heat" = 5 }]
+
+[[events.choices]]
+text = "暂且退出现场并自行支付返程费用"
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明自己暂不承担这次行动，支付返程费用后离开。现场由留下的人继续处理，这次没有形成扮演证据。"
+effects = []
+
+[[materials]]
+id = "red-priest-9-main"
+name = "猎人非凡特性"
+role = "主材料"
+description = "猎人纯特性一份。器官替代方案为血腥红栗与活化沼泽结晶；本条只实例化特性方案。"
+pathway = "red-priest"
+sequence = 9
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-iron-cross" }]
+tradable = true
+
+[[materials]]
+id = "red-priest-8-main"
+name = "挑衅者非凡特性"
+role = "主材料"
+description = "挑衅者纯特性一份；器官替代原料为恶臭花群根茎与尖齿鹦鹉舌头。"
+pathway = "red-priest"
+sequence = 8
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-iron-cross" }]
+tradable = true
+
+[[materials]]
+id = "red-priest-7-main"
+name = "纵火家非凡特性"
+role = "主材料"
+description = "纵火家纯特性一份；器官替代原料为火蝾螈腺体与岩浆精灵核心。"
+pathway = "red-priest"
+sequence = 7
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-iron-cross" }]
+tradable = true
+
+[[materials]]
+id = "red-priest-6-main"
+name = "阴谋家非凡特性"
+role = "主材料"
+description = "阴谋家纯特性一份；器官替代原料为黑狩蛛复眼与斯芬克斯大脑，中文名待核。"
+pathway = "red-priest"
+sequence = 6
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-iron-cross" }]
+tradable = true
+
+[[materials]]
+id = "red-priest-5-main"
+name = "收割者非凡特性"
+role = "主材料"
+description = "收割者纯特性一份；器官替代原料为灰色魔狼前爪与丛林猎人舌头，中文名待核。"
+pathway = "red-priest"
+sequence = 5
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-iron-cross" }]
+tradable = true
+
+[[materials]]
+id = "red-priest-4-main"
+name = "铁血骑士非凡特性"
+role = "主材料"
+description = "具名持有者：索伦封存物「焦骨长剑」，存于特里尔家族地窖，含一份铁血骑士。原主人为原创阵亡军官奥古斯特·维恩。两条路线领取同物；岩浆巨人核心与灾祸之石的器官方案仅作资料记录。"
+pathway = "red-priest"
+sequence = 4
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "red-priest-4-search" }, { "kind" = "死亡回收", "target" = "red-priest-4-search" }]
+tradable = false
+
+[[materials]]
+id = "red-priest-3-main"
+name = "战争主教非凡特性"
+role = "主材料"
+description = "具名持有者：艾因霍恩封存物「无声军旗」，存于费萨克边境旧军库，含一份战争主教。原主人为原创阵亡军官叶戈尔·沃尔克。两条路线领取同物；双极半人马心脏与战争彗星核心的器官方案仅作资料记录。"
+pathway = "red-priest"
+sequence = 3
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "red-priest-3-search" }, { "kind" = "死亡回收", "target" = "red-priest-3-search" }]
+tradable = false
+
+[[materials]]
+id = "red-priest-2-main"
+name = "天气术士非凡特性"
+role = "主材料"
+description = "具名持有者：图铎遗留「冻雷棱柱」，存于第四纪元特里尔撤离廊，由图铎遗产线保管，含一份天气术士。双路线领取同物；气象巨人头骨与雾水母核心的古代方案不在本局生成新生物。"
+pathway = "red-priest"
+sequence = 2
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "red-priest-2-search" }, { "kind" = "死亡回收", "target" = "red-priest-2-search" }]
+tradable = false
+
+[[materials]]
+id = "red-priest-1-main"
+name = "征服者非凡特性"
+role = "主材料"
+description = "架空持有快照共三份：甲为索伦封存物「裂冠」，乙为艾因霍恩封存物「铁誓冠」，丙为图铎地下封存物「血旌冠」。甲仅材料搜寻交付一份，乙丙仅神位第五步交付两份。全部受历史军约封锁；梅迪奇竞争但未额外持有第四份。"
+pathway = "red-priest"
+sequence = 1
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "red-priest-1-search" }, { "kind" = "死亡回收", "target" = "red-priest-1-search" }]
+tradable = false
+
+[[materials]]
+id = "red-priest-uniqueness"
+name = "红祭司唯一性"
+role = "主材料"
+description = "唯一持有者为图铎封存物「无主铁冠」，与血旌冠分别存于特里尔地下两柜。架空归属，原著1349年位置待核。只在神位第五步转移一次，不称作序列零特性。"
+pathway = "red-priest"
+sequence = 0
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "red-priest-throne" }]
+tradable = false
+
+[[materials]]
+id = "aux-red-priest-9-kit"
+name = "猎人草本辅材包"
+role = "辅助材料"
+description = "一包为一次配方完整规格：红栗花一朵、白杨树叶粉末五克、罗勒十克；另列红葡萄酒八十毫升。"
+price_pence = 48
+shelf_life_days = 30
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-iron-cross" }]
+tradable = true
+
+[[materials]]
+id = "aux-red-priest-8-kit"
+name = "挑衅者植物辅材包"
+role = "辅助材料"
+description = "一包为一次配方完整规格：忍冬花纯露十滴、葡萄藤粉末五克、水蕨草粉末十克；另列谷物蒸馏酒五十毫升。蒸馏酒的谷物来源为原创游戏化配方适配。"
+price_pence = 72
+shelf_life_days = 30
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-iron-cross" }]
+tradable = true
+
+[[materials]]
+id = "aux-red-priest-7-kit"
+name = "纵火家调和辅材包"
+role = "辅助材料"
+description = "一包为一次配方完整规格：火蝾螈血液五十毫升、岩浆辉石粉末十克、红冠凤仙草粉末十克、圣星百合纯露十滴；组织存料已鉴定不含额外特性。"
+price_pence = 120
+shelf_life_days = 30
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-iron-cross" }]
+tradable = true
+
+[[materials]]
+id = "aux-red-priest-6-kit"
+name = "阴谋家生物辅材包"
+role = "辅助材料"
+description = "一包为一次配方完整规格：黑狩蛛毒腺一个、斯芬克斯血液八十毫升，另用共享琥珀粉十克；存料不含特性，名称与完整配方细节待核。"
+price_pence = 180
+shelf_life_days = 30
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-iron-cross" }]
+tradable = true
+
+[[materials]]
+id = "aux-red-priest-5-kit"
+name = "收割者调和辅材包"
+role = "辅助材料"
+description = "一包为一次配方完整规格：灰色魔狼血八十毫升、丛林猎人獠牙两颗、彩须角蜥毒液十滴、鹅耳枥精油十滴；中文专名待核，动物部位已鉴定不含额外特性。"
+price_pence = 240
+shelf_life_days = 30
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-iron-cross" }]
+tradable = true
+
+[[materials]]
+id = "aux-red-priest-4-kit"
+name = "铁血骑士战场辅材包"
+role = "辅助材料"
+description = "一包为一次配方完整规格：沸腾岩浆八十毫升、灾祸之石污染植物粉二十克、大型战场浸兵血土二十克、橡子一枚；项目交付封存料，使用时复温，不从植物粉额外生成特性。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "red-priest-4-search" }]
+tradable = false
+
+[[materials]]
+id = "aux-red-priest-3-kit"
+name = "战争主教彗星辅材包"
+role = "辅助材料"
+description = "一包为一次配方完整规格：双极半人马血一百毫升、战争彗星碎屑一克、血图铎鸢尾一株、火焰巨树皮八克。碎屑一克是原创游戏化配方计量，中文专名待核，存料不含特性。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "red-priest-3-search" }]
+tradable = false
+
+[[materials]]
+id = "aux-red-priest-2-kit"
+name = "天气术士气象辅材包"
+role = "辅助材料"
+description = "一包为一次配方完整规格：三种极端天气死者血各三十毫升、原天气术士遗存头发五百根、已剥离特性结晶五颗、雷击树枝一段、当地初雪融水二十毫升。以同阶遗存替代灭绝生物部位的形态待核，封存规格为原创游戏化配方。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "red-priest-2-search" }]
+tradable = false
+
+[[materials]]
+id = "aux-red-priest-1-kit"
+name = "征服者军约辅材包"
+role = "辅助材料"
+description = "一包为一次配方完整规格：已分离的征服者特性污染液九十毫升、真实王冠一顶、本人团队每位成员指尖血一滴、九名至少圣者位格强敌的头颅。遗骸在本局征服战争取得，其特性归盟方，不额外发九份主材。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "red-priest-1-ritual" }]
+tradable = false
+
+[[materials]]
+id = "aux-red-priest-0-kit"
+name = "国度的镜界深层投影"
+role = "辅助材料"
+description = "一包为一次配方完整规格：本人国度在镜中世界的深层投影一份，是仪式媒介，不复制唯一性或领土。由成神仪式的具名镜界护送者封存，一次交付；封装和时效为原创游戏化配方。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "red-priest-apotheosis" }]
+tradable = false
+
+[[formulas]]
+id = "red-priest-9"
+pathway = "red-priest"
+sequence = 9
+main = { "red-priest-9-main" = 1 }
+auxiliary = { "aux-red-priest-9-kit" = 1, "aux-red-wine" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-iron-cross" }]
+note = "采用同阶纯特性替代器官方案。规格见辅材包；一单位共享酒按本方量取八十或五十毫升，一单位琥珀粉量取十克，余额留供应端。耐热封口容器、调配室净检和组合包装为原创游戏化配方适配。资料经读者整理核对，原章及作者原帖待核。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "red-priest-8"
+pathway = "red-priest"
+sequence = 8
+main = { "red-priest-8-main" = 1 }
+auxiliary = { "aux-red-priest-8-kit" = 1, "aux-grain-spirit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-iron-cross" }]
+note = "采用同阶纯特性替代器官方案。规格见辅材包；一单位共享酒按本方量取八十或五十毫升，一单位琥珀粉量取十克，余额留供应端。耐热封口容器、调配室净检和组合包装为原创游戏化配方适配。资料经读者整理核对，原章及作者原帖待核。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "red-priest-7"
+pathway = "red-priest"
+sequence = 7
+main = { "red-priest-7-main" = 1 }
+auxiliary = { "aux-red-priest-7-kit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-iron-cross" }]
+note = "采用同阶纯特性替代器官方案。规格见辅材包；一单位共享酒按本方量取八十或五十毫升，一单位琥珀粉量取十克，余额留供应端。耐热封口容器、调配室净检和组合包装为原创游戏化配方适配。资料经读者整理核对，原章及作者原帖待核。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "red-priest-6"
+pathway = "red-priest"
+sequence = 6
+main = { "red-priest-6-main" = 1 }
+auxiliary = { "aux-red-priest-6-kit" = 1, "aux-amber" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-iron-cross" }]
+note = "采用同阶纯特性替代器官方案。规格见辅材包；一单位共享酒按本方量取八十或五十毫升，一单位琥珀粉量取十克，余额留供应端。耐热封口容器、调配室净检和组合包装为原创游戏化配方适配。资料经读者整理核对，原章及作者原帖待核。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "red-priest-5"
+pathway = "red-priest"
+sequence = 5
+main = { "red-priest-5-main" = 1 }
+auxiliary = { "aux-red-priest-5-kit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-iron-cross" }]
+note = "采用同阶纯特性替代器官方案。规格见辅材包；一单位共享酒按本方量取八十或五十毫升，一单位琥珀粉量取十克，余额留供应端。耐热封口容器、调配室净检和组合包装为原创游戏化配方适配。资料经读者整理核对，原章及作者原帖待核。"
+kind = "魔药配方"
+ritual = "red-priest-5-ritual"
+
+[[formulas]]
+id = "red-priest-4"
+pathway = "red-priest"
+sequence = 4
+main = { "red-priest-4-main" = 1 }
+auxiliary = { "aux-red-priest-4-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "red-priest-4-search" }, { "kind" = "死亡回收", "target" = "red-priest-4-search" }]
+note = "采用同阶纯特性替代器官方案。规格见辅材包；一单位共享酒按本方量取八十或五十毫升，一单位琥珀粉量取十克，余额留供应端。耐热封口容器、调配室净检和组合包装为原创游戏化配方适配。资料经读者整理核对，原章及作者原帖待核。"
+kind = "魔药配方"
+ritual = "red-priest-4-ritual"
+
+[[formulas]]
+id = "red-priest-3"
+pathway = "red-priest"
+sequence = 3
+main = { "red-priest-3-main" = 1 }
+auxiliary = { "aux-red-priest-3-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "red-priest-3-search" }, { "kind" = "死亡回收", "target" = "red-priest-3-search" }]
+note = "采用同阶纯特性替代器官方案。规格见辅材包；一单位共享酒按本方量取八十或五十毫升，一单位琥珀粉量取十克，余额留供应端。耐热封口容器、调配室净检和组合包装为原创游戏化配方适配。资料经读者整理核对，原章及作者原帖待核。"
+kind = "魔药配方"
+ritual = "red-priest-3-ritual"
+
+[[formulas]]
+id = "red-priest-2"
+pathway = "red-priest"
+sequence = 2
+main = { "red-priest-2-main" = 1 }
+auxiliary = { "aux-red-priest-2-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "red-priest-2-search" }, { "kind" = "死亡回收", "target" = "red-priest-2-search" }]
+note = "采用同阶纯特性替代器官方案。规格见辅材包；一单位共享酒按本方量取八十或五十毫升，一单位琥珀粉量取十克，余额留供应端。耐热封口容器、调配室净检和组合包装为原创游戏化配方适配。资料经读者整理核对，原章及作者原帖待核。"
+kind = "魔药配方"
+ritual = "red-priest-2-ritual"
+
+[[formulas]]
+id = "red-priest-1"
+pathway = "red-priest"
+sequence = 1
+main = { "red-priest-1-main" = 1 }
+auxiliary = { "aux-red-priest-1-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "red-priest-1-search" }, { "kind" = "死亡回收", "target" = "red-priest-1-search" }]
+note = "采用同阶纯特性替代器官方案。规格见辅材包；一单位共享酒按本方量取八十或五十毫升，一单位琥珀粉量取十克，余额留供应端。耐热封口容器、调配室净检和组合包装为原创游戏化配方适配。资料经读者整理核对，原章及作者原帖待核。"
+kind = "魔药配方"
+ritual = "red-priest-1-ritual"
+
+[[formulas]]
+id = "red-priest-0"
+pathway = "red-priest"
+sequence = 0
+main = { "red-priest-1-main" = 2, "red-priest-uniqueness" = 1 }
+auxiliary = { "aux-red-priest-0-kit" = 1, "aux-red-priest-window-seal" = 1 }
+channels = [{ "kind" = "组织兑换", "target" = "faction-sauron" }, { "kind" = "组织兑换", "target" = "faction-einhorn" }]
+note = "体内已有一份征服者，只投入另外两份与唯一性，不创造序列零特性。国度深层镜像封装为原创游戏化配方适配。大陆战争仪式完成后，由神位链发放原创普通窗口封签一枚，开启最终调配和服药窗口；项目不直接授予真神。"
+kind = "魔药配方"
+ritual = "red-priest-apotheosis"
+
+[[events]]
+id = "red-priest-7-a1-use"
+title = "暗渠中的火鸦"
+text = "地下公共通道有一段照明熄灭，三名搬运工困在岔路后。通道看守提供了入口和返回标记，但拒绝让人靠近深层墓穴。你可以让受控火鸦照出路口，也可以留在地面支付普通接应费用。潮湿石壁仍会把声音传向不明的方向。"
+category = "行动"
+weight = 10
+cooldown_days = 7
+pathway = "red-priest"
+sequence = 7
+action = "定向调查"
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 7 }
+
+[[events.choices]]
+text = "借受控火鸦照明并引导搬运工返回"
+requires = { "abilities_any" = ["火焰塑形"] }
+cost = { "spirituality" = 5 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "威慑" = 5 } }
+
+[events.choices.success]
+text = "火光沿已核验的标记前进，搬运工回到入口。你没有因此获得深层墓穴的通行权。"
+effects = [{ "stats" = { "现金" = 36, "疲劳" = 3 }, "faction_trust" = { "faction-sauron" = 2 } }]
+
+[events.choices.failure]
+text = "你实施了明确范围的干预，局势却没有按预期改变。灵性已经付出，现场仍需其他参与者接手。"
+effects = [{ "stats" = { "疲劳" = 8 }, "heat" = 3 }]
+
+[[events.choices]]
+text = "支付普通接应费用并把现场交还负责人"
+cost = { "cash" = 60 }
+
+[events.choices.success]
+text = "你交付了替代接应的费用，没有施展超凡干预。负责人继续处理现场，也不把未发生的行动记作神迹。"
+effects = []
+
+[[events]]
+id = "red-priest-2-a1-use"
+title = "将风暴留在海面"
+text = "一支沿岸运输队请求你推迟风暴登陆，现有防线只够再支撑半天。观察员已经测过潮位，船只也停在可见的水域。改变云层能给他们时间，却会把风压留在另一片海面。你必须明确这次调整的范围和什么时候结束。"
+category = "行动"
+weight = 10
+cooldown_days = 7
+pathway = "red-priest"
+sequence = 2
+action = "定向调查"
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 2 }
+
+[[events.choices]]
+text = "改变局部风向为运输队争取撤离"
+requires = { "abilities_any" = ["战场天气"] }
+cost = { "spirituality" = 20 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60, "ability_bonus" = { "威慑" = 5 } }
+
+[events.choices.success]
+text = "运输队在风向改变的间隙完成撤离。新的降雨压低了沿岸供应，救援没有消除全部代价。"
+effects = [{ "region_state" = { "秩序" = 2, "供应" = -1 }, "contribution" = { "faction-iron-cross" = 10 }, "stats" = { "疲劳" = 8 } }]
+
+[events.choices.failure]
+text = "你实施了明确范围的干预，局势却没有按预期改变。灵性已经付出，现场仍需其他参与者接手。"
+effects = [{ "stats" = { "疲劳" = 8 }, "heat" = 3 }]
+
+[[events.choices]]
+text = "支付普通接应费用并把现场交还负责人"
+cost = { "cash" = 60 }
+
+[events.choices.success]
+text = "你交付了替代接应的费用，没有施展超凡干预。负责人继续处理现场，也不把未发生的行动记作神迹。"
+effects = []
+
+[[events]]
+id = "red-priest-0-a1-use"
+title = "停战线上的祈求"
+text = "两支仍以你的名义作战的军团同时请求援助，一边要求报复，另一边请求接回伤员。他们的军约都留有你的印记。作为战争之神，你可以为这段冲突确立边界，也可以让战线继续扩张。神性会放大每道命令，却不会替你记住最初的承诺。"
+category = "行动"
+weight = 10
+cooldown_days = 7
+pathway = "red-priest"
+sequence = 0
+action = "拜访交涉"
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 0 }
+
+[[events.choices]]
+text = "回应军约并以神权划定撤离战线"
+requires = { "abilities_any" = ["战争神职"] }
+cost = { "spirituality" = 30 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60, "ability_bonus" = { "指挥" = 5 } }
+
+[events.choices.success]
+text = "神权为双方划出了可执行的撤离线，伤员得到接回。你仍承担军约，并记得承诺时使用的姓名。"
+effects = [{ "region_state" = { "战争" = -3, "秩序" = 2 }, "stats" = { "失控负荷" = -50, "疲劳" = 5 } }]
+
+[events.choices.failure]
+text = "你实施了明确范围的干预，局势却没有按预期改变。灵性已经付出，现场仍需其他参与者接手。"
+effects = [{ "stats" = { "疲劳" = 8 }, "heat" = 3 }]
+
+[[events.choices]]
+text = "支付普通接应费用并把现场交还负责人"
+cost = { "cash" = 60 }
+
+[events.choices.success]
+text = "你交付了替代接应的费用，没有施展超凡干预。负责人继续处理现场，也不把未发生的行动记作神迹。"
+effects = []
+
+[[events]]
+id = "red-priest-4-search-route"
+title = "同一件遗留的两条路"
+text = "索伦家封存室保存着具名遗留「焦骨长剑」，封存记录标明它的前任与真实组成。家族愿意审核交换条件，旧时的战场回收文书也提供另一条入口。两条路线指向同一件物品，登记员把空白领取栏放在你面前，要求先说清由谁承担检查和迁移责任。"
+category = "链"
+weight = 0
+cooldown_days = 7
+
+[[events.choices]]
+text = "通过家族文书交换取得合法回收权限"
+cost = { "cash" = 600 }
+
+[events.choices.success]
+text = "保管者接受文书交换，登记了你对这件遗留的回收权限。实体仍在原柜中，尚未发生转移。"
+effects = [{ "credentials" = ["红祭司：4回收渠道"], "faction_trust" = { "faction-sauron" = 2 } }]
+
+[[events.choices]]
+text = "沿历史回收记录核对原柜和遗骸标记"
+cost = { "spirituality" = 10 }
+
+[events.choices.success]
+text = "你核对了原柜与死亡回收记录，确定两条线索属于同一遗留。迁移还需要下一阶段的现场检查。"
+effects = [{ "credentials" = ["红祭司：4回收渠道"], "stats" = { "疲劳" = 8 } }]
+
+[[projects]]
+id = "red-priest-4-search"
+name = "回收焦骨长剑"
+category = "材料搜寻"
+description = "原创游戏化。具名对象为索伦家封存室保管的「焦骨长剑」，两条路线只改变接近手段，不复制资源；项目不可重复，完成时才交付。序列一仅交付甲份裂冠。"
+pathway = "red-priest"
+entry = { "sequence_at_most" = 5, "flags_none" = ["红祭司：4主材已领取"], "locations" = ["trier"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "锁定原柜"
+days = 1
+text = "核实持有者、组成和上次封存记录；选择组织交涉或历史死亡回收路线。"
+event = "red-priest-4-search-route"
+
+[[projects.stages]]
+name = "准备封存与迁移"
+days = 7
+text = "准备费仅覆盖迁移容器；历史文书不等于实体已经到手。"
+start = { "credentials_all" = ["红祭司：4回收渠道"], "flags_none" = ["红祭司：4主材已领取"] }
+upfront = { "cash" = 120 }
+
+[[projects.stages]]
+name = "检查并取得现场控制"
+days = 1
+text = "检查封印与残留。失手不生成材料，只留下同一目标的反查线索。"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "heat" = 10, "clues" = ["焦骨长剑的检验封条需要重新核查；重试仍绑定同物。"] }]
+
+[[projects.stages]]
+name = "登记并交付同一份遗留"
+days = 1
+text = "核对未领取标记后原柜注销，移交特性和已备齐辅材；不另发击杀掉落。"
+start = { "flags_none" = ["红祭司：4主材已领取"] }
+completion = [{ "add_items" = { "red-priest-4-main" = 1, "aux-red-priest-4-kit" = 1 }, "set_flags" = ["红祭司：4主材已领取"], "knowledge" = { "red-priest-4" = "完整未鉴定" } }]
+
+[[events]]
+id = "red-priest-3-search-route"
+title = "同一件遗留的两条路"
+text = "艾因霍恩旧军库保存着具名遗留「无声军旗」，封存记录标明它的前任与真实组成。家族愿意审核交换条件，旧时的战场回收文书也提供另一条入口。两条路线指向同一件物品，登记员把空白领取栏放在你面前，要求先说清由谁承担检查和迁移责任。"
+category = "链"
+weight = 0
+cooldown_days = 7
+
+[[events.choices]]
+text = "通过家族文书交换取得合法回收权限"
+cost = { "cash" = 600 }
+
+[events.choices.success]
+text = "保管者接受文书交换，登记了你对这件遗留的回收权限。实体仍在原柜中，尚未发生转移。"
+effects = [{ "credentials" = ["红祭司：3回收渠道"], "faction_trust" = { "faction-einhorn" = 2 } }]
+
+[[events.choices]]
+text = "沿历史回收记录核对原柜和遗骸标记"
+cost = { "spirituality" = 10 }
+
+[events.choices.success]
+text = "你核对了原柜与死亡回收记录，确定两条线索属于同一遗留。迁移还需要下一阶段的现场检查。"
+effects = [{ "credentials" = ["红祭司：3回收渠道"], "stats" = { "疲劳" = 8 } }]
+
+[[projects]]
+id = "red-priest-3-search"
+name = "回收无声军旗"
+category = "材料搜寻"
+description = "原创游戏化。具名对象为艾因霍恩旧军库保管的「无声军旗」，两条路线只改变接近手段，不复制资源；项目不可重复，完成时才交付。序列一仅交付甲份裂冠。"
+pathway = "red-priest"
+entry = { "sequence_at_most" = 4, "flags_none" = ["红祭司：3主材已领取"], "locations" = ["feysac-border"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "锁定原柜"
+days = 1
+text = "核实持有者、组成和上次封存记录；选择组织交涉或历史死亡回收路线。"
+event = "red-priest-3-search-route"
+
+[[projects.stages]]
+name = "准备封存与迁移"
+days = 7
+text = "准备费仅覆盖迁移容器；历史文书不等于实体已经到手。"
+start = { "credentials_all" = ["红祭司：3回收渠道"], "flags_none" = ["红祭司：3主材已领取"] }
+upfront = { "cash" = 120 }
+
+[[projects.stages]]
+name = "检查并取得现场控制"
+days = 1
+text = "检查封印与残留。失手不生成材料，只留下同一目标的反查线索。"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "heat" = 10, "clues" = ["无声军旗的检验封条需要重新核查；重试仍绑定同物。"] }]
+
+[[projects.stages]]
+name = "登记并交付同一份遗留"
+days = 1
+text = "核对未领取标记后原柜注销，移交特性和已备齐辅材；不另发击杀掉落。"
+start = { "flags_none" = ["红祭司：3主材已领取"] }
+completion = [{ "add_items" = { "red-priest-3-main" = 1, "aux-red-priest-3-kit" = 1 }, "set_flags" = ["红祭司：3主材已领取"], "knowledge" = { "red-priest-3" = "完整未鉴定" } }]
+
+[[events]]
+id = "red-priest-2-search-route"
+title = "同一件遗留的两条路"
+text = "图铎撤离廊保存着具名遗留「冻雷棱柱」，封存记录标明它的前任与真实组成。家族愿意审核交换条件，旧时的战场回收文书也提供另一条入口。两条路线指向同一件物品，登记员把空白领取栏放在你面前，要求先说清由谁承担检查和迁移责任。"
+category = "链"
+weight = 0
+cooldown_days = 7
+
+[[events.choices]]
+text = "通过家族文书交换取得合法回收权限"
+cost = { "cash" = 600 }
+
+[events.choices.success]
+text = "保管者接受文书交换，登记了你对这件遗留的回收权限。实体仍在原柜中，尚未发生转移。"
+effects = [{ "credentials" = ["红祭司：2回收渠道"], "faction_trust" = { "faction-einhorn" = 2 } }]
+
+[[events.choices]]
+text = "沿历史回收记录核对原柜和遗骸标记"
+cost = { "spirituality" = 10 }
+
+[events.choices.success]
+text = "你核对了原柜与死亡回收记录，确定两条线索属于同一遗留。迁移还需要下一阶段的现场检查。"
+effects = [{ "credentials" = ["红祭司：2回收渠道"], "stats" = { "疲劳" = 8 } }]
+
+[[projects]]
+id = "red-priest-2-search"
+name = "回收冻雷棱柱"
+category = "材料搜寻"
+description = "原创游戏化。具名对象为图铎撤离廊保管的「冻雷棱柱」，两条路线只改变接近手段，不复制资源；项目不可重复，完成时才交付。序列一仅交付甲份裂冠。"
+pathway = "red-priest"
+entry = { "sequence_at_most" = 3, "flags_none" = ["红祭司：2主材已领取"], "locations" = ["trier-fourth-epoch"], "abilities_any" = ["第四纪遗迹往返"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "锁定原柜"
+days = 1
+text = "核实持有者、组成和上次封存记录；选择组织交涉或历史死亡回收路线。"
+event = "red-priest-2-search-route"
+
+[[projects.stages]]
+name = "准备封存与迁移"
+days = 7
+text = "准备费仅覆盖迁移容器；历史文书不等于实体已经到手。"
+start = { "credentials_all" = ["红祭司：2回收渠道"], "flags_none" = ["红祭司：2主材已领取"] }
+upfront = { "cash" = 120 }
+
+[[projects.stages]]
+name = "检查并取得现场控制"
+days = 1
+text = "检查封印与残留。失手不生成材料，只留下同一目标的反查线索。"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "heat" = 10, "clues" = ["冻雷棱柱的检验封条需要重新核查；重试仍绑定同物。"] }]
+
+[[projects.stages]]
+name = "登记并交付同一份遗留"
+days = 1
+text = "核对未领取标记后原柜注销，移交特性和已备齐辅材；不另发击杀掉落。"
+start = { "flags_none" = ["红祭司：2主材已领取"] }
+completion = [{ "add_items" = { "red-priest-2-main" = 1, "aux-red-priest-2-kit" = 1 }, "set_flags" = ["红祭司：2主材已领取"], "knowledge" = { "red-priest-2" = "完整未鉴定" } }]
+
+[[events]]
+id = "red-priest-1-search-route"
+title = "同一件遗留的两条路"
+text = "索伦军约密库保存着具名遗留「裂冠」，封存记录标明它的前任与真实组成。家族愿意审核交换条件，旧时的战场回收文书也提供另一条入口。两条路线指向同一件物品，登记员把空白领取栏放在你面前，要求先说清由谁承担检查和迁移责任。"
+category = "链"
+weight = 0
+cooldown_days = 7
+
+[[events.choices]]
+text = "通过家族文书交换取得合法回收权限"
+cost = { "cash" = 600 }
+
+[events.choices.success]
+text = "保管者接受文书交换，登记了你对这件遗留的回收权限。实体仍在原柜中，尚未发生转移。"
+effects = [{ "credentials" = ["红祭司：1回收渠道"], "faction_trust" = { "faction-sauron" = 2 } }]
+
+[[events.choices]]
+text = "沿历史回收记录核对原柜和遗骸标记"
+cost = { "spirituality" = 10 }
+
+[events.choices.success]
+text = "你核对了原柜与死亡回收记录，确定两条线索属于同一遗留。迁移还需要下一阶段的现场检查。"
+effects = [{ "credentials" = ["红祭司：1回收渠道"], "stats" = { "疲劳" = 8 } }]
+
+[[projects]]
+id = "red-priest-1-search"
+name = "回收裂冠"
+category = "材料搜寻"
+description = "原创游戏化。具名对象为索伦军约密库保管的「裂冠」，两条路线只改变接近手段，不复制资源；项目不可重复，完成时才交付。序列一仅交付甲份裂冠。"
+pathway = "red-priest"
+entry = { "sequence_at_most" = 2, "flags_none" = ["红祭司：1主材已领取"], "locations" = ["trier"], "credentials_all" = ["红祭司：历史军约控制已解除"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "锁定原柜"
+days = 1
+text = "核实持有者、组成和上次封存记录；选择组织交涉或历史死亡回收路线。"
+event = "red-priest-1-search-route"
+
+[[projects.stages]]
+name = "准备封存与迁移"
+days = 7
+text = "准备费仅覆盖迁移容器；历史文书不等于实体已经到手。"
+start = { "credentials_all" = ["红祭司：1回收渠道"], "flags_none" = ["红祭司：1主材已领取"] }
+upfront = { "cash" = 120 }
+
+[[projects.stages]]
+name = "检查并取得现场控制"
+days = 1
+text = "检查封印与残留。失手不生成材料，只留下同一目标的反查线索。"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "heat" = 10, "clues" = ["裂冠的检验封条需要重新核查；重试仍绑定同物。"] }]
+
+[[projects.stages]]
+name = "登记并交付同一份遗留"
+days = 1
+text = "核对未领取标记后原柜注销，移交特性和已备齐辅材；不另发击杀掉落。"
+start = { "flags_none" = ["红祭司：1主材已领取"] }
+completion = [{ "add_items" = { "red-priest-1-main" = 1 }, "set_flags" = ["红祭司：1主材已领取"], "knowledge" = { "red-priest-1" = "完整未鉴定" } }]
+
+[[projects]]
+id = "red-priest-5-ritual"
+name = "在俘虏注视下揭开阴谋"
+category = "晋升仪式"
+description = "资料支持的核心：谋划并活捉比自身序列更高的对象，在其恐惧、绝望中揭示布局并服药。原创目标为敌对收割者卡斯帕·洛恩；阶段成功保留俘虏到服药时，非平民演戏。日数为原创预算。"
+pathway = "red-priest"
+entry = { "pathways" = ["red-priest"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["红祭司：高序列俘虏见证"] }]
+
+[[projects.stages]]
+name = "锁定更高序列的真实敌手"
+days = 7
+text = "卡斯帕·洛恩是序列五收割者，正在追杀车队；玩家序列六。查证其活动并将撤离路线写入陷阱。"
+upfront = { "cash" = 120 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 8 } }]
+
+[[projects.stages]]
+name = "实施阴谋并生擒"
+days = 1
+text = "调动已经接洽的护送队，以误导和封路活捉敌手；不是杀死后用遗体冒充见证。"
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 80 }
+failure = [{ "stats" = { "生命" = -10 }, "heat" = 10 }]
+credential = "红祭司：卡斯帕已被生擒"
+
+[[projects.stages]]
+name = "揭示完整布局并备药"
+days = 1
+text = "在俘虏面前逐项揭开他已经落入的阴谋，真实恐惧和绝望来自败局。押送看守保持见证条件，下一次服药仍须在场。"
+start = { "credentials_all" = ["红祭司：卡斯帕已被生擒"] }
+daily = { "spirituality" = 5 }
+uninterruptible = true
+
+[[projects]]
+id = "red-priest-4-ritual"
+name = "三十人的共同战线"
+category = "晋升仪式"
+description = "组建至少三十人的团队，培养深厚情谊并使成员逐步强大；不把强制服从当成友谊。三十人是资料门槛，训练日数与故事为原创游戏化。"
+pathway = "red-priest"
+entry = { "sequence_at_most" = 5 }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["红祭司：三十人共历军约"] }]
+
+[[projects.stages]]
+name = "招募并确认三十名队员"
+days = 7
+text = "在护送员和边境轮值者中逐一招募三十名自愿队员，明确报酬、退出和伤亡安排。"
+upfront = { "cash" = 2400 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 8 } }]
+
+[[projects.stages]]
+name = "共同训练并使成员成长"
+days = 60
+text = "每日轮换训练、调查和护送，逐人记录能力改进及相互照看；没有一次集会就算完成的捷径。"
+daily = { "cash" = 24 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "faction_trust" = { "faction-iron-cross" = -3 } }]
+credential = "红祭司：三十人共同成长"
+
+[[projects.stages]]
+name = "在危险中核实默契"
+days = 7
+text = "护送受袭车队脱离封锁，全体按已训练的职责协同。转途径者须先完成前两阶段，不能凭新身份假设已有联结。"
+start = { "credentials_all" = ["红祭司：三十人共同成长"] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 80 }
+failure = [{ "stats" = { "生命" = -8, "疲劳" = 10 } }]
+
+[[projects]]
+id = "red-priest-3-ritual"
+name = "率领自己的队伍赢得战役"
+category = "晋升仪式"
+description = "核心要求：在战争中率领自己的团队击败强大的敌军。敌方为原创灰隼团，含多名中序列及一名圣者指挥者；胜利需要自己的真实队伍，不用演习替代。"
+pathway = "red-priest"
+entry = { "sequence_at_most" = 4, "credentials_all" = ["红祭司：三十人共历军约"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["红祭司：灰隼战役胜利"] }]
+
+[[projects.stages]]
+name = "建立可交战的真实战线"
+days = 30
+text = "灰隼团切断边境补给，与当地驻军形成实际战争。自己的队伍被编入突破分队，明确补给、军医和退出线。"
+upfront = { "cash" = 2400 }
+completion = [{ "region_state" = { "战争" = 3 } }]
+
+[[projects.stages]]
+name = "指挥击败强敌"
+days = 7
+text = "由自己的团队执行突破并夺下灰隼团控制的运输枢纽，敌方圣者被迫退却；只发胜利凭据，不发圣者特性。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "生命" = -10 }, "region_state" = { "供应" = -2 } }]
+credential = "红祭司：灰隼军势已被击败"
+
+[[projects.stages]]
+name = "让胜利成为共同经历"
+days = 1
+text = "核对指挥记录、战果与伤亡；由实际参战队员确认，军报不凭空抹去损失。"
+start = { "credentials_all" = ["红祭司：灰隼军势已被击败"] }
+completion = [{ "region_state" = { "秩序" = 2 } }]
+
+[[projects]]
+id = "red-priest-2-ritual"
+name = "独力截断风暴"
+category = "晋升仪式"
+description = "核心要求：不借外力，在极短时间内强行改变一个地区的天气。玩家以已获弱点收割、战争聚众等自身能力击破风暴节点；筹备天数不是施术时长，团队不得供能。转途径缺失能力者不能直接跳过。"
+pathway = "red-priest"
+entry = { "sequence_at_most" = 3, "abilities_any" = ["弱点收割"], "credentials_all" = ["红祭司：灰隼战役胜利"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["红祭司：独力改天已成立"] }]
+
+[[projects.stages]]
+name = "测定真实风暴与作用范围"
+days = 7
+text = "在沿海风暴中找到结构性薄弱处，记录覆盖的完整地区，外部力量只能在施术前撤离居民。"
+upfront = { "cash" = 600 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 10 } }]
+
+[[projects.stages]]
+name = "在数分钟内独自改变天气"
+days = 1
+text = "这一日只预算抵达与仪式，核心操作在数分钟内完成。玩家凭自身收割攻击破坏风暴节点，期间不接受军团联结、封印物或盟友供能。"
+start = { "abilities_any" = ["弱点收割"], "stats_min" = { "灵性" = 30 } }
+final = { "spirituality" = 30 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 100 }
+failure = [{ "stats" = { "生命" = -15, "失控负荷" = 200 } }]
+uninterruptible = true
+completion = [{ "region_state" = { "战争" = -1 } }]
+
+[[projects]]
+id = "red-priest-1-ritual"
+name = "让一个国度接受征服"
+category = "晋升仪式"
+description = "资料核心为征服人口超过三千万的国家，使当地生灵畏惧、服从并敬畏。架空对象为费萨克帝国，本局人口快照三千二百万。不是占领边境城镇就完成；国都、交通、军队和行政承认均需落实。"
+pathway = "red-priest"
+entry = { "sequence_at_most" = 2, "credentials_all" = ["红祭司：三十人共历军约", "红祭司：地区战争目标完成"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["红祭司：三千二百万国度已征服"], "add_items" = { "aux-red-priest-1-kit" = 1 } }]
+
+[[projects.stages]]
+name = "组织全国战争与后勤"
+days = 90
+text = "以艾因霍恩军政分裂为机会联结实际反对派和既有军队，确立全国交通、军饷和伤亡责任；玩家没有凭空获得三千万追随者。"
+upfront = { "cash" = 24000 }
+daily = { "cash" = 120 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "heat" = 15 }]
+completion = [{ "region_state" = { "战争" = 10 } }]
+
+[[projects.stages]]
+name = "击败全国主要抵抗并接管国都"
+days = 120
+text = "以自己的天使能力和实际军团击败核心抵抗，军约盟方处理敌方高位介入。九名敌对圣者在战争中终结，遗骸作为辅材，特性按约归盟方。此为架空分支，不能对原著人物刷掉落。"
+start = { "credentials_all" = ["红祭司：高位军约"] }
+daily = { "cash" = 120, "spirituality" = 5 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 100 }
+failure = [{ "stats" = { "生命" = -15 }, "region_state" = { "供应" = -5 } }]
+credential = "红祭司：全国抵抗已被击败"
+
+[[projects.stages]]
+name = "落实国度控制与敬畏"
+days = 30
+text = "清点三千二百万人口所处辖区的军政控制、服从与敬畏；真实王冠、团队血滴和已剥离敌首在此封存，不把恐惧人口添加为信众锚。"
+start = { "credentials_all" = ["红祭司：全国抵抗已被击败"] }
+daily = { "cash" = 60 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "region_state" = { "秩序" = -3 } }]
+completion = [{ "region_state" = { "秩序" = 3 }, "set_flags" = ["红祭司：费萨克国度由玩家控制"] }]
+
+[[projects]]
+id = "red-priest-war-service"
+name = "打开边境补给走廊"
+category = "事件链"
+description = "原创地区战争项目。索伦和艾因霍恩两网都需要被灰隼残军切断的走廊；成果只交付一次军约，不通过反复刷信任生成盟友。"
+pathway = "red-priest"
+entry = { "sequence_at_most" = 4 }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["红祭司：地区战争目标完成"] }]
+
+[[projects.stages]]
+name = "侦察三个实际路口"
+days = 7
+text = "查明边境渡口、仓场和伤员收容点的封锁者，不因军报声称安全就视作已经控制。"
+upfront = { "cash" = 120 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
+failure = [{ "heat" = 5 }]
+
+[[projects.stages]]
+name = "夺回补给走廊"
+days = 30
+text = "指挥受威胁的驻军与护送队逐段解除封锁，维持运输和伤员回送；交付的是可用的地区成果。"
+daily = { "cash" = 24 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 80 }
+failure = [{ "stats" = { "生命" = -8 }, "region_state" = { "供应" = -2 } }]
+completion = [{ "region_state" = { "供应" = 5, "秩序" = 3 }, "faction_trust" = { "faction-sauron" = 10, "faction-einhorn" = 10 } }]
+
+[[projects.stages]]
+name = "验收实际通行和伤亡账"
+days = 7
+text = "双方见证粮车通过，并确认伤亡、赡养与军饷；为后续交换高位军约保留同一份成果。"
+completion = [{ "set_flags" = ["红祭司：地区成果尚未交付"] }]
+
+[[events]]
+id = "red-priest-throne-1"
+title = "四处封存的同一条军约"
+text = "索伦档案记着裂冠，艾因霍恩账册记着铁誓冠，图铎地下另有血旌冠与无主铁冠。四个名字被同一条历史军约连接。梅迪奇的联络人也在索取这张表。你需要查清实际保管与组成，不能把四条传闻直接算成已获得的材料。"
+category = "链"
+weight = 0
+cooldown_days = 7
+
+[[events.choices]]
+text = "从索伦档案交叉核查四处封存记录"
+cost = { "cash" = 120 }
+
+[events.choices.success]
+text = "你取得索伦一侧的原始目录，再与其他保管方核对。记录仍指向三份征服者和唯一一件无主铁冠。"
+effects = [{ "clues" = ["甲裂冠在索伦密库；乙铁誓冠在艾因霍恩军库；丙血旌冠与唯一性无主铁冠在图铎双柜。"], "faction_trust" = { "faction-sauron" = 3 } }]
+
+[[events.choices]]
+text = "沿艾因霍恩军团交接记录反向核对"
+
+[events.choices.success]
+text = "军团交接簿补上了封存的去向，你把三份特性和唯一性分开登记。它们没有因为多查一条线索而增加。"
+effects = [{ "clues" = ["军团目录证实四个持有记录；当前无在位红祭司，争夺对象是封锁与竞争者。"], "faction_trust" = { "faction-einhorn" = 3 }, "stats" = { "疲劳" = 5 } }]
+
+[[events]]
+id = "red-priest-throne-2"
+title = "军约中断的指挥权"
+text = "历史军约只接受同一位统帅的完整命令，索伦与艾因霍恩却各保存着一半授权。双方都想先获得图铎遗留，再承认对方有资格签字。地下守卫只是依令运行的圣者残留，真正的断点在互相否认的命令来源。有人愿意让你把这条矛盾写成证据。"
+category = "链"
+weight = 0
+cooldown_days = 7
+
+[[events.choices]]
+text = "验证双重授权冲突并公开给双方代表"
+
+[events.choices.success]
+text = "两份相互否定的命令被并列展示，保管者承认必须共同解除旧军约。你也因此暴露了自己的调查方向。"
+effects = [{ "clues" = ["指挥权断点：双重授权互斥，联合撤令可使圣者级守卫失去合法指向。"], "heat" = 5 }]
+
+[[events.choices]]
+text = "以遗产线原件证明旧军令已经失效"
+cost = { "cash" = 240 }
+
+[events.choices.success]
+text = "原件中的终止条款与现存守卫命令冲突，形成可独立验证的破口。遗产线收取了查阅和护送费用。"
+effects = [{ "clues" = ["替代断点：旧统帅终结条款尚未执行，可由双方见证并由天使隔离残留。"] }]
+
+[[events]]
+id = "red-priest-throne-3"
+title = "军约中的天使签名"
+text = "补给走廊已经开放，双方代表带来验收过的地区成果。阿兹克愿意为停止亡者被当作守卫驱使提供隔离，另一条联络线则能请到蕾妮特的化身。两者都只承诺处理已确认的残留，不替你击败任意神灵；战争遗骸与后续归属必须预先说清。"
+category = "链"
+weight = 0
+cooldown_days = 7
+
+[[events.choices]]
+text = "交付地区成果并与阿兹克签隔离军约"
+requires = { "flags_all" = ["红祭司：地区成果尚未交付"] }
+
+[events.choices.success]
+text = "阿兹克承诺以恢复的天使力量隔离圣者残留，代价是归还被役使的亡者并承担伤亡安置。三份特性与唯一性按约归你。"
+effects = [{ "credentials" = ["红祭司：高位军约"], "set_flags" = ["红祭司：阿兹克军约有效"], "clear_flags" = ["红祭司：地区成果尚未交付"], "faction_trust" = { "faction-einhorn" = 5 } }]
+
+[[events.choices]]
+text = "交付地区成果并签订蕾妮特护送军约"
+requires = { "flags_all" = ["红祭司：地区成果尚未交付"] }
+
+[events.choices.success]
+text = "蕾妮特化身承诺牵制圣者残留并护送交接，代价是保护被追索者与归还借用媒介。三份特性与唯一性按约归你。"
+effects = [{ "credentials" = ["红祭司：高位军约"], "set_flags" = ["红祭司：蕾妮特军约有效"], "clear_flags" = ["红祭司：地区成果尚未交付"], "faction_trust" = { "faction-rose-temperance" = 5 } }]
+
+[[events]]
+id = "red-priest-throne-4"
+title = "解除的是哪一道封锁"
+text = "两家共同签署的撤令已经到场，天使盟友隔离地下守卫的亡者联系。梅迪奇的代理人还在外层寻找进入位置。你负责把真实撤令送到原柜，或引开代理人让护送者完成交付。盟友的力量有明确对象，任何一个幸运的潜入都不能替代它。"
+category = "链"
+weight = 0
+cooldown_days = 7
+
+[[events.choices]]
+text = "担任代理把共同撤令送达四处原柜"
+cost = { "spirituality" = 20 }
+
+[events.choices.success]
+text = "你在天使隔离下送达共同撤令，守卫逐步失去旧指挥指向。后续核验仍由盟友完成，不能提前领取资源。"
+effects = [{ "stats" = { "疲劳" = 10 }, "heat" = 10 }]
+
+[[events.choices]]
+text = "牵制梅迪奇代理人并掩护盟友递令"
+cost = { "cash" = 600 }
+
+[events.choices.success]
+text = "你暴露一条假搬运线，让代理人错过这次交接。天使护送者递交撤令；梅迪奇并未因此死亡或永久退出竞争。"
+effects = [{ "heat" = 15, "faction_trust" = { "faction-tudor-legacy" = 3 } }]
+
+[[events]]
+id = "red-priest-throne-5"
+title = "军约与伤亡一起交接"
+text = "四处封存的控制已经解除。索伦要求裂冠走独立回收手续，另两份征服者与无主铁冠则放在盟友见证的交接台上。台边还有此次迁移的伤亡名单。你可以选择由哪一方公开见证，但不能领完材料后宣称名单只属于对方。"
+category = "链"
+weight = 0
+cooldown_days = 7
+
+[[events.choices]]
+text = "由索伦见证交接并承接全部伤亡账"
+
+[events.choices.success]
+text = "索伦代表签下归属记录，你接受了已列出的伤亡安置责任。交接范围是乙丙两份与唯一性，甲份仍走独立回收。"
+effects = [{ "faction_trust" = { "faction-sauron" = 5 }, "stats" = { "疲劳" = 5 } }]
+
+[[events.choices]]
+text = "由艾因霍恩见证并拨付伤亡安置款"
+cost = { "cash" = 1200 }
+
+[events.choices.success]
+text = "艾因霍恩代表核对原柜注销与新保管人，安置款被实际交付。同一批资源只转移一次，军约仍要求你履约。"
+effects = [{ "faction_trust" = { "faction-einhorn" = 5 }, "region_state" = { "供应" = 1 } }]
+
+[[events]]
+id = "red-priest-throne-6"
+title = "由你开启的三十日"
+text = "大陆战争的战果已被核对，你的国度与军团仍承认这次指挥。两份额外征服者、唯一性和镜界媒介都在场。盟友询问是否将暂存保护转为施仪保护，从现在才开始计算三十日。战争的胜利没有抹去梅迪奇的追索，也没有替你喝下魔药。"
+category = "链"
+weight = 0
+cooldown_days = 7
+
+[[events.choices]]
+text = "启用公开军约保护并准备在三十日内服药"
+
+[events.choices.success]
+text = "公开军约进入施仪保护期，三十日从此刻起算。资源仍属原保管链，超时会关闭媒介并要求重新追踪。"
+effects = [{ "heat" = 10 }]
+
+[[events.choices]]
+text = "支付封存转运费用后启用同样的施仪窗口"
+cost = { "cash" = 1200 }
+
+[events.choices.success]
+text = "资源在封存护送中进入施仪地点，三十日保护同样从此刻起算。额外费用降低了这次转运的暴露。"
+effects = [{ "heat" = 2 }]
+
+[[projects]]
+id = "red-priest-throne"
+name = "红祭司神位争夺"
+category = "神位争夺"
+description = "按第七篇固定六步。1349年无在位真神，目标是历史军约封锁、具名资源和梅迪奇竞争。全部后续为架空历史。两条家族渠道与两名天使盟友共用六步。军约允许暂存等待玩家成长；提供者死亡、资源被夺或玩家违约时应失效，不能用普通检定弑神。"
+pathway = "red-priest"
+entry = { "sequence_at_most" = 4 }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["神位空缺：red-priest"] }]
+
+[[projects.stages]]
+name = "一：清点军团与历史遗留"
+days = 7
+text = "查清甲裂冠、乙铁誓冠、丙血旌冠与无主铁冠的实际保管，不生成实体。"
+event = "red-priest-throne-1"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 8 } }]
+credential = "红祭司：四处持有记录已核"
+
+[[projects.stages]]
+name = "二：揭露联盟权力断点"
+days = 7
+text = "验证旧军约双重授权冲突或终止条款，为解除实际封锁取得依据。"
+start = { "credentials_all" = ["红祭司：四处持有记录已核"] }
+event = "red-priest-throne-2"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "heat" = 5 }]
+credential = "红祭司：指挥权断点已证实"
+
+[[projects.stages]]
+name = "三：以地区目标换取高位军约"
+days = 7
+text = "必须先完成边境走廊。阿兹克恢复足够力量或蕾妮特化身介入是公开架空分支；盟友位格为天使，作用只限圣者残留。代价、暂存等待和三份归属在选择前公开。"
+start = { "credentials_all" = ["红祭司：指挥权断点已证实", "红祭司：地区战争目标完成"], "flags_all" = ["红祭司：地区成果尚未交付"] }
+event = "red-priest-throne-3"
+credential = "红祭司：高位代理资格"
+
+[[projects.stages]]
+name = "四：有实际高位支持的破局"
+days = 30
+text = "共同撤令解除军政控制，天使实际隔离守卫，玩家检定只针对递令或误导代理人。圣者可持代理资格推进，避免先拿征服者才允许破局的死锁。"
+start = { "credentials_all" = ["红祭司：高位军约", "红祭司：高位代理资格"], "any_of" = [{ "flags_all" = ["红祭司：阿兹克军约有效"] }, { "flags_all" = ["红祭司：蕾妮特军约有效"] }] }
+event = "red-priest-throne-4"
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 100 }
+failure = [{ "stats" = { "生命" = -12 }, "heat" = 15 }]
+credential = "红祭司：历史军约控制已解除"
+
+[[projects.stages]]
+name = "五：按军约分配并登记伤亡"
+days = 1
+text = "独占发放乙丙两份征服者和唯一性，甲仍由材料项目回收；清点确认无现任真神召回，梅迪奇仅为后续竞争者。此步后可暂停完成全部晋升消化。"
+start = { "credentials_all" = ["红祭司：历史军约控制已解除"], "flags_none" = ["红祭司：乙丙与唯一性已交接"] }
+event = "red-priest-throne-5"
+completion = [{ "add_items" = { "red-priest-1-main" = 2, "red-priest-uniqueness" = 1 }, "set_flags" = ["红祭司：乙丙与唯一性已交接"], "knowledge" = { "red-priest-0" = "完整未鉴定" } }]
+credential = "红祭司：军约资源已转移"
+
+[[projects.stages]]
+name = "六：真实战争仪式后的最后窗口"
+days = 0
+text = "已完成成神仪式并达到征服者后，玩家才主动启用三十日窗口；纯确认不产出战果或特性。服药由正常晋升系统独立裁决。"
+start = { "pathways" = ["red-priest"], "sequence_at_most" = 1, "credentials_all" = ["红祭司：大陆战争仪式完成"], "items_all" = ["red-priest-1-main", "red-priest-uniqueness", "aux-red-priest-0-kit"], "flags_all" = ["红祭司：1主材已领取", "红祭司：乙丙与唯一性已交接"] }
+event = "red-priest-throne-6"
+completion = [{ "set_flags" = ["红祭司：施仪窗口有效"], "clear_flags" = ["红祭司：施仪窗口过期"], "add_items" = { "aux-red-priest-window-seal" = 1 }, "schedule_event" = "red-priest-window-expired", "schedule_delay" = 30 }]
+
+[[projects]]
+id = "red-priest-apotheosis"
+name = "席卷大陆的战争"
+category = "晋升仪式"
+description = "资料核心：发起席卷整个大陆的战争并取得足够胜利。原创展开为费萨克、鲁恩、因蒂斯多战区，三战区胜利只是本局对足够胜利的显式裁定，不宣称原著固定次数。已有征服国度及真实军队，神位步骤五后可以独立完成。"
+pathway = "red-priest"
+entry = { "pathways" = ["red-priest"], "sequence_at_most" = 1, "credentials_all" = ["红祭司：三千二百万国度已征服", "红祭司：军约资源已转移", "红祭司：高位军约"], "flags_none" = ["红祭司：大陆仪式媒介已交付"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["红祭司：大陆战争仪式完成"], "set_flags" = ["红祭司：大陆仪式媒介已交付"], "add_items" = { "aux-red-priest-0-kit" = 1 } }]
+
+[[projects.stages]]
+name = "建立席卷北大陆的真实战争"
+days = 90
+text = "在费萨克、鲁恩、因蒂斯展开彼此联动的大陆战争，征集已存在的军队与后勤；不是对空地图宣战。玩家承担自己国度的全部指挥和战争后果。"
+upfront = { "cash" = 24000 }
+daily = { "cash" = 240 }
+completion = [{ "region_state" = { "战争" = 15, "供应" = -5 } }]
+credential = "红祭司：大陆战争已发生"
+
+[[projects.stages]]
+name = "取得足以改变大陆战局的胜利"
+days = 180
+text = "本人指挥三大战区胜利并改变战争走向。强敌仍有真实抵抗，盟友仅按已签军约处理介入；阶段检定裁决指挥执行，不裁决凭空弑神。"
+start = { "credentials_all" = ["红祭司：大陆战争已发生"] }
+daily = { "cash" = 120, "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 100 }
+failure = [{ "stats" = { "生命" = -20, "失控负荷" = 300 }, "region_state" = { "供应" = -5 } }]
+credential = "红祭司：大陆战争充分胜利"
+
+[[projects.stages]]
+name = "核验胜利并封存国度镜界投影"
+days = 7
+text = "由原创不老魔女薇奥莱特·索恩在军约交换下护送国度深层镜像，她负责镜界通路，不授予玩家镜界许可。核验国家仍受玩家控制，费用与未来保护义务公开列入军约。"
+start = { "credentials_all" = ["红祭司：大陆战争充分胜利"], "flags_all" = ["红祭司：费萨克国度由玩家控制"] }
+upfront = { "cash" = 2400 }
+completion = [{ "region_state" = { "秩序" = 3 }, "credentials" = ["红祭司：镜界媒介护送军约"] }]
+
+[[events]]
+id = "red-priest-window-expired"
+title = "军约保护的期限"
+text = "三十日前启用的施仪保护已经到期，封存者按约撤回窗口封签。若你尚未服药，原有特性与唯一性仍留在既定保管链中，不能据过期窗口继续筹备。盟友只答应一次重新核验的机会；若已晋升真神，这封通知只作为旧军约的归档。"
+category = "链"
+weight = 0
+cooldown_days = 7
+
+[[events.choices]]
+text = "登记到期并追踪原有资源的保管链"
+requires = { "sequence_at_least" = 1 }
+
+[events.choices.success]
+text = "你登记了到期事实，撤回未投入的窗口封签。原有特性没有刷新，新的窗口需要先完成一次追踪核验。"
+effects = [{ "clear_flags" = ["红祭司：施仪窗口有效"], "set_flags" = ["红祭司：施仪窗口过期"], "unlock_projects" = ["red-priest-window-renewal"], "remove_items" = { "aux-red-priest-window-seal" = 1 } }]
+
+[[events.choices]]
+text = "作为真神归档这份已经履行的军约"
+requires = { "pathways" = ["red-priest"], "sequence_at_most" = 0 }
+
+[events.choices.success]
+text = "你以已成神的身份归档旧军约，期限不再回溯改变已经发生的服药与晋升，也不额外返还任何材料。"
+effects = [{ "clear_flags" = ["红祭司：施仪窗口有效"] }]
+
+[[projects]]
+id = "red-priest-window-renewal"
+name = "重新核验一次军约窗口"
+category = "事件链"
+description = "只允许一次替代追踪。核对同一批特性、唯一性与未投入镜界媒介后重新启窗；不重发成神材料或战争战果。第二次过期后仍可止步，不能无限刷新。"
+pathway = "red-priest"
+entry = { "pathways" = ["red-priest"], "sequence_at_most" = 1, "sequence_at_least" = 1, "credentials_all" = ["神位空缺：red-priest", "红祭司：镜界媒介护送军约"], "flags_all" = ["红祭司：施仪窗口过期"], "flags_none" = ["红祭司：重新启窗已用"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "追踪原保管链"
+days = 7
+text = "追查原有两份特性与唯一性，确认没有被竞争者夺走；不创建替代份额。"
+upfront = { "cash" = 1200 }
+start = { "items_all" = ["red-priest-1-main", "red-priest-uniqueness"] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 80 }
+failure = [{ "heat" = 10 }]
+
+[[projects.stages]]
+name = "重新启用同一件媒介"
+days = 1
+text = "镜界护送者核对仍在场的同一件投影媒介，解除暂停封存；没有第二份投影奖励。若媒介已投入药液，需走引擎的实际药液状态处理，项目不复制原材料。"
+start = { "items_all" = ["aux-red-priest-0-kit"], "any_of" = [{ "flags_all" = ["红祭司：阿兹克军约有效"] }, { "flags_all" = ["红祭司：蕾妮特军约有效"] }] }
+completion = [{ "set_flags" = ["红祭司：施仪窗口有效", "红祭司：重新启窗已用"], "clear_flags" = ["红祭司：施仪窗口过期"], "add_items" = { "aux-red-priest-window-seal" = 1 }, "schedule_event" = "red-priest-window-expired", "schedule_delay" = 30 }]
+
+[[materials]]
+id = "aux-red-priest-window-seal"
+name = "军约施仪窗口封签"
+role = "辅助材料"
+description = "原创游戏化配方媒介。一枚普通封签确认本次三十日施仪保护仍有效，不含特性或权柄。神位第六步发放；到期撤回未投入封签，有限续窗只补一枚新封签，不复制镜界投影或主材料。"
+price_pence = 0
+shelf_life_days = 30
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "red-priest-throne" }]
+tradable = false
+
+[[events]]
+id = "red-priest-6-a1-use"
+title = "军团目录的两份抄本"
+text = "一名退役军需员拿来两份互相矛盾的目录：索伦抄本强调旧军约，艾因霍恩抄本却把相同物品列为战场回收。它们都提到仪式筹备和封存地点。你可以辨认两份记录共同隐瞒的部分，也可以付费逐页比对。得到目录只是发现入口，柜中的东西仍有主人。"
+category = "行动"
+weight = 10
+cooldown_days = 7
+pathway = "red-priest"
+sequence = 6
+action = "阅读研究"
+condition = { "pathways" = ["red-priest"], "sequence_at_most" = 6 }
+
+[[events.choices]]
+text = "运用阴谋洞察辨认两份目录的隐瞒"
+requires = { "abilities_any" = ["阴谋洞察"] }
+cost = { "spirituality" = 8 }
+
+[events.choices.success]
+text = "你辨明目录背后的不同利益，记下材料和仪式项目的入口。持有记录仍须现场核查，未得到任何特性。"
+effects = [{ "unlock_projects" = ["red-priest-4-search", "red-priest-3-search", "red-priest-2-search", "red-priest-1-search", "red-priest-5-ritual", "red-priest-4-ritual", "red-priest-3-ritual", "red-priest-2-ritual", "red-priest-1-ritual", "red-priest-war-service", "red-priest-throne", "red-priest-apotheosis"], "knowledge" = { "red-priest-5" = "完整未鉴定" }, "clues" = ["三十人共历、地区战争目标与历史军约分别是仪式、盟约和资源的入口，不互相替代。"] }]
+
+[[events.choices]]
+text = "支付抄写费用并逐页核对旧军团目录"
+cost = { "cash" = 240 }
+
+[events.choices.success]
+text = "你付费取得可以核查的目录副本，所有项目仍须满足各自门槛。没有柜中实体因一次查阅而转到你名下。"
+effects = [{ "unlock_projects" = ["red-priest-4-search", "red-priest-3-search", "red-priest-2-search", "red-priest-1-search", "red-priest-5-ritual", "red-priest-4-ritual", "red-priest-3-ritual", "red-priest-2-ritual", "red-priest-1-ritual", "red-priest-war-service", "red-priest-throne", "red-priest-apotheosis"], "knowledge" = { "red-priest-5" = "完整未鉴定" } }]
