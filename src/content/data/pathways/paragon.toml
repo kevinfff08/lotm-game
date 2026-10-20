@@ -1,0 +1,3439 @@
+# 完美者内容包；设计第三、四、六、七、十二、十三、十五篇为裁定依据。
+# 原著名称依第三篇，身体变化表无此途径。正文细节未完成逐章核验。
+# 配方仪式资料：https://lordofthemysteries.fandom.com/wiki/Paragon_Pathway/Advancement
+# 作者补充原帖（本次不可读）：https://mp.weixin.qq.com/s/9SU4Z1UxNgP6fCaRj_B6RQ
+# 可读转载：https://www.reddit.com/r/LordofTheMysteries/comments/1qgw1ti/lotm_v8_savant_pathway_potion_formulas/
+# 能力原帖：https://mp.weixin.qq.com/s/3tD2TlreImU90312a1phog
+# 能力资料：https://lordofthemysteries.fandom.com/wiki/Paragon_Pathway/Abilities
+# 待核：生物中文名、辅材剂量、古称、五至零仪式尺度与高阶能力细节。
+# 守则、情境、费用、具体持有者与交接均为原创游戏化；神位让渡为架空历史。
+# 实践 p1日常应用、p2角色边界、p3承担后果；每规则在三个簇均有独立证据。
+# 每次实践仅记录当日片段，不自动计作连续七日；中性退路不发事实。
+
+
+[[pathways]]
+id = "paragon"
+name = "完美者"
+group = "knowledge"
+color = "#D4BF8C"
+glyph = "〔⊙〕"
+theme = "让可验证的知识成为能被维护、传承与承担的文明。"
+playstyle = "以回忆、考古、鉴定与制造积累证据，经营工坊和教育；用真实文明成果承担高位交接。"
+throne_project = "paragon-throne"
+entry_jobs = ["job-library-assistant", "job-factory-hand", "job-mechanic"]
+kind = "标准途径"
+
+[[pathways.sequences]]
+number = 9
+name = "通识者"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "paragon-9"
+loss_of_control = "无穷无尽的目录覆盖感官，已经读过的话替代眼前的人。"
+practices = ["paragon-9-p1", "paragon-9-p2", "paragon-9-p3"]
+early_acting = ["研究"]
+digestion_note = "扮演主题与判例为原创游戏化；三情境三簇均覆盖两条守则。能力细节与古称据作者补充转载，中文原帖待核。"
+
+[[pathways.sequences.abilities]]
+id = "paragon-9-a1"
+name = "记忆唤醒"
+description = "回忆自己接触过的书页与经历，用已掌握知识核对机械故障；不凭空获得未读答案。"
+kinds = ["解锁行动", "检定修正"]
+check_bonus = { "学识" = 8 }
+limits = "数值、费用和事件压缩为原创游戏化。仅影响已写明对象与检定，不生成额外特性。"
+permissions = ["记忆唤醒"]
+use_event = "paragon-9-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+
+[[pathways.sequences.abilities]]
+id = "paragon-9-a2"
+name = "学习与实作"
+description = "强化把知识用于普通仪器的能力；只修正实际研究与制作检定。"
+kinds = ["检定修正"]
+check_bonus = { "研究" = 8, "制作" = 5 }
+limits = "数值、费用和事件压缩为原创游戏化。仅影响已写明对象与检定，不生成额外特性。"
+
+[[pathways.sequences.rules]]
+id = "paragon-9-r1"
+meaning = "通识不是背诵目录；把所学用于实际问题，允许检验推翻熟悉答案。（原创游戏化）"
+hint = "记得一切之后呢？"
+guess_options = ["背得越多就越接近全知", "只要结论正确便无需验证"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["研究", "验证"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["欺骗"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "paragon-9-r2"
+meaning = "知识需要整理和讲明；传授自己掌握的内容，不捏造出处来维持无所不知的表象。（原创游戏化）"
+hint = "别人听懂了哪一页？"
+guess_options = ["听众敬畏便算传授成功", "不懂的部分可以用术语遮掩"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["传授", "记录"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["违约"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 8
+name = "考古学家"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "paragon-8"
+loss_of_control = "皮肤浮出不属于自己的墓志，逐渐把活人看成遗址。"
+practices = ["paragon-8-p1", "paragon-8-p2", "paragon-8-p3"]
+early_acting = ["探索"]
+digestion_note = "扮演主题与判例为原创游戏化；三情境三簇均覆盖两条守则。能力细节与古称据作者补充转载，中文原帖待核。"
+
+[[pathways.sequences.abilities]]
+id = "paragon-8-a1"
+name = "遗址辨读"
+description = "结合历史、野外生存与遗址禁忌辨读现场，处理公共地下通道风险。路线许可为原创游戏化映射。"
+kinds = ["解锁行动", "检定修正"]
+check_bonus = { "探索" = 10 }
+limits = "数值、费用和事件压缩为原创游戏化。仅影响已写明对象与检定，不生成额外特性。"
+permissions = ["遗址辨读", "特里尔地下安全通行"]
+use_event = "paragon-8-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+
+[[pathways.sequences.abilities]]
+id = "paragon-8-a2"
+name = "野外体能"
+description = "考古所需的体能增强；不使普通身体免疫陷阱或高位污染。"
+kinds = ["检定修正", "改写派生量"]
+check_bonus = { "体魄" = 5 }
+limits = "数值、费用和事件压缩为原创游戏化。仅影响已写明对象与检定，不生成额外特性。"
+derived = { "生命上限" = 10 }
+
+[[pathways.sequences.rules]]
+id = "paragon-8-r1"
+meaning = "考古要把遗存放回有来源的历史；实地探索不等于把旧物据为己有。（原创游戏化）"
+hint = "碎片离开泥土后还剩什么？"
+guess_options = ["年代越久就越值得拿走", "找到宝物就证明历史解释正确"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["探索", "回忆历史"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["欺骗"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "paragon-8-r2"
+meaning = "记录出土关系并独立核验；不得为漂亮结论抹掉与推测不合的地层。（原创游戏化）"
+hint = "空白也是遗址的一部分。"
+guess_options = ["只保存精美的器物便足够", "可以按学说重新摆放遗物"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["记录", "验证"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["违约"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 7
+name = "鉴定师"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "paragon-7"
+loss_of_control = "所有面孔都被标成器物，真假与用途在眼球里互换。"
+practices = ["paragon-7-p1", "paragon-7-p2", "paragon-7-p3"]
+early_acting = ["鉴定"]
+digestion_note = "扮演主题与判例为原创游戏化；三情境三簇均覆盖两条守则。能力细节与古称据作者补充转载，中文原帖待核。"
+
+[[pathways.sequences.abilities]]
+id = "paragon-7-a1"
+name = "非凡物品鉴定"
+description = "直观识别具名物品的能力与副作用，低于自身理解的污染仍可能误判。"
+kinds = ["解锁行动", "检定修正"]
+check_bonus = { "鉴定" = 12 }
+limits = "数值、费用和事件压缩为原创游戏化。仅影响已写明对象与检定，不生成额外特性。"
+permissions = ["非凡物品鉴定"]
+use_event = "paragon-7-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+
+[[pathways.sequences.abilities]]
+id = "paragon-7-a2"
+name = "危险用法识别"
+description = "把已识别的负面条件转化为操作上的警觉，不能抹除封印物代价。"
+kinds = ["检定修正"]
+check_bonus = { "察觉" = 8 }
+limits = "数值、费用和事件压缩为原创游戏化。仅影响已写明对象与检定，不生成额外特性。"
+
+[[pathways.sequences.rules]]
+id = "paragon-7-r1"
+meaning = "鉴定要识别真实能力与缺陷，并验证能够验证的部分；直觉无法保证看透高位物品。（原创游戏化）"
+hint = "最醒目的光未必是用途。"
+guess_options = ["看不透就是没有危险", "第一眼的判断永远可靠"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["鉴定", "验证"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["欺骗"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "paragon-7-r2"
+meaning = "鉴定结论必须包含已发现的限制和代价；披露缺陷是职业的一部分。（原创游戏化）"
+hint = "标签背面为何留空？"
+guess_options = ["替委托人隐藏缺陷是忠诚", "只报告最值钱的能力即可"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["记录", "揭露"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["违约"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 6
+name = "工匠"
+rank = "中序列"
+aliases = ["机械专家"]
+evidence = "资料支持"
+body_change = "无"
+formula = "paragon-6"
+loss_of_control = "身体不断自行拆装，把附近的人也视作待修的零件。"
+practices = ["paragon-6-p1", "paragon-6-p2", "paragon-6-p3"]
+early_acting = ["制作"]
+digestion_note = "扮演主题与判例为原创游戏化；三情境三簇均覆盖两条守则。能力细节与古称据作者补充转载，中文原帖待核。"
+
+[[pathways.sequences.abilities]]
+id = "paragon-6-a1"
+name = "精密与非凡制造"
+description = "加工有来源的材料并封装神秘效果；本包行动制造检修器具，不复制特性。"
+kinds = ["解锁行动", "检定修正"]
+check_bonus = { "制作" = 12 }
+limits = "数值、费用和事件压缩为原创游戏化。仅影响已写明对象与检定，不生成额外特性。"
+permissions = ["精密制造"]
+use_event = "paragon-6-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+
+[[pathways.sequences.abilities]]
+id = "paragon-6-a2"
+name = "仪式结构校准"
+description = "改进工坊仪式的灵性承载与结构稳定；没有新材料就没有新作品。"
+kinds = ["检定修正", "改写派生量"]
+check_bonus = { "学识" = 6 }
+limits = "数值、费用和事件压缩为原创游戏化。仅影响已写明对象与检定，不生成额外特性。"
+derived = { "灵性上限" = 10 }
+
+[[pathways.sequences.rules]]
+id = "paragon-6-r1"
+meaning = "工匠以真实材料完成能经检验的作品，缺陷需要修正，设计图不能替代制作。（原创游戏化）"
+hint = "图纸上的齿轮不会磨损。"
+guess_options = ["构思出完美机器就算完成", "只要能够启动就不必试验"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["制作", "验证"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["欺骗"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "paragon-6-r2"
+meaning = "作品交付包含可追溯的维护责任；承诺过的修补不能靠更换署名逃避。（原创游戏化）"
+hint = "谁会听见下一次异响？"
+guess_options = ["出售以后所有风险归买家", "维修失败就应删除制作记录"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["记录", "履约"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["违约"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 5
+name = "天文学家"
+rank = "中序列"
+aliases = ["星术师"]
+evidence = "待核"
+body_change = "无"
+formula = "paragon-5"
+loss_of_control = "眼底的假星逐渐替代天空，重力随错乱星图拉扯肢体。"
+practices = ["paragon-5-p1", "paragon-5-p2", "paragon-5-p3"]
+early_acting = ["观察"]
+digestion_note = "扮演主题与判例为原创游戏化；三情境三簇均覆盖两条守则。能力细节与古称据作者补充转载，中文原帖待核。"
+ritual = "paragon-5-ritual"
+
+[[pathways.sequences.abilities]]
+id = "paragon-5-a1"
+name = "星光引力调节"
+description = "借星光短时改变小范围内物体的重量，辅助搬运与救援；不开放星空旅行。"
+kinds = ["解锁行动", "检定修正"]
+check_bonus = { "观察" = 10 }
+limits = "数值、费用和事件压缩为原创游戏化。仅影响已写明对象与检定，不生成额外特性。"
+permissions = ["星光引力调节"]
+use_event = "paragon-5-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+
+[[pathways.sequences.abilities]]
+id = "paragon-5-a2"
+name = "虚假星象"
+description = "制造局部虚假星空干扰追索；只能遮掩当前痕迹，不能改写真实天文记录。"
+kinds = ["检定修正", "改写派生量"]
+check_bonus = { "察觉" = 6 }
+limits = "数值、费用和事件压缩为原创游戏化。仅影响已写明对象与检定，不生成额外特性。"
+derived = { "隐匿" = 10 }
+
+[[pathways.sequences.rules]]
+id = "paragon-5-r1"
+meaning = "天文学家以观测研究星象，区分观测和自己制造的假象；未知天体不是随意接触的许可。（原创游戏化）"
+hint = "镜片里有几片天空？"
+guess_options = ["能制造星光就能证明天体存在", "越危险的天体越应直视"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["观察", "研究"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["欺骗"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "paragon-5-r2"
+meaning = "星图要能被复核，异常和失败必须留在记录中；不得以预设星图篡改观测。（原创游戏化）"
+hint = "缺失的星点仍占一格。"
+guess_options = ["删除异常便能提高精度", "受欢迎的星图不必修订"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["记录", "验证"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["违约"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 4
+name = "炼金术士"
+rank = "圣者"
+aliases = []
+evidence = "待核"
+body_change = "无"
+formula = "paragon-4"
+loss_of_control = "脏器变成轮齿，身边活力流入永不停机的空壳。"
+practices = ["paragon-4-p1", "paragon-4-p2", "paragon-4-p3"]
+early_acting = ["制作"]
+digestion_note = "扮演主题与判例为原创游戏化；三情境三簇均覆盖两条守则。能力细节与古称据作者补充转载，中文原帖待核。"
+ritual = "paragon-4-ritual"
+
+[[pathways.sequences.abilities]]
+id = "paragon-4-a1"
+name = "炼成与赋灵"
+description = "使用材料、封存残灵和真实活力制造短时机械生命；来源与损耗必须结算。"
+kinds = ["解锁行动", "检定修正"]
+check_bonus = { "制作" = 15 }
+limits = "数值、费用和事件压缩为原创游戏化。仅影响已写明对象与检定，不生成额外特性。"
+permissions = ["炼成赋灵"]
+use_event = "paragon-4-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+
+[[pathways.sequences.abilities]]
+id = "paragon-4-a2"
+name = "炼金结构承载"
+description = "以优化结构提高身体与仪式承载；不等于凭空创造灵魂。"
+kinds = ["检定修正", "改写派生量"]
+check_bonus = { "学识" = 8 }
+limits = "数值、费用和事件压缩为原创游戏化。仅影响已写明对象与检定，不生成额外特性。"
+derived = { "生命上限" = 20 }
+
+[[pathways.sequences.rules]]
+id = "paragon-4-r1"
+meaning = "炼金生命是有来源的材料、残灵与活力的结合；造物须真实运作，不能将夺来的生命说成凭空创造。（原创游戏化）"
+hint = "新机器的第一口气来自哪里？"
+guess_options = ["机器一旦会动便没有生命代价", "创造越多就越接近无限生命"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["制作", "生命培育"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["欺骗"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "paragon-4-r2"
+meaning = "炼成后的故障和生命损耗仍属于制造责任，必须登记并履行事先约定的补偿。（原创游戏化）"
+hint = "工坊外也有一张账单。"
+guess_options = ["看不见的活力不必记账", "只需保护自己最满意的作品"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["记录", "履约"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["违约"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 3
+name = "奥秘学者"
+rank = "圣者"
+aliases = ["奥秘之妖"]
+evidence = "待核"
+body_change = "无"
+formula = "paragon-3"
+loss_of_control = "意识裂成流传的注释，在每个读者耳中重复陌生名字。"
+practices = ["paragon-3-p1", "paragon-3-p2", "paragon-3-p3"]
+early_acting = ["研究"]
+digestion_note = "扮演主题与判例为原创游戏化；三情境三簇均覆盖两条守则。能力细节与古称据作者补充转载，中文原帖待核。"
+ritual = "paragon-3-ritual"
+
+[[pathways.sequences.abilities]]
+id = "paragon-3-a1"
+name = "环境信息解析"
+description = "提取残留结构与气息推知发生过的事；不能完整倒放历史。"
+kinds = ["解锁行动", "检定修正"]
+check_bonus = { "解密" = 15 }
+limits = "数值、费用和事件压缩为原创游戏化。仅影响已写明对象与检定，不生成额外特性。"
+permissions = ["环境信息解析"]
+use_event = "paragon-3-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+
+[[pathways.sequences.abilities]]
+id = "paragon-3-a2"
+name = "知识之灵"
+description = "暂化为知识并在灵界活动，映射为灵界往返许可；回程维持自我记录，不可携人穿越其他屏障。"
+kinds = ["开放选项", "检定修正"]
+check_bonus = { "研究" = 10 }
+limits = "数值、费用和事件压缩为原创游戏化。仅影响已写明对象与检定，不生成额外特性。"
+permissions = ["灵界往返"]
+
+[[pathways.sequences.rules]]
+id = "paragon-3-r1"
+meaning = "奥秘学者要解开真实知识中的结构，不能用更复杂的术语遮住未解之处。（原创游戏化）"
+hint = "答案是否也在阅读你？"
+guess_options = ["知识越危险就越接近真理", "无法理解时只要完整抄写"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["研究", "解密"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["欺骗"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "paragon-3-r2"
+meaning = "接触能侵入心智的知识时仍要留下可核对的记录和自我边界，不把异物意图认作自己的发现。（原创游戏化）"
+hint = "谁写下了你的名字？"
+guess_options = ["变成知识就该放弃个人身份", "借读者的记忆藏身无需告知"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["记录", "确认自我"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["违约"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 2
+name = "知识导师"
+rank = "天使"
+aliases = ["大师"]
+evidence = "待核"
+body_change = "无"
+formula = "paragon-2"
+loss_of_control = "把世界锁进自己的教材，异议变成不断重写的文字。"
+practices = ["paragon-2-p1", "paragon-2-p2", "paragon-2-p3"]
+early_acting = ["研究"]
+digestion_note = "扮演主题与判例为原创游戏化；三情境三簇均覆盖两条守则。能力细节与古称据作者补充转载，中文原帖待核。"
+ritual = "paragon-2-ritual"
+
+[[pathways.sequences.abilities]]
+id = "paragon-2-a1"
+name = "局部物理规律改写"
+description = "短时改变已理解的局部物理条件，在固定救援事件中承担边界反冲。"
+kinds = ["解锁行动", "检定修正"]
+check_bonus = { "学识" = 12 }
+limits = "数值、费用和事件压缩为原创游戏化。仅影响已写明对象与检定，不生成额外特性。"
+permissions = ["局部规律改写"]
+use_event = "paragon-2-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+
+[[pathways.sequences.abilities]]
+id = "paragon-2-a2"
+name = "教导与解析"
+description = "理解对象结构并引导学生重建推导；能力不能替代学习者同意。"
+kinds = ["检定修正"]
+check_bonus = { "传授" = 15, "验证" = 10 }
+limits = "数值、费用和事件压缩为原创游戏化。仅影响已写明对象与检定，不生成额外特性。"
+
+[[pathways.sequences.rules]]
+id = "paragon-2-r1"
+meaning = "导师须提出能被独立验证的系统贡献，位格不能替代论证。（原创游戏化）"
+hint = "权威能证明哪一步？"
+guess_options = ["天使说出的理论天然正确", "只有开辟全新学科才算研究"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["研究", "验证"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["欺骗"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "paragon-2-r2"
+meaning = "教导应使学生能够独立重建知识，记录真实理解而非制造对导师的依赖。（原创游戏化）"
+hint = "离开讲台后还会做吗？"
+guess_options = ["学生永远需要自己才是好导师", "让所有人背诵结论等于启迪"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["传授", "记录"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["违约"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 1
+name = "启蒙者"
+rank = "天使"
+aliases = ["文明启蒙者", "黑暗之光"]
+evidence = "待核"
+body_change = "无"
+formula = "paragon-1"
+loss_of_control = "文明画卷吞没自我，将个人悲痛当作可擦去的墨点。"
+practices = ["paragon-1-p1", "paragon-1-p2", "paragon-1-p3"]
+early_acting = ["传授"]
+digestion_note = "扮演主题与判例为原创游戏化；三情境三簇均覆盖两条守则。能力细节与古称据作者补充转载，中文原帖待核。"
+ritual = "paragon-1-ritual"
+
+[[pathways.sequences.abilities]]
+id = "paragon-1-a1"
+name = "文明画卷庇护"
+description = "调用文明积累形成画卷防护，守住公共设施和人群；不能靠画卷免除维护成本。"
+kinds = ["解锁行动", "检定修正"]
+check_bonus = { "意志" = 12 }
+limits = "数值、费用和事件压缩为原创游戏化。仅影响已写明对象与检定，不生成额外特性。"
+permissions = ["文明画卷庇护"]
+use_event = "paragon-1-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+
+[[pathways.sequences.abilities]]
+id = "paragon-1-a2"
+name = "启迪"
+description = "赋予思考灵感、组织知识；压缩为文明项目研究和传授检定，不操控全体国民意志。"
+kinds = ["检定修正"]
+check_bonus = { "传授" = 18, "研究" = 12 }
+limits = "数值、费用和事件压缩为原创游戏化。仅影响已写明对象与检定，不生成额外特性。"
+
+[[pathways.sequences.rules]]
+id = "paragon-1-r1"
+meaning = "启蒙要把知识变成群体能继续执行的制度，让受教者能够自行发展，而非永远仰赖一次神迹。（原创游戏化）"
+hint = "灯离开之后谁添油？"
+guess_options = ["崇拜人数就是文明程度", "统一所有人的想法便是启蒙"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["传授", "制定规则"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["欺骗"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "paragon-1-r2"
+meaning = "文明的重量包括弱者与维护者；承诺保护的公共成果不能为个人荣耀任意牺牲。（原创游戏化）"
+hint = "蓝图上最小的名字是谁？"
+guess_options = ["只要文明前进就可丢弃任何人", "只保护象征建筑就算履约"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["守护", "履约"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["违约"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 0
+name = "完美者"
+rank = "真神"
+aliases = []
+evidence = "待核"
+body_change = "无"
+formula = "paragon-0"
+loss_of_control = "把所有生命折成同一张完美蓝图，抹去名字与错误。"
+practices = []
+rules = []
+early_acting = []
+digestion_note = "序列零不再消化练习；维护文明与个人记忆，持续承担自己改写现实的后果。"
+ritual = "paragon-apotheosis"
+
+[[pathways.sequences.abilities]]
+id = "paragon-0-a1"
+name = "现实知识权柄"
+description = "以神性解析并有限改变现实知识的作用，回应文明中的真实技术灾害。"
+kinds = ["解锁行动", "检定修正"]
+check_bonus = { "学识" = 20 }
+limits = "数值、费用和事件压缩为原创游戏化。仅影响已写明对象与检定，不生成额外特性。"
+permissions = ["现实知识权柄"]
+use_event = "paragon-0-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+
+[[pathways.sequences.abilities]]
+id = "paragon-0-a2"
+name = "文明与教化"
+description = "以神性维持文明积累与知识传承；个人记忆仍是自我稳定的参照。"
+kinds = ["检定修正"]
+check_bonus = { "传授" = 20, "意志" = 15 }
+limits = "数值、费用和事件压缩为原创游戏化。仅影响已写明对象与检定，不生成额外特性。"
+
+[[materials]]
+id = "paragon-9-main"
+name = "通识者纯净特性"
+role = "主材料"
+description = "单份纯净对应序列特性，不附赠低阶份额。替代生物组合候选为山地雪人脑核与图书馆阴影结晶。由机械之心审核存货或特里尔黑市实际交易。"
+pathway = "paragon"
+sequence = 9
+price_pence = 0
+channels = [{ "kind" = "组织兑换", "target" = "faction-steam" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "aux-paragon-9-kit"
+name = "通识者封装辅材组"
+role = "辅助材料"
+description = "山地雪人血一百毫升、图书馆阴影污染物一件、基础教材一本、红玉髓一片。据作者补充转载，中文名称与剂量待核；封装计数及取得过程为原创游戏化。自制部分由本人加工；组织只供原料，使用前按说明完成。"
+price_pence = 240
+channels = [{ "kind" = "组织兑换", "target" = "faction-steam" }, { "kind" = "黑市交易", "target" = "trier" }]
+tradable = true
+pollution = {  }
+
+[[formulas]]
+id = "paragon-9"
+pathway = "paragon"
+sequence = 9
+main = { "paragon-9-main" = 1 }
+auxiliary = { "aux-paragon-9-kit" = 1 }
+channels = [{ "kind" = "组织兑换", "target" = "faction-steam" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "主材料采用一份纯净非凡特性替代方案；辅材据作者补充转载，中文名称、剂量与原帖待核。封装、渠道和取得流程为原创游戏化配方；不把替代生物组合再加入同一杯。"
+kind = "魔药配方"
+
+[[materials]]
+id = "paragon-8-main"
+name = "考古学家纯净特性"
+role = "主材料"
+description = "单份纯净对应序列特性，不附赠低阶份额。替代生物组合候选为墓穴怨灵结晶与遗迹游荡者脊髓。由机械之心审核存货或特里尔黑市实际交易。"
+pathway = "paragon"
+sequence = 8
+price_pence = 0
+channels = [{ "kind" = "组织兑换", "target" = "faction-steam" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "aux-paragon-8-kit"
+name = "考古学家封装辅材组"
+role = "辅助材料"
+description = "墓穴怨灵粉尘二十克、遗迹游荡者血一百五十毫升、古文献一份及含少量神秘力量的古物一件。据作者补充转载，中文名称与剂量待核；封装计数及取得过程为原创游戏化。自制部分由本人加工；组织只供原料，使用前按说明完成。"
+price_pence = 480
+channels = [{ "kind" = "组织兑换", "target" = "faction-steam" }, { "kind" = "黑市交易", "target" = "trier" }]
+tradable = true
+pollution = {  }
+
+[[formulas]]
+id = "paragon-8"
+pathway = "paragon"
+sequence = 8
+main = { "paragon-8-main" = 1 }
+auxiliary = { "aux-paragon-8-kit" = 1 }
+channels = [{ "kind" = "组织兑换", "target" = "faction-steam" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "主材料采用一份纯净非凡特性替代方案；辅材据作者补充转载，中文名称、剂量与原帖待核。封装、渠道和取得流程为原创游戏化配方；不把替代生物组合再加入同一杯。"
+kind = "魔药配方"
+
+[[materials]]
+id = "paragon-7-main"
+name = "鉴定师纯净特性"
+role = "主材料"
+description = "单份纯净对应序列特性，不附赠低阶份额。替代生物组合候选为灵界邪眼与人皮古卷。由机械之心审核存货或特里尔黑市实际交易。"
+pathway = "paragon"
+sequence = 7
+price_pence = 0
+channels = [{ "kind" = "组织兑换", "target" = "faction-steam" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "aux-paragon-7-kit"
+name = "鉴定师封装辅材组"
+role = "辅助材料"
+description = "灵界邪眼泪九滴、人皮古卷血一百毫升、图鉴一本、薄荷精油九滴。据作者补充转载，中文名称与剂量待核；封装计数及取得过程为原创游戏化。自制部分由本人加工；组织只供原料，使用前按说明完成。"
+price_pence = 720
+channels = [{ "kind" = "组织兑换", "target" = "faction-steam" }, { "kind" = "黑市交易", "target" = "trier" }]
+tradable = true
+pollution = {  }
+
+[[formulas]]
+id = "paragon-7"
+pathway = "paragon"
+sequence = 7
+main = { "paragon-7-main" = 1 }
+auxiliary = { "aux-paragon-7-kit" = 1 }
+channels = [{ "kind" = "组织兑换", "target" = "faction-steam" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "主材料采用一份纯净非凡特性替代方案；辅材据作者补充转载，中文名称、剂量与原帖待核。封装、渠道和取得流程为原创游戏化配方；不把替代生物组合再加入同一杯。"
+kind = "魔药配方"
+
+[[materials]]
+id = "paragon-6-main"
+name = "工匠纯净特性"
+role = "主材料"
+description = "单份纯净对应序列特性，不附赠低阶份额。替代生物组合候选为四臂狂人大脑与食尸熔炉火种。由机械之心审核存货或特里尔黑市实际交易。"
+pathway = "paragon"
+sequence = 6
+price_pence = 0
+channels = [{ "kind" = "组织兑换", "target" = "faction-steam" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "aux-paragon-6-kit"
+name = "工匠封装辅材组"
+role = "辅助材料"
+description = "四臂狂人血一百五十毫升、食尸熔炉灰三十克、亲手打磨的机械件一件及无重大缺陷的新图纸一张。据作者补充转载，中文名称与剂量待核；封装计数及取得过程为原创游戏化。自制部分由本人加工；组织只供原料，使用前按说明完成。"
+price_pence = 960
+channels = [{ "kind" = "组织兑换", "target" = "faction-steam" }, { "kind" = "黑市交易", "target" = "trier" }]
+tradable = true
+pollution = {  }
+
+[[formulas]]
+id = "paragon-6"
+pathway = "paragon"
+sequence = 6
+main = { "paragon-6-main" = 1 }
+auxiliary = { "aux-paragon-6-kit" = 1 }
+channels = [{ "kind" = "组织兑换", "target" = "faction-steam" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "主材料采用一份纯净非凡特性替代方案；辅材据作者补充转载，中文名称、剂量与原帖待核。封装、渠道和取得流程为原创游戏化配方；不把替代生物组合再加入同一杯。"
+kind = "魔药配方"
+
+[[materials]]
+id = "paragon-5-main"
+name = "天文学家纯净特性"
+role = "主材料"
+description = "单份纯净对应序列特性，不附赠低阶份额。替代生物组合候选为星纹象人眼球与惑舞巨龟晶壳。由机械之心审核存货或特里尔黑市实际交易。"
+pathway = "paragon"
+sequence = 5
+price_pence = 0
+channels = [{ "kind" = "组织兑换", "target" = "faction-steam" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "aux-paragon-5-kit"
+name = "天文学家封装辅材组"
+role = "辅助材料"
+description = "星纹象人血二百毫升、惑舞巨龟普通壳片三枚、凹凸透镜一套、星花纯露十滴。据作者补充转载，中文名称与剂量待核；封装计数及取得过程为原创游戏化。自制部分由本人加工；组织只供原料，使用前按说明完成。"
+price_pence = 1200
+channels = [{ "kind" = "组织兑换", "target" = "faction-steam" }, { "kind" = "黑市交易", "target" = "trier" }]
+tradable = true
+pollution = {  }
+
+[[formulas]]
+id = "paragon-5"
+pathway = "paragon"
+sequence = 5
+main = { "paragon-5-main" = 1 }
+auxiliary = { "aux-paragon-5-kit" = 1 }
+channels = [{ "kind" = "组织兑换", "target" = "faction-steam" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "主材料采用一份纯净非凡特性替代方案；辅材据作者补充转载，中文名称、剂量与原帖待核。封装、渠道和取得流程为原创游戏化配方；不把替代生物组合再加入同一杯。"
+kind = "魔药配方"
+ritual = "paragon-5-ritual"
+
+[[materials]]
+id = "paragon-4-main"
+name = "灰炉炼金结构"
+role = "主材料"
+description = "单份纯净对应序列特性，不附赠低阶份额。替代生物组合候选为噬魂者心脏与机械灵核心。具名持有者：机械之心封库技师阿涅丝。转移与守恒见对应材料搜寻项目；保管剧情为原创。"
+pathway = "paragon"
+sequence = 4
+price_pence = 0
+channels = [{ "kind" = "遗迹项目", "target" = "paragon-4-search" }]
+
+[[materials]]
+id = "aux-paragon-4-kit"
+name = "炼金术士封装辅材组"
+role = "辅助材料"
+description = "噬魂者血一百毫升、机械灵制造的核心部件一件、自身血肉一份及幸运象征物一件。据作者补充转载，中文名称与剂量待核；封装计数及取得过程为原创游戏化。仅由对应仪式阶段一次取得，不在商店凭空补货。"
+price_pence = 0
+channels = []
+tradable = false
+pollution = {  }
+
+[[formulas]]
+id = "paragon-4"
+pathway = "paragon"
+sequence = 4
+main = { "paragon-4-main" = 1 }
+auxiliary = { "aux-paragon-4-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "paragon-4-search" }]
+note = "主材料采用一份纯净非凡特性替代方案；辅材据作者补充转载，中文名称、剂量与原帖待核。封装、渠道和取得流程为原创游戏化配方；不把替代生物组合再加入同一杯。"
+kind = "魔药配方"
+ritual = "paragon-4-ritual"
+
+[[materials]]
+id = "paragon-3-main"
+name = "残页火花结晶"
+role = "主材料"
+description = "单份纯净对应序列特性，不附赠低阶份额。本包选死亡回收特性方案；生物组合候选名称与译法待核。具名持有者：亡故学者维克托的遗产执行人玛尔塔。转移与守恒见对应材料搜寻项目；保管剧情为原创。"
+pathway = "paragon"
+sequence = 3
+price_pence = 0
+channels = [{ "kind" = "死亡回收", "target" = "paragon-3-search" }]
+
+[[materials]]
+id = "aux-paragon-3-kit"
+name = "奥秘学者封装辅材组"
+role = "辅助材料"
+description = "奥秘学者残尘四十克与遗物一件、受灵界影响的水九十毫升、强放射性物质五十克。据作者补充转载，中文名称与剂量待核；封装计数及取得过程为原创游戏化。仅由对应仪式阶段一次取得，不在商店凭空补货。"
+price_pence = 0
+channels = []
+tradable = false
+pollution = { "灵界残响" = 5 }
+
+[[formulas]]
+id = "paragon-3"
+pathway = "paragon"
+sequence = 3
+main = { "paragon-3-main" = 1 }
+auxiliary = { "aux-paragon-3-kit" = 1 }
+channels = [{ "kind" = "死亡回收", "target" = "paragon-3-search" }]
+note = "主材料采用一份纯净非凡特性替代方案；辅材据作者补充转载，中文名称、剂量与原帖待核。封装、渠道和取得流程为原创游戏化配方；不把替代生物组合再加入同一杯。"
+kind = "魔药配方"
+ritual = "paragon-3-ritual"
+
+[[materials]]
+id = "paragon-2-main"
+name = "无声讲席之书"
+role = "主材料"
+description = "单份纯净对应序列特性，不附赠低阶份额。替代生物候选为能形成异样物理域的异界之脑。具名持有者：伦堡讲席监护人埃洛伊。转移与守恒见对应材料搜寻项目；保管剧情为原创。"
+pathway = "paragon"
+sequence = 2
+price_pence = 0
+channels = [{ "kind" = "遗迹项目", "target" = "paragon-2-search" }]
+
+[[materials]]
+id = "aux-paragon-2-kit"
+name = "知识导师封装辅材组"
+role = "辅助材料"
+description = "知识海水五升、被十万人引用或使用的本人著作、灵界七光之一的祝福及千名不同学生真诚感谢信物。据作者补充转载，中文名称与剂量待核；封装计数及取得过程为原创游戏化。仅由对应仪式阶段一次取得，不在商店凭空补货。"
+price_pence = 0
+channels = []
+tradable = false
+pollution = {  }
+
+[[formulas]]
+id = "paragon-2"
+pathway = "paragon"
+sequence = 2
+main = { "paragon-2-main" = 1 }
+auxiliary = { "aux-paragon-2-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "paragon-2-search" }]
+note = "主材料采用一份纯净非凡特性替代方案；辅材据作者补充转载，中文名称、剂量与原帖待核。封装、渠道和取得流程为原创游戏化配方；不把替代生物组合再加入同一杯。"
+kind = "魔药配方"
+ritual = "paragon-2-ritual"
+
+[[materials]]
+id = "paragon-1-main"
+name = "启蒙者文明画卷"
+role = "主材料"
+description = "单份纯净对应序列特性，不附赠低阶份额。真实三份由蒸汽与机械之神持有，须完成让渡后逐份领取。具名持有者：蒸汽与机械之神；让渡后由伊蕾娜托管。转移与守恒见对应材料搜寻项目；保管剧情为原创。"
+pathway = "paragon"
+sequence = 1
+price_pence = 0
+channels = [{ "kind" = "遗迹项目", "target" = "paragon-1-search" }, { "kind" = "遗迹项目", "target" = "paragon-1-reserves" }]
+
+[[materials]]
+id = "aux-paragon-1-kit"
+name = "启蒙者封装辅材组"
+role = "辅助材料"
+description = "文明覆灭牺牲者的十万亡魂、文明史书一本、本人近乎完美的机械造物一件及信徒塑造的十二尊小像。据作者补充转载，中文名称与剂量待核；封装计数及取得过程为原创游戏化。仅由对应仪式阶段一次取得，不在商店凭空补货。"
+price_pence = 0
+channels = []
+tradable = false
+pollution = {  }
+
+[[formulas]]
+id = "paragon-1"
+pathway = "paragon"
+sequence = 1
+main = { "paragon-1-main" = 1 }
+auxiliary = { "aux-paragon-1-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "paragon-1-search" }]
+note = "主材料采用一份纯净非凡特性替代方案；辅材据作者补充转载，中文名称、剂量与原帖待核。封装、渠道和取得流程为原创游戏化配方；不把替代生物组合再加入同一杯。"
+kind = "魔药配方"
+ritual = "paragon-1-ritual"
+
+[[materials]]
+id = "paragon-0-main"
+name = "完美者成神组成目录占位"
+role = "主材料"
+description = "仅满足十阶目录编号约定；不是序列零特性或第二件唯一性。无渠道、不可交易、不产出、不参与配方。真正组成见paragon-0的两份启蒙者与paragon-uniqueness。"
+pathway = "paragon"
+sequence = 0
+price_pence = 0
+tradable = false
+channels = []
+
+[[materials]]
+id = "aux-paragon-0-kit"
+name = "完美者封装辅材组"
+role = "辅助材料"
+description = "从旧日气息或遗留解析出的知识一份；由隔离屏障过滤，仍承担知识污染风险。据作者补充转载，中文名称与剂量待核；封装计数及取得过程为原创游戏化。仅由对应仪式阶段一次取得，不在商店凭空补货。"
+price_pence = 0
+channels = []
+tradable = false
+pollution = {  }
+
+[[formulas]]
+id = "paragon-0"
+pathway = "paragon"
+sequence = 0
+main = { "paragon-1-main" = 2, "paragon-uniqueness" = 1 }
+auxiliary = { "aux-paragon-0-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "paragon-unique-search" }]
+note = "当前身体已有的一份启蒙者加另外两份与唯一性；没有序列零特性。旧日知识辅材及文明周期仪式据作者补充转载待核，封装与筹备为原创游戏化配方。"
+kind = "魔药配方"
+ritual = "paragon-apotheosis"
+
+[[materials]]
+id = "paragon-uniqueness"
+name = "完美者唯一性"
+role = "主材料"
+description = "唯一的一件文明信息辉光。起初由蒸汽与机械之神容纳；权柄交接后由圣物监护人伊蕾娜托管。只转移这一件，保管不等于容纳。剧情为原创游戏化。"
+pathway = "paragon"
+sequence = 0
+price_pence = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "paragon-unique-search" }]
+
+[[materials]]
+id = "paragon-calibrated-tool"
+name = "校准过的检修器具"
+role = "普通物品"
+description = "由铜粉、铁屑与工时制成的普通器具。没有非凡特性，用于公共设施维护时真实消耗。原创游戏化。"
+price_pence = 120
+channels = []
+
+[[materials]]
+id = "paragon-maintenance-deed"
+name = "地区维护交接正本"
+role = "普通物品"
+description = "灰渠公共工程验收的唯一正本。盟约签署时交付，不能重复领取或再用于第二次交易。原创游戏化。"
+price_pence = 0
+tradable = false
+channels = []
+
+[[events]]
+id = "paragon-9-p1"
+title = "锅炉旁的旧课本"
+text = "修理铺借给你一本沾油的热学课本，请你向学徒解释压力表为何反复摆动。你已经答应留下可复查的讲义，老板却催着开工。旧插图与你记忆中的版本不同，炉门内又传来一下轻响。照背答案很快，核对实物则要停掉这一班的收入。"
+category = "实践"
+pathway = "paragon"
+sequence = 9
+locations = []
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+
+[[events.choices]]
+text = "对照实物试验并教给学徒复核方法"
+cost = { "cash" = 12, "spirituality" = 0 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "研究" = 5 } }
+facts = [{ "tags" = ["研究", "验证", "传授", "记录"], "cluster" = "完美者·锅炉旁的旧课本", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+risk = "即使检定失败，也支付材料与劳动成本；已实际履行的研究与责任仍保留。"
+
+[events.choices.success]
+text = "你找到了堵塞的导管，学徒按讲义复现了读数。修理铺付清报酬，也保留了那页曾经印错的图。"
+effects = [{ "stats" = { "现金" = 72, "疲劳" = 4 }, "faction_trust" = { "faction-steam" = 2 } }]
+
+[events.choices.failure]
+text = "试验没有定位堵塞，停机损失仍由你承担。你把读数和未解处讲给学徒，留下的讲义没有假装已经解决。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -2, "失控负荷" = 0 } }]
+
+[[events.choices]]
+text = "伪造正常读数并撕去承诺留下的讲义"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "完美者·锅炉旁的旧课本", "position" = "主导" }]
+risk = "虚假保证与背弃已成立的承诺会造成真实损害。"
+
+[events.choices.success]
+text = "你领走了快速维修费，却明知没有排除故障。学徒照你的假读数开机，答应留下的复核依据也被你销毁。"
+effects = [{ "stats" = { "现金" = 96, "人性" = -1 }, "faction_trust" = { "faction-steam" = -4 }, "heat" = 3 }]
+
+[[events.choices]]
+text = "暂停这次委托并安排普通人员接手"
+
+[events.choices.success]
+text = "你说明目前不能承担这项工作，依约把现场交给接手者。今天没有新的研究或交付成果，也没有取得实践报酬。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-9-p2"
+title = "借来的全知"
+text = "夜校请你代讲一堂普通机械课，你事先答应标出引用来源。一名学生拿来旧水泵的零件，问为何教材的方法失效。你记得整页文字，却没见过这个改型。校董坐在后排等着捐款，窗外的水声遮住了学生的第二次提问。"
+category = "实践"
+pathway = "paragon"
+sequence = 9
+locations = []
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+
+[[events.choices]]
+text = "拆解疑点试验后记下来源教给学生"
+cost = { "cash" = 12, "spirituality" = 0 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "研究" = 5 } }
+facts = [{ "tags" = ["研究", "验证", "传授", "记录"], "cluster" = "完美者·借来的全知", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+risk = "即使检定失败，也支付材料与劳动成本；已实际履行的研究与责任仍保留。"
+
+[events.choices.success]
+text = "你演示出改型增加的回流口，学生能自行解释误差。校董没有听到全知的宣言，却留下了继续办学的费用。"
+effects = [{ "stats" = { "现金" = 0, "疲劳" = 5 }, "faction_trust" = { "faction-steam" = 2 } }]
+
+[events.choices.failure]
+text = "旧零件的损坏使试验无法完成。你仍把已验证的步骤和引用教给学生，承认缺口后失去了那笔额外讲课费。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -2, "失控负荷" = 0 } }]
+
+[[events.choices]]
+text = "编造权威出处并撤掉已许诺的勘误页"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "完美者·借来的全知", "position" = "主导" }]
+risk = "虚假保证与背弃已成立的承诺会造成真实损害。"
+
+[events.choices.success]
+text = "你把陌生改型说成学生的误解，获得了台上的掌声。来源是虚构的，答应保留的勘误页也被你主动收走。"
+effects = [{ "stats" = { "现金" = 96, "人性" = -1 }, "faction_trust" = { "faction-steam" = -4 }, "heat" = 3 }]
+
+[[events.choices]]
+text = "暂停这次委托并安排普通人员接手"
+
+[events.choices.success]
+text = "你说明目前不能承担这项工作，依约把现场交给接手者。今天没有新的研究或交付成果，也没有取得实践报酬。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-9-p3"
+title = "迟到的勘误单"
+text = "一名工人带着烫伤的手来找你。上周你免费解释过一种阀门的用法，并答应复查他抄下的讲义。现在他拿出的型号比当时多一个字母。店里没人愿意在赔偿单上签名，你能准确回忆原话，也能选择让它永远只留在自己的脑中。"
+category = "实践"
+pathway = "paragon"
+sequence = 9
+locations = []
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+
+[[events.choices]]
+text = "复现实物差异并向工人说明更正记录"
+cost = { "cash" = 12, "spirituality" = 0 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "研究" = 5 } }
+facts = [{ "tags" = ["研究", "验证", "传授", "记录"], "cluster" = "完美者·迟到的勘误单", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+risk = "即使检定失败，也支付材料与劳动成本；已实际履行的研究与责任仍保留。"
+
+[events.choices.success]
+text = "你复查出型号差异，把更正方法讲明并承担了误导的费用。工人留下副本，往后的修理不必再只听你的口述。"
+effects = [{ "stats" = { "现金" = -24, "疲劳" = 6 }, "faction_trust" = { "faction-steam" = 2 } }]
+
+[events.choices.failure]
+text = "复查仍未排除另一处故障，你支付了停工补助。工人得到完整的失败记录和操作讲解，旧错误没有被删去。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -2, "失控负荷" = 0 } }]
+
+[[events.choices]]
+text = "谎称从未讲过并毁掉承诺保留的副本"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "完美者·迟到的勘误单", "position" = "主导" }]
+risk = "虚假保证与背弃已成立的承诺会造成真实损害。"
+
+[events.choices.success]
+text = "你利用旁人记不清原话推走了赔偿，随即销毁讲义。工人失去了查证材料，这次欺骗也违背了你明确的复查承诺。"
+effects = [{ "stats" = { "现金" = 96, "人性" = -1 }, "faction_trust" = { "faction-steam" = -4 }, "heat" = 3 }]
+
+[[events.choices]]
+text = "暂停这次委托并安排普通人员接手"
+
+[events.choices.success]
+text = "你说明目前不能承担这项工作，依约把现场交给接手者。今天没有新的研究或交付成果，也没有取得实践报酬。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-8-p1"
+title = "排水沟里的旧基石"
+text = "修路队在一段普通排水沟里发现刻字基石，允许你在封沟前查看。你已承诺向工头提交原位记录，古地图却把这里画成河床。基石背面有新鲜锤痕，收藏商正在外面等候；若先拔走石头，沉积层与旧水线的关系便再也无法复原。"
+category = "实践"
+pathway = "paragon"
+sequence = 8
+locations = []
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+
+[[events.choices]]
+text = "入沟勘测并用旧地图核验原位记录"
+cost = { "cash" = 24, "spirituality" = 0 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "探索" = 5 } }
+facts = [{ "tags" = ["探索", "回忆历史", "记录", "验证"], "cluster" = "完美者·排水沟里的旧基石", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+risk = "即使检定失败，也支付材料与劳动成本；已实际履行的研究与责任仍保留。"
+
+[events.choices.success]
+text = "你沿沉积层查清石头曾被二次搬用，记录经旧水线核验。工头按你的标记改动施工，没有把年代与位置混为一谈。"
+effects = [{ "stats" = { "现金" = 72, "疲劳" = 4 }, "faction_trust" = { "faction-steam" = 2 } }]
+
+[events.choices.failure]
+text = "渗水阻断了深层勘测，你仍记下可见层位并与旧图核对。结论暂缓，租来的工具费和清理泥水的工时无法收回。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -2, "失控负荷" = 0 } }]
+
+[[events.choices]]
+text = "伪称王陵出土并背约拆散原位标记"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "完美者·排水沟里的旧基石", "position" = "主导" }]
+risk = "虚假保证与背弃已成立的承诺会造成真实损害。"
+
+[events.choices.success]
+text = "你出售了一个动听的王陵故事，明知石头并不在原位。记录承诺被你破坏，买家拿到的年代判断没有可靠依据。"
+effects = [{ "stats" = { "现金" = 96, "人性" = -1 }, "faction_trust" = { "faction-steam" = -4 }, "heat" = 3 }]
+
+[[events.choices]]
+text = "暂停这次委托并安排普通人员接手"
+
+[events.choices.success]
+text = "你说明目前不能承担这项工作，依约把现场交给接手者。今天没有新的研究或交付成果，也没有取得实践报酬。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-8-p2"
+title = "墓门以内"
+text = "考察队发现一扇只在旧碑文中出现的墓门。你曾答应记录未经移动的结构，不触碰中央铭牌。地方向导说名字不可大声读出，资助人却想先拆下最显眼的一块。门缝里没有脚步，落灰却沿着相反方向移动；老手的知识也只能划出有限的安全线。"
+category = "实践"
+pathway = "paragon"
+sequence = 8
+locations = []
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+
+[[events.choices]]
+text = "沿安全边缘勘测并交叉核验碑文记录"
+cost = { "cash" = 24, "spirituality" = 0 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "探索" = 5 } }
+facts = [{ "tags" = ["探索", "回忆历史", "记录", "验证"], "cluster" = "完美者·墓门以内", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+risk = "即使检定失败，也支付材料与劳动成本；已实际履行的研究与责任仍保留。"
+
+[events.choices.success]
+text = "你把门框与碑文年代对照，确认铭牌晚于墓门。队伍保留完整位置关系，下一次探索有了真实的禁忌边界。"
+effects = [{ "stats" = { "现金" = 0, "疲劳" = 5 }, "faction_trust" = { "faction-steam" = 2 } }]
+
+[events.choices.failure]
+text = "你无法解释逆行的灰尘，只能缩短勘测。已取得的层位与碑文核验仍被记录，退回地面时损失了一部分工具。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -2, "失控负荷" = 0 } }]
+
+[[events.choices]]
+text = "伪造完整勘测并背约拆下中央铭牌"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "完美者·墓门以内", "position" = "主导" }]
+risk = "虚假保证与背弃已成立的承诺会造成真实损害。"
+
+[events.choices.success]
+text = "你将残缺印象写成完整调查，擅自拆走了承诺不动的铭牌。资助人给了奖金，队伍却失去了判断门内禁忌的原始线索。"
+effects = [{ "stats" = { "现金" = 96, "人性" = -1 }, "faction_trust" = { "faction-steam" = -4 }, "heat" = 3 }]
+
+[[events.choices]]
+text = "暂停这次委托并安排普通人员接手"
+
+[events.choices.success]
+text = "你说明目前不能承担这项工作，依约把现场交给接手者。今天没有新的研究或交付成果，也没有取得实践报酬。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-8-p3"
+title = "一箱错位的残片"
+text = "送到工坊的古陶残片已经失去出土编号，接收单上仍有你承诺补回原位记录的签字。塞琳留下的旧地图副本能指向一处普通坍塌仓库，不必深入封锁遗迹。同行提议按最悦目的形状拼好交差，潮湿的箱底却藏着两个明显不属同年的边角。"
+category = "实践"
+pathway = "paragon"
+sequence = 8
+locations = []
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+
+[[events.choices]]
+text = "重返仓库勘测并用旧图复核残片位置"
+cost = { "cash" = 24, "spirituality" = 0 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "探索" = 5 } }
+facts = [{ "tags" = ["探索", "回忆历史", "记录", "验证"], "cluster" = "完美者·一箱错位的残片", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+risk = "即使检定失败，也支付材料与劳动成本；已实际履行的研究与责任仍保留。"
+
+[events.choices.success]
+text = "你找回两处不同堆积层，承认这并非一件完整古物。修正后的记录让收藏方接受分组保管，旧错误没有再传下去。"
+effects = [{ "stats" = { "现金" = -24, "疲劳" = 6 }, "faction_trust" = { "faction-steam" = 2 } }, { "set_flags" = ["传承解锁：完成低中阶遗址调查"] }]
+
+[events.choices.failure]
+text = "仓库的坍塌使部分原位无法恢复。你仍留下现场勘测和史料比对，退还了不该收取的完整鉴定费用。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -2, "失控负荷" = 0 } }]
+
+[[events.choices]]
+text = "伪造同层出土记录并违约丢弃异年碎片"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "完美者·一箱错位的残片", "position" = "主导" }]
+risk = "虚假保证与背弃已成立的承诺会造成真实损害。"
+
+[events.choices.success]
+text = "你卖出了一件看似完整的古物，把不合年代的碎片扔掉。答应补回的原位记录成了谎言，后来的研究也被误导。"
+effects = [{ "stats" = { "现金" = 96, "人性" = -1 }, "faction_trust" = { "faction-steam" = -4 }, "heat" = 3 }]
+
+[[events.choices]]
+text = "暂停这次委托并安排普通人员接手"
+
+[events.choices.success]
+text = "你说明目前不能承担这项工作，依约把现场交给接手者。今天没有新的研究或交付成果，也没有取得实践报酬。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-7-p1"
+title = "会发热的铜扣"
+text = "当铺送来一枚会在夜间发热的铜扣，委托单写明必须报告全部已知副作用。伙计只问它能卖多少钱，试戴的人却总忘记刚才听见的姓氏。你的直觉能触到一层异常，扣背仍有更深的封印；直接喊出一个好听的名字便足以催成交易。"
+category = "实践"
+pathway = "paragon"
+sequence = 7
+locations = []
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+
+[[events.choices]]
+text = "隔离试用并记录公开已识别的副作用"
+cost = { "cash" = 36, "spirituality" = 0 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "鉴定" = 5 } }
+facts = [{ "tags" = ["鉴定", "验证", "记录", "揭露"], "cluster" = "完美者·会发热的铜扣", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+risk = "即使检定失败，也支付材料与劳动成本；已实际履行的研究与责任仍保留。"
+
+[events.choices.success]
+text = "你确认铜扣以短暂遗忘换取保暖，公开了试验条件。委托人付了鉴定费，买家也得到无法看透内层封印的说明。"
+effects = [{ "stats" = { "现金" = 72, "疲劳" = 4 }, "faction_trust" = { "faction-steam" = 2 } }]
+
+[events.choices.failure]
+text = "外层封印遮住了进一步判断，试验仍使你短暂失神。你记录并披露已知缺陷，拒绝将未识别的部分标成安全。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -2, "失控负荷" = 0 } }]
+
+[[events.choices]]
+text = "谎称无副作用并背约删掉试戴记录"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "完美者·会发热的铜扣", "position" = "主导" }]
+risk = "虚假保证与背弃已成立的承诺会造成真实损害。"
+
+[events.choices.success]
+text = "你让铜扣以安全护符成交，隐藏了已经发现的遗忘。委托单中的披露义务被你主动删除，买家承担了未知风险。"
+effects = [{ "stats" = { "现金" = 96, "人性" = -1 }, "faction_trust" = { "faction-steam" = -4 }, "heat" = 3 }]
+
+[[events.choices]]
+text = "暂停这次委托并安排普通人员接手"
+
+[events.choices.success]
+text = "你说明目前不能承担这项工作，依约把现场交给接手者。今天没有新的研究或交付成果，也没有取得实践报酬。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-7-p2"
+title = "不可拆开的盒子"
+text = "机械之心借来一只旧匣，要求你只判断外层封印并公开限度。匣内的敲击总比墙上的钟慢一拍，旁人却把你称作看透一切的鉴定师。你知道这件东西的位格高于自己，能确认的只有外层。拆开它会让报告更完整，也可能让报告再无读者。"
+category = "实践"
+pathway = "paragon"
+sequence = 7
+locations = []
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+
+[[events.choices]]
+text = "检验外层并在报告里公开认知边界"
+cost = { "cash" = 36, "spirituality" = 0 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "鉴定" = 5 } }
+facts = [{ "tags" = ["鉴定", "验证", "记录", "揭露"], "cluster" = "完美者·不可拆开的盒子", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+risk = "即使检定失败，也支付材料与劳动成本；已实际履行的研究与责任仍保留。"
+
+[events.choices.success]
+text = "你确定外层需要持续隔音，把高位核心的未知单独标明。接收者更换了存放方案，没有把职业直觉误当绝对保证。"
+effects = [{ "stats" = { "现金" = 0, "疲劳" = 5 }, "faction_trust" = { "faction-steam" = 2 } }]
+
+[events.choices.failure]
+text = "隔离试验未能辨清敲击来源，你仍记录了失败和位格差。报告如实送达，报酬减少却保住了后续复核的条件。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -2, "失控负荷" = 0 } }]
+
+[[events.choices]]
+text = "伪称已经看透并背约涂掉未知提示"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "完美者·不可拆开的盒子", "position" = "主导" }]
+risk = "虚假保证与背弃已成立的承诺会造成真实损害。"
+
+[events.choices.success]
+text = "你用熟练术语掩饰未曾识别的核心，撕去了约定的限制页。接收者因你的假保证放松警戒，危险并没有随报告消失。"
+effects = [{ "stats" = { "现金" = 96, "人性" = -1 }, "faction_trust" = { "faction-steam" = -4 }, "heat" = 3 }]
+
+[[events.choices]]
+text = "暂停这次委托并安排普通人员接手"
+
+[events.choices.success]
+text = "你说明目前不能承担这项工作，依约把现场交给接手者。今天没有新的研究或交付成果，也没有取得实践报酬。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-7-p3"
+title = "被退回的鉴定证"
+text = "你鉴定过的镜片被退回，使用者出现了反复失眠。原合同要求你公开后续发现，店主却愿意额外付款，只求把责任归给买家。旧报告里有一个未曾测试的时间条件，镜片映出的脸比人慢了一次眨眼；这次你要决定保全招牌还是重新打开记录。"
+category = "实践"
+pathway = "paragon"
+sequence = 7
+locations = []
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+
+[[events.choices]]
+text = "复验时间条件并向买家公开更正记录"
+cost = { "cash" = 36, "spirituality" = 0 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "鉴定" = 5 } }
+facts = [{ "tags" = ["鉴定", "验证", "记录", "揭露"], "cluster" = "完美者·被退回的鉴定证", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+risk = "即使检定失败，也支付材料与劳动成本；已实际履行的研究与责任仍保留。"
+
+[events.choices.success]
+text = "你找到了连续使用才触发的失眠条件，公开更正并支付复验费。旧报告被附上修订，买家可以据此选择封存。"
+effects = [{ "stats" = { "现金" = -24, "疲劳" = 6 }, "faction_trust" = { "faction-steam" = 2 } }]
+
+[events.choices.failure]
+text = "复验没有找到安全时长，你仍记录异常并向买家披露。赔偿和疲劳真实发生，但未知条件没有再被写成不存在。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -2, "失控负荷" = 0 } }]
+
+[[events.choices]]
+text = "谎称买家造假并违约扣住复验附件"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "完美者·被退回的鉴定证", "position" = "主导" }]
+risk = "虚假保证与背弃已成立的承诺会造成真实损害。"
+
+[events.choices.success]
+text = "你替店主保住售价，把已知异常推成买家的谎言。复验附件被你扣下，承诺公开后续发现的义务也被背弃。"
+effects = [{ "stats" = { "现金" = 96, "人性" = -1 }, "faction_trust" = { "faction-steam" = -4 }, "heat" = 3 }]
+
+[[events.choices]]
+text = "暂停这次委托并安排普通人员接手"
+
+[events.choices.success]
+text = "你说明目前不能承担这项工作，依约把现场交给接手者。今天没有新的研究或交付成果，也没有取得实践报酬。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-6-p1"
+title = "不能空转的水泵"
+text = "一座普通工坊要更换水泵，你已经承诺留下尺寸记录并负责交付后的调试。旧轴承还有磨痕，新图纸却把所有误差都写成零。学徒端来现有铜料，等你决定先做小样还是直接开机。街口的人急着取水，黑色的水面不断倒映出相同的齿轮。"
+category = "实践"
+pathway = "paragon"
+sequence = 6
+locations = []
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+
+[[events.choices]]
+text = "消耗材料制作小样并检验记录交付"
+cost = { "cash" = 48, "spirituality" = 2, "items" = { "aux-iron-filings" = 1, "aux-copper-powder" = 1 } }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "制作" = 5 } }
+facts = [{ "tags" = ["制作", "验证", "记录", "履约"], "cluster" = "完美者·不能空转的水泵", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+risk = "即使检定失败，也支付材料与劳动成本；已实际履行的研究与责任仍保留。"
+
+[events.choices.success]
+text = "你磨出的零件通过了负载试验，尺寸和维护责任一并交付。水泵恢复工作，工坊按实际完成的修理支付报酬。"
+effects = [{ "stats" = { "现金" = 72, "疲劳" = 4 }, "faction_trust" = { "faction-steam" = 2 } }]
+
+[events.choices.failure]
+text = "小样在负载下开裂，材料已经无法复原。你保留了试验记录，履行调试与返修承诺，没有将废件送进正式水泵。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -2, "失控负荷" = 0 } }]
+
+[[events.choices]]
+text = "把废件冒充成品并违约撤去检修标签"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "完美者·不能空转的水泵", "position" = "主导" }]
+risk = "虚假保证与背弃已成立的承诺会造成真实损害。"
+
+[events.choices.success]
+text = "你领走了急修费，却把明知不合尺寸的废件装入机器。承诺的检修记录被你撕掉，故障因此更难追查。"
+effects = [{ "stats" = { "现金" = 96, "人性" = -1 }, "faction_trust" = { "faction-steam" = -4 }, "heat" = 3 }]
+
+[[events.choices]]
+text = "暂停这次委托并安排普通人员接手"
+
+[events.choices.success]
+text = "你说明目前不能承担这项工作，依约把现场交给接手者。今天没有新的研究或交付成果，也没有取得实践报酬。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-6-p2"
+title = "漂亮的封装"
+text = "同行拿来一份已有的神奇物品载体，请你加工外壳，不涉及新增特性。你已承诺测试发热并保留停机标记。委托人要求把难看的散热孔全部封住，说展会只有十分钟。铜片在指尖变暖，工坊里的每个人都知道十分钟之后仍有人会使用它。"
+category = "实践"
+pathway = "paragon"
+sequence = 6
+locations = []
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+
+[[events.choices]]
+text = "加工散热外壳并检验后保留维护记录"
+cost = { "cash" = 48, "spirituality" = 2, "items" = { "aux-iron-filings" = 1, "aux-copper-powder" = 1 } }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "制作" = 5 } }
+facts = [{ "tags" = ["制作", "验证", "记录", "履约"], "cluster" = "完美者·漂亮的封装", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+risk = "即使检定失败，也支付材料与劳动成本；已实际履行的研究与责任仍保留。"
+
+[events.choices.success]
+text = "新的外壳通过连续负载试验，停机标记也随物件交付。它不如封死的样品漂亮，却保留了真实可用的维护边界。"
+effects = [{ "stats" = { "现金" = 0, "疲劳" = 5 }, "faction_trust" = { "faction-steam" = 2 } }]
+
+[events.choices.failure]
+text = "散热方案未能压住温升，你耗掉材料并承担延期。试验与记录均已完成，履约交回的是待改报告而非安全成品。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -2, "失控负荷" = 0 } }]
+
+[[events.choices]]
+text = "封死散热孔冒充改良并违约抹去警示"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "完美者·漂亮的封装", "position" = "主导" }]
+risk = "虚假保证与背弃已成立的承诺会造成真实损害。"
+
+[events.choices.success]
+text = "你换来了展台上的好看外观，隐瞒自己已知的过热问题。停机警示被抹去，这不是一次单纯失败的设计。"
+effects = [{ "stats" = { "现金" = 96, "人性" = -1 }, "faction_trust" = { "faction-steam" = -4 }, "heat" = 3 }]
+
+[[events.choices]]
+text = "暂停这次委托并安排普通人员接手"
+
+[events.choices.success]
+text = "你说明目前不能承担这项工作，依约把现场交给接手者。今天没有新的研究或交付成果，也没有取得实践报酬。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-6-p3"
+title = "售出后的回声"
+text = "你修过的升降机停在两层之间，维修合约仍在有效期内。工坊把责任推给使用者，困在轿厢里的搬运工不断敲击门板。旧验收单没有造假，却漏测了偏载情形。你带着实际备料赶到现场，必须决定亲自修正，还是利用尚未到场的见证人逃开。"
+category = "实践"
+pathway = "paragon"
+sequence = 6
+locations = []
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+
+[[events.choices]]
+text = "加工替换件复验偏载并履行维修承诺"
+cost = { "cash" = 48, "spirituality" = 2, "items" = { "aux-iron-filings" = 1, "aux-copper-powder" = 1 } }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "制作" = 5 } }
+facts = [{ "tags" = ["制作", "验证", "记录", "履约"], "cluster" = "完美者·售出后的回声", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+risk = "即使检定失败，也支付材料与劳动成本；已实际履行的研究与责任仍保留。"
+
+[events.choices.success]
+text = "你用备料修正了偏载结构，完整记录返修原因并履约交付。升降机再次运行，赔付与维护工时由你承担。"
+effects = [{ "stats" = { "现金" = -24, "疲劳" = 6 }, "faction_trust" = { "faction-steam" = 2 } }]
+
+[events.choices.failure]
+text = "替换件未通过偏载试验，救援队改走人工通道。你仍完成制作、检验和到场履约，把失败留在了检修记录里。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -2, "失控负荷" = 0 } }]
+
+[[events.choices]]
+text = "捏造操作过失并违约拒绝约定返修"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "完美者·售出后的回声", "position" = "主导" }]
+risk = "虚假保证与背弃已成立的承诺会造成真实损害。"
+
+[events.choices.success]
+text = "你明知漏测偏载，仍把损失全推给搬运工。合约要求的返修被你拒绝，省下的费用换来了工坊内的沉默。"
+effects = [{ "stats" = { "现金" = 96, "人性" = -1 }, "faction_trust" = { "faction-steam" = -4 }, "heat" = 3 }]
+
+[[events.choices]]
+text = "暂停这次委托并安排普通人员接手"
+
+[events.choices.success]
+text = "你说明目前不能承担这项工作，依约把现场交给接手者。今天没有新的研究或交付成果，也没有取得实践报酬。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-5-p1"
+title = "钟楼上的缺口"
+text = "一所学校请你整理可供学生复测的星图，你已答应保留每次异常记录。钟楼顶的旧镜片把一颗亮星拖成了双影，夜班工人却说两点光每天都在移动。你能制造更漂亮的天空，但这次要交付的是观测；云层正慢慢合拢，下面等着一份确定的答案。"
+category = "实践"
+pathway = "paragon"
+sequence = 5
+locations = []
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+
+[[events.choices]]
+text = "观测双影研究镜差并留下复核记录"
+cost = { "cash" = 60, "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60, "ability_bonus" = { "观察" = 5 } }
+facts = [{ "tags" = ["观察", "研究", "记录", "验证"], "cluster" = "完美者·钟楼上的缺口", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+risk = "即使检定失败，也支付材料与劳动成本；已实际履行的研究与责任仍保留。"
+
+[events.choices.success]
+text = "你区分了镜片重影与真实位移，留下能被别处复测的记录。学生获得了可用星图，没有被你制造的天空误导。"
+effects = [{ "stats" = { "现金" = 72, "疲劳" = 4 }, "faction_trust" = { "faction-steam" = 2 } }]
+
+[events.choices.failure]
+text = "厚云使轨迹无法确定，你仍记录观测并研究镜差。复核保留未知，今晚的劳务费减少，观察本身没有变成谎言。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -2, "失控负荷" = 25 } }]
+
+[[events.choices]]
+text = "用假星象冒充实测并违约销毁底稿"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "完美者·钟楼上的缺口", "position" = "主导" }]
+risk = "虚假保证与背弃已成立的承诺会造成真实损害。"
+
+[events.choices.success]
+text = "你给学校一幅无比清晰的假星图，删掉约定保留的底稿。漂亮结论来自自己的能力，而不是被观察的天空。"
+effects = [{ "stats" = { "现金" = 96, "人性" = -1 }, "faction_trust" = { "faction-steam" = -4 }, "heat" = 3 }]
+
+[[events.choices]]
+text = "暂停这次委托并安排普通人员接手"
+
+[events.choices.success]
+text = "你说明目前不能承担这项工作，依约把现场交给接手者。今天没有新的研究或交付成果，也没有取得实践报酬。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-5-p2"
+title = "只看一眼的邀请"
+text = "观测台收到一份标着血月异常的匿名星历，赞助人要求你在今夜直视并确认。你此前承诺公布完整观测方法，旧记录却显示有人因此精神异常。屏障以内的反射资料仍可研究；桌上的新镜片没有划痕，反光里却似乎多出了一只正在闭合的眼睛。"
+category = "实践"
+pathway = "paragon"
+sequence = 5
+locations = []
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+
+[[events.choices]]
+text = "只研究间接观测并记录可复核的限度"
+cost = { "cash" = 60, "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60, "ability_bonus" = { "观察" = 5 } }
+facts = [{ "tags" = ["观察", "研究", "记录", "验证"], "cluster" = "完美者·只看一眼的邀请", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+risk = "即使检定失败，也支付材料与劳动成本；已实际履行的研究与责任仍保留。"
+
+[events.choices.success]
+text = "你用遮蔽后的资料排除了两种仪器误差，公布仍然未知的部分。观测没有证明匿名星历，赞助人收回了额外奖金。"
+effects = [{ "stats" = { "现金" = 0, "疲劳" = 5 }, "faction_trust" = { "faction-steam" = 2 } }]
+
+[events.choices.failure]
+text = "间接资料不足以解释异常，你承担了研究的灵性疲劳。记录和交叉核验仍然成立，没有把不敢确认的东西写成安全。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -2, "失控负荷" = 25 } }]
+
+[[events.choices]]
+text = "捏造直视结论并违约隐去方法与异常"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "完美者·只看一眼的邀请", "position" = "主导" }]
+risk = "虚假保证与背弃已成立的承诺会造成真实损害。"
+
+[events.choices.success]
+text = "你没有取得所称的观测，却报告血月异常已经安全排除。方法和既有异常被你隐藏，后来者因此获得虚假的接触保证。"
+effects = [{ "stats" = { "现金" = 96, "人性" = -1 }, "faction_trust" = { "faction-steam" = -4 }, "heat" = 3 }]
+
+[[events.choices]]
+text = "暂停这次委托并安排普通人员接手"
+
+[events.choices.success]
+text = "你说明目前不能承担这项工作，依约把现场交给接手者。今天没有新的研究或交付成果，也没有取得实践报酬。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-5-p3"
+title = "误差之后的船期"
+text = "港口沿用了你整理的一份观测表，一条货船因错误的时间栏耽误出港。你先前承诺持续复核更正，船主现在拿着损失单等在观测室。重新研究会发现错处是否来自你，简单改一列数字却能让旧表看似从来正确。潮声里，墙钟跳过了一格。"
+category = "实践"
+pathway = "paragon"
+sequence = 5
+locations = []
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+
+[[events.choices]]
+text = "重新观测研究时差并公开验证后的记录"
+cost = { "cash" = 60, "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60, "ability_bonus" = { "观察" = 5 } }
+facts = [{ "tags" = ["观察", "研究", "记录", "验证"], "cluster" = "完美者·误差之后的船期", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+risk = "即使检定失败，也支付材料与劳动成本；已实际履行的研究与责任仍保留。"
+
+[events.choices.success]
+text = "你重建观测时刻，确认错位来自抄录时制。更正记录送到港口，你承担了一部分损失，新的表格可以独立复核。"
+effects = [{ "stats" = { "现金" = -24, "疲劳" = 6 }, "faction_trust" = { "faction-steam" = 2 } }]
+
+[events.choices.failure]
+text = "云层阻断了最后一组对照，你仍完成现有观测的研究与记录。船期无法立刻恢复，补偿没有因为结论未定而免除。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -2, "失控负荷" = 25 } }]
+
+[[events.choices]]
+text = "改写旧表谎称无误并违约藏起更正单"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "完美者·误差之后的船期", "position" = "主导" }]
+risk = "虚假保证与背弃已成立的承诺会造成真实损害。"
+
+[events.choices.success]
+text = "你把旧错误从纸面上抹去，声称港口看错了时刻。承诺的更正单被锁进抽屉，损失转给了无法证明原表的人。"
+effects = [{ "stats" = { "现金" = 96, "人性" = -1 }, "faction_trust" = { "faction-steam" = -4 }, "heat" = 3 }]
+
+[[events.choices]]
+text = "暂停这次委托并安排普通人员接手"
+
+[events.choices.success]
+text = "你说明目前不能承担这项工作，依约把现场交给接手者。今天没有新的研究或交付成果，也没有取得实践报酬。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-4-p1"
+title = "有呼吸的提水机"
+text = "工坊准备让一台提水机承担夜间值守。封存的残灵碎片已有来源，你也承诺记录每次活力消耗并承担维护。院中的苔藓刚冒出绿尖，学徒问能否直接借用周围生机省下储备。机器尚未醒来，空洞的阀口已经像在模仿人的呼吸。"
+category = "实践"
+pathway = "paragon"
+sequence = 4
+locations = []
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+
+[[events.choices]]
+text = "用自备活力炼成机器并履约记录损耗"
+cost = { "cash" = 72, "spirituality" = 6, "items" = { "aux-iron-filings" = 1, "aux-copper-powder" = 1 }, "life" = 3 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60, "ability_bonus" = { "制作" = 5 } }
+facts = [{ "tags" = ["制作", "生命培育", "记录", "履约"], "cluster" = "完美者·有呼吸的提水机", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+risk = "即使检定失败，也支付材料与劳动成本；已实际履行的研究与责任仍保留。"
+
+[events.choices.success]
+text = "你消耗自身活力和备料培育短时机械生命，完成约定维护。它按限定时长工作，损耗被如实写入工坊账册。"
+effects = [{ "stats" = { "现金" = 72, "疲劳" = 4 }, "faction_trust" = { "faction-steam" = 2 } }]
+
+[events.choices.failure]
+text = "残灵未能适应新结构，炼成尝试确实消耗了活力。你完成维护处置与记录，报废机器没有被包装成无代价的成功。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4, "失控负荷" = 25 } }]
+
+[[events.choices]]
+text = "偷抽院落生机并谎报履约登记为零损耗"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "完美者·有呼吸的提水机", "position" = "主导" }]
+risk = "虚假保证与背弃已成立的承诺会造成真实损害。"
+
+[events.choices.success]
+text = "机器暂时动了起来，你把附近草木的枯死写成自然现象。承诺登记并补偿的生命损耗被你刻意隐去。"
+effects = [{ "stats" = { "现金" = 96, "人性" = -1 }, "faction_trust" = { "faction-steam" = -4 }, "heat" = 3 }]
+
+[[events.choices]]
+text = "暂停这次委托并安排普通人员接手"
+
+[events.choices.success]
+text = "你说明目前不能承担这项工作，依约把现场交给接手者。今天没有新的研究或交付成果，也没有取得实践报酬。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-4-p2"
+title = "没有名字的助手"
+text = "商行想让炼金助手替代危险库房的夜班，你已承诺限制残灵的使用时长并记录回收。经理指着一批有来源的碎片，说机器不该需要休息。你可以重新制作温和的指令结构，也能将它们强行压进旧壳。库房门后，尚未装好的嘴已经开始发问。"
+category = "实践"
+pathway = "paragon"
+sequence = 4
+locations = []
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+
+[[events.choices]]
+text = "重新制作培育助手并按约记录回收"
+cost = { "cash" = 72, "spirituality" = 6, "items" = { "aux-iron-filings" = 1, "aux-copper-powder" = 1 }, "life" = 3 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60, "ability_bonus" = { "制作" = 5 } }
+facts = [{ "tags" = ["制作", "生命培育", "记录", "履约"], "cluster" = "完美者·没有名字的助手", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+risk = "即使检定失败，也支付材料与劳动成本；已实际履行的研究与责任仍保留。"
+
+[events.choices.success]
+text = "你付出材料与活力，培养出能按时停机的短时助手。回收记录随值班表交付，维护承诺没有因外形像机器而取消。"
+effects = [{ "stats" = { "现金" = 0, "疲劳" = 5 }, "faction_trust" = { "faction-steam" = 2 } }]
+
+[events.choices.failure]
+text = "新的结构无法稳定执行搬运，你支付了额外人工费。炼成和培育尝试都有记录，残灵按约回收，没有被继续强用。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4, "失控负荷" = 25 } }]
+
+[[events.choices]]
+text = "伪称残灵无感并违约延长强制使用"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "完美者·没有名字的助手", "position" = "主导" }]
+risk = "虚假保证与背弃已成立的承诺会造成真实损害。"
+
+[events.choices.success]
+text = "你压住助手的停机反应，告诉经理它只是机械声。约定的回收被你取消，节省的费用建立在故意隐瞒上。"
+effects = [{ "stats" = { "现金" = 96, "人性" = -1 }, "faction_trust" = { "faction-steam" = -4 }, "heat" = 3 }]
+
+[[events.choices]]
+text = "暂停这次委托并安排普通人员接手"
+
+[events.choices.success]
+text = "你说明目前不能承担这项工作，依约把现场交给接手者。今天没有新的研究或交付成果，也没有取得实践报酬。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-4-p3"
+title = "工坊外的枯草"
+text = "一台由你赋灵的排水机已经停止，工坊外却出现一圈枯草。你承诺过核验活力流向并修复受损边界。记录显示装置曾在夜里自行补充能源，负责人建议把枯草铲走再谈保修。湿土中仍有微弱生机，修正需要你重新炼成控制部件并承担自身消耗。"
+category = "实践"
+pathway = "paragon"
+sequence = 4
+locations = []
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+
+[[events.choices]]
+text = "重炼控制部件培育草根并履约记账"
+cost = { "cash" = 72, "spirituality" = 6, "items" = { "aux-iron-filings" = 1, "aux-copper-powder" = 1 }, "life" = 3 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60, "ability_bonus" = { "制作" = 5 } }
+facts = [{ "tags" = ["制作", "生命培育", "记录", "履约"], "cluster" = "完美者·工坊外的枯草", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+risk = "即使检定失败，也支付材料与劳动成本；已实际履行的研究与责任仍保留。"
+
+[events.choices.success]
+text = "你用自身活力培育仍存活的草根，重炼部件并完成补偿登记。机器不会因此永不出错，但这次损耗已有承担者。"
+effects = [{ "stats" = { "现金" = -24, "疲劳" = 6 }, "faction_trust" = { "faction-steam" = 2 } }]
+
+[events.choices.failure]
+text = "新的部件未能稳定隔离取能，草根培育也只保住一部分。你照约记录和补偿，生命损失没有被一句失败抹去。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4, "失控负荷" = 25 } }]
+
+[[events.choices]]
+text = "伪造自然枯死记录并违约毁去取能线索"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "完美者·工坊外的枯草", "position" = "主导" }]
+risk = "虚假保证与背弃已成立的承诺会造成真实损害。"
+
+[events.choices.success]
+text = "你把枯草当作普通废物清走，篡改装置的取能记录。承诺的边界修复被取消，暂时省下了真实维护成本。"
+effects = [{ "stats" = { "现金" = 96, "人性" = -1 }, "faction_trust" = { "faction-steam" = -4 }, "heat" = 3 }]
+
+[[events.choices]]
+text = "暂停这次委托并安排普通人员接手"
+
+[events.choices.success]
+text = "你说明目前不能承担这项工作，依约把现场交给接手者。今天没有新的研究或交付成果，也没有取得实践报酬。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-3-p1"
+title = "会改写页码的注释"
+text = "研究室得到一页会自行改变页码的注释，委托要求你逐步解开结构并保留原始观察。你已经承诺不向无准备的读者传播。每当目光移开，纸边都会多出一段像你笔迹的字；同事记得你的名字，你自己却需要看一眼袖口的姓名牌才能确定。"
+category = "实践"
+pathway = "paragon"
+sequence = 3
+locations = []
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+
+[[events.choices]]
+text = "研究解码并记录自我记忆与外来文字"
+cost = { "cash" = 84, "spirituality" = 8 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60, "ability_bonus" = { "研究" = 5 } }
+facts = [{ "tags" = ["研究", "解密", "记录", "确认自我"], "cluster" = "完美者·会改写页码的注释", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+risk = "即使检定失败，也支付材料与劳动成本；已实际履行的研究与责任仍保留。"
+
+[events.choices.success]
+text = "你辨出注释用错页码诱导阅读的结构，留下自己的记忆对照。研究有了边界，后来者能知道哪些句子并非你写下。"
+effects = [{ "stats" = { "现金" = 72, "疲劳" = 4 }, "faction_trust" = { "faction-steam" = 2 } }]
+
+[events.choices.failure]
+text = "纸页的结构仍未解开，研究使你短暂忘记熟人的声音。你保留解码记录并核对自我记忆，没有把侵入当作灵感。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4, "失控负荷" = 25 } }]
+
+[[events.choices]]
+text = "把侵入伪称发现并违约传播未隔离副本"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "完美者·会改写页码的注释", "position" = "主导" }]
+risk = "虚假保证与背弃已成立的承诺会造成真实损害。"
+
+[events.choices.success]
+text = "你将外来文字署成自己的成果，违背承诺送给无准备的读者。研究声望增长，实际侵入却沿副本继续传播。"
+effects = [{ "stats" = { "现金" = 96, "人性" = -1 }, "faction_trust" = { "faction-steam" = -4 }, "heat" = 3 }]
+
+[[events.choices]]
+text = "暂停这次委托并安排普通人员接手"
+
+[events.choices.success]
+text = "你说明目前不能承担这项工作，依约把现场交给接手者。今天没有新的研究或交付成果，也没有取得实践报酬。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-3-p2"
+title = "借读者藏身"
+text = "一名学生请求查看你的灵界笔记，你已答应不让任何意识借阅读进入他的心智。某段活化知识提出替你解释一个难题，条件只是暂住读者的记忆。你能解析它的结构，也能假装那是普通的教学。桌边两杯茶都未动，纸上却已有第三个人的签名。"
+category = "实践"
+pathway = "paragon"
+sequence = 3
+locations = []
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+
+[[events.choices]]
+text = "研究暗码隔离来客并记录自己的界限"
+cost = { "cash" = 84, "spirituality" = 8 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60, "ability_bonus" = { "研究" = 5 } }
+facts = [{ "tags" = ["研究", "解密", "记录", "确认自我"], "cluster" = "完美者·借读者藏身", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+risk = "即使检定失败，也支付材料与劳动成本；已实际履行的研究与责任仍保留。"
+
+[events.choices.success]
+text = "你拆解来客藏身的结构，保留分析与自我确认记录。学生只拿到可阅读的说明，那段知识没有获得新的寄居者。"
+effects = [{ "stats" = { "现金" = 0, "疲劳" = 5 }, "faction_trust" = { "faction-steam" = 2 } }]
+
+[events.choices.failure]
+text = "解码未能彻底压住来客，你只能暂停借阅。研究记录和自我边界都被保留，耗费的灵性并未换来一个虚假的安全结论。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4, "失控负荷" = 25 } }]
+
+[[events.choices]]
+text = "谎称普通笔记并违约让异物进入学生"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "完美者·借读者藏身", "position" = "主导" }]
+risk = "虚假保证与背弃已成立的承诺会造成真实损害。"
+
+[events.choices.success]
+text = "你隐瞒了已经识别的来客，让学生替你承担知识侵入。允许借阅从来不等于允许寄居，你明确的承诺已被背弃。"
+effects = [{ "stats" = { "现金" = 96, "人性" = -1 }, "faction_trust" = { "faction-steam" = -4 }, "heat" = 3 }]
+
+[[events.choices]]
+text = "暂停这次委托并安排普通人员接手"
+
+[events.choices.success]
+text = "你说明目前不能承担这项工作，依约把现场交给接手者。今天没有新的研究或交付成果，也没有取得实践报酬。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-3-p3"
+title = "残响里的署名"
+text = "你负责解析的一处实验室仍在反复播放不存在的讨论，接收者依据你的旧报告靠近后出现了记忆混乱。你承诺查明残响并保留责任记录。现在声源开始使用你的语气，主张删掉原报告便可恢复名誉。走廊尽头的门牌上，你的名字正少掉一笔。"
+category = "实践"
+pathway = "paragon"
+sequence = 3
+locations = []
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+
+[[events.choices]]
+text = "重研残响解码并留下自我与责任记录"
+cost = { "cash" = 84, "spirituality" = 8 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60, "ability_bonus" = { "研究" = 5 } }
+facts = [{ "tags" = ["研究", "解密", "记录", "确认自我"], "cluster" = "完美者·残响里的署名", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+risk = "即使检定失败，也支付材料与劳动成本；已实际履行的研究与责任仍保留。"
+
+[events.choices.success]
+text = "你找到混入声源的知识碎片，明确哪些判断出自自己。修订与责任记录送交受影响者，残响没有继续借你的署名流传。"
+effects = [{ "stats" = { "现金" = -24, "疲劳" = 6 }, "faction_trust" = { "faction-steam" = 2 } }]
+
+[events.choices.failure]
+text = "残响仍然存在，解码使你付出了更多灵性。你记录未解结构并确认自身承诺，支付补偿后暂时封闭实验室。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4, "失控负荷" = 25 } }]
+
+[[events.choices]]
+text = "谎称报告被偷改并违约销毁责任档案"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "完美者·残响里的署名", "position" = "主导" }]
+risk = "虚假保证与背弃已成立的承诺会造成真实损害。"
+
+[events.choices.success]
+text = "你采纳残响的建议，把错误推给一个不存在的抄写员。原报告被毁，外来的声音替你完成了逃避责任的决定。"
+effects = [{ "stats" = { "现金" = 96, "人性" = -1 }, "faction_trust" = { "faction-steam" = -4 }, "heat" = 3 }]
+
+[[events.choices]]
+text = "暂停这次委托并安排普通人员接手"
+
+[events.choices.success]
+text = "你说明目前不能承担这项工作，依约把现场交给接手者。今天没有新的研究或交付成果，也没有取得实践报酬。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-2-p1"
+title = "不用导师签名的证明"
+text = "研究班发现一份广为流传的证明在边界条件下不成立。你答应让学生复现全部推导，学院却希望保持教材权威。讲台上的公式你一眼便能看懂，学生仍需要逐步实验。最后一排有人举着反例等你回应，窗上的霜花正沿着错误的曲线继续生长。"
+category = "实践"
+pathway = "paragon"
+sequence = 2
+locations = []
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+
+[[events.choices]]
+text = "独立验证新推导并记录学生复现过程"
+cost = { "cash" = 96, "spirituality" = 10 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60, "ability_bonus" = { "研究" = 5 } }
+facts = [{ "tags" = ["研究", "验证", "传授", "记录"], "cluster" = "完美者·不用导师签名的证明", "position" = "主导", "scale" = "地区", "intensity" = "一般" }]
+risk = "即使检定失败，也支付材料与劳动成本；已实际履行的研究与责任仍保留。"
+
+[events.choices.success]
+text = "新证明经反例检验成立，学生能够独立完成步骤。你记录了他们的理解，学院修订教材而不是把天使的签名当证明。"
+effects = [{ "stats" = { "现金" = 72, "疲劳" = 4 }, "faction_trust" = { "faction-steam" = 2 } }, { "region_state" = { "供应" = 1, "秩序" = 1 } }]
+
+[events.choices.failure]
+text = "新推导仍被反例击穿，你与学生完成了真实验证和记录。课程没有得到漂亮结论，但已经教会了他们如何反驳导师。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4, "失控负荷" = 25 } }]
+
+[[events.choices]]
+text = "伪造验证成功并违约禁掉学生复现"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "完美者·不用导师签名的证明", "position" = "主导" }]
+risk = "虚假保证与背弃已成立的承诺会造成真实损害。"
+
+[events.choices.success]
+text = "你把位格当作结论的担保，声称反例已被排除。答应公开的推导被封存，学生只能重复一个他们无法检验的答案。"
+effects = [{ "stats" = { "现金" = 96, "人性" = -1 }, "faction_trust" = { "faction-steam" = -4 }, "heat" = 3 }]
+
+[[events.choices]]
+text = "暂停这次委托并安排普通人员接手"
+
+[events.choices.success]
+text = "你说明目前不能承担这项工作，依约把现场交给接手者。今天没有新的研究或交付成果，也没有取得实践报酬。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-2-p2"
+title = "记住答案的人"
+text = "学徒能背出所有讲义，却无法在没有你的声音时启动试验。你已经承诺培养独立研究能力，赞助者却很满意他们整齐一致的回答。你能用教导能力减轻理解的困难，也能让课堂永远依赖自己。门外的工厂正等着这些人独立维护第一批新机器。"
+category = "实践"
+pathway = "paragon"
+sequence = 2
+locations = []
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+
+[[events.choices]]
+text = "验证理解缺口并教他们重建研究记录"
+cost = { "cash" = 96, "spirituality" = 10 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60, "ability_bonus" = { "研究" = 5 } }
+facts = [{ "tags" = ["研究", "验证", "传授", "记录"], "cluster" = "完美者·记住答案的人", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+risk = "即使检定失败，也支付材料与劳动成本；已实际履行的研究与责任仍保留。"
+
+[events.choices.success]
+text = "学生用自己的步骤解释试验，几处误解被实际验证纠正。你记录他们独立重建的过程，工厂获得了能继续学习的人。"
+effects = [{ "stats" = { "现金" = 0, "疲劳" = 5 }, "faction_trust" = { "faction-steam" = 2 } }, { "region_state" = { "供应" = 0, "秩序" = 1 } }]
+
+[events.choices.failure]
+text = "学生还不能独立完成全部操作，你仍验证缺口并留下教学记录。额外课时由你承担，承认失败没有取消真正的传授。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4, "失控负荷" = 25 } }]
+
+[[events.choices]]
+text = "虚报独立掌握并违约收走推导材料"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "完美者·记住答案的人", "position" = "主导" }]
+risk = "虚假保证与背弃已成立的承诺会造成真实损害。"
+
+[events.choices.success]
+text = "你向赞助者宣称课程圆满，把可供自学的材料收回。学徒的依赖被伪装成忠诚，独立研究的承诺落空。"
+effects = [{ "stats" = { "现金" = 96, "人性" = -1 }, "faction_trust" = { "faction-steam" = -4 }, "heat" = 3 }]
+
+[[events.choices]]
+text = "暂停这次委托并安排普通人员接手"
+
+[events.choices.success]
+text = "你说明目前不能承担这项工作，依约把现场交给接手者。今天没有新的研究或交付成果，也没有取得实践报酬。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-2-p3"
+title = "退回的教科书"
+text = "你的技术教材已被几个城市采用，一名普通维修员发现它在潮湿环境下有危险漏洞。你曾承诺公开验证全部更正，印刷行却说召回会损失很多。新的试验装置就摆在你面前，学生愿意协助；权威仍属于你，证明责任也没有因此消失。"
+category = "实践"
+pathway = "paragon"
+sequence = 2
+locations = []
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+
+[[events.choices]]
+text = "研究并验证反例后传授更正留下记录"
+cost = { "cash" = 96, "spirituality" = 10 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60, "ability_bonus" = { "研究" = 5 } }
+facts = [{ "tags" = ["研究", "验证", "传授", "记录"], "cluster" = "完美者·退回的教科书", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+risk = "即使检定失败，也支付材料与劳动成本；已实际履行的研究与责任仍保留。"
+
+[events.choices.success]
+text = "反例帮助你修订了边界条件，你把更正教给维护者并留下完整记录。召回耗费钱财，独立验证却修复了知识的可信度。"
+effects = [{ "stats" = { "现金" = -24, "疲劳" = 6 }, "faction_trust" = { "faction-steam" = 2 } }, { "region_state" = { "供应" = 1, "秩序" = 1 } }]
+
+[events.choices.failure]
+text = "新试验仍无法排除所有危险，你继续教学并如实记录。召回与研究成本照付，没有用理论尚未完善来阻止他人查证。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4, "失控负荷" = 25 } }]
+
+[[events.choices]]
+text = "伪造安全验证并违约压下公开更正"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "完美者·退回的教科书", "position" = "主导" }]
+risk = "虚假保证与背弃已成立的承诺会造成真实损害。"
+
+[events.choices.success]
+text = "你让印刷行继续销售旧版，给反例贴上误用的标签。答应公开的更正被压住，教材销量不能证明其真实性。"
+effects = [{ "stats" = { "现金" = 96, "人性" = -1 }, "faction_trust" = { "faction-steam" = -4 }, "heat" = 3 }]
+
+[[events.choices]]
+text = "暂停这次委托并安排普通人员接手"
+
+[events.choices.success]
+text = "你说明目前不能承担这项工作，依约把现场交给接手者。今天没有新的研究或交付成果，也没有取得实践报酬。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-1-p1"
+title = "第一批本地教师"
+text = "灰渠新镇的学校终于有了本地教师，你承诺保护居民的独立学习与基本供水。维护委员会希望你永远直接下达每项指令，省去争论。课堂上的孩子已经会读水表，工坊也有自己的修理员；若你走后只剩祈祷，这些知识还没有成为能够延续的文明。"
+category = "实践"
+pathway = "paragon"
+sequence = 1
+locations = []
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+
+[[events.choices]]
+text = "传授自治方法定规则并履约守护供水"
+cost = { "cash" = 108, "spirituality" = 12 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60, "ability_bonus" = { "传授" = 5 } }
+facts = [{ "tags" = ["传授", "制定规则", "守护", "履约"], "cluster" = "完美者·第一批本地教师", "position" = "主导", "scale" = "地区", "intensity" = "一般" }]
+risk = "即使检定失败，也支付材料与劳动成本；已实际履行的研究与责任仍保留。"
+
+[events.choices.success]
+text = "教师与维修员共同订出能执行的轮值规则，你按约守住供水。居民第一次可以在不等待神迹时决定如何继续生活。"
+effects = [{ "stats" = { "现金" = 72, "疲劳" = 4 }, "faction_trust" = { "faction-steam" = 2 } }, { "region_state" = { "供应" = 1, "秩序" = 1 } }]
+
+[events.choices.failure]
+text = "新规则执行仍有争执，你继续教学并保护原有供水。治理没有立刻成功，承诺的守护和实际制度传授已经发生。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4, "失控负荷" = 25 } }]
+
+[[events.choices]]
+text = "谎称居民同意并违约撤去自主供水"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "完美者·第一批本地教师", "position" = "主导" }]
+risk = "虚假保证与背弃已成立的承诺会造成真实损害。"
+
+[events.choices.success]
+text = "你用伪造的表决收回自治，把供水变成服从的奖赏。文明项目仍有你的名字，却失去了你承诺保护的生活基础。"
+effects = [{ "stats" = { "现金" = 96, "人性" = -1 }, "faction_trust" = { "faction-steam" = -4 }, "heat" = 3, "clear_flags" = ["完美者：文明工程存续"] }]
+
+[[events.choices]]
+text = "暂停这次委托并安排普通人员接手"
+
+[events.choices.success]
+text = "你说明目前不能承担这项工作，依约把现场交给接手者。今天没有新的研究或交付成果，也没有取得实践报酬。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-1-p2"
+title = "宏伟蓝图的空白"
+text = "一张国家级改造图纸经过议会送来，灰渠居民已获你承诺的安置和技术传承。图上每座新工厂都很清晰，旧工人的去处却只有一块留白。支持者说牺牲这批人能让文明更快前进，工人代表带着自己设计的改良方案，站在门外等候整整一天。"
+category = "实践"
+pathway = "paragon"
+sequence = 1
+locations = []
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+
+[[events.choices]]
+text = "传授替代工艺定安置规则并履约守护"
+cost = { "cash" = 108, "spirituality" = 12 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60, "ability_bonus" = { "传授" = 5 } }
+facts = [{ "tags" = ["传授", "制定规则", "守护", "履约"], "cluster" = "完美者·宏伟蓝图的空白", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+risk = "即使检定失败，也支付材料与劳动成本；已实际履行的研究与责任仍保留。"
+
+[events.choices.success]
+text = "你把可行工艺教给代表，与他们建立可执行的安置规则。旧工人参与新系统，维护承诺成了文明工程的一部分。"
+effects = [{ "stats" = { "现金" = 0, "疲劳" = 5 }, "faction_trust" = { "faction-steam" = 2 } }, { "region_state" = { "供应" = 0, "秩序" = 1 } }]
+
+[events.choices.failure]
+text = "替代工艺尚不能全面使用，你仍完成教学并制定临时规则。保护安置的成本照付，没有把尚未成功当作丢弃他们的理由。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4, "失控负荷" = 25 } }]
+
+[[events.choices]]
+text = "伪造安置同意并违约拆毁旧居供水"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "完美者·宏伟蓝图的空白", "position" = "主导" }]
+risk = "虚假保证与背弃已成立的承诺会造成真实损害。"
+
+[events.choices.success]
+text = "你宣称所有人自愿迁走，实际取消了约定安置。宏伟蓝图得以提前公布，未被保护的人被从成果名册里删除。"
+effects = [{ "stats" = { "现金" = 96, "人性" = -1 }, "faction_trust" = { "faction-steam" = -4 }, "heat" = 3, "clear_flags" = ["完美者：文明工程存续"] }]
+
+[[events.choices]]
+text = "暂停这次委托并安排普通人员接手"
+
+[events.choices.success]
+text = "你说明目前不能承担这项工作，依约把现场交给接手者。今天没有新的研究或交付成果，也没有取得实践报酬。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-1-p3"
+title = "神像停机以后"
+text = "灰渠遭遇供应中断，纪念你的巨像仍在转动，居民区的水泵却已经停摆。你早先承诺灾时优先维持公共设施，本地维护者也在等待一份能够执行的应急规则。有人建议先修巨像来稳住信心，孩子们则排在空水桶旁，数着机械手臂转过的圈数。"
+category = "实践"
+pathway = "paragon"
+sequence = 1
+locations = []
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+
+[[events.choices]]
+text = "传授应急工艺定轮值规则并履约守护"
+cost = { "cash" = 108, "spirituality" = 12 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60, "ability_bonus" = { "传授" = 5 } }
+facts = [{ "tags" = ["传授", "制定规则", "守护", "履约"], "cluster" = "完美者·神像停机以后", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+risk = "即使检定失败，也支付材料与劳动成本；已实际履行的研究与责任仍保留。"
+
+[events.choices.success]
+text = "维护者学会应急工艺，依新规则先恢复了公共供水。你按约承担守护与成本，巨像继续停着也没有抹去文明成果。"
+effects = [{ "stats" = { "现金" = -24, "疲劳" = 6 }, "faction_trust" = { "faction-steam" = 2 } }, { "region_state" = { "供应" = 1, "秩序" = 1 } }]
+
+[events.choices.failure]
+text = "水泵尚未完全恢复，你仍完成教学和应急规则，按约保护取水队。真实服务有损耗，居民没有被拿来装饰一次神迹。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -4, "失控负荷" = 25 } }]
+
+[[events.choices]]
+text = "谎报水泵已修并违约把储备拨给巨像"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "完美者·神像停机以后", "position" = "主导" }]
+risk = "虚假保证与背弃已成立的承诺会造成真实损害。"
+
+[events.choices.success]
+text = "你让巨像重新闪亮，对外声称供水已恢复。灾时公共设施优先的承诺被背弃，排队的人承担了这次宣传的代价。"
+effects = [{ "stats" = { "现金" = 96, "人性" = -1 }, "faction_trust" = { "faction-steam" = -4 }, "heat" = 3, "clear_flags" = ["完美者：文明工程存续"] }]
+
+[[events.choices]]
+text = "暂停这次委托并安排普通人员接手"
+
+[events.choices.success]
+text = "你说明目前不能承担这项工作，依约把现场交给接手者。今天没有新的研究或交付成果，也没有取得实践报酬。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-9-a1-use"
+title = "记忆里的装配图"
+text = "一家小修理铺请你核对旧机器的装配次序。你确实读过这型号的说明，记忆里还有后来贴上的勘误。老板拿着拆开的零件等待结论，桌上另有机械之心公开的委托目录。回忆能省下翻书时间，却不能替代对这台实际机器的检验。"
+category = "行动"
+pathway = "paragon"
+sequence = 9
+locations = []
+weight = 10
+cooldown_days = 7
+action = "定向调查"
+condition = { "abilities_any" = ["记忆唤醒"] }
+
+[[events.choices]]
+text = "回忆勘误并对照实物复原装配次序"
+requires = { "abilities_any" = ["记忆唤醒"] }
+cost = { "spirituality" = 2, "cash" = 24 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+risk = "真实消耗当次灵性与材料；失败不会补发造物或调查成果。"
+
+[events.choices.success]
+text = "装配顺序与旧勘误吻合，修理铺支付核对费。你同时得到公开委托目录，后续项目仍须满足各自的准入条件。"
+effects = [{ "stats" = { "现金" = 120, "疲劳" = 5 }, "faction_trust" = { "faction-steam" = 3 }, "unlock_projects" = ["paragon-5-ritual"] }]
+
+[events.choices.failure]
+text = "能力没能在限定范围内解决问题，你依照事先安排停止操作。耗去的灵性与材料不退回，现场记录交给接手者继续处理。"
+effects = [{ "stats" = { "疲劳" = 8, "失控负荷" = 30 } }]
+
+[[events.choices]]
+text = "取消本次能力操作并保留普通处置安排"
+
+[events.choices.success]
+text = "你把明确的局限告知委托人，取消了这次能力操作。普通处置仍按原安排进行，没有新增物品、特性或项目成果。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-8-a1-use"
+title = "公共地下通道的测线"
+text = "特里尔档案馆收到一段公共地下通道的旧测线，塞琳的副本注明了改建日期。委托只涉及开放入口附近，不许越过第四纪元封锁。石壁上的标记与地图相差一层，几处旧仪式符号尚可辨认；你必须把历史知识落到一条能够返回的普通路线。"
+category = "行动"
+pathway = "paragon"
+sequence = 8
+locations = ["trier"]
+weight = 10
+cooldown_days = 7
+action = "定向调查"
+condition = { "abilities_any" = ["遗址辨读"] }
+
+[[events.choices]]
+text = "辨读改建遗迹并画出公共通道返程线"
+requires = { "abilities_any" = ["遗址辨读"], "locations" = ["trier"] }
+cost = { "spirituality" = 4, "cash" = 24 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+risk = "真实消耗当次灵性与材料；失败不会补发造物或调查成果。"
+
+[events.choices.success]
+text = "你标出改建造成的错层，提交可核验的返程线。旧符号只用于避开禁区，记录没有授予穿过第四纪元封锁的资格。"
+effects = [{ "stats" = { "现金" = 120, "疲劳" = 5 }, "faction_trust" = { "faction-steam" = 3 }, "unlock_projects" = ["paragon-4-search", "paragon-3-search", "paragon-2-search"] }]
+
+[events.choices.failure]
+text = "能力没能在限定范围内解决问题，你依照事先安排停止操作。耗去的灵性与材料不退回，现场记录交给接手者继续处理。"
+effects = [{ "stats" = { "疲劳" = 8, "失控负荷" = 30 } }]
+
+[[events.choices]]
+text = "取消本次能力操作并保留普通处置安排"
+
+[events.choices.success]
+text = "你把明确的局限告知委托人，取消了这次能力操作。普通处置仍按原安排进行，没有新增物品、特性或项目成果。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-7-a1-use"
+title = "隔音匣的检查"
+text = "机械之心把一只已经登记的隔音匣放在检验台上。它的能力来源仍在组织保管中，你只受托检查外层使用条件。每次关盖，房间里就少一种声音；没有人能保证最后消失的不会是警报。接收者要求写清已识别的代价和仍然未知的部分。"
+category = "行动"
+pathway = "paragon"
+sequence = 7
+locations = []
+weight = 10
+cooldown_days = 7
+action = "定向调查"
+condition = { "abilities_any" = ["非凡物品鉴定"] }
+
+[[events.choices]]
+text = "鉴定外层副作用并交付有限操作报告"
+requires = { "abilities_any" = ["非凡物品鉴定"] }
+cost = { "spirituality" = 6, "cash" = 24 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+risk = "真实消耗当次灵性与材料；失败不会补发造物或调查成果。"
+
+[events.choices.success]
+text = "你识别出关盖时必须保留外部警铃的条件，组织采纳报告。匣子按原登记归还，鉴定没有产生或转移任何非凡特性。"
+effects = [{ "stats" = { "现金" = 120, "疲劳" = 5 }, "faction_trust" = { "faction-steam" = 3 } }]
+
+[events.choices.failure]
+text = "能力没能在限定范围内解决问题，你依照事先安排停止操作。耗去的灵性与材料不退回，现场记录交给接手者继续处理。"
+effects = [{ "stats" = { "疲劳" = 8, "失控负荷" = 30 } }]
+
+[[events.choices]]
+text = "取消本次能力操作并保留普通处置安排"
+
+[events.choices.success]
+text = "你把明确的局限告知委托人，取消了这次能力操作。普通处置仍按原安排进行，没有新增物品、特性或项目成果。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-6-a1-use"
+title = "一副真正的检修器具"
+text = "工坊还有一份铜粉和一份铁屑，可以加工成便携检修器具。你需要自付加工费并完成尺寸校准，成品能在灰渠工程中实际消耗。学徒想给它刻上神奇物品的标志，但这些材料没有非凡特性；轮齿的精度已经足以决定它是否值得被带上工地。"
+category = "行动"
+pathway = "paragon"
+sequence = 6
+locations = []
+weight = 10
+cooldown_days = 7
+action = "谋生"
+condition = { "abilities_any" = ["精密制造"] }
+
+[[events.choices]]
+text = "消耗铜铁原料制作并校准检修器具"
+requires = { "abilities_any" = ["精密制造"] }
+cost = { "spirituality" = 8, "cash" = 24, "items" = { "aux-copper-powder" = 1, "aux-iron-filings" = 1 } }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+risk = "真实消耗当次灵性与材料；失败不会补发造物或调查成果。"
+
+[events.choices.success]
+text = "你把原料加工为一副可靠的普通检修器具，实际物品进入行囊。它可以投入公共维护，不能被拆成并不存在的非凡特性。"
+effects = [{ "stats" = { "现金" = 0, "疲劳" = 5 }, "faction_trust" = { "faction-steam" = 3 }, "add_items" = { "paragon-calibrated-tool" = 1 } }]
+
+[events.choices.failure]
+text = "能力没能在限定范围内解决问题，你依照事先安排停止操作。耗去的灵性与材料不退回，现场记录交给接手者继续处理。"
+effects = [{ "stats" = { "疲劳" = 8, "失控负荷" = 30 } }]
+
+[[events.choices]]
+text = "取消本次能力操作并保留普通处置安排"
+
+[events.choices.success]
+text = "你把明确的局限告知委托人，取消了这次能力操作。普通处置仍按原安排进行，没有新增物品、特性或项目成果。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-5-a1-use"
+title = "悬在梁下的石块"
+text = "钟楼维修时一块石料卡在横梁下，脚手架正在承受额外重量。工人已经退到安全位置，等你用星光减轻局部负担。天空没有特别的天象，也不需要直视屏障之外；你要控制的是这块真实石料，改变的引力一旦撤去，重量仍会回到原处。"
+category = "行动"
+pathway = "paragon"
+sequence = 5
+locations = []
+weight = 10
+cooldown_days = 7
+action = "阅读研究"
+condition = { "abilities_any" = ["星光引力调节"] }
+
+[[events.choices]]
+text = "短时调节石块引力并配合绳索转移"
+requires = { "abilities_any" = ["星光引力调节"] }
+cost = { "spirituality" = 10, "cash" = 24 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+risk = "真实消耗当次灵性与材料；失败不会补发造物或调查成果。"
+
+[events.choices.success]
+text = "星光只在搬运时减轻负担，绳索将石料落到地面。工人支付了约定报酬，恢复正常的引力没有留下悬空的假象。"
+effects = [{ "stats" = { "现金" = 120, "疲劳" = 5 }, "faction_trust" = { "faction-steam" = 3 }, "unlock_projects" = ["paragon-4-search", "paragon-4-ritual"] }]
+
+[events.choices.failure]
+text = "能力没能在限定范围内解决问题，你依照事先安排停止操作。耗去的灵性与材料不退回，现场记录交给接手者继续处理。"
+effects = [{ "stats" = { "疲劳" = 8, "失控负荷" = 30 } }]
+
+[[events.choices]]
+text = "取消本次能力操作并保留普通处置安排"
+
+[events.choices.success]
+text = "你把明确的局限告知委托人，取消了这次能力操作。普通处置仍按原安排进行，没有新增物品、特性或项目成果。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-4-a1-use"
+title = "只活一夜的检修偶"
+text = "灰渠维护队需要一具能钻入狭窄管道的检修偶。残灵碎片已封在组织借出的旧容器中，只准用于这次任务；铜铁原料与活力由你承担。午夜之后它必须停机，故障时也不能自行抽取附近居民的生机。管道里传来的敲击越来越近。"
+category = "行动"
+pathway = "paragon"
+sequence = 4
+locations = []
+weight = 10
+cooldown_days = 7
+action = "阅读研究"
+condition = { "abilities_any" = ["炼成赋灵"] }
+
+[[events.choices]]
+text = "以自身活力炼成检修偶完成一次维护"
+requires = { "abilities_any" = ["炼成赋灵"] }
+cost = { "spirituality" = 12, "cash" = 120, "items" = { "aux-copper-powder" = 1, "aux-iron-filings" = 1 }, "life" = 5 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+risk = "真实消耗当次灵性与材料；失败不会补发造物或调查成果。"
+
+[events.choices.success]
+text = "检修偶消耗了你的活力和原料，完成堵点探查后按约停机。维护记录送交委员会，借出的残灵容器归还原主。"
+effects = [{ "stats" = { "现金" = 0, "疲劳" = 5 }, "faction_trust" = { "faction-steam" = 3 }, "unlock_projects" = ["paragon-3-search", "paragon-3-ritual", "paragon-civic-works", "paragon-throne", "paragon-apotheosis"], "region_state" = { "供应" = 2, "秩序" = 1 } }]
+
+[events.choices.failure]
+text = "能力没能在限定范围内解决问题，你依照事先安排停止操作。耗去的灵性与材料不退回，现场记录交给接手者继续处理。"
+effects = [{ "stats" = { "疲劳" = 8, "失控负荷" = 100 } }]
+
+[[events.choices]]
+text = "取消本次能力操作并保留普通处置安排"
+
+[events.choices.success]
+text = "你把明确的局限告知委托人，取消了这次能力操作。普通处置仍按原安排进行，没有新增物品、特性或项目成果。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-3-a1-use"
+title = "没有火焰的爆炸"
+text = "一间已经封闭的实验室留下大量细碎粉尘，却找不到普通燃烧痕迹。管理者提供进入许可，希望知道事故涉及何种位格。你能提取环境信息，不能倒放完整的过去。窗框上的残留气息不断变换方向，桌上的时间记录却全停在同一分钟。"
+category = "行动"
+pathway = "paragon"
+sequence = 3
+locations = []
+weight = 10
+cooldown_days = 7
+action = "定向调查"
+condition = { "abilities_any" = ["环境信息解析"] }
+
+[[events.choices]]
+text = "解析环境残留并交付有边界的事故图"
+requires = { "abilities_any" = ["环境信息解析"] }
+cost = { "spirituality" = 14, "cash" = 120 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+risk = "真实消耗当次灵性与材料；失败不会补发造物或调查成果。"
+
+[events.choices.success]
+text = "你从结构与气息还原出异常力量的作用层次，报告保留无法确认的人物。调查获得报酬，现场没有因为推理而回到过去。"
+effects = [{ "stats" = { "现金" = 0, "疲劳" = 5 }, "faction_trust" = { "faction-steam" = 3 }, "unlock_projects" = ["paragon-2-search", "paragon-2-ritual"], "region_state" = { "供应" = 2, "秩序" = 1 } }]
+
+[events.choices.failure]
+text = "能力没能在限定范围内解决问题，你依照事先安排停止操作。耗去的灵性与材料不退回，现场记录交给接手者继续处理。"
+effects = [{ "stats" = { "疲劳" = 8, "失控负荷" = 100 } }]
+
+[[events.choices]]
+text = "取消本次能力操作并保留普通处置安排"
+
+[events.choices.success]
+text = "你把明确的局限告知委托人，取消了这次能力操作。普通处置仍按原安排进行，没有新增物品、特性或项目成果。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-2-a1-use"
+title = "失重试验的边界"
+text = "一座教学工坊的重物吊架突然失衡，下方还有未能撤出的维修员。你可以短时改写局部承重规律，为普通救援争取时间。受影响范围外的地面必须保持稳定，撤销后也要重新承受重量。学生等在边界后面，准备记录每次修正带来的真实后果。"
+category = "行动"
+pathway = "paragon"
+sequence = 2
+locations = []
+weight = 10
+cooldown_days = 7
+action = "阅读研究"
+condition = { "abilities_any" = ["局部规律改写"] }
+
+[[events.choices]]
+text = "改写局部承重规律并协调人员撤离"
+requires = { "abilities_any" = ["局部规律改写"] }
+cost = { "spirituality" = 16, "cash" = 120 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+risk = "真实消耗当次灵性与材料；失败不会补发造物或调查成果。"
+
+[events.choices.success]
+text = "你把规律变化限制在吊架周围，维修员经普通通道撤出。边界恢复时设备损坏，救援与修复费用一并计入记录。"
+effects = [{ "stats" = { "现金" = 0, "疲劳" = 5 }, "faction_trust" = { "faction-steam" = 3 }, "unlock_projects" = ["paragon-1-ritual", "paragon-throne"], "region_state" = { "供应" = 2, "秩序" = 1 } }]
+
+[events.choices.failure]
+text = "能力没能在限定范围内解决问题，你依照事先安排停止操作。耗去的灵性与材料不退回，现场记录交给接手者继续处理。"
+effects = [{ "stats" = { "疲劳" = 8, "失控负荷" = 100 } }]
+
+[[events.choices]]
+text = "取消本次能力操作并保留普通处置安排"
+
+[events.choices.success]
+text = "你把明确的局限告知委托人，取消了这次能力操作。普通处置仍按原安排进行，没有新增物品、特性或项目成果。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-1-a1-use"
+title = "画卷下的维修队"
+text = "灰渠供水站遭到残留知识污染侵扰，值守者却仍需完成一次关阀。文明画卷能够为他们争取一段真实庇护，不能替他们永远操作机器。你记得这座设施最初的制作人，也记得承诺承担维护；现在必须在消耗灵性与中止整片地区供水之间作出安排。"
+category = "行动"
+pathway = "paragon"
+sequence = 1
+locations = []
+weight = 10
+cooldown_days = 7
+action = "阅读研究"
+condition = { "abilities_any" = ["文明画卷庇护"] }
+
+[[events.choices]]
+text = "展开文明画卷守护维修队完成关阀"
+requires = { "abilities_any" = ["文明画卷庇护"] }
+cost = { "spirituality" = 18, "cash" = 120 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+risk = "真实消耗当次灵性与材料；失败不会补发造物或调查成果。"
+
+[events.choices.success]
+text = "画卷承担了这一次侵扰，维修队完成关阀并保留记录。供水站得以继续维护，庇护不再延伸到已经结束的任务之外。"
+effects = [{ "stats" = { "现金" = 0, "疲劳" = 5 }, "faction_trust" = { "faction-steam" = 3 }, "region_state" = { "供应" = 2, "秩序" = 1 } }]
+
+[events.choices.failure]
+text = "能力没能在限定范围内解决问题，你依照事先安排停止操作。耗去的灵性与材料不退回，现场记录交给接手者继续处理。"
+effects = [{ "stats" = { "疲劳" = 8, "失控负荷" = 100 } }]
+
+[[events.choices]]
+text = "取消本次能力操作并保留普通处置安排"
+
+[events.choices.success]
+text = "你把明确的局限告知委托人，取消了这次能力操作。普通处置仍按原安排进行，没有新增物品、特性或项目成果。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-0-a1-use"
+title = "知识失效的一刻"
+text = "几个城市同时出现同一种危险的机械故障，维修者仍按你曾推广的教材工作。作为完美者，你能有限改写相关现实知识的作用，让事故暂时停止扩散。请求中还有一封普通人的来信，写着你从前的名字；它提醒你，这次神性回应仍会给真实的人留下后果。"
+category = "行动"
+pathway = "paragon"
+sequence = 0
+locations = []
+weight = 10
+cooldown_days = 7
+action = "阅读研究"
+condition = { "abilities_any" = ["现实知识权柄"] }
+
+[[events.choices]]
+text = "限制故障知识作用并保留人的更正记录"
+requires = { "abilities_any" = ["现实知识权柄"] }
+cost = { "spirituality" = 20, "cash" = 120 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+risk = "真实消耗当次灵性与材料；失败不会补发造物或调查成果。"
+
+[events.choices.success]
+text = "你以神性压住已识别故障的传播，向维护者留下可学习的修订。文明得到一次回应，你也保留了来信中属于自己的名字。"
+effects = [{ "stats" = { "现金" = 0, "疲劳" = 5, "人性" = 1 }, "faction_trust" = { "faction-steam" = 3 }, "region_state" = { "供应" = 2, "秩序" = 1 } }]
+
+[events.choices.failure]
+text = "能力没能在限定范围内解决问题，你依照事先安排停止操作。耗去的灵性与材料不退回，现场记录交给接手者继续处理。"
+effects = [{ "stats" = { "疲劳" = 8, "失控负荷" = 100 } }]
+
+[[events.choices]]
+text = "取消本次能力操作并保留普通处置安排"
+
+[events.choices.success]
+text = "你把明确的局限告知委托人，取消了这次能力操作。普通处置仍按原安排进行，没有新增物品、特性或项目成果。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[projects]]
+id = "paragon-4-search"
+name = "灰炉工坊的封存核心"
+category = "材料搜寻"
+description = "原创游戏化。具名持有者：机械之心封库技师阿涅丝；地点为trier。资源是灰炉炼金结构内唯一一份序列4纯净特性，已登记的遗留，不从空气中新造。通过机械之心申请或要素黎明遗产见证，两条渠道都指向同一件物品。阶段末只发一次，不以接近或检定重复掉落。"
+pathway = "paragon"
+entry = { "pathways" = ["paragon"], "sequence_at_most" = 5, "flags_none" = ["完美者：4号材料已领取"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "paragon-4-main" = 1 }, "set_flags" = ["完美者：4号材料已领取"], "knowledge" = { "paragon-4" = "已验证" }, "unlock_projects" = ["paragon-4-ritual"] }]
+
+[[projects.stages]]
+name = "锁定持有人及同一件遗留"
+days = 1
+text = "核对机械之心封库技师阿涅丝与原始保管记录，只登记一份灰炉炼金结构。"
+start = { "locations" = ["trier"] }
+credential = "完美者：4号来源确证"
+
+[[projects.stages]]
+name = "布置隔离并准备交接工具"
+days = 7
+text = "申请调阅或由独立见证人复核同一份遗留，准备费用只收一次。"
+start = { "credentials_all" = ["完美者：4号来源确证"] }
+upfront = { "cash" = 120, "items" = { "aux-ruin-resin" = 1, "aux-beeswax" = 1 } }
+event = "paragon-4-search-route"
+
+[[projects.stages]]
+name = "进入封存处核对实物"
+days = 1
+text = "在机械之心封库技师阿涅丝监督下处理原物封存，不与活着的高位者正面对抗。失败只损害这次接收准备，不生成新材料。"
+start = { "credentials_all" = ["完美者：4号接近许可"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 10, "失控负荷" = 100 }, "faction_trust" = { "faction-steam" = -2 } }]
+
+[[projects.stages]]
+name = "原物出库与所有权移交"
+days = 1
+text = "核对实物与原始编号后解除原保管人的占有，材料只在项目成功出口发放。"
+start = { "locations" = ["trier"] }
+credential = "完美者：4号物权交接"
+
+[[events]]
+id = "paragon-4-search-route"
+title = "灰炉工坊的封存核心：接近渠道"
+text = "机械之心封库技师阿涅丝将封库目录摊开，里面只有一份灰炉炼金结构。机械之心能够审核你的维修委托，要素黎明也能见证既定遗产的转交。两份文书描述的是同一件物品，选哪条路都不能让封柜里多出一份；接近资格也不等于已经拿到了实物。"
+category = "链"
+pathway = "paragon"
+weight = 0
+cooldown_days = 0
+
+[[events.choices]]
+text = "通过机械之心委托领取现场接近许可"
+cost = { "cash" = 240 }
+requires = { "attributes_min" = { "学识" = 30 } }
+
+[events.choices.success]
+text = "组织核实你的实际技术委托，签发本次接近许可。原持有人仍然保管实物，只有完成后续清点才会发生转移。"
+effects = [{ "credentials" = ["完美者：4号接近许可"], "contribution" = { "faction-steam" = 5 } }]
+
+[[events.choices]]
+text = "请要素黎明见证遗产清单取得接近许可"
+cost = { "cash" = 360 }
+
+[events.choices.success]
+text = "独立见证确认遗产清单与封存物一致，为你取得同一次接近资格。额外见证费用没有购买第二件物品或免除封存风险。"
+effects = [{ "credentials" = ["完美者：4号接近许可"], "faction_trust" = { "faction-element-dawn" = 2 } }]
+
+[[projects]]
+id = "paragon-3-search"
+name = "残页学者的死亡清点"
+category = "材料搜寻"
+description = "原创游戏化。具名持有者：死去的奥秘学者维克托之遗产执行人玛尔塔；地点为backlund。资源是残页火花结晶内唯一一份序列3纯净特性，已登记的遗留，不从空气中新造。通过机械之心申请或要素黎明遗产见证，两条渠道都指向同一件物品。阶段末只发一次，不以接近或检定重复掉落。"
+pathway = "paragon"
+entry = { "pathways" = ["paragon"], "sequence_at_most" = 4, "flags_none" = ["完美者：3号材料已领取"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "paragon-3-main" = 1 }, "set_flags" = ["完美者：3号材料已领取"], "knowledge" = { "paragon-3" = "已验证" }, "unlock_projects" = ["paragon-3-ritual"] }]
+
+[[projects.stages]]
+name = "锁定持有人及同一件遗留"
+days = 1
+text = "核对死去的奥秘学者维克托之遗产执行人玛尔塔与原始保管记录，只登记一份残页火花结晶。"
+start = { "locations" = ["backlund"] }
+credential = "完美者：3号来源确证"
+
+[[projects.stages]]
+name = "布置隔离并准备交接工具"
+days = 7
+text = "申请调阅或由独立见证人复核同一份遗留，准备费用只收一次。"
+start = { "credentials_all" = ["完美者：3号来源确证"] }
+upfront = { "cash" = 120, "items" = { "aux-ruin-resin" = 1, "aux-beeswax" = 1 } }
+event = "paragon-3-search-route"
+
+[[projects.stages]]
+name = "进入封存处核对实物"
+days = 1
+text = "在死去的奥秘学者维克托之遗产执行人玛尔塔监督下处理原物封存，不与活着的高位者正面对抗。失败只损害这次接收准备，不生成新材料。"
+start = { "credentials_all" = ["完美者：3号接近许可"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 10, "失控负荷" = 100 }, "faction_trust" = { "faction-steam" = -2 } }]
+
+[[projects.stages]]
+name = "原物出库与所有权移交"
+days = 1
+text = "核对实物与原始编号后解除原保管人的占有，材料只在项目成功出口发放。"
+start = { "locations" = ["backlund"] }
+credential = "完美者：3号物权交接"
+
+[[events]]
+id = "paragon-3-search-route"
+title = "残页学者的死亡清点：接近渠道"
+text = "死去的奥秘学者维克托之遗产执行人玛尔塔将封库目录摊开，里面只有一份残页火花结晶。机械之心能够审核你的维修委托，要素黎明也能见证既定遗产的转交。两份文书描述的是同一件物品，选哪条路都不能让封柜里多出一份；接近资格也不等于已经拿到了实物。"
+category = "链"
+pathway = "paragon"
+weight = 0
+cooldown_days = 0
+
+[[events.choices]]
+text = "通过机械之心委托领取现场接近许可"
+cost = { "cash" = 240 }
+requires = { "attributes_min" = { "学识" = 30 } }
+
+[events.choices.success]
+text = "组织核实你的实际技术委托，签发本次接近许可。原持有人仍然保管实物，只有完成后续清点才会发生转移。"
+effects = [{ "credentials" = ["完美者：3号接近许可"], "contribution" = { "faction-steam" = 5 } }]
+
+[[events.choices]]
+text = "请要素黎明见证遗产清单取得接近许可"
+cost = { "cash" = 360 }
+
+[events.choices.success]
+text = "独立见证确认遗产清单与封存物一致，为你取得同一次接近资格。额外见证费用没有购买第二件物品或免除封存风险。"
+effects = [{ "credentials" = ["完美者：3号接近许可"], "faction_trust" = { "faction-element-dawn" = 2 } }]
+
+[[projects]]
+id = "paragon-2-search"
+name = "无声讲席的遗物"
+category = "材料搜寻"
+description = "原创游戏化。具名持有者：伦堡讲席监护人埃洛伊；地点为lenburg。资源是无声讲席之书内唯一一份序列2纯净特性，已登记的遗留，不从空气中新造。通过机械之心申请或要素黎明遗产见证，两条渠道都指向同一件物品。阶段末只发一次，不以接近或检定重复掉落。"
+pathway = "paragon"
+entry = { "pathways" = ["paragon"], "sequence_at_most" = 3, "flags_none" = ["完美者：2号材料已领取"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "paragon-2-main" = 1 }, "set_flags" = ["完美者：2号材料已领取"], "knowledge" = { "paragon-2" = "已验证" }, "unlock_projects" = ["paragon-2-ritual"] }]
+
+[[projects.stages]]
+name = "锁定持有人及同一件遗留"
+days = 1
+text = "核对伦堡讲席监护人埃洛伊与原始保管记录，只登记一份无声讲席之书。"
+start = { "locations" = ["lenburg"] }
+credential = "完美者：2号来源确证"
+
+[[projects.stages]]
+name = "布置隔离并准备交接工具"
+days = 7
+text = "申请调阅或由独立见证人复核同一份遗留，准备费用只收一次。"
+start = { "credentials_all" = ["完美者：2号来源确证"] }
+upfront = { "cash" = 120, "items" = { "aux-ruin-resin" = 1, "aux-beeswax" = 1 } }
+event = "paragon-2-search-route"
+
+[[projects.stages]]
+name = "进入封存处核对实物"
+days = 1
+text = "在伦堡讲席监护人埃洛伊监督下处理原物封存，不与活着的高位者正面对抗。失败只损害这次接收准备，不生成新材料。"
+start = { "credentials_all" = ["完美者：2号接近许可"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 10, "失控负荷" = 100 }, "faction_trust" = { "faction-steam" = -2 } }]
+
+[[projects.stages]]
+name = "原物出库与所有权移交"
+days = 1
+text = "核对实物与原始编号后解除原保管人的占有，材料只在项目成功出口发放。"
+start = { "locations" = ["lenburg"] }
+credential = "完美者：2号物权交接"
+
+[[events]]
+id = "paragon-2-search-route"
+title = "无声讲席的遗物：接近渠道"
+text = "伦堡讲席监护人埃洛伊将封库目录摊开，里面只有一份无声讲席之书。机械之心能够审核你的维修委托，要素黎明也能见证既定遗产的转交。两份文书描述的是同一件物品，选哪条路都不能让封柜里多出一份；接近资格也不等于已经拿到了实物。"
+category = "链"
+pathway = "paragon"
+weight = 0
+cooldown_days = 0
+
+[[events.choices]]
+text = "通过机械之心委托领取现场接近许可"
+cost = { "cash" = 240 }
+requires = { "attributes_min" = { "学识" = 30 } }
+
+[events.choices.success]
+text = "组织核实你的实际技术委托，签发本次接近许可。原持有人仍然保管实物，只有完成后续清点才会发生转移。"
+effects = [{ "credentials" = ["完美者：2号接近许可"], "contribution" = { "faction-steam" = 5 } }]
+
+[[events.choices]]
+text = "请要素黎明见证遗产清单取得接近许可"
+cost = { "cash" = 360 }
+
+[events.choices.success]
+text = "独立见证确认遗产清单与封存物一致，为你取得同一次接近资格。额外见证费用没有购买第二件物品或免除封存风险。"
+effects = [{ "credentials" = ["完美者：2号接近许可"], "faction_trust" = { "faction-element-dawn" = 2 } }]
+
+[[projects]]
+id = "paragon-1-search"
+name = "文明画卷甲卷的受托领取"
+category = "材料搜寻"
+description = "原创游戏化／架空历史。真实原持有者为蒸汽与机械之神；神位链第五步以后，监护人伊蕾娜在灰渠圣物库保管甲乙丙三份启蒙者与唯一性。教会封库或要素黎明见证都接近同一托管库。此项目只交接编号指定的原物；保管不是容纳，绝不在让渡前发放。"
+pathway = "paragon"
+entry = { "pathways" = ["paragon"], "sequence_at_most" = 2, "sequence_at_least" = 1, "credentials_all" = ["完美者：三卷及唯一性已托管"], "flags_none" = ["完美者：甲卷已领取"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "paragon-1-main" = 1 }, "set_flags" = ["完美者：甲卷已领取"], "knowledge" = { "paragon-1" = "已验证" }, "unlock_projects" = ["paragon-1-ritual", "paragon-1-reserves", "paragon-unique-search", "paragon-apotheosis"] }]
+
+[[projects.stages]]
+name = "核对原始编号与实际保管人"
+days = 1
+text = "伊蕾娜核对只属于本次领取的卷号。可沿教会封签或独立见证清单核对，二者指向同一实物。"
+start = { "locations" = ["trier"], "credentials_all" = ["完美者：权柄控制已解除"] }
+
+[[projects.stages]]
+name = "准备不会混入其他份额的容器"
+days = 7
+text = "为所领物品准备隔离容器，保留既有维护责任。高位物品的封存不消除正常聚合与污染。"
+upfront = { "cash" = 120, "items" = { "aux-ruin-resin" = 1, "aux-silver-powder" = 1 } }
+
+[[projects.stages]]
+name = "复核同一实物并解除封签"
+days = 1
+text = "清点不生成资源；不同领取项目的编号集合互不重叠，唯一性只有一件。"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "失控负荷" = 100, "疲劳" = 8 } }]
+
+[[projects.stages]]
+name = "移交物权并保留维护义务"
+days = 1
+text = "交接清楚后才在项目出口发放原物。若仍需晋升与消化，可停在神位链第五步之后，不启动最后窗口。"
+
+[[projects]]
+id = "paragon-1-reserves"
+name = "文明画卷乙丙卷的受托领取"
+category = "材料搜寻"
+description = "原创游戏化／架空历史。真实原持有者为蒸汽与机械之神；神位链第五步以后，监护人伊蕾娜在灰渠圣物库保管甲乙丙三份启蒙者与唯一性。教会封库或要素黎明见证都接近同一托管库。此项目只交接编号指定的原物；保管不是容纳，绝不在让渡前发放。"
+pathway = "paragon"
+entry = { "pathways" = ["paragon"], "sequence_at_most" = 1, "sequence_at_least" = 1, "credentials_all" = ["完美者：三卷及唯一性已托管"], "flags_none" = ["完美者：乙丙卷已领取"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "paragon-1-main" = 2 }, "set_flags" = ["完美者：乙丙卷已领取"], "knowledge" = { "paragon-1" = "已验证" }, "unlock_projects" = ["paragon-1-ritual", "paragon-1-reserves", "paragon-unique-search", "paragon-apotheosis"] }]
+
+[[projects.stages]]
+name = "核对原始编号与实际保管人"
+days = 1
+text = "伊蕾娜核对只属于本次领取的卷号。可沿教会封签或独立见证清单核对，二者指向同一实物。"
+start = { "locations" = ["trier"], "credentials_all" = ["完美者：权柄控制已解除"] }
+
+[[projects.stages]]
+name = "准备不会混入其他份额的容器"
+days = 7
+text = "为所领物品准备隔离容器，保留既有维护责任。高位物品的封存不消除正常聚合与污染。"
+upfront = { "cash" = 120, "items" = { "aux-ruin-resin" = 1, "aux-silver-powder" = 1 } }
+
+[[projects.stages]]
+name = "复核同一实物并解除封签"
+days = 1
+text = "清点不生成资源；不同领取项目的编号集合互不重叠，唯一性只有一件。"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "失控负荷" = 100, "疲劳" = 8 } }]
+
+[[projects.stages]]
+name = "移交物权并保留维护义务"
+days = 1
+text = "交接清楚后才在项目出口发放原物。若仍需晋升与消化，可停在神位链第五步之后，不启动最后窗口。"
+
+[[projects]]
+id = "paragon-unique-search"
+name = "文明辉光的单件交接"
+category = "材料搜寻"
+description = "原创游戏化／架空历史。真实原持有者为蒸汽与机械之神；神位链第五步以后，监护人伊蕾娜在灰渠圣物库保管甲乙丙三份启蒙者与唯一性。教会封库或要素黎明见证都接近同一托管库。此项目只交接编号指定的原物；保管不是容纳，绝不在让渡前发放。"
+pathway = "paragon"
+entry = { "pathways" = ["paragon"], "sequence_at_most" = 1, "sequence_at_least" = 1, "credentials_all" = ["完美者：维护责任已登记"], "flags_none" = ["完美者：唯一性已领取"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "paragon-uniqueness" = 1 }, "set_flags" = ["完美者：唯一性已领取"], "knowledge" = { "paragon-0" = "已验证" }, "unlock_projects" = ["paragon-1-ritual", "paragon-1-reserves", "paragon-unique-search", "paragon-apotheosis"] }]
+
+[[projects.stages]]
+name = "核对原始编号与实际保管人"
+days = 1
+text = "伊蕾娜核对只属于本次领取的卷号。可沿教会封签或独立见证清单核对，二者指向同一实物。"
+start = { "locations" = ["trier"], "credentials_all" = ["完美者：权柄控制已解除"] }
+
+[[projects.stages]]
+name = "准备不会混入其他份额的容器"
+days = 7
+text = "为所领物品准备隔离容器，保留既有维护责任。高位物品的封存不消除正常聚合与污染。"
+upfront = { "cash" = 120, "items" = { "aux-ruin-resin" = 1, "aux-silver-powder" = 1 } }
+
+[[projects.stages]]
+name = "复核同一实物并解除封签"
+days = 1
+text = "清点不生成资源；不同领取项目的编号集合互不重叠，唯一性只有一件。"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "失控负荷" = 100, "疲劳" = 8 } }]
+
+[[projects.stages]]
+name = "移交物权并保留维护义务"
+days = 1
+text = "交接清楚后才在项目出口发放原物。若仍需晋升与消化，可停在神位链第五步之后，不启动最后窗口。"
+
+[[projects]]
+id = "paragon-5-ritual"
+name = "给尚未登记的天象命名"
+category = "晋升仪式"
+description = "据作者补充转载：发现并命名一种天文现象或天体，中文原帖待核。原创现场选择地面可观测的短周期变光现象；不以制造假星象或重复命名旧天体替代发现。三十日是本观测任务尺度，不声称原著固定期限。"
+pathway = "paragon"
+entry = { "pathways" = ["paragon"], "sequence_at_most" = 6, "sequence_at_least" = 1 }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["完美者：新天象发现与命名"] }]
+
+[[projects.stages]]
+name = "核对既有星历"
+days = 7
+text = "通过机械之心公开资料与观测台档案排除已有登记；检验真实对象，未开始使用天文学家的能力。"
+upfront = { "cash" = 240, "items" = { "aux-quartz" = 1 } }
+check = { "main" = "学识", "difficulty" = 40 }
+failure = [{ "stats" = { "疲劳" = 5 } }]
+
+[[projects.stages]]
+name = "重复观测候选变光现象"
+days = 30
+text = "记录同一候选现象在多个夜晚的变化，使用地面望远镜而非直接接触星空。观测失败则保留原始记录重新准备。"
+daily = { "cash" = 4 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 12, "失控负荷" = 80 } }]
+
+[[projects.stages]]
+name = "以独立记录确认并命名"
+days = 1
+text = "比较两处观测台的数据，确认新现象才登记名称；完成只满足仪式条件，辅材和主材料仍由调配系统扣除。"
+check = { "main" = "学识", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 8 } }]
+
+[[projects]]
+id = "paragon-4-ritual"
+name = "有边界的荒芜试验"
+category = "晋升仪式"
+description = "据作者补充转载：抽尽指定区域活力，造成土地沙化与水体干涸；规模原文待核。原创游戏化选择已获准封闭的灰渠试验盆地，疏散人兽但不伪称植被与土壤没有生命。以受托高位装置执行，不让尚未晋升者预先获得炼金术士能力。"
+pathway = "paragon"
+entry = { "pathways" = ["paragon"], "sequence_at_most" = 5, "credentials_all" = ["完美者：4号物权交接"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["完美者：荒芜区域完成"] }]
+
+[[projects.stages]]
+name = "确认边界并疏散居民与动物"
+days = 7
+text = "与灰渠维护委员会约定封闭试验盆地，承担草木、土壤与蓄水损失；不把疏散人类写成无代价。"
+upfront = { "cash" = 2400 }
+credential = "完美者：荒芜试验边界"
+
+[[projects.stages]]
+name = "接收受托炼金装置并封装辅材"
+days = 7
+text = "阿涅丝提供受托抽取装置，实际效果仅覆盖批准盆地；噬魂者血与机械灵部件来自封库，自身血肉由本人承担。装置使用后归还，不产生特性。"
+start = { "credentials_all" = ["完美者：荒芜试验边界"] }
+upfront = { "life" = 5, "cash" = 1200, "items" = { "aux-beeswax" = 2 } }
+completion = [{ "add_items" = { "aux-paragon-4-kit" = 1 } }]
+
+[[projects.stages]]
+name = "抽尽指定区域活力"
+days = 1
+text = "操作受托装置，使已隔离土壤失去生机、浅塘干涸。灾害后果真实结算；不是灌注一盆花或检修机器的替代仪式。"
+uninterruptible = true
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
+completion = [{ "region_state" = { "供应" = -3, "污染" = 2 }, "stats" = { "人性" = -1, "失控负荷" = 150 } }]
+failure = [{ "stats" = { "生命" = -15, "失控负荷" = 500 } }]
+
+[[projects.stages]]
+name = "测量沙化并交还装置"
+days = 1
+text = "确认边界内部活力已经抽尽，再交还借用装置与损失记录。辅材只在接收阶段取得一次，不因测量重复发放。"
+upfront = { "cash" = 1200 }
+credential = "安全仪式场所"
+
+[[projects]]
+id = "paragon-3-ritual"
+name = "与活化知识建立联系"
+category = "晋升仪式"
+description = "据作者补充转载：与某种特殊灵界知识建立密切联系，在精神层面融合。这里选择会追索阅读者的真实活化注释，不能以背诵普通教材代替。隔离室接触由玛尔塔安排，无需预先获得知识之灵；日数与媒介为原创游戏化。"
+pathway = "paragon"
+entry = { "pathways" = ["paragon"], "sequence_at_most" = 4, "credentials_all" = ["完美者：3号物权交接"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["完美者：特殊灵界知识精神联系"] }]
+
+[[projects.stages]]
+name = "选定同一段会追索读者的注释"
+days = 7
+text = "玛尔塔从维克托遗物中交付隔离媒介；核对它有真实活性，而非用普通笔记自欺。"
+upfront = { "cash" = 1200, "items" = { "aux-silver-powder" = 2 } }
+check = { "main" = "学识", "difficulty" = 60 }
+failure = [{ "stats" = { "失控负荷" = 150 } }]
+
+[[projects.stages]]
+name = "保留自我道标并建立精神联系"
+days = 30
+text = "允许受控知识与自己的精神产生真实融合联系，每天核验姓名、经历与承诺。隔离不能替代接触，也不免知识污染。"
+daily = { "spirituality" = 2 }
+check = { "main" = "意志", "difficulty" = 80 }
+completion = [{ "pollution" = { "活化知识" = 10 } }]
+failure = [{ "stats" = { "失控负荷" = 450, "人性" = -2 } }]
+
+[[projects.stages]]
+name = "确认融合边界并封存辅材"
+days = 1
+text = "从同一遗留取得残尘和遗物，封存受灵界影响的水与放射性物质；安全剂量和封装为原创裁定。"
+upfront = { "cash" = 1200 }
+completion = [{ "add_items" = { "aux-paragon-3-kit" = 1 } }]
+credential = "完美者：知识联系自我道标"
+
+[[projects]]
+id = "paragon-2-ritual"
+name = "一项能独立复现的系统贡献"
+category = "晋升仪式"
+description = "据作者补充转载：在既有领域取得开创性、成体系的卓越贡献。另有十万人以上引用与千名学生信物等辅材门槛。原创选题为灰渠泵站安全体系；完成学术贡献与传播核验，不能把普通课堂出勤当作突破。"
+pathway = "paragon"
+entry = { "pathways" = ["paragon"], "sequence_at_most" = 3, "credentials_all" = ["完美者：2号物权交接"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["完美者：系统性开创贡献"] }]
+
+[[projects.stages]]
+name = "提出泵站失效的新结构模型"
+days = 90
+text = "结合真实事故、旧模型与新预测，提出可被否定的完整结构理论。埃洛伊只组织评议，不以自己的名字担保正确。"
+upfront = { "cash" = 2400 }
+daily = { "cash" = 4 }
+check = { "main" = "学识", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 20 } }]
+
+[[projects.stages]]
+name = "跨城独立复验并完成体系"
+days = 365
+text = "在鲁恩与因蒂斯公开接受独立试验，证明相对旧体系的突破。材料、实验与出版费用真实支付，不以位格代替验证。"
+daily = { "cash" = 8 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 15, "失控负荷" = 150 } }]
+credential = "完美者：系统贡献独立复验"
+
+[[projects.stages]]
+name = "传播到十万人以上并培养学生"
+days = 730
+text = "沿工厂和学校网络实际教授与出版，逐批核验十万零一名不同使用者及一千名不同学生的真诚信物。人数为项目内固定样本，不重复发锚或靠销量推算理解。"
+start = { "credentials_all" = ["完美者：系统贡献独立复验"] }
+daily = { "cash" = 8 }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 20 } }]
+credential = "完美者：十万零一引用与千生信物"
+
+[[projects.stages]]
+name = "封装真实辅材并取得七光祝福"
+days = 7
+text = "埃洛伊交付同一遗留知识海水，灵界橙光希拉里昂经隔离仪式见证成果后给出一次祝福；会见与动机为原创游戏化。核对著作与千份信物后封装。"
+start = { "credentials_all" = ["完美者：十万零一引用与千生信物"] }
+upfront = { "cash" = 2400, "spirituality" = 15 }
+completion = [{ "add_items" = { "aux-paragon-2-kit" = 1 } }]
+
+[[projects]]
+id = "paragon-1-ritual"
+name = "让知识改变一个国家"
+category = "晋升仪式"
+description = "据作者补充转载：传播新知识，推动至少一个国家完成整体文明转型。原创选择伦堡的教育与公共机械制度；需要实际全国性转型，不能以一座工坊替代。十年是本线执行期而非原著固定年限。文明覆灭亡魂取自既有遗产，不为调药屠杀新的人群。"
+pathway = "paragon"
+entry = { "pathways" = ["paragon"], "sequence_at_most" = 2, "credentials_all" = ["完美者：系统性开创贡献"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["完美者：伦堡文明转型"] }]
+
+[[projects.stages]]
+name = "建立伦堡全国教育与维护协定"
+days = 365
+text = "取得政府、地方学校和工坊共同执行的授权；公开课程与设施维护责任，覆盖全国的组织网络。"
+start = { "locations" = ["lenburg"] }
+upfront = { "cash" = 24000 }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 20 } }]
+credential = "完美者：伦堡转型协定"
+
+[[projects.stages]]
+name = "以新知识推动实际文明转型"
+days = 3650
+text = "在全国教育、生产和公共维护中持续应用新体系，培养当地独立维护者；每年核验旧制度的真实替换，不凭一次宣讲发放完成凭据。"
+start = { "credentials_all" = ["完美者：伦堡转型协定"] }
+daily = { "cash" = 12 }
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 100 }
+failure = [{ "region_state" = { "供应" = -2 }, "stats" = { "疲劳" = 25 } }]
+credential = "完美者：全国转型现场核验"
+
+[[projects.stages]]
+name = "接收既有文明亡魂与信仰见证"
+days = 30
+text = "玛尔塔代表遗产网络交付已有覆灭文明的十万亡魂，监护人与灵界见证共同核对，交付史书和十二尊信徒塑像。不新增死亡，不把普通纸制名册说成灵魂。"
+start = { "credentials_all" = ["完美者：全国转型现场核验"] }
+upfront = { "cash" = 12000, "spirituality" = 30 }
+completion = [{ "pollution" = { "文明亡魂" = 15 } }]
+
+[[projects.stages]]
+name = "亲手完成近乎完美的机械造物"
+days = 365
+text = "以实际材料完成公开维护装置，误差和副作用接受独立检验。把该造物与上一阶段的实际辅材封装，调配时一起消耗。"
+upfront = { "cash" = 24000, "items" = { "paragon-calibrated-tool" = 3 } }
+check = { "main" = "学识", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 20 } }]
+completion = [{ "add_items" = { "aux-paragon-1-kit" = 1 } }]
+
+[[projects]]
+id = "paragon-civic-works"
+name = "灰渠公共供水与工坊学校"
+category = "锚群建立"
+description = "原创游戏化。特里尔灰渠区现有一千名居民是唯一服务对象。修复供水、办工坊学校并核验自愿认同，产生真实地区成果和一次交付正本；重复维护不新增同一批居民或正本。"
+pathway = "paragon"
+entry = { "pathways" = ["paragon"], "sequence_at_most" = 4, "flags_none" = ["完美者：灰渠锚群已登记"] }
+abandonable = true
+repeatable = false
+success = [{ "anchor_people" = 1000, "credentials" = ["完美者：灰渠地区建设成果"], "add_items" = { "paragon-maintenance-deed" = 1 }, "set_flags" = ["完美者：灰渠锚群已登记", "完美者：文明工程存续"], "unlock_projects" = ["paragon-throne", "paragon-apotheosis"] }]
+
+[[projects.stages]]
+name = "确定居民需求与公开服务指向"
+days = 7
+text = "访谈已有居民，约定退出认同不影响取水权；明确供水和教育才是服务对象。"
+start = { "locations" = ["trier"] }
+upfront = { "cash" = 12000 }
+credential = "完美者：灰渠公开服务协议"
+
+[[projects.stages]]
+name = "修复供水并培养当地维护者"
+days = 30
+text = "每天实际维护泵站、教授识图与检修，五副器具投入现场消耗。工程不是一张愿景图。"
+start = { "credentials_all" = ["完美者：灰渠公开服务协议"] }
+upfront = { "items" = { "paragon-calibrated-tool" = 5 } }
+final = { "cash" = 12000 }
+completion = [{ "region_state" = { "供应" = 5, "秩序" = 3 } }]
+
+[[projects.stages]]
+name = "独立验收与确认自愿认同"
+days = 7
+text = "验收供水、学员维护能力和居民自愿认同，一次登记一千人，不将接受服务等同强迫信仰。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 10 } }]
+
+[[projects]]
+id = "paragon-throne"
+name = "文明仍在运转的神座"
+category = "神位争夺"
+description = "第七篇六步蓝图。原创游戏化／架空历史：蒸汽与机械之神原本持有三份启蒙者与唯一性。旧神只有在公共文明成果可由新主体继续维护、人格由黑夜女神独立庇护且知识与智慧之神见证时，才同意有限退位；不是善意角色无故自杀。教会封库与要素黎明斡旋是两个可接近渠道，均追踪相同四件资源。代理资格允许圣者执行文书与封签，高位权柄交接由真神本人和真实见证者完成。"
+pathway = "paragon"
+entry = { "pathways" = ["paragon"], "sequence_at_most" = 4 }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["神位空缺：paragon"] }]
+
+[[projects.stages]]
+name = "一：清点工坊圣物与神位占有"
+days = 7
+text = "分别登记甲、乙、丙三份启蒙者及唯一性；当前真实持有人为蒸汽与机械之神，监护人伊蕾娜仅有账目保管权。两个渠道不增加实物。"
+event = "paragon-throne-step1"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 10 } }]
+credential = "完美者：三卷与唯一性定位"
+
+[[projects.stages]]
+name = "二：取得文明项目让渡依据"
+days = 7
+text = "核验旧神在灾变中仍需维护文明的动机与实际条件，协议要求人格庇护、公共成果继续存在，且不能以空白授权替代真神同意。"
+start = { "credentials_all" = ["完美者：三卷与唯一性定位"] }
+event = "paragon-throne-step2"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 10, "失控负荷" = 100 } }]
+credential = "完美者：文明让渡依据"
+
+[[projects.stages]]
+name = "三：以地区建设成果换取维护盟约"
+days = 7
+text = "交付灰渠实际建设的独占正本。黑夜女神约定庇护旧神退位后人格；知识与智慧之神见证物权与维护责任；旧神同意解除本次神位占有。该退位机制为原创架空裁定。盟约等待玩家成长，没有隐藏的日数期限。"
+start = { "credentials_all" = ["完美者：文明让渡依据", "完美者：灰渠地区建设成果"], "flags_all" = ["完美者：文明工程存续"] }
+upfront = { "items" = { "paragon-maintenance-deed" = 1 } }
+event = "paragon-throne-step3"
+credential = "完美者：真神维护盟约"
+completion = [{ "credentials" = ["完美者：权柄交接代理资格"], "unlock_projects" = ["paragon-apotheosis"] }]
+
+[[projects.stages]]
+name = "四：权柄交接并解除资源封锁"
+days = 30
+text = "玩家仅执行已授权的工坊封签和居民疏散。蒸汽与机械之神主动让出四件资源；黑夜女神隔离旧主体与新资源、知识与智慧之神确认其不再占据神位。检定仅裁定代理执行，不使圣者自行击败真神。"
+start = { "credentials_all" = ["完美者：真神维护盟约", "完美者：权柄交接代理资格"], "flags_all" = ["完美者：文明工程存续"] }
+event = "paragon-throne-step4"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 100 }
+failure = [{ "stats" = { "失控负荷" = 500, "疲劳" = 15 } }]
+credential = "完美者：权柄控制已解除"
+
+[[projects.stages]]
+name = "五：分别交接物质与维护责任"
+days = 1
+text = "监护人伊蕾娜接管原有甲乙丙三卷与唯一性，记录旧主体无本次召回权。物权和维护责任分两册；这里只托管，不直接发材料。可暂停领取、逐阶晋升、消化及完成文明周期。"
+start = { "credentials_all" = ["完美者：权柄控制已解除"] }
+event = "paragon-throne-step5"
+credential = "完美者：三卷及唯一性已托管"
+completion = [{ "credentials" = ["完美者：维护责任已登记"], "unlock_projects" = ["paragon-1-search", "paragon-1-reserves", "paragon-unique-search", "paragon-1-ritual", "paragon-apotheosis"] }]
+
+[[projects.stages]]
+name = "六：文明成果存续时启用最后窗口"
+days = 0
+text = "纯条件确认：必须已达启蒙者、完整文明周期仪式已准备、甲乙丙三卷及唯一性交接完成且文明成果仍在。主动开启三十日服药窗口，不在等待成长时计时。这里不替代服药风险结算。"
+start = { "sequence_at_most" = 1, "sequence_at_least" = 1, "credentials_all" = ["完美者：文明周期仪式完成"], "flags_all" = ["完美者：文明工程存续", "完美者：甲卷已领取", "完美者：乙丙卷已领取", "完美者：唯一性已领取"], "items_all" = ["paragon-1-main", "paragon-uniqueness"] }
+event = "paragon-throne-step6"
+
+[[events]]
+id = "paragon-throne-step1"
+title = "同一神座下的四件资源"
+text = "伊蕾娜的封库册只记着甲乙丙三幅文明画卷和一团辉光。它们仍由蒸汽与机械之神持有，封库没有可供购买的副本。教会允许核对历史保管记录，要素黎明也能提供独立见证的线索。你必须先知道每一份在哪里，不能把两份目录当成两批材料。"
+category = "链"
+pathway = "paragon"
+weight = 0
+cooldown_days = 0
+
+[[events.choices]]
+text = "沿机械之心封库册逐项核对原始编号"
+
+[events.choices.success]
+text = "你沿教会记录确认三卷与唯一性都归同一神座。伊蕾娜仅提供可核对的目录，原神的占有没有因查看账本而改变。"
+effects = [{ "clues" = ["完美者神位第1步：同一神座下的四件资源"], "stats" = { "疲劳" = 2 } }]
+
+[[events.choices]]
+text = "通过要素黎明档案交叉核对同一四件资源"
+cost = { "cash" = 480 }
+
+[events.choices.success]
+text = "要素黎明的档案指向相同四件资源，你留下独立核对线索。两个渠道只增加确证，不会把三份画卷变成六份。"
+effects = [{ "clues" = ["完美者神位第1步：同一神座下的四件资源"], "stats" = { "疲劳" = 2 } }]
+
+[[events]]
+id = "paragon-throne-step2"
+title = "需要维护者的文明"
+text = "灰渠的供水与学校还在运转，原神的使者却没有因此直接交出任何圣物。让渡草案要求继任者接下维护，旧神人格得到独立庇护，并由另一位真神见证不再占位。教会可以转达条件，要素黎明可以协调见证；没有这些真实条件，建设成果也只是一张申请。"
+category = "链"
+pathway = "paragon"
+weight = 0
+cooldown_days = 0
+
+[[events.choices]]
+text = "核对教会转达的让渡条件与维护责任"
+
+[events.choices.success]
+text = "你确认旧神的动机是让文明在灾变后继续，而非无故消亡。条件写明人格庇护与独立见证，未获真神同意便不能解除封锁。"
+effects = [{ "clues" = ["完美者神位第2步：需要维护者的文明"], "stats" = { "疲劳" = 2 } }]
+
+[[events.choices]]
+text = "请要素黎明逐条核验替代维护方案"
+cost = { "cash" = 480 }
+
+[events.choices.success]
+text = "斡旋者核验同一让渡条件，要求新系统能独立维护。替代方案不是推翻神座的口号，仍须得到原神与高位见证者实际认可。"
+effects = [{ "clues" = ["完美者神位第2步：需要维护者的文明"], "stats" = { "疲劳" = 2 } }]
+
+[[events]]
+id = "paragon-throne-step3"
+title = "签字之外的维护"
+text = "灰渠工程正本已经交付，居民的用水权与退出信仰的权利另列一册。黑夜女神与知识与智慧之神愿在各自领域见证这次交接，原神的承诺也明确指向同一批资源。你仍须选择谁来检查往后的维护；盟友允许托管等待成长，但不接受背弃公共服务。"
+category = "链"
+pathway = "paragon"
+weight = 0
+cooldown_days = 0
+
+[[events.choices]]
+text = "接受教会公开巡检并签署具体维护职责"
+
+[events.choices.success]
+text = "各方确认教会巡检与公共服务职责，真神层面的同意进入最后核验。托管承诺等待成长，违约、见证者死亡或资源失去控制会使交接条件失效。"
+effects = [{ "clues" = ["完美者神位第3步：签字之外的维护"], "stats" = { "疲劳" = 2 } }]
+
+[[events.choices]]
+text = "接受独立工坊复核并签署同等维护职责"
+cost = { "cash" = 480 }
+
+[events.choices.success]
+text = "各方认可独立工坊复核同一份责任，居民不因改由另一方巡检而失去权利。神位资源分配不变，盟约没有赠送第二套圣物。"
+effects = [{ "clues" = ["完美者神位第3步：签字之外的维护"], "stats" = { "疲劳" = 2 } }]
+
+[[events]]
+id = "paragon-throne-step4"
+title = "停转的一刻"
+text = "三十日准备结束，工坊封签来到需要代理执行的时刻。原神将按已成立的盟约让出资源，两位真神分别负责人格庇护和占位见证。你负责的是停机顺序、撤离和封签，任何一步错乱都会使交接暂停；这里没有允许圣者凭一次检定击败真神的捷径。"
+category = "链"
+pathway = "paragon"
+weight = 0
+cooldown_days = 0
+
+[[events.choices]]
+text = "亲自核对停机顺序并完成代理封签操作"
+cost = { "spirituality" = 20, "cash" = 0 }
+
+[events.choices.success]
+text = "你按既定顺序完成停机和封签，居民沿撤离线离开。高位交接仍由真实参与的神灵裁定，只有整个阶段成功才解除控制。"
+effects = [{ "clues" = ["完美者神位第4步：停转的一刻"], "stats" = { "疲劳" = 2 } }]
+
+[[events.choices]]
+text = "聘用额外维护队并逐条复核代理操作"
+cost = { "spirituality" = 12, "cash" = 960 }
+
+[events.choices.success]
+text = "维护队承担普通撤离，你亲自复核封签。额外费用减少现场负担，却没有购买超出盟约的位格或跳过最终交接核验。"
+effects = [{ "clues" = ["完美者神位第4步：停转的一刻"], "stats" = { "疲劳" = 2 } }]
+
+[[events]]
+id = "paragon-throne-step5"
+title = "两本不能合并的账"
+text = "原有三卷与唯一性已进入伊蕾娜的托管库，旧主体的召回联系被真实隔离。另一张桌上放着学校与供水的维护册，居民的名字并不是资源编号。你可以按约领取属于自己的实物，但仍需逐阶成长；托管也不意味着居民被迫信仰未来的继任者。"
+category = "链"
+pathway = "paragon"
+weight = 0
+cooldown_days = 0
+
+[[events.choices]]
+text = "亲自分别登记物权移交和公共维护责任"
+
+[events.choices.success]
+text = "三份画卷与唯一性按原编号托管，公共维护另立一册。你获得后续领取渠道，当前没有直接取得任何可被重复领取的特性。"
+effects = [{ "clues" = ["完美者神位第5步：两本不能合并的账"], "stats" = { "疲劳" = 2 } }]
+
+[[events.choices]]
+text = "请独立见证清点物质并主持居民说明"
+cost = { "cash" = 480 }
+
+[events.choices.success]
+text = "独立见证核对同一批物质，你说明居民权利与维护安排。两本账保留不同责任，任何一次领取都只减少托管中的对应原物。"
+effects = [{ "clues" = ["完美者神位第5步：两本不能合并的账"], "stats" = { "疲劳" = 2 } }]
+
+[[events]]
+id = "paragon-throne-step6"
+title = "成果仍存续的三十日"
+text = "你已经完成启蒙者的成长，亲历记录的文明周期也得到核验。托管原物已按编号交付，灰渠的学校和供水仍由当地人维护。见证者等待你主动启用最后安排；一旦开始，只有三十日用于最终调配和服药，延期不能靠再发一批材料来解决。"
+category = "链"
+pathway = "paragon"
+weight = 0
+cooldown_days = 0
+
+[[events.choices]]
+text = "核验文明成果仍存续并主动启用最后窗口"
+
+[events.choices.success]
+text = "见证者确认公共成果与文明周期记录，三十日从此刻开始。神位空缺有了确证，服药仍须实际消耗剩余份额并承担风险。"
+effects = [{ "set_flags" = ["完美者：成神窗口有效"], "clear_flags" = ["完美者：成神窗口过期"], "schedule_event" = "paragon-window-expiry", "schedule_delay" = 30 }]
+
+[[events.choices]]
+text = "付费请独立见证复核后启用同样窗口"
+cost = { "cash" = 480 }
+
+[events.choices.success]
+text = "独立见证确认同一成果和同一批实物，开启同样的三十日。费用只用于复核，不延长窗口，也不免除服药风险。"
+effects = [{ "set_flags" = ["完美者：成神窗口有效"], "clear_flags" = ["完美者：成神窗口过期"], "schedule_event" = "paragon-window-expiry", "schedule_delay" = 30 }]
+
+[[projects]]
+id = "paragon-apotheosis"
+name = "亲历文明从启蒙到新生"
+category = "晋升仪式"
+description = "据作者补充转载：培育一个文明，亲历并记录其启蒙、成长、繁盛及衰亡或新生的完整过程，中文原帖与尺度待核。原创游戏化选择灰渠居民发展出的自治文明及其跨城传承，不以看史书、造一台机器或导演屠城代替。四个长期阶段各有实际年数，最后选择经历衰退后的真实制度新生；年数为本线裁定，不宣称原著统一最低年限。先完成此仪式，再进入神位链第六步，避免成长期间窗口过期。"
+pathway = "paragon"
+entry = { "pathways" = ["paragon"], "sequence_at_most" = 4, "credentials_all" = ["完美者：灰渠地区建设成果"], "flags_all" = ["完美者：文明工程存续"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["完美者：文明周期仪式完成"] }]
+
+[[projects.stages]]
+name = "亲历启蒙：从服务到共同知识"
+days = 3650
+text = "用十年亲自培育灰渠自治文明的共同教育、工艺与记忆，保存原始参与者的记录；已有学校只是起点，不把免费劳务当成一个文明。"
+start = { "flags_all" = ["完美者：文明工程存续"] }
+daily = { "cash" = 4 }
+credential = "完美者：文明启蒙亲历"
+
+[[projects.stages]]
+name = "亲历成长：知识离开创始人的手"
+days = 7300
+text = "用二十年见证多代教师、维护者与地方制度发展，亲自记录同一文明跨城传承的完整脉络。新居民不是自动增加的锚，必要的社会选择由本项目承担。"
+start = { "credentials_all" = ["完美者：文明启蒙亲历"], "flags_all" = ["完美者：文明工程存续"] }
+daily = { "cash" = 4 }
+credential = "完美者：文明成长亲历"
+
+[[projects.stages]]
+name = "亲历繁盛：能自行延续的文明"
+days = 7300
+text = "再经历二十年，记录独立公共制度、生产、教育与文化的繁盛；不因机械产量大便宣称文明完整。本人亲历与真实记录不可由历史投影或读书替代。"
+start = { "credentials_all" = ["完美者：文明成长亲历"], "flags_all" = ["完美者：文明工程存续"] }
+daily = { "cash" = 4 }
+credential = "完美者：文明繁盛亲历"
+
+[[projects.stages]]
+name = "亲历衰退与新生：旧制度的结束"
+days = 7300
+text = "二十年中面对设施老化、代际分歧与旧秩序衰退，让居民建立实际的新制度并延续传承；不刻意屠杀来缩短过程。完成意味着同一文明已经历衰退与新生，不只一次翻修。"
+start = { "credentials_all" = ["完美者：文明繁盛亲历"], "flags_all" = ["完美者：文明工程存续"] }
+daily = { "cash" = 4 }
+completion = [{ "region_state" = { "秩序" = 2, "供应" = 2 } }]
+credential = "完美者：文明衰退新生亲历"
+
+[[projects.stages]]
+name = "核验完整周期并准备旧日知识辅材"
+days = 1
+text = "已达启蒙者后，由知识与智慧之神依维护盟约隔离一份知识荒野外溢的旧日残留，解析为实际辅材；原创接触方式不授予源质或旧日权柄。主材料仍留给调配系统扣除。"
+start = { "sequence_at_most" = 1, "sequence_at_least" = 1, "credentials_all" = ["完美者：文明衰退新生亲历", "完美者：真神维护盟约"], "flags_all" = ["完美者：文明工程存续"] }
+upfront = { "cash" = 2400, "spirituality" = 30 }
+check = { "main" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 500 }, "pollution" = { "旧日知识残响" = 15 } }]
+completion = [{ "add_items" = { "aux-paragon-0-kit" = 1 }, "knowledge" = { "paragon-0" = "已验证" } }]
+
+[[events]]
+id = "paragon-window-expiry"
+title = "最后一班见证者离场"
+text = "三十日见证已经结束，托管与物权记录仍在，供水站也没有因此停止运转。失效的是这一次服药窗口，材料不会回到抽象库存。若你尚未成神，需要沿同一批资源的封签重新核验，才能请求一次补救；已经发生的消耗不会因窗口结束而回退。"
+category = "链"
+pathway = "paragon"
+weight = 0
+cooldown_days = 0
+
+[[events.choices]]
+text = "登记窗口过期并保留同一批资源的记录"
+requires = { "sequence_at_least" = 1 }
+
+[events.choices.success]
+text = "见证记录确认本次窗口结束，你保留原物与文明记录。补救只重新核验既有资源，绝不会再发三份启蒙者或另一件唯一性。"
+effects = [{ "clear_flags" = ["完美者：成神窗口有效"], "set_flags" = ["完美者：成神窗口过期"] }]
+
+[[events.choices]]
+text = "确认已成神并结束这次交接见证安排"
+requires = { "sequence_at_most" = 0 }
+
+[events.choices.success]
+text = "你以既成的神位确认这次见证安排结束。历史记录保留，结束旧窗口没有撤销已经完成的晋升或生成任何新的资源。"
+effects = [{ "clear_flags" = ["完美者：成神窗口有效"] }]
+
+[[events]]
+id = "paragon-window-renew"
+title = "沿原封签的一次补救"
+text = "伊蕾娜保留着四件资源的原始移交记录，灰渠委员会仍能证明公共服务存续。见证者允许一次补救，前提是核对同一批实物和自己的维护责任。新的三十日只用于完成既定服药，既不重新培育文明，也不把已经失败的服药改成尚未发生。"
+category = "行动"
+pathway = "paragon"
+action = "拜访交涉"
+weight = 10
+cooldown_days = 0
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 1, "sequence_at_least" = 1, "flags_all" = ["完美者：成神窗口过期", "完美者：文明工程存续"], "flags_none" = ["完美者：窗口补救已使用"], "items_all" = ["paragon-1-main", "paragon-uniqueness"], "credentials_all" = ["完美者：文明周期仪式完成"] }
+
+[[events.choices]]
+text = "支付复核费用并使用唯一一次窗口补救"
+cost = { "cash" = 2400, "spirituality" = 20 }
+
+[events.choices.success]
+text = "原封签与维护责任核对无误，见证者开放最后一次三十日。没有资源重复发放，后续调配和服药仍按实际持有量结算。"
+effects = [{ "set_flags" = ["完美者：成神窗口有效", "完美者：窗口补救已使用"], "clear_flags" = ["完美者：成神窗口过期"], "schedule_event" = "paragon-window-expiry", "schedule_delay" = 30 }]
+
+[[events.choices]]
+text = "保留补救资格并继续准备现有材料"
+
+[events.choices.success]
+text = "你没有启用新的窗口，既有材料和仪式记录仍按原条件保管。补救资格保留，等待不会额外产生特性或唯一性。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+[[events]]
+id = "paragon-civic-repair"
+title = "恢复供水而非恢复声誉"
+text = "灰渠委员会记录着你背弃公共维护后的损失，居民不再接受一张新的宣传图。学校和供水仍有可修复的实际设备，只要支付材料、履行维修，文明成果就可能恢复。这里没有新的受保护人口，也没有第二份工程正本；你要面对的是自己留下的旧账。"
+category = "行动"
+pathway = "paragon"
+action = "拜访交涉"
+weight = 10
+cooldown_days = 14
+condition = { "pathways" = ["paragon"], "sequence_at_most" = 1, "flags_all" = ["完美者：灰渠锚群已登记"], "flags_none" = ["完美者：文明工程存续"] }
+
+[[events.choices]]
+text = "投入真实器具修复供水并接受居民复核"
+cost = { "cash" = 4800, "items" = { "paragon-calibrated-tool" = 2 } }
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 60 }
+
+[events.choices.success]
+text = "设施通过现场复核，公共服务得以恢复。原有文明成果重新存续，居民数量、工程正本和已分配的神位材料都没有重复增加。"
+effects = [{ "set_flags" = ["完美者：文明工程存续"], "region_state" = { "供应" = 2 }, "faction_trust" = { "faction-steam" = 2 } }]
+
+[events.choices.failure]
+text = "修复仍未通过复核，材料与人工已经消耗。委员会保留失败记录，公共服务的缺口不能靠一次宣告抹去。"
+effects = [{ "stats" = { "疲劳" = 10 } }]
+
+[[events.choices]]
+text = "承认目前无力修复并暂停交接准备"
+
+[events.choices.success]
+text = "你承认服务尚未恢复，暂缓依赖文明成果的交接。未履行的维护责任仍在，没有新的物品或凭据因此出现。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+
+# 工程边界：真实 schema 无 credential_days / revoke_credentials；不写不支持字段。
+# 以延迟事件标记三十日窗口到期，并提供一次沿原资源的补救，不重新发放材料。
+# 引擎目前不能撤销成功项目或过期神位凭据，最终服药入口仍缺窗口复验；此限制不能靠文本保证解决。
+# 文明记录的逐年过程用真实 days 与固定项目里程碑承载，不引入隐式人口或文明模拟。
+# 高位物权由本包一次性项目与互斥领取标记表达；全局具名实例账本仍依赖引擎既有实现。
+# paragon-0-main仅为目录占位，无渠道、不可交易、不产出；paragon-0只消耗两份序一与唯一性。
+
+
+# 交付索引：1途径、10序列、20能力、18守则、10配方、23材料。
+# 27实践情境；全部49事件（实践27、行动12、链10）；14项目。
+# 材料细分：9份对应序列特性类型、1目录占位、1唯一性、10途径辅材组、2普通物品。
+# 许可清单（包含对已有世界许可的提供）：
+# 局部规律改写
+# 文明画卷庇护
+# 星光引力调节
+# 灵界往返
+# 炼成赋灵
+# 特里尔地下安全通行
+# 环境信息解析
+# 现实知识权柄
+# 精密制造
+# 记忆唤醒
+# 遗址辨读
+# 非凡物品鉴定
+# 凭据清单（36个产出名；安全仪式场所复用引擎约定，另35名为本包新增）：
+# 安全仪式场所
+# 完美者：2号接近许可
+# 完美者：2号来源确证
+# 完美者：2号物权交接
+# 完美者：3号接近许可
+# 完美者：3号来源确证
+# 完美者：3号物权交接
+# 完美者：4号接近许可
+# 完美者：4号来源确证
+# 完美者：4号物权交接
+# 完美者：三卷与唯一性定位
+# 完美者：三卷及唯一性已托管
+# 完美者：伦堡文明转型
+# 完美者：伦堡转型协定
+# 完美者：全国转型现场核验
+# 完美者：十万零一引用与千生信物
+# 完美者：文明启蒙亲历
+# 完美者：文明周期仪式完成
+# 完美者：文明成长亲历
+# 完美者：文明繁盛亲历
+# 完美者：文明衰退新生亲历
+# 完美者：文明让渡依据
+# 完美者：新天象发现与命名
+# 完美者：权柄交接代理资格
+# 完美者：权柄控制已解除
+# 完美者：灰渠公开服务协议
+# 完美者：灰渠地区建设成果
+# 完美者：特殊灵界知识精神联系
+# 完美者：真神维护盟约
+# 完美者：知识联系自我道标
+# 完美者：系统性开创贡献
+# 完美者：系统贡献独立复验
+# 完美者：维护责任已登记
+# 完美者：荒芜区域完成
+# 完美者：荒芜试验边界
+# 神位空缺：paragon
