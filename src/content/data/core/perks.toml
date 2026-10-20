@@ -1,0 +1,58 @@
+# 第十篇七项传承；解锁标记由后续里程碑设置。食宿限期与引荐次数需后续消费权益，不用现金伪造服务。
+# 当前 Effect 没有按开局日计时的食宿减免字段，日结尚不读取食宿权益；本文件只发放真实权益凭据，工程接入前不能宣称已自动免除三十日费用。
+
+[[perks]]
+id = "perk-introduction"
+name = "一封介绍信"
+cost = 1
+description = "指定黑夜女神教会的联系渠道，信任加十，仍须完成真实引荐与加入核验；后续里程碑记录曾以该组织成员完成正式任务。"
+unlock_flag = "传承解锁：黑夜教会正式任务"
+effects = [{ "faction_trust" = { "faction-evernight" = 10 }, "clues" = ["黑荆棘安保公司的公开接洽地址"], "credentials" = ["黑夜教会介绍信"] }]
+
+[[perks]]
+id = "perk-old-home"
+name = "旧居钥匙"
+cost = 1
+description = "旧居留下的钥匙附着一份食宿安排，开局起三十日的基本住宿与饮食由遗产覆盖；不赠送房产，不免物品保管，也不能折成可自由花费的现金。"
+unlock_flag = "传承解锁：止步或终老"
+effects = [{ "living_covered_days" = 30 }]
+
+[[perks]]
+id = "perk-notes"
+name = "笔记残页"
+cost = 1
+description = "得到占卜家序列九配方的来源线索，不获得配方认知或材料；解锁需在过往人生实际验证该配方。"
+unlock_flag = "传承解锁：已验证占卜家配方"
+effects = [{ "clues" = ["占卜家配方来源：廷根值夜者的封存目录，须通过正规申请查阅"] }]
+
+[[perks]]
+id = "perk-craft"
+name = "熟练手艺"
+cost = 2
+description = "获得排字校样专业资历，可申请日薪六十便士的专业排字工作；需曾累计一百八十日有效职业工作。"
+unlock_flag = "传承解锁：职业工作一百八十日"
+effects = [{ "credentials" = ["排字校样专业资历"] }]
+
+[[perks]]
+id = "perk-old-friend"
+name = "可信的故交"
+cost = 2
+description = "原创熟人亨利·沃森按亲近二十、信任三十建立关系，最多承诺一次普通引荐；后续事件兑现时登记已用，不重复提供引荐。"
+unlock_flag = "传承解锁：履行三个不同承诺"
+effects = [{ "npc" = "npc-henry-watson", "credentials" = ["亨利的一次普通引荐"], "set_flags" = ["故交引荐尚未使用"] }]
+
+[[perks]]
+id = "perk-inheritance"
+name = "封存的小额遗产"
+cost = 2
+description = "开局现金增加一千二百便士；解锁以前局清偿借款与现金交付义务后仍可合法交付同额遗产为准。"
+unlock_flag = "传承解锁：净遗产一千二百便士"
+effects = [{ "stats" = { "现金" = 1200 } }]
+
+[[perks]]
+id = "perk-ruins-address"
+name = "危险遗址的地址"
+cost = 1
+description = "得到南大陆一处原创低中阶遗留调查入口；线索不授予材料、不保证安全，遗留库存由后续项目批次绑定。"
+unlock_flag = "传承解锁：完成低中阶遗址调查"
+effects = [{ "clues" = ["南大陆旧驿站地窖：殖民测绘簿第三页标有入口，须先向当地向导核验封锁与遗留归属"] }]
