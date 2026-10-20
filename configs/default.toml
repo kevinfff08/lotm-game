@@ -1,1 +1,253 @@
 # 运行参数。所有可调参数都放在这里，代码中不出现魔法数字。
+# 数值为游戏化初始参数（见 design/），由批量模拟调平。
+# 名为 *_by_sequence 的数组：下标即序列数（0 为序列零，9 为序列九）。
+
+[start]
+start_date = "1349-06-01"
+age_min = 18
+age_max = 35
+attribute_base = 40
+attribute_points = 36
+attribute_bonus_max = 20
+attribute_min = 1
+attribute_max = 100
+cash = 2400
+life = 100
+humanity = 80
+lifespan_min_years = 75
+lifespan_max_years = 90
+
+[living]
+daily_living_cost = 12
+starving_life_loss = 2
+starving_fatigue = 5
+aging_start_years = 60
+aging_step_years = 5
+aging_life_max_loss = 5
+aging_life_max_floor = 40
+exhaustion_days = 30
+mortal_training_cap = 60
+beyonder_training_cap = 80
+training_days_per_point = 30
+training_block_load = 7000
+training_block_life = 30
+training_cost_public = 12
+training_cost_mentor = 24
+life_max_cap = 200
+
+[recovery]
+sleep_spirit_percent = 20
+rest_spirit_percent = 50
+rest_life = 5
+fatigue_daily = 4
+fatigue_danger = 8
+fatigue_rest = 20
+fatigue_max = 100
+fatigue_minor_threshold = 60
+fatigue_major_threshold = 80
+fatigue_minor_penalty = -5
+fatigue_major_penalty = -10
+spirit_base = 20
+spirit_per_will = 2
+spirit_per_tier = 10
+spirit_cap = 320
+overdraft_life_per_point = 2
+
+[digestion]
+full = 10000
+practice_base_by_sequence = [0, 5, 8, 15, 25, 35, 60, 80, 120, 180]
+natural_by_sequence = [0, 0, 0, 0, 0, 0, 0, 1, 3, 6]
+intensity_factors = { "一般" = 1, "复杂" = 2, "突破" = 4 }
+novelty_window_days = 30
+novelty_factors = [1.0, 0.25, 0.0]
+distance_thresholds = [40, 70]
+distance_factors = [1.0, 0.75, 0.5]
+daily_cap_multiplier = 4
+early_acting_cap_percent = 30
+description_thresholds = [2500, 5000, 7500, 10000]
+descriptions = ["魔药仍在体内涌动", "力量开始顺从", "角色与自我逐渐分开", "只剩最后的隔膜", "消化完成"]
+verify_clusters = 3
+
+[acting]
+violation_load = 150
+violation_indulgence = 5
+severe_indulgence = 15
+severe_humanity = 5
+streak_days = 7
+streak_indulgence = 5
+self_life_indulgence = 10
+self_life_humanity = 3
+humanity_cooldown_days = 7
+indulgence_cooldown_days = 3
+relation_loss_humanity = 4
+mourning_humanity = 2
+
+[control]
+maximum = 10000
+floor_cap = 8000
+floor_pollution_factor = 20
+floor_humanity_factor = 10
+floor_extra_portion = 300
+daily_by_rank = { "凡人" = 0, "低序列" = 0, "中序列" = 0, "圣者" = 2, "天使" = 6, "真神" = 10, "旧日" = 15 }
+anchor_divisor = 5
+pollution_divisor = 20
+fright = 100
+relation_loss = 200
+low_spirit_percent = 10
+low_spirit_load = 80
+zero_spirit_load = 80
+overdraft_load = 200
+fatigue_load_threshold = 80
+fatigue_load = 40
+exposure_loads = [200, 600, 1500, 3000]
+exposure_pollution = 20
+stage_thresholds = [3000, 5000, 7000, 8500, 10000]
+stage_names = ["稳定", "异响", "侵蚀", "裂隙", "临界", "完全失控"]
+stage_penalties = [0, -3, -5, -10, -15]
+collapse_base = 8000
+collapse_divisor = 2
+rest_relief = 80
+self_life_relief = 120
+self_life_cooldown_days = 7
+therapy_relief = 400
+therapy_cooldown_days = 7
+sanctuary_relief = 800
+sanctuary_cooldown_days = 30
+purify_amount = 10
+purify_cooldown_days = 7
+digestion_relief = 300
+rescue_life_percent = 25
+rescue_load = 8000
+weakness_days = 30
+death_residue = 5
+madness_residue = 10
+
+[advancement]
+base_risk_by_sequence = [3000, 2200, 1800, 1500, 1200, 800, 650, 500, 400, 300]
+undigested_factor = 4000
+undigested_cap = 2.0
+load_divisor = 2
+pollution_factor = 10
+auxiliary_missing = 800
+auxiliary_missing_cap = 3
+ritual_gap = 4000
+weakness_each = 500
+mentor_protection = 200
+site_protection = 200
+high_protection = 600
+protection_cap = 1000
+risk_min = 50
+risk_max = 9950
+suggested_life_percent = 60
+suggested_spirit_percent = 50
+suggested_fatigue = 60
+suggested_load = 5000
+success_load_divisor = 4
+adjacent_early = 4000
+special_edge = 1500
+unrelated = 7000
+unrelated_pollution = 50
+stacking = 5000
+stacking_pollution = 30
+skip_each = 4000
+adjacent_from_sequence = 4
+mystery_group_from_sequence = 3
+potion_safe_days = 1
+potion_fuse_days = 3
+failed_fragment_load = 2000
+
+[checks]
+main_weight = 0.7
+sub_weight = 0.3
+ability_cap = 30
+preparation_cap = 20
+relation_cap = 15
+state_floor = -30
+state_ceiling = 10
+base_percent = 50
+min_percent = 5
+max_percent = 95
+critical_divisor = 5
+difficulties = { "轻易" = 20, "普通" = 40, "困难" = 60, "极难" = 80, "凡俗极限" = 100 }
+
+[events]
+category_weights = { "日常" = 30, "机遇" = 20, "关系" = 15, "危险" = 15, "途径" = 15, "时代" = 5 }
+default_weight = 10
+default_cooldown_days = 14
+freshness_window_days = 30
+freshness_factors = [1.0, 0.25, 0.0]
+goal_factor = 2.0
+aggregation_same_divisor = 25
+aggregation_adjacent_divisor = 50
+category_modifier_cap = 4.0
+ambient_chance_percent = 40
+stalled_investigations = 3
+
+[economy]
+pence_per_pound = 240
+main_price_by_sequence = [0, 0, 0, 0, 0, 4000, 1600, 800, 400, 200]
+formula_ratio = 0.25
+auxiliary_ratio = 0.05
+scarcity_single = 1.5
+scarcity_few = 1.2
+black_market_factor = 1.3
+pollution_discount_per_ten = 0.05
+purity_floor = 0.5
+buyback_ratio = 0.6
+anonymity_ratio = 0.1
+anonymity_heat = 5
+appraisal_formula_ratio = 0.1
+appraisal_material_ratio = 0.01
+restock_days = 7
+hunt_preparation_cost = 120
+hunt_difficulty = 60
+hunt_alert = 10
+
+[factions]
+rank_trust = [0, 20, 40, 65, 85]
+rank_contribution = [0, 20, 100, 400, 1000]
+join_trust = 20
+task_contribution = { "普通" = 10, "危险" = 30, "地区" = 100, "战略" = 300 }
+formula_contribution_by_sequence = [0, 0, 0, 0, 0, 160, 80, 40, 20, 10]
+material_contribution_by_sequence = [0, 0, 0, 0, 0, 600, 240, 120, 60, 30]
+material_cash_percent = 20
+trust_keep = 5
+trust_risk = 10
+trust_minor_breach = -10
+trust_betrayal = -40
+heat_thresholds = [25, 50, 75, 100]
+heat_decay = 5
+heat_decay_days = 7
+betrayal_heat = 30
+
+[relations]
+talk_closeness = 3
+talk_cooldown_days = 7
+promise_trust = 5
+promise_suspicion = -3
+rescue_closeness = 8
+rescue_trust = 10
+gift_closeness = 2
+gift_cooldown_days = 30
+lie_trust = -10
+lie_suspicion = 15
+neglect_days = 30
+acquaintance = [20, 30, 0]
+important = [40, 50, 0]
+
+[anchors]
+people_steps = [1, 10, 100, 1000, 10000, 100000]
+strengths = [10, 20, 35, 50, 70, 90]
+regions_bonus_count = 3
+regions_bonus = 10
+required_by_sequence = [80, 60, 40, 0, 0, 0, 0, 0, 0, 0]
+stability_decay_days = 30
+rank_exposure = { "凡人" = 0, "低序列" = 5, "中序列" = 15, "圣者" = 35, "天使" = 60, "真神" = 80, "旧日" = 100 }
+
+[world]
+reserves_by_sequence = [0, 0, 0, 0, 0, 800, 2400, 7000, 20000, 60000]
+legacy_budget = 3
+legacy_max_perks = 2
+stop_min_sequence = 5
+stop_min_years = 5
+apotheosis_days = 30
