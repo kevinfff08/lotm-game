@@ -23,6 +23,17 @@ class FormulaStage(enum.StrEnum):
 
 
 @dataclass(slots=True)
+class BoonContract:
+    """与一个外神恩赐体系（或受箓传承）的主契约。adaptation 为当前层适应度。"""
+
+    level: int
+    adaptation: int = 0
+    obligation_day: int = 0
+    status: str = "生效"
+    marks_given: int = 0
+
+
+@dataclass(slots=True)
 class Absorbed:
     """体内一份已吸收的特性及其消化进度（零至一万）。"""
 

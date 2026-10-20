@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 
 from schemas.behavior import BehaviorTag
+from schemas.beyond import Compatibility, Sefirah
 from schemas.endings import Background, Ending, LegacyPerk
 from schemas.events import Event
 from schemas.factions import Faction, Npc
@@ -32,3 +33,5 @@ class ContentBundle:
     endings: tuple[Ending, ...] = ()
     backgrounds: tuple[Background, ...] = ()
     perks: tuple[LegacyPerk, ...] = ()
+    compatibilities: tuple[Compatibility, ...] = ()
+    sefirot: tuple[Sefirah, ...] = ()

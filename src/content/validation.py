@@ -50,6 +50,7 @@ class ContentValidator:
         self._check_economy()
         self._check_world()
         self._check_people()
+        self._check_beyond()
         return self._out
 
     def _collect_products(self) -> None:
@@ -104,13 +105,14 @@ class ContentValidator:
         for rule in seq.rules:
             for branch in (*rule.valid, *rule.violation):
                 self._check_branch(branch, f"{where} 守则 {rule.id}")
+        owner = lib.pathways[pathway_id].practice_source or pathway_id
         for practice in seq.practices:
             event = lib.events.get(practice)
             if event is None:
                 self._fail(f"{where} 的实践情境 {practice} 不存在")
             elif (event.category, event.pathway, event.sequence) != (
                 EventCategory.PRACTICE,
-                pathway_id,
+                owner,
                 number,
             ):
                 self._fail(f"{where} 的实践情境 {practice} 类别或归属不符")
@@ -272,8 +274,49 @@ class ContentValidator:
             for effect in perk.effects:
                 self._check_effect(effect, f"传承 {perk.id}")
 
+    def _check_beyond(self) -> None:
+        lib = self._lib
+        for sefirah in lib.sefirot.values():
+            where = f"源质 {sefirah.id}"
+            self._check_ref(sefirah.location, lib.locations, f"{where} 的所在地")
+            if sefirah.group is not None:
+                self._check_ref(sefirah.group, lib.groups, f"{where} 的相邻组")
+            if sefirah.provider is not None:
+                self._check_ref(sefirah.provider, lib.pathways, f"{where} 的恩赐体系")
+            for project in (sefirah.contest_project, sefirah.ascension_project):
+                if project is not None:
+                    self._check_ref(project, lib.projects, f"{where} 的项目")
+        for pair in lib.compatibilities:
+            for side in (pair.a, pair.b):
+                self._check_ref(side, lib.pathways, "兼容关系的成长路线")
+        for pathway in lib.pathways.values():
+            if pathway.practice_source is not None:
+                self._check_ref(
+                    pathway.practice_source,
+                    lib.pathways,
+                    f"途径 {pathway.id} 的情境来源",
+                )
+            if pathway.bridge_project is not None:
+                self._check_ref(
+                    pathway.bridge_project,
+                    lib.projects,
+                    f"途径 {pathway.id} 的桥接项目",
+                )
+        for template in lib.projects.values():
+            for stage in template.stages:
+                target = stage.risk_target
+                if (
+                    target is not None
+                    and target not in lib.sefirot
+                    and target not in lib.pathways
+                ):
+                    where = f"项目 {template.id} 阶段「{stage.name}」"
+                    self._fail(f"{where}的风险对象 {target} 不存在")
+
     def _check_condition(self, condition: Condition, where: str) -> None:
         lib = self._lib
+        for boon in condition.boons:
+            self._check_ref(boon, lib.pathways, f"{where} 条件的恩赐")
         for pathway in condition.pathways:
             self._check_ref(pathway, lib.pathways, f"{where} 条件的途径")
         for location in condition.locations:

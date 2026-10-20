@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from schemas.character_parts import (
     Absorbed,
     AnchorGroup,
+    BoonContract,
     FormulaStage,
     Loan,
     Membership,
@@ -73,5 +74,7 @@ class CharacterState:
     practice_day: int = 0
     practice_gain: int = 0
     practice_streak: int = 0
+    boons: dict[str, BoonContract] = field(default_factory=dict)
+    focus: str | None = None
     commitment: str = ""
     relation_npc: str | None = None
