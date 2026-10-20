@@ -8,7 +8,7 @@ from engine.anchors import AnchorCalculator
 from engine.calendar import Calendar
 from engine.control import WEAKNESS_FLAG, ControlSystem, Relief
 from engine.derived import DerivedStats
-from engine.effects import LIVING_COVERED, EffectApplier
+from engine.effects import CREDENTIAL_EXPIRY, LIVING_COVERED, EffectApplier
 from schemas.character import CharacterState, LifeStatus
 from schemas.config import GameConfig
 from schemas.stats import Stat
@@ -178,10 +178,21 @@ class DaySettler:
         ):
             character.flags.discard(WEAKNESS_FLAG)
         self._apotheosis(run, summary)
+        self._expire_credentials(run, summary)
         loan = character.loan
         if loan is not None and day > loan.due_day and LOAN_FLAG not in character.flags:
             character.flags.add(LOAN_FLAG)
             summary.notes.append("借款已经逾期")
+
+    def _expire_credentials(self, run: RunState, summary: DaySummary) -> None:
+        character = run.character
+        for key, due in list(character.cooldowns.items()):
+            if key.startswith(CREDENTIAL_EXPIRY) and due <= run.world.day + 1:
+                credential = key.removeprefix(CREDENTIAL_EXPIRY)
+                del character.cooldowns[key]
+                if credential in character.credentials:
+                    character.credentials.discard(credential)
+                    summary.notes.append(f"「{credential}」已经失效")
 
     def _apotheosis(self, run: RunState, summary: DaySummary) -> None:
         character = run.character

@@ -31,6 +31,8 @@ class Effect:
     knowledge: dict[str, str] = field(default_factory=dict)
     clues: tuple[str, ...] = ()
     credentials: tuple[str, ...] = ()
+    credential_days: int = 0
+    revoke_credentials: tuple[str, ...] = ()
     unlock_projects: tuple[str, ...] = ()
     schedule_event: str | None = None
     schedule_delay: int = 0

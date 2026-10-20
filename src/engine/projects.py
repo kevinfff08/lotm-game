@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from content.library import ContentLibrary
 from engine.checks import CheckResolver
 from engine.conditions import ConditionEvaluator
-from engine.effects import EffectApplier
+from engine.effects import CREDENTIAL_EXPIRY, EffectApplier
 from schemas.character_parts import ProjectProgress
 from schemas.events import Cost
 from schemas.projects import ProjectTemplate, Stage
@@ -144,6 +144,9 @@ class ProjectRunner:
             notes += self._effects.apply(effect, run)
         if stage.credential:
             run.character.credentials.add(stage.credential)
+            if stage.credential_days:
+                expiry = f"{CREDENTIAL_EXPIRY}{stage.credential}"
+                run.character.cooldowns[expiry] = run.world.day + stage.credential_days
         progress.days = 0
         if progress.stage + 1 < len(template.stages):
             progress.stage += 1
