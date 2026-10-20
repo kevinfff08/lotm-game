@@ -12,6 +12,13 @@ class MaterialRole(enum.StrEnum):
     ORDINARY = "普通物品"
 
 
+class FormulaKind(enum.StrEnum):
+    """晋升条目的种类：魔药配方或恩赐授权规程。"""
+
+    POTION = "魔药配方"
+    GRANT = "授权规程"
+
+
 class ChannelKind(enum.StrEnum):
     """材料与配方的五类来源渠道。"""
 
@@ -60,3 +67,4 @@ class Formula:
     ritual: str | None = None
     note: str = ""
     lethal_failure: bool = False
+    kind: FormulaKind = FormulaKind.POTION

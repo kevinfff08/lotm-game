@@ -36,6 +36,8 @@ class Condition:
     date_from: str | None = None
     date_to: str | None = None
     heat_max: int | None = None
+    boons: tuple[str, ...] = ()
+    boon_level_at_most: int | None = None
     age_min: int | None = None
     any_of: tuple[Condition, ...] = ()
     none_of: tuple[Condition, ...] = ()

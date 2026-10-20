@@ -5,6 +5,7 @@ from pathlib import Path
 
 from foundation.typed_toml import TypedTomlReader
 from schemas.behavior import BehaviorTag
+from schemas.beyond import Compatibility, Sefirah
 from schemas.content import ContentBundle
 from schemas.endings import Background, Ending, LegacyPerk
 from schemas.events import Event
@@ -76,6 +77,12 @@ class ContentLibrary:
         )
         self.perks: dict[str, LegacyPerk] = _index(
             (x for b in merged for x in b.perks), lambda x: x.id, "传承", problems
+        )
+        self.compatibilities: tuple[Compatibility, ...] = tuple(
+            c for b in merged for c in b.compatibilities
+        )
+        self.sefirot: dict[str, Sefirah] = _index(
+            (x for b in merged for x in b.sefirot), lambda x: x.id, "源质", problems
         )
         if problems:
             raise ContentError(problems)

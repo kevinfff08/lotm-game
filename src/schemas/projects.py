@@ -8,6 +8,15 @@ from schemas.effects import Effect
 from schemas.events import Check, Cost
 
 
+class StageRisk(enum.StrEnum):
+    """阶段末尾需要用专属风险公式裁决的类型（不再另掷检定）。"""
+
+    GRANT = "恩赐授予"
+    SEFIRAH = "源质融合"
+    INHERIT = "实体承接"
+    UNIQUENESS = "唯一性容纳"
+
+
 class ProjectCategory(enum.StrEnum):
     """项目类别。"""
 
@@ -19,6 +28,13 @@ class ProjectCategory(enum.StrEnum):
     SLUMBER = "长眠"
     CLOSURE = "人生收束"
     STORY = "事件链"
+    SEFIRAH = "源质争夺"
+    OLD_ONE = "旧日晋升"
+    PILLAR = "支柱"
+    BOON = "恩赐终局"
+    BRIDGE = "实体桥接"
+    TALISMAN = "受箓"
+    REALM = "隐秘界域"
 
 
 @dataclass(frozen=True, slots=True)
@@ -38,6 +54,8 @@ class Stage:
     failure: tuple[Effect, ...] = ()
     credential: str | None = None
     uninterruptible: bool = False
+    risk: StageRisk | None = None
+    risk_target: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
