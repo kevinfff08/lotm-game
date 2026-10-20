@@ -1,10 +1,29 @@
 """结局、开局背景与跨局传承的数据形状（设计第十、二篇）。"""
 
+import enum
 from dataclasses import dataclass, field
 
 from schemas.conditions import Condition
 from schemas.effects import Effect
 from schemas.stats import Attribute
+
+
+class EndingCategory(enum.StrEnum):
+    """主结局分类（设计第十篇）。"""
+
+    MORTAL_OLD_AGE = "凡人终老"
+    BEYONDER_OLD_AGE = "非凡终老"
+    ACCIDENT = "意外与疾病"
+    KILLED = "被杀与牺牲"
+    ADVANCEMENT_DEATH = "晋升陨落"
+    LOST_CONTROL = "彻底失控"
+    REPLACED = "被寄生或替代"
+    STOPPED = "自愿止步"
+    SEALED = "长久封印"
+    APOCALYPSE = "末日未归"
+    SURVIVED = "渡过灾变"
+    APOTHEOSIS = "成神"
+    BEYOND = "序列之上"
 
 
 @dataclass(frozen=True, slots=True)
@@ -13,7 +32,7 @@ class Ending:
 
     id: str
     name: str
-    category: str
+    category: EndingCategory
     text: str
     priority: int
 

@@ -1,0 +1,204 @@
+"""项目：阶段推进、成本、检定、凭据与成败（设计第十五篇）。"""
+
+from dataclasses import dataclass, field
+
+from content.library import ContentLibrary
+from engine.checks import CheckResolver
+from engine.conditions import ConditionEvaluator
+from engine.effects import EffectApplier
+from schemas.character_parts import ProjectProgress
+from schemas.events import Cost
+from schemas.projects import ProjectTemplate, Stage
+from schemas.stats import Stat
+from schemas.world_state import RunState
+
+DISCOVERED = "可筹备"
+ACTIVE = "进行中"
+PAUSED = "暂停"
+PENDING = "待裁决"
+SUCCEEDED = "成功"
+FAILED = "失败"
+ABANDONED = "已放弃"
+
+
+@dataclass(slots=True)
+class ProjectDay:
+    """项目推进一天的结果。"""
+
+    notes: list[str] = field(default_factory=list)
+    event: str | None = None
+    finished: bool = False
+
+
+class ProjectRunner:
+    """推进玩家的主动项目。"""
+
+    def __init__(
+        self,
+        content: ContentLibrary,
+        conditions: ConditionEvaluator,
+        checks: CheckResolver,
+        effects: EffectApplier,
+    ) -> None:
+        self._content = content
+        self._conditions = conditions
+        self._checks = checks
+        self._effects = effects
+
+    def stage(self, run: RunState, project_id: str) -> Stage:
+        """项目当前阶段。"""
+        progress = run.character.projects[project_id]
+        return self._content.projects[project_id].stages[progress.stage]
+
+    def blockers(self, run: RunState, project_id: str) -> list[str]:
+        """开始或继续当前阶段前的缺项。"""
+        template = self._content.projects[project_id]
+        progress = run.character.projects.get(project_id)
+        if progress is None:
+            return ["尚未发现这个项目"]
+        if progress.status in (SUCCEEDED, FAILED, ABANDONED):
+            return [f"项目已{progress.status}"]
+        reasons = self._conditions.missing(template.entry, run)
+        stage = template.stages[progress.stage]
+        reasons += self._conditions.missing(stage.start, run)
+        if progress.status != ACTIVE:
+            reasons += self._affordability(run, stage.upfront)
+        return reasons
+
+    def begin(self, run: RunState, project_id: str) -> list[str]:
+        """开始或恢复项目的当前阶段；成功则成为主动项目。"""
+        reasons = self.blockers(run, project_id)
+        if reasons:
+            return reasons
+        progress = run.character.projects[project_id]
+        stage = self.stage(run, project_id)
+        if progress.status != ACTIVE:
+            self._pay(run, stage.upfront)
+            if progress.status != PAUSED:
+                progress.days = 0
+        progress.status = ACTIVE
+        run.character.active_project = project_id
+        return []
+
+    def work_day(self, run: RunState) -> ProjectDay:
+        """主动项目推进一天；阶段末尾返回阶段事件或直接裁决。"""
+        result = ProjectDay()
+        project_id = run.character.active_project
+        if project_id is None:
+            return result
+        progress = run.character.projects[project_id]
+        stage = self.stage(run, project_id)
+        if not self._conditions.holds(stage.start, run) or self._affordability(
+            run, stage.daily
+        ):
+            self._pause(run, progress, stage, result, "条件中断，项目暂停")
+            return result
+        self._pay(run, stage.daily)
+        progress.days += 1
+        if progress.days < stage.days:
+            return result
+        if stage.event is not None:
+            progress.status = PENDING
+            result.event = stage.event
+            return result
+        result.notes += self.conclude(run, project_id)
+        result.finished = run.character.active_project is None
+        return result
+
+    def conclude(self, run: RunState, project_id: str) -> list[str]:
+        """裁决当前阶段：末尾成本、检定、成果、进入下一阶段或结束。"""
+        template = self._content.projects[project_id]
+        progress = run.character.projects[project_id]
+        stage = template.stages[progress.stage]
+        if self._affordability(run, stage.final):
+            progress.status = PAUSED
+            run.character.active_project = None
+            return ["无法支付阶段末尾的费用，项目暂停"]
+        self._pay(run, stage.final)
+        success = True
+        if stage.check is not None:
+            success = self._checks.roll(stage.check, run).success
+        notes: list[str] = []
+        if not success:
+            for effect in stage.failure:
+                notes += self._effects.apply(effect, run)
+            progress.attempts += 1
+            progress.days = 0
+            progress.status = PAUSED
+            run.character.active_project = None
+            return [f"阶段「{stage.name}」失败", *notes]
+        for effect in stage.completion:
+            notes += self._effects.apply(effect, run)
+        if stage.credential:
+            run.character.credentials.add(stage.credential)
+        progress.days = 0
+        if progress.stage + 1 < len(template.stages):
+            progress.stage += 1
+            progress.status = DISCOVERED
+            run.character.active_project = None
+            return [f"阶段「{stage.name}」完成", *notes]
+        return [*notes, *self._finish(run, template, progress)]
+
+    def abandon(self, run: RunState, project_id: str) -> None:
+        """放弃项目；已发生的事实保留。"""
+        progress = run.character.projects[project_id]
+        progress.status = ABANDONED
+        if run.character.active_project == project_id:
+            run.character.active_project = None
+
+    def discover(self, run: RunState, project_id: str) -> None:
+        """登记一个已发现的项目。"""
+        run.character.projects.setdefault(
+            project_id, ProjectProgress(status=DISCOVERED)
+        )
+
+    def _finish(
+        self, run: RunState, template: ProjectTemplate, progress: ProjectProgress
+    ) -> list[str]:
+        notes = [f"项目「{template.name}」完成"]
+        for effect in template.success:
+            notes += self._effects.apply(effect, run)
+        progress.status = SUCCEEDED
+        run.character.active_project = None
+        return notes
+
+    def _pause(
+        self,
+        run: RunState,
+        progress: ProjectProgress,
+        stage: Stage,
+        result: ProjectDay,
+        note: str,
+    ) -> None:
+        if stage.uninterruptible:
+            progress.status = FAILED
+            for effect in stage.failure:
+                result.notes += self._effects.apply(effect, run)
+            result.notes.append("不可中断的仪式被打断，项目失败")
+        else:
+            progress.status = PAUSED
+            result.notes.append(note)
+        run.character.active_project = None
+        result.finished = True
+
+    def _affordability(self, run: RunState, cost: Cost) -> list[str]:
+        character = run.character
+        reasons: list[str] = []
+        if cost.cash > character.cash:
+            reasons.append(f"需要{cost.cash}便士")
+        if cost.spirituality > character.spirituality:
+            reasons.append("灵性不足")
+        for item, count in cost.items.items():
+            if character.items.get(item, 0) < count:
+                reasons.append(f"缺少{self._content.materials[item].name}×{count}")
+        return reasons
+
+    def _pay(self, run: RunState, cost: Cost) -> None:
+        character = run.character
+        self._effects.change_stat(character, Stat.CASH, -cost.cash)
+        self._effects.change_stat(character, Stat.SPIRITUALITY, -cost.spirituality)
+        self._effects.change_stat(character, Stat.LIFE, -cost.life)
+        for item, count in cost.items.items():
+            character.items[item] -= count
+            if character.items[item] <= 0:
+                del character.items[item]

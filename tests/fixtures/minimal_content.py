@@ -11,6 +11,7 @@ from schemas.behavior import (
     RuleBranch,
 )
 from schemas.content import ContentBundle
+from schemas.endings import Background, Ending, EndingCategory
 from schemas.events import Check, Choice, Cost, Event, EventCategory, Outcome
 from schemas.materials import Channel, ChannelKind, Formula, Material, MaterialRole
 from schemas.pathways import Ability, AbilityKind, Pathway, PathwayGroup, Sequence
@@ -160,9 +161,32 @@ def build() -> ContentBundle:
                 region="鲁恩",
                 description="小城",
                 residences=("lodging",),
+                jobs=("clerk",),
+                starting=True,
             ),
         ),
         jobs=(Job(id="clerk", name="店员", daily_pay=24),),
+        backgrounds=(
+            Background(
+                id="clerk",
+                name="店员",
+                description="柜台后的生活",
+                attributes={Attribute.CHARISMA: 4, Attribute.WILL: -4},
+                job="clerk",
+                relation_name="老板",
+                relation_role="雇主",
+            ),
+        ),
+        endings=tuple(
+            Ending(
+                id=c.name.lower(),
+                name=c.value,
+                category=c,
+                text="人生落幕。",
+                priority=1,
+            )
+            for c in EndingCategory
+        ),
         projects=(
             ProjectTemplate(
                 id="throne",
