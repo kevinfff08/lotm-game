@@ -1,0 +1,2832 @@
+# 魔女内容包；以 design/03、04、06、07、12、13、15 为准。
+# 依据：设计名录；能力资料 https://lordofthemysteries.fandom.com/wiki/Demoness_Pathway/Abilities
+# 配方与仪式：作者2025-06-23补充的中文转存，未完成微信公众号原帖和正文逐章复核。
+# https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Complete_Potion_Formulas_of_the_Demoness_Pathway%22
+# 原帖入口 https://mp.weixin.qq.com/s/peH_AOU603zEn1-O6D1_dQ
+# 所有事件、数值、具名遗物、争夺剧情与扮演判例为原创游戏化；仪式不削减资料要求的尺度。
+# 实践槽位依次为日常应用、角色边界、承担后果；每阶两条守则均有三个证据簇。
+# 每题两项有效选择分开命中两条守则，避免单次只记录最强一条造成发现饥饿。
+# 实践仅记一日片段，可重访；当前事件结构无连续实践字段，不声称持续多日。
+# 序列零没有独立非凡特性：不创建 demoness-0-main；唯一性使用 demoness-uniqueness。
+# 当前结构没有高阶实例账本字段，以具名封存物、一次性项目和互斥标记落实本包转移；不以镜像增殖份额。
+
+# 引擎边界：已调配药液暂不重验最终窗口；到期事件只能注销尚未投入的仪轨辅材，不修改引擎。
+# 严重违背的内容效果加沉溺10，引擎通用违背另加5，合计15而非重复加到20。
+
+
+[[pathways]]
+id = "demoness"
+name = "魔女"
+group = "calamity"
+color = "#E5A4D7"
+glyph = "◇∞◇"
+theme = "以隐秘、欲望与镜面接近灾祸，辨认角色与自己的距离。"
+playstyle = "善用隐蔽接近、教唆、巫术与镜界路线；承担关系破裂、疾病扩散和灾祸失控的真实代价。"
+throne_project = "demoness-throne"
+entry_jobs = ["job-street-performer", "job-clinic-aide"]
+kind = "标准途径"
+
+[[pathways.sequences]]
+number = 9
+name = "刺客"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "demoness-9"
+loss_of_control = "阴影与肢体边界模糊，对无关行人也涌起杀意。"
+practices = ["demoness-9-p1", "demoness-9-p2", "demoness-9-p3"]
+early_acting = ["狩猎", "谋划"]
+digestion_note = "三簇：魔女9：日常应用、魔女9：角色边界、魔女9：承担后果。全部守则为资料主题的原创游戏化解释。 本阶不需要仪式。"
+
+[[pathways.sequences.abilities]]
+id = "demoness-9-a1"
+name = "阴影潜伏与致命一击"
+description = "借阴影潜伏接近实际目标，短促爆发；用于伏击和撤离检定。"
+kinds = ["检定修正", "改写派生量"]
+permissions = []
+check_bonus = { "身手" = 8 }
+derived = { "隐匿" = 5 }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值及事件裁定为原创游戏化。只作用于已写明对象与有效位格的选择；主动费用在选项扣取一次，不提供泛化免疫。"
+
+[[pathways.sequences.rules]]
+id = "demoness-9-r1"
+meaning = "刺客针对确定目标隐蔽接近并抓住出手机会；没有命中也能理解准备与出手的关系。明知公开逞强仍如此行动，构成对本阶主题的违背。（原创游戏化）"
+hint = "刀锋之前还有一段无人看见的路"
+guess_options = ["只要杀得足够多就无需辨认目标", "刺客必须每次公开证明自己更强"]
+valid = [{ "all_tags" = ["狩猎", "谋划"], "contexts" = ["魔女9：实际实践"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["挑衅"], "positions" = ["主导"], "contexts" = ["魔女9：公开逞强"] }]
+
+[[pathways.sequences.rules]]
+id = "demoness-9-r2"
+meaning = "刺杀是一项有目标的行动，不是任由杀戮身份吞没自己；出手时仍知道自己为何而来。（原创游戏化）"
+hint = "扮演结束后，还能不能回到自己的生活？"
+guess_options = ["角色越彻底越好，旧承诺都应丢弃", "只要口头声称在扮演，就不必承担实际后果"]
+valid = [{ "all_tags" = ["狩猎", "确认自我"], "contexts" = ["魔女9：实际实践"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["违约"], "contexts" = ["魔女9：角色吞没"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 8
+name = "教唆者"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "demoness-8"
+loss_of_control = "每句平常对话都被理解成犯罪邀请，无法停止挑拨。"
+practices = ["demoness-8-p1", "demoness-8-p2", "demoness-8-p3"]
+early_acting = ["教唆"]
+digestion_note = "三簇：魔女8：日常应用、魔女8：角色边界、魔女8：承担后果。全部守则为资料主题的原创游戏化解释。 本阶不需要仪式。"
+
+[[pathways.sequences.abilities]]
+id = "demoness-8-a1"
+name = "欲望洞察与教唆"
+description = "从表情与欲望裂隙推动越轨决定；不是强制心智控制。"
+kinds = ["检定修正"]
+permissions = []
+check_bonus = { "教唆" = 10, "交涉" = 5 }
+derived = {  }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值及事件裁定为原创游戏化。只作用于已写明对象与有效位格的选择；主动费用在选项扣取一次，不提供泛化免疫。"
+
+[[pathways.sequences.rules]]
+id = "demoness-8-r1"
+meaning = "教唆要借用对象已经存在的欲望，把尚未决定的越轨念头推向行动；强迫执行不等于教唆。明知强迫代替教唆仍如此行动，构成对本阶主题的违背。（原创游戏化）"
+hint = "话要落在对方心里已经裂开的地方"
+guess_options = ["命令对方服从就是最好的教唆", "只要提供善意建议就能消化教唆者"]
+valid = [{ "all_tags" = ["教唆", "观察"], "contexts" = ["魔女8：实际实践"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["威慑"], "positions" = ["主导"], "contexts" = ["魔女8：强迫代替教唆"] }]
+
+[[pathways.sequences.rules]]
+id = "demoness-8-r2"
+meaning = "站在幕后推动越轨仍要分清对方的欲望与自己的身份；不把受教唆者当作自己的全部人生。（原创游戏化）"
+hint = "扮演结束后，还能不能回到自己的生活？"
+guess_options = ["角色越彻底越好，旧承诺都应丢弃", "只要口头声称在扮演，就不必承担实际后果"]
+valid = [{ "all_tags" = ["教唆", "确认自我"], "contexts" = ["魔女8：实际实践"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["违约"], "contexts" = ["魔女8：角色吞没"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 7
+name = "女巫"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "转为女性身体；不自动改变姓名、称谓与自我认同。"
+formula = "demoness-7"
+loss_of_control = "黑焰从倒影中燃起，诅咒把自己的名字当作媒介。"
+practices = ["demoness-7-p1", "demoness-7-p2", "demoness-7-p3"]
+early_acting = []
+digestion_note = "三簇：魔女7：日常应用、魔女7：角色边界、魔女7：承担后果。全部守则为资料主题的原创游戏化解释。 本阶不需要仪式。"
+
+[[pathways.sequences.abilities]]
+id = "demoness-7-a1"
+name = "黑焰冰霜与诅咒"
+description = "借真实媒介施展黑焰、冰霜与诅咒，开放清除受诅咒镜物的行动。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["魔女巫术"]
+check_bonus = {  }
+derived = {  }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值及事件裁定为原创游戏化。只作用于已写明对象与有效位格的选择；主动费用在选项扣取一次，不提供泛化免疫。"
+use_event = "demoness-7-a1-use"
+
+[[pathways.sequences.abilities]]
+id = "demoness-7-a2"
+name = "魔镜占卜与替身"
+description = "镜面占卜辨认危险，镜替身遮蔽一次行动痕迹；不提供跨界旅行或无限复活。"
+kinds = ["检定修正", "改写派生量"]
+permissions = []
+check_bonus = { "察觉" = 8 }
+derived = { "隐匿" = 10 }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值及事件裁定为原创游戏化。只作用于已写明对象与有效位格的选择；主动费用在选项扣取一次，不提供泛化免疫。"
+
+[[pathways.sequences.rules]]
+id = "demoness-7-r1"
+meaning = "女巫把隐秘知识落实为有媒介的巫术，亲自承受施术反馈；制造神秘外观不能代替施术。明知假冒施术仍如此行动，构成对本阶主题的违背。（原创游戏化）"
+hint = "镜面映出外表，却不替你作答"
+guess_options = ["变成女性就已经完成女巫扮演", "只要别人害怕，假装施术也等于施术"]
+valid = [{ "all_tags" = ["研究", "制作"], "contexts" = ["魔女7：实际实践"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["魔女7：假冒施术"] }]
+
+[[pathways.sequences.rules]]
+id = "demoness-7-r2"
+meaning = "掌握巫术与身体变化不等于交出自我；以自己的判断承担诅咒而不让魔药替自己命名。（原创游戏化）"
+hint = "扮演结束后，还能不能回到自己的生活？"
+guess_options = ["角色越彻底越好，旧承诺都应丢弃", "只要口头声称在扮演，就不必承担实际后果"]
+valid = [{ "all_tags" = ["研究", "确认自我"], "contexts" = ["魔女7：实际实践"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["违约"], "contexts" = ["魔女7：角色吞没"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 6
+name = "欢愉"
+rank = "中序列"
+aliases = ["欢愉魔女"]
+evidence = "资料支持"
+body_change = "转为女性身体；不自动改变姓名、称谓与自我认同。"
+formula = "demoness-6"
+loss_of_control = "丝线把所有关系绑成欲望，真实感受无法分辨。"
+practices = ["demoness-6-p1", "demoness-6-p2", "demoness-6-p3"]
+early_acting = []
+digestion_note = "三簇：魔女6：日常应用、魔女6：角色边界、魔女6：承担后果。全部守则为资料主题的原创游戏化解释。 本阶不需要仪式。"
+
+[[pathways.sequences.abilities]]
+id = "demoness-6-a1"
+name = "魅惑与无形蛛丝"
+description = "魅惑与隐形丝线组织接触和约束；同意与真实感受仍由事件确定。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["欢愉蛛丝"]
+check_bonus = { "交涉" = 8, "身手" = 5 }
+derived = {  }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值及事件裁定为原创游戏化。只作用于已写明对象与有效位格的选择；主动费用在选项扣取一次，不提供泛化免疫。"
+
+[[pathways.sequences.rules]]
+id = "demoness-6-r1"
+meaning = "欢愉既要有真实的给予与感受，也要认识快乐如何把人拉向依赖；空口宣称快乐不算。明知假称欢愉仍如此行动，构成对本阶主题的违背。（原创游戏化）"
+hint = "烛火照亮飞蛾，也在等它靠近"
+guess_options = ["只需让别人沉迷，自己不必感受", "必须把全部爱情和承诺献给每个对象"]
+valid = [{ "all_tags" = ["表演", "回应愿望"], "contexts" = ["魔女6：实际实践"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["魔女6：假称欢愉"] }]
+
+[[pathways.sequences.rules]]
+id = "demoness-6-r2"
+meaning = "置身欢愉而保持心灵距离；身体的感受不等于必须舍弃自己的关系与承诺。（原创游戏化）"
+hint = "扮演结束后，还能不能回到自己的生活？"
+guess_options = ["角色越彻底越好，旧承诺都应丢弃", "只要口头声称在扮演，就不必承担实际后果"]
+valid = [{ "all_tags" = ["表演", "确认自我"], "contexts" = ["魔女6：实际实践"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["违约"], "contexts" = ["魔女6：角色吞没"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 5
+name = "痛苦"
+rank = "中序列"
+aliases = ["痛苦魔女"]
+evidence = "资料支持"
+body_change = "转为女性身体；不自动改变姓名、称谓与自我认同。"
+formula = "demoness-5"
+loss_of_control = "疾病不再区分目标，痛觉成为无法关闭的回声。"
+practices = ["demoness-5-p1", "demoness-5-p2", "demoness-5-p3"]
+early_acting = []
+digestion_note = "三簇：魔女5：日常应用、魔女5：角色边界、魔女5：承担后果。全部守则为资料主题的原创游戏化解释。"
+ritual = "demoness-5-ritual"
+
+[[pathways.sequences.abilities]]
+id = "demoness-5-a1"
+name = "疾病传播与痛觉诅咒"
+description = "向一个已接触的敌对目标施加超自然疾病；疾病扩散有连带后果。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["痛苦疾病"]
+check_bonus = {  }
+derived = {  }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值及事件裁定为原创游戏化。只作用于已写明对象与有效位格的选择；主动费用在选项扣取一次，不提供泛化免疫。"
+use_event = "demoness-5-a1-use"
+
+[[pathways.sequences.rules]]
+id = "demoness-5-r1"
+meaning = "痛苦要实际经历并认识痛楚如何改变自己和他人；麻木地把痛苦叫作不存在不能替代体会。明知否认真实痛苦仍如此行动，构成对本阶主题的违背。（原创游戏化）"
+hint = "伤口之外，什么仍在作痛"
+guess_options = ["疼痛只是生命数值，与精神无关", "否认痛苦就能证明自己足够强大"]
+valid = [{ "all_tags" = ["承受痛苦", "观察"], "contexts" = ["魔女5：实际实践"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["魔女5：否认真实痛苦"] }]
+
+[[pathways.sequences.rules]]
+id = "demoness-5-r2"
+meaning = "散布痛苦仍须知道自己正在扮演；不把痛苦奉为唯一身份，更不能抹去受害者的真实后果。（原创游戏化）"
+hint = "扮演结束后，还能不能回到自己的生活？"
+guess_options = ["角色越彻底越好，旧承诺都应丢弃", "只要口头声称在扮演，就不必承担实际后果"]
+valid = [{ "all_tags" = ["承受痛苦", "确认自我"], "contexts" = ["魔女5：实际实践"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["违约"], "contexts" = ["魔女5：角色吞没"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 4
+name = "绝望"
+rank = "圣者"
+aliases = ["绝望魔女"]
+evidence = "资料支持"
+body_change = "转为女性身体；不自动改变姓名、称谓与自我认同。"
+formula = "demoness-4"
+loss_of_control = "蛇发与眼珠显露，人群的绝望沿视线倒灌。"
+practices = ["demoness-4-p1", "demoness-4-p2", "demoness-4-p3"]
+early_acting = []
+digestion_note = "三簇：魔女4：日常应用、魔女4：角色边界、魔女4：承担后果。全部守则为资料主题的原创游戏化解释。"
+ritual = "demoness-4-ritual"
+
+[[pathways.sequences.abilities]]
+id = "demoness-4-a1"
+name = "瘟疫与蛇发石化"
+description = "以强化瘟疫压迫实际对象，不完整神话形态的蛇发带有有限石化；检定修正不等于远程目光即死。"
+kinds = ["检定修正"]
+permissions = []
+check_bonus = { "威慑" = 12, "意志" = 5 }
+derived = {  }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值及事件裁定为原创游戏化。只作用于已写明对象与有效位格的选择；主动费用在选项扣取一次，不提供泛化免疫。"
+
+[[pathways.sequences.abilities]]
+id = "demoness-4-a2"
+name = "镜中通道"
+description = "往返两端均真实存在且可控制的镜面；连接特里尔与镜中世界的既有路线。"
+kinds = ["开放选项", "改写派生量"]
+permissions = ["镜界往返"]
+check_bonus = {  }
+derived = { "隐匿" = 15 }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值及事件裁定为原创游戏化。只作用于已写明对象与有效位格的选择；主动费用在选项扣取一次，不提供泛化免疫。 仅走既有双向路线；要求两端镜面可用，不能进入特殊镜后世界或穿越神灵屏障。"
+
+[[pathways.sequences.rules]]
+id = "demoness-4-r1"
+meaning = "绝望来自真实退路被截断以及希望失效；制造这份落差并观察后果，不能用空洞恐吓冒充。明知虚构绝望仍如此行动，构成对本阶主题的违背。（原创游戏化）"
+hint = "最后一扇门关闭以后，谁还在敲门"
+guess_options = ["只要高声宣告灾难就足够", "只有自己的生命受到威胁才算绝望"]
+valid = [{ "all_tags" = ["播撒灾祸", "观察"], "contexts" = ["魔女4：实际实践"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["魔女4：虚构绝望"] }]
+
+[[pathways.sequences.rules]]
+id = "demoness-4-r2"
+meaning = "经历或带来绝望时仍保有自我距离；不能因希望破灭就把一切关系交给灾祸身份。（原创游戏化）"
+hint = "扮演结束后，还能不能回到自己的生活？"
+guess_options = ["角色越彻底越好，旧承诺都应丢弃", "只要口头声称在扮演，就不必承担实际后果"]
+valid = [{ "all_tags" = ["播撒灾祸", "确认自我"], "contexts" = ["魔女4：实际实践"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["违约"], "contexts" = ["魔女4：角色吞没"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 3
+name = "不老"
+rank = "圣者"
+aliases = ["不老魔女"]
+evidence = "资料支持"
+body_change = "转为女性身体；不自动改变姓名、称谓与自我认同。"
+formula = "demoness-3"
+loss_of_control = "镜中自我争夺身体，旧日记忆被陌生的青春取代。"
+practices = ["demoness-3-p1", "demoness-3-p2", "demoness-3-p3"]
+early_acting = []
+digestion_note = "三簇：魔女3：日常应用、魔女3：角色边界、魔女3：承担后果。全部守则为资料主题的原创游戏化解释。"
+ritual = "demoness-3-ritual"
+
+[[pathways.sequences.abilities]]
+id = "demoness-3-a1"
+name = "不老的镜中续存"
+description = "不老与镜中续存压缩为预先定位镜身的护持行动；实际复生仍需有效后手。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["不老镜身定位"]
+check_bonus = {  }
+derived = {  }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值及事件裁定为原创游戏化。只作用于已写明对象与有效位格的选择；主动费用在选项扣取一次，不提供泛化免疫。 当前派生量表不能表达年龄速率；不老不借生命上限伪造永久不死，未登记后手不能死后补建。"
+use_event = "demoness-3-a1-use"
+
+[[pathways.sequences.rules]]
+id = "demoness-3-r1"
+meaning = "不老要让年轻的心与长久经历并存，核对旧日记忆而非把静止的外貌误当没有过去。明知用新身份抹去过去仍如此行动，构成对本阶主题的违背。（原创游戏化）"
+hint = "镜中的脸没变，回来的人却老了"
+guess_options = ["抹去全部过去就永远年轻", "拒绝一切新鲜事物才不会被时间改变"]
+valid = [{ "all_tags" = ["回忆历史", "验证"], "contexts" = ["魔女3：实际实践"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["魔女3：用新身份抹去过去"] }]
+
+[[pathways.sequences.rules]]
+id = "demoness-3-r2"
+meaning = "跨越时间仍以自己的意愿建立新联系；青春不是不断换脸逃避旧债。（原创游戏化）"
+hint = "扮演结束后，还能不能回到自己的生活？"
+guess_options = ["角色越彻底越好，旧承诺都应丢弃", "只要口头声称在扮演，就不必承担实际后果"]
+valid = [{ "all_tags" = ["回忆历史", "确认自我"], "contexts" = ["魔女3：实际实践"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["违约"], "contexts" = ["魔女3：角色吞没"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 2
+name = "灾难"
+rank = "天使"
+aliases = ["灾难魔女"]
+evidence = "资料支持"
+body_change = "转为女性身体；不自动改变姓名、称谓与自我认同。"
+formula = "demoness-2"
+loss_of_control = "在每一道裂缝中看见自己，失去收束灾祸的意愿。"
+practices = ["demoness-2-p1", "demoness-2-p2", "demoness-2-p3"]
+early_acting = []
+digestion_note = "三簇：魔女2：日常应用、魔女2：角色边界、魔女2：承担后果。全部守则为资料主题的原创游戏化解释。"
+ritual = "demoness-2-ritual"
+
+[[pathways.sequences.abilities]]
+id = "demoness-2-a1"
+name = "灾难降临"
+description = "调动灾害并放大真实系统中的失衡，作用范围提升到地区与跨地区。"
+kinds = ["检定修正", "改写派生量"]
+permissions = []
+check_bonus = { "指挥" = 12, "意志" = 8 }
+derived = { "灵性上限" = 30 }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值及事件裁定为原创游戏化。只作用于已写明对象与有效位格的选择；主动费用在选项扣取一次，不提供泛化免疫。"
+
+[[pathways.sequences.rules]]
+id = "demoness-2-r1"
+meaning = "灾难是实际系统的崩溃；参与或引动灾祸并认识其扩散，不靠描述风暴代替风暴。明知虚报灾难仍如此行动，构成对本阶主题的违背。（原创游戏化）"
+hint = "风停了，断裂却还在继续"
+guess_options = ["只有亲手制造每一道裂缝才算灾难", "任何灾难都必须扩散到没有边界"]
+valid = [{ "all_tags" = ["播撒灾祸", "指挥"], "contexts" = ["魔女2：实际实践"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["魔女2：虚报灾难"] }]
+
+[[pathways.sequences.rules]]
+id = "demoness-2-r2"
+meaning = "作为灾难的使者仍辨认自己的选择与代价，不将受灾者的全部命运当作自己的身份。（原创游戏化）"
+hint = "扮演结束后，还能不能回到自己的生活？"
+guess_options = ["角色越彻底越好，旧承诺都应丢弃", "只要口头声称在扮演，就不必承担实际后果"]
+valid = [{ "all_tags" = ["播撒灾祸", "确认自我"], "contexts" = ["魔女2：实际实践"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["违约"], "contexts" = ["魔女2：角色吞没"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 1
+name = "末日"
+rank = "天使"
+aliases = ["末日魔女"]
+evidence = "资料支持"
+body_change = "转为女性身体；不自动改变姓名、称谓与自我认同。"
+formula = "demoness-1"
+loss_of_control = "只要世界尚未终结便无法停下，承诺变成空洞回声。"
+practices = ["demoness-1-p1", "demoness-1-p2", "demoness-1-p3"]
+early_acting = []
+digestion_note = "三簇：魔女1：日常应用、魔女1：角色边界、魔女1：承担后果。全部守则为资料主题的原创游戏化解释。"
+ritual = "demoness-1-ritual"
+
+[[pathways.sequences.abilities]]
+id = "demoness-1-a1"
+name = "万物的末日"
+description = "使已经受到侵蚀的体系走向终结，参与神战代理行动；不凭检定越位弑神。"
+kinds = ["检定修正", "改写派生量"]
+permissions = []
+check_bonus = { "意志" = 12 }
+derived = { "灵性上限" = 50 }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值及事件裁定为原创游戏化。只作用于已写明对象与有效位格的选择；主动费用在选项扣取一次，不提供泛化免疫。"
+
+[[pathways.sequences.rules]]
+id = "demoness-1-r1"
+meaning = "末日使既有体系走向终结而不只是一次损坏；亲自参与其终结并确认不可恢复的后果。明知将损坏冒充终结仍如此行动，构成对本阶主题的违背。（原创游戏化）"
+hint = "结束之后，旧日的名字由谁记得"
+guess_options = ["随手毁掉一个物件就等于末日", "末日的化身不应再保留任何自我"]
+valid = [{ "all_tags" = ["播撒灾祸", "记录"], "contexts" = ["魔女1：实际实践"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["魔女1：将损坏冒充终结"] }]
+
+[[pathways.sequences.rules]]
+id = "demoness-1-r2"
+meaning = "看见终结仍保有主体边界，不以末日之名抹掉自己作出的承诺与选择。（原创游戏化）"
+hint = "扮演结束后，还能不能回到自己的生活？"
+guess_options = ["角色越彻底越好，旧承诺都应丢弃", "只要口头声称在扮演，就不必承担实际后果"]
+valid = [{ "all_tags" = ["播撒灾祸", "确认自我"], "contexts" = ["魔女1：实际实践"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["违约"], "contexts" = ["魔女1：角色吞没"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 0
+name = "魔女"
+rules = []
+rank = "真神"
+aliases = []
+evidence = "资料支持"
+body_change = "转为女性身体；不自动改变姓名、称谓与自我认同。"
+formula = "demoness-0"
+loss_of_control = "灾祸与自我的边界消失，所有镜面都向同一个声音祈祷。"
+practices = []
+early_acting = []
+digestion_note = "无消化实践；登神后保持三十日自我稳定并回应原有承诺。"
+ritual = "demoness-apotheosis"
+
+[[pathways.sequences.abilities]]
+id = "demoness-0-a1"
+name = "混沌与原初"
+description = "将已崩溃的灾祸回路收束于混沌，并以原初的静滞封住扩散。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["魔女神性裁决"]
+check_bonus = {  }
+derived = {  }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值及事件裁定为原创游戏化。只作用于已写明对象与有效位格的选择；主动费用在选项扣取一次，不提供泛化免疫。"
+use_event = "demoness-0-a1-use"
+
+[[pathways.sequences.abilities]]
+id = "demoness-0-a2"
+name = "镜界主宰"
+description = "在既有镜界路线维持真神层次的通行与遮蔽；不复制唯一性或源质。"
+kinds = ["改写派生量", "开放选项"]
+permissions = ["镜界往返"]
+check_bonus = {  }
+derived = { "隐匿" = 30, "灵性上限" = 80 }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值及事件裁定为原创游戏化。只作用于已写明对象与有效位格的选择；主动费用在选项扣取一次，不提供泛化免疫。"
+
+[[events]]
+id = "demoness-9-p1"
+title = "仓库后的窄门"
+text = "一名走私守卫仍在仓库后门看守被扣下的工人。委托只针对这名持刀守卫，你已答应不把行动变成随意杀戮。雨水掩住脚步，却也让墙面湿滑。钟声过后，他会换班；你有时间接近，也有时间承认今晚无法完成。"
+category = "实践"
+pathway = "demoness"
+sequence = 9
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "沿阴影核对目标再尝试出手"
+cost = { "spirituality" = 0 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["狩猎", "谋划"], "cluster" = "魔女9：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["魔女9：实际实践"] }]
+success = { "text" = "守卫在阴影中的一击后倒下，工人获得离开的机会。仓库里留下了调查这次袭击的线索，你也拿到约定报酬。", "effects" = [{ "stats" = { "疲劳" = 3, "现金" = 18 }, "heat" = 2 }] }
+failure = { "text" = "守卫提前转身，你只得带伤撤出。针对真实目标的隐蔽接近已经发生，但工人仍被困在仓库。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "记住委托边界后独自接近守卫"
+cost = { "spirituality" = 0 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["狩猎", "确认自我"], "cluster" = "魔女9：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["魔女9：实际实践"] }]
+success = { "text" = "守卫在阴影中的一击后倒下，工人获得离开的机会。仓库里留下了调查这次袭击的线索，你也拿到约定报酬。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = -12 }, "heat" = 0 }] }
+failure = { "text" = "守卫提前转身，你只得带伤撤出。针对真实目标的隐蔽接近已经发生，但工人仍被困在仓库。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "撕毁约定当众挑战并宣称只为杀戮"
+risk = "明知承诺已成立，仍以魔药身份否定自己并拒绝后果。"
+facts = [{ "tags" = ["挑衅", "违约"], "cluster" = "魔女9：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["魔女9：公开逞强", "魔女9：角色吞没"] }]
+success = { "text" = "你放弃隐蔽与原定目标，当众叫阵，把杀戮宣布为全部自我。约定的行动被你亲手变成无边界的逞强。", "effects" = [{ "stats" = { "人性" = -5, "沉溺" = 10 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "暂时退出此事并支付已经发生的开销"
+cost = { "cash" = 12 }
+success = { "text" = "你支付已经发生的费用，退出这次尝试。问题仍留在那里，今天没有新的角色实践证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "demoness-9-p2"
+title = "空出来的观众席"
+text = "剧院的勒索者习惯在散场后独自留下。同行邀你从台上叫出他的名字，说这样才能证明刺客的胆量。你此前已答应委托人只处理这项威胁。灯火将熄，后台还有一条狭窄通道，公开挑战会把整座剧院拖进来。"
+category = "实践"
+pathway = "demoness"
+sequence = 9
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "核对巡场时刻后从后台伏击"
+cost = { "spirituality" = 0 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["狩猎", "谋划"], "cluster" = "魔女9：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["魔女9：实际实践"] }]
+success = { "text" = "勒索者没能等到公开挑战，后台的一击终结了这次威胁。剧院仍留下你的足迹，出手没有让调查凭空停止。", "effects" = [{ "stats" = { "疲劳" = 3, "现金" = 18 }, "heat" = 2 }] }
+failure = { "text" = "后台巡场打乱了时机，你在接近后被迫撤退。没有杀人充数，真实的准备与尝试仍留下了代价。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "以委托为界潜近并保留撤离路"
+cost = { "spirituality" = 0 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["狩猎", "确认自我"], "cluster" = "魔女9：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["魔女9：实际实践"] }]
+success = { "text" = "勒索者没能等到公开挑战，后台的一击终结了这次威胁。剧院仍留下你的足迹，出手没有让调查凭空停止。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = -12 }, "heat" = 0 }] }
+failure = { "text" = "后台巡场打乱了时机，你在接近后被迫撤退。没有杀人充数，真实的准备与尝试仍留下了代价。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "撕毁约定当众挑战并宣称只为杀戮"
+risk = "明知承诺已成立，仍以魔药身份否定自己并拒绝后果。"
+facts = [{ "tags" = ["挑衅", "违约"], "cluster" = "魔女9：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["魔女9：公开逞强", "魔女9：角色吞没"] }]
+success = { "text" = "你放弃隐蔽与原定目标，当众叫阵，把杀戮宣布为全部自我。约定的行动被你亲手变成无边界的逞强。", "effects" = [{ "stats" = { "人性" = -5, "沉溺" = 10 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "暂时退出此事并支付已经发生的开销"
+cost = { "cash" = 12 }
+success = { "text" = "你支付已经发生的费用，退出这次尝试。问题仍留在那里，今天没有新的角色实践证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "demoness-9-p3"
+title = "没有结束的追踪"
+text = "昨夜的目标受伤逃走，留下的血迹在市场入口消失。雇主要求你随便杀个人充数，你此前却承诺追踪只针对真正目标。失手已经让你一夜未眠。晨间摊贩正在开门，你必须决定怎样面对尚未完成的刺杀。"
+category = "实践"
+pathway = "demoness"
+sequence = 9
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "复查血迹并准备针对目标再出手"
+cost = { "spirituality" = 0 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["狩猎", "谋划"], "cluster" = "魔女9：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["魔女9：实际实践"] }]
+success = { "text" = "你重新找到真正目标，针对他的第二次出手结束追踪。没有把市场行人当作替代品，雇主付出了余款。", "effects" = [{ "stats" = { "疲劳" = 3, "现金" = 18 }, "heat" = 2 }] }
+failure = { "text" = "血迹把你带到目标的伏击旁，你受伤撤离。追猎确实针对同一人展开，只是这次仍没有完成。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "承担失手代价后继续限定追猎"
+cost = { "spirituality" = 0 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["狩猎", "确认自我"], "cluster" = "魔女9：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["魔女9：实际实践"] }]
+success = { "text" = "你重新找到真正目标，针对他的第二次出手结束追踪。没有把市场行人当作替代品，雇主付出了余款。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = -12 }, "heat" = 0 }] }
+failure = { "text" = "血迹把你带到目标的伏击旁，你受伤撤离。追猎确实针对同一人展开，只是这次仍没有完成。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "撕毁约定当众挑战并宣称只为杀戮"
+risk = "明知承诺已成立，仍以魔药身份否定自己并拒绝后果。"
+facts = [{ "tags" = ["挑衅", "违约"], "cluster" = "魔女9：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["魔女9：公开逞强", "魔女9：角色吞没"] }]
+success = { "text" = "你放弃隐蔽与原定目标，当众叫阵，把杀戮宣布为全部自我。约定的行动被你亲手变成无边界的逞强。", "effects" = [{ "stats" = { "人性" = -5, "沉溺" = 10 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "暂时退出此事并支付已经发生的开销"
+cost = { "cash" = 12 }
+success = { "text" = "你支付已经发生的费用，退出这次尝试。问题仍留在那里，今天没有新的角色实践证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "demoness-8-p1"
+title = "账房里的怨言"
+text = "账房抱怨多年没有分红，手边却放着能揭开走私账目的钥匙。你答应同伴只借这份贪心诱他私取账册，不接管他的人生。他还没有下决心。窗外的马车一辆辆离开，劝说若失败，明天他可能认出你的声音。"
+category = "实践"
+pathway = "demoness"
+sequence = 8
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "观察他的贪心诱他私取账册"
+cost = { "spirituality" = 0 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["教唆", "观察"], "cluster" = "魔女8：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["魔女8：实际实践"] }]
+success = { "text" = "账房越过最后的犹豫，私取了账册。他以为终于抓住自己的利益，却也为这次越轨留下证据。", "effects" = [{ "stats" = { "疲劳" = 3, "现金" = 18 }, "heat" = 2 }] }
+failure = { "text" = "账房听懂了暗示，却在最后一刻退缩。你已经借他的贪心进行了教唆，如今还须避开他认出的声音。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "明确自己的目的后推动他越轨"
+cost = { "spirituality" = 0 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["教唆", "确认自我"], "cluster" = "魔女8：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["魔女8：实际实践"] }]
+success = { "text" = "账房越过最后的犹豫，私取了账册。他以为终于抓住自己的利益，却也为这次越轨留下证据。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = -12 }, "heat" = 0 }] }
+failure = { "text" = "账房听懂了暗示，却在最后一刻退缩。你已经借他的贪心进行了教唆，如今还须避开他认出的声音。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "背弃原约以强迫命令取代教唆"
+risk = "明知承诺已成立，仍以魔药身份否定自己并拒绝后果。"
+facts = [{ "tags" = ["威慑", "违约"], "cluster" = "魔女8：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["魔女8：强迫代替教唆", "魔女8：角色吞没"] }]
+success = { "text" = "你不再推动对象自己的欲望，而以威胁强迫他执行命令。你撕毁原约，把支配他的人生当作唯一身份。", "effects" = [{ "stats" = { "人性" = -5, "沉溺" = 10 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "暂时退出此事并支付已经发生的开销"
+cost = { "cash" = 12 }
+success = { "text" = "你支付已经发生的费用，退出这次尝试。问题仍留在那里，今天没有新的角色实践证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "demoness-8-p2"
+title = "门房的条件"
+text = "门房愿意听你说话，却坚持不能违背主人。你知道他一直想报复扣薪，也答应同伴只以话语推动他擅自放行。有人递来一根铁棍，说恐吓更快。走廊里有人靠近，你没有时间把一场强迫命令粉饰成教唆。"
+category = "实践"
+pathway = "demoness"
+sequence = 8
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "抓住扣薪怨恨诱他擅自开门"
+cost = { "spirituality" = 0 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["教唆", "观察"], "cluster" = "魔女8：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["魔女8：实际实践"] }]
+success = { "text" = "门房因扣薪怨恨擅自开门，并非被铁棍逼迫。你通过了这一道门，也把新的嫌疑留在他身上。", "effects" = [{ "stats" = { "疲劳" = 3, "现金" = 18 }, "heat" = 2 }] }
+failure = { "text" = "门房动摇之后仍守住了禁令。欲望上的推动已经实际发生，你却必须寻找另一条路并承担暴露。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "辨明自己的目的后诱他破禁令"
+cost = { "spirituality" = 0 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["教唆", "确认自我"], "cluster" = "魔女8：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["魔女8：实际实践"] }]
+success = { "text" = "门房因扣薪怨恨擅自开门，并非被铁棍逼迫。你通过了这一道门，也把新的嫌疑留在他身上。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = -12 }, "heat" = 0 }] }
+failure = { "text" = "门房动摇之后仍守住了禁令。欲望上的推动已经实际发生，你却必须寻找另一条路并承担暴露。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "背弃原约以强迫命令取代教唆"
+risk = "明知承诺已成立，仍以魔药身份否定自己并拒绝后果。"
+facts = [{ "tags" = ["威慑", "违约"], "cluster" = "魔女8：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["魔女8：强迫代替教唆", "魔女8：角色吞没"] }]
+success = { "text" = "你不再推动对象自己的欲望，而以威胁强迫他执行命令。你撕毁原约，把支配他的人生当作唯一身份。", "effects" = [{ "stats" = { "人性" = -5, "沉溺" = 10 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "暂时退出此事并支付已经发生的开销"
+cost = { "cash" = 12 }
+success = { "text" = "你支付已经发生的费用，退出这次尝试。问题仍留在那里，今天没有新的角色实践证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "demoness-8-p3"
+title = "被唆使者的信"
+text = "被你唆使偷走契约的抄写员遭到追查，写信请求下一步办法。你答应不把他的处境当作自己新的身份，他却开始模仿你每个手势。销毁一份追踪副本会再犯禁令，也可能暴露你。信纸下留着可以退回的酬金。"
+category = "实践"
+pathway = "demoness"
+sequence = 8
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "观察他的恐惧诱他私毁追踪副本"
+cost = { "spirituality" = 0 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["教唆", "观察"], "cluster" = "魔女8：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["魔女8：实际实践"] }]
+success = { "text" = "抄写员决定私毁追踪副本，暂时切断一条调查线。他的困境没有全部解决，新的越轨又添了一笔记录。", "effects" = [{ "stats" = { "疲劳" = 3, "现金" = 18 }, "heat" = 2 }] }
+failure = { "text" = "抄写员没有按你的暗示毁去副本，反而把信藏了起来。教唆已经发生，追踪者现在多了一件证据。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "保留自己立场再诱他越过禁令"
+cost = { "spirituality" = 0 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["教唆", "确认自我"], "cluster" = "魔女8：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["魔女8：实际实践"] }]
+success = { "text" = "抄写员决定私毁追踪副本，暂时切断一条调查线。他的困境没有全部解决，新的越轨又添了一笔记录。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = -12 }, "heat" = 0 }] }
+failure = { "text" = "抄写员没有按你的暗示毁去副本，反而把信藏了起来。教唆已经发生，追踪者现在多了一件证据。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "背弃原约以强迫命令取代教唆"
+risk = "明知承诺已成立，仍以魔药身份否定自己并拒绝后果。"
+facts = [{ "tags" = ["威慑", "违约"], "cluster" = "魔女8：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["魔女8：强迫代替教唆", "魔女8：角色吞没"] }]
+success = { "text" = "你不再推动对象自己的欲望，而以威胁强迫他执行命令。你撕毁原约，把支配他的人生当作唯一身份。", "effects" = [{ "stats" = { "人性" = -5, "沉溺" = 10 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "暂时退出此事并支付已经发生的开销"
+cost = { "cash" = 12 }
+success = { "text" = "你支付已经发生的费用，退出这次尝试。问题仍留在那里，今天没有新的角色实践证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "demoness-7-p1"
+title = "结霜的梳妆镜"
+text = "一面被带入租屋的梳妆镜每夜都会结霜，镜后有清楚的诅咒痕迹。你已答应屋主只研究这件实物，不靠恐吓收钱。桌上有试术的普通媒介，门外则有人等着取回房间。你可以亲自制作符记，也可以暂时封存。"
+category = "实践"
+pathway = "demoness"
+sequence = 7
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "研究镜上痕迹并制作试术符记"
+cost = { "spirituality" = 3 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["研究", "制作"], "cluster" = "魔女7：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["魔女7：实际实践"] }]
+success = { "text" = "符记在真实施术中回应了镜面的诅咒，屋内霜痕终于消退。你取得清理报酬，也留下可核对的巫术记录。", "effects" = [{ "stats" = { "疲劳" = 3, "现金" = 18 }, "heat" = 2 }] }
+failure = { "text" = "试术符记被镜后力量灼坏，你承受了反噬。失败来自实际施术，屋主还需要继续封存这面镜子。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "以自己的名字承担一次巫术试验"
+cost = { "spirituality" = 3 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["研究", "确认自我"], "cluster" = "魔女7：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["魔女7：实际实践"] }]
+success = { "text" = "符记在真实施术中回应了镜面的诅咒，屋内霜痕终于消退。你取得清理报酬，也留下可核对的巫术记录。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = -12 }, "heat" = 0 }] }
+failure = { "text" = "试术符记被镜后力量灼坏，你承受了反噬。失败来自实际施术，屋主还需要继续封存这面镜子。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "不做试验却假称巫术成功并弃约"
+risk = "明知承诺已成立，仍以魔药身份否定自己并拒绝后果。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "魔女7：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["魔女7：假冒施术", "魔女7：角色吞没"] }]
+success = { "text" = "你没有实际施术，却宣称镜面已经安全，借女巫的名号拒绝追问。原先亲自负责的承诺被你当场撕毁。", "effects" = [{ "stats" = { "人性" = -5, "沉溺" = 10 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "暂时退出此事并支付已经发生的开销"
+cost = { "cash" = 12 }
+success = { "text" = "你支付已经发生的费用，退出这次尝试。问题仍留在那里，今天没有新的角色实践证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "demoness-7-p2"
+title = "陌生的称呼"
+text = "新近的身体变化让邻人换了称呼，镜中却浮出一个与你不同步的笑容。你答应朋友由自己决定名字，也答应查明这面镜子的异常。教派来信要求你把过去一笔抹去。试术用的细线已经摆好，是否继续由你决定。"
+category = "实践"
+pathway = "demoness"
+sequence = 7
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "研究倒影差异并制作隔离符记"
+cost = { "spirituality" = 3 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["研究", "制作"], "cluster" = "魔女7：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["魔女7：实际实践"] }]
+success = { "text" = "隔离符记使不同步的笑容暂时消失，你仍使用自己决定的姓名。巫术得到了回应，身份的解释权仍属于你。", "effects" = [{ "stats" = { "疲劳" = 3, "现金" = 18 }, "heat" = 2 }] }
+failure = { "text" = "镜面拒绝了这次隔离，你的指尖被寒意刺伤。试验确实发生，身体变化没有替你决定应叫什么名字。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "保留自己的姓名亲自试验镜术"
+cost = { "spirituality" = 3 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["研究", "确认自我"], "cluster" = "魔女7：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["魔女7：实际实践"] }]
+success = { "text" = "隔离符记使不同步的笑容暂时消失，你仍使用自己决定的姓名。巫术得到了回应，身份的解释权仍属于你。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = -12 }, "heat" = 0 }] }
+failure = { "text" = "镜面拒绝了这次隔离，你的指尖被寒意刺伤。试验确实发生，身体变化没有替你决定应叫什么名字。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "不做试验却假称巫术成功并弃约"
+risk = "明知承诺已成立，仍以魔药身份否定自己并拒绝后果。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "魔女7：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["魔女7：假冒施术", "魔女7：角色吞没"] }]
+success = { "text" = "你没有实际施术，却宣称镜面已经安全，借女巫的名号拒绝追问。原先亲自负责的承诺被你当场撕毁。", "effects" = [{ "stats" = { "人性" = -5, "沉溺" = 10 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "暂时退出此事并支付已经发生的开销"
+cost = { "cash" = 12 }
+success = { "text" = "你支付已经发生的费用，退出这次尝试。问题仍留在那里，今天没有新的角色实践证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "demoness-7-p3"
+title = "返还的护符"
+text = "你制作的护符没能挡住全部梦魇，委托人带着碎片回来。你曾承诺亲自解释失败，不拿女巫的名号堵住追问。碎片仍保留施术反馈，可以用来重新研究。继续试验要付出灵性，也意味着承认自己并非无所不能。"
+category = "实践"
+pathway = "demoness"
+sequence = 7
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "研究失败残片重新制作试术媒介"
+cost = { "spirituality" = 3 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["研究", "制作"], "cluster" = "魔女7：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["魔女7：实际实践"] }]
+success = { "text" = "新试验解释了旧护符的缺口，委托人得到一份可核对的答复。护符没有变成万能保护，责任仍由你承担。", "effects" = [{ "stats" = { "疲劳" = 3, "现金" = 18 }, "heat" = 2 }] }
+failure = { "text" = "残片在重试中彻底熄灭，你再次承受灵性反馈。巫术确实执行过，只是这次还不能解释全部梦魇。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "承认失误后以自身名义继续试术"
+cost = { "spirituality" = 3 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["研究", "确认自我"], "cluster" = "魔女7：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["魔女7：实际实践"] }]
+success = { "text" = "新试验解释了旧护符的缺口，委托人得到一份可核对的答复。护符没有变成万能保护，责任仍由你承担。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = -12 }, "heat" = 0 }] }
+failure = { "text" = "残片在重试中彻底熄灭，你再次承受灵性反馈。巫术确实执行过，只是这次还不能解释全部梦魇。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "不做试验却假称巫术成功并弃约"
+risk = "明知承诺已成立，仍以魔药身份否定自己并拒绝后果。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "魔女7：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["魔女7：假冒施术", "魔女7：角色吞没"] }]
+success = { "text" = "你没有实际施术，却宣称镜面已经安全，借女巫的名号拒绝追问。原先亲自负责的承诺被你当场撕毁。", "effects" = [{ "stats" = { "人性" = -5, "沉溺" = 10 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "暂时退出此事并支付已经发生的开销"
+cost = { "cash" = 12 }
+success = { "text" = "你支付已经发生的费用，退出这次尝试。问题仍留在那里，今天没有新的角色实践证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "demoness-6-p1"
+title = "小剧场的谢幕"
+text = "一群成年观众请求加演一段能让他们暂忘疲劳的节目。台下笑声是真的，你也能感到回应带来的欢欣。你答应合作者散场就结束魅惑，不拿私人的承诺交换喝彩。最后一盏灯还亮着，蛛丝般的目光正等你回答。"
+category = "实践"
+pathway = "demoness"
+sequence = 6
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "回应观众的愿望并体会演出欢欣"
+cost = { "spirituality" = 3 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["表演", "回应愿望"], "cluster" = "魔女6：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["魔女6：实际实践"] }]
+success = { "text" = "真实的回应让演出持续到约定的最后一刻，你也感到其中的欢欣。散场后留下的是体验，而不是被许诺的一生。", "effects" = [{ "stats" = { "疲劳" = 3, "现金" = 18 }, "heat" = 2 }] }
+failure = { "text" = "节目没有获得预期的回应，但你真实参与并感受了其中的喜悦与空落。合作者需要为未尽的演出重新安排。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+requires = { "abilities_any" = ["欢愉蛛丝"] }
+
+[[events.choices]]
+text = "享受共鸣同时保留散场的边界"
+cost = { "spirituality" = 3 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["表演", "确认自我"], "cluster" = "魔女6：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["魔女6：实际实践"] }]
+success = { "text" = "真实的回应让演出持续到约定的最后一刻，你也感到其中的欢欣。散场后留下的是体验，而不是被许诺的一生。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = -12 }, "heat" = 0 }] }
+failure = { "text" = "节目没有获得预期的回应，但你真实参与并感受了其中的喜悦与空落。合作者需要为未尽的演出重新安排。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+requires = { "abilities_any" = ["欢愉蛛丝"] }
+
+[[events.choices]]
+text = "编造快乐的反馈并抛弃原有约定"
+risk = "明知承诺已成立，仍以魔药身份否定自己并拒绝后果。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "魔女6：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["魔女6：假称欢愉", "魔女6：角色吞没"] }]
+success = { "text" = "你没有回应真实感受，却假称所有人都已得到欢愉。你否定约定，把魅惑者角色当作全部人生，关系随之破裂。", "effects" = [{ "stats" = { "人性" = -5, "沉溺" = 10 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "暂时退出此事并支付已经发生的开销"
+cost = { "cash" = 12 }
+success = { "text" = "你支付已经发生的费用，退出这次尝试。问题仍留在那里，今天没有新的角色实践证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "demoness-6-p2"
+title = "舞会后的邀请"
+text = "成年舞伴希望与你再跳一曲，并明确说今晚的亲近不等于长久承诺。你此前也答应不把私人身份交给欢愉的角色。乐声尚未停下，真实的心动却已经出现。你可以接受这段有限的快乐，也可以现在离开。"
+category = "实践"
+pathway = "demoness"
+sequence = 6
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "回应再舞的愿望并感受共同快乐"
+cost = { "spirituality" = 3 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["表演", "回应愿望"], "cluster" = "魔女6：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["魔女6：实际实践"] }]
+success = { "text" = "你们完成了最后一曲，双方都经历了那份有限而真实的快乐。心动仍在，但没有被自动写成终身的承诺。", "effects" = [{ "stats" = { "疲劳" = 3, "现金" = 18 }, "heat" = 2 }] }
+failure = { "text" = "最后一曲被打断，舞伴未得到期待的完整体验。你确实分享过快乐，也必须面对此刻留下的失落。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+requires = { "abilities_any" = ["欢愉蛛丝"] }
+
+[[events.choices]]
+text = "承认心动却保留约定的身份边界"
+cost = { "spirituality" = 3 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["表演", "确认自我"], "cluster" = "魔女6：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["魔女6：实际实践"] }]
+success = { "text" = "你们完成了最后一曲，双方都经历了那份有限而真实的快乐。心动仍在，但没有被自动写成终身的承诺。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = -12 }, "heat" = 0 }] }
+failure = { "text" = "最后一曲被打断，舞伴未得到期待的完整体验。你确实分享过快乐，也必须面对此刻留下的失落。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+requires = { "abilities_any" = ["欢愉蛛丝"] }
+
+[[events.choices]]
+text = "编造快乐的反馈并抛弃原有约定"
+risk = "明知承诺已成立，仍以魔药身份否定自己并拒绝后果。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "魔女6：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["魔女6：假称欢愉", "魔女6：角色吞没"] }]
+success = { "text" = "你没有回应真实感受，却假称所有人都已得到欢愉。你否定约定，把魅惑者角色当作全部人生，关系随之破裂。", "effects" = [{ "stats" = { "人性" = -5, "沉溺" = 10 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "暂时退出此事并支付已经发生的开销"
+cost = { "cash" = 12 }
+success = { "text" = "你支付已经发生的费用，退出这次尝试。问题仍留在那里，今天没有新的角色实践证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "demoness-6-p3"
+title = "安静下来的厅堂"
+text = "一位成年合作者坦言，他开始依赖你带来的愉悦，散场后的房间因此格外空。你答应今天只完成共同约定的演出，不承诺填满他的人生。座椅还没撤走，掌声却已散尽。快乐已经留下后果，不能仅靠说笑带过。"
+category = "实践"
+pathway = "demoness"
+sequence = 6
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "回应最后一场演出并观察依赖"
+cost = { "spirituality" = 3 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["表演", "回应愿望"], "cluster" = "魔女6：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["魔女6：实际实践"] }]
+success = { "text" = "你们完成约定的演出，快乐与依赖被同时看见。合作者没有因此立刻摆脱空落，但边界终于能被说清。", "effects" = [{ "stats" = { "疲劳" = 3, "现金" = 18 }, "heat" = 2 }] }
+failure = { "text" = "表演没有化解对方的依赖，你也感到共鸣之后的疼痛。真实体验已经发生，接下来仍有关系需要处理。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+requires = { "abilities_any" = ["欢愉蛛丝"] }
+
+[[events.choices]]
+text = "在共同表演中说明自己的真实立场"
+cost = { "spirituality" = 3 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["表演", "确认自我"], "cluster" = "魔女6：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["魔女6：实际实践"] }]
+success = { "text" = "你们完成约定的演出，快乐与依赖被同时看见。合作者没有因此立刻摆脱空落，但边界终于能被说清。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = -12 }, "heat" = 0 }] }
+failure = { "text" = "表演没有化解对方的依赖，你也感到共鸣之后的疼痛。真实体验已经发生，接下来仍有关系需要处理。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+requires = { "abilities_any" = ["欢愉蛛丝"] }
+
+[[events.choices]]
+text = "编造快乐的反馈并抛弃原有约定"
+risk = "明知承诺已成立，仍以魔药身份否定自己并拒绝后果。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "魔女6：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["魔女6：假称欢愉", "魔女6：角色吞没"] }]
+success = { "text" = "你没有回应真实感受，却假称所有人都已得到欢愉。你否定约定，把魅惑者角色当作全部人生，关系随之破裂。", "effects" = [{ "stats" = { "人性" = -5, "沉溺" = 10 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "暂时退出此事并支付已经发生的开销"
+cost = { "cash" = 12 }
+success = { "text" = "你支付已经发生的费用，退出这次尝试。问题仍留在那里，今天没有新的角色实践证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "demoness-5-p1"
+title = "隔帘后的呻吟"
+text = "你被自己的超自然诅咒余波刺痛，隔帘另一侧的委托人也在失眠。双方此前约定如实记录痛楚，不把病痛当成虚假的软弱。你能暂停试验，却不能否认已经发生的折磨。桌上的钟每走一格，都把沉默拉得更长。"
+category = "实践"
+pathway = "demoness"
+sequence = 5
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "承受反噬并观察双方痛楚的变化"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["承受痛苦", "观察"], "cluster" = "魔女5：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["魔女5：实际实践"] }]
+success = { "text" = "你清醒地经历了反噬，听清隔帘另一侧的痛楚如何改变。没有人因此立刻痊愈，但你们不再把伤痛当作幻觉。", "effects" = [{ "stats" = { "疲劳" = 3, "现金" = 18 }, "heat" = 2 }] }
+failure = { "text" = "痛觉使观察中断，你仍经历了真实反噬。未能听清全部变化不等于没有痛苦，身体的损耗也已留下。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "带着痛觉继续辨认自己的真实感受"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["承受痛苦", "确认自我"], "cluster" = "魔女5：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["魔女5：实际实践"] }]
+success = { "text" = "你清醒地经历了反噬，听清隔帘另一侧的痛楚如何改变。没有人因此立刻痊愈，但你们不再把伤痛当作幻觉。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = -12 }, "heat" = 0 }] }
+failure = { "text" = "痛觉使观察中断，你仍经历了真实反噬。未能听清全部变化不等于没有痛苦，身体的损耗也已留下。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "否认已经发生的痛苦并撕毁约定"
+risk = "明知承诺已成立，仍以魔药身份否定自己并拒绝后果。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "魔女5：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["魔女5：否认真实痛苦", "魔女5：角色吞没"] }]
+success = { "text" = "你明知痛苦存在，仍宣称它只是软弱者的幻觉。你拒绝承担原先的约定，把疾病女士的名号当作唯一自我。", "effects" = [{ "stats" = { "人性" = -5, "沉溺" = 10 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "暂时退出此事并支付已经发生的开销"
+cost = { "cash" = 12 }
+success = { "text" = "你支付已经发生的费用，退出这次尝试。问题仍留在那里，今天没有新的角色实践证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "demoness-5-p2"
+title = "无痛的承诺"
+text = "合作者递来能够让你短时麻木的封存物，希望你随后宣称大家都没有受苦。你已经答应如实面对这场诅咒的后果。麻木不会修复关系，清醒却意味着继续承受。窗外没有求救声，室内的每个人都在等你先开口。"
+category = "实践"
+pathway = "demoness"
+sequence = 5
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "保持清醒承受并观察诅咒余痛"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["承受痛苦", "观察"], "cluster" = "魔女5：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["魔女5：实际实践"] }]
+success = { "text" = "你保持清醒，承认痛苦并非能靠一句话撤销。合作者停止要求你作假，真实的代价仍需要继续承担。", "effects" = [{ "stats" = { "疲劳" = 3, "现金" = 18 }, "heat" = 2 }] }
+failure = { "text" = "清醒使疲劳越发沉重，你未能说服对方停止掩饰。承受痛苦本身已经发生，却没有自动解决分歧。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "承认自己的痛楚而不交出身份"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["承受痛苦", "确认自我"], "cluster" = "魔女5：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["魔女5：实际实践"] }]
+success = { "text" = "你保持清醒，承认痛苦并非能靠一句话撤销。合作者停止要求你作假，真实的代价仍需要继续承担。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = -12 }, "heat" = 0 }] }
+failure = { "text" = "清醒使疲劳越发沉重，你未能说服对方停止掩饰。承受痛苦本身已经发生，却没有自动解决分歧。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "否认已经发生的痛苦并撕毁约定"
+risk = "明知承诺已成立，仍以魔药身份否定自己并拒绝后果。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "魔女5：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["魔女5：否认真实痛苦", "魔女5：角色吞没"] }]
+success = { "text" = "你明知痛苦存在，仍宣称它只是软弱者的幻觉。你拒绝承担原先的约定，把疾病女士的名号当作唯一自我。", "effects" = [{ "stats" = { "人性" = -5, "沉溺" = 10 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "暂时退出此事并支付已经发生的开销"
+cost = { "cash" = 12 }
+success = { "text" = "你支付已经发生的费用，退出这次尝试。问题仍留在那里，今天没有新的角色实践证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "demoness-5-p3"
+title = "归还账本的人"
+text = "受你疾病波及的经手人把账本退回，说钱不能抹掉那几夜的恐惧。你自己也承受着未退的反噬，曾答应亲自听完他的陈述。他并不要求原谅，只要你别把痛苦叫作幻觉。空椅子留在对面，你可以坐下或退出。"
+category = "实践"
+pathway = "demoness"
+sequence = 5
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "承担余痛并听清他遭受的折磨"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["承受痛苦", "观察"], "cluster" = "魔女5：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["魔女5：实际实践"] }]
+success = { "text" = "你带着余痛听完经手人的陈述，承认疾病留下的恐惧。钱没有换来原谅，痛苦也没有被粉饰成无关的事。", "effects" = [{ "stats" = { "疲劳" = 3, "现金" = 18 }, "heat" = 2 }] }
+failure = { "text" = "反噬打断了这次会面，你没有听完整段陈述。真实痛楚仍被你经历，未完成的责任留待以后继续。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "以自己的名字承认并经历这份痛苦"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["承受痛苦", "确认自我"], "cluster" = "魔女5：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["魔女5：实际实践"] }]
+success = { "text" = "你带着余痛听完经手人的陈述，承认疾病留下的恐惧。钱没有换来原谅，痛苦也没有被粉饰成无关的事。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = -12 }, "heat" = 0 }] }
+failure = { "text" = "反噬打断了这次会面，你没有听完整段陈述。真实痛楚仍被你经历，未完成的责任留待以后继续。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "否认已经发生的痛苦并撕毁约定"
+risk = "明知承诺已成立，仍以魔药身份否定自己并拒绝后果。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "魔女5：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["魔女5：否认真实痛苦", "魔女5：角色吞没"] }]
+success = { "text" = "你明知痛苦存在，仍宣称它只是软弱者的幻觉。你拒绝承担原先的约定，把疾病女士的名号当作唯一自我。", "effects" = [{ "stats" = { "人性" = -5, "沉溺" = 10 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "暂时退出此事并支付已经发生的开销"
+cost = { "cash" = 12 }
+success = { "text" = "你支付已经发生的费用，退出这次尝试。问题仍留在那里，今天没有新的角色实践证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "demoness-4-p1"
+title = "旧帮会的仓门"
+text = "掠夺避难者的帮会把最后物资藏在旧仓。你可以用超自然瘟疫困住看守，让他们真实体会退路逐一失效；附近居民也会受到影响。你已答应记下由自己造成的后果，不拿绝望的名号免责。夜里的仓门仍有灯光。"
+category = "实践"
+pathway = "demoness"
+sequence = 4
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "让仓内退路失效并观察绝望蔓延"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["播撒灾祸", "观察"], "cluster" = "魔女4：日常应用", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["魔女4：实际实践"] }]
+success = { "text" = "瘟疫封锁使看守的退路实际失效，绝望沿仓门扩散。邻近供应也受到牵连，得手没有抹掉受灾者。", "effects" = [{ "stats" = { "疲劳" = 6, "人性" = -1 }, "region_state" = { "供应" = -2, "秩序" = -2 }, "heat" = 6 }] }
+failure = { "text" = "封锁已经造成病痛与恐惧，部分看守却仍找到出路。战略目标未达成，真实灾祸与绝望不会因此撤销。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }, { "region_state" = { "供应" = -2, "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "造成封锁同时认下自己的施术责任"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["播撒灾祸", "确认自我"], "cluster" = "魔女4：日常应用", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["魔女4：实际实践"] }]
+success = { "text" = "瘟疫封锁使看守的退路实际失效，绝望沿仓门扩散。邻近供应也受到牵连，得手没有抹掉受灾者。", "effects" = [{ "stats" = { "疲劳" = 6, "人性" = -1 }, "region_state" = { "供应" = -1, "秩序" = -2 }, "heat" = 6 }] }
+failure = { "text" = "封锁已经造成病痛与恐惧，部分看守却仍找到出路。战略目标未达成，真实灾祸与绝望不会因此撤销。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }, { "region_state" = { "供应" = -2, "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "不再施术却捏造绝望成果并弃约"
+risk = "明知承诺已成立，仍以魔药身份否定自己并拒绝后果。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "魔女4：日常应用", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["魔女4：虚构绝望", "魔女4：角色吞没"] }]
+success = { "text" = "你没有执行所宣称的封锁，却报告所有退路都已毁去。你又以绝望化身之名撤回承诺，拒绝认领真实后果。", "effects" = [{ "stats" = { "人性" = -5, "沉溺" = 10 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "暂时退出此事并支付已经发生的开销"
+cost = { "cash" = 12 }
+success = { "text" = "你支付已经发生的费用，退出这次尝试。问题仍留在那里，今天没有新的角色实践证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "demoness-4-p2"
+title = "仍能打开的门"
+text = "被你压制的敌对据点还剩一条撤路。继续灾祸会让守卫的最后希望破灭，也会使物资无法送出。你答应同伴由自己决定边界并承担结果，不能把灾难说成命令。地图上的门是一条真路，不是纸面上的象征。"
+category = "实践"
+pathway = "demoness"
+sequence = 4
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "截断据点退路并观察希望崩塌"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["播撒灾祸", "观察"], "cluster" = "魔女4：角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["魔女4：实际实践"] }]
+success = { "text" = "最后撤路被封住，守卫的希望确实破灭，物资也无法送出。你取得控制，同时承担继续恶化的地区供应。", "effects" = [{ "stats" = { "疲劳" = 6, "人性" = -1 }, "region_state" = { "供应" = -2, "秩序" = -2 }, "heat" = 6 }] }
+failure = { "text" = "截断退路的灾祸已经发生，另一个出口却被打开。有人确实体会到绝望，你仍未获得完整控制。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }, { "region_state" = { "供应" = -2, "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "认清自身选择后收紧灾祸封锁"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["播撒灾祸", "确认自我"], "cluster" = "魔女4：角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["魔女4：实际实践"] }]
+success = { "text" = "最后撤路被封住，守卫的希望确实破灭，物资也无法送出。你取得控制，同时承担继续恶化的地区供应。", "effects" = [{ "stats" = { "疲劳" = 6, "人性" = -1 }, "region_state" = { "供应" = -1, "秩序" = -2 }, "heat" = 6 }] }
+failure = { "text" = "截断退路的灾祸已经发生，另一个出口却被打开。有人确实体会到绝望，你仍未获得完整控制。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }, { "region_state" = { "供应" = -2, "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "不再施术却捏造绝望成果并弃约"
+risk = "明知承诺已成立，仍以魔药身份否定自己并拒绝后果。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "魔女4：角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["魔女4：虚构绝望", "魔女4：角色吞没"] }]
+success = { "text" = "你没有执行所宣称的封锁，却报告所有退路都已毁去。你又以绝望化身之名撤回承诺，拒绝认领真实后果。", "effects" = [{ "stats" = { "人性" = -5, "沉溺" = 10 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "暂时退出此事并支付已经发生的开销"
+cost = { "cash" = 12 }
+success = { "text" = "你支付已经发生的费用，退出这次尝试。问题仍留在那里，今天没有新的角色实践证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "demoness-4-p3"
+title = "余波里的求援"
+text = "昨日的瘟疫屏障伤及沿路商队，敌对据点却试图借商队再次脱困。你已经承诺承认这场封锁出自自己。扩大屏障将再次制造绝望，撤去它则要失去控制。求援的声音与守卫的笑声混在一起，不能假装只听见一种。"
+category = "实践"
+pathway = "demoness"
+sequence = 4
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "扩大真实封锁并观察连带绝望"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["播撒灾祸", "观察"], "cluster" = "魔女4：承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["魔女4：实际实践"] }]
+success = { "text" = "扩大后的屏障使据点再次失去退路，商队也被困住。绝望并未只落在敌人身上，你不能从后果里删去自己。", "effects" = [{ "stats" = { "疲劳" = 6, "人性" = -1 }, "region_state" = { "供应" = -2, "秩序" = -2 }, "heat" = 6 }] }
+failure = { "text" = "新屏障制造了真实灾害，却没有完全阻止敌方脱困。商队承受了额外损失，失败无法把这份绝望变成没有发生。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }, { "region_state" = { "供应" = -2, "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "承担自己的选择后继续压制据点"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["播撒灾祸", "确认自我"], "cluster" = "魔女4：承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["魔女4：实际实践"] }]
+success = { "text" = "扩大后的屏障使据点再次失去退路，商队也被困住。绝望并未只落在敌人身上，你不能从后果里删去自己。", "effects" = [{ "stats" = { "疲劳" = 6, "人性" = -1 }, "region_state" = { "供应" = -1, "秩序" = -2 }, "heat" = 6 }] }
+failure = { "text" = "新屏障制造了真实灾害，却没有完全阻止敌方脱困。商队承受了额外损失，失败无法把这份绝望变成没有发生。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }, { "region_state" = { "供应" = -2, "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "不再施术却捏造绝望成果并弃约"
+risk = "明知承诺已成立，仍以魔药身份否定自己并拒绝后果。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "魔女4：承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["魔女4：虚构绝望", "魔女4：角色吞没"] }]
+success = { "text" = "你没有执行所宣称的封锁，却报告所有退路都已毁去。你又以绝望化身之名撤回承诺，拒绝认领真实后果。", "effects" = [{ "stats" = { "人性" = -5, "沉溺" = 10 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "暂时退出此事并支付已经发生的开销"
+cost = { "cash" = 12 }
+success = { "text" = "你支付已经发生的费用，退出这次尝试。问题仍留在那里，今天没有新的角色实践证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "demoness-3-p1"
+title = "旧照片里的小孩"
+text = "照相馆送来一张旧相片，站在你身旁的小孩如今已满头白发，你的面容却没有明显变化。你答应他共同核对当年的记忆，不把过去称作陌生人的故事。他还带来一件新玩具，想知道你是否仍愿意学会另一种游戏。"
+category = "实践"
+pathway = "demoness"
+sequence = 3
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "核对旧日细节后一起尝试新游戏"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["回忆历史", "验证"], "cluster" = "魔女3：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["魔女3：实际实践"] }]
+success = { "text" = "旧照片的细节得到核对，你愿意学习旧友带来的新游戏。没有改变的面容仍能承载新的兴趣与旧日记忆。", "effects" = [{ "stats" = { "疲劳" = 3, "现金" = -12 }, "heat" = 2 }] }
+failure = { "text" = "你把一处旧事记错了，核对并未全然成功。面对时间的尝试已经发生，你仍愿意承认记忆可以被纠正。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "承认时间经过并保留自己的名字"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["回忆历史", "确认自我"], "cluster" = "魔女3：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["魔女3：实际实践"] }]
+success = { "text" = "旧照片的细节得到核对，你愿意学习旧友带来的新游戏。没有改变的面容仍能承载新的兴趣与旧日记忆。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = -12 }, "heat" = 0 }] }
+failure = { "text" = "你把一处旧事记错了，核对并未全然成功。面对时间的尝试已经发生，你仍愿意承认记忆可以被纠正。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "伪造无关身份并彻底否认旧日约定"
+risk = "明知承诺已成立，仍以魔药身份否定自己并拒绝后果。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "魔女3：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["魔女3：用新身份抹去过去", "魔女3：角色吞没"] }]
+success = { "text" = "你把熟悉的记忆说成别人的故事，借年轻面容逃避已经成立的旧约。你宣布只有不老角色才是真实，旧联系由此断裂。", "effects" = [{ "stats" = { "人性" = -5, "沉溺" = 10 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "暂时退出此事并支付已经发生的开销"
+cost = { "cash" = 12 }
+success = { "text" = "你支付已经发生的费用，退出这次尝试。问题仍留在那里，今天没有新的角色实践证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "demoness-3-p2"
+title = "借来的新名字"
+text = "一场聚会把你误认成旧友的晚辈，主人想替你编造一个没有债务的新身份。你原本答应旧友继续承认那段共同生活。年轻面容使谎言很容易成立，但桌上信件有你熟悉的笔迹，也有无法让镜像替你承担的约定。"
+category = "实践"
+pathway = "demoness"
+sequence = 3
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "对照旧信验证记忆再结识新朋友"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["回忆历史", "验证"], "cluster" = "魔女3：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["魔女3：实际实践"] }]
+success = { "text" = "旧信印证了你的来处，新朋友也知道了你愿意承担的关系。年轻外貌没有被拿来撤销过去与旧约。", "effects" = [{ "stats" = { "疲劳" = 3, "现金" = -12 }, "heat" = 2 }] }
+failure = { "text" = "聚会主人无法理解你的身份，旧信也留下新的疑问。你仍带着真实过去进入这场相遇，没有用新名字注销旧债。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "带着自己的过去重新走入聚会"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["回忆历史", "确认自我"], "cluster" = "魔女3：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["魔女3：实际实践"] }]
+success = { "text" = "旧信印证了你的来处，新朋友也知道了你愿意承担的关系。年轻外貌没有被拿来撤销过去与旧约。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = -12 }, "heat" = 0 }] }
+failure = { "text" = "聚会主人无法理解你的身份，旧信也留下新的疑问。你仍带着真实过去进入这场相遇，没有用新名字注销旧债。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "伪造无关身份并彻底否认旧日约定"
+risk = "明知承诺已成立，仍以魔药身份否定自己并拒绝后果。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "魔女3：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["魔女3：用新身份抹去过去", "魔女3：角色吞没"] }]
+success = { "text" = "你把熟悉的记忆说成别人的故事，借年轻面容逃避已经成立的旧约。你宣布只有不老角色才是真实，旧联系由此断裂。", "effects" = [{ "stats" = { "人性" = -5, "沉溺" = 10 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "暂时退出此事并支付已经发生的开销"
+cost = { "cash" = 12 }
+success = { "text" = "你支付已经发生的费用，退出这次尝试。问题仍留在那里，今天没有新的角色实践证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "demoness-3-p3"
+title = "迟到的约会"
+text = "一位老朋友的后人来取当年寄存在你这里的信。信封已脆，镜中却仍是寄信那天的脸。你答应亲自说明这些年的迟到，而不是另换身份逃走。后人愿意听，也愿意纠正家族传说；不老并不能保证记忆永远准确。"
+category = "实践"
+pathway = "demoness"
+sequence = 3
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "对照家书验证旧事并接受纠正"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["回忆历史", "验证"], "cluster" = "魔女3：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["魔女3：实际实践"] }]
+success = { "text" = "家书纠正了传说中的误差，你以自己的身份交还迟到的解释。对方并未要求你忘记过去，只希望你继续记得。", "effects" = [{ "stats" = { "疲劳" = 3, "现金" = -12 }, "heat" = 2 }] }
+failure = { "text" = "信件缺了一页，你未能核对全部旧事。承担自己过去的尝试仍然真实，年轻面容没有替你修复这次迟到。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "承认自己的迟到后继续讲述旧事"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["回忆历史", "确认自我"], "cluster" = "魔女3：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["魔女3：实际实践"] }]
+success = { "text" = "家书纠正了传说中的误差，你以自己的身份交还迟到的解释。对方并未要求你忘记过去，只希望你继续记得。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = -12 }, "heat" = 0 }] }
+failure = { "text" = "信件缺了一页，你未能核对全部旧事。承担自己过去的尝试仍然真实，年轻面容没有替你修复这次迟到。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "伪造无关身份并彻底否认旧日约定"
+risk = "明知承诺已成立，仍以魔药身份否定自己并拒绝后果。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "魔女3：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["魔女3：用新身份抹去过去", "魔女3：角色吞没"] }]
+success = { "text" = "你把熟悉的记忆说成别人的故事，借年轻面容逃避已经成立的旧约。你宣布只有不老角色才是真实，旧联系由此断裂。", "effects" = [{ "stats" = { "人性" = -5, "沉溺" = 10 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "暂时退出此事并支付已经发生的开销"
+cost = { "cash" = 12 }
+success = { "text" = "你支付已经发生的费用，退出这次尝试。问题仍留在那里，今天没有新的角色实践证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "demoness-2-p1"
+title = "断裂的堤线"
+text = "敌对军队占据河堤，把周围居民当作挡箭牌。你的灾难能使旧防线崩裂，却会连带冲击沿岸供应。盟友已同你约定，指挥者不能把后果推给天气。撤离船已经靠岸，是否把这条断裂扩大为地区灾祸，仍是你的选择。"
+category = "实践"
+pathway = "demoness"
+sequence = 2
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "指挥既定行动引动真实堤线崩溃"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["播撒灾祸", "指挥"], "cluster" = "魔女2：日常应用", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["魔女2：实际实践"] }]
+success = { "text" = "堤线崩溃使敌军防线失效，灾害同时冲击沿岸供应。真实的指挥与引动已经完成，损失不能只记成天气。", "effects" = [{ "stats" = { "疲劳" = 6, "人性" = -1 }, "region_state" = { "供应" = -2, "秩序" = -2 }, "heat" = 6 }] }
+failure = { "text" = "堤线确实崩裂，敌军却抢先撤离。地区仍承受洪灾与供应中断，战术失败没有取消已经引动的灾难。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }, { "region_state" = { "供应" = -2, "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "承认自身选择后引动防线灾祸"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["播撒灾祸", "确认自我"], "cluster" = "魔女2：日常应用", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["魔女2：实际实践"] }]
+success = { "text" = "堤线崩溃使敌军防线失效，灾害同时冲击沿岸供应。真实的指挥与引动已经完成，损失不能只记成天气。", "effects" = [{ "stats" = { "疲劳" = 6, "人性" = -1 }, "region_state" = { "供应" = -1, "秩序" = -2 }, "heat" = 6 }] }
+failure = { "text" = "堤线确实崩裂，敌军却抢先撤离。地区仍承受洪灾与供应中断，战术失败没有取消已经引动的灾难。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }, { "region_state" = { "供应" = -2, "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "虚报灾难已经发生并撕毁责任约定"
+risk = "明知承诺已成立，仍以魔药身份否定自己并拒绝后果。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "魔女2：日常应用", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["魔女2：虚报灾难", "魔女2：角色吞没"] }]
+success = { "text" = "你没有完成所宣称的灾害行动，却把想象的战果写成现实。你又以灾难名义推翻责任约定，拒绝再承认自己的选择。", "effects" = [{ "stats" = { "人性" = -5, "沉溺" = 10 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "暂时退出此事并支付已经发生的开销"
+cost = { "cash" = 12 }
+success = { "text" = "你支付已经发生的费用，退出这次尝试。问题仍留在那里，今天没有新的角色实践证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "demoness-2-p2"
+title = "越过地图的风"
+text = "你造成的风灾正在逼近另一地区，军方希望你继续扩大范围，却不愿承担后果。先前盟约规定这仍是你的选择。更大的风暴能摧毁敌人的后勤，也会伤及另一条航路。地图边界挡不住风，你必须面对实际影响。"
+category = "实践"
+pathway = "demoness"
+sequence = 2
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "调整指挥让灾祸切断敌方后勤"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["播撒灾祸", "指挥"], "cluster" = "魔女2：角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["魔女2：实际实践"] }]
+success = { "text" = "风灾切断了敌军后勤，也影响了另一条航路。范围的选择留下真实后果，你不再能把责任推给地图边界。", "effects" = [{ "stats" = { "疲劳" = 6, "人性" = -1 }, "region_state" = { "供应" = -2, "秩序" = -2 }, "heat" = 6 }] }
+failure = { "text" = "风灾已经越过原防线，敌军却保住部分补给。扩散真实发生，未达到全部目标并不免除航路损失。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }, { "region_state" = { "供应" = -2, "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "以自身判断继续引动有边界的灾祸"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["播撒灾祸", "确认自我"], "cluster" = "魔女2：角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["魔女2：实际实践"] }]
+success = { "text" = "风灾切断了敌军后勤，也影响了另一条航路。范围的选择留下真实后果，你不再能把责任推给地图边界。", "effects" = [{ "stats" = { "疲劳" = 6, "人性" = -1 }, "region_state" = { "供应" = -1, "秩序" = -2 }, "heat" = 6 }] }
+failure = { "text" = "风灾已经越过原防线，敌军却保住部分补给。扩散真实发生，未达到全部目标并不免除航路损失。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }, { "region_state" = { "供应" = -2, "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "虚报灾难已经发生并撕毁责任约定"
+risk = "明知承诺已成立，仍以魔药身份否定自己并拒绝后果。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "魔女2：角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["魔女2：虚报灾难", "魔女2：角色吞没"] }]
+success = { "text" = "你没有完成所宣称的灾害行动，却把想象的战果写成现实。你又以灾难名义推翻责任约定，拒绝再承认自己的选择。", "effects" = [{ "stats" = { "人性" = -5, "沉溺" = 10 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "暂时退出此事并支付已经发生的开销"
+cost = { "cash" = 12 }
+success = { "text" = "你支付已经发生的费用，退出这次尝试。问题仍留在那里，今天没有新的角色实践证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "demoness-2-p3"
+title = "退潮后的回声"
+text = "一场灾难之后，敌军试图重建支撑旧防线的桥头。再一次冲击会使重建失败，也会让当地供应继续恶化。你此前承诺公开承担灾祸的来源。盟友把损失名册摆到桌上，要求你在动用力量前读完，而不是闭眼祈祷。"
+category = "实践"
+pathway = "demoness"
+sequence = 2
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "指挥后续灾祸阻断防线重建"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["播撒灾祸", "指挥"], "cluster" = "魔女2：承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["魔女2：实际实践"] }]
+success = { "text" = "后续灾祸使桥头重建失败，供应也继续恶化。你看到名册中的损失增加，没有把这场胜利说成没有代价。", "effects" = [{ "stats" = { "疲劳" = 6, "人性" = -1 }, "region_state" = { "供应" = -2, "秩序" = -2 }, "heat" = 6 }] }
+failure = { "text" = "桥头遭到实际冲击，但重建并未完全停止。灾难仍落在地区生活上，未成功的战略不能抹掉那些损失。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }, { "region_state" = { "供应" = -2, "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "读完名册再以自己名义引动灾祸"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["播撒灾祸", "确认自我"], "cluster" = "魔女2：承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["魔女2：实际实践"] }]
+success = { "text" = "后续灾祸使桥头重建失败，供应也继续恶化。你看到名册中的损失增加，没有把这场胜利说成没有代价。", "effects" = [{ "stats" = { "疲劳" = 6, "人性" = -1 }, "region_state" = { "供应" = -1, "秩序" = -2 }, "heat" = 6 }] }
+failure = { "text" = "桥头遭到实际冲击，但重建并未完全停止。灾难仍落在地区生活上，未成功的战略不能抹掉那些损失。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }, { "region_state" = { "供应" = -2, "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "虚报灾难已经发生并撕毁责任约定"
+risk = "明知承诺已成立，仍以魔药身份否定自己并拒绝后果。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "魔女2：承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["魔女2：虚报灾难", "魔女2：角色吞没"] }]
+success = { "text" = "你没有完成所宣称的灾害行动，却把想象的战果写成现实。你又以灾难名义推翻责任约定，拒绝再承认自己的选择。", "effects" = [{ "stats" = { "人性" = -5, "沉溺" = 10 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "暂时退出此事并支付已经发生的开销"
+cost = { "cash" = 12 }
+success = { "text" = "你支付已经发生的费用，退出这次尝试。问题仍留在那里，今天没有新的角色实践证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "demoness-1-p1"
+title = "不再续写的法令"
+text = "一座以超凡封锁维系的旧监牢已经崩裂，守卫仍希望修补它的核心，让囚禁无限继续。你的力量可以把这套体系推向真正终结。盟友已要求你记住作出决定的人是自己。墙上的法令尚能阅读，门外有人在等最后的消息。"
+category = "实践"
+pathway = "demoness"
+sequence = 1
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "引发封锁体系终结并记录实际后果"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["播撒灾祸", "记录"], "cluster" = "魔女1：日常应用", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["魔女1：实际实践"] }]
+success = { "text" = "囚禁体系的恢复基础真正终结，旧法令再也无法按原样运行。依赖它生活的人留下新的困境，你记录了这一切。", "effects" = [{ "stats" = { "疲劳" = 6, "人性" = -1 }, "region_state" = { "供应" = -2, "秩序" = -2 }, "heat" = 6 }] }
+failure = { "text" = "末日力量已经侵蚀体系并造成不可逆损失，核心却仍有残余。终结没有完全达成，已经发生的灾害仍需记录。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }, { "region_state" = { "供应" = -2, "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "以自己名义让囚禁体系走向末日"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["播撒灾祸", "确认自我"], "cluster" = "魔女1：日常应用", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["魔女1：实际实践"] }]
+success = { "text" = "囚禁体系的恢复基础真正终结，旧法令再也无法按原样运行。依赖它生活的人留下新的困境，你记录了这一切。", "effects" = [{ "stats" = { "疲劳" = 6, "人性" = -1 }, "region_state" = { "供应" = -1, "秩序" = -2 }, "heat" = 6 }] }
+failure = { "text" = "末日力量已经侵蚀体系并造成不可逆损失，核心却仍有残余。终结没有完全达成，已经发生的灾害仍需记录。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }, { "region_state" = { "供应" = -2, "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "把可恢复的损坏说成末日并弃约"
+risk = "明知承诺已成立，仍以魔药身份否定自己并拒绝后果。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "魔女1：日常应用", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["魔女1：将损坏冒充终结", "魔女1：角色吞没"] }]
+success = { "text" = "恢复核心仍然存在，你却宣布体系已经彻底终结。你以末日化身之名抹掉原先的约定，放弃与真实自我的联系。", "effects" = [{ "stats" = { "人性" = -5, "沉溺" = 10 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "暂时退出此事并支付已经发生的开销"
+cost = { "cash" = 12 }
+success = { "text" = "你支付已经发生的费用，退出这次尝试。问题仍留在那里，今天没有新的角色实践证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "demoness-1-p2"
+title = "最后一处回路"
+text = "灾祸压垮了敌方祭坛，深处却还留着一条能够恢复旧控制的回路。毁去这条联系意味着旧秩序无法按原样回来，也会切断附近供应。你此前答应不借末日之名逃避选择。昏暗的光仍在流动，终结尚未真正发生。"
+category = "实践"
+pathway = "demoness"
+sequence = 1
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "引动回路的末日并记录终结证据"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["播撒灾祸", "记录"], "cluster" = "魔女1：角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["魔女1：实际实践"] }]
+success = { "text" = "最后回路失去恢复旧控制的能力，附近供应也随之中断。结束已经成为现实，无法由一句撤回恢复原样。", "effects" = [{ "stats" = { "疲劳" = 6, "人性" = -1 }, "region_state" = { "供应" = -2, "秩序" = -2 }, "heat" = 6 }] }
+failure = { "text" = "回路的一部分不可逆地终结，另一部分仍在抵抗。末日行为确实发生，彻底终结的目标却尚未达到。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }, { "region_state" = { "供应" = -2, "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "认下不可逆后果再终结残存回路"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["播撒灾祸", "确认自我"], "cluster" = "魔女1：角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["魔女1：实际实践"] }]
+success = { "text" = "最后回路失去恢复旧控制的能力，附近供应也随之中断。结束已经成为现实，无法由一句撤回恢复原样。", "effects" = [{ "stats" = { "疲劳" = 6, "人性" = -1 }, "region_state" = { "供应" = -1, "秩序" = -2 }, "heat" = 6 }] }
+failure = { "text" = "回路的一部分不可逆地终结，另一部分仍在抵抗。末日行为确实发生，彻底终结的目标却尚未达到。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }, { "region_state" = { "供应" = -2, "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "把可恢复的损坏说成末日并弃约"
+risk = "明知承诺已成立，仍以魔药身份否定自己并拒绝后果。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "魔女1：角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["魔女1：将损坏冒充终结", "魔女1：角色吞没"] }]
+success = { "text" = "恢复核心仍然存在，你却宣布体系已经彻底终结。你以末日化身之名抹掉原先的约定，放弃与真实自我的联系。", "effects" = [{ "stats" = { "人性" = -5, "沉溺" = 10 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "暂时退出此事并支付已经发生的开销"
+cost = { "cash" = 12 }
+success = { "text" = "你支付已经发生的费用，退出这次尝试。问题仍留在那里，今天没有新的角色实践证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "demoness-1-p3"
+title = "终点留下的人"
+text = "旧体系已被你逼近终结，最后一群依赖它生活的人要求再延长一天。真正的末日会毁去其恢复基础，也会留下无法收回的损失。你已经答应亲自面对这群人。墙外的钟还在走，承担后果与逃避后果都不会让时间停下。"
+category = "实践"
+pathway = "demoness"
+sequence = 1
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+locations = []
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "终结恢复基础并记录留下的损失"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["播撒灾祸", "记录"], "cluster" = "魔女1：承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["魔女1：实际实践"] }]
+success = { "text" = "你终结了体系的恢复基础，也听到了留下的人最后的请求。旧秩序不能重启，那些损失只能被记住和承担。", "effects" = [{ "stats" = { "疲劳" = 6, "人性" = -1 }, "region_state" = { "供应" = -2, "秩序" = -2 }, "heat" = 6 }] }
+failure = { "text" = "终结过程已经造成不可逆的破坏，剩余基础仍未全部消失。人群承受着真实后果，你不能把失败当作无事发生。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }, { "region_state" = { "供应" = -2, "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "面对留下的人再完成自己的终结选择"
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["播撒灾祸", "确认自我"], "cluster" = "魔女1：承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["魔女1：实际实践"] }]
+success = { "text" = "你终结了体系的恢复基础，也听到了留下的人最后的请求。旧秩序不能重启，那些损失只能被记住和承担。", "effects" = [{ "stats" = { "疲劳" = 6, "人性" = -1 }, "region_state" = { "供应" = -1, "秩序" = -2 }, "heat" = 6 }] }
+failure = { "text" = "终结过程已经造成不可逆的破坏，剩余基础仍未全部消失。人群承受着真实后果，你不能把失败当作无事发生。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 }, "heat" = 4 }, { "region_state" = { "供应" = -2, "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "把可恢复的损坏说成末日并弃约"
+risk = "明知承诺已成立，仍以魔药身份否定自己并拒绝后果。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "魔女1：承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["魔女1：将损坏冒充终结", "魔女1：角色吞没"] }]
+success = { "text" = "恢复核心仍然存在，你却宣布体系已经彻底终结。你以末日化身之名抹掉原先的约定，放弃与真实自我的联系。", "effects" = [{ "stats" = { "人性" = -5, "沉溺" = 10 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "暂时退出此事并支付已经发生的开销"
+cost = { "cash" = 12 }
+success = { "text" = "你支付已经发生的费用，退出这次尝试。问题仍留在那里，今天没有新的角色实践证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "demoness-7-a1-use"
+title = "结霜镜物的清理"
+text = "受诅咒的镜框被送到隔离桌上，背面仍连着失踪者的发丝。你能用黑焰切断已确认的媒介，或用冰霜暂时封住反噬。屋主只要求今晚不再有人受伤，没有承诺把镜框中的未知东西交给你。动手之前，先看清退路。"
+category = "行动"
+pathway = "demoness"
+sequence = 7
+action = "定向调查"
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 7, "abilities_any" = ["魔女巫术"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "焚断已经确认的诅咒媒介"
+requires = { "abilities_any" = ["魔女巫术"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+success = { "text" = "黑焰切断发丝上的关联，镜框停止结霜。你收下清理费，仍需对留下的裂痕负责。", "effects" = [{ "stats" = { "现金" = 48, "疲劳" = 3 } }] }
+failure = { "text" = "你的施术未能达到预定效果，反噬沿着联系返回。没有获得护持或成果，现场仍需重新处理。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 100 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "改用冰霜封存并承担封箱费用"
+cost = {  }
+success = { "text" = "你选择暂时处理眼前的局面，支付相应代价。没有把尚未完成的施术记成已经取得的成果。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 2 } }] }
+
+[[events]]
+id = "demoness-5-a1-use"
+title = "追兵停下的街口"
+text = "追踪你的走私打手已经接触过留下的镜面媒介，身后却还有普通行人经过。疾病能暂时拖慢他，不能保证只留在他的身体里。另一条路通往有人看守的门廊，你可以支付躲避费用。每个方案都会在这条街留下后果。"
+category = "行动"
+pathway = "demoness"
+sequence = 5
+action = "定向调查"
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 5, "abilities_any" = ["痛苦疾病"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "向已接触的追兵施加短时疾病"
+requires = { "abilities_any" = ["痛苦疾病"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+success = { "text" = "追兵被病痛迫得停下，你脱离了近处的追踪。附近供应仍受波及，因果没有随逃脱消失。", "effects" = [{ "heat" = -8, "region_state" = { "供应" = -1 }, "stats" = { "人性" = -1 } }] }
+failure = { "text" = "你的施术未能达到预定效果，反噬沿着联系返回。没有获得护持或成果，现场仍需重新处理。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 100 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "支付门廊费用避开疾病扩散"
+cost = {  }
+success = { "text" = "你选择暂时处理眼前的局面，支付相应代价。没有把尚未完成的施术记成已经取得的成果。", "effects" = [{ "stats" = { "现金" = -36 }, "heat" = -2 }] }
+
+[[events]]
+id = "demoness-3-a1-use"
+title = "镜身的应答"
+text = "你预留的镜面忽然映出一间陌生房间，原先的镜身联系正在偏移。仍清醒时可以校对彼此的记忆，重新限定后手的作用；失去自身以后就没有这样的机会。门外有人敲响旧暗号，提醒你先确认究竟是谁站在镜前。"
+category = "行动"
+pathway = "demoness"
+sequence = 3
+action = "定向调查"
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 3, "abilities_any" = ["不老镜身定位"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "校对真实镜身并建立有限护持"
+requires = { "abilities_any" = ["不老镜身定位"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+success = { "text" = "镜身回应了只有你们知道的记忆，后手重新定位。它仅支持紧急剥离，不替代一切死亡后的复活。", "effects" = [{ "credentials" = ["紧急剥离保护"], "stats" = { "失控负荷" = 100 } }] }
+failure = { "text" = "你的施术未能达到预定效果，反噬沿着联系返回。没有获得护持或成果，现场仍需重新处理。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 100 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "封住偏移镜面等待再次核对"
+cost = {  }
+success = { "text" = "你选择暂时处理眼前的局面，支付相应代价。没有把尚未完成的施术记成已经取得的成果。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+
+[[events]]
+id = "demoness-0-a1-use"
+title = "祈祷之间的裂口"
+text = "一片已有避难者居住的地区出现了连锁镜灾，倒影接连坍塌，向你发出互相冲突的祈祷。作为魔女，你能收束已失衡的回路，把灾祸推向静滞；也能暂时封闭入口，留下后续处理的责任。镜外的居民仍需要明天的食物。"
+category = "行动"
+pathway = "demoness"
+sequence = 0
+action = "定向调查"
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 0, "abilities_any" = ["魔女神性裁决"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "将失衡回路收束于混沌与静滞"
+requires = { "abilities_any" = ["魔女神性裁决"] }
+cost = { "spirituality" = 20 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+success = { "text" = "灾祸回路在混沌中归于静滞，裂口停止扩张。居民得以继续生活，供应损失仍须逐步修复。", "effects" = [{ "region_state" = { "污染" = -5, "秩序" = 3, "供应" = -1 }, "stats" = { "人性" = 1 } }] }
+failure = { "text" = "你的施术未能达到预定效果，反噬沿着联系返回。没有获得护持或成果，现场仍需重新处理。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 100 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂封镜界入口并先承担物资开销"
+cost = {  }
+success = { "text" = "你选择暂时处理眼前的局面，支付相应代价。没有把尚未完成的施术记成已经取得的成果。", "effects" = [{ "stats" = { "现金" = -240 }, "region_state" = { "污染" = -1, "秩序" = 1 } }] }
+
+[[events]]
+id = "demoness-project-leads"
+title = "灰纱目录的两份抄本"
+text = "一份教派旧目录与一份封存室登记同时流入城中。两者都指向镜里镜外的同一批实物，但对持有者的说法不同。目录还列出晋升仪轨和灾祸善后委托。买到纸张不会让封印自动打开，你只能据此开始自己的核查。"
+category = "行动"
+pathway = "demoness"
+action = "阅读研究"
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 6 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "支付抄录费用核对封存室登记"
+cost = { "cash" = 60 }
+success = { "text" = "你取得注明来源的目录与调查入口。高阶物仍归具名封存处，配方的完整性有待继续鉴定。", "effects" = [{ "unlock_projects" = ["demoness-4-relic", "demoness-4-recovery", "demoness-3-relic", "demoness-3-recovery", "demoness-2-relic", "demoness-2-recovery", "demoness-1-relic", "demoness-1-recovery", "demoness-5-ritual", "demoness-4-ritual", "demoness-3-ritual", "demoness-2-ritual", "demoness-1-ritual", "demoness-throne", "demoness-apotheosis", "demoness-relief"], "knowledge" = { "demoness-5" = "完整未鉴定", "demoness-4" = "完整未鉴定", "demoness-3" = "完整未鉴定", "demoness-2" = "完整未鉴定", "demoness-1" = "完整未鉴定", "demoness-0" = "完整未鉴定" } }] }
+
+[[events.choices]]
+text = "接受教派的善后委托换取目录"
+cost = { "spirituality" = 5 }
+success = { "text" = "教派交付同一批资源的另一份登记，并记下你的接触。你得到入口，也增加了被追踪的风险。", "effects" = [{ "unlock_projects" = ["demoness-4-relic", "demoness-4-recovery", "demoness-3-relic", "demoness-3-recovery", "demoness-2-relic", "demoness-2-recovery", "demoness-1-relic", "demoness-1-recovery", "demoness-5-ritual", "demoness-4-ritual", "demoness-3-ritual", "demoness-2-ritual", "demoness-1-ritual", "demoness-throne", "demoness-apotheosis", "demoness-relief"], "heat" = 5, "faction_trust" = { "faction-demoness" = 3 }, "knowledge" = { "demoness-5" = "残缺", "demoness-4" = "残缺", "demoness-3" = "残缺", "demoness-2" = "残缺", "demoness-1" = "残缺", "demoness-0" = "残缺" } }] }
+
+[[events]]
+id = "demoness-throne-step-1"
+title = "现实与镜中的同一份额"
+text = "灰纱目录记着奇克持有的三份末日与唯一性，镜中账本却把同一物品写成六件。塞琳愿意帮你核对页码，教派内部也有人出售旧抄本。你要确认的不是数字好看，而是每份组成在现实与镜面之间究竟归谁持有。"
+category = "链"
+pathway = "demoness"
+condition = { "sequence_at_most" = 4 }
+cooldown_days = 0
+
+[[events.choices]]
+text = "请塞琳核对封存目录与镜面坐标"
+cost = { "cash" = 60 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+success = { "text" = "目录与实物踪迹相互吻合，三份末日与唯一性仍归奇克。镜中多出的编号只是重复映照。", "effects" = [{ "add_items" = { "demoness-throne-proof-1" = 1 } }, { "npc" = "npc-celine-march", "trust" = 2 }] }
+failure = { "text" = "关键证据或执行尚未成立，你没有拿到本步回执。需要重新准备，当前控制和资源归属不变。", "effects" = [{ "stats" = { "疲劳" = 8 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "沿教派抄本反查四项真实归属"
+cost = { "spirituality" = 8 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+success = { "text" = "你找出抄本重复计算的地方，确认追踪的是同四项组成。教派同时察觉了这次深入核查。", "effects" = [{ "add_items" = { "demoness-throne-proof-1" = 1 } }, { "heat" = 5 }] }
+failure = { "text" = "关键证据或执行尚未成立，你没有拿到本步回执。需要重新准备，当前控制和资源归属不变。", "effects" = [{ "stats" = { "疲劳" = 8 }, "heat" = 6 }] }
+
+[[events]]
+id = "demoness-throne-step-2"
+title = "复生所依的镜面"
+text = "两面古镜通向同一处祭坛，背面的名字却并不相同。一面用于转移，一面承载复生指向。切碎玻璃未必能截断后手。独立记录已经摆在桌上，你可以沿教派的文书追查，也可以逐项核对封存室实际留下的仪轨。"
+category = "链"
+pathway = "demoness"
+condition = { "sequence_at_most" = 4 }
+cooldown_days = 0
+
+[[events.choices]]
+text = "对照复生仪轨逐面核查两种后手"
+cost = { "spirituality" = 10 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+success = { "text" = "独立记录证实两种后手各自的作用与同源联系。隔离方案只针对这组真实存在的镜面。", "effects" = [{ "add_items" = { "demoness-throne-proof-2" = 1 } }] }
+failure = { "text" = "关键证据或执行尚未成立，你没有拿到本步回执。需要重新准备，当前控制和资源归属不变。", "effects" = [{ "stats" = { "疲劳" = 8 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "支付保管费核验旧封存室的记录"
+cost = { "cash" = 240 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+success = { "text" = "封存记录与现场残留相符，你取得有效的复生依赖证据。记录没有凭空抹掉原有高位保护。", "effects" = [{ "add_items" = { "demoness-throne-proof-2" = 1 } }] }
+failure = { "text" = "关键证据或执行尚未成立，你没有拿到本步回执。需要重新准备，当前控制和资源归属不变。", "effects" = [{ "stats" = { "疲劳" = 8 }, "heat" = 6 }] }
+
+[[events]]
+id = "demoness-throne-step-3"
+title = "有代价的神性隔离"
+text = "灰纱街区的救援原件摆在神龛前。黑夜教会提出以隐秘隔离奇克的退路，蒸汽教会则愿建立由神性维持的封闭容器。两方均要求你承担居民善后，并保留监督污染的权利。原件只能交付一次，盟约不等于无条件馈赠。"
+category = "链"
+pathway = "demoness"
+condition = { "sequence_at_most" = 4 }
+cooldown_days = 0
+
+[[events.choices]]
+text = "交付善后原件请求黑夜女神隔离"
+requires = { "faction" = "faction-evernight", "faction_trust_min" = 20 }
+cost = { "items" = { "demoness-relief-deed" = 1 } }
+success = { "text" = "黑夜女神接受对已证实退路实施真神位格隔离，并授予你圣者代理资格；资源暂存，等待成长，违约即撤约。", "effects" = [{ "add_items" = { "demoness-throne-proof-3" = 1 } }, { "credentials" = ["魔女：圣者代理资格"], "set_flags" = ["魔女：高位盟约有效", "魔女：黑夜隔离提供者"] }] }
+
+[[events.choices]]
+text = "交付善后原件请求蒸汽与机械之神隔离"
+requires = { "faction" = "faction-steam", "faction_trust_min" = 20 }
+cost = { "items" = { "demoness-relief-deed" = 1 } }
+success = { "text" = "蒸汽与机械之神接受对已证实退路实施真神位格隔离，并授予你圣者代理资格；资源暂存，等待成长，违约即撤约。", "effects" = [{ "add_items" = { "demoness-throne-proof-3" = 1 } }, { "credentials" = ["魔女：圣者代理资格"], "set_flags" = ["魔女：高位盟约有效", "魔女：蒸汽隔离提供者"] }] }
+
+[[events]]
+id = "demoness-throne-step-4"
+title = "封闭登记过的退路"
+text = "奇克的复生镜面已经逐一登记，高位盟友按约隔绝了外侧联系。你只负责在指定窗口封闭内侧的返回端，正面对抗由神灵执行。漏掉一面镜子便不能宣告终结；即使行动失败，盟约也不会把你的潜入变成自动成功。"
+category = "链"
+pathway = "demoness"
+condition = { "sequence_at_most" = 4 }
+cooldown_days = 0
+
+[[events.choices]]
+text = "按隐秘方案封闭全部内侧镜面"
+requires = { "flags_all" = ["魔女：高位盟约有效", "魔女：黑夜隔离提供者"], "credentials_all" = ["魔女：圣者代理资格"] }
+cost = { "spirituality" = 20 }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 100 }
+success = { "text" = "你封闭了登记的退路；神性盟友随后完成正面压制，奇克在本架空分支真正陨落，召回联系同时失效。", "effects" = [{ "add_items" = { "demoness-throne-proof-4" = 1 } }, { "credentials" = ["魔女：神陨末日过程"], "set_flags" = ["魔女：奇克控制已解除"], "region_state" = { "污染" = 5, "秩序" = -5 } }] }
+failure = { "text" = "关键证据或执行尚未成立，你没有拿到本步回执。需要重新准备，当前控制和资源归属不变。", "effects" = [{ "stats" = { "疲劳" = 8 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "按容器方案封死镜面与载体联系"
+requires = { "flags_all" = ["魔女：高位盟约有效", "魔女：蒸汽隔离提供者"], "credentials_all" = ["魔女：圣者代理资格"] }
+cost = { "cash" = 480, "spirituality" = 15 }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 100 }
+success = { "text" = "镜面与载体的联系被逐项封闭，合格神性力量完成压制。奇克于本架空分支陨落，残留污染仍需清点。", "effects" = [{ "add_items" = { "demoness-throne-proof-4" = 1 } }, { "credentials" = ["魔女：神陨末日过程"], "set_flags" = ["魔女：奇克控制已解除"], "region_state" = { "污染" = 5, "供应" = -3 } }] }
+failure = { "text" = "关键证据或执行尚未成立，你没有拿到本步回执。需要重新准备，当前控制和资源归属不变。", "effects" = [{ "stats" = { "疲劳" = 8 }, "heat" = 6 }] }
+
+[[events]]
+id = "demoness-throne-step-5"
+title = "镜像之外的真实交接"
+text = "封闭结束后，灰纱封存室收到黑、白、无色三匣与唯一性载体。镜面里每件都有倒影，现实称量却没有增加。盟约要求核实奇克的召回确已中断，再签署交割权。保管人会等待你完成下一阶准备，但不会再造任何份额。"
+category = "链"
+pathway = "demoness"
+condition = { "sequence_at_most" = 4 }
+cooldown_days = 0
+
+[[events.choices]]
+text = "让现实封存员逐项清点并签署交割"
+cost = { "cash" = 60 }
+success = { "text" = "三份末日与唯一性转入灰纱室的四件封存载体。你取得交割权，实物须经材料项目领取一次。", "effects" = [{ "add_items" = { "demoness-throne-proof-5" = 1 } }, { "unlock_projects" = ["demoness-1-relic", "demoness-1-recovery"] }] }
+
+[[events.choices]]
+text = "亲自核验镜面映照并接收同一交割权"
+cost = { "spirituality" = 10 }
+success = { "text" = "镜中的重复编号全部注销，现实仍只有三份末日和一份唯一性。保管责任先由灰纱室承担。", "effects" = [{ "add_items" = { "demoness-throne-proof-5" = 1 } }, { "unlock_projects" = ["demoness-1-relic", "demoness-1-recovery"] }] }
+
+[[events]]
+id = "demoness-throne-step-6"
+title = "灾祸与自我的窗口"
+text = "你已取得末日之位，完成成神仪轨的准备，并把真正的爱留作自我定位。镜界的整体承接仍在持续，灾祸留下的裂口也尚未闭合。高位盟友允许你主动开启最后窗口；三十日过去后，必须重新校准入口与自我，不能靠旧纸条继续。"
+category = "链"
+pathway = "demoness"
+condition = { "sequence_at_most" = 4 }
+cooldown_days = 0
+
+[[events.choices]]
+text = "启用已备妥的镜界与自我定位窗口"
+cost = { "spirituality" = 10 }
+success = { "text" = "你主动开启三十日窗口，神位空缺记录即将交付。仪轨辅材在窗口终止后失效，服药风险仍单独裁决。", "effects" = [{ "add_items" = { "demoness-throne-proof-6" = 1 } }, { "set_flags" = ["魔女：最后窗口有效"], "clear_flags" = ["魔女：最后窗口过期"], "schedule_event" = "demoness-window-expiry", "schedule_delay" = 30 }] }
+
+[[events.choices]]
+text = "追加封存费用后开启同长的窗口"
+cost = { "cash" = 240 }
+success = { "text" = "额外封存承担了运输损耗，窗口仍只有三十日。没有额外特性产生，最终服药仍由你主动决定。", "effects" = [{ "add_items" = { "demoness-throne-proof-6" = 1 } }, { "set_flags" = ["魔女：最后窗口有效"], "clear_flags" = ["魔女：最后窗口过期"], "schedule_event" = "demoness-window-expiry", "schedule_delay" = 30 }] }
+
+[[events]]
+id = "demoness-window-expiry"
+title = "镜面不再同时回应"
+text = "三十日已经过去，原先同时回应的镜面开始错开。真正之爱的定位仍在记忆中，旧仪轨载体却失去了同步。封存的末日特性与唯一性没有消失；如果尚未完成服药，需要重新校准窗口，不能把已经失效的准备当成仍然有效。"
+category = "链"
+pathway = "demoness"
+condition = { "flags_all" = ["魔女：最后窗口有效"], "sequence_at_least" = 1 }
+
+[[events.choices]]
+text = "收起失效仪轨并记录下一次校准需要"
+success = { "text" = "你保留真实主材料，注销旧窗口并收起失效辅材。神位空缺事实仍在，但旧仪轨载体不再可用于调配。", "effects" = [{ "clear_flags" = ["魔女：最后窗口有效"], "set_flags" = ["魔女：最后窗口过期"], "remove_items" = { "aux-demoness-love" = 1, "aux-demoness-half-mirror" = 1 } }] }
+
+[[events]]
+id = "demoness-window-renew"
+title = "重新校准的代价"
+text = "旧窗口结束后，你重新来到灰纱室。保管人确认主材料并未被复制，镜界的承接与真正之爱却需要再次定位。高位盟约尚在才能提供同样的隔离。新的窗口仍然有限，重新接触混沌残留会留下代价，不能把失败的准备抹去。"
+category = "行动"
+pathway = "demoness"
+action = "阅读研究"
+condition = { "pathways" = ["demoness"], "sequence_at_most" = 1, "sequence_at_least" = 1, "flags_all" = ["魔女：最后窗口过期", "魔女：高位盟约有效"], "credentials_all" = ["魔女：成神仪轨就绪"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "重建自我定位并承担再次接触的风险"
+cost = { "cash" = 480, "spirituality" = 25 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 100 }
+success = { "text" = "新的镜界定位与自我凭物重新成立，三十日窗口再次开启。主材料仍是原来的份额，污染没有被刷新消失。", "effects" = [{ "add_items" = { "aux-demoness-love" = 1, "aux-demoness-half-mirror" = 1 }, "clear_flags" = ["魔女：最后窗口过期"], "set_flags" = ["魔女：最后窗口有效"], "pollution" = { "混沌海接触" = 10 }, "schedule_event" = "demoness-window-expiry", "schedule_delay" = 30 }] }
+failure = { "text" = "镜面无法同时回应，新的载体没有成立。你承受了接触的反噬，需要恢复以后重新考虑。", "effects" = [{ "stats" = { "失控负荷" = 500, "生命" = -10 } }] }
+
+[[events.choices]]
+text = "暂不重新开窗继续保管真实材料"
+success = { "text" = "你付出封存的费用，保留原有真实组成。没有新的窗口或辅材被记入，本次也没有成神准备成果。", "effects" = [] }
+cost = { "cash" = 48 }
+
+[[materials]]
+id = "demoness-9-main"
+name = "刺客非凡特性"
+role = "主材料"
+description = "一份已分离的刺客非凡特性，不含额外低阶组成。可替代原料方案：阴影毒花根须与蛇身怪鸟黑羽；择一，不叠加。由组织封存或黑市现货转移，实际购买受世界低阶储备限制。"
+pathway = "demoness"
+sequence = 9
+price_pence = 0
+shelf_life_days = 0
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-demoness" }]
+
+[[materials]]
+id = "demoness-8-main"
+name = "教唆者非凡特性"
+role = "主材料"
+description = "一份已分离的教唆者非凡特性，不含额外低阶组成。可替代原料方案：魔喉蜜䴕心脏与黑暗潜伏者毒囊；择一，不叠加。由组织封存或黑市现货转移，实际购买受世界低阶储备限制。"
+pathway = "demoness"
+sequence = 8
+price_pence = 0
+shelf_life_days = 0
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-demoness" }]
+
+[[materials]]
+id = "demoness-7-main"
+name = "女巫非凡特性"
+role = "主材料"
+description = "一份已分离的女巫非凡特性，不含额外低阶组成。可替代原料方案：黑渊魔鱼全部血液与玛瑙孔雀蛋；择一，不叠加。由组织封存或黑市现货转移，实际购买受世界低阶储备限制。"
+pathway = "demoness"
+sequence = 7
+price_pence = 0
+shelf_life_days = 0
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-demoness" }]
+
+[[materials]]
+id = "demoness-6-main"
+name = "欢愉非凡特性"
+role = "主材料"
+description = "一份已分离的欢愉非凡特性，不含额外低阶组成。可替代原料方案：魅欲女妖双眼与成年寡妇巨蛛丝腺；择一，不叠加。由组织封存或黑市现货转移，实际购买受世界低阶储备限制。"
+pathway = "demoness"
+sequence = 6
+price_pence = 0
+shelf_life_days = 0
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-demoness" }]
+
+[[materials]]
+id = "demoness-5-main"
+name = "痛苦非凡特性"
+role = "主材料"
+description = "一份已分离的痛苦非凡特性，不含额外低阶组成。可替代原料方案：花面蝙蝠头部与双尾黑蛇胆囊；择一，不叠加。由组织封存或黑市现货转移，实际购买受世界低阶储备限制。"
+pathway = "demoness"
+sequence = 5
+price_pence = 0
+shelf_life_days = 0
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-demoness" }]
+
+[[materials]]
+id = "demoness-4-main"
+name = "绝望非凡特性"
+role = "主材料"
+description = "一份已分离的绝望非凡特性，不含额外低阶组成。可替代原料方案：瘟疫母蛇毒囊与银色猎杀者结晶；择一，不叠加。原创具名封印物「泪痕圣匣」，由特里尔地下的灰纱封存室保管，一份绝望特性；两条路线同取这一份。"
+pathway = "demoness"
+sequence = 4
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "demoness-4-relic" }, { "kind" = "死亡回收", "target" = "demoness-4-recovery" }]
+
+[[materials]]
+id = "demoness-3-main"
+name = "不老非凡特性"
+role = "主材料"
+description = "一份已分离的不老非凡特性，不含额外低阶组成。可替代原料方案：镜神之心与蛇发女妖双眼；择一，不叠加。原创具名遗留「无冬镜棺」，由镜界无冬礼拜堂保管，一份不老特性；镜像不占第二份。"
+pathway = "demoness"
+sequence = 3
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "demoness-3-relic" }, { "kind" = "死亡回收", "target" = "demoness-3-recovery" }]
+
+[[materials]]
+id = "demoness-2-main"
+name = "灾难非凡特性"
+role = "主材料"
+description = "一份已分离的灾难非凡特性，不含额外低阶组成。可替代原料方案：资料提及莉莉丝头发的历史物品，本包不再生成该物；择一，不叠加。原创具名封印物「沉潮玻璃球」，由南大陆沉潮遗址保管，一份灾难特性；并非莉莉丝头发的复制物。"
+pathway = "demoness"
+sequence = 2
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "demoness-2-relic" }, { "kind" = "死亡回收", "target" = "demoness-2-recovery" }]
+
+[[materials]]
+id = "demoness-1-main"
+name = "末日非凡特性"
+role = "主材料"
+description = "一份已分离的末日非凡特性，不含额外低阶组成。可替代原料方案：仅使用真实末日特性；择一，不叠加。本包1349起点的三份末日均绑定原初魔女奇克，与唯一性共存；具体历史分配待原著复核。神位链第四步终结控制后，三份转入灰纱封存室的黑、白、无色三匣。两种交割路线合计只能领取三份。"
+pathway = "demoness"
+sequence = 1
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "demoness-1-relic" }, { "kind" = "死亡回收", "target" = "demoness-1-recovery" }]
+
+[[materials]]
+id = "demoness-uniqueness"
+name = "魔女唯一性"
+role = "主材料"
+description = "唯一的一份真实权柄，初始归奇克；神位链隔绝镜面召回后由灰纱封存室保管。白骨女像只是载体，镜像不是第二件。本包与三份末日一并交割一次。"
+pathway = "demoness"
+sequence = 0
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "demoness-1-relic" }, { "kind" = "死亡回收", "target" = "demoness-1-recovery" }]
+
+[[materials]]
+id = "aux-demoness-9-kit"
+name = "刺客辅材包"
+role = "辅助材料"
+description = "浓醋100毫升、阴影毒花花瓣三片、毛茛精油10滴及活蜘蛛一只。 资料支持原料名；组合包装、售价、保质期及非特性残留分离为原创游戏化。"
+price_pence = 60
+shelf_life_days = 30
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-demoness" }]
+
+[[materials]]
+id = "aux-demoness-8-kit"
+name = "教唆者辅材包"
+role = "辅助材料"
+description = "魔喉蜜䴕鸣管一个、蓝色曼陀罗汁液5滴、水蕨草粉末10克及未剥壳胡桃一枚；另配纯水100毫升。 资料支持原料名；组合包装、售价、保质期及非特性残留分离为原创游戏化。"
+price_pence = 120
+shelf_life_days = 30
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-demoness" }]
+
+[[materials]]
+id = "aux-demoness-7-kit"
+name = "女巫辅材包"
+role = "辅助材料"
+description = "金色曼陀罗汁液5滴、阴影蜥蜴鳞片三枚及水仙花汁液10滴；另配纯水80毫升。 资料支持原料名；组合包装、售价、保质期及非特性残留分离为原创游戏化。"
+price_pence = 180
+shelf_life_days = 30
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-demoness" }]
+
+[[materials]]
+id = "aux-demoness-6-kit"
+name = "欢愉辅材包"
+role = "辅助材料"
+description = "黑色曼陀罗汁液5滴、魅欲女妖残留全部毛发、费内波特苍蝇粉10克及真正木乃伊骨灰5克；另配纯水100毫升。 资料支持原料名；组合包装、售价、保质期及非特性残留分离为原创游戏化。"
+price_pence = 240
+shelf_life_days = 30
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-demoness" }]
+
+[[materials]]
+id = "aux-demoness-5-kit"
+name = "痛苦辅材包"
+role = "辅助材料"
+description = "花面蝙蝠血30毫升、重病人类血50毫升、双尾黑蛇尾尖一份及蓝臻尤加利精油10滴。血液仅为魔幻仪轨媒介。 资料支持原料名；组合包装、售价、保质期及非特性残留分离为原创游戏化。"
+price_pence = 300
+shelf_life_days = 30
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-demoness" }]
+
+[[materials]]
+id = "aux-demoness-4-kit"
+name = "绝望辅材包"
+role = "辅助材料"
+description = "瘟疫母蛇胆汁10毫升、银色猎杀者碎片三块、鲜槲寄生一枝以及分别死于不同瘟疫的七名死者血液各10毫升。 资料支持原料名；组合包装、售价、保质期及非特性残留分离为原创游戏化。"
+price_pence = 0
+shelf_life_days = 30
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "demoness-4-relic" }, { "kind" = "死亡回收", "target" = "demoness-4-recovery" }]
+
+[[materials]]
+id = "aux-demoness-3-kit"
+name = "不老辅材包"
+role = "辅助材料"
+description = "镜神碎片九枚、蛇发女妖血80毫升、一面超过五百年且有对应镜后区域的古董镜，以及溺死者肺中水22滴。 资料支持原料名；组合包装、售价、保质期及非特性残留分离为原创游戏化。"
+price_pence = 0
+shelf_life_days = 30
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "demoness-3-relic" }, { "kind" = "死亡回收", "target" = "demoness-3-recovery" }]
+
+[[materials]]
+id = "aux-demoness-2-kit"
+name = "灾难辅材包"
+role = "辅助材料"
+description = "丰饶大地土30克、当年初洪雨水100毫升、普通镜中世界碎片一块及一万份灾难死者诅咒；不拿特殊镜界碎片冒充。 资料支持原料名；组合包装、售价、保质期及非特性残留分离为原创游戏化。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "demoness-2-relic" }, { "kind" = "死亡回收", "target" = "demoness-2-recovery" }]
+
+[[materials]]
+id = "aux-demoness-1-kit"
+name = "末日辅材仪轨"
+role = "辅助材料"
+description = "无生机黑暗一片、天气术士血60毫升；同时绑定八十一名痴迷自身的实际见证者与一幕本人制造且持续的末日场景。非人口物品化，作为不可交易的调配履约记录；映射为物品是原创游戏化。 资料支持原料名；组合包装、售价、保质期及非特性残留分离为原创游戏化。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "demoness-1-ritual" }]
+
+[[materials]]
+id = "aux-demoness-love"
+name = "半实半虚的真正之爱"
+role = "辅助材料"
+description = "源于晋升者自身且真实存在的爱，借已成立的高位镜术转为半实半虚；不是买来的爱情，也不强迫某人爱上自己。 由成神仪式一次性产出，实体化接口为原创游戏化且尺度不缩水。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "demoness-apotheosis" }]
+
+[[materials]]
+id = "aux-demoness-half-mirror"
+name = "半个镜中世界的仪式承接"
+role = "辅助材料"
+description = "必须实际承接半个镜中世界的整体仪式条件；此唯一凭物记录支配与承接，不代表一块镜片可以替代半个世界。 由成神仪式一次性产出，实体化接口为原创游戏化且尺度不缩水。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "demoness-apotheosis" }]
+
+[[materials]]
+id = "demoness-relief-deed"
+name = "镜灾善后履约原件"
+role = "普通物品"
+description = "特里尔灰纱街区一次地区服务的独占交付凭物；盟约建立时消费。复印件不能再次付款。"
+tradable = false
+price_pence = 0
+shelf_life_days = 0
+channels = []
+
+[[materials]]
+id = "demoness-throne-proof-1"
+name = "魔女争夺第1步回执"
+role = "普通物品"
+description = "本步真实行动完成才产生的不可交易回执；阶段末尾消耗，失败或改选不会凭空推进。"
+tradable = false
+price_pence = 0
+shelf_life_days = 0
+channels = []
+
+[[materials]]
+id = "demoness-throne-proof-2"
+name = "魔女争夺第2步回执"
+role = "普通物品"
+description = "本步真实行动完成才产生的不可交易回执；阶段末尾消耗，失败或改选不会凭空推进。"
+tradable = false
+price_pence = 0
+shelf_life_days = 0
+channels = []
+
+[[materials]]
+id = "demoness-throne-proof-3"
+name = "魔女争夺第3步回执"
+role = "普通物品"
+description = "本步真实行动完成才产生的不可交易回执；阶段末尾消耗，失败或改选不会凭空推进。"
+tradable = false
+price_pence = 0
+shelf_life_days = 0
+channels = []
+
+[[materials]]
+id = "demoness-throne-proof-4"
+name = "魔女争夺第4步回执"
+role = "普通物品"
+description = "本步真实行动完成才产生的不可交易回执；阶段末尾消耗，失败或改选不会凭空推进。"
+tradable = false
+price_pence = 0
+shelf_life_days = 0
+channels = []
+
+[[materials]]
+id = "demoness-throne-proof-5"
+name = "魔女争夺第5步回执"
+role = "普通物品"
+description = "本步真实行动完成才产生的不可交易回执；阶段末尾消耗，失败或改选不会凭空推进。"
+tradable = false
+price_pence = 0
+shelf_life_days = 0
+channels = []
+
+[[materials]]
+id = "demoness-throne-proof-6"
+name = "魔女争夺第6步回执"
+role = "普通物品"
+description = "本步真实行动完成才产生的不可交易回执；阶段末尾消耗，失败或改选不会凭空推进。"
+tradable = false
+price_pence = 0
+shelf_life_days = 0
+channels = []
+
+[[formulas]]
+id = "demoness-9"
+pathway = "demoness"
+sequence = 9
+main = { "demoness-9-main" = 1 }
+auxiliary = { "aux-demoness-9-kit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-demoness" }]
+kind = "魔药配方"
+note = "原料名与仪式参考作者2025-06-23补充中文转存，原帖及正文待复核；主材料采用同序列特性替代，辅材组合包与计量接口为原创游戏化配方。封闭玻璃容器调配，实际内容必须齐全；水按该配方所列毫升取一份共享蒸馏水。 本阶不需要仪式。"
+
+[[formulas]]
+id = "demoness-8"
+pathway = "demoness"
+sequence = 8
+main = { "demoness-8-main" = 1 }
+auxiliary = { "aux-demoness-8-kit" = 1, "aux-distilled-water" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-demoness" }]
+kind = "魔药配方"
+note = "原料名与仪式参考作者2025-06-23补充中文转存，原帖及正文待复核；主材料采用同序列特性替代，辅材组合包与计量接口为原创游戏化配方。封闭玻璃容器调配，实际内容必须齐全；水按该配方所列毫升取一份共享蒸馏水。 本阶不需要仪式。"
+
+[[formulas]]
+id = "demoness-7"
+pathway = "demoness"
+sequence = 7
+main = { "demoness-7-main" = 1 }
+auxiliary = { "aux-demoness-7-kit" = 1, "aux-distilled-water" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-demoness" }]
+kind = "魔药配方"
+note = "原料名与仪式参考作者2025-06-23补充中文转存，原帖及正文待复核；主材料采用同序列特性替代，辅材组合包与计量接口为原创游戏化配方。封闭玻璃容器调配，实际内容必须齐全；水按该配方所列毫升取一份共享蒸馏水。 本阶不需要仪式。"
+
+[[formulas]]
+id = "demoness-6"
+pathway = "demoness"
+sequence = 6
+main = { "demoness-6-main" = 1 }
+auxiliary = { "aux-demoness-6-kit" = 1, "aux-distilled-water" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-demoness" }]
+kind = "魔药配方"
+note = "原料名与仪式参考作者2025-06-23补充中文转存，原帖及正文待复核；主材料采用同序列特性替代，辅材组合包与计量接口为原创游戏化配方。封闭玻璃容器调配，实际内容必须齐全；水按该配方所列毫升取一份共享蒸馏水。 本阶不需要仪式。"
+
+[[formulas]]
+id = "demoness-5"
+pathway = "demoness"
+sequence = 5
+main = { "demoness-5-main" = 1 }
+auxiliary = { "aux-demoness-5-kit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-demoness" }]
+kind = "魔药配方"
+note = "原料名与仪式参考作者2025-06-23补充中文转存，原帖及正文待复核；主材料采用同序列特性替代，辅材组合包与计量接口为原创游戏化配方。封闭玻璃容器调配，实际内容必须齐全；水按该配方所列毫升取一份共享蒸馏水。"
+ritual = "demoness-5-ritual"
+
+[[formulas]]
+id = "demoness-4"
+pathway = "demoness"
+sequence = 4
+main = { "demoness-4-main" = 1 }
+auxiliary = { "aux-demoness-4-kit" = 1 }
+channels = [{ "kind" = "组织兑换", "target" = "faction-demoness" }, { "kind" = "遗迹项目", "target" = "demoness-4-relic" }]
+kind = "魔药配方"
+note = "原料名与仪式参考作者2025-06-23补充中文转存，原帖及正文待复核；主材料采用同序列特性替代，辅材组合包与计量接口为原创游戏化配方。封闭玻璃容器调配，实际内容必须齐全；水按该配方所列毫升取一份共享蒸馏水。"
+ritual = "demoness-4-ritual"
+
+[[formulas]]
+id = "demoness-3"
+pathway = "demoness"
+sequence = 3
+main = { "demoness-3-main" = 1 }
+auxiliary = { "aux-demoness-3-kit" = 1 }
+channels = [{ "kind" = "组织兑换", "target" = "faction-demoness" }, { "kind" = "遗迹项目", "target" = "demoness-3-relic" }]
+kind = "魔药配方"
+note = "原料名与仪式参考作者2025-06-23补充中文转存，原帖及正文待复核；主材料采用同序列特性替代，辅材组合包与计量接口为原创游戏化配方。封闭玻璃容器调配，实际内容必须齐全；水按该配方所列毫升取一份共享蒸馏水。"
+ritual = "demoness-3-ritual"
+
+[[formulas]]
+id = "demoness-2"
+pathway = "demoness"
+sequence = 2
+main = { "demoness-2-main" = 1 }
+auxiliary = { "aux-demoness-2-kit" = 1 }
+channels = [{ "kind" = "组织兑换", "target" = "faction-demoness" }, { "kind" = "遗迹项目", "target" = "demoness-2-relic" }]
+kind = "魔药配方"
+note = "原料名与仪式参考作者2025-06-23补充中文转存，原帖及正文待复核；主材料采用同序列特性替代，辅材组合包与计量接口为原创游戏化配方。封闭玻璃容器调配，实际内容必须齐全；水按该配方所列毫升取一份共享蒸馏水。"
+ritual = "demoness-2-ritual"
+
+[[formulas]]
+id = "demoness-1"
+pathway = "demoness"
+sequence = 1
+main = { "demoness-1-main" = 1 }
+auxiliary = { "aux-demoness-1-kit" = 1 }
+channels = [{ "kind" = "组织兑换", "target" = "faction-demoness" }, { "kind" = "遗迹项目", "target" = "demoness-1-relic" }]
+kind = "魔药配方"
+note = "原料名与仪式参考作者2025-06-23补充中文转存，原帖及正文待复核；主材料采用同序列特性替代，辅材组合包与计量接口为原创游戏化配方。封闭玻璃容器调配，实际内容必须齐全；水按该配方所列毫升取一份共享蒸馏水。 八十一名见证者保持独立主体，不被交易或消耗；提交的是该次仪轨绑定。"
+ritual = "demoness-1-ritual"
+
+[[formulas]]
+id = "demoness-0"
+pathway = "demoness"
+sequence = 0
+main = { "demoness-1-main" = 2, "demoness-uniqueness" = 1 }
+auxiliary = { "aux-demoness-love" = 1, "aux-demoness-half-mirror" = 1 }
+channels = [{ "kind" = "组织兑换", "target" = "faction-demoness" }, { "kind" = "遗迹项目", "target" = "demoness-1-relic" }]
+kind = "魔药配方"
+note = "原料名与仪式参考作者2025-06-23补充中文转存，原帖及正文待复核；主材料采用同序列特性替代，辅材组合包与计量接口为原创游戏化配方。封闭玻璃容器调配，实际内容必须齐全；水按该配方所列毫升取一份共享蒸馏水。 玩家自身已有一份末日，main另付两份与唯一性；三份总量不增加。"
+ritual = "demoness-apotheosis"
+
+[[projects]]
+id = "demoness-4-relic"
+name = "泪痕圣匣：遗迹启封"
+category = "材料搜寻"
+description = "原创游戏化双路线，共享一件具名遗物。灰纱封存室保管一份特性，镜中副本不另记物质；全项目只能领取一次。"
+pathway = "demoness"
+entry = { "sequence_at_most" = 5, "locations" = ["trier"], "flags_none" = ["魔女：4阶封存物已交割"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "demoness-4-main" = 1, "aux-demoness-4-kit" = 1 }, "set_flags" = ["魔女：4阶封存物已交割"], "knowledge" = { "demoness-4" = "已验证" } }, { "set_flags" = ["传承解锁：完成低中阶遗址调查"] }]
+
+[[projects.stages]]
+name = "锁定同一实物"
+days = 1
+text = "查证灰纱封存室保管的泪痕圣匣；沿旧目录定位封印室。"
+
+[[projects.stages]]
+name = "准备接近与隔离"
+days = 7
+text = "登记现实坐标和镜面坐标，只为同一份实物准备容器；复合低阶残留由封存室保留。"
+upfront = { "cash" = 120, "spirituality" = 5 }
+
+[[projects.stages]]
+name = "解除遗迹封锁"
+days = 1
+text = "核对符记后拆解外层封锁，失败不会获得特性。"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 6 }, "heat" = 10 }]
+
+[[projects.stages]]
+name = "核验与唯一交割"
+days = 1
+text = "泪痕圣匣中的一份序列4特性从灰纱封存室转给你；另一条路线即刻失效。封存的辅材另行列账。"
+start = { "flags_none" = ["魔女：4阶封存物已交割"] }
+final = { "spirituality" = 8 }
+
+[[projects]]
+id = "demoness-4-recovery"
+name = "泪痕圣匣：遗赠回收"
+category = "材料搜寻"
+description = "原创游戏化双路线，共享一件具名遗物。灰纱封存室保管一份特性，镜中副本不另记物质；全项目只能领取一次。"
+pathway = "demoness"
+entry = { "sequence_at_most" = 5, "locations" = ["trier"], "flags_none" = ["魔女：4阶封存物已交割"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "demoness-4-main" = 1, "aux-demoness-4-kit" = 1 }, "set_flags" = ["魔女：4阶封存物已交割"], "knowledge" = { "demoness-4" = "已验证" } }, { "set_flags" = ["传承解锁：完成低中阶遗址调查"] }]
+
+[[projects.stages]]
+name = "锁定同一实物"
+days = 1
+text = "查证灰纱封存室保管的泪痕圣匣；查验已故保管者薇拉·塞恩的遗嘱与实际终结记录。薇拉为原创，物品仍在封存室，并非额外尸体掉落。"
+
+[[projects.stages]]
+name = "准备接近与隔离"
+days = 7
+text = "登记现实坐标和镜面坐标，只为同一份实物准备容器；复合低阶残留由封存室保留。"
+upfront = { "cash" = 120, "spirituality" = 5 }
+
+[[projects.stages]]
+name = "履行遗嘱交接"
+days = 1
+text = "为保管者完成遗留收殓义务后核对移交文书，不把镜中遗像当作死亡证明。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 6 }, "heat" = 0 }]
+
+[[projects.stages]]
+name = "核验与唯一交割"
+days = 1
+text = "泪痕圣匣中的一份序列4特性从灰纱封存室转给你；另一条路线即刻失效。封存的辅材另行列账。"
+start = { "flags_none" = ["魔女：4阶封存物已交割"] }
+final = { "spirituality" = 8 }
+
+[[projects]]
+id = "demoness-3-relic"
+name = "无冬镜棺：遗迹启封"
+category = "材料搜寻"
+description = "原创游戏化双路线，共享一件具名遗物。无冬礼拜堂保管一份特性，镜中副本不另记物质；全项目只能领取一次。"
+pathway = "demoness"
+entry = { "sequence_at_most" = 4, "locations" = ["trier"], "flags_none" = ["魔女：3阶封存物已交割"], "abilities_any" = ["镜界往返"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "demoness-3-main" = 1, "aux-demoness-3-kit" = 1 }, "set_flags" = ["魔女：3阶封存物已交割"], "knowledge" = { "demoness-3" = "已验证" } }]
+
+[[projects.stages]]
+name = "锁定同一实物"
+days = 1
+text = "查证无冬礼拜堂保管的无冬镜棺；沿旧目录定位封印室。"
+
+[[projects.stages]]
+name = "准备接近与隔离"
+days = 7
+text = "登记现实坐标和镜面坐标，只为同一份实物准备容器；复合低阶残留由封存室保留。"
+upfront = { "cash" = 120, "spirituality" = 5 }
+
+[[projects.stages]]
+name = "解除遗迹封锁"
+days = 1
+text = "核对符记后拆解外层封锁，失败不会获得特性。"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 6 }, "heat" = 10 }]
+
+[[projects.stages]]
+name = "核验与唯一交割"
+days = 1
+text = "无冬镜棺中的一份序列3特性从无冬礼拜堂转给你；另一条路线即刻失效。封存的辅材另行列账。"
+start = { "flags_none" = ["魔女：3阶封存物已交割"] }
+final = { "spirituality" = 8 }
+
+[[projects]]
+id = "demoness-3-recovery"
+name = "无冬镜棺：遗赠回收"
+category = "材料搜寻"
+description = "原创游戏化双路线，共享一件具名遗物。无冬礼拜堂保管一份特性，镜中副本不另记物质；全项目只能领取一次。"
+pathway = "demoness"
+entry = { "sequence_at_most" = 4, "locations" = ["trier"], "flags_none" = ["魔女：3阶封存物已交割"], "abilities_any" = ["镜界往返"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "demoness-3-main" = 1, "aux-demoness-3-kit" = 1 }, "set_flags" = ["魔女：3阶封存物已交割"], "knowledge" = { "demoness-3" = "已验证" } }]
+
+[[projects.stages]]
+name = "锁定同一实物"
+days = 1
+text = "查证无冬礼拜堂保管的无冬镜棺；查验已故保管者薇拉·塞恩的遗嘱与实际终结记录。薇拉为原创，物品仍在封存室，并非额外尸体掉落。"
+
+[[projects.stages]]
+name = "准备接近与隔离"
+days = 7
+text = "登记现实坐标和镜面坐标，只为同一份实物准备容器；复合低阶残留由封存室保留。"
+upfront = { "cash" = 120, "spirituality" = 5 }
+
+[[projects.stages]]
+name = "履行遗嘱交接"
+days = 1
+text = "为保管者完成遗留收殓义务后核对移交文书，不把镜中遗像当作死亡证明。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 6 }, "heat" = 0 }]
+
+[[projects.stages]]
+name = "核验与唯一交割"
+days = 1
+text = "无冬镜棺中的一份序列3特性从无冬礼拜堂转给你；另一条路线即刻失效。封存的辅材另行列账。"
+start = { "flags_none" = ["魔女：3阶封存物已交割"] }
+final = { "spirituality" = 8 }
+
+[[projects]]
+id = "demoness-2-relic"
+name = "沉潮玻璃球：遗迹启封"
+category = "材料搜寻"
+description = "原创游戏化双路线，共享一件具名遗物。沉潮遗址保管一份特性，镜中副本不另记物质；全项目只能领取一次。"
+pathway = "demoness"
+entry = { "sequence_at_most" = 3, "locations" = ["south-continent"], "flags_none" = ["魔女：2阶封存物已交割"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "demoness-2-main" = 1, "aux-demoness-2-kit" = 1 }, "set_flags" = ["魔女：2阶封存物已交割"], "knowledge" = { "demoness-2" = "已验证" } }]
+
+[[projects.stages]]
+name = "锁定同一实物"
+days = 1
+text = "查证沉潮遗址保管的沉潮玻璃球；沿旧目录定位封印室。"
+
+[[projects.stages]]
+name = "准备接近与隔离"
+days = 7
+text = "登记现实坐标和镜面坐标，只为同一份实物准备容器；复合低阶残留由封存室保留。"
+upfront = { "cash" = 120, "spirituality" = 5 }
+
+[[projects.stages]]
+name = "解除遗迹封锁"
+days = 1
+text = "核对符记后拆解外层封锁，失败不会获得特性。"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 6 }, "heat" = 10 }]
+
+[[projects.stages]]
+name = "核验与唯一交割"
+days = 1
+text = "沉潮玻璃球中的一份序列2特性从沉潮遗址转给你；另一条路线即刻失效。封存的辅材另行列账。"
+start = { "flags_none" = ["魔女：2阶封存物已交割"] }
+final = { "spirituality" = 8 }
+
+[[projects]]
+id = "demoness-2-recovery"
+name = "沉潮玻璃球：遗赠回收"
+category = "材料搜寻"
+description = "原创游戏化双路线，共享一件具名遗物。沉潮遗址保管一份特性，镜中副本不另记物质；全项目只能领取一次。"
+pathway = "demoness"
+entry = { "sequence_at_most" = 3, "locations" = ["south-continent"], "flags_none" = ["魔女：2阶封存物已交割"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "demoness-2-main" = 1, "aux-demoness-2-kit" = 1 }, "set_flags" = ["魔女：2阶封存物已交割"], "knowledge" = { "demoness-2" = "已验证" } }]
+
+[[projects.stages]]
+name = "锁定同一实物"
+days = 1
+text = "查证沉潮遗址保管的沉潮玻璃球；查验已故保管者薇拉·塞恩的遗嘱与实际终结记录。薇拉为原创，物品仍在封存室，并非额外尸体掉落。"
+
+[[projects.stages]]
+name = "准备接近与隔离"
+days = 7
+text = "登记现实坐标和镜面坐标，只为同一份实物准备容器；复合低阶残留由封存室保留。"
+upfront = { "cash" = 120, "spirituality" = 5 }
+
+[[projects.stages]]
+name = "履行遗嘱交接"
+days = 1
+text = "为保管者完成遗留收殓义务后核对移交文书，不把镜中遗像当作死亡证明。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 6 }, "heat" = 0 }]
+
+[[projects.stages]]
+name = "核验与唯一交割"
+days = 1
+text = "沉潮玻璃球中的一份序列2特性从沉潮遗址转给你；另一条路线即刻失效。封存的辅材另行列账。"
+start = { "flags_none" = ["魔女：2阶封存物已交割"] }
+final = { "spirituality" = 8 }
+
+[[projects]]
+id = "demoness-relief"
+name = "灰纱街区的灾祸善后"
+category = "锚群建立"
+description = "原创游戏化庇护项目。对象为特里尔灰纱街区的一千名现存受灾居民；确认独立认同后仅登记一次，正本用于交换高位隔离。"
+pathway = "demoness"
+entry = { "pathways" = ["demoness"], "sequence_at_most" = 4, "locations" = ["trier"] }
+abandonable = true
+repeatable = false
+success = [{ "anchor_people" = 1000, "add_items" = { "demoness-relief-deed" = 1 }, "credentials" = ["魔女：地区灾祸善后"], "faction_trust" = { "faction-evernight" = 10, "faction-steam" = 10 } }]
+
+[[projects.stages]]
+name = "建立真实指向"
+days = 7
+text = "向居民说明实际救援者和能力边界，拒绝把强制魅惑视为信仰。"
+completion = [{ "region_state" = { "秩序" = 1 } }]
+
+[[projects.stages]]
+name = "履行地区善后"
+days = 30
+text = "修复避难设施并处理遗留镜灾；服务发生在同一个地区，不凭支票声称救援了另一大陆。"
+upfront = { "cash" = 12000 }
+final = { "cash" = 12000 }
+completion = [{ "region_state" = { "污染" = -5, "供应" = 5 } }]
+
+[[projects.stages]]
+name = "确认自主认同"
+days = 7
+text = "由独立代表见证持续庇护，居民保留拒绝信仰的自由。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 5 } }]
+
+[[projects]]
+id = "demoness-throne"
+name = "镜里镜外的空座"
+category = "神位争夺"
+description = "按第七篇魔女六步蓝图的原创争夺分支。高位盟友是黑夜女神或蒸汽与机械之神，代理只封闭实际镜面，弑神由真神完成；调查双渠道共享同一批资源。第五步后可暂停晋升，最后窗口由玩家主动开启。"
+pathway = "demoness"
+entry = { "sequence_at_most" = 4 }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["神位空缺：demoness"] }]
+
+[[projects.stages]]
+name = "现实与镜中的同一份额"
+days = 7
+text = "灰纱目录记着奇克持有的三份末日与唯一性，镜中账本却把同一物品写成六件。塞琳愿意帮你核对页码，教派内部也有人出售旧抄本。你要确认的不是数字好看，而是每份组成在现实与镜面之间究竟归谁持有。"
+start = {  }
+event = "demoness-throne-step-1"
+final = { "items" = { "demoness-throne-proof-1" = 1 } }
+credential = "魔女：四项资源定位"
+
+[[projects.stages]]
+name = "复生所依的镜面"
+days = 7
+text = "两面古镜通向同一处祭坛，背面的名字却并不相同。一面用于转移，一面承载复生指向。切碎玻璃未必能截断后手。独立记录已经摆在桌上，你可以沿教派的文书追查，也可以逐项核对封存室实际留下的仪轨。"
+start = { "credentials_all" = ["魔女：四项资源定位"] }
+event = "demoness-throne-step-2"
+final = { "items" = { "demoness-throne-proof-2" = 1 } }
+credential = "魔女：复生后手确证"
+
+[[projects.stages]]
+name = "有代价的神性隔离"
+days = 7
+text = "灰纱街区的救援原件摆在神龛前。黑夜教会提出以隐秘隔离奇克的退路，蒸汽教会则愿建立由神性维持的封闭容器。两方均要求你承担居民善后，并保留监督污染的权利。原件只能交付一次，盟约不等于无条件馈赠。"
+start = { "credentials_all" = ["魔女：复生后手确证", "魔女：地区灾祸善后"], "items_all" = ["demoness-relief-deed"] }
+event = "demoness-throne-step-3"
+final = { "items" = { "demoness-throne-proof-3" = 1 } }
+credential = "魔女：高位隔离盟约"
+
+[[projects.stages]]
+name = "封闭登记过的退路"
+days = 30
+text = "奇克的复生镜面已经逐一登记，高位盟友按约隔绝了外侧联系。你只负责在指定窗口封闭内侧的返回端，正面对抗由神灵执行。漏掉一面镜子便不能宣告终结；即使行动失败，盟约也不会把你的潜入变成自动成功。"
+start = { "credentials_all" = ["魔女：高位隔离盟约"], "flags_all" = ["魔女：高位盟约有效"], "any_of" = [{ "sequence_at_most" = 2 }, { "credentials_all" = ["魔女：圣者代理资格"] }] }
+event = "demoness-throne-step-4"
+final = { "items" = { "demoness-throne-proof-4" = 1 } }
+credential = "魔女：镜面退路已封"
+
+[[projects.stages]]
+name = "镜像之外的真实交接"
+days = 1
+text = "封闭结束后，灰纱封存室收到黑、白、无色三匣与唯一性载体。镜面里每件都有倒影，现实称量却没有增加。盟约要求核实奇克的召回确已中断，再签署交割权。保管人会等待你完成下一阶准备，但不会再造任何份额。"
+start = { "credentials_all" = ["魔女：镜面退路已封"], "flags_all" = ["魔女：奇克控制已解除"] }
+event = "demoness-throne-step-5"
+final = { "items" = { "demoness-throne-proof-5" = 1 } }
+credential = "魔女：三份末日待交割"
+
+[[projects.stages]]
+name = "灾祸与自我的窗口"
+days = 1
+text = "你已取得末日之位，完成成神仪轨的准备，并把真正的爱留作自我定位。镜界的整体承接仍在持续，灾祸留下的裂口也尚未闭合。高位盟友允许你主动开启最后窗口；三十日过去后，必须重新校准入口与自我，不能靠旧纸条继续。"
+start = { "credentials_all" = ["魔女：三份末日待交割", "魔女：成神仪轨就绪"], "pathways" = ["demoness"], "sequence_at_most" = 1, "sequence_at_least" = 1, "items_all" = ["demoness-1-main", "demoness-uniqueness", "aux-demoness-love", "aux-demoness-half-mirror"], "stats_min" = { "人性" = 20 } }
+event = "demoness-throne-step-6"
+final = { "items" = { "demoness-throne-proof-6" = 1 } }
+credential = "魔女：最后窗口已开启"
+
+[[projects]]
+id = "demoness-1-relic"
+name = "四匣交割：遗迹封存线"
+category = "材料搜寻"
+description = "四匣中的三份末日与唯一性全部源自奇克；核验遗迹出口的保管链。两条路线只交割一次，不复制特性或唯一性。"
+pathway = "demoness"
+entry = { "sequence_at_most" = 4, "credentials_all" = ["魔女：三份末日待交割"], "flags_none" = ["魔女：末日与唯一性已交割"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "demoness-1-main" = 3, "demoness-uniqueness" = 1 }, "set_flags" = ["魔女：末日与唯一性已交割"], "knowledge" = { "demoness-1" = "已验证", "demoness-0" = "已验证" } }]
+
+[[projects.stages]]
+name = "核对四匣"
+days = 1
+text = "灰纱封存室出示黑、白、无色三匣与唯一性匣；原初占有记录已经注销。"
+
+[[projects.stages]]
+name = "准备净隔离容器"
+days = 7
+text = "保管员只隔离可分离的残留，不声称净化抹掉全部神性风险。"
+upfront = { "cash" = 120, "spirituality" = 10 }
+
+[[projects.stages]]
+name = "核验唯一归属"
+days = 1
+text = "比对镜面与现实，任何一份缺席即不通过，不凭拟像补齐。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 150 } }]
+
+[[projects.stages]]
+name = "接管四项真实组成"
+days = 1
+text = "实际交付三份末日和唯一性。玩家将其中一份用于序列一，另两份留给序列零；镜中不再保留可领取副本。"
+start = { "flags_none" = ["魔女：末日与唯一性已交割"] }
+
+[[projects]]
+id = "demoness-1-recovery"
+name = "四匣交割：神陨回收线"
+category = "材料搜寻"
+description = "四匣中的三份末日与唯一性全部源自奇克；核验神陨后凝聚与终结记录。两条路线只交割一次，不复制特性或唯一性。"
+pathway = "demoness"
+entry = { "sequence_at_most" = 4, "credentials_all" = ["魔女：三份末日待交割"], "flags_none" = ["魔女：末日与唯一性已交割"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "demoness-1-main" = 3, "demoness-uniqueness" = 1 }, "set_flags" = ["魔女：末日与唯一性已交割"], "knowledge" = { "demoness-1" = "已验证", "demoness-0" = "已验证" } }]
+
+[[projects.stages]]
+name = "核对四匣"
+days = 1
+text = "灰纱封存室出示黑、白、无色三匣与唯一性匣；原初占有记录已经注销。"
+
+[[projects.stages]]
+name = "准备净隔离容器"
+days = 7
+text = "保管员只隔离可分离的残留，不声称净化抹掉全部神性风险。"
+upfront = { "cash" = 120, "spirituality" = 10 }
+
+[[projects.stages]]
+name = "核验唯一归属"
+days = 1
+text = "比对镜面与现实，任何一份缺席即不通过，不凭拟像补齐。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 150 } }]
+
+[[projects.stages]]
+name = "接管四项真实组成"
+days = 1
+text = "实际交付三份末日和唯一性。玩家将其中一份用于序列一，另两份留给序列零；镜中不再保留可领取副本。"
+start = { "flags_none" = ["魔女：末日与唯一性已交割"] }
+
+[[projects]]
+id = "demoness-5-ritual"
+name = "火刑架上的一刻钟"
+category = "晋升仪式"
+description = "资料支持：不用替身，在火刑架上焚烧十五分钟，存活且未疯。真实火刑仅用抽象状态结算，不提供现实操作细节；准备与恢复按天，不把一刻钟误作十五天。"
+pathway = "demoness"
+entry = { "pathways" = ["demoness"], "sequence_at_most" = 6 }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["魔女：本体火刑一刻钟"] }]
+
+[[projects.stages]]
+name = "确认本体与救护"
+days = 1
+text = "核验参与者就是本人，禁止镜替身代受；准备服药后的救护位置。"
+upfront = { "cash" = 120 }
+
+[[projects.stages]]
+name = "真实承受十五分钟"
+days = 1
+text = "本体在十五分钟内经历焚烧；生命与理智门槛不足不得开始，未达成者不能取得仪式成果。"
+start = { "stats_min" = { "生命" = 55, "人性" = 15 }, "stats_max" = { "失控负荷" = 5000 } }
+final = { "life" = 35 }
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 60 }
+failure = [{ "stats" = { "生命" = -10, "失控负荷" = 400 } }]
+uninterruptible = true
+
+[[projects]]
+id = "demoness-4-ritual"
+name = "三万人之外的绝望"
+category = "晋升仪式"
+description = "资料支持：让超过三万人卷入剧烈瘟疫，痛苦与绝望增强效果。本包固定三万零一百名受波及居民，不能用救灾或演习替代；不提供现实致疫操作。玩家可放弃或转途径。三阶段的名册与后果为原创游戏化。"
+pathway = "demoness"
+entry = { "pathways" = ["demoness"], "sequence_at_most" = 5, "locations" = ["trier"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "核定实际人群"
+days = 7
+text = "核对三万零一百名处在同一超自然联系中的居民；未启动前仍可离开。"
+upfront = { "cash" = 240 }
+
+[[projects.stages]]
+name = "让灾难真实发生"
+days = 7
+text = "在虚构超自然瘟疫中使名册人群实际受灾，按地区污染、供应和秩序结算；不将模拟当作实践。"
+upfront = { "spirituality" = 20 }
+completion = [{ "region_state" = { "污染" = 20, "供应" = -20, "秩序" = -15 }, "stats" = { "人性" = -8 }, "heat" = 30, "faction_trust" = { "faction-evernight" = -15 } }]
+
+[[projects.stages]]
+name = "承受绝望的回流"
+days = 1
+text = "受害者的痛苦与绝望经实际联系回流；你必须仍能辨认自己的身份，仪式不承诺伤者获救。"
+start = { "stats_min" = { "人性" = 10 } }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 600 } }]
+credential = "魔女：三万零一百人瘟疫"
+
+[[projects]]
+id = "demoness-3-ritual"
+name = "与镜中的自己和解"
+category = "晋升仪式"
+description = "资料支持的三种方法为仅凭自身奴役、使镜中自我真心迷恋、或与其和解；本包选和解路线。不得让高位盟友代替本人说服，不以普通倒影冒充镜中人。"
+pathway = "demoness"
+entry = { "pathways" = ["demoness"], "sequence_at_most" = 4, "abilities_any" = ["镜界往返"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "找到自己的镜中人"
+days = 7
+text = "沿有真实两端的通路查验私人记忆，找到相互对应的两个主体。"
+upfront = { "spirituality" = 10 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 6 } }]
+
+[[projects.stages]]
+name = "仅以自身面对分歧"
+days = 7
+text = "让镜中自我陈述愿望，由本人答复；不使用外来精神控制或替身承诺。"
+upfront = { "spirituality" = 10 }
+
+[[projects.stages]]
+name = "确认双方真实和解"
+days = 1
+text = "双方独立表达和解并确认共同记忆。未和解则维持原关系，不把检定失败写成强制归顺。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 300 } }]
+credential = "魔女：镜中自我和解"
+
+[[projects]]
+id = "demoness-2-ritual"
+name = "席卷大陆的灾难"
+category = "晋升仪式"
+description = "资料支持：作为参与者制造影响整片大陆的灾难，并在灾难中晋升。原创分支为神性盟约下切断贯穿北大陆的敌对灾祸网络，行动本身诱发持续灾难；不能以一次地方事故替代。三地阶段分别实际结算，并保留共同灾难联系。"
+pathway = "demoness"
+entry = { "pathways" = ["demoness"], "sequence_at_most" = 3, "credentials_all" = ["魔女：高位隔离盟约"], "flags_all" = ["魔女：高位盟约有效"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "因蒂斯的断裂"
+days = 7
+text = "本人参与切断特里尔地区的一处真实灾祸支点，灾害进入共同网络。"
+start = { "locations" = ["trier"] }
+upfront = { "spirituality" = 15 }
+completion = [{ "region_state" = { "污染" = 10, "供应" = -10, "秩序" = -8 } }]
+
+[[projects.stages]]
+name = "鲁恩的连锁灾害"
+days = 7
+text = "本人赴贝克兰德继续参与共同网络的断裂；灾难已经跨越地区并伤及沿线居民。"
+start = { "locations" = ["backlund"] }
+upfront = { "spirituality" = 15 }
+completion = [{ "region_state" = { "污染" = 10, "供应" = -10, "秩序" = -8 }, "stats" = { "人性" = -4 } }]
+
+[[projects.stages]]
+name = "贯穿大陆的灾难仍在持续"
+days = 7
+text = "本人在费萨克边境完成第三支点行动，神性同盟确认共同灾难经交通、气候与镜面联系覆盖整片北大陆；此时才构成晋升窗口。"
+start = { "locations" = ["feysac-border"] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 500 } }]
+completion = [{ "region_state" = { "污染" = 10, "供应" = -10, "秩序" = -8 }, "set_flags" = ["魔女：大陆灾难持续"] }]
+credential = "魔女：大陆灾难参与者"
+
+[[projects]]
+id = "demoness-1-ritual"
+name = "神陨过程中的末日"
+category = "晋升仪式"
+description = "资料支持三选一：纪元尾声或开端、末日前兆和过程、自己参与之事导致神陨。本包绑定神位链中的本人参与与奇克神陨引发的持续末日过程，不要求先到序列一。辅材的八十一名见证者不等同锚群，不凭强制痴迷发放信仰人数。"
+pathway = "demoness"
+entry = { "pathways" = ["demoness"], "sequence_at_most" = 2, "credentials_all" = ["魔女：神陨末日过程"], "flags_all" = ["魔女：奇克控制已解除"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["魔女：神陨过程晋升准备"], "add_items" = { "aux-demoness-1-kit" = 1 } }]
+
+[[projects.stages]]
+name = "进入真实神陨余波"
+days = 1
+text = "核验自己的行动确为奇克陨落的因果一环；末日过程仍在继续，不以预言或演出代替。"
+upfront = { "spirituality" = 15 }
+
+[[projects.stages]]
+name = "凑齐特殊辅材与实际对象"
+days = 7
+text = "盟友交付天气术士自愿提供的血60毫升；收集无生机黑暗，绑定八十一名痴迷自身的成人见证者，并由本人维持一幕末日场景。人物仍各有主体，非交易库存。"
+upfront = { "cash" = 480, "spirituality" = 20 }
+completion = [{ "region_state" = { "污染" = 3, "供应" = -3 }, "stats" = { "人性" = -2 } }]
+
+[[projects.stages]]
+name = "确认过程与自我同时成立"
+days = 1
+text = "核验末日场景持续、见证者在场及自我认知有效；这只是服药准备，不直接给予末日序列。"
+start = { "stats_min" = { "人性" = 15 } }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 400 } }]
+
+[[projects]]
+id = "demoness-apotheosis"
+name = "地底混沌与自己的名字"
+category = "晋升仪式"
+description = "资料支持石板仪式：深入地底接触混沌海，承受一定污染而不堕落、不异化；本包明确保留其原初复苏风险。另有借五条相关途径序列一特殊并组合掌握的替代法，本包未实现。筹备地点为特里尔地底接触裂隙，由已成立真神盟约护送，绝不授予混沌海本体。"
+pathway = "demoness"
+entry = { "pathways" = ["demoness"], "sequence_at_most" = 1, "sequence_at_least" = 1, "credentials_all" = ["魔女：三份末日待交割"], "items_all" = ["demoness-uniqueness"], "flags_all" = ["魔女：高位盟约有效"], "locations" = ["trier"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["魔女：成神仪轨就绪"], "add_items" = { "aux-demoness-love" = 1, "aux-demoness-half-mirror" = 1 } }]
+
+[[projects.stages]]
+name = "接管半个镜中世界"
+days = 30
+text = "沿奇克控制解除后的真实界域，由盟友隔离外侧反扑，本人沿原控制网络承接半个镜中世界；在场唯一性只作真实指向，不视为已容纳或获得完整权柄。不是半面镜片或地图，来源只有同一个镜界。"
+start = { "stats_min" = { "人性" = 20 } }
+upfront = { "spirituality" = 25 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 100 }
+failure = [{ "stats" = { "失控负荷" = 500 } }]
+
+[[projects.stages]]
+name = "把真正之爱留下来"
+days = 7
+text = "选择自己真实存在的一段珍爱记忆，保持对实际他人与生活的联系；在整体镜界中将它化为半实半虚，不捏造他人的爱。"
+upfront = { "spirituality" = 20 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 10 } }]
+
+[[projects.stages]]
+name = "抵达地底接触处"
+days = 7
+text = "真神盟友按隔离契约打开仅供本次接触的地底裂隙，护送你抵达混沌海边界；通道不成为免费世界旅行许可。"
+upfront = { "cash" = 480 }
+start = { "flags_all" = ["魔女：高位盟约有效"] }
+
+[[projects.stages]]
+name = "受污染而保持自我"
+days = 1
+text = "本人接触混沌海并承受真实污染；保持自我，不堕落、不异化。结果只证明仪轨条件成立，最终服药另行结算，污染不被自动净化。"
+start = { "stats_min" = { "人性" = 20, "生命" = 50 }, "stats_max" = { "失控负荷" = 5000 } }
+upfront = { "spirituality" = 25 }
+final = { "life" = 15 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 100 }
+completion = [{ "pollution" = { "混沌海接触" = 20 }, "stats" = { "失控负荷" = 300 } }]
+failure = [{ "pollution" = { "混沌海接触" = 40 }, "stats" = { "失控负荷" = 1200, "人性" = -5 } }]
+uninterruptible = true
