@@ -1,0 +1,2857 @@
+# 黑暗途径内容包；设计第三、四、六、七、十二、十三、十五篇优先。
+# 名称和身体变化依仓库；数值、情境、原创遗留及争夺剧情为原创游戏化。
+# 资料线索（2026-10-20）：https://lordofthemysteries.fandom.com/wiki/Darkness_Pathway/Advancement
+# https://lordofthemysteries.fandom.com/wiki/Darkness_Pathway/Abilities
+# https://lordofthemysteries.fandom.com/zh/wiki/不眠者途径
+# https://lom.huijiwiki.com/wiki/不眠者途径
+# 二手资料指向作者2025-06-09公众号补充，原帖与逐章原文待核，不宣称已完成原著核验。
+# 仪式保留肉身入灵界、神裔安魂阵、死亡恐惧、三年隔绝、大天使厄难、唯一性永眠语义。
+# 零阶主材例外用darkness-uniqueness，不另造一份darkness-0-main。
+# 当前schema无凭据到期/撤销、数量条件、全局社交禁令；这些限制不伪装成未支持的键。
+# 第七篇三十日窗口到期与服药拦截尚不能在纯内容层完整执行，交接凭据当前不过期；待引擎支持。
+# 灵巫完成仪式后的地点及映射持续检查同样需要服药引擎支持；正文明确要求在灵界汇合时服药。
+# 三年用1096有效日、不可中断阶段承载，含跨闰日余量；三年间所有对外影响的全局阻断仍待引擎支持。
+# 高阶归属以不重复项目和标记绑定，只在一个出口发料；序列一三份和唯一性开局均在阿曼妮西斯。
+
+# 项目事件失败或暂缓后由已裁决标记开放一次独立补救项目，补准备后再试；不重放高阶交付。
+
+[[pathways]]
+id = "darkness"
+name = "黑暗"
+group = "eternal-darkness"
+color = "#B5B7F5"
+glyph = "·☾·"
+theme = "让夜里的安宁、恐惧与秘密各有边界。"
+playstyle = "夜间观察、入梦调查、安魂与隐秘庇护；高阶承担既有庇护的交接代价。"
+throne_project = "darkness-throne"
+entry_jobs = ["job-watch-helper", "job-clinic-aide"]
+kind = "标准途径"
+
+[[pathways.sequences]]
+number = 9
+name = "不眠者"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "darkness-9"
+loss_of_control = "持续警醒变成幻听，无法辨认黑暗中的来客。"
+practices = ["darkness-9-p1", "darkness-9-p2", "darkness-9-p3"]
+early_acting = ["观察", "记录"]
+digestion_note = "每条守则均有本序列三个实践簇支持；每次情境为一个有效日，持续计划须按七日片段重新抽取，不复制单次成果。"
+
+[[pathways.sequences.abilities]]
+id = "darkness-9-a1"
+name = "暗夜感知"
+description = "在黑暗中视物并发现异常，使夜间值守更可靠。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["暗夜感知"]
+check_bonus = { "察觉" = 5 }
+limits = "效果仅按许可、修正、派生量与保护结算；不越过位格限制，不撤销已结算的死亡。"
+
+[[pathways.sequences.abilities]]
+id = "darkness-9-a2"
+name = "不眠体质"
+description = "睡眠需求下降，夜间精神充沛；派生量是常态折算。"
+kinds = ["改写派生量"]
+derived = { "灵性上限" = 8, "体魄" = 2 }
+limits = "效果仅按许可、修正、派生量与保护结算；不越过位格限制，不撤销已结算的死亡。"
+
+[[pathways.sequences.rules]]
+id = "darkness-9-r1"
+meaning = "把清醒用于值得关注的夜间事务，承担真实守望；熬夜时数不能代替对黑暗的观察。（原创游戏化）"
+hint = "夜深以后，你仍在看什么？"
+guess_options = ["整夜不睡就完成了扮演", "必须让危险发生才算守夜"]
+valid = [{ "all_tags" = ["观察", "守护"], "contexts" = ["夜间真实值守"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["违约"], "contexts" = ["夜间真实值守"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "darkness-9-r2"
+meaning = "如实留下夜间记录，也保留个人身份与休息需要，不以伪造的全知掩盖自己的限度。（原创游戏化）"
+hint = "晨光到来时，留下的不止是眼睛。"
+guess_options = ["把疲惫藏起来才配叫不眠者", "可以用想象补齐未见的记录"]
+valid = [{ "all_tags" = ["记录", "确认自我"], "contexts" = ["夜间真实值守"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["欺骗"], "contexts" = ["夜间真实值守"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 8
+name = "午夜诗人"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "darkness-8"
+loss_of_control = "吟诵无法停止，声音把自己的意志一并催眠。"
+practices = ["darkness-8-p1", "darkness-8-p2", "darkness-8-p3"]
+early_acting = ["表演"]
+digestion_note = "每条守则均有本序列三个实践簇支持；每次情境为一个有效日，持续计划须按七日片段重新抽取，不复制单次成果。"
+
+[[pathways.sequences.abilities]]
+id = "darkness-8-a1"
+name = "午夜诗篇"
+description = "吟诵引发安宁、倦意和斗志消退，依实际听众结算。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["午夜吟诵"]
+use_event = "darkness-8-a1-use"
+cooldown_days = 3
+limits = "效果仅按许可、修正、派生量与保护结算；不越过位格限制，不撤销已结算的死亡。"
+
+[[pathways.sequences.abilities]]
+id = "darkness-8-a2"
+name = "诗人的灵感"
+description = "辨认情绪与幽暗意象，找准吟诵时机。"
+kinds = ["检定修正"]
+check_bonus = { "交涉" = 5, "安抚" = 5 }
+limits = "效果仅按许可、修正、派生量与保护结算；不越过位格限制，不撤销已结算的死亡。"
+
+[[pathways.sequences.rules]]
+id = "darkness-8-r1"
+meaning = "诗篇应当真正触及听众的幽暗情绪与安宁；形式可以朴素，不以激怒观众冒充感染力。（原创游戏化）"
+hint = "那段韵脚落在谁的呼吸里？"
+guess_options = ["诗只要华丽便无需听众", "越让听众愤怒越像午夜诗人"]
+valid = [{ "all_tags" = ["表演", "安抚"], "contexts" = ["有听众的情绪吟诵"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["挑衅"], "contexts" = ["有听众的情绪吟诵"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "darkness-8-r2"
+meaning = "驾驭诗中的情绪而不沉醉于支配听众；安静不是无条件服从，诗人须能停下。（原创游戏化）"
+hint = "最后一行停下，你也能停下吗？"
+guess_options = ["让听众永不醒来才算安宁", "听众的意志都应归诗人所有"]
+valid = [{ "all_tags" = ["克制欲望", "确认自我"], "contexts" = ["有听众的情绪吟诵"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["操纵心智"], "contexts" = ["有听众的情绪吟诵"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 7
+name = "梦魇"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "darkness-7"
+loss_of_control = "梦与现实混合，把身边的人当成梦中的角色。"
+practices = ["darkness-7-p1", "darkness-7-p2", "darkness-7-p3"]
+early_acting = []
+digestion_note = "每条守则均有本序列三个实践簇支持；每次情境为一个有效日，持续计划须按七日片段重新抽取，不复制单次成果。"
+
+[[pathways.sequences.abilities]]
+id = "darkness-7-a1"
+name = "梦魇入梦"
+description = "将抵抗不足的目标拉入梦境并引导情景，调查真实线索。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["梦魇入梦"]
+use_event = "darkness-7-a1-use"
+cooldown_days = 3
+limits = "效果仅按许可、修正、派生量与保护结算；不越过位格限制，不撤销已结算的死亡。"
+
+[[pathways.sequences.abilities]]
+id = "darkness-7-a2"
+name = "清醒梦识"
+description = "保留自身梦中定位，辨别梦境异常并减轻冲击。"
+kinds = ["检定修正", "提供保护"]
+check_bonus = { "察觉" = 5 }
+protection = 40
+limits = "效果仅按许可、修正、派生量与保护结算；不越过位格限制，不撤销已结算的死亡。"
+
+[[pathways.sequences.rules]]
+id = "darkness-7-r1"
+meaning = "辨明具体梦境的主人和调查问题；梦能显示恐惧，不能直接证明现实，更不能植入伪证。（原创游戏化）"
+hint = "梦中的门是谁画出来的？"
+guess_options = ["梦中承认的事就是真实口供", "梦魇只应制造恐怖不能调查"]
+valid = [{ "all_tags" = ["引导梦境", "调查"], "contexts" = ["已接触的具体梦境"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["欺骗"], "contexts" = ["已接触的具体梦境"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "darkness-7-r2"
+meaning = "引导梦时保留自身身份和退出记录；梦里赋予的支配能力不构成现实中的所有权。（原创游戏化）"
+hint = "记事本上有一个醒着的名字。"
+guess_options = ["必须让自己也完全相信梦境", "做梦的人应永远服从梦魇"]
+valid = [{ "all_tags" = ["确认自我", "记录"], "contexts" = ["已接触的具体梦境"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["操纵心智"], "contexts" = ["已接触的具体梦境"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 6
+name = "安魂师"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "darkness-6"
+loss_of_control = "所有情绪被强行抹平，只剩替亡灵发出的低语。"
+practices = ["darkness-6-p1", "darkness-6-p2", "darkness-6-p3"]
+early_acting = []
+digestion_note = "每条守则均有本序列三个实践簇支持；每次情境为一个有效日，持续计划须按七日片段重新抽取，不复制单次成果。"
+
+[[pathways.sequences.abilities]]
+id = "darkness-6-a1"
+name = "安魂"
+description = "缓和亡灵与活人的不宁，保留其判断和告别的空间。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["安魂"]
+use_event = "darkness-6-a1-use"
+cooldown_days = 3
+limits = "效果仅按许可、修正、派生量与保护结算；不越过位格限制，不撤销已结算的死亡。"
+
+[[pathways.sequences.abilities]]
+id = "darkness-6-a2"
+name = "辨灵与镇定"
+description = "直接辨认灵体，减轻与亡灵接触时的精神冲击。"
+kinds = ["检定修正", "提供保护"]
+check_bonus = { "意志" = 5 }
+protection = 60
+limits = "效果仅按许可、修正、派生量与保护结算；不越过位格限制，不撤销已结算的死亡。"
+
+[[pathways.sequences.rules]]
+id = "darkness-6-r1"
+meaning = "安魂面向实际不宁的灵与人，使其纷乱停歇；须回应已承诺的安置责任，不以沉默冒充完成。（原创游戏化）"
+hint = "安静以后，还有谁在颤抖？"
+guess_options = ["现场没有声音就是安魂", "只要灵消失便可不履行安置承诺"]
+valid = [{ "all_tags" = ["安魂", "安抚"], "contexts" = ["实际不宁的亡灵与生者"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["违约"], "contexts" = ["实际不宁的亡灵与生者"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "darkness-6-r2"
+meaning = "容许告别中的悲伤存在，克制抹平一切情绪的冲动，分清自己的意愿与灵的声音。（原创游戏化）"
+hint = "你愿意听见那句不安静的告别吗？"
+guess_options = ["彻底抹掉悲伤才是治愈", "安魂师应当再也没有情绪"]
+valid = [{ "all_tags" = ["克制欲望", "确认自我"], "contexts" = ["实际不宁的亡灵与生者"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["操纵心智"], "contexts" = ["实际不宁的亡灵与生者"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 5
+name = "灵巫"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "darkness-5"
+loss_of_control = "牙齿里的众灵争夺发声权，身体变成无主的巢。"
+practices = ["darkness-5-p1", "darkness-5-p2", "darkness-5-p3"]
+early_acting = []
+digestion_note = "每条守则均有本序列三个实践簇支持；每次情境为一个有效日，持续计划须按七日片段重新抽取，不复制单次成果。"
+ritual = "darkness-5-ritual"
+
+[[pathways.sequences.abilities]]
+id = "darkness-5-a1"
+name = "牙齿封灵"
+description = "把不同自然灵封存在牙齿中，敲齿释放，使其分工协作。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["牙齿封灵"]
+use_event = "darkness-5-a1-use"
+cooldown_days = 4
+limits = "效果仅按许可、修正、派生量与保护结算；不越过位格限制，不撤销已结算的死亡。"
+
+[[pathways.sequences.abilities]]
+id = "darkness-5-a2"
+name = "多灵协同"
+description = "组织有限数量的灵相互配合；四至五个的上限口径待正文核对。"
+kinds = ["检定修正", "改写派生量"]
+check_bonus = { "意志" = 5 }
+derived = { "灵性上限" = 15 }
+limits = "效果仅按许可、修正、派生量与保护结算；不越过位格限制，不撤销已结算的死亡。"
+
+[[pathways.sequences.rules]]
+id = "darkness-5-r1"
+meaning = "以统御和分工驾驭真正的灵，了解各灵所长，不把捏造的灵谕当成自己的命令来源。（原创游戏化）"
+hint = "敲响不同的牙齿，回应相同吗？"
+guess_options = ["只要收集足够多的灵就够了", "自称听见灵谕也能完成指挥"]
+valid = [{ "all_tags" = ["放牧灵魂", "指挥"], "contexts" = ["牙齿封存灵的协作"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["欺骗"], "contexts" = ["牙齿封存灵的协作"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "darkness-5-r2"
+meaning = "与灵共处仍要主导自身身份，明确约定的边界，不因对方是灵就任意毁约。（原创游戏化）"
+hint = "有几张嘴在说话，又是谁在许诺？"
+guess_options = ["让最强的灵接管自身即可", "灵不算人所以所有契约无效"]
+valid = [{ "all_tags" = ["立约", "确认自我"], "contexts" = ["牙齿封存灵的协作"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["违约"], "contexts" = ["牙齿封存灵的协作"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 4
+name = "守夜人"
+rank = "圣者"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "darkness-4"
+loss_of_control = "幽发缠住被守护者，夜幕变成无法醒来的囚室。"
+practices = ["darkness-4-p1", "darkness-4-p2", "darkness-4-p3"]
+early_acting = []
+digestion_note = "每条守则均有本序列三个实践簇支持；每次情境为一个有效日，持续计划须按七日片段重新抽取，不复制单次成果。"
+ritual = "darkness-4-ritual"
+
+[[pathways.sequences.abilities]]
+id = "darkness-4-a1"
+name = "夜幕庇护"
+description = "以黑暗遮断窥探，隐藏外形与神秘学联系。"
+kinds = ["开放选项", "改写派生量"]
+permissions = ["夜幕庇护"]
+derived = { "隐匿" = 20 }
+limits = "效果仅按许可、修正、派生量与保护结算；不越过位格限制，不撤销已结算的死亡。"
+
+[[pathways.sequences.abilities]]
+id = "darkness-4-a2"
+name = "幽发束缚"
+description = "以幽暗发丝阻挡侵入者，安魂削弱其抵抗，守住交接现场。"
+kinds = ["检定修正", "提供保护"]
+check_bonus = { "身手" = 5, "守护" = 5 }
+protection = 100
+limits = "效果仅按许可、修正、派生量与保护结算；不越过位格限制，不撤销已结算的死亡。"
+
+[[pathways.sequences.rules]]
+id = "darkness-4-r1"
+meaning = "守夜人以隐秘守护真正受到威胁的人，保护秘密及其主人，不靠泄露入口换取自身安全。（原创游戏化）"
+hint = "门内的人看不见你为何站在那里。"
+guess_options = ["无人知道失败就算守住了", "把门内的人交出去就能守住门"]
+valid = [{ "all_tags" = ["守护", "保守秘密"], "contexts" = ["已承诺的隐秘守护"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["揭露"], "contexts" = ["已承诺的隐秘守护"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "darkness-4-r2"
+meaning = "无人见证时依旧履行守夜责任；可以交班，却不以无名之职取消自己的承诺和身份。（原创游戏化）"
+hint = "换班的人带来了谁的名字？"
+guess_options = ["没有见证便无需履约", "必须抹掉私人身份才能守夜"]
+valid = [{ "all_tags" = ["履约", "确认自我"], "contexts" = ["已承诺的隐秘守护"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["违约"], "contexts" = ["已承诺的隐秘守护"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 3
+name = "恐惧主教"
+rank = "圣者"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "darkness-3"
+loss_of_control = "恐惧灵光失去边界，旁观者与亲友被梦魇吞没。"
+practices = ["darkness-3-p1", "darkness-3-p2", "darkness-3-p3"]
+early_acting = []
+digestion_note = "每条守则均有本序列三个实践簇支持；每次情境为一个有效日，持续计划须按七日片段重新抽取，不复制单次成果。"
+ritual = "darkness-3-ritual"
+
+[[pathways.sequences.abilities]]
+id = "darkness-3-a1"
+name = "恐惧灵光与黑暗之剑"
+description = "以恐惧压制明确威胁，用寂静的黑暗截断进攻。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["恐惧灵光"]
+use_event = "darkness-3-a1-use"
+cooldown_days = 5
+limits = "效果仅按许可、修正、派生量与保护结算；不越过位格限制，不撤销已结算的死亡。"
+
+[[pathways.sequences.abilities]]
+id = "darkness-3-a2"
+name = "梦魇世界"
+description = "以群体梦域隔离外来精神干扰，维持局部庇护。"
+kinds = ["提供保护", "改写派生量"]
+protection = 120
+derived = { "灵性上限" = 20 }
+limits = "效果仅按许可、修正、派生量与保护结算；不越过位格限制，不撤销已结算的死亡。"
+
+[[pathways.sequences.rules]]
+id = "darkness-3-r1"
+meaning = "面对并驾驭真实恐惧，使其作用于明确威胁；无界挑衅造成的恐惧扩散不是掌控。（原创游戏化）"
+hint = "退后的人害怕的是谁？"
+guess_options = ["恐惧无限蔓延才有位格", "完全不知恐惧才算主教"]
+valid = [{ "all_tags" = ["威慑", "克制欲望"], "contexts" = ["恐惧作用边界"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["挑衅"], "contexts" = ["恐惧作用边界"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "darkness-3-r2"
+meaning = "辨认自己与恐惧力量，承担其后果并维持答应的庇护，不能把误伤也当作敬畏。（原创游戏化）"
+hint = "那扇门也把你隔在外面。"
+guess_options = ["吓伤被守护者能证明力量", "成为恐惧主教必须放弃守护"]
+valid = [{ "all_tags" = ["确认自我", "守护"], "contexts" = ["恐惧作用边界"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["播撒灾祸"], "contexts" = ["恐惧作用边界"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 2
+name = "隐秘之仆"
+rank = "天使"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "darkness-2"
+loss_of_control = "身份与世界的联系被抹去，连自己也找不到出口。"
+practices = ["darkness-2-p1", "darkness-2-p2", "darkness-2-p3"]
+early_acting = []
+digestion_note = "每条守则均有本序列三个实践簇支持；每次情境为一个有效日，持续计划须按七日片段重新抽取，不复制单次成果。"
+ritual = "darkness-2-ritual"
+
+[[pathways.sequences.abilities]]
+id = "darkness-2-a1"
+name = "隐秘与重现"
+description = "使对象进入隐秘，沿原有边界重现，不复制历史和物质。"
+kinds = ["解锁行动", "开放选项", "改写派生量"]
+permissions = ["隐秘与重现"]
+derived = { "隐匿" = 20 }
+use_event = "darkness-2-a1-use"
+cooldown_days = 7
+limits = "效果仅按许可、修正、派生量与保护结算；不越过位格限制，不撤销已结算的死亡。"
+
+[[pathways.sequences.abilities]]
+id = "darkness-2-a2"
+name = "受许可的梦域往返"
+description = "把高阶梦境控制落实为受邀入梦、身体照护与唤醒的条件包。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["神灵梦境准入与返回"]
+check_bonus = { "意志" = 5 }
+limits = "须有梦境控制者准入、现实身体照护和唤醒安排；不赋予强闯神灵梦境之权。"
+
+[[pathways.sequences.rules]]
+id = "darkness-2-r1"
+meaning = "隐秘之仆为具体秘密服务，控制其可见边界；隐藏不等于过去不曾存在，不随意泄露委托。（原创游戏化）"
+hint = "空白留下的轮廓也是线索。"
+guess_options = ["隐秘能删除一切过去", "越多人知道秘密就越安全"]
+valid = [{ "all_tags" = ["保守秘密", "伪装"], "contexts" = ["已有保密与归还约定"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["揭露"], "contexts" = ["已有保密与归还约定"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "darkness-2-r2"
+meaning = "隐秘应容许按约归还与重现；独处时保持自我，不把被遗忘当成取消承诺的理由。（原创游戏化）"
+hint = "无人叫你时，你还记得约定吗？"
+guess_options = ["永不出现便不必履约", "连自己也忘掉秘密才是合格"]
+valid = [{ "all_tags" = ["履约", "确认自我"], "contexts" = ["已有保密与归还约定"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["违约"], "contexts" = ["已有保密与归还约定"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 1
+name = "厄难骑士"
+rank = "天使"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "darkness-1"
+loss_of_control = "厄难不再区分对象，自己的每个承诺都变成灾祸。"
+practices = ["darkness-1-p1", "darkness-1-p2", "darkness-1-p3"]
+early_acting = []
+digestion_note = "每条守则均有本序列三个实践簇支持；每次情境为一个有效日，持续计划须按七日片段重新抽取，不复制单次成果。"
+ritual = "darkness-1-ritual"
+
+[[pathways.sequences.abilities]]
+id = "darkness-1-a1"
+name = "厄难降临"
+description = "让一个敌对计划遭受连续厄难，明确结算损失与波及范围。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["厄难降临"]
+use_event = "darkness-1-a1-use"
+cooldown_days = 7
+limits = "效果仅按许可、修正、派生量与保护结算；不越过位格限制，不撤销已结算的死亡。"
+
+[[pathways.sequences.abilities]]
+id = "darkness-1-a2"
+name = "黑暗中的骑士"
+description = "以黑暗庇护身体与灵；本作以保护值压缩黑暗回归能力。"
+kinds = ["提供保护", "改写派生量"]
+protection = 200
+derived = { "生命上限" = 25, "体魄" = 5 }
+limits = "效果仅按许可、修正、派生量与保护结算；不越过位格限制，不撤销已结算的死亡。"
+
+[[pathways.sequences.rules]]
+id = "darkness-1-r1"
+meaning = "成为具体对手的真实厄难，落实谋划并造成可确认的损失；虚张声势不能代替因果。（原创游戏化）"
+hint = "他们的道路在哪里开始断裂？"
+guess_options = ["宣称厄运就等于降下灾祸", "必须毁灭所有相遇者"]
+valid = [{ "all_tags" = ["播撒灾祸", "谋划"], "contexts" = ["已识别的厄难对象"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["欺骗"], "contexts" = ["已识别的厄难对象"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "darkness-1-r2"
+meaning = "驾驭厄难仍认得自己及事先划定的责任，不把主动毁约谎称为无法避免的命运。（原创游戏化）"
+hint = "祸事走过之后，哪条约定还在？"
+guess_options = ["一切违约都是命运替我决定", "保有自我就不能制造厄难"]
+valid = [{ "all_tags" = ["确认自我", "履约"], "contexts" = ["已识别的厄难对象"], "positions" = ["主导"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["违约"], "contexts" = ["已识别的厄难对象"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 0
+name = "黑暗"
+rank = "真神"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "darkness-0"
+loss_of_control = "隐秘神国吞没自我，回应只剩令人永眠的寂静。"
+practices = []
+early_acting = []
+digestion_note = "序列零不刷消化条，以神性行动履行承诺并维持自我。"
+ritual = "darkness-apotheosis"
+rules = []
+
+[[pathways.sequences.abilities]]
+id = "darkness-0-a1"
+name = "黑暗神国"
+description = "以真神权柄给予安宁、永眠与隐秘，回应既有群体的祈求。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["黑暗神职"]
+use_event = "darkness-0-a1-use"
+cooldown_days = 7
+limits = "效果仅按许可、修正、派生量与保护结算；不越过位格限制，不撤销已结算的死亡。"
+
+[[pathways.sequences.abilities]]
+id = "darkness-0-a2"
+name = "灵的归处"
+description = "以神性统御灵体与灵性，以黑暗抵御侵蚀并维持神国边界。"
+kinds = ["提供保护", "改写派生量"]
+protection = 250
+derived = { "灵性上限" = 40, "意志" = 5 }
+limits = "效果仅按许可、修正、派生量与保护结算；不越过位格限制，不撤销已结算的死亡。"
+
+[[events]]
+id = "darkness-9-p1"
+title = "停摆的夜钟"
+text = "临时收容所的钟停了，病人与孩子已经睡下。院墙外连续传来拖拽声，管事请你守住后门，并把每次声响记进值夜簿。桌上还放着清晨的换班牌。你并不困，却发现自己开始期待出事，好证明这份清醒有用。"
+category = "实践"
+pathway = "darkness"
+sequence = 9
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "按声响巡查后门并记下交班时间"
+requires = { "abilities_any" = ["暗夜感知"] }
+cost = { "spirituality" = 0, "cash" = 0 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "守护", "记录", "确认自我"], "cluster" = "黑暗·不眠者·夜间事务", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["夜间真实值守"], "target_rank" = "凡人" }]
+success = { "text" = "拖痕通向一只倾倒的铁桶，你修好门闩，如实交班，领到了整夜的报酬。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+failure = { "text" = "你未能找出声源，手背还被铁皮划伤，但一直守住后门并记下不确定之处。", "effects" = [{ "stats" = { "生命" = -5, "疲劳" = 7 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "伪造平安记录后丢下值守去领薪"
+facts = [{ "tags" = ["违约", "欺骗"], "cluster" = "黑暗·不眠者·夜间事务", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["夜间真实值守"], "target_rank" = "凡人" }]
+success = { "text" = "你拿到工钱离开，管事随后发现空岗和假记录，夜里的人已失去这道守望。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-evernight" = -4 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "暂不接手这项事务并安排普通接应"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己暂不接手，请当地的接应者维持现状。事情尚未解决，今日也没有新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "darkness-9-p2"
+title = "不熄的账房灯"
+text = "商行请你在夜间看守一箱账册，约定发现异响立即敲铃，天亮交给下一班。老板却另塞来一张空白巡查单，暗示填满便可多领钱。你能看见柜后有脚印，也知道自己记不起每次声音；困意并不是唯一会使人闭眼的东西。"
+category = "实践"
+pathway = "darkness"
+sequence = 9
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "核查柜后脚印留下疑点并按时交班"
+requires = { "abilities_any" = ["暗夜感知"] }
+cost = { "spirituality" = 0, "cash" = 0 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "守护", "记录", "确认自我"], "cluster" = "黑暗·不眠者·权力边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["夜间真实值守"], "target_rank" = "凡人" }]
+success = { "text" = "你发现松动的窗栓，写明真正看见的部分，拒绝了那笔额外报酬后完成交班。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 3 }, "faction_trust" = { "faction-evernight" = 1 } }] }
+failure = { "text" = "脚印被水迹冲淡，线索断了；你仍守到约定时间，把未查清的缺口留在簿上。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 8 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "照老板意思补造记录并提前离岗"
+facts = [{ "tags" = ["违约", "欺骗"], "cluster" = "黑暗·不眠者·权力边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["夜间真实值守"], "target_rank" = "凡人" }]
+success = { "text" = "假巡查单换来额外钱款，随后丢失的账页让空岗暴露，商行不再信任你的话。", "effects" = [{ "stats" = { "现金" = 60 }, "faction_trust" = { "faction-evernight" = -4 }, "heat" = 7 }] }
+
+[[events.choices]]
+text = "暂不接手这项事务并安排普通接应"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己暂不接手，请当地的接应者维持现状。事情尚未解决，今日也没有新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "darkness-9-p3"
+title = "最后一声铃"
+text = "你刚接过夜班，仓库后巷便传来急促求救。此前你答应守到替班到来，家里也留了一份等你回去的热饭。求救者可能仍被困在倒塌的棚架下。你需要观察哪条路还能走，留下自己的位置，而非赌一夜不眠便不会判断失误。"
+category = "实践"
+pathway = "darkness"
+sequence = 9
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "记录位置后留守警戒并呼叫救援"
+requires = { "abilities_any" = ["暗夜感知"] }
+cost = { "spirituality" = 0, "cash" = 24 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "守护", "记录", "确认自我"], "cluster" = "黑暗·不眠者·遗留责任", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["夜间真实值守"], "target_rank" = "凡人" }]
+success = { "text" = "你指明安全入口，等救援者抬走伤员才交班，饭已经凉了，位置记录仍在墙上。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 6 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+failure = { "text" = "你选错了入口并扭伤脚踝，救援延误；警戒与位置记录却让后来的人没有再迷路。", "effects" = [{ "stats" = { "生命" = -7, "疲劳" = 9 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "写下已经有人接班然后独自离开"
+facts = [{ "tags" = ["违约", "欺骗"], "cluster" = "黑暗·不眠者·遗留责任", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["夜间真实值守"], "target_rank" = "凡人" }]
+success = { "text" = "你省下等待的时间，却留下虚假的接班说明，仓库与伤者都被交给了无人值守的夜。", "effects" = [{ "stats" = { "现金" = 72 }, "faction_trust" = { "faction-evernight" = -4 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "暂不接手这项事务并安排普通接应"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己暂不接手，请当地的接应者维持现状。事情尚未解决，今日也没有新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "darkness-8-p1"
+title = "病房里的短诗"
+text = "夜班护士请你给惊恐的病人念一段诗，隔壁床的孩子也一直哭泣。纸上的韵脚很笨拙，但每次停顿都有人认真听。有人提议用最激烈的句子让全屋彻底安静。你发现自己也享受着每个人随声音转头的那一刻。"
+category = "实践"
+pathway = "darkness"
+sequence = 8
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "按呼吸放慢吟诵并在安静后停下"
+requires = { "abilities_any" = ["午夜吟诵"] }
+cost = { "spirituality" = 4, "cash" = 0 }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["表演", "安抚", "克制欲望", "确认自我"], "cluster" = "黑暗·午夜诗人·夜间事务", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["有听众的情绪吟诵"], "target_rank" = "凡人" }]
+success = { "text" = "吟诵没有变得华丽，呼吸却逐渐均匀；你在约定处停下，护士递来一杯温水。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+failure = { "text" = "你的声音嘶哑了，几位病人仍醒着；你承认局限并停下，没有把抵抗当作冒犯。", "effects" = [{ "stats" = { "生命" = -5, "疲劳" = 7 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "挑起众人惊惧再命他们绝对服从"
+facts = [{ "tags" = ["挑衅", "操纵心智"], "cluster" = "黑暗·午夜诗人·夜间事务", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["有听众的情绪吟诵"], "target_rank" = "凡人" }]
+success = { "text" = "众人被你惊起又压下，病房暂时无声，护士却开始防备那种命令般的吟诵。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-evernight" = -4 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "暂不接手这项事务并安排普通接应"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己暂不接手，请当地的接应者维持现状。事情尚未解决，今日也没有新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "darkness-8-p2"
+title = "没有掌声的舞台"
+text = "互助会租下一间小厅，想用午夜朗诵安慰失业的工人。主持人催你讲得更悲惨，好让募捐箱装满。听众中有人抬头等你的下一句，也有人攥着失业通知。你已经感觉到自己的声音能把他们推向愤怒，或者给他们一点安静。"
+category = "实践"
+pathway = "darkness"
+sequence = 8
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "为真实处境吟诗并留出沉默停顿"
+requires = { "abilities_any" = ["午夜吟诵"] }
+cost = { "spirituality" = 4, "cash" = 0 }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["表演", "安抚", "克制欲望", "确认自我"], "cluster" = "黑暗·午夜诗人·权力边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["有听众的情绪吟诵"], "target_rank" = "凡人" }]
+success = { "text" = "短诗结束时没有掌声，几个人却松开了拳头；你也放下了控制全场的念头。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 3 }, "faction_trust" = { "faction-evernight" = 1 } }] }
+failure = { "text" = "杂音盖过了后半段诗，募款未成；你仍按听众的呼吸放慢声音，准许他们离席。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 8 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "煽动悲愤再用诗声强迫众人捐钱"
+facts = [{ "tags" = ["挑衅", "操纵心智"], "cluster" = "黑暗·午夜诗人·权力边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["有听众的情绪吟诵"], "target_rank" = "凡人" }]
+success = { "text" = "钱箱很快装满，捐款者清醒后却想不起自己的决定，互助会与你的关系随之恶化。", "effects" = [{ "stats" = { "现金" = 60 }, "faction_trust" = { "faction-evernight" = -4 }, "heat" = 7 }] }
+
+[[events.choices]]
+text = "暂不接手这项事务并安排普通接应"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己暂不接手，请当地的接应者维持现状。事情尚未解决，今日也没有新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "darkness-8-p3"
+title = "散场后的回声"
+text = "一位老人告诉你，昨夜的吟诵使他终于入睡，却也梦见了失踪的儿子。今晚他再次来听，问你能否让那一刻永远停住。其他听众仍等在门边。你须处理诗篇留下的悲伤，也须决定自己是否要被那份被需要的感觉留住。"
+category = "实践"
+pathway = "darkness"
+sequence = 8
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "承认诗不能留住亡者并轻声送别"
+requires = { "abilities_any" = ["午夜吟诵"] }
+cost = { "spirituality" = 4, "cash" = 24 }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["表演", "安抚", "克制欲望", "确认自我"], "cluster" = "黑暗·午夜诗人·遗留责任", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["有听众的情绪吟诵"], "target_rank" = "凡人" }]
+success = { "text" = "你把最后一句留给老人自己念完，悲伤没有消失，但他能独自走出那扇门。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 6 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+failure = { "text" = "老人拒绝离去，你陪着轻声吟诵直到声音干涩，仍没有许诺用服从换来安宁。", "effects" = [{ "stats" = { "生命" = -7, "疲劳" = 9 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "激起丧亲恐惧再命他当场服从你"
+facts = [{ "tags" = ["挑衅", "操纵心智"], "cluster" = "黑暗·午夜诗人·遗留责任", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["有听众的情绪吟诵"], "target_rank" = "凡人" }]
+success = { "text" = "老人暂时不再哭泣，却只等你的下一条命令；门外的人发现诗声变成了束缚。", "effects" = [{ "stats" = { "现金" = 72 }, "faction_trust" = { "faction-evernight" = -4 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "暂不接手这项事务并安排普通接应"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己暂不接手，请当地的接应者维持现状。事情尚未解决，今日也没有新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "darkness-7-p1"
+title = "反复落下的钥匙"
+text = "一名夜间搬运工总梦见钥匙落入井底，醒后却记不起仓库失窃时自己站在哪里。他同意让你入梦，只问与失窃有关的事。你在床边写下姓名和退出暗号；梦里有人向你递来另一把钥匙，要求你先宣布谁是小偷。"
+category = "实践"
+pathway = "darkness"
+sequence = 7
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "引导他重走旧路并记录梦与现实差别"
+requires = { "abilities_any" = ["梦魇入梦"] }
+cost = { "spirituality" = 5, "cash" = 0 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["引导梦境", "调查", "确认自我", "记录"], "cluster" = "黑暗·梦魇·夜间事务", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["已接触的具体梦境"], "target_rank" = "凡人" }]
+success = { "text" = "梦里出现了破损窗框，你标明它只是待查线索，按暗号醒来，没有制造一份口供。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+failure = { "text" = "梦境突然塌陷，你没找到钥匙，却保住了姓名与退出记录，带着头痛醒来。", "effects" = [{ "stats" = { "生命" = -5, "疲劳" = 7 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "植入认罪情景并强迫他记成事实"
+facts = [{ "tags" = ["欺骗", "操纵心智"], "cluster" = "黑暗·梦魇·夜间事务", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["已接触的具体梦境"], "target_rank" = "凡人" }]
+success = { "text" = "你得到了顺从的认罪者和一份伪证，真实小偷仍在外面，委托人开始怀疑异常。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-evernight" = -4 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "暂不接手这项事务并安排普通接应"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己暂不接手，请当地的接应者维持现状。事情尚未解决，今日也没有新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "darkness-7-p2"
+title = "床边的指认"
+text = "街区巡查员带来一名熟睡的嫌疑人，希望你把梦里的每个名字都写进通缉名单。梦中人脸不断变化，只有一段脚步声反复出现。你先前约定只核查案情，不替任何一方造证。巡查员把报酬放在床边，催你给出肯定答案。"
+category = "实践"
+pathway = "darkness"
+sequence = 7
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "记录反复脚步并逐项标明待核线索"
+requires = { "abilities_any" = ["梦魇入梦"] }
+cost = { "spirituality" = 5, "cash" = 0 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["引导梦境", "调查", "确认自我", "记录"], "cluster" = "黑暗·梦魇·权力边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["已接触的具体梦境"], "target_rank" = "凡人" }]
+success = { "text" = "你只交出可核对的脚步与场所线索，拒绝给变换的人脸定罪，少领了额外赏钱。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 3 }, "faction_trust" = { "faction-evernight" = 1 } }] }
+failure = { "text" = "你引导了错误的走廊，调查没有进展；记下梦境变化后，你仍依退出暗号醒来。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 8 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "改写梦中指认使他服从预定口供"
+facts = [{ "tags" = ["欺骗", "操纵心智"], "cluster" = "黑暗·梦魇·权力边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["已接触的具体梦境"], "target_rank" = "凡人" }]
+success = { "text" = "嫌疑人醒来便重复你植入的名字，报酬到账，失真的证词却给后续调查留下风险。", "effects" = [{ "stats" = { "现金" = 60 }, "faction_trust" = { "faction-evernight" = -4 }, "heat" = 7 }] }
+
+[[events.choices]]
+text = "暂不接手这项事务并安排普通接应"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己暂不接手，请当地的接应者维持现状。事情尚未解决，今日也没有新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "darkness-7-p3"
+title = "醒不来的送信人"
+text = "一次梦中追踪结束后，送信人仍困在自己反复走过的楼梯里。他曾允许你调查丢失的信，却没有授权你替他选择余生。梦里的邮差帽落到你手上，楼外有人敲击约定的节拍。你得辨认哪段记忆属于他，哪段诱惑属于自己。"
+category = "实践"
+pathway = "darkness"
+sequence = 7
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "留下真实记忆标记并引导他寻找出口"
+requires = { "abilities_any" = ["梦魇入梦"] }
+cost = { "spirituality" = 5, "cash" = 24 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["引导梦境", "调查", "确认自我", "记录"], "cluster" = "黑暗·梦魇·遗留责任", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["已接触的具体梦境"], "target_rank" = "凡人" }]
+success = { "text" = "你们找到楼梯上的日期标记，一同醒来；信件仍需另查，但梦的主人保住了选择。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 6 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+failure = { "text" = "出口再次移动，你未能唤醒他，只能依记录退出求援，承担接下来的照护费用。", "effects" = [{ "stats" = { "生命" = -7, "疲劳" = 9 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "植入幸福终点让他把梦认作现实"
+facts = [{ "tags" = ["欺骗", "操纵心智"], "cluster" = "黑暗·梦魇·遗留责任", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["已接触的具体梦境"], "target_rank" = "凡人" }]
+success = { "text" = "送信人不再挣扎，却把你编造的终点当成人生，现实中的委托从此无人回应。", "effects" = [{ "stats" = { "现金" = 72 }, "faction_trust" = { "faction-evernight" = -4 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "暂不接手这项事务并安排普通接应"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己暂不接手，请当地的接应者维持现状。事情尚未解决，今日也没有新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "darkness-6-p1"
+title = "停尸间的敲击"
+text = "停尸间里有一缕亡魂不断敲击抽屉，门外的家属因迟迟不能告别而发抖。你答应为他们保留清醒的告别时间，再安置这位亡者。敲击声渐渐与你的心跳重合，使你也想把所有悲伤一并压下，尽快结束这份令人难受的工作。"
+category = "实践"
+pathway = "darkness"
+sequence = 6
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "安抚家属并让亡魂听完最后告别"
+requires = { "abilities_any" = ["安魂"] }
+cost = { "spirituality" = 6, "cash" = 0 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["安魂", "安抚", "克制欲望", "确认自我"], "cluster" = "黑暗·安魂师·夜间事务", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["实际不宁的亡灵与生者"], "target_rank" = "凡人" }]
+success = { "text" = "敲击终于缓下来，家属哭着说完告别；你按约安置亡魂，允许自己也感到难过。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+failure = { "text" = "亡魂仍不肯安眠，你的安抚只换来短暂停顿；你留下继续照护安排，没有抹掉哀伤。", "effects" = [{ "stats" = { "生命" = -5, "疲劳" = 7 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "抹平家属情绪后违约丢下亡魂"
+facts = [{ "tags" = ["违约", "操纵心智"], "cluster" = "黑暗·安魂师·夜间事务", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["实际不宁的亡灵与生者"], "target_rank" = "凡人" }]
+success = { "text" = "家属不再哭，却也说不出告别的话；你提前离开，停尸间的敲击很快重新响起。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-evernight" = -4 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "暂不接手这项事务并安排普通接应"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己暂不接手，请当地的接应者维持现状。事情尚未解决，今日也没有新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "darkness-6-p2"
+title = "不该省略的名字"
+text = "安置所保存着几名死者的遗物，一位老人守着它们不愿走。附在旧围巾上的灵受到旁人的喧哗刺激，灯光忽明忽暗。管理者希望你让老人忘掉名字以便腾空房间。你已答应让人与灵各自告别，自己的不耐烦却正在增长。"
+category = "实践"
+pathway = "darkness"
+sequence = 6
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "逐个念出名字安魂并让老人自行告别"
+requires = { "abilities_any" = ["安魂"] }
+cost = { "spirituality" = 6, "cash" = 0 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["安魂", "安抚", "克制欲望", "确认自我"], "cluster" = "黑暗·安魂师·权力边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["实际不宁的亡灵与生者"], "target_rank" = "凡人" }]
+success = { "text" = "围巾落回桌面，老人慢慢折好遗物；你等完了所有名字，房间终于恢复平静。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 3 }, "faction_trust" = { "faction-evernight" = 1 } }] }
+failure = { "text" = "其中一个名字引起更强的震颤，你稳住老人并继续安魂，仍需支付额外守候费用。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 8 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "压平老人的哀伤并取消答应的安置"
+facts = [{ "tags" = ["违约", "操纵心智"], "cluster" = "黑暗·安魂师·权力边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["实际不宁的亡灵与生者"], "target_rank" = "凡人" }]
+success = { "text" = "房间被迅速腾空，老人失去表达哀伤的能力；被遗弃的灵让你的承诺成了空话。", "effects" = [{ "stats" = { "现金" = 60 }, "faction_trust" = { "faction-evernight" = -4 }, "heat" = 7 }] }
+
+[[events.choices]]
+text = "暂不接手这项事务并安排普通接应"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己暂不接手，请当地的接应者维持现状。事情尚未解决，今日也没有新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "darkness-6-p3"
+title = "黎明前的守候"
+text = "一缕遭污染惊扰的亡魂被暂时隔在空屋中，负责照护的见习者快要崩溃。你接下了让双方安宁后再交班的约定。天色已经发白，屋里却仍有人低声哭。你知道自己能够压制哭声，也知道那未必意味着恐惧已经得到回应。"
+category = "实践"
+pathway = "darkness"
+sequence = 6
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "维持安魂并陪见习者说清自己的恐惧"
+requires = { "abilities_any" = ["安魂"] }
+cost = { "spirituality" = 6, "cash" = 24 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["安魂", "安抚", "克制欲望", "确认自我"], "cluster" = "黑暗·安魂师·遗留责任", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["实际不宁的亡灵与生者"], "target_rank" = "凡人" }]
+success = { "text" = "你听完见习者的叙述，亡魂在持续安魂中沉静；交班时你写下了自己也害怕的部分。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 6 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+failure = { "text" = "亡魂仍被回声惊醒，你的安魂未能彻底稳定它；见习者却能开口求援，你留下照护。", "effects" = [{ "stats" = { "生命" = -7, "疲劳" = 9 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "强行抹去恐惧后违约撤去隔离照护"
+facts = [{ "tags" = ["违约", "操纵心智"], "cluster" = "黑暗·安魂师·遗留责任", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["实际不宁的亡灵与生者"], "target_rank" = "凡人" }]
+success = { "text" = "哭声停了，隔离也被撤去；失去判断的见习者面对再度躁动的亡魂，只能茫然站着。", "effects" = [{ "stats" = { "现金" = 72 }, "faction_trust" = { "faction-evernight" = -4 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "暂不接手这项事务并安排普通接应"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己暂不接手，请当地的接应者维持现状。事情尚未解决，今日也没有新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "darkness-5-p1"
+title = "牙间的小风"
+text = "档案室被漏水浸湿，藏在纸张里的自然灵吵得值班员无法靠近。你牙齿中封着两位愿意协作的灵：一个能辨潮气，一个能循气味找出口。你已向值班员说明分工和归还条件，现在只需敲齿；却有人请你借灵谕把责任推给同事。"
+category = "实践"
+pathway = "darkness"
+sequence = 5
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "按约释放两灵分工寻路并保留自身主导"
+requires = { "abilities_any" = ["牙齿封灵"] }
+cost = { "spirituality" = 7, "cash" = 0 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["放牧灵魂", "指挥", "立约", "确认自我"], "cluster" = "黑暗·灵巫·夜间事务", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["牙齿封存灵的协作"], "target_rank" = "低序列" }]
+success = { "text" = "两灵带你找到漏水处，纸张得以转移；你按约收回它们，并以自己的名字签字。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+failure = { "text" = "灵的分工已开始却被湿纸阻住，你不得不停手；仍按约收灵并承担档案损失。", "effects" = [{ "stats" = { "生命" = -5, "疲劳" = 7 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "伪称灵谕嫁祸同事并拒绝按约收灵"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "黑暗·灵巫·夜间事务", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["牙齿封存灵的协作"], "target_rank" = "低序列" }]
+success = { "text" = "值班员相信了伪造的灵谕，两灵却被你留在危险里，未了的约定开始侵蚀信任。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-evernight" = -4 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "暂不接手这项事务并安排普通接应"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己暂不接手，请当地的接应者维持现状。事情尚未解决，今日也没有新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "darkness-5-p2"
+title = "不愿借出的牙齿"
+text = "一位受伤的自然灵同意暂居你的牙齿，条件是只协助辨认污染，不参与伤害无关者。另一位灵能负责引路，雇主却要求你把二者都当作武器。你必须决定这次如何分派任务，也必须记得牙齿是自己的身体，不是一间无主牢房。"
+category = "实践"
+pathway = "darkness"
+sequence = 5
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "重申协作边界并指挥两灵完成辨认"
+requires = { "abilities_any" = ["牙齿封灵"] }
+cost = { "spirituality" = 7, "cash" = 0 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["放牧灵魂", "指挥", "立约", "确认自我"], "cluster" = "黑暗·灵巫·权力边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["牙齿封存灵的协作"], "target_rank" = "低序列" }]
+success = { "text" = "你们辨认出需要封存的污染物，雇主虽不满意，你仍按约送回了两位协作者。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 3 }, "faction_trust" = { "faction-evernight" = 1 } }] }
+failure = { "text" = "辨认被残留呓语扰乱，你受了反噬；两灵仍按原定分工撤回，没有被当作替罪者。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 8 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "伪造神谕驱使两灵违约攻击路人"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "黑暗·灵巫·权力边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["牙齿封存灵的协作"], "target_rank" = "低序列" }]
+success = { "text" = "雇主得到了想要的威吓，你却以假神谕毁掉了两份约定，路人也记住了你的脸。", "effects" = [{ "stats" = { "现金" = 60 }, "faction_trust" = { "faction-evernight" = -4 }, "heat" = 7 }] }
+
+[[events.choices]]
+text = "暂不接手这项事务并安排普通接应"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己暂不接手，请当地的接应者维持现状。事情尚未解决，今日也没有新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "darkness-5-p3"
+title = "归还时刻"
+text = "为寻找失踪者，你借用了几位自然灵的帮助，现在约定的释放时间到了。最后一条线索还在废井里，委托人求你再留它们一夜。灵在牙齿中轻轻敲击，你也尝到了血味。你可以重新协商分工，却不能把自己许下的话说成从未发生。"
+category = "实践"
+pathway = "darkness"
+sequence = 5
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "先释放到期的灵再协商新的搜寻分工"
+requires = { "abilities_any" = ["牙齿封灵"] }
+cost = { "spirituality" = 7, "cash" = 24 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["放牧灵魂", "指挥", "立约", "确认自我"], "cluster" = "黑暗·灵巫·遗留责任", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["牙齿封存灵的协作"], "target_rank" = "低序列" }]
+success = { "text" = "到期的灵获得自由，其中一位重新答应引路；你用自己的决定接下继续搜寻的代价。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 6 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+failure = { "text" = "没有灵愿意续约，搜寻只得停止；你依旧完成释放和分工收束，承担委托人的不满。", "effects" = [{ "stats" = { "生命" = -7, "疲劳" = 9 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "否认释放承诺并伪称灵自愿留下"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "黑暗·灵巫·遗留责任", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["牙齿封存灵的协作"], "target_rank" = "低序列" }]
+success = { "text" = "你强留了协作者，也编造出它们的同意；牙间敲击越来越重，下一次命令不再可信。", "effects" = [{ "stats" = { "现金" = 72 }, "faction_trust" = { "faction-evernight" = -4 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "暂不接手这项事务并安排普通接应"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己暂不接手，请当地的接应者维持现状。事情尚未解决，今日也没有新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "darkness-4-p1"
+title = "没有门牌的客房"
+text = "夜里有追踪者沿血迹寻找一位证人。你已经答应把客房藏入夜幕，等交接者来到再撤去保护。房主想在门外挂上你的名字，好让人知道是谁提供庇护。幽暗发丝触到门缝，你突然意识到，署名本身也可能成为追来的线索。"
+category = "实践"
+pathway = "darkness"
+sequence = 4
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "隐去房客与入口并以私下记录完成交班"
+requires = { "abilities_any" = ["夜幕庇护"] }
+cost = { "spirituality" = 8, "cash" = 0 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["守护", "保守秘密", "履约", "确认自我"], "cluster" = "黑暗·守夜人·夜间事务", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["已承诺的隐秘守护"], "target_rank" = "低序列" }]
+success = { "text" = "追踪者越过空白的墙面，证人等到接应；你在封存簿上留下名字，没有让庇护成为招牌。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+failure = { "text" = "窥探仍绕着客房盘旋，你被迫整夜维持夜幕；证人未能转移，但秘密与值守都仍有效。", "effects" = [{ "stats" = { "生命" = -5, "疲劳" = 7 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "泄露藏身门牌换取自己提前撤岗"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "黑暗·守夜人·夜间事务", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["已承诺的隐秘守护"], "target_rank" = "低序列" }]
+success = { "text" = "你被允许离开，客房却重新显露在追踪中；房主知道了你用谁的安全换取自由。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-evernight" = -4 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "暂不接手这项事务并安排普通接应"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己暂不接手，请当地的接应者维持现状。事情尚未解决，今日也没有新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "darkness-4-p2"
+title = "索取名单的人"
+text = "收容所门前来了一位声称负责清查的陌生人，要你交出受庇护者名单。你已承诺在正式核验前不泄露姓名。名单可以被夜幕遮去，人的恐惧却仍透过门板传来。你须让秘密免受窥探，同时为自己的选择留下可追责的私人记录。"
+category = "实践"
+pathway = "darkness"
+sequence = 4
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "遮蔽名单与入口并等待合格接班人"
+requires = { "abilities_any" = ["夜幕庇护"] }
+cost = { "spirituality" = 8, "cash" = 0 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["守护", "保守秘密", "履约", "确认自我"], "cluster" = "黑暗·守夜人·权力边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["已承诺的隐秘守护"], "target_rank" = "低序列" }]
+success = { "text" = "陌生人无法越过夜幕，你等到接班者核验身份，留下自己的说明，名单仍未外泄。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 3 }, "faction_trust" = { "faction-evernight" = 1 } }] }
+failure = { "text" = "对方不肯退去，你消耗了更多力量也未能核验身份；守护与保密却持续到了交接。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 8 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "递出名单换取免查并抛下守护承诺"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "黑暗·守夜人·权力边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["已承诺的隐秘守护"], "target_rank" = "低序列" }]
+success = { "text" = "对方收走名单便让你离开，夜幕里的名字随后成了追捕对象，你的承诺也不再可信。", "effects" = [{ "stats" = { "现金" = 60 }, "faction_trust" = { "faction-evernight" = -4 }, "heat" = 7 }] }
+
+[[events.choices]]
+text = "暂不接手这项事务并安排普通接应"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己暂不接手，请当地的接应者维持现状。事情尚未解决，今日也没有新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "darkness-4-p3"
+title = "破损的夜幕"
+text = "一处临时避难点的遮蔽已经被撕开，熟悉你的人仍困在里面。你答应守到每个人完成撤离，不能只带走与自己亲近的那位。通道仅够一人通过，你需要重新缝合夜幕，记住自己为何留下，而不是把所有人都藏进再无出口的黑暗。"
+category = "实践"
+pathway = "darkness"
+sequence = 4
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "按约逐一护送并遮住尚未撤离者"
+requires = { "abilities_any" = ["夜幕庇护"] }
+cost = { "spirituality" = 8, "cash" = 24 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["守护", "保守秘密", "履约", "确认自我"], "cluster" = "黑暗·守夜人·遗留责任", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["已承诺的隐秘守护"], "target_rank" = "低序列" }]
+success = { "text" = "最后一人离开后你才撤去幽发，追踪失去目标；亲友知道这次等待并非被你遗忘。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 6 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+failure = { "text" = "裂口扩大使撤离受阻，你也被飞石击伤；仍遮住余下的人，把出口和承诺一并守住。", "effects" = [{ "stats" = { "生命" = -7, "疲劳" = 9 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "暴露余下藏身点只带亲友先走"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "黑暗·守夜人·遗留责任", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["已承诺的隐秘守护"], "target_rank" = "低序列" }]
+success = { "text" = "亲友安全了，其他人的位置却因你泄露而暴露，剩下的夜幕不再是一份可以信赖的庇护。", "effects" = [{ "stats" = { "现金" = 72 }, "faction_trust" = { "faction-evernight" = -4 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "暂不接手这项事务并安排普通接应"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己暂不接手，请当地的接应者维持现状。事情尚未解决，今日也没有新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "darkness-3-p1"
+title = "廊外的脚步"
+text = "避难所外的袭击者正在试探门锁，里面有人认出你后反而缩得更紧。你已答应守住大厅，自己的恐惧灵光却让孩子不敢抬头。你可以将灵光对准门外，也可以为证明力量而让所有人颤抖。手中的黑暗之剑正在无声延长。"
+category = "实践"
+pathway = "darkness"
+sequence = 3
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "收束灵光对准袭击者并守住人群"
+requires = { "abilities_any" = ["恐惧灵光"] }
+cost = { "spirituality" = 9, "cash" = 0 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["威慑", "克制欲望", "确认自我", "守护"], "cluster" = "黑暗·恐惧主教·夜间事务", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["恐惧作用边界"], "target_rank" = "中序列" }]
+success = { "text" = "袭击者在门外退却，厅内仍有人发抖；你保持距离，等他们能看向出口才收剑。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+failure = { "text" = "对方没有退却，你维持明确的威慑与防线，承认自己也会害怕，接下了额外伤势。", "effects" = [{ "stats" = { "生命" = -5, "疲劳" = 7 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "向全场挑衅并任恐惧伤及避难者"
+facts = [{ "tags" = ["挑衅", "播撒灾祸"], "cluster" = "黑暗·恐惧主教·夜间事务", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["恐惧作用边界"], "target_rank" = "中序列" }]
+success = { "text" = "袭击者与孩子一同倒下，门虽然安静了，人群却发现你正是今晚新的灾祸。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-evernight" = -4 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "暂不接手这项事务并安排普通接应"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己暂不接手，请当地的接应者维持现状。事情尚未解决，今日也没有新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "darkness-3-p2"
+title = "敬畏的价格"
+text = "地方头目提出让你在广场上显露恐惧，以换取封存档案。广场上有真正追杀证人的武装者，也有被迫来围观的居民。你此前承诺保护证人及围观者。头目说只要人人跪下就好，你却能感觉到初生的灵光仍渴望越过所有边界。"
+category = "实践"
+pathway = "darkness"
+sequence = 3
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "隔开围观者并让武装者面对恐惧"
+requires = { "abilities_any" = ["恐惧灵光"] }
+cost = { "spirituality" = 9, "cash" = 0 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["威慑", "克制欲望", "确认自我", "守护"], "cluster" = "黑暗·恐惧主教·权力边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["恐惧作用边界"], "target_rank" = "中序列" }]
+success = { "text" = "武装者放弃了推进，居民得以退场；你付出额外协商代价才拿到档案，没有接受跪拜。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 3 }, "faction_trust" = { "faction-evernight" = 1 } }] }
+failure = { "text" = "武装者抵住了威慑，你撤回人群前方承受冲击；恐惧没有越界，档案却仍未取得。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 8 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "挑衅围观人群以恐怖制造整场灾难"
+facts = [{ "tags" = ["挑衅", "播撒灾祸"], "cluster" = "黑暗·恐惧主教·权力边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["恐惧作用边界"], "target_rank" = "中序列" }]
+success = { "text" = "广场出现踩踏，头目交出档案便与你划清界限，被保护者也开始害怕你的注视。", "effects" = [{ "stats" = { "现金" = 60 }, "faction_trust" = { "faction-evernight" = -4 }, "heat" = 7 }] }
+
+[[events.choices]]
+text = "暂不接手这项事务并安排普通接应"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己暂不接手，请当地的接应者维持现状。事情尚未解决，今日也没有新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "darkness-3-p3"
+title = "被自己惊醒的人"
+text = "昨日被你救出的守卫一见你便惊叫，梦里仍有那柄无声的黑剑。他的同伴请求你陪他们转移，路口还埋伏着真正的袭击者。你可以从远处收束灵光、对敌威慑，也可以把惊叫视作侮辱。守卫在等你证明那道庇护仍有边界。"
+category = "实践"
+pathway = "darkness"
+sequence = 3
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "隔着帘幕指向敌人并护送伤者离开"
+requires = { "abilities_any" = ["恐惧灵光"] }
+cost = { "spirituality" = 9, "cash" = 24 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["威慑", "克制欲望", "确认自我", "守护"], "cluster" = "黑暗·恐惧主教·遗留责任", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["恐惧作用边界"], "target_rank" = "中序列" }]
+success = { "text" = "敌人在远处停步，守卫隔着帘幕完成撤离；你没有索取感谢，只记下力量造成的后果。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 6 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+failure = { "text" = "伏击没有被吓退，你承担护送中的伤势；守卫仍害怕，却没有再次被逼向你的灵光。", "effects" = [{ "stats" = { "生命" = -7, "疲劳" = 9 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "挑衅伤者逼其直视灵光任恐惧扩散"
+facts = [{ "tags" = ["挑衅", "播撒灾祸"], "cluster" = "黑暗·恐惧主教·遗留责任", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["恐惧作用边界"], "target_rank" = "中序列" }]
+success = { "text" = "守卫的惊叫变成抽搐，同行者四散奔逃；你赢得了寂静，却亲手制造了新的伤害。", "effects" = [{ "stats" = { "现金" = 72 }, "faction_trust" = { "faction-evernight" = -4 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "暂不接手这项事务并安排普通接应"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己暂不接手，请当地的接应者维持现状。事情尚未解决，今日也没有新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "darkness-2-p1"
+title = "空白的一格"
+text = "隐秘档案室收到一份受追索的证词，你答应遮蔽其中的名字，并在指定见证人到场时重现原件。现在柜架上只剩一格空白。管理员问你是否还记得里面是什么，临窗的人则愿出高价买一个名字。你必须分清隐秘与遗忘的距离。"
+category = "实践"
+pathway = "darkness"
+sequence = 2
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "伪装保管痕迹并按约向见证人重现"
+requires = { "abilities_any" = ["隐秘与重现"] }
+cost = { "spirituality" = 10, "cash" = 0 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
+facts = [{ "tags" = ["保守秘密", "伪装", "履约", "确认自我"], "cluster" = "黑暗·隐秘之仆·夜间事务", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["已有保密与归还约定"], "target_rank" = "中序列" }]
+success = { "text" = "见证人核对了原件后重新封存，你仍记得自己的保管责任，外面只看见空柜架。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+failure = { "text" = "追索干扰了重现，你暂时无法交付；仍维持伪装并承认保管责任，准备继续修复边界。", "effects" = [{ "stats" = { "生命" = -5, "疲劳" = 7 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "泄露证人姓名并否认归还原件的承诺"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "黑暗·隐秘之仆·夜间事务", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["已有保密与归还约定"], "target_rank" = "中序列" }]
+success = { "text" = "钱款入袋，证人的名字却离开了隐秘；你否认的承诺也留在另一位见证人的记录里。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-evernight" = -4 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "暂不接手这项事务并安排普通接应"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己暂不接手，请当地的接应者维持现状。事情尚未解决，今日也没有新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "darkness-2-p2"
+title = "无人记得的委托"
+text = "一个家庭请你暂时隐藏他们在旧街区的居住痕迹，避开沿血缘追来的敌人。约定的交接信藏在你身上，信封写着你的旧名。邻人已不记得这一家曾住过，你也开始怀疑是否还需按约送他们回来。此时买消息的人恰好敲门。"
+category = "实践"
+pathway = "darkness"
+sequence = 2
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "保留自身姓名并伪装痕迹完成约定交接"
+requires = { "abilities_any" = ["隐秘与重现"] }
+cost = { "spirituality" = 10, "cash" = 0 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
+facts = [{ "tags" = ["保守秘密", "伪装", "履约", "确认自我"], "cluster" = "黑暗·隐秘之仆·权力边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["已有保密与归还约定"], "target_rank" = "中序列" }]
+success = { "text" = "一家人从另一扇门重新出现，留下的追索只触到假痕；信封上的名字仍提醒你是谁。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 3 }, "faction_trust" = { "faction-evernight" = 1 } }] }
+failure = { "text" = "交接出口暂时受阻，你没有送走这一家；仍守住去向与身份记录，付出延长庇护的成本。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 8 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "卖出一家人的去向并取消归还约定"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "黑暗·隐秘之仆·权力边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["已有保密与归还约定"], "target_rank" = "中序列" }]
+success = { "text" = "消息被卖出，追索重新触及这一家；你把被遗忘当成免责，委托人却仍记得承诺。", "effects" = [{ "stats" = { "现金" = 60 }, "faction_trust" = { "faction-evernight" = -4 }, "heat" = 7 }] }
+
+[[events.choices]]
+text = "暂不接手这项事务并安排普通接应"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己暂不接手，请当地的接应者维持现状。事情尚未解决，今日也没有新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "darkness-2-p3"
+title = "重现之后的债"
+text = "一批避难者按约从你的隐秘之地出来，却发现自己的工钱被旧雇主扣住。雇主愿付你钱，请你证明他们从未存在。你保管着原始名册，也答应在交接时只向当事人开放。失去外界痕迹不等于失去生活，你也不能借隐秘摆脱自己的责任。"
+category = "实践"
+pathway = "darkness"
+sequence = 2
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "伪装名册去向并按约只向本人重现"
+requires = { "abilities_any" = ["隐秘与重现"] }
+cost = { "spirituality" = 10, "cash" = 24 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
+facts = [{ "tags" = ["保守秘密", "伪装", "履约", "确认自我"], "cluster" = "黑暗·隐秘之仆·遗留责任", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["已有保密与归还约定"], "target_rank" = "中序列" }]
+success = { "text" = "当事人核对了自己的记录，你把名册重新封好；追讨仍需协商，但他们不再被当成空白。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 6 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+failure = { "text" = "重现的联系被敌方干扰，工钱暂时拿不到；你继续保护记录，并以自身身份承担修复责任。", "effects" = [{ "stats" = { "生命" = -7, "疲劳" = 9 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "向雇主泄露去向并谎称无需履约"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "黑暗·隐秘之仆·遗留责任", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["已有保密与归还约定"], "target_rank" = "中序列" }]
+success = { "text" = "雇主拿走去向还拒付工钱，避难者再次遭到追索；你得到的报酬成为毁约的证据。", "effects" = [{ "stats" = { "现金" = 72 }, "faction_trust" = { "faction-evernight" = -4 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "暂不接手这项事务并安排普通接应"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己暂不接手，请当地的接应者维持现状。事情尚未解决，今日也没有新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "darkness-1-p1"
+title = "会迟到的袭击"
+text = "一支围捕队今晚将袭击庇护所，你已经查清军械车和联络哨的位置，并向撤离者承诺保住西侧通道。厄难能够让敌人的道路接连断裂，也会诱使你把所有可能都压向灾祸。副官请你亲自确认，哪一次失败确实由你造成。"
+category = "实践"
+pathway = "darkness"
+sequence = 1
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "按部署降下厄难并履行西侧护送约定"
+requires = { "abilities_any" = ["厄难降临"] }
+cost = { "spirituality" = 11, "cash" = 0 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
+facts = [{ "tags" = ["播撒灾祸", "谋划", "确认自我", "履约"], "cluster" = "黑暗·厄难骑士·夜间事务", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["已识别的厄难对象"], "target_rank" = "圣者" }]
+success = { "text" = "军械车与联络哨接连失效，围捕队无法汇合；你护送撤离者越过西侧，并记下自己的选择。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+failure = { "text" = "敌军失去一辆车却仍有后备，你未能终止追捕；仍执行原定护送，承受了反击造成的伤势。", "effects" = [{ "stats" = { "生命" = -5, "疲劳" = 7 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "谎称已降厄难却抛下护送承诺收钱"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "黑暗·厄难骑士·夜间事务", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["已识别的厄难对象"], "target_rank" = "圣者" }]
+success = { "text" = "报酬已经收到，围捕队却毫发无损地抵达；你否认护送约定，留下了可核对的谎言。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-evernight" = -4 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "暂不接手这项事务并安排普通接应"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己暂不接手，请当地的接应者维持现状。事情尚未解决，今日也没有新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "darkness-1-p2"
+title = "借来的安全承诺"
+text = "一位军火商愿替你提供敌方据点的位置，条件是他的运输工能够安全离开。你已查明据点中真正发号施令的人，也能让整条供应线遭逢厄难。军火商又暗示工人死去就不必付薪。你必须决定灾祸从何处开始，承诺又止于何处。"
+category = "实践"
+pathway = "darkness"
+sequence = 1
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "兑现撤离约定后按谋划毁掉敌方供应"
+requires = { "abilities_any" = ["厄难降临"] }
+cost = { "spirituality" = 11, "cash" = 0 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
+facts = [{ "tags" = ["播撒灾祸", "谋划", "确认自我", "履约"], "cluster" = "黑暗·厄难骑士·权力边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["已识别的厄难对象"], "target_rank" = "圣者" }]
+success = { "text" = "供应线的几处关键环节相继崩断，工人走完约定的路；你以自己的名义承认这场厄难。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 3 }, "faction_trust" = { "faction-evernight" = 1 } }] }
+failure = { "text" = "供应线已经受损却没有完全停摆，你遭到报复；撤离照旧完成，厄难的限度如实记在账上。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 8 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "虚报据点已毁并拒绝履行工人撤离"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "黑暗·厄难骑士·权力边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["已识别的厄难对象"], "target_rank" = "圣者" }]
+success = { "text" = "军火商替你散播胜利的谎言，未撤离的工人却遭到报复，承诺与真实战果都被你丢弃。", "effects" = [{ "stats" = { "现金" = 60 }, "faction_trust" = { "faction-evernight" = -4 }, "heat" = 7 }] }
+
+[[events.choices]]
+text = "暂不接手这项事务并安排普通接应"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己暂不接手，请当地的接应者维持现状。事情尚未解决，今日也没有新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "darkness-1-p3"
+title = "厄难后的报丧信"
+text = "你曾承诺阻止追杀者越过一座桥，桥边居民也已按约迁离。敌方开始修复另一条通道，寄来的报丧信提醒你先前厄难确实造成了死亡。你仍能继续打断对方的工程，却必须辨认自己的决定，不能把每次主动出手都说成命运逼迫。"
+category = "实践"
+pathway = "darkness"
+sequence = 1
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "承担既有后果再按约截断敌方通道"
+requires = { "abilities_any" = ["厄难降临"] }
+cost = { "spirituality" = 11, "cash" = 24 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
+facts = [{ "tags" = ["播撒灾祸", "谋划", "确认自我", "履约"], "cluster" = "黑暗·厄难骑士·遗留责任", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["已识别的厄难对象"], "target_rank" = "圣者" }]
+success = { "text" = "敌方通道再次受挫，迁离者收到承诺的安置费；你把报丧信留下，没有让命运代替署名。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 6 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+failure = { "text" = "工程受到损害但未能停工，你承担了敌方报复；仍支付安置费用，也没有否认自己造成的厄难。", "effects" = [{ "stats" = { "生命" = -7, "疲劳" = 9 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "伪造停战消息并毁弃安置居民的约定"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "黑暗·厄难骑士·遗留责任", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["已识别的厄难对象"], "target_rank" = "圣者" }]
+success = { "text" = "居民被假的停战消息诱回危险地带，敌方工程继续推进；你省下费用，却留下两项清楚的背约。", "effects" = [{ "stats" = { "现金" = 72 }, "faction_trust" = { "faction-evernight" = -4 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "暂不接手这项事务并安排普通接应"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己暂不接手，请当地的接应者维持现状。事情尚未解决，今日也没有新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "darkness-8-a1-use"
+title = "低声的停战"
+text = "夜间交涉的双方都已拔出武器，一个人用翻倒的桌子挡住门口。你赶到时，争吵正转向失去控制的哭喊。屋里没有高位者，也没有隔绝声音的屏障。你能以诗篇打断情绪的攀升，但必须给所有人留下清醒离场的时间。"
+category = "行动"
+action = "拜访交涉"
+pathway = "darkness"
+sequence = 8
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 8 }
+locations = []
+weight = 10
+cooldown_days = 3
+
+[[events.choices]]
+text = "低声吟诵安宁诗篇并让双方各自退开"
+requires = { "abilities_any" = ["午夜吟诵"] }
+check = { "main" = "交涉", "difficulty" = 40 }
+success = { "text" = "诗声使握紧武器的手松开，双方分开坐下，至少今夜没有人必须用鲜血证明立场。", "effects" = [{ "faction_trust" = { "faction-evernight" = 3 }, "stats" = { "失控负荷" = -30 } }] }
+failure = { "text" = "吟诵被摔碎杯子的声音打断，你没有压住冲突，只能让到门边并承担擦伤。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 5, "失控负荷" = 40 } }] }
+cost = { "spirituality" = 4 }
+
+[[events.choices]]
+text = "暂缓施术并向接应者说明现状"
+success = { "text" = "你说明了现场限制，把已经取得的情况交给接应者。问题暂时保留，准备所耗的时间也不会退回。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "darkness-7-a1-use"
+title = "梦里的错门"
+text = "失踪者的同住人愿意让你查看昨夜的梦。他已在床边留下唤醒暗号，现实里的门窗也由可信的普通照护者看守。梦中有三扇一模一样的门，只有一扇传来失踪者的脚步。你可以探查这段回声，却不能把梦中看到的直接写成事实。"
+category = "行动"
+action = "定向调查"
+pathway = "darkness"
+sequence = 7
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 7 }
+locations = []
+weight = 10
+cooldown_days = 3
+
+[[events.choices]]
+text = "循梦中脚步调查并留下待核的线索"
+requires = { "abilities_any" = ["梦魇入梦"] }
+check = { "main" = "察觉", "difficulty" = 40 }
+success = { "text" = "你从梦中带回门牌的片段，把它作为下一次实地调查的方向，没有据此给任何人定罪。", "effects" = [{ "clues" = ["黑暗：失踪者梦中的门牌待实地核对"], "stats" = { "疲劳" = 2 } }] }
+failure = { "text" = "梦里的三扇门合成一面墙，你按暗号退出，醒来时头痛，照护者仍在床边守候。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 5, "失控负荷" = 40 } }] }
+cost = { "spirituality" = 6 }
+
+[[events.choices]]
+text = "暂缓施术并向接应者说明现状"
+success = { "text" = "你说明了现场限制，把已经取得的情况交给接应者。问题暂时保留，准备所耗的时间也不会退回。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "darkness-6-a1-use"
+title = "无人来领的遗物"
+text = "遗物室中的小钟每逢黄昏便自行响起，亡魂不肯离开，值班员也已经两夜未眠。记录显示死者仍有一项没有说完的告别。你已能直接辨认钟边的灵，可以先让双方平静，再由工作人员按常规寻找家属，不能许诺让死者回来。"
+category = "行动"
+action = "定向调查"
+pathway = "darkness"
+sequence = 6
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 6 }
+locations = []
+weight = 10
+cooldown_days = 3
+
+[[events.choices]]
+text = "对钟边亡魂施行安魂并稳定值班员"
+requires = { "abilities_any" = ["安魂"] }
+check = { "main" = "意志", "difficulty" = 40 }
+success = { "text" = "钟声缓慢停下，值班员终于能够整理来访记录；亡魂安宁了片刻，告别仍有待完成。", "effects" = [{ "stats" = { "失控负荷" = -60 }, "contribution" = { "faction-evernight" = 5 } }] }
+failure = { "text" = "亡魂拒绝离开钟边，你的安魂只持续了短暂一刻；值班员仍可向别人说明眼前状况。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 5, "失控负荷" = 40 } }] }
+cost = { "spirituality" = 8 }
+
+[[events.choices]]
+text = "暂缓施术并向接应者说明现状"
+success = { "text" = "你说明了现场限制，把已经取得的情况交给接应者。问题暂时保留，准备所耗的时间也不会退回。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "darkness-5-a1-use"
+title = "三处漏风"
+text = "地下储藏室传出污染气味，管理员能提供完整出入簿，却说不清气味从何而来。你牙齿中的风灵和嗅迹灵已有各自的约定，不必再召唤陌生存在。让它们分头工作会更快，但你得维持自身判断，不能把命令权交给任何一个声音。"
+category = "行动"
+action = "定向调查"
+pathway = "darkness"
+sequence = 5
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 5 }
+locations = []
+weight = 10
+cooldown_days = 4
+
+[[events.choices]]
+text = "敲齿释放两灵分别探查并汇合记录"
+requires = { "abilities_any" = ["牙齿封灵"] }
+check = { "main" = "意志", "difficulty" = 60 }
+success = { "text" = "风灵指出破口，嗅迹灵辨出污染容器；你按约收回它们，管理员封住了真实泄漏点。", "effects" = [{ "stats" = { "现金" = 48 }, "region_state" = { "污染" = -1 } }] }
+failure = { "text" = "两灵的线索互相矛盾，你停止探查并收回协作者；储藏室暂时关闭，你承担照护费用。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 5, "失控负荷" = 40 } }] }
+cost = { "spirituality" = 10 }
+
+[[events.choices]]
+text = "暂缓施术并向接应者说明现状"
+success = { "text" = "你说明了现场限制，把已经取得的情况交给接应者。问题暂时保留，准备所耗的时间也不会退回。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "darkness-3-a1-use"
+title = "门外的黑剑"
+text = "避难点的外门被受污染的袭击者撞开，普通守卫已经退到内廊。你能从黑暗中抽出长剑，也知道恐惧灵光会使背后的人一起崩溃。内廊有一道完整的隔离帘，能够划定威慑边界。你必须站在帘外处理真正的威胁。"
+category = "行动"
+action = "定向调查"
+pathway = "darkness"
+sequence = 3
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 3 }
+locations = []
+weight = 10
+cooldown_days = 5
+
+[[events.choices]]
+text = "在帘外收束恐惧并用黑剑截断袭击"
+requires = { "abilities_any" = ["恐惧灵光"] }
+check = { "main" = "意志", "difficulty" = 60 }
+success = { "text" = "袭击者被恐惧阻住，你以黑剑切断被污染的器具，避难者沿内廊撤离，没有新增死者。", "effects" = [{ "region_state" = { "秩序" = 2 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "袭击者挣脱了恐惧，你以身体挡住门口而受伤；隔离帘仍在，被庇护者没有直视灵光。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 5, "失控负荷" = 40 } }] }
+cost = { "spirituality" = 15 }
+
+[[events.choices]]
+text = "暂缓施术并向接应者说明现状"
+success = { "text" = "你说明了现场限制，把已经取得的情况交给接应者。问题暂时保留，准备所耗的时间也不会退回。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "darkness-2-a1-use"
+title = "一份记录的两面"
+text = "受庇护的证人需要向法庭提交原件，又不愿让追索者顺着公开名字找到家人。原件就在你手中，授权见证人也已到场。你能隐去递交过程，随后只在约定边界重现同一份纸张；若把它复制成两件，便是在欺骗自己掌握的权柄。"
+category = "行动"
+action = "定向调查"
+pathway = "darkness"
+sequence = 2
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 2 }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "隐藏交接痕迹再向指定见证人重现"
+requires = { "abilities_any" = ["隐秘与重现"] }
+check = { "main" = "意志", "difficulty" = 80 }
+success = { "text" = "原件在见证人面前重新出现，外界没有得到家属的踪迹；你交出的仍是原来那一件证物。", "effects" = [{ "heat" = -8, "faction_trust" = { "faction-evernight" = 3 } }] }
+failure = { "text" = "外部窥探干扰了边界，你中止重现并继续保管原件，见证人同意另择时间完成交付。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 5, "失控负荷" = 40 } }] }
+cost = { "spirituality" = 18 }
+
+[[events.choices]]
+text = "暂缓施术并向接应者说明现状"
+success = { "text" = "你说明了现场限制，把已经取得的情况交给接应者。问题暂时保留，准备所耗的时间也不会退回。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "darkness-1-a1-use"
+title = "厄难落在何处"
+text = "一条已查实的军械运输线正供给围捕庇护所的部队，货主和承运者早已撤走无关居民。你可以令敌方车辆与联络相继失效，后果会真实落在这条线上。随行人员只请求你保留一条撤离路径；黑暗里仍有足够多的地方等待一个决定。"
+category = "行动"
+action = "定向调查"
+pathway = "darkness"
+sequence = 1
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 1 }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "锁定敌方运输线并降下连续厄难"
+requires = { "abilities_any" = ["厄难降临"] }
+check = { "main" = "意志", "difficulty" = 80 }
+success = { "text" = "车辆和联络接连失效，围捕计划被迫中断；撤离路径仍在，你记录了自己造成的实际损失。", "effects" = [{ "region_state" = { "战争" = -2, "供应" = -1 }, "heat" = 6 }] }
+failure = { "text" = "敌方有未查出的后备运输线，你只截断其中一段；厄难确实发生，反击也确实落到你身上。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 5, "失控负荷" = 40 } }] }
+cost = { "spirituality" = 22 }
+
+[[events.choices]]
+text = "暂缓施术并向接应者说明现状"
+success = { "text" = "你说明了现场限制，把已经取得的情况交给接应者。问题暂时保留，准备所耗的时间也不会退回。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "darkness-0-a1-use"
+title = "夜里的祈求"
+text = "你曾庇护的人群再次向黑暗祈求安宁，灾后残留的梦魇正使他们彼此伤害。祈求没有要求忘却死者，也没有允许你接管他们的意志。神国可以使梦魇永眠，祈祷声却仍把你唤作曾经的名字。你要决定以什么方式回答这些仍醒着的人。"
+category = "行动"
+action = "拜访交涉"
+pathway = "darkness"
+sequence = 0
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 0 }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "以神国隔绝梦魇并回应既有庇护承诺"
+requires = { "abilities_any" = ["黑暗神职"] }
+check = { "main" = "意志", "difficulty" = 80 }
+success = { "text" = "梦魇被留在神国的封印边界，人群能够自行醒来；你仍回应旧名，庇护没有变成强制的归属。", "effects" = [{ "stats" = { "人性" = 2, "失控负荷" = -100 }, "region_state" = { "污染" = -2 } }] }
+failure = { "text" = "梦魇抵住了封印，你缩小边界继续庇护；神国承受回响，人群没有被当作失败的代价。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 5, "失控负荷" = 40 } }] }
+cost = { "spirituality" = 25 }
+
+[[events.choices]]
+text = "暂缓施术并向接应者说明现状"
+success = { "text" = "你说明了现场限制，把已经取得的情况交给接应者。问题暂时保留，准备所耗的时间也不会退回。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "darkness-dossier"
+title = "封缄目录"
+text = "档案接洽者在桌上放下一份封缄目录，里面列着晋升准备、封存遗留与隐秘避难点的委托。目录不是材料，也没有承诺女神会让出神位。你可以通过教会委托取得正式调查入口，也可以花钱核对公开散落的旧档，逐一追寻同一批资源。"
+category = "行动"
+action = "阅读研究"
+pathway = "darkness"
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 8 }
+locations = ["tingen", "backlund"]
+cooldown_days = 14
+
+[[events.choices]]
+text = "承担教会档案核验任务并领取目录"
+cost = { "cash" = 24 }
+success = { "text" = "你核对了委托人留下的印记，拿到的只是筹备入口；封存物仍在原处，所有移交都须另行兑现。", "effects" = [{ "unlock_projects" = ["darkness-7-medium", "darkness-refuge", "darkness-throne", "darkness-apotheosis", "darkness-5-ritual", "darkness-4-ritual", "darkness-3-ritual", "darkness-2-ritual", "darkness-1-ritual", "darkness-4-search", "darkness-3-search", "darkness-2-search", "darkness-1-search"], "faction_trust" = { "faction-evernight" = 2 } }] }
+
+[[events.choices]]
+text = "付费整理旧档并寻找艾格斯方面线索"
+cost = { "cash" = 120 }
+success = { "text" = "旧档显示了通往同一批遗留的调查路线，你记下艾格斯网络的接洽方法，没有买到任何高阶实体。", "effects" = [{ "unlock_projects" = ["darkness-7-medium", "darkness-refuge", "darkness-throne", "darkness-apotheosis", "darkness-5-ritual", "darkness-4-ritual", "darkness-3-ritual", "darkness-2-ritual", "darkness-1-ritual", "darkness-4-search", "darkness-3-search", "darkness-2-search", "darkness-1-search"], "clues" = ["黑暗：教会目录与艾格斯遗产线通向同一份额"] }] }
+
+[[events]]
+id = "darkness-4-search-route"
+title = "断发夜灯的两份记录"
+text = "圣赛缪尔旧库保存着断发夜灯，封缄记录标明这里只存有一份对应特性。教会目录与一份流散的旧勘察记录都能引向它，后者需要你自行核查封印边界。接洽者反复提醒，两个入口指向同一件遗留，选择另一条路不会多出一份材料。"
+category = "链"
+pathway = "darkness"
+
+[[events.choices]]
+text = "凭教会信任核对封缄并申请移交"
+requires = { "faction" = "faction-evernight", "faction_trust_min" = 25 }
+success = { "text" = "保管方核准了你的接近资格，要求先维护现场再交接；材料仍在原封存处，尚未归你。", "effects" = [{ "credentials" = ["黑暗：断发夜灯接近依据"] }] }
+
+[[events.choices]]
+text = "自费核查旧勘察图并重建封印入口"
+cost = { "cash" = 240 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+success = { "text" = "旧勘察图与现场相符，你取得可核对的入口依据；这只允许接近原物，不能复制或另领一份。", "effects" = [{ "credentials" = ["黑暗：断发夜灯接近依据"] }] }
+failure = { "text" = "旧勘察图遗漏了一道封印，你未能取得接近资格；调查费用已经用掉，须补足依据再继续。", "effects" = [{ "stats" = { "疲劳" = 8 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "保留已有线索并暂时停止接近"
+success = { "text" = "你没有越过封缄，原物继续由封存处保管。准备阶段仍会要求接近依据，不因看过目录就开放。", "effects" = [{ "clues" = ["圣赛缪尔旧库的断发夜灯仍在原处"] }] }
+
+[[events]]
+id = "darkness-3-search-route"
+title = "空面骨匣的两份记录"
+text = "贝克兰德静默礼拜堂保存着空面骨匣，封缄记录标明这里只存有一份对应特性。教会目录与一份流散的旧勘察记录都能引向它，后者需要你自行核查封印边界。接洽者反复提醒，两个入口指向同一件遗留，选择另一条路不会多出一份材料。"
+category = "链"
+pathway = "darkness"
+
+[[events.choices]]
+text = "凭教会信任核对封缄并申请移交"
+requires = { "faction" = "faction-evernight", "faction_trust_min" = 25 }
+success = { "text" = "保管方核准了你的接近资格，要求先维护现场再交接；材料仍在原封存处，尚未归你。", "effects" = [{ "credentials" = ["黑暗：空面骨匣接近依据"] }] }
+
+[[events.choices]]
+text = "自费核查旧勘察图并重建封印入口"
+cost = { "cash" = 240 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+success = { "text" = "旧勘察图与现场相符，你取得可核对的入口依据；这只允许接近原物，不能复制或另领一份。", "effects" = [{ "credentials" = ["黑暗：空面骨匣接近依据"] }] }
+failure = { "text" = "旧勘察图遗漏了一道封印，你未能取得接近资格；调查费用已经用掉，须补足依据再继续。", "effects" = [{ "stats" = { "疲劳" = 8 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "保留已有线索并暂时停止接近"
+success = { "text" = "你没有越过封缄，原物继续由封存处保管。准备阶段仍会要求接近依据，不因看过目录就开放。", "effects" = [{ "clues" = ["贝克兰德静默礼拜堂的空面骨匣仍在原处"] }] }
+
+[[events]]
+id = "darkness-2-search-route"
+title = "封存狼皮的两份记录"
+text = "费萨克边境无声狼穴保存着封存狼皮，封缄记录标明这里只存有一份对应特性。教会目录与一份流散的旧勘察记录都能引向它，后者需要你自行核查封印边界。接洽者反复提醒，两个入口指向同一件遗留，选择另一条路不会多出一份材料。"
+category = "链"
+pathway = "darkness"
+
+[[events.choices]]
+text = "凭教会信任核对封缄并申请移交"
+requires = { "faction" = "faction-evernight", "faction_trust_min" = 25 }
+success = { "text" = "保管方核准了你的接近资格，要求先维护现场再交接；材料仍在原封存处，尚未归你。", "effects" = [{ "credentials" = ["黑暗：封存狼皮接近依据"] }] }
+
+[[events.choices]]
+text = "自费核查旧勘察图并重建封印入口"
+cost = { "cash" = 240 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+success = { "text" = "旧勘察图与现场相符，你取得可核对的入口依据；这只允许接近原物，不能复制或另领一份。", "effects" = [{ "credentials" = ["黑暗：封存狼皮接近依据"] }] }
+failure = { "text" = "旧勘察图遗漏了一道封印，你未能取得接近资格；调查费用已经用掉，须补足依据再继续。", "effects" = [{ "stats" = { "疲劳" = 8 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "保留已有线索并暂时停止接近"
+success = { "text" = "你没有越过封缄，原物继续由封存处保管。准备阶段仍会要求接近依据，不因看过目录就开放。", "effects" = [{ "clues" = ["费萨克边境无声狼穴的封存狼皮仍在原处"] }] }
+
+[[events]]
+id = "darkness-spirit-return"
+title = "沿旧约返回"
+text = "灵界中的色彩正在把熟悉的方向拉长，先前受托的护送者仍守着返回点。你能辨认自己进入时留下的联系，也能看见现实中那扇尚未关闭的门。无论是否已经服药，这份约定都保留一次撤离机会；离开之后不能把旧映射当作仍在眼前。"
+category = "行动"
+action = "普通旅行"
+pathway = "darkness"
+locations = ["spirit-world"]
+condition = { "flags_all" = ["黑暗：灵界返程待用"] }
+
+[[events.choices]]
+text = "沿护送者确认的旧入口返回现实"
+success = { "text" = "你带着同一具身体回到贝克兰德，护送约定在返回后结清。灵界留下的名字没有替代你的本人。", "effects" = [{ "travel_to" = "backlund", "clear_flags" = ["黑暗：灵界返程待用"] }] }
+
+[[events.choices]]
+text = "暂留返回点并继续核对自身映射"
+cost = { "spirituality" = 5 }
+success = { "text" = "你没有离开护送者能够确认的范围，继续核对眼前的映射；这份等待本身不替代晋升与服药。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+
+[[events]]
+id = "darkness-3-ritual-edge"
+title = "真正可能结束的呼吸"
+text = "封存匣里的死亡残响使整个隔离室开始塌陷，退路还在，但再往前便没有安全保证。主持者事先说明，这里不会替你演一场死亡。你可以接受或战胜眼前的恐惧，也可以现在退出；受保护的回声和别人的替身都不能代替你的身体承受危险。"
+category = "链"
+pathway = "darkness"
+
+[[events.choices]]
+text = "留在真实险境中辨认并接受死亡恐惧"
+lethal = true
+risk = "坍塌可能造成真实死亡；不得把仪式当作保证复活。"
+cost = { "life" = 20 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+success = { "text" = "你没有把恐惧否认为幻象，仍在坍塌前辨认出自己的名字；伤势真实留下，死亡也曾真实迫近。", "effects" = [{ "set_flags" = ["黑暗：死亡恐惧已直面"], "credentials" = ["黑暗：死亡恐惧已承认"] }] }
+failure = { "text" = "你面对了恐惧，却没能从崩塌的隔离室脱身。最后一道退路被压住，这次危险没有替身替你承受。", "effects" = [{ "death" = "封存室坍塌" }] }
+
+[[events.choices]]
+text = "承认尚未准备好并立即退出险境"
+success = { "text" = "你退出隔离室，把未完成的部分如实告诉主持者。没有取得直面死亡的凭据，后续服药条件仍然缺失。", "effects" = [{ "stats" = { "疲劳" = 5 } }] }
+
+[[events]]
+id = "darkness-throne-holders"
+title = "被遮去的持有者"
+text = "四处空白分别标记三份厄难骑士特性与黑暗唯一性，它们都指向阿曼妮西斯，没有无主的一份。教会档案可以出具封缄对照，阿兹克也能引你向艾格斯遗产网络核验旁证。两条路只改变接洽方式，不会改变这四项资源现在真实属于谁。"
+category = "链"
+pathway = "darkness"
+
+[[events.choices]]
+text = "经黑夜教会正式档案核对四项占有"
+requires = { "faction" = "faction-evernight", "faction_trust_min" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+success = { "text" = "你核对了三份编号和唯一性所在，确认它们仍由同一位在位者控制，没有把隐秘误记为失踪。", "effects" = [{ "credentials" = ["黑暗：四项持有关系已确证"] }] }
+failure = { "text" = "部分封缄无法互证，持有记录仍有缺口；你只取得方向，尚不能把猜测用于下一步让渡交涉。", "effects" = [{ "clues" = ["黑暗：教会封缄仍需核对"], "stats" = { "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "请阿兹克转接艾格斯旧档核对持有链"
+requires = { "npc" = "npc-azik", "npc_trust_min" = 20 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+success = { "text" = "艾格斯旧档与当前封缄相合，阿兹克只见证这条持有链；他没有替女神承诺交出任何资源。", "effects" = [{ "credentials" = ["黑暗：四项持有关系已确证"] }] }
+failure = { "text" = "旧档缺少当前封存状态，阿兹克拒绝替空白作证；你留下待核线索，不能继续宣称已经确证。", "effects" = [{ "clues" = ["黑暗：艾格斯旧档缺当前封存页"], "stats" = { "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "暂存已经核实的记录并停止本次交涉"
+success = { "text" = "你收好已经核实的记录，尚未达成的条件仍然保留。下一阶段会检查实际成果，不把暂缓当成同意。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "darkness-throne-boundary"
+title = "庇护回路中的裂纹"
+text = "女神准许你查看一段受损的庇护回路：既有污染沿回应祈求的联系反向侵入，继续持有黑暗将加深自我裂解。这是此条交接剧情的新危机。祂提出有条件退出黑暗神位，在大地母神隔离下退回保留的低阶组成，代价是新庇护者承担旧有责任。"
+category = "链"
+pathway = "darkness"
+
+[[events.choices]]
+text = "核查污染回路与退出神位的真实边界"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+success = { "text" = "你确认裂纹并非让渡骗局，记下旧神退出、保留自我与信众庇护三项边界；此刻资源仍未移动。", "effects" = [{ "credentials" = ["黑暗：旧庇护让渡边界"] }] }
+failure = { "text" = "污染与旧封印互相遮掩，你无法确认方案是否会伤及信众。女神没有授权以一份猜测推进分离。", "effects" = [{ "stats" = { "失控负荷" = 150 } }] }
+
+[[events.choices]]
+text = "暂存已经核实的记录并停止本次交涉"
+success = { "text" = "你收好已经核实的记录，尚未达成的条件仍然保留。下一阶段会检查实际成果，不把暂缓当成同意。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "darkness-throne-covenant"
+title = "用履约换见证"
+text = "地区避难点的履约正本放在桌上，女神与大地母神的神谕分别列出职责：前者退出并移交真实资源，后者以真神位格隔离分离过程和反噬。你须承担旧庇护与神国封存。盟约允许暂存份额并等待成长，但背约或第三方夺走资源便不能继续执行。"
+category = "链"
+pathway = "darkness"
+
+[[events.choices]]
+text = "交付独占履约正本并签署庇护盟约"
+requires = { "credentials_all" = ["黑暗：地区隐秘庇护已履约"], "items_all" = ["aux-darkness-refuge-record"] }
+cost = { "items" = { "aux-darkness-refuge-record" = 1 } }
+success = { "text" = "正本交给见证方，不再可重复交付。两位神灵分别确认作用和责任；等待晋升期间，份额仍按原记录保管。", "effects" = [{ "credentials" = ["黑暗：高位交接盟约"], "set_flags" = ["黑暗：高位盟约有效"] }] }
+
+[[events.choices]]
+text = "暂存已经核实的记录并停止本次交涉"
+success = { "text" = "你收好已经核实的记录，尚未达成的条件仍然保留。下一阶段会检查实际成果，不把暂缓当成同意。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "darkness-throne-release"
+title = "原持有者松手"
+text = "三十日分离准备已经结束，大地母神维持真神隔离，阿曼妮西斯亲自确认不再召回即将移出的黑暗资源。祂仍保留自身低阶组成与姓名，进入受护持的静养。你只负责接通新的临时庇护，不能用一次代理操作的成功假装击败了原神。"
+category = "链"
+pathway = "darkness"
+
+[[events.choices]]
+text = "确认两方神谕并执行已授权的让渡"
+requires = { "sequence_at_most" = 2, "flags_all" = ["黑暗：高位盟约有效"], "credentials_all" = ["黑暗：旧庇护让渡边界", "黑暗：高位交接盟约"] }
+success = { "text" = "在位者自愿解除控制，三份特性与唯一性进入指定交接室。旧庇护暂由盟约维持，尚未归你所有。", "effects" = [{ "set_flags" = ["黑暗：原持有者已让渡"], "credentials" = ["黑暗：真实让渡已生效"], "unlock_projects" = ["darkness-1-search"] }] }
+
+[[events.choices]]
+text = "暂存已经核实的记录并停止本次交涉"
+success = { "text" = "你收好已经核实的记录，尚未达成的条件仍然保留。下一阶段会检查实际成果，不把暂缓当成同意。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "darkness-throne-transfer"
+title = "在庇护下清点"
+text = "甲份厄难晶簇已经按指定项目交给你，乙份、丙份和黑暗唯一性仍在交接室。封存员逐一对照原持有记录，临时庇护仍覆盖原来的避难者。大地母神的见证排除了本次召回联系。你可以接管剩余原物，也可以让它们继续留在受护持的封存中。"
+category = "链"
+pathway = "darkness"
+
+[[events.choices]]
+text = "逐项接收乙丙两份与唯一性原物"
+requires = { "credentials_all" = ["黑暗：甲份交接完成", "黑暗：真实让渡已生效"], "flags_all" = ["黑暗：高位盟约有效"], "flags_none" = ["黑暗：乙丙唯一性已交付"] }
+success = { "text" = "乙丙两份与唯一性转入你的保管，旧记录核销。甲份没有再发一次，庇护责任也随原物一同交接。", "effects" = [{ "add_items" = { "darkness-1-main" = 2, "darkness-uniqueness" = 1 }, "set_flags" = ["黑暗：乙丙唯一性已交付"], "credentials" = ["黑暗：资源与庇护已接管"], "knowledge" = { "darkness-0" = "已验证" } }] }
+
+[[events.choices]]
+text = "暂存已经核实的记录并停止本次交涉"
+success = { "text" = "你收好已经核实的记录，尚未达成的条件仍然保留。下一阶段会检查实际成果，不把暂缓当成同意。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "darkness-throne-window"
+title = "新旧庇护之间"
+text = "你已经完成厄难骑士阶段与成神仪式准备，旧神不再掌握黑暗，三份序列一和唯一性的去向也已清点。大地母神等待你的主动确认才开启交接窗口。神国的永眠封存仍须由你维护；若现在没有准备好，等待不会暗中替你消耗三十日的机会。"
+category = "链"
+pathway = "darkness"
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 1, "credentials_all" = ["黑暗：资源与庇护已接管", "黑暗：永眠仪式就绪"] }
+
+[[events.choices]]
+text = "确认准备完备并主动开启庇护交接"
+requires = { "sequence_at_most" = 1, "credentials_all" = ["黑暗：资源与庇护已接管", "黑暗：永眠仪式就绪"], "flags_all" = ["黑暗：高位盟约有效"] }
+success = { "text" = "你主动确认了交接，新旧庇护之间的窗口从今天开始。原物仍由你保管，服药与风险必须另行结算。", "effects" = [{ "set_flags" = ["黑暗：交接窗口开启"], "credentials" = ["黑暗：交接窗口已确认"] }] }
+
+[[events.choices]]
+text = "暂存已经核实的记录并停止本次交涉"
+success = { "text" = "你收好已经核实的记录，尚未达成的条件仍然保留。下一阶段会检查实际成果，不把暂缓当成同意。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "darkness-open-window"
+title = "请求最终交接"
+text = "封存的成神准备已经就绪，接洽者带来最后的确认表。表上要求你主动声明是否开始交接，不能由筹备天数替你决定。确认之后还需在神位项目中核验成果；若仍在等待消化或处理人性问题，眼前这份申请可以留在桌上。"
+category = "行动"
+action = "拜访交涉"
+pathway = "darkness"
+condition = { "pathways" = ["darkness"], "sequence_at_most" = 1, "credentials_all" = ["黑暗：资源与庇护已接管", "黑暗：永眠仪式就绪"], "flags_none" = ["黑暗：交接窗口开启"] }
+
+[[events.choices]]
+text = "向高位见证者递交最终确认申请"
+success = { "text" = "接洽者把申请交给见证方，你仍将亲自回答是否开启窗口。递出纸张没有替代那一次明确选择。", "next_event" = "darkness-throne-window", "effects" = [] }
+
+[[events.choices]]
+text = "暂存已经核实的记录并停止本次交涉"
+success = { "text" = "你收好已经核实的记录，尚未达成的条件仍然保留。下一阶段会检查实际成果，不把暂缓当成同意。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "darkness-apotheosis-sleep"
+title = "镰影下的永眠"
+text = "黑暗唯一性仍是清点所得的同一件原物，大地母神的隔离只阻止外来干扰，不会替你完成催眠。你必须让这份唯一性的活性陷入持续永眠，同时把自己的姓名留在祈求的回声里。普通人睡着或神国的投影沉静，都不能替代眼前这次仪式。"
+category = "链"
+pathway = "darkness"
+
+[[events.choices]]
+text = "亲自将唯一性导入持续的永眠封存"
+requires = { "sequence_at_most" = 1, "items_all" = ["darkness-uniqueness"], "credentials_all" = ["黑暗：高位交接盟约"] }
+cost = { "spirituality" = 25 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 100 }
+success = { "text" = "镰影停止回应外界，永眠作用于同一份唯一性。你没有将它毁掉，也没有把睡眠留在一个投影里。", "effects" = [{ "credentials" = ["黑暗：唯一性永眠已确证"], "set_flags" = ["黑暗：唯一性持续永眠"] }] }
+failure = { "text" = "唯一性的活性再次涌起，你承受了神性回响。原物仍在封存中，却没有取得永眠的仪式成果。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 350 } }] }
+
+[[events.choices]]
+text = "保持隔离并暂缓对唯一性施术"
+success = { "text" = "你保留原有隔离，不宣称已经使唯一性永眠。最终阶段仍需实际成功的记录，等待不会补发它。", "effects" = [{ "stats" = { "疲劳" = 4 } }] }
+
+[[materials]]
+id = "darkness-9-main"
+name = "不眠者非凡特性"
+role = "主材料"
+description = "一份完整的不眠者非凡特性；可替代午夜美人花与六足猫头鹰眼睛的主材组合。低中阶由世界储备出料，密封保存，不能同时计作器官方案。"
+pathway = "darkness"
+sequence = 9
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "tingen" }, { "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-evernight" }]
+tradable = true
+
+[[materials]]
+id = "darkness-8-main"
+name = "午夜诗人非凡特性"
+role = "主材料"
+description = "一份完整的午夜诗人非凡特性；可替代红月咆哮者声带与摄魂风铃花的主材组合。低中阶由世界储备出料，密封保存，不能同时计作器官方案。"
+pathway = "darkness"
+sequence = 8
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "tingen" }, { "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-evernight" }]
+tradable = true
+
+[[materials]]
+id = "darkness-7-main"
+name = "梦魇非凡特性"
+role = "主材料"
+description = "一份完整的梦魇非凡特性；可替代食梦黑鸦心脏与噩梦之影的主材组合。低中阶由世界储备出料，密封保存，不能同时计作器官方案。"
+pathway = "darkness"
+sequence = 7
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-evernight" }, { "kind" = "黑市交易", "target" = "backlund" }]
+tradable = true
+
+[[materials]]
+id = "darkness-6-main"
+name = "安魂师非凡特性"
+role = "主材料"
+description = "一份完整的安魂师非凡特性；可替代腐烂牧者灵体结晶与异域深眠者头骨的主材组合。低中阶由世界储备出料，密封保存，不能同时计作器官方案。"
+pathway = "darkness"
+sequence = 6
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-evernight" }, { "kind" = "黑市交易", "target" = "backlund" }]
+tradable = true
+
+[[materials]]
+id = "darkness-5-main"
+name = "灵巫非凡特性"
+role = "主材料"
+description = "一份完整的灵巫非凡特性；可替代疯梦之源与灵巢的主材组合。低中阶由世界储备出料，密封保存，不能同时计作器官方案。"
+pathway = "darkness"
+sequence = 5
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-evernight" }, { "kind" = "黑市交易", "target" = "backlund" }]
+tradable = true
+
+[[materials]]
+id = "darkness-4-main"
+name = "守夜人非凡特性"
+role = "主材料"
+description = "真实持有记录：圣赛缪尔旧库·断发夜灯，仅一份指定库存；可替代黑暗之脑与恶月守护者心脏的主材组合。序列四至二的封存地与物件为原创游戏化；由搜寻项目转移一次，非自动掉落。"
+pathway = "darkness"
+sequence = 4
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "darkness-4-search" }]
+tradable = false
+
+[[materials]]
+id = "darkness-3-main"
+name = "恐惧主教非凡特性"
+role = "主材料"
+description = "真实持有记录：贝克兰德静默礼拜堂·空面骨匣，仅一份指定库存；可替代嘶吼之狼颅骨与冥界祈祷者灵体结晶的主材组合。序列四至二的封存地与物件为原创游戏化；由搜寻项目转移一次，非自动掉落。"
+pathway = "darkness"
+sequence = 3
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "死亡回收", "target" = "darkness-3-search" }]
+tradable = false
+
+[[materials]]
+id = "darkness-2-main"
+name = "隐秘之仆非凡特性"
+role = "主材料"
+description = "真实持有记录：费萨克边境无声狼穴·封存狼皮，仅一份指定库存；采用同序列特性方案，不夺取已知属于天之母或科塔尔的资源。序列四至二的封存地与物件为原创游戏化；由搜寻项目转移一次，非自动掉落。"
+pathway = "darkness"
+sequence = 2
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "darkness-2-search" }]
+tradable = false
+
+[[materials]]
+id = "darkness-1-main"
+name = "厄难骑士非凡特性"
+role = "主材料"
+description = "真实持有记录：阿曼妮西斯交接封存室·甲份厄难晶簇，仅一份指定库存；非凡特性方案；仅有三份，开局全部由阿曼妮西斯实际持有。序列四至二的封存地与物件为原创游戏化；由搜寻项目转移一次，非自动掉落。"
+pathway = "darkness"
+sequence = 1
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "darkness-1-search" }]
+tradable = false
+
+[[materials]]
+id = "darkness-uniqueness"
+name = "黑暗唯一性"
+role = "主材料"
+description = "唯一一份，开局由阿曼妮西斯持有。神位链第五步在真实让渡后转入玩家保管，镰形象征外观为资料线索，待原文核对；保管不等于已容纳。"
+pathway = "darkness"
+sequence = 0
+channels = [{ "kind" = "遗迹项目", "target" = "darkness-throne" }]
+tradable = false
+
+[[materials]]
+id = "aux-darkness-9-kit"
+name = "不眠者草药辅材包"
+role = "辅助材料"
+description = "夜香草精油十滴、午夜美人花叶一片、烘焙咖啡豆三粒。名称有资料线索，份量未核，按本作规格；另配共享谷物酒精一瓶量取八十毫升。 一包为配方的一份；价格及保质期为原创游戏化。"
+price_pence = 48
+shelf_life_days = 30
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "tingen" }, { "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-evernight" }]
+tradable = true
+
+[[materials]]
+id = "aux-darkness-8-kit"
+name = "午夜诗人香料辅材包"
+role = "辅助材料"
+description = "红月咆哮者毛发三根、摄魂风铃花原生土十克、深红檀香五克。份量为原创裁定；另取共享红葡萄酒一瓶量取八十毫升，原著酒量待核。 一包为配方的一份；价格及保质期为原创游戏化。"
+price_pence = 72
+shelf_life_days = 30
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "tingen" }, { "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-evernight" }]
+tradable = true
+
+[[materials]]
+id = "aux-darkness-7-kit"
+name = "梦魇个人媒介包"
+role = "辅助材料"
+description = "灵界月亮水八十毫升、食梦黑鸦幻羽一根、本人近十四日噩梦记录一册、月亮花纯露十滴。保留已知素材，未核剂量为原创；必须本人完成记录项目，不能购买别人噩梦代用。 一包为配方的一份；价格及保质期为原创游戏化。"
+price_pence = 0
+shelf_life_days = 30
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "darkness-7-medium" }]
+tradable = false
+
+[[materials]]
+id = "aux-darkness-6-kit"
+name = "安魂师圣水辅材包"
+role = "辅助材料"
+description = "受祝福圣水八十毫升、腐烂牧者脓液七滴、含异域深眠者影子的土十七克、深眠花粉十克。量值据二手资料待核；污染源材料经教会封存，仅提供媒介而无可独立晋升特性。 一包为配方的一份；价格及保质期为原创游戏化。"
+price_pence = 240
+shelf_life_days = 30
+pollution = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-evernight" }, { "kind" = "黑市交易", "target" = "backlund" }]
+tradable = true
+
+[[materials]]
+id = "aux-darkness-5-kit"
+name = "灵巫魂体辅材包"
+role = "辅助材料"
+description = "疯梦之源血液一百毫升、灵巢喷出气体三十毫升、即将消散的无特性魂体一个、满月脱落乳牙一颗。已知清单待原帖核验；凝露封存是原创，不生成灵巫特性。 一包为配方的一份；价格及保质期为原创游戏化。"
+price_pence = 0
+shelf_life_days = 30
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "darkness-5-ritual" }]
+tradable = false
+
+[[materials]]
+id = "aux-darkness-4-kit"
+name = "守夜人篝火辅材包"
+role = "辅助材料"
+description = "恶月守护者血液九十毫升、黑暗之脑污染物一件、持续燃烧超过十年的篝火一朵、绯红之树汁液十滴。旧库持有原火种，不以新点燃的火冒充十年；封存和移交方式为原创。 一包为配方的一份；价格及保质期为原创游戏化。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "darkness-4-search" }]
+tradable = false
+
+[[materials]]
+id = "aux-darkness-3-kit"
+name = "恐惧主教残魂辅材包"
+role = "辅助材料"
+description = "嘶吼之狼血液七十毫升、冥界祈祷者遗粉十克、因恐惧死亡的九种生物残魂、洋甘菊精油十滴。骨匣保存既有事故残魂，不要求为取材新杀九种生物；残魂无可晋升特性。 一包为配方的一份；价格及保质期为原创游戏化。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "darkness-3-search" }]
+tradable = false
+
+[[materials]]
+id = "aux-darkness-2-kit"
+name = "隐秘之仆隔绝辅材包"
+role = "辅助材料"
+description = "黯之魔狼血液三百毫升、隐秘地点灵界信息一份、羽蛇羽毛一根、战士途径巨人血十滴。狼穴封存旧材，无额外高阶特性；来源、保鲜与封装为原创，数量待原帖核验。 一包为配方的一份；价格及保质期为原创游戏化。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "darkness-2-search" }]
+tradable = false
+
+[[materials]]
+id = "aux-darkness-1-kit"
+name = "厄难骑士伤血辅材包"
+role = "辅助材料"
+description = "纸上命运祝福一份、冥界气息一份、本人重创流出的血六百毫升。祝福由生命学派既有祈愿媒介承接，气息由艾格斯渠道封存，来源方式原创；伤血只在仪式真实反噬后取得。 一包为配方的一份；价格及保质期为原创游戏化。"
+price_pence = 0
+shelf_life_days = 30
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "darkness-1-ritual" }]
+tradable = false
+
+[[materials]]
+id = "aux-darkness-0-kit"
+name = "类月星体概念媒介"
+role = "辅助材料"
+description = "将一颗真实类月小天体的概念联系导入容器的一份媒介；使用黑夜教会封存星图中的无生命卫星“静环”。卫星与操作均为原创游戏化，不能用普通月光或画像代替，也不声称地球月亮安全。 一包为配方的一份；价格及保质期为原创游戏化。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "darkness-apotheosis" }]
+tradable = false
+
+[[materials]]
+id = "aux-darkness-refuge-record"
+name = "隐秘避难点履约正本"
+role = "普通物品"
+description = "贝克兰德地区避难点三阶段服务的唯一正本，神位盟约第三步交付并消耗；历史履约凭据仍留存，但不能重复交付。"
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "遗迹项目", "target" = "darkness-refuge" }]
+tradable = false
+
+[[formulas]]
+id = "darkness-9"
+pathway = "darkness"
+sequence = 9
+main = { "darkness-9-main" = 1 }
+auxiliary = { "aux-darkness-9-kit" = 1, "aux-grain-spirit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "tingen" }, { "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-evernight" }]
+kind = "魔药配方"
+note = "原创游戏化配方：采用同序列特性替代已知器官组合；辅材包尽量保留资料清单，包装、未核份量、渠道与保存均为本作裁定。二手资料指向作者公众号，尚未逐项核验原帖。洁净密封玻璃容器，按包内清单核对后加入主材。不需要仪式。"
+
+[[formulas]]
+id = "darkness-8"
+pathway = "darkness"
+sequence = 8
+main = { "darkness-8-main" = 1 }
+auxiliary = { "aux-darkness-8-kit" = 1, "aux-red-wine" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "tingen" }, { "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-evernight" }]
+kind = "魔药配方"
+note = "原创游戏化配方：采用同序列特性替代已知器官组合；辅材包尽量保留资料清单，包装、未核份量、渠道与保存均为本作裁定。二手资料指向作者公众号，尚未逐项核验原帖。洁净密封玻璃容器，按包内清单核对后加入主材。不需要仪式。"
+
+[[formulas]]
+id = "darkness-7"
+pathway = "darkness"
+sequence = 7
+main = { "darkness-7-main" = 1 }
+auxiliary = { "aux-darkness-7-kit" = 1 }
+channels = [{ "kind" = "组织兑换", "target" = "faction-evernight" }, { "kind" = "黑市交易", "target" = "backlund" }]
+kind = "魔药配方"
+note = "原创游戏化配方：采用同序列特性替代已知器官组合；辅材包尽量保留资料清单，包装、未核份量、渠道与保存均为本作裁定。二手资料指向作者公众号，尚未逐项核验原帖。洁净密封玻璃容器，按包内清单核对后加入主材。不需要仪式。"
+
+[[formulas]]
+id = "darkness-6"
+pathway = "darkness"
+sequence = 6
+main = { "darkness-6-main" = 1 }
+auxiliary = { "aux-darkness-6-kit" = 1 }
+channels = [{ "kind" = "组织兑换", "target" = "faction-evernight" }, { "kind" = "黑市交易", "target" = "backlund" }]
+kind = "魔药配方"
+note = "原创游戏化配方：采用同序列特性替代已知器官组合；辅材包尽量保留资料清单，包装、未核份量、渠道与保存均为本作裁定。二手资料指向作者公众号，尚未逐项核验原帖。洁净密封玻璃容器，按包内清单核对后加入主材。不需要仪式。"
+
+[[formulas]]
+id = "darkness-5"
+pathway = "darkness"
+sequence = 5
+main = { "darkness-5-main" = 1 }
+auxiliary = { "aux-darkness-5-kit" = 1 }
+channels = [{ "kind" = "组织兑换", "target" = "faction-evernight" }, { "kind" = "黑市交易", "target" = "backlund" }]
+kind = "魔药配方"
+note = "原创游戏化配方：采用同序列特性替代已知器官组合；辅材包尽量保留资料清单，包装、未核份量、渠道与保存均为本作裁定。二手资料指向作者公众号，尚未逐项核验原帖。洁净密封玻璃容器，按包内清单核对后加入主材。项目完成只代表仪式条件成立，仍须实际调配并服药。"
+ritual = "darkness-5-ritual"
+
+[[formulas]]
+id = "darkness-4"
+pathway = "darkness"
+sequence = 4
+main = { "darkness-4-main" = 1 }
+auxiliary = { "aux-darkness-4-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "darkness-4-search" }]
+kind = "魔药配方"
+note = "原创游戏化配方：采用同序列特性替代已知器官组合；辅材包尽量保留资料清单，包装、未核份量、渠道与保存均为本作裁定。二手资料指向作者公众号，尚未逐项核验原帖。洁净密封玻璃容器，按包内清单核对后加入主材。项目完成只代表仪式条件成立，仍须实际调配并服药。"
+ritual = "darkness-4-ritual"
+
+[[formulas]]
+id = "darkness-3"
+pathway = "darkness"
+sequence = 3
+main = { "darkness-3-main" = 1 }
+auxiliary = { "aux-darkness-3-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "darkness-3-search" }]
+kind = "魔药配方"
+note = "原创游戏化配方：采用同序列特性替代已知器官组合；辅材包尽量保留资料清单，包装、未核份量、渠道与保存均为本作裁定。二手资料指向作者公众号，尚未逐项核验原帖。洁净密封玻璃容器，按包内清单核对后加入主材。项目完成只代表仪式条件成立，仍须实际调配并服药。"
+ritual = "darkness-3-ritual"
+lethal_failure = true
+
+[[formulas]]
+id = "darkness-2"
+pathway = "darkness"
+sequence = 2
+main = { "darkness-2-main" = 1 }
+auxiliary = { "aux-darkness-2-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "darkness-2-search" }]
+kind = "魔药配方"
+note = "原创游戏化配方：采用同序列特性替代已知器官组合；辅材包尽量保留资料清单，包装、未核份量、渠道与保存均为本作裁定。二手资料指向作者公众号，尚未逐项核验原帖。洁净密封玻璃容器，按包内清单核对后加入主材。项目完成只代表仪式条件成立，仍须实际调配并服药。"
+ritual = "darkness-2-ritual"
+
+[[formulas]]
+id = "darkness-1"
+pathway = "darkness"
+sequence = 1
+main = { "darkness-1-main" = 1 }
+auxiliary = { "aux-darkness-1-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "darkness-1-search" }]
+kind = "魔药配方"
+note = "原创游戏化配方：采用同序列特性替代已知器官组合；辅材包尽量保留资料清单，包装、未核份量、渠道与保存均为本作裁定。二手资料指向作者公众号，尚未逐项核验原帖。洁净密封玻璃容器，按包内清单核对后加入主材。项目完成只代表仪式条件成立，仍须实际调配并服药。"
+ritual = "darkness-1-ritual"
+
+[[formulas]]
+id = "darkness-0"
+pathway = "darkness"
+sequence = 0
+main = { "darkness-1-main" = 2, "darkness-uniqueness" = 1 }
+auxiliary = { "aux-darkness-0-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "darkness-throne" }]
+kind = "魔药配方"
+note = "原创游戏化配方：采用同序列特性替代已知器官组合；辅材包尽量保留资料清单，包装、未核份量、渠道与保存均为本作裁定。二手资料指向作者公众号，尚未逐项核验原帖。洁净密封玻璃容器，按包内清单核对后加入主材。项目完成只代表仪式条件成立，仍须实际调配并服药。三份序列一中已有一份在晋升者体内，此处只再消耗两份；唯一性仅一份，不使用第二种零阶实体。"
+ritual = "darkness-apotheosis"
+
+[[projects]]
+id = "darkness-7-medium"
+name = "十四夜的私人记录"
+category = "材料搜寻"
+description = "原创采集流程。以本人十四日噩梦记录配合教会已封存的月亮水、幻羽和纯露；只有实际记录完成才组包，不将别人的梦冒充自己。"
+pathway = "darkness"
+entry = { "pathways" = ["darkness"], "sequence_at_most" = 8 }
+repeatable = false
+success = [{ "add_items" = { "aux-darkness-7-kit" = 1 }, "knowledge" = { "darkness-7" = "已验证" } }]
+
+[[projects.stages]]
+name = "封好记录册"
+days = 1
+upfront = { "cash" = 120 }
+text = "取得封存的非个人媒介，留出自己的日期与姓名。"
+
+[[projects.stages]]
+name = "逐日记录噩梦"
+days = 14
+text = "每日醒来写下实际记得的片段，缺失处保留空白；记录不发扮演事实，不能重复算十四个证据簇。"
+daily = { "spirituality" = 1 }
+
+[[projects.stages]]
+name = "按本人身份封装"
+days = 1
+text = "核对私人记录，领取一次且只属于本人的媒介包。"
+
+[[projects]]
+id = "darkness-4-search"
+name = "回收断发夜灯"
+category = "材料搜寻"
+description = "原创游戏化遗留。持有者为圣赛缪尔旧库内的具名封存物断发夜灯，一份序列4，不是已知原著人物的特性。教会授权或旧档实勘两路接近；成功只在最后阶段转移一次。序列三是旧事故死亡回收，亡者已终结，没有另算击杀掉落。"
+pathway = "darkness"
+entry = { "pathways" = ["darkness"], "sequence_at_most" = 5, "locations" = ["backlund"], "flags_none" = ["黑暗：断发夜灯已取得"] }
+repeatable = false
+success = [{ "add_items" = { "darkness-4-main" = 1, "aux-darkness-4-kit" = 1 }, "set_flags" = ["黑暗：断发夜灯已取得"], "knowledge" = { "darkness-4" = "已验证" }, "credentials" = ["黑暗：断发夜灯交接完成"] }]
+
+[[projects.stages]]
+name = "锁定同一份遗留"
+days = 1
+event = "darkness-4-search-route"
+text = "核对现有保管记录，选择可达的接近路线。"
+completion = [{ "set_flags" = ["黑暗：断发夜灯的两份记录已裁决"] }, { "unlock_projects" = ["darkness-4-search-retry-1"] }]
+
+[[projects.stages]]
+name = "准备封存与运输"
+days = 7
+start = { "credentials_all" = ["黑暗：断发夜灯接近依据"] }
+upfront = { "cash" = 120 }
+text = "接近依据有效才开始准备；保管与所有权尚未改变。"
+
+[[projects.stages]]
+name = "解除现场阻碍"
+days = 1
+start = { "credentials_all" = ["黑暗：断发夜灯接近依据"] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = [{ "heat" = 10, "stats" = { "疲劳" = 8 } }]
+text = "处理封印残留，无须击杀活人；检定失败不转移任何材料。"
+
+[[projects.stages]]
+name = "清点后唯一交付"
+days = 1
+text = "注销原封存物的此阶占有，移交同一特性及原有辅材，交接笔录记录新保管者。"
+
+[[projects]]
+id = "darkness-3-search"
+name = "回收空面骨匣"
+category = "材料搜寻"
+description = "原创游戏化遗留。持有者为贝克兰德静默礼拜堂内的具名封存物空面骨匣，一份序列3，不是已知原著人物的特性。教会授权或旧档实勘两路接近；成功只在最后阶段转移一次。序列三是旧事故死亡回收，亡者已终结，没有另算击杀掉落。"
+pathway = "darkness"
+entry = { "pathways" = ["darkness"], "sequence_at_most" = 4, "locations" = ["backlund"], "flags_none" = ["黑暗：空面骨匣已取得"] }
+repeatable = false
+success = [{ "add_items" = { "darkness-3-main" = 1, "aux-darkness-3-kit" = 1 }, "set_flags" = ["黑暗：空面骨匣已取得"], "knowledge" = { "darkness-3" = "已验证" }, "credentials" = ["黑暗：空面骨匣交接完成"] }]
+
+[[projects.stages]]
+name = "锁定同一份遗留"
+days = 1
+event = "darkness-3-search-route"
+text = "核对现有保管记录，选择可达的接近路线。"
+completion = [{ "set_flags" = ["黑暗：空面骨匣的两份记录已裁决"] }, { "unlock_projects" = ["darkness-3-search-retry-1"] }]
+
+[[projects.stages]]
+name = "准备封存与运输"
+days = 7
+start = { "credentials_all" = ["黑暗：空面骨匣接近依据"] }
+upfront = { "cash" = 120 }
+text = "接近依据有效才开始准备；保管与所有权尚未改变。"
+
+[[projects.stages]]
+name = "解除现场阻碍"
+days = 1
+start = { "credentials_all" = ["黑暗：空面骨匣接近依据"] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = [{ "heat" = 10, "stats" = { "疲劳" = 8 } }]
+text = "处理封印残留，无须击杀活人；检定失败不转移任何材料。"
+
+[[projects.stages]]
+name = "清点后唯一交付"
+days = 1
+text = "注销原封存物的此阶占有，移交同一特性及原有辅材，交接笔录记录新保管者。"
+
+[[projects]]
+id = "darkness-2-search"
+name = "回收封存狼皮"
+category = "材料搜寻"
+description = "原创游戏化遗留。持有者为费萨克边境无声狼穴内的具名封存物封存狼皮，一份序列2，不是已知原著人物的特性。教会授权或旧档实勘两路接近；成功只在最后阶段转移一次。序列三是旧事故死亡回收，亡者已终结，没有另算击杀掉落。"
+pathway = "darkness"
+entry = { "pathways" = ["darkness"], "sequence_at_most" = 3, "locations" = ["feysac-border"], "flags_none" = ["黑暗：封存狼皮已取得"] }
+repeatable = false
+success = [{ "add_items" = { "darkness-2-main" = 1, "aux-darkness-2-kit" = 1 }, "set_flags" = ["黑暗：封存狼皮已取得"], "knowledge" = { "darkness-2" = "已验证" }, "credentials" = ["黑暗：封存狼皮交接完成"] }]
+
+[[projects.stages]]
+name = "锁定同一份遗留"
+days = 1
+event = "darkness-2-search-route"
+text = "核对现有保管记录，选择可达的接近路线。"
+completion = [{ "set_flags" = ["黑暗：封存狼皮的两份记录已裁决"] }, { "unlock_projects" = ["darkness-2-search-retry-1"] }]
+
+[[projects.stages]]
+name = "准备封存与运输"
+days = 7
+start = { "credentials_all" = ["黑暗：封存狼皮接近依据"] }
+upfront = { "cash" = 120 }
+text = "接近依据有效才开始准备；保管与所有权尚未改变。"
+
+[[projects.stages]]
+name = "解除现场阻碍"
+days = 1
+start = { "credentials_all" = ["黑暗：封存狼皮接近依据"] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = [{ "heat" = 10, "stats" = { "疲劳" = 8 } }]
+text = "处理封印残留，无须击杀活人；检定失败不转移任何材料。"
+
+[[projects.stages]]
+name = "清点后唯一交付"
+days = 1
+text = "注销原封存物的此阶占有，移交同一特性及原有辅材，交接笔录记录新保管者。"
+
+[[projects]]
+id = "darkness-refuge"
+name = "隐秘避难点的地区庇护"
+category = "锚群建立"
+description = "原创游戏化。贝克兰德教会接洽的一千名既有受威胁居民，唯一来源；完成实际庇护后由其独立认同，不用操纵心智制造锚。成果可用于神位盟约或保留普通庇护责任。"
+pathway = "darkness"
+entry = { "pathways" = ["darkness"], "sequence_at_most" = 4, "locations" = ["backlund"] }
+repeatable = false
+success = [{ "anchor_people" = 1000, "add_items" = { "aux-darkness-refuge-record" = 1 }, "credentials" = ["黑暗：地区隐秘庇护已履约"], "set_flags" = ["传承解锁：黑夜教会正式任务"], "faction_trust" = { "faction-evernight" = 10 } }]
+
+[[projects.stages]]
+name = "建立清楚的庇护指向"
+days = 7
+text = "逐项核对既有避难者与外来追踪，公布庇护者身份和退出权。"
+
+[[projects.stages]]
+name = "维持一个月的真实服务"
+days = 30
+upfront = { "cash" = 12000 }
+final = { "cash" = 12000 }
+daily = { "spirituality" = 2 }
+text = "三处房舍安置同一批居民，食宿与隐秘维护按项目支付；不因换房重复计人。"
+
+[[projects.stages]]
+name = "取得独立认同"
+days = 7
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "faction_trust" = { "faction-evernight" = -3 } }]
+text = "让居民在没有梦境控制的状态下决定是否信任，不同意不新增锚。"
+
+[[projects]]
+id = "darkness-5-ritual"
+name = "肉身与灵界映射相会"
+category = "晋升仪式"
+description = "资料语义：以肉体进入灵界，与自身映射的关键信息汇合后服药。护送方法、费用和定位核验为原创游戏化，不把灵魂出游或一张画像算作完成。项目成功时仍在灵界，随后须在联系保持时服药。"
+pathway = "darkness"
+entry = { "pathways" = ["darkness"], "sequence_at_most" = 6 }
+success = [{ "credentials" = ["黑暗：自身映射已汇合"], "knowledge" = { "darkness-5" = "已验证" } }]
+
+[[projects.stages]]
+name = "安排往返护送"
+days = 7
+upfront = { "cash" = 240 }
+text = "经黑夜教会的既有灵界护送组预约肉体往返，检查姓名、身体照护及现实返回点。"
+completion = [{ "credentials" = ["黑暗：肉身灵界护送约定"] }]
+
+[[projects.stages]]
+name = "肉身进入灵界"
+days = 1
+start = { "locations" = ["backlund"], "credentials_all" = ["黑暗：肉身灵界护送约定"] }
+text = "护送者带实体进入预先校验的入口；这次委托不授予自由灵界旅行能力。"
+completion = [{ "travel_to" = "spirit-world", "set_flags" = ["黑暗：灵界返程待用"], "add_items" = { "aux-darkness-5-kit" = 1 } }]
+
+[[projects.stages]]
+name = "核对并汇合自身信息"
+days = 1
+start = { "locations" = ["spirit-world"] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+uninterruptible = true
+text = "让肉体、姓名与真实经历的关键映射相合；不是用别人的映射替代自己。"
+failure = [{ "stats" = { "失控负荷" = 180, "疲劳" = 10 } }]
+
+[[projects]]
+id = "darkness-4-ritual"
+name = "神裔血脉安魂阵"
+category = "晋升仪式"
+description = "资料支持语义，具体来源原创。使用黑夜教会封存的黑暗神裔血脉媒介绘制安魂法阵；不是谋杀神裔取材，也不是另造序列一。相邻转入时仅允许永暗三途径神裔，本包选黑暗神裔。"
+pathway = "darkness"
+entry = { "pathways" = ["darkness"], "sequence_at_most" = 5 }
+success = [{ "credentials" = ["安全仪式场所", "黑暗：神裔安魂阵就绪"] }]
+
+[[projects.stages]]
+name = "核验封存的神裔媒介"
+days = 7
+upfront = { "cash" = 240 }
+text = "教会核准旧神裔血脉封存份额，只用于绘阵；来源细节待原著核对，游戏中由此委托唯一支领。"
+completion = [{ "credentials" = ["黑暗：神裔媒介核验"] }]
+
+[[projects.stages]]
+name = "绘制具有安魂效力的阵"
+days = 7
+start = { "credentials_all" = ["黑暗：神裔媒介核验"] }
+daily = { "spirituality" = 2 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "失控负荷" = 120 } }]
+text = "消耗已核验血脉媒介绘阵，实际安魂效果必须出现；不能只画几条相似线纹。"
+
+[[projects.stages]]
+name = "开放守夜人的服药位置"
+days = 1
+uninterruptible = true
+text = "检查阵中保留的自我定位与服药位置，今后护持只覆盖此处。"
+
+[[projects]]
+id = "darkness-3-ritual"
+name = "直面死亡的恐惧"
+category = "晋升仪式"
+description = "资料语义：面对真实致死危险，战胜或接受深层恐惧；不能把活下来当作唯一条件。隔离室情境原创。失败后的复活不能由项目许诺；配方设置致命晋升失败，不通过文本取消死亡。"
+pathway = "darkness"
+entry = { "pathways" = ["darkness"], "sequence_at_most" = 4 }
+success = [{ "credentials" = ["黑暗：恐惧仪式就绪"] }]
+
+[[projects.stages]]
+name = "安排不连累旁人的隔离"
+days = 7
+upfront = { "cash" = 120 }
+text = "撤离旁人，确认险境不是幻觉；不降低对晋升者的真实风险。"
+
+[[projects.stages]]
+name = "在危险中回应恐惧"
+days = 1
+event = "darkness-3-ritual-edge"
+uninterruptible = true
+text = "选择退出不会获得仪式成果。"
+completion = [{ "set_flags" = ["黑暗：真正可能结束的呼吸已裁决"] }, { "unlock_projects" = ["darkness-3-ritual-retry-2"] }]
+
+[[projects.stages]]
+name = "确认面对的是本人"
+days = 1
+start = { "flags_all" = ["黑暗：死亡恐惧已直面"], "credentials_all" = ["黑暗：死亡恐惧已承认"] }
+text = "确认无替身，记录接受恐惧的自我认知，随后按真正服药规则裁决。"
+
+[[projects]]
+id = "darkness-2-ritual"
+name = "三年寂静"
+category = "晋升仪式"
+description = "资料语义：断绝全部社会联系与外来影响，也不影响他人，在黑暗寂静中独处三年且不疯狂。不得加速时间。阶段保守取一千零九十六日，保证跨闰年也不少于三个周年；不跨闰年多隔绝一日，属于原创日历裁定。储备与设施原创，不发每日扮演收益。"
+pathway = "darkness"
+entry = { "pathways" = ["darkness"], "sequence_at_most" = 3 }
+success = [{ "credentials" = ["黑暗：三年寂静已完成"], "clear_flags" = ["黑暗：三年隔绝进行中"] }]
+
+[[projects.stages]]
+name = "结清外界事务并储备生活"
+days = 7
+upfront = { "cash" = 26304 }
+text = "结清委托、停止传信和外部仪式，储备三年食宿。隔绝期间不能借项目外的拜访、入梦或神职继续影响别人。"
+completion = [{ "set_flags" = ["黑暗：三年隔绝进行中"], "living_covered_days" = 1096 }]
+
+[[projects.stages]]
+name = "在寂静中经过完整三年"
+days = 1096
+start = { "flags_all" = ["黑暗：三年隔绝进行中"], "stats_min" = { "人性" = 1 }, "stats_max" = { "失控负荷" = 4999 } }
+uninterruptible = true
+text = "完整经过真实游戏日；无访客、无祈祷回应、无对外通信。任何实际外界影响使本阶段失效，不把暂停或提前返回的天数当作完整隔绝。"
+failure = [{ "clear_flags" = ["黑暗：三年隔绝进行中"], "stats" = { "失控负荷" = 300 } }]
+
+[[projects.stages]]
+name = "独自确认仍然是自己"
+days = 1
+start = { "stats_min" = { "人性" = 1 }, "stats_max" = { "失控负荷" = 4999 } }
+text = "在没有他人提醒的情况下辨认自己的名字与经历，保持隔绝直至服药。"
+
+[[projects]]
+id = "darkness-1-search"
+name = "甲份厄难晶簇的指定交接"
+category = "材料搜寻"
+description = "持有者开局为阿曼妮西斯；只有其神位链第四步主动解除控制后，甲份才进入交接封存室。教会或艾格斯引荐共用同一让渡凭据；只领取第一份，乙丙两份由神位链第五步另行清点。"
+pathway = "darkness"
+entry = { "pathways" = ["darkness"], "sequence_at_most" = 2, "flags_all" = ["黑暗：原持有者已让渡"], "flags_none" = ["黑暗：甲份已交付"] }
+success = [{ "add_items" = { "darkness-1-main" = 1 }, "set_flags" = ["黑暗：甲份已交付"], "credentials" = ["黑暗：甲份交接完成"], "knowledge" = { "darkness-1" = "已验证" } }]
+
+[[projects.stages]]
+name = "锁定甲份而非投影"
+days = 1
+start = { "credentials_all" = ["黑暗：真实让渡已生效"] }
+text = "对照三份编号，确认本项目只接近甲份。"
+
+[[projects.stages]]
+name = "准备封存容器"
+days = 7
+upfront = { "cash" = 120 }
+text = "接洽者可来自教会目录或艾格斯旧档；两条路不会生成两份甲号。"
+
+[[projects.stages]]
+name = "在旧庇护下取得原物"
+days = 1
+text = "原持有者已让渡，无战斗也不再掷一次夺取判定；确认没有召回联系。"
+
+[[projects.stages]]
+name = "核销甲份保管记录"
+days = 1
+text = "交付一次，乙丙两份仍留在交接室等待神位链清点。"
+
+[[projects]]
+id = "darkness-1-ritual"
+name = "大天使的厄难"
+category = "晋升仪式"
+description = "资料语义：给予一位大天使或文明、大陆、星球厄难。本作取斯厄阿为大天使目标：破坏其本体实际维持的献祭联系，使本体反噬；行动原创，不声称原著发生过。黑夜的高位隔离来自既有盟约，不能用孤立的意志检定击败大天使。"
+pathway = "darkness"
+entry = { "pathways" = ["darkness"], "sequence_at_most" = 2, "credentials_all" = ["黑暗：高位交接盟约"] }
+success = [{ "add_items" = { "aux-darkness-1-kit" = 1 }, "credentials" = ["黑暗：厄难仪式就绪"] }]
+
+[[projects.stages]]
+name = "确认联系直达斯厄阿本体"
+days = 7
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+text = "核对献祭渠道与本体的实际联系，排除投影或代替者；无本体联系不进入下一阶段。"
+failure = [{ "stats" = { "失控负荷" = 100 } }]
+
+[[projects.stages]]
+name = "在高位隔离下拆毁支点"
+days = 7
+start = { "credentials_all" = ["黑暗：高位交接盟约"] }
+upfront = { "cash" = 1200 }
+daily = { "spirituality" = 4 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 100 }
+text = "以隐秘接近支点，落实陷阱，使斯厄阿失去本体维持的祭祀联系并承受反噬；盟友负责位格隔离，你负责实际破坏。"
+failure = [{ "stats" = { "生命" = -30, "失控负荷" = 250 }, "heat" = 10 }]
+completion = [{ "credentials" = ["黑暗：斯厄阿本体厄难已确证"], "stats" = { "生命" = -35 } }]
+
+[[projects.stages]]
+name = "收取真实伤血并封装"
+days = 1
+start = { "credentials_all" = ["黑暗：斯厄阿本体厄难已确证"] }
+text = "反噬所致重伤留下本人的六百毫升血；连同预约的命运祝福、冥界气息封存，不把别人的血当作自己。"
+
+[[projects]]
+id = "darkness-throne"
+name = "隐秘中的庇护交接"
+category = "神位争夺"
+description = "原创游戏化六步，严格按第七篇黑暗蓝图。初始阿曼妮西斯在位并持三份序列一与唯一性。原创庇护回路污染使其选择降回保留的低阶黑暗组成，由大地母神以真神位格隔离，玩家承继庇护。教会档案与阿兹克引荐为两路接近渠道。不是原著既定结局，不提前算女神已容纳相邻权柄。高位分离可行性待正文核验。"
+pathway = "darkness"
+entry = { "sequence_at_most" = 4, "pathways" = ["darkness"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["神位空缺：darkness"] }]
+
+[[projects.stages]]
+name = "一：查明隐秘中的持有关系"
+days = 7
+event = "darkness-throne-holders"
+text = "绑定三份序列一及唯一性；两个渠道核验同一持有者。"
+completion = [{ "set_flags" = ["黑暗：被遮去的持有者已裁决"] }, { "unlock_projects" = ["darkness-throne-retry-1"] }]
+
+[[projects.stages]]
+name = "二：取得旧庇护与让渡边界"
+days = 7
+start = { "credentials_all" = ["黑暗：四项持有关系已确证"] }
+event = "darkness-throne-boundary"
+text = "确认在位者让渡动机及不得损害的庇护对象。"
+completion = [{ "set_flags" = ["黑暗：庇护回路中的裂纹已裁决"] }, { "unlock_projects" = ["darkness-throne-retry-2"] }]
+
+[[projects.stages]]
+name = "三：以隐秘避难履约建立盟约"
+days = 7
+start = { "credentials_all" = ["黑暗：旧庇护让渡边界", "黑暗：地区隐秘庇护已履约"], "items_all" = ["aux-darkness-refuge-record"] }
+event = "darkness-throne-covenant"
+text = "只在接受契约的选项中消耗一次独占履约正本，提前说明暂存与成长等待条款。"
+completion = [{ "set_flags" = ["黑暗：用履约换见证已裁决"] }, { "unlock_projects" = ["darkness-throne-retry-3"] }]
+
+[[projects.stages]]
+name = "四：在合格力量下交涉让渡"
+days = 30
+start = { "sequence_at_most" = 2, "credentials_all" = ["黑暗：高位交接盟约"], "flags_all" = ["黑暗：高位盟约有效"] }
+event = "darkness-throne-release"
+text = "实际分离由原持有者同意与真神见证执行，非玩家掷骰弑神。"
+completion = [{ "set_flags" = ["黑暗：原持有者松手已裁决"] }, { "unlock_projects" = ["darkness-throne-retry-4"] }]
+
+[[projects.stages]]
+name = "五：迁移资源并维持既定庇护"
+days = 1
+start = { "credentials_all" = ["黑暗：真实让渡已生效", "黑暗：甲份交接完成"], "flags_all" = ["黑暗：原持有者已让渡"] }
+event = "darkness-throne-transfer"
+text = "先完成甲份搜寻，再清点乙丙与唯一性；此后可暂停成长及仪式筹备。"
+completion = [{ "set_flags" = ["黑暗：在庇护下清点已裁决"] }, { "unlock_projects" = ["darkness-throne-retry-5"] }]
+
+[[projects.stages]]
+name = "六：确认新旧庇护的交接窗口"
+days = 0
+start = { "sequence_at_most" = 1, "credentials_all" = ["黑暗：资源与庇护已接管", "黑暗：永眠仪式就绪", "黑暗：交接窗口已确认"], "flags_all" = ["黑暗：交接窗口开启"] }
+text = "确认先前主动申请的交接已经获准。现在可以调配并服用魔药；等待期间仍须维护旧庇护，神位空缺本身不会替你承担成神风险。"
+
+[[projects]]
+id = "darkness-apotheosis"
+name = "让黑暗唯一性永眠"
+category = "晋升仪式"
+description = "资料语义为使一份唯一性、神国或真神永眠，本作选择已接管的黑暗唯一性；高位护持只隔离干扰，玩家亲自施术。类月小天体“静环”的概念引导、次数与准备流程原创。与神位争夺独立，完成不自动登神、不消耗三份特性或复制唯一性。"
+pathway = "darkness"
+entry = { "pathways" = ["darkness"], "sequence_at_most" = 1, "credentials_all" = ["黑暗：资源与庇护已接管"], "flags_all" = ["黑暗：高位盟约有效"] }
+success = [{ "credentials" = ["黑暗：永眠仪式就绪"] }]
+
+[[projects.stages]]
+name = "准备自我定位与隔离"
+days = 7
+upfront = { "cash" = 2400 }
+text = "大地母神依据盟约建立真神级隔离，避难者保留自由回应；玩家维持自己的名字。"
+completion = [{ "credentials" = ["高位护持"] }]
+
+[[projects.stages]]
+name = "引导真实类月天体的概念"
+days = 7
+start = { "credentials_all" = ["黑暗：高位交接盟约"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 180 } }]
+text = "使用既存星图核验无生命类月卫星静环，在高位隔离下引导其概念，不接触受污染的地球月亮。"
+completion = [{ "add_items" = { "aux-darkness-0-kit" = 1 }, "credentials" = ["黑暗：类月星体联系已确认"] }]
+
+[[projects.stages]]
+name = "使同一份唯一性永眠"
+days = 1
+start = { "items_all" = ["darkness-uniqueness"] }
+event = "darkness-apotheosis-sleep"
+uninterruptible = true
+text = "由玩家实际施术，失败与暂缓均不获得最后阶段所需凭据。"
+completion = [{ "set_flags" = ["黑暗：镰影下的永眠已裁决"] }, { "unlock_projects" = ["darkness-apotheosis-retry-3"] }]
+
+[[projects.stages]]
+name = "确认永眠与自身连续"
+days = 0
+start = { "flags_all" = ["黑暗：唯一性持续永眠"], "credentials_all" = ["黑暗：唯一性永眠已确证", "黑暗：类月星体联系已确认"] }
+text = "零日只确认前阶段已完成的事实；之后主动请求神位链最终窗口，再按配方调配、服用。"
+
+[[projects]]
+id = "darkness-4-search-retry-1"
+name = "断发夜灯的两份记录·一次补救"
+category = "事件链"
+description = "原创游戏化。上次事件未取得推进依据时，先重新核对来源、维护现场并支付补救费用，再作一次决定。只完成一次，不重置原项目、不重发已有高阶资源；再次不成则保留真实阻碍，允许止步。"
+pathway = "darkness"
+entry = { "pathways" = ["darkness"], "flags_all" = ["黑暗：断发夜灯的两份记录已裁决"], "none_of" = [{ "credentials_all" = ["黑暗：断发夜灯接近依据"] }], "sequence_at_most" = 5 }
+repeatable = false
+success = [{ "clues" = ["断发夜灯的两份记录的补救机会已结清"] }]
+
+[[projects.stages]]
+name = "补足先前缺口"
+days = 7
+upfront = { "cash" = 120 }
+text = "核对前次缺失资料，重新确认参与者授权与现场条件；这七日是新的准备，不把相同条件再掷一次。"
+
+[[projects.stages]]
+name = "再作一次有准备的决定"
+days = 1
+event = "darkness-4-search-route"
+text = "复用同一真实对象和证据簇；新决定仍须满足原事件的位格、资源和关系条件。"
+
+[[projects]]
+id = "darkness-3-search-retry-1"
+name = "空面骨匣的两份记录·一次补救"
+category = "事件链"
+description = "原创游戏化。上次事件未取得推进依据时，先重新核对来源、维护现场并支付补救费用，再作一次决定。只完成一次，不重置原项目、不重发已有高阶资源；再次不成则保留真实阻碍，允许止步。"
+pathway = "darkness"
+entry = { "pathways" = ["darkness"], "flags_all" = ["黑暗：空面骨匣的两份记录已裁决"], "none_of" = [{ "credentials_all" = ["黑暗：空面骨匣接近依据"] }], "sequence_at_most" = 4 }
+repeatable = false
+success = [{ "clues" = ["空面骨匣的两份记录的补救机会已结清"] }]
+
+[[projects.stages]]
+name = "补足先前缺口"
+days = 7
+upfront = { "cash" = 120 }
+text = "核对前次缺失资料，重新确认参与者授权与现场条件；这七日是新的准备，不把相同条件再掷一次。"
+
+[[projects.stages]]
+name = "再作一次有准备的决定"
+days = 1
+event = "darkness-3-search-route"
+text = "复用同一真实对象和证据簇；新决定仍须满足原事件的位格、资源和关系条件。"
+
+[[projects]]
+id = "darkness-2-search-retry-1"
+name = "封存狼皮的两份记录·一次补救"
+category = "事件链"
+description = "原创游戏化。上次事件未取得推进依据时，先重新核对来源、维护现场并支付补救费用，再作一次决定。只完成一次，不重置原项目、不重发已有高阶资源；再次不成则保留真实阻碍，允许止步。"
+pathway = "darkness"
+entry = { "pathways" = ["darkness"], "flags_all" = ["黑暗：封存狼皮的两份记录已裁决"], "none_of" = [{ "credentials_all" = ["黑暗：封存狼皮接近依据"] }], "sequence_at_most" = 3 }
+repeatable = false
+success = [{ "clues" = ["封存狼皮的两份记录的补救机会已结清"] }]
+
+[[projects.stages]]
+name = "补足先前缺口"
+days = 7
+upfront = { "cash" = 120 }
+text = "核对前次缺失资料，重新确认参与者授权与现场条件；这七日是新的准备，不把相同条件再掷一次。"
+
+[[projects.stages]]
+name = "再作一次有准备的决定"
+days = 1
+event = "darkness-2-search-route"
+text = "复用同一真实对象和证据簇；新决定仍须满足原事件的位格、资源和关系条件。"
+
+[[projects]]
+id = "darkness-3-ritual-retry-2"
+name = "真正可能结束的呼吸·一次补救"
+category = "事件链"
+description = "原创游戏化。上次事件未取得推进依据时，先重新核对来源、维护现场并支付补救费用，再作一次决定。只完成一次，不重置原项目、不重发已有高阶资源；再次不成则保留真实阻碍，允许止步。"
+pathway = "darkness"
+entry = { "pathways" = ["darkness"], "flags_all" = ["黑暗：真正可能结束的呼吸已裁决"], "none_of" = [{ "credentials_all" = ["黑暗：死亡恐惧已承认"] }], "sequence_at_most" = 4 }
+repeatable = false
+success = [{ "clues" = ["真正可能结束的呼吸的补救机会已结清"] }]
+
+[[projects.stages]]
+name = "补足先前缺口"
+days = 7
+upfront = { "cash" = 120 }
+text = "核对前次缺失资料，重新确认参与者授权与现场条件；这七日是新的准备，不把相同条件再掷一次。"
+
+[[projects.stages]]
+name = "再作一次有准备的决定"
+days = 1
+event = "darkness-3-ritual-edge"
+text = "复用同一真实对象和证据簇；新决定仍须满足原事件的位格、资源和关系条件。"
+
+[[projects]]
+id = "darkness-throne-retry-1"
+name = "被遮去的持有者·一次补救"
+category = "事件链"
+description = "原创游戏化。上次事件未取得推进依据时，先重新核对来源、维护现场并支付补救费用，再作一次决定。只完成一次，不重置原项目、不重发已有高阶资源；再次不成则保留真实阻碍，允许止步。"
+pathway = "darkness"
+entry = { "pathways" = ["darkness"], "flags_all" = ["黑暗：被遮去的持有者已裁决"], "none_of" = [{ "credentials_all" = ["黑暗：四项持有关系已确证"] }], "sequence_at_most" = 4 }
+repeatable = false
+success = [{ "clues" = ["被遮去的持有者的补救机会已结清"] }]
+
+[[projects.stages]]
+name = "补足先前缺口"
+days = 7
+upfront = { "cash" = 120 }
+text = "核对前次缺失资料，重新确认参与者授权与现场条件；这七日是新的准备，不把相同条件再掷一次。"
+
+[[projects.stages]]
+name = "再作一次有准备的决定"
+days = 1
+event = "darkness-throne-holders"
+text = "复用同一真实对象和证据簇；新决定仍须满足原事件的位格、资源和关系条件。"
+
+[[projects]]
+id = "darkness-throne-retry-2"
+name = "庇护回路中的裂纹·一次补救"
+category = "事件链"
+description = "原创游戏化。上次事件未取得推进依据时，先重新核对来源、维护现场并支付补救费用，再作一次决定。只完成一次，不重置原项目、不重发已有高阶资源；再次不成则保留真实阻碍，允许止步。"
+pathway = "darkness"
+entry = { "pathways" = ["darkness"], "flags_all" = ["黑暗：庇护回路中的裂纹已裁决"], "none_of" = [{ "credentials_all" = ["黑暗：旧庇护让渡边界"] }], "sequence_at_most" = 4 }
+repeatable = false
+success = [{ "clues" = ["庇护回路中的裂纹的补救机会已结清"] }]
+
+[[projects.stages]]
+name = "补足先前缺口"
+days = 7
+upfront = { "cash" = 120 }
+text = "核对前次缺失资料，重新确认参与者授权与现场条件；这七日是新的准备，不把相同条件再掷一次。"
+
+[[projects.stages]]
+name = "再作一次有准备的决定"
+days = 1
+event = "darkness-throne-boundary"
+text = "复用同一真实对象和证据簇；新决定仍须满足原事件的位格、资源和关系条件。"
+
+[[projects]]
+id = "darkness-throne-retry-3"
+name = "用履约换见证·一次补救"
+category = "事件链"
+description = "原创游戏化。上次事件未取得推进依据时，先重新核对来源、维护现场并支付补救费用，再作一次决定。只完成一次，不重置原项目、不重发已有高阶资源；再次不成则保留真实阻碍，允许止步。"
+pathway = "darkness"
+entry = { "pathways" = ["darkness"], "flags_all" = ["黑暗：用履约换见证已裁决"], "none_of" = [{ "credentials_all" = ["黑暗：高位交接盟约"] }], "sequence_at_most" = 4 }
+repeatable = false
+success = [{ "clues" = ["用履约换见证的补救机会已结清"] }]
+
+[[projects.stages]]
+name = "补足先前缺口"
+days = 7
+upfront = { "cash" = 120 }
+text = "核对前次缺失资料，重新确认参与者授权与现场条件；这七日是新的准备，不把相同条件再掷一次。"
+
+[[projects.stages]]
+name = "再作一次有准备的决定"
+days = 1
+event = "darkness-throne-covenant"
+text = "复用同一真实对象和证据簇；新决定仍须满足原事件的位格、资源和关系条件。"
+
+[[projects]]
+id = "darkness-throne-retry-4"
+name = "原持有者松手·一次补救"
+category = "事件链"
+description = "原创游戏化。上次事件未取得推进依据时，先重新核对来源、维护现场并支付补救费用，再作一次决定。只完成一次，不重置原项目、不重发已有高阶资源；再次不成则保留真实阻碍，允许止步。"
+pathway = "darkness"
+entry = { "pathways" = ["darkness"], "flags_all" = ["黑暗：原持有者松手已裁决"], "none_of" = [{ "credentials_all" = ["黑暗：真实让渡已生效"] }], "sequence_at_most" = 4 }
+repeatable = false
+success = [{ "clues" = ["原持有者松手的补救机会已结清"] }]
+
+[[projects.stages]]
+name = "补足先前缺口"
+days = 7
+upfront = { "cash" = 120 }
+text = "核对前次缺失资料，重新确认参与者授权与现场条件；这七日是新的准备，不把相同条件再掷一次。"
+
+[[projects.stages]]
+name = "再作一次有准备的决定"
+days = 1
+event = "darkness-throne-release"
+text = "复用同一真实对象和证据簇；新决定仍须满足原事件的位格、资源和关系条件。"
+
+[[projects]]
+id = "darkness-throne-retry-5"
+name = "在庇护下清点·一次补救"
+category = "事件链"
+description = "原创游戏化。上次事件未取得推进依据时，先重新核对来源、维护现场并支付补救费用，再作一次决定。只完成一次，不重置原项目、不重发已有高阶资源；再次不成则保留真实阻碍，允许止步。"
+pathway = "darkness"
+entry = { "pathways" = ["darkness"], "flags_all" = ["黑暗：在庇护下清点已裁决"], "none_of" = [{ "credentials_all" = ["黑暗：资源与庇护已接管"] }], "sequence_at_most" = 4 }
+repeatable = false
+success = [{ "clues" = ["在庇护下清点的补救机会已结清"] }]
+
+[[projects.stages]]
+name = "补足先前缺口"
+days = 7
+upfront = { "cash" = 120 }
+text = "核对前次缺失资料，重新确认参与者授权与现场条件；这七日是新的准备，不把相同条件再掷一次。"
+
+[[projects.stages]]
+name = "再作一次有准备的决定"
+days = 1
+event = "darkness-throne-transfer"
+text = "复用同一真实对象和证据簇；新决定仍须满足原事件的位格、资源和关系条件。"
+
+[[projects]]
+id = "darkness-apotheosis-retry-3"
+name = "镰影下的永眠·一次补救"
+category = "事件链"
+description = "原创游戏化。上次事件未取得推进依据时，先重新核对来源、维护现场并支付补救费用，再作一次决定。只完成一次，不重置原项目、不重发已有高阶资源；再次不成则保留真实阻碍，允许止步。"
+pathway = "darkness"
+entry = { "pathways" = ["darkness"], "flags_all" = ["黑暗：镰影下的永眠已裁决"], "none_of" = [{ "credentials_all" = ["黑暗：唯一性永眠已确证"] }], "sequence_at_most" = 1 }
+repeatable = false
+success = [{ "clues" = ["镰影下的永眠的补救机会已结清"] }]
+
+[[projects.stages]]
+name = "补足先前缺口"
+days = 7
+upfront = { "cash" = 120 }
+text = "核对前次缺失资料，重新确认参与者授权与现场条件；这七日是新的准备，不把相同条件再掷一次。"
+
+[[projects.stages]]
+name = "再作一次有准备的决定"
+days = 1
+event = "darkness-apotheosis-sleep"
+text = "复用同一真实对象和证据簇；新决定仍须满足原事件的位格、资源和关系条件。"
