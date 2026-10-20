@@ -39,6 +39,12 @@ class AdvancementConfig:
     potion_safe_days: int
     potion_fuse_days: int
     failed_fragment_load: int
+    mentor_credential: str
+    site_credential: str
+    high_credential: str
+    rescue_credential: str
+    throne_credential_prefix: str
+    special_link_credential: str
 
 
 @dataclass(frozen=True, slots=True)

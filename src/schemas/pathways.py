@@ -75,6 +75,8 @@ class PathwayGroup:
     source: str
     members: tuple[str, ...]
     description: str = ""
+    transfer_from_sequence: int | None = None
+    special_links: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
