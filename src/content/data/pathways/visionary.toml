@@ -1,0 +1,3152 @@
+# 空想家内容包。唯一编辑文件；设计第三、四、六、七、十二、十三、十五篇为准。
+# 资料层级：下列链接是读者整理和作者补充存档，未完成起点逐章及微信公众号原帖校对。
+# 名录与身体变化服从设计第三篇；能力、扮演的数值和全部事件均为原创游戏化。
+# 配方事实参考（作者2025-08-11补充的转存）：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Complete_Formulas_of_the_Spectator_Pathway%22
+# 能力参考：https://lordofthemysteries.fandom.com/wiki/Visionary_Pathway/Abilities
+# 仪式与扮演参考：https://lordofthemysteries.fandom.com/wiki/Visionary_Pathway/Advancement
+# 中文交叉核对：https://lom.huijiwiki.com/wiki/观众途径
+# 1349基线：亚当是竞争者而非预置真神。后续让渡、联盟与战争均为架空分支。
+# 高阶具名持有表在本文件材料描述中绑定；双路线共用领取标记且全部不可重复。
+# 每阶两条守则都由该阶三个固定证据簇支持；不靠换城市或日期制造新簇。
+# 实践均为一日片段，可重访；当前事件结构无持续实践字段，不虚记多日行为。
+
+# 守则发现适配：每题两条有效选择分别支持两条守则，避免引擎只记录最高强度一条时饿死第二条。
+# 窗口过期用标记和未投入国度载体执行；现有引擎尚不能撤销已完成仪式或复核已调配药液窗口。
+
+[[pathways]]
+id = "visionary"
+name = "空想家"
+group = "omniscience"
+color = "#E9C1E8"
+glyph = "〈◎〉"
+theme = "理解心灵，干预梦境，让预想成为合理的现实。"
+playstyle = "以观察与心理干预打开选择，承担侵入他人心智和失去自我边界的代价。"
+throne_project = "visionary-throne"
+entry_jobs = ["job-clinic-aide", "job-library-assistant"]
+kind = "标准途径"
+
+[[pathways.sequences]]
+number = 9
+name = "观众"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "visionary-9"
+loss_of_control = "不断凝视并解释一切，失去参与日常生活的能力。"
+practices = ["visionary-9-p1", "visionary-9-p2", "visionary-9-p3"]
+early_acting = ["观察", "记录"]
+digestion_note = "三个证据簇为本阶日常、边界、后果；各自的有效分支同时支持两条守则。具体判例原创；躯体变化按第三篇表填无，神话形态不另增性征变化。"
+
+[[pathways.sequences.abilities]]
+id = "visionary-9-a1"
+name = "旁观者的眼睛"
+description = "从表情、停顿与下意识动作分析一个现场；只形成可被反证的推断。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["细察肢体语言"]
+spirituality_cost = 0
+cooldown_days = 0
+limits = "仅在明确写出对象与后果的事件中使用；费用由选项支付，不能据描述即兴越位操作。"
+check_bonus = { "观察" = 5 }
+
+[[pathways.sequences.rules]]
+id = "visionary-9-r1"
+meaning = "观众先观看而非把自己变成推动同一场冲突的演员；记录细节，即使误判也可构成有效观察。（原创游戏化判例）"
+hint = "先听清变化从哪里来。"
+guess_options = ["只要最后获得利益，过程怎样都算扮演。", "能力显示的第一印象永远不会出错。"]
+valid = [{ "all_tags" = ["观察", "记录"], "positions" = ["旁观"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["挑衅"], "positions" = ["主导"], "contexts" = ["空想家9：制造失真"] }]
+
+[[pathways.sequences.rules]]
+id = "visionary-9-r2"
+meaning = "置身人群仍记得自己在扮演；不为证明观察正确而把人生完全交给观众角色。（原创游戏化判例）"
+hint = "有人醒来，未必就是你。"
+guess_options = ["应当彻底成为魔药名称，抛弃过去身份。", "只要事后记下名字，就不必保留现实承诺。"]
+valid = [{ "all_tags" = ["观察", "确认自我"], "positions" = ["旁观"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["挑衅"], "positions" = ["主导"], "contexts" = ["空想家9：角色吞没自我"] }]
+
+[[pathways.sequences]]
+number = 8
+name = "读心者"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "visionary-8"
+loss_of_control = "所有念头混杂成审判，自己的意志被噪声掩盖。"
+practices = ["visionary-8-p1", "visionary-8-p2", "visionary-8-p3"]
+early_acting = []
+digestion_note = "三个证据簇为本阶日常、边界、后果；各自的有效分支同时支持两条守则。具体判例原创；躯体变化按第三篇表填无，神话形态不另增性征变化。"
+
+[[pathways.sequences.abilities]]
+id = "visionary-8-a1"
+name = "表层读心"
+description = "接触一个人的表层念头并与行为核对；隐秘动机不能从一句念头直接推出。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["读取表层念头"]
+spirituality_cost = 0
+cooldown_days = 0
+limits = "仅在明确写出对象与后果的事件中使用；费用由选项支付，不能据描述即兴越位操作。"
+check_bonus = { "观察" = 5 }
+
+[[pathways.sequences.rules]]
+id = "visionary-8-r1"
+meaning = "读心应将表层念头与实际表现相互核对；不能把一次念头冒充对整个人的确定理解。（原创游戏化判例）"
+hint = "先听清变化从哪里来。"
+guess_options = ["只要最后获得利益，过程怎样都算扮演。", "能力显示的第一印象永远不会出错。"]
+valid = [{ "all_tags" = ["观察", "验证"], "positions" = ["旁观"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["空想家8：制造失真"] }]
+
+[[pathways.sequences.rules]]
+id = "visionary-8-r2"
+meaning = "理解他人的心声并保有自己的立场，别将偷听到的情绪认作自己的真实愿望。（原创游戏化判例）"
+hint = "有人醒来，未必就是你。"
+guess_options = ["应当彻底成为魔药名称，抛弃过去身份。", "只要事后记下名字，就不必保留现实承诺。"]
+valid = [{ "all_tags" = ["观察", "确认自我"], "positions" = ["旁观"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["空想家8：角色吞没自我"] }]
+
+[[pathways.sequences]]
+number = 7
+name = "心理医生"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "visionary-7"
+loss_of_control = "把病人的苦痛收进自身，安抚声逐渐变为诱发狂乱的低语。"
+practices = ["visionary-7-p1", "visionary-7-p2", "visionary-7-p3"]
+early_acting = []
+digestion_note = "三个证据簇为本阶日常、边界、后果；各自的有效分支同时支持两条守则。具体判例原创；躯体变化按第三篇表填无，神话形态不另增性征变化。"
+
+[[pathways.sequences.abilities]]
+id = "visionary-7-a1"
+name = "安抚与心理诊疗"
+description = "稳定真实精神困扰并追问病因；降低自身负荷的幅度有限，不能消除外神污染。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["心理诊疗"]
+spirituality_cost = 5
+cooldown_days = 7
+limits = "仅在明确写出对象与后果的事件中使用；费用由选项支付，不能据描述即兴越位操作。"
+use_event = "visionary-7-a1-use"
+
+[[pathways.sequences.rules]]
+id = "visionary-7-r1"
+meaning = "心理医生以病因和当事人的变化衡量治疗；不能为了制造疗效而加重病人的心理问题。（原创游戏化判例）"
+hint = "先听清变化从哪里来。"
+guess_options = ["只要最后获得利益，过程怎样都算扮演。", "能力显示的第一印象永远不会出错。"]
+valid = [{ "all_tags" = ["治疗", "安抚"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["操纵心智"], "positions" = ["主导"], "contexts" = ["空想家7：制造失真"] }]
+
+[[pathways.sequences.rules]]
+id = "visionary-7-r2"
+meaning = "进入他人的痛苦仍保持治疗者与自我的距离；安抚失败不等于必须把自己献成另一个病人。（原创游戏化判例）"
+hint = "有人醒来，未必就是你。"
+guess_options = ["应当彻底成为魔药名称，抛弃过去身份。", "只要事后记下名字，就不必保留现实承诺。"]
+valid = [{ "all_tags" = ["治疗", "确认自我"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["操纵心智"], "positions" = ["主导"], "contexts" = ["空想家7：角色吞没自我"] }]
+
+[[pathways.sequences]]
+number = 6
+name = "催眠师"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "visionary-6"
+loss_of_control = "不断向自己下达冲突指令，龙鳞从无意识处蔓延。"
+practices = ["visionary-6-p1", "visionary-6-p2", "visionary-6-p3"]
+early_acting = []
+digestion_note = "三个证据簇为本阶日常、边界、后果；各自的有效分支同时支持两条守则。具体判例原创；躯体变化按第三篇表填无，神话形态不另增性征变化。"
+
+[[pathways.sequences.abilities]]
+id = "visionary-6-a1"
+name = "注意力催眠"
+description = "借集中注意力打开低中阶目标的心智，植入短期指令；触犯核心意愿会遭反抗。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["催眠干预"]
+spirituality_cost = 0
+cooldown_days = 0
+limits = "仅在明确写出对象与后果的事件中使用；费用由选项支付，不能据描述即兴越位操作。"
+check_bonus = { "操纵心智" = 5 }
+
+[[pathways.sequences.abilities]]
+id = "visionary-6-a2"
+name = "龙鳞与强化躯体"
+description = "催眠师可显现局部鳞片并承受近身伤害，生命上限增加十；不提供仪式护持。"
+kinds = ["改写派生量"]
+derived = { "生命上限" = 10, "体魄" = 3 }
+limits = "仅影响实际派生量；不免疫枪弹和精神攻击。"
+
+[[pathways.sequences.rules]]
+id = "visionary-6-r1"
+meaning = "催眠建立在注意力、心理弱点和抗拒边界上；无视反抗、只靠刺激迫使目标服从并非掌握催眠。（原创游戏化判例）"
+hint = "先听清变化从哪里来。"
+guess_options = ["只要最后获得利益，过程怎样都算扮演。", "能力显示的第一印象永远不会出错。"]
+valid = [{ "all_tags" = ["操纵心智", "观察"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["挑衅"], "positions" = ["主导"], "contexts" = ["空想家6：制造失真"] }]
+
+[[pathways.sequences.rules]]
+id = "visionary-6-r2"
+meaning = "操纵指令仍应清楚谁在发出指令；不把自己对人的控制欲当作唯一人格。（原创游戏化判例）"
+hint = "有人醒来，未必就是你。"
+guess_options = ["应当彻底成为魔药名称，抛弃过去身份。", "只要事后记下名字，就不必保留现实承诺。"]
+valid = [{ "all_tags" = ["操纵心智", "确认自我"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["挑衅"], "positions" = ["主导"], "contexts" = ["空想家6：角色吞没自我"] }]
+
+[[pathways.sequences]]
+number = 5
+name = "梦境行者"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "visionary-5"
+loss_of_control = "拒绝醒来，身体随梦者情绪僵直或狂乱。"
+practices = ["visionary-5-p1", "visionary-5-p2", "visionary-5-p3"]
+early_acting = []
+digestion_note = "三个证据簇为本阶日常、边界、后果；各自的有效分支同时支持两条守则。具体判例原创；躯体变化按第三篇表填无，神话形态不另增性征变化。"
+ritual = "visionary-5-ritual"
+
+[[pathways.sequences.abilities]]
+id = "visionary-5-a1"
+name = "梦境穿行"
+description = "在已有梦境连接中行走并引导梦者，须保留现实身体与唤醒出口。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["梦境接触"]
+spirituality_cost = 0
+cooldown_days = 0
+limits = "仅在明确写出对象与后果的事件中使用；费用由选项支付，不能据描述即兴越位操作。"
+check_bonus = { "引导梦境" = 10 }
+
+[[pathways.sequences.rules]]
+id = "visionary-5-r1"
+meaning = "梦境行者应进入并理解梦的脉络，再引导其变化；不能将梦中的象征冒充已核实的现实。（原创游戏化判例）"
+hint = "先听清变化从哪里来。"
+guess_options = ["只要最后获得利益，过程怎样都算扮演。", "能力显示的第一印象永远不会出错。"]
+valid = [{ "all_tags" = ["引导梦境", "观察"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["空想家5：制造失真"] }]
+
+[[pathways.sequences.rules]]
+id = "visionary-5-r2"
+meaning = "行走梦中仍保有清醒的现实定位；不能把令人沉迷的梦认作唯一归宿。（原创游戏化判例）"
+hint = "有人醒来，未必就是你。"
+guess_options = ["应当彻底成为魔药名称，抛弃过去身份。", "只要事后记下名字，就不必保留现实承诺。"]
+valid = [{ "all_tags" = ["引导梦境", "确认自我"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["空想家5：角色吞没自我"] }]
+
+[[pathways.sequences]]
+number = 4
+name = "操纵师"
+rank = "圣者"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "visionary-4"
+loss_of_control = "集体心声挤满自我，虚拟人格轮流接管身体。"
+practices = ["visionary-4-p1", "visionary-4-p2", "visionary-4-p3"]
+early_acting = []
+digestion_note = "三个证据簇为本阶日常、边界、后果；各自的有效分支同时支持两条守则。具体判例原创；躯体变化按第三篇表填无，神话形态不另增性征变化。"
+ritual = "visionary-4-ritual"
+
+[[pathways.sequences.abilities]]
+id = "visionary-4-a1"
+name = "集体心智操纵"
+description = "经集体潜意识连接干预一群人的意图；区分外部心声和自身虚拟人格。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["群体心智干预"]
+spirituality_cost = 0
+cooldown_days = 0
+limits = "仅在明确写出对象与后果的事件中使用；费用由选项支付，不能据描述即兴越位操作。"
+check_bonus = { "操纵心智" = 10 }
+
+[[pathways.sequences.abilities]]
+id = "visionary-4-a2"
+name = "虚拟人格隔离"
+description = "用可辨认的虚拟人格隔开部分心理冲击，在晋升时提供有限自我安抚。"
+kinds = ["提供保护", "改写派生量"]
+protection = 200
+derived = { "灵性上限" = 20 }
+limits = "保护值二百为原创裁定，同类取最高；不能冒充高位护持或消除未知污染。"
+
+[[pathways.sequences.rules]]
+id = "visionary-4-r1"
+meaning = "操纵师通过心智结构与真实欲望促成变化；失去理解而只求激起混乱，并不等于有效操纵。（原创游戏化判例）"
+hint = "先听清变化从哪里来。"
+guess_options = ["只要最后获得利益，过程怎样都算扮演。", "能力显示的第一印象永远不会出错。"]
+valid = [{ "all_tags" = ["操纵心智", "观察"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["挑衅"], "positions" = ["主导"], "contexts" = ["空想家4：制造失真"] }]
+
+[[pathways.sequences.rules]]
+id = "visionary-4-r2"
+meaning = "安排他人的心智时辨认自身与虚拟人格的边界；不可让被操纵者的意志淹没自己的身份。（原创游戏化判例）"
+hint = "有人醒来，未必就是你。"
+guess_options = ["应当彻底成为魔药名称，抛弃过去身份。", "只要事后记下名字，就不必保留现实承诺。"]
+valid = [{ "all_tags" = ["操纵心智", "确认自我"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["挑衅"], "positions" = ["主导"], "contexts" = ["空想家4：角色吞没自我"] }]
+
+[[pathways.sequences]]
+number = 3
+name = "织梦人"
+rank = "圣者"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "visionary-3"
+loss_of_control = "梦中身份相互争夺本体，醒来的身体仍在续写噩梦。"
+practices = ["visionary-3-p1", "visionary-3-p2", "visionary-3-p3"]
+early_acting = []
+digestion_note = "三个证据簇为本阶日常、边界、后果；各自的有效分支同时支持两条守则。具体判例原创；躯体变化按第三篇表填无，神话形态不另增性征变化。"
+ritual = "visionary-3-ritual"
+
+[[pathways.sequences.abilities]]
+id = "visionary-3-a1"
+name = "织造共有梦境"
+description = "把具体参与者拉入有连续因果的共同梦境；梦里的伤亡不能作为现实材料收益。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["织梦"]
+spirituality_cost = 0
+cooldown_days = 0
+limits = "仅在明确写出对象与后果的事件中使用；费用由选项支付，不能据描述即兴越位操作。"
+check_bonus = { "引导梦境" = 10 }
+
+[[pathways.sequences.abilities]]
+id = "visionary-3-a2"
+name = "人格实体化"
+description = "分离自己真实经历过的身份，形成可独立活动的人格实体；为洞察者辅材准备三个身份。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["人格实体化"]
+use_event = "visionary-3-a2-use"
+spirituality_cost = 15
+cooldown_days = 7
+limits = "事件只核实本人三个旧身份，不复制特性；实体死亡不使本体自动死亡。"
+
+[[pathways.sequences.rules]]
+id = "visionary-3-r1"
+meaning = "织梦人让梦境人物与情节形成可被经历的联系；不能把梦境产物伪报为已发生的现实成果。（原创游戏化判例）"
+hint = "先听清变化从哪里来。"
+guess_options = ["只要最后获得利益，过程怎样都算扮演。", "能力显示的第一印象永远不会出错。"]
+valid = [{ "all_tags" = ["引导梦境", "谋划"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["空想家3：制造失真"] }]
+
+[[pathways.sequences.rules]]
+id = "visionary-3-r2"
+meaning = "编织或分离身份时须能找回本体的记忆与承诺；不是让某个梦中身份吞掉原来的自己。（原创游戏化判例）"
+hint = "有人醒来，未必就是你。"
+guess_options = ["应当彻底成为魔药名称，抛弃过去身份。", "只要事后记下名字，就不必保留现实承诺。"]
+valid = [{ "all_tags" = ["引导梦境", "确认自我"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["空想家3：角色吞没自我"] }]
+
+[[pathways.sequences]]
+number = 2
+name = "洞察者"
+rank = "天使"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "visionary-2"
+loss_of_control = "将所有恐惧听作自己的心跳，无法区分洞察与被洞察。"
+practices = ["visionary-2-p1", "visionary-2-p2", "visionary-2-p3"]
+early_acting = []
+digestion_note = "三个证据簇为本阶日常、边界、后果；各自的有效分支同时支持两条守则。具体判例原创；躯体变化按第三篇表填无，神话形态不另增性征变化。"
+ritual = "visionary-2-ritual"
+
+[[pathways.sequences.abilities]]
+id = "visionary-2-a1"
+name = "洞察心灵与因果"
+description = "洞见心灵漏洞与过去因果联系，仍需鉴别遮蔽与自己的心理投射。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["心灵因果洞察"]
+spirituality_cost = 0
+cooldown_days = 0
+limits = "仅在明确写出对象与后果的事件中使用；费用由选项支付，不能据描述即兴越位操作。"
+check_bonus = { "调查" = 10 }
+
+[[pathways.sequences.abilities]]
+id = "visionary-2-a2"
+name = "有许可的深梦通道"
+description = "以天使层心灵行走承接控制者准入、现实照护及唤醒协议；提供世界底座的梦境往返许可。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["神灵梦境准入与返回"]
+use_event = "visionary-2-a2-use"
+spirituality_cost = 0
+cooldown_days = 0
+limits = "不是闯入任意神灵梦境的权力。使用专属事件时支付二十灵性并核对许可；路线接口将许可、照护与出口合为一项，属原创游戏化。"
+
+[[pathways.sequences.rules]]
+id = "visionary-2-r1"
+meaning = "洞察须找到恐惧、欲望与因果的根源，并允许独立证据修正判断；自称全知并捏造印证是违背。（原创游戏化判例）"
+hint = "先听清变化从哪里来。"
+guess_options = ["只要最后获得利益，过程怎样都算扮演。", "能力显示的第一印象永远不会出错。"]
+valid = [{ "all_tags" = ["调查", "验证"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["空想家2：制造失真"] }]
+
+[[pathways.sequences.rules]]
+id = "visionary-2-r2"
+meaning = "洞察他人也洞察自己的盲点；不能把窥见的集体心声或高位投影奉为自己的真实身份。（原创游戏化判例）"
+hint = "有人醒来，未必就是你。"
+guess_options = ["应当彻底成为魔药名称，抛弃过去身份。", "只要事后记下名字，就不必保留现实承诺。"]
+valid = [{ "all_tags" = ["调查", "确认自我"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["空想家2：角色吞没自我"] }]
+
+[[pathways.sequences]]
+number = 1
+name = "作家"
+rank = "天使"
+aliases = ["作者"]
+evidence = "待核"
+body_change = "无"
+formula = "visionary-1"
+loss_of_control = "把每个活人视作字句，自我也被未写完的结局抹去。"
+practices = ["visionary-1-p1", "visionary-1-p2", "visionary-1-p3"]
+early_acting = []
+digestion_note = "三个证据簇为本阶日常、边界、后果；各自的有效分支同时支持两条守则。具体判例原创；躯体变化按第三篇表填无，神话形态不另增性征变化。"
+ritual = "visionary-1-ritual"
+
+[[pathways.sequences.abilities]]
+id = "visionary-1-a1"
+name = "合理发展"
+description = "以人物动机和现有条件安排巧合，使故事推进；不能直接删改已经发生的历史。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["合理发展安排"]
+spirituality_cost = 0
+cooldown_days = 0
+limits = "仅在明确写出对象与后果的事件中使用；费用由选项支付，不能据描述即兴越位操作。"
+check_bonus = { "谋划" = 10 }
+
+[[pathways.sequences.abilities]]
+id = "visionary-1-a2"
+name = "现实之梦"
+description = "让既有梦境与现实交叠以掩盖安排，降低聚合暴露并扩大灵性容量。"
+kinds = ["改写派生量"]
+derived = { "隐匿" = 20, "灵性上限" = 30 }
+limits = "掩盖不取消已经建立的追踪，不创造永久物品或额外特性。"
+
+[[pathways.sequences.rules]]
+id = "visionary-1-r1"
+meaning = "作家利用真实人物的动机写出合理发展，并对发展结果作核验；捏造既成结局不能代替安排。（原创游戏化判例）"
+hint = "先听清变化从哪里来。"
+guess_options = ["只要最后获得利益，过程怎样都算扮演。", "能力显示的第一印象永远不会出错。"]
+valid = [{ "all_tags" = ["谋划", "验证"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["空想家1：制造失真"] }]
+
+[[pathways.sequences.rules]]
+id = "visionary-1-r2"
+meaning = "可以安排故事，但须知道自己也是有既往关系的主体；不能以作者身份否认现实责任。（原创游戏化判例）"
+hint = "有人醒来，未必就是你。"
+guess_options = ["应当彻底成为魔药名称，抛弃过去身份。", "只要事后记下名字，就不必保留现实承诺。"]
+valid = [{ "all_tags" = ["谋划", "确认自我"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["空想家1：角色吞没自我"] }]
+
+[[pathways.sequences]]
+number = 0
+name = "空想家"
+rank = "真神"
+rules = []
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "visionary-0"
+loss_of_control = "所有思想都变成同一位神的独白，现实只剩没有读者的空想。"
+practices = []
+early_acting = []
+digestion_note = "序列零不再刷消化；回应真实群体需求并保留个人承诺，稳定自我与神性。"
+ritual = "visionary-apotheosis"
+
+[[pathways.sequences.abilities]]
+id = "visionary-0-a1"
+name = "空想具现"
+description = "将预先限定的庇护空间具现到现实，回应真实需求；不生成特性、唯一性或源质。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["空想具现"]
+spirituality_cost = 25
+cooldown_days = 7
+limits = "仅在明确写出对象与后果的事件中使用；费用由选项支付，不能据描述即兴越位操作。"
+use_event = "visionary-0-a1-use"
+
+[[pathways.sequences.abilities]]
+id = "visionary-0-a2"
+name = "心灵领域的神性洞察"
+description = "在心灵领域审视群体认知及其指向，稳住自身并承受回应祈祷的负担。"
+kinds = ["检定修正", "提供保护"]
+check_bonus = { "意志" = 15, "验证" = 15 }
+protection = 600
+limits = "不是全领域全知；数值为神性能力的有限映射。想象特性替代不向物品栏生成真实组成。"
+
+[[events]]
+id = "visionary-9-p1"
+title = "玻璃杯的停顿"
+text = "旅店里，行商说自己只是遗失了货单，手却一直护住空杯。老板请你判断他是否可信，邻桌的人又急着插话。你能听见叙述，却还没有看过货物和账本。窗上的倒影把每个人都照得很近，只有争执的起因仍隔着一层雾。"
+category = "实践"
+pathway = "visionary"
+sequence = 9
+condition = { "pathways" = ["visionary"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "靠墙记录停顿，分清所见与猜测"
+requires = { "abilities_any" = ["细察肢体语言"] }
+cost = { "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "记录"], "cluster" = "空想家9：日常应用", "position" = "旁观", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你认出他在害怕赔偿，却没有把恐惧写成盗窃证据，老板付了约定的观察费。", "effects" = [{ "stats" = { "现金" = 24 } }] }
+failure = { "text" = "货单最终没有找到，你仍留下可核对的神态记录，也承认自己的猜测暂时无据。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "核对自己的立场，再辨认旁观所见"
+requires = { "abilities_any" = ["细察肢体语言"] }
+cost = { "spirituality" = 2 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "确认自我"], "cluster" = "空想家9：日常应用", "position" = "旁观", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你仍记得自己是谁，也实际完成了眼前的角色行为。结果没有替你定义整个人生，留下的责任仍由本体承担。", "effects" = [{ "stats" = { "沉溺" = -3, "疲劳" = 6 } }] }
+failure = { "text" = "预期结果没有出现，你仍实际尝试并辨清自己与角色的距离。疲惫留下来，失败没有使外来的心声变成本体。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "故意说货主已死，逼他当众失态"
+risk = "角色判断可能被自己的干预污染。"
+requires = { "abilities_any" = ["细察肢体语言"] }
+cost = { "spirituality" = 0 }
+facts = [{ "tags" = ["挑衅"], "cluster" = "空想家9：日常应用", "position" = "主导", "contexts" = ["空想家9：制造失真"] }]
+success = { "text" = "对方按你制造的说法作出反应，原本可核对的线索却被破坏；你把角色的权威压过了自己的判断。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂且结束这次委托，结清已经产生的费用"
+cost = { "cash" = 12 }
+success = { "text" = "你把未完成的事情交回委托人，付清占用场地的费用。今天没有继续接触对象，也没有留下扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "visionary-9-p2"
+title = "请你上台"
+text = "一场募捐会的主持人把空椅子推到你面前，请你用一句话判断谁在撒谎。你已经看见两名来宾互相避开视线，却不知道他们隐瞒的是债务还是亲属病情。台下正等着争吵出现，主持人的报酬也随掌声增加。"
+category = "实践"
+pathway = "visionary"
+sequence = 9
+condition = { "pathways" = ["visionary"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "留在台侧观察，并写下判断的限度"
+requires = { "abilities_any" = ["细察肢体语言"] }
+cost = { "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "记录"], "cluster" = "空想家9：角色边界", "position" = "旁观", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你把两个可能分别记下，没有替主持人制造争吵，也没有把别人的目光当成自己的身份。", "effects" = [{ "stats" = { "疲劳" = 4, "沉溺" = -2 } }] }
+failure = { "text" = "观众嫌你的说明不够精彩，掌声很快散了；你仍完整记录了观察与未能核实的部分。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "核对自己的立场，再辨认旁观所见"
+requires = { "abilities_any" = ["细察肢体语言"] }
+cost = { "spirituality" = 2 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "确认自我"], "cluster" = "空想家9：角色边界", "position" = "旁观", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你仍记得自己是谁，也实际完成了眼前的角色行为。结果没有替你定义整个人生，留下的责任仍由本体承担。", "effects" = [{ "stats" = { "沉溺" = -3, "疲劳" = 6 } }] }
+failure = { "text" = "预期结果没有出现，你仍实际尝试并辨清自己与角色的距离。疲惫留下来，失败没有使外来的心声变成本体。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "编造双方私怨，把他们推上争吵台"
+risk = "角色判断可能被自己的干预污染。"
+requires = { "abilities_any" = ["细察肢体语言"] }
+cost = { "spirituality" = 0 }
+facts = [{ "tags" = ["挑衅"], "cluster" = "空想家9：角色边界", "position" = "主导", "contexts" = ["空想家9：制造失真", "空想家9：角色吞没自我"] }]
+success = { "text" = "你坚持只有魔药赋予的角色才是真正的自己，并以此抹去原有承诺。对方被你干预后的反应，反过来成了你拒绝质疑的理由。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂且结束这次委托，结清已经产生的费用"
+cost = { "cash" = 12 }
+success = { "text" = "你把未完成的事情交回委托人，付清占用场地的费用。今天没有继续接触对象，也没有留下扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "visionary-9-p3"
+title = "误判后的回访"
+text = "上次被你怀疑的搬运工带来一张收据。他的颤抖来自旧伤，不是偷窃后的惊慌。工头愿意补给你一笔钱，只要你继续保持沉默。搬运工没有要求道歉，只问你是否还记得当天到底看见了什么。"
+category = "实践"
+pathway = "visionary"
+sequence = 9
+condition = { "pathways" = ["visionary"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "对照收据补记误判，保留原始观察"
+requires = { "abilities_any" = ["细察肢体语言"] }
+cost = { "spirituality" = 0, "cash" = 24 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "记录"], "cluster" = "空想家9：承担后果", "position" = "旁观", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你没有擦掉旧笔记，而是把反证订在后面，并退回一部分费用承担误判的影响。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "工头拒绝接受更正，你仍把可验证的观察交给搬运工；损失报酬没有改变这次实践。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "核对自己的立场，再辨认旁观所见"
+requires = { "abilities_any" = ["细察肢体语言"] }
+cost = { "spirituality" = 2, "cash" = 24 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "确认自我"], "cluster" = "空想家9：承担后果", "position" = "旁观", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你仍记得自己是谁，也实际完成了眼前的角色行为。结果没有替你定义整个人生，留下的责任仍由本体承担。", "effects" = [{ "stats" = { "沉溺" = -3, "疲劳" = 6 } }] }
+failure = { "text" = "预期结果没有出现，你仍实际尝试并辨清自己与角色的距离。疲惫留下来，失败没有使外来的心声变成本体。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "挑起新的指控，证明自己从未看错"
+risk = "角色判断可能被自己的干预污染。"
+requires = { "abilities_any" = ["细察肢体语言"] }
+cost = { "spirituality" = 0 }
+facts = [{ "tags" = ["挑衅"], "cluster" = "空想家9：承担后果", "position" = "主导", "contexts" = ["空想家9：制造失真"] }]
+success = { "text" = "对方按你制造的说法作出反应，原本可核对的线索却被破坏；你把角色的权威压过了自己的判断。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂且结束这次委托，结清已经产生的费用"
+cost = { "cash" = 12 }
+success = { "text" = "你把未完成的事情交回委托人，付清占用场地的费用。今天没有继续接触对象，也没有留下扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "visionary-8-p1"
+title = "没有说出的价格"
+text = "旧书商反复想到一个高得离谱的数目，嘴上却坚持原价。你已能触到浮在表面的念头，却不知道那是债款还是想象中的利润。柜台上留着昨日收货单，你有机会对照日期，也有机会把听来的数字当成对方的全部心思。"
+category = "实践"
+pathway = "visionary"
+sequence = 8
+condition = { "pathways" = ["visionary"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "读取表层念头，再核对桌上的货单"
+requires = { "abilities_any" = ["读取表层念头"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "验证"], "cluster" = "空想家8：日常应用", "position" = "旁观", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "货单说明那是拖欠的债款。你调整谈价的方式，却没有把书商的焦虑当成自己的欲望。", "effects" = [{ "stats" = { "现金" = 24 } }] }
+failure = { "text" = "对方收走了货单，你未能证实数字的含义；你记下疑点，没有把听见等同于理解。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "分清念头归属，再核对对方实际表现"
+requires = { "abilities_any" = ["读取表层念头"] }
+cost = { "spirituality" = 5 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "确认自我"], "cluster" = "空想家8：日常应用", "position" = "旁观", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你仍记得自己是谁，也实际完成了眼前的角色行为。结果没有替你定义整个人生，留下的责任仍由本体承担。", "effects" = [{ "stats" = { "沉溺" = -3, "疲劳" = 6 } }] }
+failure = { "text" = "预期结果没有出现，你仍实际尝试并辨清自己与角色的距离。疲惫留下来，失败没有使外来的心声变成本体。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "虚称已看透其全部心思迫他降价"
+risk = "角色判断可能被自己的干预污染。"
+requires = { "abilities_any" = ["读取表层念头"] }
+cost = { "spirituality" = 0 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "空想家8：日常应用", "position" = "主导", "contexts" = ["空想家8：制造失真"] }]
+success = { "text" = "对方按你制造的说法作出反应，原本可核对的线索却被破坏；你把角色的权威压过了自己的判断。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂且结束这次委托，结清已经产生的费用"
+cost = { "cash" = 12 }
+success = { "text" = "你把未完成的事情交回委托人，付清占用场地的费用。今天没有继续接触对象，也没有留下扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "visionary-8-p2"
+title = "不愿开口的来客"
+text = "来客脑中闪过逃跑的画面，随后便请求借钱去车站。陪同者坚持说这是一次普通探亲，并想让你确认。你能接触的只有表面念头，门外的马车却已经等候。两个人都在观察你是否会替其中一方把猜测宣布成事实。"
+category = "实践"
+pathway = "visionary"
+sequence = 8
+condition = { "pathways" = ["visionary"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "核对车票来处，承认心声仍有歧义"
+requires = { "abilities_any" = ["读取表层念头"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "验证"], "cluster" = "空想家8：角色边界", "position" = "旁观", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你听到的念头与车票只证实他急于离开，没有替任何一方捏造剩余的故事。", "effects" = [{ "stats" = { "疲劳" = 4, "沉溺" = -2 } }] }
+failure = { "text" = "来客拒绝出示票据，调查没有结论；你保留自己的判断边界，未将逃跑画面当成罪证。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "分清念头归属，再核对对方实际表现"
+requires = { "abilities_any" = ["读取表层念头"] }
+cost = { "spirituality" = 5 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "确认自我"], "cluster" = "空想家8：角色边界", "position" = "旁观", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你仍记得自己是谁，也实际完成了眼前的角色行为。结果没有替你定义整个人生，留下的责任仍由本体承担。", "effects" = [{ "stats" = { "沉溺" = -3, "疲劳" = 6 } }] }
+failure = { "text" = "预期结果没有出现，你仍实际尝试并辨清自己与角色的距离。疲惫留下来，失败没有使外来的心声变成本体。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "捏造已见过往记忆替陪同者作证"
+risk = "角色判断可能被自己的干预污染。"
+requires = { "abilities_any" = ["读取表层念头"] }
+cost = { "spirituality" = 0 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "空想家8：角色边界", "position" = "主导", "contexts" = ["空想家8：制造失真", "空想家8：角色吞没自我"] }]
+success = { "text" = "你坚持只有魔药赋予的角色才是真正的自己，并以此抹去原有承诺。对方被你干预后的反应，反过来成了你拒绝质疑的理由。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂且结束这次委托，结清已经产生的费用"
+cost = { "cash" = 12 }
+success = { "text" = "你把未完成的事情交回委托人，付清占用场地的费用。今天没有继续接触对象，也没有留下扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "visionary-8-p3"
+title = "别人的饥饿"
+text = "你连续接触几位失业者的念头，回家后仍觉得有人在催你出售家具。桌上放着自己的旧账本，旁边是答应送给朋友的一封信。接待者请你再做一次访谈，但这次必须分清哪些渴求属于求助人，哪些才是你自己的生活。"
+category = "实践"
+pathway = "visionary"
+sequence = 8
+condition = { "pathways" = ["visionary"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "核对访谈与旧账，分辨念头的归属"
+requires = { "abilities_any" = ["读取表层念头"] }
+cost = { "spirituality" = 3, "cash" = 24 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "验证"], "cluster" = "空想家8：承担后果", "position" = "旁观", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你重新区分了被听见的饥饿和自己的承诺，完成访谈后也把那封信送到了朋友手里。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "疲惫让几处记忆仍难以确认，你如实保留空白；这次没有得到报酬，却守住了归属边界。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "分清念头归属，再核对对方实际表现"
+requires = { "abilities_any" = ["读取表层念头"] }
+cost = { "spirituality" = 5, "cash" = 24 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "确认自我"], "cluster" = "空想家8：承担后果", "position" = "旁观", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你仍记得自己是谁，也实际完成了眼前的角色行为。结果没有替你定义整个人生，留下的责任仍由本体承担。", "effects" = [{ "stats" = { "沉溺" = -3, "疲劳" = 6 } }] }
+failure = { "text" = "预期结果没有出现，你仍实际尝试并辨清自己与角色的距离。疲惫留下来，失败没有使外来的心声变成本体。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "伪造访谈结论并把外来欲望当自我"
+risk = "角色判断可能被自己的干预污染。"
+requires = { "abilities_any" = ["读取表层念头"] }
+cost = { "spirituality" = 0 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "空想家8：承担后果", "position" = "主导", "contexts" = ["空想家8：制造失真"] }]
+success = { "text" = "对方按你制造的说法作出反应，原本可核对的线索却被破坏；你把角色的权威压过了自己的判断。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂且结束这次委托，结清已经产生的费用"
+cost = { "cash" = 12 }
+success = { "text" = "你把未完成的事情交回委托人，付清占用场地的费用。今天没有继续接触对象，也没有留下扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "visionary-7-p1"
+title = "反复锁门的人"
+text = "诊所来客每说一句话便起身检查门锁。他知道门外没有追兵，却无法阻止自己的手。助手建议让他立刻睡过去，省下后续问诊。来客只请求今晚能坐着吃完一顿饭，桌上则留着足够你慢慢记录诱因的空白病历。"
+category = "实践"
+pathway = "visionary"
+sequence = 7
+condition = { "pathways" = ["visionary"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "询问恐惧的起点并作有限安抚"
+requires = { "abilities_any" = ["心理诊疗"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["治疗", "安抚"], "cluster" = "空想家7：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "他仍会望向门口，却能把一顿饭吃完。你记录改善与剩余问题，收取约定的诊疗费。", "effects" = [{ "stats" = { "现金" = 24 } }] }
+failure = { "text" = "他依旧反复起身，你已实施安抚并记录诱因；没有治愈并不抹去真实的治疗行为。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "先安抚自己，再继续有边界的诊疗"
+requires = { "abilities_any" = ["心理诊疗"] }
+cost = { "spirituality" = 5 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["治疗", "确认自我"], "cluster" = "空想家7：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你仍记得自己是谁，也实际完成了眼前的角色行为。结果没有替你定义整个人生，留下的责任仍由本体承担。", "effects" = [{ "stats" = { "沉溺" = -3, "疲劳" = 6 } }] }
+failure = { "text" = "预期结果没有出现，你仍实际尝试并辨清自己与角色的距离。疲惫留下来，失败没有使外来的心声变成本体。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "加深他的恐惧再收取解除暗示费"
+risk = "角色判断可能被自己的干预污染。"
+requires = { "abilities_any" = ["心理诊疗"] }
+cost = { "spirituality" = 3 }
+facts = [{ "tags" = ["操纵心智"], "cluster" = "空想家7：日常应用", "position" = "主导", "contexts" = ["空想家7：制造失真"] }]
+success = { "text" = "对方按你制造的说法作出反应，原本可核对的线索却被破坏；你把角色的权威压过了自己的判断。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂且结束这次委托，结清已经产生的费用"
+cost = { "cash" = 12 }
+success = { "text" = "你把未完成的事情交回委托人，付清占用场地的费用。今天没有继续接触对象，也没有留下扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "visionary-7-p2"
+title = "漂亮的病历"
+text = "一位慈善诊所的出资人请你把所有来客写成已经康复。一个孩子仍会被脚步声惊醒，监护人却愿意配合出资人的说法。你可以干预孩子的情绪，也可以继续追问恐惧的来处。病历上的空格正等着一个容易宣传的答案。"
+category = "实践"
+pathway = "visionary"
+sequence = 7
+condition = { "pathways" = ["visionary"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "继续治疗并把未愈症状留在病历"
+requires = { "abilities_any" = ["心理诊疗"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["治疗", "安抚"], "cluster" = "空想家7：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你缓解了孩子的惊惧，也拒绝用病历装饰自己的身份；出资人因此削减了这次补助。", "effects" = [{ "stats" = { "疲劳" = 4, "沉溺" = -2 } }] }
+failure = { "text" = "惊醒依旧发生，你保存了真实问诊过程，没有为了证明自己是名医再制造一次发作。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "先安抚自己，再继续有边界的诊疗"
+requires = { "abilities_any" = ["心理诊疗"] }
+cost = { "spirituality" = 5 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["治疗", "确认自我"], "cluster" = "空想家7：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你仍记得自己是谁，也实际完成了眼前的角色行为。结果没有替你定义整个人生，留下的责任仍由本体承担。", "effects" = [{ "stats" = { "沉溺" = -3, "疲劳" = 6 } }] }
+failure = { "text" = "预期结果没有出现，你仍实际尝试并辨清自己与角色的距离。疲惫留下来，失败没有使外来的心声变成本体。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "植入更深的惊惧使病人依赖自己"
+risk = "角色判断可能被自己的干预污染。"
+requires = { "abilities_any" = ["心理诊疗"] }
+cost = { "spirituality" = 3 }
+facts = [{ "tags" = ["操纵心智"], "cluster" = "空想家7：角色边界", "position" = "主导", "contexts" = ["空想家7：制造失真", "空想家7：角色吞没自我"] }]
+success = { "text" = "你坚持只有魔药赋予的角色才是真正的自己，并以此抹去原有承诺。对方被你干预后的反应，反过来成了你拒绝质疑的理由。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂且结束这次委托，结清已经产生的费用"
+cost = { "cash" = 12 }
+success = { "text" = "你把未完成的事情交回委托人，付清占用场地的费用。今天没有继续接触对象，也没有留下扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "visionary-7-p3"
+title = "诊疗室外的哭声"
+text = "治疗结束后，你仍听见来客脑中的哭声。他已由家人接回，你却开始忘记自己为何留在诊所。助手拿出你早上写下的日程，请你先做自我安抚，再决定是否回访。来客的痛苦是真实的，但不会因为你也失眠便得到治愈。"
+category = "实践"
+pathway = "visionary"
+sequence = 7
+condition = { "pathways" = ["visionary"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "自我安抚后回访，并核对双方记忆"
+requires = { "abilities_any" = ["心理诊疗"] }
+cost = { "spirituality" = 3, "cash" = 24 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["治疗", "安抚"], "cluster" = "空想家7：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你分清了共感与自己的记忆，完成一次有限治疗，也接受今晚必须休息的现实。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "回访未能减轻他的失眠，你仍完成安抚并记录反应；疲劳增加，却没有冒认他的经历。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "先安抚自己，再继续有边界的诊疗"
+requires = { "abilities_any" = ["心理诊疗"] }
+cost = { "spirituality" = 5, "cash" = 24 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["治疗", "确认自我"], "cluster" = "空想家7：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你仍记得自己是谁，也实际完成了眼前的角色行为。结果没有替你定义整个人生，留下的责任仍由本体承担。", "effects" = [{ "stats" = { "沉溺" = -3, "疲劳" = 6 } }] }
+failure = { "text" = "预期结果没有出现，你仍实际尝试并辨清自己与角色的距离。疲惫留下来，失败没有使外来的心声变成本体。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "操纵来客的病情维持自己的名医身份"
+risk = "角色判断可能被自己的干预污染。"
+requires = { "abilities_any" = ["心理诊疗"] }
+cost = { "spirituality" = 3 }
+facts = [{ "tags" = ["操纵心智"], "cluster" = "空想家7：承担后果", "position" = "主导", "contexts" = ["空想家7：制造失真"] }]
+success = { "text" = "对方按你制造的说法作出反应，原本可核对的线索却被破坏；你把角色的权威压过了自己的判断。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂且结束这次委托，结清已经产生的费用"
+cost = { "cash" = 12 }
+success = { "text" = "你把未完成的事情交回委托人，付清占用场地的费用。今天没有继续接触对象，也没有留下扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "visionary-6-p1"
+title = "停不下来的报数"
+text = "仓库管理员陷入一串无法结束的数字。他每数错一次就把钥匙握得更紧，货车已堵在门外。你看见他的注意力会随挂钟摆动，可以尝试植入短暂的停顿指令。屋里没有人授权你改写他的债务记忆，也没有人知道强迫到底会引起什么。"
+category = "实践"
+pathway = "visionary"
+sequence = 6
+condition = { "pathways" = ["visionary"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "借钟摆集中注意，只植入短暂停顿"
+requires = { "abilities_any" = ["催眠干预"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["操纵心智", "观察"], "cluster" = "空想家6：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "管理员停下报数并交出当天的交接本，你撤去指令，仍清楚这是一次有限干预。", "effects" = [{ "stats" = { "现金" = 24 } }] }
+failure = { "text" = "他强烈抵抗指令，报数没有停止；你观察到抗拒便收手，没有把失败变成更强的刺激。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "辨清自己的控制欲，再作有限催眠"
+requires = { "abilities_any" = ["催眠干预"] }
+cost = { "spirituality" = 5 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["操纵心智", "确认自我"], "cluster" = "空想家6：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你仍记得自己是谁，也实际完成了眼前的角色行为。结果没有替你定义整个人生，留下的责任仍由本体承担。", "effects" = [{ "stats" = { "沉溺" = -3, "疲劳" = 6 } }] }
+failure = { "text" = "预期结果没有出现，你仍实际尝试并辨清自己与角色的距离。疲惫留下来，失败没有使外来的心声变成本体。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "刺激他的恐惧直到只会服从你"
+risk = "角色判断可能被自己的干预污染。"
+requires = { "abilities_any" = ["催眠干预"] }
+cost = { "spirituality" = 3 }
+facts = [{ "tags" = ["挑衅"], "cluster" = "空想家6：日常应用", "position" = "主导", "contexts" = ["空想家6：制造失真"] }]
+success = { "text" = "对方按你制造的说法作出反应，原本可核对的线索却被破坏；你把角色的权威压过了自己的判断。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂且结束这次委托，结清已经产生的费用"
+cost = { "cash" = 12 }
+success = { "text" = "你把未完成的事情交回委托人，付清占用场地的费用。今天没有继续接触对象，也没有留下扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "visionary-6-p2"
+title = "不能被带走的盒子"
+text = "受雇护送的老人死死抱着一只旧盒子。委托人说只要催眠他就能赶上班车，却拒绝解释盒中是谁的遗物。你察觉老人对盒子的执念远强于对旅途的恐惧。车站催促最后一遍，眼前既有注意力的入口，也有十分明确的抗拒。"
+category = "实践"
+pathway = "visionary"
+sequence = 6
+condition = { "pathways" = ["visionary"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "观察执念，只催眠缓解当下的惊慌"
+requires = { "abilities_any" = ["催眠干预"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["操纵心智", "观察"], "cluster" = "空想家6：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你避开他最重视的遗物，只让惊慌暂时平息；这次干预没有把服从错认成完整理解。", "effects" = [{ "stats" = { "疲劳" = 4, "沉溺" = -2 } }] }
+failure = { "text" = "他连缓解惊慌的暗示也拒绝，你承担误车费用；仍辨认了抗拒并保留自己的边界。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "辨清自己的控制欲，再作有限催眠"
+requires = { "abilities_any" = ["催眠干预"] }
+cost = { "spirituality" = 5 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["操纵心智", "确认自我"], "cluster" = "空想家6：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你仍记得自己是谁，也实际完成了眼前的角色行为。结果没有替你定义整个人生，留下的责任仍由本体承担。", "effects" = [{ "stats" = { "沉溺" = -3, "疲劳" = 6 } }] }
+failure = { "text" = "预期结果没有出现，你仍实际尝试并辨清自己与角色的距离。疲惫留下来，失败没有使外来的心声变成本体。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "挑衅遗物的意义逼老人交出盒子"
+risk = "角色判断可能被自己的干预污染。"
+requires = { "abilities_any" = ["催眠干预"] }
+cost = { "spirituality" = 3 }
+facts = [{ "tags" = ["挑衅"], "cluster" = "空想家6：角色边界", "position" = "主导", "contexts" = ["空想家6：制造失真", "空想家6：角色吞没自我"] }]
+success = { "text" = "你坚持只有魔药赋予的角色才是真正的自己，并以此抹去原有承诺。对方被你干预后的反应，反过来成了你拒绝质疑的理由。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂且结束这次委托，结清已经产生的费用"
+cost = { "cash" = 12 }
+success = { "text" = "你把未完成的事情交回委托人，付清占用场地的费用。今天没有继续接触对象，也没有留下扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "visionary-6-p3"
+title = "醒来后的质问"
+text = "昨天接受催眠的工人今天带着录音抄本回来。指令确实帮助他完成值班，也让他错过一次本应拒绝的加班。雇主愿意加钱让你再补一道暗示。工人只想知道哪些决定出于自己，你也需要确认对控制的渴望是否正在替你回答。"
+category = "实践"
+pathway = "visionary"
+sequence = 6
+condition = { "pathways" = ["visionary"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "核对旧指令并解除多余的暗示"
+requires = { "abilities_any" = ["催眠干预"] }
+cost = { "spirituality" = 3, "cash" = 24 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["操纵心智", "观察"], "cluster" = "空想家6：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你确认了超出预期的影响，解除多余指令并退还部分费用，没有用第二次控制掩盖第一次。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "暗示残留仍需处理，你已核对并实施解除；疲劳与赔偿留下，但本次干预没有歪曲抗拒。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "辨清自己的控制欲，再作有限催眠"
+requires = { "abilities_any" = ["催眠干预"] }
+cost = { "spirituality" = 5, "cash" = 24 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["操纵心智", "确认自我"], "cluster" = "空想家6：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你仍记得自己是谁，也实际完成了眼前的角色行为。结果没有替你定义整个人生，留下的责任仍由本体承担。", "effects" = [{ "stats" = { "沉溺" = -3, "疲劳" = 6 } }] }
+failure = { "text" = "预期结果没有出现，你仍实际尝试并辨清自己与角色的距离。疲惫留下来，失败没有使外来的心声变成本体。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "嘲弄工人的软弱并加深服从指令"
+risk = "角色判断可能被自己的干预污染。"
+requires = { "abilities_any" = ["催眠干预"] }
+cost = { "spirituality" = 3 }
+facts = [{ "tags" = ["挑衅"], "cluster" = "空想家6：承担后果", "position" = "主导", "contexts" = ["空想家6：制造失真"] }]
+success = { "text" = "对方按你制造的说法作出反应，原本可核对的线索却被破坏；你把角色的权威压过了自己的判断。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂且结束这次委托，结清已经产生的费用"
+cost = { "cash" = 12 }
+success = { "text" = "你把未完成的事情交回委托人，付清占用场地的费用。今天没有继续接触对象，也没有留下扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "visionary-5-p1"
+title = "井边重复的梦"
+text = "一名旅店住客每晚梦见自己站在干井边，醒来便找不到房门。照护者守在床旁，约好三下敲击便唤醒双方。你已经接上他的梦境，井水却映出一张陌生面孔。它可能是记忆的碎片，也可能只是恐惧为自己借来的脸。"
+category = "实践"
+pathway = "visionary"
+sequence = 5
+condition = { "pathways" = ["visionary"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "循井边线索引梦，保留床旁唤醒点"
+requires = { "abilities_any" = ["梦境接触"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["引导梦境", "观察"], "cluster" = "空想家5：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你带他找到梦里通向卧室的路，醒来后仍把陌生面孔列为未核实的象征。", "effects" = [{ "stats" = { "现金" = 60 } }] }
+failure = { "text" = "井口不断移远，你未能带他脱困；但确实循梦引导，并借现实的敲击声退出。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "记住现实身体，再循已知梦路引导"
+requires = { "abilities_any" = ["梦境接触"] }
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["引导梦境", "确认自我"], "cluster" = "空想家5：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你仍记得自己是谁，也实际完成了眼前的角色行为。结果没有替你定义整个人生，留下的责任仍由本体承担。", "effects" = [{ "stats" = { "沉溺" = -3, "疲劳" = 6 } }] }
+failure = { "text" = "预期结果没有出现，你仍实际尝试并辨清自己与角色的距离。疲惫留下来，失败没有使外来的心声变成本体。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "宣称梦中面孔就是现实中的凶手"
+risk = "角色判断可能被自己的干预污染。"
+requires = { "abilities_any" = ["梦境接触"] }
+cost = { "spirituality" = 3 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "空想家5：日常应用", "position" = "主导", "contexts" = ["空想家5：制造失真"] }]
+success = { "text" = "对方按你制造的说法作出反应，原本可核对的线索却被破坏；你把角色的权威压过了自己的判断。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂且结束这次委托，结清已经产生的费用"
+cost = { "cash" = 12 }
+success = { "text" = "你把未完成的事情交回委托人，付清占用场地的费用。今天没有继续接触对象，也没有留下扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "visionary-5-p2"
+title = "永不结束的晚餐"
+text = "梦者在餐桌旁见到亡故的亲人，请你把梦延长到永远。现实中的家人仍在换冷敷布，约好的唤醒信号已响过一次。梦中每一盏灯都很温暖，你却还记得自己的身体躺在哪里。梦者等待一个承诺，梦本身也在等待。"
+category = "实践"
+pathway = "visionary"
+sequence = 5
+condition = { "pathways" = ["visionary"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "引导告别并记住现实身体的位置"
+requires = { "abilities_any" = ["梦境接触"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["引导梦境", "观察"], "cluster" = "空想家5：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "梦者仍舍不得那张餐桌，却与你一同辨认了出口；你没有把温暖的梦许作永生。", "effects" = [{ "stats" = { "疲劳" = 4, "沉溺" = -2 } }] }
+failure = { "text" = "告别没有完成，你仍照约退出并报告梦境变化；没能安慰对方，不等于失去清醒。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "记住现实身体，再循已知梦路引导"
+requires = { "abilities_any" = ["梦境接触"] }
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["引导梦境", "确认自我"], "cluster" = "空想家5：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你仍记得自己是谁，也实际完成了眼前的角色行为。结果没有替你定义整个人生，留下的责任仍由本体承担。", "effects" = [{ "stats" = { "沉溺" = -3, "疲劳" = 6 } }] }
+failure = { "text" = "预期结果没有出现，你仍实际尝试并辨清自己与角色的距离。疲惫留下来，失败没有使外来的心声变成本体。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "谎称此处才是永远真实的家园"
+risk = "角色判断可能被自己的干预污染。"
+requires = { "abilities_any" = ["梦境接触"] }
+cost = { "spirituality" = 3 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "空想家5：角色边界", "position" = "主导", "contexts" = ["空想家5：制造失真", "空想家5：角色吞没自我"] }]
+success = { "text" = "你坚持只有魔药赋予的角色才是真正的自己，并以此抹去原有承诺。对方被你干预后的反应，反过来成了你拒绝质疑的理由。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂且结束这次委托，结清已经产生的费用"
+cost = { "cash" = 12 }
+success = { "text" = "你把未完成的事情交回委托人，付清占用场地的费用。今天没有继续接触对象，也没有留下扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "visionary-5-p3"
+title = "带回来的火光"
+text = "你引导的一场梦以火光收尾，梦者醒后拒绝再靠近厨房。照护者要求你证明那场火不是预言，而梦者希望你替他决定今后如何生活。你能再次进入同一段梦，却不能让梦中证据替代现实调查。桌上放着昨夜的唤醒记录。"
+category = "实践"
+pathway = "visionary"
+sequence = 5
+condition = { "pathways" = ["visionary"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "重访梦中火光，核对醒后的感受"
+requires = { "abilities_any" = ["梦境接触"] }
+cost = { "spirituality" = 8, "cash" = 24 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["引导梦境", "观察"], "cluster" = "空想家5：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你分清梦中象征与真实灶火，帮助梦者重新寻找出口，也承认第一次引导留下了影响。", "effects" = [{ "stats" = { "疲劳" = 3 }, "unlock_projects" = ["visionary-4-hunt", "visionary-4-ruins"] }] }
+failure = { "text" = "火光再次遮住梦路，你按记录退出并承担后续照护费；真实引导仍然发生。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "记住现实身体，再循已知梦路引导"
+requires = { "abilities_any" = ["梦境接触"] }
+cost = { "spirituality" = 10, "cash" = 24 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["引导梦境", "确认自我"], "cluster" = "空想家5：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你仍记得自己是谁，也实际完成了眼前的角色行为。结果没有替你定义整个人生，留下的责任仍由本体承担。", "effects" = [{ "stats" = { "沉溺" = -3, "疲劳" = 6 } }] }
+failure = { "text" = "预期结果没有出现，你仍实际尝试并辨清自己与角色的距离。疲惫留下来，失败没有使外来的心声变成本体。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "把梦火说成预言迫他永远依赖你"
+risk = "角色判断可能被自己的干预污染。"
+requires = { "abilities_any" = ["梦境接触"] }
+cost = { "spirituality" = 3 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "空想家5：承担后果", "position" = "主导", "contexts" = ["空想家5：制造失真"] }]
+success = { "text" = "对方按你制造的说法作出反应，原本可核对的线索却被破坏；你把角色的权威压过了自己的判断。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂且结束这次委托，结清已经产生的费用"
+cost = { "cash" = 12 }
+success = { "text" = "你把未完成的事情交回委托人，付清占用场地的费用。今天没有继续接触对象，也没有留下扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "visionary-4-p1"
+title = "会场里的同一口气"
+text = "工人代表与管理者坐进一间闷热大厅。恐慌在几个人之间传递，很快连无关者也跟着提高嗓音。你能触到这股群体情绪的走向，却不能仅凭安静便判定争议解决。窗边的记录员保留着每个人最初的要求，供你在干预后逐项对照。"
+category = "实践"
+pathway = "visionary"
+sequence = 4
+condition = { "pathways" = ["visionary"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "识别群体欲望再削弱恐慌的传递"
+requires = { "abilities_any" = ["群体心智干预"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["操纵心智", "观察"], "cluster" = "空想家4：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "会场恢复了可以谈判的间隙。你没有抹掉原有诉求，也分清了群体情绪与自己的意图。", "effects" = [{ "stats" = { "现金" = 60 }, "unlock_projects" = ["visionary-throne", "visionary-independent-minds"] }] }
+failure = { "text" = "恐慌仍然扩散，你已实施定向干预并观察反馈；失去会场控制没有抹去实践。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 80 } }] }
+
+[[events.choices]]
+text = "隔离自身人格，再干预已辨明的心声"
+requires = { "abilities_any" = ["群体心智干预"] }
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["操纵心智", "确认自我"], "cluster" = "空想家4：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你仍记得自己是谁，也实际完成了眼前的角色行为。结果没有替你定义整个人生，留下的责任仍由本体承担。", "effects" = [{ "stats" = { "沉溺" = -3, "疲劳" = 6 } }] }
+failure = { "text" = "预期结果没有出现，你仍实际尝试并辨清自己与角色的距离。疲惫留下来，失败没有使外来的心声变成本体。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "挑起更大的恐慌只为证明自己强大"
+risk = "角色判断可能被自己的干预污染。"
+requires = { "abilities_any" = ["群体心智干预"] }
+cost = { "spirituality" = 3 }
+facts = [{ "tags" = ["挑衅"], "cluster" = "空想家4：日常应用", "position" = "主导", "contexts" = ["空想家4：制造失真"] }]
+success = { "text" = "对方按你制造的说法作出反应，原本可核对的线索却被破坏；你把角色的权威压过了自己的判断。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂且结束这次委托，结清已经产生的费用"
+cost = { "cash" = 12 }
+success = { "text" = "你把未完成的事情交回委托人，付清占用场地的费用。今天没有继续接触对象，也没有留下扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "visionary-4-p2"
+title = "无声的表决"
+text = "一群人愿意让你协调争议，却在表决时说出完全相同的话。你发现自己的暗示已越过原先限定的范围，几名参与者甚至忘了最初反对什么。身后的雇主称赞这是一场完美会议。你仍能感到每个人心灵里未被抹平的细小抵抗。"
+category = "实践"
+pathway = "visionary"
+sequence = 4
+condition = { "pathways" = ["visionary"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "辨认抵抗并逐步收回多余控制"
+requires = { "abilities_any" = ["群体心智干预"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["操纵心智", "观察"], "cluster" = "空想家4：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "不同声音重新出现在会场。你仍影响议程，却没有把自己的操纵角色当作全体的意志。", "effects" = [{ "stats" = { "疲劳" = 4, "沉溺" = -2 } }] }
+failure = { "text" = "收回控制只成功了一部分，你保留每人的原诉求并继续承担处置，无法领取全部报酬。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 80 } }] }
+
+[[events.choices]]
+text = "隔离自身人格，再干预已辨明的心声"
+requires = { "abilities_any" = ["群体心智干预"] }
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["操纵心智", "确认自我"], "cluster" = "空想家4：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你仍记得自己是谁，也实际完成了眼前的角色行为。结果没有替你定义整个人生，留下的责任仍由本体承担。", "effects" = [{ "stats" = { "沉溺" = -3, "疲劳" = 6 } }] }
+failure = { "text" = "预期结果没有出现，你仍实际尝试并辨清自己与角色的距离。疲惫留下来，失败没有使外来的心声变成本体。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "刺激人群互相攻击再宣布只有你能救场"
+risk = "角色判断可能被自己的干预污染。"
+requires = { "abilities_any" = ["群体心智干预"] }
+cost = { "spirituality" = 3 }
+facts = [{ "tags" = ["挑衅"], "cluster" = "空想家4：角色边界", "position" = "主导", "contexts" = ["空想家4：制造失真", "空想家4：角色吞没自我"] }]
+success = { "text" = "你坚持只有魔药赋予的角色才是真正的自己，并以此抹去原有承诺。对方被你干预后的反应，反过来成了你拒绝质疑的理由。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂且结束这次委托，结清已经产生的费用"
+cost = { "cash" = 12 }
+success = { "text" = "你把未完成的事情交回委托人，付清占用场地的费用。今天没有继续接触对象，也没有留下扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "visionary-4-p3"
+title = "借来的愤怒"
+text = "你为一支护送队压下恐惧后，队员的愤怒在你的虚拟人格里不断回响。队伍已经脱险，领队却想请你把这股情绪转移给旁边的难民。你知道如何接通新的心灵，也知道这一次未必还能分清哪句命令真正来自自己。"
+category = "实践"
+pathway = "visionary"
+sequence = 4
+condition = { "pathways" = ["visionary"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "复查队员心声并隔离自己的虚拟人格"
+requires = { "abilities_any" = ["群体心智干预"] }
+cost = { "spirituality" = 8, "cash" = 24 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["操纵心智", "观察"], "cluster" = "空想家4：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你截断多余的心理联系，保留了队员各自的判断，也拒绝让虚拟人格替本体延续愤怒。", "effects" = [{ "stats" = { "疲劳" = 3 }, "unlock_projects" = ["visionary-3-hunt", "visionary-3-ruins"] }] }
+failure = { "text" = "几条联系尚未完全分开，你仍核对并隔离了已知部分；灵性消耗留下可见的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 80 } }] }
+
+[[events.choices]]
+text = "隔离自身人格，再干预已辨明的心声"
+requires = { "abilities_any" = ["群体心智干预"] }
+cost = { "spirituality" = 10, "cash" = 24 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["操纵心智", "确认自我"], "cluster" = "空想家4：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你仍记得自己是谁，也实际完成了眼前的角色行为。结果没有替你定义整个人生，留下的责任仍由本体承担。", "effects" = [{ "stats" = { "沉溺" = -3, "疲劳" = 6 } }] }
+failure = { "text" = "预期结果没有出现，你仍实际尝试并辨清自己与角色的距离。疲惫留下来，失败没有使外来的心声变成本体。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "挑起难民冲突让自己的愤怒继续扩散"
+risk = "角色判断可能被自己的干预污染。"
+requires = { "abilities_any" = ["群体心智干预"] }
+cost = { "spirituality" = 3 }
+facts = [{ "tags" = ["挑衅"], "cluster" = "空想家4：承担后果", "position" = "主导", "contexts" = ["空想家4：制造失真"] }]
+success = { "text" = "对方按你制造的说法作出反应，原本可核对的线索却被破坏；你把角色的权威压过了自己的判断。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂且结束这次委托，结清已经产生的费用"
+cost = { "cash" = 12 }
+success = { "text" = "你把未完成的事情交回委托人，付清占用场地的费用。今天没有继续接触对象，也没有留下扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "visionary-3-p1"
+title = "没有出口的戏台"
+text = "几名夜班工人愿意接受一次共同梦境，以便找出重复惊醒的原因。你把他们带进一座戏台，每个人都扮演自己记得的角色。后台却出现一道从未设计的门，门后有人用你的旧称呼说话。照护者仍在现实中等待约定的退出信号。"
+category = "实践"
+pathway = "visionary"
+sequence = 3
+condition = { "pathways" = ["visionary"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "按各人经历织梦并标出本体的出口"
+requires = { "abilities_any" = ["织梦"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["引导梦境", "谋划"], "cluster" = "空想家3：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "梦境获得了连贯的情节，工人能够辨认自己的片段；你也留下了通往现实身份的出口。", "effects" = [{ "stats" = { "现金" = 60 } }] }
+failure = { "text" = "后台的声音打乱情节，你仍完成有依据的编织并撤出；梦没有照计划结束，实践却真实。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 80 } }] }
+
+[[events.choices]]
+text = "辨认本体记忆，再编织当前共同梦境"
+requires = { "abilities_any" = ["织梦"] }
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["引导梦境", "确认自我"], "cluster" = "空想家3：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你仍记得自己是谁，也实际完成了眼前的角色行为。结果没有替你定义整个人生，留下的责任仍由本体承担。", "effects" = [{ "stats" = { "沉溺" = -3, "疲劳" = 6 } }] }
+failure = { "text" = "预期结果没有出现，你仍实际尝试并辨清自己与角色的距离。疲惫留下来，失败没有使外来的心声变成本体。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "伪报梦中调查结果并冒认那道旧声音"
+risk = "角色判断可能被自己的干预污染。"
+requires = { "abilities_any" = ["织梦"] }
+cost = { "spirituality" = 3 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "空想家3：日常应用", "position" = "主导", "contexts" = ["空想家3：制造失真"] }]
+success = { "text" = "对方按你制造的说法作出反应，原本可核对的线索却被破坏；你把角色的权威压过了自己的判断。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂且结束这次委托，结清已经产生的费用"
+cost = { "cash" = 12 }
+success = { "text" = "你把未完成的事情交回委托人，付清占用场地的费用。今天没有继续接触对象，也没有留下扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "visionary-3-p2"
+title = "另一个你在签名"
+text = "一位由你过去身份分离出的人格实体，正替人签下一份救助协议。他记得那些旧关系，也认为自己有权决定本体的未来。旁观者看不出你们有何不同，委托人更愿意和好说话的那一个交谈。纸上只留了一个签名的位置。"
+category = "实践"
+pathway = "visionary"
+sequence = 3
+condition = { "pathways" = ["visionary"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "织出共同记忆，分清实体与本体承诺"
+requires = { "abilities_any" = ["织梦"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["引导梦境", "谋划"], "cluster" = "空想家3：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你让双方看见同一段经历，却明确了谁承担这份协议；分离身份没有消灭现实责任。", "effects" = [{ "stats" = { "疲劳" = 4, "沉溺" = -2 } }] }
+failure = { "text" = "对方仍坚持自己的解释，你保留本体记忆并停止代签；争议未解决，编织与定位已完成。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 80 } }] }
+
+[[events.choices]]
+text = "辨认本体记忆，再编织当前共同梦境"
+requires = { "abilities_any" = ["织梦"] }
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["引导梦境", "确认自我"], "cluster" = "空想家3：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你仍记得自己是谁，也实际完成了眼前的角色行为。结果没有替你定义整个人生，留下的责任仍由本体承担。", "effects" = [{ "stats" = { "沉溺" = -3, "疲劳" = 6 } }] }
+failure = { "text" = "预期结果没有出现，你仍实际尝试并辨清自己与角色的距离。疲惫留下来，失败没有使外来的心声变成本体。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "伪造本体同意并让旧身份吞掉现身份"
+risk = "角色判断可能被自己的干预污染。"
+requires = { "abilities_any" = ["织梦"] }
+cost = { "spirituality" = 3 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "空想家3：角色边界", "position" = "主导", "contexts" = ["空想家3：制造失真", "空想家3：角色吞没自我"] }]
+success = { "text" = "你坚持只有魔药赋予的角色才是真正的自己，并以此抹去原有承诺。对方被你干预后的反应，反过来成了你拒绝质疑的理由。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂且结束这次委托，结清已经产生的费用"
+cost = { "cash" = 12 }
+success = { "text" = "你把未完成的事情交回委托人，付清占用场地的费用。今天没有继续接触对象，也没有留下扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "visionary-3-p3"
+title = "被误当成实物的梦"
+text = "昨夜你为避难者编织了一间温暖食堂。醒来后，有人依据梦中的账单去领取本不存在的粮食。现实粮仓仍有配额，管理员要求你支付混乱造成的损失。你能重织那间食堂，却必须决定如何解释梦与实物之间已经造成的裂缝。"
+category = "实践"
+pathway = "visionary"
+sequence = 3
+condition = { "pathways" = ["visionary"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "重织梦中边界并承担现实误导费用"
+requires = { "abilities_any" = ["织梦"] }
+cost = { "spirituality" = 8, "cash" = 24 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["引导梦境", "谋划"], "cluster" = "空想家3：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你让参与者辨认梦里和现实的账本，支付误领造成的损失，没有让梦中身份代替自己受责。", "effects" = [{ "stats" = { "疲劳" = 3 }, "unlock_projects" = ["visionary-2-hunt", "visionary-2-ruins"] }] }
+failure = { "text" = "部分人仍不相信食堂只在梦中，你保留了编织记录并继续解释；赔付没有换来即时理解。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 80 } }] }
+
+[[events.choices]]
+text = "辨认本体记忆，再编织当前共同梦境"
+requires = { "abilities_any" = ["织梦"] }
+cost = { "spirituality" = 10, "cash" = 24 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["引导梦境", "确认自我"], "cluster" = "空想家3：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你仍记得自己是谁，也实际完成了眼前的角色行为。结果没有替你定义整个人生，留下的责任仍由本体承担。", "effects" = [{ "stats" = { "沉溺" = -3, "疲劳" = 6 } }] }
+failure = { "text" = "预期结果没有出现，你仍实际尝试并辨清自己与角色的距离。疲惫留下来，失败没有使外来的心声变成本体。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "继续伪造粮食已到并推给梦中身份负责"
+risk = "角色判断可能被自己的干预污染。"
+requires = { "abilities_any" = ["织梦"] }
+cost = { "spirituality" = 3 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "空想家3：承担后果", "position" = "主导", "contexts" = ["空想家3：制造失真"] }]
+success = { "text" = "对方按你制造的说法作出反应，原本可核对的线索却被破坏；你把角色的权威压过了自己的判断。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂且结束这次委托，结清已经产生的费用"
+cost = { "cash" = 12 }
+success = { "text" = "你把未完成的事情交回委托人，付清占用场地的费用。今天没有继续接触对象，也没有留下扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "visionary-2-p1"
+title = "门后的旧气味"
+text = "一位调停人总在接近某扇门时突然改口。你看见恐惧与一段旧日因果相连，却也察觉那段影像可能经过遮蔽。旧档案提供了独立日期，门后的气味则指向另一场经历。洞察正在给出答案，你必须决定是否允许答案被证据修正。"
+category = "实践"
+pathway = "visionary"
+sequence = 2
+condition = { "pathways" = ["visionary"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "追查恐惧根源并用独立档案核验"
+requires = { "abilities_any" = ["心灵因果洞察"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["调查", "验证"], "cluster" = "空想家2：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "两条线索指向同一场旧事，你帮助对方辨认恐惧，也看清自己最初判断的偏差。", "effects" = [{ "stats" = { "现金" = 60 } }] }
+failure = { "text" = "关键档案已经遗失，你仍调查并尝试核验，明确保留未知；洞察没有被你写成全知。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 80 } }] }
+
+[[events.choices]]
+text = "查清自己的盲点，再追查眼前心灵根源"
+requires = { "abilities_any" = ["心灵因果洞察"] }
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["调查", "确认自我"], "cluster" = "空想家2：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你仍记得自己是谁，也实际完成了眼前的角色行为。结果没有替你定义整个人生，留下的责任仍由本体承担。", "effects" = [{ "stats" = { "沉溺" = -3, "疲劳" = 6 } }] }
+failure = { "text" = "预期结果没有出现，你仍实际尝试并辨清自己与角色的距离。疲惫留下来，失败没有使外来的心声变成本体。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "捏造档案吻合宣称自己的洞察绝无遗漏"
+risk = "角色判断可能被自己的干预污染。"
+requires = { "abilities_any" = ["心灵因果洞察"] }
+cost = { "spirituality" = 3 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "空想家2：日常应用", "position" = "主导", "contexts" = ["空想家2：制造失真"] }]
+success = { "text" = "对方按你制造的说法作出反应，原本可核对的线索却被破坏；你把角色的权威压过了自己的判断。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂且结束这次委托，结清已经产生的费用"
+cost = { "cash" = 12 }
+success = { "text" = "你把未完成的事情交回委托人，付清占用场地的费用。今天没有继续接触对象，也没有留下扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "visionary-2-p2"
+title = "一个过分合意的答案"
+text = "你进入一位证人的潜意识，发现其中的解释恰好符合自己的计划。每一次追问都得到同样的赞同，仿佛有人已经把反证从心灵里擦去。现实中的另一份证词仍有矛盾。你可以宣布调查结束，也可以检查那份令自己舒服的答案。"
+category = "实践"
+pathway = "visionary"
+sequence = 2
+condition = { "pathways" = ["visionary"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "查验因果断点也检视自己的期待"
+requires = { "abilities_any" = ["心灵因果洞察"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["调查", "验证"], "cluster" = "空想家2：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你找到被植入的赞同并标明疑点，没有把顺从自己的心声当成自我的延伸。", "effects" = [{ "stats" = { "疲劳" = 4, "沉溺" = -2 } }] }
+failure = { "text" = "遮蔽阻止进一步洞察，你保留矛盾并停在边界；付出的灵性仍换来了真实的查验行为。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 80 } }] }
+
+[[events.choices]]
+text = "查清自己的盲点，再追查眼前心灵根源"
+requires = { "abilities_any" = ["心灵因果洞察"] }
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["调查", "确认自我"], "cluster" = "空想家2：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你仍记得自己是谁，也实际完成了眼前的角色行为。结果没有替你定义整个人生，留下的责任仍由本体承担。", "effects" = [{ "stats" = { "沉溺" = -3, "疲劳" = 6 } }] }
+failure = { "text" = "预期结果没有出现，你仍实际尝试并辨清自己与角色的距离。疲惫留下来，失败没有使外来的心声变成本体。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "伪造另一份证词让所有人都顺从结论"
+risk = "角色判断可能被自己的干预污染。"
+requires = { "abilities_any" = ["心灵因果洞察"] }
+cost = { "spirituality" = 3 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "空想家2：角色边界", "position" = "主导", "contexts" = ["空想家2：制造失真", "空想家2：角色吞没自我"] }]
+success = { "text" = "你坚持只有魔药赋予的角色才是真正的自己，并以此抹去原有承诺。对方被你干预后的反应，反过来成了你拒绝质疑的理由。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂且结束这次委托，结清已经产生的费用"
+cost = { "cash" = 12 }
+success = { "text" = "你把未完成的事情交回委托人，付清占用场地的费用。今天没有继续接触对象，也没有留下扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "visionary-2-p3"
+title = "万人心声之后"
+text = "长时间接触潜意识后，你开始用一个陌生孩童的语气描述童年。助手带来你早年的信件，而来访者仍等着你解释家族恐惧的根源。两段不同人生正在同一张纸上争夺顺序。你能继续追查，却不能假装自己的观察位置从未变化。"
+category = "实践"
+pathway = "visionary"
+sequence = 2
+condition = { "pathways" = ["visionary"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "核对私人旧信再调查来访者的根源"
+requires = { "abilities_any" = ["心灵因果洞察"] }
+cost = { "spirituality" = 8, "cash" = 24 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["调查", "验证"], "cluster" = "空想家2：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你辨明了被带回的心声，继续完成有边界的调查；私人记忆没有被洞察的对象替换。", "effects" = [{ "stats" = { "疲劳" = 3 }, "unlock_projects" = ["visionary-1-hunt", "visionary-1-ruins"] }] }
+failure = { "text" = "来访者的根源仍被遮蔽，你保留未解部分并完成自我核验，决定付费接受照护。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 80 } }] }
+
+[[events.choices]]
+text = "查清自己的盲点，再追查眼前心灵根源"
+requires = { "abilities_any" = ["心灵因果洞察"] }
+cost = { "spirituality" = 10, "cash" = 24 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["调查", "确认自我"], "cluster" = "空想家2：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你仍记得自己是谁，也实际完成了眼前的角色行为。结果没有替你定义整个人生，留下的责任仍由本体承担。", "effects" = [{ "stats" = { "沉溺" = -3, "疲劳" = 6 } }] }
+failure = { "text" = "预期结果没有出现，你仍实际尝试并辨清自己与角色的距离。疲惫留下来，失败没有使外来的心声变成本体。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "编造童年证明自己就是集体心声的主人"
+risk = "角色判断可能被自己的干预污染。"
+requires = { "abilities_any" = ["心灵因果洞察"] }
+cost = { "spirituality" = 3 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "空想家2：承担后果", "position" = "主导", "contexts" = ["空想家2：制造失真"] }]
+success = { "text" = "对方按你制造的说法作出反应，原本可核对的线索却被破坏；你把角色的权威压过了自己的判断。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂且结束这次委托，结清已经产生的费用"
+cost = { "cash" = 12 }
+success = { "text" = "你把未完成的事情交回委托人，付清占用场地的费用。今天没有继续接触对象，也没有留下扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "visionary-1-p1"
+title = "刚好经过的马车"
+text = "一份赈济协议需要两名互不信任的代表见面。你掌握他们固定的出行路线，也能安排一次看似偶然的相遇。问题在于其中一人已经决定改乘早班车。故事有了便利的开头，真实人物却没有义务沿着你最喜欢的句子走下去。"
+category = "实践"
+pathway = "visionary"
+sequence = 1
+condition = { "pathways" = ["visionary"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "依据新动机调整巧合并核验后续"
+requires = { "abilities_any" = ["合理发展安排"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["谋划", "验证"], "cluster" = "空想家1：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "相遇发生在双方都能接受的地点，你保留他们的真实决定，也记得自己为何推动协议。", "effects" = [{ "stats" = { "现金" = 60 } }] }
+failure = { "text" = "其中一人仍然拒绝见面，你核对了因果并修订安排；失败不是伪写一个已经成功的结局。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 80 } }] }
+
+[[events.choices]]
+text = "保留自身承诺，再安排可核验的后续"
+requires = { "abilities_any" = ["合理发展安排"] }
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["谋划", "确认自我"], "cluster" = "空想家1：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你仍记得自己是谁，也实际完成了眼前的角色行为。结果没有替你定义整个人生，留下的责任仍由本体承担。", "effects" = [{ "stats" = { "沉溺" = -3, "疲劳" = 6 } }] }
+failure = { "text" = "预期结果没有出现，你仍实际尝试并辨清自己与角色的距离。疲惫留下来，失败没有使外来的心声变成本体。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "伪报双方已经签约并强写不可能的结局"
+risk = "角色判断可能被自己的干预污染。"
+requires = { "abilities_any" = ["合理发展安排"] }
+cost = { "spirituality" = 3 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "空想家1：日常应用", "position" = "主导", "contexts" = ["空想家1：制造失真"] }]
+success = { "text" = "对方按你制造的说法作出反应，原本可核对的线索却被破坏；你把角色的权威压过了自己的判断。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂且结束这次委托，结清已经产生的费用"
+cost = { "cash" = 12 }
+success = { "text" = "你把未完成的事情交回委托人，付清占用场地的费用。今天没有继续接触对象，也没有留下扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "visionary-1-p2"
+title = "不肯离场的配角"
+text = "你安排的一场调查将以证人离城收尾，证人却决定留下照顾病人。这个选择使后续巧合显得越来越勉强。你已能干预故事的发展，却也看得见留下的理由。同行的人问你是否愿意删掉这个理由，仿佛那只是纸上多余的一句话。"
+category = "实践"
+pathway = "visionary"
+sequence = 1
+condition = { "pathways" = ["visionary"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "围绕真实牵挂重排情节并保留自我"
+requires = { "abilities_any" = ["合理发展安排"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["谋划", "验证"], "cluster" = "空想家1：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你给留下的证人安排另一条可行路线，故事继续推进，但人物不再只是方便移动的词句。", "effects" = [{ "stats" = { "疲劳" = 4, "沉溺" = -2 } }] }
+failure = { "text" = "新的安排仍未奏效，你核验了阻碍并承担延误，未把不合理的发展宣布为现实。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 80 } }] }
+
+[[events.choices]]
+text = "保留自身承诺，再安排可核验的后续"
+requires = { "abilities_any" = ["合理发展安排"] }
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["谋划", "确认自我"], "cluster" = "空想家1：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你仍记得自己是谁，也实际完成了眼前的角色行为。结果没有替你定义整个人生，留下的责任仍由本体承担。", "effects" = [{ "stats" = { "沉溺" = -3, "疲劳" = 6 } }] }
+failure = { "text" = "预期结果没有出现，你仍实际尝试并辨清自己与角色的距离。疲惫留下来，失败没有使外来的心声变成本体。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "捏造病人已经康复逼证人离开现实责任"
+risk = "角色判断可能被自己的干预污染。"
+requires = { "abilities_any" = ["合理发展安排"] }
+cost = { "spirituality" = 3 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "空想家1：角色边界", "position" = "主导", "contexts" = ["空想家1：制造失真", "空想家1：角色吞没自我"] }]
+success = { "text" = "你坚持只有魔药赋予的角色才是真正的自己，并以此抹去原有承诺。对方被你干预后的反应，反过来成了你拒绝质疑的理由。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂且结束这次委托，结清已经产生的费用"
+cost = { "cash" = 12 }
+success = { "text" = "你把未完成的事情交回委托人，付清占用场地的费用。今天没有继续接触对象，也没有留下扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "visionary-1-p3"
+title = "已经写出的伤亡"
+text = "你安排的巧合促成了撤离，也使一辆马车在巷口翻覆。账本留下伤者的姓名，现场证词没有被梦境覆盖。追随者建议修改讲述方式，让所有人只记得成功。你仍能影响之后的赔付和调查，却无法让已发生的伤口从因果中消失。"
+category = "实践"
+pathway = "visionary"
+sequence = 1
+condition = { "pathways" = ["visionary"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "核验伤亡因果并安排实际赔付"
+requires = { "abilities_any" = ["合理发展安排"] }
+cost = { "spirituality" = 8, "cash" = 24 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["谋划", "验证"], "cluster" = "空想家1：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "后续赔付开始依照真实损失进行。你承认自己参与了安排，没有把故事作者当作免责身份。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "赔付谈判没有完成，你仍核验并组织补救；未兑现的款项留在账上，等待真正履行。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 80 } }] }
+
+[[events.choices]]
+text = "保留自身承诺，再安排可核验的后续"
+requires = { "abilities_any" = ["合理发展安排"] }
+cost = { "spirituality" = 10, "cash" = 24 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["谋划", "确认自我"], "cluster" = "空想家1：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你仍记得自己是谁，也实际完成了眼前的角色行为。结果没有替你定义整个人生，留下的责任仍由本体承担。", "effects" = [{ "stats" = { "沉溺" = -3, "疲劳" = 6 } }] }
+failure = { "text" = "预期结果没有出现，你仍实际尝试并辨清自己与角色的距离。疲惫留下来，失败没有使外来的心声变成本体。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "伪造无伤亡结局并宣布作者无需负责"
+risk = "角色判断可能被自己的干预污染。"
+requires = { "abilities_any" = ["合理发展安排"] }
+cost = { "spirituality" = 3 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "空想家1：承担后果", "position" = "主导", "contexts" = ["空想家1：制造失真"] }]
+success = { "text" = "对方按你制造的说法作出反应，原本可核对的线索却被破坏；你把角色的权威压过了自己的判断。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂且结束这次委托，结清已经产生的费用"
+cost = { "cash" = 12 }
+success = { "text" = "你把未完成的事情交回委托人，付清占用场地的费用。今天没有继续接触对象，也没有留下扮演证据。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "visionary-7-a1-use"
+title = "把声音还给来客"
+text = "诊疗室里只剩一盏灯。来客描述反复响起的斥责声，你也发现自己在心里替那声音补写句子。桌上有既往记录，可以支持一次有限的安抚。治疗能减轻负担，但不能把未知污染改名为普通忧虑，也不能把短暂平静写成永远痊愈。"
+category = "行动"
+pathway = "visionary"
+sequence = 7
+condition = { "abilities_any" = ["心理诊疗"] }
+locations = []
+action = "拜访交涉"
+cooldown_days = 7
+weight = 10
+max_times = 0
+
+[[events.choices]]
+text = "先核对自己的反应，再对来客作安抚"
+success = { "text" = "你完成了一次有边界的诊疗，也理清了自己的共感负担；病人的后续安排仍需继续落实。", "effects" = [{ "stats" = { "失控负荷" = -120, "疲劳" = 4 }, "contribution" = { "faction-psychology" = 3 } }] }
+requires = { "abilities_any" = ["心理诊疗"] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["治疗", "安抚", "确认自我"], "cluster" = "诊疗室的共感", "position" = "参与" }]
+failure = { "text" = "斥责声没有平息，你已实施诊疗并记录反应，选择停止深入。疲劳增加，病历没有伪造治愈。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 30 } }] }
+
+[[events.choices]]
+text = "结束本次诊疗并把病历交回照护者"
+success = { "text" = "你说明现有条件不足，把记录交给照护者；已经花费的接触精力没有返还，也不宣称完成治疗。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "visionary-3-a2-use"
+title = "旧身份在门外"
+text = "三个不同时期用过的名字写在纸上，每个名字后面都有真实的住址与往来记录。你可以让这些身份分离成形，但仅仅记住名字还不够。门外的脚步声像从前的自己，你必须先决定哪些承诺仍由本体负责，再把那些经历交给另一个人。"
+category = "行动"
+pathway = "visionary"
+sequence = 3
+condition = { "abilities_any" = ["人格实体化"] }
+locations = []
+action = "阅读研究"
+cooldown_days = 7
+weight = 10
+max_times = 0
+
+[[events.choices]]
+text = "核验三个旧身份并开始分离准备"
+success = { "text" = "你给三个身份各留下一条通往本体的记忆线索，开始有条件的实体化准备，没有生成任何新特性。", "effects" = [{ "unlock_projects" = ["visionary-identity-work"], "clues" = ["三个身份必须有本人亲历记录；实体与本体分别承担已登记承诺。"] }] }
+requires = { "abilities_any" = ["人格实体化"] }
+facts = [{ "tags" = ["分离意识", "确认自我"], "cluster" = "三个旧身份", "position" = "主导" }]
+
+[[events.choices]]
+text = "收起名字并先回应自己现实中的承诺"
+success = { "text" = "你暂缓分离，让门外的脚步安静下来。纸上的名字仍是经历的记录，没有因此成为三个活人。", "effects" = [{ "stats" = { "沉溺" = -2, "疲劳" = 2 } }] }
+
+[[events]]
+id = "visionary-2-a2-use"
+title = "深梦入口的值守簿"
+text = "贝克兰德的值守者把现实床位、梦中接引者和唤醒暗号写在同一册簿上。控制这片梦境的存在允许盟约中的见证人进入，前提是留下现实照护。你能看见连接心灵的入口，却仍需对照许可；返回时也必须回到被照看的身体。"
+category = "行动"
+pathway = "visionary"
+sequence = 2
+condition = { "abilities_any" = ["神灵梦境准入与返回"] }
+locations = []
+action = "普通旅行"
+cooldown_days = 7
+weight = 10
+max_times = 0
+
+[[events.choices]]
+text = "核对高位盟约并支付照护后进入深梦"
+success = { "text" = "守门者核验了盟约与现实床位，接引你进入受许可的梦境；照护者记下唤醒暗号，保留返回通路。", "effects" = [{ "travel_to" = "dream-realm", "set_flags" = ["空想家：现实身体受照护"] }] }
+requires = { "locations" = ["backlund"], "abilities_any" = ["神灵梦境准入与返回"], "credentials_all" = ["空想家：高位见证盟约"] }
+cost = { "cash" = 120, "spirituality" = 20 }
+
+[[events.choices]]
+text = "沿既定唤醒暗号回到贝克兰德身体"
+success = { "text" = "梦里的街声逐渐退去，你在原先的床位醒来；值守者确认你能认出自己的名字，再结束本次照护。", "effects" = [{ "travel_to" = "backlund", "clear_flags" = ["空想家：现实身体受照护"] }] }
+requires = { "locations" = ["dream-realm"], "abilities_any" = ["神灵梦境准入与返回"] }
+cost = { "spirituality" = 20 }
+
+[[events.choices]]
+text = "保持清醒并取消本次界域进入安排"
+success = { "text" = "你没有跨过入口，值守者合上名簿。本次没有界域转移，未交付的照护费用也没有被收取。", "effects" = [] }
+
+[[events]]
+id = "visionary-0-a1-use"
+title = "空想之国的门"
+text = "有一群真实的避难者请求暂时容身。你能在现实边缘展开一片空想出来的庇护空间，也能清楚看见他们对这片空间的理解正在塑造你的神性。有人希望永久留下，有人只想走完下一段路。如何回应，将决定他们记得的是援助还是囚笼。"
+category = "行动"
+pathway = "visionary"
+sequence = 0
+condition = { "abilities_any" = ["空想具现"] }
+locations = []
+action = "拜访交涉"
+cooldown_days = 7
+weight = 10
+max_times = 0
+
+[[events.choices]]
+text = "具现临时庇护并留下自愿离开的门"
+success = { "text" = "一处临时庇护所出现，出入口仍通往原来的街道。你回应了当下需求，没有把获救者登记成必然信众。", "effects" = [{ "region_state" = { "秩序" = 2 }, "stats" = { "疲劳" = 5, "沉溺" = -2 } }] }
+requires = { "abilities_any" = ["空想具现"] }
+facts = [{ "tags" = ["履行神职", "回应愿望", "确认自我"], "cluster" = "空想神国的出口", "position" = "主导", "scale" = "地区" }]
+
+[[events.choices]]
+text = "收束幻景并把救济款交给现实接待处"
+success = { "text" = "你收回尚未落地的构想，将款项交给接待者。避难者得到真实供给，本次没有生成任何非凡物质。", "effects" = [{ "region_state" = { "供应" = 2 }, "stats" = { "疲劳" = 2 } }] }
+cost = { "cash" = 2400 }
+
+[[events]]
+id = "visionary-dossier"
+title = "装订在最后的索引"
+text = "书页最后留着一份筹备索引，按不同能力列出联系渠道、仪式条件和未核实的持有者。借阅员说明，索引只能告诉你从哪里开始，不能把配方、特性或别人的承诺变成你的财产。你可以选择当前要追查的一页，也可以把书完整地放回书架。"
+category = "行动"
+pathway = "visionary"
+cooldown_days = 0
+max_times = 0
+action = "阅读研究"
+condition = { "pathways" = ["visionary"] }
+
+[[events.choices]]
+text = "查阅个人媒介与梦境行者仪式的入口"
+success = { "text" = "你记下旧镜留置和人头鸟妖契约的准备步骤；索引没有给出任何成品材料，也没有替你完成仪式。", "effects" = [{ "unlock_projects" = ["visionary-mirror-aging", "visionary-5-ritual"] }] }
+cost = { "cash" = 24 }
+
+[[events.choices]]
+text = "追查圣者材料与万人仪式的相关章节"
+success = { "text" = "你取得两份封存地点的联系线索，也知道人数必须真实成立；接下来需要承担实际筹备的时间和费用。", "effects" = [{ "unlock_projects" = ["visionary-4-hunt", "visionary-4-ruins", "visionary-4-ritual", "visionary-3-hunt", "visionary-3-ruins", "visionary-3-ritual"] }] }
+requires = { "sequence_at_most" = 5 }
+cost = { "cash" = 120 }
+
+[[events.choices]]
+text = "阅读天使争夺与高阶自我定位的索引"
+success = { "text" = "记录指向现存持有者和独立认知群体，资料中的让渡条件仍须当面验证；你没有因此得到任何高位授权。", "effects" = [{ "unlock_projects" = ["visionary-throne", "visionary-independent-minds", "visionary-2-hunt", "visionary-2-ruins", "visionary-2-ritual", "visionary-1-hunt", "visionary-1-ruins", "visionary-1-ritual", "visionary-identity-work", "visionary-writer-medium", "visionary-era-design", "visionary-apotheosis", "visionary-uniqueness-search"] }] }
+requires = { "sequence_at_most" = 4 }
+cost = { "cash" = 240 }
+
+[[events.choices]]
+text = "归还索引并保留当前已经取得的线索"
+success = { "text" = "你把书放回原处，没有接下新的筹备工作。已经知道的线索保留，未接触的资源也仍归原主人所有。", "effects" = [] }
+
+[[events]]
+id = "visionary-throne-s1"
+title = "真物与想象的清单"
+text = "送来的清单把四件东西都画成灰白的眼睛：亚当掌握的唯一性与一份作家组成、因斯控制的羽笔，以及游记深处的遗留。相似的外观不能证明它们都是真物。两条消息渠道愿意开放记录，但都要求你先说明如何防止线索被同一个安排污染。"
+category = "链"
+pathway = "visionary"
+cooldown_days = 0
+max_times = 0
+condition = { "sequence_at_most" = 4 }
+
+[[events.choices]]
+text = "经黑夜教会核查羽笔的失窃与持有记录"
+success = { "text" = "你提交了针对同一支羽笔的追查委托，并把亚当与游记的线索分列；记录尚待阶段末的独立核验。", "effects" = [{ "clues" = ["1349候选：亚当一份及唯一性；因斯羽笔一份；艾德雯娜保管的游记遗留一份。"] }] }
+cost = { "cash" = 240 }
+
+[[events.choices]]
+text = "经知识教会对照游记与古龙遗留档案"
+success = { "text" = "你取得另一套来源独立的封存记录，清单仍只指向原有三份作家与唯一性，不把文书复制品当资源。", "effects" = [{ "clues" = ["游记内遗留须与梦境投影区分；艾德雯娜保管书籍不等于已容纳其中特性。"] }] }
+cost = { "cash" = 240 }
+
+[[events]]
+id = "visionary-throne-s2"
+title = "没有被同步的一页"
+text = "两份见证记录描述同一次心智安排，却在关键日期上不同。一个版本早于受影响者接触心理暗示，另一个版本带有之后补写的痕迹。差异可能是一条真正的破绽，也可能是专为你保留的诱饵。你需要让独立观察者验证那段没有被同步的经历。"
+category = "链"
+pathway = "visionary"
+cooldown_days = 0
+max_times = 0
+condition = { "sequence_at_most" = 4 }
+
+[[events.choices]]
+text = "交叉核验日期并保留当事人的原始记忆"
+success = { "text" = "你让两位互不接触的见证人分别作证，找到安排传播前留下的断点；它能否成立仍需完整核验。", "effects" = [{ "stats" = { "疲劳" = 5 }, "clues" = ["安排破绽：原始日期未被同步；后续行动只针对已定位的心理媒介。"] }] }
+cost = { "cash" = 120 }
+
+[[events.choices]]
+text = "将旧档交给独立学者复核安排的传播路径"
+success = { "text" = "学者以原件和复制件的差异追查心理媒介，没有要求你接受一份只来自操纵者的自我证明。", "effects" = [{ "clues" = ["替代核验渠道：知识教会原件比对与心理媒介传播记录。"] }] }
+cost = { "cash" = 480 }
+
+[[events]]
+id = "visionary-throne-s3"
+title = "见证人的条件"
+text = "受庇护群体的记录已经封好。黑夜教会愿以神性隐秘隔离安排，知识教会愿以神性洞察逐一辨真；两者都索取独立监督权与履约原件。契约写明资源暂存、等待你成长以及违约失效，唯一性和三份特性不会因签字就自动离开原持有者。"
+category = "链"
+pathway = "visionary"
+cooldown_days = 0
+max_times = 0
+condition = { "sequence_at_most" = 4 }
+
+[[events.choices]]
+text = "交付庇护原件，签下黑夜的隔离见证盟约"
+success = { "text" = "黑夜女神承诺在本次代理行动中实际隔离已识别的心智控制与召回依赖；你交出监督原件并承担持续照护。", "effects" = [{ "set_flags" = ["空想家：黑夜见证"], "clear_flags" = ["空想家：知识见证"] }] }
+
+[[events.choices]]
+text = "交付庇护原件，签下知识之神的辨真盟约"
+success = { "text" = "知识与智慧之神承诺实际辨真并封锁已定位的控制媒介；原件及独立监督成为代价，物质份额仍归完成交接者。", "effects" = [{ "set_flags" = ["空想家：知识见证"], "clear_flags" = ["空想家：黑夜见证"] }] }
+
+[[events]]
+id = "visionary-throne-s4"
+title = "切断已经识别的控制"
+text = "独立日期和现场心理媒介已经对齐。你能负责撤走记录员或封住传递暗示的讲台，真正切断高位控制的力量则来自签约真神。亚当仍是本局的高位竞争者，不能因为你写下一个弱点便视为消失。契约要求同时处置复生、召回和替身的已知依赖。"
+category = "链"
+pathway = "visionary"
+cooldown_days = 0
+max_times = 0
+condition = { "sequence_at_most" = 4 }
+
+[[events.choices]]
+text = "以代理身份撤离记录员并标明心理媒介"
+success = { "text" = "你执行了被授权的现场撤离，向签约真神呈交准确媒介位置。真正隔离由盟友实施，执行成败在阶段末核验。", "effects" = [{ "stats" = { "疲劳" = 12 } }] }
+cost = { "spirituality" = 20 }
+
+[[events.choices]]
+text = "让盟友封锁媒介并亲自维持独立证词"
+success = { "text" = "你留在见证位置维持两组独立证词，签约真神据此切断控制。维持见证需要持续承压，不能代替力量来源。", "effects" = [{ "stats" = { "失控负荷" = 120 } }] }
+cost = { "spirituality" = 15 }
+
+[[events]]
+id = "visionary-throne-s5"
+title = "交接桌上没有第四份"
+text = "封存桌上只允许存在三份作家组成和一件唯一性。见证人把笔中那份的交接记录单独放到一侧；如果你已得到甚至吸收它，本次便只移交剩余两份。游记中的投影要被排除，亚当的高位联系也须确已解除，才能在同一张清单上改写所有权。"
+category = "链"
+pathway = "visionary"
+cooldown_days = 0
+max_times = 0
+condition = { "sequence_at_most" = 4 }
+
+[[events.choices]]
+text = "按未领取清单接收三份真实组成并自行封存"
+success = { "text" = "见证人核对先前交接后转移3份作家及唯一性。真实主体、投影和已吸收组成分别记账，本次不补发已取得的份额。", "effects" = [{ "add_items" = { "visionary-1-main" = 3, "visionary-uniqueness" = 1 }, "set_flags" = ["空想家：1阶具名材料已交接", "空想家：全部作家组成已移交"], "credentials" = ["空想家：真实组成交接"], "knowledge" = { "visionary-0" = "已验证", "visionary-1" = "已验证" } }] }
+requires = { "credentials_all" = ["空想家：控制链解除"], "flags_none" = ["空想家：全部作家组成已移交", "空想家：1阶具名材料已交接"] }
+cost = { "spirituality" = 15 }
+
+[[events.choices]]
+text = "按未领取清单接收三份真实组成并请盟友封存"
+success = { "text" = "见证人核对先前交接后转移3份作家及唯一性。真实主体、投影和已吸收组成分别记账，本次不补发已取得的份额。", "effects" = [{ "add_items" = { "visionary-1-main" = 3, "visionary-uniqueness" = 1 }, "set_flags" = ["空想家：1阶具名材料已交接", "空想家：全部作家组成已移交"], "credentials" = ["空想家：真实组成交接"], "knowledge" = { "visionary-0" = "已验证", "visionary-1" = "已验证" } }] }
+requires = { "credentials_all" = ["空想家：控制链解除"], "flags_none" = ["空想家：全部作家组成已移交", "空想家：1阶具名材料已交接"] }
+cost = { "cash" = 2400 }
+
+[[events.choices]]
+text = "按已有羽笔收据接收另外两份并自行封存"
+success = { "text" = "见证人核对先前交接后转移2份作家及唯一性。真实主体、投影和已吸收组成分别记账，本次不补发已取得的份额。", "effects" = [{ "add_items" = { "visionary-1-main" = 2, "visionary-uniqueness" = 1 }, "set_flags" = ["空想家：1阶具名材料已交接", "空想家：全部作家组成已移交"], "credentials" = ["空想家：真实组成交接"], "knowledge" = { "visionary-0" = "已验证", "visionary-1" = "已验证" } }] }
+requires = { "credentials_all" = ["空想家：控制链解除"], "flags_none" = ["空想家：全部作家组成已移交"], "flags_all" = ["空想家：1阶具名材料已交接"] }
+cost = { "spirituality" = 15 }
+
+[[events.choices]]
+text = "按已有羽笔收据接收另外两份并请盟友封存"
+success = { "text" = "见证人核对先前交接后转移2份作家及唯一性。真实主体、投影和已吸收组成分别记账，本次不补发已取得的份额。", "effects" = [{ "add_items" = { "visionary-1-main" = 2, "visionary-uniqueness" = 1 }, "set_flags" = ["空想家：1阶具名材料已交接", "空想家：全部作家组成已移交"], "credentials" = ["空想家：真实组成交接"], "knowledge" = { "visionary-0" = "已验证", "visionary-1" = "已验证" } }] }
+requires = { "credentials_all" = ["空想家：控制链解除"], "flags_none" = ["空想家：全部作家组成已移交"], "flags_all" = ["空想家：1阶具名材料已交接"] }
+cost = { "cash" = 2400 }
+
+[[events]]
+id = "visionary-throne-s6"
+title = "由你启动的三十日"
+text = "三地时代安排已走到预定节点，自我定位与资源清点也已完成。见证人说明，这次隔离保护只在你主动启用后维持三十日。你可以保留更多记录员，也可以亲自承担复核工作，但都必须在窗口内完成最后的仪式与服药；超时不会再发一套材料。"
+category = "链"
+pathway = "visionary"
+cooldown_days = 0
+max_times = 0
+condition = { "sequence_at_most" = 4 }
+
+[[events.choices]]
+text = "由本人维持复核并主动启动三十日窗口"
+success = { "text" = "你明确启动窗口，隔离与自我定位记录从今天计三十日；届满若仍未成神，只能沿同一资源重新申请保护。", "effects" = [{ "set_flags" = ["空想家：成神窗口有效"], "clear_flags" = ["空想家：成神窗口过期"], "schedule_event" = "visionary-window-expiry", "schedule_delay" = 30, "unlock_projects" = ["visionary-apotheosis"] }] }
+requires = { "sequence_at_most" = 1, "credentials_all" = ["空想家：时代节点成熟", "空想家：真实组成交接"] }
+cost = { "spirituality" = 20 }
+
+[[events.choices]]
+text = "增派见证记录员并主动启动三十日窗口"
+success = { "text" = "你明确启动窗口，隔离与自我定位记录从今天计三十日；届满若仍未成神，只能沿同一资源重新申请保护。", "effects" = [{ "set_flags" = ["空想家：成神窗口有效"], "clear_flags" = ["空想家：成神窗口过期"], "schedule_event" = "visionary-window-expiry", "schedule_delay" = 30, "unlock_projects" = ["visionary-apotheosis"] }] }
+requires = { "sequence_at_most" = 1, "credentials_all" = ["空想家：时代节点成熟", "空想家：真实组成交接"] }
+cost = { "cash" = 2400 }
+
+[[events]]
+id = "visionary-window-expiry"
+title = "见证灯熄灭的日子"
+text = "值守名簿翻到了第三十日。持续的隔离已到约定终点，见证人不再保证旧心理媒介仍被封闭。桌上的实体资源不会因此凭空消失，尚未投入的国度联系却需要重新建立。如果你已经完成成神，记录只说明旧窗口结束；否则必须再次核对真实控制状态。"
+category = "链"
+pathway = "visionary"
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "记下窗口结束并追踪原有资源与控制者"
+success = { "text" = "旧隔离窗口终止，未投入的国度载体被收回。实体特性没有补发，重新申请只会追踪原来的控制与份额。", "effects" = [{ "clear_flags" = ["空想家：成神窗口有效"], "set_flags" = ["空想家：成神窗口过期"], "remove_items" = { "aux-visionary-realm" = 1 }, "clues" = ["窗口失效：沿原有见证渠道复核同一心理媒介和同一份额，禁止刷新材料。"] }] }
+requires = { "sequence_at_least" = 1 }
+
+[[events.choices]]
+text = "以已成神的主体身份封存旧见证名簿"
+success = { "text" = "你已完成主体转换，旧筹备窗口的结束不撤回神位。记录作为历史证据保存，没有产生新的特性或神性收益。", "effects" = [{ "clear_flags" = ["空想家：成神窗口有效", "空想家：成神窗口过期"] }] }
+requires = { "pathways" = ["visionary"], "sequence_at_most" = 0 }
+
+[[events]]
+id = "visionary-window-renew"
+title = "重新点亮同一盏灯"
+text = "旧窗口过期后，见证人仍保管同一组控制媒介的档案。你可以支付新的复核费用，请原来的高位盟友确认隔离仍可成立，也可以带着已取得的实体暂时退出。纸上没有新的材料清单，只有旧名单和等待再次确认的现实变化。"
+category = "行动"
+pathway = "visionary"
+cooldown_days = 0
+max_times = 0
+action = "定向调查"
+condition = { "sequence_at_most" = 1, "sequence_at_least" = 1, "flags_all" = ["空想家：成神窗口过期"], "credentials_all" = ["空想家：高位见证盟约", "空想家：时代节点成熟"] }
+
+[[events.choices]]
+text = "请原盟友复核控制链并重开三十日窗口"
+success = { "text" = "原见证者重新核实控制链和时代节点，延续同一资源的隔离。你重新联系自己的国度，未得到额外的作家特性或唯一性。", "effects" = [{ "remove_items" = { "aux-visionary-realm" = 1 } }, { "add_items" = { "aux-visionary-realm" = 1 }, "set_flags" = ["空想家：成神窗口有效"], "clear_flags" = ["空想家：成神窗口过期"], "schedule_event" = "visionary-window-expiry", "schedule_delay" = 30 }] }
+cost = { "cash" = 4800, "spirituality" = 30 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+failure = { "text" = "独立复核发现媒介仍有干扰，新窗口未能成立。费用已经支出，原来拥有的实体资源仍在原处。", "effects" = [{ "stats" = { "失控负荷" = 180 } }] }
+
+[[events.choices]]
+text = "暂缓新的仪式并继续保管已经取得的实体"
+success = { "text" = "你没有重新启用隔离。原来的组成仍须保管，过期窗口也没有恢复；停止筹备并不抹去此前的交接。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[materials]]
+id = "visionary-9-main"
+name = "观众主材组合：曼哈尔鱼眼与羊角黑鱼血"
+role = "主材料"
+description = "一份为成年曼哈尔鱼眼一对与羊角黑鱼血35毫升，共合成一份序列九特性；封在同一验纯容器中，不与替代特性叠加。"
+pathway = "visionary"
+sequence = 9
+price_pence = 0
+shelf_life_days = 0
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-psychology" }]
+
+[[materials]]
+id = "visionary-8-main"
+name = "读心者主材组合：七彩蜥龙脑垂体与兔髓液"
+role = "主材料"
+description = "一份为成年七彩蜥龙完整脑垂体与法尔斯曼兔脊髓液10毫升，共合成一份序列八特性；材料组合按不可拆售的一份计。"
+pathway = "visionary"
+sequence = 8
+price_pence = 0
+shelf_life_days = 0
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-psychology" }]
+
+[[materials]]
+id = "visionary-7-main"
+name = "心理医生主材组合：镜龙眼与长者之树果实"
+role = "主材料"
+description = "一份为镜龙眼一对及长者之树果实一枚，共合成一份序列七特性。果实数量一枚为游戏计量，原帖单位待核。"
+pathway = "visionary"
+sequence = 7
+price_pence = 0
+shelf_life_days = 0
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-psychology" }]
+
+[[materials]]
+id = "visionary-6-main"
+name = "青年心灵巨龙的完整脑垂体"
+role = "主材料"
+description = "采用单一巨龙方案，一枚完整脑垂体对应一份催眠师组成；不同时加入黑狩巨蜥与迷幻风铃树的替代主材。"
+pathway = "visionary"
+sequence = 6
+price_pence = 0
+shelf_life_days = 0
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-psychology" }]
+
+[[materials]]
+id = "visionary-5-main"
+name = "成年心灵巨龙的完整大脑"
+role = "主材料"
+description = "采用完整成年心灵巨龙大脑一枚的方案，对应一份梦境行者组成；不叠加梦境捕手与心灵幻影替代方案。"
+pathway = "visionary"
+sequence = 5
+price_pence = 0
+shelf_life_days = 0
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-psychology" }]
+
+[[materials]]
+id = "visionary-4-main"
+name = "灰喉的老年心灵巨龙大脑"
+role = "主材料"
+description = "原创持有记录：伦堡心理炼金会灰喉封存室持有一份。老年巨龙灰喉已死，残念仍看守大脑；可经授权解封或死亡回收接近同一份资源。两项目共用已交接标记。"
+pathway = "visionary"
+sequence = 4
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "死亡回收", "target" = "visionary-4-hunt" }, { "kind" = "遗迹项目", "target" = "visionary-4-ruins" }]
+
+[[materials]]
+id = "visionary-3-main"
+name = "雾冠的迷梦巨龙完整大脑"
+role = "主材料"
+description = "原创持有记录：南大陆雾冠沉梦墓持有一份。迷梦巨龙雾冠已死，完整大脑封于墓中；可沿外壁文书解封或处置守墓梦影，只有同一份实体。"
+pathway = "visionary"
+sequence = 3
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "狩猎项目", "target" = "visionary-3-hunt" }, { "kind" = "遗迹项目", "target" = "visionary-3-ruins" }]
+
+[[materials]]
+id = "visionary-2-main"
+name = "白门封存的洞察者特性"
+role = "主材料"
+description = "原创持有记录：伦堡白门封存院持有逝世洞察者伊莱恩·白门的一份特性。以合法遗赠审核或遗迹解封两条路线交接，不从原著善意人物身上凭空取料。"
+pathway = "visionary"
+sequence = 2
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "狩猎项目", "target" = "visionary-2-hunt" }, { "kind" = "遗迹项目", "target" = "visionary-2-ruins" }]
+
+[[materials]]
+id = "visionary-1-main"
+name = "作家非凡特性"
+role = "主材料"
+description = "1349资料候选：亚当一份；阿勒苏霍德之笔即0-08一份，由因斯·赞格威尔控制；格罗斯尔游记内空想之龙遗留一份，书由艾德雯娜保管。逐份位置待原文复核。材料搜寻只交接笔中那份；神位链只补交其余，三份总量不变。"
+pathway = "visionary"
+sequence = 1
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "狩猎项目", "target" = "visionary-1-hunt" }, { "kind" = "遗迹项目", "target" = "visionary-1-ruins" }]
+
+[[materials]]
+id = "visionary-0-main"
+name = "空想家成神组成核对条目"
+role = "主材料"
+description = "仅满足内容目录的序列零主材对应编号：指三份作家及唯一性的总组成，不是一件可获取的序列零特性。禁止交易、无渠道、无任何奖励；零配方只消耗另外两份作家及唯一性。"
+pathway = "visionary"
+sequence = 0
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = []
+
+[[materials]]
+id = "visionary-uniqueness"
+name = "空想家唯一性"
+role = "主材料"
+description = "灰白的心灵权柄实体。1349基线由亚当掌握，容纳细节待核；只有神位链的具名交接能取得，想象替代品不计入。"
+pathway = "visionary"
+sequence = 0
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "visionary-uniqueness-search" }]
+
+[[materials]]
+id = "aux-visionary-9-kit"
+name = "观众草药组包"
+role = "辅助材料"
+description = "秋水仙精华5滴、牛齿芍药粉13克、精灵花7瓣。另用共享蒸馏水计量80毫升。 每条为一整份封存组包。规格据作者补充存档，非凡来源的血液仅限无额外特性的部分；包装、售价与保质期为原创游戏化。"
+price_pence = 120
+shelf_life_days = 30
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-psychology" }]
+
+[[materials]]
+id = "aux-visionary-8-kit"
+name = "读心者草药组包"
+role = "辅助材料"
+description = "栗树芽孢5克、龙牙草粉8克、纯白精灵花3瓣。另用共享蒸馏水计量100毫升。 每条为一整份封存组包。规格据作者补充存档，非凡来源的血液仅限无额外特性的部分；包装、售价与保质期为原创游戏化。"
+price_pence = 120
+shelf_life_days = 30
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-psychology" }]
+
+[[materials]]
+id = "aux-visionary-7-kit"
+name = "心理医生诊疗辅剂"
+role = "辅助材料"
+description = "镜龙血50毫升、长者之树树皮粉15克、毛地黄精油10滴、婴儿胎毛9根；采集与封存渠道为原创。 每条为一整份封存组包。规格据作者补充存档，非凡来源的血液仅限无额外特性的部分；包装、售价与保质期为原创游戏化。"
+price_pence = 360
+shelf_life_days = 30
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-psychology" }]
+
+[[materials]]
+id = "aux-visionary-6-kit"
+name = "催眠师龙血辅剂"
+role = "辅助材料"
+description = "青年心灵巨龙血80毫升、同类鳞片3片、颠茄果实1颗；另需本人房间放置超过三个月的镜子。 每条为一整份封存组包。规格据作者补充存档，非凡来源的血液仅限无额外特性的部分；包装、售价与保质期为原创游戏化。"
+price_pence = 360
+shelf_life_days = 30
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-psychology" }]
+
+[[materials]]
+id = "aux-visionary-5-kit"
+name = "梦境行者龙息辅剂"
+role = "辅助材料"
+description = "成年心灵巨龙血100毫升、鳞片3片、灰白色龙息草1朵、树人叶3片；采用巨龙方案。 每条为一整份封存组包。规格据作者补充存档，非凡来源的血液仅限无额外特性的部分；包装、售价与保质期为原创游戏化。"
+price_pence = 360
+shelf_life_days = 30
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-psychology" }]
+
+[[materials]]
+id = "aux-visionary-4-kit"
+name = "操纵师共鸣辅剂"
+role = "辅助材料"
+description = "老年心灵巨龙血80毫升、树人导师金叶3片、七个不同人类或类人生物在强烈情绪中留下的泪各1滴。 每条为一整份封存组包。规格据作者补充存档，非凡来源的血液仅限无额外特性的部分；包装、售价与保质期为原创游戏化。"
+price_pence = 1200
+shelf_life_days = 30
+tradable = true
+channels = [{ "kind" = "组织兑换", "target" = "faction-psychology" }]
+
+[[materials]]
+id = "aux-visionary-3-kit"
+name = "织梦人夜梦辅剂"
+role = "辅助材料"
+description = "迷梦巨龙血100毫升、十三位因噩梦死亡或疯狂的智慧生物各9根毛发、树苗1株、梦魇草汁10滴；毛发来自既有病例的获准留样，不为取材制造病患。 每条为一整份封存组包。规格据作者补充存档，非凡来源的血液仅限无额外特性的部分；包装、售价与保质期为原创游戏化。"
+price_pence = 1200
+shelf_life_days = 30
+tradable = true
+channels = [{ "kind" = "组织兑换", "target" = "faction-psychology" }]
+
+[[materials]]
+id = "aux-visionary-2-kit"
+name = "洞察者深层辅剂"
+role = "辅助材料"
+description = "洞察者血90毫升、心灵深处漆黑之花9朵、太阳神鸟非尾部羽毛1根；另需本人编织的三个真实身份。 每条为一整份封存组包。规格据作者补充存档，非凡来源的血液仅限无额外特性的部分；包装、售价与保质期为原创游戏化。"
+price_pence = 1200
+shelf_life_days = 30
+tradable = true
+channels = [{ "kind" = "组织兑换", "target" = "faction-psychology" }]
+
+[[materials]]
+id = "aux-visionary-1-kit"
+name = "作家因果辅剂"
+role = "辅助材料"
+description = "地底噩梦沼泽泥水100毫升、星界坠落流星碎片1块、当代流行小说或童话九种及本人堕落自性的引出物。必须通过本人项目形成，不能购买他人的自性。 每条为一整份封存组包。规格据作者补充存档，非凡来源的血液仅限无额外特性的部分；包装、售价与保质期为原创游戏化。"
+price_pence = 0
+shelf_life_days = 30
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "visionary-writer-medium" }]
+
+[[materials]]
+id = "aux-visionary-aged-mirror"
+name = "本人房间中的旧镜"
+role = "辅助材料"
+description = "在本人住所连续留置四个月的同一面镜子；以120日确保超过三个月，时间为保守游戏裁定。 库存载体为原创游戏化，项目只形成一次。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "visionary-mirror-aging" }]
+
+[[materials]]
+id = "aux-visionary-identities"
+name = "本人编织的三个真实身份"
+role = "辅助材料"
+description = "本人真实经历过的三段身份，经织梦人与人格实体化能力落实；不代表三份额外特性。 库存载体为原创游戏化，项目只形成一次。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "visionary-identity-work" }]
+
+[[materials]]
+id = "aux-visionary-realm"
+name = "自创空想之国的仪式载体"
+role = "辅助材料"
+description = "本人构造的梦境国度与现实联系，作为非交易的辅材载体计数；只是成神辅材，不含序列零特性。 库存载体为原创游戏化，项目只形成一次。"
+price_pence = 0
+shelf_life_days = 30
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "visionary-era-design" }]
+
+[[materials]]
+id = "aux-visionary-witness-deed"
+name = "独立认知庇护履约原件"
+role = "普通物品"
+description = "贝克兰德真实受庇护者的独立见证原件。供神位盟约独占交付一次，复制文本不能再交付；没有非凡组成。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = []
+
+[[formulas]]
+id = "visionary-9"
+pathway = "visionary"
+sequence = 9
+main = { "visionary-9-main" = 1 }
+auxiliary = { "aux-visionary-9-kit" = 1, "aux-distilled-water" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-psychology" }]
+note = "原料名称与规格据作者2025-08-11补充存档，待微信公众号原帖及正文交叉核对；使用完整特性或同份主材组合，不重复计算替代物。原创游戏化配方封装：辅材组包、获得渠道、计价及配制容器。干净玻璃容器中依配方混合；不需要仪式。 共享蒸馏水一份在本配方量取80毫升，剩余不回收。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "visionary-8"
+pathway = "visionary"
+sequence = 8
+main = { "visionary-8-main" = 1 }
+auxiliary = { "aux-visionary-8-kit" = 1, "aux-distilled-water" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-psychology" }]
+note = "原料名称与规格据作者2025-08-11补充存档，待微信公众号原帖及正文交叉核对；使用完整特性或同份主材组合，不重复计算替代物。原创游戏化配方封装：辅材组包、获得渠道、计价及配制容器。干净玻璃容器中依配方混合；不需要仪式。 共享蒸馏水一份在本配方量取100毫升，剩余不回收。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "visionary-7"
+pathway = "visionary"
+sequence = 7
+main = { "visionary-7-main" = 1 }
+auxiliary = { "aux-visionary-7-kit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-psychology" }]
+note = "原料名称与规格据作者2025-08-11补充存档，待微信公众号原帖及正文交叉核对；使用完整特性或同份主材组合，不重复计算替代物。原创游戏化配方封装：辅材组包、获得渠道、计价及配制容器。干净玻璃容器中依配方混合；不需要仪式。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "visionary-6"
+pathway = "visionary"
+sequence = 6
+main = { "visionary-6-main" = 1 }
+auxiliary = { "aux-visionary-6-kit" = 1, "aux-visionary-aged-mirror" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-psychology" }]
+note = "原料名称与规格据作者2025-08-11补充存档，待微信公众号原帖及正文交叉核对；使用完整特性或同份主材组合，不重复计算替代物。原创游戏化配方封装：辅材组包、获得渠道、计价及配制容器。干净玻璃容器中依配方混合；不需要仪式。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "visionary-5"
+pathway = "visionary"
+sequence = 5
+main = { "visionary-5-main" = 1 }
+auxiliary = { "aux-visionary-5-kit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-psychology" }]
+note = "原料及仪式语义据作者补充存档和正文资料整理，原帖待核；原创游戏化配方封装只用于计量组包与取得渠道，严格保留仪式人数与关键时点。"
+kind = "魔药配方"
+ritual = "visionary-5-ritual"
+
+[[formulas]]
+id = "visionary-4"
+pathway = "visionary"
+sequence = 4
+main = { "visionary-4-main" = 1 }
+auxiliary = { "aux-visionary-4-kit" = 1 }
+channels = [{ "kind" = "组织兑换", "target" = "faction-psychology" }, { "kind" = "组织兑换", "target" = "faction-wisdom" }]
+note = "原料及仪式语义据作者补充存档和正文资料整理，原帖待核；原创游戏化配方封装只用于计量组包与取得渠道，严格保留仪式人数与关键时点。"
+kind = "魔药配方"
+ritual = "visionary-4-ritual"
+
+[[formulas]]
+id = "visionary-3"
+pathway = "visionary"
+sequence = 3
+main = { "visionary-3-main" = 1 }
+auxiliary = { "aux-visionary-3-kit" = 1 }
+channels = [{ "kind" = "组织兑换", "target" = "faction-psychology" }, { "kind" = "组织兑换", "target" = "faction-wisdom" }]
+note = "原料及仪式语义据作者补充存档和正文资料整理，原帖待核；原创游戏化配方封装只用于计量组包与取得渠道，严格保留仪式人数与关键时点。"
+kind = "魔药配方"
+ritual = "visionary-3-ritual"
+
+[[formulas]]
+id = "visionary-2"
+pathway = "visionary"
+sequence = 2
+main = { "visionary-2-main" = 1 }
+auxiliary = { "aux-visionary-2-kit" = 1, "aux-visionary-identities" = 1 }
+channels = [{ "kind" = "组织兑换", "target" = "faction-psychology" }, { "kind" = "组织兑换", "target" = "faction-wisdom" }]
+note = "原料及仪式语义据作者补充存档和正文资料整理，原帖待核；原创游戏化配方封装只用于计量组包与取得渠道，严格保留仪式人数与关键时点。"
+kind = "魔药配方"
+ritual = "visionary-2-ritual"
+
+[[formulas]]
+id = "visionary-1"
+pathway = "visionary"
+sequence = 1
+main = { "visionary-1-main" = 1 }
+auxiliary = { "aux-visionary-1-kit" = 1 }
+channels = [{ "kind" = "组织兑换", "target" = "faction-psychology" }, { "kind" = "组织兑换", "target" = "faction-wisdom" }]
+note = "原料及仪式语义据作者补充存档和正文资料整理，原帖待核；原创游戏化配方封装只用于计量组包与取得渠道，严格保留仪式人数与关键时点。"
+kind = "魔药配方"
+ritual = "visionary-1-ritual"
+
+[[formulas]]
+id = "visionary-0"
+pathway = "visionary"
+sequence = 0
+main = { "visionary-1-main" = 2, "visionary-uniqueness" = 1 }
+auxiliary = { "aux-visionary-realm" = 1 }
+channels = [{ "kind" = "组织兑换", "target" = "faction-psychology" }, { "kind" = "组织兑换", "target" = "faction-wisdom" }]
+note = "原料及仪式语义据作者补充存档和正文资料整理，原帖待核；原创游戏化配方封装只用于计量组包与取得渠道，严格保留仪式人数与关键时点。 现有序列一身体内已含一份；main中的两份是另外两份，连同唯一性组成成神魔药。visionary-0-main仅为目录说明，不参与调配；空想替代不能在晋升前使用。"
+kind = "魔药配方"
+ritual = "visionary-apotheosis"
+
+[[projects]]
+id = "visionary-mirror-aging"
+name = "房间里的同一面镜子"
+category = "材料搜寻"
+description = "原创筹备流程，保留作者补充中镜子在本人房间超过三个月的条件。镜子留在贝克兰德住所，玩家离城不缩短留置日数；120日为保守游戏时长。"
+pathway = "visionary"
+entry = { "beyonder" = true, "locations" = ["backlund"], "flags_none" = ["空想家：旧镜已取得"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "aux-visionary-aged-mirror" = 1 }, "set_flags" = ["空想家：旧镜已取得"] }]
+
+[[projects.stages]]
+name = "登记旧镜与住所"
+days = 1
+text = "在本人实际居住的房间安置一面普通镜子，封签与日期同时登记。"
+upfront = { "cash" = 120 }
+
+[[projects.stages]]
+name = "四个月的留置与复核"
+days = 120
+text = "保持同一房间、同一面镜子；在住所中推进120日，不以换一面古董镜跳过个人联系。"
+start = { "locations" = ["backlund"] }
+daily = { "cash" = 2 }
+
+[[projects]]
+id = "visionary-identity-work"
+name = "三段亲历身份的实体化"
+category = "材料搜寻"
+description = "原创筹备，落实洞察者辅材的三个真实身份。每段都有本人亲历的记忆与关系，不复制别人的人生或物质组成。"
+pathway = "visionary"
+entry = { "abilities_any" = ["人格实体化"], "flags_none" = ["空想家：三个身份已成形"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "aux-visionary-identities" = 1 }, "set_flags" = ["空想家：三个身份已成形"] }]
+
+[[projects.stages]]
+name = "未入非凡时的名字"
+days = 90
+text = "核对家人旧信与自己的凡人生计，分出未入非凡时的身份。 日数为原创生活与核验安排，不以空想伪造既往。"
+upfront = { "cash" = 1200 }
+final = { "spirituality" = 15 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = [{ "stats" = { "失控负荷" = 120 } }]
+
+[[projects.stages]]
+name = "曾公开承担的职业身份"
+days = 90
+text = "核对真实雇佣记录与服务对象，分出曾承担责任的职业身份。 日数为原创生活与核验安排，不以空想伪造既往。"
+upfront = { "cash" = 1200 }
+final = { "spirituality" = 15 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = [{ "stats" = { "失控负荷" = 120 } }]
+
+[[projects.stages]]
+name = "以另一名字承担过的承诺"
+days = 90
+text = "核对本人以另一名字履行过的承诺；实际补建这段生活，再分离为可独立活动的身份。 日数为原创生活与核验安排，不以空想伪造既往。"
+upfront = { "cash" = 1200 }
+final = { "spirituality" = 15 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = [{ "stats" = { "失控负荷" = 120 } }]
+
+[[projects]]
+id = "visionary-writer-medium"
+name = "不能亲取的泥水"
+category = "材料搜寻"
+description = "作家辅材筹备。混沌海影响的地底泥水由具名低阶采样员马丁·里德受托获取，玩家高位本体不靠近；流星、书籍和本人的堕落自性分别核对。采样路线及委托剧情原创。"
+pathway = "visionary"
+entry = { "sequence_at_most" = 2, "flags_none" = ["空想家：作家辅剂已领取"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "aux-visionary-1-kit" = 1 }, "set_flags" = ["空想家：作家辅剂已领取"] }]
+
+[[projects.stages]]
+name = "委托马丁并封存采样约定"
+days = 7
+text = "在廷根向马丁说明污染与撤离条件，由受雇低阶人员取回100毫升泥水；高位本体只远距离接收封存样本。"
+start = { "locations" = ["tingen"] }
+upfront = { "cash" = 4800 }
+completion = [{ "npc" = "npc-martin-reed", "trust" = 3 }]
+
+[[projects.stages]]
+name = "陨落碎片与九种流行读物"
+days = 14
+text = "向蒸汽教会鉴定渠道购买一块既有星界坠落碎片，并从真实书市取得九种不同的当代流行书籍。"
+upfront = { "cash" = 2400 }
+check = { "main" = "学识", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 10 } }]
+
+[[projects.stages]]
+name = "辨认自己的堕落自性"
+days = 7
+text = "面对本人操纵欲望及逃避责任的倾向，形成属于自身的仪式引出物；不能用他人的忏悔替代。"
+final = { "spirituality" = 20 }
+check = { "main" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "沉溺" = 5, "失控负荷" = 180 } }]
+
+[[projects]]
+id = "visionary-5-ritual"
+name = "清醒的尾羽"
+category = "晋升仪式"
+description = "资料支持：契约灵界人头鸟妖，凭尾羽在强烈喜悦或愤怒中保持梦中清醒并服药。亚伯拉罕护送与照护流程原创；本项目只准备仪式条件，实际服药仍由晋升行动完成。"
+pathway = "visionary"
+entry = { "sequence_at_most" = 6 }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["空想家：清醒契约"] }]
+
+[[projects.stages]]
+name = "借护送到灵界交界"
+days = 7
+text = "雇请亚伯拉罕家族护送者带领接触灵界人头鸟妖。护送有明确返程，不给玩家永久灵界往返能力。"
+upfront = { "cash" = 2400 }
+
+[[projects.stages]]
+name = "契约与尾羽"
+days = 1
+text = "与人头鸟妖约定唤醒职责，取得其一根尾羽，保留合同直至服药完毕；不是任意普通羽毛。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 8 } }]
+
+[[projects.stages]]
+name = "在情绪高峰保有清醒"
+days = 1
+text = "回到现实照护场所，回忆真实激烈情绪并练习识别自我；饮药时必须再次持尾羽维持同一情绪和清醒联系。"
+start = { "any_of" = [{ "abilities_any" = ["心理诊疗"] }, { "faction" = "faction-psychology", "faction_rank_min" = 1, "faction_trust_min" = 20 }] }
+final = { "spirituality" = 10 }
+uninterruptible = true
+
+[[projects]]
+id = "visionary-4-ritual"
+name = "万人同声的时刻"
+category = "晋升仪式"
+description = "资料支持：至少一万人实际聚集并形成巨大的情绪共鸣，在共鸣中服药。贝克兰德赈济纪念集会为原创承载；报名、组织与准备不能替代最终真实到场和共鸣。"
+pathway = "visionary"
+entry = { "sequence_at_most" = 5 }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["空想家：万人共鸣"] }]
+
+[[projects.stages]]
+name = "登记真实到场名单"
+days = 30
+text = "与贝克兰德救济机构确定一万名不重复到场者及会场，不能用梦中人、人格分身或虚报人数充数。"
+start = { "locations" = ["backlund"] }
+upfront = { "cash" = 12000 }
+check = { "main" = "交涉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 8 } }]
+
+[[projects.stages]]
+name = "确认集会与照护"
+days = 7
+text = "组织追忆灾后互助的真实纪念活动，逐处核对入场和照护；情绪必须来自同一现场的一万人。"
+upfront = { "cash" = 12000 }
+start = { "any_of" = [{ "abilities_any" = ["心理诊疗"] }, { "faction" = "faction-psychology", "faction_rank_min" = 1, "faction_trust_min" = 20 }] }
+
+[[projects.stages]]
+name = "实际进入万人情绪共鸣"
+days = 1
+text = "共鸣已经在会场发生。保持自我并预备于这一场合服药；项目完成不自动给出操纵师能力。"
+final = { "spirituality" = 15 }
+check = { "main" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "失控负荷" = 180 } }]
+uninterruptible = true
+
+[[projects]]
+id = "visionary-3-ritual"
+name = "同一夜的十万场梦"
+category = "晋升仪式"
+description = "作者补充存档：同一夜至少十万人做同一个梦。三城照护网络为原创实现；十万人的实际参与既不等于十万信徒，也不能跨多个夜晚累加。"
+pathway = "visionary"
+entry = { "sequence_at_most" = 4, "abilities_any" = ["群体心智干预"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["空想家：十万人同夜同梦"] }]
+
+[[projects.stages]]
+name = "登记40000名真实梦者"
+days = 30
+text = "在贝克兰德与心理照护机构核对40000位不重复的实际参与者，安排同一夜入睡和唤醒。组织和费用为原创游戏化。"
+start = { "locations" = ["backlund"] }
+upfront = { "cash" = 12000 }
+
+[[projects.stages]]
+name = "登记30000名真实梦者"
+days = 30
+text = "在特里尔与心理照护机构核对30000位不重复的实际参与者，安排同一夜入睡和唤醒。组织和费用为原创游戏化。"
+start = { "locations" = ["trier"] }
+upfront = { "cash" = 12000 }
+
+[[projects.stages]]
+name = "登记30000名真实梦者"
+days = 30
+text = "在伦堡与心理照护机构核对30000位不重复的实际参与者，安排同一夜入睡和唤醒。组织和费用为原创游戏化。"
+start = { "locations" = ["lenburg"] }
+upfront = { "cash" = 12000 }
+
+[[projects.stages]]
+name = "同步三城与入梦媒介"
+days = 7
+text = "同步三地的夜间时点和共同梦境主题；既有操纵师群体心智能力及已授权照护网络共同承担，不预借织梦人能力。"
+start = { "any_of" = [{ "abilities_any" = ["心理诊疗"] }, { "faction" = "faction-psychology", "faction_rank_min" = 1, "faction_trust_min" = 20 }] }
+final = { "spirituality" = 20 }
+
+[[projects.stages]]
+name = "十万人在这一夜同梦"
+days = 1
+text = "真正连接三城十万人，使同一梦在同一夜完成；少一地或仅写下计划都不算完成。失败后须重新确认人员与时间。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 240, "疲劳" = 15 } }]
+uninterruptible = true
+
+[[projects]]
+id = "visionary-2-ritual"
+name = "一万座心灵的根部"
+category = "晋升仪式"
+description = "作者补充存档：深入至少一万人的潜意识，辨明各自真实恐惧、本能欲望及心理问题根源并留下自身印记。下列四批是不同的真实人群，不用群体表面情绪替代；日数为原创流程。"
+pathway = "visionary"
+entry = { "sequence_at_most" = 3, "abilities_any" = ["织梦"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["空想家：万人潜意识印记"] }]
+
+[[projects.stages]]
+name = "第1批两千五百人"
+days = 125
+text = "逐人接触失业互助会来访者中的2500名不同个体，辨明恐惧、欲望和根源，留下可区分的本人印记。重访旧病例不增加人数。"
+upfront = { "cash" = 6000 }
+daily = { "spirituality" = 1 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 200, "疲劳" = 10 } }]
+
+[[projects.stages]]
+name = "第2批两千五百人"
+days = 125
+text = "逐人接触夜班工人的亲属中的2500名不同个体，辨明恐惧、欲望和根源，留下可区分的本人印记。重访旧病例不增加人数。"
+upfront = { "cash" = 6000 }
+daily = { "spirituality" = 1 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 200, "疲劳" = 10 } }]
+
+[[projects.stages]]
+name = "第3批两千五百人"
+days = 125
+text = "逐人接触迁居与返乡者中的2500名不同个体，辨明恐惧、欲望和根源，留下可区分的本人印记。重访旧病例不增加人数。"
+upfront = { "cash" = 6000 }
+daily = { "spirituality" = 1 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 200, "疲劳" = 10 } }]
+
+[[projects.stages]]
+name = "第4批两千五百人"
+days = 125
+text = "逐人接触公开诊疗的志愿来访者中的2500名不同个体，辨明恐惧、欲望和根源，留下可区分的本人印记。重访旧病例不增加人数。"
+upfront = { "cash" = 6000 }
+daily = { "spirituality" = 1 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 200, "疲劳" = 10 } }]
+
+[[projects.stages]]
+name = "核验一万个不同印记"
+days = 7
+text = "合并四批已完成记录并去重，核验每人三项根源及自身印记。不得以高阶代理人、人数估计或仅做同梦来抵扣。"
+start = { "any_of" = [{ "abilities_any" = ["心理诊疗"] }, { "faction" = "faction-psychology", "faction_rank_min" = 1, "faction_trust_min" = 20 }] }
+final = { "spirituality" = 20 }
+
+[[projects]]
+id = "visionary-1-ritual"
+name = "让真实人生走完长篇"
+category = "晋升仪式"
+description = "作者补充存档：以现实人物写成中长篇小说，实际命运依情节发展并收尾，在灵界及命运长河留下印记。情节、时长和组织渠道原创；不是只出版一本虚构作品。"
+pathway = "visionary"
+entry = { "sequence_at_most" = 2, "abilities_any" = ["心灵因果洞察"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["空想家：现实长篇已收尾"] }]
+
+[[projects.stages]]
+name = "先写下人物与结局"
+days = 30
+text = "选定三位现实迁居者的真实目标，封存一部中长篇小说：求职、重聚与返乡各有前因后果；故事文本先于后续实现。"
+upfront = { "cash" = 2400 }
+
+[[projects.stages]]
+name = "让命运按情节发展"
+days = 180
+text = "利用已掌握的心理干预和洞察组织真实相遇、工作与返乡。角色保有实际动机，缺失的事件不能在末尾补写为已经发生。"
+upfront = { "cash" = 12000 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 15 }, "clues" = ["长篇有一条现实人物命运未走到结局，须先补足实际发展。"] }]
+
+[[projects.stages]]
+name = "核实三条人生的收尾"
+days = 30
+text = "对照封存文本逐项核验真实人物抵达结局；出版和读者认同不能取代他们已经经历的人生。"
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 180 } }]
+
+[[projects.stages]]
+name = "独立见证两处印记"
+days = 7
+text = "由知识教会仪式见证者核验灵界与命运长河的相应印记；玩家不得单凭自我宣称发放凭据。"
+start = { "any_of" = [{ "abilities_any" = ["心理诊疗"] }, { "faction" = "faction-psychology", "faction_rank_min" = 1, "faction_trust_min" = 20 }] }
+upfront = { "cash" = 2400 }
+final = { "spirituality" = 20 }
+
+[[projects]]
+id = "visionary-4-hunt"
+name = "灰喉封存室：回收路线"
+category = "材料搜寻"
+description = "具名持有者为灰喉封存室；经死亡现场保管链或获准猎取残念回收。两条路线共用同一个交接标记；项目不重复，也不同时产生尸体掉落和完成奖励。原创资源路线，真实物件规格见主材料条目。"
+pathway = "visionary"
+entry = { "sequence_at_most" = 5, "locations" = ["lenburg"], "flags_none" = ["空想家：4阶具名材料已交接"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "visionary-4-main" = 1 }, "set_flags" = ["空想家：4阶具名材料已交接"], "knowledge" = { "visionary-4" = "完整未鉴定" } }]
+
+[[projects.stages]]
+name = "锁定同一物件的来源"
+days = 1
+text = "核对灰喉封存室持有的实体、封存位置与此前是否已经交接；传闻或投影都不能作物件。"
+start = { "flags_none" = ["空想家：4阶具名材料已交接"] }
+
+[[projects.stages]]
+name = "准备回收或解封"
+days = 7
+text = "取得管理者许可并准备隔离容器；高位对象由已签约的实际高位见证者处理，玩家不靠一次检定越位击杀。"
+start = { "flags_none" = ["空想家：4阶具名材料已交接"] }
+upfront = { "cash" = 120 }
+
+[[projects.stages]]
+name = "执行具名取得方案"
+days = 1
+text = "沿死亡保管记录辨认残念，隔离危险后取回同一份实体。0-08如已转移则以同笔追踪为依据，不生成替代笔。"
+start = { "flags_none" = ["空想家：4阶具名材料已交接"] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 10, "失控负荷" = 80 }, "heat" = 10 }]
+
+[[projects.stages]]
+name = "单次交付与验纯备案"
+days = 1
+text = "高位残念与物件分开处置后交付一次；若另一条路线已交付，共享标记使本阶段暂停，不再领奖。配方信息仍需独立鉴定。"
+start = { "flags_none" = ["空想家：4阶具名材料已交接"] }
+
+[[projects]]
+id = "visionary-4-ruins"
+name = "灰喉封存室：解封路线"
+category = "材料搜寻"
+description = "具名持有者为灰喉封存室；依封印记录和所有权文书解封移交。两条路线共用同一个交接标记；项目不重复，也不同时产生尸体掉落和完成奖励。原创资源路线，真实物件规格见主材料条目。"
+pathway = "visionary"
+entry = { "sequence_at_most" = 5, "locations" = ["lenburg"], "flags_none" = ["空想家：4阶具名材料已交接"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "visionary-4-main" = 1 }, "set_flags" = ["空想家：4阶具名材料已交接"], "knowledge" = { "visionary-4" = "完整未鉴定" } }]
+
+[[projects.stages]]
+name = "锁定同一物件的来源"
+days = 1
+text = "核对灰喉封存室持有的实体、封存位置与此前是否已经交接；传闻或投影都不能作物件。"
+start = { "flags_none" = ["空想家：4阶具名材料已交接"] }
+
+[[projects.stages]]
+name = "准备回收或解封"
+days = 7
+text = "取得管理者许可并准备隔离容器；高位对象由已签约的实际高位见证者处理，玩家不靠一次检定越位击杀。"
+start = { "flags_none" = ["空想家：4阶具名材料已交接"] }
+upfront = { "cash" = 120 }
+
+[[projects.stages]]
+name = "执行具名取得方案"
+days = 1
+text = "沿文书打开原有封印，取得合法让渡并检查实体。0-08如已转移则以同笔追踪为依据，不生成替代笔。"
+start = { "flags_none" = ["空想家：4阶具名材料已交接"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 10, "失控负荷" = 80 }, "heat" = 0 }]
+
+[[projects.stages]]
+name = "单次交付与验纯备案"
+days = 1
+text = "高位残念与物件分开处置后交付一次；若另一条路线已交付，共享标记使本阶段暂停，不再领奖。配方信息仍需独立鉴定。"
+start = { "flags_none" = ["空想家：4阶具名材料已交接"] }
+
+[[projects]]
+id = "visionary-3-hunt"
+name = "雾冠沉梦墓：回收路线"
+category = "材料搜寻"
+description = "具名持有者为雾冠沉梦墓；经死亡现场保管链或获准猎取残念回收。两条路线共用同一个交接标记；项目不重复，也不同时产生尸体掉落和完成奖励。原创资源路线，真实物件规格见主材料条目。"
+pathway = "visionary"
+entry = { "sequence_at_most" = 4, "locations" = ["south-continent"], "flags_none" = ["空想家：3阶具名材料已交接"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "visionary-3-main" = 1 }, "set_flags" = ["空想家：3阶具名材料已交接"], "knowledge" = { "visionary-3" = "完整未鉴定" } }]
+
+[[projects.stages]]
+name = "锁定同一物件的来源"
+days = 1
+text = "核对雾冠沉梦墓持有的实体、封存位置与此前是否已经交接；传闻或投影都不能作物件。"
+start = { "flags_none" = ["空想家：3阶具名材料已交接"] }
+
+[[projects.stages]]
+name = "准备回收或解封"
+days = 7
+text = "取得管理者许可并准备隔离容器；高位对象由已签约的实际高位见证者处理，玩家不靠一次检定越位击杀。"
+start = { "flags_none" = ["空想家：3阶具名材料已交接"] }
+upfront = { "cash" = 120 }
+
+[[projects.stages]]
+name = "执行具名取得方案"
+days = 1
+text = "沿死亡保管记录辨认残念，隔离危险后取回同一份实体。0-08如已转移则以同笔追踪为依据，不生成替代笔。"
+start = { "flags_none" = ["空想家：3阶具名材料已交接"] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 10, "失控负荷" = 80 }, "heat" = 10 }]
+
+[[projects.stages]]
+name = "单次交付与验纯备案"
+days = 1
+text = "高位残念与物件分开处置后交付一次；若另一条路线已交付，共享标记使本阶段暂停，不再领奖。配方信息仍需独立鉴定。"
+start = { "flags_none" = ["空想家：3阶具名材料已交接"] }
+
+[[projects]]
+id = "visionary-3-ruins"
+name = "雾冠沉梦墓：解封路线"
+category = "材料搜寻"
+description = "具名持有者为雾冠沉梦墓；依封印记录和所有权文书解封移交。两条路线共用同一个交接标记；项目不重复，也不同时产生尸体掉落和完成奖励。原创资源路线，真实物件规格见主材料条目。"
+pathway = "visionary"
+entry = { "sequence_at_most" = 4, "locations" = ["south-continent"], "flags_none" = ["空想家：3阶具名材料已交接"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "visionary-3-main" = 1 }, "set_flags" = ["空想家：3阶具名材料已交接"], "knowledge" = { "visionary-3" = "完整未鉴定" } }]
+
+[[projects.stages]]
+name = "锁定同一物件的来源"
+days = 1
+text = "核对雾冠沉梦墓持有的实体、封存位置与此前是否已经交接；传闻或投影都不能作物件。"
+start = { "flags_none" = ["空想家：3阶具名材料已交接"] }
+
+[[projects.stages]]
+name = "准备回收或解封"
+days = 7
+text = "取得管理者许可并准备隔离容器；高位对象由已签约的实际高位见证者处理，玩家不靠一次检定越位击杀。"
+start = { "flags_none" = ["空想家：3阶具名材料已交接"] }
+upfront = { "cash" = 120 }
+
+[[projects.stages]]
+name = "执行具名取得方案"
+days = 1
+text = "沿文书打开原有封印，取得合法让渡并检查实体。0-08如已转移则以同笔追踪为依据，不生成替代笔。"
+start = { "flags_none" = ["空想家：3阶具名材料已交接"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 10, "失控负荷" = 80 }, "heat" = 0 }]
+
+[[projects.stages]]
+name = "单次交付与验纯备案"
+days = 1
+text = "高位残念与物件分开处置后交付一次；若另一条路线已交付，共享标记使本阶段暂停，不再领奖。配方信息仍需独立鉴定。"
+start = { "flags_none" = ["空想家：3阶具名材料已交接"] }
+
+[[projects]]
+id = "visionary-2-hunt"
+name = "白门封存院：回收路线"
+category = "材料搜寻"
+description = "具名持有者为白门封存院；经死亡现场保管链或获准猎取残念回收。两条路线共用同一个交接标记；项目不重复，也不同时产生尸体掉落和完成奖励。原创资源路线，真实物件规格见主材料条目。"
+pathway = "visionary"
+entry = { "sequence_at_most" = 3, "locations" = ["lenburg"], "flags_none" = ["空想家：2阶具名材料已交接"], "credentials_all" = ["空想家：高位见证盟约"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "visionary-2-main" = 1 }, "set_flags" = ["空想家：2阶具名材料已交接"], "knowledge" = { "visionary-2" = "完整未鉴定" } }]
+
+[[projects.stages]]
+name = "锁定同一物件的来源"
+days = 1
+text = "核对白门封存院持有的实体、封存位置与此前是否已经交接；传闻或投影都不能作物件。"
+start = { "flags_none" = ["空想家：2阶具名材料已交接"] }
+
+[[projects.stages]]
+name = "准备回收或解封"
+days = 7
+text = "取得管理者许可并准备隔离容器；高位对象由已签约的实际高位见证者处理，玩家不靠一次检定越位击杀。"
+start = { "flags_none" = ["空想家：2阶具名材料已交接"] }
+upfront = { "cash" = 2400 }
+
+[[projects.stages]]
+name = "执行具名取得方案"
+days = 1
+text = "沿死亡保管记录辨认残念，隔离危险后取回同一份实体。0-08如已转移则以同笔追踪为依据，不生成替代笔。"
+start = { "flags_none" = ["空想家：2阶具名材料已交接"] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 10, "失控负荷" = 80 }, "heat" = 10 }]
+
+[[projects.stages]]
+name = "单次交付与验纯备案"
+days = 1
+text = "高位残念与物件分开处置后交付一次；若另一条路线已交付，共享标记使本阶段暂停，不再领奖。配方信息仍需独立鉴定。"
+start = { "flags_none" = ["空想家：2阶具名材料已交接"] }
+
+[[projects]]
+id = "visionary-2-ruins"
+name = "白门封存院：解封路线"
+category = "材料搜寻"
+description = "具名持有者为白门封存院；依封印记录和所有权文书解封移交。两条路线共用同一个交接标记；项目不重复，也不同时产生尸体掉落和完成奖励。原创资源路线，真实物件规格见主材料条目。"
+pathway = "visionary"
+entry = { "sequence_at_most" = 3, "locations" = ["lenburg"], "flags_none" = ["空想家：2阶具名材料已交接"], "credentials_all" = ["空想家：高位见证盟约"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "visionary-2-main" = 1 }, "set_flags" = ["空想家：2阶具名材料已交接"], "knowledge" = { "visionary-2" = "完整未鉴定" } }]
+
+[[projects.stages]]
+name = "锁定同一物件的来源"
+days = 1
+text = "核对白门封存院持有的实体、封存位置与此前是否已经交接；传闻或投影都不能作物件。"
+start = { "flags_none" = ["空想家：2阶具名材料已交接"] }
+
+[[projects.stages]]
+name = "准备回收或解封"
+days = 7
+text = "取得管理者许可并准备隔离容器；高位对象由已签约的实际高位见证者处理，玩家不靠一次检定越位击杀。"
+start = { "flags_none" = ["空想家：2阶具名材料已交接"] }
+upfront = { "cash" = 2400 }
+
+[[projects.stages]]
+name = "执行具名取得方案"
+days = 1
+text = "沿文书打开原有封印，取得合法让渡并检查实体。0-08如已转移则以同笔追踪为依据，不生成替代笔。"
+start = { "flags_none" = ["空想家：2阶具名材料已交接"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 10, "失控负荷" = 80 }, "heat" = 0 }]
+
+[[projects.stages]]
+name = "单次交付与验纯备案"
+days = 1
+text = "高位残念与物件分开处置后交付一次；若另一条路线已交付，共享标记使本阶段暂停，不再领奖。配方信息仍需独立鉴定。"
+start = { "flags_none" = ["空想家：2阶具名材料已交接"] }
+
+[[projects]]
+id = "visionary-1-hunt"
+name = "因斯持有的阿勒苏霍德之笔：回收路线"
+category = "材料搜寻"
+description = "具名持有者为因斯持有的阿勒苏霍德之笔；经死亡现场保管链或获准猎取残念回收。两条路线共用同一个交接标记；项目不重复，也不同时产生尸体掉落和完成奖励。原创资源路线，真实物件规格见主材料条目。本项目仅取得0-08中的一份作家特性；由盟约中的真神实际隔离其书写与召回，玩家只做代理。亚当与游记中的另两份不在此领奖。"
+pathway = "visionary"
+entry = { "sequence_at_most" = 2, "locations" = ["backlund"], "flags_none" = ["空想家：1阶具名材料已交接", "空想家：全部作家组成已移交"], "credentials_all" = ["空想家：高位见证盟约"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "visionary-1-main" = 1 }, "set_flags" = ["空想家：1阶具名材料已交接"], "knowledge" = { "visionary-1" = "完整未鉴定" } }]
+
+[[projects.stages]]
+name = "锁定同一物件的来源"
+days = 1
+text = "核对因斯持有的阿勒苏霍德之笔持有的实体、封存位置与此前是否已经交接；传闻或投影都不能作物件。"
+start = { "flags_none" = ["空想家：1阶具名材料已交接", "空想家：全部作家组成已移交"] }
+
+[[projects.stages]]
+name = "准备回收或解封"
+days = 7
+text = "取得管理者许可并准备隔离容器；高位对象由已签约的实际高位见证者处理，玩家不靠一次检定越位击杀。"
+start = { "flags_none" = ["空想家：1阶具名材料已交接", "空想家：全部作家组成已移交"] }
+upfront = { "cash" = 2400 }
+
+[[projects.stages]]
+name = "执行具名取得方案"
+days = 1
+text = "沿死亡保管记录辨认残念，隔离危险后取回同一份实体。0-08如已转移则以同笔追踪为依据，不生成替代笔。"
+start = { "flags_none" = ["空想家：1阶具名材料已交接", "空想家：全部作家组成已移交"] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 10, "失控负荷" = 80 }, "heat" = 10 }]
+
+[[projects.stages]]
+name = "单次交付与验纯备案"
+days = 1
+text = "高位残念与物件分开处置后交付一次；若另一条路线已交付，共享标记使本阶段暂停，不再领奖。配方信息仍需独立鉴定。"
+start = { "flags_none" = ["空想家：1阶具名材料已交接", "空想家：全部作家组成已移交"] }
+
+[[projects]]
+id = "visionary-1-ruins"
+name = "因斯持有的阿勒苏霍德之笔：解封路线"
+category = "材料搜寻"
+description = "具名持有者为因斯持有的阿勒苏霍德之笔；依封印记录和所有权文书解封移交。两条路线共用同一个交接标记；项目不重复，也不同时产生尸体掉落和完成奖励。原创资源路线，真实物件规格见主材料条目。本项目仅取得0-08中的一份作家特性；由盟约中的真神实际隔离其书写与召回，玩家只做代理。亚当与游记中的另两份不在此领奖。"
+pathway = "visionary"
+entry = { "sequence_at_most" = 2, "locations" = ["backlund"], "flags_none" = ["空想家：1阶具名材料已交接", "空想家：全部作家组成已移交"], "credentials_all" = ["空想家：高位见证盟约"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "visionary-1-main" = 1 }, "set_flags" = ["空想家：1阶具名材料已交接"], "knowledge" = { "visionary-1" = "完整未鉴定" } }]
+
+[[projects.stages]]
+name = "锁定同一物件的来源"
+days = 1
+text = "核对因斯持有的阿勒苏霍德之笔持有的实体、封存位置与此前是否已经交接；传闻或投影都不能作物件。"
+start = { "flags_none" = ["空想家：1阶具名材料已交接", "空想家：全部作家组成已移交"] }
+
+[[projects.stages]]
+name = "准备回收或解封"
+days = 7
+text = "取得管理者许可并准备隔离容器；高位对象由已签约的实际高位见证者处理，玩家不靠一次检定越位击杀。"
+start = { "flags_none" = ["空想家：1阶具名材料已交接", "空想家：全部作家组成已移交"] }
+upfront = { "cash" = 2400 }
+
+[[projects.stages]]
+name = "执行具名取得方案"
+days = 1
+text = "沿文书打开原有封印，取得合法让渡并检查实体。0-08如已转移则以同笔追踪为依据，不生成替代笔。"
+start = { "flags_none" = ["空想家：1阶具名材料已交接", "空想家：全部作家组成已移交"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 10, "失控负荷" = 80 }, "heat" = 0 }]
+
+[[projects.stages]]
+name = "单次交付与验纯备案"
+days = 1
+text = "高位残念与物件分开处置后交付一次；若另一条路线已交付，共享标记使本阶段暂停，不再领奖。配方信息仍需独立鉴定。"
+start = { "flags_none" = ["空想家：1阶具名材料已交接", "空想家：全部作家组成已移交"] }
+
+[[projects]]
+id = "visionary-independent-minds"
+name = "保护能说不的人"
+category = "锚群建立"
+description = "原创地区庇护项目。为贝克兰德一千名已经受到集体暗示威胁的工人与家属提供照护；不强迫认同玩家。只有独立认同成立才增加一千锚，履约原件交付盟友后不能再次使用。"
+pathway = "visionary"
+entry = { "sequence_at_most" = 4, "locations" = ["backlund"], "flags_none" = ["空想家：独立群体已登记"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["空想家：独立认知群体"], "add_items" = { "aux-visionary-witness-deed" = 1 }, "anchor_people" = 1000, "set_flags" = ["空想家：独立群体已登记"] }]
+
+[[projects.stages]]
+name = "建立可拒绝的联系"
+days = 7
+text = "清点真实受暗示威胁的一千人，说明玩家身份、可以拒绝加入以及退出途径；不把受操纵的服从计入锚。"
+
+[[projects.stages]]
+name = "照护与撤离"
+days = 30
+text = "提供场所和诊疗，保留独立投诉与核验记录。名单固定，不因多次访问刷新人数。"
+upfront = { "cash" = 12000 }
+final = { "cash" = 12000 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 12 } }]
+
+[[projects.stages]]
+name = "确认独立认知与交付原件"
+days = 7
+text = "受庇护者独立确认对真实主体的认同，保留反对意见；监督权和原始记录成为盟约对价，不能换成无条件控制人群。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 8 } }]
+
+[[projects]]
+id = "visionary-throne"
+name = "独立见证下的空想神位"
+category = "神位争夺"
+description = "第七篇固定六步蓝图。1349从亚当、0-08及游记遗留追查；神位尚无稳定在位者时解除的是控制者的封锁，不凭空复活旧神。高位联盟改变资源归属为原创架空历史；盟友监督受庇护网络，待玩家成长，不无偿赠送材料。"
+pathway = "visionary"
+entry = { "sequence_at_most" = 4 }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["神位空缺：visionary"] }]
+
+[[projects.stages]]
+name = "一：区分真实与想象组成"
+days = 7
+text = "三份作家与唯一性分别绑定现存持有记录，只有独立核实的实体进入下一步。"
+event = "visionary-throne-s1"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+credential = "空想家：组成去向确证"
+failure = [{ "stats" = { "疲劳" = 10 } }]
+
+[[projects.stages]]
+name = "二：验证安排破绽"
+days = 7
+text = "独立日期原件与心理媒介传播轨迹必须相互吻合；没有反证便不能将怀疑当成弱点。"
+start = { "credentials_all" = ["空想家：组成去向确证"] }
+event = "visionary-throne-s2"
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 80 }
+credential = "空想家：安排破绽确证"
+failure = [{ "stats" = { "失控负荷" = 120 } }]
+
+[[projects.stages]]
+name = "三：保护独立认知换取见证"
+days = 7
+text = "交付已经完成的地区庇护原件；盟友为黑夜女神或知识与智慧之神，位格真神。资源按约归代理人，盟友获得独立监督与隔离记录。"
+start = { "credentials_all" = ["空想家：安排破绽确证", "空想家：独立认知群体"] }
+final = { "items" = { "aux-visionary-witness-deed" = 1 } }
+event = "visionary-throne-s3"
+credential = "空想家：高位见证盟约"
+completion = [{ "credentials" = ["空想家：神性隔离代理资格"] }]
+
+[[projects.stages]]
+name = "四：解除已识别心理控制链"
+days = 30
+text = "依据具名真神盟约切断心理媒介、替身与召回依赖；检定只裁决玩家代理执行。若亚当成为在位者，须由签约真神完成相应权柄解除，不把玩家高骰当成弑神。"
+start = { "credentials_all" = ["空想家：高位见证盟约", "空想家：神性隔离代理资格", "空想家：安排破绽确证"] }
+event = "visionary-throne-s4"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 100 }
+credential = "空想家：控制链解除"
+failure = [{ "stats" = { "失控负荷" = 300, "生命" = -10 }, "clues" = ["隔离代理执行受阻，保留同一控制媒介线索；不得宣称神位已空缺。"] }]
+
+[[projects.stages]]
+name = "五：验证实体并单次交接"
+days = 1
+text = "清点与实际转移同处一条因果链。若0-08份额已领取或吸收，只移交另两份；否则交三份。交接后可暂停逐阶晋升及消化，不自动启动窗口。"
+start = { "credentials_all" = ["空想家：控制链解除"], "flags_none" = ["空想家：全部作家组成已移交"] }
+event = "visionary-throne-s5"
+
+[[projects.stages]]
+name = "六：保持自我并主动开启窗口"
+days = 1
+text = "玩家先完成作家晋升与时代准备，再主动启用三十日隔离。未准备好可无限期停在本阶段之前，不暗中计时。成神仪式另行完成。"
+start = { "sequence_at_most" = 1, "credentials_all" = ["空想家：真实组成交接", "空想家：时代节点成熟"] }
+event = "visionary-throne-s6"
+
+[[projects]]
+id = "visionary-uniqueness-search"
+name = "追索同一件唯一性"
+category = "材料搜寻"
+description = "从亚当的真实持有线索进入六步争夺；本项目仅提供信息，不重复发放唯一性。真正的实体交接唯一出口是visionary-throne第五步。"
+pathway = "visionary"
+entry = { "sequence_at_most" = 4 }
+abandonable = true
+repeatable = false
+success = [{ "unlock_projects" = ["visionary-throne"], "clues" = ["唯一性只有一件：须在神位争夺第五步解除控制后实际接管。"] }]
+
+[[projects.stages]]
+name = "独立核验现持有者"
+days = 7
+text = "对照黑夜与知识教会两条档案渠道，确认唯一性当前控制者及转移路线；投影与失踪传闻均不能替代实际持有。"
+check = { "main" = "学识", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 8 } }]
+
+[[projects]]
+id = "visionary-era-design"
+name = "把预想写进时代"
+category = "事件链"
+description = "原创架空时代路线，承接原著成神语义：事前预想三国将战时平民诊疗纳入持续公共制度，实际促成国家层面的转变，并保留共同生效日作为关键节点。不是以一场地方演讲冒充时代发展。"
+pathway = "visionary"
+entry = { "sequence_at_most" = 1, "abilities_any" = ["合理发展安排"], "credentials_all" = ["空想家：高位见证盟约"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["空想家：时代节点成熟"], "add_items" = { "aux-visionary-realm" = 1 }, "unlock_projects" = ["visionary-apotheosis"] }]
+
+[[projects.stages]]
+name = "事前封存时代预想"
+days = 30
+text = "在变化发生前封存三国公共诊疗制度的预想、具体参与者与共同生效节点。构想源于本人既有庇护工作，不倒填预言。"
+upfront = { "cash" = 12000 }
+credential = "空想家：时代预想已封存"
+
+[[projects.stages]]
+name = "鲁恩的实际制度转变"
+days = 120
+text = "与鲁恩的真实机构推动公共诊疗制度生效前的议决、拨款及跨境保护；合理发展只安排已有动机和条件，不能把梦中会议当现实。"
+start = { "locations" = ["backlund"], "credentials_all" = ["空想家：时代预想已封存"] }
+upfront = { "cash" = 24000 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 100 }
+completion = [{ "region_state" = { "秩序" = 3, "战争" = -2 } }]
+failure = [{ "stats" = { "失控负荷" = 200, "疲劳" = 15 }, "clues" = ["一国制度尚未实际转变；关键节点不成立，不能启动成神窗口。"] }]
+
+[[projects.stages]]
+name = "因蒂斯的实际制度转变"
+days = 120
+text = "与因蒂斯的真实机构推动公共诊疗制度生效前的议决、拨款及跨境保护；合理发展只安排已有动机和条件，不能把梦中会议当现实。"
+start = { "locations" = ["trier"], "credentials_all" = ["空想家：时代预想已封存"] }
+upfront = { "cash" = 24000 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 100 }
+completion = [{ "region_state" = { "秩序" = 3, "战争" = -2 } }]
+failure = [{ "stats" = { "失控负荷" = 200, "疲劳" = 15 }, "clues" = ["一国制度尚未实际转变；关键节点不成立，不能启动成神窗口。"] }]
+
+[[projects.stages]]
+name = "伦堡的实际制度转变"
+days = 120
+text = "与伦堡的真实机构推动公共诊疗制度生效前的议决、拨款及跨境保护；合理发展只安排已有动机和条件，不能把梦中会议当现实。"
+start = { "locations" = ["lenburg"], "credentials_all" = ["空想家：时代预想已封存"] }
+upfront = { "cash" = 24000 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 100 }
+completion = [{ "region_state" = { "秩序" = 3, "战争" = -2 } }]
+failure = [{ "stats" = { "失控负荷" = 200, "疲劳" = 15 }, "clues" = ["一国制度尚未实际转变；关键节点不成立，不能启动成神窗口。"] }]
+
+[[projects.stages]]
+name = "国度与共同生效节点"
+days = 7
+text = "由独立见证确认三国真实发展符合事前预想，确定共同生效的关键节点；本人创造梦境国度并以载体联系现实。节点由下一步主动启用，未准备时不暗中计时。"
+final = { "spirituality" = 30 }
+start = { "abilities_any" = ["合理发展安排"], "credentials_all" = ["空想家：现实长篇已收尾"] }
+
+[[projects]]
+id = "visionary-apotheosis"
+name = "时代潮流中的自我"
+category = "晋升仪式"
+description = "原著资料及作者补充：使时代发展符合事前预想，于规定潮流的关键节点服药；本人创造的幻想或梦境国度为辅材。项目只核验与进入仪式，绝不直接授予真神或ending-apotheosis。时代制度、费用与阶段为原创架空实现。"
+pathway = "visionary"
+entry = { "pathways" = ["visionary"], "sequence_at_most" = 1, "sequence_at_least" = 1, "credentials_all" = ["神位空缺：visionary", "空想家：时代节点成熟", "空想家：真实组成交接"], "flags_all" = ["空想家：成神窗口有效"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["空想家：成神自我定位"] }]
+
+[[projects.stages]]
+name = "辨认本体与分离身份"
+days = 1
+text = "复核私人记忆、既往承诺及分离身份的主体边界；由本人安抚或已获准的心理照护稳定自我，不能只有空白神名。"
+start = { "flags_all" = ["空想家：成神窗口有效"], "any_of" = [{ "abilities_any" = ["心理诊疗"] }, { "faction" = "faction-psychology", "faction_rank_min" = 1, "faction_trust_min" = 20 }] }
+final = { "spirituality" = 10 }
+
+[[projects.stages]]
+name = "核对真实组成与国度"
+days = 1
+text = "本体已有的一份作家与另外两份、唯一性分别核实；不消耗实体，材料只在调配时收取一次。自创国度不是亚当的投影或他人梦境。"
+start = { "flags_all" = ["空想家：成神窗口有效"], "items_all" = ["visionary-1-main", "visionary-uniqueness", "aux-visionary-realm"] }
+final = { "spirituality" = 10 }
+
+[[projects.stages]]
+name = "进入已经成熟的时代节点"
+days = 1
+text = "保持空想之国、真实人群与自身身份的联系，于三国共同生效节点准备饮药。最后调配与服药仍由引擎单独结算，不用本项目替代成神风险。"
+start = { "flags_all" = ["空想家：成神窗口有效"], "credentials_all" = ["空想家：时代节点成熟"] }
+uninterruptible = true
