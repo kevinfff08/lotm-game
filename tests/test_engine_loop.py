@@ -94,3 +94,16 @@ def test_lifespan_exhaustion_ends_in_old_age() -> None:
         if kit.days.settle(run, DayContext(rested=True)).ended:
             break
     assert run.death_cause == "寿终"
+
+
+def test_credentials_expire_and_can_be_revoked() -> None:
+    kit = build_kit()
+    run = new_run(kit)
+    kit.effects.apply(Effect(credentials=("天象窗口",), credential_days=2), run)
+    kit.effects.apply(Effect(credentials=("长期盟约",)), run)
+    for _ in range(2):
+        kit.days.settle(run, DayContext(rested=True))
+    assert "天象窗口" not in run.character.credentials
+    assert "长期盟约" in run.character.credentials
+    kit.effects.apply(Effect(revoke_credentials=("长期盟约",)), run)
+    assert "长期盟约" not in run.character.credentials

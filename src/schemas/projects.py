@@ -53,6 +53,7 @@ class Stage:
     completion: tuple[Effect, ...] = ()
     failure: tuple[Effect, ...] = ()
     credential: str | None = None
+    credential_days: int = 0
     uninterruptible: bool = False
     risk: StageRisk | None = None
     risk_target: str | None = None

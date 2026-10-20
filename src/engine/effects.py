@@ -26,6 +26,7 @@ PROJECT_DISCOVERED = "可筹备"
 ANCHOR_START_STABILITY = 60
 MEMBER_RANK = 1
 LIVING_COVERED = "食宿供给"
+CREDENTIAL_EXPIRY = "凭据到期："
 REGION_FIELDS = {
     RegionKey.ORDER: "order",
     RegionKey.SUPPLY: "supply",
@@ -62,7 +63,7 @@ class EffectApplier:
             self.change_pollution(character, source, delta)
             notes.append(f"污染「{source}」{delta:+d}")
         notes.extend(self._society(effect, run))
-        notes.extend(self._knowledge(effect, character))
+        notes.extend(self._knowledge(effect, run))
         notes.extend(self._world(effect, run))
         return notes
 
@@ -183,7 +184,9 @@ class EffectApplier:
         ]
         return [f"{name}：{'，'.join(changes)}"] if changes else [f"与{name}有了交集"]
 
-    def _knowledge(self, effect: Effect, character: CharacterState) -> list[str]:
+    def _knowledge(self, effect: Effect, run: RunState) -> list[str]:
+        character = run.character
+        day = run.world.day
         notes: list[str] = []
         for formula, stage_text in effect.knowledge.items():
             stage = FormulaStage(stage_text)
@@ -196,6 +199,14 @@ class EffectApplier:
                 character.clues.append(clue)
                 notes.append(f"新线索：{clue}")
         character.credentials.update(effect.credentials)
+        if effect.credential_days:
+            for credential in effect.credentials:
+                expiry = f"{CREDENTIAL_EXPIRY}{credential}"
+                character.cooldowns[expiry] = day + effect.credential_days
+        for credential in effect.revoke_credentials:
+            if credential in character.credentials:
+                character.credentials.discard(credential)
+                notes.append(f"失去凭据：{credential}")
         for project in effect.unlock_projects:
             if project not in character.projects:
                 character.projects[project] = ProjectProgress(status=PROJECT_DISCOVERED)
