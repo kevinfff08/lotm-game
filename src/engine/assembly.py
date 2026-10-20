@@ -8,6 +8,8 @@ from engine.abilities import AbilityRegistry
 from engine.acting import ActingEvaluator
 from engine.advancement import AdvancementSystem
 from engine.anchors import AnchorCalculator
+from engine.ascension import AscensionJudge
+from engine.boons import BoonSystem
 from engine.calendar import Calendar
 from engine.checks import CheckResolver
 from engine.conditions import ConditionEvaluator
@@ -25,6 +27,8 @@ from engine.resolution import ChoiceResolver
 from engine.travel import TravelPlanner
 from foundation.typed_toml import TypedTomlReader
 from schemas.config import GameConfig
+from schemas.projects import Stage
+from schemas.world_state import RunState
 
 DEFAULT_CONFIG = Path(__file__).resolve().parents[2] / "configs" / "default.toml"
 
@@ -54,13 +58,15 @@ class Engine:
     factions: FactionDesk
     travel: TravelPlanner
     endings: EndingJudge
+    boons: BoonSystem
+    ascension: AscensionJudge
 
     @classmethod
     def build(cls, content: ContentLibrary, config: GameConfig) -> Engine:
         """装配引擎。"""
         calendar = Calendar(config.start.start_date)
         dice = Dice()
-        abilities = AbilityRegistry(content)
+        abilities = AbilityRegistry(content, config)
         derived = DerivedStats(config, abilities)
         conditions = ConditionEvaluator(content, calendar, abilities, derived)
         effects = EffectApplier(content, config, derived)
@@ -69,6 +75,12 @@ class Engine:
         control = ControlSystem(config, abilities, derived, effects, dice)
         anchors = AnchorCalculator(config)
         market = Market(content, config, effects)
+        boons = BoonSystem(content, config, abilities, derived, effects, control, dice)
+        ascension = AscensionJudge(
+            content, config, derived, control, anchors, boons, dice
+        )
+        projects = ProjectRunner(content, conditions, checks, effects)
+        projects.attach_risk(lambda run, stage: _verdict(ascension, run, stage))
         return cls(
             content=content,
             config=config,
@@ -92,11 +104,13 @@ class Engine:
             days=DaySettler(
                 content, config, calendar, derived, effects, acting, control, anchors
             ),
-            projects=ProjectRunner(content, conditions, checks, effects),
+            projects=projects,
             market=market,
             factions=FactionDesk(content, config, conditions, effects, control, market),
             travel=TravelPlanner(content, config, conditions),
             endings=EndingJudge(content, calendar),
+            boons=boons,
+            ascension=ascension,
         )
 
     @classmethod
@@ -104,3 +118,10 @@ class Engine:
         """从默认内容目录与配置文件装配。"""
         config = TypedTomlReader().load_file(config_path, GameConfig)
         return cls.build(ContentLibrary.load(), config)
+
+
+def _verdict(
+    judge: AscensionJudge, run: RunState, stage: Stage
+) -> tuple[bool, tuple[str, ...]]:
+    verdict = judge.resolve(run, stage)
+    return verdict.success, verdict.notes

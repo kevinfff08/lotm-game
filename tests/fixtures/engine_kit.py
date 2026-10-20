@@ -54,7 +54,7 @@ def build_kit() -> Kit:
     content = ContentLibrary([minimal_content.build()])
     config = TypedTomlReader().load_file(CONFIG, GameConfig)
     calendar = Calendar(config.start.start_date)
-    abilities = AbilityRegistry(content)
+    abilities = AbilityRegistry(content, config)
     derived = DerivedStats(config, abilities)
     dice = Dice()
     effects = EffectApplier(content, config, derived)

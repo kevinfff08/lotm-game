@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 
+from schemas.config_beyond import AscensionConfig, BoonConfig
 from schemas.config_life import LivingConfig, RecoveryConfig, StartConfig
 from schemas.config_mind import ActingConfig, ControlConfig, DigestionConfig
 from schemas.config_rules import AdvancementConfig, CheckConfig, EventConfig
@@ -32,3 +33,5 @@ class GameConfig:
     relations: RelationConfig
     anchors: AnchorConfig
     world: WorldConfig
+    boons: BoonConfig
+    ascension: AscensionConfig

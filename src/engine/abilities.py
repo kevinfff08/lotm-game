@@ -3,14 +3,17 @@
 from content.library import ContentLibrary
 from schemas.behavior import Rank
 from schemas.character import CharacterState
+from schemas.character_parts import BOON_ACTIVE
+from schemas.config import GameConfig
 from schemas.pathways import Ability
 
 
 class AbilityRegistry:
     """查询角色拥有的能力、许可、检定修正、派生加值与保护值。"""
 
-    def __init__(self, content: ContentLibrary) -> None:
+    def __init__(self, content: ContentLibrary, config: GameConfig) -> None:
         self._content = content
+        self._boons = config.boons
 
     def owned(self, character: CharacterState) -> list[Ability]:
         """按实际吸收的特性列出能力；同一能力只计一次。"""
@@ -21,7 +24,35 @@ class AbilityRegistry:
                 continue
             for ability in pathway.sequence(portion.sequence).abilities:
                 seen.setdefault(ability.id, ability)
+        for pathway_id, contract in character.boons.items():
+            if (
+                contract.status != BOON_ACTIVE
+                or pathway_id not in self._content.pathways
+            ):
+                continue
+            for seq in self._content.pathways[pathway_id].sequences:
+                if seq.number >= contract.level:
+                    for ability in seq.abilities:
+                        seen.setdefault(ability.id, ability)
         return list(seen.values())
+
+    def factor(self, character: CharacterState, ability_id: str) -> float:
+        """恩赐当前层能力按适应度折减；实体特性与已越过的层为全额。"""
+        for pathway_id, contract in character.boons.items():
+            if (
+                contract.status != BOON_ACTIVE
+                or pathway_id not in self._content.pathways
+            ):
+                continue
+            current = self._content.pathways[pathway_id].sequence(contract.level)
+            if any(a.id == ability_id for a in current.abilities):
+                tier = sum(
+                    1
+                    for t in self._boons.adaptation_thresholds
+                    if contract.adaptation >= t
+                )
+                return self._boons.adaptation_factors[tier]
+        return 1.0
 
     def permissions(self, character: CharacterState) -> set[str]:
         """角色拥有的全部能力许可标签。"""
@@ -30,7 +61,7 @@ class AbilityRegistry:
     def check_bonus(self, character: CharacterState, keys: set[str]) -> int:
         """对给定行为标签或属性名的检定修正总和（未截断）。"""
         return sum(
-            value
+            int(value * self.factor(character, ability.id))
             for ability in self.owned(character)
             for key, value in ability.check_bonus.items()
             if key in keys

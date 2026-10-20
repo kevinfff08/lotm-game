@@ -3,6 +3,8 @@
 import enum
 from dataclasses import dataclass, field
 
+BOON_ACTIVE = "生效"
+
 
 class RuleStage(enum.StrEnum):
     """守则认识阶段。"""
@@ -29,7 +31,7 @@ class BoonContract:
     level: int
     adaptation: int = 0
     obligation_day: int = 0
-    status: str = "生效"
+    status: str = BOON_ACTIVE
     marks_given: int = 0
 
 
