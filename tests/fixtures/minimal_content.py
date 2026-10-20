@@ -11,11 +11,12 @@ from schemas.behavior import (
     RuleBranch,
 )
 from schemas.content import ContentBundle
-from schemas.events import Choice, Event, EventCategory, Outcome
+from schemas.events import Check, Choice, Cost, Event, EventCategory, Outcome
 from schemas.materials import Channel, ChannelKind, Formula, Material, MaterialRole
 from schemas.pathways import Ability, AbilityKind, Pathway, PathwayGroup, Sequence
 from schemas.projects import ProjectCategory, ProjectTemplate, Stage
-from schemas.world import Job, Location
+from schemas.stats import Attribute
+from schemas.world import Job, Location, Residence
 
 PATHWAY = "seer"
 RANKS = {9: Rank.LOW, 8: Rank.LOW, 7: Rank.MID, 6: Rank.MID, 5: Rank.MID}
@@ -72,6 +73,36 @@ def _sequence(number: int) -> Sequence:
     )
 
 
+def _extras() -> tuple[Event, ...]:
+    daily = Event(
+        id="tingen-rain",
+        title="雨",
+        text="雨下了一整天。",
+        category=EventCategory.DAILY,
+        locations=("tingen",),
+        cooldown_days=3,
+        choices=(Choice(text="听雨", success=Outcome(text="雨停了。")),),
+    )
+    probe = Event(
+        id="probe",
+        title="打听",
+        text="有人知道些什么。",
+        category=EventCategory.ACTION,
+        action="定向调查",
+        choices=(
+            Choice(
+                text="花钱打听",
+                cost=Cost(cash=100),
+                check=Check(main=Attribute.CHARISMA, difficulty=40),
+                facts=(BehaviorFact(tags=("占卜",), cluster="打听"),),
+                success=Outcome(text="得到线索。"),
+            ),
+            Choice(text="算了", success=Outcome(text="你离开了。")),
+        ),
+    )
+    return (daily, probe)
+
+
 def build() -> ContentBundle:
     """返回最小内容包。"""
     sequences = tuple(_sequence(n) for n in range(9, -1, -1))
@@ -107,7 +138,12 @@ def build() -> ContentBundle:
             PathwayGroup(id="mystery", name="诡秘", source="源堡", members=(PATHWAY,)),
         ),
         pathways=(pathway,),
-        events=practices,
+        events=(*practices, *_extras()),
+        residences=(
+            Residence(
+                id="lodging", name="出租屋", move_in_cost=0, daily_cost=12, safe=True
+            ),
+        ),
         materials=(
             Material(
                 id="main-ingredient",
@@ -118,7 +154,13 @@ def build() -> ContentBundle:
         ),
         formulas=formulas,
         locations=(
-            Location(id="tingen", name="廷根", region="鲁恩", description="小城"),
+            Location(
+                id="tingen",
+                name="廷根",
+                region="鲁恩",
+                description="小城",
+                residences=("lodging",),
+            ),
         ),
         jobs=(Job(id="clerk", name="店员", daily_pay=24),),
         projects=(

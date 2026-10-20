@@ -7,13 +7,17 @@ from content.library import ContentLibrary
 from engine.abilities import AbilityRegistry
 from engine.acting import ActingEvaluator
 from engine.advancement import AdvancementSystem
+from engine.anchors import AnchorCalculator
 from engine.calendar import Calendar
 from engine.checks import CheckResolver
 from engine.conditions import ConditionEvaluator
 from engine.control import ControlSystem
+from engine.daycycle import DaySettler
 from engine.derived import DerivedStats
 from engine.dice import Dice
 from engine.effects import EffectApplier
+from engine.events import EventDirector
+from engine.resolution import ChoiceResolver
 from foundation.typed_toml import TypedTomlReader
 from schemas.character import CharacterState
 from schemas.config import GameConfig
@@ -40,6 +44,9 @@ class Kit:
     acting: ActingEvaluator
     control: ControlSystem
     advancement: AdvancementSystem
+    director: EventDirector
+    resolver: ChoiceResolver
+    days: DaySettler
 
 
 def build_kit() -> Kit:
@@ -53,20 +60,34 @@ def build_kit() -> Kit:
     effects = EffectApplier(content, config, derived)
     acting = ActingEvaluator(content, config, effects)
     control = ControlSystem(config, abilities, derived, effects, dice)
+    conditions = ConditionEvaluator(content, calendar, abilities, derived)
+    checks = CheckResolver(config, abilities, derived, dice)
     return Kit(
         content=content,
         config=config,
         calendar=calendar,
         abilities=abilities,
         derived=derived,
-        conditions=ConditionEvaluator(content, calendar, abilities, derived),
+        conditions=conditions,
         effects=effects,
-        checks=CheckResolver(config, abilities, derived, dice),
+        checks=checks,
         dice=dice,
         acting=acting,
         control=control,
         advancement=AdvancementSystem(
             content, config, abilities, derived, acting, control, dice
+        ),
+        director=EventDirector(content, config, conditions, abilities, dice),
+        resolver=ChoiceResolver(content, conditions, checks, effects, acting, control),
+        days=DaySettler(
+            content,
+            config,
+            calendar,
+            derived,
+            effects,
+            acting,
+            control,
+            AnchorCalculator(config),
         ),
     )
 

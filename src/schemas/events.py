@@ -71,7 +71,11 @@ class Choice:
 
 @dataclass(frozen=True, slots=True)
 class Event:
-    """一个事件条目；实践情境也是事件，带途径与序列归属。"""
+    """一个事件条目。
+
+    实践情境带途径与序列归属；action 不为空的事件由对应基础行动（如调查、拜访、
+    谋生、旅行）在执行当天抽取。
+    """
 
     id: str
     title: str
@@ -85,3 +89,4 @@ class Event:
     max_times: int = 0
     pathway: str | None = None
     sequence: int | None = None
+    action: str | None = None
