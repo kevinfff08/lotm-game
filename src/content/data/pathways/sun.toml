@@ -1,0 +1,4174 @@
+# 太阳内容包；唯一修改文件。设计第三、四、六、七、十二、十三、十五篇优先。
+# 资料入口：起点设定集 https://h5.if.qidian.com/h5/workSet/main?albumId=131&bookId=1010868264&catelogId=69153
+# 能力补充原帖（本次不可直读）：https://mp.weixin.qq.com/s/iouwsfmm2qRtRT9X_Amzcw
+# 配方补充原帖（本次不可直读）：https://mp.weixin.qq.com/s/ylbIs2vM1YubHsmYmjgkJw
+# 本次可查二手汇编：https://lordofthemysteries.fandom.com/wiki/Sun_Pathway/Advancement
+# 中文汇编：https://lordofthemysteries.fandom.com/zh/wiki/歌颂者途径?variant=zh-sg
+# 不声称已逐章核验。守则、场景、数值、具名原创保管物和神位让渡剧情均为原创游戏化。
+# 高阶项目不重复发奖；同一物的两条接近路线共用领取标记。sun-0-main仅作无实体档案索引。
+# 仪式完成表示准备和持续安排成立，实际服药仍交引擎；抽离情感、冰封等末段须与服药衔接。
+# 每个实践只叙述一日片段；不承诺引擎未提供的持续实践开关。每条守则由本阶三个固定证据簇共同支持。
+
+[[pathways]]
+id = "sun"
+name = "太阳"
+group = "omniscience"
+color = "#FFD37A"
+glyph = "─☼─"
+theme = "用赞美使人抬头，以公证使承诺有形；净化黑暗时也照见自己的边界。"
+playstyle = "以歌声支持、契约见证和有界净化推进事件；高阶经营圣地与信仰，同时承担公开现身和自我准则的约束。"
+throne_project = "sun-throne"
+entry_jobs = ["job-street-performer", "job-clinic-aide", "job-library-assistant"]
+kind = "标准途径"
+
+[[pathways.sequences]]
+number = 9
+name = "歌颂者"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "sun-9"
+loss_of_control = "声音不受控制地重复赞美，听众的恐惧被狂热覆盖。"
+practices = ["sun-9-p1", "sun-9-p2", "sun-9-p3"]
+early_acting = ["表演", "安抚"]
+digestion_note = "无需晋升仪式。两条守则的证据簇均为：太阳·歌颂者·日常应用、太阳·歌颂者·角色边界、太阳·歌颂者·承担后果；每段仅结算实际一日。"
+
+[[pathways.sequences.abilities]]
+id = "sun-9-a1"
+name = "勇气赞歌"
+description = "歌声鼓舞实际听众，驱散恐惧并支持行动；事件只结算一次短时鼓舞。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["太阳赞歌"]
+check_bonus = { "安抚" = 8, "意志" = 3 }
+derived = {  }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "事件选项另列实际费用；效果只及已声明对象与本阶可作用位格，不提供自动成功或无限持续。"
+use_event = "sun-9-a1-use"
+
+[[pathways.sequences.abilities]]
+id = "sun-9-a2"
+name = "强健体质"
+description = "歌颂者的身体得到增强，体现在体魄检定和生命容量。"
+kinds = ["改写派生量", "检定修正"]
+permissions = []
+check_bonus = { "体魄" = 3 }
+derived = { "生命上限" = 5 }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "事件选项另列实际费用；效果只及已声明对象与本阶可作用位格，不提供自动成功或无限持续。"
+
+[[pathways.sequences.rules]]
+id = "sun-9-r1"
+meaning = "歌颂要使听众有面对现实的勇气；赞美不能靠捏造一个已知虚假的胜利来成立。（原创游戏化）"
+hint = "他们带着什么离开歌声？"
+guess_options = ["歌声越响就越接近太阳", "只要听众鼓掌，内容真假并不重要"]
+
+[[pathways.sequences.rules.valid]]
+contexts = ["受托赞美"]
+all_tags = ["表演", "安抚"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+contexts = ["受托赞美"]
+all_tags = ["欺骗"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "sun-9-r2"
+meaning = "借歌声呈现光明，也记得歌唱者仍是承担承诺的自己；不要为舞台形象废弃已承诺的真实。（原创游戏化）"
+hint = "台下仍有人记得你的名字。"
+guess_options = ["永远扮成没有恐惧的人", "为了赞美可以抹去原来的所有承诺"]
+
+[[pathways.sequences.rules.valid]]
+contexts = ["受托赞美"]
+all_tags = ["表演", "确认自我"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+contexts = ["受托赞美"]
+all_tags = ["违约"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 8
+name = "祈光人"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "sun-8"
+loss_of_control = "眼窝漏出刺眼的光，祈求变成无法停止的自我灼烧。"
+practices = ["sun-8-p1", "sun-8-p2", "sun-8-p3"]
+early_acting = []
+digestion_note = "无需晋升仪式。两条守则的证据簇均为：太阳·祈光人·日常应用、太阳·祈光人·角色边界、太阳·祈光人·承担后果；每段仅结算实际一日。"
+
+[[pathways.sequences.abilities]]
+id = "sun-8-a1"
+name = "白昼与日照"
+description = "用太阳领域的光照亮近处，削弱低阶不死残留；不把照亮误作完全驱邪。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["祈光照明"]
+check_bonus = { "净化" = 8, "察觉" = 3 }
+derived = {  }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "事件选项另列实际费用；效果只及已声明对象与本阶可作用位格，不提供自动成功或无限持续。"
+
+[[pathways.sequences.abilities]]
+id = "sun-8-a2"
+name = "祝福祈祷"
+description = "通过明确指向的祷告帮助同伴抵御恐惧与寒冷，不保证穿越神性屏障。"
+kinds = ["检定修正"]
+permissions = []
+check_bonus = { "守护" = 6, "意志" = 3 }
+derived = {  }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "事件选项另列实际费用；效果只及已声明对象与本阶可作用位格，不提供自动成功或无限持续。"
+
+[[pathways.sequences.rules]]
+id = "sun-8-r1"
+meaning = "祈求的光要抵达真正受黑暗困扰的对象，以实际祈光帮助他们，不将假装照明说成神迹。（原创游戏化）"
+hint = "光落到了哪里？"
+guess_options = ["祈祷次数比照亮对象更重要", "向人保证永不遇险就完成了祈光"]
+
+[[pathways.sequences.rules.valid]]
+contexts = ["祈光职责"]
+all_tags = ["守护", "净化"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+contexts = ["祈光职责"]
+all_tags = ["欺骗"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "sun-8-r2"
+meaning = "接受自己仍是祈求与施术者，按承诺维持有边界的光，不把有限回应冒充自身无所不能。（原创游戏化）"
+hint = "请求光的人也站在光里。"
+guess_options = ["受过祝福便不再需要承担责任", "只要宣称太阳回应，便可以丢下守候者"]
+
+[[pathways.sequences.rules.valid]]
+contexts = ["祈光职责"]
+all_tags = ["净化", "确认自我"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+contexts = ["祈光职责"]
+all_tags = ["违约"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 7
+name = "太阳神官"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "sun-7"
+loss_of_control = "皮肤裂缝泄出圣火，无法区分伤者与残留。"
+practices = ["sun-7-p1", "sun-7-p2", "sun-7-p3"]
+early_acting = []
+digestion_note = "无需晋升仪式。两条守则的证据簇均为：太阳·太阳神官·日常应用、太阳·太阳神官·角色边界、太阳·太阳神官·承担后果；每段仅结算实际一日。"
+
+[[pathways.sequences.abilities]]
+id = "sun-7-a1"
+name = "圣光与光明之火"
+description = "把圣光集中在已经辨明的残留上，必要时附着于受控器物。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["太阳圣光"]
+check_bonus = { "净化" = 10 }
+derived = {  }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "事件选项另列实际费用；效果只及已声明对象与本阶可作用位格，不提供自动成功或无限持续。"
+use_event = "sun-7-a1-use"
+
+[[pathways.sequences.abilities]]
+id = "sun-7-a2"
+name = "太阳光环"
+description = "太阳光环支持周围同伴，强健的身体适应恶劣环境。"
+kinds = ["改写派生量", "检定修正"]
+permissions = []
+check_bonus = { "体魄" = 5, "守护" = 8 }
+derived = { "灵性上限" = 10 }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "事件选项另列实际费用；效果只及已声明对象与本阶可作用位格，不提供自动成功或无限持续。"
+
+[[pathways.sequences.rules]]
+id = "sun-7-r1"
+meaning = "神官要亲自把神术用于职责范围内的真实净化，不能以宣讲替代已经接下的神职。（原创游戏化）"
+hint = "仪文之后还留下了什么？"
+guess_options = ["念全祷词就等于完成净化", "只需说服众人相信污秽已经消失"]
+
+[[pathways.sequences.rules.valid]]
+contexts = ["神职委托"]
+all_tags = ["履行神职", "净化"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+contexts = ["神职委托"]
+all_tags = ["欺骗"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "sun-7-r2"
+meaning = "传道与承担神职相连；答应的服务必须履行，不能把信徒交付的责任当作个人声望的燃料。（原创游戏化）"
+hint = "祭坛边的委托也有回执。"
+guess_options = ["声望越高便越可免去承诺", "只有改信者才配获得已承诺的服务"]
+
+[[pathways.sequences.rules.valid]]
+contexts = ["神职委托"]
+all_tags = ["履行神职", "履约"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+contexts = ["神职委托"]
+all_tags = ["违约"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 6
+name = "公证人"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "sun-6"
+loss_of_control = "口中不断念出相互矛盾的条款，身体被自己的承诺灼伤。"
+practices = ["sun-6-p1", "sun-6-p2", "sun-6-p3"]
+early_acting = ["立约", "验证", "履约"]
+digestion_note = "无需晋升仪式。两条守则的证据簇均为：太阳·公证人·日常应用、太阳·公证人·角色边界、太阳·公证人·承担后果；每段仅结算实际一日。"
+
+[[pathways.sequences.abilities]]
+id = "sun-6-a1"
+name = "公证"
+description = "核验具体知识或宣称的效力，证据充分时对限定对象给出结论。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["太阳公证"]
+check_bonus = { "鉴定" = 10, "验证" = 10 }
+derived = {  }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "事件选项另列实际费用；效果只及已声明对象与本阶可作用位格，不提供自动成功或无限持续。"
+use_event = "sun-6-a1-use"
+
+[[pathways.sequences.abilities]]
+id = "sun-6-a2"
+name = "契约见证"
+description = "见证真实双方知情签署的条款；落实为立约检定，不是任意口头强迫。"
+kinds = ["检定修正"]
+permissions = []
+check_bonus = { "立约" = 12, "交涉" = 4 }
+derived = {  }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "事件选项另列实际费用；效果只及已声明对象与本阶可作用位格，不提供自动成功或无限持续。"
+
+[[pathways.sequences.rules]]
+id = "sun-6-r1"
+meaning = "公证需要核验后作有限结论；不能为促成交易认证自己明知不实的事实。（原创游戏化）"
+hint = "印章没有替眼睛看过。"
+guess_options = ["付费越多的证词越可信", "只要双方想成交就可以认证虚假内容"]
+
+[[pathways.sequences.rules.valid]]
+contexts = ["公证事务"]
+all_tags = ["立约", "验证"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+contexts = ["公证事务"]
+all_tags = ["欺骗"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "sun-6-r2"
+meaning = "公证的约束也照向见证人；遵守自己承担的说明与执行义务，不能暗换已同意的条款。（原创游戏化）"
+hint = "签名留在了两份纸上。"
+guess_options = ["公证人天然不受自己的条款约束", "契约只对弱者有效才算发挥作用"]
+
+[[pathways.sequences.rules.valid]]
+contexts = ["公证事务"]
+all_tags = ["立约", "履约"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+contexts = ["公证事务"]
+all_tags = ["违约"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 5
+name = "光之祭司"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "sun-5"
+loss_of_control = "净化光环失去边界，同伴和污染一起被灼烧。"
+practices = ["sun-5-p1", "sun-5-p2", "sun-5-p3"]
+early_acting = []
+ritual = "sun-5-ritual"
+digestion_note = "两条守则的证据簇均为：太阳·光之祭司·日常应用、太阳·光之祭司·角色边界、太阳·光之祭司·承担后果；每段仅结算实际一日。"
+
+[[pathways.sequences.abilities]]
+id = "sun-5-a1"
+name = "神圣之光"
+description = "更强的圣光用于中序列污染清除，扩大力量也扩大误伤代价。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["神圣之光"]
+check_bonus = { "净化" = 12 }
+derived = {  }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "事件选项另列实际费用；效果只及已声明对象与本阶可作用位格，不提供自动成功或无限持续。"
+use_event = "sun-5-a1-use"
+
+[[pathways.sequences.abilities]]
+id = "sun-5-a2"
+name = "净化光环"
+description = "精细控制光环保护同行者。荒野护送是该能力的原创路线压缩，不含出入神弃屏障。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["神弃之地荒野护送"]
+check_bonus = { "守护" = 12 }
+derived = {  }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "事件选项另列实际费用；效果只及已声明对象与本阶可作用位格，不提供自动成功或无限持续。"
+
+[[pathways.sequences.rules]]
+id = "sun-5-r1"
+meaning = "光之祭司施放的光必须有方向和范围；以实际净化保护对象，不能把失去控制的焚毁称作光明。（原创游戏化）"
+hint = "光柱边缘还有人。"
+guess_options = ["净化范围越大便总是越正确", "被光灼伤的同伴自然也是污秽"]
+
+[[pathways.sequences.rules.valid]]
+contexts = ["光祭庇护"]
+all_tags = ["净化", "守护"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+contexts = ["光祭庇护"]
+all_tags = ["播撒灾祸"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "sun-5-r2"
+meaning = "让光成为所承担神职的回应，不为展示力量抛弃已经允诺的庇护责任。（原创游戏化）"
+hint = "愿意站在光中的人把背交给了你。"
+guess_options = ["祭司的威仪比庇护对象更重要", "所有意外都可以归于神意而免除承诺"]
+
+[[pathways.sequences.rules.valid]]
+contexts = ["光祭庇护"]
+all_tags = ["净化", "履行神职"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+contexts = ["光祭庇护"]
+all_tags = ["违约"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 4
+name = "无暗者"
+rank = "圣者"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "sun-4"
+loss_of_control = "情感与阴影一同消退，光羽从身体裂口伸出。"
+practices = ["sun-4-p1", "sun-4-p2", "sun-4-p3"]
+early_acting = []
+ritual = "sun-4-ritual"
+digestion_note = "两条守则的证据簇均为：太阳·无暗者·日常应用、太阳·无暗者·角色边界、太阳·无暗者·承担后果；每段仅结算实际一日。"
+
+[[pathways.sequences.abilities]]
+id = "sun-4-a1"
+name = "无暗之域"
+description = "让近处失去阴影藏身处，调查与净化必须针对实际存在的残留。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["无暗之域"]
+check_bonus = { "揭露" = 12, "察觉" = 6 }
+derived = {  }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "事件选项另列实际费用；效果只及已声明对象与本阶可作用位格，不提供自动成功或无限持续。"
+use_event = "sun-4-a1-use"
+
+[[pathways.sequences.abilities]]
+id = "sun-4-a2"
+name = "净化精神残留"
+description = "无暗者能处理低于自身位格的精神残留；这里只降低具名污染，不销毁或复制特性。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["太阳残留净化"]
+check_bonus = { "净化" = 15 }
+derived = {  }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "事件选项另列实际费用；效果只及已声明对象与本阶可作用位格，不提供自动成功或无限持续。"
+use_event = "sun-4-a2-use"
+
+[[pathways.sequences.rules]]
+id = "sun-4-r1"
+meaning = "无暗既是照见也是净化；面对有证据的阴影，包括自己一方的残留，不能主动伪造无瑕的表象。（原创游戏化）"
+hint = "灯下的污痕会指向谁？"
+guess_options = ["只要别人看不见就等于没有阴影", "把调查者赶走也算净化黑暗"]
+
+[[pathways.sequences.rules.valid]]
+contexts = ["无暗查验"]
+all_tags = ["净化", "揭露"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+contexts = ["无暗查验"]
+all_tags = ["欺骗"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "sun-4-r2"
+meaning = "净化不等于删除承载自我的情感；在光中辨认自身承诺，不能把人格也当杂质烧去。（原创游戏化）"
+hint = "留下的温度属于哪段记忆？"
+guess_options = ["成为纯光就该背弃一切私人承诺", "没有情感才是无暗的唯一答案"]
+
+[[pathways.sequences.rules.valid]]
+contexts = ["无暗查验"]
+all_tags = ["净化", "确认自我"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+contexts = ["无暗查验"]
+all_tags = ["违约"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 3
+name = "正义导师"
+rank = "圣者"
+aliases = []
+evidence = "待核"
+body_change = "无"
+formula = "sun-3"
+loss_of_control = "自身违背正义引起自净，裁决每说一句便烧蚀一段记忆。"
+practices = ["sun-3-p1", "sun-3-p2", "sun-3-p3"]
+early_acting = ["审判", "执行规则"]
+ritual = "sun-3-ritual"
+digestion_note = "两条守则的证据簇均为：太阳·正义导师·日常应用、太阳·正义导师·角色边界、太阳·正义导师·承担后果；每段仅结算实际一日。"
+
+[[pathways.sequences.abilities]]
+id = "sun-3-a1"
+name = "正义光环"
+description = "以已经公开的正义准则约束有界争议；违背自己的准则会引发自净反噬。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["太阳正义裁断"]
+check_bonus = { "审判" = 15, "执行规则" = 10 }
+derived = {  }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "事件选项另列实际费用；效果只及已声明对象与本阶可作用位格，不提供自动成功或无限持续。高阶细节据作者补充的二手整理，原帖待核。"
+use_event = "sun-3-a1-use"
+
+[[pathways.sequences.abilities]]
+id = "sun-3-a2"
+name = "神圣契约"
+description = "使已同意的契约获得更高位约束；此包不赋予任意修改法律的权限。"
+kinds = ["检定修正"]
+permissions = []
+check_bonus = { "立约" = 15, "意志" = 5 }
+derived = {  }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "事件选项另列实际费用；效果只及已声明对象与本阶可作用位格，不提供自动成功或无限持续。高阶细节据作者补充的二手整理，原帖待核。"
+
+[[pathways.sequences.rules]]
+id = "sun-3-r1"
+meaning = "正义导师按已公开的自身正义裁断实际争议，必须将准则同样应用于支持自己的人。（原创游戏化）"
+hint = "站在你身边的人也在圈内。"
+guess_options = ["信徒自动免于同一准则", "每个案件都可暗中换一套有利标准"]
+
+[[pathways.sequences.rules.valid]]
+contexts = ["已公开正义"]
+all_tags = ["审判", "执行规则"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+contexts = ["已公开正义"]
+all_tags = ["欺骗"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "sun-3-r2"
+meaning = "正义先约束导师自身；面对代价仍承认并承担自己的准则，不以权威抹掉前约。（原创游戏化）"
+hint = "裁断之后谁先承担代价？"
+guess_options = ["导师越强越不必解释自身行为", "只要秩序仍在便可以秘密背弃前约"]
+
+[[pathways.sequences.rules.valid]]
+contexts = ["已公开正义"]
+all_tags = ["审判", "确认自我"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+contexts = ["已公开正义"]
+all_tags = ["违约"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 2
+name = "逐光者"
+rank = "天使"
+aliases = ["逐日者"]
+evidence = "待核"
+body_change = "无"
+formula = "sun-2"
+loss_of_control = "身体散成无法重聚的光，忘记道标与回去的理由。"
+practices = ["sun-2-p1", "sun-2-p2", "sun-2-p3"]
+early_acting = []
+ritual = "sun-2-ritual"
+digestion_note = "两条守则的证据簇均为：太阳·逐光者·日常应用、太阳·逐光者·角色边界、太阳·逐光者·承担后果；每段仅结算实际一日。"
+
+[[pathways.sequences.abilities]]
+id = "sun-2-a1"
+name = "逐光与光化"
+description = "沿实际光路定位、化光飞行和重组；事件限于同一地区的救援，不据此生成跨界门。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["逐光救援"]
+check_bonus = { "探索" = 15, "身手" = 8 }
+derived = {  }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "事件选项另列实际费用；效果只及已声明对象与本阶可作用位格，不提供自动成功或无限持续。高阶细节据作者补充的二手整理，原帖待核。"
+use_event = "sun-2-a1-use"
+
+[[pathways.sequences.abilities]]
+id = "sun-2-a2"
+name = "太阳使者"
+description = "凝聚太阳之力，使净化达到天使层次；区域代价由事件承担，不能忽略附近人群。"
+kinds = ["改写派生量", "检定修正"]
+permissions = []
+check_bonus = { "净化" = 18, "守护" = 10 }
+derived = { "灵性上限" = 20 }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "事件选项另列实际费用；效果只及已声明对象与本阶可作用位格，不提供自动成功或无限持续。高阶细节据作者补充的二手整理，原帖待核。"
+
+[[pathways.sequences.rules]]
+id = "sun-2-r1"
+meaning = "逐光应追寻真实道标并把光带到具体目的地，不用自己制造的假信号掩盖迷失。（原创游戏化）"
+hint = "朝向光之前先辨认那是什么。"
+guess_options = ["只要速度足够快便永不迷失", "任何强光都是同一个太阳"]
+
+[[pathways.sequences.rules.valid]]
+contexts = ["太阳道标"]
+all_tags = ["探索", "守护"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+contexts = ["太阳道标"]
+all_tags = ["欺骗"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "sun-2-r2"
+meaning = "核心正义与重要记忆是方向；在光化的自由中仍维护已承诺的归途，不让追逐吞没自我。（原创游戏化）"
+hint = "归途上还有谁在等？"
+guess_options = ["抛下所有关系才能永远向光", "到达更明亮的地方就能取消旧承诺"]
+
+[[pathways.sequences.rules.valid]]
+contexts = ["太阳道标"]
+all_tags = ["探索", "确认自我"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+contexts = ["太阳道标"]
+all_tags = ["违约"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 1
+name = "纯白天使"
+rank = "天使"
+aliases = []
+evidence = "待核"
+body_change = "无"
+formula = "sun-1"
+loss_of_control = "赞美淹没自我，神圣领域将一切差异当作杂质。"
+practices = ["sun-1-p1", "sun-1-p2", "sun-1-p3"]
+early_acting = []
+ritual = "sun-1-ritual"
+digestion_note = "两条守则的证据簇均为：太阳·纯白天使·日常应用、太阳·纯白天使·角色边界、太阳·纯白天使·承担后果；每段仅结算实际一日。"
+
+[[pathways.sequences.abilities]]
+id = "sun-1-a1"
+name = "神圣国度"
+description = "在实际辖区展开神圣领域，维持秩序并保护已有居民；范围不等于无限控制。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["神圣国度"]
+check_bonus = { "履行神职" = 18 }
+derived = {  }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "事件选项另列实际费用；效果只及已声明对象与本阶可作用位格，不提供自动成功或无限持续。高阶细节据作者补充的二手整理，原帖待核。"
+use_event = "sun-1-a1-use"
+
+[[pathways.sequences.abilities]]
+id = "sun-1-a2"
+name = "秩序化身"
+description = "依凭仍在运转的秩序维持自身；这里只表示容量和执行能力，不能自动复活。"
+kinds = ["改写派生量", "检定修正"]
+permissions = []
+check_bonus = { "执行规则" = 15 }
+derived = { "生命上限" = 25, "灵性上限" = 25 }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "事件选项另列实际费用；效果只及已声明对象与本阶可作用位格，不提供自动成功或无限持续。高阶细节据作者补充的二手整理，原帖待核。"
+
+[[pathways.sequences.rules]]
+id = "sun-1-r1"
+meaning = "接受指向自己的信仰时仍知道自己是谁；履行神职不能用虚报的认同替代真实回应。（原创游戏化）"
+hint = "众声之中自己的声音还在吗？"
+guess_options = ["信徒数量允许靠虚报凑足", "被崇拜之后便不再需要自我"]
+
+[[pathways.sequences.rules.valid]]
+contexts = ["神国职责"]
+all_tags = ["履行神职", "确认自我"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+contexts = ["神国职责"]
+all_tags = ["欺骗"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "sun-1-r2"
+meaning = "神圣国度依托真实运转的秩序，必须履行已经公开的庇护与契约，不能只留下排他的崇拜。（原创游戏化）"
+hint = "白墙之外也有你的签名。"
+guess_options = ["神国只需留下赞美的声音", "为了统一信仰可以撤销全部既有庇护"]
+
+[[pathways.sequences.rules.valid]]
+contexts = ["神国职责"]
+all_tags = ["履行神职", "履约"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+contexts = ["神国职责"]
+all_tags = ["违约"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 0
+name = "太阳"
+rank = "真神"
+aliases = []
+evidence = "待核"
+body_change = "无"
+formula = "sun-0"
+loss_of_control = "神性独占了名字与记忆，光明成为无差别的毁灭。"
+practices = []
+early_acting = []
+ritual = "sun-apotheosis"
+digestion_note = "不设扮演刷取；以回应实际祈求、维护原有关系和自我记忆稳定神性。"
+rules = []
+
+[[pathways.sequences.abilities]]
+id = "sun-0-a1"
+name = "太阳与神圣"
+description = "履行真正太阳的神职，为已存在的地区引入光与净化，权柄的后果不以消化奖励衡量。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["太阳神职"]
+check_bonus = { "净化" = 20, "履行神职" = 20 }
+derived = {  }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "事件选项另列实际费用；效果只及已声明对象与本阶可作用位格，不提供自动成功或无限持续。高阶细节据作者补充的二手整理，原帖待核。"
+use_event = "sun-0-a1-use"
+
+[[pathways.sequences.abilities]]
+id = "sun-0-a2"
+name = "光与秩序"
+description = "神性的光明和从自身正义延伸的秩序强化契约；无法随口造出没有前因的世界规则。"
+kinds = ["改写派生量", "检定修正"]
+permissions = []
+check_bonus = { "立约" = 20, "意志" = 10 }
+derived = { "灵性上限" = 40 }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "事件选项另列实际费用；效果只及已声明对象与本阶可作用位格，不提供自动成功或无限持续。高阶细节据作者补充的二手整理，原帖待核。"
+
+[[events]]
+id = "sun-9-p1"
+title = "换班前的合唱"
+text = "工坊停电，轮到夜班的人围着一盏油灯。有人刚听说同伴在事故里受伤，唱诗班却要你唱一首没有悲伤的颂歌。你已经答应只唱亲见的事，也答应在散场前留下来听完他们的担忧。门外的领班正等着恢复生产。"
+category = "实践"
+pathway = "sun"
+sequence = 9
+condition = { "pathways" = ["sun"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "唱出真实经历并陪众人面对恐惧"
+risk = "付出灵性与精力；没有达成目标仍会留下真实行动与代价。"
+cost = { "spirituality" = 3, "cash" = 0 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["表演", "安抚"], "cluster" = "太阳·歌颂者·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["受托赞美"], "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "歌声没有掩去事故，却使听众重新分配了夜班任务；你以自己的名字留到散场。"
+effects = [{ "stats" = { "疲劳" = 2 }, "contribution" = { "faction-sun" = 2 } }]
+facts = []
+
+[events.choices.failure]
+text = "歌声被机器声盖住，听众仍然害怕；你没有撤回承诺，陪他们等到了下一班。"
+effects = [{ "stats" = { "疲劳" = 7, "生命" = -2 }, "clues" = ["换班前的合唱：保留实际失败记录供复盘；未宣称目标已经达成。"] }]
+facts = []
+
+[[events.choices]]
+text = "编造伤者痊愈的消息后提前离场"
+risk = "已知将背弃前约或造成实害，收益不会抹去扮演冲突。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "太阳·歌颂者·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["受托赞美"] }]
+
+[events.choices.success]
+text = "你得到了眼前的便利，却实际做出了所选择的背弃。受影响的人留下记录，今后的解释无法取消此事。"
+effects = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sun" = -3 }, "heat" = 3 }]
+facts = []
+
+[[events.choices]]
+text = "支付联络费用并原地等候合适接手人"
+cost = { "cash" = 6 }
+facts = []
+
+[events.choices.success]
+text = "你支付联络费并原地等候接手，没有撤回原先的约定。问题仍未处理，这一天没有被记成完成过职责的证明。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 独立支持第二条守则，避免同一事实同时命中后只记录第一条。
+[[events.choices]]
+text = "以本人经历作颂并履行对听众的约定"
+cost = { "spirituality" = 4, "cash" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 40 }
+facts = [{ "tags" = ["表演", "确认自我"], "cluster" = "太阳·歌颂者·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["受托赞美"], "target_rank" = "凡人" }]
+[events.choices.success]
+text = "你以自己的名字唱出真实经历，依约留下听完回应。歌者仍会恐惧，这段表演没有替你取消承诺。"
+effects = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 1 } }]
+facts = []
+[events.choices.failure]
+text = "听众没有被你的歌打动，你仍依约留到约定结束。真实经历被唱出，歌者并未因此变成无所不能的人。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -1 } }]
+facts = []
+
+[[events]]
+id = "sun-9-p2"
+title = "葬礼上的颂词"
+text = "一位旧识的家人请你在葬礼上歌颂光明。他曾临阵退缩，也曾冒雨替邻居送粮。家人让你答应保留这两个事实，教堂执事却递来一份完美无缺的生平。灵柩旁的人等着你的声音，没有谁能再替死者解释。"
+category = "实践"
+pathway = "sun"
+sequence = 9
+condition = { "pathways" = ["sun"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "用歌声同时讲述软弱和真实勇气"
+risk = "付出灵性与精力；没有达成目标仍会留下真实行动与代价。"
+cost = { "spirituality" = 3, "cash" = 0 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["表演", "安抚"], "cluster" = "太阳·歌颂者·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["受托赞美"], "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "亲属接受了一个仍会恐惧的人也能被赞美；你唱完后和他们一同收好旧照片。"
+effects = [{ "stats" = { "疲劳" = 3 }, "region_state" = { "秩序" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "有人不愿听见死者的软弱而离席；你仍唱完真实的颂词，并承担了家人的责问。"
+effects = [{ "stats" = { "疲劳" = 7, "生命" = -2 }, "clues" = ["葬礼上的颂词：保留实际失败记录供复盘；未宣称目标已经达成。"] }]
+facts = []
+
+[[events.choices]]
+text = "背弃家属约定宣唱无瑕的假生平"
+risk = "已知将背弃前约或造成实害，收益不会抹去扮演冲突。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "太阳·歌颂者·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["受托赞美"] }]
+
+[events.choices.success]
+text = "你得到了眼前的便利，却实际做出了所选择的背弃。受影响的人留下记录，今后的解释无法取消此事。"
+effects = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sun" = -3 }, "heat" = 3 }]
+facts = []
+
+[[events.choices]]
+text = "支付联络费用并原地等候合适接手人"
+cost = { "cash" = 6 }
+facts = []
+
+[events.choices.success]
+text = "你支付联络费并原地等候接手，没有撤回原先的约定。问题仍未处理，这一天没有被记成完成过职责的证明。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 独立支持第二条守则，避免同一事实同时命中后只记录第一条。
+[[events.choices]]
+text = "以本人经历作颂并履行对听众的约定"
+cost = { "spirituality" = 4, "cash" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 40 }
+facts = [{ "tags" = ["表演", "确认自我"], "cluster" = "太阳·歌颂者·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["受托赞美"], "target_rank" = "凡人" }]
+[events.choices.success]
+text = "你以自己的名字唱出真实经历，依约留下听完回应。歌者仍会恐惧，这段表演没有替你取消承诺。"
+effects = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 1 } }]
+facts = []
+[events.choices.failure]
+text = "听众没有被你的歌打动，你仍依约留到约定结束。真实经历被唱出，歌者并未因此变成无所不能的人。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -1 } }]
+facts = []
+
+[[events]]
+id = "sun-9-p3"
+title = "不再返场的人"
+text = "救济演出中，你曾答应将最后一首歌留给失去工作的观众，并用自己的经历回应他们。赞助人现在要求你宣称他已经付清全部欠薪，才肯支付演出费。那笔钱能抵一周房租，台下却仍有人攥着没有签名的工资单。"
+category = "实践"
+pathway = "sun"
+sequence = 9
+condition = { "pathways" = ["sun"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "拒绝假话并唱完答应观众的终曲"
+risk = "付出灵性与精力；没有达成目标仍会留下真实行动与代价。"
+cost = { "spirituality" = 3, "cash" = 12 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["表演", "安抚"], "cluster" = "太阳·歌颂者·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["受托赞美"], "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "赞助人扣下了演出费，但观众听到了属于自己的经历；你也承认自己正为房租发愁。"
+effects = [{ "stats" = { "现金" = -24, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "观众没有因此恢复希望，赞助人仍然拒付；你唱完了终曲，没有把歌者冒充救世主。"
+effects = [{ "stats" = { "疲劳" = 7, "生命" = -2 }, "clues" = ["不再返场的人：保留实际失败记录供复盘；未宣称目标已经达成。"] }]
+facts = []
+
+[[events.choices]]
+text = "违背承诺为赞助人唱出假清偿书"
+risk = "已知将背弃前约或造成实害，收益不会抹去扮演冲突。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "太阳·歌颂者·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["受托赞美"] }]
+
+[events.choices.success]
+text = "你得到了眼前的便利，却实际做出了所选择的背弃。受影响的人留下记录，今后的解释无法取消此事。"
+effects = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sun" = -3 }, "heat" = 3 }]
+facts = []
+
+[[events.choices]]
+text = "支付联络费用并原地等候合适接手人"
+cost = { "cash" = 6 }
+facts = []
+
+[events.choices.success]
+text = "你支付联络费并原地等候接手，没有撤回原先的约定。问题仍未处理，这一天没有被记成完成过职责的证明。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 独立支持第二条守则，避免同一事实同时命中后只记录第一条。
+[[events.choices]]
+text = "以本人经历作颂并履行对听众的约定"
+cost = { "spirituality" = 4, "cash" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 40 }
+facts = [{ "tags" = ["表演", "确认自我"], "cluster" = "太阳·歌颂者·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["受托赞美"], "target_rank" = "凡人" }]
+[events.choices.success]
+text = "你以自己的名字唱出真实经历，依约留下听完回应。歌者仍会恐惧，这段表演没有替你取消承诺。"
+effects = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 1 } }]
+facts = []
+[events.choices.failure]
+text = "听众没有被你的歌打动，你仍依约留到约定结束。真实经历被唱出，歌者并未因此变成无所不能的人。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -1 } }]
+facts = []
+
+[[events]]
+id = "sun-8-p1"
+title = "漏光的值夜室"
+text = "值夜室的灯芯一夜烧尽，窗外传来不属于巡逻队的脚步。两名新值守者请你维持门边的光，你也答应在换班前不离开。你能辨认出门槛上的低阶残留，却无法确认外面的东西是否还在，额外的灯油只够一刻钟。"
+category = "实践"
+pathway = "sun"
+sequence = 8
+condition = { "pathways" = ["sun"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+requires = { abilities_any = ["祈光照明"] }
+text = "祈光清除门槛残留并承认光的范围"
+risk = "付出灵性与精力；没有达成目标仍会留下真实行动与代价。"
+cost = { "spirituality" = 3, "cash" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["守护", "净化"], "cluster" = "太阳·祈光人·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["祈光职责"], "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "门边的残留散去，值守者在光下完成换班；你仍提醒他们外面的黑暗没有消失。"
+effects = [{ "stats" = { "疲劳" = 2 }, "contribution" = { "faction-sun" = 2 } }]
+facts = []
+
+[events.choices.failure]
+text = "残留只被压退半步，你一直守在门边；换班推迟，有限的光仍照着真实的威胁。"
+effects = [{ "stats" = { "疲劳" = 7, "生命" = -2 }, "clues" = ["漏光的值夜室：保留实际失败记录供复盘；未宣称目标已经达成。"] }]
+facts = []
+
+[[events.choices]]
+text = "谎称四周绝对安全后违约离开"
+risk = "已知将背弃前约或造成实害，收益不会抹去扮演冲突。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "太阳·祈光人·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["祈光职责"] }]
+
+[events.choices.success]
+text = "你得到了眼前的便利，却实际做出了所选择的背弃。受影响的人留下记录，今后的解释无法取消此事。"
+effects = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sun" = -3 }, "heat" = 3 }]
+facts = []
+
+[[events.choices]]
+text = "支付联络费用并原地等候合适接手人"
+cost = { "cash" = 6 }
+facts = []
+
+[events.choices.success]
+text = "你支付联络费并原地等候接手，没有撤回原先的约定。问题仍未处理，这一天没有被记成完成过职责的证明。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 独立支持第二条守则，避免同一事实同时命中后只记录第一条。
+[[events.choices]]
+requires = { abilities_any = ["祈光照明"] }
+text = "说明祈光边界并守约处理眼前残留"
+cost = { "spirituality" = 4, "cash" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 40 }
+facts = [{ "tags" = ["净化", "确认自我"], "cluster" = "太阳·祈光人·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["祈光职责"], "target_rank" = "凡人" }]
+[events.choices.success]
+text = "你祈求并施下有限的光，处理眼前辨明的残留。你说明仍有未知风险，没有把自身冒充回应一切的太阳。"
+effects = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 1 } }]
+facts = []
+[events.choices.failure]
+text = "残留尚未尽除，你持续施下有限的光并说明边界。祈求没有换来彻底成功，也没有让你取消自己的守候。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -1 } }]
+facts = []
+
+[[events]]
+id = "sun-8-p2"
+title = "拒绝跪下的旅客"
+text = "临时避难处收留了一名拒绝祈祷的旅客，他衣上沾着墓道里的寒意。你已答应先照亮出口再谈信仰，同来的信徒却要求把他留在门外。你能施加短暂祝福，却没有辨认全部诅咒的本领，旅客正攥着通往大路的地图。"
+category = "实践"
+pathway = "sun"
+sequence = 8
+condition = { "pathways" = ["sun"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+requires = { abilities_any = ["祈光照明"] }
+text = "照亮出口并为旅客祈光驱散寒意"
+risk = "付出灵性与精力；没有达成目标仍会留下真实行动与代价。"
+cost = { "spirituality" = 3, "cash" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["守护", "净化"], "cluster" = "太阳·祈光人·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["祈光职责"], "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "旅客在微光中离开危险的门廊；你没有称自己无所不能，也没有把祝福当作改信证明。"
+effects = [{ "stats" = { "疲劳" = 3 }, "region_state" = { "秩序" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "祈光没能彻底驱除寒意，你仍守住亮着的出口；旅客只得等待更有经验的人接手。"
+effects = [{ "stats" = { "疲劳" = 7, "生命" = -2 }, "clues" = ["拒绝跪下的旅客：保留实际失败记录供复盘；未宣称目标已经达成。"] }]
+facts = []
+
+[[events.choices]]
+text = "假称旅客毫无危险并撤去应许之光"
+risk = "已知将背弃前约或造成实害，收益不会抹去扮演冲突。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "太阳·祈光人·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["祈光职责"] }]
+
+[events.choices.success]
+text = "你得到了眼前的便利，却实际做出了所选择的背弃。受影响的人留下记录，今后的解释无法取消此事。"
+effects = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sun" = -3 }, "heat" = 3 }]
+facts = []
+
+[[events.choices]]
+text = "支付联络费用并原地等候合适接手人"
+cost = { "cash" = 6 }
+facts = []
+
+[events.choices.success]
+text = "你支付联络费并原地等候接手，没有撤回原先的约定。问题仍未处理，这一天没有被记成完成过职责的证明。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 独立支持第二条守则，避免同一事实同时命中后只记录第一条。
+[[events.choices]]
+requires = { abilities_any = ["祈光照明"] }
+text = "说明祈光边界并守约处理眼前残留"
+cost = { "spirituality" = 4, "cash" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 40 }
+facts = [{ "tags" = ["净化", "确认自我"], "cluster" = "太阳·祈光人·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["祈光职责"], "target_rank" = "凡人" }]
+[events.choices.success]
+text = "你祈求并施下有限的光，处理眼前辨明的残留。你说明仍有未知风险，没有把自身冒充回应一切的太阳。"
+effects = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 1 } }]
+facts = []
+[events.choices.failure]
+text = "残留尚未尽除，你持续施下有限的光并说明边界。祈求没有换来彻底成功，也没有让你取消自己的守候。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -1 } }]
+facts = []
+
+[[events]]
+id = "sun-8-p3"
+title = "多烧掉的一盏灯"
+text = "雨水灌进地下储藏室，你答应替守夜人照看受残留侵扰的药箱，直到搬运结束。祈光已让手指发烫，上层的会计却催你收钱签下安全证明。还有一只箱子在黑暗里轻轻敲动，你无法保证下一次祈求足以压住它。"
+category = "实践"
+pathway = "sun"
+sequence = 8
+condition = { "pathways" = ["sun"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+requires = { abilities_any = ["祈光照明"] }
+text = "留下祈光守住药箱并说明能力边界"
+risk = "付出灵性与精力；没有达成目标仍会留下真实行动与代价。"
+cost = { "spirituality" = 3, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["守护", "净化"], "cluster" = "太阳·祈光人·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["祈光职责"], "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "最后一箱被搬进光里，你付出了额外灵性；签单上仍留着必须复查的字样。"
+effects = [{ "stats" = { "现金" = -24, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "箱内的敲击没有停止，你只能缩小光圈守住门口；额外损耗由你自己承担。"
+effects = [{ "stats" = { "疲劳" = 7, "生命" = -2 }, "clues" = ["多烧掉的一盏灯：保留实际失败记录供复盘；未宣称目标已经达成。"] }]
+facts = []
+
+[[events.choices]]
+text = "收钱虚报全部净化后背弃守候约定"
+risk = "已知将背弃前约或造成实害，收益不会抹去扮演冲突。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "太阳·祈光人·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["祈光职责"] }]
+
+[events.choices.success]
+text = "你得到了眼前的便利，却实际做出了所选择的背弃。受影响的人留下记录，今后的解释无法取消此事。"
+effects = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sun" = -3 }, "heat" = 3 }]
+facts = []
+
+[[events.choices]]
+text = "支付联络费用并原地等候合适接手人"
+cost = { "cash" = 6 }
+facts = []
+
+[events.choices.success]
+text = "你支付联络费并原地等候接手，没有撤回原先的约定。问题仍未处理，这一天没有被记成完成过职责的证明。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 独立支持第二条守则，避免同一事实同时命中后只记录第一条。
+[[events.choices]]
+requires = { abilities_any = ["祈光照明"] }
+text = "说明祈光边界并守约处理眼前残留"
+cost = { "spirituality" = 4, "cash" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 40 }
+facts = [{ "tags" = ["净化", "确认自我"], "cluster" = "太阳·祈光人·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["祈光职责"], "target_rank" = "凡人" }]
+[events.choices.success]
+text = "你祈求并施下有限的光，处理眼前辨明的残留。你说明仍有未知风险，没有把自身冒充回应一切的太阳。"
+effects = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 1 } }]
+facts = []
+[events.choices.failure]
+text = "残留尚未尽除，你持续施下有限的光并说明边界。祈求没有换来彻底成功，也没有让你取消自己的守候。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -1 } }]
+facts = []
+
+[[events]]
+id = "sun-7-p1"
+title = "病舍的圣水"
+text = "病舍收下了从旧墓边救回的工人，他们的床脚反复浮出淡灰指印。医生请你处理已经确认的灵性残留，你也答应逐床复查，不干涉普通医治。捐款人却想看一场宣告全体痊愈的仪式，好在午后的报纸上刊出名字。"
+category = "实践"
+pathway = "sun"
+sequence = 7
+condition = { "pathways" = ["sun"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "履行委托逐床净化并复查残留"
+risk = "付出灵性与精力；没有达成目标仍会留下真实行动与代价。"
+cost = { "spirituality" = 3, "cash" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["履行神职", "净化"], "cluster" = "太阳·太阳神官·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["神职委托"], "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "床脚的指印消退，医生继续治疗普通伤病；神术回应了委托，没冒领医学的功劳。"
+effects = [{ "stats" = { "疲劳" = 2 }, "contribution" = { "faction-sun" = 2 } }]
+facts = []
+
+[events.choices.failure]
+text = "一张床下仍有残留，你按约完成其余复查；医护关闭了那间病房，病人尚未痊愈。"
+effects = [{ "stats" = { "疲劳" = 7, "生命" = -2 }, "clues" = ["病舍的圣水：保留实际失败记录供复盘；未宣称目标已经达成。"] }]
+facts = []
+
+[[events.choices]]
+text = "虚报痊愈并毁约放弃剩余病床"
+risk = "已知将背弃前约或造成实害，收益不会抹去扮演冲突。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "太阳·太阳神官·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["神职委托"] }]
+
+[events.choices.success]
+text = "你得到了眼前的便利，却实际做出了所选择的背弃。受影响的人留下记录，今后的解释无法取消此事。"
+effects = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sun" = -3 }, "heat" = 3 }]
+facts = []
+
+[[events.choices]]
+text = "支付联络费用并原地等候合适接手人"
+cost = { "cash" = 6 }
+facts = []
+
+[events.choices.success]
+text = "你支付联络费并原地等候接手，没有撤回原先的约定。问题仍未处理，这一天没有被记成完成过职责的证明。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 独立支持第二条守则，避免同一事实同时命中后只记录第一条。
+[[events.choices]]
+text = "依神职履约施术并安排后续复查"
+cost = { "spirituality" = 4, "cash" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 40 }
+facts = [{ "tags" = ["履行神职", "履约"], "cluster" = "太阳·太阳神官·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["神职委托"], "target_rank" = "凡人" }]
+[events.choices.success]
+text = "你履行接下的神职，施术后把仍需复查的部分留给接手者。传道以真实的服务结束，没有凭空多出改信者。"
+effects = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 1 } }]
+facts = []
+[events.choices.failure]
+text = "施术没能处理全部残留，你仍履行了这次神职并安排后续复查。尚未完成的部分公开保留，没有伪称痊愈。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -1 } }]
+facts = []
+
+[[events]]
+id = "sun-7-p2"
+title = "门外的异教徒"
+text = "小礼拜堂外，一支不肯参加祷告的商队带来了受污染的帆布。你接过了净化委托，约定不以改信作为条件。执事要求先关门传道，等他们交出旧圣徽再动手。帆布下面已有灰色火苗，门边的孩子把脸藏进母亲的袖口。"
+category = "实践"
+pathway = "sun"
+sequence = 7
+condition = { "pathways" = ["sun"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "依约施放圣光并说明净化的职责"
+risk = "付出灵性与精力；没有达成目标仍会留下真实行动与代价。"
+cost = { "spirituality" = 3, "cash" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["履行神职", "净化"], "cluster" = "太阳·太阳神官·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["神职委托"], "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "帆布上的异火熄灭，商队收回货物；你完成了神官的工作，没有取得他们的信仰。"
+effects = [{ "stats" = { "疲劳" = 3 }, "region_state" = { "秩序" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "圣光没能驱尽残留，你仍完成了隔离与施术；商队留下等待，执事对你更加不满。"
+effects = [{ "stats" = { "疲劳" = 7, "生命" = -2 }, "clues" = ["门外的异教徒：保留实际失败记录供复盘；未宣称目标已经达成。"] }]
+facts = []
+
+[[events.choices]]
+text = "谎称帆布无害以毁约逼迫商队改信"
+risk = "已知将背弃前约或造成实害，收益不会抹去扮演冲突。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "太阳·太阳神官·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["神职委托"] }]
+
+[events.choices.success]
+text = "你得到了眼前的便利，却实际做出了所选择的背弃。受影响的人留下记录，今后的解释无法取消此事。"
+effects = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sun" = -3 }, "heat" = 3 }]
+facts = []
+
+[[events.choices]]
+text = "支付联络费用并原地等候合适接手人"
+cost = { "cash" = 6 }
+facts = []
+
+[events.choices.success]
+text = "你支付联络费并原地等候接手，没有撤回原先的约定。问题仍未处理，这一天没有被记成完成过职责的证明。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 独立支持第二条守则，避免同一事实同时命中后只记录第一条。
+[[events.choices]]
+text = "依神职履约施术并安排后续复查"
+cost = { "spirituality" = 4, "cash" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 40 }
+facts = [{ "tags" = ["履行神职", "履约"], "cluster" = "太阳·太阳神官·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["神职委托"], "target_rank" = "凡人" }]
+[events.choices.success]
+text = "你履行接下的神职，施术后把仍需复查的部分留给接手者。传道以真实的服务结束，没有凭空多出改信者。"
+effects = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 1 } }]
+facts = []
+[events.choices.failure]
+text = "施术没能处理全部残留，你仍履行了这次神职并安排后续复查。尚未完成的部分公开保留，没有伪称痊愈。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -1 } }]
+facts = []
+
+[[events]]
+id = "sun-7-p3"
+title = "烧毁的祭桌"
+text = "一次清理之后，祭桌上的旧木纹仍在渗出黑液。你曾答应在净化结束前看守这里，并记录未处理的部分。主管现在要你签字离开，好让礼拜照常举行。你已耗去不少灵性，继续施术会耽误受雇的晚间工作。"
+category = "实践"
+pathway = "sun"
+sequence = 7
+condition = { "pathways" = ["sun"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "继续承担神职并依约处理渗出残留"
+risk = "付出灵性与精力；没有达成目标仍会留下真实行动与代价。"
+cost = { "spirituality" = 3, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["履行神职", "净化"], "cluster" = "太阳·太阳神官·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["神职委托"], "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "黑液停止渗出，礼拜延后开放；你失去了晚间报酬，却交回一份真实的处理记录。"
+effects = [{ "stats" = { "现金" = -24, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "净化没有根除黑液，你按约守住了封锁线；礼拜取消，误工损失没有人替你承担。"
+effects = [{ "stats" = { "疲劳" = 7, "生命" = -2 }, "clues" = ["烧毁的祭桌：保留实际失败记录供复盘；未宣称目标已经达成。"] }]
+facts = []
+
+[[events.choices]]
+text = "签下虚假清洁证明并放弃看守义务"
+risk = "已知将背弃前约或造成实害，收益不会抹去扮演冲突。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "太阳·太阳神官·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["神职委托"] }]
+
+[events.choices.success]
+text = "你得到了眼前的便利，却实际做出了所选择的背弃。受影响的人留下记录，今后的解释无法取消此事。"
+effects = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sun" = -3 }, "heat" = 3 }]
+facts = []
+
+[[events.choices]]
+text = "支付联络费用并原地等候合适接手人"
+cost = { "cash" = 6 }
+facts = []
+
+[events.choices.success]
+text = "你支付联络费并原地等候接手，没有撤回原先的约定。问题仍未处理，这一天没有被记成完成过职责的证明。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 独立支持第二条守则，避免同一事实同时命中后只记录第一条。
+[[events.choices]]
+text = "依神职履约施术并安排后续复查"
+cost = { "spirituality" = 4, "cash" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 40 }
+facts = [{ "tags" = ["履行神职", "履约"], "cluster" = "太阳·太阳神官·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["神职委托"], "target_rank" = "凡人" }]
+[events.choices.success]
+text = "你履行接下的神职，施术后把仍需复查的部分留给接手者。传道以真实的服务结束，没有凭空多出改信者。"
+effects = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 1 } }]
+facts = []
+[events.choices.failure]
+text = "施术没能处理全部残留，你仍履行了这次神职并安排后续复查。尚未完成的部分公开保留，没有伪称痊愈。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -1 } }]
+facts = []
+
+[[events]]
+id = "sun-6-p1"
+title = "两份不同的契约"
+text = "仓库双方拿来两份字迹相近的契约，一份写按箱赔付，一份写按重量赔付。你已承诺解释每条差异并保留双方复核权。货车在门口等待，其中一方悄悄递来加急费，希望你直接盖章。受损货物还放在称重台上。"
+category = "实践"
+pathway = "sun"
+sequence = 6
+condition = { "pathways" = ["sun"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "核验货物并依约解释条款后立约"
+risk = "付出灵性与精力；没有达成目标仍会留下真实行动与代价。"
+cost = { "spirituality" = 3, "cash" = 0 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["立约", "验证"], "cluster" = "太阳·公证人·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["公证事务"], "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "双方看见了差异，按复核后的重量签下新约；你的签名也保留了承诺的复核责任。"
+effects = [{ "stats" = { "疲劳" = 2 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-5-ritual"] }]
+facts = []
+
+[events.choices.failure]
+text = "双方仍谈不拢赔付，你完成核验并提供了清楚的立约文本；没有为促成交易伪证。"
+effects = [{ "stats" = { "疲劳" = 7, "生命" = -2 }, "clues" = ["两份不同的契约：保留实际失败记录供复盘；未宣称目标已经达成。"], "unlock_projects" = ["sun-5-ritual"] }]
+facts = []
+
+[[events.choices]]
+text = "收加急费伪证同意并暗换赔付条款"
+risk = "已知将背弃前约或造成实害，收益不会抹去扮演冲突。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "太阳·公证人·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["公证事务"] }]
+
+[events.choices.success]
+text = "你得到了眼前的便利，却实际做出了所选择的背弃。受影响的人留下记录，今后的解释无法取消此事。"
+effects = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sun" = -3 }, "heat" = 3 }]
+facts = []
+
+[[events.choices]]
+text = "支付联络费用并原地等候合适接手人"
+cost = { "cash" = 6 }
+facts = []
+
+[events.choices.success]
+text = "你支付联络费并原地等候接手，没有撤回原先的约定。问题仍未处理，这一天没有被记成完成过职责的证明。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 独立支持第二条守则，避免同一事实同时命中后只记录第一条。
+[[events.choices]]
+text = "依见证前约逐条说明并重写知情契约"
+cost = { "spirituality" = 4, "cash" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 40 }
+facts = [{ "tags" = ["立约", "履约"], "cluster" = "太阳·公证人·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["公证事务"], "target_rank" = "凡人" }]
+[events.choices.success]
+text = "你依约解释条款并重写立约文本，双方仍可拒签。自己的说明义务没有藏在印章之后，责任留在同一张纸上。"
+effects = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 1 } }]
+facts = []
+[events.choices.failure]
+text = "双方没有接受新的文本，你依约完成说明并提供了可核查的立约方案。没有成交并未取消已履行的见证义务。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -1 } }]
+facts = []
+
+[[events]]
+id = "sun-6-p2"
+title = "封口条款"
+text = "一位雇主请你见证保密协议，雇员却不识其中几种古语。你已答应逐条解释并允许他拒签。雇主声称那些文字只表示礼貌，催你把手按在印章上。你认出了追加赔偿的字句，但还需核验它们是否和前页相冲突。"
+category = "实践"
+pathway = "sun"
+sequence = 6
+condition = { "pathways" = ["sun"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "核验古语并履行解释义务再拟契约"
+risk = "付出灵性与精力；没有达成目标仍会留下真实行动与代价。"
+cost = { "spirituality" = 3, "cash" = 0 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["立约", "验证"], "cluster" = "太阳·公证人·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["公证事务"], "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "雇员听懂了条款，双方选择删去争议部分再签；见证没有替任何一方决定服从。"
+effects = [{ "stats" = { "疲劳" = 3 }, "region_state" = { "秩序" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "冲突条文未能查清，你仍履行解释并整理立约草案；雇主取消了这次委托。"
+effects = [{ "stats" = { "疲劳" = 7, "生命" = -2 }, "clues" = ["封口条款：保留实际失败记录供复盘；未宣称目标已经达成。"] }]
+facts = []
+
+[[events.choices]]
+text = "伪称古语无关紧要并偷偷保留重罚"
+risk = "已知将背弃前约或造成实害，收益不会抹去扮演冲突。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "太阳·公证人·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["公证事务"] }]
+
+[events.choices.success]
+text = "你得到了眼前的便利，却实际做出了所选择的背弃。受影响的人留下记录，今后的解释无法取消此事。"
+effects = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sun" = -3 }, "heat" = 3 }]
+facts = []
+
+[[events.choices]]
+text = "支付联络费用并原地等候合适接手人"
+cost = { "cash" = 6 }
+facts = []
+
+[events.choices.success]
+text = "你支付联络费并原地等候接手，没有撤回原先的约定。问题仍未处理，这一天没有被记成完成过职责的证明。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 独立支持第二条守则，避免同一事实同时命中后只记录第一条。
+[[events.choices]]
+text = "依见证前约逐条说明并重写知情契约"
+cost = { "spirituality" = 4, "cash" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 40 }
+facts = [{ "tags" = ["立约", "履约"], "cluster" = "太阳·公证人·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["公证事务"], "target_rank" = "凡人" }]
+[events.choices.success]
+text = "你依约解释条款并重写立约文本，双方仍可拒签。自己的说明义务没有藏在印章之后，责任留在同一张纸上。"
+effects = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 1 } }]
+facts = []
+[events.choices.failure]
+text = "双方没有接受新的文本，你依约完成说明并提供了可核查的立约方案。没有成交并未取消已履行的见证义务。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -1 } }]
+facts = []
+
+[[events]]
+id = "sun-6-p3"
+title = "印章指向自己"
+text = "你见证的一份供货约今天触发复核条款，买方已搬来发霉的粮食。你曾签名承担证据保管和说明义务，卖方却愿付钱让你把旧记录改成另一批货。复核会使同行怀疑你的初次判断，也可能让仓库停业数日。"
+category = "实践"
+pathway = "sun"
+sequence = 6
+condition = { "pathways" = ["sun"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "保留旧证并按前约核验重订赔付契约"
+risk = "付出灵性与精力；没有达成目标仍会留下真实行动与代价。"
+cost = { "spirituality" = 3, "cash" = 12 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["立约", "验证"], "cluster" = "太阳·公证人·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["公证事务"], "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "复核记录公开了最初遗漏，双方重订赔付约；你承担了见证人的责任和名誉损失。"
+effects = [{ "stats" = { "现金" = -24, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "独立样本不足以判定全部损失，你仍交出了原件并拟定复核条款，没有暗换旧约。"
+effects = [{ "stats" = { "疲劳" = 7, "生命" = -2 }, "clues" = ["印章指向自己：保留实际失败记录供复盘；未宣称目标已经达成。"] }]
+facts = []
+
+[[events.choices]]
+text = "伪造货批记录背弃自身签名义务"
+risk = "已知将背弃前约或造成实害，收益不会抹去扮演冲突。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "太阳·公证人·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["公证事务"] }]
+
+[events.choices.success]
+text = "你得到了眼前的便利，却实际做出了所选择的背弃。受影响的人留下记录，今后的解释无法取消此事。"
+effects = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sun" = -3 }, "heat" = 3 }]
+facts = []
+
+[[events.choices]]
+text = "支付联络费用并原地等候合适接手人"
+cost = { "cash" = 6 }
+facts = []
+
+[events.choices.success]
+text = "你支付联络费并原地等候接手，没有撤回原先的约定。问题仍未处理，这一天没有被记成完成过职责的证明。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 独立支持第二条守则，避免同一事实同时命中后只记录第一条。
+[[events.choices]]
+text = "依见证前约逐条说明并重写知情契约"
+cost = { "spirituality" = 4, "cash" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 40 }
+facts = [{ "tags" = ["立约", "履约"], "cluster" = "太阳·公证人·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["公证事务"], "target_rank" = "凡人" }]
+[events.choices.success]
+text = "你依约解释条款并重写立约文本，双方仍可拒签。自己的说明义务没有藏在印章之后，责任留在同一张纸上。"
+effects = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 1 } }]
+facts = []
+[events.choices.failure]
+text = "双方没有接受新的文本，你依约完成说明并提供了可核查的立约方案。没有成交并未取消已履行的见证义务。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -1 } }]
+facts = []
+
+[[events]]
+id = "sun-5-p1"
+title = "粮仓中的光柱"
+text = "粮仓深处出现一团啃食影子的污秽，外层粮袋尚未被它碰到。守仓人请你限定光柱，只处理标出的角落，你已经应允。整座仓库焚毁会更快，却会使附近街区断粮。搬运工还留在走廊里，等你决定照向哪里。"
+category = "实践"
+pathway = "sun"
+sequence = 5
+condition = { "pathways" = ["sun"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "收束神圣之光并守住应许的粮道"
+risk = "付出灵性与精力；没有达成目标仍会留下真实行动与代价。"
+cost = { "spirituality" = 7, "cash" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["净化", "守护"], "cluster" = "太阳·光之祭司·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["光祭庇护"], "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "污秽在限定的光柱里消散，搬运工保住粮道；祭司留下的光没有越过约定边界。"
+effects = [{ "stats" = { "疲劳" = 2 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-4-search", "sun-4-ritual"] }]
+facts = []
+
+[events.choices.failure]
+text = "污秽退向梁柱，你仍维持限定施术保护搬运者；一批粮食被封存，净化尚未完成。"
+effects = [{ "stats" = { "疲劳" = 7, "生命" = -2 }, "clues" = ["粮仓中的光柱：保留实际失败记录供复盘；未宣称目标已经达成。"], "unlock_projects" = ["sun-4-search", "sun-4-ritual"] }]
+facts = []
+
+[[events.choices]]
+text = "背弃范围约定让烈光焚毁整座粮仓"
+risk = "已知将背弃前约或造成实害，收益不会抹去扮演冲突。"
+facts = [{ "tags" = ["播撒灾祸", "违约"], "cluster" = "太阳·光之祭司·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["光祭庇护"] }]
+
+[events.choices.success]
+text = "你得到了眼前的便利，却实际做出了所选择的背弃。受影响的人留下记录，今后的解释无法取消此事。"
+effects = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sun" = -3 }, "heat" = 3, "region_state" = { "供应" = -4, "秩序" = -3 } }]
+facts = []
+
+[[events.choices]]
+text = "支付联络费用并原地等候合适接手人"
+cost = { "cash" = 6 }
+facts = []
+
+[events.choices.success]
+text = "你支付联络费并原地等候接手，没有撤回原先的约定。问题仍未处理，这一天没有被记成完成过职责的证明。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 独立支持第二条守则，避免同一事实同时命中后只记录第一条。
+[[events.choices]]
+text = "按既定庇护义务收束光线继续净化"
+cost = { "spirituality" = 8, "cash" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60 }
+facts = [{ "tags" = ["净化", "履行神职"], "cluster" = "太阳·光之祭司·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["光祭庇护"], "target_rank" = "凡人" }]
+[events.choices.success]
+text = "你让净化回应已承担的神职，并收束实际施术范围。仍需处理的部分留有记录，承诺没有随着光柱消散。"
+effects = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 1 } }]
+facts = []
+[events.choices.failure]
+text = "净化暂时未能结束威胁，你仍以受控的光回应职责。现场需要继续看守，你没有用祭司身份取消庇护承诺。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -1 } }]
+facts = []
+
+[[events]]
+id = "sun-5-p2"
+title = "荒野队尾的呼声"
+text = "夜路上，领队发现队尾一名异教徒身后多出一串脚印。出发前你答应光环覆盖所有同行者，护卫却要你撤掉他身边的光以引出追踪者。前方的石屋还很远，扩张烈光可能同时灼伤队伍，你必须决定光环的边界。"
+category = "实践"
+pathway = "sun"
+sequence = 5
+condition = { "pathways" = ["sun"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "以受控光环净化追踪残留并护送队尾"
+risk = "付出灵性与精力；没有达成目标仍会留下真实行动与代价。"
+cost = { "spirituality" = 7, "cash" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["净化", "守护"], "cluster" = "太阳·光之祭司·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["光祭庇护"], "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "多余的脚印消散，队伍在窄光环中继续前进；你履行了祭司的庇护，没有得到欢呼。"
+effects = [{ "stats" = { "疲劳" = 3 }, "region_state" = { "秩序" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "追踪没有结束，你以光环挡住最接近的残留；队伍停下等待，全部人仍在保护内。"
+effects = [{ "stats" = { "疲劳" = 7, "生命" = -2 }, "clues" = ["荒野队尾的呼声：保留实际失败记录供复盘；未宣称目标已经达成。"] }]
+facts = []
+
+[[events.choices]]
+text = "毁约撤光再无差别灼烧整片撤离地"
+risk = "已知将背弃前约或造成实害，收益不会抹去扮演冲突。"
+facts = [{ "tags" = ["播撒灾祸", "违约"], "cluster" = "太阳·光之祭司·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["光祭庇护"] }]
+
+[events.choices.success]
+text = "你得到了眼前的便利，却实际做出了所选择的背弃。受影响的人留下记录，今后的解释无法取消此事。"
+effects = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sun" = -3 }, "heat" = 3, "region_state" = { "供应" = -4, "秩序" = -3 } }]
+facts = []
+
+[[events.choices]]
+text = "支付联络费用并原地等候合适接手人"
+cost = { "cash" = 6 }
+facts = []
+
+[events.choices.success]
+text = "你支付联络费并原地等候接手，没有撤回原先的约定。问题仍未处理，这一天没有被记成完成过职责的证明。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 独立支持第二条守则，避免同一事实同时命中后只记录第一条。
+[[events.choices]]
+text = "按既定庇护义务收束光线继续净化"
+cost = { "spirituality" = 8, "cash" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60 }
+facts = [{ "tags" = ["净化", "履行神职"], "cluster" = "太阳·光之祭司·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["光祭庇护"], "target_rank" = "凡人" }]
+[events.choices.success]
+text = "你让净化回应已承担的神职，并收束实际施术范围。仍需处理的部分留有记录，承诺没有随着光柱消散。"
+effects = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 1 } }]
+facts = []
+[events.choices.failure]
+text = "净化暂时未能结束威胁，你仍以受控的光回应职责。现场需要继续看守，你没有用祭司身份取消庇护承诺。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -1 } }]
+facts = []
+
+[[events]]
+id = "sun-5-p3"
+title = "圣坛下的回声"
+text = "你清理过的圣坛下面又响起低语，附近住户拿着当初的庇护承诺来找你。巡守者愿意封住整条街，任你一举焚净。地下还埋着供水管，损坏后整个街区都将无水可用。你能逐段净化，但必须自行支付轮值工人的费用。"
+category = "实践"
+pathway = "sun"
+sequence = 5
+condition = { "pathways" = ["sun"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "承担轮值费用并逐段净化保护住户"
+risk = "付出灵性与精力；没有达成目标仍会留下真实行动与代价。"
+cost = { "spirituality" = 7, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["净化", "守护"], "cluster" = "太阳·光之祭司·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["光祭庇护"], "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "低语退去，供水管仍能使用；住户记得你回来处理了后果，而非只留下炫目的光。"
+effects = [{ "stats" = { "现金" = -24, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "最后一段仍有低语，你已实际清理其余部分并守住水管；轮值费用不会退还。"
+effects = [{ "stats" = { "疲劳" = 7, "生命" = -2 }, "clues" = ["圣坛下的回声：保留实际失败记录供复盘；未宣称目标已经达成。"] }]
+facts = []
+
+[[events.choices]]
+text = "背弃庇护承诺用烈光烧穿整条水管"
+risk = "已知将背弃前约或造成实害，收益不会抹去扮演冲突。"
+facts = [{ "tags" = ["播撒灾祸", "违约"], "cluster" = "太阳·光之祭司·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["光祭庇护"] }]
+
+[events.choices.success]
+text = "你得到了眼前的便利，却实际做出了所选择的背弃。受影响的人留下记录，今后的解释无法取消此事。"
+effects = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sun" = -3 }, "heat" = 3, "region_state" = { "供应" = -4, "秩序" = -3 } }]
+facts = []
+
+[[events.choices]]
+text = "支付联络费用并原地等候合适接手人"
+cost = { "cash" = 6 }
+facts = []
+
+[events.choices.success]
+text = "你支付联络费并原地等候接手，没有撤回原先的约定。问题仍未处理，这一天没有被记成完成过职责的证明。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 独立支持第二条守则，避免同一事实同时命中后只记录第一条。
+[[events.choices]]
+text = "按既定庇护义务收束光线继续净化"
+cost = { "spirituality" = 8, "cash" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60 }
+facts = [{ "tags" = ["净化", "履行神职"], "cluster" = "太阳·光之祭司·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["光祭庇护"], "target_rank" = "凡人" }]
+[events.choices.success]
+text = "你让净化回应已承担的神职，并收束实际施术范围。仍需处理的部分留有记录，承诺没有随着光柱消散。"
+effects = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 1 } }]
+facts = []
+[events.choices.failure]
+text = "净化暂时未能结束威胁，你仍以受控的光回应职责。现场需要继续看守，你没有用祭司身份取消庇护承诺。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -1 } }]
+facts = []
+
+[[events]]
+id = "sun-4-p1"
+title = "圣库墙角的污点"
+text = "圣库墙角长出一片没有边缘的暗斑，库管请你净化并公开查验结果，你以自己的名字答应了。光照过后，暗斑连着本教会旧封存的裂缝。负责人希望你把裂缝说成外来袭击，修补费用便可转嫁给无关的街区。"
+category = "实践"
+pathway = "sun"
+sequence = 4
+condition = { "pathways" = ["sun"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "净化暗斑并以自己名义揭露裂缝来源"
+risk = "付出灵性与精力；没有达成目标仍会留下真实行动与代价。"
+cost = { "spirituality" = 7, "cash" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["净化", "揭露"], "cluster" = "太阳·无暗者·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["无暗查验"], "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "无暗之域照出了旧封存的损伤，你处理残留并签下真实报告，圣库不得不自行维修。"
+effects = [{ "stats" = { "疲劳" = 2 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-3-search", "sun-3-ritual", "sun-throne", "sun-sanctuary"] }]
+facts = []
+
+[events.choices.failure]
+text = "净化暂时压不住裂缝，你仍公开了它的来源并守住自我判断，没有替负责人造假。"
+effects = [{ "stats" = { "疲劳" = 7, "生命" = -2 }, "clues" = ["圣库墙角的污点：保留实际失败记录供复盘；未宣称目标已经达成。"], "unlock_projects" = ["sun-3-search", "sun-3-ritual", "sun-throne", "sun-sanctuary"] }]
+facts = []
+
+[[events.choices]]
+text = "伪称外敌所为背弃公开查验的承诺"
+risk = "已知将背弃前约或造成实害，收益不会抹去扮演冲突。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "太阳·无暗者·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["无暗查验"] }]
+
+[events.choices.success]
+text = "你得到了眼前的便利，却实际做出了所选择的背弃。受影响的人留下记录，今后的解释无法取消此事。"
+effects = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sun" = -3 }, "heat" = 3, "set_flags" = ["太阳：正义践行已违背"] }]
+facts = []
+
+[[events.choices]]
+text = "支付联络费用并原地等候合适接手人"
+cost = { "cash" = 6 }
+facts = []
+
+[events.choices.success]
+text = "你支付联络费并原地等候接手，没有撤回原先的约定。问题仍未处理，这一天没有被记成完成过职责的证明。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 独立支持第二条守则，避免同一事实同时命中后只记录第一条。
+[[events.choices]]
+text = "保留本人情感并继续辨明残留净化"
+cost = { "spirituality" = 8, "cash" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60 }
+facts = [{ "tags" = ["净化", "确认自我"], "cluster" = "太阳·无暗者·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["无暗查验"], "target_rank" = "凡人" }]
+[events.choices.success]
+text = "你辨明并净化外来残留，也承认自己仍记得具体的人。无暗之光没有取走这份情感，承诺仍属于同一个你。"
+effects = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 1 } }]
+facts = []
+[events.choices.failure]
+text = "残留与媒介尚不能完全分开，你已实际施行有限净化。你保留了自己的情感，没有把记忆当成碍眼的污物。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -1 } }]
+facts = []
+
+[[events]]
+id = "sun-4-p2"
+title = "灯里的旧照片"
+text = "受污染的遗物箱里夹着你熟识者的一张旧照片。你已答应保留其中的私人记忆，只净化外来的精神残留。帮手劝你把照片和记录全烧掉，再宣布处理完毕。无暗之域照出了残留的接缝，也让你想起当年没有说完的话。"
+category = "实践"
+pathway = "sun"
+sequence = 4
+condition = { "pathways" = ["sun"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "分辨残留予以净化并公开保留记忆"
+risk = "付出灵性与精力；没有达成目标仍会留下真实行动与代价。"
+cost = { "spirituality" = 7, "cash" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["净化", "揭露"], "cluster" = "太阳·无暗者·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["无暗查验"], "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "外来残留被分开处理，照片仍在封袋中；你向委托人揭明差别，也承认自己的牵挂。"
+effects = [{ "stats" = { "疲劳" = 3 }, "region_state" = { "秩序" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "残留与载体尚不能完全分离，你如实揭明风险并保留照片；情感没有被当成污染烧去。"
+effects = [{ "stats" = { "疲劳" = 7, "生命" = -2 }, "clues" = ["灯里的旧照片：保留实际失败记录供复盘；未宣称目标已经达成。"] }]
+facts = []
+
+[[events.choices]]
+text = "毁去照片再谎报结果背弃保存约定"
+risk = "已知将背弃前约或造成实害，收益不会抹去扮演冲突。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "太阳·无暗者·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["无暗查验"] }]
+
+[events.choices.success]
+text = "你得到了眼前的便利，却实际做出了所选择的背弃。受影响的人留下记录，今后的解释无法取消此事。"
+effects = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sun" = -3 }, "heat" = 3, "set_flags" = ["太阳：正义践行已违背"] }]
+facts = []
+
+[[events.choices]]
+text = "支付联络费用并原地等候合适接手人"
+cost = { "cash" = 6 }
+facts = []
+
+[events.choices.success]
+text = "你支付联络费并原地等候接手，没有撤回原先的约定。问题仍未处理，这一天没有被记成完成过职责的证明。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 独立支持第二条守则，避免同一事实同时命中后只记录第一条。
+[[events.choices]]
+text = "保留本人情感并继续辨明残留净化"
+cost = { "spirituality" = 8, "cash" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60 }
+facts = [{ "tags" = ["净化", "确认自我"], "cluster" = "太阳·无暗者·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["无暗查验"], "target_rank" = "凡人" }]
+[events.choices.success]
+text = "你辨明并净化外来残留，也承认自己仍记得具体的人。无暗之光没有取走这份情感，承诺仍属于同一个你。"
+effects = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 1 } }]
+facts = []
+[events.choices.failure]
+text = "残留与媒介尚不能完全分开，你已实际施行有限净化。你保留了自己的情感，没有把记忆当成碍眼的污物。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -1 } }]
+facts = []
+
+[[events]]
+id = "sun-4-p3"
+title = "没有影子的证人"
+text = "净化之后，一名证人仍说不出自己的姓氏。你答应复查施术范围，并公开任何遗漏。此前的光确实照过他的记忆媒介，负责人却提出把失忆算作原污染的结果。重新接触媒介会让你再次承受低语，也可能揭出自己的失误。"
+category = "实践"
+pathway = "sun"
+sequence = 4
+condition = { "pathways" = ["sun"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "重新净化残留并揭露自己施术的遗漏"
+risk = "付出灵性与精力；没有达成目标仍会留下真实行动与代价。"
+cost = { "spirituality" = 7, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["净化", "揭露"], "cluster" = "太阳·无暗者·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["无暗查验"], "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "媒介中的低语退去，你公开了自己的遗漏并保留证词；光明没有抹掉责任者的名字。"
+effects = [{ "stats" = { "现金" = -24, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "低语没有完全消失，你仍完成有限净化并公开原始记录；承认失误并没有立刻治好证人。"
+effects = [{ "stats" = { "疲劳" = 7, "生命" = -2 }, "clues" = ["没有影子的证人：保留实际失败记录供复盘；未宣称目标已经达成。"] }]
+facts = []
+
+[[events.choices]]
+text = "篡改报告把失忆归罪他人以逃避前约"
+risk = "已知将背弃前约或造成实害，收益不会抹去扮演冲突。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "太阳·无暗者·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["无暗查验"] }]
+
+[events.choices.success]
+text = "你得到了眼前的便利，却实际做出了所选择的背弃。受影响的人留下记录，今后的解释无法取消此事。"
+effects = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sun" = -3 }, "heat" = 3, "set_flags" = ["太阳：正义践行已违背"] }]
+facts = []
+
+[[events.choices]]
+text = "支付联络费用并原地等候合适接手人"
+cost = { "cash" = 6 }
+facts = []
+
+[events.choices.success]
+text = "你支付联络费并原地等候接手，没有撤回原先的约定。问题仍未处理，这一天没有被记成完成过职责的证明。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 独立支持第二条守则，避免同一事实同时命中后只记录第一条。
+[[events.choices]]
+text = "保留本人情感并继续辨明残留净化"
+cost = { "spirituality" = 8, "cash" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60 }
+facts = [{ "tags" = ["净化", "确认自我"], "cluster" = "太阳·无暗者·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["无暗查验"], "target_rank" = "凡人" }]
+[events.choices.success]
+text = "你辨明并净化外来残留，也承认自己仍记得具体的人。无暗之光没有取走这份情感，承诺仍属于同一个你。"
+effects = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 1 } }]
+facts = []
+[events.choices.failure]
+text = "残留与媒介尚不能完全分开，你已实际施行有限净化。你保留了自己的情感，没有把记忆当成碍眼的污物。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -1 } }]
+facts = []
+
+[[events]]
+id = "sun-3-p1"
+title = "同一把量尺"
+text = "受你庇护的商行与外乡车夫争执，双方都承认曾同意公开的赔付准则。商行奉上更多供奉，想让你把这次事故秘密排除在准则之外。你的名字印在最早的约定上，裁断不仅影响钱款，也会决定这套正义是否真的包括你的人。"
+category = "实践"
+pathway = "sun"
+sequence = 3
+condition = { "pathways" = ["sun"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "按已公开准则裁断并承认自身约束"
+risk = "付出灵性与精力；没有达成目标仍会留下真实行动与代价。"
+cost = { "spirituality" = 7, "cash" = 0 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["审判", "执行规则"], "cluster" = "太阳·正义导师·日常应用", "position" = "主导", "scale" = "地区", "intensity" = "一般", "contexts" = ["已公开正义"], "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "商行按准则承担赔付，你也公开了自己的关系；裁断使支持者明白规则同样照向他们。"
+effects = [{ "stats" = { "疲劳" = 2 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-2-search", "sun-2-ritual"] }]
+facts = []
+
+[events.choices.failure]
+text = "证据不足以算清全部赔款，你仍按既有准则作出限定裁断并接受复核，没有暗改标准。"
+effects = [{ "stats" = { "疲劳" = 7, "生命" = -2 }, "clues" = ["同一把量尺：保留实际失败记录供复盘；未宣称目标已经达成。"], "unlock_projects" = ["sun-2-search", "sun-2-ritual"] }]
+facts = []
+
+[[events.choices]]
+text = "伪造例外背弃同一赔付标准的前约"
+risk = "已知将背弃前约或造成实害，收益不会抹去扮演冲突。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "太阳·正义导师·日常应用", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["已公开正义"] }]
+
+[events.choices.success]
+text = "你得到了眼前的便利，却实际做出了所选择的背弃。受影响的人留下记录，今后的解释无法取消此事。"
+effects = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sun" = -3 }, "heat" = 3, "set_flags" = ["太阳：正义践行已违背"] }]
+facts = []
+
+[[events.choices]]
+text = "支付联络费用并原地等候合适接手人"
+cost = { "cash" = 6 }
+facts = []
+
+[events.choices.success]
+text = "你支付联络费并原地等候接手，没有撤回原先的约定。问题仍未处理，这一天没有被记成完成过职责的证明。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 独立支持第二条守则，避免同一事实同时命中后只记录第一条。
+[[events.choices]]
+text = "以公开准则裁断自身应负的那份责任"
+cost = { "spirituality" = 8, "cash" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60 }
+facts = [{ "tags" = ["审判", "确认自我"], "cluster" = "太阳·正义导师·日常应用", "position" = "主导", "scale" = "地区", "intensity" = "一般", "contexts" = ["已公开正义"], "target_rank" = "凡人" }]
+[events.choices.success]
+text = "你按公开准则裁断并承认自己承担的部分。结果没有使每个人满意，但导师没有站到自己宣称的正义之外。"
+effects = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 1 } }]
+facts = []
+[events.choices.failure]
+text = "裁断尚不能解决全部争议，你仍依既有准则审理并承认自身责任。证据的不足没有成为背弃前约的借口。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -1 } }]
+facts = []
+
+[[events]]
+id = "sun-3-p2"
+title = "正义光环的门槛"
+text = "一名没有袭击居民的亡者信使带来撤离名单，却被你的正义光环逼在门外。你的公开准则允许无害信使递交证据，也已对护送人作出承诺。有人建议把名单上的风险全部归给他，免得承认自己的力量需要收束。"
+category = "实践"
+pathway = "sun"
+sequence = 3
+condition = { "pathways" = ["sun"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "依据前约收束光环后审理实际争议"
+risk = "付出灵性与精力；没有达成目标仍会留下真实行动与代价。"
+cost = { "spirituality" = 7, "cash" = 0 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["审判", "执行规则"], "cluster" = "太阳·正义导师·角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["已公开正义"], "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你依准则让证据进入裁断，关闭不适用的光环；这没有迫使你把一切亡者认作无害。"
+effects = [{ "stats" = { "疲劳" = 3 }, "region_state" = { "秩序" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "信使的证据仍不能证明名单完整，你作出限定裁断并记录自己的义务，没有临时换准则。"
+effects = [{ "stats" = { "疲劳" = 7, "生命" = -2 }, "clues" = ["正义光环的门槛：保留实际失败记录供复盘；未宣称目标已经达成。"] }]
+facts = []
+
+[[events.choices]]
+text = "伪造罪名毁约把信使逐出证据程序"
+risk = "已知将背弃前约或造成实害，收益不会抹去扮演冲突。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "太阳·正义导师·角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["已公开正义"] }]
+
+[events.choices.success]
+text = "你得到了眼前的便利，却实际做出了所选择的背弃。受影响的人留下记录，今后的解释无法取消此事。"
+effects = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sun" = -3 }, "heat" = 3, "set_flags" = ["太阳：正义践行已违背"] }]
+facts = []
+
+[[events.choices]]
+text = "支付联络费用并原地等候合适接手人"
+cost = { "cash" = 6 }
+facts = []
+
+[events.choices.success]
+text = "你支付联络费并原地等候接手，没有撤回原先的约定。问题仍未处理，这一天没有被记成完成过职责的证明。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 独立支持第二条守则，避免同一事实同时命中后只记录第一条。
+[[events.choices]]
+text = "以公开准则裁断自身应负的那份责任"
+cost = { "spirituality" = 8, "cash" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60 }
+facts = [{ "tags" = ["审判", "确认自我"], "cluster" = "太阳·正义导师·角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["已公开正义"], "target_rank" = "凡人" }]
+[events.choices.success]
+text = "你按公开准则裁断并承认自己承担的部分。结果没有使每个人满意，但导师没有站到自己宣称的正义之外。"
+effects = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 1 } }]
+facts = []
+[events.choices.failure]
+text = "裁断尚不能解决全部争议，你仍依既有准则审理并承认自身责任。证据的不足没有成为背弃前约的借口。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -1 } }]
+facts = []
+
+[[events]]
+id = "sun-3-p3"
+title = "自己的赔付单"
+text = "一次受你认可的裁断损坏了居民的避难屋。你早已公开承诺，对自身裁断造成的附带损失同样承担赔付。信徒愿意把账单藏起来，称导师不能受凡人的索偿。居民却带来了照片和当日记录，等待你再一次解释自己的正义。"
+category = "实践"
+pathway = "sun"
+sequence = 3
+condition = { "pathways" = ["sun"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "按自身准则裁断赔偿并承担个人份额"
+risk = "付出灵性与精力；没有达成目标仍会留下真实行动与代价。"
+cost = { "spirituality" = 7, "cash" = 12 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["审判", "执行规则"], "cluster" = "太阳·正义导师·承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["已公开正义"], "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你把自己的份额写入赔付单，执行了同一标准；没有人因此相信你永远不会再犯错。"
+effects = [{ "stats" = { "现金" = -24, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "损失总额仍有争议，你依现有证据裁断并先承担确定部分，没有撤销对自身的约束。"
+effects = [{ "stats" = { "疲劳" = 7, "生命" = -2 }, "clues" = ["自己的赔付单：保留实际失败记录供复盘；未宣称目标已经达成。"] }]
+facts = []
+
+[[events.choices]]
+text = "藏起证据违背此前公开的赔付承诺"
+risk = "已知将背弃前约或造成实害，收益不会抹去扮演冲突。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "太阳·正义导师·承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["已公开正义"] }]
+
+[events.choices.success]
+text = "你得到了眼前的便利，却实际做出了所选择的背弃。受影响的人留下记录，今后的解释无法取消此事。"
+effects = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sun" = -3 }, "heat" = 3, "set_flags" = ["太阳：正义践行已违背"] }]
+facts = []
+
+[[events.choices]]
+text = "支付联络费用并原地等候合适接手人"
+cost = { "cash" = 6 }
+facts = []
+
+[events.choices.success]
+text = "你支付联络费并原地等候接手，没有撤回原先的约定。问题仍未处理，这一天没有被记成完成过职责的证明。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 独立支持第二条守则，避免同一事实同时命中后只记录第一条。
+[[events.choices]]
+text = "以公开准则裁断自身应负的那份责任"
+cost = { "spirituality" = 8, "cash" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60 }
+facts = [{ "tags" = ["审判", "确认自我"], "cluster" = "太阳·正义导师·承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["已公开正义"], "target_rank" = "凡人" }]
+[events.choices.success]
+text = "你按公开准则裁断并承认自己承担的部分。结果没有使每个人满意，但导师没有站到自己宣称的正义之外。"
+effects = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 1 } }]
+facts = []
+[events.choices.failure]
+text = "裁断尚不能解决全部争议，你仍依既有准则审理并承认自身责任。证据的不足没有成为背弃前约的借口。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -1 } }]
+facts = []
+
+[[events]]
+id = "sun-2-p1"
+title = "折返的光路"
+text = "山谷上方的光路出现两个相同出口，救援队已在其中一个出口失去联络。你答应沿真实太阳的指向搜寻，并把仍在原地的人一起带回。化光让路程变得短暂，却没有替你辨认出口。更亮的那一侧传来熟悉但失真的呼唤。"
+category = "实践"
+pathway = "sun"
+sequence = 2
+condition = { "pathways" = ["sun"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "以真实道标探索并守护等待归途的人"
+risk = "付出灵性与精力；没有达成目标仍会留下真实行动与代价。"
+cost = { "spirituality" = 7, "cash" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["探索", "守护"], "cluster" = "太阳·逐光者·日常应用", "position" = "主导", "scale" = "地区", "intensity" = "一般", "contexts" = ["太阳道标"], "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你沿真实指向找到队伍并留下回程标记；重组身体时仍记得那些等待者的名字。"
+effects = [{ "stats" = { "疲劳" = 2 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-1-ritual", "sun-1-search"] }]
+facts = []
+
+[events.choices.failure]
+text = "光路仍未完全辨清，你已实际探索并维持撤退掩护；众人留在安全节点等待下一次尝试。"
+effects = [{ "stats" = { "疲劳" = 7, "生命" = -2 }, "clues" = ["折返的光路：保留实际失败记录供复盘；未宣称目标已经达成。"], "unlock_projects" = ["sun-1-ritual", "sun-1-search"] }]
+facts = []
+
+[[events.choices]]
+text = "制造假道标骗走队员并背弃回程约定"
+risk = "已知将背弃前约或造成实害，收益不会抹去扮演冲突。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "太阳·逐光者·日常应用", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳道标"] }]
+
+[events.choices.success]
+text = "你得到了眼前的便利，却实际做出了所选择的背弃。受影响的人留下记录，今后的解释无法取消此事。"
+effects = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sun" = -3 }, "heat" = 3, "set_flags" = ["太阳：正义践行已违背"] }]
+facts = []
+
+[[events.choices]]
+text = "支付联络费用并原地等候合适接手人"
+cost = { "cash" = 6 }
+facts = []
+
+[events.choices.success]
+text = "你支付联络费并原地等候接手，没有撤回原先的约定。问题仍未处理，这一天没有被记成完成过职责的证明。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 独立支持第二条守则，避免同一事实同时命中后只记录第一条。
+[[events.choices]]
+text = "依据核心记忆探索并履行回程承诺"
+cost = { "spirituality" = 8, "cash" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60 }
+facts = [{ "tags" = ["探索", "确认自我"], "cluster" = "太阳·逐光者·日常应用", "position" = "主导", "scale" = "地区", "intensity" = "一般", "contexts" = ["太阳道标"], "target_rank" = "凡人" }]
+[events.choices.success]
+text = "你沿真实指向探索，把核心记忆留作回程依据。目的地未被更耀眼的光替换，返回时仍记得自己为何出发。"
+effects = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 1 } }]
+facts = []
+[events.choices.failure]
+text = "这次探索仍未找到完整通路，你以核心记忆维持方向并按约返回。短暂化光没有取消那个答应回来的人。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -1 } }]
+facts = []
+
+[[events]]
+id = "sun-2-p2"
+title = "耀眼的捷径"
+text = "两处受灾点都能看见你的光，一处靠近主路，另一处被残留的神术遮住。你先前答应查明后者的归路，助手却提议只去容易被看见的地方，再把远处的光说成你已到达的证明。那段核心记忆在道标里清晰得令人疼痛。"
+category = "实践"
+pathway = "sun"
+sequence = 2
+condition = { "pathways" = ["sun"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "守住核心记忆探索被遮挡的救援路线"
+risk = "付出灵性与精力；没有达成目标仍会留下真实行动与代价。"
+cost = { "spirituality" = 7, "cash" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["探索", "守护"], "cluster" = "太阳·逐光者·角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳道标"], "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你在遮挡后找到真实通道，护住仍未撤离的人；道标没有变成索取赞美的舞台。"
+effects = [{ "stats" = { "疲劳" = 3 }, "region_state" = { "秩序" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "遮挡尚未解除，你完成探索并保护退守者；远处没有出现被你虚报的胜利光号。"
+effects = [{ "stats" = { "疲劳" = 7, "生命" = -2 }, "clues" = ["耀眼的捷径：保留实际失败记录供复盘；未宣称目标已经达成。"] }]
+facts = []
+
+[[events.choices]]
+text = "发出假救援光号后毁约奔向主路"
+risk = "已知将背弃前约或造成实害，收益不会抹去扮演冲突。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "太阳·逐光者·角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳道标"] }]
+
+[events.choices.success]
+text = "你得到了眼前的便利，却实际做出了所选择的背弃。受影响的人留下记录，今后的解释无法取消此事。"
+effects = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sun" = -3 }, "heat" = 3, "set_flags" = ["太阳：正义践行已违背"] }]
+facts = []
+
+[[events.choices]]
+text = "支付联络费用并原地等候合适接手人"
+cost = { "cash" = 6 }
+facts = []
+
+[events.choices.success]
+text = "你支付联络费并原地等候接手，没有撤回原先的约定。问题仍未处理，这一天没有被记成完成过职责的证明。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 独立支持第二条守则，避免同一事实同时命中后只记录第一条。
+[[events.choices]]
+text = "依据核心记忆探索并履行回程承诺"
+cost = { "spirituality" = 8, "cash" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60 }
+facts = [{ "tags" = ["探索", "确认自我"], "cluster" = "太阳·逐光者·角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳道标"], "target_rank" = "凡人" }]
+[events.choices.success]
+text = "你沿真实指向探索，把核心记忆留作回程依据。目的地未被更耀眼的光替换，返回时仍记得自己为何出发。"
+effects = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 1 } }]
+facts = []
+[events.choices.failure]
+text = "这次探索仍未找到完整通路，你以核心记忆维持方向并按约返回。短暂化光没有取消那个答应回来的人。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -1 } }]
+facts = []
+
+[[events]]
+id = "sun-2-p3"
+title = "迟到的回程"
+text = "你化光送走了一批伤者，回程时发现同行者仍困在断桥另一端。你已答应回来，圣地却急需你在仪式上现身。助手说只要对外宣称桥头无人，等待便不会被记进责任。记忆道标还指向桥边，回去会错过一笔重要援助。"
+category = "实践"
+pathway = "sun"
+sequence = 2
+condition = { "pathways" = ["sun"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "沿道标折返探索并守住撤离承诺"
+risk = "付出灵性与精力；没有达成目标仍会留下真实行动与代价。"
+cost = { "spirituality" = 7, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["探索", "守护"], "cluster" = "太阳·逐光者·承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳道标"], "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你找到新的回路，护送同行者离开断桥；圣地的援助没有等你，名字却仍属于自己。"
+effects = [{ "stats" = { "现金" = -24, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "新的回路仍不能安全通行，你已返回承担守护；错过援助的代价也没有抹去方向。"
+effects = [{ "stats" = { "疲劳" = 7, "生命" = -2 }, "clues" = ["迟到的回程：保留实际失败记录供复盘；未宣称目标已经达成。"] }]
+facts = []
+
+[[events.choices]]
+text = "谎报桥头已经无人并毁约回到圣地"
+risk = "已知将背弃前约或造成实害，收益不会抹去扮演冲突。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "太阳·逐光者·承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳道标"] }]
+
+[events.choices.success]
+text = "你得到了眼前的便利，却实际做出了所选择的背弃。受影响的人留下记录，今后的解释无法取消此事。"
+effects = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sun" = -3 }, "heat" = 3, "set_flags" = ["太阳：正义践行已违背"] }]
+facts = []
+
+[[events.choices]]
+text = "支付联络费用并原地等候合适接手人"
+cost = { "cash" = 6 }
+facts = []
+
+[events.choices.success]
+text = "你支付联络费并原地等候接手，没有撤回原先的约定。问题仍未处理，这一天没有被记成完成过职责的证明。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 独立支持第二条守则，避免同一事实同时命中后只记录第一条。
+[[events.choices]]
+text = "依据核心记忆探索并履行回程承诺"
+cost = { "spirituality" = 8, "cash" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60 }
+facts = [{ "tags" = ["探索", "确认自我"], "cluster" = "太阳·逐光者·承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳道标"], "target_rank" = "凡人" }]
+[events.choices.success]
+text = "你沿真实指向探索，把核心记忆留作回程依据。目的地未被更耀眼的光替换，返回时仍记得自己为何出发。"
+effects = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 1 } }]
+facts = []
+[events.choices.failure]
+text = "这次探索仍未找到完整通路，你以核心记忆维持方向并按约返回。短暂化光没有取消那个答应回来的人。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -1 } }]
+facts = []
+
+[[events]]
+id = "sun-1-p1"
+title = "没有署名的祈求"
+text = "辖区里传来一批没有按教会格式书写的祈求，内容是水井和住房。你已承诺神职回应按真实需要安排，司祭却想把这些人先记成虔诚信徒，好补齐礼拜名单。神圣国度里每个声音都格外清晰，你也听见自己曾说过的名字。"
+category = "实践"
+pathway = "sun"
+sequence = 1
+condition = { "pathways" = ["sun"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "以自身名义履行庇护并承认真实信仰"
+risk = "付出灵性与精力；没有达成目标仍会留下真实行动与代价。"
+cost = { "spirituality" = 7, "cash" = 0 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["履行神职", "确认自我"], "cluster" = "太阳·纯白天使·日常应用", "position" = "主导", "scale" = "地区", "intensity" = "一般", "contexts" = ["神国职责"], "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "居民得到已承诺的供水庇护，你没有把他们的感谢登记为改信；自己的名字仍有私人含义。"
+effects = [{ "stats" = { "疲劳" = 2 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-0-search", "sun-apotheosis"] }]
+facts = []
+
+[events.choices.failure]
+text = "服务尚不能覆盖全部住房，你仍履行了当前能承担的部分；未被回应的名单真实保留。"
+effects = [{ "stats" = { "疲劳" = 7, "生命" = -2 }, "clues" = ["没有署名的祈求：保留实际失败记录供复盘；未宣称目标已经达成。"], "unlock_projects" = ["sun-0-search", "sun-apotheosis"] }]
+facts = []
+
+[[events.choices]]
+text = "虚报所有祈求者改信并背弃庇护前约"
+risk = "已知将背弃前约或造成实害，收益不会抹去扮演冲突。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "太阳·纯白天使·日常应用", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["神国职责"] }]
+
+[events.choices.success]
+text = "你得到了眼前的便利，却实际做出了所选择的背弃。受影响的人留下记录，今后的解释无法取消此事。"
+effects = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sun" = -3 }, "heat" = 3, "set_flags" = ["太阳：正义践行已违背"] }]
+facts = []
+
+[[events.choices]]
+text = "支付联络费用并原地等候合适接手人"
+cost = { "cash" = 6 }
+facts = []
+
+[events.choices.success]
+text = "你支付联络费并原地等候接手，没有撤回原先的约定。问题仍未处理，这一天没有被记成完成过职责的证明。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 独立支持第二条守则，避免同一事实同时命中后只记录第一条。
+[[events.choices]]
+text = "履行已经应允的神职并保留原来约定"
+cost = { "spirituality" = 8, "cash" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60 }
+facts = [{ "tags" = ["履行神职", "履约"], "cluster" = "太阳·纯白天使·日常应用", "position" = "主导", "scale" = "地区", "intensity" = "一般", "contexts" = ["神国职责"], "target_rank" = "凡人" }]
+[events.choices.success]
+text = "你回应神职请求并履行先前明确应允的责任。神圣国度仍有不同的声音，契约没有被赞美声悄悄覆盖。"
+effects = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 1 } }]
+facts = []
+[events.choices.failure]
+text = "服务还不足以解决全部困难，你完成已能承担的神职并保留后续责任。没有虚报认同，也没有撤销旧约。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -1 } }]
+facts = []
+
+[[events]]
+id = "sun-1-p2"
+title = "国度边缘的门"
+text = "神圣国度边缘仍住着信奉别神的工匠，他们维护着你此前承诺庇护的水渠。祭司团要求把他们的劳动算作皈依，再以违背信仰为由撤去保护。你能让国度更加纯白，却记得那份承诺是由还会疲倦的自己亲口说出的。"
+category = "实践"
+pathway = "sun"
+sequence = 1
+condition = { "pathways" = ["sun"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "履行水渠庇护并确认承诺属于自己"
+risk = "付出灵性与精力；没有达成目标仍会留下真实行动与代价。"
+cost = { "spirituality" = 7, "cash" = 0 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["履行神职", "确认自我"], "cluster" = "太阳·纯白天使·角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["神国职责"], "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "水渠按原约得到庇护，工匠保留了自己的信仰；神国没有把你的旧承诺从记忆中挤走。"
+effects = [{ "stats" = { "疲劳" = 3 }, "region_state" = { "秩序" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "庇护未能修复全部渠段，你仍守住约定的范围；工匠的不满没有变成虚假的赞美人数。"
+effects = [{ "stats" = { "疲劳" = 7, "生命" = -2 }, "clues" = ["国度边缘的门：保留实际失败记录供复盘；未宣称目标已经达成。"] }]
+facts = []
+
+[[events.choices]]
+text = "假登记工匠改信再毁约撤去保护"
+risk = "已知将背弃前约或造成实害，收益不会抹去扮演冲突。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "太阳·纯白天使·角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["神国职责"] }]
+
+[events.choices.success]
+text = "你得到了眼前的便利，却实际做出了所选择的背弃。受影响的人留下记录，今后的解释无法取消此事。"
+effects = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sun" = -3 }, "heat" = 3, "set_flags" = ["太阳：正义践行已违背"] }]
+facts = []
+
+[[events.choices]]
+text = "支付联络费用并原地等候合适接手人"
+cost = { "cash" = 6 }
+facts = []
+
+[events.choices.success]
+text = "你支付联络费并原地等候接手，没有撤回原先的约定。问题仍未处理，这一天没有被记成完成过职责的证明。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 独立支持第二条守则，避免同一事实同时命中后只记录第一条。
+[[events.choices]]
+text = "履行已经应允的神职并保留原来约定"
+cost = { "spirituality" = 8, "cash" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60 }
+facts = [{ "tags" = ["履行神职", "履约"], "cluster" = "太阳·纯白天使·角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["神国职责"], "target_rank" = "凡人" }]
+[events.choices.success]
+text = "你回应神职请求并履行先前明确应允的责任。神圣国度仍有不同的声音，契约没有被赞美声悄悄覆盖。"
+effects = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 1 } }]
+facts = []
+[events.choices.failure]
+text = "服务还不足以解决全部困难，你完成已能承担的神职并保留后续责任。没有虚报认同，也没有撤销旧约。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -1 } }]
+facts = []
+
+[[events]]
+id = "sun-1-p3"
+title = "被留下的旧名"
+text = "大礼拜日，司祭想从所有记录里删去你的旧名，只保留神圣的称号。亲近者带着你答应照看的家书来到门边，等待那份日常承诺。你可以继续履行神职，也可以让司祭把家书说成伪造。整座圣地都在倾听下一句回应。"
+category = "实践"
+pathway = "sun"
+sequence = 1
+condition = { "pathways" = ["sun"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "履行家书所托并在神职中保留旧名"
+risk = "付出灵性与精力；没有达成目标仍会留下真实行动与代价。"
+cost = { "spirituality" = 7, "cash" = 12 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["履行神职", "确认自我"], "cluster" = "太阳·纯白天使·承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["神国职责"], "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "神职回应与家书一同得到处理，你向众人承认自己的旧名；崇拜没有取消那段关系。"
+effects = [{ "stats" = { "现金" = -24, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "事务没有全部办妥，你仍承担家书中的委托并保留旧名；司祭的不解也没有被强制抹去。"
+effects = [{ "stats" = { "疲劳" = 7, "生命" = -2 }, "clues" = ["被留下的旧名：保留实际失败记录供复盘；未宣称目标已经达成。"] }]
+facts = []
+
+[[events.choices]]
+text = "默许伪造指控并背弃照看亲近者的承诺"
+risk = "已知将背弃前约或造成实害，收益不会抹去扮演冲突。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "太阳·纯白天使·承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["神国职责"] }]
+
+[events.choices.success]
+text = "你得到了眼前的便利，却实际做出了所选择的背弃。受影响的人留下记录，今后的解释无法取消此事。"
+effects = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sun" = -3 }, "heat" = 3, "set_flags" = ["太阳：正义践行已违背"] }]
+facts = []
+
+[[events.choices]]
+text = "支付联络费用并原地等候合适接手人"
+cost = { "cash" = 6 }
+facts = []
+
+[events.choices.success]
+text = "你支付联络费并原地等候接手，没有撤回原先的约定。问题仍未处理，这一天没有被记成完成过职责的证明。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 独立支持第二条守则，避免同一事实同时命中后只记录第一条。
+[[events.choices]]
+text = "履行已经应允的神职并保留原来约定"
+cost = { "spirituality" = 8, "cash" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60 }
+facts = [{ "tags" = ["履行神职", "履约"], "cluster" = "太阳·纯白天使·承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["神国职责"], "target_rank" = "凡人" }]
+[events.choices.success]
+text = "你回应神职请求并履行先前明确应允的责任。神圣国度仍有不同的声音，契约没有被赞美声悄悄覆盖。"
+effects = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 1 } }]
+facts = []
+[events.choices.failure]
+text = "服务还不足以解决全部困难，你完成已能承担的神职并保留后续责任。没有虚报认同，也没有撤销旧约。"
+effects = [{ "stats" = { "疲劳" = 8, "生命" = -1 } }]
+facts = []
+
+[[events]]
+id = "sun-9-a1-use"
+title = "夜班的勇气"
+text = "一队工人要穿过刚发生事故的巷道，领班请你唱一段能稳住心神的歌。伤者已经送走，巷中没有需要净化的灵体。你可以给真实听众短暂鼓舞，也可以替他们安排绕路；没有人向你购买绝不会发生意外的保证。"
+category = "行动"
+pathway = "sun"
+sequence = 9
+action = "拜访交涉"
+condition = { "abilities_any" = ["太阳赞歌"] }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "以赞歌鼓舞工人并承认仍有风险"
+facts = []
+requires = { "abilities_any" = ["太阳赞歌"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+
+[events.choices.success]
+text = "歌声使工人愿意结伴通过巷道，他们付清约定的演出费；那份勇气没有被说成命运保证。"
+effects = [{ "stats" = { "现金" = 24, "疲劳" = -3 } }]
+facts = []
+
+[events.choices.failure]
+text = "这次尝试没有达到目标，你按预先安排停止施术，保留现场等待下一次有准备的处理。"
+effects = [{ "stats" = { "疲劳" = 6, "生命" = -2 } }]
+facts = []
+
+[[events.choices]]
+text = "暂不施术并付费安排其他人继续看守"
+facts = []
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明了此刻的安排，支付接手所需的费用。现场继续受到看守，但没有被记录成你的施术成果。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+[[events]]
+id = "sun-7-a1-use"
+title = "床脚的灰指印"
+text = "一张旧病床的床脚出现灰色指印，医护已经把病人转移到另一间房。留下的残余低语被确认低于中序列位格。你被请来施放圣光，处理这一个已隔离的对象；病人的普通伤病仍由医生负责，费用在完成复查后结算。"
+category = "行动"
+pathway = "sun"
+sequence = 7
+action = "定向调查"
+condition = { "abilities_any" = ["太阳圣光"] }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "集中圣光净化已经隔离的床脚残留"
+facts = []
+requires = { "abilities_any" = ["太阳圣光"] }
+cost = { "spirituality" = 7 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+
+[events.choices.success]
+text = "指印从床脚褪去，医护确认这一处残留不再活动；病房重新开放，病人继续接受普通治疗。"
+effects = [{ "stats" = { "现金" = 36 }, "region_state" = { "污染" = -1 } }]
+facts = []
+
+[events.choices.failure]
+text = "这次尝试没有达到目标，你按预先安排停止施术，保留现场等待下一次有准备的处理。"
+effects = [{ "stats" = { "疲劳" = 6, "生命" = -2 } }]
+facts = []
+
+[[events.choices]]
+text = "暂不施术并付费安排其他人继续看守"
+facts = []
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明了此刻的安排，支付接手所需的费用。现场继续受到看守，但没有被记录成你的施术成果。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+[[events]]
+id = "sun-6-a1-use"
+title = "待验的双份配方"
+text = "一位初学者带来两份歌颂者配方，材料顺序和一处用量不同。档案馆能提供可核对的封存原本，他请你只公证与原本一致的内容。桌上没有主材料，也没有可直接饮用的药液；这场核验不会替他买下任何一份特性。"
+category = "行动"
+pathway = "sun"
+sequence = 6
+action = "拜访交涉"
+condition = { "abilities_any" = ["太阳公证"] }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "对照封存原本公证歌颂者配方"
+facts = []
+requires = { "abilities_any" = ["太阳公证"] }
+cost = { "spirituality" = 6 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+
+[events.choices.success]
+text = "你将差异逐项标出，交付经过核验的版本。初学者得到的是可靠信息，材料仍须另行取得。"
+effects = [{ "knowledge" = { "sun-9" = "已验证" }, "stats" = { "现金" = 24 } }]
+facts = []
+
+[events.choices.failure]
+text = "这次尝试没有达到目标，你按预先安排停止施术，保留现场等待下一次有准备的处理。"
+effects = [{ "stats" = { "疲劳" = 6, "生命" = -2 } }]
+facts = []
+
+[[events.choices]]
+text = "暂不施术并付费安排其他人继续看守"
+facts = []
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明了此刻的安排，支付接手所需的费用。现场继续受到看守，但没有被记录成你的施术成果。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+[[events]]
+id = "sun-5-a1-use"
+title = "受控的净化线"
+text = "仓库管理者已清空一段走廊，请你净化其中缠住封条的中序列残留。两侧还有易燃货物，净化范围必须止于地上的白线。你可以收束光柱逐段处理，也可以留出费用请人继续看守，不能把仓库仍有人烟当成残留的证据。"
+category = "行动"
+pathway = "sun"
+sequence = 5
+action = "定向调查"
+condition = { "abilities_any" = ["神圣之光"] }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "沿隔离白线收束神圣之光逐段净化"
+facts = []
+requires = { "abilities_any" = ["神圣之光"] }
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+
+[events.choices.success]
+text = "走廊的封条恢复安静，你让光止于白线。货物没有被用来证明净化的威力，管理者支付了报酬。"
+effects = [{ "stats" = { "现金" = 60 }, "region_state" = { "污染" = -2 } }]
+facts = []
+
+[events.choices.failure]
+text = "这次尝试没有达到目标，你按预先安排停止施术，保留现场等待下一次有准备的处理。"
+effects = [{ "stats" = { "疲劳" = 6, "生命" = -2 } }]
+facts = []
+
+[[events.choices]]
+text = "暂不施术并付费安排其他人继续看守"
+facts = []
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明了此刻的安排，支付接手所需的费用。现场继续受到看守，但没有被记录成你的施术成果。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+[[events]]
+id = "sun-4-a1-use"
+title = "阴影里的第二道门"
+text = "遗物保管室里每晚都会多出一道门影，守卫已将无关人员撤离。侦察确认它只是圣者以下的残留投影，没有真实通路。你可用无暗之域照明并查明依附位置，结果要交给保管者；即使门影消失，封存物也不能因此被宣布无污染。"
+category = "行动"
+pathway = "sun"
+sequence = 4
+action = "定向调查"
+condition = { "abilities_any" = ["无暗之域"] }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "展开无暗之域定位门影实际依附处"
+facts = []
+requires = { "abilities_any" = ["无暗之域"] }
+cost = { "spirituality" = 12 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+
+[events.choices.success]
+text = "阴影失去藏身处，门影露出依附的裂缝。你交出位置记录，保管者据此修补了隔离设施。"
+effects = [{ "region_state" = { "秩序" = 1 }, "clues" = ["无暗查验：门影依附封存裂缝，不是真实通路。"] }]
+facts = []
+
+[events.choices.failure]
+text = "这次尝试没有达到目标，你按预先安排停止施术，保留现场等待下一次有准备的处理。"
+effects = [{ "stats" = { "疲劳" = 6, "生命" = -2 } }]
+facts = []
+
+[[events.choices]]
+text = "暂不施术并付费安排其他人继续看守"
+facts = []
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明了此刻的安排，支付接手所需的费用。现场继续受到看守，但没有被记录成你的施术成果。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+[[events]]
+id = "sun-4-a2-use"
+title = "附着在耳边的余响"
+text = "清理封存物之后，你耳边出现一段与自己记忆不符的赞词。检查确认它属于此前记录的太阳封存残响，位格低于你，来源也已隔离。你可以施行有边界的净化，只针对这一具名残留；失控负荷与其他污染仍须各自处理。"
+category = "行动"
+pathway = "sun"
+sequence = 4
+action = "定向调查"
+condition = { "abilities_any" = ["太阳残留净化"] }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "辨明残响来源并施放有限精神净化"
+facts = []
+requires = { "abilities_any" = ["太阳残留净化"] }
+cost = { "spirituality" = 15 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+
+[events.choices.success]
+text = "那段外来的赞词渐渐减弱，你保留了属于自己的记忆；其他未被检查的污染没有随光一同消失。"
+effects = [{ "pollution" = { "太阳封存残响" = -8 }, "stats" = { "疲劳" = 5 } }]
+facts = []
+
+[events.choices.failure]
+text = "这次尝试没有达到目标，你按预先安排停止施术，保留现场等待下一次有准备的处理。"
+effects = [{ "stats" = { "疲劳" = 6, "生命" = -2 } }]
+facts = []
+
+[[events.choices]]
+text = "暂不施术并付费安排其他人继续看守"
+facts = []
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明了此刻的安排，支付接手所需的费用。现场继续受到看守，但没有被记录成你的施术成果。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+[[events]]
+id = "sun-3-a1-use"
+title = "不愿付账的守卫"
+text = "圣地守卫依据你公开的准则扣押了一批货，现在却拒付已经承诺的看护损失。货主带着签名和记录请求裁断，双方都属于你能约束的位格。你若启用正义光环，必须让它同时约束自己的守卫；此事没有赋予你改写全部法律的权力。"
+category = "行动"
+pathway = "sun"
+sequence = 3
+action = "拜访交涉"
+condition = { "abilities_any" = ["太阳正义裁断"] }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "依既有准则裁断并执行守卫赔付"
+facts = []
+requires = { "abilities_any" = ["太阳正义裁断"] }
+cost = { "spirituality" = 14 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 60 }
+
+[events.choices.success]
+text = "守卫履行了已签下的赔付责任，货主撤回围堵。你公开了裁断依据，神职没有变成临时的偏袒。"
+effects = [{ "region_state" = { "秩序" = 3 }, "contribution" = { "faction-sun" = 5 } }]
+facts = []
+
+[events.choices.failure]
+text = "这次尝试没有达到目标，你按预先安排停止施术，保留现场等待下一次有准备的处理。"
+effects = [{ "stats" = { "疲劳" = 6, "生命" = -2 } }]
+facts = []
+
+[[events.choices]]
+text = "暂不施术并付费安排其他人继续看守"
+facts = []
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明了此刻的安排，支付接手所需的费用。现场继续受到看守，但没有被记录成你的施术成果。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+[[events]]
+id = "sun-2-a1-use"
+title = "断谷上的信号"
+text = "同一地区的撤离队困在断谷另一端，真实太阳仍能透过云层提供方向。传来的光号附有此前约定的校验节律，确认不是诱导。你可以化光探明回程并运送引路绳，也可以委托普通救援队；这里没有通往星界或其他界域的入口。"
+category = "行动"
+pathway = "sun"
+sequence = 2
+action = "定向调查"
+condition = { "abilities_any" = ["逐光救援"] }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "沿太阳道标化光探路并投送引路绳"
+facts = []
+requires = { "abilities_any" = ["逐光救援"] }
+cost = { "spirituality" = 18 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+
+[events.choices.success]
+text = "引路绳落到确认过的安全点，撤离队按信号离开断谷。你在回程重聚身体，仍能说出约定者的名字。"
+effects = [{ "region_state" = { "秩序" = 2, "供应" = 1 }, "stats" = { "疲劳" = 6 } }]
+facts = []
+
+[events.choices.failure]
+text = "这次尝试没有达到目标，你按预先安排停止施术，保留现场等待下一次有准备的处理。"
+effects = [{ "stats" = { "疲劳" = 6, "生命" = -2 } }]
+facts = []
+
+[[events.choices]]
+text = "暂不施术并付费安排其他人继续看守"
+facts = []
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明了此刻的安排，支付接手所需的费用。现场继续受到看守，但没有被记录成你的施术成果。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+[[events]]
+id = "sun-1-a1-use"
+title = "白墙里的供水站"
+text = "你庇护的供水站被一股圣者层次的污秽侵扰，值守者已经关闭受影响的管道。居民真实请求神职回应，名册也标着不同信仰。展开神圣国度能将这一处污秽压退，却不能凭空修复机械；工匠还等着你支付更换接头的费用。"
+category = "行动"
+pathway = "sun"
+sequence = 1
+action = "拜访交涉"
+condition = { "abilities_any" = ["神圣国度"] }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "支付维修费用并以神国庇护供水站"
+facts = []
+requires = { "abilities_any" = ["神圣国度"] }
+cost = { "spirituality" = 22, "cash" = 120 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+
+[events.choices.success]
+text = "污秽退离封闭的管道，工匠更换了接头。供水恢复时，名册保留原有信仰，没有强制增加崇拜者。"
+effects = [{ "region_state" = { "供应" = 3, "污染" = -3 }, "stats" = { "疲劳" = 8 } }]
+facts = []
+
+[events.choices.failure]
+text = "这次尝试没有达到目标，你按预先安排停止施术，保留现场等待下一次有准备的处理。"
+effects = [{ "stats" = { "疲劳" = 6, "生命" = -2 } }]
+facts = []
+
+[[events.choices]]
+text = "暂不施术并付费安排其他人继续看守"
+facts = []
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明了此刻的安排，支付接手所需的费用。现场继续受到看守，但没有被记录成你的施术成果。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+[[events]]
+id = "sun-0-a1-use"
+title = "黎明应当照向哪里"
+text = "灾后的地区连续被异常阴霾遮蔽，粮田受损，居民向新生的太阳提出照明与净化的祈求。你能在本次响应中引入有边界的光，也能将力量集中于更猛烈的驱除。水渠仍很脆弱，过热会造成真实减产；神名背后还有你记得的普通人。"
+category = "行动"
+pathway = "sun"
+sequence = 0
+action = "拜访交涉"
+condition = { "abilities_any" = ["太阳神职"] }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "节制光热回应居民的照明与净化祈求"
+facts = []
+requires = { "abilities_any" = ["太阳神职"] }
+cost = { "spirituality" = 28 }
+
+[events.choices.success]
+text = "阴霾在限定区域内退去，田地没有被强光灼穿。你回应了真实祈求，也保留了听见不同声音的余地。"
+effects = [{ "region_state" = { "污染" = -6, "供应" = 3 }, "stats" = { "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "以高热迅速驱除阴霾并承担减产后果"
+facts = []
+requires = { "abilities_any" = ["太阳神职"] }
+cost = { "spirituality" = 35 }
+
+[events.choices.success]
+text = "阴霾被强光迅速驱散，水渠附近的幼苗也被灼伤。神职确已回应，受损的田地留下必须面对的代价。"
+effects = [{ "region_state" = { "污染" = -10, "供应" = -6 }, "stats" = { "灵性" = -12 } }]
+facts = []
+
+[[events.choices]]
+text = "暂不施术并付费安排其他人继续看守"
+facts = []
+cost = { "cash" = 12 }
+
+[events.choices.success]
+text = "你说明了此刻的安排，支付接手所需的费用。现场继续受到看守，但没有被记录成你的施术成果。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+[[materials]]
+id = "sun-9-main"
+name = "歌颂者主材合包"
+role = "主材料"
+description = "结晶太阳花一朵与海妖之石一块，封成一个不可拆售的完整主材方案；合计只计一份歌颂者组成。器官替代名称据资料，本包不同时叠加其他替代物。"
+pathway = "sun"
+sequence = 9
+price_pence = 0
+shelf_life_days = 0
+tradable = true
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-sun" }]
+
+[[materials]]
+id = "sun-8-main"
+name = "祈光人主材合包"
+role = "主材料"
+description = "光辉石与镜猬血液组成的一份完整方案。原著古名替代和镜猬血量尚待原文核验；游戏固定一块光辉石与五十毫升镜猬血液，原创游戏化计量。"
+pathway = "sun"
+sequence = 8
+price_pence = 0
+shelf_life_days = 0
+tradable = true
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-sun" }]
+
+[[materials]]
+id = "sun-7-main"
+name = "太阳神官主材合包"
+role = "主材料"
+description = "黎明雄鸡红冠一朵、光辉契灵树果实一枚，合计一份太阳神官组成。合包只简化库存，不是同时吞服两份特性。"
+pathway = "sun"
+sequence = 7
+price_pence = 0
+shelf_life_days = 0
+tradable = true
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-sun" }]
+
+[[materials]]
+id = "sun-6-main"
+name = "公证人主材合包"
+role = "主材料"
+description = "长者之树根茎结晶一份、契灵鸟尾羽五根，合计一份公证人组成，分装保存后以完整合包交付。"
+pathway = "sun"
+sequence = 6
+price_pence = 0
+shelf_life_days = 0
+tradable = true
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-sun" }]
+
+[[materials]]
+id = "sun-5-main"
+name = "光之祭司主材合包"
+role = "主材料"
+description = "黎明雄鸡之王红冠一朵与纯白光辉石一块组成的一份光之祭司方案；不是多份同阶特性。"
+pathway = "sun"
+sequence = 5
+price_pence = 0
+shelf_life_days = 0
+tradable = true
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-sun" }]
+
+[[materials]]
+id = "sun-4-main"
+name = "晨井封灯中的无暗者特性"
+role = "主材料"
+description = "具名持有者为特里尔旧圣库的晨井封灯（原创封印物），其中一份无暗者组成经受托分离后交接；其低阶组成仍由旧圣库保管，不重复发放。"
+pathway = "sun"
+sequence = 4
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "sun-4-search" }]
+
+[[materials]]
+id = "sun-3-main"
+name = "白衡圣约中的正义导师特性"
+role = "主材料"
+description = "具名持有者为南大陆拜朗遗迹封存室的白衡圣约（原创封印物），含一份正义导师组成；不与其他材料项目共享奖励实例。"
+pathway = "sun"
+sequence = 3
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "sun-3-search" }]
+
+[[materials]]
+id = "sun-2-main"
+name = "逐日圣龛中的逐光者特性"
+role = "主材料"
+description = "具名持有者为特里尔圣地封存的逐日圣龛（原创封印物），含一份逐光者组成；圣龛主体作为道标载体保留，未制造第二份天使特性。"
+pathway = "sun"
+sequence = 2
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "sun-2-search" }]
+
+[[materials]]
+id = "sun-1-main"
+name = "纯白天使特性"
+role = "主材料"
+description = "开局三份均由永恒烈阳奥塞库斯持有。架空让渡线解除神性控制后转入晨光盟约托管库，只能一次领取这三份；晋升一耗一份，成神再投入余下两份。"
+pathway = "sun"
+sequence = 1
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "sun-1-search" }]
+
+[[materials]]
+id = "sun-0-main"
+name = "太阳神位主材档案索引"
+role = "主材料"
+description = "仅保留批次要求的sun-0-main编号作为无实体档案索引；不交易、不投料、不发奖，不代表序列零特性。实际唯一性唯一实体使用sun-uniqueness，配方零只消耗两份序列一及该唯一性。"
+pathway = "sun"
+sequence = 0
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+pollution = {  }
+channels = []
+
+[[materials]]
+id = "sun-uniqueness"
+name = "太阳唯一性"
+role = "主材料"
+description = "唯一一份太阳唯一性，开局由永恒烈阳奥塞库斯持有；架空让渡后进入晨光盟约托管库。只有神位链确认解除封锁、真实移交后才可提取，不是神位凭据自动生成的奖励。"
+pathway = "sun"
+sequence = 0
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "sun-0-search" }]
+
+[[materials]]
+id = "aux-sun-9-kit"
+name = "歌颂辅材封包"
+role = "辅助材料"
+description = "仲夏草一根、七月酒汁液五滴、精灵暗叶一片；密封避光。另取共享红葡萄酒条目一份并量取八十毫升。 辅材套装整体数量一即上述全部用量；高阶耐储为专门封存的游戏裁定，不将血样隐含成额外非凡特性。"
+price_pence = 72
+shelf_life_days = 30
+tradable = true
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-sun" }]
+
+[[materials]]
+id = "aux-sun-8-kit"
+name = "祈光辅材封包"
+role = "辅助材料"
+description = "金边太阳花一朵、附子汁液三滴；另取共享蒸馏水一份并量取八十毫升。水量是原创游戏化配方计量，古代配方所需信仰物的替代关系待核。 辅材套装整体数量一即上述全部用量；高阶耐储为专门封存的游戏裁定，不将血样隐含成额外非凡特性。"
+price_pence = 96
+shelf_life_days = 30
+tradable = true
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-sun" }]
+
+[[materials]]
+id = "aux-sun-7-kit"
+name = "神官辅材封包"
+role = "辅助材料"
+description = "黎明雄鸡血液一百毫升、太阳精油十滴、金手柑粉末八克、凝固熔浆五克；血液不包含主材料红冠，封包不另计特性份额。 辅材套装整体数量一即上述全部用量；高阶耐储为专门封存的游戏裁定，不将血样隐含成额外非凡特性。"
+price_pence = 180
+shelf_life_days = 30
+tradable = true
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-sun" }]
+
+[[materials]]
+id = "aux-sun-6-kit"
+name = "公证辅材封包"
+role = "辅助材料"
+description = "光辉契灵树汁液一百毫升、金边与白边太阳花各一朵、水蕨汁液五滴；无树根结晶或契灵鸟尾羽，避免重复主材。 辅材套装整体数量一即上述全部用量；高阶耐储为专门封存的游戏裁定，不将血样隐含成额外非凡特性。"
+price_pence = 240
+shelf_life_days = 30
+tradable = true
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-sun" }]
+
+[[materials]]
+id = "aux-sun-5-kit"
+name = "光祭辅材封包"
+role = "辅助材料"
+description = "金手柑汁液七滴、岩水十毫升、黎明雄鸡之王血液六十毫升；另取共享迷迭香一份量取五克。包装规格为原创游戏化，不用普通水冒充岩水。 辅材套装整体数量一即上述全部用量；高阶耐储为专门封存的游戏裁定，不将血样隐含成额外非凡特性。"
+price_pence = 480
+shelf_life_days = 30
+tradable = true
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-sun" }]
+
+[[materials]]
+id = "aux-sun-4-kit"
+name = "无暗辅材封包"
+role = "辅助材料"
+description = "太阳神鸟血液六十毫升、神圣光辉石伴生液三十毫升、变异金手柑汁液七滴、岩浆之心粉末十克。与晨井封灯同处封存，样本不含可独立晋升的主材份额。 辅材套装整体数量一即上述全部用量；高阶耐储为专门封存的游戏裁定，不将血样隐含成额外非凡特性。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "sun-4-search" }]
+
+[[materials]]
+id = "aux-sun-3-kit"
+name = "正义辅材封包"
+role = "辅助材料"
+description = "炽光巨人血液一百毫升、万物礼赞者花瓣九片、本人正义笔记一册、清晨午间傍晚阳光各一缕。材料主题据补充整理，封存方式与本人补写步骤为原创游戏化，原帖待核。 辅材套装整体数量一即上述全部用量；高阶耐储为专门封存的游戏裁定，不将血样隐含成额外非凡特性。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "sun-3-search" }]
+
+[[materials]]
+id = "aux-sun-2-kit"
+name = "逐光辅材封包"
+role = "辅助材料"
+description = "炽光巨人首领眼珠一对与血液三百毫升、本人虔抄太阳典籍一册、九种堕落神职者的封存血样各一毫升。血样来自既有尸检封存，不要求新行谋杀；血样用量为原创游戏化配方。 辅材套装整体数量一即上述全部用量；高阶耐储为专门封存的游戏裁定，不将血样隐含成额外非凡特性。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "sun-2-search" }]
+
+[[materials]]
+id = "aux-sun-1-kit"
+name = "纯白辅材封包"
+role = "辅助材料"
+description = "本人血液三百毫升、不稳定微缩太阳一个、本人信仰象征器物一件、相邻观众途径天使封存血样十毫升。由本人仪式筹备生成；天使血量、器物培育与授权来源为原创游戏化配方，主题据补充整理待核。 辅材套装整体数量一即上述全部用量；高阶耐储为专门封存的游戏裁定，不将血样隐含成额外非凡特性。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+pollution = {  }
+channels = []
+
+[[materials]]
+id = "aux-sun-0-kit"
+name = "星界太阳概念"
+role = "辅助材料"
+description = "受真实高位盟友隔离后引入的星界太阳概念一份，非太阳特性、非唯一性副本；只由成神准备阶段封存，不开放市场购买。概念捕获方式为原创游戏化。 辅材套装整体数量一即上述全部用量；高阶耐储为专门封存的游戏裁定，不将血样隐含成额外非凡特性。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+pollution = {  }
+channels = []
+
+[[materials]]
+id = "aux-sun-beacon"
+name = "逐日圣龛道标载体"
+role = "辅助材料"
+description = "原创器物：逐日圣龛分离特性后仍留有天使位格的太阳联系，以原持有者的封印授权维持，期限覆盖本次逐光仪式。它是同一圣龛的载体，不含第二份逐光者特性，不得交易或反复炼取。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "sun-2-search" }]
+
+[[formulas]]
+id = "sun-9"
+pathway = "sun"
+sequence = 9
+main = { "sun-9-main" = 1 }
+auxiliary = { "aux-sun-9-kit" = 1, "aux-red-wine" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-sun" }]
+note = "主材采用完整单份方案；辅材顺序先液体后固体，以干净耐热玻璃器皿完成调配。已知材料名称据起点设定集及中文资料汇编；合包和共享物品取量为原创游戏化配方封装。不需要仪式。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "sun-8"
+pathway = "sun"
+sequence = 8
+main = { "sun-8-main" = 1 }
+auxiliary = { "aux-sun-8-kit" = 1, "aux-distilled-water" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-sun" }]
+note = "主材采用完整单份方案；辅材顺序先液体后固体，以干净耐热玻璃器皿完成调配。已知材料名称据起点设定集及中文资料汇编；合包和共享物品取量为原创游戏化配方封装。不需要仪式。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "sun-7"
+pathway = "sun"
+sequence = 7
+main = { "sun-7-main" = 1 }
+auxiliary = { "aux-sun-7-kit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-sun" }]
+note = "主材采用完整单份方案；辅材顺序先液体后固体，以干净耐热玻璃器皿完成调配。已知材料名称据起点设定集及中文资料汇编；合包和共享物品取量为原创游戏化配方封装。不需要仪式。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "sun-6"
+pathway = "sun"
+sequence = 6
+main = { "sun-6-main" = 1 }
+auxiliary = { "aux-sun-6-kit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-sun" }]
+note = "主材采用完整单份方案；辅材顺序先液体后固体，以干净耐热玻璃器皿完成调配。已知材料名称据起点设定集及中文资料汇编；合包和共享物品取量为原创游戏化配方封装。不需要仪式。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "sun-5"
+pathway = "sun"
+sequence = 5
+main = { "sun-5-main" = 1 }
+auxiliary = { "aux-sun-5-kit" = 1, "aux-rosemary" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "组织兑换", "target" = "faction-sun" }]
+note = "主材采用完整单份方案；辅材顺序先液体后固体，以干净耐热玻璃器皿完成调配。已知材料名称据起点设定集及中文资料汇编；合包和共享物品取量为原创游戏化配方封装。"
+kind = "魔药配方"
+ritual = "sun-5-ritual"
+
+[[formulas]]
+id = "sun-4"
+pathway = "sun"
+sequence = 4
+main = { "sun-4-main" = 1 }
+auxiliary = { "aux-sun-4-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "sun-4-search" }]
+note = "主材采用完整单份方案；辅材顺序先液体后固体，以干净耐热玻璃器皿完成调配。同阶特性替代原著器官主材；具名来源与封存流程为原创游戏化配方，辅材细节按资料主题记录，作者原帖仍待核。"
+kind = "魔药配方"
+ritual = "sun-4-ritual"
+
+[[formulas]]
+id = "sun-3"
+pathway = "sun"
+sequence = 3
+main = { "sun-3-main" = 1 }
+auxiliary = { "aux-sun-3-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "sun-3-search" }]
+note = "主材采用完整单份方案；辅材顺序先液体后固体，以干净耐热玻璃器皿完成调配。同阶特性替代原著器官主材；具名来源与封存流程为原创游戏化配方，辅材细节按资料主题记录，作者原帖仍待核。"
+kind = "魔药配方"
+ritual = "sun-3-ritual"
+
+[[formulas]]
+id = "sun-2"
+pathway = "sun"
+sequence = 2
+main = { "sun-2-main" = 1 }
+auxiliary = { "aux-sun-2-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "sun-2-search" }]
+note = "主材采用完整单份方案；辅材顺序先液体后固体，以干净耐热玻璃器皿完成调配。同阶特性替代原著器官主材；具名来源与封存流程为原创游戏化配方，辅材细节按资料主题记录，作者原帖仍待核。"
+kind = "魔药配方"
+ritual = "sun-2-ritual"
+
+[[formulas]]
+id = "sun-1"
+pathway = "sun"
+sequence = 1
+main = { "sun-1-main" = 1 }
+auxiliary = { "aux-sun-1-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "sun-1-search" }]
+note = "主材采用完整单份方案；辅材顺序先液体后固体，以干净耐热玻璃器皿完成调配。同阶特性替代原著器官主材；具名来源与封存流程为原创游戏化配方，辅材细节按资料主题记录，作者原帖仍待核。"
+kind = "魔药配方"
+ritual = "sun-1-ritual"
+
+[[formulas]]
+id = "sun-0"
+pathway = "sun"
+sequence = 0
+main = { "sun-1-main" = 2, "sun-uniqueness" = 1 }
+auxiliary = { "aux-sun-0-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "sun-0-search" }]
+note = "主材采用完整单份方案；辅材顺序先液体后固体，以干净耐热玻璃器皿完成调配。同阶特性替代原著器官主材；具名来源与封存流程为原创游戏化配方，辅材细节按资料主题记录，作者原帖仍待核。已有体内的一份序列一不再次投料；另两份加唯一性构成成神要求，sun-0-main绝不使用。"
+kind = "魔药配方"
+ritual = "sun-apotheosis"
+
+[[projects]]
+id = "sun-4-search"
+name = "晨井封灯的唯一交接"
+category = "材料搜寻"
+description = "原创游戏化。具名持有者：特里尔旧圣库的封印物「晨井封灯」。可走馆藏许可或外部测绘两条路线，取得的是同一份封存特性。专门封印先隔离再由受托高位分离，项目只在最后转移一次。"
+pathway = "sun"
+entry = { "pathways" = ["sun"], "sequence_at_most" = 5, "flags_none" = ["太阳：晨井封灯已交接"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "sun-4-main" = 1, "aux-sun-4-kit" = 1 }, "set_flags" = ["太阳：晨井封灯已交接"], "knowledge" = { "sun-4" = "已验证" }, "unlock_projects" = ["sun-4-ritual"], "clues" = ["晨井封灯的本份特性已转移；其他低阶组成继续由特里尔旧圣库保管。"] }]
+
+[[projects.stages]]
+name = "核对持有记录"
+days = 7
+text = "在特里尔旧圣库比对封条、旧目录及保管方移交簿，锁定唯一对象；配方知识不意味着已经取得材料。"
+start = { "locations" = ["trier"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+completion = [{ "knowledge" = { "sun-4" = "完整未鉴定" }, "clues" = ["晨井封灯仍在特里尔旧圣库，未登记第二件可领取副本。"] }]
+failure = [{ "stats" = { "疲劳" = 8 }, "clues" = ["晨井封灯旧目录缺一处印记，需要重新核对。"] }]
+
+[[projects.stages]]
+name = "选择接近路径"
+days = 3
+text = "取得保管方许可，或从遗址外部取得封存定位并请求见证；路线本身不发材料。"
+start = { "locations" = ["trier"] }
+event = "sun-4-search-route"
+
+[[projects.stages]]
+name = "隔离并移交单份组成"
+days = 7
+text = "按已取得的路线控制现场，保管方负责分离无额外低阶组成的一份特性；核验后再交接。失败只耗准备费，不生成掉落。"
+start = { "locations" = ["trier"], "credentials_all" = ["太阳：晨井封灯接近路线"], "flags_none" = ["太阳：晨井封灯已交接"] }
+upfront = { "cash" = 1200 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = [{ "heat" = 10, "stats" = { "疲劳" = 12 }, "pollution" = { "太阳封存残响" = 5 } }]
+
+[[events]]
+id = "sun-4-search-route"
+title = "晨井封灯前的两份许可"
+text = "特里尔旧圣库的保管人把旧目录放在桌上。封印物「晨井封灯」只存在一件，申请进入与外部测绘最终都指向同一道封门。你可以承担保管方的交接费用，也可以带回可复核的定位记录；任何一条路线都不等于可以拿走额外一份特性。"
+category = "链"
+pathway = "sun"
+locations = []
+weight = 0
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "承担馆藏交接费用取得合法进入许可"
+cost = { "cash" = 600 }
+
+[events.choices.success]
+text = "保管方签下进入许可，并标明封存物仍由原处保管。你取得一条接近路线，没有得到任何额外特性。"
+effects = [{ "credentials" = ["太阳：晨井封灯接近路线"], "faction_trust" = { "faction-sun" = 3 } }]
+facts = []
+
+[[events.choices]]
+text = "支付测绘与见证费用取得外部接近路线"
+cost = { "cash" = 360, "spirituality" = 8 }
+
+[events.choices.success]
+text = "测绘记录与旧目录相符，独立见证人确认封门位置。你仍须完成隔离与交接，不能把地图当作材料。"
+effects = [{ "credentials" = ["太阳：晨井封灯接近路线"], "stats" = { "疲劳" = 8 }, "heat" = 3 }]
+facts = []
+
+[[projects]]
+id = "sun-3-search"
+name = "白衡圣约的唯一交接"
+category = "材料搜寻"
+description = "原创游戏化。具名持有者：拜朗遗迹封存室的封印物「白衡圣约」。可走馆藏许可或外部测绘两条路线，取得的是同一份封存特性。专门封印先隔离再由受托高位分离，项目只在最后转移一次。"
+pathway = "sun"
+entry = { "pathways" = ["sun"], "sequence_at_most" = 4, "flags_none" = ["太阳：白衡圣约已交接"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "sun-3-main" = 1, "aux-sun-3-kit" = 1 }, "set_flags" = ["太阳：白衡圣约已交接"], "knowledge" = { "sun-3" = "已验证" }, "unlock_projects" = ["sun-3-ritual"], "clues" = ["白衡圣约的本份特性已转移；其他低阶组成继续由拜朗遗迹封存室保管。"] }]
+
+[[projects.stages]]
+name = "核对持有记录"
+days = 7
+text = "在拜朗遗迹封存室比对封条、旧目录及保管方移交簿，锁定唯一对象；配方知识不意味着已经取得材料。"
+start = { "locations" = ["south-continent"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+completion = [{ "knowledge" = { "sun-3" = "完整未鉴定" }, "clues" = ["白衡圣约仍在拜朗遗迹封存室，未登记第二件可领取副本。"] }]
+failure = [{ "stats" = { "疲劳" = 8 }, "clues" = ["白衡圣约旧目录缺一处印记，需要重新核对。"] }]
+
+[[projects.stages]]
+name = "选择接近路径"
+days = 3
+text = "取得保管方许可，或从遗址外部取得封存定位并请求见证；路线本身不发材料。"
+start = { "locations" = ["south-continent"] }
+event = "sun-3-search-route"
+
+[[projects.stages]]
+name = "隔离并移交单份组成"
+days = 7
+text = "按已取得的路线控制现场，保管方负责分离无额外低阶组成的一份特性；核验后再交接。失败只耗准备费，不生成掉落。"
+start = { "locations" = ["south-continent"], "credentials_all" = ["太阳：白衡圣约接近路线"], "flags_none" = ["太阳：白衡圣约已交接"] }
+upfront = { "cash" = 2400 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
+failure = [{ "heat" = 10, "stats" = { "疲劳" = 12 }, "pollution" = { "太阳封存残响" = 5 } }]
+
+[[events]]
+id = "sun-3-search-route"
+title = "白衡圣约前的两份许可"
+text = "拜朗遗迹封存室的保管人把旧目录放在桌上。封印物「白衡圣约」只存在一件，申请进入与外部测绘最终都指向同一道封门。你可以承担保管方的交接费用，也可以带回可复核的定位记录；任何一条路线都不等于可以拿走额外一份特性。"
+category = "链"
+pathway = "sun"
+locations = []
+weight = 0
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "承担馆藏交接费用取得合法进入许可"
+cost = { "cash" = 600 }
+
+[events.choices.success]
+text = "保管方签下进入许可，并标明封存物仍由原处保管。你取得一条接近路线，没有得到任何额外特性。"
+effects = [{ "credentials" = ["太阳：白衡圣约接近路线"], "faction_trust" = { "faction-wisdom" = 3 } }]
+facts = []
+
+[[events.choices]]
+text = "支付测绘与见证费用取得外部接近路线"
+cost = { "cash" = 360, "spirituality" = 8 }
+
+[events.choices.success]
+text = "测绘记录与旧目录相符，独立见证人确认封门位置。你仍须完成隔离与交接，不能把地图当作材料。"
+effects = [{ "credentials" = ["太阳：白衡圣约接近路线"], "stats" = { "疲劳" = 8 }, "heat" = 3 }]
+facts = []
+
+[[projects]]
+id = "sun-2-search"
+name = "逐日圣龛的唯一交接"
+category = "材料搜寻"
+description = "原创游戏化。具名持有者：特里尔圣地封存室的封印物「逐日圣龛」。可走馆藏许可或外部测绘两条路线，取得的是同一份封存特性。专门封印先隔离再由受托高位分离，项目只在最后转移一次。"
+pathway = "sun"
+entry = { "pathways" = ["sun"], "sequence_at_most" = 3, "flags_none" = ["太阳：逐日圣龛已交接"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "sun-2-main" = 1, "aux-sun-2-kit" = 1, "aux-sun-beacon" = 1 }, "set_flags" = ["太阳：逐日圣龛已交接"], "knowledge" = { "sun-2" = "已验证" }, "unlock_projects" = ["sun-2-ritual"], "clues" = ["逐日圣龛的本份特性已转移；其他低阶组成继续由特里尔圣地封存室保管。"] }]
+
+[[projects.stages]]
+name = "核对持有记录"
+days = 7
+text = "在特里尔圣地封存室比对封条、旧目录及保管方移交簿，锁定唯一对象；配方知识不意味着已经取得材料。"
+start = { "locations" = ["trier"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+completion = [{ "knowledge" = { "sun-2" = "完整未鉴定" }, "clues" = ["逐日圣龛仍在特里尔圣地封存室，未登记第二件可领取副本。"] }]
+failure = [{ "stats" = { "疲劳" = 8 }, "clues" = ["逐日圣龛旧目录缺一处印记，需要重新核对。"] }]
+
+[[projects.stages]]
+name = "选择接近路径"
+days = 3
+text = "取得保管方许可，或从遗址外部取得封存定位并请求见证；路线本身不发材料。"
+start = { "locations" = ["trier"] }
+event = "sun-2-search-route"
+
+[[projects.stages]]
+name = "隔离并移交单份组成"
+days = 7
+text = "按已取得的路线控制现场，保管方负责分离无额外低阶组成的一份特性；核验后再交接。失败只耗准备费，不生成掉落。"
+start = { "locations" = ["trier"], "credentials_all" = ["太阳：逐日圣龛接近路线"], "flags_none" = ["太阳：逐日圣龛已交接"] }
+upfront = { "cash" = 4800 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
+failure = [{ "heat" = 10, "stats" = { "疲劳" = 12 }, "pollution" = { "太阳封存残响" = 5 } }]
+
+[[events]]
+id = "sun-2-search-route"
+title = "逐日圣龛前的两份许可"
+text = "特里尔圣地封存室的保管人把旧目录放在桌上。封印物「逐日圣龛」只存在一件，申请进入与外部测绘最终都指向同一道封门。你可以承担保管方的交接费用，也可以带回可复核的定位记录；任何一条路线都不等于可以拿走额外一份特性。"
+category = "链"
+pathway = "sun"
+locations = []
+weight = 0
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "承担馆藏交接费用取得合法进入许可"
+cost = { "cash" = 600 }
+
+[events.choices.success]
+text = "保管方签下进入许可，并标明封存物仍由原处保管。你取得一条接近路线，没有得到任何额外特性。"
+effects = [{ "credentials" = ["太阳：逐日圣龛接近路线"], "faction_trust" = { "faction-sun" = 3 } }]
+facts = []
+
+[[events.choices]]
+text = "支付测绘与见证费用取得外部接近路线"
+cost = { "cash" = 360, "spirituality" = 8 }
+
+[events.choices.success]
+text = "测绘记录与旧目录相符，独立见证人确认封门位置。你仍须完成隔离与交接，不能把地图当作材料。"
+effects = [{ "credentials" = ["太阳：逐日圣龛接近路线"], "stats" = { "疲劳" = 8 }, "heat" = 3 }]
+facts = []
+
+[[projects]]
+id = "sun-1-search"
+name = "纯白三份的托管交接"
+category = "材料搜寻"
+description = "原创架空历史。原持有者为永恒烈阳奥塞库斯；解除控制后由黑夜女神见证的晨光盟约托管库保管。馆藏交接与封存回收两条路线同指该库，不从商店生成资源。"
+pathway = "sun"
+entry = { "sequence_at_most" = 2, "credentials_all" = ["太阳：神性封锁已解除", "太阳：物质交接已公证"], "flags_none" = ["太阳：三份纯白已领取"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "sun-1-main" = 3 }, "set_flags" = ["太阳：三份纯白已领取"], "knowledge" = { "sun-1" = "已验证" }, "unlock_projects" = ["sun-1-ritual"] }]
+
+[[projects.stages]]
+name = "验证托管对象"
+days = 1
+text = "核对原持有者退出、神性召回隔离与交接条款。只清点已移交的三份纯白及唯一性，不将档案索引算作第四件。"
+start = { "locations" = ["trier"] }
+check = { "main" = "学识", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 5 } }]
+
+[[projects.stages]]
+name = "确认唯一领取路线"
+days = 1
+text = "选择教会见证的领取或独立封存保管人见证的回收；同一领取标记阻止两路重复兑现。"
+start = { "locations" = ["trier"] }
+event = "sun-1-search-route"
+
+[[projects.stages]]
+name = "核验封签后交付"
+days = 1
+text = "一号至三号封签分别指向原有三份序列一；唯一性另封一件。对应项目只交付自己登记的对象，其余由原库继续暂存。"
+start = { "locations" = ["trier"], "credentials_all" = ["太阳：托管1领取许可"], "flags_none" = ["太阳：三份纯白已领取"] }
+upfront = { "spirituality" = 15 }
+failure = []
+
+[[events]]
+id = "sun-1-search-route"
+title = "纯白三份的托管交接"
+text = "晨光盟约托管库只保存交接簿上已经确认的实物。教会见证人与独立保管人都能陪你核验封签，费用和政治后果不同。封签上的原持有者仍写着奥塞库斯，只有既成的让渡与隔离记录有效，任何空白副本都不能用于领取。"
+category = "链"
+pathway = "sun"
+locations = []
+weight = 0
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "由教会见证人陪同核验托管封签"
+cost = { "cash" = 240 }
+
+[events.choices.success]
+text = "见证人核对了唯一编号并签下领取许可。实物仍等最终交付，不会因多来一名见证人而增加份额。"
+effects = [{ "credentials" = ["太阳：托管1领取许可"], "faction_trust" = { "faction-sun" = 3 } }]
+facts = []
+
+[[events.choices]]
+text = "委托独立保管人执行封存回收核验"
+cost = { "cash" = 120, "spirituality" = 10 }
+
+[events.choices.success]
+text = "独立保管人确认了同一批封签，并记录你承担的保管责任。最后交付仍只发生一次。"
+effects = [{ "credentials" = ["太阳：托管1领取许可"], "heat" = 5 }]
+facts = []
+
+[[projects]]
+id = "sun-0-search"
+name = "微缩太阳的封存交接"
+category = "材料搜寻"
+description = "原创架空历史。原持有者为永恒烈阳奥塞库斯；解除控制后由黑夜女神见证的晨光盟约托管库保管。馆藏交接与封存回收两条路线同指该库，不从商店生成资源。"
+pathway = "sun"
+entry = { "sequence_at_most" = 2, "credentials_all" = ["太阳：神性封锁已解除", "太阳：物质交接已公证"], "flags_none" = ["太阳：唯一性已领取"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "sun-uniqueness" = 1 }, "set_flags" = ["太阳：唯一性已领取"], "knowledge" = { "sun-0" = "已验证" }, "unlock_projects" = ["sun-apotheosis"] }]
+
+[[projects.stages]]
+name = "验证托管对象"
+days = 1
+text = "核对原持有者退出、神性召回隔离与交接条款。只清点已移交的三份纯白及唯一性，不将档案索引算作第四件。"
+start = { "locations" = ["trier"] }
+check = { "main" = "学识", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 5 } }]
+
+[[projects.stages]]
+name = "确认唯一领取路线"
+days = 1
+text = "选择教会见证的领取或独立封存保管人见证的回收；同一领取标记阻止两路重复兑现。"
+start = { "locations" = ["trier"] }
+event = "sun-0-search-route"
+
+[[projects.stages]]
+name = "核验封签后交付"
+days = 1
+text = "一号至三号封签分别指向原有三份序列一；唯一性另封一件。对应项目只交付自己登记的对象，其余由原库继续暂存。"
+start = { "locations" = ["trier"], "credentials_all" = ["太阳：托管0领取许可"], "flags_none" = ["太阳：唯一性已领取"] }
+upfront = { "spirituality" = 15 }
+failure = []
+
+[[events]]
+id = "sun-0-search-route"
+title = "微缩太阳的封存交接"
+text = "晨光盟约托管库只保存交接簿上已经确认的实物。教会见证人与独立保管人都能陪你核验封签，费用和政治后果不同。封签上的原持有者仍写着奥塞库斯，只有既成的让渡与隔离记录有效，任何空白副本都不能用于领取。"
+category = "链"
+pathway = "sun"
+locations = []
+weight = 0
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "由教会见证人陪同核验托管封签"
+cost = { "cash" = 240 }
+
+[events.choices.success]
+text = "见证人核对了唯一编号并签下领取许可。实物仍等最终交付，不会因多来一名见证人而增加份额。"
+effects = [{ "credentials" = ["太阳：托管0领取许可"], "faction_trust" = { "faction-sun" = 3 } }]
+facts = []
+
+[[events.choices]]
+text = "委托独立保管人执行封存回收核验"
+cost = { "cash" = 120, "spirituality" = 10 }
+
+[events.choices.success]
+text = "独立保管人确认了同一批封签，并记录你承担的保管责任。最后交付仍只发生一次。"
+effects = [{ "credentials" = ["太阳：托管0领取许可"], "heat" = 5 }]
+facts = []
+
+[[projects]]
+id = "sun-sanctuary"
+name = "晨井街区的庇护承诺"
+category = "锚群建立"
+description = "原创游戏化。特里尔晨井街区已有一千名居民请求安全饮水和净化庇护，确认独立认同后才建立锚群；其履约成果用于神位盟约，资源付费只在本项目收取一次。"
+pathway = "sun"
+entry = { "pathways" = ["sun"], "sequence_at_most" = 4, "locations" = ["trier"], "flags_none" = ["太阳：晨井锚群已登记"] }
+abandonable = true
+repeatable = false
+success = [{ "anchor_people" = 1000, "credentials" = ["太阳：圣地庇护履约"], "set_flags" = ["太阳：晨井锚群已登记"], "unlock_projects" = ["sun-throne"] }]
+
+[[projects.stages]]
+name = "建立公开指向"
+days = 7
+text = "向现有居民公开神职责任、退出办法与祈求指向；登记不愿改信者，不将庇护资格与改信捆绑。"
+start = { "locations" = ["trier"] }
+completion = [{ "clues" = ["晨井居民名单指向同一千名真实居民，重复服务不新增人数。"] }]
+
+[[projects.stages]]
+name = "连续提供地区庇护"
+days = 30
+text = "修复隔离设施、处理低阶残留并保障饮水；一半项目经费在开始支付，另一半完成时支付。"
+start = { "locations" = ["trier"] }
+upfront = { "cash" = 12000 }
+daily = { "spirituality" = 2 }
+final = { "cash" = 12000 }
+completion = [{ "region_state" = { "污染" = -5, "供应" = 4 } }]
+
+[[projects.stages]]
+name = "独立确认持续认同"
+days = 7
+text = "居民代表独立核对服务与信仰指向。没有用强制心智或虚报人数，才将真实的一千人登记为一次锚群来源。"
+start = { "locations" = ["trier"] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 8 }, "clues" = ["晨井服务已发生，但持续认同尚未确认；再访时不得重领服务人数。"] }]
+
+[[projects]]
+id = "sun-5-ritual"
+name = "纯暗中的冰层"
+category = "晋升仪式"
+description = "仪式主题有资料支持：在纯粹黑暗中让身体完全埋入通常不融化的冰，再服药。本项目完成布置、真实冷暗验证与看守安排；服药时启用最终冰封，不能以普通夜晚或浮冰替代。具体承租来源与时日为原创游戏化。"
+pathway = "sun"
+entry = { "pathways" = ["sun"], "sequence_at_most" = 6 }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["太阳：纯暗冰封准备"] }]
+
+[[projects.stages]]
+name = "委托遮蔽与冰库"
+days = 3
+text = "与黑夜教会保管的暮钟冰库订立使用协议，借用其不融冰层和纯暗封印；使用权不转移封印物组成。"
+upfront = { "cash" = 960 }
+completion = [{ "credentials" = ["太阳：暮钟冰库使用权"] }]
+
+[[projects.stages]]
+name = "验证纯暗和冰层"
+days = 1
+text = "实测没有光线穿入，冰层在拟定仪式时长内不融化；安排有能力中断冰封的看守。失败不进入冰封。"
+start = { "credentials_all" = ["太阳：暮钟冰库使用权"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 6 } }]
+
+[[projects.stages]]
+name = "安排服药与解除顺序"
+days = 1
+text = "试运行全身冰封并安全解除。正式服药当天由看守重新实施全身冰封，保留纯暗条件，药液先行置入可饮的位置。"
+upfront = { "spirituality" = 8, "life" = 4 }
+completion = [{ "credentials" = ["安全仪式场所"], "clues" = ["光之祭司服药必须在纯暗、不融冰完全覆盖身体的现场进行。"] }]
+
+[[projects]]
+id = "sun-4-ritual"
+name = "归还最不愿舍弃的情感"
+category = "晋升仪式"
+description = "资料支持的仪式语义为先剥离最强烈、最不愿舍弃的情感，服药过程中再回输。原创执行方案借用心理炼金会封存物回声匣，由具备资格的受托保管者操作；日常照片只定位记忆，不能替代真正情感。"
+pathway = "sun"
+entry = { "pathways" = ["sun"], "sequence_at_most" = 5 }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["太阳：情感回输安排"] }]
+
+[[projects.stages]]
+name = "确认最强烈情感"
+days = 3
+text = "通过可追溯记忆确定不愿舍弃的情感，并留下普通自我记录，排除由外来污染诱发的冲动。"
+upfront = { "cash" = 360 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 8 } }]
+
+[[projects.stages]]
+name = "取得回声匣的受托操作"
+days = 7
+text = "向心理炼金会保管方支付现场服务费用，核验回声匣可以抽离并原样回输情感；仅借服务，不发放其未知特性。"
+upfront = { "cash" = 2400 }
+completion = [{ "credentials" = ["太阳：回声匣受托操作"], "clues" = ["回输对象锁定同一份本人情感，不用新造的愉悦冒充原情感。"] }]
+
+[[projects.stages]]
+name = "绑定服药时的回输流程"
+days = 1
+text = "服药前抽离、服药中回输的顺序由受托者现场执行。本阶段验证两向联系与终止手段，暂不永久取走情感；正式操作与魔药服用相衔接。"
+start = { "credentials_all" = ["太阳：回声匣受托操作"] }
+upfront = { "spirituality" = 12 }
+completion = [{ "credentials" = ["导师护持"] }]
+
+[[projects]]
+id = "sun-3-ritual"
+name = "三年不改的正义"
+category = "晋升仪式"
+description = "据太阳配方补充的二手整理：明确自身正义并连续践行三年，期间不能违背。此处选择公开同约同责、对己同样适用的正义。采用三百六十五日一年，共一千零九十五日；该计时与可结算违背标记为原创游戏化，作者原帖待核。"
+pathway = "sun"
+entry = { "pathways" = ["sun"], "sequence_at_most" = 4 }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["太阳：三年正义践行"], "add_items" = { "aux-sun-3-kit" = 1 } }]
+
+[[projects.stages]]
+name = "公开准则并建立新起点"
+days = 1
+text = "记录同一约定同一责任、承诺须履行、导师亦受约束三项准则。本次记录前的错误不伪称从未发生；从现在起重新计算三年。"
+completion = [{ "clear_flags" = ["太阳：正义践行已违背"], "set_flags" = ["太阳：正义三年计时"], "clues" = ["三年准则：同约同责，履行前约，导师亦受约束。"] }]
+
+[[projects.stages]]
+name = "连续践行整整三年"
+days = 1095
+text = "承担实际调解、契约复查和对自己的责任核验。每一日保留生活成本；出现本包的违背事实即中断失败，不用一次检定跳过年限。期间暂停或中断不冒充连续三年。"
+start = { "flags_all" = ["太阳：正义三年计时"], "flags_none" = ["太阳：正义践行已违背"] }
+daily = { "cash" = 2 }
+uninterruptible = true
+failure = [{ "clear_flags" = ["太阳：正义三年计时"], "clues" = ["连续践行被中断；本次仪式无效，不能仅凭旧笔记宣布三年完成。"] }]
+
+[[projects.stages]]
+name = "公开核对本人笔记"
+days = 1
+text = "核对三年内的前约、本人承担的赔付和原始记录，将本人正义笔记加入封存辅材包。已有旧包在本阶段换封，不能保留两份同一记录。"
+start = { "flags_none" = ["太阳：正义践行已违背"] }
+completion = [{ "clear_flags" = ["太阳：正义三年计时"], "remove_items" = { "aux-sun-3-kit" = 1 } }]
+
+[[projects]]
+id = "sun-2-ritual"
+name = "记忆所指的太阳"
+category = "晋升仪式"
+description = "据作者补充二手整理：将与核心正义相连的最重要记忆，绑定到至少天使位格、与太阳有密切神秘联系的物品，置于身前作为道标。道标沿用逐日圣龛，绑定方法与三日筹备为原创游戏化，原帖待核。"
+pathway = "sun"
+entry = { "pathways" = ["sun"], "sequence_at_most" = 3, "items_all" = ["aux-sun-beacon"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["太阳：核心记忆道标"] }]
+
+[[projects.stages]]
+name = "辨认核心正义"
+days = 3
+text = "从已践行的准则中辨认最核心的一项，选出与其直接相连且无法替代的本人记忆；不是随手抄一段他人的英雄故事。"
+upfront = { "spirituality" = 12 }
+check = { "main" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 6 } }]
+
+[[projects.stages]]
+name = "将记忆绑定天使道标"
+days = 3
+text = "核对逐日圣龛载体的天使位格联系仍在，再把同一段真实记忆绑定其上，避免将特性分离误认为太阳联系也已消失。"
+start = { "items_all" = ["aux-sun-beacon"] }
+upfront = { "cash" = 1200, "spirituality" = 15 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "pollution" = { "太阳封存残响" = 5 } }]
+
+[[projects.stages]]
+name = "在身前固定回归方向"
+days = 1
+text = "将道标置于服药位置正前方，确认化光过程中仍可辨认这段记忆。道标保留为原器物，不再作为第二份主材吞服。"
+start = { "items_all" = ["aux-sun-beacon"] }
+completion = [{ "stats" = { "疲劳" = 3 } }]
+
+[[projects]]
+id = "sun-1-ritual"
+name = "百万赞美中的自我"
+category = "晋升仪式"
+description = "仪式主题据作者补充二手整理：包括自己在内的一百万人真诚且唯一地赞美崇拜自身，并不迷失自我；位格可折减人数，但本方案不使用未经核实的折算。三个地区核验九十九万九千九百九十九名既有自愿信众，加本人一名；不把这一仪式名册再次登记为新增锚群。组织路线、费用和阶段时长为原创游戏化。"
+pathway = "sun"
+entry = { "pathways" = ["sun"], "sequence_at_most" = 2, "credentials_all" = ["太阳：信仰归属已公证"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["太阳：百万赞美自我确认"], "add_items" = { "aux-sun-1-kit" = 1 } }]
+
+[[projects.stages]]
+name = "核验因蒂斯的自愿赞美"
+days = 180
+text = "在因蒂斯既存圣地网络中逐区服务与独立核验，确认400000名不同的自愿信众只把本次崇拜指向本人。拒绝者与重复登记者不计入，强制狂热不能作数。"
+start = { "locations" = ["trier"] }
+upfront = { "cash" = 120000 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 80 }
+completion = [{ "credentials" = ["太阳：因蒂斯赞美名册400000"] }]
+failure = [{ "stats" = { "疲劳" = 12 }, "clues" = ["因蒂斯的名册尚未通过独立核验，不能计入百万人要求。"] }]
+
+[[projects.stages]]
+name = "核验鲁恩的自愿赞美"
+days = 180
+text = "在鲁恩既存圣地网络中逐区服务与独立核验，确认350000名不同的自愿信众只把本次崇拜指向本人。拒绝者与重复登记者不计入，强制狂热不能作数。"
+start = { "locations" = ["backlund"] }
+upfront = { "cash" = 120000 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 80 }
+completion = [{ "credentials" = ["太阳：鲁恩赞美名册350000"] }]
+failure = [{ "stats" = { "疲劳" = 12 }, "clues" = ["鲁恩的名册尚未通过独立核验，不能计入百万人要求。"] }]
+
+[[projects.stages]]
+name = "核验鲁恩港口的自愿赞美"
+days = 180
+text = "在鲁恩港口既存圣地网络中逐区服务与独立核验，确认249999名不同的自愿信众只把本次崇拜指向本人。拒绝者与重复登记者不计入，强制狂热不能作数。"
+start = { "locations" = ["pritz-harbor"] }
+upfront = { "cash" = 120000 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 80 }
+completion = [{ "credentials" = ["太阳：鲁恩港口赞美名册249999"] }]
+failure = [{ "stats" = { "疲劳" = 12 }, "clues" = ["鲁恩港口的名册尚未通过独立核验，不能计入百万人要求。"] }]
+
+[[projects.stages]]
+name = "同步独立指向"
+days = 7
+text = "核对三份名册没有重复，供奉只指向本人；由既有通信网络协调一次真实的共同赞美，召集不创造新的人口或复制其他神灵的信徒。"
+start = { "credentials_all" = ["太阳：因蒂斯赞美名册400000", "太阳：鲁恩赞美名册350000", "太阳：鲁恩港口赞美名册249999"] }
+upfront = { "cash" = 24000 }
+check = { "main" = "学识", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 10 } }]
+
+[[projects.stages]]
+name = "本人也在赞美之中"
+days = 1
+text = "本人加入使总数恰满一百万，承认被赞美者与日常的自己是同一主体，保留名字和关系。依约取本人血与相邻天使授权血样，并封装本人的信仰象征器物。"
+upfront = { "life" = 8, "spirituality" = 20 }
+check = { "main" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 300, "沉溺" = 5 } }]
+
+[[projects]]
+id = "sun-throne"
+name = "太阳神位：圣地与名字的交接"
+category = "神位争夺"
+description = "第七篇太阳六步蓝图，原创架空历史。开局奥塞库斯持有三份纯白及唯一性；本线以其为抑制旧日复苏风险而接受有条件让渡为突破点，黑夜女神承担真神位格隔离，知识与智慧之神另作见证。玩家的检定只涉及调查和代理执行，绝不以骰点弑神。资源始终是原来四件，神位凭据不自动发材料。"
+pathway = "sun"
+entry = { "sequence_at_most" = 4 }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["神位空缺：sun"] }]
+
+[[projects.stages]]
+name = "一：清点神位与圣地遗留"
+days = 7
+text = "核验三份纯白及唯一性均由在位的奥塞库斯占有；圣地遗留是权属目录与保管线索，不额外藏着第四份纯白。"
+start = { "pathways" = ["sun"], "locations" = ["trier"] }
+event = "sun-throne-step1"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+credential = "太阳：四件资源定位"
+failure = [{ "stats" = { "疲劳" = 8 }, "clues" = ["四件资源的权属还缺独立佐证，继续追踪同一目录而非寻找新份额。"] }]
+
+[[projects.stages]]
+name = "二：找到动摇垄断的政治承诺"
+days = 7
+text = "架空分支：旧日复苏风险使奥塞库斯愿意用退出神位换取信徒不被清算、旧神记忆被隔离保全的承诺。必须拿到其真实授权，流言不算弱点。"
+start = { "credentials_all" = ["太阳：四件资源定位"] }
+event = "sun-throne-step2"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+credential = "太阳：有限让渡授权"
+failure = [{ "stats" = { "疲劳" = 10 }, "clues" = ["授权回信仍需核实，尚不能据此动摇真实神性控制。"] }]
+
+[[projects.stages]]
+name = "三：用圣地庇护换取联盟"
+days = 7
+text = "交付晨井地区庇护的独占履约成果，黑夜女神答应隔离旧神召回，知识与智慧之神见证物质清点。盟友不取太阳份额，但要求不强制清算信众；玩家违约或第三方夺权即须重新交涉，托管等待成长不设暗中短期限。"
+start = { "credentials_all" = ["太阳：有限让渡授权", "太阳：圣地庇护履约"], "flags_none" = ["太阳：庇护成果已用于盟约"] }
+event = "sun-throne-step3"
+completion = [{ "set_flags" = ["太阳：庇护成果已用于盟约"] }]
+credential = "太阳：真神隔离盟约"
+
+[[projects.stages]]
+name = "四：按盟约解除神性封锁"
+days = 30
+text = "奥塞库斯履行已核实的主动让渡，由黑夜女神以真神力量切断本次召回与外来复苏影响，知识与智慧之神确认完整性。玩家执行封签与撤离的代理工作；检定只判代理是否完成，不能替代两位神灵的真实介入。"
+start = { "credentials_all" = ["太阳：有限让渡授权", "太阳：真神隔离盟约"], "any_of" = [{ "sequence_at_most" = 2 }, { "credentials_all" = ["太阳：圣地交接代理资格"] }] }
+event = "sun-throne-step4"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 100 }
+credential = "太阳：神性封锁已解除"
+failure = [{ "stats" = { "生命" = -15, "失控负荷" = 300 }, "pollution" = { "太阳封存残响" = 10 }, "clues" = ["代理封签未完成，真实资源仍受托管封锁；没有神位空缺，也没有掉落。"] }]
+
+[[projects.stages]]
+name = "五：分别公证份额与信仰归属"
+days = 1
+text = "物质登记为三份纯白与一份唯一性，移交到晨光盟约托管库；信众单独确认指向与退出权，不因物质易主自动改信。原神召回已由盟友隔离。之后可以停在此处，领取材料、逐阶晋升与消化，再主动进入最后窗口。"
+start = { "credentials_all" = ["太阳：神性封锁已解除"] }
+event = "sun-throne-step5"
+completion = [{ "credentials" = ["太阳：物质交接已公证", "太阳：信仰归属已公证"], "unlock_projects" = ["sun-1-search", "sun-0-search", "sun-1-ritual"], "set_flags" = ["太阳：旧神控制已解除"] }]
+
+[[projects.stages]]
+name = "六：锚群指向明确时开启仪式窗口"
+days = 1
+text = "先达到纯白天使并准备好剩余两份与唯一性，再由本人主动启用三十日窗口。这里确认神位确已空缺，不代替独立成神仪式或最终服药；不得在玩家尚需晋升时启动倒计时。"
+start = { "sequence_at_most" = 1, "sequence_at_least" = 1, "credentials_all" = ["太阳：百万赞美自我确认", "太阳：物质交接已公证"], "items_all" = ["sun-1-main", "sun-uniqueness"], "flags_all" = ["太阳：晨井锚群已登记", "太阳：三份纯白已领取", "太阳：唯一性已领取"], "flags_none" = ["太阳：正义践行已违背"] }
+event = "sun-throne-step6"
+
+[[events]]
+id = "sun-throne-step1"
+title = "四件资源与一份目录"
+text = "圣地保管人交出一份旧目录，里面有三处纯白封签与唯一性的记载。它们目前都指向永恒烈阳，目录上的空格只是曾经迁移的痕迹。你可以从教会账目或独立见证记录核查持有关系，两条路线都不会令纸上的名称变成新的材料。"
+category = "链"
+pathway = "sun"
+locations = []
+weight = 0
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "核对教会原始目录和连续保管记录"
+
+[events.choices.success]
+text = "你取得了可追溯的记录，将三份纯白与唯一性逐一对应到原持有者；清点仍须通过独立复核。"
+effects = [{ "clues" = ["神位目录：奥塞库斯现持纯白一号、二号、三号与太阳唯一性。"] }]
+facts = []
+
+[[events.choices]]
+text = "支付独立见证费用复核同一批资源"
+cost = { "cash" = 240 }
+
+[events.choices.success]
+text = "独立见证人指出目录中的迁移痕迹，没有把旧封存地点算成额外资源；调查仍指向原来四件。"
+effects = [{ "clues" = ["独立清点：圣地旧址没有第四份纯白，三份与唯一性仍在原神处。"] }]
+facts = []
+
+[[events]]
+id = "sun-throne-step2"
+title = "愿意松开的手"
+text = "受权使者带来奥塞库斯的条件：对旧日复苏的防备使他考虑有隔离的退位，但信徒不能因神位交替被清算。你还须核验这是否真是他的意志。使者允许你询问信众安置，或核查旧神记忆的封存安排，任何传闻都不能代替有效授权。"
+category = "链"
+pathway = "sun"
+locations = []
+weight = 0
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "先核验退位授权与信众不清算条款"
+
+[events.choices.success]
+text = "使者交出可独立核查的授权与安置条件；政治动机有了具体内容，仍要验证它属于真正的持有者。"
+effects = [{ "clues" = ["有限让渡条件：保护现有信徒与旧有生活，不以改信换取庇护。"] }]
+facts = []
+
+[[events.choices]]
+text = "核查旧神记忆隔离条件与授权来源"
+cost = { "spirituality" = 8 }
+
+[events.choices.success]
+text = "你明确了让渡不是承诺原神复生夺回资源，记忆隔离由高位盟友承担；授权真伪仍待核验。"
+effects = [{ "clues" = ["有限让渡条件：旧神记忆保全但无本次资源召回权，由黑夜女神隔离见证。"] }]
+facts = []
+
+[[events]]
+id = "sun-throne-step3"
+title = "庇护不附带改信"
+text = "晨井街区的服务记录送到高位盟友的见证席。黑夜女神要求你保留居民的退出权，知识与智慧之神要求公开物质账目。两项要求都已写入让渡条件，区别只在监督形式。你交付的是完成过的地区庇护成果，不能再用同一成果向别处索取联盟。"
+category = "链"
+pathway = "sun"
+locations = []
+weight = 0
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "接受公开账目和居民代表共同监督"
+
+[events.choices.success]
+text = "两位真神接受已有庇护成果并授予交接代理资格；你承担公开监督，盟约允许托管资源等待逐阶成长。"
+effects = [{ "credentials" = ["太阳：圣地交接代理资格"], "faction_trust" = { "faction-sun" = -5 }, "clues" = ["盟约：黑夜隔离召回、智慧见证；太阳三份及唯一性归继任者，旧信徒免于强迫清算。"] }]
+facts = []
+
+[[events.choices]]
+text = "接受独立巡查并保留居民自愿退出权"
+
+[events.choices.success]
+text = "独立巡查制度被写入盟约，你取得同样的代理资格。巡查不是追加一份资源，地区服务费用也不重复支付。"
+effects = [{ "credentials" = ["太阳：圣地交接代理资格"], "heat" = 5, "clues" = ["盟约：独立巡查维护退出权，两位真神见证相同四件资源；托管等待成长。"] }]
+facts = []
+
+[[events]]
+id = "sun-throne-step4"
+title = "退位时的封签"
+text = "真实让渡已经获准，但神性封锁还没有解除。奥塞库斯按约退开对四件资源的占有，黑夜女神负责隔离召回，知识与智慧之神核对交接。你只负责代理封签与信徒撤离；若代理步骤失败，资源仍被封住，不能把神灵的名字当作必胜护符。"
+category = "链"
+pathway = "sun"
+locations = []
+weight = 0
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "把灵性用于封签并沿既定路线组织撤离"
+cost = { "spirituality" = 20 }
+
+[events.choices.success]
+text = "你完成了代理封签的实际操作，盟友开始验证隔离链是否闭合；只有整个步骤成功才算解除控制。"
+effects = [{ "stats" = { "疲劳" = 10 }, "clues" = ["封锁解除待裁决：代理封签已执行，两位真神负责位格层面的隔离。"] }]
+facts = []
+
+[[events.choices]]
+text = "额外聘用护送队并亲自核对封签顺序"
+cost = { "cash" = 960, "spirituality" = 12 }
+
+[events.choices.success]
+text = "护送队按约将居民带离核心现场，你亲自复核封签；真正的神性隔离仍由盟友执行并最终验证。"
+effects = [{ "stats" = { "疲劳" = 6 }, "region_state" = { "秩序" = 1 } }]
+facts = []
+
+[[events]]
+id = "sun-throne-step5"
+title = "物质不是信仰"
+text = "三份纯白与微缩太阳被分别封入托管库，旧神召回通道已经隔离。外面的居民却仍在询问该向谁祈祷。见证人要求你分开签署实物交接与信仰安排，不把同一张表同时用作物权证明和改信名单，也不把暂存误写成已经服下。"
+category = "链"
+pathway = "sun"
+locations = []
+weight = 0
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "逐件公证实物并另册登记自愿信仰指向"
+
+[events.choices.success]
+text = "四件资源留在托管库等待依法领取，自愿指向另列一册。信仰名单没有产生新的特性，物质交接也没有强迫改信。"
+effects = [{ "clues" = ["托管实物：纯白一、二、三号各一份；太阳唯一性一份，均未重复发放。"] }]
+facts = []
+
+[[events.choices]]
+text = "让独立见证人清点并亲自主持居民说明"
+
+[events.choices.success]
+text = "独立见证人确认同一批实物，你向居民说明退出与认同的区别。两种归属各有记录，不以沉默推定信仰。"
+effects = [{ "faction_trust" = { "faction-wisdom" = 3 }, "clues" = ["独立公证：物质归属与信仰指向分册；旧神没有本次召回权。"] }]
+facts = []
+
+[[events]]
+id = "sun-throne-step6"
+title = "主动开启的三十日"
+text = "你已成为纯白天使，余下两份纯白与唯一性完成交接，圣地仍能独立辨认祈求指向。高位盟友等待你决定最终仪式窗口从何时开始。这里没有催你在尚未成长时抢跑的时钟；接受见证后，才会正式开启三十日保护与隔离安排。"
+category = "链"
+pathway = "sun"
+locations = []
+weight = 0
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "以圣地名册确认指向并启用成神窗口"
+
+[events.choices.success]
+text = "盟友再次确认实物与锚群指向，三十日窗口从这一刻开始；神位空缺得到证明，成神仍须完成独立仪式与服药。"
+effects = [{ "set_flags" = ["太阳：成神窗口有效"], "clear_flags" = ["太阳：成神窗口过期"], "schedule_event" = "sun-window-expiry", "schedule_delay" = 30, "unlock_projects" = ["sun-apotheosis"] }]
+facts = []
+
+[[events.choices]]
+text = "请独立见证复核指向后启用同一期限"
+cost = { "cash" = 480 }
+
+[events.choices.success]
+text = "复核未发现被强迫的改信，盟友开启同样的三十日窗口；你支付见证费用，没有买到额外保护时日。"
+effects = [{ "set_flags" = ["太阳：成神窗口有效"], "clear_flags" = ["太阳：成神窗口过期"], "schedule_event" = "sun-window-expiry", "schedule_delay" = 30, "unlock_projects" = ["sun-apotheosis"] }]
+facts = []
+
+[[projects]]
+id = "sun-apotheosis"
+name = "万物归宿之暗中的太阳"
+category = "晋升仪式"
+description = "仪式与辅材据作者补充二手整理：于万物归宿之黑暗或混沌海包容一切的颜色里服药，辅材为星界太阳概念。本线选择由黑夜女神依既有盟约施展前一种条件；普通遮光或冰库不满足要求。接触方式与委托剧情为原创游戏化，原帖待核；即便盟友施力仍有陨落危险。完成仅表示与服药相接的高位现场准备成立，不自动授予真神。"
+pathway = "sun"
+entry = { "pathways" = ["sun"], "sequence_at_most" = 1, "sequence_at_least" = 1, "credentials_all" = ["神位空缺：sun", "太阳：真神隔离盟约"], "flags_all" = ["太阳：成神窗口有效"], "flags_none" = ["太阳：成神窗口过期"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["太阳：归宿之暗仪式准备"] }]
+
+[[projects.stages]]
+name = "捕获星界太阳概念"
+days = 1
+text = "盟友在已隔离的接触面引入一份真实星界太阳概念，并核对唯一性与另外两份序列一。这里只封存概念，主材料留给调配系统一次性扣除。"
+start = { "flags_all" = ["太阳：成神窗口有效"], "flags_none" = ["太阳：成神窗口过期"], "items_all" = ["sun-1-main", "sun-uniqueness"] }
+upfront = { "spirituality" = 20, "cash" = 2400 }
+completion = [{ "add_items" = { "aux-sun-0-kit" = 1 }, "knowledge" = { "sun-0" = "已验证" }, "credentials" = ["高位护持"] }]
+
+[[projects.stages]]
+name = "把自我与锚的指向留在外侧"
+days = 1
+text = "核对百万赞美中仍有自己的名字，托付私人关系的记忆，并让圣地居民知晓这一次祈求的真实对象。信仰记录只确认一次，不因复核再次增加人数。"
+start = { "credentials_all" = ["太阳：百万赞美自我确认"], "flags_none" = ["太阳：成神窗口过期"] }
+upfront = { "spirituality" = 15 }
+check = { "main" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 400, "疲劳" = 10 } }]
+
+[[projects.stages]]
+name = "开启归宿之暗的服药现场"
+days = 1
+text = "黑夜女神在盟约范围内开启真正的万物归宿之暗并维持隔离。准备好的魔药须在此条件中饮下；此处不是普通夜幕，盟友也不能保证晋升存活。"
+start = { "flags_all" = ["太阳：成神窗口有效"], "flags_none" = ["太阳：成神窗口过期"] }
+upfront = { "spirituality" = 20, "life" = 10 }
+uninterruptible = true
+failure = [{ "stats" = { "生命" = -20, "失控负荷" = 500 } }]
+
+[[events]]
+id = "sun-window-expiry"
+title = "三十日之后的封门"
+text = "见证席上的最后一支计时蜡烛已经熄灭。盟友的本次仪式窗口结束，托管记录没有随之消失，真正的特性也没有回到世界储备。若你尚未完成成神，必须重新核实同一批资源的归属，才能请求另一次有期限的隔离安排。"
+category = "链"
+pathway = "sun"
+locations = []
+weight = 0
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "确认尚未成神并暂停过期窗口内的准备"
+requires = { "sequence_at_least" = 1 }
+
+[events.choices.success]
+text = "你承认这次窗口已结束。旧资源仍归原记录的主体，重新追踪只核验归属，不会再发三份纯白或另一件唯一性。"
+effects = [{ "clear_flags" = ["太阳：成神窗口有效"], "set_flags" = ["太阳：成神窗口过期"], "clues" = ["可通过拜访交涉核验原有资源并请求一次续期；不重复发神位材料。"] }]
+facts = []
+
+[[events.choices]]
+text = "以既成神位确认本次保护已经结束"
+requires = { "sequence_at_most" = 0 }
+
+[events.choices.success]
+text = "你已完成成神，见证人将这次保护登记为结束。旧窗口关闭不会撤销已完成的历史，也不会额外创造新的神位。"
+effects = [{ "clear_flags" = ["太阳：成神窗口有效"] }]
+facts = []
+
+[[events]]
+id = "sun-window-renew"
+title = "沿原封签再核验一次"
+text = "旧窗口已经过期，晨光盟约仍保存同一批资源的交接记录。见证人允许一次重新核验：若资源仍在你处、本人承诺没有被背弃，可以再安排三十日隔离。核验要支付实际费用，也不会再次给予材料；这不是用反复申请磨掉成神风险的渠道。"
+category = "行动"
+pathway = "sun"
+locations = []
+weight = 10
+cooldown_days = 0
+max_times = 0
+action = "拜访交涉"
+condition = { "pathways" = ["sun"], "sequence_at_most" = 1, "sequence_at_least" = 1, "flags_all" = ["太阳：成神窗口过期"], "flags_none" = ["太阳：窗口续期已使用", "太阳：正义践行已违背"], "items_all" = ["sun-1-main", "sun-uniqueness"] }
+
+[[events.choices]]
+text = "核验原封签并支付一次续期的见证费用"
+cost = { "cash" = 2400, "spirituality" = 20 }
+
+[events.choices.success]
+text = "同一批资源通过复核，盟友开放唯一一次续期。没有新的特性出现，新的三十日只用于既定的成神准备与服药。"
+effects = [{ "set_flags" = ["太阳：成神窗口有效", "太阳：窗口续期已使用"], "clear_flags" = ["太阳：成神窗口过期"], "schedule_event" = "sun-window-expiry", "schedule_delay" = 30, "unlock_projects" = ["sun-apotheosis"] }]
+facts = []
+
+[[events.choices]]
+text = "保留现有资源并暂时停止请求新的窗口"
+
+[events.choices.success]
+text = "你保留已经完成的交接记录，没有消耗这次续期资格。下一次请求仍必须核对真实资源和未被背弃的承诺。"
+effects = [{ "stats" = { "疲劳" = 1 } }]
+facts = []
+
+# 工程边界（仅记录，不修改引擎）：
+# Condition当前没有项目成功时刻、已消化份额或逐名信众字段；项目凭据表达已完成的现场核验。
+# 三年仪式的违背监测覆盖本包明确写出的事实；外部新增事件须共同设置太阳：正义践行已违背。
+# 当前引擎不能令已经成功的仪式项目过期；窗口能阻断未完成的项目，成功后延迟服药的窗口复核须由晋升入口补足。
+# stages.days按实际日推进；不将正文中的一天或三年替代成一次按钮检定。
+
+# 本包产出凭据（其中导师护持、安全仪式场所、高位护持为引擎既有名）：
+# 太阳：三年正义践行
+# 太阳：信仰归属已公证
+# 太阳：四件资源定位
+# 太阳：回声匣受托操作
+# 太阳：因蒂斯赞美名册400000
+# 太阳：圣地交接代理资格
+# 太阳：圣地庇护履约
+# 太阳：归宿之暗仪式准备
+# 太阳：情感回输安排
+# 太阳：托管0领取许可
+# 太阳：托管1领取许可
+# 太阳：晨井封灯接近路线
+# 太阳：暮钟冰库使用权
+# 太阳：有限让渡授权
+# 太阳：核心记忆道标
+# 太阳：物质交接已公证
+# 太阳：白衡圣约接近路线
+# 太阳：百万赞美自我确认
+# 太阳：真神隔离盟约
+# 太阳：神性封锁已解除
+# 太阳：纯暗冰封准备
+# 太阳：逐日圣龛接近路线
+# 太阳：鲁恩港口赞美名册249999
+# 太阳：鲁恩赞美名册350000
+# 安全仪式场所
+# 导师护持
+# 神位空缺：sun
+# 高位护持
