@@ -25,3 +25,12 @@ class Stat(enum.StrEnum):
     HUMANITY = "人性"
     INDULGENCE = "沉溺"
     LIFE_MAX = "生命上限"
+
+
+class RegionKey(enum.StrEnum):
+    """地区状态的四项指标。"""
+
+    ORDER = "秩序"
+    SUPPLY = "供应"
+    POLLUTION = "污染"
+    WAR = "战争"
