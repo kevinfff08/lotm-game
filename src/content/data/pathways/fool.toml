@@ -1,0 +1,3022 @@
+# 愚者途径内容包。仅本文件；设计第三、四、六、七、十二、十三、十五篇优先。
+# 资料日期：2026-10-20。资料支持不等于逐章原著核验；所有剧情、数值、具名新增封存主体为原创游戏化。
+# 查询入口： https://lom.huijiwiki.com/wiki/占卜家途径
+# https://lordofthemysteries.fandom.com/zh/wiki/占卜家途径
+# 配方资料补核： https://www.18183.com/gonglue/202608/dgionqnk.html
+# 仪式资料补核： https://www.bilibili.com/opus/623128844747719459
+# 未完成原著逐章复核：各阶精确用量、诡法师原生主材、序列一辅材、天使持有份额与复生隔离细节。
+# 实践证据：每阶 p1/p2/p3 分别一个固定簇；每条守则可在三簇发现；失败有效由过程事实成立，退路不发事实。
+# 实现边界：现有 schema 不支持相对期限、寿命暂停、自动失效凭据；不伪造对应字段，相关项目另注明限制。
+
+[[pathways]]
+id = "fool"
+name = "愚者"
+group = "mystery"
+color = "#C4B5FD"
+glyph = "◇∿◇"
+theme = "在预兆、面孔与历史之间维系真实自我。"
+playstyle = "用有限信息谋划表演，以身份、秘偶、历史证据和愿望网络换取行动空间。"
+throne_project = "fool-throne"
+entry_jobs = ["job-library-assistant", "job-street-performer"]
+kind = "标准途径"
+
+[[pathways.sequences]]
+number = 9
+name = "占卜家"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "fool-9"
+loss_of_control = "每一件小事都被误读为命运指令，灵视再也无法关闭。"
+practices = ["fool-9-p1", "fool-9-p2", "fool-9-p3"]
+early_acting = []
+digestion_note = "三簇分别为本阶日常应用、角色边界、承担后果；两条守则在三簇中都有完整证据。仅单日片段，不将等待和重复阅览计为实践。本阶不需要晋升仪式。各情境前两选项分别聚焦两条守则，避免当前引擎单次只学习一条守则造成第二条无法发现。"
+
+[[pathways.sequences.abilities]]
+id = "fool-9-a1"
+name = "灵视与占卜"
+description = "感知可见对象的灵性，借合格媒介解释明确问题的预兆。"
+kinds = ["开放选项", "检定修正", "解锁行动"]
+permissions = ["灵视", "占卜媒介运用"]
+check_bonus = { "占卜" = 10, "察觉" = 5 }
+derived = {  }
+protection = 0
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值为原创游戏化；仅作用于条目声明的目标和检定，不免疫污染、不凭空产生特性。灵性由事件选项按实际执行收取；查看或退回不扣施术费。"
+use_event = "fool-9-a1-use"
+
+[[pathways.sequences.abilities]]
+id = "fool-9-a2"
+name = "灵性敏感"
+description = "增强仪式学习与灵性容量，帮助在低阶咨询中分辨异常。"
+kinds = ["改写派生量"]
+permissions = []
+check_bonus = {  }
+derived = { "灵性上限" = 10 }
+protection = 0
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值为原创游戏化；仅作用于条目声明的目标和检定，不免疫污染、不凭空产生特性。"
+
+[[pathways.sequences.rules]]
+id = "fool-9-r1"
+meaning = "预兆不是许诺；在合格媒介下解释其边界，不能保证命运必然兑现。"
+hint = "答案也有边缘。"
+guess_options = ["解释得越肯定越接近命运", "只要收费就必须给出好消息"]
+valid = [{ "all_tags" = ["占卜", "解释预兆"], "contexts" = ["媒介合格"], "positions" = ["主导", "参与"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["保证必然"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "fool-9-r2"
+meaning = "占卜不是万能；已有现实反证时，应独立调查与验证，不让预兆替你作决定。（原创游戏化）"
+hint = "桌外也有线索。"
+guess_options = ["反证只说明还需多占卜几次", "所有现实证据都低于灵性直觉"]
+valid = [{ "all_tags" = ["调查", "验证"], "contexts" = ["独立核查"], "positions" = ["主导", "参与"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["占卜"], "contexts" = ["反证已知"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 8
+name = "小丑"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "fool-8"
+loss_of_control = "脸上固定着笑容，肢体违背意愿地抽动。"
+practices = ["fool-8-p1", "fool-8-p2", "fool-8-p3"]
+early_acting = ["表演", "克制欲望"]
+digestion_note = "三簇分别为本阶日常应用、角色边界、承担后果；两条守则在三簇中都有完整证据。仅单日片段，不将等待和重复阅览计为实践。本阶不需要晋升仪式。各情境前两选项分别聚焦两条守则，避免当前引擎单次只学习一条守则造成第二条无法发现。"
+
+[[pathways.sequences.abilities]]
+id = "fool-8-a1"
+name = "表情与肢体控制"
+description = "在压力中保持动作和面容，完成平衡、躲闪与台前表演。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["小丑肢体控制"]
+check_bonus = { "身手" = 8 }
+derived = {  }
+protection = 0
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值为原创游戏化；仅作用于条目声明的目标和检定，不免疫污染、不凭空产生特性。"
+
+[[pathways.sequences.abilities]]
+id = "fool-8-a2"
+name = "飞牌"
+description = "将纸牌投掷为短暂利器，用于切断近处绳结；不视为远程火炮。"
+kinds = ["检定修正"]
+permissions = []
+check_bonus = { "救援" = 5, "表演" = 5 }
+derived = {  }
+protection = 0
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值为原创游戏化；仅作用于条目声明的目标和检定，不免疫污染、不凭空产生特性。"
+
+[[pathways.sequences.rules]]
+id = "fool-8-r1"
+meaning = "小丑理解自身的无力，仍控制表情完成真实表演；笑容不是羞辱别人的武器。（原创游戏化）"
+hint = "笑意停在脸上。"
+guess_options = ["让别人出丑才算完成表演", "命运只会奖励永远快乐的人"]
+valid = [{ "all_tags" = ["表演", "克制欲望"], "contexts" = ["情绪受压"], "positions" = ["主导", "参与"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["挑衅"], "contexts" = ["迁怒观众"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "fool-8-r2"
+meaning = "面对痛苦，承认内心感受并确认自己是谁；扮演笑脸不等于相信自己没有悲伤。（原创游戏化）"
+hint = "散场以后呢。"
+guess_options = ["否认悲伤就能驾驭命运", "成为角色就不再需要原有记忆"]
+valid = [{ "all_tags" = ["承受痛苦", "确认自我"], "contexts" = ["记忆可核"], "positions" = ["主导", "参与"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["否认自身"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 7
+name = "魔术师"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "fool-7"
+loss_of_control = "纸人、火焰与幻象不受控制地重叠，退路也成为假象。"
+practices = ["fool-7-p1", "fool-7-p2", "fool-7-p3"]
+early_acting = ["谋划", "表演"]
+digestion_note = "三簇分别为本阶日常应用、角色边界、承担后果；两条守则在三簇中都有完整证据。仅单日片段，不将等待和重复阅览计为实践。本阶不需要晋升仪式。各情境前两选项分别聚焦两条守则，避免当前引擎单次只学习一条守则造成第二条无法发现。"
+
+[[pathways.sequences.abilities]]
+id = "fool-7-a1"
+name = "戏法组合"
+description = "以幻觉、火焰跳跃和纸人替身组织一次有退路的脱险。"
+kinds = ["解锁行动", "开放选项", "检定修正"]
+permissions = ["魔术师戏法"]
+check_bonus = { "表演" = 8 }
+derived = {  }
+protection = 0
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值为原创游戏化；仅作用于条目声明的目标和检定，不免疫污染、不凭空产生特性。灵性由事件选项按实际执行收取；查看或退回不扣施术费。"
+use_event = "fool-7-a1-use"
+
+[[pathways.sequences.abilities]]
+id = "fool-7-a2"
+name = "骨骼软化与空气细管"
+description = "松脱束缚并在浅水短时呼吸，落实为脱险检定和身手提升。"
+kinds = ["改写派生量", "检定修正"]
+permissions = []
+check_bonus = { "救援" = 5 }
+derived = { "身手" = 3 }
+protection = 0
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值为原创游戏化；仅作用于条目声明的目标和检定，不免疫污染、不凭空产生特性。"
+
+[[pathways.sequences.rules]]
+id = "fool-7-r1"
+meaning = "魔术师主动呈现不可能的效果，但每次表演都要有准备；把失误包装成神谕不是准备。"
+hint = "掌声前有另一场工作。"
+guess_options = ["越临时越显得神秘", "观众看不见准备就不需要准备"]
+valid = [{ "all_tags" = ["谋划", "表演"], "contexts" = ["退路已备"], "positions" = ["主导", "参与"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["表演"], "contexts" = ["明知无准备"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "fool-7-r2"
+meaning = "掌控观众注意力，为幻象安排可承受的边界；惊奇不等于任由观众承担真实伤害。（原创游戏化）"
+hint = "视线总在追随什么。"
+guess_options = ["造成真实灾难才有震撼", "只要效果逼真就不必解释风险"]
+valid = [{ "all_tags" = ["欺骗", "克制欲望"], "contexts" = ["真实观众"], "positions" = ["主导", "参与"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["危险被隐瞒"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 6
+name = "无面人"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "fool-6"
+loss_of_control = "面容和记忆不断替换，已无法辨认原本的身份。"
+practices = ["fool-6-p1", "fool-6-p2", "fool-6-p3"]
+early_acting = ["伪装", "确认自我"]
+digestion_note = "三簇分别为本阶日常应用、角色边界、承担后果；两条守则在三簇中都有完整证据。仅单日片段，不将等待和重复阅览计为实践。本阶不需要晋升仪式。各情境前两选项分别聚焦两条守则，避免当前引擎单次只学习一条守则造成第二条无法发现。"
+
+[[pathways.sequences.abilities]]
+id = "fool-6-a1"
+name = "血肉易容"
+description = "在体形限度内改变脸、声音与外观，需另外学习身份的习惯。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["无面人易容"]
+check_bonus = { "伪装" = 10 }
+derived = {  }
+protection = 0
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值为原创游戏化；仅作用于条目声明的目标和检定，不免疫污染、不凭空产生特性。"
+
+[[pathways.sequences.abilities]]
+id = "fool-6-a2"
+name = "身份细节控制"
+description = "精细保持声音、步态与表情，降低维持假身份时的暴露。"
+kinds = ["改写派生量"]
+permissions = []
+check_bonus = {  }
+derived = { "隐匿" = 8 }
+protection = 0
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值为原创游戏化；仅作用于条目声明的目标和检定，不免疫污染、不凭空产生特性。"
+
+[[pathways.sequences.rules]]
+id = "fool-6-r1"
+meaning = "无面人不仅变换面孔，还要通过细节和行为成为角色；换一张脸不能掩盖完全相反的举止。"
+hint = "相貌以外还有痕迹。"
+guess_options = ["长得一样就有同一段人生", "被识破后只需再换一次脸"]
+valid = [{ "all_tags" = ["伪装", "表演"], "contexts" = ["角色有据"], "positions" = ["主导", "参与"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["表演"], "contexts" = ["身份设定被抛弃"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "fool-6-r2"
+meaning = "可以扮演任何人，但始终记得自己；原有承诺和记忆是返回自身的依据。"
+hint = "谁会在卸下面孔后回家。"
+guess_options = ["被所有人承认就应忘记原名", "越喜欢新身份越该替代原有人生"]
+valid = [{ "all_tags" = ["确认自我", "克制欲望"], "contexts" = ["原有记忆"], "positions" = ["主导", "参与"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["自我被否认"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 5
+name = "秘偶大师"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "fool-5"
+loss_of_control = "灵体之线反缠自身，动作与思想被不明操纵者接管。"
+practices = ["fool-5-p1", "fool-5-p2", "fool-5-p3"]
+early_acting = []
+ritual = "fool-5-ritual"
+digestion_note = "三簇分别为本阶日常应用、角色边界、承担后果；两条守则在三簇中都有完整证据。仅单日片段，不将等待和重复阅览计为实践。各情境前两选项分别聚焦两条守则，避免当前引擎单次只学习一条守则造成第二条无法发现。"
+
+[[pathways.sequences.abilities]]
+id = "fool-5-a1"
+use_event = "fool-5-a1-use"
+name = "灵体之线操控"
+description = "隐蔽操纵已控制的秘偶；完全转化使原主体死亡，不是可撤销的催眠。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["秘偶操控"]
+check_bonus = { "指挥" = 10 }
+derived = {  }
+protection = 0
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值为原创游戏化；仅作用于条目声明的目标和检定，不免疫污染、不凭空产生特性。"
+
+[[pathways.sequences.abilities]]
+id = "fool-5-a2"
+name = "幕后的灵性视野"
+description = "借既有秘偶的视野核对场景，增强观察与布置；不凭空赠送秘偶。"
+kinds = ["改写派生量", "检定修正"]
+permissions = []
+check_bonus = { "谋划" = 5 }
+derived = { "察觉" = 4 }
+protection = 0
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值为原创游戏化；仅作用于条目声明的目标和检定，不免疫污染、不凭空产生特性。"
+
+[[pathways.sequences.rules]]
+id = "fool-5-r1"
+meaning = "秘偶大师在幕后安排人物与动作，让幕前的角色推动戏剧，而非为炫耀操控亲自抢走所有位置。"
+hint = "幕布后仍有人工作。"
+guess_options = ["亲自讲解每根线才能显出技巧", "只要秘偶站着就等于演出"]
+valid = [{ "all_tags" = ["谋划", "指挥"], "contexts" = ["幕后操控"], "positions" = ["主导", "参与"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["表演"], "contexts" = ["本体抢戏"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "fool-5-r2"
+meaning = "每个秘偶须有连贯的身份和设定，操纵时也应遵循设定；不要把毫无目的的动作当作生活。"
+hint = "那个人昨天做了什么。"
+guess_options = ["所有秘偶用同一习惯最安全", "完成任务后此前身份便无关紧要"]
+valid = [{ "all_tags" = ["表演", "记录"], "contexts" = ["身份连续"], "positions" = ["主导", "参与"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["身份被任意改写"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 4
+name = "诡法师"
+rank = "圣者"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "fool-4"
+loss_of_control = "灵之虫与秘偶分裂失序，无法收回已散出的自我。"
+practices = ["fool-4-p1", "fool-4-p2", "fool-4-p3"]
+early_acting = []
+ritual = "fool-4-ritual"
+digestion_note = "三簇分别为本阶日常应用、角色边界、承担后果；两条守则在三簇中都有完整证据。仅单日片段，不将等待和重复阅览计为实践。各情境前两选项分别聚焦两条守则，避免当前引擎单次只学习一条守则造成第二条无法发现。"
+
+[[pathways.sequences.abilities]]
+id = "fool-4-a1"
+name = "秘偶互换与灵之虫分配"
+description = "在有效范围内于本体和已布置秘偶间换位，以侦察和掩护护送荒野队伍。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["秘偶互换", "神弃之地荒野护送"]
+check_bonus = { "救援" = 10, "欺骗" = 5 }
+derived = {  }
+protection = 0
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值为原创游戏化；仅作用于条目声明的目标和检定，不免疫污染、不凭空产生特性。"
+
+[[pathways.sequences.abilities]]
+id = "fool-4-a2"
+name = "不完整神话形态的分散"
+description = "短时分散形态和行动来源，提升隐匿；不等于无限复活。"
+kinds = ["改写派生量"]
+permissions = []
+check_bonus = {  }
+derived = { "隐匿" = 12, "灵性上限" = 15 }
+protection = 0
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值为原创游戏化；仅作用于条目声明的目标和检定，不免疫污染、不凭空产生特性。"
+
+[[pathways.sequences.rules]]
+id = "fool-4-r1"
+meaning = "诡法师利用替换与误导令对手难以判断本体，但诡异必须来自实际布置，不能只靠宣称无所不能。（原创游戏化）"
+hint = "被击中的位置空了。"
+guess_options = ["对手怕你就算已经布置成功", "只要足够鲁莽就能显得不可预测"]
+valid = [{ "all_tags" = ["谋划", "欺骗"], "contexts" = ["换位已备"], "positions" = ["主导", "参与"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["表演"], "contexts" = ["明知无退路"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "fool-4-r2"
+meaning = "分散于秘偶的行动仍由同一个自己负责；确认身份、控制炫技冲动，不能让投射替代自我。（原创游戏化）"
+hint = "许多视线记得同一个名字。"
+guess_options = ["每多一个秘偶便可舍弃一段记忆", "自己的安全总能由某个替身补回"]
+valid = [{ "all_tags" = ["确认自我", "克制欲望"], "contexts" = ["本体有锚"], "positions" = ["主导", "参与"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["投射冒充自我"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 3
+name = "古代学者"
+rank = "圣者"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "fool-3"
+loss_of_control = "记忆与历史投影混杂，忘记哪一个自己仍在现实。"
+practices = ["fool-3-p1", "fool-3-p2", "fool-3-p3"]
+early_acting = ["回忆历史", "研究"]
+ritual = "fool-3-ritual"
+digestion_note = "三簇分别为本阶日常应用、角色边界、承担后果；两条守则在三簇中都有完整证据。仅单日片段，不将等待和重复阅览计为实践。提前扮演仍使用通用上限，不把克莱恩的特殊经历授予所有角色。各情境前两选项分别聚焦两条守则，避免当前引擎单次只学习一条守则造成第二条无法发现。"
+
+[[pathways.sequences.abilities]]
+id = "fool-3-a1"
+name = "历史孔隙与投影"
+description = "依据真实历史召来短时影像或借用过去状态；投影无法交作永久特性。"
+kinds = ["解锁行动", "开放选项", "检定修正"]
+permissions = ["历史投影"]
+check_bonus = { "回忆历史" = 10, "研究" = 5 }
+derived = {  }
+protection = 0
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值为原创游戏化；仅作用于条目声明的目标和检定，不免疫污染、不凭空产生特性。灵性由事件选项按实际执行收取；查看或退回不扣施术费。"
+use_event = "fool-3-a1-use"
+
+[[pathways.sequences.abilities]]
+id = "fool-3-a2"
+name = "历史中的自我定位"
+description = "以可核实的亲历记忆维持主体，降低晋升时自我松动的风险。"
+kinds = ["提供保护", "改写派生量"]
+permissions = []
+check_bonus = {  }
+derived = { "意志" = 4 }
+protection = 100
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值为原创游戏化；仅作用于条目声明的目标和检定，不免疫污染、不凭空产生特性。"
+
+[[pathways.sequences.rules]]
+id = "fool-3-r1"
+meaning = "古代学者以真实史料和亲历记忆接近历史；捏造旧事不能成为历史投影的依据。（原创游戏化）"
+hint = "过去也留下了反证。"
+guess_options = ["传说流传越广就越真实", "投影出现足以证明所有推测"]
+valid = [{ "all_tags" = ["回忆历史", "研究"], "contexts" = ["史料有源"], "positions" = ["主导", "参与"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["伪造史料"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "fool-3-r2"
+meaning = "从历史借力仍要认清今日的自己，留下可核对的研究记录，不把暂时投影当成永久实物。（原创游戏化）"
+hint = "借来的灯终会熄灭。"
+guess_options = ["过去的自己无需承担今日承诺", "只要投影逼真便可永久交货"]
+valid = [{ "all_tags" = ["确认自我", "记录"], "contexts" = ["区分投影"], "positions" = ["主导", "参与"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["投影冒充实物"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 2
+name = "奇迹师"
+rank = "天使"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "fool-2"
+loss_of_control = "祈愿的杂音吞没自己，把所有请求强行改写为同一个结局。"
+practices = ["fool-2-p1", "fool-2-p2", "fool-2-p3"]
+early_acting = []
+ritual = "fool-2-ritual"
+digestion_note = "三簇分别为本阶日常应用、角色边界、承担后果；两条守则在三簇中都有完整证据。仅单日片段，不将等待和重复阅览计为实践。各情境前两选项分别聚焦两条守则，避免当前引擎单次只学习一条守则造成第二条无法发现。"
+
+[[pathways.sequences.abilities]]
+id = "fool-2-a1"
+name = "愿望与奇迹"
+description = "先回应外界真实愿望，再动用积累的可能；本事件只处理已有小愿望。"
+kinds = ["解锁行动", "开放选项", "检定修正"]
+permissions = ["愿望回应"]
+check_bonus = { "回应愿望" = 10 }
+derived = {  }
+protection = 0
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值为原创游戏化；仅作用于条目声明的目标和检定，不免疫污染、不凭空产生特性。灵性由事件选项按实际执行收取；查看或退回不扣施术费。"
+use_event = "fool-2-a1-use"
+
+[[pathways.sequences.abilities]]
+id = "fool-2-a2"
+name = "历史场景再现"
+description = "将熟悉的过去场景暂时展开用于调查与救援；不复制其中的永久物资。"
+kinds = ["改写派生量", "检定修正"]
+permissions = []
+check_bonus = { "救援" = 8 }
+derived = { "灵性上限" = 20 }
+protection = 0
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值为原创游戏化；仅作用于条目声明的目标和检定，不免疫污染、不凭空产生特性。"
+
+[[pathways.sequences.rules]]
+id = "fool-2-r1"
+meaning = "奇迹师走入现实回应他人真实愿望，从小愿望的实现积累更大的可能，不能自己制造祈求再假装满足。"
+hint = "先听清别人要什么。"
+guess_options = ["反复满足同一个小愿望即可无限积累", "愿望必须由施术者规定"]
+valid = [{ "all_tags" = ["回应愿望", "克制欲望"], "contexts" = ["愿望真实"], "positions" = ["主导", "参与"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["伪造愿望"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "fool-2-r2"
+meaning = "奇迹短暂，命运漫长；履行自己答应的后续责任，面对人们时记住施术者仍是自己。（原创游戏化）"
+hint = "灯亮以后还有明天。"
+guess_options = ["愿望兑现一次就能毁约", "奇迹会自动照料所有后果"]
+valid = [{ "all_tags" = ["履约", "确认自我"], "contexts" = ["后续承诺"], "positions" = ["主导", "参与"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["违约"], "contexts" = ["义务已到期"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 1
+name = "诡秘侍者"
+rank = "天使"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "fool-1"
+loss_of_control = "无数秘偶身份争相自认本体，旧意志从回答中苏醒。"
+practices = ["fool-1-p1", "fool-1-p2", "fool-1-p3"]
+early_acting = []
+ritual = "fool-1-ritual"
+digestion_note = "三簇分别为本阶日常应用、角色边界、承担后果；两条守则在三簇中都有完整证据。仅单日片段，不将等待和重复阅览计为实践。各情境前两选项分别聚焦两条守则，避免当前引擎单次只学习一条守则造成第二条无法发现。"
+
+[[pathways.sequences.abilities]]
+id = "fool-1-a1"
+name = "嫁接与重组"
+description = "把已有的空间关系重新相接，建立有明确返回坐标的灵界往返。"
+kinds = ["解锁行动", "开放选项", "检定修正"]
+permissions = ["概念嫁接", "灵界往返"]
+check_bonus = { "谋划" = 10 }
+derived = {  }
+protection = 0
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值为原创游戏化；仅作用于条目声明的目标和检定，不免疫污染、不凭空产生特性。灵性由事件选项按实际执行收取；查看或退回不扣施术费。"
+use_event = "fool-1-a1-use"
+
+[[pathways.sequences.abilities]]
+id = "fool-1-a2"
+name = "隐秘的身份群"
+description = "以真实记忆维系大量秘偶身份，在旧意志的诱导中保持自我。"
+kinds = ["改写派生量", "提供保护"]
+permissions = []
+check_bonus = {  }
+derived = { "意志" = 6, "隐匿" = 10 }
+protection = 200
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值为原创游戏化；仅作用于条目声明的目标和检定，不免疫污染、不凭空产生特性。"
+
+[[pathways.sequences.rules]]
+id = "fool-1-r1"
+meaning = "诡秘侍者以秘偶人生和嫁接营造深层诡秘，仍须有连贯的因果安排，不能以空洞宣言替代实际作用。（原创游戏化）"
+hint = "两段故事在暗处相接。"
+guess_options = ["说出新的因果就能改变世界", "每个人物互不相关才最神秘"]
+valid = [{ "all_tags" = ["谋划", "表演"], "contexts" = ["因果已接"], "positions" = ["主导", "参与"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["嫁接未成立"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "fool-1-r2"
+meaning = "侍奉诡秘不等于把自己交给苏醒的旧意志；在众多身份中守住自身秘密与记忆。（原创游戏化）"
+hint = "谁在回答那个称呼。"
+guess_options = ["更古老的声音必然更接近自己", "公开所有真名就能消除身份压力"]
+valid = [{ "all_tags" = ["保守秘密", "确认自我"], "contexts" = ["旧意志施压"], "positions" = ["主导", "参与"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["揭露"], "contexts" = ["交出自我定位"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 0
+name = "愚者"
+rank = "真神"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "fool-0"
+loss_of_control = "现实与历史的边界混乱，自己的名字被古老意志接管。"
+practices = []
+early_acting = []
+ritual = "fool-apotheosis"
+digestion_note = "神性自我稳定，不设消化实践；维持锚与旧承诺。"
+rules = []
+
+[[pathways.sequences.abilities]]
+id = "fool-0-a1"
+name = "愚弄与历史权柄"
+description = "在真神位格下令确定关系暂时失序，借历史错位履行现实群体的庇护请求。"
+kinds = ["解锁行动", "开放选项", "检定修正"]
+permissions = ["神性愚弄"]
+check_bonus = { "履行神职" = 15 }
+derived = {  }
+protection = 0
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值为原创游戏化；仅作用于条目声明的目标和检定，不免疫污染、不凭空产生特性。灵性由事件选项按实际执行收取；查看或退回不扣施术费。"
+use_event = "fool-0-a1-use"
+
+[[pathways.sequences.abilities]]
+id = "fool-0-a2"
+name = "盲目与错误认知"
+description = "对现实目标施加神性的认知干扰，隐蔽神职行动；不能宣布所有同位格对手必败。"
+kinds = ["改写派生量", "提供保护"]
+permissions = []
+check_bonus = {  }
+derived = { "隐匿" = 20, "灵性上限" = 30 }
+protection = 300
+spirituality_cost = 0
+cooldown_days = 0
+limits = "数值为原创游戏化；仅作用于条目声明的目标和检定，不免疫污染、不凭空产生特性。"
+
+[[events]]
+id = "fool-9-p1"
+title = "潮湿的寻人委托"
+text = "一名抄写员带来失踪兄长用过的怀表，愿意付钱换取确切的归期。你已确认怀表确属失踪者，但报纸上另有封桥通告。窗外雨声渐密，她把返乡车票放在桌上，等你给出一个能够决定去留的答案。"
+category = "实践"
+pathway = "fool"
+sequence = 9
+condition = { "pathways" = ["fool"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "说明预兆边界并核查封桥通告"
+requires = { "abilities_any" = ["灵视"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["占卜", "解释预兆"], "cluster" = "占卜家：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["媒介合格", "独立核查"] }]
+success = { "text" = "你把模糊方向与通告分开记下，找到可追查的渡口。她留下报酬，仍由自己决定是否出发。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 4 } }] }
+failure = { "text" = "预兆未能指向渡口，你仍核查了封桥日期并解释不确定性。她收回部分报酬，委托暂时搁置。", "effects" = [{ "stats" = { "现金" = -12, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "先独立调查现实反证再验证原有判断"
+requires = { "abilities_any" = ["灵视"] }
+cost = { "spirituality" = 3, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["调查", "验证"], "cluster" = "占卜家：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["媒介合格", "独立核查"] }]
+success = { "text" = "你把模糊方向与通告分开记下，找到可追查的渡口。她留下报酬，仍由自己决定是否出发。你另付了一笔安排费。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 4 } }] }
+failure = { "text" = "预兆未能指向渡口，你仍核查了封桥日期并解释不确定性。她收回部分报酬，委托暂时搁置。", "effects" = [{ "stats" = { "现金" = -12, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "忽略封桥反证并保证兄长明日归来"
+risk = "会形成真实违背，并留下关系或失控代价。"
+facts = [{ "tags" = ["欺骗", "占卜"], "cluster" = "占卜家：日常应用", "position" = "主导", "contexts" = ["保证必然", "反证已知"] }]
+success = { "text" = "你重占一次后谎称归期已定，她交钱买了新票。保证与已知反证冲突，你留下了真实的误导。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -1, "生命" = 0 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂缓委托，将现场交还给原来负责人"
+success = { "text" = "你说明今天无法承担这件事，留在现场等负责人接手。没有作出新的保证，也没有实施这一次扮演。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "fool-9-p2"
+title = "两封相反的来信"
+text = "商人带来两封笔迹相同的来信，问哪封会带来好运。他允许你使用自己的签名作媒介，却不愿等待邮局查验。你发现其中一封盖着停用的邮戳；桌边的伙计催促，说肯定的回答才能让他立刻拿到佣金。"
+category = "实践"
+pathway = "fool"
+sequence = 9
+condition = { "pathways" = ["fool"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "解释占卜所得并查验停用邮戳"
+requires = { "abilities_any" = ["灵视"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["占卜", "解释预兆"], "cluster" = "占卜家：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["媒介合格", "独立核查"] }]
+success = { "text" = "你把邮戳反证和预兆一并交给商人，伪信被暂扣查验。伙计失去佣金，你得到一份可信的评价。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 4 }, "faction_trust" = { "faction-evernight" = 2 }, "unlock_projects" = ["fool-formula-verification"] }] }
+failure = { "text" = "查验未找出寄件者，预兆也未定。你说明两者的局限，商人拒付佣金，但没有据此签下合同。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "先独立调查现实反证再验证原有判断"
+requires = { "abilities_any" = ["灵视"] }
+cost = { "spirituality" = 3, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["调查", "验证"], "cluster" = "占卜家：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["媒介合格", "独立核查"] }]
+success = { "text" = "你把邮戳反证和预兆一并交给商人，伪信被暂扣查验。伙计失去佣金，你得到一份可信的评价。你另付了一笔安排费。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 4 }, "faction_trust" = { "faction-evernight" = 2 }, "unlock_projects" = ["fool-formula-verification"] }] }
+failure = { "text" = "查验未找出寄件者，预兆也未定。你说明两者的局限，商人拒付佣金，但没有据此签下合同。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "掩去邮戳反证再占卜保证稳赚"
+risk = "会形成真实违背，并留下关系或失控代价。"
+facts = [{ "tags" = ["欺骗", "占卜"], "cluster" = "占卜家：角色边界", "position" = "主导", "contexts" = ["保证必然", "反证已知"] }]
+success = { "text" = "你许诺其中一封必然有利，接过伙计的酬谢。商人在你知晓反证的情况下被引向了错误保证。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -1, "生命" = 0 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂缓委托，将现场交还给原来负责人"
+success = { "text" = "你说明今天无法承担这件事，留在现场等负责人接手。没有作出新的保证，也没有实施这一次扮演。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "fool-9-p3"
+title = "没有兑现的预兆"
+text = "上周受你指引的旅客折返，同行者在岔路受了伤。他带回当时的地图和占卜用的丝巾，要求你解释。当地报童也在门外等候。你记得曾说过预兆只指向可能，但现在承认边界可能会让其他客人离开。"
+category = "实践"
+pathway = "fool"
+sequence = 9
+condition = { "pathways" = ["fool"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "重验媒介与岔路并承担咨询损失"
+requires = { "abilities_any" = ["灵视"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["占卜", "解释预兆"], "cluster" = "占卜家：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["媒介合格", "独立核查"] }]
+success = { "text" = "你对照地图检查旧预兆，公开了当时没有确认的部分。旅客接受退款，后续咨询少了，记录却更完整。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 8 } }] }
+failure = { "text" = "你未能解释那次受伤，仍完成核查并说明未知之处。退款和奔走耗去了钱财，事实没有被掩盖。", "effects" = [{ "stats" = { "现金" = -36, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "先独立调查现实反证再验证原有判断"
+requires = { "abilities_any" = ["灵视"] }
+cost = { "spirituality" = 3, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["调查", "验证"], "cluster" = "占卜家：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["媒介合格", "独立核查"] }]
+success = { "text" = "你对照地图检查旧预兆，公开了当时没有确认的部分。旅客接受退款，后续咨询少了，记录却更完整。你另付了一笔安排费。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 8 } }] }
+failure = { "text" = "你未能解释那次受伤，仍完成核查并说明未知之处。退款和奔走耗去了钱财，事实没有被掩盖。", "effects" = [{ "stats" = { "现金" = -36, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "无视受伤反证重占并保证下次无险"
+risk = "会形成真实违背，并留下关系或失控代价。"
+facts = [{ "tags" = ["欺骗", "占卜"], "cluster" = "占卜家：承担后果", "position" = "主导", "contexts" = ["保证必然", "反证已知"] }]
+success = { "text" = "你指责旅客误解命运，再次承诺绝无危险。他为补救又付了钱，而你重复了明知不实的保证。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -1, "生命" = 0 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂缓委托，将现场交还给原来负责人"
+success = { "text" = "你说明今天无法承担这件事，留在现场等负责人接手。没有作出新的保证，也没有实施这一次扮演。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "fool-8-p1"
+title = "窄桥上的笑脸"
+text = "临时搭起的舞台横在排水渠上，孩子们围着看你走细绳。你刚收到旧友病重的信，脸上的笑有些僵硬。团主说观众只想快乐。台下有人学你的动作跌坐在地，又大声笑起来，等着你接住这段意外。"
+category = "实践"
+pathway = "fool"
+sequence = 8
+condition = { "pathways" = ["fool"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "承认心中忧虑仍控制表情完成演出"
+requires = { "abilities_any" = ["小丑肢体控制"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["表演", "克制欲望"], "cluster" = "小丑：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["情绪受压", "记忆可核"] }]
+success = { "text" = "你保住平衡，借一个停顿接住笑声，心里仍记得朋友的来信。演出有了报酬，悲伤并未因此消失。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 4 } }] }
+failure = { "text" = "你踩空后抓住护绳，仍控制表情结束演出。你承认失手与忧虑，少拿报酬也没有拿观众泄愤。", "effects" = [{ "stats" = { "现金" = -12, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "带着真实痛苦确认自己而非抹去悲伤"
+requires = { "abilities_any" = ["小丑肢体控制"] }
+cost = { "spirituality" = 3, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["承受痛苦", "确认自我"], "cluster" = "小丑：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["情绪受压", "记忆可核"] }]
+success = { "text" = "你保住平衡，借一个停顿接住笑声，心里仍记得朋友的来信。演出有了报酬，悲伤并未因此消失。你另付了一笔安排费。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 4 } }] }
+failure = { "text" = "你踩空后抓住护绳，仍控制表情结束演出。你承认失手与忧虑，少拿报酬也没有拿观众泄愤。", "effects" = [{ "stats" = { "现金" = -12, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "挑衅跌倒的孩子并宣称自己从不悲伤"
+risk = "会形成真实违背，并留下关系或失控代价。"
+facts = [{ "tags" = ["挑衅", "欺骗"], "cluster" = "小丑：日常应用", "position" = "主导", "contexts" = ["迁怒观众", "否认自身"] }]
+success = { "text" = "你把笑声引到孩子身上，又否认那封信对自己的意义。观众给了小费，角色却吞掉了真实感受。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -1, "生命" = 0 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂缓委托，将现场交还给原来负责人"
+success = { "text" = "你说明今天无法承担这件事，留在现场等负责人接手。没有作出新的保证，也没有实施这一次扮演。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "fool-8-p2"
+title = "后台的旧照片"
+text = "同台艺人发现你在卸妆时落泪，递来一张旧合影。前厅正在催人返场，团主建议把失去亲人的经历改成滑稽故事，最好说那些往事都是编的。你熟悉每一张脸，也知道自己有能力把笑容维持到散场。"
+category = "实践"
+pathway = "fool"
+sequence = 8
+condition = { "pathways" = ["fool"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "留住真实记忆并带着克制的笑返场"
+requires = { "abilities_any" = ["小丑肢体控制"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["表演", "克制欲望"], "cluster" = "小丑：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["情绪受压", "记忆可核"] }]
+success = { "text" = "你认下合影中的往事，整理表情完成返场。伙伴接替了最难的动作，你的疲惫换来一份理解。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 4 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+failure = { "text" = "返场仍被哽咽打断，你没有否认往事，也没有迁怒观众。伙伴替你收场，演出费被扣去一部分。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "带着真实痛苦确认自己而非抹去悲伤"
+requires = { "abilities_any" = ["小丑肢体控制"] }
+cost = { "spirituality" = 3, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["承受痛苦", "确认自我"], "cluster" = "小丑：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["情绪受压", "记忆可核"] }]
+success = { "text" = "你认下合影中的往事，整理表情完成返场。伙伴接替了最难的动作，你的疲惫换来一份理解。你另付了一笔安排费。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 4 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+failure = { "text" = "返场仍被哽咽打断，你没有否认往事，也没有迁怒观众。伙伴替你收场，演出费被扣去一部分。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "嘲弄台下哀伤者并把合影说成伪造"
+risk = "会形成真实违背，并留下关系或失控代价。"
+facts = [{ "tags" = ["挑衅", "欺骗"], "cluster" = "小丑：角色边界", "position" = "主导", "contexts" = ["迁怒观众", "否认自身"] }]
+success = { "text" = "你主动挑起嘲笑，声称那些人从未与你相识。笑声短暂地盖过痛苦，也掩盖了你刚刚否认的自己。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -1, "生命" = 0 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂缓委托，将现场交还给原来负责人"
+success = { "text" = "你说明今天无法承担这件事，留在现场等负责人接手。没有作出新的保证，也没有实施这一次扮演。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "fool-8-p3"
+title = "掌声停止以后"
+text = "演出事故中，你没能接住坠落的道具，团员因此受伤。今晚仍有人买票来看你，伤者托人送来赔偿账单。镜中的笑容看起来十分轻松，只有手指在发抖。你必须决定怎样上场，也必须决定散场后去见谁。"
+category = "实践"
+pathway = "fool"
+sequence = 8
+condition = { "pathways" = ["fool"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "认下伤痛与责任仍克制完成今晚演出"
+requires = { "abilities_any" = ["小丑肢体控制"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["表演", "克制欲望"], "cluster" = "小丑：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["情绪受压", "记忆可核"] }]
+success = { "text" = "你带着不安控制住动作，散场后以真实身份探望伤者。收入付作补偿，关系留下了修复的余地。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 8 } }] }
+failure = { "text" = "你的动作仍然生硬，未能挽回今晚的演出。你却没有逃避伤者或内心痛苦，赔偿照常从积蓄支出。", "effects" = [{ "stats" = { "现金" = -36, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "带着真实痛苦确认自己而非抹去悲伤"
+requires = { "abilities_any" = ["小丑肢体控制"] }
+cost = { "spirituality" = 3, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["承受痛苦", "确认自我"], "cluster" = "小丑：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["情绪受压", "记忆可核"] }]
+success = { "text" = "你带着不安控制住动作，散场后以真实身份探望伤者。收入付作补偿，关系留下了修复的余地。你另付了一笔安排费。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 8 } }] }
+failure = { "text" = "你的动作仍然生硬，未能挽回今晚的演出。你却没有逃避伤者或内心痛苦，赔偿照常从积蓄支出。", "effects" = [{ "stats" = { "现金" = -36, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "挑衅伤者贪财并谎称自己毫无牵挂"
+risk = "会形成真实违背，并留下关系或失控代价。"
+facts = [{ "tags" = ["挑衅", "欺骗"], "cluster" = "小丑：承担后果", "position" = "主导", "contexts" = ["迁怒观众", "否认自身"] }]
+success = { "text" = "你用笑脸嘲弄来人，又说受伤团员与你毫无关系。观众的笑带来了零钱，却加深了你对自身的否认。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -1, "生命" = 0 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂缓委托，将现场交还给原来负责人"
+success = { "text" = "你说明今天无法承担这件事，留在现场等负责人接手。没有作出新的保证，也没有实施这一次扮演。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "fool-7-p1"
+title = "空箱里的鸽子"
+text = "街角表演将于傍晚开始，观众等着看一只鸽子从封住的箱子中消失。你已检查纸人和小火盆，也知道箱盖的暗扣受潮了。帮手提出把火烧得更大，足以遮住一切失误；最近的观众离火盆只有两步。"
+category = "实践"
+pathway = "fool"
+sequence = 7
+condition = { "pathways" = ["fool"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "修好暗扣安排退路再引导观众视线"
+requires = { "abilities_any" = ["魔术师戏法"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["谋划", "表演"], "cluster" = "魔术师：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["退路已备", "真实观众"] }]
+success = { "text" = "你用幻象遮住换位，克制扩大火势的冲动。鸽子安全落在栏杆上，观众付钱赞叹眼前的奇景。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 4 } }] }
+failure = { "text" = "箱盖仍然卡住，惊奇的效果没有出现。你按预备退路收住火焰，说明停演并退费，表演没有伤人。", "effects" = [{ "stats" = { "现金" = -12, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "以受控幻象引导视线并克制扩大危险"
+requires = { "abilities_any" = ["魔术师戏法"] }
+cost = { "spirituality" = 3, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["欺骗", "克制欲望"], "cluster" = "魔术师：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["退路已备", "真实观众"] }]
+success = { "text" = "你用幻象遮住换位，克制扩大火势的冲动。鸽子安全落在栏杆上，观众付钱赞叹眼前的奇景。你另付了一笔安排费。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 4 } }] }
+failure = { "text" = "箱盖仍然卡住，惊奇的效果没有出现。你按预备退路收住火焰，说明停演并退费，表演没有伤人。", "effects" = [{ "stats" = { "现金" = -12, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "跳过准备并隐瞒近处观众的火险"
+risk = "会形成真实违背，并留下关系或失控代价。"
+facts = [{ "tags" = ["表演", "欺骗"], "cluster" = "魔术师：日常应用", "position" = "主导", "contexts" = ["明知无准备", "危险被隐瞒"] }]
+success = { "text" = "你明知退路未备仍点起大火，用幻象掩住危险。短暂喝彩换来烧伤与追责，意外并不是奇迹。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -1, "生命" = 0 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂缓委托，将现场交还给原来负责人"
+success = { "text" = "你说明今天无法承担这件事，留在现场等负责人接手。没有作出新的保证，也没有实施这一次扮演。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "fool-7-p2"
+title = "自称神迹的邀约"
+text = "仓库主人请你让锁在铁笼中的助手凭空出现，随后向观众出售所谓不死护符。你已踩过路线，知道安全换位能够完成，但护符只是普通纸片。助手相信你会说明表演的边界，不肯拿观众的性命证明神力。"
+category = "实践"
+pathway = "fool"
+sequence = 7
+condition = { "pathways" = ["fool"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "准备换位并明确幻象不证明护符效力"
+requires = { "abilities_any" = ["魔术师戏法"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["谋划", "表演"], "cluster" = "魔术师：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["退路已备", "真实观众"] }]
+success = { "text" = "你将注意力引向空笼，以安全替换完成演出。主人少卖了护符，你拿到酬劳并守住了表演边界。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 4 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+failure = { "text" = "换位时灯火被风吹灭，你启用预备的出口结束演出。幻象未成，助手仍安全，主人扣掉了工钱。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "以受控幻象引导视线并克制扩大危险"
+requires = { "abilities_any" = ["魔术师戏法"] }
+cost = { "spirituality" = 3, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["欺骗", "克制欲望"], "cluster" = "魔术师：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["退路已备", "真实观众"] }]
+success = { "text" = "你将注意力引向空笼，以安全替换完成演出。主人少卖了护符，你拿到酬劳并守住了表演边界。你另付了一笔安排费。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 4 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+failure = { "text" = "换位时灯火被风吹灭，你启用预备的出口结束演出。幻象未成，助手仍安全，主人扣掉了工钱。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "放弃退路演出并隐瞒护符不能救命"
+risk = "会形成真实违背，并留下关系或失控代价。"
+facts = [{ "tags" = ["表演", "欺骗"], "cluster" = "魔术师：角色边界", "position" = "主导", "contexts" = ["明知无准备", "危险被隐瞒"] }]
+success = { "text" = "你把无准备的换位称为神迹，鼓动观众依赖纸片避险。现金到手，真实危险却被你有意藏了起来。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -1, "生命" = 0 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂缓委托，将现场交还给原来负责人"
+success = { "text" = "你说明今天无法承担这件事，留在现场等负责人接手。没有作出新的保证，也没有实施这一次扮演。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "fool-7-p3"
+title = "撤回的焰火订单"
+text = "你曾答应为一场募捐表演焰火，临场发现邻屋堆满易燃麻袋。赞助人拒绝挪动，只催你照旧开演。你可以改用幻象引导视线，但需要重排退场路线，耗去本来属于自己的一笔钱；孩子已经坐在前排。"
+category = "实践"
+pathway = "fool"
+sequence = 7
+condition = { "pathways" = ["fool"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "重排退场路线并以受控幻象代替焰火"
+requires = { "abilities_any" = ["魔术师戏法"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["谋划", "表演"], "cluster" = "魔术师：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["退路已备", "真实观众"] }]
+success = { "text" = "你承担换场费用，用虚假的火花营造奇景，未让观众接触明火。募捐继续，个人报酬却几乎用尽。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 8 } }] }
+failure = { "text" = "幻象被人识破，募捐比预期少。你仍完成准备并保住退路，主动赔付场租，危险没有被推给孩子。", "effects" = [{ "stats" = { "现金" = -36, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "以受控幻象引导视线并克制扩大危险"
+requires = { "abilities_any" = ["魔术师戏法"] }
+cost = { "spirituality" = 3, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["欺骗", "克制欲望"], "cluster" = "魔术师：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["退路已备", "真实观众"] }]
+success = { "text" = "你承担换场费用，用虚假的火花营造奇景，未让观众接触明火。募捐继续，个人报酬却几乎用尽。你另付了一笔安排费。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 8 } }] }
+failure = { "text" = "幻象被人识破，募捐比预期少。你仍完成准备并保住退路，主动赔付场租，危险没有被推给孩子。", "effects" = [{ "stats" = { "现金" = -36, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "隐瞒麻袋风险并取消准备直接点火"
+risk = "会形成真实违背，并留下关系或失控代价。"
+facts = [{ "tags" = ["表演", "欺骗"], "cluster" = "魔术师：承担后果", "position" = "主导", "contexts" = ["明知无准备", "危险被隐瞒"] }]
+success = { "text" = "你对观众保证安全，却在明知危险时省掉退场安排。火焰带来惊呼，也留下了烧毁邻屋的赔偿。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -1, "生命" = 0 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂缓委托，将现场交还给原来负责人"
+success = { "text" = "你说明今天无法承担这件事，留在现场等负责人接手。没有作出新的保证，也没有实施这一次扮演。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "fool-6-p1"
+title = "旅店里的代班者"
+text = "一位病倒的旅店掌柜请你以他的面孔代守柜台，只允许处理当晚住宿。你看过他的账本和待人习惯，后屋也留有写着你本名的便笺。熟客认出面孔后，开始询问掌柜女儿的婚事，仿佛你理应作答。"
+category = "实践"
+pathway = "fool"
+sequence = 6
+condition = { "pathways" = ["fool"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "按掌柜习惯接待并守住自己的记忆"
+requires = { "abilities_any" = ["无面人易容"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["伪装", "表演"], "cluster" = "无面人：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["角色有据", "原有记忆"] }]
+success = { "text" = "你以掌柜的语气处理住宿，把家事留给本人，间隙核对自己的便笺。客人顺利入住，你拿到代班费。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 4 }, "unlock_projects" = ["fool-5-ritual"] }] }
+failure = { "text" = "熟客听出一句口音不对，代班没能继续。你仍依照已学的习惯行事并保留自身记忆，随后交还账本。", "effects" = [{ "stats" = { "现金" = -12, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "握住旧物确认自身并拒绝永久替代"
+requires = { "abilities_any" = ["无面人易容"] }
+cost = { "spirituality" = 3, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "cluster" = "无面人：日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["角色有据", "原有记忆"] }]
+success = { "text" = "你以掌柜的语气处理住宿，把家事留给本人，间隙核对自己的便笺。客人顺利入住，你拿到代班费。你另付了一笔安排费。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 4 }, "unlock_projects" = ["fool-5-ritual"] }] }
+failure = { "text" = "熟客听出一句口音不对，代班没能继续。你仍依照已学的习惯行事并保留自身记忆，随后交还账本。", "effects" = [{ "stats" = { "现金" = -12, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "抛弃掌柜习惯并宣称自己就是其本人"
+risk = "会形成真实违背，并留下关系或失控代价。"
+facts = [{ "tags" = ["表演", "欺骗"], "cluster" = "无面人：日常应用", "position" = "主导", "contexts" = ["身份设定被抛弃", "自我被否认"] }]
+success = { "text" = "你故意以陌生脾气索要押金，又向自己否认借来的身份。现金增加，原本的角色与自身都被你抹去。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -1, "生命" = 0 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂缓委托，将现场交还给原来负责人"
+success = { "text" = "你说明今天无法承担这件事，留在现场等负责人接手。没有作出新的保证，也没有实施这一次扮演。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "fool-6-p2"
+title = "借来的家书"
+text = "受托传递家书时，你以寄信人的外貌来到门前，屋内的老人把你当作久未归来的孩子。你已经学过寄信人的语气，也带着自己的旧钥匙。老人坚持让你留下，并准备把积蓄交给这个终于回家的孩子。"
+category = "实践"
+pathway = "fool"
+sequence = 6
+condition = { "pathways" = ["fool"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "按寄信人习惯转达问候并记住自身"
+requires = { "abilities_any" = ["无面人易容"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["伪装", "表演"], "cluster" = "无面人：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["角色有据", "原有记忆"] }]
+success = { "text" = "你用熟悉语气转达可兑现的问候，拒收积蓄，握着旧钥匙辨认自己。老人暂得安慰，家书如实送达。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 4 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+failure = { "text" = "老人察觉你的停顿，拒绝继续谈话。你仍遵循信中习惯并记得自身，留下家书后承担了委托扣款。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "握住旧物确认自身并拒绝永久替代"
+requires = { "abilities_any" = ["无面人易容"] }
+cost = { "spirituality" = 3, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "cluster" = "无面人：角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["角色有据", "原有记忆"] }]
+success = { "text" = "你用熟悉语气转达可兑现的问候，拒收积蓄，握着旧钥匙辨认自己。老人暂得安慰，家书如实送达。你另付了一笔安排费。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 4 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+failure = { "text" = "老人察觉你的停顿，拒绝继续谈话。你仍遵循信中习惯并记得自身，留下家书后承担了委托扣款。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "抛弃原角色经历并说自己从来生于此家"
+risk = "会形成真实违背，并留下关系或失控代价。"
+facts = [{ "tags" = ["表演", "欺骗"], "cluster" = "无面人：角色边界", "position" = "主导", "contexts" = ["身份设定被抛弃", "自我被否认"] }]
+success = { "text" = "你用完全不同的往事取代寄信人的经历，并把老人称作自己的真实亲人。积蓄到手，自我定位也被否认。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -1, "生命" = 0 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂缓委托，将现场交还给原来负责人"
+success = { "text" = "你说明今天无法承担这件事，留在现场等负责人接手。没有作出新的保证，也没有实施这一次扮演。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "fool-6-p3"
+title = "被追讨的旧债"
+text = "你曾以一名中间人的身份替人交涉，如今债主循着那张脸找到旅店。真正的中间人留下账册，请你完成已经答应的说明。你可以继续那套谨慎的谈吐，但债主愿意出钱让你永久顶替此人，接管所有来往。"
+category = "实践"
+pathway = "fool"
+sequence = 6
+condition = { "pathways" = ["fool"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "维持约定角色答复并以旧记忆定位自己"
+requires = { "abilities_any" = ["无面人易容"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["伪装", "表演"], "cluster" = "无面人：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["角色有据", "原有记忆"] }]
+success = { "text" = "你按账册完成说明，拒绝永久替代的价码，回屋写下本名与责任。债主收走应付费用，误会开始消散。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 8 } }] }
+failure = { "text" = "债主不接受解释，要求你另付查账费用。你仍保持角色细节与自身边界，没有把借来的生活当成真身。", "effects" = [{ "stats" = { "现金" = -36, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "握住旧物确认自身并拒绝永久替代"
+requires = { "abilities_any" = ["无面人易容"] }
+cost = { "spirituality" = 3, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "cluster" = "无面人：承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["角色有据", "原有记忆"] }]
+success = { "text" = "你按账册完成说明，拒绝永久替代的价码，回屋写下本名与责任。债主收走应付费用，误会开始消散。你另付了一笔安排费。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 8 } }] }
+failure = { "text" = "债主不接受解释，要求你另付查账费用。你仍保持角色细节与自身边界，没有把借来的生活当成真身。", "effects" = [{ "stats" = { "现金" = -36, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "丢掉账册设定并收钱宣布忘记原来身份"
+risk = "会形成真实违背，并留下关系或失控代价。"
+facts = [{ "tags" = ["表演", "欺骗"], "cluster" = "无面人：承担后果", "position" = "主导", "contexts" = ["身份设定被抛弃", "自我被否认"] }]
+success = { "text" = "你撕去角色记录，以新的故事骗取酬劳，又承诺永不返回自己。债主暂时满意，两个身份都失去边界。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -1, "生命" = 0 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂缓委托，将现场交还给原来负责人"
+success = { "text" = "你说明今天无法承担这件事，留在现场等负责人接手。没有作出新的保证，也没有实施这一次扮演。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "fool-5-p1"
+title = "窗口后的邮差"
+text = "你已控制的一名敌对劫匪秘偶被安排成临时邮差，身份记录写着左腿旧伤和少言的习惯。寄件人正在窗口等候，门外另有盯梢者。你可以从侧屋安排路线，也能亲自出去展示控制，证明邮差只是你的一根线。"
+category = "实践"
+pathway = "fool"
+sequence = 5
+condition = { "pathways" = ["fool"], "sequence_at_most" = 5, "sequence_at_least" = 5, "items_all" = ["fool-marionette"] }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "在幕后按身份记录指挥邮差完成交接"
+requires = { "abilities_any" = ["秘偶操控"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["谋划", "指挥"], "cluster" = "秘偶大师：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["幕后操控", "身份连续"] }]
+success = { "text" = "秘偶保持跛行和少言，你从侧屋调度交接并记下偏差。盯梢者跟错方向，委托人付清了费用。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 4 }, "unlock_projects" = ["fool-4-ritual"] }] }
+failure = { "text" = "邮差的停顿引来怀疑，交接被迫取消。你仍在幕后按既定身份调度并记录失误，只损失一笔运费。", "effects" = [{ "stats" = { "现金" = -12, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "依照记录保持秘偶设定并补记偏差"
+requires = { "abilities_any" = ["秘偶操控"] }
+cost = { "spirituality" = 8, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["表演", "记录"], "cluster" = "秘偶大师：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["幕后操控", "身份连续"] }]
+success = { "text" = "秘偶保持跛行和少言，你从侧屋调度交接并记下偏差。盯梢者跟错方向，委托人付清了费用。你另付了一笔安排费。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 4 }, "unlock_projects" = ["fool-4-ritual"] }] }
+failure = { "text" = "邮差的停顿引来怀疑，交接被迫取消。你仍在幕后按既定身份调度并记录失误，只损失一笔运费。", "effects" = [{ "stats" = { "现金" = -12, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "亲自抢走交接并让邮差任意更换旧事"
+risk = "会形成真实违背，并留下关系或失控代价。"
+facts = [{ "tags" = ["表演", "欺骗"], "cluster" = "秘偶大师：日常应用", "position" = "主导", "contexts" = ["本体抢戏", "身份被任意改写"] }]
+success = { "text" = "你在窗前展示操控，又让邮差否认已登记的腿伤和来历。围观者给了赏钱，身份连续性却被你毁掉。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -1, "生命" = 0 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂缓委托，将现场交还给原来负责人"
+success = { "text" = "你说明今天无法承担这件事，留在现场等负责人接手。没有作出新的保证，也没有实施这一次扮演。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "fool-5-p2"
+title = "熟人认出了秘偶"
+text = "被你控制的敌对线人秘偶遇到昔日同伙，对方提出只有本人知道的问题。你手中有此前审阅的身份记录，能据此安排合理的回避。让秘偶突然换一种性格也许更快，但那将使整个角色成为随口编出的空壳。"
+category = "实践"
+pathway = "fool"
+sequence = 5
+condition = { "pathways" = ["fool"], "sequence_at_most" = 5, "sequence_at_least" = 5, "items_all" = ["fool-marionette"] }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "藏在幕后依据身份记录安排角色回避"
+requires = { "abilities_any" = ["秘偶操控"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["谋划", "指挥"], "cluster" = "秘偶大师：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["幕后操控", "身份连续"] }]
+success = { "text" = "你用既有习惯安排秘偶离开，记下尚未查明的问题。同伙暂时没有追踪到本体，你付出了联络费用。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 4 }, "faction_trust" = { "faction-evernight" = 2 }, "unlock_projects" = ["fool-4-search"] }] }
+failure = { "text" = "回避没能打消同伙疑心，你仍遵循角色设定并记录缺口。秘偶暴露了一条路线，本体承担撤离成本。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "依照记录保持秘偶设定并补记偏差"
+requires = { "abilities_any" = ["秘偶操控"] }
+cost = { "spirituality" = 8, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["表演", "记录"], "cluster" = "秘偶大师：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["幕后操控", "身份连续"] }]
+success = { "text" = "你用既有习惯安排秘偶离开，记下尚未查明的问题。同伙暂时没有追踪到本体，你付出了联络费用。你另付了一笔安排费。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 4 }, "faction_trust" = { "faction-evernight" = 2 }, "unlock_projects" = ["fool-4-search"] }] }
+failure = { "text" = "回避没能打消同伙疑心，你仍遵循角色设定并记录缺口。秘偶暴露了一条路线，本体承担撤离成本。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "亲自现身炫技并让秘偶随口改写生平"
+risk = "会形成真实违背，并留下关系或失控代价。"
+facts = [{ "tags" = ["表演", "欺骗"], "cluster" = "秘偶大师：角色边界", "position" = "主导", "contexts" = ["本体抢戏", "身份被任意改写"] }]
+success = { "text" = "你抢过问答，把秘偶说成随时能换设定的玩具。对方付钱买到一条消息，也看见你破坏了自己的戏剧。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -1, "生命" = 0 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂缓委托，将现场交还给原来负责人"
+success = { "text" = "你说明今天无法承担这件事，留在现场等负责人接手。没有作出新的保证，也没有实施这一次扮演。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "fool-5-p3"
+title = "未到站的马车"
+text = "秘偶车夫误入封路街区，乘客滞留，委托人要求赔偿。这个秘偶原是袭击车队的敌人，如今已由你按固定身份调度。你保存了路线与值班记录，可以从幕后安排补救，也可以当众揭穿角色，把责任说成无人承担。"
+category = "实践"
+pathway = "fool"
+sequence = 5
+condition = { "pathways" = ["fool"], "sequence_at_most" = 5, "sequence_at_least" = 5, "items_all" = ["fool-marionette"] }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "依据车夫身份在幕后调度补送并留档"
+requires = { "abilities_any" = ["秘偶操控"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["谋划", "指挥"], "cluster" = "秘偶大师：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["幕后操控", "身份连续"] }]
+success = { "text" = "你按记录安排同一角色完成补送，从自己的钱袋赔付误时费。乘客离开后，你留下了清楚的调度责任。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 8 } }] }
+failure = { "text" = "补送仍被路障拦住，你持续在幕后依设定调度并记录原因。乘客没有按时到站，赔偿却由你承担。", "effects" = [{ "stats" = { "现金" = -36, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "依照记录保持秘偶设定并补记偏差"
+requires = { "abilities_any" = ["秘偶操控"] }
+cost = { "spirituality" = 8, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["表演", "记录"], "cluster" = "秘偶大师：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["幕后操控", "身份连续"] }]
+success = { "text" = "你按记录安排同一角色完成补送，从自己的钱袋赔付误时费。乘客离开后，你留下了清楚的调度责任。你另付了一笔安排费。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 8 } }] }
+failure = { "text" = "补送仍被路障拦住，你持续在幕后依设定调度并记录原因。乘客没有按时到站，赔偿却由你承担。", "effects" = [{ "stats" = { "现金" = -36, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "当众抢演并改写车夫身份推掉旧约"
+risk = "会形成真实违背，并留下关系或失控代价。"
+facts = [{ "tags" = ["表演", "欺骗"], "cluster" = "秘偶大师：承担后果", "position" = "主导", "contexts" = ["本体抢戏", "身份被任意改写"] }]
+success = { "text" = "你让车夫否认自己的值班记录，亲自上台展示秘偶。有人因猎奇付钱，乘客的损失则被你故意抹去。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -1, "生命" = 0 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂缓委托，将现场交还给原来负责人"
+success = { "text" = "你说明今天无法承担这件事，留在现场等负责人接手。没有作出新的保证，也没有实施这一次扮演。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "fool-4-p1"
+title = "仓门两侧的同一个人"
+text = "一伙抢掠者守住仓门，以为把你困在了院内。你已经把秘偶布在出口，核对过换位距离，并以一段私人记忆稳定本体。门外有待撤离的看守。你可以让追兵误判方向，但继续炫技可能把看守也困进去。"
+category = "实践"
+pathway = "fool"
+sequence = 4
+condition = { "pathways" = ["fool"], "sequence_at_most" = 4, "sequence_at_least" = 4, "items_all" = ["fool-marionette"] }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "先确认本体再用预备换位误导追兵"
+requires = { "abilities_any" = ["秘偶互换"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["谋划", "欺骗"], "cluster" = "诡法师：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["换位已备", "本体有锚"] }]
+success = { "text" = "你利用秘偶换位让追兵扑空，记着原本身份收住追击欲望。看守离开，雇主支付了约定的护送费。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 4 }, "unlock_projects" = ["fool-throne", "fool-3-search"] }] }
+failure = { "text" = "追兵没有受骗，你仍按预备换位退到安全点，并重新确认自身。护送未完成，撤离花去一笔钱。", "effects" = [{ "stats" = { "现金" = -12, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "用私人记忆定位本体并克制炫技冲动"
+requires = { "abilities_any" = ["秘偶互换"] }
+cost = { "spirituality" = 8, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "cluster" = "诡法师：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["换位已备", "本体有锚"] }]
+success = { "text" = "你利用秘偶换位让追兵扑空，记着原本身份收住追击欲望。看守离开，雇主支付了约定的护送费。你另付了一笔安排费。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 4 }, "unlock_projects" = ["fool-throne", "fool-3-search"] }] }
+failure = { "text" = "追兵没有受骗，你仍按预备换位退到安全点，并重新确认自身。护送未完成，撤离花去一笔钱。", "effects" = [{ "stats" = { "现金" = -12, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "放弃换位准备并把临时投射认作本体"
+risk = "会形成真实违背，并留下关系或失控代价。"
+facts = [{ "tags" = ["表演", "欺骗"], "cluster" = "诡法师：日常应用", "position" = "主导", "contexts" = ["明知无退路", "投射冒充自我"] }]
+success = { "text" = "你以为多一个影子就多一条命，未备退路便公开炫技，还否认原有身份。看守逃散，你承受了伤势。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -1, "生命" = -3 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂缓委托，将现场交还给原来负责人"
+success = { "text" = "你说明今天无法承担这件事，留在现场等负责人接手。没有作出新的保证，也没有实施这一次扮演。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "fool-4-p2"
+title = "各自声称本体的影子"
+text = "一次多点调查后，几个秘偶回传同样的童年片段，仿佛每个位置都是真身。追踪者正在问路，你手中仍有经核对的换位表和私人记忆。继续误导对方需要保留这些区别；只图诡异则可以宣布所有影子都是自己。"
+category = "实践"
+pathway = "fool"
+sequence = 4
+condition = { "pathways" = ["fool"], "sequence_at_most" = 4, "sequence_at_least" = 4, "items_all" = ["fool-marionette"] }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "核对自身记忆并按换位表布置误导"
+requires = { "abilities_any" = ["秘偶互换"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["谋划", "欺骗"], "cluster" = "诡法师：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["换位已备", "本体有锚"] }]
+success = { "text" = "你承认只有一个自我，再借多个方向引开追踪者。秘偶收回后记忆没有增加，情报委托得以完成。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 4 }, "faction_trust" = { "faction-evernight" = 2 }, "unlock_projects" = ["fool-throne", "fool-3-search"] }] }
+failure = { "text" = "对方识破了误导，你仍按预备路线收回行动并确认本体。情报费被扣去，几个影子没有成为新的自己。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "用私人记忆定位本体并克制炫技冲动"
+requires = { "abilities_any" = ["秘偶互换"] }
+cost = { "spirituality" = 8, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "cluster" = "诡法师：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["换位已备", "本体有锚"] }]
+success = { "text" = "你承认只有一个自我，再借多个方向引开追踪者。秘偶收回后记忆没有增加，情报委托得以完成。你另付了一笔安排费。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 4 }, "faction_trust" = { "faction-evernight" = 2 }, "unlock_projects" = ["fool-throne", "fool-3-search"] }] }
+failure = { "text" = "对方识破了误导，你仍按预备路线收回行动并确认本体。情报费被扣去，几个影子没有成为新的自己。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "撕去换位表并宣称投射拥有全部自我"
+risk = "会形成真实违背，并留下关系或失控代价。"
+facts = [{ "tags" = ["表演", "欺骗"], "cluster" = "诡法师：角色边界", "position" = "主导", "contexts" = ["明知无退路", "投射冒充自我"] }]
+success = { "text" = "你主动抛弃退路，以投射替代原有记忆，向追踪者表演无所不在。短暂威慑之后，本体留下了伤口。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -1, "生命" = -3 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂缓委托，将现场交还给原来负责人"
+success = { "text" = "你说明今天无法承担这件事，留在现场等负责人接手。没有作出新的保证，也没有实施这一次扮演。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "fool-4-p3"
+title = "荒野灯火的断点"
+text = "护送队走到无光荒野，你安置的秘偶发现前路被污染生物占据。队伍把撤离寄托在你的换位安排上，你仍握着记录本名的信物。若把所有秘偶继续投入正面戏剧，短暂的诡异也许足够壮观，却会耗尽已备的退路。"
+category = "实践"
+pathway = "fool"
+sequence = 4
+condition = { "pathways" = ["fool"], "sequence_at_most" = 4, "sequence_at_least" = 4, "items_all" = ["fool-marionette"] }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "辨认自身后依预备换位掩护队伍后退"
+requires = { "abilities_any" = ["秘偶互换"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["谋划", "欺骗"], "cluster" = "诡法师：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["换位已备", "本体有锚"] }]
+success = { "text" = "你用误导引走追击，克制继续展示的冲动，按换位表撤回队伍。护送费抵了伤药，众人仍记得归路。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 8 }, "unlock_projects" = ["fool-throne", "fool-3-search"] }] }
+failure = { "text" = "误导没有奏效，你仍依预案退守并确认本体。队伍被迫弃货，你付出体力与赔偿，未拿投射赌命。", "effects" = [{ "stats" = { "现金" = -36, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "用私人记忆定位本体并克制炫技冲动"
+requires = { "abilities_any" = ["秘偶互换"] }
+cost = { "spirituality" = 8, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "cluster" = "诡法师：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["换位已备", "本体有锚"] }]
+success = { "text" = "你用误导引走追击，克制继续展示的冲动，按换位表撤回队伍。护送费抵了伤药，众人仍记得归路。你另付了一笔安排费。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 8 }, "unlock_projects" = ["fool-throne", "fool-3-search"] }] }
+failure = { "text" = "误导没有奏效，你仍依预案退守并确认本体。队伍被迫弃货，你付出体力与赔偿，未拿投射赌命。", "effects" = [{ "stats" = { "现金" = -36, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "舍弃撤离布置并让投射替自己承担一切"
+risk = "会形成真实违背，并留下关系或失控代价。"
+facts = [{ "tags" = ["表演", "欺骗"], "cluster" = "诡法师：承担后果", "position" = "主导", "contexts" = ["明知无退路", "投射冒充自我"] }]
+success = { "text" = "你宣称每个影子都能替代自己，未备退路便投入演出。货物与秘偶一同损失，真实伤势留在你身上。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -1, "生命" = -3 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂缓委托，将现场交还给原来负责人"
+success = { "text" = "你说明今天无法承担这件事，留在现场等负责人接手。没有作出新的保证，也没有实施这一次扮演。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "fool-3-p1"
+title = "旧桥的第二张图"
+text = "修桥工在档案中找到两份相互冲突的设计图，求你判定哪一份属于旧桥。纸张有可追溯的来源，你也曾见过桥面。历史孔隙里闪出一截栏杆，它很逼真，却不能充当永久建材。工头在等你留下可用的结论。"
+category = "实践"
+pathway = "fool"
+sequence = 3
+condition = { "pathways" = ["fool"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "研究有源图纸并记录投影与自身记忆"
+requires = { "abilities_any" = ["历史投影"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["回忆历史", "研究"], "cluster" = "古代学者：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["史料有源", "区分投影"] }]
+success = { "text" = "你对照真实史料召来短暂栏杆影像，区分投影和实物并留下记录。工头据此调整方案，付给你咨询费。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 4 }, "unlock_projects" = ["fool-2-search"] }] }
+failure = { "text" = "投影未能清晰出现，你仍研究图纸、核对自身记忆并记录不确定性。修桥继续等待，咨询费被扣下。", "effects" = [{ "stats" = { "现金" = -12, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "记录史料与投影边界并确认今日自我"
+requires = { "abilities_any" = ["历史投影"] }
+cost = { "spirituality" = 8, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["确认自我", "记录"], "cluster" = "古代学者：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["史料有源", "区分投影"] }]
+success = { "text" = "你对照真实史料召来短暂栏杆影像，区分投影和实物并留下记录。工头据此调整方案，付给你咨询费。你另付了一笔安排费。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 4 }, "unlock_projects" = ["fool-2-search"] }] }
+failure = { "text" = "投影未能清晰出现，你仍研究图纸、核对自身记忆并记录不确定性。修桥继续等待，咨询费被扣下。", "effects" = [{ "stats" = { "现金" = -12, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "捏造旧图出处并把投影当永久材料交货"
+risk = "会形成真实违背，并留下关系或失控代价。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "古代学者：日常应用", "position" = "主导", "contexts" = ["伪造史料", "投影冒充实物"] }]
+success = { "text" = "你编造图纸来历，将即将消失的栏杆冒充实物出售。工头付了钱，假史料和假交货都留下了后果。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -1, "生命" = 0 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂缓委托，将现场交还给原来负责人"
+success = { "text" = "你说明今天无法承担这件事，留在现场等负责人接手。没有作出新的保证，也没有实施这一次扮演。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "fool-3-p2"
+title = "愿意被相信的祖先"
+text = "一户人家拿来残存家谱，希望你证明他们出身某个古老家族。书页来源清楚，却有一段年代无法衔接。他们愿意付高价，只要你让历史中的贵族影像出现在客厅。你记得自身研究的局限，也知道影像不能填平证据缺口。"
+category = "实践"
+pathway = "fool"
+sequence = 3
+condition = { "pathways" = ["fool"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "查证家谱并注明影像边界与研究者身份"
+requires = { "abilities_any" = ["历史投影"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["回忆历史", "研究"], "cluster" = "古代学者：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["史料有源", "区分投影"] }]
+success = { "text" = "你研究断裂年代，记录哪些来自纸页、哪些来自自身记忆。影像只作短时比对，委托人接受了有限结论。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 4 }, "faction_trust" = { "faction-evernight" = 2 }, "unlock_projects" = ["fool-2-search"] }] }
+failure = { "text" = "家谱的缺页始终找不到，你仍留下研究过程与投影边界。委托人拒绝高额酬金，你没有替历史补写答案。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "记录史料与投影边界并确认今日自我"
+requires = { "abilities_any" = ["历史投影"] }
+cost = { "spirituality" = 8, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["确认自我", "记录"], "cluster" = "古代学者：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["史料有源", "区分投影"] }]
+success = { "text" = "你研究断裂年代，记录哪些来自纸页、哪些来自自身记忆。影像只作短时比对，委托人接受了有限结论。你另付了一笔安排费。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 4 }, "faction_trust" = { "faction-evernight" = 2 }, "unlock_projects" = ["fool-2-search"] }] }
+failure = { "text" = "家谱的缺页始终找不到，你仍留下研究过程与投影边界。委托人拒绝高额酬金，你没有替历史补写答案。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "虚构家谱证据并把贵族投影卖作永存见证"
+risk = "会形成真实违背，并留下关系或失控代价。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "古代学者：角色边界", "position" = "主导", "contexts" = ["伪造史料", "投影冒充实物"] }]
+success = { "text" = "你把缺失年代写成确证，又收钱保证影像永远留在屋里。家族暂获满足，证据与实体都被你偷换。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -1, "生命" = 0 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂缓委托，将现场交还给原来负责人"
+success = { "text" = "你说明今天无法承担这件事，留在现场等负责人接手。没有作出新的保证，也没有实施这一次扮演。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "fool-3-p3"
+title = "熄灭的历史灯光"
+text = "昨日你借历史影像照亮一处旧井，今天修缮队发现灯具已经消失，要求你承担延误。现场还留着原始施工日志，你记得自己当时确曾说明时限。此刻既能重新研究故障，也能伪造旧记录，把投影说成被人偷走的实物。"
+category = "实践"
+pathway = "fool"
+sequence = 3
+condition = { "pathways" = ["fool"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "核查施工日志并记录自身施术的真实边界"
+requires = { "abilities_any" = ["历史投影"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["回忆历史", "研究"], "cluster" = "古代学者：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["史料有源", "区分投影"] }]
+success = { "text" = "你查清日志中的缺口，留下自己的施术记录，另付照明费用。投影没有成为灯具，修缮队却能继续工作。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 8 }, "unlock_projects" = ["fool-2-search"] }] }
+failure = { "text" = "你没查出井壁故障，仍核对日志与自己的记忆，注明投影会消失。赔偿照付，研究结论保持未定。", "effects" = [{ "stats" = { "现金" = -36, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "记录史料与投影边界并确认今日自我"
+requires = { "abilities_any" = ["历史投影"] }
+cost = { "spirituality" = 8, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["确认自我", "记录"], "cluster" = "古代学者：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["史料有源", "区分投影"] }]
+success = { "text" = "你查清日志中的缺口，留下自己的施术记录，另付照明费用。投影没有成为灯具，修缮队却能继续工作。你另付了一笔安排费。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 8 }, "unlock_projects" = ["fool-2-search"] }] }
+failure = { "text" = "你没查出井壁故障，仍核对日志与自己的记忆，注明投影会消失。赔偿照付，研究结论保持未定。", "effects" = [{ "stats" = { "现金" = -36, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "编造失窃史料并将新投影冒充永久赔物"
+risk = "会形成真实违背，并留下关系或失控代价。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "古代学者：承担后果", "position" = "主导", "contexts" = ["伪造史料", "投影冒充实物"] }]
+success = { "text" = "你向修缮队提交虚假记录，又以临时灯影充作实物赔偿。支出暂被省下，下一次熄灭仍由他人承受。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -1, "生命" = 0 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂缓委托，将现场交还给原来负责人"
+success = { "text" = "你说明今天无法承担这件事，留在现场等负责人接手。没有作出新的保证，也没有实施这一次扮演。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "fool-2-p1"
+title = "钟表匠的小愿望"
+text = "一位钟表匠希望在视力完全衰退前，再看清自己修好的第一只表。你曾答应陪他完成检验，也记得这不是要求永远恢复青春。店外有人期待更大的神迹，催你把这个愿望改成永不衰老，好让传闻更快散开。"
+category = "实践"
+pathway = "fool"
+sequence = 2
+condition = { "pathways" = ["fool"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "回应原本小愿望并履行陪伴检验的承诺"
+requires = { "abilities_any" = ["愿望回应"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["回应愿望", "克制欲望"], "cluster" = "奇迹师：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["愿望真实", "后续承诺"] }]
+success = { "text" = "你克制夸大承诺的冲动，让他短时看清表盘，随后以自己的身份陪他检验。小小回报付清了照护费用。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 4 }, "unlock_projects" = ["fool-1-search", "fool-wish-network"] }] }
+failure = { "text" = "愿望未能完全实现，你仍投入力量并履行陪伴的旧约，记得自己只是回应者。钟表匠接受你的道歉。", "effects" = [{ "stats" = { "现金" = -12, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "按约处理真实请求并以自身身份善后"
+requires = { "abilities_any" = ["愿望回应"] }
+cost = { "spirituality" = 8, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["履约", "确认自我"], "cluster" = "奇迹师：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["愿望真实", "后续承诺"] }]
+success = { "text" = "你克制夸大承诺的冲动，让他短时看清表盘，随后以自己的身份陪他检验。小小回报付清了照护费用。你另付了一笔安排费。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 4 }, "unlock_projects" = ["fool-1-search", "fool-wish-network"] }] }
+failure = { "text" = "愿望未能完全实现，你仍投入力量并履行陪伴的旧约，记得自己只是回应者。钟表匠接受你的道歉。", "effects" = [{ "stats" = { "现金" = -12, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "伪造永生请求并毁约离开病弱的钟表匠"
+risk = "会形成真实违背，并留下关系或失控代价。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "奇迹师：日常应用", "position" = "主导", "contexts" = ["伪造愿望", "义务已到期"] }]
+success = { "text" = "你宣称他求得永生，收下围观者的钱后抛下到期的陪伴承诺。真正的小愿望没有被你认真回应。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -1, "生命" = 0 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂缓委托，将现场交还给原来负责人"
+success = { "text" = "你说明今天无法承担这件事，留在现场等负责人接手。没有作出新的保证，也没有实施这一次扮演。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "fool-2-p2"
+title = "被规定的祈愿"
+text = "救济站有人请你让走失的家犬认出主人，你此前已承诺陪他们寻到入夜。宣传者认为这个愿望太小，准备让排队者统一念同一句宏大祈词。真正的求助者没有同意，你也记得自己走进人群时答应过什么。"
+category = "实践"
+pathway = "fool"
+sequence = 2
+condition = { "pathways" = ["fool"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "拒绝统一祈词并履行寻犬约定回应请求"
+requires = { "abilities_any" = ["愿望回应"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["回应愿望", "克制欲望"], "cluster" = "奇迹师：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["愿望真实", "后续承诺"] }]
+success = { "text" = "你以自己的身份陪伴求助者，克制把愿望变成表演的冲动。家犬终于认人，救济站留下了一份感谢。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 4 }, "faction_trust" = { "faction-evernight" = 2 }, "unlock_projects" = ["fool-1-search", "fool-wish-network"] }] }
+failure = { "text" = "家犬没有出现，你仍实际尝试回应并走完约定的搜寻。人们失望离开，你支付了照明和沿路询问费用。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "按约处理真实请求并以自身身份善后"
+requires = { "abilities_any" = ["愿望回应"] }
+cost = { "spirituality" = 8, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["履约", "确认自我"], "cluster" = "奇迹师：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["愿望真实", "后续承诺"] }]
+success = { "text" = "你以自己的身份陪伴求助者，克制把愿望变成表演的冲动。家犬终于认人，救济站留下了一份感谢。你另付了一笔安排费。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 4 }, "faction_trust" = { "faction-evernight" = 2 }, "unlock_projects" = ["fool-1-search", "fool-wish-network"] }] }
+failure = { "text" = "家犬没有出现，你仍实际尝试回应并走完约定的搜寻。人们失望离开，你支付了照明和沿路询问费用。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "代写宏大愿望并提前离开毁掉寻犬约定"
+risk = "会形成真实违背，并留下关系或失控代价。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "奇迹师：角色边界", "position" = "主导", "contexts" = ["伪造愿望", "义务已到期"] }]
+success = { "text" = "你把统一祈词当作人们的真实需求，拿走宣传费便离开。到期的约定被打破，犬主仍在门口等待。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -1, "生命" = 0 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂缓委托，将现场交还给原来负责人"
+success = { "text" = "你说明今天无法承担这件事，留在现场等负责人接手。没有作出新的保证，也没有实施这一次扮演。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "fool-2-p3"
+title = "屋顶修好之后"
+text = "你曾答应替一户人家止住漏雨，并在下一场雨后回访。屋顶昨天暂时完好，今天又有水沿墙渗下。家人只求你兑现复查承诺；追随者却建议宣称他们从未真正祈愿，把注意力移到下一件更壮观的奇迹。"
+category = "实践"
+pathway = "fool"
+sequence = 2
+condition = { "pathways" = ["fool"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "承认自己承诺并克制夸口重新回应漏雨"
+requires = { "abilities_any" = ["愿望回应"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["回应愿望", "克制欲望"], "cluster" = "奇迹师：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["愿望真实", "后续承诺"] }]
+success = { "text" = "你按约回访，回应真实的修缮愿望，也记得自己的名字与责任。屋顶暂时稳住，材料费用由你承担。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 8 }, "unlock_projects" = ["fool-1-search", "fool-wish-network"] }] }
+failure = { "text" = "漏水没有止住，你仍履行复查承诺并实际回应求助，说明力量的边界。家庭获得补偿，你承担了失望。", "effects" = [{ "stats" = { "现金" = -36, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "按约处理真实请求并以自身身份善后"
+requires = { "abilities_any" = ["愿望回应"] }
+cost = { "spirituality" = 8, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["履约", "确认自我"], "cluster" = "奇迹师：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["愿望真实", "后续承诺"] }]
+success = { "text" = "你按约回访，回应真实的修缮愿望，也记得自己的名字与责任。屋顶暂时稳住，材料费用由你承担。你另付了一笔安排费。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 8 }, "unlock_projects" = ["fool-1-search", "fool-wish-network"] }] }
+failure = { "text" = "漏水没有止住，你仍履行复查承诺并实际回应求助，说明力量的边界。家庭获得补偿，你承担了失望。", "effects" = [{ "stats" = { "现金" = -36, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "伪造家人愿望并拒绝已到期的回访义务"
+risk = "会形成真实违背，并留下关系或失控代价。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "奇迹师：承担后果", "position" = "主导", "contexts" = ["伪造愿望", "义务已到期"] }]
+success = { "text" = "你声称他们只求过一天晴朗，又收下下一场宣传的订金。真实请求被改写，旧承诺被你亲自抛弃。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -1, "生命" = 0 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂缓委托，将现场交还给原来负责人"
+success = { "text" = "你说明今天无法承担这件事，留在现场等负责人接手。没有作出新的保证，也没有实施这一次扮演。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "fool-1-p1"
+title = "两条街上的同一场雨"
+text = "秘偶城镇的邮局与磨坊分处两条街，你要把它们已有的道路关系嫁接成一次合理偶遇。每个角色都有旧记录，窗外的声音却催你透露真正的自我定位。你可以维持连续人生，也可以只宣布两地相连，让所有人物突然改变来历。"
+category = "实践"
+pathway = "fool"
+sequence = 1
+condition = { "pathways" = ["fool"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "落实嫁接安排并保守真名演完连贯人生"
+requires = { "abilities_any" = ["概念嫁接"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["谋划", "表演"], "cluster" = "诡秘侍者：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["因果已接", "旧意志施压"] }]
+success = { "text" = "你让真实道路关系承担相遇，按记录推进角色命运，对诱导守住秘密与自身记忆。城镇生活继续运转。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 4 }, "unlock_projects" = ["fool-apotheosis"] }] }
+failure = { "text" = "嫁接没能稳定，你仍完成实际布置与角色表演，并保住自我秘密。道路恢复原状，你承担了修复支出。", "effects" = [{ "stats" = { "现金" = -12, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "守住本体定位秘密并拒绝旧意志诱导"
+requires = { "abilities_any" = ["概念嫁接"] }
+cost = { "spirituality" = 8, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["保守秘密", "确认自我"], "cluster" = "诡秘侍者：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["因果已接", "旧意志施压"] }]
+success = { "text" = "你让真实道路关系承担相遇，按记录推进角色命运，对诱导守住秘密与自身记忆。城镇生活继续运转。你另付了一笔安排费。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 4 }, "unlock_projects" = ["fool-apotheosis"] }] }
+failure = { "text" = "嫁接没能稳定，你仍完成实际布置与角色表演，并保住自我秘密。道路恢复原状，你承担了修复支出。", "effects" = [{ "stats" = { "现金" = -12, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "谎称空话已成嫁接并交出自我定位秘密"
+risk = "会形成真实违背，并留下关系或失控代价。"
+facts = [{ "tags" = ["欺骗", "揭露"], "cluster" = "诡秘侍者：日常应用", "position" = "主导", "contexts" = ["嫁接未成立", "交出自我定位"] }]
+success = { "text" = "你没有建立关系便宣称道路相通，还向诱导者透露定位自身的真名。秘偶走进断路，旧意志获得了入口。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -1, "生命" = 0 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂缓委托，将现场交还给原来负责人"
+success = { "text" = "你说明今天无法承担这件事，留在现场等负责人接手。没有作出新的保证，也没有实施这一次扮演。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "fool-1-p2"
+title = "借来口音的邀请"
+text = "一封没有署名的信邀请你成为更古老存在的代言者，信里准确模仿了你所有秘偶的口音。城镇正等你完成道路嫁接，让商人与守门人相遇。你记得二者的来历，也知道有些只有本体掌握的记忆绝不能用来交换轻松。"
+category = "实践"
+pathway = "fool"
+sequence = 1
+condition = { "pathways" = ["fool"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "按真实因果安排相遇并守住本体秘密"
+requires = { "abilities_any" = ["概念嫁接"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["谋划", "表演"], "cluster" = "诡秘侍者：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["因果已接", "旧意志施压"] }]
+success = { "text" = "你实际接好道路，保持两个角色的生活逻辑，又以私人记忆确认自己。诱导没有得到回答，安排完成。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 4 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+failure = { "text" = "道路连接在末尾松脱，你仍有实际布置和连贯演出，也未交出秘密。相遇延误，修复耗去灵性与现金。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "守住本体定位秘密并拒绝旧意志诱导"
+requires = { "abilities_any" = ["概念嫁接"] }
+cost = { "spirituality" = 8, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["保守秘密", "确认自我"], "cluster" = "诡秘侍者：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["因果已接", "旧意志施压"] }]
+success = { "text" = "你实际接好道路，保持两个角色的生活逻辑，又以私人记忆确认自己。诱导没有得到回答，安排完成。你另付了一笔安排费。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 4 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+failure = { "text" = "道路连接在末尾松脱，你仍有实际布置和连贯演出，也未交出秘密。相遇延误，修复耗去灵性与现金。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "虚报嫁接成功并将本体记忆交给来信者"
+risk = "会形成真实违背，并留下关系或失控代价。"
+facts = [{ "tags" = ["欺骗", "揭露"], "cluster" = "诡秘侍者：角色边界", "position" = "主导", "contexts" = ["嫁接未成立", "交出自我定位"] }]
+success = { "text" = "你以宣言代替真实连接，交出唯一能定位自己的记忆换取赞美。城镇陷入停顿，古老口音开始替你回答。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -1, "生命" = 0 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂缓委托，将现场交还给原来负责人"
+success = { "text" = "你说明今天无法承担这件事，留在现场等负责人接手。没有作出新的保证，也没有实施这一次扮演。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "fool-1-p3"
+title = "因果断线的回执"
+text = "你安排的秘偶商人没能赴约，城镇账册因此出现连锁矛盾。记录表明嫁接在午夜失效，需要重新布置，代价由你支付。黑暗中的声音愿意替你修补，只要求你公开本体定位的秘密。你仍记得所有角色为何走到今天。"
+category = "实践"
+pathway = "fool"
+sequence = 1
+condition = { "pathways" = ["fool"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "重建真实连接并以自身记忆守住秘密"
+requires = { "abilities_any" = ["概念嫁接"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["谋划", "表演"], "cluster" = "诡秘侍者：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["因果已接", "旧意志施压"] }]
+success = { "text" = "你承担修复费用，重新安排有依据的相遇，拒绝用自我定位交换便利。角色命运重新连贯，秘密仍在。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 8 } }] }
+failure = { "text" = "新的连接仍不稳定，你已实际布置并维持角色行动，也确认了自我。赔付继续增加，旧意志未获入口。", "effects" = [{ "stats" = { "现金" = -36, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "守住本体定位秘密并拒绝旧意志诱导"
+requires = { "abilities_any" = ["概念嫁接"] }
+cost = { "spirituality" = 8, "cash" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["保守秘密", "确认自我"], "cluster" = "诡秘侍者：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["因果已接", "旧意志施压"] }]
+success = { "text" = "你承担修复费用，重新安排有依据的相遇，拒绝用自我定位交换便利。角色命运重新连贯，秘密仍在。你另付了一笔安排费。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 8 } }] }
+failure = { "text" = "新的连接仍不稳定，你已实际布置并维持角色行动，也确认了自我。赔付继续增加，旧意志未获入口。", "effects" = [{ "stats" = { "现金" = -36, "疲劳" = 6, "失控负荷" = 20 } }] }
+
+[[events.choices]]
+text = "假报因果修复并揭露本体定位换取便利"
+risk = "会形成真实违背，并留下关系或失控代价。"
+facts = [{ "tags" = ["欺骗", "揭露"], "cluster" = "诡秘侍者：承担后果", "position" = "主导", "contexts" = ["嫁接未成立", "交出自我定位"] }]
+success = { "text" = "你没有重建关系便签下成功回执，又公开自己的定位秘密。眼前账目暂被抹平，控制却开始转向他者。", "effects" = [{ "stats" = { "现金" = 36, "人性" = -1, "生命" = 0 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "暂缓委托，将现场交还给原来负责人"
+success = { "text" = "你说明今天无法承担这件事，留在现场等负责人接手。没有作出新的保证，也没有实施这一次扮演。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "fool-9-a1-use"
+title = "墨迹下面的问句"
+text = "一封转手的占卜家配方夹在旧书里，卖家愿意提供原持有者留下的签名作媒介。你能感到纸页带有灵性，却无法仅凭预兆确认每种药材。书商同意你记录问题并找人鉴定，代价是先付出今天的查阅费用。"
+category = "行动"
+action = "阅读研究"
+pathway = "fool"
+sequence = 9
+condition = { "pathways" = ["fool"], "sequence_at_most" = 9 }
+locations = []
+weight = 5
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "用合格媒介询问来源并登记待验配方"
+success = { "text" = "你得到一条指向原始抄本的预兆，明确它仍需实物鉴定。书商允许你继续查阅，配方核验项目已经可以筹备。", "effects" = [{ "knowledge" = { "fool-9" = "完整未鉴定" }, "unlock_projects" = ["fool-formula-verification"], "clues" = ["愚者：占卜家原始抄本线索"] }] }
+requires = { "abilities_any" = ["占卜媒介运用"] }
+cost = { "spirituality" = 5, "cash" = 12 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["占卜", "解释预兆"], "cluster" = "配方抄本来源", "contexts" = ["媒介合格"] }]
+failure = { "text" = "签名的残留已太淡，预兆没有给出来源。你仍说明了这次占卜的边界，书商只允许按原有证据继续核验。", "effects" = [{ "unlock_projects" = ["fool-formula-verification"], "stats" = { "疲劳" = 3 } }] }
+
+[[events.choices]]
+text = "停止这次施术，留下原有的调查记录"
+success = { "text" = "你收起已经读过的记录，说明尚不能继续。事情仍待处理，今天没有调用能力，也没有获得新的成果。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "fool-7-a1-use"
+title = "封闭库房里的火星"
+text = "调查库房时门锁突然落下，走廊的煤油灯仍在燃烧，门缝里正渗入浓烟。你确认过两处火源的位置，也留有纸人。看守被困在另一边，能听见你的声音。这里的火焰跳跃只通向同一座库房的走廊，不能送你越过城市。"
+category = "行动"
+action = "定向调查"
+pathway = "fool"
+sequence = 7
+condition = { "pathways" = ["fool"], "sequence_at_most" = 7 }
+locations = []
+weight = 5
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "以预备纸人掩护并借火焰跳到走廊"
+success = { "text" = "你以替身吸引危险，出现在已核实的灯火旁，打开门救出看守。衣袖烧破了，真实伤势与委托报酬一并留下。", "effects" = [{ "stats" = { "现金" = 48, "生命" = -2 }, "clues" = ["愚者：库房锁具被人动过"] }] }
+requires = { "abilities_any" = ["魔术师戏法"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["谋划", "救援"], "cluster" = "库房火场" }]
+failure = { "text" = "走廊火焰被烟压低，换位没有奏效。你退回预备出口带着看守挤出，仍受了伤，追查只能暂时停止。", "effects" = [{ "stats" = { "生命" = -8, "疲劳" = 8 } }] }
+
+[[events.choices]]
+text = "停止这次施术，留下原有的调查记录"
+success = { "text" = "你收起已经读过的记录，说明尚不能继续。事情仍待处理，今天没有调用能力，也没有获得新的成果。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "fool-5-a1-use"
+title = "窄巷中的袭击者"
+text = "你在回程路上遭到一名持刀劫匪袭击，对方已经陷入你提前安排的狭窄死角。这里没有旁观者，只有一个仍能反抗的真实敌人。灵体之线清晰可见，但彻底控制会结束他的生命；制服后交给巡警也仍是一条道路。"
+category = "行动"
+action = "定向调查"
+pathway = "fool"
+sequence = 5
+condition = { "pathways" = ["fool"], "sequence_at_most" = 5 }
+locations = []
+weight = 5
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "承担致死后果并持续控制袭击者灵体之线"
+success = { "text" = "控制终于完成，对方作为主体的生命已经结束。你留下转化记录，仅取得这一名秘偶，不能把它当成能复活的俘虏。", "effects" = [{ "add_items" = { "fool-marionette" = 1 }, "set_flags" = ["愚者：窄巷袭击者已处置"], "stats" = { "人性" = -2 }, "heat" = 5 }] }
+requires = { "abilities_any" = ["秘偶操控"], "flags_none" = ["愚者：窄巷袭击者已处置"] }
+cost = { "spirituality" = 12 }
+risk = "完整秘偶化不可逆，原主体死亡。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "对方挣脱了迟滞，从巷尾逃离。你被划伤却没有获得秘偶，这条目标线已经终止，不会再生成另一个同名袭击者。", "effects" = [{ "stats" = { "生命" = -8 }, "set_flags" = ["愚者：窄巷袭击者已处置"] }] }
+
+[[events.choices]]
+text = "放弃转化并制服袭击者交给巡警看管"
+success = { "text" = "你使用既有布置缴下刀具，把仍活着的袭击者交给巡警。他没有成为秘偶，案卷却为后续合法回收提供了入口。", "effects" = [{ "set_flags" = ["愚者：窄巷袭击者已处置"], "unlock_projects" = ["fool-marionette-recovery"], "faction_trust" = { "faction-evernight" = 3 } }] }
+requires = { "flags_none" = ["愚者：窄巷袭击者已处置"] }
+cost = { "spirituality" = 4 }
+
+[[events.choices]]
+text = "凭旧案卷申请回收一具既存敌对秘偶"
+success = { "text" = "你向封存所递交旧案记录，只登记调查入口。是否能接管原有秘偶仍要完成核验，柜台没有当场交出任何实体。", "effects" = [{ "unlock_projects" = ["fool-marionette-recovery"] }] }
+requires = { "flags_all" = ["愚者：窄巷袭击者已处置"], "none_of" = [{ "items_all" = ["fool-marionette"] }] }
+
+[[events.choices]]
+text = "停止这次施术，留下原有的调查记录"
+success = { "text" = "你收起已经读过的记录，说明尚不能继续。事情仍待处理，今天没有调用能力，也没有获得新的成果。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "fool-3-a1-use"
+title = "缺页档案的历史回声"
+text = "一份有来源的旧城档案缺了最后一页，纸边还留有原抄写人的指纹。你研究过这段历史，可以尝试借短暂投影比对装订痕迹。委托人愿为新增线索付钱，但说明必须留下现实中的记录，不能拿会消失的纸页作为交付。"
+category = "行动"
+action = "阅读研究"
+pathway = "fool"
+sequence = 3
+condition = { "pathways" = ["fool"], "sequence_at_most" = 3 }
+locations = []
+weight = 5
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "借历史投影比对装订并留下现实记录"
+success = { "text" = "你让短暂影像与原件相对，抄下其中可以核查的线索。投影随后消散，委托人收到的只是你的真实研究记录。", "effects" = [{ "stats" = { "现金" = 72 }, "clues" = ["愚者：旧城档案缺页指向封存库"], "unlock_projects" = ["fool-2-ritual", "fool-2-search"] }] }
+requires = { "abilities_any" = ["历史投影"] }
+cost = { "spirituality" = 12 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["回忆历史", "研究", "记录"], "cluster" = "旧城缺页" }]
+failure = { "text" = "历史影像没有稳定到足以辨认字迹。你记录失败与资料来源，没有交付虚假的原件，研究仍可从现实档案继续。", "effects" = [{ "stats" = { "疲劳" = 5 }, "unlock_projects" = ["fool-2-ritual"] }] }
+
+[[events.choices]]
+text = "停止这次施术，留下原有的调查记录"
+success = { "text" = "你收起已经读过的记录，说明尚不能继续。事情仍待处理，今天没有调用能力，也没有获得新的成果。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "fool-2-a1-use"
+title = "河岸上的一盏灯"
+text = "河岸诊所请求你让一盏濒灭的灯撑到伤者包扎结束，这个愿望来自医师本人。你已积累过回应小愿望的经验，知道这不等于治愈所有伤病。诊所愿以少量报酬换取照明，也希望有人持续处理附近居民普通而具体的请求。"
+category = "行动"
+action = "拜访交涉"
+pathway = "fool"
+sequence = 2
+condition = { "pathways" = ["fool"], "sequence_at_most" = 2 }
+locations = []
+weight = 5
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "回应医师的小愿望让灯撑到包扎结束"
+success = { "text" = "灯维持到医师完成包扎，你没有许诺伤者必然痊愈。诊所留下报酬，邀请你参与长期愿望服务的筹备。", "effects" = [{ "stats" = { "现金" = 36, "疲劳" = 3 }, "unlock_projects" = ["fool-wish-network"] }] }
+requires = { "abilities_any" = ["愿望回应"] }
+cost = { "spirituality" = 15 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60 }
+facts = [{ "tags" = ["回应愿望", "克制欲望"], "cluster" = "诊所照明", "contexts" = ["愿望真实"] }]
+failure = { "text" = "灯没有撑到最后，你付出力量后又陪医师换上普通灯油。愿望未完全实现，后续服务仍可从真实需求开始。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 4 }, "unlock_projects" = ["fool-wish-network"] }] }
+
+[[events.choices]]
+text = "停止这次施术，留下原有的调查记录"
+success = { "text" = "你收起已经读过的记录，说明尚不能继续。事情仍待处理，今天没有调用能力，也没有获得新的成果。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "fool-1-a1-use"
+title = "断桥两端的脚步"
+text = "一支维修队被断桥隔在河的两岸，旧图纸能证明两端原本相连。你已确认两处坐标，也有队员愿意见证连接的暂时性质。嫁接可以让运输跨过这段空缺，但不能令桥梁永久复原；对岸的工头等待你说明费用和返回安排。"
+category = "行动"
+action = "定向调查"
+pathway = "fool"
+sequence = 1
+condition = { "pathways" = ["fool"], "sequence_at_most" = 1 }
+locations = []
+weight = 5
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "嫁接已核实的两端并限定运输与返回"
+success = { "text" = "两端短暂接合，维修队运过工具后按原坐标返回。关系解除时河谷仍在，委托人支付了这一趟的费用。", "effects" = [{ "stats" = { "现金" = 120, "疲劳" = 6 }, "clues" = ["愚者：已验证的短时空间关系"] }] }
+requires = { "abilities_any" = ["概念嫁接"] }
+cost = { "spirituality" = 20 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+failure = { "text" = "两端的关系未能稳定，队员按事先约定停止通行。你消耗了灵性并支付停工费，没有把失败登记为永久桥梁。", "effects" = [{ "stats" = { "现金" = -48, "失控负荷" = 80 } }] }
+
+[[events.choices]]
+text = "停止这次施术，留下原有的调查记录"
+success = { "text" = "你收起已经读过的记录，说明尚不能继续。事情仍待处理，今天没有调用能力，也没有获得新的成果。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "fool-0-a1-use"
+title = "仍在祈祷的街区"
+text = "洪水中的街区向你请求一段撤离时间，祈祷里有人仍记得你成为神灵以前的名字。你可以以愚弄权柄让灾流与先前安全时刻的关系短暂错位，也必须面对撤离之后的生活。历史不能替你永久抹去这些人的遭遇。"
+category = "行动"
+action = "拜访交涉"
+pathway = "fool"
+sequence = 0
+condition = { "pathways" = ["fool"], "sequence_at_most" = 0 }
+locations = []
+weight = 5
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "以神性愚弄争取撤离时段并回应旧承诺"
+success = { "text" = "灾流的关系短暂错位，人们完成撤离后记住了回应者的名字。你承担神职留下的精神压力，也保留了一点旧日自我。", "effects" = [{ "stats" = { "人性" = 1, "失控负荷" = 120 }, "region_state" = { "秩序" = 2 } }] }
+requires = { "abilities_any" = ["神性愚弄"] }
+cost = { "spirituality" = 30 }
+check = { "main" = "意志", "difficulty" = 80 }
+failure = { "text" = "同位格干扰让错位提早结束，你没能完成全部撤离。神职没有免除代价，街区的损失和祈祷仍须由你面对。", "effects" = [{ "stats" = { "人性" = -1, "失控负荷" = 300 }, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "停止这次施术，留下原有的调查记录"
+success = { "text" = "你收起已经读过的记录，说明尚不能继续。事情仍待处理，今天没有调用能力，也没有获得新的成果。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "fool-entry-information"
+title = "旧书里的药名"
+text = "旧书商把一页写着占卜家药名的抄本放到柜台上，说它来自当地合法收藏的副本。纸上既有药材，也有几处不确定的缩写。普通人同样可以买到它，但买到配方不等于已经理解药性。你有机会付费核验，或只记下这个名字。"
+category = "行动"
+action = "阅读研究"
+locations = ["tingen", "backlund", "trier"]
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "付费登记配方并申请独立核验"
+success = { "text" = "你拿到尚未鉴定的完整抄本，登记了核验申请。对方没有交给你魔药，也没有声称阅读一次便已掌握配方。", "effects" = [{ "knowledge" = { "fool-9" = "完整未鉴定" }, "unlock_projects" = ["fool-formula-verification"] }] }
+cost = { "cash" = 120 }
+
+[[events.choices]]
+text = "停止这次施术，留下原有的调查记录"
+success = { "text" = "你收起已经读过的记录，说明尚不能继续。事情仍待处理，今天没有调用能力，也没有获得新的成果。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "fool-4-search-route"
+title = "原件的两条线索：序列4"
+text = "封存记录指出一份有明确原持有者的实体，两条线索都通向它：一条经过保管协议，另一条沿旧址的转存路径。你必须选择实际调查方式，并记录物品的去向。无论走哪条路，失踪或被转移的原件都不会因为另一条线索而多出一份。"
+category = "链"
+pathway = "fool"
+sequence = 4
+
+[[events.choices]]
+text = "沿保管协议申请见证原件交接"
+cost = { "cash" = 120, "spirituality" = 0 }
+success = { "text" = "你通过保管协议取得原件位置与交接条件，付清查阅费用。名单上的持有者没有改变，下一步仍须完成真实取得。", "effects" = [{ "credentials" = ["愚者：序列4原件定位"] }] }
+
+[[events.choices]]
+text = "沿旧址转存记录追踪同一份原件"
+cost = { "cash" = 60, "spirituality" = 5 }
+success = { "text" = "你沿转存记录找到同一原件留下的封口痕迹。路线改变了，持有份额没有增加，后续回收仍受保护条件约束。", "effects" = [{ "credentials" = ["愚者：序列4原件定位"] }] }
+
+[[events]]
+id = "fool-3-search-route"
+title = "原件的两条线索：序列3"
+text = "封存记录指出一份有明确原持有者的实体，两条线索都通向它：一条经过保管协议，另一条沿旧址的转存路径。你必须选择实际调查方式，并记录物品的去向。无论走哪条路，失踪或被转移的原件都不会因为另一条线索而多出一份。"
+category = "链"
+pathway = "fool"
+sequence = 3
+
+[[events.choices]]
+text = "沿保管协议申请见证原件交接"
+cost = { "cash" = 120, "spirituality" = 0 }
+success = { "text" = "你通过保管协议取得原件位置与交接条件，付清查阅费用。名单上的持有者没有改变，下一步仍须完成真实取得。", "effects" = [{ "credentials" = ["愚者：序列3原件定位"] }] }
+
+[[events.choices]]
+text = "沿旧址转存记录追踪同一份原件"
+cost = { "cash" = 60, "spirituality" = 5 }
+success = { "text" = "你沿转存记录找到同一原件留下的封口痕迹。路线改变了，持有份额没有增加，后续回收仍受保护条件约束。", "effects" = [{ "credentials" = ["愚者：序列3原件定位"] }] }
+
+[[events]]
+id = "fool-2-search-route"
+title = "原件的两条线索：序列2"
+text = "封存记录指出一份有明确原持有者的实体，两条线索都通向它：一条经过保管协议，另一条沿旧址的转存路径。你必须选择实际调查方式，并记录物品的去向。无论走哪条路，失踪或被转移的原件都不会因为另一条线索而多出一份。"
+category = "链"
+pathway = "fool"
+sequence = 2
+
+[[events.choices]]
+text = "沿保管协议申请见证原件交接"
+cost = { "cash" = 120, "spirituality" = 0 }
+success = { "text" = "你通过保管协议取得原件位置与交接条件，付清查阅费用。名单上的持有者没有改变，下一步仍须完成真实取得。", "effects" = [{ "credentials" = ["愚者：序列2原件定位"] }] }
+
+[[events.choices]]
+text = "沿旧址转存记录追踪同一份原件"
+cost = { "cash" = 60, "spirituality" = 5 }
+success = { "text" = "你沿转存记录找到同一原件留下的封口痕迹。路线改变了，持有份额没有增加，后续回收仍受保护条件约束。", "effects" = [{ "credentials" = ["愚者：序列2原件定位"] }] }
+
+[[events]]
+id = "fool-1-search-route"
+title = "原件的两条线索：序列1"
+text = "封存记录指出一份有明确原持有者的实体，两条线索都通向它：一条经过保管协议，另一条沿旧址的转存路径。你必须选择实际调查方式，并记录物品的去向。无论走哪条路，失踪或被转移的原件都不会因为另一条线索而多出一份。"
+category = "链"
+pathway = "fool"
+sequence = 1
+
+[[events.choices]]
+text = "沿保管协议申请见证原件交接"
+cost = { "cash" = 120, "spirituality" = 0 }
+success = { "text" = "你通过保管协议取得原件位置与交接条件，付清查阅费用。名单上的持有者没有改变，下一步仍须完成真实取得。", "effects" = [{ "credentials" = ["愚者：序列1原件定位"] }] }
+
+[[events.choices]]
+text = "沿旧址转存记录追踪同一份原件"
+cost = { "cash" = 60, "spirituality" = 5 }
+success = { "text" = "你沿转存记录找到同一原件留下的封口痕迹。路线改变了，持有份额没有增加，后续回收仍受保护条件约束。", "effects" = [{ "credentials" = ["愚者：序列1原件定位"] }] }
+
+[[events]]
+id = "fool-throne-1"
+title = "遗留清单上的四个位置"
+text = "旧档案将三份诡秘侍者特性与唯一性分列在不同位置：查拉图、安提哥努斯和源堡天幕关联遗留。当前并无稳定在位的愚者真神，但控制仍真实存在。教会封存档案与密修会旧账提供两条查证线路，必须核实原件，不能只收集传闻。"
+category = "链"
+pathway = "fool"
+
+[[events.choices]]
+text = "从黑夜封存档案核对四项持有记录"
+success = { "text" = "你选定查阅路线，列出四项原件的待核记录与来源。最后仍须核验历史证据，只有阶段检定通过才形成完整资源定位。", "effects" = [{ "unlock_projects" = ["fool-wish-network", "fool-1-search"], "knowledge" = { "fool-1" = "完整未鉴定", "fool-0" = "完整未鉴定" }, "clues" = ["愚者：争夺第1步渠道1调查方案"] }] }
+cost = { "cash" = 120 }
+
+[[events.choices]]
+text = "沿密修会旧账与天幕线索独立交叉核实"
+success = { "text" = "你选定查阅路线，列出四项原件的待核记录与来源。最后仍须核验历史证据，只有阶段检定通过才形成完整资源定位。", "effects" = [{ "unlock_projects" = ["fool-wish-network", "fool-1-search"], "knowledge" = { "fool-1" = "完整未鉴定", "fool-0" = "完整未鉴定" }, "clues" = ["愚者：争夺第1步渠道2调查方案"] }] }
+cost = { "spirituality" = 10 }
+
+[[events]]
+id = "fool-throne-2"
+title = "会回来的身份"
+text = "查拉图的残留身份依靠一组隐蔽灵之虫与召回记录延续，安提哥努斯则受失控意志及封印条件牵制。档案提供的不是一句弱点，而是能逐项核对的载体。你还需要确认源堡遗留的保管者是否愿意在隔离旧意志的条件下让渡。"
+category = "链"
+pathway = "fool"
+
+[[events.choices]]
+text = "逐个核验复生载体并记录让渡条件"
+success = { "text" = "你把同一组召回媒介与保管边界列入核验清单。调查方案已经落实，但必须通过阶段核验，才能确证竞争者的复生依赖。", "effects" = [{ "clues" = ["愚者：争夺第2步渠道1调查方案"] }] }
+
+[[events.choices]]
+text = "以两份独立旧账追查同一组召回媒介"
+success = { "text" = "你把同一组召回媒介与保管边界列入核验清单。调查方案已经落实，但必须通过阶段核验，才能确证竞争者的复生依赖。", "effects" = [{ "clues" = ["愚者：争夺第2步渠道2调查方案"] }] }
+cost = { "cash" = 240 }
+
+[[events]]
+id = "fool-throne-3"
+title = "愿望网络的价码"
+text = "东区愿望服务网已经留下独占履约回执，黑夜教会愿把这项地区救援纳入隐秘盟约。黑夜女神的动机是压制旧意志与失控竞争者，代理人负责线索和撤离。盟约承诺暂存同一批份额等待你的成长，但违约、保护者失效或第三方夺走原件会终止承诺。"
+category = "链"
+pathway = "fool"
+
+[[events.choices]]
+text = "交付履约回执并由黑夜教会签订代理盟约"
+success = { "text" = "教会收取唯一回执，确认黑夜女神负责高位隔离，你负责代理调查与撤离。三份特性和唯一性按约归你，源堡本体不在让渡范围。", "effects" = [{ "credentials" = ["愚者：黑夜隐秘盟约", "愚者：隐秘代理资格", "高位护持"], "set_flags" = ["愚者：盟约有效"] }] }
+requires = { "items_all" = ["aux-fool-service-seal"], "credentials_all" = ["愚者：愿望网络履约"] }
+cost = { "items" = { "aux-fool-service-seal" = 1 } }
+
+[[events.choices]]
+text = "经密修会档案联络人递交同一份救援回执"
+success = { "text" = "联络人以原件档案换取脱离追索，教会仍是高位契约的执行者。回执仅交付一次，资源分配和救援义务与直接签约相同。", "effects" = [{ "credentials" = ["愚者：黑夜隐秘盟约", "愚者：隐秘代理资格", "高位护持"], "set_flags" = ["愚者：盟约有效"] }] }
+requires = { "items_all" = ["aux-fool-service-seal"], "credentials_all" = ["愚者：愿望网络履约"] }
+cost = { "items" = { "aux-fool-service-seal" = 1 }, "cash" = 120 }
+
+[[events]]
+id = "fool-throne-4"
+title = "隔离的是哪一个归来者"
+text = "封存队把已确认的召回载体分开陈列，黑夜女神将在隐秘中压制安提哥努斯的失控控制与查拉图的回返联系。你获准执行的只是辨别原件、封住漏出的媒介和撤离人员。没有盟约或载体依据，这场行动便没有足以作用于天使的力量。"
+category = "链"
+pathway = "fool"
+
+[[events.choices]]
+text = "按确证清单封存媒介并执行高位隔离"
+success = { "text" = "你按照盟约选定封口与撤离方案，高位盟友等待代理核验完成。隔离是否成立由阶段裁决决定，此刻尚未转移任何特性。", "effects" = [{ "clues" = ["愚者：争夺第4步渠道1调查方案"] }] }
+requires = { "credentials_all" = ["愚者：黑夜隐秘盟约", "愚者：隐秘代理资格", "愚者：复生依赖已确证"], "flags_all" = ["愚者：盟约有效"] }
+cost = { "spirituality" = 20 }
+
+[[events.choices]]
+text = "用双档案逐件辨别投影再请盟友完成隔离"
+success = { "text" = "你按照盟约选定封口与撤离方案，高位盟友等待代理核验完成。隔离是否成立由阶段裁决决定，此刻尚未转移任何特性。", "effects" = [{ "clues" = ["愚者：争夺第4步渠道2调查方案"] }] }
+requires = { "credentials_all" = ["愚者：黑夜隐秘盟约", "愚者：隐秘代理资格", "愚者：复生依赖已确证"], "flags_all" = ["愚者：盟约有效"] }
+cost = { "cash" = 480, "spirituality" = 10 }
+
+[[events]]
+id = "fool-throne-5"
+title = "本体交到谁的手里"
+text = "隔离已经完成，黑夜封存队摆出安提哥努斯份额与唯一性，克莱恩按条件交出天幕关联的一份序列一。查拉图的一份仍单独登记在回收项目。交接台拒收历史投影；你必须核对实体、既有权属和召回失效，才能把这些东西带离。"
+category = "链"
+pathway = "fool"
+
+[[events.choices]]
+text = "在教会见证下核对并接收两份特性与唯一性"
+success = { "text" = "三件原件逐一离开原保管位置，交到你手中；查拉图份额仍只有单独登记的那一份。你取得已验证配方，投影没有成为第四份材料。", "effects" = [{ "add_items" = { "fool-1-main" = 2, "fool-uniqueness" = 1 }, "set_flags" = ["愚者：神位原件已交接"], "credentials" = ["愚者：真实组成交接"], "knowledge" = { "fool-0" = "已验证" }, "unlock_projects" = ["fool-1-search", "fool-1-ritual", "fool-apotheosis"] }] }
+requires = { "credentials_all" = ["愚者：高位控制已隔离"], "flags_none" = ["愚者：神位原件已交接"] }
+
+[[events.choices]]
+text = "以密修会旧账复核原件再完成同一批交接"
+success = { "text" = "旧账与封存编号吻合，保管者销去两份序列一及唯一性的旧记录。相同的三件原件交给你，没有因复核路线改变而多领一份。", "effects" = [{ "add_items" = { "fool-1-main" = 2, "fool-uniqueness" = 1 }, "set_flags" = ["愚者：神位原件已交接"], "credentials" = ["愚者：真实组成交接"], "knowledge" = { "fool-0" = "已验证" }, "unlock_projects" = ["fool-1-search", "fool-1-ritual", "fool-apotheosis"] }] }
+requires = { "credentials_all" = ["愚者：高位控制已隔离"], "flags_none" = ["愚者：神位原件已交接"] }
+cost = { "cash" = 120 }
+
+[[events]]
+id = "fool-window-expired"
+title = "隐秘窗口关闭"
+text = "约定的三十日已经过去，封存所通知你高位隔离窗口结束。还没有进行的成神仪式不能沿用这次时机；已经在手的原件并不会因此凭空消失。新的申请必须重新核对同一批资源与保护状况，而不是再领取一份所谓补偿材料。"
+category = "强制"
+condition = { "pathways" = ["fool"], "sequence_at_least" = 1, "flags_all" = ["愚者：成神窗口有效"] }
+
+[[events.choices]]
+text = "确认窗口关闭并保留原件追踪记录"
+success = { "text" = "你收回尚未完成的安排，保存同一批原件的持有记录。新的窗口只能通过重新核验取得，旧的保护时机已经结束。", "effects" = [{ "clear_flags" = ["愚者：成神窗口有效"], "unlock_projects" = ["fool-window-renewal"], "clues" = ["愚者：原件仍需隔离复核"] }] }
+
+[[materials]]
+id = "fool-9-main"
+name = "占卜家主材合份"
+role = "主材料"
+description = "拉瓦章鱼血液十毫升与星水晶五十克分别封装，合计一份占卜家组成；避光保存。"
+pathway = "fool"
+sequence = 9
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "tingen" }, { "kind" = "组织兑换", "target" = "faction-evernight" }]
+tradable = true
+
+[[materials]]
+id = "fool-8-main"
+name = "小丑主材合份"
+role = "主材料"
+description = "成年霍纳奇斯灰山羊独角结晶一枚与完整人脸玫瑰一朵，按同一份组成封装。"
+pathway = "fool"
+sequence = 8
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "tingen" }, { "kind" = "组织兑换", "target" = "faction-evernight" }]
+tradable = true
+
+[[materials]]
+id = "fool-7-main"
+name = "魔术师主材合份"
+role = "主材料"
+description = "迷雾树人真实根茎一块与邪纹黑豹全部脊髓液，按同一份组成登记。"
+pathway = "fool"
+sequence = 7
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-secret-order" }]
+tradable = true
+
+[[materials]]
+id = "fool-6-main"
+name = "无面人主材合份"
+role = "主材料"
+description = "千面狩猎者异变脑垂体与人皮幽影特性，合份封装，不按两个完整序列六计数。"
+pathway = "fool"
+sequence = 6
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-secret-order" }]
+tradable = true
+
+[[materials]]
+id = "fool-5-main"
+name = "秘偶大师主材合份"
+role = "主材料"
+description = "古老怨灵粉尘与六翼石像鬼核心结晶；辅助灵性与眼睛分开装，不额外增加主材份额。"
+pathway = "fool"
+sequence = 5
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-secret-order" }]
+tradable = true
+
+[[materials]]
+id = "fool-4-main"
+name = "封存的诡法师特性"
+role = "主材料"
+description = "具名原持有者为灰帷馆长伊沃·克雷（原创敌对秘偶师），现由密修会灰帷库保管其死亡遗留。两条渠道都转移同一份遗留。原生生物材料细节待核，以完整非凡特性替代。"
+pathway = "fool"
+sequence = 4
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "fool-4-search" }, { "kind" = "死亡回收", "target" = "fool-4-search" }]
+tradable = false
+
+[[materials]]
+id = "fool-3-main"
+name = "古代学者主材合份"
+role = "主材料"
+description = "福根之犬眼睛一对与雾之魔狼絮化心脏一颗。具名封存地为密修会白霜匣，保管人为埃德加·维恩（原创）；调查与遗迹回收只对应同一匣。"
+pathway = "fool"
+sequence = 3
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "fool-3-search" }, { "kind" = "死亡回收", "target" = "fool-3-search" }]
+tradable = false
+
+[[materials]]
+id = "fool-2-main"
+name = "科塔尔的奇迹师特性"
+role = "主材料"
+description = "绑定乌黯魔狼科塔尔持有的唯一目标份额。不得因选择狩猎或遗迹渠道各发一份；真正取得需黑夜高位力量介入，后续为架空历史。"
+pathway = "fool"
+sequence = 2
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "狩猎项目", "target" = "fool-2-search" }, { "kind" = "遗迹项目", "target" = "fool-2-search" }]
+tradable = false
+
+[[materials]]
+id = "fool-1-main"
+name = "诡秘侍者非凡特性"
+role = "主材料"
+description = "同一种材料代表三份有限实体：查拉图持有份额由材料项目取得；安提哥努斯份额和源堡天幕关联份额由争夺链交接。确切起点归属待原文复核，转移剧情为架空历史。"
+pathway = "fool"
+sequence = 1
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "fool-1-search" }, { "kind" = "死亡回收", "target" = "fool-1-search" }]
+tradable = false
+
+[[materials]]
+id = "fool-0-main"
+name = "愚者聚合组成备案"
+role = "主材料"
+description = "只为九至零编号对齐保留的不可交易备案条目，不存在独立序列零特性，不参与任何配方、不由任何效果产出；实际成神消耗两份序列一和唯一性。"
+pathway = "fool"
+sequence = 0
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = []
+tradable = false
+
+[[materials]]
+id = "fool-uniqueness"
+name = "愚者唯一性"
+role = "主材料"
+description = "本批起点绑定安提哥努斯控制的真实唯一性；只由神位争夺第五步交接一次。持有不等于容纳，不能由历史投影、黑市或额外序列零主材替代。"
+pathway = "fool"
+sequence = 0
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "fool-throne" }]
+
+[[materials]]
+id = "aux-fool-9-blend"
+name = "占卜家草药辅料包"
+role = "辅助材料"
+description = "夜香草汁液十三滴、金薄荷叶七片、毒堇汁三滴、龙血草粉九克；另取共享蒸馏水一份中的一百毫升。剂量待正文复核，分装为一包是游戏化计量。"
+price_pence = 60
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "tingen" }, { "kind" = "组织兑换", "target" = "faction-evernight" }]
+tradable = true
+
+[[materials]]
+id = "aux-fool-8-blend"
+name = "小丑花草辅料包"
+role = "辅助材料"
+description = "曼陀罗汁液五滴、黑边太阳花粉七克、金斗篷草粉十克、毒堇汁三滴；另取共享蒸馏水八十毫升。普通干根片不能替代汁液。"
+price_pence = 84
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "tingen" }, { "kind" = "组织兑换", "target" = "faction-evernight" }]
+tradable = true
+
+[[materials]]
+id = "aux-fool-7-blend"
+name = "魔术师调和辅料包"
+role = "辅助材料"
+description = "迷雾树人汁液三十毫升、水形宝石粉三克、迷幻草精油四滴；另取共享蒸馏水六十毫升。各剂量按一剂封装。"
+price_pence = 108
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-secret-order" }]
+tradable = true
+
+[[materials]]
+id = "aux-fool-6-blend"
+name = "无面人调和辅料包"
+role = "辅助材料"
+description = "千面狩猎者血液八十毫升、黑色曼陀罗汁五滴、龙牙草粉十克、深海娜迦头发三根。此包不含额外完整非凡特性。"
+price_pence = 132
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-secret-order" }]
+tradable = true
+
+[[materials]]
+id = "aux-fool-5-blend"
+name = "秘偶大师调和辅料包"
+role = "辅助材料"
+description = "苏尼亚岛金色泉水八十毫升、龙纹树皮十克、古老怨灵残余灵性与六翼石像鬼眼睛一对。不能用普通蒸馏水替代此泉水。"
+price_pence = 156
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-secret-order" }]
+tradable = true
+
+[[materials]]
+id = "aux-fool-4-blend"
+name = "诡法师封存调和包"
+role = "辅助材料"
+description = "原创游戏化配方：以不含额外特性的灵性滤液调和死亡遗留；同时消耗共享银粉。原著诡法师辅材的精确物种与用量待核。"
+price_pence = 180
+shelf_life_days = 0
+channels = [{ "kind" = "遗迹项目", "target" = "fool-4-search" }]
+tradable = false
+
+[[materials]]
+id = "aux-fool-3-blend"
+name = "古代学者历史辅料包"
+role = "辅助材料"
+description = "福根之犬血液一百毫升、雾之魔狼白霜结晶三十克，以及同匣保存、可追溯的大量真实古代历史记录。仅授予资料，不授予三百年经历。"
+price_pence = 204
+shelf_life_days = 0
+channels = [{ "kind" = "遗迹项目", "target" = "fool-3-search" }]
+tradable = false
+
+[[materials]]
+id = "aux-fool-2-blend"
+name = "奇迹师三联辅料包"
+role = "辅助材料"
+description = "乌黯魔狼血液三百毫升、时之虫一条、星之虫一条。来源绑定科塔尔回收与密修会原有封存虫体；移交架空，不凭空培育或复制虫体。"
+price_pence = 228
+shelf_life_days = 0
+channels = [{ "kind" = "狩猎项目", "target" = "fool-2-search" }]
+tradable = false
+
+[[materials]]
+id = "aux-fool-1-blend"
+name = "诡秘侍者灵界调和包"
+role = "辅助材料"
+description = "原创游戏化配方：密修会封存的九类灵界象征物按一剂移交，不含额外特性；与共享灵界凝露同用。九类的原著名称和用量待核。"
+price_pence = 252
+shelf_life_days = 0
+channels = [{ "kind" = "遗迹项目", "target" = "fool-1-search" }]
+tradable = false
+
+[[materials]]
+id = "fool-marionette"
+name = "已控制的敌对袭击者秘偶"
+role = "普通物品"
+description = "从伏击你的真实袭击者转化，只能取得一次。主体已死亡，不能撤销控制使其复活；此条只登记已存在秘偶，不作为特性或无限材料来源。"
+price_pence = 0
+tradable = false
+channels = []
+
+[[materials]]
+id = "aux-fool-service-seal"
+name = "愿望网络独占履约回执"
+role = "普通物品"
+description = "完成地区愿望服务后取得的唯一纸面交付物。盟约阶段收取后不能再次交付；证明事实的凭据仍保留。"
+price_pence = 0
+tradable = false
+channels = []
+
+[[formulas]]
+id = "fool-9"
+pathway = "fool"
+sequence = 9
+main = { "fool-9-main" = 1 }
+auxiliary = { "aux-fool-9-blend" = 1, "aux-distilled-water" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "tingen" }, { "kind" = "组织兑换", "target" = "faction-evernight" }]
+kind = "魔药配方"
+note = "资料支持的主辅材组合；合份包装、渠道和费用为游戏化，单位按材料描述，精确用量待正文复核。本阶不需要仪式。"
+
+[[formulas]]
+id = "fool-8"
+pathway = "fool"
+sequence = 8
+main = { "fool-8-main" = 1 }
+auxiliary = { "aux-fool-8-blend" = 1, "aux-distilled-water" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "tingen" }, { "kind" = "组织兑换", "target" = "faction-evernight" }]
+kind = "魔药配方"
+note = "资料支持的主辅材组合；合份包装、渠道和费用为游戏化，单位按材料描述，精确用量待正文复核。本阶不需要仪式。"
+
+[[formulas]]
+id = "fool-7"
+pathway = "fool"
+sequence = 7
+main = { "fool-7-main" = 1 }
+auxiliary = { "aux-fool-7-blend" = 1, "aux-distilled-water" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-secret-order" }]
+kind = "魔药配方"
+note = "资料支持的主辅材组合；合份包装、渠道和费用为游戏化，单位按材料描述，精确用量待正文复核。本阶不需要仪式。"
+
+[[formulas]]
+id = "fool-6"
+pathway = "fool"
+sequence = 6
+main = { "fool-6-main" = 1 }
+auxiliary = { "aux-fool-6-blend" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-secret-order" }]
+kind = "魔药配方"
+note = "资料支持的主辅材组合；合份包装、渠道和费用为游戏化，单位按材料描述，精确用量待正文复核。本阶不需要仪式。"
+
+[[formulas]]
+id = "fool-5"
+pathway = "fool"
+sequence = 5
+main = { "fool-5-main" = 1 }
+auxiliary = { "aux-fool-5-blend" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-secret-order" }]
+kind = "魔药配方"
+note = "资料支持的主辅材组合；合份包装、渠道和费用为游戏化，单位按材料描述，精确用量待正文复核。"
+ritual = "fool-5-ritual"
+
+[[formulas]]
+id = "fool-4"
+pathway = "fool"
+sequence = 4
+main = { "fool-4-main" = 1 }
+auxiliary = { "aux-fool-4-blend" = 1, "aux-silver-powder" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "fool-4-search" }]
+kind = "魔药配方"
+note = "原创游戏化配方：保留完整特性（序列零为两份序列一加唯一性）的实体组成，调和辅材与计量待原文核对，不冒称已知完整原著配方。"
+ritual = "fool-4-ritual"
+
+[[formulas]]
+id = "fool-3"
+pathway = "fool"
+sequence = 3
+main = { "fool-3-main" = 1 }
+auxiliary = { "aux-fool-3-blend" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "fool-3-search" }]
+kind = "魔药配方"
+note = "资料支持的主辅材组合；合份包装、渠道和费用为游戏化，单位按材料描述，精确用量待正文复核。"
+ritual = "fool-3-ritual"
+
+[[formulas]]
+id = "fool-2"
+pathway = "fool"
+sequence = 2
+main = { "fool-2-main" = 1 }
+auxiliary = { "aux-fool-2-blend" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "fool-2-search" }]
+kind = "魔药配方"
+note = "资料支持的主辅材组合；合份包装、渠道和费用为游戏化，单位按材料描述，精确用量待正文复核。"
+ritual = "fool-2-ritual"
+
+[[formulas]]
+id = "fool-1"
+pathway = "fool"
+sequence = 1
+main = { "fool-1-main" = 1 }
+auxiliary = { "aux-fool-1-blend" = 1, "aux-spirit-dew" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "fool-1-search" }]
+kind = "魔药配方"
+note = "原创游戏化配方：保留完整特性（序列零为两份序列一加唯一性）的实体组成，调和辅材与计量待原文核对，不冒称已知完整原著配方。"
+ritual = "fool-1-ritual"
+
+[[formulas]]
+id = "fool-0"
+pathway = "fool"
+sequence = 0
+main = { "fool-1-main" = 2, "fool-uniqueness" = 1 }
+auxiliary = { "aux-spirit-dew" = 1, "aux-silver-powder" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "fool-throne" }]
+kind = "魔药配方"
+note = "原创游戏化配方：保留完整特性（序列零为两份序列一加唯一性）的实体组成，调和辅材与计量待原文核对，不冒称已知完整原著配方。"
+ritual = "fool-apotheosis"
+
+[[projects]]
+id = "fool-formula-verification"
+name = "占卜家抄本的双重核验"
+category = "事件链"
+description = "凡人可申请。用原抄本与公开保存的药材记录交叉核验；预兆本身不代替鉴定。原创核验剧情。"
+pathway = "fool"
+entry = {  }
+abandonable = true
+repeatable = false
+success = [{ "knowledge" = { "fool-9" = "已验证" }, "set_flags" = ["传承解锁：已验证占卜家配方"], "clues" = ["愚者：媒介与现实证据各有边界"] }]
+
+[[projects.stages]]
+name = "核对抄本"
+days = 1
+text = "在廷根或贝克兰德的档案柜核对来源，支付实物查阅费。"
+start = { "locations" = ["tingen", "backlund", "trier"] }
+upfront = { "cash" = 120 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 20 }
+failure = [{ "stats" = { "疲劳" = 3 } }]
+
+[[projects.stages]]
+name = "比对实体样本"
+days = 1
+text = "将所有主辅材名称与合格样本记录逐项核对，不消耗或赠送主材料。"
+check = { "main" = "学识", "difficulty" = 40 }
+failure = [{ "stats" = { "疲劳" = 4 } }]
+
+[[projects]]
+id = "fool-marionette-recovery"
+name = "封存所的敌对秘偶交接"
+category = "材料搜寻"
+description = "原创游戏化。固定主体为已死亡的袭击者赫伯特·索恩，遗体已由教会先前案件确认为秘偶；接管旧控制只恢复已存在的躯壳，不复活或再杀平民。与窄巷所得共用单个持有槽。"
+pathway = "fool"
+entry = { "pathways" = ["fool"], "sequence_at_most" = 5, "flags_none" = ["愚者：封存秘偶已交付"], "none_of" = [{ "items_all" = ["fool-marionette"] }] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "fool-marionette" = 1 }, "set_flags" = ["愚者：封存秘偶已交付"] }]
+
+[[projects.stages]]
+name = "核查案卷"
+days = 1
+text = "确认赫伯特的死亡与旧控制者失踪记录，申请封存交接。"
+upfront = { "cash" = 120 }
+
+[[projects.stages]]
+name = "接管原有控制"
+days = 1
+text = "用灵体之线接管同一具秘偶；失败只延误交接。"
+start = { "abilities_any" = ["秘偶操控"] }
+check = { "main" = "意志", "difficulty" = 40 }
+failure = [{ "stats" = { "疲劳" = 4 } }]
+
+[[projects]]
+id = "fool-wish-network"
+name = "贝克兰德愿望服务网"
+category = "锚群建立"
+description = "原创游戏化地区项目。登记贝克兰德东区一千名互不重复的居民，回应其修缮、照明与寻人请求。圣者可用普通手段服务；信仰指向本人而非秘偶身份。固定人群仅登记一次。"
+pathway = "fool"
+entry = { "pathways" = ["fool"], "sequence_at_most" = 4, "locations" = ["backlund"], "flags_none" = ["愚者：东区愿望网络已登记"] }
+abandonable = true
+repeatable = false
+success = [{ "anchor_people" = 1000, "add_items" = { "aux-fool-service-seal" = 1 }, "set_flags" = ["愚者：东区愿望网络已登记"], "credentials" = ["愚者：愿望网络履约"], "unlock_projects" = ["fool-throne"] }]
+
+[[projects.stages]]
+name = "确认真实需求与指向"
+days = 7
+text = "公开服务范围与自身神秘学称谓；不用操纵心智取得认同。"
+credential = "愚者：东区需求登记"
+
+[[projects.stages]]
+name = "完成地区服务"
+days = 30
+text = "执行居民已经提出的具体委托，每日登记实际结果；费用用于维修和交通，生活费另由日结处理。"
+upfront = { "cash" = 12000 }
+final = { "cash" = 12000 }
+start = { "credentials_all" = ["愚者：东区需求登记"] }
+credential = "愚者：地区愿望服务已完成"
+
+[[projects.stages]]
+name = "确认独立认同"
+days = 7
+text = "核对同一批居民的自愿认同；失败保留服务事实但不授予锚。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 8 } }]
+
+[[projects]]
+id = "fool-seal-support"
+name = "黑夜封存所的长期维护契约"
+category = "长眠"
+description = "原创游戏化准备项目，保护者为黑夜女神教会及连续继任的封存所。四项凭据分别证明维生、寿命、精神与封存约定；当前引擎尚无寿命暂停与维护者世代更替结算，凭据不能冒充已实现三百年。不得仅凭完成本项目取得古代学者仪式成功。"
+pathway = "fool"
+entry = { "pathways" = ["fool"], "sequence_at_most" = 4 }
+abandonable = true
+repeatable = false
+success = [{ "unlock_projects" = ["fool-3-ritual"] }]
+
+[[projects.stages]]
+name = "维生安排"
+days = 7
+text = "教会建立封存环境和维护供给，留有中止协议。"
+upfront = { "cash" = 2400 }
+credential = "愚者：长眠维生"
+
+[[projects.stages]]
+name = "寿命封存契约"
+days = 7
+text = "通过黑夜隐秘封存约定维持主体寿命，性质为原创援助，非诡法师自带长生。"
+upfront = { "cash" = 2400 }
+credential = "愚者：长眠寿命维护"
+
+[[projects.stages]]
+name = "精神维持"
+days = 7
+text = "记录可唤醒的自我定位，并由封存所安排换班维护，不交给未知声音。"
+check = { "main" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "失控负荷" = 100 } }]
+credential = "愚者：长眠精神维持"
+
+[[projects.stages]]
+name = "封存与继任记录"
+days = 7
+text = "建立维护责任继承记录；若实际维护中断，三百年隔绝必须失败。此失效钩子仍待引擎实现。"
+credential = "愚者：长眠封存维护"
+
+[[projects]]
+id = "fool-5-ritual"
+name = "潮汐洞窟的歌声"
+category = "晋升仪式"
+description = "资料支持：在真实美人鱼歌声中服食秘偶大师魔药，以歌声平衡灵体之线受侵蚀的过程。地点与交涉为原创；不把普通歌唱或录音当等效替代。最后阶段需衔接服药，当前引擎未自动撤销离场后的仪式状态。"
+pathway = "fool"
+entry = { "pathways" = ["fool"], "sequence_at_most" = 6, "locations" = ["bayam", "damir"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["愚者：歌声仪式就绪"] }, { "unlock_projects" = ["fool-4-ritual", "fool-4-search"] }]
+
+[[projects.stages]]
+name = "找到真实歌者"
+days = 7
+text = "经海上向导接近名为潮音的美人鱼群体，确认不是幻象或录音。潮音为原创群体名。"
+upfront = { "cash" = 240 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+failure = [{ "stats" = { "疲劳" = 5 } }]
+credential = "愚者：潮音歌者在场"
+
+[[projects.stages]]
+name = "约定服药期间的歌唱"
+days = 1
+text = "支付向导与安置费用，美人鱼同意在服药期间持续歌唱；这只是合作，不转移其身体或特性。"
+start = { "credentials_all" = ["愚者：潮音歌者在场"] }
+upfront = { "cash" = 120 }
+credential = "愚者：歌声护持约定"
+
+[[projects.stages]]
+name = "进入歌声"
+days = 1
+text = "真实歌声已经开始，在同一洞窟准备服药；不可拿此节点代替喝下药液。"
+start = { "credentials_all" = ["愚者：歌声护持约定"] }
+uninterruptible = true
+failure = [{ "stats" = { "失控负荷" = 200 } }]
+
+[[projects]]
+id = "fool-4-ritual"
+name = "灰塔公证人的最后一幕"
+category = "晋升仪式"
+description = "资料支持语义：主要依赖自己的力量与策划，在众多观众前导演盛大戏剧，谋杀一位半神或同等生物，在戏剧尾声服药。原创目标为敌对圣者塔维恩，利用其窃用公证文书、诱杀委托人的习惯设局；绝非付钱换半神死亡。无外援代杀。"
+pathway = "fool"
+entry = { "pathways" = ["fool"], "sequence_at_most" = 5, "items_all" = ["fool-marionette"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["愚者：半神戏剧尾声"] }, { "unlock_projects" = ["fool-seal-support", "fool-3-ritual"] }]
+
+[[projects.stages]]
+name = "锁定半神与实际弱点"
+days = 7
+text = "调查塔维恩每次公开公证时必须使用的真身文书，确认其为圣者以及逃离所依赖的门廊。"
+upfront = { "cash" = 240 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "heat" = 5 }]
+credential = "愚者：灰塔半神弱点"
+
+[[projects.stages]]
+name = "自导戏剧并召集观众"
+days = 14
+text = "由自己安排秘偶、文书交换与封路；邀请百名已卷入案件的真实受害者旁观公开追责，不将投影当观众。"
+start = { "credentials_all" = ["愚者：灰塔半神弱点"] }
+upfront = { "cash" = 480 }
+credential = "愚者：百人戏剧已布置"
+
+[[projects.stages]]
+name = "完成谋杀而非委托代杀"
+days = 1
+text = "用预先调换的真身文书诱使塔维恩进入封闭门廊，自己以秘偶牵制和灵体之线完成致死控制。失败目标脱逃，戏剧不成立。"
+start = { "credentials_all" = ["愚者：百人戏剧已布置"], "abilities_any" = ["秘偶操控"] }
+upfront = { "spirituality" = 20 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+completion = [{ "set_flags" = ["愚者：灰塔半神已死亡"] }]
+failure = [{ "stats" = { "生命" = -15, "失控负荷" = 200 }, "heat" = 10 }]
+credential = "愚者：半神戏剧真实完成"
+
+[[projects.stages]]
+name = "保持戏剧尾声"
+days = 1
+text = "观众见证结果，你在尚未散场的尾声准备服药；目标遗留依约交由封存所接管，此项目不另发诡法师材料。"
+start = { "flags_all" = ["愚者：灰塔半神已死亡"] }
+uninterruptible = true
+failure = [{ "stats" = { "失控负荷" = 200 } }]
+
+[[projects]]
+id = "fool-3-ritual"
+name = "脱离现实至少三百年"
+category = "晋升仪式"
+description = "资料支持、年限待正文复核：完全脱离现实至少三百年，令自己属于历史后服药。采用109575个真实日（365.25乘300），不短于任意三百个公历年；不是三百天，也不以证书赠送主角经历。维生与寿命冻结仍待引擎补齐，不能声称当前版本已可安全跑通。"
+pathway = "fool"
+entry = { "pathways" = ["fool"], "sequence_at_most" = 4 }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["愚者：历史隔绝仪式完成"] }, { "unlock_projects" = ["fool-2-ritual", "fool-2-search"] }]
+
+[[projects.stages]]
+name = "核对四项维护条件"
+days = 1
+text = "检查实际封存提供者、维护与退出方案；四项凭据不能互相替代。"
+start = { "credentials_all" = ["愚者：长眠维生", "愚者：长眠寿命维护", "愚者：长眠精神维持", "愚者：长眠封存维护"] }
+
+[[projects.stages]]
+name = "真实隔绝三百年"
+days = 109575
+text = "在隐秘封存中与现实完全隔绝；不工作、不旅行、不产生每日扮演。此阶段以实际日数累计，当前主动项目实现不等同设计中的被动长眠。"
+start = { "credentials_all" = ["愚者：长眠维生", "愚者：长眠寿命维护", "愚者：长眠精神维持", "愚者：长眠封存维护"] }
+uninterruptible = true
+failure = [{ "stats" = { "失控负荷" = 300 } }]
+credential = "愚者：三百年真实隔绝"
+
+[[projects.stages]]
+name = "校时并准备服药"
+days = 1
+text = "由封存记录与外界历法相互核验年限，确认不是幻觉时间；在自己已成历史的状态准备服药。"
+start = { "credentials_all" = ["愚者：三百年真实隔绝"] }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "失控负荷" = 100 } }]
+
+[[projects]]
+id = "fool-2-ritual"
+name = "让遗落的白塔镇重回时代"
+category = "晋升仪式"
+description = "资料支持语义：让一段遗落的历史重回当前时代。白塔镇为原创封闭历史聚落，仍有实存居民、文物与生活延续；必须打开真实通路并与当代建立联系，不是展出几张历史投影。镇名不表示白塔途径。"
+pathway = "fool"
+entry = { "pathways" = ["fool"], "sequence_at_most" = 3 }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["愚者：遗落历史重归现实"] }, { "unlock_projects" = ["fool-1-ritual", "fool-1-search"] }]
+
+[[projects.stages]]
+name = "确认遗落历史的实存"
+days = 14
+text = "从旧航图与有来源的镇志确认聚落仍真实存在，排除单纯影像和骗局。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 6 } }]
+credential = "愚者：白塔镇实存史证"
+
+[[projects.stages]]
+name = "打通隔绝通路"
+days = 30
+text = "与真实居民共同清理封闭渡口、修复船只及记录；支出用于现实工程，不用于购买历史年限。"
+start = { "credentials_all" = ["愚者：白塔镇实存史证"] }
+upfront = { "cash" = 2400 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "生命" = -5, "疲劳" = 8 } }]
+credential = "愚者：白塔镇通路恢复"
+
+[[projects.stages]]
+name = "带回当代社会"
+days = 7
+text = "居民携实物档案进入当代港口，建立持续贸易与自愿见证；真正聚落重回时代。"
+start = { "credentials_all" = ["愚者：白塔镇通路恢复"] }
+check = { "main" = "交涉", "difficulty" = 60 }
+failure = [{ "stats" = { "现金" = -240 } }]
+
+[[projects]]
+id = "fool-1-ritual"
+name = "秘偶城镇的命运交织"
+category = "晋升仪式"
+description = "资料支持：建立纯由秘偶构成的城镇，为每个秘偶安排自身命运，让其相互作用形成足够真实的生活，在灵界出现对应区域。数量和施工日数为原创游戏化，规模不是以普通居民或幻象替代。既有秘偶来自封存的敌对遗留，不用随机杀民补足。"
+pathway = "fool"
+entry = { "pathways" = ["fool"], "sequence_at_most" = 2 }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["愚者：秘偶城镇灵界映射"] }, { "unlock_projects" = ["fool-apotheosis"] }]
+
+[[projects.stages]]
+name = "接管有限秘偶与城址"
+days = 30
+text = "经黑夜封存所交接一批已由旧秘偶师控制的敌对遗留；固定一千个既存躯壳，并逐一核验身份记录。数量为原创尺度。"
+upfront = { "cash" = 2400 }
+credential = "愚者：千名既存秘偶登记"
+
+[[projects.stages]]
+name = "建立各自命运"
+days = 90
+text = "给每个已登记秘偶建立职业、家庭与往事，安排相遇、分离及日常冲突，拒绝以重复台词冒充人生。"
+start = { "credentials_all" = ["愚者：千名既存秘偶登记"] }
+upfront = { "cash" = 2400 }
+credential = "愚者：城镇命运档案"
+
+[[projects.stages]]
+name = "演绎持续生活"
+days = 365
+text = "持续管理纯秘偶城镇，使角色在交互中改变各自人生；历史投影和活居民不能混入充数。"
+start = { "credentials_all" = ["愚者：城镇命运档案"] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 300 } }]
+credential = "愚者：秘偶城镇生活成立"
+
+[[projects.stages]]
+name = "确认灵界对应区域"
+days = 7
+text = "沿实际灵界感应核查映射，只有对应区域真实诞生才完成仪式；满一年本身不保证成功。"
+start = { "credentials_all" = ["愚者：秘偶城镇生活成立"] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 200 } }]
+
+[[projects]]
+id = "fool-4-search"
+name = "灰帷馆长的死亡遗留"
+category = "材料搜寻"
+description = "伊沃·克雷（原创）的死亡遗留已在密修会灰帷库。黑夜查封令渠道与密修会有偿放弃保管渠道均指向同一只盒子。剧情、渠道费用为原创游戏化；主材料身份依据资料，精确持有关系待核。"
+pathway = "fool"
+entry = { "pathways" = ["fool"], "sequence_at_most" = 5, "flags_none" = ["愚者：序列4原件已转移"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "fool-4-main" = 1, "aux-fool-4-blend" = 1 }, "set_flags" = ["愚者：序列4原件已转移", "传承解锁：完成低中阶遗址调查"], "knowledge" = { "fool-4" = "已验证" }, "credentials" = ["愚者：序列4材料交接"], "unlock_projects" = ["fool-4-ritual"] }]
+
+[[projects.stages]]
+name = "锁定同一实体的渠道"
+days = 1
+text = "两条线索只提供不同的接近方式，不提供额外副本。"
+event = "fool-4-search-route"
+
+[[projects.stages]]
+name = "准备封存与交接"
+days = 7
+text = "核对保管者、原件身份与交付清单；灵性材料和辅料分别计数。"
+start = { "credentials_all" = ["愚者：序列4原件定位"] }
+upfront = { "cash" = 120 }
+
+[[projects.stages]]
+name = "取得原件"
+days = 1
+text = "在许可范围内进入保管现场，排除历史投影与冒名替身，完成真实回收。"
+start = { "credentials_all" = ["愚者：序列4原件定位"] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "heat" = 10, "stats" = { "疲劳" = 6 } }]
+
+[[projects.stages]]
+name = "封存交付"
+days = 1
+text = "交接同一份原件与配方记录；只有此项目的最终成功发放材料。"
+start = { "flags_none" = ["愚者：序列4原件已转移"] }
+
+[[projects]]
+id = "fool-3-search"
+name = "白霜匣的原始材料"
+category = "材料搜寻"
+description = "密修会保管人埃德加·维恩（原创）持有白霜匣。可按旧契约谈判归还，或依据废库索引回收转存物；只交付原匣。剧情、渠道费用为原创游戏化；主材料身份依据资料，精确持有关系待核。"
+pathway = "fool"
+entry = { "pathways" = ["fool"], "sequence_at_most" = 4, "flags_none" = ["愚者：序列3原件已转移"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "fool-3-main" = 1, "aux-fool-3-blend" = 1 }, "set_flags" = ["愚者：序列3原件已转移"], "knowledge" = { "fool-3" = "已验证" }, "credentials" = ["愚者：序列3材料交接"], "unlock_projects" = ["fool-3-ritual"] }]
+
+[[projects.stages]]
+name = "锁定同一实体的渠道"
+days = 1
+text = "两条线索只提供不同的接近方式，不提供额外副本。"
+event = "fool-3-search-route"
+
+[[projects.stages]]
+name = "准备封存与交接"
+days = 7
+text = "核对保管者、原件身份与交付清单；灵性材料和辅料分别计数。"
+start = { "credentials_all" = ["愚者：序列3原件定位"] }
+upfront = { "cash" = 120 }
+
+[[projects.stages]]
+name = "取得原件"
+days = 1
+text = "在许可范围内进入保管现场，排除历史投影与冒名替身，完成真实回收。"
+start = { "credentials_all" = ["愚者：序列3原件定位"] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "heat" = 10, "stats" = { "疲劳" = 6 } }]
+
+[[projects.stages]]
+name = "封存交付"
+days = 1
+text = "交接同一份原件与配方记录；只有此项目的最终成功发放材料。"
+start = { "flags_none" = ["愚者：序列3原件已转移"] }
+
+[[projects]]
+id = "fool-2-search"
+name = "追踪科塔尔的唯一目标份额"
+category = "材料搜寻"
+description = "乌黯魔狼科塔尔仍是真实持有者。路线一由黑夜支持封锁其退路，路线二追踪其已登记避难遗迹；终点均为同一份奇迹师特性。取得阶段由黑夜女神压制天使，玩家只执行被许可的代理回收，架空历史。剧情、渠道费用为原创游戏化；主材料身份依据资料，精确持有关系待核。"
+pathway = "fool"
+entry = { "pathways" = ["fool"], "sequence_at_most" = 3, "flags_none" = ["愚者：序列2原件已转移"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "fool-2-main" = 1, "aux-fool-2-blend" = 1 }, "set_flags" = ["愚者：序列2原件已转移"], "knowledge" = { "fool-2" = "已验证" }, "credentials" = ["愚者：序列2材料交接"], "unlock_projects" = ["fool-2-ritual"] }]
+
+[[projects.stages]]
+name = "锁定同一实体的渠道"
+days = 1
+text = "两条线索只提供不同的接近方式，不提供额外副本。"
+event = "fool-2-search-route"
+
+[[projects.stages]]
+name = "准备封存与交接"
+days = 7
+text = "黑夜女神通过教会封存队接受以清除科塔尔退路为目标的代理契约；灵教团干预与旧神污染威胁是其动机。高位力量负责压制，玩家不靠检定单独击杀天使。"
+start = { "credentials_all" = ["愚者：序列2原件定位"] }
+upfront = { "cash" = 120 }
+credential = "愚者：科塔尔回收代理"
+
+[[projects.stages]]
+name = "取得原件"
+days = 1
+text = "在许可范围内进入保管现场，排除历史投影与冒名替身，完成真实回收。"
+start = { "credentials_all" = ["愚者：序列2原件定位", "愚者：科塔尔回收代理"] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "heat" = 10, "stats" = { "疲劳" = 6 } }]
+
+[[projects.stages]]
+name = "封存交付"
+days = 1
+text = "交接同一份原件与配方记录；只有此项目的最终成功发放材料。"
+start = { "flags_none" = ["愚者：序列2原件已转移"] }
+
+[[projects]]
+id = "fool-1-search"
+name = "查拉图份额的封存回收"
+category = "材料搜寻"
+description = "绑定查拉图的一份诡秘侍者特性。必须先在神位争夺第四步获得真实隔离结果；两条回收线路分别通过密修会档案与黑夜封存队，不产生第二份同名目标。剧情、渠道费用为原创游戏化；主材料身份依据资料，精确持有关系待核。"
+pathway = "fool"
+entry = { "pathways" = ["fool"], "sequence_at_most" = 2, "flags_none" = ["愚者：序列1原件已转移"], "credentials_all" = ["愚者：高位控制已隔离"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "fool-1-main" = 1, "aux-fool-1-blend" = 1 }, "set_flags" = ["愚者：序列1原件已转移"], "knowledge" = { "fool-1" = "已验证" }, "credentials" = ["愚者：序列1材料交接"], "unlock_projects" = ["fool-1-ritual"] }]
+
+[[projects.stages]]
+name = "锁定同一实体的渠道"
+days = 1
+text = "两条线索只提供不同的接近方式，不提供额外副本。"
+event = "fool-1-search-route"
+
+[[projects.stages]]
+name = "准备封存与交接"
+days = 7
+text = "核对保管者、原件身份与交付清单；灵性材料和辅料分别计数。"
+start = { "credentials_all" = ["愚者：序列1原件定位"] }
+upfront = { "cash" = 120 }
+
+[[projects.stages]]
+name = "取得原件"
+days = 1
+text = "在许可范围内进入保管现场，排除历史投影与冒名替身，完成真实回收。"
+start = { "credentials_all" = ["愚者：序列1原件定位"] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "heat" = 10, "stats" = { "疲劳" = 6 } }]
+
+[[projects.stages]]
+name = "封存交付"
+days = 1
+text = "交接同一份原件与配方记录；只有此项目的最终成功发放材料。"
+start = { "flags_none" = ["愚者：序列1原件已转移"] }
+
+[[projects]]
+id = "fool-throne"
+name = "愚者神位争夺：雾后的真实主人"
+category = "神位争夺"
+description = "依设计第七篇固定六步，起点未有稳定在位愚者。安提哥努斯、查拉图及天幕关联遗留的精确份额待原文复核；克莱恩条件让渡、黑夜盟约及隔离后的历史分歧为原创架空。两个渠道为黑夜封存档案与密修会旧账，不复制原件。调查与隔离的检定放在阶段裁决，失败保留本阶段以供修复后继续；事件只选择方案，不能提前获得成功凭据。窗口到期清除标记，但当前引擎不能自动撤销神位凭据，最终服药时效仍待实现。"
+pathway = "fool"
+entry = { "sequence_at_most" = 4 }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["神位空缺：fool"] }]
+
+[[projects.stages]]
+name = "一：用历史证据清点遗留"
+days = 7
+text = "从黑夜档案或密修会旧账接近原件，记录三份序列一及唯一性的持有链。"
+event = "fool-throne-1"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+credential = "愚者：四项真实资源定位"
+failure = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 }, "heat" = 5 }]
+
+[[projects.stages]]
+name = "二：识别竞争者与复生依赖"
+days = 7
+text = "确认本次具体控制者及真实召回媒介，不把战斗胜利等同永久死亡。"
+start = { "credentials_all" = ["愚者：四项真实资源定位"] }
+event = "fool-throne-2"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+credential = "愚者：复生依赖已确证"
+failure = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 }, "heat" = 5 }]
+
+[[projects.stages]]
+name = "三：愿望服务换取隐秘护持"
+days = 7
+text = "需要实际地区服务与唯一回执；黑夜女神是有资格处理高位控制的盟友。"
+start = { "credentials_all" = ["愚者：复生依赖已确证", "愚者：愿望网络履约"], "items_all" = ["aux-fool-service-seal"] }
+event = "fool-throne-3"
+
+[[projects.stages]]
+name = "四：隔离已确证复生后手"
+days = 30
+text = "代理资格允许圣者推进，真正高位压制由盟友负责；成功检定仅证明代理执行到位。"
+start = { "credentials_all" = ["愚者：黑夜隐秘盟约", "愚者：隐秘代理资格"], "flags_all" = ["愚者：盟约有效"] }
+event = "fool-throne-4"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 100 }
+credential = "愚者：高位控制已隔离"
+failure = [{ "stats" = { "疲劳" = 8, "失控负荷" = 200 }, "heat" = 5 }]
+completion = [{ "set_flags" = ["愚者：竞争者控制已解除"] }]
+
+[[projects.stages]]
+name = "五：分清本体投影后交接"
+days = 1
+text = "在已隔离控制下确定转移原件，查拉图份额独立回收，其余两份和唯一性只在此交接。"
+start = { "credentials_all" = ["愚者：高位控制已隔离"], "flags_all" = ["愚者：竞争者控制已解除"] }
+event = "fool-throne-5"
+
+[[projects.stages]]
+name = "六：保住自我并启用最后窗口"
+days = 1
+text = "此步前可暂停晋升和消化。序列一、自我定位、历史迷雾辅助和原件齐备后，主动开启三十日窗口，再继续真实成神仪式；不掷一次弑神骰。"
+start = { "pathways" = ["fool"], "sequence_at_most" = 1, "sequence_at_least" = 1, "credentials_all" = ["愚者：真实组成交接", "愚者：成神自我定位", "愚者：历史迷雾辅助就绪", "愚者：序列1材料交接"], "items_all" = ["fool-1-main", "fool-uniqueness"], "flags_all" = ["愚者：盟约有效"] }
+completion = [{ "set_flags" = ["愚者：成神窗口有效"], "schedule_event" = "fool-window-expired", "schedule_delay" = 30 }]
+credential = "愚者：最后窗口已开启"
+
+[[projects]]
+id = "fool-window-renewal"
+name = "同一批原件的窗口复核"
+category = "事件链"
+description = "原创游戏化替代追踪路线。仅核验已经交接的原件，不发放特性或唯一性。当前模板一次完成，不能无限循环重掷争夺。"
+pathway = "fool"
+entry = { "pathways" = ["fool"], "sequence_at_most" = 1, "sequence_at_least" = 1, "credentials_all" = ["愚者：真实组成交接"], "flags_none" = ["愚者：成神窗口有效"] }
+repeatable = false
+success = [{ "set_flags" = ["愚者：成神窗口有效"], "schedule_event" = "fool-window-expired", "schedule_delay" = 30 }]
+
+[[projects.stages]]
+name = "核对原件仍在与盟约有效"
+days = 7
+text = "确认同一批资源未被第三方夺走，并恢复黑夜的隐秘隔离承诺。"
+start = { "items_all" = ["fool-1-main", "fool-uniqueness"], "flags_all" = ["愚者：盟约有效"] }
+upfront = { "cash" = 480 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 150 } }]
+
+[[projects]]
+id = "fool-apotheosis"
+name = "愚弄历史的成神仪式"
+category = "晋升仪式"
+description = "原著语义为真正愚弄一次时间、历史或命运，并具备历史迷雾相关辅助；不是骗过一名普通人。此处选历史方向，具体嫁接验证方案为原创游戏化，能力尺度与辅助条件待逐章复核。主材料在最终服药调配时统一消耗，项目不重复扣两份序列一和唯一性。先完成前两步再开启神位项目第六步，回到本项目完成后两步，无整项目循环依赖。"
+pathway = "fool"
+entry = { "pathways" = ["fool"], "sequence_at_most" = 1, "sequence_at_least" = 1, "credentials_all" = ["愚者：真实组成交接"] }
+repeatable = false
+success = [{ "credentials" = ["愚者：成神仪式完成"] }]
+
+[[projects.stages]]
+name = "在身份压力中定位自身"
+days = 7
+text = "用自己真正经历的相互独立记忆和已履行承诺，辨认本体；不给古老意志或借来身份接管仪式。"
+check = { "main" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 200 } }]
+credential = "愚者：成神自我定位"
+
+[[projects.stages]]
+name = "准备历史迷雾辅助"
+days = 7
+text = "把确有联系的历史节点、可核验的过去影像与自我位置分别登记，建立迷雾内外的定位。黑夜盟友隔离外来干扰，不代替自己愚弄历史。"
+start = { "credentials_all" = ["愚者：成神自我定位"], "abilities_any" = ["历史投影"], "flags_all" = ["愚者：盟约有效"] }
+upfront = { "spirituality" = 15 }
+credential = "愚者：历史迷雾辅助就绪"
+
+[[projects.stages]]
+name = "让真实历史接受矛盾联系"
+days = 1
+text = "原创方案：以嫁接把自己的真实现实经历接到一段已证实、当时自己尚不在场的过去，令历史迷雾实际接受此联系。必须以独立历史投影与现实记录证明历史本身受愚弄，篡改纸面档案或欺骗见证人均不成立。"
+start = { "credentials_all" = ["神位空缺：fool", "愚者：历史迷雾辅助就绪"], "flags_all" = ["愚者：成神窗口有效"], "abilities_any" = ["概念嫁接"], "items_all" = ["fool-1-main", "fool-uniqueness"] }
+upfront = { "spirituality" = 25 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 100 }
+completion = [{ "set_flags" = ["愚者：历史确已受愚弄"] }]
+failure = [{ "stats" = { "失控负荷" = 500, "人性" = -2 } }]
+credential = "愚者：真实愚弄历史"
+
+[[projects.stages]]
+name = "保持辅助并进入服药位置"
+days = 1
+text = "在窗口内保持自我与历史迷雾辅助，核对另外两份序列一和唯一性，随后实际调配与服药由晋升系统裁决。完成项目本身不授予神性、不收束人生。"
+start = { "credentials_all" = ["愚者：真实愚弄历史"], "flags_all" = ["愚者：成神窗口有效", "愚者：历史确已受愚弄"] }
+uninterruptible = true
+failure = [{ "stats" = { "失控负荷" = 300 } }]
