@@ -38,6 +38,7 @@ class FactionConfig:
     formula_contribution_by_sequence: tuple[int, ...]
     material_contribution_by_sequence: tuple[int, ...]
     material_cash_percent: int
+    service_rank_by_sequence: tuple[int, ...]
     trust_keep: int
     trust_risk: int
     trust_minor_breach: int

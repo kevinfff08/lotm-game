@@ -10,6 +10,7 @@ from engine.market import Market
 from schemas.character_parts import FormulaStage, Membership
 from schemas.config import GameConfig
 from schemas.factions import Faction, Service, ServiceKind
+from schemas.materials import Channel, ChannelKind
 from schemas.stats import Stat
 from schemas.world_state import RunState
 
@@ -130,13 +131,48 @@ class FactionDesk:
                 *self._price(service),
                 tuple(self._service_blockers(run, faction, service)),
             )
-            for index, service in enumerate(faction.services)
+            for index, service in enumerate(self.catalogue(faction_id))
         ]
+
+    def catalogue(self, faction_id: str) -> list[Service]:
+        """势力的全部服务：条目自带服务，加上以该势力为兑换渠道的配方与材料。"""
+        faction = self._content.factions[faction_id]
+        cfg = self._config.factions
+        result = list(faction.services)
+        for formula in self._content.formulas.values():
+            if self._exchanges(formula.channels, faction_id) and formula.sequence > 0:
+                result.append(
+                    Service(
+                        kind=ServiceKind.FORMULA,
+                        contribution=cfg.formula_contribution_by_sequence[
+                            formula.sequence
+                        ],
+                        cash=0,
+                        rank_min=cfg.service_rank_by_sequence[formula.sequence],
+                        target=formula.id,
+                    )
+                )
+        for material in self._content.materials.values():
+            if self._exchanges(material.channels, faction_id):
+                sequence = material.sequence if material.sequence is not None else 9
+                price = (
+                    self._market.price(material) * cfg.material_cash_percent // PERCENT
+                )
+                result.append(
+                    Service(
+                        kind=ServiceKind.MATERIAL,
+                        contribution=cfg.material_contribution_by_sequence[sequence],
+                        cash=price,
+                        rank_min=cfg.service_rank_by_sequence[sequence],
+                        target=material.id,
+                    )
+                )
+        return result
 
     def use(self, run: RunState, faction_id: str, index: int) -> list[str]:
         """兑换一项服务。"""
         faction = self._content.factions[faction_id]
-        service = faction.services[index]
+        service = self.catalogue(faction_id)[index]
         reasons = self._service_blockers(run, faction, service)
         if reasons:
             return reasons
@@ -204,6 +240,11 @@ class FactionDesk:
             if run.character.formulas.get(service.target) is FormulaStage.VERIFIED:
                 reasons.append("你已经有这份配方")
         return reasons
+
+    def _exchanges(self, channels: tuple[Channel, ...], faction_id: str) -> bool:
+        return any(
+            c.kind is ChannelKind.FACTION and c.target == faction_id for c in channels
+        )
 
     def _price(self, service: Service) -> tuple[int, int]:
         return service.contribution, service.cash
