@@ -4,7 +4,8 @@ import pytest
 
 from foundation.typed_toml import TypedTomlError, TypedTomlReader
 from schemas.behavior import Position
-from schemas.events import Attribute, Event, EventCategory
+from schemas.events import Event, EventCategory
+from schemas.stats import Attribute, Stat
 
 PRACTICE = """
 id = "fool-9-p1"
@@ -43,7 +44,7 @@ def test_practice_scenario_parses() -> None:
     assert first.facts[0].tags == ("占卜", "解释预兆")
     assert first.cost.spirituality == 5
     assert event.choices[1].facts[0].position is Position.LEADER
-    assert event.choices[1].success.effects[0].stats == {"现金": 36}
+    assert event.choices[1].success.effects[0].stats == {Stat.CASH: 36}
 
 
 def test_misspelled_field_is_rejected() -> None:

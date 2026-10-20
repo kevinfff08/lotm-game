@@ -2,6 +2,8 @@
 
 from dataclasses import dataclass, field
 
+from schemas.stats import Attribute, Stat
+
 
 @dataclass(frozen=True, slots=True)
 class Condition:
@@ -11,9 +13,9 @@ class Condition:
     "当前序列数不大于该值"，即至少达到这一高度。
     """
 
-    stats_min: dict[str, int] = field(default_factory=dict)
-    stats_max: dict[str, int] = field(default_factory=dict)
-    attributes_min: dict[str, int] = field(default_factory=dict)
+    stats_min: dict[Stat, int] = field(default_factory=dict)
+    stats_max: dict[Stat, int] = field(default_factory=dict)
+    attributes_min: dict[Attribute, int] = field(default_factory=dict)
     beyonder: bool | None = None
     pathways: tuple[str, ...] = ()
     sequence_at_most: int | None = None
