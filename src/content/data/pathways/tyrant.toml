@@ -1,0 +1,3045 @@
+# 暴君内容包。设计口径：第三、四、六、七、十二、十三、十五篇。
+# 核对日期：2026-10-20。所有数值、事件、持有地、盟约与守则判例均为原创游戏化。
+# 名录、身体变化、主题色和六步蓝图以仓库设计为准。
+# 资料索引：https://lordofthemysteries.fandom.com/wiki/Tyrant_Pathway/Advancement
+# 能力索引：https://lordofthemysteries.fandom.com/wiki/Tyrant_Pathway/Abilities
+# 中文配方对照：https://lom.huijiwiki.com/wiki/水手途径
+# 作者补充线索：2025-09-29「暴君途径魔药配方」。未取得原帖正文，转述的配比和高阶仪式待核。
+# 章节线索：451（风眷者生物主材）、513（鱼人鱼鳔）；版本与全文仍待复核。
+# tyrant-0-main 仅为非实体目录索引，禁止产出和调配；不存在独立序列零特性。
+# 三份雷神与唯一性开局均归列奥德罗；原创神战分支后由盟军托管，转移总量不变。
+# p1/p2/p3 依次为日常应用、角色边界、承担后果，每条守则均由三个不同证据簇支持。
+# 行动能力的消耗只在选项 cost 收一次。所有正文、选项和结果均为原创短文。
+# 工程边界：现有配方服用仅检查仪式项目成功，不复验成功后的现场与窗口。
+# 本包用阶段 start、互斥标记和到期事件表达条件；服药时重新核验须由引擎后续支持。
+# 高阶具名持有以材料／项目描述及唯一交付标记绑定；不额外登记或刷新特性份额。
+
+[[pathways]]
+id = "tyrant"
+name = "暴君"
+group = "omniscience"
+color = "#78C8EF"
+glyph = "≈ϟ≈"
+theme = "以怒潮、雷霆与威严回应大海；驾驭力量也承受它留下的损失。"
+playstyle = "从航行救援到海域统治，以威慑打开选择，以灵性、暴露和连带灾损支付代价。"
+throne_project = "tyrant-throne"
+entry_jobs = ["job-deckhand", "job-navigator"]
+kind = "标准途径"
+
+[[pathways.sequences]]
+number = 9
+name = "水手"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "tyrant-9"
+loss_of_control = "鳞状异变与窒息错觉交替，无法辨认海面和陆地。"
+practices = ["tyrant-9-p1", "tyrant-9-p2", "tyrant-9-p3"]
+early_acting = ["航行", "观察"]
+digestion_note = "三簇依次为暴君9：日常应用、暴君9：角色边界、暴君9：承担后果；每条守则均在三簇有有效行为，失败不自动视为违背。本阶不需要仪式。"
+
+[[pathways.sequences.abilities]]
+id = "tyrant-9-a1"
+name = "水性与甲板平衡"
+description = "在浪涌中保持平衡，闭气下潜完成有限救援；水下活动时长不在事件外无限延长。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["潜水救援"]
+check_bonus = { "身手" = 8 }
+use_event = "tyrant-9-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "仅作用于预写对象；灵性费用由行动选项 cost 收取一次，事件冷却七日；失败仍支付费用。位格不能由加值代替。"
+
+[[pathways.sequences.abilities]]
+id = "tyrant-9-a2"
+name = "强健体魄"
+description = "水手体能支持攀索、游水与搬运，仍会疲劳和受伤。"
+kinds = ["改写派生量"]
+derived = { "体魄" = 4 }
+limits = "只在实际吸收本阶特性时获得该增量；保留已吸收能力，不补齐未吸收的低阶能力。"
+
+[[pathways.sequences.rules]]
+id = "tyrant-9-r1"
+meaning = "水手在实际航行中承担船上职责，守住同船者的生路；登船炫技和把危险留给别人都不能代替履职。（原创游戏化）"
+hint = "绳结连接的不只有帆。"
+guess_options = ["只要登上船便完成了水手职责", "水手必须服从船长的任何命令"]
+valid = [{ "all_tags" = ["航行", "守护"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["违约"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "tyrant-9-r2"
+meaning = "熟悉水性仍要观察水情与船况；自信应来自判断，不应把未经察看的海面说成安全。（原创游戏化）"
+hint = "熟悉的浪也会改变方向。"
+guess_options = ["非凡水性足以代替所有瞭望", "永远留在安全港内最懂大海"]
+valid = [{ "all_tags" = ["航行", "观察"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 8
+name = "暴怒之民"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "tyrant-8"
+loss_of_control = "怒意吞没判断，敌我都成为必须击碎的障碍。"
+practices = ["tyrant-8-p1", "tyrant-8-p2", "tyrant-8-p3"]
+early_acting = []
+digestion_note = "三簇依次为暴君8：日常应用、暴君8：角色边界、暴君8：承担后果；每条守则均在三簇有有效行为，失败不自动视为违背。本阶不需要仪式。"
+
+[[pathways.sequences.abilities]]
+id = "tyrant-8-a1"
+name = "暴怒一击"
+description = "积攒愤怒后短促爆发力量，破开实物阻挡或以可信后果逼退袭击者。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["暴怒破障"]
+check_bonus = { "体魄" = 10 }
+use_event = "tyrant-8-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "仅作用于预写对象；灵性费用由行动选项 cost 收取一次，事件冷却七日；失败仍支付费用。位格不能由加值代替。"
+
+[[pathways.sequences.abilities]]
+id = "tyrant-8-a2"
+name = "风暴般的爆发"
+description = "身体能承受更猛烈的短时行动；该增量只强化体魄，不赋予永久狂暴。"
+kinds = ["改写派生量"]
+derived = { "体魄" = 5 }
+limits = "只在实际吸收本阶特性时获得该增量；保留已吸收能力，不补齐未吸收的低阶能力。"
+
+[[pathways.sequences.rules]]
+id = "tyrant-8-r1"
+meaning = "暴怒之民要让真实怒意成为可信的力量威慑，在威胁已经退却时克制继续施暴的冲动。（原创游戏化）"
+hint = "怒意落下，也应有尽头。"
+guess_options = ["对所有冒犯都立即动手才算暴怒", "完全压住情绪永不显露才算掌控"]
+valid = [{ "all_tags" = ["威慑", "克制欲望"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["播撒灾祸"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "tyrant-8-r2"
+meaning = "积攒与释放愤怒仍由自己决定；记得自己正在扮演，不能把怒意当作毁弃已承担责任的借口。（原创游戏化）"
+hint = "怒吼过后，名字仍属于你。"
+guess_options = ["愤怒时所作承诺自动失效", "没有愤怒时应找无辜者激怒自己"]
+valid = [{ "all_tags" = ["克制欲望", "确认自我"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["违约"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 7
+name = "航海家"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "tyrant-7"
+loss_of_control = "失去方向感后仍确信自己的指引，身体沿鳞纹扭曲。"
+practices = ["tyrant-7-p1", "tyrant-7-p2", "tyrant-7-p3"]
+early_acting = ["观察", "记录"]
+digestion_note = "三簇依次为暴君7：日常应用、暴君7：角色边界、暴君7：承担后果；每条守则均在三簇有有效行为，失败不自动视为违背。本阶不需要仪式。"
+
+[[pathways.sequences.abilities]]
+id = "tyrant-7-a1"
+name = "海上定位"
+description = "感知洋流、磁场和风向，用可复核的航迹领航；不自动知道海底遗迹的全部内容。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["海上定位"]
+check_bonus = { "察觉" = 10 }
+use_event = "tyrant-7-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "仅作用于预写对象；灵性费用由行动选项 cost 收取一次，事件冷却七日；失败仍支付费用。位格不能由加值代替。"
+
+[[pathways.sequences.abilities]]
+id = "tyrant-7-a2"
+name = "航海学识"
+description = "记忆、测距与天文地理知识增强，支持航图核对和航程估算。"
+kinds = ["改写派生量"]
+derived = { "学识" = 6 }
+limits = "只在实际吸收本阶特性时获得该增量；保留已吸收能力，不补齐未吸收的低阶能力。"
+
+[[pathways.sequences.rules]]
+id = "tyrant-7-r1"
+meaning = "航海家依据真实水文、星位与风向领航；看见判断边界也要说明，不能用天赋名声掩盖未知。（原创游戏化）"
+hint = "罗盘之外还有另一份证词。"
+guess_options = ["永不迷路意味着可以保证没有危险", "别人相信自己的航图就足够"]
+valid = [{ "all_tags" = ["航行", "观察"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "tyrant-7-r2"
+meaning = "航海家的知识要在航程中留下可复核的航迹，并兑现已经承担的领航职责；误判后修正仍是实践。（原创游戏化）"
+hint = "返航线也属于航图。"
+guess_options = ["只有抵达目的地才算领航", "地图属于自己，不必留下返程记录"]
+valid = [{ "all_tags" = ["航行", "记录"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["违约"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 6
+name = "风眷者"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "tyrant-6"
+loss_of_control = "身体与狂风错位，无法停止撕裂周围事物。"
+practices = ["tyrant-6-p1", "tyrant-6-p2", "tyrant-6-p3"]
+early_acting = []
+digestion_note = "三簇依次为暴君6：日常应用、暴君6：角色边界、暴君6：承担后果；每条守则均在三簇有有效行为，失败不自动视为违背。本阶不需要仪式。"
+
+[[pathways.sequences.abilities]]
+id = "tyrant-6-a1"
+name = "驾风"
+description = "操纵局部气流、风刃并短时飞行，为船只开路或打捞悬空货架。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["驾风开路"]
+check_bonus = { "身手" = 10 }
+use_event = "tyrant-6-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "仅作用于预写对象；灵性费用由行动选项 cost 收取一次，事件冷却七日；失败仍支付费用。位格不能由加值代替。"
+
+[[pathways.sequences.abilities]]
+id = "tyrant-6-a2"
+name = "风的感知"
+description = "风中异动帮助判断环境变化，灵性容量支持更持久的施术。"
+kinds = ["改写派生量"]
+derived = { "灵性上限" = 12 }
+limits = "只在实际吸收本阶特性时获得该增量；保留已吸收能力，不补齐未吸收的低阶能力。"
+
+[[pathways.sequences.rules]]
+id = "tyrant-6-r1"
+meaning = "风眷者主动理解并利用风的变化开辟航路；探索须有真实行程，不能把借风抛弃同行者说成自由。（原创游戏化）"
+hint = "风先经过哪一面帆？"
+guess_options = ["飞得越高越不必顾及同行者", "重复炫耀飞行就是全部探索"]
+valid = [{ "all_tags" = ["航行", "探索"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["违约"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "tyrant-6-r2"
+meaning = "风的眷顾不等于风听命于每一次冲动；在有能力改变气流时克制滥用，以守住已经承接的保护边界。（原创游戏化）"
+hint = "风过去以后，岸上仍有人。"
+guess_options = ["获得眷顾就应让风服从每个念头", "风造成的损失永远只归天气负责"]
+valid = [{ "all_tags" = ["克制欲望", "守护"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["播撒灾祸"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 5
+name = "海洋歌者"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "tyrant-5"
+ritual = "tyrant-5-ritual"
+loss_of_control = "喉间逸出失序歌声，灵体碎片与鳞状血肉随声扩散。"
+practices = ["tyrant-5-p1", "tyrant-5-p2", "tyrant-5-p3"]
+early_acting = []
+digestion_note = "三簇依次为暴君5：日常应用、暴君5：角色边界、暴君5：承担后果；每条守则均在三簇有有效行为，失败不自动视为违背。仪式见对应项目；作者补充语义待核，数值和具体场景为原创。"
+
+[[pathways.sequences.abilities]]
+id = "tyrant-5-a1"
+name = "海洋之歌"
+description = "以声音震慑海兽或鼓舞船员，音浪会伤害距离过近的旁人；不承诺治疗一切精神污染。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["海洋之歌"]
+check_bonus = { "交涉" = 10 }
+use_event = "tyrant-5-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "仅作用于预写对象；灵性费用由行动选项 cost 收取一次，事件冷却七日；失败仍支付费用。位格不能由加值代替。"
+
+[[pathways.sequences.abilities]]
+id = "tyrant-5-a2"
+name = "水中眷属"
+description = "更适应水下的压力与行动，提升身体承受力。"
+kinds = ["改写派生量"]
+derived = { "生命上限" = 12 }
+limits = "只在实际吸收本阶特性时获得该增量；保留已吸收能力，不补齐未吸收的低阶能力。"
+
+[[pathways.sequences.rules]]
+id = "tyrant-5-r1"
+meaning = "海洋歌者以真实声音影响听者，歌声可以令人畏惧而不必悦耳；伪造威力与借别人的名声不同于歌唱。（原创游戏化）"
+hint = "听者退后，不一定因为难听。"
+guess_options = ["歌唱越悦耳越符合魔药", "让别人相信自己唱过即可"]
+valid = [{ "all_tags" = ["表演", "威慑"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "tyrant-5-r2"
+meaning = "歌声传递意志，但歌者仍是自己；克制让所有人永远失去自主声音的欲望，不以失控的音浪证明身份。（原创游戏化）"
+hint = "你能听见自己的停顿吗？"
+guess_options = ["全体听众只剩一个意志才算成功", "每次歌唱都必须一直唱到灵性耗尽"]
+valid = [{ "all_tags" = ["克制欲望", "确认自我"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["播撒灾祸"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 4
+name = "灾难主祭"
+rank = "圣者"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "tyrant-4"
+ritual = "tyrant-4-ritual"
+loss_of_control = "灾害从每次呼吸溢出，无法辨认信众与祭品。"
+practices = ["tyrant-4-p1", "tyrant-4-p2", "tyrant-4-p3"]
+early_acting = []
+digestion_note = "三簇依次为暴君4：日常应用、暴君4：角色边界、暴君4：承担后果；每条守则均在三簇有有效行为，失败不自动视为违背。仪式见对应项目；作者补充语义待核，数值和具体场景为原创。"
+
+[[pathways.sequences.abilities]]
+id = "tyrant-4-a1"
+name = "风暴与海啸"
+description = "调动风暴、雷电与海浪，切断一处正在阻挡航路的工事；城镇不会因描述而免受余波。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["灾难调度"]
+check_bonus = { "意志" = 12 }
+use_event = "tyrant-4-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "仅作用于预写对象；灵性费用由行动选项 cost 收取一次，事件冷却七日；失败仍支付费用。位格不能由加值代替。"
+
+[[pathways.sequences.abilities]]
+id = "tyrant-4-a2"
+name = "不完整神话体"
+description = "神话力量增加灵性容量，仍保留失控与暴露代价，不自动授予其他途径低阶能力。"
+kinds = ["改写派生量"]
+derived = { "灵性上限" = 18 }
+limits = "只在实际吸收本阶特性时获得该增量；保留已吸收能力，不补齐未吸收的低阶能力。"
+
+[[pathways.sequences.rules]]
+id = "tyrant-4-r1"
+meaning = "灾难主祭要组织并驾驭确实发生的灾难，辨明被摧毁之物与灾害去向；虚报灾情不能替代主祭职责。（原创游戏化）"
+hint = "祭台之外，水还会往低处走。"
+guess_options = ["只需宣布灾难已经发生", "灾难越大就越不需要计划"]
+valid = [{ "all_tags" = ["播撒灾祸", "指挥"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "tyrant-4-r2"
+meaning = "主祭以人的自我约束灾难的边界；在能继续扩大破坏时主动停手，并承担先前作出的安置承诺。（原创游戏化）"
+hint = "停潮以后，还剩谁的声音？"
+guess_options = ["承担后果会削弱灾难主祭身份", "既已成半神便可以不认旧约"]
+valid = [{ "all_tags" = ["确认自我", "克制欲望"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["违约"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 3
+name = "海王"
+rank = "圣者"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "tyrant-3"
+ritual = "tyrant-3-ritual"
+loss_of_control = "海域中的服从声盖过自我，身体扭曲成无法停息的海怪。"
+practices = ["tyrant-3-p1", "tyrant-3-p2", "tyrant-3-p3"]
+early_acting = []
+digestion_note = "三簇依次为暴君3：日常应用、暴君3：角色边界、暴君3：承担后果；每条守则均在三簇有有效行为，失败不自动视为违背。仪式见对应项目；作者补充语义待核，数值和具体场景为原创。"
+
+[[pathways.sequences.abilities]]
+id = "tyrant-3-a1"
+name = "海域支配"
+description = "指挥局部海流与水生生物，以实际封锁迫使海域抵抗者退让；服从不自动成为信仰。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["海域支配"]
+check_bonus = { "意志" = 14 }
+use_event = "tyrant-3-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "仅作用于预写对象；灵性费用由行动选项 cost 收取一次，事件冷却七日；失败仍支付费用。位格不能由加值代替。"
+
+[[pathways.sequences.abilities]]
+id = "tyrant-3-a2"
+name = "海王之躯"
+description = "体魄足以承担深海活动与强大海兽的冲击，仍不能无视高位污染。"
+kinds = ["改写派生量"]
+derived = { "生命上限" = 20 }
+limits = "只在实际吸收本阶特性时获得该增量；保留已吸收能力，不补齐未吸收的低阶能力。"
+
+[[pathways.sequences.rules]]
+id = "tyrant-3-r1"
+meaning = "海王应使有抵抗能力的海域势力承认实际统辖，并亲自指挥其履行命令；假造臣服名单不是统治。（原创游戏化）"
+hint = "一枚印章能约束哪一片水？"
+guess_options = ["无人敢说不就不必核实执行", "别人畏惧旧神就等于臣服于自己"]
+valid = [{ "all_tags" = ["征服", "指挥"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "tyrant-3-r2"
+meaning = "统治海域也承担已允诺的守护；履约确立自己的王权，不能只在收取贡奉时记起臣民。（原创游戏化）"
+hint = "潮水带来贡物，也带来求救。"
+guess_options = ["王权的承诺只约束臣民", "只要击败海兽便不再需要回应"]
+valid = [{ "all_tags" = ["履约", "守护"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["违约"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 2
+name = "天灾"
+rank = "天使"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "tyrant-2"
+ritual = "tyrant-2-ritual"
+loss_of_control = "自我化为不断扩张的暴风，恐惧只能引发更多灾害。"
+practices = ["tyrant-2-p1", "tyrant-2-p2", "tyrant-2-p3"]
+early_acting = []
+digestion_note = "三簇依次为暴君2：日常应用、暴君2：角色边界、暴君2：承担后果；每条守则均在三簇有有效行为，失败不自动视为违背。仪式见对应项目；作者补充语义待核，数值和具体场景为原创。"
+
+[[pathways.sequences.abilities]]
+id = "tyrant-2-a1"
+name = "风暴化身"
+description = "以风暴化身引导雷灾、雪难或海啸；只结算选项写明的地区影响，不能无限扩大。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["天灾降临"]
+check_bonus = { "意志" = 16 }
+use_event = "tyrant-2-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "仅作用于预写对象；灵性费用由行动选项 cost 收取一次，事件冷却七日；失败仍支付费用。位格不能由加值代替。"
+
+[[pathways.sequences.abilities]]
+id = "tyrant-2-a2"
+name = "恐惧之音"
+description = "威慑扩大到群体，并以雷光维持荒野队伍的行进边界；神弃之地荒野护送为原创游戏化许可，不含屏障通行。"
+kinds = ["开放选项", "改写派生量"]
+derived = { "意志" = 8 }
+permissions = ["神弃之地荒野护送"]
+limits = "只在实际吸收本阶特性时获得该增量；保留已吸收能力，不补齐未吸收的低阶能力。"
+
+[[pathways.sequences.rules]]
+id = "tyrant-2-r1"
+meaning = "天灾用真实发生的灾变展现威慑；对方的恐惧必须有现实对象，虚报一场灾难不构成天灾的实践。（原创游戏化）"
+hint = "远处关上的窗，应因何而关？"
+guess_options = ["谣言引起的恐慌等于掌握天灾", "无人目睹的假灾难同样有威严"]
+valid = [{ "all_tags" = ["播撒灾祸", "威慑"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "tyrant-2-r2"
+meaning = "能够化为灾难仍要辨认作为人的自我，克制只为增加恐惧而毁弃约定的冲动；停止破坏也可以显露主宰。（原创游戏化）"
+hint = "云散以后，你还记得谁？"
+guess_options = ["扮演天灾便不能停止任何灾害", "恐惧越多就可以遗忘所有名字"]
+valid = [{ "all_tags" = ["确认自我", "克制欲望"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["违约"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 1
+name = "雷神"
+rank = "天使"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "tyrant-1"
+ritual = "tyrant-1-ritual"
+loss_of_control = "人格碎成雷鸣，审判与怒意再无对象之别。"
+practices = ["tyrant-1-p1", "tyrant-1-p2", "tyrant-1-p3"]
+early_acting = []
+digestion_note = "三簇依次为暴君1：日常应用、暴君1：角色边界、暴君1：承担后果；每条守则均在三簇有有效行为，失败不自动视为违背。仪式见对应项目；作者补充语义待核，数值和具体场景为原创。"
+
+[[pathways.sequences.abilities]]
+id = "tyrant-1-a1"
+name = "雷霆驾驭"
+description = "以高位雷霆击穿已侦明的障碍，干扰仪式媒介；不能用普通检定宣告杀死真神。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["雷霆干预"]
+check_bonus = { "意志" = 18 }
+use_event = "tyrant-1-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "仅作用于预写对象；灵性费用由行动选项 cost 收取一次，事件冷却七日；失败仍支付费用。位格不能由加值代替。"
+
+[[pathways.sequences.abilities]]
+id = "tyrant-1-a2"
+name = "雷神意志"
+description = "以明确自我承受雷霆与恐惧的回响，增加施展权柄所需的灵性容量。"
+kinds = ["改写派生量"]
+derived = { "灵性上限" = 30 }
+limits = "只在实际吸收本阶特性时获得该增量；保留已吸收能力，不补齐未吸收的低阶能力。"
+
+[[pathways.sequences.rules]]
+id = "tyrant-1-r1"
+meaning = "雷神将雷霆威慑指向经辨明的具体对象，以能执行的裁断显露权柄；借神名虚构罪责不是自己的雷霆。（原创游戏化）"
+hint = "雷光照见的，应与判词相同。"
+guess_options = ["说谁有罪谁就必定有罪", "借任何神灵名号都等于自身权柄"]
+valid = [{ "all_tags" = ["威慑", "审判"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "tyrant-1-r2"
+meaning = "雷神敢于承担自己发出的命令，也记得自己并非无所不能；克制无限扩张怒意的冲动，不因神性撕毁人的承诺。（原创游戏化）"
+hint = "万声雷鸣中留下一声自己的。"
+guess_options = ["有雷神之名就不再是扮演", "所有旧约都应在神性面前失效"]
+valid = [{ "all_tags" = ["确认自我", "克制欲望"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["违约"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 0
+name = "暴君"
+rank = "真神"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "tyrant-0"
+ritual = "tyrant-apotheosis"
+loss_of_control = "雷光中的神性吞没人的名字，只剩要求万物屈服的意志。"
+practices = []
+early_acting = []
+digestion_note = "不再消化；登神后保持三十日自我稳定，回应原有航路承诺，仍受锚与污染约束。"
+rules = []
+
+[[pathways.sequences.abilities]]
+id = "tyrant-0-a1"
+name = "风暴与海洋权柄"
+description = "以真神权柄平息或降下海域灾变，回应原有信众的求告；实际后果写入地区与人性。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["风暴神权"]
+check_bonus = { "意志" = 20 }
+use_event = "tyrant-0-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "仅作用于预写对象；灵性费用由行动选项 cost 收取一次，事件冷却七日；失败仍支付费用。位格不能由加值代替。"
+
+[[pathways.sequences.abilities]]
+id = "tyrant-0-a2"
+name = "神性雷霆"
+description = "以雷霆形态接触并返回星界；仅开放既有路线，星空污染与敌对神灵仍有效。"
+kinds = ["开放选项", "改写派生量"]
+derived = { "灵性上限" = 40 }
+permissions = ["星界往返"]
+limits = "只在实际吸收本阶特性时获得该增量；保留已吸收能力，不补齐未吸收的低阶能力。"
+
+[[events]]
+id = "tyrant-9-p1"
+title = "涨潮前的缆绳"
+text = "潮水顶着渡船横向移动，前舱的孩子抓着湿透的行李。你接下了本班缆绳值勤，船主却催着起航，愿意为省下的半刻钟多付工钱。木板下传来不规则的撞击声，没人知道那是漂木还是断裂的舵。"
+category = "实践"
+pathway = "tyrant"
+sequence = 9
+locations = []
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "察看船底后守住缆绳缓慢开船"
+cost = { "spirituality" = 2 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["航行", "守护", "观察"], "cluster" = "暴君9：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你辨明撞击来自漂木，守着缆绳让渡船进入缓流，孩子们随船平安抵岸。", "effects" = [{ "stats" = { "现金" = 36, "疲劳" = 5 } }] }
+failure = { "text" = "你已下水察看并守住缆绳，仍没赶上潮差，只得带着乘客退回原岸等待。", "effects" = [{ "stats" = { "现金" = -24, "生命" = -4, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "谎称检查完毕并收钱擅离值守"
+risk = "有真实违约或伤害后果，可能增加通缉与失控负荷。"
+facts = [{ "tags" = ["违约", "欺骗"], "cluster" = "暴君9：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你离开值守时仍说船底完好，断缆使船侧撞上石阶，乘客替你的保证支付代价。", "effects" = [{ "stats" = { "现金" = 48, "失控负荷" = 120, "人性" = -2 }, "heat" = 8, "faction_trust" = { "faction-storms" = -4 } }] }
+
+[[events.choices]]
+text = "先交接职责再退出本次委托"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己不再承担这一段任务，完成交接后退到旁边。没有人替你证明这次角色实践。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-9-p2"
+title = "甲板上的赌局"
+text = "商船驶离浮标后，几个老水手要你蒙眼爬上湿滑的主桅。他们认定真正受海眷顾的人不怕失足。你正在负责瞭望，右舷有一条快艇接近，船长听见赌局后没有制止，只把一枚银币放在罗盘旁。"
+category = "实践"
+pathway = "tyrant"
+sequence = 9
+locations = []
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "拒绝蒙眼赌约继续察看右舷水面"
+cost = { "spirituality" = 2 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["航行", "守护", "观察"], "cluster" = "暴君9：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你守着瞭望位辨清快艇的转向，让值舵者提前避让；银币仍留在罗盘旁。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = 5 }, "heat" = -2 }] }
+failure = { "text" = "你坚持瞭望并发出警告，快艇仍擦坏了船舷；你帮助乘客稳住身体，没有弃岗。", "effects" = [{ "stats" = { "现金" = -24, "生命" = -4, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "捏造安全水情后离开瞭望岗位"
+risk = "有真实违约或伤害后果，可能增加通缉与失控负荷。"
+facts = [{ "tags" = ["违约", "欺骗"], "cluster" = "暴君9：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你为了赌局编造安全判断，快艇撞伤了无人照看的乘客，笑声立即停了下来。", "effects" = [{ "stats" = { "现金" = 48, "失控负荷" = 120, "人性" = -2 }, "heat" = 8, "faction_trust" = { "faction-storms" = -4 } }] }
+
+[[events.choices]]
+text = "请能接手的人承担后续值守"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己不再承担这一段任务，完成交接后退到旁边。没有人替你证明这次角色实践。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-9-p3"
+title = "晚班救生艇"
+text = "上个潮次你答应护送工人渡过支流，如今风向转了，承包人却只肯支付原定酬劳。渡口尚有另一班愿意接手的船。几名工人已经认出你的面孔，他们望着暗下去的河面，等待你说明这一班是否还能出发。"
+category = "实践"
+pathway = "tyrant"
+sequence = 9
+locations = []
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "观察侧流并按约护送最后一班人"
+cost = { "spirituality" = 2 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["航行", "守护", "观察"], "cluster" = "暴君9：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你逐段确认侧流，亲自护送工人靠岸；迟到的损失由你承担，承诺没有落空。", "effects" = [{ "stats" = { "现金" = -60, "人性" = 1 }, "faction_trust" = { "faction-storms" = 2 } }] }
+failure = { "text" = "你观察后仍按约上船护送，却被风堵回渡口；你留下照看乘客，赔掉一日收入。", "effects" = [{ "stats" = { "现金" = -24, "生命" = -4, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "谎报河面无险再弃船另领高薪"
+risk = "有真实违约或伤害后果，可能增加通缉与失控负荷。"
+facts = [{ "tags" = ["违约", "欺骗"], "cluster" = "暴君9：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你谎称航道安全却临时离船，工人被困在河中央，渡口将你的违约记入名册。", "effects" = [{ "stats" = { "现金" = 48, "失控负荷" = 120, "人性" = -2 }, "heat" = 8, "faction_trust" = { "faction-storms" = -4 } }] }
+
+[[events.choices]]
+text = "协商解除本次义务并支付费用"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己不再承担这一段任务，完成交接后退到旁边。没有人替你证明这次角色实践。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-8-p1"
+title = "仓门后的勒索"
+text = "几名收保护费的人堵住了仓门，搬运工躲在货堆后。你已答应让这批工人完整地领到工资，对方却拿你的出身取笑。掌骨间积起一阵灼热，你知道一拳足够打裂门柱，也知道裂柱倒下会砸中仓内的人。"
+category = "实践"
+pathway = "tyrant"
+sequence = 8
+locations = []
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "以怒拳震退勒索者后收住力量"
+cost = { "spirituality" = 2 }
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["威慑", "克制欲望", "确认自我"], "cluster" = "暴君8：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "门柱旁的石块被你击碎，对方退到门外；你记起护工的承诺，停下继续追打的冲动。", "effects" = [{ "stats" = { "现金" = 36, "疲劳" = 5 } }] }
+failure = { "text" = "怒拳确实逼退了前排的人，后援仍封住仓口；你收住力量并守在工人身前，没能取回工资。", "effects" = [{ "stats" = { "现金" = -24, "生命" = -4, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "忘掉护工承诺向人群砸倒门柱"
+risk = "有真实违约或伤害后果，可能增加通缉与失控负荷。"
+facts = [{ "tags" = ["播撒灾祸", "违约"], "cluster" = "暴君8：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你任由怒意砸倒门柱，护工的承诺被抛开；逃散的人群被货架压伤，仓库停工。", "effects" = [{ "stats" = { "现金" = 48, "失控负荷" = 120, "人性" = -2 }, "heat" = 8, "faction_trust" = { "faction-storms" = -4 } }] }
+
+[[events.choices]]
+text = "先交接职责再退出本次委托"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己不再承担这一段任务，完成交接后退到旁边。没有人替你证明这次角色实践。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-8-p2"
+title = "已举起的双手"
+text = "冲突中的青年已经放下短刀，仍不停用言语羞辱你。围观者期待看见所谓风暴般的报复。他背后的绳索连着一排油桶，你承诺给他的投降机会尚未撤回，胸口的愤怒却比刚才更清晰，也更容易驱使身体。"
+category = "实践"
+pathway = "tyrant"
+sequence = 8
+locations = []
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "让拳势逼他退刀后承认自己在扮演"
+cost = { "spirituality" = 2 }
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["威慑", "克制欲望", "确认自我"], "cluster" = "暴君8：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你的拳势迫使青年再次退远，你收回了最后一击，清楚记得怒意与自己的决定并非一物。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = 5 }, "heat" = -2 }] }
+failure = { "text" = "青年被你逼离短刀，却趁人群松动逃走；你克制追击的冲动，没有毁掉身后的街屋。", "effects" = [{ "stats" = { "现金" = -24, "生命" = -4, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "撕毁受降承诺引爆身后的油桶"
+risk = "有真实违约或伤害后果，可能增加通缉与失控负荷。"
+facts = [{ "tags" = ["播撒灾祸", "违约"], "cluster" = "暴君8：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "油桶在报复中爆裂，你许诺的投降机会变成陷阱，火势沿街蔓延到无关店铺。", "effects" = [{ "stats" = { "现金" = 48, "失控负荷" = 120, "人性" = -2 }, "heat" = 8, "faction_trust" = { "faction-storms" = -4 } }] }
+
+[[events.choices]]
+text = "请能接手的人承担后续值守"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己不再承担这一段任务，完成交接后退到旁边。没有人替你证明这次角色实践。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-8-p3"
+title = "酒馆外的赔款"
+text = "昨日你为阻止械斗打坏了门窗，店主今夜来讨修缮费。一名同伴说，吓得他不敢开口便不必再认账。店外有人趁机砸着客人的车，你记得先前答应保住这间店，愤怒却在索赔者和砸车人之间来回寻找出口。"
+category = "实践"
+pathway = "tyrant"
+sequence = 8
+locations = []
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "逼退砸车者并克制怒意认下旧账"
+cost = { "spirituality" = 2 }
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["威慑", "克制欲望", "确认自我"], "cluster" = "暴君8：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你让砸车的人丢下木棍，随后压住怒意付了赔款，店主终于敢把门重新打开。", "effects" = [{ "stats" = { "现金" = -60, "人性" = 1 }, "faction_trust" = { "faction-storms" = 2 } }] }
+failure = { "text" = "你的喝止让砸车者退开，街口仍未安静；你控制住愤怒守在店门，修缮费用没有减少。", "effects" = [{ "stats" = { "现金" = -24, "生命" = -4, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "推翻护店承诺把怒火撒向整条街"
+risk = "有真实违约或伤害后果，可能增加通缉与失控负荷。"
+facts = [{ "tags" = ["播撒灾祸", "违约"], "cluster" = "暴君8：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你用暴怒拒认护店约定，连续震裂数家店铺的墙面，原先的索赔变成新的灾损。", "effects" = [{ "stats" = { "现金" = 48, "失控负荷" = 120, "人性" = -2 }, "heat" = 8, "faction_trust" = { "faction-storms" = -4 } }] }
+
+[[events.choices]]
+text = "协商解除本次义务并支付费用"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己不再承担这一段任务，完成交接后退到旁边。没有人替你证明这次角色实践。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-7-p1"
+title = "没有星星的航段"
+text = "领航契约已经签下，今夜的星空却被厚云遮住。副手拿来旧海图，图上的浅滩标记被水浸得模糊。前方的水纹与记忆里的潮流不同，船主许诺按时抵达就加钱，返航时仍会有人使用你留下的航迹。"
+category = "实践"
+pathway = "tyrant"
+sequence = 7
+locations = []
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "测流领航并把每次修正写入航志"
+cost = { "spirituality" = 2 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["航行", "观察", "记录"], "cluster" = "暴君7：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你用水纹和磁向交叉定位，带船绕过新生浅滩；修正后的航迹留给下一班领航员。", "effects" = [{ "stats" = { "现金" = 36, "疲劳" = 5 } }] }
+failure = { "text" = "你观察水流并记录修正，船仍因逆风误了时辰；真实航迹保住了返程所需的判断。", "effects" = [{ "stats" = { "现金" = -24, "生命" = -4, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "伪造平安航迹并弃掉领航职责"
+risk = "有真实违约或伤害后果，可能增加通缉与失控负荷。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "暴君7：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你把旧图冒充今夜航迹后擅自离岗，接班人按假记录驶入浅滩，货主追索损失。", "effects" = [{ "stats" = { "现金" = 48, "失控负荷" = 120, "人性" = -2 }, "heat" = 8, "faction_trust" = { "faction-storms" = -4 } }] }
+
+[[events.choices]]
+text = "先交接职责再退出本次委托"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己不再承担这一段任务，完成交接后退到旁边。没有人替你证明这次角色实践。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-7-p2"
+title = "不能保证的捷径"
+text = "船主指着海图上的窄口，要你保证天亮前通过。你已接下这一段领航，却从浪花的间距看出水底地形有变。另一条航路较慢，副手愿意接替。乘客正在旁边听着，航海家的名声似乎比一张真实记录更值钱。"
+category = "实践"
+pathway = "tyrant"
+sequence = 7
+locations = []
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "说明水情边界并沿实测航迹引船"
+cost = { "spirituality" = 2 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["航行", "观察", "记录"], "cluster" = "暴君7：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你明确说出水情的不确定，实测后引船绕行，并把未能确认的窄口单独留白。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = 5 }, "heat" = -2 }] }
+failure = { "text" = "你沿途观察并记录险处，仍被暗流逼回；航程失败，却留下下一次能够复核的实测资料。", "effects" = [{ "stats" = { "现金" = -24, "生命" = -4, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "保证绝无危险后丢下航图离船"
+risk = "有真实违约或伤害后果，可能增加通缉与失控负荷。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "暴君7：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你用天赋的名声担保未知水域，随后弃船；副手循着空白航图误入了危险窄口。", "effects" = [{ "stats" = { "现金" = 48, "失控负荷" = 120, "人性" = -2 }, "heat" = 8, "faction_trust" = { "faction-storms" = -4 } }] }
+
+[[events.choices]]
+text = "请能接手的人承担后续值守"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己不再承担这一段任务，完成交接后退到旁边。没有人替你证明这次角色实践。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-7-p3"
+title = "擦去的误差"
+text = "昨日测得的浮标距离与今晨不同，一条小船据此损坏了舵。船队正要继续起航，你承诺过核验航路，如今必须决定是否公开自己的偏差。账房说，只要擦去旧记录，就能把损失归给浮标看守，而你仍可领全额报酬。"
+category = "实践"
+pathway = "tyrant"
+sequence = 7
+locations = []
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "保留误差记录并重新观察护送航路"
+cost = { "spirituality" = 2 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["航行", "观察", "记录"], "cluster" = "暴君7：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你把误差留在航志上重新测量，护送船队完成了下一段航程，也支付了约定的维修款。", "effects" = [{ "stats" = { "现金" = -60, "人性" = 1 }, "faction_trust" = { "faction-storms" = 2 } }] }
+failure = { "text" = "你公开误差并实际重走航路，风浪使复测中止；赔款已经付出，记录仍完整可查。", "effects" = [{ "stats" = { "现金" = -24, "生命" = -4, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "涂改旧航志再拒绝兑现领航承诺"
+risk = "有真实违约或伤害后果，可能增加通缉与失控负荷。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "暴君7：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你涂改航志并弃置领航义务，浮标看守背上虚假的责任，船队却继续使用错误坐标。", "effects" = [{ "stats" = { "现金" = 48, "失控负荷" = 120, "人性" = -2 }, "heat" = 8, "faction_trust" = { "faction-storms" = -4 } }] }
+
+[[events.choices]]
+text = "协商解除本次义务并支付费用"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己不再承担这一段任务，完成交接后退到旁边。没有人替你证明这次角色实践。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-6-p1"
+title = "背风面的帆"
+text = "你受托带补给船寻找峡口后的风道。空中的气流可以托住身体，但两侧崖壁不断把风折回来。船上病人等着药物，船主愿意为最快的一次飞行加钱。水面已有碎木，贸然加风会把船送向不曾探明的岩角。"
+category = "实践"
+pathway = "tyrant"
+sequence = 6
+locations = []
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "沿风道探路并收住吹向船侧的风"
+cost = { "spirituality" = 5 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["航行", "探索", "克制欲望", "守护"], "cluster" = "暴君6：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你借风先探明岩角，再引船穿过峡口；想展示力量的冲动被留在最后一片降下的帆里。", "effects" = [{ "stats" = { "现金" = 36, "疲劳" = 5 } }] }
+failure = { "text" = "你实际探过风道并保护船侧，回旋气流仍逼停航程；药船保存下来，却错过约定时刻。", "effects" = [{ "stats" = { "现金" = -24, "生命" = -4, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "弃掉护送承诺让狂风摧毁补给船"
+risk = "有真实违约或伤害后果，可能增加通缉与失控负荷。"
+facts = [{ "tags" = ["违约", "播撒灾祸"], "cluster" = "暴君6：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你抛下补给护送的约定，任意放大的狂风撞碎船板，药箱与食物一同沉入峡口。", "effects" = [{ "stats" = { "现金" = 48, "失控负荷" = 120, "人性" = -2 }, "heat" = 8, "faction_trust" = { "faction-storms" = -4 } }] }
+
+[[events.choices]]
+text = "先交接职责再退出本次委托"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己不再承担这一段任务，完成交接后退到旁边。没有人替你证明这次角色实践。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-6-p2"
+title = "风比命令更快"
+text = "一艘载满旅客的摆渡船在桥下失去推进，你承诺护送它离开回流。同行者要求你直接掀起大风，让桥上的嘲笑者也吃些苦头。桥边晒着渔网，网后就是住户。你可以感觉到能用的风，也能感觉到它经过房檐后的去向。"
+category = "实践"
+pathway = "tyrant"
+sequence = 6
+locations = []
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "顺桥洞探索气流并约束风势护船"
+cost = { "spirituality" = 5 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["航行", "探索", "克制欲望", "守护"], "cluster" = "暴君6：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你让风沿桥洞分流，护着渡船离开回旋水域；桥上嘲笑还在，岸边的窗却没有破。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = 5 }, "heat" = -2 }] }
+failure = { "text" = "你探索并收束风势，渡船仍困在桥影里；船员得到喘息，你额外支付了岸边拖救费用。", "effects" = [{ "stats" = { "现金" = -24, "生命" = -4, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "背弃护送约定以狂风扫毁河岸"
+risk = "有真实违约或伤害后果，可能增加通缉与失控负荷。"
+facts = [{ "tags" = ["违约", "播撒灾祸"], "cluster" = "暴君6：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "狂风卷过房檐与渔网，受托护送的船也被抛向桥墩，岸上住户承受了报复。", "effects" = [{ "stats" = { "现金" = 48, "失控负荷" = 120, "人性" = -2 }, "heat" = 8, "faction_trust" = { "faction-storms" = -4 } }] }
+
+[[events.choices]]
+text = "请能接手的人承担后续值守"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己不再承担这一段任务，完成交接后退到旁边。没有人替你证明这次角色实践。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-6-p3"
+title = "被吹散的屋顶"
+text = "前次借风开路时，你没算到仓房背面的涡流，几块屋瓦落进了水里。你答应修好屋顶后再送船出港。现在天将转晴，商人给出更高的即时酬劳，受损的人仍等在岸边，看着那面还会迎风作响的缺口。"
+category = "实践"
+pathway = "tyrant"
+sequence = 6
+locations = []
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "探清回流后约束风势履行护航"
+cost = { "spirituality" = 5 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["航行", "探索", "克制欲望", "守护"], "cluster" = "暴君6：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你修好缺口，沿新的风道护送船只出港；少赚的钱换来一次真正理解回流的行程。", "effects" = [{ "stats" = { "现金" = -60, "人性" = 1 }, "faction_trust" = { "faction-storms" = 2 } }] }
+failure = { "text" = "你完成修缮并探风护船，海风仍迫使船只延后离港；保护落实了，收入却没有恢复。", "effects" = [{ "stats" = { "现金" = -24, "生命" = -4, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "违背修缮承诺再以风暴赶走住户"
+risk = "有真实违约或伤害后果，可能增加通缉与失控负荷。"
+facts = [{ "tags" = ["违约", "播撒灾祸"], "cluster" = "暴君6：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你违背修缮与护航约定，风把住户的临时棚一并吹垮，港口暂时停止接纳你的船。", "effects" = [{ "stats" = { "现金" = 48, "失控负荷" = 120, "人性" = -2 }, "heat" = 8, "faction_trust" = { "faction-storms" = -4 } }] }
+
+[[events.choices]]
+text = "协商解除本次义务并支付费用"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己不再承担这一段任务，完成交接后退到旁边。没有人替你证明这次角色实践。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-5-p1"
+title = "礁边的合唱"
+text = "夜航的船员听见礁边传来断续的回应声，水下的捕食者正跟着船走。你可以用歌声让它们远离，也可以假称已有神灵回应来安抚船员。几个新手没有耳塞，倘若你为证明威力不断拔高音量，最先受伤的会是他们。"
+category = "实践"
+pathway = "tyrant"
+sequence = 5
+locations = []
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "唱出威慑后收声记住自己的本名"
+cost = { "spirituality" = 5 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["表演", "威慑", "克制欲望", "确认自我"], "cluster" = "暴君5：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你的歌使水下影子退开，你报出本名提醒自己只是歌者，在船员承受不住前结束了声音。", "effects" = [{ "stats" = { "现金" = 36, "疲劳" = 5 } }] }
+failure = { "text" = "水下影子被歌声迫退，另一片礁群仍挡住船；你克制加大音浪的冲动，返航支付拖船费。", "effects" = [{ "stats" = { "现金" = -24, "生命" = -4, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "伪称神灵回应并以音浪震碎船舱"
+risk = "有真实违约或伤害后果，可能增加通缉与失控负荷。"
+facts = [{ "tags" = ["欺骗", "播撒灾祸"], "cluster" = "暴君5：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你谎称神灵已经接管航路，随后用失序的音浪震裂船舱，船员在耳鸣中跌入冷水。", "effects" = [{ "stats" = { "现金" = 48, "失控负荷" = 120, "人性" = -2 }, "heat" = 8, "faction_trust" = { "faction-storms" = -4 } }] }
+
+[[events.choices]]
+text = "先交接职责再退出本次委托"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己不再承担这一段任务，完成交接后退到旁边。没有人替你证明这次角色实践。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-5-p2"
+title = "不愿跟唱的人"
+text = "出航前的仪式里，一名船员拒绝跟唱，说你的声音让他想起溺死的亲人。门外有人窥伺运银箱，你能以歌声阻止他们靠近。领班却暗示，只要让整条船连反对的声音都消失，大家以后都会更听话，酬劳也会增加。"
+category = "实践"
+pathway = "tyrant"
+sequence = 5
+locations = []
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "以歌逐退窥伺者并保留他人的沉默"
+cost = { "spirituality" = 5 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["表演", "威慑", "克制欲望", "确认自我"], "cluster" = "暴君5：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你用歌声逼退门外的人，又主动停声让船员保持沉默；自己的名字没有融入众人的回音。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = 5 }, "heat" = -2 }] }
+failure = { "text" = "窥伺者退开，运银仍被延误；你拒绝把怒意继续唱向船员，留下解释并承担护送损失。", "effects" = [{ "stats" = { "现金" = -24, "生命" = -4, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "伪报神谕用音浪摧毁拒唱者住处"
+risk = "有真实违约或伤害后果，可能增加通缉与失控负荷。"
+facts = [{ "tags" = ["欺骗", "播撒灾祸"], "cluster" = "暴君5：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你借神谕之名惩罚拒唱者，音浪摧毁了他的住处，也使邻人的墙壁一起倒下。", "effects" = [{ "stats" = { "现金" = 48, "失控负荷" = 120, "人性" = -2 }, "heat" = 8, "faction_trust" = { "faction-storms" = -4 } }] }
+
+[[events.choices]]
+text = "请能接手的人承担后续值守"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己不再承担这一段任务，完成交接后退到旁边。没有人替你证明这次角色实践。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-5-p3"
+title = "余音中的诊金"
+text = "先前驱散海盗的歌声留下耳鸣，医师拿着几名码头工人的诊金单来找你。外面又有人趁停航砸货，你仍能用低沉的音节震住他们。有人提议伪造病因，再唱到索赔者不敢说话；你认得其中一位工人，昨日还叫过他的名字。"
+category = "实践"
+pathway = "tyrant"
+sequence = 5
+locations = []
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "唱退砸货者并克制音量支付诊金"
+cost = { "spirituality" = 5 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["表演", "威慑", "克制欲望", "确认自我"], "cluster" = "暴君5：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "砸货者被歌声逼离，你压住继续施唱的欲望，付清诊金后逐个叫出了伤者的名字。", "effects" = [{ "stats" = { "现金" = -60, "人性" = 1 }, "faction_trust" = { "faction-storms" = 2 } }] }
+failure = { "text" = "歌声使砸货者退后，货栈仍需停工；你保持清醒停止施唱，诊金和误工费都没有推掉。", "effects" = [{ "stats" = { "现金" = -24, "生命" = -4, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "伪造病因再以巨声摧毁索赔棚屋"
+risk = "有真实违约或伤害后果，可能增加通缉与失控负荷。"
+facts = [{ "tags" = ["欺骗", "播撒灾祸"], "cluster" = "暴君5：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你用假病因掩盖责任，并震塌索赔者的棚屋；旧的伤者之外，又添了一批失去住处的人。", "effects" = [{ "stats" = { "现金" = 48, "失控负荷" = 120, "人性" = -2 }, "heat" = 8, "faction_trust" = { "faction-storms" = -4 } }] }
+
+[[events.choices]]
+text = "协商解除本次义务并支付费用"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己不再承担这一段任务，完成交接后退到旁边。没有人替你证明这次角色实践。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-4-p1"
+title = "废堤的祭台"
+text = "废弃堤坝堵住了泄洪道，地方负责人允许你引潮拆除，却要求保住下游住区。你已承诺指挥撤离。第一波潮水击碎石栏时，围观者开始呼喊你的名号，更大的浪正在应答，是否继续扩大灾面成了你自己的决定。"
+category = "实践"
+pathway = "tyrant"
+sequence = 4
+locations = []
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "指挥潮水拆堤并收束力量记住撤离者"
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["播撒灾祸", "指挥", "确认自我", "克制欲望"], "cluster" = "暴君4：日常应用", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你指挥潮水拆除阻水石段，记着住户的姓名收住余浪；灾损有明确边界，泄洪道重新畅通。", "effects" = [{ "stats" = { "现金" = 120, "疲劳" = 5 } }] }
+failure = { "text" = "潮水确实毁掉阻水石段，你指挥撤离并收束余浪；沉石仍堵住出口，工程损失由你承担。", "effects" = [{ "stats" = { "现金" = -24, "生命" = -4, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "虚报已经撤离并抛弃下游安置承诺"
+risk = "有真实违约或伤害后果，可能增加通缉与失控负荷。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "暴君4：日常应用", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你声称住区已经清空，随后不再履行撤离安置，扩大的水面吞掉了仍在灯下等候的人家。", "effects" = [{ "stats" = { "现金" = 48, "失控负荷" = 120, "人性" = -2 }, "heat" = 8, "faction_trust" = { "faction-storms" = -4 }, "region_state" = { "秩序" = -2, "供应" = -2 } }] }
+
+[[events.choices]]
+text = "先交接职责再退出本次委托"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己不再承担这一段任务，完成交接后退到旁边。没有人替你证明这次角色实践。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-4-p2"
+title = "主祭席上的空位"
+text = "敌方废炮台仍控制出海口，你奉约组织一次风暴摧毁其外墙。炮台旁有人临时搭了避难棚，军官却要求把整个岸角一起抹去。第一段墙已经被浪撕开，你听见身后有人把你称作灾难本身，仿佛这样的名字能替所有决定负责。"
+category = "实践"
+pathway = "tyrant"
+sequence = 4
+locations = []
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "指挥风暴破墙并克制扩灾冲动"
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["播撒灾祸", "指挥", "确认自我", "克制欲望"], "cluster" = "暴君4：角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你组织风暴摧毁了炮台外墙，随后收束扩散的海浪；避难者的名字让你记起自己仍在扮演。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = 5 }, "heat" = -2 }] }
+failure = { "text" = "外墙已被你指挥的风暴毁坏，守军却封住内港；你压下扩大灾面的冲动，接受行动未竟。", "effects" = [{ "stats" = { "现金" = -24, "生命" = -4, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "捏造棚屋无人并废弃庇护约定"
+risk = "有真实违约或伤害后果，可能增加通缉与失控负荷。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "暴君4：角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你虚报避难棚已空并违背庇护约定，岸角被一并摧毁，盟军从废墟中找到未撤走的名册。", "effects" = [{ "stats" = { "现金" = 48, "失控负荷" = 120, "人性" = -2 }, "heat" = 8, "faction_trust" = { "faction-storms" = -4 }, "region_state" = { "秩序" = -2, "供应" = -2 } }] }
+
+[[events.choices]]
+text = "请能接手的人承担后续值守"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己不再承担这一段任务，完成交接后退到旁边。没有人替你证明这次角色实践。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-4-p3"
+title = "潮退后的账簿"
+text = "上次引潮留下的断梁卡住了村口，你承诺组织清理。一股敌对武装正借残堤截断运输，你可以引小型风暴毁掉它，却必须让撤离队继续受你的指挥。灾民递来损失清单，随从建议烧掉清单，再宣布所有人已经获救。"
+category = "实践"
+pathway = "tyrant"
+sequence = 4
+locations = []
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "指挥风暴断敌堤并守住自己的安置承诺"
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["播撒灾祸", "指挥", "确认自我", "克制欲望"], "cluster" = "暴君4：承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你以风暴毁掉敌堤，指挥撤离队通过后克制继续施力的冲动，将损失清单保留在自己手里。", "effects" = [{ "stats" = { "现金" = -60, "人性" = 1 }, "faction_trust" = { "faction-storms" = 2 } }] }
+failure = { "text" = "敌堤已在你组织的风暴中毁坏，断梁仍拖住运输；你没有让灾面继续扩大，另付清障费用。", "effects" = [{ "stats" = { "现金" = -24, "生命" = -4, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "谎称灾民获救并撕毁全部安置约定"
+risk = "有真实违约或伤害后果，可能增加通缉与失控负荷。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "暴君4：承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你把未获救的灾民写成平安，抛弃安置义务后离开，村口的灯在等待中一盏盏熄灭。", "effects" = [{ "stats" = { "现金" = 48, "失控负荷" = 120, "人性" = -2 }, "heat" = 8, "faction_trust" = { "faction-storms" = -4 }, "region_state" = { "秩序" = -2, "供应" = -2 } }] }
+
+[[events.choices]]
+text = "协商解除本次义务并支付费用"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己不再承担这一段任务，完成交接后退到旁边。没有人替你证明这次角色实践。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-3-p1"
+title = "两座浮哨"
+text = "两座武装浮哨互相争抢过海费，商船被困在中间。你答应保护这些船，也宣告这段海面由你统辖。东哨已经抗命派船，西哨则愿意交出舵手等候命令；让两面旗降下只是开始，明日如何执行命令仍取决于你。"
+category = "实践"
+pathway = "tyrant"
+sequence = 3
+locations = []
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "压服东哨并指挥其按约护送商船"
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["征服", "指挥", "履约", "守护"], "cluster" = "暴君3：日常应用", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "东哨接受了实际管辖，你指挥两哨护送商船通过，先前承诺成为王权能够被核对的一部分。", "effects" = [{ "stats" = { "现金" = 120, "疲劳" = 5 } }] }
+failure = { "text" = "东哨已被压服并执行你的调度，西侧风浪仍阻断全程；你留守商船承担保护责任和补给费。", "effects" = [{ "stats" = { "现金" = -24, "生命" = -4, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "伪造受降名单并取消护航承诺"
+risk = "有真实违约或伤害后果，可能增加通缉与失控负荷。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "暴君3：日常应用", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你把未受控制的浮哨写成臣属，却取消既定护航，商船在假名单背后遭到重新勒索。", "effects" = [{ "stats" = { "现金" = 48, "失控负荷" = 120, "人性" = -2 }, "heat" = 8, "faction_trust" = { "faction-storms" = -4 }, "region_state" = { "秩序" = -2, "供应" = -2 } }] }
+
+[[events.choices]]
+text = "先交接职责再退出本次委托"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己不再承担这一段任务，完成交接后退到旁边。没有人替你证明这次角色实践。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-3-p2"
+title = "不肯纳贡的礁民"
+text = "礁岛上的武装船队拒绝纳贡，宣称你只会在收取供奉时出现。你曾允诺庇护渔民，如今确有猎船追着他们进入浅水。礁民愿意听取你的命令，却要求你亲自担起这次海域封锁；随从建议先把所有人的船扣押起来。"
+category = "实践"
+pathway = "tyrant"
+sequence = 3
+locations = []
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "制服猎船并指挥礁民兑现庇护"
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["征服", "指挥", "履约", "守护"], "cluster" = "暴君3：角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "猎船被迫接受你的海域命令，你指挥礁民完成护送；贡奉仍可争论，先前的庇护却已落实。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = 5 }, "heat" = -2 }] }
+failure = { "text" = "猎船已被你压服，渔民的撤离仍受暗礁阻碍；你继续指挥守护，赔掉本次应得的贡物。", "effects" = [{ "stats" = { "现金" = -24, "生命" = -4, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "谎称礁民已臣服再拒绝履行庇护"
+risk = "有真实违约或伤害后果，可能增加通缉与失控负荷。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "暴君3：角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你伪造臣服记录，却把渔民留给猎船；岛上的人随后认出王权名义与真实保护之间的空缺。", "effects" = [{ "stats" = { "现金" = 48, "失控负荷" = 120, "人性" = -2 }, "heat" = 8, "faction_trust" = { "faction-storms" = -4 }, "region_state" = { "秩序" = -2, "供应" = -2 } }] }
+
+[[events.choices]]
+text = "请能接手的人承担后续值守"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己不再承担这一段任务，完成交接后退到旁边。没有人替你证明这次角色实践。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-3-p3"
+title = "王旗下的债主"
+text = "此前的封海命令损坏了一批渔网，受损者带着你的旗来到船侧。另一支有武装的巡船仍在擅自收费，需要你让它服从新的调度。你已答应赔偿，侍从却说向债主低头有损海王威严，最好把他们从受保护的名册里删掉。"
+category = "实践"
+pathway = "tyrant"
+sequence = 3
+locations = []
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "压服巡船并指挥护渔偿还旧债"
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["征服", "指挥", "履约", "守护"], "cluster" = "暴君3：承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "巡船服从了你的新调度，你令它护送渔民并兑现赔偿，旗帜终于又能在受损者船上升起。", "effects" = [{ "stats" = { "现金" = -60, "人性" = 1 }, "faction_trust" = { "faction-storms" = 2 } }] }
+failure = { "text" = "巡船已被压服并受你指挥，渔网仍未及时送达；你按约守护渔民，补付了等待期间的食物。", "effects" = [{ "stats" = { "现金" = -24, "生命" = -4, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "伪造巡船臣服并毁弃赔护承诺"
+risk = "有真实违约或伤害后果，可能增加通缉与失控负荷。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "暴君3：承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你捏造巡船臣服的记录并取消赔护，旧旗被债主扯下，实际收费的武装反而更加肆无忌惮。", "effects" = [{ "stats" = { "现金" = 48, "失控负荷" = 120, "人性" = -2 }, "heat" = 8, "faction_trust" = { "faction-storms" = -4 }, "region_state" = { "秩序" = -2, "供应" = -2 } }] }
+
+[[events.choices]]
+text = "协商解除本次义务并支付费用"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己不再承担这一段任务，完成交接后退到旁边。没有人替你证明这次角色实践。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-2-p1"
+title = "港外的雪线"
+text = "敌对船队正在港外部署，你已经承诺留出居民撤离通道。你引来的雪幕压断了无人礁台的塔架，前排战船因此后退，港中的人却误以为整座城市即将被吞没。只要再推近一步，就会有更多人畏惧你的名字。"
+category = "实践"
+pathway = "tyrant"
+sequence = 2
+locations = []
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "保持真实雪灾威慑并收住扩灾欲望"
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["播撒灾祸", "威慑", "确认自我", "克制欲望"], "cluster" = "暴君2：日常应用", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "雪灾让敌船停在港外，你记着撤离者的姓名约束雪线，留下了兑现庇护承诺的通道。", "effects" = [{ "stats" = { "现金" = 120, "疲劳" = 5 } }] }
+failure = { "text" = "礁台已经被雪灾摧毁并迫退敌船，撤离却因冰封延误；你收束雪线，自付额外补给。", "effects" = [{ "stats" = { "现金" = -24, "生命" = -4, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "虚报撤离完毕再废弃避难通道"
+risk = "有真实违约或伤害后果，可能增加通缉与失控负荷。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "暴君2：日常应用", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你谎报人群已经安全离开并毁弃通道承诺，新的雪幕压向住区，恐惧变成无处可逃的绝望。", "effects" = [{ "stats" = { "现金" = 48, "失控负荷" = 120, "人性" = -2 }, "heat" = 8, "faction_trust" = { "faction-storms" = -4 }, "region_state" = { "秩序" = -2, "供应" = -2 } }] }
+
+[[events.choices]]
+text = "先交接职责再退出本次委托"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己不再承担这一段任务，完成交接后退到旁边。没有人替你证明这次角色实践。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-2-p2"
+title = "恐惧应到哪里"
+text = "一座军港拒绝撤去拦海锁链，你以真实雷灾击毁外侧空仓，守军终于停下装炮。避难者仍在你许诺的船道上行进，军官要求趁机把整座城市变成废墟。众人的退缩正在放大你的怒意，你还能辨认其中几个熟悉的面孔。"
+category = "实践"
+pathway = "tyrant"
+sequence = 2
+locations = []
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "以雷灾逼停装炮后确认自我收束雷云"
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["播撒灾祸", "威慑", "确认自我", "克制欲望"], "cluster" = "暴君2：角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "雷灾的威慑使装炮停下，你认清自己的面孔与怒意，收束雷云，让既定船道继续通行。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = 5 }, "heat" = -2 }] }
+failure = { "text" = "空仓毁于雷灾且守军暂退，锁链却未完全解除；你克制追加破坏，承担拖救与停航损失。", "effects" = [{ "stats" = { "现金" = -24, "生命" = -4, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "编造空城报告并取消全部庇护"
+risk = "有真实违约或伤害后果，可能增加通缉与失控负荷。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "暴君2：角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你把仍有居民的军港写成空城，取消了庇护，后续雷灾把避难人群也卷进毁灭。", "effects" = [{ "stats" = { "现金" = 48, "失控负荷" = 120, "人性" = -2 }, "heat" = 8, "faction_trust" = { "faction-storms" = -4 }, "region_state" = { "秩序" = -2, "供应" = -2 } }] }
+
+[[events.choices]]
+text = "请能接手的人承担后续值守"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己不再承担这一段任务，完成交接后退到旁边。没有人替你证明这次角色实践。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-2-p3"
+title = "云底的旧名字"
+text = "灾变后的港口还在点人数，一支劫掠船队趁乱接近。你答应保护留下的人，因而引潮摧毁了劫掠者的前哨，他们开始后退。有人把死者的名字念给你听，也有人催你再掀巨浪，让所有反对赔偿的人彻底噤声。"
+category = "实践"
+pathway = "tyrant"
+sequence = 2
+locations = []
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "让潮灾逼退劫船并记着姓名停止扩散"
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["播撒灾祸", "威慑", "确认自我", "克制欲望"], "cluster" = "暴君2：承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "前哨毁坏带来的恐惧逼退劫船，你记着死者名字停止扩潮，把已承诺的赈济款留在港中。", "effects" = [{ "stats" = { "现金" = -60, "人性" = 1 }, "faction_trust" = { "faction-storms" = 2 } }] }
+failure = { "text" = "真实潮灾已使劫船后退，外港仍无法靠船；你保持自我克制余浪，追加了一批赈济物资。", "effects" = [{ "stats" = { "现金" = -24, "生命" = -4, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "谎称伤亡皆敌人并抛弃赈济承诺"
+risk = "有真实违约或伤害后果，可能增加通缉与失控负荷。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "暴君2：承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你把死者全写成敌人，借天灾之名毁弃赈济，幸存者开始用另一个充满恨意的名字称呼你。", "effects" = [{ "stats" = { "现金" = 48, "失控负荷" = 120, "人性" = -2 }, "heat" = 8, "faction_trust" = { "faction-storms" = -4 }, "region_state" = { "秩序" = -2, "供应" = -2 } }] }
+
+[[events.choices]]
+text = "协商解除本次义务并支付费用"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己不再承担这一段任务，完成交接后退到旁边。没有人替你证明这次角色实践。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-1-p1"
+title = "雷霆前的判词"
+text = "海上武装俘获了补给船，你已答应给真正投降者留下生路。审问记录指向一名仍在下令杀俘的首领，却没有证明每个船员都参与。你的雷光让两艘敌船停止推进，追随者要求一句判词解决整支船队。"
+category = "实践"
+pathway = "tyrant"
+sequence = 1
+locations = []
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "核实罪责后示雷裁断并收住怒意"
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["威慑", "审判", "确认自我", "克制欲望"], "cluster" = "暴君1：日常应用", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "雷光迫使敌船服从有对象的裁断，你记得自己的受降承诺，将愤怒停在首领的命令之外。", "effects" = [{ "stats" = { "现金" = 120, "疲劳" = 5 } }] }
+failure = { "text" = "雷霆威慑已令敌船停下，你作出有限裁断却未能找到首领；你收住怒意，继续保护已投降者。", "effects" = [{ "stats" = { "现金" = -24, "生命" = -4, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "伪造全员罪证再撕毁受降承诺"
+risk = "有真实违约或伤害后果，可能增加通缉与失控负荷。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "暴君1：日常应用", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你虚构全体船员的罪证并撕毁受降承诺，雷光之后没有证人，只剩被毁掉的补给船。", "effects" = [{ "stats" = { "现金" = 48, "失控负荷" = 120, "人性" = -2 }, "heat" = 8, "faction_trust" = { "faction-storms" = -4 }, "region_state" = { "秩序" = -2, "供应" = -2 } }] }
+
+[[events.choices]]
+text = "先交接职责再退出本次委托"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己不再承担这一段任务，完成交接后退到旁边。没有人替你证明这次角色实践。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-1-p2"
+title = "不能替代的挑战"
+text = "一名天使的使者向你递来封锁要求，暗示若不照办便借旧神名号降罚。你已允诺保护航路，掌握的证据只指向使者私运军械。雷霆足以让护船停下，但若把对方的整座城都判成敌人，命令会比证据先抵达。"
+category = "实践"
+pathway = "tyrant"
+sequence = 1
+locations = []
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "凭证示雷裁断走私并确认自己的边界"
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["威慑", "审判", "确认自我", "克制欲望"], "cluster" = "暴君1：角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你以自己的雷霆迫停护船，依据证据裁断走私，克制扩罪的冲动，航路承诺仍然有效。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = 5 }, "heat" = -2 }] }
+failure = { "text" = "护船已被雷霆逼停并受裁断，使者却带走关键军械；你承认自身边界，没有牵连整座城。", "effects" = [{ "stats" = { "现金" = -24, "生命" = -4, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "借旧神名号伪造罪责取消护航"
+risk = "有真实违约或伤害后果，可能增加通缉与失控负荷。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "暴君1：角色边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你借旧神名号编造全城罪责并取消护航，原本受保护的船只反而成为神罚威胁的目标。", "effects" = [{ "stats" = { "现金" = 48, "失控负荷" = 120, "人性" = -2 }, "heat" = 8, "faction_trust" = { "faction-storms" = -4 }, "region_state" = { "秩序" = -2, "供应" = -2 } }] }
+
+[[events.choices]]
+text = "请能接手的人承担后续值守"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己不再承担这一段任务，完成交接后退到旁边。没有人替你证明这次角色实践。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-1-p3"
+title = "雷光散后的名字"
+text = "你曾以雷霆裁断过一场叛乱，幸存者送来一个被误列名字的人的遗物。港外仍有趁乱袭击的战船，必须辨明首领再施威慑。追随者期待永不认错的雷神，你却还记得自己答应过重查判词，遗物上留着普通人的温度。"
+category = "实践"
+pathway = "tyrant"
+sequence = 1
+locations = []
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+weight = 10
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "辨责示雷制敌并克制神性承认误判"
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["威慑", "审判", "确认自我", "克制欲望"], "cluster" = "暴君1：承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "敌船被雷霆迫退，你依据新证据纠正判词，收住神性怒意，并把赔偿送到遗物原属的家中。", "effects" = [{ "stats" = { "现金" = -60, "人性" = 1 }, "faction_trust" = { "faction-storms" = 2 } }] }
+failure = { "text" = "雷霆已使敌船后退，证据仍不足以追到首领；你保持自我承认误判，支付了原先承诺的赔偿。", "effects" = [{ "stats" = { "现金" = -24, "生命" = -4, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "伪造死者罪证并毁弃复核承诺"
+risk = "有真实违约或伤害后果，可能增加通缉与失控负荷。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "暴君1：承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你补造罪证掩盖误判，废弃复核的承诺，亲属带着遗物离开，再不回应你的雷声。", "effects" = [{ "stats" = { "现金" = 48, "失控负荷" = 120, "人性" = -2 }, "heat" = 8, "faction_trust" = { "faction-storms" = -4 }, "region_state" = { "秩序" = -2, "供应" = -2 } }] }
+
+[[events.choices]]
+text = "协商解除本次义务并支付费用"
+cost = { "cash" = 12 }
+success = { "text" = "你说明自己不再承担这一段任务，完成交接后退到旁边。没有人替你证明这次角色实践。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-9-a1-use"
+title = "沉在桩下的绳索"
+text = "渡口的缆绳缠住了船桨，一名工人下水后被绳圈拉住。旁人不敢接近翻涌的水，你能在水下辨明方向并保持更久的活动。船主递来小刀与报酬，涨潮仍在继续，拖延或错误切断绳索都会让船身再次横转。"
+category = "行动"
+pathway = "tyrant"
+sequence = 9
+action = "谋生"
+locations = []
+condition = { "abilities_any" = ["潜水救援"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "下潜割开绳圈并把被困者带回岸边"
+requires = { "abilities_any" = ["潜水救援"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
+success = { "text" = "力量作用在已经辨明的对象上，通道终于恢复。旁人记住了这次回应，消耗的灵性却无法由感谢偿还。", "effects" = [{ "stats" = { "现金" = 48, "疲劳" = 5, "人性" = 0 }, "clues" = ["暴君能力运用：沉在桩下的绳索"] }] }
+failure = { "text" = "你已经付出力量，局势仍未完全解除。失误带来伤势与耽搁，需要另寻接手者承担后续处置。", "effects" = [{ "stats" = { "生命" = -8, "疲劳" = 12, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "只切断船索换取船主承诺的高酬"
+requires = { "abilities_any" = ["潜水救援"] }
+cost = { "spirituality" = 6 }
+risk = "波及无关对象，承担地区损失与身份暴露。"
+success = { "text" = "阻拦确实退去，力量也伤及了未被列作目标的人。报酬不再能掩盖损失，岸上开始传开你的名字。", "effects" = [{ "stats" = { "现金" = 24, "人性" = -2, "失控负荷" = 100 }, "heat" = 8, "region_state" = { "秩序" = -2, "供应" = -2 } }] }
+
+[[events.choices]]
+text = "说明风险并把处置交给现场负责人"
+success = { "text" = "你把已经看见的危险说清，交回现场决定权。局势还需要处理，但你没有借此宣称能力的成果。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-8-a1-use"
+title = "落下的铁闸"
+text = "水闸突然落下，把维修工困在不断进水的舱室。救援者正设法松开铰链，时间却已不够。你感到愤怒正在肌肉里积起，足以打断一根栓轴；若只为宣泄而击碎闸墙，河水会把舱内仅剩的空气也挤走。"
+category = "行动"
+pathway = "tyrant"
+sequence = 8
+action = "谋生"
+locations = []
+condition = { "abilities_any" = ["暴怒破障"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "积攒怒意击断栓轴后协助撤离"
+requires = { "abilities_any" = ["暴怒破障"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 40 }
+success = { "text" = "力量作用在已经辨明的对象上，通道终于恢复。旁人记住了这次回应，消耗的灵性却无法由感谢偿还。", "effects" = [{ "stats" = { "现金" = 48, "疲劳" = 5, "人性" = 0 }, "clues" = ["暴君能力运用：落下的铁闸"] }] }
+failure = { "text" = "你已经付出力量，局势仍未完全解除。失误带来伤势与耽搁，需要另寻接手者承担后续处置。", "effects" = [{ "stats" = { "生命" = -8, "疲劳" = 12, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "任由暴怒砸碎整面临水的闸墙"
+requires = { "abilities_any" = ["暴怒破障"] }
+cost = { "spirituality" = 6 }
+risk = "波及无关对象，承担地区损失与身份暴露。"
+success = { "text" = "阻拦确实退去，力量也伤及了未被列作目标的人。报酬不再能掩盖损失，岸上开始传开你的名字。", "effects" = [{ "stats" = { "现金" = 24, "人性" = -2, "失控负荷" = 100 }, "heat" = 8, "region_state" = { "秩序" = -2, "供应" = -2 } }] }
+
+[[events.choices]]
+text = "说明风险并把处置交给现场负责人"
+success = { "text" = "你把已经看见的危险说清，交回现场决定权。局势还需要处理，但你没有借此宣称能力的成果。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-7-a1-use"
+title = "偏航的邮船"
+text = "浓云遮住星位，邮船在河口外兜了一圈，又看见同一座灯塔。罗盘没有坏，潮流却与旧航图不同。船长请你判断真实航向，承诺支付领航费；船员已经疲惫，任何贸然宣布的捷径都会成为他们必须执行的命令。"
+category = "行动"
+pathway = "tyrant"
+sequence = 7
+action = "谋生"
+locations = []
+condition = { "abilities_any" = ["海上定位"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "核对洋流与磁向后引船返回航道"
+requires = { "abilities_any" = ["海上定位"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "察觉", "difficulty" = 40 }
+success = { "text" = "力量作用在已经辨明的对象上，通道终于恢复。旁人记住了这次回应，消耗的灵性却无法由感谢偿还。", "effects" = [{ "stats" = { "现金" = 48, "疲劳" = 5, "人性" = 0 }, "clues" = ["暴君能力运用：偏航的邮船"] }] }
+failure = { "text" = "你已经付出力量，局势仍未完全解除。失误带来伤势与耽搁，需要另寻接手者承担后续处置。", "effects" = [{ "stats" = { "生命" = -8, "疲劳" = 12, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "以绝对保证催促船只直穿浅滩"
+requires = { "abilities_any" = ["海上定位"] }
+cost = { "spirituality" = 6 }
+risk = "波及无关对象，承担地区损失与身份暴露。"
+success = { "text" = "阻拦确实退去，力量也伤及了未被列作目标的人。报酬不再能掩盖损失，岸上开始传开你的名字。", "effects" = [{ "stats" = { "现金" = 24, "人性" = -2, "失控负荷" = 100 }, "heat" = 8, "region_state" = { "秩序" = -2, "供应" = -2 } }] }
+
+[[events.choices]]
+text = "说明风险并把处置交给现场负责人"
+success = { "text" = "你把已经看见的危险说清，交回现场决定权。局势还需要处理，但你没有借此宣称能力的成果。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-6-a1-use"
+title = "吊架上的风"
+text = "河港的吊架折断，药箱悬在临时绳索下。你可以驾风接近货架，再把落下的箱子引向空地；若直接掀起大风，整排仓房也会受力。管事拿出酬劳，围观的人却堵住了卸货处，绳索已经开始一丝丝断裂。"
+category = "行动"
+pathway = "tyrant"
+sequence = 6
+action = "定向调查"
+locations = []
+condition = { "abilities_any" = ["驾风开路"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "借风接近吊架并将药箱引向空地"
+requires = { "abilities_any" = ["驾风开路"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+success = { "text" = "力量作用在已经辨明的对象上，通道终于恢复。旁人记住了这次回应，消耗的灵性却无法由感谢偿还。", "effects" = [{ "stats" = { "现金" = 48, "疲劳" = 5, "人性" = 0 }, "clues" = ["暴君能力运用：吊架上的风"] }] }
+failure = { "text" = "你已经付出力量，局势仍未完全解除。失误带来伤势与耽搁，需要另寻接手者承担后续处置。", "effects" = [{ "stats" = { "生命" = -8, "疲劳" = 12, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "卷起强风连同围观者一起驱散"
+requires = { "abilities_any" = ["驾风开路"] }
+cost = { "spirituality" = 6 }
+risk = "波及无关对象，承担地区损失与身份暴露。"
+success = { "text" = "阻拦确实退去，力量也伤及了未被列作目标的人。报酬不再能掩盖损失，岸上开始传开你的名字。", "effects" = [{ "stats" = { "现金" = 24, "人性" = -2, "失控负荷" = 100 }, "heat" = 8, "region_state" = { "秩序" = -2, "供应" = -2 } }] }
+
+[[events.choices]]
+text = "说明风险并把处置交给现场负责人"
+success = { "text" = "你把已经看见的危险说清，交回现场决定权。局势还需要处理，但你没有借此宣称能力的成果。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-5-a1-use"
+title = "雾里的回声"
+text = "浓雾里有捕食者跟着驳船，你的声音能穿过水面使它们畏惧。船员正在运送容易碎裂的药瓶，船舱里还有无法忍受巨响的病人。领班只关心是否按时抵达，你则必须决定歌声该向谁传递，以及何时停止。"
+category = "行动"
+pathway = "tyrant"
+sequence = 5
+action = "定向调查"
+locations = []
+condition = { "abilities_any" = ["海洋之歌"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "用定向歌声震退尾随的捕食者"
+requires = { "abilities_any" = ["海洋之歌"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 60 }
+success = { "text" = "力量作用在已经辨明的对象上，通道终于恢复。旁人记住了这次回应，消耗的灵性却无法由感谢偿还。", "effects" = [{ "stats" = { "现金" = 48, "疲劳" = 5, "人性" = 0 }, "clues" = ["暴君能力运用：雾里的回声"] }] }
+failure = { "text" = "你已经付出力量，局势仍未完全解除。失误带来伤势与耽搁，需要另寻接手者承担后续处置。", "effects" = [{ "stats" = { "生命" = -8, "疲劳" = 12, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "放大音浪迫使船员与海兽一同服从"
+requires = { "abilities_any" = ["海洋之歌"] }
+cost = { "spirituality" = 6 }
+risk = "波及无关对象，承担地区损失与身份暴露。"
+success = { "text" = "阻拦确实退去，力量也伤及了未被列作目标的人。报酬不再能掩盖损失，岸上开始传开你的名字。", "effects" = [{ "stats" = { "现金" = 24, "人性" = -2, "失控负荷" = 100 }, "heat" = 8, "region_state" = { "秩序" = -2, "供应" = -2 } }] }
+
+[[events.choices]]
+text = "说明风险并把处置交给现场负责人"
+success = { "text" = "你把已经看见的危险说清，交回现场决定权。局势还需要处理，但你没有借此宣称能力的成果。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-4-a1-use"
+title = "长堤缺口"
+text = "旧炮台用沉船堵住了救援航道，受困者的信号每隔片刻闪起一次。你能引风暴和海浪打散这一段残骸，但旁边的临时栈桥承受不了同样力量。现场没有人能够替你决定灾害边界，等待也正在消耗船上的食物。"
+category = "行动"
+pathway = "tyrant"
+sequence = 4
+action = "定向调查"
+locations = []
+condition = { "abilities_any" = ["灾难调度"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "调度海浪清出一条有限救援通道"
+requires = { "abilities_any" = ["灾难调度"] }
+cost = { "spirituality" = 15 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+success = { "text" = "力量作用在已经辨明的对象上，通道终于恢复。旁人记住了这次回应，消耗的灵性却无法由感谢偿还。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 5, "人性" = 0 }, "region_state" = { "秩序" = 2, "供应" = 2 }, "clues" = ["暴君能力运用：长堤缺口"] }] }
+failure = { "text" = "你已经付出力量，局势仍未完全解除。失误带来伤势与耽搁，需要另寻接手者承担后续处置。", "effects" = [{ "stats" = { "生命" = -8, "疲劳" = 12, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "用更大风暴摧毁整段码头工事"
+requires = { "abilities_any" = ["灾难调度"] }
+cost = { "spirituality" = 20 }
+risk = "波及无关对象，承担地区损失与身份暴露。"
+success = { "text" = "阻拦确实退去，力量也伤及了未被列作目标的人。报酬不再能掩盖损失，岸上开始传开你的名字。", "effects" = [{ "stats" = { "现金" = 24, "人性" = -2, "失控负荷" = 100 }, "heat" = 8, "region_state" = { "秩序" = -2, "供应" = -2 } }] }
+
+[[events.choices]]
+text = "说明风险并把处置交给现场负责人"
+success = { "text" = "你把已经看见的危险说清，交回现场决定权。局势还需要处理，但你没有借此宣称能力的成果。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-3-a1-use"
+title = "礁群里的命令"
+text = "一群巨型海兽堵住港口，岸上的捕猎者反复投矛，使它们无法平静退去。你能改变局部海流并迫使海兽改道，暂时接管这段水域。码头上的人等着看它们是否服从，也等着看你会不会把所有反对声都推入海里。"
+category = "行动"
+pathway = "tyrant"
+sequence = 3
+action = "定向调查"
+locations = []
+condition = { "abilities_any" = ["海域支配"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "以海流压服海兽并引它们离港"
+requires = { "abilities_any" = ["海域支配"] }
+cost = { "spirituality" = 15 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+success = { "text" = "力量作用在已经辨明的对象上，通道终于恢复。旁人记住了这次回应，消耗的灵性却无法由感谢偿还。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 5, "人性" = 0 }, "region_state" = { "秩序" = 2, "供应" = 2 }, "clues" = ["暴君能力运用：礁群里的命令"] }] }
+failure = { "text" = "你已经付出力量，局势仍未完全解除。失误带来伤势与耽搁，需要另寻接手者承担后续处置。", "effects" = [{ "stats" = { "生命" = -8, "疲劳" = 12, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "封锁全港强迫岸上所有人跪伏"
+requires = { "abilities_any" = ["海域支配"] }
+cost = { "spirituality" = 20 }
+risk = "波及无关对象，承担地区损失与身份暴露。"
+success = { "text" = "阻拦确实退去，力量也伤及了未被列作目标的人。报酬不再能掩盖损失，岸上开始传开你的名字。", "effects" = [{ "stats" = { "现金" = 24, "人性" = -2, "失控负荷" = 100 }, "heat" = 8, "region_state" = { "秩序" = -2, "供应" = -2 } }] }
+
+[[events.choices]]
+text = "说明风险并把处置交给现场负责人"
+success = { "text" = "你把已经看见的危险说清，交回现场决定权。局势还需要处理，但你没有借此宣称能力的成果。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-2-a1-use"
+title = "白线外的风暴"
+text = "武装船队沿海岸推进，港中的避难船正在等最后一批人。你可以把自己化入云层，让一场有边界的风暴压向敌船，也可以让整片海域失去航行条件。船长把避难船的位置画成白线，海水已经漫过最外侧的脚印。"
+category = "行动"
+pathway = "tyrant"
+sequence = 2
+action = "定向调查"
+locations = []
+condition = { "abilities_any" = ["天灾降临"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "引导局部风暴为避难船留出航路"
+requires = { "abilities_any" = ["天灾降临"] }
+cost = { "spirituality" = 22 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+success = { "text" = "力量作用在已经辨明的对象上，通道终于恢复。旁人记住了这次回应，消耗的灵性却无法由感谢偿还。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 5, "人性" = 0 }, "region_state" = { "秩序" = 2, "供应" = 2 }, "clues" = ["暴君能力运用：白线外的风暴"] }] }
+failure = { "text" = "你已经付出力量，局势仍未完全解除。失误带来伤势与耽搁，需要另寻接手者承担后续处置。", "effects" = [{ "stats" = { "生命" = -8, "疲劳" = 12, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "放任灾面扩展封死整片海域"
+requires = { "abilities_any" = ["天灾降临"] }
+cost = { "spirituality" = 20 }
+risk = "波及无关对象，承担地区损失与身份暴露。"
+success = { "text" = "阻拦确实退去，力量也伤及了未被列作目标的人。报酬不再能掩盖损失，岸上开始传开你的名字。", "effects" = [{ "stats" = { "现金" = 24, "人性" = -2, "失控负荷" = 100 }, "heat" = 8, "region_state" = { "秩序" = -2, "供应" = -2 } }] }
+
+[[events.choices]]
+text = "说明风险并把处置交给现场负责人"
+success = { "text" = "你把已经看见的危险说清，交回现场决定权。局势还需要处理，但你没有借此宣称能力的成果。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-1-a1-use"
+title = "被截断的电报"
+text = "一处走私据点以异常电磁场屏蔽海上求援，船只正驶向看不见的封锁。你已锁定它的供能塔，塔旁仍有看守。雷霆足以干扰塔中的媒介，却不会替你判断谁在塔内。岸上有人建议等候撤离，也有人要求立即动手。"
+category = "行动"
+pathway = "tyrant"
+sequence = 1
+action = "定向调查"
+locations = []
+condition = { "abilities_any" = ["雷霆干预"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "以定向雷霆切断已确认的供能塔"
+requires = { "abilities_any" = ["雷霆干预"] }
+cost = { "spirituality" = 22 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+success = { "text" = "力量作用在已经辨明的对象上，通道终于恢复。旁人记住了这次回应，消耗的灵性却无法由感谢偿还。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 5, "人性" = 0 }, "region_state" = { "秩序" = 2, "供应" = 2 }, "clues" = ["暴君能力运用：被截断的电报"] }] }
+failure = { "text" = "你已经付出力量，局势仍未完全解除。失误带来伤势与耽搁，需要另寻接手者承担后续处置。", "effects" = [{ "stats" = { "生命" = -8, "疲劳" = 12, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "扩大雷击范围连同周边一并摧毁"
+requires = { "abilities_any" = ["雷霆干预"] }
+cost = { "spirituality" = 20 }
+risk = "波及无关对象，承担地区损失与身份暴露。"
+success = { "text" = "阻拦确实退去，力量也伤及了未被列作目标的人。报酬不再能掩盖损失，岸上开始传开你的名字。", "effects" = [{ "stats" = { "现金" = 24, "人性" = -2, "失控负荷" = 100 }, "heat" = 8, "region_state" = { "秩序" = -2, "供应" = -2 } }] }
+
+[[events.choices]]
+text = "说明风险并把处置交给现场负责人"
+success = { "text" = "你把已经看见的危险说清，交回现场决定权。局势还需要处理，但你没有借此宣称能力的成果。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-0-a1-use"
+title = "退潮后的祈祷"
+text = "沿岸的祈祷同时传来：渔港请求平息余浪，武装船队请求你惩罚拒缴供奉的城镇。你能看见风暴会经过哪些房屋，也能记起初为水手时借住过的一盏灯。回应会留下真实的地区变化，沉默同样会被人记住。"
+category = "行动"
+pathway = "tyrant"
+sequence = 0
+action = "定向调查"
+locations = []
+condition = { "abilities_any" = ["风暴神权"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "平息航路余浪并回应原来的承诺"
+requires = { "abilities_any" = ["风暴神权"] }
+cost = { "spirituality" = 30 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+success = { "text" = "力量作用在已经辨明的对象上，通道终于恢复。旁人记住了这次回应，消耗的灵性却无法由感谢偿还。", "effects" = [{ "stats" = { "现金" = 0, "疲劳" = 5, "人性" = 1 }, "region_state" = { "秩序" = 2, "供应" = 2 }, "clues" = ["暴君能力运用：退潮后的祈祷"] }] }
+failure = { "text" = "你已经付出力量，局势仍未完全解除。失误带来伤势与耽搁，需要另寻接手者承担后续处置。", "effects" = [{ "stats" = { "生命" = -8, "疲劳" = 12, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "以风暴惩戒拒绝服从的港口"
+requires = { "abilities_any" = ["风暴神权"] }
+cost = { "spirituality" = 20 }
+risk = "波及无关对象，承担地区损失与身份暴露。"
+success = { "text" = "阻拦确实退去，力量也伤及了未被列作目标的人。报酬不再能掩盖损失，岸上开始传开你的名字。", "effects" = [{ "stats" = { "现金" = 24, "人性" = -2, "失控负荷" = 100 }, "heat" = 8, "region_state" = { "秩序" = -2, "供应" = -2 } }] }
+
+[[events.choices]]
+text = "说明风险并把处置交给现场负责人"
+success = { "text" = "你把已经看见的危险说清，交回现场决定权。局势还需要处理，但你没有借此宣称能力的成果。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "tyrant-throne-step-1"
+title = "海域圣物的来路"
+text = "海图上标着三件经由教会运送的圣物，它们都响应同一位在位者。账簿没有证明其中藏着雷神特性，只能让你追溯力量的归属。要清点的是列奥德罗容纳的三份雷神和唯一性，不是把沿途每一件圣物都变成战利品。"
+category = "链"
+pathway = "tyrant"
+condition = { "sequence_at_most" = 4 }
+cooldown_days = 0
+
+[[events.choices]]
+text = "对照教会运送记录核实所有权"
+success = { "text" = "你选择了清单中能够实际执行的路线，相关人员开始履行已说明的职责；最终成果仍须通过本阶段核验。", "effects" = [{ "stats" = { "疲劳" = 4 } }, { "clues" = ["暴君所有权：列奥德罗同时容纳甲乙丙三份雷神与唯一性，沿海圣物仅是线索。"] }] }
+
+[[events.choices]]
+text = "沿岛民保存的圣物拓片追溯源头"
+success = { "text" = "你选择了清单中能够实际执行的路线，相关人员开始履行已说明的职责；最终成果仍须通过本阶段核验。", "effects" = [{ "stats" = { "疲劳" = 6 } }, { "clues" = ["暴君所有权：列奥德罗同时容纳甲乙丙三份雷神与唯一性，沿海圣物仅是线索。"] }] }
+
+[[events]]
+id = "tyrant-throne-step-2"
+title = "封海祈祷的依赖"
+text = "海上封锁由灰帆、双礁、沉钟三处祈祷节点转送神性指令。节点本身远不足以决定神战，真正的依赖是列奥德罗持续向它们分配力量。盟军必须核实这一调度何时暴露接口，海图上的缺口才可能成为可用的突破依据。"
+category = "链"
+pathway = "tyrant"
+condition = { "sequence_at_most" = 4 }
+cooldown_days = 0
+
+[[events.choices]]
+text = "核实三处节点同步接受指令的时刻"
+success = { "text" = "你选择了清单中能够实际执行的路线，相关人员开始履行已说明的职责；最终成果仍须通过本阶段核验。", "effects" = [{ "stats" = { "疲劳" = 4 } }, { "clues" = ["暴君封海依赖：灰帆、双礁、沉钟节点的同步神性指令存在已核实的转送接口。"] }] }
+
+[[events.choices]]
+text = "从救援船遇阻记录核实调度间隙"
+success = { "text" = "你选择了清单中能够实际执行的路线，相关人员开始履行已说明的职责；最终成果仍须通过本阶段核验。", "effects" = [{ "stats" = { "疲劳" = 6 } }, { "clues" = ["暴君封海依赖：灰帆、双礁、沉钟节点的同步神性指令存在已核实的转送接口。"] }] }
+
+[[events]]
+id = "tyrant-throne-step-3"
+title = "救援原件与盟约"
+text = "黑夜与大地的使者看过三港救援记录，愿意讨论解除封海与接纳难民的盟约。她们要求你交出独占履约原件，承认两教的避难港自由，并承诺不以新神权吞并这些港口。三份雷神和唯一性归候选者，盟军保管到你能够承接。"
+category = "链"
+pathway = "tyrant"
+condition = { "sequence_at_most" = 4 }
+cooldown_days = 0
+
+[[events.choices]]
+text = "经黑夜教会递交原件签署海上盟约"
+success = { "text" = "两位真神以解除封海、保护避难港为条件签订盟约；黑夜压制神性转送，大地保护撤离与封存，承诺等待候选者成长。", "effects" = [{ "stats" = { "疲劳" = 4 } }, { "set_flags" = ["暴君：海上盟约有效"], "credentials" = ["暴君：双神海上盟约", "暴君：神战代理资格"], "faction_trust" = { "faction-storms" = -30 } }] }
+requires = { "faction" = "faction-evernight", "faction_trust_min" = 20 }
+
+[[events.choices]]
+text = "请阿兹克转交原件并见证同一盟约"
+success = { "text" = "两位真神以解除封海、保护避难港为条件签订盟约；黑夜压制神性转送，大地保护撤离与封存，承诺等待候选者成长。", "effects" = [{ "stats" = { "疲劳" = 6 } }, { "set_flags" = ["暴君：海上盟约有效"], "credentials" = ["暴君：双神海上盟约", "暴君：神战代理资格"], "faction_trust" = { "faction-storms" = -30 } }] }
+requires = { "npc" = "npc-azik", "npc_trust_min" = 30 }
+
+[[events]]
+id = "tyrant-throne-step-4"
+title = "神性支持下的封海突破"
+text = "约定的两位真神开始压制列奥德罗向海域投送权柄的通道。你的任务是在真实神战中切断已核实的祈祷转送节点，无法凭自身一次检定弑神。庇护船正从侧面撤出，选错时机不仅会暴露自己，也会让盟军失去封锁合围的条件。"
+category = "链"
+pathway = "tyrant"
+condition = { "sequence_at_most" = 4 }
+cooldown_days = 0
+
+[[events.choices]]
+text = "随隐秘遮蔽切断三处祈祷转送节点"
+success = { "text" = "你选择了清单中能够实际执行的路线，相关人员开始履行已说明的职责；最终成果仍须通过本阶段核验。", "effects" = [{ "stats" = { "疲劳" = 4 } }] }
+cost = { "spirituality" = 20, "life" = 12 }
+risk = "真实神战中的代理行动；盟军力量已在场，检定只裁决执行，不替代神灵位格。"
+
+[[events.choices]]
+text = "护住撤离航道并引导盟军封锁接口"
+success = { "text" = "你选择了清单中能够实际执行的路线，相关人员开始履行已说明的职责；最终成果仍须通过本阶段核验。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+cost = { "spirituality" = 20, "life" = 8 }
+risk = "真实神战中的代理行动；盟军力量已在场，检定只裁决执行，不替代神灵位格。"
+
+[[events]]
+id = "tyrant-throne-step-5"
+title = "没有第四份雷神"
+text = "封海控制已经在两位真神的实际介入下解除，列奥德罗在这条架空分支中陨落。盟军将凝聚物与旧神影响分别封存，核对能否被召回。清单只列甲乙丙三份雷神和一件唯一性，任何多出来的影子都不能算作可交付资源。"
+category = "链"
+pathway = "tyrant"
+condition = { "sequence_at_most" = 4 }
+cooldown_days = 0
+
+[[events.choices]]
+text = "由黑夜封存舰核验实体与原主终结"
+success = { "text" = "你选择了清单中能够实际执行的路线，相关人员开始履行已说明的职责；最终成果仍须通过本阶段核验。", "effects" = [{ "stats" = { "疲劳" = 4 } }, { "clues" = ["盟军封存舰：三份雷神、唯一性与神血已隔离；后续交付按固定编号，未领取者仍归托管。"] }] }
+
+[[events.choices]]
+text = "由大地见证者复核同一清单的归属"
+success = { "text" = "你选择了清单中能够实际执行的路线，相关人员开始履行已说明的职责；最终成果仍须通过本阶段核验。", "effects" = [{ "stats" = { "疲劳" = 6 } }, { "clues" = ["盟军封存舰：三份雷神、唯一性与神血已隔离；后续交付按固定编号，未领取者仍归托管。"] }] }
+
+[[events]]
+id = "tyrant-throne-step-6"
+title = "主动开启的庇护窗口"
+text = "你的雷神份额、另外两份雷神和唯一性已经完成核对，恐惧信徒与挑战真神的生还记录也已备齐。盟军询问何时启用庇护航路；在你主动选择前不会开始倒计时。启用后只有三十日，过期须追踪同一资源并重新维护通道。"
+category = "链"
+pathway = "tyrant"
+condition = { "sequence_at_most" = 1 }
+cooldown_days = 0
+
+[[events.choices]]
+text = "现在启用三十日隐秘庇护航路"
+success = { "text" = "你主动启动庇护航路，三十日时限自今日开始。盟军继续封存旧神影响；若仍未服药，过期后必须重新维护通道。", "effects" = [{ "stats" = { "疲劳" = 4 } }, { "set_flags" = ["暴君：庇护窗口有效"], "clear_flags" = ["暴君：庇护窗口过期"], "schedule_event" = "tyrant-window-expiry", "schedule_delay" = 30 }] }
+cost = { "cash" = 0 }
+
+[[events.choices]]
+text = "增付护航费用后启用三十日窗口"
+success = { "text" = "你主动启动庇护航路，三十日时限自今日开始。盟军继续封存旧神影响；若仍未服药，过期后必须重新维护通道。", "effects" = [{ "stats" = { "疲劳" = 6 } }, { "set_flags" = ["暴君：庇护窗口有效"], "clear_flags" = ["暴君：庇护窗口过期"], "schedule_event" = "tyrant-window-expiry", "schedule_delay" = 30 }] }
+cost = { "cash" = 240 }
+
+[[events]]
+id = "tyrant-window-expiry"
+title = "庇护航路的最后一夜"
+text = "盟军留在航标里的光正在熄灭，海面重新浮起旧神影响的残余。这一轮庇护已经经过三十日，未饮下的药液不会因此消失，托管资源也不会重新生成。若你仍在准备，就必须追踪现有组成并重建通道；已经登神者则留下这段盟约的历史。"
+category = "链"
+pathway = "tyrant"
+cooldown_days = 0
+
+[[events.choices]]
+text = "尚未登神，登记失效并重新维护通道"
+requires = { "sequence_at_least" = 1 }
+success = { "text" = "窗口已经失效，你保留现有组成和准备记录，必须重新核对盟约与保管后才能启用新的庇护。", "effects" = [{ "clear_flags" = ["暴君：庇护窗口有效"], "set_flags" = ["暴君：庇护窗口过期"], "unlock_projects" = ["tyrant-window-renewal"] }] }
+
+[[events.choices]]
+text = "已经登神，留下盟约结束的记录"
+requires = { "sequence_at_most" = 0 }
+success = { "text" = "你已成为神灵，这次庇护完成了它的职责。航标熄灭，先前约定的避难港义务仍由你承担。", "effects" = [{ "clear_flags" = ["暴君：庇护窗口有效"], "clues" = ["暴君：登神后庇护窗口正常结束。"] }] }
+
+[[events]]
+id = "tyrant-dossiers"
+title = "海图背面的晋升目录"
+text = "几份经核对的海图和封存记录摊在桌上，边角分别标着腹内回声、震潮、海塔与神战托管。每张纸都写明实际持有者和可进入的阶段，尚未具备的条件并不会因为你读到了编号而消失。你可以据此接洽一条路线，也可以只保留调查入口。"
+category = "行动"
+pathway = "tyrant"
+action = "阅读研究"
+condition = { "pathways" = ["tyrant"], "sequence_at_most" = 6 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "登记腹内回声与震潮仪式的筹备入口"
+success = { "text" = "你把两项仪式的地点与真实条件抄入行程，项目已可查看；能否开始仍取决于位格和现场准备。", "effects" = [{ "unlock_projects" = ["tyrant-5-ritual", "tyrant-4-ritual", "tyrant-4-search", "tyrant-4-recover", "tyrant-4-reagents"] }] }
+
+[[events.choices]]
+text = "查阅海塔与天灾的双线材料记录"
+requires = { "sequence_at_most" = 4 }
+success = { "text" = "你得到两处原创封存遗留的实际记录，两条接近路线指向同一件物品，不允许把重访写成新的资源。", "effects" = [{ "unlock_projects" = ["tyrant-3-search", "tyrant-3-recover", "tyrant-3-reagents", "tyrant-3-ritual", "tyrant-2-search", "tyrant-2-recover", "tyrant-2-reagents", "tyrant-2-ritual"] }] }
+
+[[events.choices]]
+text = "登记断雷与成神条件的后续调查"
+requires = { "sequence_at_most" = 2 }
+success = { "text" = "雷神与成神的调查入口记下了真实缺项。旧神仍持有的组成必须先转移，阅读目录并不授予任何份额。", "effects" = [{ "unlock_projects" = ["tyrant-1-search", "tyrant-1-recover", "tyrant-1-reagents", "tyrant-1-ritual", "tyrant-crown-recovery", "tyrant-fear-congregation", "tyrant-apotheosis"] }] }
+
+[[events.choices]]
+text = "接洽三港救援与神位争夺的调查"
+requires = { "sequence_at_most" = 4 }
+success = { "text" = "你可以先从圣者身份承担救援与调查，盟军的资格和代价写在项目中，不必先拿到被旧神占有的雷神特性。", "effects" = [{ "unlock_projects" = ["tyrant-sea-relief", "tyrant-throne"] }] }
+
+[[materials]]
+id = "tyrant-9-main"
+name = "水手非凡特性"
+role = "主材料"
+description = "一份已分离的水手特性，按第六篇替代相同序列生物主材方案，不再叠加第二套主材料。低阶来源受世界储备约束。"
+pathway = "tyrant"
+sequence = 9
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "pritz-harbor" }, { "kind" = "组织兑换", "target" = "faction-storms" }]
+tradable = true
+
+[[materials]]
+id = "tyrant-8-main"
+name = "暴怒之民非凡特性"
+role = "主材料"
+description = "一份已分离的暴怒之民特性，按第六篇替代相同序列生物主材方案，不再叠加第二套主材料。低阶来源受世界储备约束。"
+pathway = "tyrant"
+sequence = 8
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "pritz-harbor" }, { "kind" = "组织兑换", "target" = "faction-storms" }]
+tradable = true
+
+[[materials]]
+id = "tyrant-7-main"
+name = "航海家非凡特性"
+role = "主材料"
+description = "一份已分离的航海家特性，按第六篇替代相同序列生物主材方案，不再叠加第二套主材料。低阶来源受世界储备约束。"
+pathway = "tyrant"
+sequence = 7
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "pritz-harbor" }, { "kind" = "组织兑换", "target" = "faction-storms" }]
+tradable = true
+
+[[materials]]
+id = "tyrant-6-main"
+name = "风眷者非凡特性"
+role = "主材料"
+description = "一份已分离的风眷者特性，按第六篇替代相同序列生物主材方案，不再叠加第二套主材料。低阶来源受世界储备约束。"
+pathway = "tyrant"
+sequence = 6
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "pritz-harbor" }, { "kind" = "组织兑换", "target" = "faction-storms" }]
+tradable = true
+
+[[materials]]
+id = "tyrant-5-main"
+name = "海洋歌者非凡特性"
+role = "主材料"
+description = "一份已分离的海洋歌者特性，按第六篇替代相同序列生物主材方案，不再叠加第二套主材料。低阶来源受世界储备约束。"
+pathway = "tyrant"
+sequence = 5
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "pritz-harbor" }, { "kind" = "组织兑换", "target" = "faction-storms" }]
+tradable = true
+
+[[materials]]
+id = "tyrant-4-main"
+name = "灾难主祭非凡特性"
+role = "主材料"
+description = "具名持有地「灰脊沉船封存舱」（原创封存遗留）仅有一份独立特性。遗迹勘查与旧主死亡记录追索是接近同一件封存物的两条路线；取得标记互斥，不能重复发放。"
+pathway = "tyrant"
+sequence = 4
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "遗迹项目", "target" = "tyrant-4-search" }, { "kind" = "死亡回收", "target" = "tyrant-4-recover" }]
+tradable = false
+
+[[materials]]
+id = "tyrant-3-main"
+name = "海王非凡特性"
+role = "主材料"
+description = "具名持有地「黯礁海塔封存室」（原创封存遗留）仅有一份独立特性。遗迹勘查与旧主死亡记录追索是接近同一件封存物的两条路线；取得标记互斥，不能重复发放。"
+pathway = "tyrant"
+sequence = 3
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "遗迹项目", "target" = "tyrant-3-search" }, { "kind" = "死亡回收", "target" = "tyrant-3-recover" }]
+tradable = false
+
+[[materials]]
+id = "tyrant-2-main"
+name = "天灾非凡特性"
+role = "主材料"
+description = "具名持有地「沉雷石棺」（原创封存遗留）仅有一份独立特性。遗迹勘查与旧主死亡记录追索是接近同一件封存物的两条路线；取得标记互斥，不能重复发放。"
+pathway = "tyrant"
+sequence = 2
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "遗迹项目", "target" = "tyrant-2-search" }, { "kind" = "死亡回收", "target" = "tyrant-2-recover" }]
+tradable = false
+
+[[materials]]
+id = "tyrant-1-main"
+name = "雷神非凡特性"
+role = "主材料"
+description = "三份雷神的初始持有者均为列奥德罗；神位链第五步后由黑夜与大地盟军托管。两条材料项目争取同一首份，另两份由王冠交接项目领取，合计始终三份。"
+pathway = "tyrant"
+sequence = 1
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "遗迹项目", "target" = "tyrant-1-search" }, { "kind" = "死亡回收", "target" = "tyrant-1-recover" }]
+tradable = false
+
+[[materials]]
+id = "tyrant-0-main"
+name = "暴君登神主材总目（非实体）"
+role = "主材料"
+description = "仅供十阶主材目录核验的索引，不代表序列零特性，不存在可领取实例。实际组成仅为体内一份雷神、另两份雷神与 tyrant-uniqueness；本条不可交易、不可产出、不用于任何配方。"
+pathway = "tyrant"
+sequence = 0
+tradable = false
+channels = []
+
+[[materials]]
+id = "tyrant-uniqueness"
+name = "暴君唯一性"
+role = "主材料"
+description = "开局由列奥德罗容纳，只有一件。神位争夺解除其占有后进入盟军封存，王冠交接只转移这件实体；保管它不等于已经成神。"
+pathway = "tyrant"
+sequence = 0
+tradable = false
+channels = [{ "kind" = "死亡回收", "target" = "tyrant-crown-recovery" }]
+
+[[materials]]
+id = "aux-tyrant-0-kit"
+name = "浸身神血"
+role = "辅助材料"
+description = "足够浸遍晋升者全身的真神之血一份，按本局体型封装五升为原创计量。血来自神战后列奥德罗的同一遗留，由盟军保管；不是普通生物血液。配比来自资料转述，待核作者补充原帖；封装为一组独立分瓶，原料不含可重复领取的完整高阶特性。本条专用封存不按日腐坏；仍保留聚合与污染风险。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "tyrant-crown-recovery" }]
+
+[[materials]]
+id = "aux-tyrant-1-kit"
+name = "雷神专属辅材包"
+role = "辅助材料"
+description = "星界闪电碎片一块、倒吊人途径天使的堕落自性一份、地底噩梦沼泽石一枚。沼泽受混沌海影响，由低阶代理回收，高位主体不亲自靠近。具体提供者与代理流程为原创。配比来自资料转述，待核作者补充原帖；封装为一组独立分瓶，原料不含可重复领取的完整高阶特性。本条专用封存为原创游戏化，不按日腐坏。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "tyrant-1-reagents" }]
+
+[[materials]]
+id = "aux-tyrant-2-kit"
+name = "天灾专属辅材包"
+role = "辅助材料"
+description = "历史灾难遗址物一件、天灾血液六百毫升、精灵祖树叶三片、千名恐惧而亡者各一根头发。封存来源为原创沉雷灾难档案，人数和来源逐项登记，不鼓励另造死亡。配比来自资料转述，待核作者补充原帖；封装为一组独立分瓶，原料不含可重复领取的完整高阶特性。本条专用封存为原创游戏化，不按日腐坏。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "tyrant-2-reagents" }]
+
+[[materials]]
+id = "aux-tyrant-3-kit"
+name = "海王专属辅材包"
+role = "辅助材料"
+description = "绿翼之王蓝血六百毫升、深海巨蟒牙一枚、受海神信仰浸染的小像一件、逾百种鱼卵混合膏十滴、当日晒成的海盐五十克。生物中文名待核。配比来自资料转述，待核作者补充原帖；封装为一组独立分瓶，原料不含可重复领取的完整高阶特性。本条专用封存为原创游戏化，不按日腐坏。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "tyrant-3-reagents" }]
+
+[[materials]]
+id = "aux-tyrant-4-kit"
+name = "灾难主祭专属辅材包"
+role = "辅助材料"
+description = "惩罚之鲸胃液五百毫升、漩涡恐惧兽触须一条、精灵之泉水五十毫升、深潜者首领黏液十滴、海难死者一根头发。生物中文名待核；原主死者为原创灰脊号船长艾伦。配比来自资料转述，待核作者补充原帖；封装为一组独立分瓶，原料不含可重复领取的完整高阶特性。本条专用封存为原创游戏化，不按日腐坏。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "tyrant-4-reagents" }]
+
+[[materials]]
+id = "aux-tyrant-5-kit"
+name = "海洋歌者专属辅材包"
+role = "辅助材料"
+description = "高纯度烈酒五百毫升、海妖头发五根、晶体水母触须五条、潮汐贝一枚、多孔珊瑚一枝。海妖与水母中文名待核作者原帖。配比来自资料转述，待核作者补充原帖；封装为一组独立分瓶，原料不含可重复领取的完整高阶特性。"
+price_pence = 240
+shelf_life_days = 30
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "pritz-harbor" }, { "kind" = "组织兑换", "target" = "faction-storms" }]
+
+[[materials]]
+id = "aux-tyrant-7-kit"
+name = "航海家专属辅材包"
+role = "辅助材料"
+description = "烈酒五百毫升、黑鳞鲨鳍翅一片、狂暴白豚血一百毫升、蓝星珊瑚一枝、水晶一块。配比来自资料转述，待核作者补充原帖；封装为一组独立分瓶，原料不含可重复领取的完整高阶特性。"
+price_pence = 240
+shelf_life_days = 30
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "pritz-harbor" }, { "kind" = "组织兑换", "target" = "faction-storms" }]
+
+[[materials]]
+id = "aux-tyrant-8-kit"
+name = "暴怒之民专属辅材包"
+role = "辅助材料"
+description = "烈酒五百毫升、深潜者半根舌头、战吼鸟喙一截、红皮海藻精油十滴。配比来自资料转述，待核作者补充原帖；封装为一组独立分瓶，原料不含可重复领取的完整高阶特性。"
+price_pence = 240
+shelf_life_days = 30
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "pritz-harbor" }, { "kind" = "组织兑换", "target" = "faction-storms" }]
+
+[[materials]]
+id = "aux-tyrant-9-kit"
+name = "水手专属辅材包"
+role = "辅助材料"
+description = "烈酒三百毫升、海水二百毫升、鱼人鳞片三枚、海藻提取液十二滴；九滴本人血液在调配时现场加入，售出时不预装他人血液。配比来自资料转述，待核作者补充原帖；封装为一组独立分瓶，原料不含可重复领取的完整高阶特性。"
+price_pence = 240
+shelf_life_days = 30
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "pritz-harbor" }, { "kind" = "组织兑换", "target" = "faction-storms" }]
+
+[[materials]]
+id = "tyrant-relief-writ"
+name = "海上救援独占履约文书"
+role = "普通物品"
+description = "对应普利兹港、达米尔与拜亚姆救援工程的原始移交文书一份。盟约阶段消耗此件代表独占交付，历史凭据保留但不能再次兑付。"
+tradable = false
+channels = []
+
+[[formulas]]
+id = "tyrant-9"
+pathway = "tyrant"
+sequence = 9
+main = { "tyrant-9-main" = 1 }
+auxiliary = { "aux-tyrant-9-kit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "pritz-harbor" }, { "kind" = "组织兑换", "target" = "faction-storms" }]
+note = "主材料采用同序列非凡特性替代法；专属辅材的分项与规格见辅材包。配比依据资料转述，作者补充原帖待核；封装、渠道、价格和保存期为原创游戏化配方实施，不宣称已逐章验证。本阶不需要仪式。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "tyrant-8"
+pathway = "tyrant"
+sequence = 8
+main = { "tyrant-8-main" = 1 }
+auxiliary = { "aux-tyrant-8-kit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "pritz-harbor" }, { "kind" = "组织兑换", "target" = "faction-storms" }]
+note = "主材料采用同序列非凡特性替代法；专属辅材的分项与规格见辅材包。配比依据资料转述，作者补充原帖待核；封装、渠道、价格和保存期为原创游戏化配方实施，不宣称已逐章验证。本阶不需要仪式。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "tyrant-7"
+pathway = "tyrant"
+sequence = 7
+main = { "tyrant-7-main" = 1 }
+auxiliary = { "aux-tyrant-7-kit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "pritz-harbor" }, { "kind" = "组织兑换", "target" = "faction-storms" }]
+note = "主材料采用同序列非凡特性替代法；专属辅材的分项与规格见辅材包。配比依据资料转述，作者补充原帖待核；封装、渠道、价格和保存期为原创游戏化配方实施，不宣称已逐章验证。本阶不需要仪式。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "tyrant-6"
+pathway = "tyrant"
+sequence = 6
+main = { "tyrant-6-main" = 1 }
+auxiliary = { "aux-grain-spirit" = 1, "aux-storm-sand" = 1, "aux-fish-scale" = 2, "aux-distilled-water" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "pritz-harbor" }, { "kind" = "组织兑换", "target" = "faction-storms" }]
+note = "原创游戏化配方：本阶主材采用同序列非凡特性替代方案；原著已知生物方案为蓝影隼结晶羽毛六根、龙眼海雕眼珠一对，本包不重复投入。辅材尚未核实，暂用共享谷物酒精一瓶、雷雨滩砂一包、银色鱼鳞两片、蒸馏水一瓶。计量按共享条目封装，四种辅材为原创替代。本阶不需要仪式。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "tyrant-5"
+pathway = "tyrant"
+sequence = 5
+main = { "tyrant-5-main" = 1 }
+auxiliary = { "aux-tyrant-5-kit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "pritz-harbor" }, { "kind" = "组织兑换", "target" = "faction-storms" }]
+ritual = "tyrant-5-ritual"
+note = "主材料采用同序列非凡特性替代法；专属辅材的分项与规格见辅材包。配比依据资料转述，作者补充原帖待核；封装、渠道、价格和保存期为原创游戏化配方实施，不宣称已逐章验证。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "tyrant-4"
+pathway = "tyrant"
+sequence = 4
+main = { "tyrant-4-main" = 1 }
+auxiliary = { "aux-tyrant-4-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "tyrant-4-search" }, { "kind" = "死亡回收", "target" = "tyrant-4-recover" }]
+ritual = "tyrant-4-ritual"
+note = "主材料采用同序列非凡特性替代法；专属辅材的分项与规格见辅材包。配比依据资料转述，作者补充原帖待核；封装、渠道、价格和保存期为原创游戏化配方实施，不宣称已逐章验证。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "tyrant-3"
+pathway = "tyrant"
+sequence = 3
+main = { "tyrant-3-main" = 1 }
+auxiliary = { "aux-tyrant-3-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "tyrant-3-search" }, { "kind" = "死亡回收", "target" = "tyrant-3-recover" }]
+ritual = "tyrant-3-ritual"
+note = "主材料采用同序列非凡特性替代法；专属辅材的分项与规格见辅材包。配比依据资料转述，作者补充原帖待核；封装、渠道、价格和保存期为原创游戏化配方实施，不宣称已逐章验证。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "tyrant-2"
+pathway = "tyrant"
+sequence = 2
+main = { "tyrant-2-main" = 1 }
+auxiliary = { "aux-tyrant-2-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "tyrant-2-search" }, { "kind" = "死亡回收", "target" = "tyrant-2-recover" }]
+ritual = "tyrant-2-ritual"
+note = "主材料采用同序列非凡特性替代法；专属辅材的分项与规格见辅材包。配比依据资料转述，作者补充原帖待核；封装、渠道、价格和保存期为原创游戏化配方实施，不宣称已逐章验证。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "tyrant-1"
+pathway = "tyrant"
+sequence = 1
+main = { "tyrant-1-main" = 1 }
+auxiliary = { "aux-tyrant-1-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "tyrant-1-search" }, { "kind" = "死亡回收", "target" = "tyrant-1-recover" }]
+ritual = "tyrant-1-ritual"
+note = "主材料采用同序列非凡特性替代法；专属辅材的分项与规格见辅材包。配比依据资料转述，作者补充原帖待核；封装、渠道、价格和保存期为原创游戏化配方实施，不宣称已逐章验证。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "tyrant-0"
+pathway = "tyrant"
+sequence = 0
+main = { "tyrant-1-main" = 2, "tyrant-uniqueness" = 1 }
+auxiliary = { "aux-tyrant-0-kit" = 1 }
+channels = [{ "kind" = "死亡回收", "target" = "tyrant-crown-recovery" }]
+ritual = "tyrant-apotheosis"
+note = "主材料采用同序列非凡特性替代法；专属辅材的分项与规格见辅材包。配比依据资料转述，作者补充原帖待核；封装、渠道、价格和保存期为原创游戏化配方实施，不宣称已逐章验证。体内已有一份雷神，只再消耗两份；唯一性独立计入，绝不使用目录占位 tyrant-0-main。"
+kind = "魔药配方"
+
+[[projects]]
+id = "tyrant-4-search"
+name = "灾难主祭：海图勘查"
+category = "材料搜寻"
+description = "原创持有记录：灰脊沉船封存舱封存灰脊号船长艾伦已凝聚、已分离的一份灾难主祭特性。海图勘查与另一渠道争取同一实例。原主已故，不为发放材料杀死现有人物；取得后以交付标记关闭两条路线。"
+pathway = "tyrant"
+entry = { "sequence_at_most" = 5, "locations" = ["bayam"], "flags_none" = ["暴君：4阶首份已交付"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "锁定同一具名实例"
+days = 1
+text = "核对灰脊沉船封存舱的封存编号和灰脊号船长艾伦的终结记录；不把遗迹投影记作实体。"
+completion = [{ "clues" = ["暴君4：灰脊沉船封存舱为本次唯一目标"], "knowledge" = { "tyrant-4" = "完整未鉴定" } }]
+
+[[projects.stages]]
+name = "准备回收与保管"
+days = 7
+text = "购买封存用具并核实通路；这笔费用只支付准备劳动，不购买或生成高阶特性。"
+upfront = { "cash" = 120 }
+start = { "flags_none" = ["暴君：4阶首份已交付"] }
+
+[[projects.stages]]
+name = "解除遗留的局部阻碍"
+days = 1
+text = "沿勘定海图避开残余电流，解除封存舱外层机关；挑战的是遗留障碍，不是以低位检定击杀高位主体。"
+start = { "flags_none" = ["暴君：4阶首份已交付"] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "失控负荷" = 80 }, "heat" = 10, "clues" = ["海图勘查受阻：同一封存实例仍由灰脊沉船封存舱保管"] }]
+
+[[projects.stages]]
+name = "按编号移交一份"
+days = 1
+text = "从灰脊沉船封存舱移交唯一的目标份额；交付后原封存位空置，不再产生额外死亡掉落。"
+start = { "flags_none" = ["暴君：4阶首份已交付"] }
+completion = [{ "set_flags" = ["暴君：4阶首份已交付"], "add_items" = { "tyrant-4-main" = 1 }, "knowledge" = { "tyrant-4" = "已验证" } }]
+
+[[projects]]
+id = "tyrant-4-recover"
+name = "灾难主祭：死亡记录追索"
+category = "材料搜寻"
+description = "原创持有记录：灰脊沉船封存舱封存灰脊号船长艾伦已凝聚、已分离的一份灾难主祭特性。死亡记录追索与另一渠道争取同一实例。原主已故，不为发放材料杀死现有人物；取得后以交付标记关闭两条路线。"
+pathway = "tyrant"
+entry = { "sequence_at_most" = 5, "locations" = ["bayam"], "flags_none" = ["暴君：4阶首份已交付"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "锁定同一具名实例"
+days = 1
+text = "核对灰脊沉船封存舱的封存编号和灰脊号船长艾伦的终结记录；不把遗迹投影记作实体。"
+completion = [{ "clues" = ["暴君4：灰脊沉船封存舱为本次唯一目标"], "knowledge" = { "tyrant-4" = "完整未鉴定" } }]
+
+[[projects.stages]]
+name = "准备回收与保管"
+days = 7
+text = "购买封存用具并核实通路；这笔费用只支付准备劳动，不购买或生成高阶特性。"
+upfront = { "cash" = 120 }
+start = { "flags_none" = ["暴君：4阶首份已交付"] }
+
+[[projects.stages]]
+name = "解除遗留的局部阻碍"
+days = 1
+text = "依照原主死亡与凝聚记录找到移交封条，核实遗体和特性没有重复占有；若记录相矛盾，停止回收。"
+start = { "flags_none" = ["暴君：4阶首份已交付"] }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "失控负荷" = 80 }, "heat" = 0, "clues" = ["死亡记录追索受阻：同一封存实例仍由灰脊沉船封存舱保管"] }]
+
+[[projects.stages]]
+name = "按编号移交一份"
+days = 1
+text = "从灰脊沉船封存舱移交唯一的目标份额；交付后原封存位空置，不再产生额外死亡掉落。"
+start = { "flags_none" = ["暴君：4阶首份已交付"] }
+completion = [{ "set_flags" = ["暴君：4阶首份已交付"], "add_items" = { "tyrant-4-main" = 1 }, "knowledge" = { "tyrant-4" = "已验证" } }]
+
+[[projects]]
+id = "tyrant-3-search"
+name = "海王：海图勘查"
+category = "材料搜寻"
+description = "原创持有记录：黯礁海塔封存室封存黯礁祭司维斯已凝聚、已分离的一份海王特性。海图勘查与另一渠道争取同一实例。原主已故，不为发放材料杀死现有人物；取得后以交付标记关闭两条路线。"
+pathway = "tyrant"
+entry = { "sequence_at_most" = 4, "locations" = ["damir"], "flags_none" = ["暴君：3阶首份已交付"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "锁定同一具名实例"
+days = 1
+text = "核对黯礁海塔封存室的封存编号和黯礁祭司维斯的终结记录；不把遗迹投影记作实体。"
+completion = [{ "clues" = ["暴君3：黯礁海塔封存室为本次唯一目标"], "knowledge" = { "tyrant-3" = "完整未鉴定" } }]
+
+[[projects.stages]]
+name = "准备回收与保管"
+days = 7
+text = "购买封存用具并核实通路；这笔费用只支付准备劳动，不购买或生成高阶特性。"
+upfront = { "cash" = 120 }
+start = { "flags_none" = ["暴君：3阶首份已交付"] }
+
+[[projects.stages]]
+name = "解除遗留的局部阻碍"
+days = 1
+text = "沿勘定海图避开残余电流，解除封存舱外层机关；挑战的是遗留障碍，不是以低位检定击杀高位主体。"
+start = { "flags_none" = ["暴君：3阶首份已交付"] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "失控负荷" = 80 }, "heat" = 10, "clues" = ["海图勘查受阻：同一封存实例仍由黯礁海塔封存室保管"] }]
+
+[[projects.stages]]
+name = "按编号移交一份"
+days = 1
+text = "从黯礁海塔封存室移交唯一的目标份额；交付后原封存位空置，不再产生额外死亡掉落。"
+start = { "flags_none" = ["暴君：3阶首份已交付"] }
+completion = [{ "set_flags" = ["暴君：3阶首份已交付"], "add_items" = { "tyrant-3-main" = 1 }, "knowledge" = { "tyrant-3" = "已验证" } }]
+
+[[projects]]
+id = "tyrant-3-recover"
+name = "海王：死亡记录追索"
+category = "材料搜寻"
+description = "原创持有记录：黯礁海塔封存室封存黯礁祭司维斯已凝聚、已分离的一份海王特性。死亡记录追索与另一渠道争取同一实例。原主已故，不为发放材料杀死现有人物；取得后以交付标记关闭两条路线。"
+pathway = "tyrant"
+entry = { "sequence_at_most" = 4, "locations" = ["damir"], "flags_none" = ["暴君：3阶首份已交付"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "锁定同一具名实例"
+days = 1
+text = "核对黯礁海塔封存室的封存编号和黯礁祭司维斯的终结记录；不把遗迹投影记作实体。"
+completion = [{ "clues" = ["暴君3：黯礁海塔封存室为本次唯一目标"], "knowledge" = { "tyrant-3" = "完整未鉴定" } }]
+
+[[projects.stages]]
+name = "准备回收与保管"
+days = 7
+text = "购买封存用具并核实通路；这笔费用只支付准备劳动，不购买或生成高阶特性。"
+upfront = { "cash" = 120 }
+start = { "flags_none" = ["暴君：3阶首份已交付"] }
+
+[[projects.stages]]
+name = "解除遗留的局部阻碍"
+days = 1
+text = "依照原主死亡与凝聚记录找到移交封条，核实遗体和特性没有重复占有；若记录相矛盾，停止回收。"
+start = { "flags_none" = ["暴君：3阶首份已交付"] }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "失控负荷" = 80 }, "heat" = 0, "clues" = ["死亡记录追索受阻：同一封存实例仍由黯礁海塔封存室保管"] }]
+
+[[projects.stages]]
+name = "按编号移交一份"
+days = 1
+text = "从黯礁海塔封存室移交唯一的目标份额；交付后原封存位空置，不再产生额外死亡掉落。"
+start = { "flags_none" = ["暴君：3阶首份已交付"] }
+completion = [{ "set_flags" = ["暴君：3阶首份已交付"], "add_items" = { "tyrant-3-main" = 1 }, "knowledge" = { "tyrant-3" = "已验证" } }]
+
+[[projects]]
+id = "tyrant-2-search"
+name = "天灾：海图勘查"
+category = "材料搜寻"
+description = "原创持有记录：沉雷石棺封存沉雷守望者伊莱已凝聚、已分离的一份天灾特性。海图勘查与另一渠道争取同一实例。原主已故，不为发放材料杀死现有人物；取得后以交付标记关闭两条路线。"
+pathway = "tyrant"
+entry = { "sequence_at_most" = 3, "locations" = ["bayam"], "flags_none" = ["暴君：2阶首份已交付"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "锁定同一具名实例"
+days = 1
+text = "核对沉雷石棺的封存编号和沉雷守望者伊莱的终结记录；不把遗迹投影记作实体。"
+completion = [{ "clues" = ["暴君2：沉雷石棺为本次唯一目标"], "knowledge" = { "tyrant-2" = "完整未鉴定" } }]
+
+[[projects.stages]]
+name = "准备回收与保管"
+days = 7
+text = "购买封存用具并核实通路；这笔费用只支付准备劳动，不购买或生成高阶特性。"
+upfront = { "cash" = 120 }
+start = { "flags_none" = ["暴君：2阶首份已交付"] }
+
+[[projects.stages]]
+name = "解除遗留的局部阻碍"
+days = 1
+text = "沿勘定海图避开残余电流，解除封存舱外层机关；挑战的是遗留障碍，不是以低位检定击杀高位主体。"
+start = { "flags_none" = ["暴君：2阶首份已交付"] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 80 }, "heat" = 10, "clues" = ["海图勘查受阻：同一封存实例仍由沉雷石棺保管"] }]
+
+[[projects.stages]]
+name = "按编号移交一份"
+days = 1
+text = "从沉雷石棺移交唯一的目标份额；交付后原封存位空置，不再产生额外死亡掉落。"
+start = { "flags_none" = ["暴君：2阶首份已交付"] }
+completion = [{ "set_flags" = ["暴君：2阶首份已交付"], "add_items" = { "tyrant-2-main" = 1 }, "knowledge" = { "tyrant-2" = "已验证" } }]
+
+[[projects]]
+id = "tyrant-2-recover"
+name = "天灾：死亡记录追索"
+category = "材料搜寻"
+description = "原创持有记录：沉雷石棺封存沉雷守望者伊莱已凝聚、已分离的一份天灾特性。死亡记录追索与另一渠道争取同一实例。原主已故，不为发放材料杀死现有人物；取得后以交付标记关闭两条路线。"
+pathway = "tyrant"
+entry = { "sequence_at_most" = 3, "locations" = ["bayam"], "flags_none" = ["暴君：2阶首份已交付"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "锁定同一具名实例"
+days = 1
+text = "核对沉雷石棺的封存编号和沉雷守望者伊莱的终结记录；不把遗迹投影记作实体。"
+completion = [{ "clues" = ["暴君2：沉雷石棺为本次唯一目标"], "knowledge" = { "tyrant-2" = "完整未鉴定" } }]
+
+[[projects.stages]]
+name = "准备回收与保管"
+days = 7
+text = "购买封存用具并核实通路；这笔费用只支付准备劳动，不购买或生成高阶特性。"
+upfront = { "cash" = 120 }
+start = { "flags_none" = ["暴君：2阶首份已交付"] }
+
+[[projects.stages]]
+name = "解除遗留的局部阻碍"
+days = 1
+text = "依照原主死亡与凝聚记录找到移交封条，核实遗体和特性没有重复占有；若记录相矛盾，停止回收。"
+start = { "flags_none" = ["暴君：2阶首份已交付"] }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 80 }, "heat" = 0, "clues" = ["死亡记录追索受阻：同一封存实例仍由沉雷石棺保管"] }]
+
+[[projects.stages]]
+name = "按编号移交一份"
+days = 1
+text = "从沉雷石棺移交唯一的目标份额；交付后原封存位空置，不再产生额外死亡掉落。"
+start = { "flags_none" = ["暴君：2阶首份已交付"] }
+completion = [{ "set_flags" = ["暴君：2阶首份已交付"], "add_items" = { "tyrant-2-main" = 1 }, "knowledge" = { "tyrant-2" = "已验证" } }]
+
+[[projects]]
+id = "tyrant-1-search"
+name = "雷神：海图勘查"
+category = "材料搜寻"
+description = "原创架空后续：列奥德罗的三份雷神均已在神战第五步移入黑夜与大地盟军海上封存舰。海图勘查只领取其中编号甲的一份，另两份留待王冠交接；两条渠道共用首份交付标记，不能当作两份特性。"
+pathway = "tyrant"
+entry = { "sequence_at_most" = 2, "locations" = ["pritz-harbor"], "flags_none" = ["暴君：1阶首份已交付"], "credentials_all" = ["暴君：神战组成清点完成"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "锁定同一具名实例"
+days = 1
+text = "核对黑夜与大地盟军海上封存舰的封存编号和风暴之主列奥德罗的终结记录；不把遗迹投影记作实体。"
+completion = [{ "clues" = ["暴君1：黑夜与大地盟军海上封存舰为本次唯一目标"], "knowledge" = { "tyrant-1" = "完整未鉴定" } }]
+
+[[projects.stages]]
+name = "准备回收与保管"
+days = 7
+text = "购买封存用具并核实通路；这笔费用只支付准备劳动，不购买或生成高阶特性。"
+upfront = { "cash" = 120 }
+start = { "flags_none" = ["暴君：1阶首份已交付"] }
+
+[[projects.stages]]
+name = "解除遗留的局部阻碍"
+days = 1
+text = "沿勘定海图避开残余电流，解除封存舱外层机关；挑战的是遗留障碍，不是以低位检定击杀高位主体。"
+start = { "flags_none" = ["暴君：1阶首份已交付"] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 80 }, "heat" = 10, "clues" = ["海图勘查受阻：同一封存实例仍由黑夜与大地盟军海上封存舰保管"] }]
+
+[[projects.stages]]
+name = "按编号移交一份"
+days = 1
+text = "从黑夜与大地盟军海上封存舰移交唯一的目标份额；交付后原封存位空置，不再产生额外死亡掉落。"
+start = { "flags_none" = ["暴君：1阶首份已交付"] }
+completion = [{ "set_flags" = ["暴君：1阶首份已交付"], "add_items" = { "tyrant-1-main" = 1 }, "knowledge" = { "tyrant-1" = "已验证" } }]
+
+[[projects]]
+id = "tyrant-1-recover"
+name = "雷神：死亡记录追索"
+category = "材料搜寻"
+description = "原创架空后续：列奥德罗的三份雷神均已在神战第五步移入黑夜与大地盟军海上封存舰。死亡记录追索只领取其中编号甲的一份，另两份留待王冠交接；两条渠道共用首份交付标记，不能当作两份特性。"
+pathway = "tyrant"
+entry = { "sequence_at_most" = 2, "locations" = ["pritz-harbor"], "flags_none" = ["暴君：1阶首份已交付"], "credentials_all" = ["暴君：神战组成清点完成"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "锁定同一具名实例"
+days = 1
+text = "核对黑夜与大地盟军海上封存舰的封存编号和风暴之主列奥德罗的终结记录；不把遗迹投影记作实体。"
+completion = [{ "clues" = ["暴君1：黑夜与大地盟军海上封存舰为本次唯一目标"], "knowledge" = { "tyrant-1" = "完整未鉴定" } }]
+
+[[projects.stages]]
+name = "准备回收与保管"
+days = 7
+text = "购买封存用具并核实通路；这笔费用只支付准备劳动，不购买或生成高阶特性。"
+upfront = { "cash" = 120 }
+start = { "flags_none" = ["暴君：1阶首份已交付"] }
+
+[[projects.stages]]
+name = "解除遗留的局部阻碍"
+days = 1
+text = "依照原主死亡与凝聚记录找到移交封条，核实遗体和特性没有重复占有；若记录相矛盾，停止回收。"
+start = { "flags_none" = ["暴君：1阶首份已交付"] }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 80 }, "heat" = 0, "clues" = ["死亡记录追索受阻：同一封存实例仍由黑夜与大地盟军海上封存舰保管"] }]
+
+[[projects.stages]]
+name = "按编号移交一份"
+days = 1
+text = "从黑夜与大地盟军海上封存舰移交唯一的目标份额；交付后原封存位空置，不再产生额外死亡掉落。"
+start = { "flags_none" = ["暴君：1阶首份已交付"] }
+completion = [{ "set_flags" = ["暴君：1阶首份已交付"], "add_items" = { "tyrant-1-main" = 1 }, "knowledge" = { "tyrant-1" = "已验证" } }]
+
+[[projects]]
+id = "tyrant-4-reagents"
+name = "灾难主祭辅材核验"
+category = "材料搜寻"
+description = "原创渠道与持有记录：灰脊沉船封存舱保留的惩罚之鲸与漩涡恐惧兽检材、精灵之泉水封瓶及船长艾伦的遗发。逐项核验数量、原主及封存，资料中文译名待核。辅材不得作为另一份完整主特性领取。"
+pathway = "tyrant"
+entry = { "sequence_at_most" = 5, "flags_none" = ["暴君：4阶辅材已领"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "对照清单追索封存来源"
+days = 7
+text = "灰脊沉船封存舱保留的惩罚之鲸与漩涡恐惧兽检材、精灵之泉水封瓶及船长艾伦的遗发；逐项登记缺项，不能以现金直接宣布稀有媒介已存在。"
+upfront = { "cash" = 120 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 10 }, "clues" = ["辅材核验失败，仍需查验同一封存来源。"] }]
+
+[[projects.stages]]
+name = "取得封存分瓶与调配记录"
+days = 1
+text = "移交已核验的专属媒介，专用封存使其不按普通易腐物处理；调配时仍须验纯。"
+completion = [{ "add_items" = { "aux-tyrant-4-kit" = 1 }, "knowledge" = { "tyrant-4" = "已验证" }, "set_flags" = ["暴君：4阶辅材已领"] }]
+
+[[projects]]
+id = "tyrant-3-reagents"
+name = "海王辅材核验"
+category = "材料搜寻"
+description = "原创渠道与持有记录：黯礁海塔封存室保管的绿翼之王检材、巨蟒牙、鱼卵混合物和当地海神小像。逐项核验数量、原主及封存，资料中文译名待核。辅材不得作为另一份完整主特性领取。"
+pathway = "tyrant"
+entry = { "sequence_at_most" = 4, "flags_none" = ["暴君：3阶辅材已领"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "对照清单追索封存来源"
+days = 7
+text = "黯礁海塔封存室保管的绿翼之王检材、巨蟒牙、鱼卵混合物和当地海神小像；逐项登记缺项，不能以现金直接宣布稀有媒介已存在。"
+upfront = { "cash" = 120 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 10 }, "clues" = ["辅材核验失败，仍需查验同一封存来源。"] }]
+
+[[projects.stages]]
+name = "取得封存分瓶与调配记录"
+days = 1
+text = "移交已核验的专属媒介，专用封存使其不按普通易腐物处理；调配时仍须验纯。"
+completion = [{ "add_items" = { "aux-tyrant-3-kit" = 1 }, "knowledge" = { "tyrant-3" = "已验证" }, "set_flags" = ["暴君：3阶辅材已领"] }]
+
+[[projects]]
+id = "tyrant-2-reagents"
+name = "天灾辅材核验"
+category = "材料搜寻"
+description = "原创渠道与持有记录：沉雷石棺附属档案保管的灾难遗物、天灾血样、精灵祖树叶及千名死者独立遗发封袋。逐项核验数量、原主及封存，资料中文译名待核。辅材不得作为另一份完整主特性领取。"
+pathway = "tyrant"
+entry = { "sequence_at_most" = 3, "flags_none" = ["暴君：2阶辅材已领"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "对照清单追索封存来源"
+days = 7
+text = "沉雷石棺附属档案保管的灾难遗物、天灾血样、精灵祖树叶及千名死者独立遗发封袋；逐项登记缺项，不能以现金直接宣布稀有媒介已存在。"
+upfront = { "cash" = 120 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 10 }, "clues" = ["辅材核验失败，仍需查验同一封存来源。"] }]
+
+[[projects.stages]]
+name = "取得封存分瓶与调配记录"
+days = 1
+text = "移交已核验的专属媒介，专用封存使其不按普通易腐物处理；调配时仍须验纯。"
+completion = [{ "add_items" = { "aux-tyrant-2-kit" = 1 }, "knowledge" = { "tyrant-2" = "已验证" }, "set_flags" = ["暴君：2阶辅材已领"] }]
+
+[[projects]]
+id = "tyrant-1-reagents"
+name = "雷神辅材核验"
+category = "材料搜寻"
+description = "原创渠道与持有记录：神战盟军封存的星界雷痕、已终结倒吊人天使残留；噩梦沼泽石由原创低阶勘探组远离高位主体回收。逐项核验数量、原主及封存，资料中文译名待核。辅材不得作为另一份完整主特性领取。"
+pathway = "tyrant"
+entry = { "sequence_at_most" = 2, "flags_none" = ["暴君：1阶辅材已领"], "credentials_all" = ["暴君：双神海上盟约"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "对照清单追索封存来源"
+days = 7
+text = "神战盟军封存的星界雷痕、已终结倒吊人天使残留；噩梦沼泽石由原创低阶勘探组远离高位主体回收；逐项登记缺项，不能以现金直接宣布稀有媒介已存在。"
+upfront = { "cash" = 120 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 10 }, "clues" = ["辅材核验失败，仍需查验同一封存来源。"] }]
+
+[[projects.stages]]
+name = "取得封存分瓶与调配记录"
+days = 1
+text = "移交已核验的专属媒介，专用封存使其不按普通易腐物处理；调配时仍须验纯。"
+completion = [{ "add_items" = { "aux-tyrant-1-kit" = 1 }, "knowledge" = { "tyrant-1" = "已验证" }, "set_flags" = ["暴君：1阶辅材已领"] }]
+
+[[projects]]
+id = "tyrant-crown-recovery"
+name = "三份与一件：王冠交接"
+category = "材料搜寻"
+description = "原创架空移交：黑夜与大地盟军封存舰保管列奥德罗神战遗留。甲份已由首份材料项目交付并用于序列一；本项目只交付乙、丙两份雷神和同一件暴君唯一性，以及原主体神血。不可重领，不创造序列零特性。"
+pathway = "tyrant"
+entry = { "pathways" = ["tyrant"], "sequence_at_most" = 1, "sequence_at_least" = 1, "credentials_all" = ["暴君：神战组成清点完成"], "flags_all" = ["暴君：1阶首份已交付"], "flags_none" = ["暴君：王冠组成已交付"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "核对体内份额与托管清单"
+days = 1
+text = "确认晋升者已经容纳甲份雷神，乙、丙及唯一性仍在盟军托管；不要求先成神或先拥有其余两份。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "clues" = ["托管核对未完成：组成仍留在盟军封存舰。"] }]
+
+[[projects.stages]]
+name = "交接余下两份与唯一性"
+days = 1
+text = "解除盟军封存并逐件交接，神血单独封装。接管不是容纳；后续仍需成神仪式与服药风险裁决。"
+completion = [{ "add_items" = { "tyrant-1-main" = 2, "tyrant-uniqueness" = 1, "aux-tyrant-0-kit" = 1 }, "knowledge" = { "tyrant-0" = "已验证" }, "set_flags" = ["暴君：王冠组成已交付"], "unlock_projects" = ["tyrant-apotheosis"] }]
+credential = "暴君：三份与唯一性已核对"
+
+[[projects]]
+id = "tyrant-5-ritual"
+name = "奥布尼斯腹中的回声"
+category = "晋升仪式"
+description = "资料支持的核心是在奥布尼斯腹内服用海洋歌者魔药，使海洋之声被筛选、自己的歌声回返。寻找和接近方式为原创游戏化；不以普通鲸鱼、空洞或陆地回音替代。"
+pathway = "tyrant"
+entry = { "sequence_at_most" = 6 }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "追踪奥布尼斯而非普通鲸群"
+days = 7
+text = "核对吞吐海流与胃壁黏液的特征，在达米尔外海追踪一头真实奥布尼斯。"
+start = { "locations" = ["damir"] }
+upfront = { "cash" = 120 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 10 }, "clues" = ["未接近目标，奥布尼斯仍在达米尔外海。"] }]
+
+[[projects.stages]]
+name = "布置腹内进入与脱离路线"
+days = 1
+text = "服药地点固定在活体奥布尼斯腹中，备好返声位置与撤离绳。不是杀死它再使用空壳。"
+upfront = { "spirituality" = 8 }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "生命" = -10, "疲劳" = 10 } }]
+
+[[projects.stages]]
+name = "保持腹内回声环境"
+days = 1
+text = "进入腹内，以歌声确认回返路径；下一次服药须在此环境中进行，饮用和晋升不由本阶段自动完成。"
+uninterruptible = true
+start = { "items_all" = ["tyrant-5-main"] }
+credential = "暴君：奥布尼斯返声位"
+completion = [{ "knowledge" = { "tyrant-5" = "已验证" } }]
+failure = [{ "stats" = { "生命" = -15, "失控负荷" = 200 } }]
+
+[[projects]]
+id = "tyrant-4-ritual"
+name = "震潮交叠之地"
+category = "晋升仪式"
+description = "资料支持核心：制造地震与海啸，在两种灾难交叠的环境里服药直至晋升结束。具体选址、协作与控制方法为原创游戏化，不把普通风浪写成地震海啸。"
+pathway = "tyrant"
+entry = { "sequence_at_most" = 5 }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "选择远离聚落的实际断层"
+days = 7
+text = "测绘达米尔外海的断层与潮汐盆地，清空作业船；不以撤离证明代替必须发生的灾难。"
+start = { "locations" = ["damir"] }
+upfront = { "cash" = 240 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 10 } }]
+
+[[projects.stages]]
+name = "以声浪和破裂岩层引发震潮"
+days = 1
+text = "利用海洋歌者的声波扰动已不稳定的断层，地震引发真实海啸；这是原创触发方案，规模不能由费用直接替代。"
+upfront = { "spirituality" = 15 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+completion = [{ "region_state" = { "供应" = -3, "秩序" = -2 }, "stats" = { "人性" = -1 } }]
+failure = [{ "stats" = { "生命" = -20, "失控负荷" = 200 } }]
+start = { "abilities_any" = ["海洋之歌"] }
+
+[[projects.stages]]
+name = "在震潮中保持服药位置"
+days = 1
+text = "将主材与辅材移入震潮交叠区，留在其中直至实际服药完成。项目只提供这个仪式条件，不以筹备成功代替晋升。"
+start = { "items_all" = ["tyrant-4-main"] }
+uninterruptible = true
+credential = "暴君：震潮交叠位"
+completion = [{ "knowledge" = { "tyrant-4" = "已验证" } }]
+failure = [{ "stats" = { "生命" = -20, "失控负荷" = 250 } }]
+
+[[projects]]
+id = "tyrant-3-ritual"
+name = "从海底升起的王塔"
+category = "晋升仪式"
+description = "作者补充转述待核：选定一片海域，凭自身力量建造由海底伸出海面的石塔，并降服方圆三百海里内全部强大生物。海域与生物名册为原创，不缩小范围或用搭棚代替石塔。"
+pathway = "tyrant"
+entry = { "sequence_at_most" = 4 }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "测绘三百海里海域"
+days = 14
+text = "在拜亚姆外海登记海底地形与范围内强大生物：灰鳍母兽、环礁长蛇和暮潮巨章（原创）；重复巡测确认没有漏登。"
+start = { "locations" = ["bayam"] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 10 } }]
+
+[[projects.stages]]
+name = "以自己的力量筑起海塔"
+days = 30
+text = "搬运海底石块，以自身风暴与水流建成从海床连续伸到海面的石塔；外援不能代劳主体工程。"
+daily = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 80 }
+failure = [{ "stats" = { "生命" = -15, "失控负荷" = 120 } }]
+start = { "abilities_any" = ["灾难调度"] }
+
+[[projects.stages]]
+name = "逐个降服海域内强大生物"
+days = 30
+text = "压服名册上的全部强大生物，核实其接受你的实际统辖；杀死一只便宣布整片海域臣服不成立。"
+daily = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 100 }
+failure = [{ "stats" = { "生命" = -20, "失控负荷" = 200 } }]
+start = { "abilities_any" = ["灾难调度"] }
+
+[[projects.stages]]
+name = "复核石塔与统辖持续成立"
+days = 1
+text = "巡查石塔仍连接海底与海面、三百海里范围内名册齐全且臣服仍有效，保持现场供后续服药。"
+start = { "items_all" = ["tyrant-3-main"] }
+credential = "暴君：三百海里海塔"
+completion = [{ "knowledge" = { "tyrant-3" = "已验证" } }]
+
+[[projects]]
+id = "tyrant-2-ritual"
+name = "百万人的灾与止息"
+category = "晋升仪式"
+description = "作者补充转述待核：只靠自身力量引发影响至少百万人的天灾，在人们恐惧和绝望达到高峰时现身，再只靠自身力量终止。保留残酷规模及人性、地区代价；不以普通救援或借神力冒充本仪式。"
+pathway = "tyrant"
+entry = { "sequence_at_most" = 3 }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "核定实际影响范围"
+days = 14
+text = "核对罗思德海岸与岛链百万居民的既有聚落，测绘潮灾传播；这不是先发一百万人的锚群奖励。"
+start = { "locations" = ["bayam"] }
+upfront = { "cash" = 240 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 12 } }]
+
+[[projects.stages]]
+name = "独力引发百万规模潮灾"
+days = 1
+text = "凭自己海王的海流与风暴力量触发覆盖已登记百万居民的潮灾。真实住区和交通受损，失败及死亡不能由后续平息撤销。"
+upfront = { "spirituality" = 25 }
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 100 }
+completion = [{ "region_state" = { "秩序" = -20, "供应" = -25 }, "stats" = { "人性" = -10, "失控负荷" = 300 }, "heat" = 20 }]
+failure = [{ "region_state" = { "秩序" = -10, "供应" = -15 }, "stats" = { "生命" = -25, "失控负荷" = 500 } }]
+start = { "abilities_any" = ["海域支配"] }
+
+[[projects.stages]]
+name = "在恐惧绝望顶点现身并独力止灾"
+days = 1
+text = "在实际人群最恐惧时现身，用自己的力量中止潮灾；外援仅可事后救治，不能代替触发或停止天灾。"
+uninterruptible = true
+upfront = { "spirituality" = 25 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 100 }
+completion = [{ "region_state" = { "秩序" = 3 }, "credentials" = ["暴君：百万天灾已独力止息"] }]
+failure = [{ "region_state" = { "秩序" = -15, "供应" = -15 }, "stats" = { "生命" = -35, "人性" = -8, "失控负荷" = 800 } }]
+start = { "abilities_any" = ["海域支配"] }
+
+[[projects.stages]]
+name = "带着后果完成仪式核验"
+days = 1
+text = "确认造灾与止灾均由自己完成，不把被迫恐惧的人自动登记为稳定锚；既成损失保留。"
+start = { "credentials_all" = ["暴君：百万天灾已独力止息"], "items_all" = ["tyrant-2-main"] }
+completion = [{ "knowledge" = { "tyrant-2" = "已验证" } }]
+credential = "暴君：天灾仪式核验"
+
+[[projects]]
+id = "tyrant-1-ritual"
+name = "三次晋升中的断雷"
+category = "晋升仪式"
+description = "作者补充转述待核：寻找并利用闪电，破坏至少三场序列二天使晋升序列一的真实仪式，相邻全知全能组效果更佳。本线三个竞争者及窗口为原创架空，均为已举行的真实晋升准备，不以演习代替；中断序列零仪式可抵全数的备选事实待核，本包不借此绕过三次。"
+pathway = "tyrant"
+entry = { "sequence_at_most" = 2 }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "核实三个竞争者及其真实仪式"
+days = 14
+text = "原创天使竞争者：白塔的赫伦、倒吊人的泽洛、太阳的阿西姆。各自持有目标序列一资源并准备晋升；这里只登记他们，不发放其特性，也不更改对应途径全局库存。"
+upfront = { "cash" = 240 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "clues" = ["晋升准备真实性未获核实，禁止以普通仪式冒充。"] }]
+
+[[projects.stages]]
+name = "第1次以闪电打断"
+days = 7
+text = "在赫伦的观测祭场开始实际晋升准备时，亲自引导闪电毁坏不可替代的仪式媒介；目标确实失去继续仪式的条件，失败不计数。"
+upfront = { "spirituality" = 20 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 100 }
+completion = [{ "heat" = 10, "stats" = { "人性" = -1 } }]
+failure = [{ "stats" = { "生命" = -20, "失控负荷" = 250 } }]
+credential = "暴君：断雷第1场"
+start = { "abilities_any" = ["天灾降临"] }
+
+[[projects.stages]]
+name = "第2次以闪电打断"
+days = 7
+text = "在泽洛的倒悬祭坛开始实际晋升准备时，亲自引导闪电毁坏不可替代的仪式媒介；目标确实失去继续仪式的条件，失败不计数。"
+upfront = { "spirituality" = 20 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 100 }
+completion = [{ "heat" = 10, "stats" = { "人性" = -1 } }]
+failure = [{ "stats" = { "生命" = -20, "失控负荷" = 250 } }]
+credential = "暴君：断雷第2场"
+start = { "abilities_any" = ["天灾降临"] }
+
+[[projects.stages]]
+name = "第3次以闪电打断"
+days = 7
+text = "在阿西姆的日轮圣堂开始实际晋升准备时，亲自引导闪电毁坏不可替代的仪式媒介；目标确实失去继续仪式的条件，失败不计数。"
+upfront = { "spirituality" = 20 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 100 }
+completion = [{ "heat" = 10, "stats" = { "人性" = -1 } }]
+failure = [{ "stats" = { "生命" = -20, "失控负荷" = 250 } }]
+credential = "暴君：断雷第3场"
+start = { "abilities_any" = ["天灾降临"] }
+
+[[projects.stages]]
+name = "核对三场独立中断"
+days = 1
+text = "逐场核对不同主体、不同仪式和闪电造成的真实中断，不重复计算同一场；服药另行结算。"
+start = { "credentials_all" = ["暴君：断雷第1场", "暴君：断雷第2场", "暴君：断雷第3场"] }
+completion = [{ "knowledge" = { "tyrant-1" = "已验证" } }]
+credential = "暴君：三场断雷核验"
+
+[[projects]]
+id = "tyrant-sea-relief"
+name = "三港航路救援"
+category = "锚群建立"
+description = "原创庇护项目。针对三港已经存在的灾后船员与港民组织拖救、转运和安置；服务对象与强迫恐惧的成神仪式群众分开。产出独占履约文书，用于争取高位盟军。"
+pathway = "tyrant"
+entry = { "sequence_at_most" = 4, "flags_none" = ["暴君：三港救援已完成"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "明确救援主体与安置对象"
+days = 7
+text = "从普利兹港联系乔纳·佩恩，登记受灾船员、失联船只和达米尔中转点，黑夜教会与大地教会负责陆地接收。"
+start = { "locations" = ["pritz-harbor"] }
+completion = [{ "clues" = ["三港救援：普利兹港受困船员、达米尔补给船、拜亚姆沿岸住户。"] }]
+
+[[projects.stages]]
+name = "执行连续海上庇护"
+days = 30
+text = "实际护送补给并开放撤离航道，先支付一半救援费用，完成时结清另一半；不会由一场宣言产生服务成果。"
+upfront = { "cash" = 12000 }
+final = { "cash" = 12000 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 15 }, "faction_trust" = { "faction-evernight" = -3 } }]
+
+[[projects.stages]]
+name = "核验持续独立认同"
+days = 7
+text = "在受救者中核实一千名普利兹港住户的自愿认同，发放一次性履约原件；同一群体不得靠重启项目增殖。"
+start = { "locations" = ["pritz-harbor"] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "clues" = ["庇护已发生，但稳定认同尚未核实，不登记新的锚。"] }]
+completion = [{ "add_items" = { "tyrant-relief-writ" = 1 }, "set_flags" = ["暴君：三港救援已完成"], "anchor_people" = 1000, "faction_trust" = { "faction-evernight" = 25, "faction-earth" = 20 }, "npc" = "npc-azik", "trust" = 25 }]
+credential = "暴君：三港救援履约"
+
+[[projects]]
+id = "tyrant-throne"
+name = "暴君神位争夺：庇护航路"
+category = "神位争夺"
+description = "按第七篇固定六步：海域圣物溯源、封海依赖、救援换盟军、真实高位支持解除封海、清点交付、庇护航路窗口。列奥德罗开局在位。后续两位真神结盟并使其陨落属于原创架空历史，不把原著人物改成无动机赠送材料者。盟约交换避难港自由与海域互不侵犯，资源由盟军暂存，违约或被第三方夺取时停链。"
+pathway = "tyrant"
+entry = { "sequence_at_most" = 4 }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["神位空缺：tyrant"] }]
+
+[[projects.stages]]
+name = "一：从海域圣物追溯份额"
+days = 7
+text = "三份雷神和唯一性均归列奥德罗，圣物没有额外组成。两条调查渠道共用这份记录。"
+event = "tyrant-throne-step-1"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+credential = "暴君：四项所有权确证"
+failure = [{ "clues" = ["圣物溯源失败，保留两条调查渠道，不生成资源。"] }]
+
+[[projects.stages]]
+name = "二：查明控制航路的高位依赖"
+days = 7
+text = "核实三处节点与神性指令的依赖；节点破坏仅创造盟军可用接口，不让凡人凭破坏圣物弑神。"
+start = { "credentials_all" = ["暴君：四项所有权确证"] }
+event = "tyrant-throne-step-2"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+credential = "暴君：封海依赖已证"
+failure = [{ "stats" = { "疲劳" = 10 }, "clues" = ["封海调度依据不充分，必须继续核对真实航路记录。"] }]
+
+[[projects.stages]]
+name = "三：用海上救援成果争取盟军"
+days = 7
+text = "黑夜女神与大地母神以真实神灵位格各执行限定作用；原件只交付一次。组织好感仅开放会面，不替代本阶段的明确盟约。"
+start = { "credentials_all" = ["暴君：封海依赖已证", "暴君：三港救援履约"], "items_all" = ["tyrant-relief-writ"], "any_of" = [{ "faction" = "faction-evernight", "faction_trust_min" = 20 }, { "npc" = "npc-azik", "npc_trust_min" = 30 }] }
+event = "tyrant-throne-step-3"
+final = { "items" = { "tyrant-relief-writ" = 1 } }
+
+[[projects.stages]]
+name = "四：在实际高位支持下解除封海控制"
+days = 30
+text = "黑夜与大地的真神力量完成神性封锁并击溃在位者，玩家仅执行节点隔断与撤离。此为原创神战分支，阶段检定不代替真实盟军或有效依赖。"
+start = { "credentials_all" = ["暴君：双神海上盟约", "暴君：封海依赖已证"], "flags_all" = ["暴君：海上盟约有效"], "any_of" = [{ "sequence_at_most" = 2 }, { "credentials_all" = ["暴君：神战代理资格"] }] }
+event = "tyrant-throne-step-4"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 100 }
+completion = [{ "set_flags" = ["暴君：列奥德罗神战陨落"], "faction_trust" = { "faction-storms" = -60 }, "region_state" = { "秩序" = -10, "战争" = 15 } }]
+credential = "暴君：封海神性控制已解除"
+failure = [{ "stats" = { "生命" = -30, "失控负荷" = 300 }, "heat" = 15, "clues" = ["合围尚未成立，旧神仍占有组成；没有神位空缺。"] }]
+
+[[projects.stages]]
+name = "五：按盟约清点并移交托管"
+days = 1
+text = "确认原主终结和召回风险隔离，将三份与一件移交盟军托管；先开放首份领取，再允许逐阶晋升与领取余份。圣者代理可在此暂停成长。"
+start = { "flags_all" = ["暴君：列奥德罗神战陨落", "暴君：海上盟约有效"], "credentials_all" = ["暴君：封海神性控制已解除"] }
+event = "tyrant-throne-step-5"
+completion = [{ "knowledge" = { "tyrant-1" = "已验证", "tyrant-0" = "已验证" }, "unlock_projects" = ["tyrant-1-search", "tyrant-1-recover", "tyrant-1-reagents", "tyrant-crown-recovery", "tyrant-apotheosis", "tyrant-fear-congregation"], "set_flags" = ["暴君：组成由盟军托管"] }]
+credential = "暴君：神战组成清点完成"
+
+[[projects.stages]]
+name = "六：在庇护航路内启用最后窗口"
+days = 1
+text = "候选者完成序列一与成神前两项条件后主动启用三十日窗口；最后服药仍只走晋升公式，窗口到期开放同一资源的维护追踪。"
+start = { "pathways" = ["tyrant"], "sequence_at_most" = 1, "sequence_at_least" = 1, "credentials_all" = ["暴君：三份与唯一性已核对", "暴君：十万以上恐惧信徒", "暴君：挑战真神生还"], "items_all" = ["tyrant-1-main", "tyrant-uniqueness"], "flags_all" = ["暴君：海上盟约有效"] }
+event = "tyrant-throne-step-6"
+
+[[projects]]
+id = "tyrant-fear-congregation"
+name = "恐惧所指向的名字"
+category = "锚群建立"
+description = "原创组织项目落实资料要求的超过十万名恐惧信徒：鲁恩三万四千、罗思德三万四千、南大陆三万二千零一，共十万零一。以自己的力量与威严让他们真实畏惧并信奉自己，不借旧神名号。强迫认知不自动计为稳定锚，本项目只给仪式凭据。"
+pathway = "tyrant"
+entry = { "pathways" = ["tyrant"], "sequence_at_most" = 1, "flags_none" = ["暴君：恐惧会众已登记"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "建立本人而非旧神的明确指向"
+days = 7
+text = "公开自己的神秘学身份，逐港登记同意面对你威严的真实居民，不从以前的救援锚群复制人数。"
+upfront = { "cash" = 120000 }
+
+[[projects.stages]]
+name = "让威严成为亲历的现实"
+days = 30
+text = "在三地真实显露雷霆与威慑，确保会众因恐惧而信奉本人；不以操纵心智或宣传虚假神迹替代。"
+daily = { "spirituality" = 3 }
+final = { "cash" = 120000 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 100 }
+completion = [{ "stats" = { "人性" = -4 }, "heat" = 10 }]
+failure = [{ "stats" = { "失控负荷" = 200 }, "clues" = ["会众的实际信仰指向不足，不发放十万信徒凭据。"] }]
+
+[[projects.stages]]
+name = "核验十万零一名独立会众"
+days = 7
+text = "三地名册去重，确认恐惧、服从与信奉同时存在。组织成果只领取一次，仪式群众不转成被强制制造的稳定锚。"
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 80 }
+completion = [{ "set_flags" = ["暴君：恐惧会众已登记"] }]
+credential = "暴君：恐惧信众名册"
+failure = [{ "clues" = ["名册人数或指向仍待核对。"] }]
+
+[[projects]]
+id = "tyrant-apotheosis"
+name = "面对真神仍然站立"
+category = "晋升仪式"
+description = "资料支持核心：超过十万因恐惧而服从并信奉自己的追随者，亲自挑战一位序列零真神并生还，在信徒的畏惧注视下服药。具体对手永恒烈阳、场地与阶段天数为原创架空；对方确为真神且真实反击，不以投影演戏代替。神血来源的作者补充待核。"
+pathway = "tyrant"
+entry = { "pathways" = ["tyrant"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "聚集畏惧本人而信奉的会众"
+days = 7
+text = "调度三地的真实十万零一名恐惧信徒，使其能够见证候选者；恐惧并非自动稳定的精神锚。"
+start = { "credentials_all" = ["暴君：恐惧信众名册"], "flags_all" = ["暴君：恐惧会众已登记"] }
+credential = "暴君：十万以上恐惧信徒"
+
+[[projects.stages]]
+name = "亲自挑战永恒烈阳并生还"
+days = 1
+text = "在永恒烈阳确实能够回应的神圣边界，以自己的雷霆挑战其权威并承受真实反击。盟军只能隔离旁观者，不能替你挑战；失败可能被神罚杀死。"
+start = { "credentials_all" = ["暴君：十万以上恐惧信徒", "暴君：三份与唯一性已核对"], "abilities_any" = ["雷霆干预"] }
+uninterruptible = true
+upfront = { "spirituality" = 30, "life" = 25 }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 100 }
+completion = [{ "stats" = { "生命" = -25, "失控负荷" = 400 }, "faction_trust" = { "faction-sun" = -60 } }]
+failure = [{ "death" = "挑战真神时遭到神罚" }]
+credential = "暴君：挑战真神生还"
+
+[[projects.stages]]
+name = "在畏惧注视下准备服药"
+days = 1
+text = "返回庇护航路，将另外两份雷神、唯一性与神血置于仪式中，保持会众对本人恐惧而服从的见证。完成仅开放后续服药，不自动成神。"
+start = { "credentials_all" = ["神位空缺：tyrant", "暴君：挑战真神生还", "暴君：十万以上恐惧信徒"], "flags_all" = ["暴君：庇护窗口有效"], "items_all" = ["tyrant-1-main", "tyrant-uniqueness", "aux-tyrant-0-kit"] }
+uninterruptible = true
+credential = "暴君：成神仪式就绪"
+failure = [{ "stats" = { "失控负荷" = 500 } }]
+
+[[projects]]
+id = "tyrant-window-renewal"
+name = "同一航路的再次维护"
+category = "事件链"
+description = "原创到期出口，只追踪同一批组成和既存盟约，不再给神位、雷神或唯一性。允许一次维护补救，完成后续开三十日窗口；再次过期可保管现有资源或止步，不无限重试。"
+pathway = "tyrant"
+entry = { "sequence_at_most" = 1, "sequence_at_least" = 1, "credentials_all" = ["神位空缺：tyrant", "暴君：三份与唯一性已核对"], "flags_all" = ["暴君：庇护窗口过期", "暴君：海上盟约有效"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "核对资源仍归同一主体"
+days = 7
+text = "重新查验自己的另外两份雷神与唯一性，资源被第三方夺取时停在真实阻碍，不生成替代份额。"
+start = { "items_all" = ["tyrant-1-main", "tyrant-uniqueness"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "clues" = ["窗口维护尚未完成，组成须继续追踪。"] }]
+
+[[projects.stages]]
+name = "重新维护庇护航标"
+days = 7
+text = "支付实际维护费用，在盟约仍有效时恢复同一条航路；此次不再交付已消费的救援原件。"
+upfront = { "cash" = 240 }
+completion = [{ "clear_flags" = ["暴君：庇护窗口过期"], "set_flags" = ["暴君：庇护窗口有效"], "schedule_event" = "tyrant-window-expiry", "schedule_delay" = 30 }]
