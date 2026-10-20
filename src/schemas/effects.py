@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass, field
 
-from schemas.stats import Attribute, Stat
+from schemas.stats import Attribute, RegionKey, Stat
 
 
 @dataclass(frozen=True, slots=True)
@@ -27,7 +27,7 @@ class Effect:
     trust: int = 0
     suspicion: int = 0
     heat: int = 0
-    region_state: dict[str, int] = field(default_factory=dict)
+    region_state: dict[RegionKey, int] = field(default_factory=dict)
     knowledge: dict[str, str] = field(default_factory=dict)
     clues: tuple[str, ...] = ()
     credentials: tuple[str, ...] = ()

@@ -65,5 +65,6 @@ class RunState:
     log: list[LogEntry] = field(default_factory=list)
     pending_event: str | None = None
     ending: str | None = None
+    death_cause: str | None = None
     practice_run: bool = False
     rng_draws: int = 0
