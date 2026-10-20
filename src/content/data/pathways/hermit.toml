@@ -1,0 +1,3060 @@
+# 隐者内容包；设计第三、四、六、七、十二、十三、十五篇优先。
+# 名称及身体变化依第三篇；能力与仪式参考资料整理，未宣称逐章原文核验。
+# https://lordofthemysteries.fandom.com/wiki/Hermit_Pathway/Abilities
+# https://lordofthemysteries.fandom.com/wiki/Hermit_Pathway/Advancement
+# 作者2026-01-04配方补充的转载可检索；原帖访问失败，中文译名与原文待核。
+# https://mp.weixin.qq.com/s/Cy_Q3k6mmJwAXA1OU5OarA
+# 情境、守则判例、数值、具名封存处、资源分配与争夺后的历史为原创游戏化。
+# 实践是可重复的一日片段。Event 无持续字段，不把一次行为当作七日实践。
+# 高阶资源仅由非重复项目交付，两条接近路线共指同一实体。
+
+[[pathways]]
+id = "hermit"
+name = "隐者"
+group = "knowledge"
+color = "#C3B1F0"
+glyph = "·✧·"
+theme = "知识带来力量，也会循着目光追来。"
+playstyle = "用研究、卷轴与神秘再现解决事件，在求知与隔绝灌输之间保住自我。"
+throne_project = "hermit-throne"
+entry_jobs = ["job-library-assistant", "job-translator"]
+kind = "标准途径"
+
+[[pathways.sequences]]
+number = 9
+name = "窥秘人"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "hermit-9"
+loss_of_control = "眼中涌出符号，把耳边灌输误当自己的思想。"
+practices = ["hermit-9-p1", "hermit-9-p2", "hermit-9-p3"]
+early_acting = ["研究", "记录"]
+digestion_note = "两条守则均由本序列日常应用、角色边界、承担后果三簇支持。实践每次一日，失败不自动违背。 此阶不需要仪式。"
+
+[[pathways.sequences.abilities]]
+id = "hermit-9-a1"
+name = "窥秘之眼"
+description = "辨认眼前遗物的灵性层次，主动窥视会让隐藏者察觉。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["窥秘之眼"]
+use_event = "hermit-9-a1-use"
+spirituality_cost = 0
+cooldown_days = 1
+limits = "费用仅由事件选项支付。只作用于明示对象与本阶位格，不复制特性，不回退因果，不临场创造未登记法术。"
+
+[[pathways.sequences.abilities]]
+id = "hermit-9-a2"
+name = "仪式与占卜基础"
+description = "既有能力在本阶的稳定运用，数值为原创游戏化。"
+kinds = ["检定修正", "改写派生量"]
+permissions = []
+check_bonus = { "学识" = 5, "察觉" = 5 }
+derived = { "灵性上限" = 10 }
+protection = 0
+limits = "仅对应检定生效，不自动获得其他途径能力。"
+
+[[pathways.sequences.rules]]
+id = "hermit-9-r1"
+meaning = "对实际秘密研究来路，不能用编造的答案冒充窥秘所得。（原创游戏化）"
+hint = "目光之后还缺一道手续。"
+guess_options = ["知道得越多就越接近真理", "只要说得像秘密就算窥秘"]
+valid = [{ "all_tags" = ["窥秘", "研究"], "contexts" = ["隐者9：实践条件成立"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["隐者9：明知越界"] }]
+
+[[pathways.sequences.rules]]
+id = "hermit-9-r2"
+meaning = "节制追逐知识的冲动，履行保密义务；不知道的内容不必强行看完。（原创游戏化）"
+hint = "合上的书也留下痕迹。"
+guess_options = ["有知识就必须立刻公开", "完全拒绝秘密才算安全"]
+valid = [{ "all_tags" = ["保守秘密", "克制欲望"], "contexts" = ["隐者9：实践条件成立"] }]
+violation = [{ "all_tags" = ["揭露"], "contexts" = ["隐者9：明知越界"] }]
+
+[[pathways.sequences]]
+number = 8
+name = "格斗学者"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "hermit-8"
+loss_of_control = "每个动作都成为攻击信号，无法停止应激与伤害。"
+practices = ["hermit-8-p1", "hermit-8-p2", "hermit-8-p3"]
+early_acting = ["研究", "记录"]
+digestion_note = "两条守则均由本序列日常应用、角色边界、承担后果三簇支持。实践每次一日，失败不自动违背。 此阶不需要仪式。"
+
+[[pathways.sequences.abilities]]
+id = "hermit-8-a1"
+name = "格斗解析"
+description = "将格斗知识变成针对眼前招式的应对，用于有限护送。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["格斗解析"]
+use_event = "hermit-8-a1-use"
+spirituality_cost = 0
+cooldown_days = 1
+limits = "费用仅由事件选项支付。只作用于明示对象与本阶位格，不复制特性，不回退因果，不临场创造未登记法术。"
+
+[[pathways.sequences.abilities]]
+id = "hermit-8-a2"
+name = "身体协调"
+description = "既有能力在本阶的稳定运用，数值为原创游戏化。"
+kinds = ["检定修正", "改写派生量"]
+permissions = []
+check_bonus = { "身手" = 8, "体魄" = 5 }
+derived = { "生命上限" = 8 }
+protection = 0
+limits = "仅对应检定生效，不自动获得其他途径能力。"
+
+[[pathways.sequences.rules]]
+id = "hermit-8-r1"
+meaning = "观察并研究真实交手，让身体经验成为可校正的格斗知识。（原创游戏化）"
+hint = "身体也会提出问题。"
+guess_options = ["背熟招式便已掌握格斗", "只看胜负不看过程"]
+valid = [{ "all_tags" = ["观察", "研究"], "contexts" = ["隐者8：实践条件成立"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["隐者8：明知越界"] }]
+
+[[pathways.sequences.rules]]
+id = "hermit-8-r2"
+meaning = "武力实践有边界；面对威胁守住对象并克制好胜，不为证明学识挑起争端。（原创游戏化）"
+hint = "赢了以后还有一步。"
+guess_options = ["挑起争斗才能证明学识", "能打败的人都应受你指挥"]
+valid = [{ "all_tags" = ["守护", "克制欲望"], "contexts" = ["隐者8：实践条件成立"] }]
+violation = [{ "all_tags" = ["挑衅"], "contexts" = ["隐者8：明知越界"] }]
+
+[[pathways.sequences]]
+number = 7
+name = "巫师"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "hermit-7"
+loss_of_control = "咒式自行完成，身体变成无法停歇的仪式媒介。"
+practices = ["hermit-7-p1", "hermit-7-p2", "hermit-7-p3"]
+early_acting = ["研究", "记录"]
+digestion_note = "两条守则均由本序列日常应用、角色边界、承担后果三簇支持。实践每次一日，失败不自动违背。 此阶不需要仪式。"
+
+[[pathways.sequences.abilities]]
+id = "hermit-7-a1"
+name = "巫术施行"
+description = "以掌握的咒式、媒介与灵性施放预写秘术。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["巫术施行"]
+use_event = "hermit-7-a1-use"
+spirituality_cost = 0
+cooldown_days = 1
+limits = "费用仅由事件选项支付。只作用于明示对象与本阶位格，不复制特性，不回退因果，不临场创造未登记法术。"
+
+[[pathways.sequences.abilities]]
+id = "hermit-7-a2"
+name = "巫术研究"
+description = "既有能力在本阶的稳定运用，数值为原创游戏化。"
+kinds = ["检定修正"]
+permissions = []
+check_bonus = { "学识" = 8, "制作" = 8 }
+derived = {  }
+protection = 0
+limits = "仅对应检定生效，不自动获得其他途径能力。"
+
+[[pathways.sequences.rules]]
+id = "hermit-7-r1"
+meaning = "用掌握的知识与媒介研究制作秘术，不能把未知呼唤包装为自创法术。（原创游戏化）"
+hint = "咒声必须有来处。"
+guess_options = ["咒语越古老越可靠", "听见回应就代表实验成功"]
+valid = [{ "all_tags" = ["研究", "制作"], "contexts" = ["隐者7：实践条件成立"] }]
+violation = [{ "all_tags" = ["窥秘"], "contexts" = ["隐者7：明知越界"] }]
+
+[[pathways.sequences.rules]]
+id = "hermit-7-r2"
+meaning = "记录和验证术式，失败样本也是知识，不能为名声伪造效果。（原创游戏化）"
+hint = "没有回应也要写下。"
+guess_options = ["失败记录会削弱法术", "只记录成功就能完善秘术"]
+valid = [{ "all_tags" = ["记录", "验证"], "contexts" = ["隐者7：实践条件成立"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["隐者7：明知越界"] }]
+
+[[pathways.sequences]]
+number = 6
+name = "卷轴教授"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "hermit-6"
+loss_of_control = "皮肤长出咒文，接近者成为强制的卷轴读者。"
+practices = ["hermit-6-p1", "hermit-6-p2", "hermit-6-p3"]
+early_acting = ["研究", "记录"]
+digestion_note = "两条守则均由本序列日常应用、角色边界、承担后果三簇支持。实践每次一日，失败不自动违背。 此阶不需要仪式。"
+
+[[pathways.sequences.abilities]]
+id = "hermit-6-a1"
+name = "卷轴编制"
+description = "将既有咒式写入一次性载体，在事件中制作并当场消耗。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["卷轴编制"]
+use_event = "hermit-6-a1-use"
+spirituality_cost = 0
+cooldown_days = 1
+limits = "费用仅由事件选项支付。只作用于明示对象与本阶位格，不复制特性，不回退因果，不临场创造未登记法术。"
+
+[[pathways.sequences.abilities]]
+id = "hermit-6-a2"
+name = "卷轴校订"
+description = "既有能力在本阶的稳定运用，数值为原创游戏化。"
+kinds = ["检定修正"]
+permissions = []
+check_bonus = { "制作" = 10, "验证" = 8 }
+derived = {  }
+protection = 0
+limits = "仅对应检定生效，不自动获得其他途径能力。"
+
+[[pathways.sequences.rules]]
+id = "hermit-6-r1"
+meaning = "制成能使用的卷轴，向有条件的使用者传授限制，而非交付难懂的符号。（原创游戏化）"
+hint = "纸上的力量还欠一个读者。"
+guess_options = ["卷轴越难懂越显学问", "写满符号就等于传授"]
+valid = [{ "all_tags" = ["制作", "传授"], "contexts" = ["隐者6：实践条件成立"] }]
+violation = [{ "all_tags" = ["违约"], "contexts" = ["隐者6：明知越界"] }]
+
+[[pathways.sequences.rules]]
+id = "hermit-6-r2"
+meaning = "验证载体与咒式的对应并记录，不能把未检验品说成可靠成品。（原创游戏化）"
+hint = "同一句话落在不同纸上。"
+guess_options = ["同样文字必有同样威力", "学生出错永远与教授无关"]
+valid = [{ "all_tags" = ["验证", "记录"], "contexts" = ["隐者6：实践条件成立"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["隐者6：明知越界"] }]
+
+[[pathways.sequences]]
+number = 5
+name = "星象师"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "hermit-5"
+loss_of_control = "星点代替眼睛，所有航向都通向同一呼唤。"
+practices = ["hermit-5-p1", "hermit-5-p2", "hermit-5-p3"]
+early_acting = []
+digestion_note = "两条守则均由本序列日常应用、角色边界、承担后果三簇支持。实践每次一日，失败不自动违背。"
+ritual = "hermit-5-ritual"
+
+[[pathways.sequences.abilities]]
+id = "hermit-5-a1"
+name = "星光引导"
+description = "凝聚星光照出落脚点，以星象辅助导航与占卜。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["星光引导"]
+use_event = "hermit-5-a1-use"
+spirituality_cost = 0
+cooldown_days = 1
+limits = "费用仅由事件选项支付。只作用于明示对象与本阶位格，不复制特性，不回退因果，不临场创造未登记法术。"
+
+[[pathways.sequences.abilities]]
+id = "hermit-5-a2"
+name = "星象观测"
+description = "既有能力在本阶的稳定运用，数值为原创游戏化。"
+kinds = ["检定修正"]
+permissions = []
+check_bonus = { "占卜" = 10, "察觉" = 8 }
+derived = {  }
+protection = 0
+limits = "仅对应检定生效，不自动获得其他途径能力。"
+
+[[pathways.sequences.rules]]
+id = "hermit-5-r1"
+meaning = "以真实媒介占卜并解释预兆，不能把不确定的星象变成保证。（原创游戏化）"
+hint = "星点之间还有空白。"
+guess_options = ["预兆就是不会改变的命令", "只解释好兆头才是引导"]
+valid = [{ "all_tags" = ["占卜", "解释预兆"], "contexts" = ["隐者5：实践条件成立"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["隐者5：明知越界"] }]
+
+[[pathways.sequences.rules]]
+id = "hermit-5-r2"
+meaning = "观察并记录天象与实际后果，不教唆委托人制造应验假象。（原创游戏化）"
+hint = "地上的事情也要入图。"
+guess_options = ["让别人配合就能证明星图", "凡是不应验都归咎委托人"]
+valid = [{ "all_tags" = ["观察", "记录"], "contexts" = ["隐者5：实践条件成立"] }]
+violation = [{ "all_tags" = ["教唆"], "contexts" = ["隐者5：明知越界"] }]
+
+[[pathways.sequences]]
+number = 4
+name = "神秘学家"
+rank = "圣者"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "hermit-4"
+loss_of_control = "故事与实体交叠，禁忌知识借目光穿过身体。"
+practices = ["hermit-4-p1", "hermit-4-p2", "hermit-4-p3"]
+early_acting = []
+digestion_note = "两条守则均由本序列日常应用、角色边界、承担后果三簇支持。实践每次一日，失败不自动违背。"
+ritual = "hermit-4-ritual"
+
+[[pathways.sequences.abilities]]
+id = "hermit-4-a1"
+name = "神秘再现"
+description = "从确有来源的神秘故事提取力量，本包开放封存童话的救援片段。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["神秘再现"]
+use_event = "hermit-4-a1-use"
+spirituality_cost = 0
+cooldown_days = 1
+limits = "费用仅由事件选项支付。只作用于明示对象与本阶位格，不复制特性，不回退因果，不临场创造未登记法术。"
+
+[[pathways.sequences.abilities]]
+id = "hermit-4-a2"
+name = "深层窥秘"
+description = "既有能力在本阶的稳定运用，数值为原创游戏化。"
+kinds = ["检定修正"]
+permissions = []
+check_bonus = { "研究" = 12, "鉴定" = 10 }
+derived = {  }
+protection = 0
+limits = "仅对应检定生效，不自动获得其他途径能力。"
+
+[[pathways.sequences.rules]]
+id = "hermit-4-r1"
+meaning = "通过有来源的历史与传说研究神秘，越接近真相越有益，不能编造来源。（原创游戏化）"
+hint = "故事里的缺口有重量。"
+guess_options = ["故事越惊人力量就越大", "只要别人相信便是真实历史"]
+valid = [{ "all_tags" = ["回忆历史", "研究"], "contexts" = ["隐者4：实践条件成立"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["隐者4：明知越界"] }]
+
+[[pathways.sequences.rules]]
+id = "hermit-4-r2"
+meaning = "神秘知识的秘密性影响力量；守住受托秘本并克制越界的好奇。（原创游戏化）"
+hint = "读者多了，门却窄了。"
+guess_options = ["每个秘密都应换成名声", "研究者必须追到所有禁忌的尽头"]
+valid = [{ "all_tags" = ["保守秘密", "克制欲望"], "contexts" = ["隐者4：实践条件成立"] }]
+violation = [{ "all_tags" = ["揭露"], "contexts" = ["隐者4：明知越界"] }]
+
+[[pathways.sequences]]
+number = 3
+name = "预言大师"
+rank = "圣者"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "hermit-3"
+loss_of_control = "把未来当成既成事实，拖拽周围人强行应验。"
+practices = ["hermit-3-p1", "hermit-3-p2", "hermit-3-p3"]
+early_acting = []
+digestion_note = "两条守则均由本序列日常应用、角色边界、承担后果三簇支持。实践每次一日，失败不自动违背。"
+ritual = "hermit-3-ritual"
+
+[[pathways.sequences.abilities]]
+id = "hermit-3-a1"
+name = "未来片段"
+description = "预见眼前选择的有限后果，预测须接受事后核验。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["未来片段"]
+use_event = "hermit-3-a1-use"
+spirituality_cost = 0
+cooldown_days = 1
+limits = "费用仅由事件选项支付。只作用于明示对象与本阶位格，不复制特性，不回退因果，不临场创造未登记法术。"
+
+[[pathways.sequences.abilities]]
+id = "hermit-3-a2"
+name = "星象与再现深化"
+description = "既有能力在本阶的稳定运用，数值为原创游戏化。"
+kinds = ["检定修正"]
+permissions = []
+check_bonus = { "预言" = 12, "学识" = 10 }
+derived = {  }
+protection = 0
+limits = "仅对应检定生效，不自动获得其他途径能力。"
+
+[[pathways.sequences.rules]]
+id = "hermit-3-r1"
+meaning = "对真实对象作可核验的预言并保留原始记录，不靠事后改词维持全知。（原创游戏化）"
+hint = "未来过去之后，墨迹还在。"
+guess_options = ["解释权属于预言者所以不会错", "预言含糊就永远正确"]
+valid = [{ "all_tags" = ["预言", "记录"], "contexts" = ["隐者3：实践条件成立"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["隐者3：明知越界"] }]
+
+[[pathways.sequences.rules]]
+id = "hermit-3-r2"
+meaning = "验证预测并承认视野边界，克制支配结局的冲动，不教唆他人制造应验。（原创游戏化）"
+hint = "看见一条路不等于必须走。"
+guess_options = ["应强迫所有人走同一路", "只要应验手段便不重要"]
+valid = [{ "all_tags" = ["验证", "克制欲望"], "contexts" = ["隐者3：实践条件成立"] }]
+violation = [{ "all_tags" = ["教唆"], "contexts" = ["隐者3：明知越界"] }]
+
+[[pathways.sequences]]
+number = 2
+name = "贤者"
+rank = "天使"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "hermit-2"
+loss_of_control = "自我散入信息洪流，再也不能确认记忆归属。"
+practices = ["hermit-2-p1", "hermit-2-p2", "hermit-2-p3"]
+early_acting = []
+digestion_note = "两条守则均由本序列日常应用、角色边界、承担后果三簇支持。实践每次一日，失败不自动违背。"
+ritual = "hermit-2-ritual"
+
+[[pathways.sequences.abilities]]
+id = "hermit-2-a1"
+name = "信息化"
+description = "分解成信息穿过已识别的狭窄封锁并重组，须保留自我定位。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["信息化"]
+use_event = "hermit-2-a1-use"
+spirituality_cost = 0
+cooldown_days = 1
+limits = "费用仅由事件选项支付。只作用于明示对象与本阶位格，不复制特性，不回退因果，不临场创造未登记法术。"
+
+[[pathways.sequences.abilities]]
+id = "hermit-2-a2"
+name = "知识传授与灵界联系"
+description = "既有能力在本阶的稳定运用，数值为原创游戏化。信息态循已确认灵界联系往返，不授予其他界域准入。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["灵界往返"]
+check_bonus = { "传授" = 12, "意志" = 10 }
+derived = {  }
+protection = 0
+limits = "仅对应检定生效，不自动获得其他途径能力。"
+
+[[pathways.sequences.rules]]
+id = "hermit-2-r1"
+meaning = "整理研究信息时确认自身连续身份，不把他人记忆伪装成自己的经历。（原创游戏化）"
+hint = "洪流里有个不能替换的名字。"
+guess_options = ["掌握所有记忆就不受自我限制", "删去痛苦就能获得完整智慧"]
+valid = [{ "all_tags" = ["研究", "确认自我"], "contexts" = ["隐者2：实践条件成立"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["隐者2：明知越界"] }]
+
+[[pathways.sequences.rules]]
+id = "hermit-2-r2"
+meaning = "传授对方能够承受的已掌握知识，克制灌输冲动，不以泄密摧毁接收者。（原创游戏化）"
+hint = "听见不等于能够容纳。"
+guess_options = ["学生越痛苦知识越珍贵", "塞入全部知识就完成了教育"]
+valid = [{ "all_tags" = ["传授", "克制欲望"], "contexts" = ["隐者2：实践条件成立"] }]
+violation = [{ "all_tags" = ["揭露"], "contexts" = ["隐者2：明知越界"] }]
+
+[[pathways.sequences]]
+number = 1
+name = "知识皇帝"
+rank = "天使"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "hermit-1"
+loss_of_control = "冲突的知识争夺中心，冠冕之下不再有原来的名字。"
+practices = ["hermit-1-p1", "hermit-1-p2", "hermit-1-p3"]
+early_acting = []
+digestion_note = "两条守则均由本序列日常应用、角色边界、承担后果三簇支持。实践每次一日，失败不自动违背。"
+ritual = "hermit-1-ritual"
+
+[[pathways.sequences.abilities]]
+id = "hermit-1-a1"
+name = "知识赋能"
+description = "将理解的知识赋予力量，限于本包已写出的护持封页。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["知识赋能"]
+use_event = "hermit-1-a1-use"
+spirituality_cost = 0
+cooldown_days = 1
+limits = "费用仅由事件选项支付。只作用于明示对象与本阶位格，不复制特性，不回退因果，不临场创造未登记法术。"
+
+[[pathways.sequences.abilities]]
+id = "hermit-1-a2"
+name = "灵界信息统合"
+description = "既有能力在本阶的稳定运用，数值为原创游戏化。"
+kinds = ["检定修正"]
+permissions = []
+check_bonus = { "研究" = 15, "察觉" = 12 }
+derived = {  }
+protection = 0
+limits = "仅对应检定生效，不自动获得其他途径能力。"
+
+[[pathways.sequences.rules]]
+id = "hermit-1-r1"
+meaning = "统合确实理解的知识并赋予可验证力量，不用帝号替代实际研究与创造。（原创游戏化）"
+hint = "冠冕要靠什么站住。"
+guess_options = ["被你命名的知识自动正确", "臣服人数足够就不必理解"]
+valid = [{ "all_tags" = ["研究", "制作"], "contexts" = ["隐者1：实践条件成立"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["隐者1：明知越界"] }]
+
+[[pathways.sequences.rules]]
+id = "hermit-1-r2"
+meaning = "主导知识传播时仍确认个人身份与承诺，亲自传授并承担边界。（原创游戏化）"
+hint = "帝号之前还有一个名字。"
+guess_options = ["晋升便自动免除旧承诺", "将责任交给追随者就能保持纯粹"]
+valid = [{ "all_tags" = ["传授", "确认自我"], "contexts" = ["隐者1：实践条件成立"] }]
+violation = [{ "all_tags" = ["违约"], "contexts" = ["隐者1：明知越界"] }]
+
+[[pathways.sequences]]
+number = 0
+name = "隐者"
+rank = "真神"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "hermit-0"
+loss_of_control = "神职退化为无差别灌输，求知者都成为信息洪流的出口。"
+practices = []
+early_acting = []
+digestion_note = "无消化实践；履行原有承诺，保持锚与自我，成神后三十日稳定由引擎结算。"
+ritual = "hermit-apotheosis"
+rules = []
+
+[[pathways.sequences.abilities]]
+id = "hermit-0-a1"
+name = "神秘知识权柄"
+description = "以神性调度知识与数字象征，回应求助并隔离具体灌输通道。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["神秘知识权柄"]
+use_event = "hermit-0-a1-use"
+spirituality_cost = 0
+cooldown_days = 1
+limits = "费用仅由事件选项支付。只作用于明示对象与本阶位格，不复制特性，不回退因果，不临场创造未登记法术。"
+
+[[pathways.sequences.abilities]]
+id = "hermit-0-a2"
+name = "隐秘的信息洪流"
+description = "既有能力在本阶的稳定运用，数值为原创游戏化。"
+kinds = ["检定修正"]
+permissions = []
+check_bonus = { "意志" = 20, "学识" = 20 }
+derived = {  }
+protection = 0
+limits = "仅对应检定生效，不自动获得其他途径能力。"
+
+[[events]]
+id = "hermit-9-p1"
+title = "封口的旧账簿"
+text = "旧书铺送来一本会自行翻页的账簿。掌柜准许你检查封面，却要求保守账中客人的秘密。夹页有人出钱收购。你已经看见一处异常墨迹，若继续追索，耳边那个声音便可能读出下一行。"
+category = "实践"
+pathway = "hermit"
+sequence = 9
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "只研究封面的异状并守住账页"
+cost = { "cash" = 6, "spirituality" = 2 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 40 }
+requires = { "abilities_any" = ["窥秘之眼"] }
+facts = [{ "tags" = ["窥秘", "研究", "保守秘密", "克制欲望"], "cluster" = "隐者9：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者9：实践条件成立"] }]
+success = { "text" = "你辨明墨迹与封口相连，秘密仍留在原处。掌柜付清检查费，请你留下停读的理由。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }] }
+failure = { "text" = "你已窥见异常并研究来路，却无法分辨那声回响。你压下翻页冲动，封好账簿交还。", "effects" = [{ "stats" = { "现金" = -18, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "编造鉴定结论并售卖客人秘密"
+risk = "违背本次已成立的知识或保护责任，并留下追责线索。"
+cost = {  }
+facts = [{ "tags" = ["欺骗", "揭露"], "cluster" = "隐者9：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者9：明知越界"] }]
+success = { "text" = "你明知没有查清仍说账簿无害，又把实际看见的姓名卖出。钱到了手，掌柜却追来索账。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-element-dawn" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "停止承接此事并退还未用费用"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你说明自己暂时无法承担这件事，把材料交回原保管者。今天没有完成实践，也没有作出新的保证。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "hermit-9-p2"
+title = "多出来的抄本"
+text = "读书会借你一份受托保密的符号抄本，答应付给查验报酬。窗边的陌生人看穿了封面的假题名，愿意高价购买。纸上只有一行与你昨夜听见的呓语相同，余下的内容仍是空白。"
+category = "实践"
+pathway = "hermit"
+sequence = 9
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "研究已知符号并拒绝出售抄本"
+cost = { "cash" = 6, "spirituality" = 2 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 40 }
+requires = { "abilities_any" = ["窥秘之眼"] }
+facts = [{ "tags" = ["窥秘", "研究", "保守秘密", "克制欲望"], "cluster" = "隐者9：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者9：实践条件成立"] }]
+success = { "text" = "你核出符号的笔序，拒绝以整本秘密换钱。读书会承认你的发现，也同意继续封存空白页。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = 2 }, "stats" = { "疲劳" = 4 } }] }
+failure = { "text" = "你已经对照符号并接触了其异常，仍没读懂来源。你没有追听呓语，也没有让抄本离开视线。", "effects" = [{ "stats" = { "现金" = -18, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "把呓语当成证据并公开抄本"
+risk = "违背本次已成立的知识或保护责任，并留下追责线索。"
+cost = {  }
+facts = [{ "tags" = ["欺骗", "揭露"], "cluster" = "隐者9：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者9：明知越界"] }]
+success = { "text" = "你把猜想说成已证实的知识，将受托内容交给陌生人。抄本开始在街上流传，委托人断绝联系。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-element-dawn" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "停止承接此事并退还未用费用"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你说明自己暂时无法承担这件事，把材料交回原保管者。今天没有完成实践，也没有作出新的保证。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "hermit-9-p3"
+title = "停不下来的耳语"
+text = "一名抄写员把曾允诺保密的笔记交来，说夜里不断有人替他补全句子。亲属在门外等你的答复，愿付诊看费用。笔记最后一页已经出现你的名字，而你还没有触碰那张纸。"
+category = "实践"
+pathway = "hermit"
+sequence = 9
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "研究一页后封存并隐去患者姓名"
+cost = { "cash" = 6, "spirituality" = 2 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 40 }
+requires = { "abilities_any" = ["窥秘之眼"] }
+facts = [{ "tags" = ["窥秘", "研究", "保守秘密", "克制欲望"], "cluster" = "隐者9：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者9：实践条件成立"] }]
+success = { "text" = "你找到回响依附的句式，及时停止接触。亲属得到必要说明，患者的身份没有成为新的谈资。", "effects" = [{ "stats" = { "现金" = -36, "失控负荷" = -20 } }] }
+failure = { "text" = "你试过辨读和比对，回响仍未停止。你拒绝继续深入，也没向围观者披露患者秘密，只承担停工损失。", "effects" = [{ "stats" = { "现金" = -18, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "谎称已经治好并泄露患者笔记"
+risk = "违背本次已成立的知识或保护责任，并留下追责线索。"
+cost = {  }
+facts = [{ "tags" = ["欺骗", "揭露"], "cluster" = "隐者9：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者9：明知越界"] }]
+success = { "text" = "你收下报酬，把患者隐私展示给围观者作证。问题并未消失，夜里的句子开始出现在别人的纸上。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-element-dawn" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "停止承接此事并退还未用费用"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你说明自己暂时无法承担这件事，把材料交回原保管者。今天没有完成实践，也没有作出新的保证。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "hermit-8-p1"
+title = "窄巷的护送"
+text = "一车封存文献要穿过狭巷，雇主雇你护住抬箱人。拦路者反复使用同一种进身动作，似乎在等你追击。箱角已顶住墙面，你可以观察招式寻找空隙，也可以把这次护送变成自己的比武。"
+category = "实践"
+pathway = "hermit"
+sequence = 8
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "边护住抬箱人边研究进身动作"
+cost = { "cash" = 6, "spirituality" = 2 }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 40 }
+requires = { "abilities_any" = ["格斗解析"] }
+facts = [{ "tags" = ["观察", "研究", "守护", "克制欲望"], "cluster" = "隐者8：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者8：实践条件成立"] }]
+success = { "text" = "你看清了重心移动，克制追击冲动，让抬箱人走出巷口。护送费到账，新的动作有了实证。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }] }
+failure = { "text" = "你观察并尝试了应对，仍被击中肩头。你没有离开保护位置，抬箱人退回院内，护送只得延期。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "谎称护送完成并挑衅拦路者决斗"
+risk = "违背本次已成立的知识或保护责任，并留下追责线索。"
+cost = {  }
+facts = [{ "tags" = ["欺骗", "挑衅"], "cluster" = "隐者8：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者8：明知越界"] }]
+success = { "text" = "你把箱子丢给雇主，声称路已打通，又刻意辱骂对手引出决斗。围观者记住了你的样貌。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-element-dawn" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "停止承接此事并退还未用费用"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你说明自己暂时无法承担这件事，把材料交回原保管者。今天没有完成实践，也没有作出新的保证。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "hermit-8-p2"
+title = "被激怒的陪练"
+text = "馆内学徒请你研究一套容易伤腕的步法，并雇你保护试练者。老陪练说，真正的学者应能当场打倒他。学徒的手已经发抖，场边却有人愿意为一场流血的胜利多付钱。"
+category = "实践"
+pathway = "hermit"
+sequence = 8
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "保护学徒试步并辨认受力错误"
+cost = { "cash" = 6, "spirituality" = 2 }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 40 }
+requires = { "abilities_any" = ["格斗解析"] }
+facts = [{ "tags" = ["观察", "研究", "守护", "克制欲望"], "cluster" = "隐者8：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者8：实践条件成立"] }]
+success = { "text" = "你一边观察一边限住陪练的力道，找出腕部受力点。你拒绝加赛，学徒带走了能继续修正的练法。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = 2 }, "stats" = { "疲劳" = 4 } }] }
+failure = { "text" = "你研究了几轮受力，仍无法确认改法。为挡住失手的一击，你自己受了伤，但没有接受流血加赛。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "伪造学徒成绩并激怒陪练加赛"
+risk = "违背本次已成立的知识或保护责任，并留下追责线索。"
+cost = {  }
+facts = [{ "tags" = ["欺骗", "挑衅"], "cluster" = "隐者8：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者8：明知越界"] }]
+success = { "text" = "你明知步法有错仍宣告训练成功，随后辱骂陪练逼其出手。学徒不得不卷入尚未结束的争斗。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-element-dawn" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "停止承接此事并退还未用费用"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你说明自己暂时无法承担这件事，把材料交回原保管者。今天没有完成实践，也没有作出新的保证。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "hermit-8-p3"
+title = "断裂的扶手"
+text = "事故后，雇主要求你护住回收箱子的两名工人。你曾依据旧记录判断楼梯可以承重，如今扶手已断，一名持棍守卫却仍逼人前进。他愿意承认判断无误，只要你替他赶走质疑者。"
+category = "实践"
+pathway = "hermit"
+sequence = 8
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "护住工人退路并研究守卫发力"
+cost = { "cash" = 6, "spirituality" = 2 }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 40 }
+requires = { "abilities_any" = ["格斗解析"] }
+facts = [{ "tags" = ["观察", "研究", "守护", "克制欲望"], "cluster" = "隐者8：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者8：实践条件成立"] }]
+success = { "text" = "你看清棍势与踏板震动，克制报复欲望挡住守卫。工人退出楼梯，你承担了先前误判的停工费。", "effects" = [{ "stats" = { "现金" = -36, "失控负荷" = -20 } }] }
+failure = { "text" = "你研究并实践了挡棍动作，却没能夺下武器。你仍守住工人，手臂留下伤口，回收任务没有完成。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "谎报楼梯安全并挑衅质疑工人"
+risk = "违背本次已成立的知识或保护责任，并留下追责线索。"
+cost = {  }
+facts = [{ "tags" = ["欺骗", "挑衅"], "cluster" = "隐者8：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者8：明知越界"] }]
+success = { "text" = "你借守卫撑腰，把未核实的安全结论写入回执，再用嘲讽激怒工人。混乱扩大，雇主追究费用。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-element-dawn" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "停止承接此事并退还未用费用"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你说明自己暂时无法承担这件事，把材料交回原保管者。今天没有完成实践，也没有作出新的保证。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "hermit-7-p1"
+title = "受潮的咒灯"
+text = "仓库里一盏咒灯在雨后失效，管理员拿出旧术式与你约定的试验媒介。手册最后一行缺字，墙内却有声音愿意替你补上。今晚的照明要靠这次维修，错误的光也会让工人误认出口。"
+category = "实践"
+pathway = "hermit"
+sequence = 7
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "研究并试制咒灯再记录验证"
+cost = { "cash" = 6, "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 40 }
+requires = { "abilities_any" = ["巫术施行"] }
+facts = [{ "tags" = ["研究", "制作", "记录", "验证"], "cluster" = "隐者7：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者7：实践条件成立"] }]
+success = { "text" = "你以已掌握的术式制成小样，逐次验证并记录亮度。灯重新亮起，管理员付清了维修费用。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }] }
+failure = { "text" = "你实际试制并记录了对照，咒灯仍没有亮。失败样本被封好，管理员先换上油灯，你承担额外材料费。", "effects" = [{ "stats" = { "现金" = -18, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "窥听未知补句并谎报已经验证"
+risk = "违背本次已成立的知识或保护责任，并留下追责线索。"
+cost = {  }
+facts = [{ "tags" = ["窥秘", "欺骗"], "cluster" = "隐者7：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者7：明知越界"] }]
+success = { "text" = "你主动追听墙内未知呼唤，再把它冒充为自创且验证过的术式。灯里出现了不属于仓库的影子。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-element-dawn" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "停止承接此事并退还未用费用"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你说明自己暂时无法承担这件事，把材料交回原保管者。今天没有完成实践，也没有作出新的保证。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "hermit-7-p2"
+title = "便宜的万能药"
+text = "诊所请你研究一份止痛秘药，提供了合法试验用料。商人送来缺少来源的配方，声称能省下一半成本。瓶底有无法辨明的回应符号，等候的病人却已经把这批药当成明日可用的成品。"
+category = "实践"
+pathway = "hermit"
+sequence = 7
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "研究制作小样并先做对照记录"
+cost = { "cash" = 6, "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 40 }
+requires = { "abilities_any" = ["巫术施行"] }
+facts = [{ "tags" = ["研究", "制作", "记录", "验证"], "cluster" = "隐者7：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者7：实践条件成立"] }]
+success = { "text" = "你用已知方法制作小样，核验效果后留下禁忌说明。诊所只领取了验证过的部分，接受较低产量。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = 2 }, "stats" = { "疲劳" = 4 } }] }
+failure = { "text" = "你制成样本并核对了反应，结果不足以证明可用。你如实登记失败，诊所停发这一批秘药。", "effects" = [{ "stats" = { "现金" = -18, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "窥探瓶底呼唤并谎称药效已证实"
+risk = "违背本次已成立的知识或保护责任，并留下追责线索。"
+cost = {  }
+facts = [{ "tags" = ["窥秘", "欺骗"], "cluster" = "隐者7：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者7：明知越界"] }]
+success = { "text" = "你向不明回应索取改方，再将它说成自己的成熟秘术。诊所依你的保证收货，随后撤回对你的信任。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-element-dawn" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "停止承接此事并退还未用费用"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你说明自己暂时无法承担这件事，把材料交回原保管者。今天没有完成实践，也没有作出新的保证。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "hermit-7-p3"
+title = "反向的驱虫阵"
+text = "你为档案室写的驱虫阵把虫子赶进了住宅。住户带来受损纸页，允许你复查，却要求先停止施术。那段失效的咒声正在墙上反复出现，似乎只要继续听下去，就能知道如何免付赔偿。"
+category = "实践"
+pathway = "hermit"
+sequence = 7
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "停阵研究试制并记录复验结果"
+cost = { "cash" = 6, "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 40 }
+requires = { "abilities_any" = ["巫术施行"] }
+facts = [{ "tags" = ["研究", "制作", "记录", "验证"], "cluster" = "隐者7：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者7：实践条件成立"] }]
+success = { "text" = "你重新制作隔离小阵，比较纸页并完成验证。虫群散去，你支付纸页损失，把错误写入留档说明。", "effects" = [{ "stats" = { "现金" = -36, "失控负荷" = -20 } }] }
+failure = { "text" = "你已停阵试制，也记录了实际反应，仍未找到可靠改法。住户保住了停用权，你先承担修补费用。", "effects" = [{ "stats" = { "现金" = -18, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "窥听墙上咒声并伪造修复记录"
+risk = "违背本次已成立的知识或保护责任，并留下追责线索。"
+cost = {  }
+facts = [{ "tags" = ["窥秘", "欺骗"], "cluster" = "隐者7：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者7：明知越界"] }]
+success = { "text" = "你追着异常咒声索要答案，又把没有验证的修改写成成功。住户按假记录开门，虫群继续蔓延。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-element-dawn" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "停止承接此事并退还未用费用"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你说明自己暂时无法承担这件事，把材料交回原保管者。今天没有完成实践，也没有作出新的保证。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "hermit-6-p1"
+title = "第一次独立点火"
+text = "学徒带着自己抄的燃火卷轴来上课，纸角受过潮，却看不出明显破损。你答应教他安全的启动与停止，并留下校验记录。炉门旁已有可供试作的空白纸和墨，委托人催着领取成品。"
+category = "实践"
+pathway = "hermit"
+sequence = 6
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "制卷授课并逐张记录核验"
+cost = { "cash" = 6, "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 40 }
+requires = { "abilities_any" = ["卷轴编制"] }
+facts = [{ "tags" = ["制作", "传授", "验证", "记录"], "cluster" = "隐者6：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者6：实践条件成立"] }]
+success = { "text" = "你做出一张示范卷轴，教会启动和止损，再与学徒逐张核验。合格品交付，废纸留作对照。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }] }
+failure = { "text" = "你制了示范并完成授课与记录，纸质却未通过验证。学徒学会停手，订单延期，材料由你承担。", "effects" = [{ "stats" = { "现金" = -18, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "隐瞒纸质缺陷并拒绝约定授课"
+risk = "违背本次已成立的知识或保护责任，并留下追责线索。"
+cost = {  }
+facts = [{ "tags" = ["违约", "欺骗"], "cluster" = "隐者6：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者6：明知越界"] }]
+success = { "text" = "你把未检验的卷轴说成合格，又收钱后拒绝教停止方法。学徒只能猜着使用，委托人要求赔付。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-element-dawn" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "停止承接此事并退还未用费用"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你说明自己暂时无法承担这件事，把材料交回原保管者。今天没有完成实践，也没有作出新的保证。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "hermit-6-p2"
+title = "不该交出的密语"
+text = "救援队向你订购短距传话卷轴，要求你教会所有成员使用。带队者想省去演示，把全部卷轴封给一名新手。纸张和墨已经备齐，试验记录还空着，夜间行动却定在关门之后。"
+category = "实践"
+pathway = "hermit"
+sequence = 6
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "制卷教会成员并记录传话试验"
+cost = { "cash" = 6, "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 40 }
+requires = { "abilities_any" = ["卷轴编制"] }
+facts = [{ "tags" = ["制作", "传授", "验证", "记录"], "cluster" = "隐者6：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者6：实践条件成立"] }]
+success = { "text" = "你现场制作并逐人教会密语，记录各距离的成败。队伍认可传话边界，调整了原先的行动安排。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = 2 }, "stats" = { "疲劳" = 4 } }] }
+failure = { "text" = "你制卷授课并完成测试记录，但回声干扰仍太大。队伍暂缓行动，你损失工时，没人被当作试验品。", "effects" = [{ "stats" = { "现金" = -18, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "保证无限传话并违约取消培训"
+risk = "违背本次已成立的知识或保护责任，并留下追责线索。"
+cost = {  }
+facts = [{ "tags" = ["违约", "欺骗"], "cluster" = "隐者6：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者6：明知越界"] }]
+success = { "text" = "你明知距离有限仍作出保证，拿走培训费后取消授课。队伍把新手派远，失联的责任落到你身上。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-element-dawn" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "停止承接此事并退还未用费用"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你说明自己暂时无法承担这件事，把材料交回原保管者。今天没有完成实践，也没有作出新的保证。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "hermit-6-p3"
+title = "退回的冰冻卷轴"
+text = "先前交付的卷轴冻裂了一根水管。管工把剩余成品退回，你承诺演示安全边界并赔偿检验失误。新纸已铺在桌上，雇主却提出只需改个批号，就能把剩余货物卖到另一个街区。"
+category = "实践"
+pathway = "hermit"
+sequence = 6
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "重制教学卷并登记比较差异"
+cost = { "cash" = 6, "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 40 }
+requires = { "abilities_any" = ["卷轴编制"] }
+facts = [{ "tags" = ["制作", "传授", "验证", "记录"], "cluster" = "隐者6：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者6：实践条件成立"] }]
+success = { "text" = "你做出限效卷轴，向管工演示边界，逐项验证旧新差异。维修费用照付，余下成品不再冒充无害。", "effects" = [{ "stats" = { "现金" = -36, "失控负荷" = -20 } }] }
+failure = { "text" = "你重制并讲解过操作，也如实保留测试记录，但强度仍不稳定。你收回成品并承担停工损失。", "effects" = [{ "stats" = { "现金" = -18, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "伪造新批号并违背赔偿承诺"
+risk = "违背本次已成立的知识或保护责任，并留下追责线索。"
+cost = {  }
+facts = [{ "tags" = ["违约", "欺骗"], "cluster" = "隐者6：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者6：明知越界"] }]
+success = { "text" = "你把旧卷轴伪装成已修正的货物，拒绝原先承诺的赔偿。管工公开回执，新的买主开始追问。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-element-dawn" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "停止承接此事并退还未用费用"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你说明自己暂时无法承担这件事，把材料交回原保管者。今天没有完成实践，也没有作出新的保证。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "hermit-5-p1"
+title = "雾中的返航表"
+text = "港口领航员带来两份互相矛盾的返航时间，旧星图和观测器具都在桌上。昨夜星位记录有一处空白，他想听到一个保证能赶上装货的时刻。账房还提出，可以让水手改写出港时间配合预兆。"
+category = "实践"
+pathway = "hermit"
+sequence = 5
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "观星占卜并记录有边界的解释"
+cost = { "cash" = 6, "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 40 }
+requires = { "abilities_any" = ["星光引导"] }
+facts = [{ "tags" = ["占卜", "解释预兆", "观察", "记录"], "cluster" = "隐者5：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者5：实践条件成立"] }]
+success = { "text" = "你核对星位，完成占卜并说明误差，留存实际返航记录。船队调整了时刻，支付合理的领航费用。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }] }
+failure = { "text" = "你已观测占卜并记录解释，浓雾仍使返航超时。预兆没有被写成保证，领航员保留了自己的决定。", "effects" = [{ "stats" = { "现金" = -18, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "许诺准点并教唆水手篡改记录"
+risk = "违背本次已成立的知识或保护责任，并留下追责线索。"
+cost = {  }
+facts = [{ "tags" = ["欺骗", "教唆"], "cluster" = "隐者5：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者5：明知越界"] }]
+success = { "text" = "你明知星图有缺仍保证准点，指使水手伪造时间。账面看似应验，真实延误却让码头损失货位。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-element-dawn" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "停止承接此事并退还未用费用"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你说明自己暂时无法承担这件事，把材料交回原保管者。今天没有完成实践，也没有作出新的保证。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "hermit-5-p2"
+title = "被要求的吉兆"
+text = "一位商人请你观测开业日，带来完整星图和准确的出生时间。他只愿意支付吉兆的报酬，并建议你让店员藏起可能失败的订单。窗外已有清楚星位，你必须决定如何解释看到的偏差。"
+category = "实践"
+pathway = "hermit"
+sequence = 5
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "照实占卜解释并记录观测偏差"
+cost = { "cash" = 6, "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 40 }
+requires = { "abilities_any" = ["星光引导"] }
+facts = [{ "tags" = ["占卜", "解释预兆", "观察", "记录"], "cluster" = "隐者5：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者5：实践条件成立"] }]
+success = { "text" = "你完成观测、占卜与解释，把不利条件也写进记录。商人接受限度，保留了更改开业日的自由。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = 2 }, "stats" = { "疲劳" = 4 } }] }
+failure = { "text" = "你记录星位并尝试解释预兆，所得彼此冲突。你承认不能确认，失去部分酬劳，却没有安排假订单。", "effects" = [{ "stats" = { "现金" = -18, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "谎报唯一吉日并教唆店员藏单"
+risk = "违背本次已成立的知识或保护责任，并留下追责线索。"
+cost = {  }
+facts = [{ "tags" = ["欺骗", "教唆"], "cluster" = "隐者5：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者5：明知越界"] }]
+success = { "text" = "你把不确定的结果说成必然成功，要求店员隐藏反证。开业记录被人为筛选，店员开始怀疑你的目的。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-element-dawn" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "停止承接此事并退还未用费用"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你说明自己暂时无法承担这件事，把材料交回原保管者。今天没有完成实践，也没有作出新的保证。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "hermit-5-p3"
+title = "错过的会合"
+text = "按你先前解释的星象，两个送信人应在桥头相遇，实际却有一人迟到。两人的行程和昨夜星图都已交来复查。委托人要求你给出可检验的新判断，随从则建议安排一次假会合挽回名声。"
+category = "实践"
+pathway = "hermit"
+sequence = 5
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "复测星位占卜并记录新的边界"
+cost = { "cash" = 6, "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 40 }
+requires = { "abilities_any" = ["星光引导"] }
+facts = [{ "tags" = ["占卜", "解释预兆", "观察", "记录"], "cluster" = "隐者5：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者5：实践条件成立"] }]
+success = { "text" = "你复核观测并重新解释预兆，记录偏差，承担重寄信件的费用。送信人取得新的参考而非命令。", "effects" = [{ "stats" = { "现金" = -36, "失控负荷" = -20 } }] }
+failure = { "text" = "你已复测、占卜并留下解释，仍无法定位迟到者。你不许制造假会合，先付误期造成的补偿。", "effects" = [{ "stats" = { "现金" = -18, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "伪称旧预兆准确并教唆假会合"
+risk = "违背本次已成立的知识或保护责任，并留下追责线索。"
+cost = {  }
+facts = [{ "tags" = ["欺骗", "教唆"], "cluster" = "隐者5：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐者5：明知越界"] }]
+success = { "text" = "你把旧判断解释成从未说过的话，再指使随从安排假会合。送信人查出日期不符，委托关系受损。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-element-dawn" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "停止承接此事并退还未用费用"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你说明自己暂时无法承担这件事，把材料交回原保管者。今天没有完成实践，也没有作出新的保证。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "hermit-4-p1"
+title = "童话的另一页"
+text = "藏书人把一本家传秘本借给你研究，要求不得公开残缺的结尾。书中的避难故事与旧港事故记录相合，但最后一页被人为撕去。出版商愿意购买完整传说，你需要判断力量来自故事还是其真实根源。"
+category = "实践"
+pathway = "hermit"
+sequence = 4
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "对照史料研究并封存残缺结尾"
+cost = { "cash" = 24, "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+requires = { "abilities_any" = ["神秘再现"] }
+facts = [{ "tags" = ["回忆历史", "研究", "保守秘密", "克制欲望"], "cluster" = "隐者4：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["隐者4：实践条件成立"] }]
+success = { "text" = "你从旧记录查到故事的实际根源，守住借阅约定，也停止追索未经保护的末页。藏书人承认这次研究。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }] }
+failure = { "text" = "你回顾史料并作了研究，仍无法复原关键联系。你没有编造结尾，也没有卖出秘本，借阅费照付。", "effects" = [{ "stats" = { "现金" = -18, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "伪造历史出处并出售受托秘本"
+risk = "违背本次已成立的知识或保护责任，并留下追责线索。"
+cost = {  }
+facts = [{ "tags" = ["欺骗", "揭露"], "cluster" = "隐者4：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["隐者4：明知越界"] }]
+success = { "text" = "你把编造的出处说成真实历史，再公开承诺保密的内容。出版商付钱，秘本的持有人要求追究。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-element-dawn" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "停止承接此事并退还未用费用"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你说明自己暂时无法承担这件事，把材料交回原保管者。今天没有完成实践，也没有作出新的保证。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "hermit-4-p2"
+title = "看得太深的镜头"
+text = "遗迹测绘员请你核对一则与石门有关的传说，交来封存的出土记录并约定保密。你从历史线索看见门后还有一双眼。买家提出，只要公开那双眼的名字，就愿为整次研究承担费用。"
+category = "实践"
+pathway = "hermit"
+sequence = 4
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "研究门的历史并止于获准层次"
+cost = { "cash" = 24, "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+requires = { "abilities_any" = ["神秘再现"] }
+facts = [{ "tags" = ["回忆历史", "研究", "保守秘密", "克制欲望"], "cluster" = "隐者4：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["隐者4：实践条件成立"] }]
+success = { "text" = "你用出土记录研究传说，守住名单并压下追视冲动。石门的可用边界得到确认，测绘员安全收工。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = 2 }, "stats" = { "疲劳" = 4 } }] }
+failure = { "text" = "你已经对照旧史研究，门后的视线仍无法解释。你及时封住镜头，保密义务未破，测绘只得中止。", "effects" = [{ "stats" = { "现金" = -18, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "编造门主身份并公开保密名单"
+risk = "违背本次已成立的知识或保护责任，并留下追责线索。"
+cost = {  }
+facts = [{ "tags" = ["欺骗", "揭露"], "cluster" = "隐者4：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["隐者4：明知越界"] }]
+success = { "text" = "你把猜测写成历史定论，卖出实际受托的名单。买家开始试着呼唤，测绘队失去对你的信任。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-element-dawn" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "停止承接此事并退还未用费用"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你说明自己暂时无法承担这件事，把材料交回原保管者。今天没有完成实践，也没有作出新的保证。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "hermit-4-p3"
+title = "借来的奇迹"
+text = "你依据一则秘密传说救出了受困者，留下的灰烬却出现陌生纹路。秘本主人允许你回查旧史，仍要求保密。记者想用一篇传奇替你支付赔偿，还希望你补上一段从未发生的壮烈往事。"
+category = "实践"
+pathway = "hermit"
+sequence = 4
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "回查旧史研究灰烬并守住秘本"
+cost = { "cash" = 24, "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+requires = { "abilities_any" = ["神秘再现"] }
+facts = [{ "tags" = ["回忆历史", "研究", "保守秘密", "克制欲望"], "cluster" = "隐者4：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["隐者4：实践条件成立"] }]
+success = { "text" = "你追溯实际历史，找出再现造成的残留边界。你承担清理费用，拒绝编故事或公开受托秘本。", "effects" = [{ "stats" = { "现金" = -36, "失控负荷" = -20 } }] }
+failure = { "text" = "你已研究灰烬与旧史，却无法确认残留的全部用途。你停止扩大再现，仍守住秘密，先支付隔离费用。", "effects" = [{ "stats" = { "现金" = -18, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "编造救援往事并公开受托结尾"
+risk = "违背本次已成立的知识或保护责任，并留下追责线索。"
+cost = {  }
+facts = [{ "tags" = ["欺骗", "揭露"], "cluster" = "隐者4：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["隐者4：明知越界"] }]
+success = { "text" = "你给记者一段虚构经历，同时泄露秘本结尾换取报酬。读者越聚越多，原持有人不再允许你借阅。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-element-dawn" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "停止承接此事并退还未用费用"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你说明自己暂时无法承担这件事，把材料交回原保管者。今天没有完成实践，也没有作出新的保证。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "hermit-3-p1"
+title = "密封的明日"
+text = "港务处请你预测一艘货船明日是否抵达，航程记录与实际船期已经备齐。书记愿意替你密封原始预言并在次日核验，但也暗示可以更换纸页。船主希望你让拖船故意延误另一艘船以显得准确。"
+category = "实践"
+pathway = "hermit"
+sequence = 3
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "预言留档并等待真实到港核验"
+cost = { "cash" = 24, "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+requires = { "abilities_any" = ["未来片段"] }
+facts = [{ "tags" = ["预言", "记录", "验证", "克制欲望"], "cluster" = "隐者3：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["隐者3：实践条件成立"] }]
+success = { "text" = "你留下明确预测并核对实际结果，没有干预船队。记录显示判断可靠，港务处支付咨询费用。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }] }
+failure = { "text" = "你真实作出预言、封存并核验，结果与到港时刻不符。你承认边界，拒绝让拖船制造新的应验。", "effects" = [{ "stats" = { "现金" = -18, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "改写预测并教唆拖船制造延误"
+risk = "违背本次已成立的知识或保护责任，并留下追责线索。"
+cost = {  }
+facts = [{ "tags" = ["欺骗", "教唆"], "cluster" = "隐者3：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["隐者3：明知越界"] }]
+success = { "text" = "你更换原始纸页，指使拖船阻碍航路。记录看似完美，码头上的实际损失却有人作证。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-element-dawn" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "停止承接此事并退还未用费用"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你说明自己暂时无法承担这件事，把材料交回原保管者。今天没有完成实践，也没有作出新的保证。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "hermit-3-p2"
+title = "指向自己的失败"
+text = "研究会请你预测一次封印检查的结果，并允许保留原文。你看见自己当众承认失误的片段。主持人认为可以安排助手先损坏装置，让你随后发现故障，以此把失败变成洞察一切的证明。"
+category = "实践"
+pathway = "hermit"
+sequence = 3
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "封存预言并核验而不安排事故"
+cost = { "cash" = 24, "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+requires = { "abilities_any" = ["未来片段"] }
+facts = [{ "tags" = ["预言", "记录", "验证", "克制欲望"], "cluster" = "隐者3：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["隐者3：实践条件成立"] }]
+success = { "text" = "你作出预测并留档，亲自比对实际检查，没有让助手干预。你的解释保留了不能掌握的部分。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = 2 }, "stats" = { "疲劳" = 4 } }] }
+failure = { "text" = "你留下了预测并核验，真实检查没有出现那个片段。你如实承认预测失准，研究会暂缓下一次委托。", "effects" = [{ "stats" = { "现金" = -18, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "伪造预言原稿并教唆助手破坏"
+risk = "违背本次已成立的知识或保护责任，并留下追责线索。"
+cost = {  }
+facts = [{ "tags" = ["欺骗", "教唆"], "cluster" = "隐者3：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["隐者3：明知越界"] }]
+success = { "text" = "你在原稿上补写事故，要求助手让它发生。装置被损坏，研究会承担维修，而你的信誉开始崩塌。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-element-dawn" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "停止承接此事并退还未用费用"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你说明自己暂时无法承担这件事，把材料交回原保管者。今天没有完成实践，也没有作出新的保证。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "hermit-3-p3"
+title = "没有应验的警告"
+text = "你的旧预言让一支车队多绕了一段路，但预计的落石并未发生。领队带回完整行程，请你作新的预测并核验。副手说可以在另一段路推下石块，旧说法就不必承认有误，额外费用也能推给天气。"
+category = "实践"
+pathway = "hermit"
+sequence = 3
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "另作预言留档并承担核验费用"
+cost = { "cash" = 24, "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+requires = { "abilities_any" = ["未来片段"] }
+facts = [{ "tags" = ["预言", "记录", "验证", "克制欲望"], "cluster" = "隐者3：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["隐者3：实践条件成立"] }]
+success = { "text" = "你留下新预测并查验实际路况，不许副手制造灾情。核验找到了误读之处，你支付了先前的绕行费。", "effects" = [{ "stats" = { "现金" = -36, "失控负荷" = -20 } }] }
+failure = { "text" = "你已预言并保存记录，复验仍没找到稳定规律。你承担误期费用，拒绝以人为落石保护自己的名声。", "effects" = [{ "stats" = { "现金" = -18, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "篡改旧判断并教唆副手推落石块"
+risk = "违背本次已成立的知识或保护责任，并留下追责线索。"
+cost = {  }
+facts = [{ "tags" = ["欺骗", "教唆"], "cluster" = "隐者3：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["隐者3：明知越界"] }]
+success = { "text" = "你把旧稿改成另一处地点，指使副手推石制造证据。路人因此受惊，领队把事情报给了当地守卫。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-element-dawn" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "停止承接此事并退还未用费用"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你说明自己暂时无法承担这件事，把材料交回原保管者。今天没有完成实践，也没有作出新的保证。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "hermit-2-p1"
+title = "碎裂的授课名单"
+text = "一间研究室请你整理被信息洪流搅乱的课程，名单中混入几段陌生人的童年。学员只同意接受已掌握的基础知识，原档也有保密约定。你可以先确认自己的记忆，也可以把全部内容强行交给他们辨认。"
+category = "实践"
+pathway = "hermit"
+sequence = 2
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "辨明自我后研究并限量授课"
+cost = { "cash" = 24, "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+requires = { "abilities_any" = ["信息化"] }
+facts = [{ "tags" = ["研究", "确认自我", "传授", "克制欲望"], "cluster" = "隐者2：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["隐者2：实践条件成立"] }]
+success = { "text" = "你认出不属于自己的记忆，研究了错序缘由，再传授学员能承受的部分。原档继续封存，课程得以恢复。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }] }
+failure = { "text" = "你研究并确认了自我，完成有限授课，却没能复原名单。你停止扩大信息量，学员保留完整的休课权。", "effects" = [{ "stats" = { "现金" = -18, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "冒认陌生记忆并泄露禁传原档"
+risk = "违背本次已成立的知识或保护责任，并留下追责线索。"
+cost = {  }
+facts = [{ "tags" = ["欺骗", "揭露"], "cluster" = "隐者2：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["隐者2：明知越界"] }]
+success = { "text" = "你把陌生人的经历说成自身权威，再向学员泄露承诺封存的原档。报酬留下了，混乱扩散到听讲者。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-element-dawn" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "停止承接此事并退还未用费用"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你说明自己暂时无法承担这件事，把材料交回原保管者。今天没有完成实践，也没有作出新的保证。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "hermit-2-p2"
+title = "无法承受的答案"
+text = "学徒请求你解释一段高位知识，带来了自己的承受记录和封存协议。信息中夹着一段仿佛属于你的旧友记忆，却与亲历不符。学徒声称愿意冒险，但已经忘记刚才问的问题，你还可以停止继续灌输。"
+category = "实践"
+pathway = "hermit"
+sequence = 2
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "校正自我研究疑点并分段讲授"
+cost = { "cash" = 24, "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+requires = { "abilities_any" = ["信息化"] }
+facts = [{ "tags" = ["研究", "确认自我", "传授", "克制欲望"], "cluster" = "隐者2：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["隐者2：实践条件成立"] }]
+success = { "text" = "你确认记忆边界，研究疑点后只传授已能理解的部分。学徒完成复述，未获授权的知识仍留在封存内。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = 2 }, "stats" = { "疲劳" = 4 } }] }
+failure = { "text" = "你分辨自我并研究过内容，也试讲了有限片段，学徒仍无法复述。你克制继续灌输的冲动，结束本课。", "effects" = [{ "stats" = { "现金" = -18, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "谎称记忆真实并泄露高位原文"
+risk = "违背本次已成立的知识或保护责任，并留下追责线索。"
+cost = {  }
+facts = [{ "tags" = ["欺骗", "揭露"], "cluster" = "隐者2：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["隐者2：明知越界"] }]
+success = { "text" = "你把矛盾记忆说成亲历证明，再公开禁传原文逼学徒跟上。对方的回答逐渐只剩你的语句。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-element-dawn" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "停止承接此事并退还未用费用"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你说明自己暂时无法承担这件事，把材料交回原保管者。今天没有完成实践，也没有作出新的保证。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "hermit-2-p3"
+title = "归来者的名字"
+text = "一次信息化救援后，你带回不属于自己的口音。获救者要求你解释当时发生的事，封存协议禁止公开其他受困者的记忆。研究员准备了可供比对的亲历记录，你须先辨明自己的经历，再回答愿意听取的人。"
+category = "实践"
+pathway = "hermit"
+sequence = 2
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "研究自身差异并只讲可承受部分"
+cost = { "cash" = 24, "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+requires = { "abilities_any" = ["信息化"] }
+facts = [{ "tags" = ["研究", "确认自我", "传授", "克制欲望"], "cluster" = "隐者2：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["隐者2：实践条件成立"] }]
+success = { "text" = "你对照记录确认自己，研究口音来源后作有限说明。获救者得到解释，其他人的秘密没有被带到台前。", "effects" = [{ "stats" = { "现金" = -36, "失控负荷" = -20 } }] }
+failure = { "text" = "你完成自我核对、研究和有限传授，却没能完全消除口音。你停止扩大接触，承担了后续隔离费用。", "effects" = [{ "stats" = { "现金" = -18, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "冒认他人经历并公开受困者记忆"
+risk = "违背本次已成立的知识或保护责任，并留下追责线索。"
+cost = {  }
+facts = [{ "tags" = ["欺骗", "揭露"], "cluster" = "隐者2：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["隐者2：明知越界"] }]
+success = { "text" = "你把别人的经历据为己有，又泄露受保护的记忆换取崇拜。原来的证人撤回了对你的信任。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-element-dawn" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "停止承接此事并退还未用费用"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你说明自己暂时无法承担这件事，把材料交回原保管者。今天没有完成实践，也没有作出新的保证。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "hermit-1-p1"
+title = "没有帝号的封页"
+text = "受你指导的研究室请求一张可抵御知识骚扰的封页，交来经过验证的术式与真实病例。你承诺亲自教会保管者用法。助手提议只盖上帝号印记便收费，至于能否使用，可以留给学徒自行摸索。"
+category = "实践"
+pathway = "hermit"
+sequence = 1
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "研究赋能封页并以本名授课"
+cost = { "cash" = 24, "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+requires = { "abilities_any" = ["知识赋能"] }
+facts = [{ "tags" = ["研究", "制作", "传授", "确认自我"], "cluster" = "隐者1：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["隐者1：实践条件成立"] }]
+success = { "text" = "你研究并制成有效封页，向保管者传授限制，也重申自己仍承担原有承诺。研究室接收了可验证的作品。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 } }] }
+failure = { "text" = "你完成研究制作并亲自授课，封页仍无法稳定工作。你承认自己的限制，先退还不能兑现的费用。", "effects" = [{ "stats" = { "现金" = -18, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "虚称封页有效并违约拒绝授课"
+risk = "违背本次已成立的知识或保护责任，并留下追责线索。"
+cost = {  }
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "隐者1：日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["隐者1：明知越界"] }]
+success = { "text" = "你明知封页没有力量仍出售，以帝号为由拒绝履行教学承诺。研究室的求助逐渐变成质问。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-element-dawn" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "停止承接此事并退还未用费用"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你说明自己暂时无法承担这件事，把材料交回原保管者。今天没有完成实践，也没有作出新的保证。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "hermit-1-p2"
+title = "不愿臣服的读者"
+text = "一位学者愿意验证你赋能的知识，却不愿称你为主。他带来可复现的旧笔记，你已承诺提供教学和试作品。随从建议把质疑写成无知，只出售一张空白的权威证明，让他自己为不能理解负责。"
+category = "实践"
+pathway = "hermit"
+sequence = 1
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "研究异议制成样本并亲自讲授"
+cost = { "cash" = 24, "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+requires = { "abilities_any" = ["知识赋能"] }
+facts = [{ "tags" = ["研究", "制作", "传授", "确认自我"], "cluster" = "隐者1：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["隐者1：实践条件成立"] }]
+success = { "text" = "你接受异议，研究并制作样本，以个人经历说明局限。学者不必臣服便能理解，原先的承诺得到履行。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = 2 }, "stats" = { "疲劳" = 4 } }] }
+failure = { "text" = "你研究制作并亲自讲授，但对方的反例仍击穿样本。你承认错误属于自己，承担了重新验证的费用。", "effects" = [{ "stats" = { "现金" = -18, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "出售虚假证明并违背教学约定"
+risk = "违背本次已成立的知识或保护责任，并留下追责线索。"
+cost = {  }
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "隐者1：角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["隐者1：明知越界"] }]
+success = { "text" = "你用帝号宣称空纸已有力量，拒绝已承诺的教学。学者保留空纸和回执，向同行说明发生的事。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-element-dawn" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "停止承接此事并退还未用费用"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你说明自己暂时无法承担这件事，把材料交回原保管者。今天没有完成实践，也没有作出新的保证。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "hermit-1-p3"
+title = "回到旧课堂"
+text = "一批早年跟随你的学生送来失效封页，提醒你曾承诺终身说明其边界。旧课本还写着你当时的名字，随从却要求销毁这份不够神圣的记录。你拥有重新赋能的知识，也仍能选择亲自回答他们。"
+category = "实践"
+pathway = "hermit"
+sequence = 1
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+locations = []
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "研究失效原因制页并重讲旧课"
+cost = { "cash" = 24, "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+requires = { "abilities_any" = ["知识赋能"] }
+facts = [{ "tags" = ["研究", "制作", "传授", "确认自我"], "cluster" = "隐者1：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["隐者1：实践条件成立"] }]
+success = { "text" = "你重新研究制页，向学生讲清失效原因，承认旧名也是自己。费用由你承担，新的力量没有抹掉旧责任。", "effects" = [{ "stats" = { "现金" = -36, "失控负荷" = -20 } }] }
+failure = { "text" = "你研究制作并重讲旧课，问题仍未完全解决。你没有否认个人承诺，安排继续停用并承担赔付。", "effects" = [{ "stats" = { "现金" = -18, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "谎称从未失效并违背旧日承诺"
+risk = "违背本次已成立的知识或保护责任，并留下追责线索。"
+cost = {  }
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "隐者1：承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["隐者1：明知越界"] }]
+success = { "text" = "你否认现存证据，以帝号宣布旧约无效。学生收起课本离去，曾经维系你的那部分认同减弱了。", "effects" = [{ "stats" = { "现金" = 36 }, "faction_trust" = { "faction-element-dawn" = -4 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "停止承接此事并退还未用费用"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你说明自己暂时无法承担这件事，把材料交回原保管者。今天没有完成实践，也没有作出新的保证。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "hermit-9-a1-use"
+title = "封蜡下的第二道线"
+text = "委托人把一枚会发冷的封蜡放在遮光布上，要求查清它是否接触过灵体。他提供了原始封装与使用日期，也同意你在危险出现时停手。普通目视只能看到裂纹，真正的灵性层次仍藏在蜡下。"
+category = "行动"
+pathway = "hermit"
+sequence = 9
+action = "定向调查"
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 9 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "开启窥秘之眼核对封装层次"
+requires = { "abilities_any" = ["窥秘之眼"] }
+cost = { "spirituality" = 3, "items" = { "aux-beeswax" = 1 } }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["调查", "鉴定"], "cluster" = "隐者9：能力行动", "position" = "主导", "scale" = "小群体" }]
+success = { "text" = "你看见两道不同时期的灵性附着，指出应隔离的那一层。委托人付费，并提供了研究会的接洽地址。", "effects" = [{ "stats" = { "现金" = 24 }, "unlock_projects" = ["hermit-5-ritual"] }] }
+failure = { "text" = "蜡下的视线忽然回望。你只能及时遮住它，未能确认来源，耳边仍残留几句不属于你的话。", "effects" = [{ "stats" = { "疲劳" = 5, "失控负荷" = 30 } }] }
+
+[[events.choices]]
+text = "维持现场隔离并转交原委托人"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你没有启动这项能力，交回原件并说明仍需等待。现场按约暂时隔离，委托人保留继续求助的权利。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "hermit-8-a1-use"
+title = "被锁住的出口"
+text = "受雇抄录员被堵在货场出口，两名守卫按固定节奏轮流逼近。他请你护送离开，并提供了合法离场的回执。你能看清其中一人的肩部旧伤，但冲动追击会把抄录员留在另一根棍下。"
+category = "行动"
+pathway = "hermit"
+sequence = 8
+action = "定向调查"
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 8 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "分析步法并护送抄录员出场"
+requires = { "abilities_any" = ["格斗解析"] }
+cost = { "spirituality" = 5, "items" = {  } }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "守护"], "cluster" = "隐者8：能力行动", "position" = "主导", "scale" = "小群体" }]
+success = { "text" = "你利用换步的间隙挡开棍势，把抄录员带到有见证人的街口。回执核清，约定的护送费用交到手中。", "effects" = [{ "stats" = { "现金" = 36 } }] }
+failure = { "text" = "你认出了换步规律，却没能挡住第二次进身。抄录员退回值班室，你受伤后同他等待正式交涉。", "effects" = [{ "stats" = { "疲劳" = 5, "失控负荷" = 30 } }] }
+
+[[events.choices]]
+text = "维持现场隔离并转交原委托人"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你没有启动这项能力，交回原件并说明仍需等待。现场按约暂时隔离，委托人保留继续求助的权利。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "hermit-7-a1-use"
+title = "渗水的档案柜"
+text = "档案柜受潮后浮起了细小黑虫，管理员已经将人群疏散，只留下可供试验的样本。他请求你施放掌握的驱虫秘术，保住还没受损的纸页。柜门后传出的低语不在约定术式之内，继续倾听并非必要。"
+category = "行动"
+pathway = "hermit"
+sequence = 7
+action = "阅读研究"
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 7 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "使用既有巫术隔离柜中的虫群"
+requires = { "abilities_any" = ["巫术施行"] }
+cost = { "spirituality" = 7, "items" = { "aux-mugwort" = 1 } }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["制作", "验证"], "cluster" = "隐者7：能力行动", "position" = "主导", "scale" = "小群体" }]
+success = { "text" = "你用合格媒介施术，虫群离开指定纸页。管理员支付报酬，你留下了秘术只能作用于此柜的说明。", "effects" = [{ "stats" = { "现金" = 36 }, "unlock_projects" = ["hermit-5-ritual"] }] }
+failure = { "text" = "你确实完成施术，但虫群没有离开。媒介已耗尽，你封好柜门等待另行处置，未把无效说成成功。", "effects" = [{ "stats" = { "疲劳" = 5, "失控负荷" = 30 } }] }
+
+[[events.choices]]
+text = "维持现场隔离并转交原委托人"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你没有启动这项能力，交回原件并说明仍需等待。现场按约暂时隔离，委托人保留继续求助的权利。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "hermit-6-a1-use"
+title = "烟里的短讯"
+text = "库房失火后，两名工人被隔在相邻房间，墙体阻断了喊声。队长提供了空白卷材，请你把熟悉的密语术做成一次性卷轴，带他联系两人。距离仍在有限范围内，任何省略校验的做法都会使回声盖过人声。"
+category = "行动"
+pathway = "hermit"
+sequence = 6
+action = "阅读研究"
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 6 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "制作并燃尽密语卷轴协助撤离"
+requires = { "abilities_any" = ["卷轴编制"] }
+cost = { "spirituality" = 9, "items" = { "aux-silver-powder" = 1, "aux-beeswax" = 1 } }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["制作", "救援"], "cluster" = "隐者6：能力行动", "position" = "主导", "scale" = "小群体" }]
+success = { "text" = "你写成并燃尽卷轴，把三人的短句接成明确路线。工人依次撤出，队长支付制卷费用，载体只剩灰烬。", "effects" = [{ "stats" = { "现金" = 48 }, "unlock_projects" = ["hermit-5-ritual"] }] }
+failure = { "text" = "卷轴已制成并消耗，回声却淹没一段指令。队伍退回原先的安全线，你承担了失败的材料费用。", "effects" = [{ "stats" = { "疲劳" = 5, "失控负荷" = 30 } }] }
+
+[[events.choices]]
+text = "维持现场隔离并转交原委托人"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你没有启动这项能力，交回原件并说明仍需等待。现场按约暂时隔离，委托人保留继续求助的权利。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "hermit-5-a1-use"
+title = "无月的浅滩"
+text = "一队港口修缆工被困在浅滩，雾让岸灯变成几个重复的光点。他们仍能回应你的信号，水位记录也在手边。你可凝聚星光标出实际落脚点，但这只是有限距离的引导，不能替他们越过远海或星界。"
+category = "行动"
+pathway = "hermit"
+sequence = 5
+action = "定向调查"
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 5 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "凝聚星光引导修缆工逐段返回"
+requires = { "abilities_any" = ["星光引导"] }
+cost = { "spirituality" = 11, "items" = {  } }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "救援"], "cluster" = "隐者5：能力行动", "position" = "主导", "scale" = "小群体" }]
+success = { "text" = "星光沿真实落脚点铺开，修缆工循着明确的信号返回岸边。港务处记录此次救援，并支付约定费用。", "effects" = [{ "stats" = { "现金" = 60 }, "unlock_projects" = ["hermit-4-search", "hermit-4-ritual"] }] }
+failure = { "text" = "你标出了近处的落脚点，雾中回声仍使队伍走错一步。工人退回高处等救，你的灵性已被消耗。", "effects" = [{ "stats" = { "疲劳" = 5, "失控负荷" = 30 } }] }
+
+[[events.choices]]
+text = "维持现场隔离并转交原委托人"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你没有启动这项能力，交回原件并说明仍需等待。现场按约暂时隔离，委托人保留继续求助的权利。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "hermit-4-a1-use"
+title = "睡去的看守"
+text = "一份附有旧史旁证的封存童话记载了让危险看守短暂入睡的方法。如今一具失控看守傀儡堵住档案室，里面的人仍在求救。你已取得使用秘本的许可，只能再现其中一个片段，不能改写傀儡过去的职责。"
+category = "行动"
+pathway = "hermit"
+sequence = 4
+action = "阅读研究"
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 4 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "依据秘本再现沉睡片段救人"
+requires = { "abilities_any" = ["神秘再现"] }
+cost = { "spirituality" = 13, "items" = {  } }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["回忆历史", "救援"], "cluster" = "隐者4：能力行动", "position" = "主导", "scale" = "小群体" }]
+success = { "text" = "你以掌握的故事触发有限沉睡，带出被困者后关闭档案室。事实记录随救援移交，秘本没有被公开。", "effects" = [{ "stats" = { "现金" = 72 }, "unlock_projects" = ["hermit-3-search", "hermit-3-ritual", "hermit-shelter", "hermit-throne"] }] }
+failure = { "text" = "再现已经施行，看守却比记录中更强。你只能护住门外的人，撤回研究材料，未声称改写了它的来历。", "effects" = [{ "stats" = { "疲劳" = 5, "失控负荷" = 100 } }] }
+
+[[events.choices]]
+text = "维持现场隔离并转交原委托人"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你没有启动这项能力，交回原件并说明仍需等待。现场按约暂时隔离，委托人保留继续求助的权利。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "hermit-3-a1-use"
+title = "两条疏散线"
+text = "街区发生地下塌陷，调度员拿着两条可行疏散路线请求你的判断。没有人要求你保证所有人的命运。你可窥见一次选择带来的短暂片段，随后仍须核对眼前道路，不能把未来景象当作更高位存在已经许可通行。"
+category = "行动"
+pathway = "hermit"
+sequence = 3
+action = "定向调查"
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 3 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "预见路线后说明限度并协助疏散"
+requires = { "abilities_any" = ["未来片段"] }
+cost = { "spirituality" = 15, "items" = {  } }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["预言", "记录"], "cluster" = "隐者3：能力行动", "position" = "主导", "scale" = "小群体" }]
+success = { "text" = "你看见狭窄出口可能拥堵，说明判断范围后协助改道。调度员验证了当前路况，并向你交付咨询费用。", "effects" = [{ "stats" = { "现金" = 72 }, "unlock_projects" = ["hermit-2-search", "hermit-2-ritual"] }] }
+failure = { "text" = "你窥见了零散片段，仍无法判断哪条路更稳妥。调度员保留原计划，你记录了无法确认的部分。", "effects" = [{ "stats" = { "疲劳" = 5, "失控负荷" = 100 } }] }
+
+[[events.choices]]
+text = "维持现场隔离并转交原委托人"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你没有启动这项能力，交回原件并说明仍需等待。现场按约暂时隔离，委托人保留继续求助的权利。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "hermit-2-a1-use"
+title = "缝隙后的回执"
+text = "一份已确认真实的封存回执卡在灵性屏障后，持有人授权你取回，屏障只允许微弱信息通过。你先核对自身的记忆锚点，再考虑分解成信息流。那里没有未知高位封印，但任何混入的异质片段都可能随你一同归来。"
+category = "行动"
+pathway = "hermit"
+sequence = 2
+action = "定向调查"
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 2 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "以信息态越过缝隙并携回回执"
+requires = { "abilities_any" = ["信息化"] }
+cost = { "spirituality" = 17, "items" = {  } }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["调查", "确认自我"], "cluster" = "隐者2：能力行动", "position" = "主导", "scale" = "小群体" }]
+success = { "text" = "你循确认过的联系进入再重组，将真实回执交还。持有人支付费用，记录中没有出现第二份原物。", "effects" = [{ "stats" = { "现金" = 96 }, "unlock_projects" = ["hermit-1-search", "hermit-1-ritual"] }] }
+failure = { "text" = "你发现信息流中混入陌生片段，及时在入口重组。回执仍留在原处，你承担隔离检查与灵性损耗。", "effects" = [{ "stats" = { "疲劳" = 5, "失控负荷" = 100 } }] }
+
+[[events.choices]]
+text = "维持现场隔离并转交原委托人"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你没有启动这项能力，交回原件并说明仍需等待。现场按约暂时隔离，委托人保留继续求助的权利。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "hermit-1-a1-use"
+title = "封页承载的知识"
+text = "一处研究站遭受反复的低阶知识骚扰，负责人请你将已经理解的隔绝理论赋入一张真实封页。站内有人愿意负责保管，也有人要求把它说成能抵挡任何神灵。你必须为它能做到的事情亲自作出说明。"
+category = "行动"
+pathway = "hermit"
+sequence = 1
+action = "阅读研究"
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 1 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "赋能既有隔绝知识并交付封页"
+requires = { "abilities_any" = ["知识赋能"] }
+cost = { "spirituality" = 19, "items" = { "aux-silver-powder" = 1 } }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["研究", "制作"], "cluster" = "隐者1：能力行动", "position" = "主导", "scale" = "小群体" }]
+success = { "text" = "你把理解的知识赋予有限力量，研究站按说明截住骚扰通道。机械之心收到完整记录，承认此次协助。", "effects" = [{ "stats" = { "疲劳" = 5 }, "unlock_projects" = ["hermit-apotheosis"], "faction_trust" = { "faction-steam" = 4 } }] }
+failure = { "text" = "封页得到部分力量，却不能稳定阻断通道。你取回样品并承担复查费用，没有声称它能对抗神灵。", "effects" = [{ "stats" = { "疲劳" = 5, "失控负荷" = 100 } }] }
+
+[[events.choices]]
+text = "维持现场隔离并转交原委托人"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你没有启动这项能力，交回原件并说明仍需等待。现场按约暂时隔离，委托人保留继续求助的权利。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "hermit-0-a1-use"
+title = "求知者留下的空位"
+text = "一群持续向你祈求庇护的抄写员正被有害知识追逐，祈祷指向与你的旧约一致。他们只请求能继续独立思考的空隙，并没有要求你替他们记住一切。信息洪流中仍留着各自的名字，你可以回应，也可以暂缓处理。"
+category = "行动"
+pathway = "hermit"
+sequence = 0
+action = "阅读研究"
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 0 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "履行旧约并以权柄截断灌输"
+requires = { "abilities_any" = ["神秘知识权柄"] }
+cost = { "spirituality" = 21, "items" = {  } }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["履行神职", "确认自我"], "cluster" = "隐者0：能力行动", "position" = "主导", "scale" = "小群体" }]
+success = { "text" = "你以神秘知识权柄收束这条具体通道，保留抄写员独立理解的余地。祈祷停止时，你仍记得承诺从何而来。", "effects" = [{ "stats" = { "人性" = 1, "失控负荷" = -60 } }] }
+failure = { "text" = "对方的高位干涉抵住了你的封锁，你只能维持局部隔离。抄写员暂时停工，你承担神性对抗的反冲。", "effects" = [{ "stats" = { "疲劳" = 5, "失控负荷" = 100 } }] }
+
+[[events.choices]]
+text = "维持现场隔离并转交原委托人"
+cost = { "cash" = 12 }
+facts = []
+success = { "text" = "你没有启动这项能力，交回原件并说明仍需等待。现场按约暂时隔离，委托人保留继续求助的权利。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[materials]]
+id = "hermit-9-main"
+name = "窥秘人非凡特性"
+role = "主材料"
+description = "同序列特性替代方案：一份独立、无额外低阶组成的窥秘人特性。采用第六篇允许的特性方案，不叠加器官方案。"
+pathway = "hermit"
+sequence = 9
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-moses" }, { "kind" = "组织兑换", "target" = "faction-element-dawn" }]
+tradable = true
+
+[[materials]]
+id = "aux-hermit-9-kit"
+name = "窥秘人定量辅材包"
+role = "辅助材料"
+description = "噩梦邪眼脓液70毫升、受诅水晶伴生物10克、载有他人秘密的纸1张、迷迭香精油13滴。 数量1代表上述一整套，器官译名待核。密封分瓶、无目标特性；封装与价格为原创游戏化。"
+price_pence = 120
+shelf_life_days = 30
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-moses" }, { "kind" = "组织兑换", "target" = "faction-element-dawn" }]
+tradable = true
+
+[[formulas]]
+id = "hermit-9"
+pathway = "hermit"
+sequence = 9
+main = { "hermit-9-main" = 1 }
+auxiliary = { "aux-hermit-9-kit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-moses" }, { "kind" = "组织兑换", "target" = "faction-element-dawn" }]
+note = "同阶非凡特性替代主材；辅材按作者配方补充的资料整理计量，原帖与中文生物名待核。整套打包不改变数量，须分装后在遮光容器中调配。"
+kind = "魔药配方"
+
+[[materials]]
+id = "hermit-8-main"
+name = "格斗学者非凡特性"
+role = "主材料"
+description = "同序列特性替代方案：一份独立、无额外低阶组成的格斗学者特性。采用第六篇允许的特性方案，不叠加器官方案。"
+pathway = "hermit"
+sequence = 8
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-moses" }, { "kind" = "组织兑换", "target" = "faction-element-dawn" }]
+tradable = true
+
+[[materials]]
+id = "aux-hermit-8-kit"
+name = "格斗学者定量辅材包"
+role = "辅助材料"
+description = "铁臂兽人血液100毫升、四眼青龟壳粉20克、尖利指甲9枚、捕蝇草汁10滴。 数量1代表上述一整套，器官译名待核。密封分瓶、无目标特性；封装与价格为原创游戏化。"
+price_pence = 240
+shelf_life_days = 30
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-moses" }, { "kind" = "组织兑换", "target" = "faction-element-dawn" }]
+tradable = true
+
+[[formulas]]
+id = "hermit-8"
+pathway = "hermit"
+sequence = 8
+main = { "hermit-8-main" = 1 }
+auxiliary = { "aux-hermit-8-kit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-moses" }, { "kind" = "组织兑换", "target" = "faction-element-dawn" }]
+note = "同阶非凡特性替代主材；辅材按作者配方补充的资料整理计量，原帖与中文生物名待核。整套打包不改变数量，须分装后在遮光容器中调配。"
+kind = "魔药配方"
+
+[[materials]]
+id = "hermit-7-main"
+name = "巫师非凡特性"
+role = "主材料"
+description = "同序列特性替代方案：一份独立、无额外低阶组成的巫师特性。采用第六篇允许的特性方案，不叠加器官方案。"
+pathway = "hermit"
+sequence = 7
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-moses" }, { "kind" = "组织兑换", "target" = "faction-element-dawn" }]
+tradable = true
+
+[[materials]]
+id = "aux-hermit-7-kit"
+name = "巫师定量辅材包"
+role = "辅助材料"
+description = "鹿头兽人血液100毫升、灰鸟祖母羽毛9根、逝者眼睛1对、前代巫师笔记1份。 数量1代表上述一整套，器官译名待核。密封分瓶、无目标特性；封装与价格为原创游戏化。"
+price_pence = 360
+shelf_life_days = 30
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-moses" }, { "kind" = "组织兑换", "target" = "faction-element-dawn" }]
+tradable = true
+
+[[formulas]]
+id = "hermit-7"
+pathway = "hermit"
+sequence = 7
+main = { "hermit-7-main" = 1 }
+auxiliary = { "aux-hermit-7-kit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-moses" }, { "kind" = "组织兑换", "target" = "faction-element-dawn" }]
+note = "同阶非凡特性替代主材；辅材按作者配方补充的资料整理计量，原帖与中文生物名待核。整套打包不改变数量，须分装后在遮光容器中调配。 此两阶辅材另据中文配方整理交叉查找，仍待作者原帖核验。"
+kind = "魔药配方"
+
+[[materials]]
+id = "hermit-6-main"
+name = "卷轴教授非凡特性"
+role = "主材料"
+description = "同序列特性替代方案：一份独立、无额外低阶组成的卷轴教授特性。采用第六篇允许的特性方案，不叠加器官方案。"
+pathway = "hermit"
+sequence = 6
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-moses" }, { "kind" = "组织兑换", "target" = "faction-element-dawn" }]
+tradable = true
+
+[[materials]]
+id = "aux-hermit-6-kit"
+name = "卷轴教授定量辅材包"
+role = "辅助材料"
+description = "树人祭司汁液100毫升、纸妖灰烬15克、高于卷轴教授者所制卷轴1张、纸根草纯露10滴。 数量1代表上述一整套，器官译名待核。密封分瓶、无目标特性；封装与价格为原创游戏化。"
+price_pence = 480
+shelf_life_days = 30
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-moses" }, { "kind" = "组织兑换", "target" = "faction-element-dawn" }]
+tradable = true
+
+[[formulas]]
+id = "hermit-6"
+pathway = "hermit"
+sequence = 6
+main = { "hermit-6-main" = 1 }
+auxiliary = { "aux-hermit-6-kit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-moses" }, { "kind" = "组织兑换", "target" = "faction-element-dawn" }]
+note = "同阶非凡特性替代主材；辅材按作者配方补充的资料整理计量，原帖与中文生物名待核。整套打包不改变数量，须分装后在遮光容器中调配。 此两阶辅材另据中文配方整理交叉查找，仍待作者原帖核验。"
+kind = "魔药配方"
+
+[[materials]]
+id = "hermit-5-main"
+name = "星象师非凡特性"
+role = "主材料"
+description = "同序列特性替代方案：一份独立、无额外低阶组成的星象师特性。采用第六篇允许的特性方案，不叠加器官方案。"
+pathway = "hermit"
+sequence = 5
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-moses" }, { "kind" = "组织兑换", "target" = "faction-element-dawn" }]
+tradable = true
+
+[[materials]]
+id = "aux-hermit-5-kit"
+name = "星象师定量辅材包"
+role = "辅助材料"
+description = "星纹怪物脓液90毫升、命运水晶杂质18克、完整星图1份、星辰花精油9滴。 数量1代表上述一整套，器官译名待核。密封分瓶、无目标特性；封装与价格为原创游戏化。"
+price_pence = 600
+shelf_life_days = 30
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-moses" }, { "kind" = "组织兑换", "target" = "faction-element-dawn" }]
+tradable = true
+
+[[formulas]]
+id = "hermit-5"
+pathway = "hermit"
+sequence = 5
+main = { "hermit-5-main" = 1 }
+auxiliary = { "aux-hermit-5-kit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-moses" }, { "kind" = "组织兑换", "target" = "faction-element-dawn" }]
+note = "同阶非凡特性替代主材；辅材按作者配方补充的资料整理计量，原帖与中文生物名待核。整套打包不改变数量，须分装后在遮光容器中调配。"
+kind = "魔药配方"
+ritual = "hermit-5-ritual"
+
+[[materials]]
+id = "hermit-4-main"
+name = "神秘学家非凡特性"
+role = "主材料"
+description = "同序列特性替代方案：一份独立、无额外低阶组成的神秘学家特性。采用第六篇允许的特性方案，不叠加器官方案。具名封印物「灰页书匣」，由要素黎明封存员艾达·维恩保管于贝克兰德旧书库，仅含一份可分出的神秘学家特性。 具名封存、接近路线与转移剧情为原创游戏化。"
+pathway = "hermit"
+sequence = 4
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "hermit-4-search" }, { "kind" = "死亡回收", "target" = "hermit-4-search" }]
+tradable = false
+
+[[materials]]
+id = "aux-hermit-4-kit"
+name = "神秘学家定量辅材包"
+role = "辅助材料"
+description = "秘法妖精眼泪13滴、邪神之眼灰液80毫升、神秘事件遗物1件、本人创制的巫师秘药1份。此秘药是术式用药，不是序列七晋升魔药。 数量1代表上述一整套，器官译名待核。密封分瓶、无目标特性；封装与价格为原创游戏化。涉及个人经历的部分须由对应仪式实际完成。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "hermit-4-ritual" }]
+tradable = false
+
+[[formulas]]
+id = "hermit-4"
+pathway = "hermit"
+sequence = 4
+main = { "hermit-4-main" = 1 }
+auxiliary = { "aux-hermit-4-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "hermit-4-search" }]
+note = "同阶非凡特性替代主材；辅材按作者配方补充的资料整理计量，原帖与中文生物名待核。整套打包不改变数量，须分装后在遮光容器中调配。 高阶个人化辅材只由本人的仪式过程生成。"
+kind = "魔药配方"
+ritual = "hermit-4-ritual"
+
+[[materials]]
+id = "hermit-3-main"
+name = "预言大师非凡特性"
+role = "主材料"
+description = "同序列特性替代方案：一份独立、无额外低阶组成的预言大师特性。采用第六篇允许的特性方案，不叠加器官方案。具名遗物「失约钟」，由伦堡无声档案室保管；原主人预言大师埃尔文·赫斯已经终结且无复生占用，只有一份对应特性。 具名封存、接近路线与转移剧情为原创游戏化。"
+pathway = "hermit"
+sequence = 3
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "hermit-3-search" }, { "kind" = "死亡回收", "target" = "hermit-3-search" }]
+tradable = false
+
+[[materials]]
+id = "aux-hermit-3-kit"
+name = "预言大师定量辅材包"
+role = "辅助材料"
+description = "树人高阶祭司汁液100毫升、观星者脑液10毫升、准确率高于错误率的预言书1册、九位不同异常命运者各1根头发。 数量1代表上述一整套，器官译名待核。密封分瓶、无目标特性；封装与价格为原创游戏化。涉及个人经历的部分须由对应仪式实际完成。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "hermit-3-ritual" }]
+tradable = false
+
+[[formulas]]
+id = "hermit-3"
+pathway = "hermit"
+sequence = 3
+main = { "hermit-3-main" = 1 }
+auxiliary = { "aux-hermit-3-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "hermit-3-search" }]
+note = "同阶非凡特性替代主材；辅材按作者配方补充的资料整理计量，原帖与中文生物名待核。整套打包不改变数量，须分装后在遮光容器中调配。 高阶个人化辅材只由本人的仪式过程生成。"
+kind = "魔药配方"
+ritual = "hermit-3-ritual"
+
+[[materials]]
+id = "hermit-2-main"
+name = "贤者非凡特性"
+role = "主材料"
+description = "同序列特性替代方案：一份独立、无额外低阶组成的贤者特性。采用第六篇允许的特性方案，不叠加器官方案。具名封印物「折光讲坛」，由摩斯苦修会叛逃保管者塞拉·墨恩封存在南大陆旧观测站；其中一份贤者特性，不取代原著贤者额饰。 具名封存、接近路线与转移剧情为原创游戏化。"
+pathway = "hermit"
+sequence = 2
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "hermit-2-search" }, { "kind" = "死亡回收", "target" = "hermit-2-search" }]
+tradable = false
+
+[[materials]]
+id = "aux-hermit-2-kit"
+name = "贤者定量辅材包"
+role = "辅助材料"
+description = "贤者血液130毫升、贤者信息洪流残余光点9个、广泛传唱本人事迹的歌谣1首、汇聚数万真诚祝福的物件1件。 数量1代表上述一整套，器官译名待核。密封分瓶、无目标特性；封装与价格为原创游戏化。涉及个人经历的部分须由对应仪式实际完成。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "hermit-2-ritual" }]
+tradable = false
+
+[[formulas]]
+id = "hermit-2"
+pathway = "hermit"
+sequence = 2
+main = { "hermit-2-main" = 1 }
+auxiliary = { "aux-hermit-2-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "hermit-2-search" }]
+note = "同阶非凡特性替代主材；辅材按作者配方补充的资料整理计量，原帖与中文生物名待核。整套打包不改变数量，须分装后在遮光容器中调配。 高阶个人化辅材只由本人的仪式过程生成。"
+kind = "魔药配方"
+ritual = "hermit-2-ritual"
+
+[[materials]]
+id = "hermit-1-main"
+name = "知识皇帝非凡特性"
+role = "主材料"
+description = "同序列特性替代方案：一份独立、无额外低阶组成的知识皇帝特性。采用第六篇允许的特性方案，不叠加器官方案。第三份知识皇帝特性的原创具名化载体「无题王冠」，由伦堡无声档案室保管。另两份分别绑定隐匿贤者与机械之心的罗塞尔遗留「旧帝封匣」，只在神位链交接。原著一三四九年完整持有分配待核。 具名封存、接近路线与转移剧情为原创游戏化。"
+pathway = "hermit"
+sequence = 1
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "hermit-1-search" }, { "kind" = "死亡回收", "target" = "hermit-1-search" }]
+tradable = false
+
+[[materials]]
+id = "aux-hermit-1-kit"
+name = "知识皇帝定量辅材包"
+role = "辅助材料"
+description = "刻有本人相关知识的物件1件、具有真实冠冕意义的冠冕1顶、涉及序列零的知识9类、汇编本人发现的知识书1册。 数量1代表上述一整套，器官译名待核。密封分瓶、无目标特性；封装与价格为原创游戏化。涉及个人经历的部分须由对应仪式实际完成。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "hermit-1-ritual" }]
+tradable = false
+
+[[formulas]]
+id = "hermit-1"
+pathway = "hermit"
+sequence = 1
+main = { "hermit-1-main" = 1 }
+auxiliary = { "aux-hermit-1-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "hermit-1-search" }]
+note = "同阶非凡特性替代主材；辅材按作者配方补充的资料整理计量，原帖与中文生物名待核。整套打包不改变数量，须分装后在遮光容器中调配。 高阶个人化辅材只由本人的仪式过程生成。"
+kind = "魔药配方"
+ritual = "hermit-1-ritual"
+
+[[materials]]
+id = "hermit-0-main"
+name = "隐者成神主材封装目录"
+role = "主材料"
+description = "仅为十级主材目录保留的封装说明，不是序列零特性、不是第二件唯一性。无渠道、不可交易、无任何产出；实际零阶配方仅使用另外两份序列一与唯一性。"
+pathway = "hermit"
+sequence = 0
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = []
+tradable = false
+
+[[materials]]
+id = "aux-hermit-0-kit"
+name = "隐者定量辅材包"
+role = "辅助材料"
+description = "经本人理解并通过封存验证的旧日相关知识一套。具体足量判据没有原文定量，本包以三类知识的独立核验为原创游戏化裁定。 数量1代表上述一整套，器官译名待核。密封分瓶、无目标特性；封装与价格为原创游戏化。涉及个人经历的部分须由对应仪式实际完成。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "hermit-apotheosis" }]
+tradable = false
+
+[[formulas]]
+id = "hermit-0"
+pathway = "hermit"
+sequence = 0
+main = { "hermit-1-main" = 2, "hermit-uniqueness" = 1 }
+auxiliary = { "aux-hermit-0-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "hermit-throne" }]
+note = "同阶非凡特性替代主材；辅材按作者配方补充的资料整理计量，原帖与中文生物名待核。整套打包不改变数量，须分装后在遮光容器中调配。 高阶个人化辅材只由本人的仪式过程生成。 原创游戏化配方：足量旧日知识的三类核验为游戏判据；main中的两份是体内既有一份以外的另外两份，唯一性只计一次。"
+kind = "魔药配方"
+ritual = "hermit-apotheosis"
+
+[[materials]]
+id = "hermit-uniqueness"
+name = "隐者唯一性"
+role = "主材料"
+description = "与隐匿贤者活化主体相关的唯一实体。原著身份有资料支持；本局经真神封印隔离后交接的历史为原创游戏化。只在神位链第五步产出一次，不能从抽象知识复制。"
+pathway = "hermit"
+sequence = 0
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "遗迹项目", "target" = "hermit-throne" }]
+tradable = false
+
+[[materials]]
+id = "aux-hermit-myth-blood"
+name = "灰页天使的封存血滴"
+role = "辅助材料"
+description = "原创供体灰页天使伊莎自愿交付的一滴神话生物血液，独立封存供完整解析，不代替任何主特性。此供体与协议为原创游戏化，不声称为原著人物。"
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "遗迹项目", "target" = "hermit-4-ritual" }]
+tradable = false
+
+[[events]]
+id = "hermit-4-search-choice"
+title = "灰页书匣的交接"
+text = "艾达·维恩出示了灰页书匣的原始封存记录。你已在贝克兰德旧书库找到同一载体，记录中没有第二份可领的特性。你可以履行保管条件办理授权回收，也可以经旧遗址绕开外部封锁；无论走哪条路，都须留下唯一的交接回执。"
+category = "链"
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 5, "flags_none" = ["隐者：灰页书匣已领取"] }
+weight = 0
+max_times = 0
+
+[[events.choices]]
+text = "履行保管条件后办理授权回收"
+cost = { "cash" = 240, "spirituality" = 5 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+success = { "text" = "你完成了对灰页书匣的身份核验，保管者签出唯一回执。实体仍在隔离架上，只能按该回执交付一次。", "effects" = [{ "add_items" = { "hermit-4-transfer-token" = 1 } }] }
+failure = { "text" = "这条接近路线没有打通，你只保留原始线索。原物仍由现有保管者持有，未取得回执就不能进入交付。", "effects" = [{ "stats" = { "疲劳" = 8 }, "faction_trust" = { "faction-element-dawn" = -2 } }] }
+
+[[events.choices]]
+text = "沿遗址接近原物并核验回收"
+cost = { "cash" = 120, "spirituality" = 12 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+success = { "text" = "你完成了对灰页书匣的身份核验，保管者签出唯一回执。实体仍在隔离架上，只能按该回执交付一次。", "effects" = [{ "add_items" = { "hermit-4-transfer-token" = 1 } }] }
+failure = { "text" = "这条接近路线没有打通，你只保留原始线索。原物仍由现有保管者持有，未取得回执就不能进入交付。", "effects" = [{ "stats" = { "疲劳" = 8 }, "faction_trust" = { "faction-element-dawn" = -2 } }] }
+
+[[events.choices]]
+text = "保留原物线索并中止本次交接"
+cost = {  }
+success = { "text" = "你没有取得交接凭条，原物仍在具名封存处。记录只证明位置，不能冒充已经获得一份高阶特性。", "effects" = [{ "clues" = ["灰页书匣仍由艾达·维恩保管"] }] }
+
+[[projects]]
+id = "hermit-4-search"
+name = "灰页书匣的唯一回收"
+category = "材料搜寻"
+description = "原创游戏化：灰页书匣由艾达·维恩保管于贝克兰德旧书库，其中一份对应特性。授权回收与遗址接近两路共用原物，死亡回收仅指已终结前主的遗留，不击杀保管人。序列一只交第三份，其他两份由神位链交付。"
+pathway = "hermit"
+entry = { "pathways" = ["hermit"], "sequence_at_most" = 5, "flags_none" = ["隐者：灰页书匣已领取"] }
+success = [{ "add_items" = { "hermit-4-main" = 1 }, "set_flags" = ["隐者：灰页书匣已领取"], "knowledge" = { "hermit-4" = "完整未鉴定" }, "credentials" = ["隐者：灰页书匣实体交付"] }]
+abandonable = true
+repeatable = false
+
+[[projects.stages]]
+name = "核对具名归属"
+days = 1
+text = "赴贝克兰德旧书库对照艾达·维恩的记录，明确这是同一份资源。"
+start = { "locations" = ["backlund"] }
+completion = [{ "clues" = ["灰页书匣的一份特性，原物在贝克兰德旧书库"] }]
+
+[[projects.stages]]
+name = "准备封存与撤离"
+days = 7
+text = "支付隔离与勘验费用，两路都须有同样的真实保管措施。"
+upfront = { "cash" = 120, "items" = { "aux-ruin-resin" = 1 } }
+
+[[projects.stages]]
+name = "取得唯一交接凭条"
+days = 1
+text = "在两条接近路线中选择，失败或退出没有回执，阶段末尾不得凭空完成。"
+event = "hermit-4-search-choice"
+final = { "items" = { "hermit-4-transfer-token" = 1 } }
+
+[[projects.stages]]
+name = "回收并交付实体"
+days = 1
+text = "核对灰页书匣不再受原主复生占用，拆出本次特性并交付。原载体注销该组成，不另造第二份。"
+
+[[events]]
+id = "hermit-3-search-choice"
+title = "失约钟的交接"
+text = "档案室保管员米洛·凯恩出示了失约钟的原始封存记录。你已在伦堡无声档案室找到同一载体，记录中没有第二份可领的特性。你可以履行保管条件办理授权回收，也可以经旧遗址绕开外部封锁；无论走哪条路，都须留下唯一的交接回执。"
+category = "链"
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 4, "flags_none" = ["隐者：失约钟已领取"] }
+weight = 0
+max_times = 0
+
+[[events.choices]]
+text = "履行保管条件后办理授权回收"
+cost = { "cash" = 240, "spirituality" = 5 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+success = { "text" = "你完成了对失约钟的身份核验，保管者签出唯一回执。实体仍在隔离架上，只能按该回执交付一次。", "effects" = [{ "add_items" = { "hermit-3-transfer-token" = 1 } }] }
+failure = { "text" = "这条接近路线没有打通，你只保留原始线索。原物仍由现有保管者持有，未取得回执就不能进入交付。", "effects" = [{ "stats" = { "疲劳" = 8 }, "faction_trust" = { "faction-element-dawn" = -2 } }] }
+
+[[events.choices]]
+text = "沿遗址接近原物并核验回收"
+cost = { "cash" = 120, "spirituality" = 12 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+success = { "text" = "你完成了对失约钟的身份核验，保管者签出唯一回执。实体仍在隔离架上，只能按该回执交付一次。", "effects" = [{ "add_items" = { "hermit-3-transfer-token" = 1 } }] }
+failure = { "text" = "这条接近路线没有打通，你只保留原始线索。原物仍由现有保管者持有，未取得回执就不能进入交付。", "effects" = [{ "stats" = { "疲劳" = 8 }, "faction_trust" = { "faction-element-dawn" = -2 } }] }
+
+[[events.choices]]
+text = "保留原物线索并中止本次交接"
+cost = {  }
+success = { "text" = "你没有取得交接凭条，原物仍在具名封存处。记录只证明位置，不能冒充已经获得一份高阶特性。", "effects" = [{ "clues" = ["失约钟仍由档案室保管员米洛·凯恩保管"] }] }
+
+[[projects]]
+id = "hermit-3-search"
+name = "失约钟的唯一回收"
+category = "材料搜寻"
+description = "原创游戏化：失约钟由档案室保管员米洛·凯恩保管于伦堡无声档案室，其中一份对应特性。授权回收与遗址接近两路共用原物，死亡回收仅指已终结前主的遗留，不击杀保管人。序列一只交第三份，其他两份由神位链交付。"
+pathway = "hermit"
+entry = { "pathways" = ["hermit"], "sequence_at_most" = 4, "flags_none" = ["隐者：失约钟已领取"] }
+success = [{ "add_items" = { "hermit-3-main" = 1 }, "set_flags" = ["隐者：失约钟已领取"], "knowledge" = { "hermit-3" = "完整未鉴定" }, "credentials" = ["隐者：失约钟实体交付"] }]
+abandonable = true
+repeatable = false
+
+[[projects.stages]]
+name = "核对具名归属"
+days = 1
+text = "赴伦堡无声档案室对照档案室保管员米洛·凯恩的记录，明确这是同一份资源。"
+start = { "locations" = ["lenburg"] }
+completion = [{ "clues" = ["失约钟的一份特性，原物在伦堡无声档案室"] }]
+
+[[projects.stages]]
+name = "准备封存与撤离"
+days = 7
+text = "支付隔离与勘验费用，两路都须有同样的真实保管措施。"
+upfront = { "cash" = 120, "items" = { "aux-ruin-resin" = 1 } }
+
+[[projects.stages]]
+name = "取得唯一交接凭条"
+days = 1
+text = "在两条接近路线中选择，失败或退出没有回执，阶段末尾不得凭空完成。"
+event = "hermit-3-search-choice"
+final = { "items" = { "hermit-3-transfer-token" = 1 } }
+
+[[projects.stages]]
+name = "回收并交付实体"
+days = 1
+text = "核对失约钟不再受原主复生占用，拆出本次特性并交付。原载体注销该组成，不另造第二份。"
+
+[[events]]
+id = "hermit-2-search-choice"
+title = "折光讲坛的交接"
+text = "叛逃保管者塞拉·墨恩出示了折光讲坛的原始封存记录。你已在南大陆旧观测站找到同一载体，记录中没有第二份可领的特性。你可以履行保管条件办理授权回收，也可以经旧遗址绕开外部封锁；无论走哪条路，都须留下唯一的交接回执。"
+category = "链"
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 3, "flags_none" = ["隐者：折光讲坛已领取"] }
+weight = 0
+max_times = 0
+
+[[events.choices]]
+text = "履行保管条件后办理授权回收"
+cost = { "cash" = 240, "spirituality" = 5 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 80 }
+success = { "text" = "你完成了对折光讲坛的身份核验，保管者签出唯一回执。实体仍在隔离架上，只能按该回执交付一次。", "effects" = [{ "add_items" = { "hermit-2-transfer-token" = 1 } }] }
+failure = { "text" = "这条接近路线没有打通，你只保留原始线索。原物仍由现有保管者持有，未取得回执就不能进入交付。", "effects" = [{ "stats" = { "疲劳" = 8 }, "faction_trust" = { "faction-element-dawn" = -2 } }] }
+
+[[events.choices]]
+text = "沿遗址接近原物并核验回收"
+cost = { "cash" = 120, "spirituality" = 12 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+success = { "text" = "你完成了对折光讲坛的身份核验，保管者签出唯一回执。实体仍在隔离架上，只能按该回执交付一次。", "effects" = [{ "add_items" = { "hermit-2-transfer-token" = 1 } }] }
+failure = { "text" = "这条接近路线没有打通，你只保留原始线索。原物仍由现有保管者持有，未取得回执就不能进入交付。", "effects" = [{ "stats" = { "疲劳" = 8 }, "faction_trust" = { "faction-element-dawn" = -2 } }] }
+
+[[events.choices]]
+text = "保留原物线索并中止本次交接"
+cost = {  }
+success = { "text" = "你没有取得交接凭条，原物仍在具名封存处。记录只证明位置，不能冒充已经获得一份高阶特性。", "effects" = [{ "clues" = ["折光讲坛仍由叛逃保管者塞拉·墨恩保管"] }] }
+
+[[projects]]
+id = "hermit-2-search"
+name = "折光讲坛的唯一回收"
+category = "材料搜寻"
+description = "原创游戏化：折光讲坛由叛逃保管者塞拉·墨恩保管于南大陆旧观测站，其中一份对应特性。授权回收与遗址接近两路共用原物，死亡回收仅指已终结前主的遗留，不击杀保管人。序列一只交第三份，其他两份由神位链交付。"
+pathway = "hermit"
+entry = { "pathways" = ["hermit"], "sequence_at_most" = 3, "flags_none" = ["隐者：折光讲坛已领取"] }
+success = [{ "add_items" = { "hermit-2-main" = 1 }, "set_flags" = ["隐者：折光讲坛已领取"], "knowledge" = { "hermit-2" = "完整未鉴定" }, "credentials" = ["隐者：折光讲坛实体交付"] }]
+abandonable = true
+repeatable = false
+
+[[projects.stages]]
+name = "核对具名归属"
+days = 1
+text = "赴南大陆旧观测站对照叛逃保管者塞拉·墨恩的记录，明确这是同一份资源。"
+start = { "locations" = ["south-continent"] }
+completion = [{ "clues" = ["折光讲坛的一份特性，原物在南大陆旧观测站"] }]
+
+[[projects.stages]]
+name = "准备封存与撤离"
+days = 7
+text = "支付隔离与勘验费用，两路都须有同样的真实保管措施。"
+upfront = { "cash" = 120, "items" = { "aux-ruin-resin" = 1 } }
+
+[[projects.stages]]
+name = "取得唯一交接凭条"
+days = 1
+text = "在两条接近路线中选择，失败或退出没有回执，阶段末尾不得凭空完成。"
+event = "hermit-2-search-choice"
+final = { "items" = { "hermit-2-transfer-token" = 1 } }
+
+[[projects.stages]]
+name = "回收并交付实体"
+days = 1
+text = "核对折光讲坛不再受原主复生占用，拆出本次特性并交付。原载体注销该组成，不另造第二份。"
+
+[[events]]
+id = "hermit-1-search-choice"
+title = "无题王冠的交接"
+text = "内库保管者米洛·凯恩出示了无题王冠的原始封存记录。你已在伦堡无声档案室内库找到同一载体，记录中没有第二份可领的特性。你可以履行保管条件办理授权回收，也可以经旧遗址绕开外部封锁；无论走哪条路，都须留下唯一的交接回执。"
+category = "链"
+condition = { "pathways" = ["hermit"], "sequence_at_most" = 2, "flags_none" = ["隐者：无题王冠已领取"] }
+weight = 0
+max_times = 0
+
+[[events.choices]]
+text = "履行保管条件后办理授权回收"
+cost = { "cash" = 240, "spirituality" = 5 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 80 }
+success = { "text" = "你完成了对无题王冠的身份核验，保管者签出唯一回执。实体仍在隔离架上，只能按该回执交付一次。", "effects" = [{ "add_items" = { "hermit-1-transfer-token" = 1 } }] }
+failure = { "text" = "这条接近路线没有打通，你只保留原始线索。原物仍由现有保管者持有，未取得回执就不能进入交付。", "effects" = [{ "stats" = { "疲劳" = 8 }, "faction_trust" = { "faction-element-dawn" = -2 } }] }
+
+[[events.choices]]
+text = "沿遗址接近原物并核验回收"
+cost = { "cash" = 120, "spirituality" = 12 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+success = { "text" = "你完成了对无题王冠的身份核验，保管者签出唯一回执。实体仍在隔离架上，只能按该回执交付一次。", "effects" = [{ "add_items" = { "hermit-1-transfer-token" = 1 } }] }
+failure = { "text" = "这条接近路线没有打通，你只保留原始线索。原物仍由现有保管者持有，未取得回执就不能进入交付。", "effects" = [{ "stats" = { "疲劳" = 8 }, "faction_trust" = { "faction-element-dawn" = -2 } }] }
+
+[[events.choices]]
+text = "保留原物线索并中止本次交接"
+cost = {  }
+success = { "text" = "你没有取得交接凭条，原物仍在具名封存处。记录只证明位置，不能冒充已经获得一份高阶特性。", "effects" = [{ "clues" = ["无题王冠仍由内库保管者米洛·凯恩保管"] }] }
+
+[[projects]]
+id = "hermit-1-search"
+name = "无题王冠的唯一回收"
+category = "材料搜寻"
+description = "原创游戏化：无题王冠由内库保管者米洛·凯恩保管于伦堡无声档案室内库，其中一份对应特性。授权回收与遗址接近两路共用原物，死亡回收仅指已终结前主的遗留，不击杀保管人。序列一只交第三份，其他两份由神位链交付。"
+pathway = "hermit"
+entry = { "pathways" = ["hermit"], "sequence_at_most" = 2, "flags_none" = ["隐者：无题王冠已领取"] }
+success = [{ "add_items" = { "hermit-1-main" = 1 }, "set_flags" = ["隐者：无题王冠已领取"], "knowledge" = { "hermit-1" = "完整未鉴定" }, "credentials" = ["隐者：无题王冠实体交付"] }]
+abandonable = true
+repeatable = false
+
+[[projects.stages]]
+name = "核对具名归属"
+days = 1
+text = "赴伦堡无声档案室内库对照内库保管者米洛·凯恩的记录，明确这是同一份资源。"
+start = { "locations" = ["lenburg"] }
+completion = [{ "clues" = ["无题王冠的一份特性，原物在伦堡无声档案室内库"] }]
+
+[[projects.stages]]
+name = "准备封存与撤离"
+days = 7
+text = "支付隔离与勘验费用，两路都须有同样的真实保管措施。"
+upfront = { "cash" = 120, "items" = { "aux-ruin-resin" = 1 } }
+
+[[projects.stages]]
+name = "取得唯一交接凭条"
+days = 1
+text = "在两条接近路线中选择，失败或退出没有回执，阶段末尾不得凭空完成。"
+event = "hermit-1-search-choice"
+final = { "items" = { "hermit-1-transfer-token" = 1 } }
+
+[[projects.stages]]
+name = "回收并交付实体"
+days = 1
+text = "核对无题王冠不再受原主复生占用，拆出本次特性并交付。原载体注销该组成，不另造第二份。"
+
+[[projects]]
+id = "hermit-5-ritual"
+name = "完整星座的描绘"
+category = "晋升仪式"
+description = "作者补充资料支持、原帖待核：选择并观测一个星座，描绘其真实完整形态并掌握对应神秘知识。星座对象为现有航海星图上的引航星座，二十一日筹备为原创节奏，不把任意观星算完成。"
+pathway = "hermit"
+entry = { "pathways" = ["hermit"], "sequence_at_most" = 6 }
+success = [{ "credentials" = ["隐者：完整星座已掌握"], "knowledge" = { "hermit-5" = "已验证" } }]
+abandonable = true
+repeatable = false
+
+[[projects.stages]]
+name = "选定并校准观测对象"
+days = 7
+text = "以航海星图选定同一星座，校准视角、时间与器具，不能临时换对象补足缺口。"
+upfront = { "cash" = 120, "items" = { "aux-quartz" = 1 } }
+credential = "隐者：星座观测基准"
+
+[[projects.stages]]
+name = "描绘完整真实形态"
+days = 7
+text = "逐次记录星位并与基准对照，完成有实际观测支持的全图。"
+start = { "credentials_all" = ["隐者：星座观测基准"] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 8 } }]
+credential = "隐者：星座全图"
+
+[[projects.stages]]
+name = "掌握对应神秘知识"
+days = 7
+text = "逐项解释全图的对应知识，无法解释的部分须继续研究。此阶段只备妥仪式，不自动服药。"
+start = { "credentials_all" = ["隐者：星座全图"] }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "失控负荷" = 60 } }]
+
+[[projects]]
+id = "hermit-4-ritual"
+name = "一滴血中的复杂知识"
+category = "晋升仪式"
+description = "资料支持的核心：完全解析一滴神话生物血液。灰页天使伊莎自愿提供样本、三十日研究与评审方式为原创游戏化；不将普通血液或读过摘要视为完成。"
+pathway = "hermit"
+entry = { "pathways" = ["hermit"], "sequence_at_most" = 5 }
+success = [{ "credentials" = ["隐者：神话血液完整解析"], "add_items" = { "aux-hermit-4-kit" = 1 }, "knowledge" = { "hermit-4" = "已验证" } }]
+abandonable = true
+repeatable = false
+
+[[projects.stages]]
+name = "以研究交换合格样本"
+days = 7
+text = "通过要素黎明转交星座研究，灰页天使伊莎要求密封研究、返还不公开的分析记录，亲自交付一滴血；不存在献出主特性的交易。"
+start = { "credentials_all" = ["隐者：完整星座已掌握"] }
+upfront = { "cash" = 240 }
+completion = [{ "add_items" = { "aux-hermit-myth-blood" = 1 } }]
+credential = "隐者：血滴研究协议"
+
+[[projects.stages]]
+name = "完整解析血滴"
+days = 30
+text = "在密闭设施解析血液所含复杂知识并复核彼此联系，失败保留样本，不发完整解析成果。"
+start = { "items_all" = ["aux-hermit-myth-blood"], "credentials_all" = ["隐者：血滴研究协议"] }
+daily = { "cash" = 2 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 150, "疲劳" = 12 } }]
+credential = "隐者：血滴全解记录"
+
+[[projects.stages]]
+name = "归还记录并制作个人辅材"
+days = 7
+text = "归还分析副本，亲自创制一份已验证秘药；协议方提供定量妖精泪、灰液与本次研究遗物，组成辅材包。血滴在最后封存处置，不能重复使用。"
+start = { "credentials_all" = ["隐者：血滴全解记录"] }
+upfront = { "items" = { "aux-distilled-water" = 1, "aux-rosemary" = 1 } }
+final = { "items" = { "aux-hermit-myth-blood" = 1 } }
+
+[[projects]]
+id = "hermit-3-ritual"
+name = "三年后的独立见证"
+category = "晋升仪式"
+description = "作者补充资料支持、原帖待核：独立预测三年后涉及半神的事件并见证应验，不靠外力代作预言或直接驱动结果。本局对象为圣者档案官洛恩与两座图书馆的封存交接，人物和事件为原创。等待1096日保证不少于三个公历周年；当前引擎按主动项目日推进，时间不会压缩为七日。"
+pathway = "hermit"
+entry = { "pathways" = ["hermit"], "sequence_at_most" = 4 }
+success = [{ "credentials" = ["隐者：三年预言见证"], "add_items" = { "aux-hermit-3-kit" = 1 }, "knowledge" = { "hermit-3" = "已验证" } }]
+abandonable = true
+repeatable = false
+
+[[projects.stages]]
+name = "独立收集并封存预测"
+days = 30
+text = "收集洛恩公开行程、旧约与馆藏资料，独立推演及占卜封存一项明确的三年后交接事件。对外只存密封原稿，不向事件当事人发出指令。"
+upfront = { "cash" = 240 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 10 } }]
+credential = "隐者：三年预言原稿"
+
+[[projects.stages]]
+name = "经历完整的三年"
+days = 1096
+text = "保持原稿不可改写；观察公开资料，不雇人安排交接，不请外力补写预言。真实日历推进，生活费与世界危险正常结算。"
+start = { "credentials_all" = ["隐者：三年预言原稿"] }
+credential = "隐者：三年观察完成"
+
+[[projects.stages]]
+name = "见证半神事件应验"
+days = 1
+text = "洛恩的交接由其旧约驱动，玩家只到场见证并比对原稿。若现场与预测不符，本阶段不完成；不得改稿或制造假交接补过。"
+start = { "locations" = ["lenburg"], "credentials_all" = ["隐者：三年观察完成"] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 12 }, "clues" = ["三年预言尚未获得独立应验证据"] }]
+credential = "隐者：半神交接独立见证"
+
+[[projects.stages]]
+name = "核对预言书与九位供体"
+days = 9
+text = "整理本人的预测记录，核验正确条目多于错误条目；九位有独立异常命运记录且同意的供体各交一根头发，按约取得定量汁液与脑液后分瓶封装。"
+start = { "credentials_all" = ["隐者：半神交接独立见证"] }
+upfront = { "cash" = 360 }
+check = { "main" = "学识", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 6 } }]
+
+[[projects]]
+id = "hermit-2-ritual"
+name = "阻止高位知识灾祸"
+category = "晋升仪式"
+description = "资料支持核心：阻止涉及更高层次力量的灾难，以此产生的精神信息维系自身。原创实例为天使级黑潮广播封印破裂，灰页天使伊莎仅挡住高位反冲，玩家必须亲自找出并切断传播根因。"
+pathway = "hermit"
+entry = { "pathways" = ["hermit"], "sequence_at_most" = 3 }
+success = [{ "credentials" = ["隐者：高位灾祸已阻止"], "add_items" = { "aux-hermit-2-kit" = 1 }, "knowledge" = { "hermit-2" = "已验证" } }]
+abandonable = true
+repeatable = false
+
+[[projects.stages]]
+name = "核实灾祸与高位隔离"
+days = 7
+text = "要素黎明出示已经发生的集体知识追逐记录；伊莎确认广播匣的天使级残留，签下只承担反冲隔离的协议。不是为仪式主动制造灾难。"
+upfront = { "cash" = 240 }
+credential = "隐者：灾祸高位隔离"
+
+[[projects.stages]]
+name = "亲自切断扩散根因"
+days = 30
+text = "以神秘再现识别广播与受灾者之间的契约媒介，在隔离下取下实际传播节点并封存。成功才算阻止，不能以撤走自己代替。"
+start = { "credentials_all" = ["隐者：灾祸高位隔离"], "abilities_any" = ["神秘再现"] }
+upfront = { "spirituality" = 20 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "生命" = -10, "失控负荷" = 200 } }]
+credential = "隐者：广播灾祸根因已断"
+completion = [{ "region_state" = { "污染" = -3 } }]
+
+[[projects.stages]]
+name = "确认事迹与精神信息联系"
+days = 30
+text = "向受灾者说明可核实的事迹，不强迫崇拜。传播记录与自发歌谣由要素黎明核验，收集实际到场及书面传来的数万祝福，形成有明确自我指向的物件。"
+start = { "credentials_all" = ["隐者：广播灾祸根因已断"] }
+upfront = { "cash" = 600 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 10 } }]
+credential = "隐者：灾祸事迹精神联系"
+
+[[projects.stages]]
+name = "封存本人指向的辅材"
+days = 1
+text = "伊莎按约交出一份不承载主特性的贤者血液和残余光点，与本人的歌谣及祝福物共同封存。神话生物取样不额外产生晋升特性。"
+start = { "credentials_all" = ["隐者：灾祸事迹精神联系"] }
+
+[[projects]]
+id = "hermit-1-ritual"
+name = "以自我统合知识"
+category = "晋升仪式"
+description = "作者补充资料支持、原帖待核：分析并掌握自身相关知识，找出核心，以此统合其余知识成初步整体。阶段天数、核验与冠冕制作是原创游戏化，不能用帝号或服从人数替代自我统合。"
+pathway = "hermit"
+entry = { "pathways" = ["hermit"], "sequence_at_most" = 2 }
+success = [{ "credentials" = ["隐者：自我知识已统合"], "add_items" = { "aux-hermit-1-kit" = 1 }, "knowledge" = { "hermit-1" = "已验证" } }]
+abandonable = true
+repeatable = false
+
+[[projects.stages]]
+name = "清点与自身有关的知识"
+days = 30
+text = "核对实际经历、记忆与已掌握的术式，分别标明外来片段，不把他人的知识伪装成自己的生平。"
+upfront = { "cash" = 240 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 100 } }]
+credential = "隐者：自我知识全录"
+
+[[projects.stages]]
+name = "辨明核心并统合整体"
+days = 30
+text = "以不可替换的个人核心连接记忆、身体与知识，完成实际信息统合；失败则暂停，不能删除矛盾记录假装完成。"
+start = { "credentials_all" = ["隐者：自我知识全录"], "abilities_any" = ["信息化"] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 200, "人性" = -1 } }]
+credential = "隐者：自我统合核心"
+
+[[projects.stages]]
+name = "制作冠冕与知识汇编"
+days = 30
+text = "核验九类已掌握的序列零相关知识，刻成与本人有关的物件并汇编发现。研究共同体承认这顶冠冕的统合职责，不以廉价首饰替代真实冠冕含义。"
+start = { "credentials_all" = ["隐者：自我统合核心"] }
+upfront = { "cash" = 600, "items" = { "aux-gold-leaf" = 1, "aux-silver-powder" = 1 } }
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 12 } }]
+
+[[projects]]
+id = "hermit-shelter"
+name = "贝克兰德知识庇护站"
+category = "锚群建立"
+description = "原创游戏化。保护贝克兰德受灌输威胁的既有抄写工坊与家属一千人，提供持续隔离、教育与申诉。只有一次地区服务回执，可用于交换高位封印服务；自愿认同才登记锚。"
+pathway = "hermit"
+entry = { "pathways" = ["hermit"], "sequence_at_most" = 4, "locations" = ["backlund"] }
+success = [{ "credentials" = ["隐者：地区知识庇护完成"], "add_items" = { "hermit-shelter-token" = 1 }, "anchor_people" = 1000, "unlock_projects" = ["hermit-throne"] }]
+abandonable = true
+repeatable = false
+
+[[projects.stages]]
+name = "建立真实服务指向"
+days = 7
+text = "与受威胁工坊确认人数和身份，公开庇护责任，防止同一居民重复计数。"
+upfront = { "cash" = 0 }
+credential = "隐者：工坊受灾名册"
+
+[[projects.stages]]
+name = "持续维护隔离与教学"
+days = 30
+text = "提供实际隔离、受控讲授与家属安置，不用强迫信仰充当服务。总费二万四千便士，开始与结束各付一半。"
+start = { "credentials_all" = ["隐者：工坊受灾名册"] }
+upfront = { "cash" = 12000 }
+final = { "cash" = 12000 }
+credential = "隐者：地区庇护服务记录"
+
+[[projects.stages]]
+name = "确认独立认同"
+days = 7
+text = "由工坊代表独立确认持续认同，拒绝者不登记为锚。代表签出唯一地区服务回执，原件交付后不能再兑换另一份盟约。"
+start = { "credentials_all" = ["隐者：地区庇护服务记录"] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 8 } }]
+
+[[events]]
+id = "hermit-throne-1"
+title = "三份与一个名字"
+text = "两份封存记录与一份高位感应并不自动凑成四件实体。无题王冠存于伦堡，旧帝封匣由机械之心保管，另一份知识皇帝特性随隐匿贤者活动。活化唯一性也与后者相连，你需要逐项核实，而不是把每本讲述它的书都计为一份。"
+category = "链"
+condition = { "sequence_at_most" = 4 }
+weight = 0
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "经要素黎明对照四件资源原档"
+cost = { "spirituality" = 8 }
+success = { "text" = "你沿独立记录核对了三份特性与唯一实体。未知部分仍保留待核标记，原档足以绑定本局的四件真实对象。", "effects" = [{ "add_items" = { "hermit-throne-1-token" = 1 } }] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = { "text" = "核验没有通过，真实条件仍未成立。你保留已有线索，却没有拿到本阶段的交付凭条，只能承担准备损失。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 100 } }] }
+
+[[events.choices]]
+text = "经机械之心追查旧帝封匣账目"
+cost = { "cash" = 240 }
+success = { "text" = "你从封匣账目反查另外两处占有，确认无题王冠和活化主体的不同份额。记录不会凭自己复写出新特性。", "effects" = [{ "add_items" = { "hermit-throne-1-token" = 1 } }] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = { "text" = "核验没有通过，真实条件仍未成立。你保留已有线索，却没有拿到本阶段的交付凭条，只能承担准备损失。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 100 } }] }
+
+[[events.choices]]
+text = "保留已得线索并暂停当前步骤"
+cost = {  }
+success = { "text" = "你把已确认的记录封好，没有冒领交付凭条。下一步仍受实际条件约束，尚未发生的交接不会自动完成。", "effects" = [] }
+
+[[events]]
+id = "hermit-throne-2"
+title = "不传递答案的屏障"
+text = "屏障样本能挡住一页文字，却未必挡得住追逐阅读者的知识。你已从真实受灾记录中取到同一条灌输通道的残留，可以检验隔绝信息交换的方法。封印者需要的是可复核的破口，绝不会因为你自称理解隐匿贤者便出手。"
+category = "链"
+condition = { "credentials_all" = ["隐者：四件资源归属核验"] }
+weight = 0
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "隔离原通道样本并核验信息断流"
+cost = { "spirituality" = 12, "items" = { "aux-obsidian" = 1 } }
+success = { "text" = "你在受控样本上确认屏障阻断了这条联系，留下独立复核记录。这只是可交给神灵的依据，尚未封印活化主体。", "effects" = [{ "add_items" = { "hermit-throne-2-token" = 1 } }] }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+failure = { "text" = "核验没有通过，真实条件仍未成立。你保留已有线索，却没有拿到本阶段的交付凭条，只能承担准备损失。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 100 } }] }
+
+[[events.choices]]
+text = "用机械之心封存装置复核同一破口"
+cost = { "cash" = 240, "items" = { "aux-silver-powder" = 1 } }
+success = { "text" = "你把同一残留置于装置内外比较，确认断流不是样本失效。记录标出屏障的限制，也标明仍需高位封印者。", "effects" = [{ "add_items" = { "hermit-throne-2-token" = 1 } }] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = { "text" = "核验没有通过，真实条件仍未成立。你保留已有线索，却没有拿到本阶段的交付凭条，只能承担准备损失。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 100 } }] }
+
+[[events.choices]]
+text = "保留已得线索并暂停当前步骤"
+cost = {  }
+success = { "text" = "你把已确认的记录封好，没有冒领交付凭条。下一步仍受实际条件约束，尚未发生的交接不会自动完成。", "effects" = [] }
+
+[[events]]
+id = "hermit-throne-3"
+title = "封印者的价码"
+text = "地区知识庇护站已经完成服务，原始回执只能交付一次。两条教会渠道愿意代呈请求，真正的封印必须由其神灵明确答复。协议要求封存危险研究并保留工坊申诉，同时约定旧帝封匣与活化主体份额的归属，绝不承诺凭好感赠送资源。"
+category = "链"
+condition = { "credentials_all" = ["隐者：知识屏障依据", "隐者：地区知识庇护完成"], "items_all" = ["hermit-shelter-token"] }
+weight = 0
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "向蒸汽与机械之神呈交庇护履约请求"
+cost = {  }
+success = { "text" = "经教会确认，神灵实际答允对本次活化主体实施真神级封印。机械之心同意按共同协议移交旧帝封匣，玩家接管危险知识的保密责任。", "effects" = [{ "faction_trust" = { "faction-steam" = 4 }, "set_flags" = ["隐者：真神封印服务有效"] }, { "add_items" = { "hermit-throne-3-token" = 1 } }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 80 }
+failure = { "text" = "核验没有通过，真实条件仍未成立。你保留已有线索，却没有拿到本阶段的交付凭条，只能承担准备损失。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 100 } }] }
+requires = { "credentials_all" = ["隐者：地区知识庇护完成"] }
+
+[[events.choices]]
+text = "向黑夜女神呈交庇护履约请求"
+cost = {  }
+success = { "text" = "经教会确认，神灵实际答允对本次活化主体实施真神级封印。机械之心同意按共同协议移交旧帝封匣，玩家接管危险知识的保密责任。", "effects" = [{ "faction_trust" = { "faction-evernight" = 4 }, "set_flags" = ["隐者：真神封印服务有效"] }, { "add_items" = { "hermit-throne-3-token" = 1 } }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 80 }
+failure = { "text" = "核验没有通过，真实条件仍未成立。你保留已有线索，却没有拿到本阶段的交付凭条，只能承担准备损失。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 100 } }] }
+requires = { "credentials_all" = ["隐者：地区知识庇护完成"] }
+
+[[events.choices]]
+text = "保留已得线索并暂停当前步骤"
+cost = {  }
+success = { "text" = "你把已确认的记录封好，没有冒领交付凭条。下一步仍受实际条件约束，尚未发生的交接不会自动完成。", "effects" = [] }
+
+[[events]]
+id = "hermit-throne-4"
+title = "关上灌输的出口"
+text = "盟约神灵已在指定处施加隔离，活化主体仍通过一件具体的广播媒介接触外界。你只负责在隔离内识别并取下这件媒介，神灵承担封印其本体的力量。若媒介尚未解除，无论你的判断多么自信，唯一性都还不能交接。"
+category = "链"
+condition = { "sequence_at_most" = 2, "credentials_all" = ["隐者：真神封印盟约"], "flags_all" = ["隐者：真神封印服务有效"] }
+weight = 0
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "在真神隔离内拆除已识别媒介"
+cost = { "spirituality" = 25 }
+success = { "text" = "你取下并封存了真实媒介。盟约神灵据此完成本次主体封印，灌输联系被截断；这不是靠一次学识检定击败神灵。", "effects" = [{ "add_items" = { "hermit-throne-4-token" = 1 } }] }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 100 }
+failure = { "text" = "核验没有通过，真实条件仍未成立。你保留已有线索，却没有拿到本阶段的交付凭条，只能承担准备损失。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 100 } }] }
+
+[[events.choices]]
+text = "以信息态核对出口后协助封存"
+cost = { "spirituality" = 25 }
+success = { "text" = "你沿已识别的信息出口确认残留，在神灵隔离下完成媒介封存。力量来源与执行范围都写入见证，不冒称独力弑神。", "effects" = [{ "add_items" = { "hermit-throne-4-token" = 1 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 100 }
+failure = { "text" = "核验没有通过，真实条件仍未成立。你保留已有线索，却没有拿到本阶段的交付凭条，只能承担准备损失。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 100 } }] }
+requires = { "abilities_any" = ["信息化"] }
+
+[[events.choices]]
+text = "保留已得线索并暂停当前步骤"
+cost = {  }
+success = { "text" = "你把已确认的记录封好，没有冒领交付凭条。下一步仍受实际条件约束，尚未发生的交接不会自动完成。", "effects" = [] }
+
+[[events]]
+id = "hermit-throne-5"
+title = "搬走的是实体"
+text = "封印者把活化主体残留与待交接资源分开陈列。旧帝封匣和本次封印所得各含一份知识皇帝特性，唯一性只有一个。无题王冠仍沿自己的交接记录流转，不能在此再领一次。保管者要求你核对污染与召回联系后再签字。"
+category = "链"
+condition = { "credentials_all" = ["隐者：活化通道已隔离"], "flags_all" = ["隐者：知识屏障有效"], "flags_none" = ["隐者：另外两份与唯一性已交接"] }
+weight = 0
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "核对两份特性与唯一实体后签收"
+cost = {  }
+success = { "text" = "你确认交接对象都是实体，原控制与召回联系已由盟约处理。凭条只准领取列明资源，无题王冠没有被重复列入。", "effects" = [{ "add_items" = { "hermit-throne-5-token" = 1 } }] }
+
+[[events.choices]]
+text = "请另一教会见证同一批实体移交"
+cost = { "cash" = 120 }
+success = { "text" = "独立见证人核对封存编号与归属，签认同一批实体。见证增加了可追溯记录，没有增添第四份知识皇帝特性。", "effects" = [{ "add_items" = { "hermit-throne-5-token" = 1 } }] }
+
+[[events.choices]]
+text = "保留已得线索并暂停当前步骤"
+cost = {  }
+success = { "text" = "你把已确认的记录封好，没有冒领交付凭条。下一步仍受实际条件约束，尚未发生的交接不会自动完成。", "effects" = [] }
+
+[[events]]
+id = "hermit-throne-6"
+title = "主动打开最后窗口"
+text = "成神仪式的准备已经完成，封存者仍在维持知识屏障。现在签认才会开始三十日的最后窗口，先前成长所花的年月不计入其中。你仍须自行调配和服药，屏障不会替你消化特性，也不会把过去的承诺从世界上删去。"
+category = "链"
+condition = { "sequence_at_most" = 1, "credentials_all" = ["隐者：封印实体交接", "隐者：成神仪式完备"], "flags_all" = ["隐者：知识屏障有效"] }
+weight = 0
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "核对仪式完备并启用三十日窗口"
+cost = {  }
+success = { "text" = "你确认准备与真实资源都在场，签下窗口启用记录。三十日从此刻开始，服药仍交由原有晋升规则裁决。", "effects" = [{ "add_items" = { "hermit-throne-6-token" = 1 } }] }
+
+[[events.choices]]
+text = "保留已得线索并暂停当前步骤"
+cost = {  }
+success = { "text" = "你把已确认的记录封好，没有冒领交付凭条。下一步仍受实际条件约束，尚未发生的交接不会自动完成。", "effects" = [] }
+
+[[projects]]
+id = "hermit-throne"
+name = "隐者：隔断灌输与接管封印实体"
+category = "神位争夺"
+description = "按第七篇固定六步蓝图。全部争夺历史为原创游戏化：隐匿贤者按活化唯一性相关高位主体处理；三份序列一分别为无题王冠、旧帝封匣、隐匿贤者所持。蒸汽与黑夜两路共用同一协议及资源。玩家交付地区知识庇护服务换取真神封印与旧帝封匣让渡，承担危险知识的封存义务。盟友等候成长，不设隐藏日数；提供者终结、资源被夺或玩家违约时应重新核验。"
+pathway = "hermit"
+entry = { "sequence_at_most" = 4 }
+success = [{ "credentials" = ["神位空缺：hermit"] }]
+abandonable = true
+repeatable = false
+
+[[projects.stages]]
+name = "一：确认活化唯一性与各份额"
+days = 7
+text = "经要素黎明或机械之心查清同一套资源；原著详细分配待核，本局绑定是显式原创。"
+start = {  }
+event = "hermit-throne-1"
+final = { "items" = { "hermit-throne-1-token" = 1 } }
+credential = "隐者：四件资源归属核验"
+completion = []
+
+[[projects.stages]]
+name = "二：找到可隔断灌输的屏障"
+days = 7
+text = "针对同一通道实测屏障，只有有原件的复核才是突破依据。"
+start = { "credentials_all" = ["隐者：四件资源归属核验"] }
+event = "hermit-throne-2"
+final = { "items" = { "hermit-throne-2-token" = 1 } }
+credential = "隐者：知识屏障依据"
+completion = []
+
+[[projects.stages]]
+name = "三：知识庇护换取封印者"
+days = 7
+text = "交付一次地区服务原件并获得真实神灵答复。神灵承担本体封印，机械之心按共同协议交出旧帝封匣。封存责任是持续代价。"
+start = { "credentials_all" = ["隐者：知识屏障依据", "隐者：地区知识庇护完成"], "items_all" = ["hermit-shelter-token"] }
+event = "hermit-throne-3"
+final = { "items" = { "hermit-shelter-token" = 1, "hermit-throne-3-token" = 1 } }
+credential = "隐者：真神封印盟约"
+completion = [{ "credentials" = ["高位护持"] }]
+
+[[projects.stages]]
+name = "四：隔离活化主体影响通道"
+days = 30
+text = "玩家至少天使，在神灵高位隔离下处理媒介；执行检定不代替真神力量。"
+start = { "sequence_at_most" = 2, "credentials_all" = ["隐者：真神封印盟约"], "flags_all" = ["隐者：真神封印服务有效"] }
+event = "hermit-throne-4"
+final = { "items" = { "hermit-throne-4-token" = 1 } }
+credential = "隐者：活化通道已隔离"
+completion = [{ "set_flags" = ["隐者：知识屏障有效"] }]
+
+[[projects.stages]]
+name = "五：接管封印实体"
+days = 1
+text = "由盟友保管污染主体残留，按约交另外两份序列一和唯一性；无题王冠只由独立材料项目领取。此后允许暂停成长，不暗中开启窗口。"
+start = { "credentials_all" = ["隐者：活化通道已隔离"], "flags_all" = ["隐者：知识屏障有效"], "flags_none" = ["隐者：另外两份与唯一性已交接"] }
+event = "hermit-throne-5"
+final = { "items" = { "hermit-throne-5-token" = 1 } }
+credential = "隐者：封印实体交接"
+completion = [{ "add_items" = { "hermit-1-main" = 2, "hermit-uniqueness" = 1 }, "set_flags" = ["隐者：另外两份与唯一性已交接"], "unlock_projects" = ["hermit-1-search", "hermit-1-ritual", "hermit-apotheosis"] }]
+
+[[projects.stages]]
+name = "六：屏障与仪式完备后启窗"
+days = 1
+text = "仪式项目先完成，主动确认才开始三十日窗口。这里只颁发空缺凭据，不自动服药或直接进入结局。"
+start = { "sequence_at_most" = 1, "credentials_all" = ["隐者：封印实体交接", "隐者：成神仪式完备"], "flags_all" = ["隐者：知识屏障有效"] }
+event = "hermit-throne-6"
+final = { "items" = { "hermit-throne-6-token" = 1 } }
+credential = "隐者：最终窗口签认"
+completion = [{ "set_flags" = ["隐者：最终窗口有效"], "schedule_event" = "hermit-window-expiry", "schedule_delay" = 30 }]
+
+[[projects]]
+id = "hermit-apotheosis"
+name = "将全部自身信息隐入无迹之处"
+category = "晋升仪式"
+description = "作者补充资料支持、原帖待核：聚拢自己留在世界的全部信息，以合适场所和方法彻底隐藏，不留痕迹。原创的清点、三类旧日知识核验与屏障方案只表达完成条件，不允许用烧毁几本档案替代全部信息。先完成准备再启神位链第六步；服药仍需要神位空缺凭据。"
+pathway = "hermit"
+entry = { "pathways" = ["hermit"], "sequence_at_most" = 1, "credentials_all" = ["隐者：封印实体交接"], "flags_all" = ["隐者：知识屏障有效"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["隐者：成神仪式完备"], "add_items" = { "aux-hermit-0-kit" = 1 }, "knowledge" = { "hermit-0" = "已验证" } }]
+
+[[projects.stages]]
+name = "聚拢自身遗留的全部信息"
+days = 30
+text = "从亲历、他人记录、灵界映照与已有超凡联系逐类追查全部自身信息；查漏范围包含敌对持有者，不能只清点主动交来的档案。"
+upfront = { "cash" = 1200, "spirituality" = 20 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 100 }
+failure = [{ "stats" = { "失控负荷" = 200 }, "clues" = ["自身信息仍有外部遗留，不能冒称完成隐匿"] }]
+credential = "隐者：全部自身信息已聚拢"
+
+[[projects.stages]]
+name = "核验旧日知识与隐匿方案"
+days = 30
+text = "实际理解旧日与源质的关系、权柄象征边界、污染防护三类知识。三类为原创游戏判据；随后验证隐匿场所能容纳全部所聚信息，而非只切断一条普通追踪。"
+start = { "credentials_all" = ["隐者：全部自身信息已聚拢"], "flags_all" = ["隐者：知识屏障有效"] }
+upfront = { "cash" = 600 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 100 }
+failure = [{ "stats" = { "失控负荷" = 200 } }]
+credential = "隐者：旧日知识与隐匿方案已核验"
+
+[[projects.stages]]
+name = "彻底隐匿并确认无迹"
+days = 1
+text = "在屏障保护下亲自将所聚自身信息完全隐匿，核对没有外泄痕迹。既定因果和个人承诺仍然存在，隐藏不是删除过去。成功只让成神准备成立。"
+start = { "credentials_all" = ["隐者：旧日知识与隐匿方案已核验"], "flags_all" = ["隐者：知识屏障有效"] }
+upfront = { "spirituality" = 30 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 100 }
+failure = [{ "stats" = { "失控负荷" = 300 } }]
+uninterruptible = true
+
+# 引擎边界：当前服药只查神位凭据和仪式状态，不能消费或撤销凭据。窗口旗标与到期、续开真实结算，但逾期服药硬阻断需要工程侧支持。
+
+[[events]]
+id = "hermit-window-expiry"
+title = "窗口关闭后的封存"
+text = "三十日已经过去，最后窗口的值守记录停在约定日期。你尚未成为隐者，屏障仍负责保管已交接的实体，却不再承诺本轮服药期间的完整遮蔽。封存者留下续开地址，原有资源不会因为超时变成新的三份特性。"
+category = "强制"
+condition = { "sequence_at_least" = 1, "flags_all" = ["隐者：最终窗口有效"] }
+weight = 0
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "确认本轮窗口结束并申请重新核验"
+cost = {  }
+success = { "text" = "你确认最后窗口已经关闭，保留原有实体与因果记录。重新核验只针对原来的屏障和资源，不会再次发放特性。", "effects" = [{ "clear_flags" = ["隐者：最终窗口有效"], "set_flags" = ["隐者：最终窗口已过期"], "unlock_projects" = ["hermit-window-renew"] }] }
+
+[[events]]
+id = "hermit-window-renew-choice"
+title = "同一屏障的新核验"
+text = "封印者要求重新检查原来那条灌输联系，确认过期期间没有人夺走实体或破坏屏障。桌上的封存编号与你第一次签收时一致，不能重新领取。你可支付一次维护费用请求新的三十日窗口，也可以继续保管资源，暂时止步。"
+category = "链"
+condition = { "flags_all" = ["隐者：最终窗口已过期"], "flags_none" = ["隐者：窗口续开已用"] }
+weight = 0
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "复核原有资源并签认一次续开"
+cost = { "cash" = 480 }
+success = { "text" = "你确认实体归属未变，完成原屏障的维护核验。封印者同意再开一次窗口，没有新特性或新的成神资格被制造。", "effects" = [{ "add_items" = { "hermit-window-renew-token" = 1 } }] }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+failure = { "text" = "核验没有通过，真实条件仍未成立。你保留已有线索，却没有拿到本阶段的交付凭条，只能承担准备损失。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 100 } }] }
+
+[[events.choices]]
+text = "保留已得线索并暂停当前步骤"
+cost = {  }
+success = { "text" = "你把已确认的记录封好，没有冒领交付凭条。下一步仍受实际条件约束，尚未发生的交接不会自动完成。", "effects" = [] }
+
+[[projects]]
+id = "hermit-window-renew"
+name = "最终窗口的一次续开"
+category = "事件链"
+description = "原创游戏化补救。只允许一次续开同一屏障，始终追踪原资源；第二次超时可止步或等待外部剧情，不循环刷资源。"
+pathway = "hermit"
+entry = { "sequence_at_most" = 1, "credentials_all" = ["神位空缺：hermit", "隐者：成神仪式完备"], "flags_all" = ["隐者：最终窗口已过期"], "flags_none" = ["隐者：窗口续开已用"] }
+abandonable = true
+repeatable = false
+success = [{ "clear_flags" = ["隐者：最终窗口已过期"], "set_flags" = ["隐者：最终窗口有效", "隐者：窗口续开已用"], "schedule_event" = "hermit-window-expiry", "schedule_delay" = 30 }]
+
+[[projects.stages]]
+name = "复核同一封存与维护责任"
+days = 7
+text = "确认原盟约提供者与封存责任仍成立，核验的是同一组资源；不重复神位链前五步，不重发实体。"
+start = { "flags_all" = ["隐者：知识屏障有效", "隐者：真神封印服务有效"] }
+event = "hermit-window-renew-choice"
+final = { "items" = { "hermit-window-renew-token" = 1 } }
+
+[[materials]]
+id = "hermit-4-transfer-token"
+name = "序列4具名实体交接回执"
+role = "普通物品"
+description = "原创游戏化的一次性交付原件。仅由对应事件或项目实际完成后产出，阶段末尾消耗；不是特性、不是可买卖的资格。"
+price_pence = 0
+shelf_life_days = 0
+channels = []
+tradable = false
+
+[[materials]]
+id = "hermit-3-transfer-token"
+name = "序列3具名实体交接回执"
+role = "普通物品"
+description = "原创游戏化的一次性交付原件。仅由对应事件或项目实际完成后产出，阶段末尾消耗；不是特性、不是可买卖的资格。"
+price_pence = 0
+shelf_life_days = 0
+channels = []
+tradable = false
+
+[[materials]]
+id = "hermit-2-transfer-token"
+name = "序列2具名实体交接回执"
+role = "普通物品"
+description = "原创游戏化的一次性交付原件。仅由对应事件或项目实际完成后产出，阶段末尾消耗；不是特性、不是可买卖的资格。"
+price_pence = 0
+shelf_life_days = 0
+channels = []
+tradable = false
+
+[[materials]]
+id = "hermit-1-transfer-token"
+name = "序列1具名实体交接回执"
+role = "普通物品"
+description = "原创游戏化的一次性交付原件。仅由对应事件或项目实际完成后产出，阶段末尾消耗；不是特性、不是可买卖的资格。"
+price_pence = 0
+shelf_life_days = 0
+channels = []
+tradable = false
+
+[[materials]]
+id = "hermit-throne-1-token"
+name = "神位步骤1实证回执"
+role = "普通物品"
+description = "原创游戏化的一次性交付原件。仅由对应事件或项目实际完成后产出，阶段末尾消耗；不是特性、不是可买卖的资格。"
+price_pence = 0
+shelf_life_days = 0
+channels = []
+tradable = false
+
+[[materials]]
+id = "hermit-throne-2-token"
+name = "神位步骤2实证回执"
+role = "普通物品"
+description = "原创游戏化的一次性交付原件。仅由对应事件或项目实际完成后产出，阶段末尾消耗；不是特性、不是可买卖的资格。"
+price_pence = 0
+shelf_life_days = 0
+channels = []
+tradable = false
+
+[[materials]]
+id = "hermit-throne-3-token"
+name = "神位步骤3实证回执"
+role = "普通物品"
+description = "原创游戏化的一次性交付原件。仅由对应事件或项目实际完成后产出，阶段末尾消耗；不是特性、不是可买卖的资格。"
+price_pence = 0
+shelf_life_days = 0
+channels = []
+tradable = false
+
+[[materials]]
+id = "hermit-throne-4-token"
+name = "神位步骤4实证回执"
+role = "普通物品"
+description = "原创游戏化的一次性交付原件。仅由对应事件或项目实际完成后产出，阶段末尾消耗；不是特性、不是可买卖的资格。"
+price_pence = 0
+shelf_life_days = 0
+channels = []
+tradable = false
+
+[[materials]]
+id = "hermit-throne-5-token"
+name = "神位步骤5实证回执"
+role = "普通物品"
+description = "原创游戏化的一次性交付原件。仅由对应事件或项目实际完成后产出，阶段末尾消耗；不是特性、不是可买卖的资格。"
+price_pence = 0
+shelf_life_days = 0
+channels = []
+tradable = false
+
+[[materials]]
+id = "hermit-throne-6-token"
+name = "神位步骤6实证回执"
+role = "普通物品"
+description = "原创游戏化的一次性交付原件。仅由对应事件或项目实际完成后产出，阶段末尾消耗；不是特性、不是可买卖的资格。"
+price_pence = 0
+shelf_life_days = 0
+channels = []
+tradable = false
+
+[[materials]]
+id = "hermit-shelter-token"
+name = "地区知识庇护履约原件"
+role = "普通物品"
+description = "原创游戏化的一次性交付原件。仅由对应事件或项目实际完成后产出，阶段末尾消耗；不是特性、不是可买卖的资格。"
+price_pence = 0
+shelf_life_days = 0
+channels = []
+tradable = false
+
+[[materials]]
+id = "hermit-window-renew-token"
+name = "一次续窗复核原件"
+role = "普通物品"
+description = "原创游戏化的一次性交付原件。仅由对应事件或项目实际完成后产出，阶段末尾消耗；不是特性、不是可买卖的资格。"
+price_pence = 0
+shelf_life_days = 0
+channels = []
+tradable = false
