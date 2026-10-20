@@ -240,7 +240,16 @@ class MainScreen(Screen[None]):
             f"灵性 {c.spirituality}/{spirit_max}   疲劳 {c.fatigue}"
         )
         line2 = f"失控：{theme.paint(stage, role)}{digestion}"
-        self.query_one("#status", Static).update(f"{line1}\n{line2}")
+        boons = []
+        for pathway_id, contract in engine.boons.active(c).items():
+            pathway = engine.content.pathways[pathway_id]
+            level = engine.content.sequence(pathway_id, contract.level).name
+            adapted = engine.derived.digestion_text(contract.adaptation)
+            focus = "◆" if c.focus == pathway_id else ""
+            label = f"{focus}{pathway.name}·{level}（{adapted}）"
+            boons.append(theme.hue(label, pathway.color))
+        line3 = ("恩赐：" + "  ".join(boons)) if boons else ""
+        self.query_one("#status", Static).update(f"{line1}\n{line2}\n{line3}")
 
     def _render_center(self) -> None:
         engine = self._ctx.engine

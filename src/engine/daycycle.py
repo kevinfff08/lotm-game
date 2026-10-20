@@ -8,7 +8,7 @@ from engine.anchors import AnchorCalculator
 from engine.calendar import Calendar
 from engine.control import WEAKNESS_FLAG, ControlSystem, Relief
 from engine.derived import DerivedStats
-from engine.effects import EffectApplier
+from engine.effects import LIVING_COVERED, EffectApplier
 from schemas.character import CharacterState, LifeStatus
 from schemas.config import GameConfig
 from schemas.stats import Stat
@@ -69,7 +69,7 @@ class DaySettler:
         """结算今天并推进到明天。"""
         summary = DaySummary()
         character = run.character
-        fed = self._living(character, summary)
+        fed = self._living(run, summary)
         self._recover(character, context, fed)
         gained = self._acting.natural(run)
         if gained:
@@ -82,8 +82,11 @@ class DaySettler:
         run.world.day += 1
         return summary
 
-    def _living(self, character: CharacterState, summary: DaySummary) -> bool:
+    def _living(self, run: RunState, summary: DaySummary) -> bool:
+        character = run.character
         living = self._config.living
+        if character.cooldowns.get(LIVING_COVERED, 0) > run.world.day:
+            return True
         residence = self._content.residences.get(character.residence)
         cost = (
             residence.daily_cost if residence is not None else living.daily_living_cost

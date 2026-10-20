@@ -102,6 +102,18 @@ class CharacterScreen(Screen[None]):
             lines.append(f"  {ability.name}：{ability.description}")
         if not c.absorbed:
             lines.append(theme.paint("  尚无非凡能力", "muted"))
+        lines += ["", theme.paint("恩赐", "focus")]
+        for pathway_id, contract in c.boons.items():
+            system = engine.content.pathways[pathway_id]
+            level = engine.content.sequence(pathway_id, contract.level).name
+            due = engine.calendar.text(contract.obligation_day)
+            adapted = engine.derived.digestion_text(contract.adaptation)
+            lines.append(
+                f"  {system.name}（{system.provider}）：{level}，{contract.status}，"
+                f"适应：{adapted}，义务期限{due}"
+            )
+        if not c.boons:
+            lines.append(theme.paint("  没有任何外神的授予", "muted"))
         lines += ["", theme.paint("势力", "focus")]
         for faction_id, m in c.factions.items():
             faction = engine.content.factions[faction_id]
