@@ -94,6 +94,17 @@ class EventDirector:
             return None
         return self._dice.source(run, "实践情境").weighted_pick(candidates, weights)
 
+    def practice_available(self, run: RunState) -> bool:
+        """是否存在新颖度不为零的实践情境（不消耗随机数）。"""
+        character = run.character
+        if character.pathway is None or character.sequence in (None, 0):
+            return False
+        assert character.sequence is not None
+        return any(
+            self.eligible_practice(e, run) and self._novelty(run, e) > 0
+            for e in self._content.practices_for(character.pathway, character.sequence)
+        )
+
     def eligible_practice(self, event: Event, run: RunState) -> bool:
         """实践情境的条件与地点是否满足（冷却由新颖度体现）。"""
         if event.locations and run.character.location not in event.locations:

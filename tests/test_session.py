@@ -1,0 +1,125 @@
+"""游戏会话的端到端测试：行动、事件打断、日结、死亡结算与存读档。"""
+
+from pathlib import Path
+
+import pytest
+
+from content.library import ContentLibrary
+from engine.assembly import Engine
+from engine.catalog import ActionId, ActionOption
+from engine.genesis import LifeFactory, LifeSetup
+from engine.session import GameSession, Phase
+from foundation.snapshot import SnapshotCodec
+from foundation.typed_toml import TypedTomlReader
+from schemas.character_parts import Potion
+from schemas.config import GameConfig
+from schemas.stats import Attribute
+from schemas.world_state import RunState
+from tests.fixtures import minimal_content
+
+CONFIG = Path(__file__).resolve().parent.parent / "configs" / "default.toml"
+
+
+def _engine() -> Engine:
+    config = TypedTomlReader().load_file(CONFIG, GameConfig)
+    return Engine.build(ContentLibrary([minimal_content.build()]), config)
+
+
+def _setup(seed: int = 3) -> LifeSetup:
+    allocation = {a: 6 for a in Attribute}
+    return LifeSetup(
+        name="艾琳",
+        background="clerk",
+        location="tingen",
+        age=24,
+        allocation=allocation,
+        seed=seed,
+    )
+
+
+def _session(seed: int = 3) -> GameSession:
+    engine = _engine()
+    return GameSession(engine, LifeFactory(engine).create(_setup(seed)))
+
+
+def _phase(session: GameSession) -> Phase:
+    return session.phase
+
+
+def _option(session: GameSession, action: ActionId) -> ActionOption:
+    return next(o for o in session.actions() if o.action is action)
+
+
+def test_new_life_applies_background_and_world_reserves() -> None:
+    engine = _engine()
+    run = LifeFactory(engine).create(_setup())
+    assert run.character.attributes[Attribute.CHARISMA] == 40 + 6 + 4
+    assert run.world.reserves["seer:9"] == engine.config.world.reserves_by_sequence[9]
+    bad = LifeFactory(engine).problems(
+        LifeSetup(name="", background="x", location="tingen", age=5, allocation={})
+    )
+    assert len(bad) >= 4
+
+
+def test_seven_day_rest_advances_time() -> None:
+    session = _session()
+    day = session.run.world.day
+    while session.run.world.day < day + 7:
+        if session.phase is Phase.EVENT:
+            session.choose(0)
+        elif session.phase is Phase.IDLE:
+            session.start(_option(session, ActionId.REST), days=7)
+    assert session.phase in (Phase.IDLE, Phase.EVENT)
+
+
+def test_work_pays_wage() -> None:
+    session = _session()
+    cash = session.run.character.cash
+    session.start(_option(session, ActionId.WORK))
+    while session.phase is Phase.EVENT:
+        session.choose(len(session.choice_views()) - 1)
+    assert session.run.character.cash == cash + 24 - 12
+
+
+def test_investigation_event_interrupts_then_continues() -> None:
+    session = _session()
+    day = session.run.world.day
+    session.start(_option(session, ActionId.INVESTIGATE))
+    assert session.phase is Phase.EVENT
+    event = session.current_event()
+    assert event is not None and event.id == "probe"
+    session.choose(1)
+    assert _phase(session) is Phase.IDLE
+    assert session.run.world.day == day + 1
+
+
+def test_practice_is_blocked_for_mortals() -> None:
+    session = _session()
+    option = _option(session, ActionId.PRACTICE)
+    assert option.reasons
+    with pytest.raises(ValueError):
+        session.start(option)
+
+
+def test_fatal_drink_ends_life_with_an_ending() -> None:
+    for seed in range(60):
+        session = _session(seed)
+        run = session.run
+        run.character.load = 9000
+        run.character.potions.append(Potion("f9", "seer", 9, brewed_day=run.world.day))
+        session.start(_option(session, ActionId.DRINK))
+        if session.phase is Phase.ENDED:
+            assert run.ending is not None
+            return
+    raise AssertionError("高负荷服药应当有失败的种子")
+
+
+def test_save_and_resume_mid_event() -> None:
+    session = _session()
+    session.start(_option(session, ActionId.INVESTIGATE))
+    codec = SnapshotCodec()
+    restored = codec.loads(codec.dumps(session.run), RunState, "存档")
+    resumed = GameSession(session.engine, restored)
+    assert resumed.phase is Phase.EVENT
+    event = resumed.current_event()
+    assert event is not None and event.id == "probe"

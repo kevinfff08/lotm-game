@@ -90,3 +90,5 @@ class WorldConfig:
     stop_min_sequence: int
     stop_min_years: int
     apotheosis_days: int
+    war_closes_routes: int
+    membership_slots: int
