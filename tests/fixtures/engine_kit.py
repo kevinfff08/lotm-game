@@ -5,9 +5,12 @@ from pathlib import Path
 
 from content.library import ContentLibrary
 from engine.abilities import AbilityRegistry
+from engine.acting import ActingEvaluator
+from engine.advancement import AdvancementSystem
 from engine.calendar import Calendar
 from engine.checks import CheckResolver
 from engine.conditions import ConditionEvaluator
+from engine.control import ControlSystem
 from engine.derived import DerivedStats
 from engine.dice import Dice
 from engine.effects import EffectApplier
@@ -34,6 +37,9 @@ class Kit:
     effects: EffectApplier
     checks: CheckResolver
     dice: Dice
+    acting: ActingEvaluator
+    control: ControlSystem
+    advancement: AdvancementSystem
 
 
 def build_kit() -> Kit:
@@ -44,6 +50,9 @@ def build_kit() -> Kit:
     abilities = AbilityRegistry(content)
     derived = DerivedStats(config, abilities)
     dice = Dice()
+    effects = EffectApplier(content, config, derived)
+    acting = ActingEvaluator(content, config, effects)
+    control = ControlSystem(config, abilities, derived, effects, dice)
     return Kit(
         content=content,
         config=config,
@@ -51,9 +60,14 @@ def build_kit() -> Kit:
         abilities=abilities,
         derived=derived,
         conditions=ConditionEvaluator(content, calendar, abilities, derived),
-        effects=EffectApplier(content, config, derived),
+        effects=effects,
         checks=CheckResolver(config, abilities, derived, dice),
         dice=dice,
+        acting=acting,
+        control=control,
+        advancement=AdvancementSystem(
+            content, config, abilities, derived, acting, control, dice
+        ),
     )
 
 

@@ -2,7 +2,14 @@
 
 from dataclasses import replace
 
-from schemas.behavior import ActingRule, BehaviorFact, BehaviorTag, Rank, RuleBranch
+from schemas.behavior import (
+    ActingRule,
+    BehaviorFact,
+    BehaviorTag,
+    FactResult,
+    Rank,
+    RuleBranch,
+)
 from schemas.content import ContentBundle
 from schemas.events import Choice, Event, EventCategory, Outcome
 from schemas.materials import Channel, ChannelKind, Formula, Material, MaterialRole
@@ -37,7 +44,13 @@ def _sequence(number: int) -> Sequence:
     rule = ActingRule(
         id=f"r{number}", meaning="解释预兆", valid=(RuleBranch(all_tags=("占卜",)),)
     )
-    rules = () if number == 0 else (rule, replace(rule, id=f"r{number}b"))
+    guard = replace(
+        rule,
+        id=f"r{number}b",
+        valid=(RuleBranch(all_tags=("占卜",), results=(FactResult.SUCCESS,)),),
+        violation=(RuleBranch(all_tags=("欺骗",)),),
+    )
+    rules = () if number == 0 else (rule, guard)
     practices = (
         () if number == 0 else tuple(f"{PATHWAY}-{number}-p{i}" for i in (1, 2, 3))
     )
@@ -86,7 +99,10 @@ def build() -> ContentBundle:
     )
     practices = tuple(_practice(n, i) for n in range(9, 0, -1) for i in (1, 2, 3))
     return ContentBundle(
-        tags=(BehaviorTag(name="占卜", definition="施行占卜"),),
+        tags=(
+            BehaviorTag(name="占卜", definition="施行占卜"),
+            BehaviorTag(name="欺骗", definition="提供虚假判断"),
+        ),
         groups=(
             PathwayGroup(id="mystery", name="诡秘", source="源堡", members=(PATHWAY,)),
         ),

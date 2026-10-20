@@ -59,3 +59,4 @@ class Formula:
     channels: tuple[Channel, ...]
     ritual: str | None = None
     note: str = ""
+    lethal_failure: bool = False

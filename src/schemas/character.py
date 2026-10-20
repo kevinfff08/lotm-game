@@ -70,5 +70,8 @@ class CharacterState:
     cooldowns: dict[str, int] = field(default_factory=dict)
     training: dict[str, int] = field(default_factory=dict)
     goal: str | None = None
+    practice_day: int = 0
+    practice_gain: int = 0
+    practice_streak: int = 0
     commitment: str = ""
     relation_npc: str | None = None
