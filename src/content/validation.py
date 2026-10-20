@@ -27,6 +27,7 @@ class ContentValidator:
         self._out: list[str] = []
         self._produced_flags: set[str] = set()
         self._produced_credentials: set[str] = set()
+        self._permissions: set[str] = set()
 
     def check(self, library: ContentLibrary) -> None:
         """有问题时抛出 ContentError。"""
@@ -40,6 +41,7 @@ class ContentValidator:
         self._out = []
         self._produced_flags = set()
         self._produced_credentials = set()
+        self._permissions = set()
         self._collect_products()
         self._check_groups()
         self._check_pathways()
@@ -54,6 +56,10 @@ class ContentValidator:
         return self._out
 
     def _collect_products(self) -> None:
+        for pathway in self._lib.pathways.values():
+            for seq in pathway.sequences:
+                for ability in seq.abilities:
+                    self._permissions.update(ability.permissions)
         for effect in self._all_effects():
             self._produced_flags.update(effect.set_flags)
             self._produced_credentials.update(effect.credentials)
@@ -330,6 +336,9 @@ class ContentValidator:
         for flag in condition.flags_all:
             if flag not in self._produced_flags:
                 self._fail(f"{where} 要求的标记「{flag}」没有任何内容能设置")
+        for permission in condition.abilities_any:
+            if permission not in self._permissions:
+                self._fail(f"{where} 要求的能力许可「{permission}」没有任何能力提供")
         for credential in condition.credentials_all:
             if credential not in self._produced_credentials:
                 self._fail(f"{where} 要求的凭据「{credential}」没有任何内容能获得")
