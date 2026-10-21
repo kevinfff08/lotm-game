@@ -8,6 +8,7 @@ from schemas.conditions import Condition
 from schemas.effects import Effect
 from schemas.events import Event, EventCategory, Outcome
 from schemas.materials import Channel, ChannelKind
+from schemas.pathways import Aspect
 from schemas.projects import ProjectTemplate
 from schemas.stats import Attribute
 
@@ -100,6 +101,16 @@ class ContentValidator:
             formula = lib.formulas[seq.formula]
             if (formula.pathway, formula.sequence) != (pathway_id, number):
                 self._fail(f"{where} 的配方 {seq.formula} 指向了别的序列")
+        if Aspect.ABILITIES in seq.unknown and seq.abilities:
+            self._fail(f"{where} 声明能力原著未载，却写了能力条目")
+        if Aspect.RITUAL in seq.unknown and seq.ritual is not None:
+            self._fail(f"{where} 声明仪式原著未载，却写了仪式项目")
+        formula_entry = lib.formulas.get(seq.formula)
+        if Aspect.FORMULA in seq.unknown and formula_entry is not None:
+            if formula_entry.recorded or formula_entry.auxiliary:
+                self._fail(
+                    f"{where} 声明配方原著未载，配方须标 recorded = false 且不写辅材"
+                )
         if seq.ritual is not None and seq.ritual not in lib.projects:
             self._fail(f"{where} 的仪式项目 {seq.ritual} 不存在")
         for ability in seq.abilities:

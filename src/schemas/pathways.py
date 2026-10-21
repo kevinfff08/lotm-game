@@ -24,6 +24,14 @@ class PathwayKind(enum.StrEnum):
     TALISMAN = "西大陆受箓"
 
 
+class Aspect(enum.StrEnum):
+    """序列条目中可能"原著未载"的方面。"""
+
+    ABILITIES = "能力"
+    FORMULA = "配方"
+    RITUAL = "仪式"
+
+
 class Evidence(enum.StrEnum):
     """原著依据层级。"""
 
@@ -72,6 +80,8 @@ class Sequence:
     ritual: str | None = None
     early_acting: tuple[str, ...] = ()
     digestion_note: str = ""
+    unknown: tuple[Aspect, ...] = ()
+    sources: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)

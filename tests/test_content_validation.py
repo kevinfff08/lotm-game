@@ -11,6 +11,7 @@ from schemas.conditions import Condition
 from schemas.content import ContentBundle
 from schemas.effects import Effect
 from schemas.events import Choice, Event, EventCategory, Outcome
+from schemas.pathways import Aspect
 from tests.fixtures import minimal_content
 
 
@@ -84,3 +85,19 @@ def test_sequence_order_and_scale_are_checked() -> None:
     assert any(
         "3 个实践情境" in p for p in _problems(replace(bundle, pathways=(short,)))
     )
+
+
+def test_unknown_aspects_must_be_left_empty() -> None:
+    bundle = minimal_content.build()
+    pathway = bundle.pathways[0]
+    seq9 = replace(pathway.sequences[0], unknown=(Aspect.ABILITIES, Aspect.FORMULA))
+    patched = replace(pathway, sequences=(seq9, *pathway.sequences[1:]))
+    problems = _problems(replace(bundle, pathways=(patched,)))
+    assert any("能力原著未载，却写了能力条目" in p for p in problems)
+    assert any("recorded = false" in p for p in problems)
+    seq9_clean = replace(seq9, abilities=())
+    formulas = tuple(
+        replace(f, recorded=False) if f.id == "f9" else f for f in bundle.formulas
+    )
+    clean = replace(pathway, sequences=(seq9_clean, *pathway.sequences[1:]))
+    assert _problems(replace(bundle, pathways=(clean,), formulas=formulas)) == []
