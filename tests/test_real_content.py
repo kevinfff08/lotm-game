@@ -1,0 +1,71 @@
+"""真实内容的测试：内容必须可加载、可开局、可被自动游玩而不崩溃；成品须严格校验零问题。"""
+
+from dataclasses import replace
+from pathlib import Path
+
+import pytest
+
+from content.checker import ContentChecker
+from engine.assembly import Engine
+from engine.genesis import LifeFactory, LifeSetup
+from engine.session import GameSession
+from foundation.typed_toml import TypedTomlReader
+from schemas.config_simulation import SimulationConfig
+from schemas.stats import Attribute
+from simulation.autoplayer import AutoPlayer, Policy
+
+ROOT = Path(__file__).resolve().parent.parent
+SMOKE_STEPS = 300
+SMOKE_PATHWAYS = 3
+
+
+def _engine() -> Engine:
+    return Engine.load()
+
+
+def test_real_content_loads_and_every_start_is_playable() -> None:
+    engine = _engine()
+    factory = LifeFactory(engine)
+    starts = [loc for loc in engine.content.locations.values() if loc.starting]
+    assert starts and engine.content.backgrounds
+    for background in engine.content.backgrounds:
+        for location in starts:
+            setup = LifeSetup(
+                name="试炼者",
+                background=background,
+                location=location.id,
+                age=engine.config.start.age_min,
+                allocation={a: 6 for a in Attribute},
+            )
+            assert factory.problems(setup) == []
+            session = GameSession(engine, factory.create(setup))
+            assert session.actions()
+
+
+def test_autoplayer_survives_real_content() -> None:
+    engine = _engine()
+    config = TypedTomlReader().load_file(
+        ROOT / "configs" / "simulation.toml", SimulationConfig
+    )
+    config = replace(config, max_steps=SMOKE_STEPS)
+    background = next(iter(engine.content.backgrounds))
+    location = next(loc.id for loc in engine.content.locations.values() if loc.starting)
+    for seed, pathway in enumerate(list(engine.content.pathways)[:SMOKE_PATHWAYS]):
+        setup = LifeSetup(
+            name="试炼者",
+            background=background,
+            location=location,
+            age=engine.config.start.age_min,
+            allocation={a: 6 for a in Attribute},
+            intent=pathway,
+            seed=seed,
+        )
+        session = GameSession(engine, LifeFactory(engine).create(setup))
+        assert (
+            AutoPlayer(session, Policy(target=pathway, config=config), seed).play() > 0
+        )
+
+
+@pytest.mark.slow
+def test_finished_content_passes_strict_validation() -> None:
+    assert ContentChecker(strict=True).problems() == []
