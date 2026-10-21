@@ -5,12 +5,12 @@ from dataclasses import dataclass
 from content.library import ContentLibrary
 from engine.conditions import ConditionEvaluator
 from engine.control import ControlSystem, Relief
-from engine.effects import EffectApplier
+from engine.effects import CREDENTIAL_EXPIRY, EffectApplier
 from engine.market import Market
 from schemas.character_parts import FormulaStage, Membership
 from schemas.config import GameConfig
 from schemas.factions import Faction, Service, ServiceKind
-from schemas.materials import Channel, ChannelKind
+from schemas.materials import Channel, ChannelKind, MaterialRole
 from schemas.stats import Stat
 from schemas.world_state import RunState
 
@@ -20,6 +20,7 @@ ANGEL_RANK = 4
 SAINT_SEQUENCE = 4
 ANGEL_SEQUENCE = 2
 FACTION_PREFIX = "faction-"
+FIRST_SEQUENCE = 9
 
 
 @dataclass(frozen=True, slots=True)
@@ -137,7 +138,7 @@ class FactionDesk:
             ServiceView(
                 index,
                 self._label(service),
-                *self._price(service),
+                *self._price(run, service),
                 tuple(self._service_blockers(run, faction, service)),
             )
             for index, service in enumerate(self.catalogue(faction_id))
@@ -166,15 +167,21 @@ class FactionDesk:
                 )
         for material in self._content.materials.values():
             if self._exchanges(material.channels, faction_id):
-                sequence = material.sequence if material.sequence is not None else 9
+                sequence = (
+                    material.sequence
+                    if material.sequence is not None
+                    else FIRST_SEQUENCE
+                )
+                main = material.role is MaterialRole.MAIN
                 price = (
                     self._market.price(material) * cfg.material_cash_percent // PERCENT
                 )
+                contribution = cfg.material_contribution_by_sequence[sequence]
                 result.append(
                     Service(
                         kind=ServiceKind.MATERIAL,
-                        contribution=cfg.material_contribution_by_sequence[sequence],
-                        cash=price,
+                        contribution=contribution if main else 0,
+                        cash=price if main else material.price_pence,
                         rank_min=cfg.service_rank_by_sequence[sequence],
                         target=material.id,
                     )
@@ -189,7 +196,9 @@ class FactionDesk:
         reasons = self._service_blockers(run, faction, service)
         if reasons:
             return reasons
-        contribution, cash = self._price(service)
+        contribution, cash = self._price(run, service)
+        if self._sponsored(run, service):
+            self._record_sponsorship(run, faction_id)
         membership = run.character.factions[faction_id]
         membership.available -= contribution
         self._effects.change_stat(run.character, Stat.CASH, -cash)
@@ -233,7 +242,7 @@ class FactionDesk:
         self, run: RunState, faction: Faction, service: Service
     ) -> list[str]:
         membership = run.character.factions.get(faction.id, Membership())
-        contribution, cash = self._price(service)
+        contribution, cash = self._price(run, service)
         reasons: list[str] = []
         if not membership.member:
             reasons.append("只对成员开放")
@@ -265,8 +274,39 @@ class FactionDesk:
             c.kind is ChannelKind.FACTION and c.target == faction_id for c in channels
         )
 
-    def _price(self, service: Service) -> tuple[int, int]:
+    def _price(self, run: RunState, service: Service) -> tuple[int, int]:
+        if self._sponsored(run, service):
+            return 0, 0
         return service.contribution, service.cash
+
+    def _sponsored(self, run: RunState, service: Service) -> bool:
+        """凡人成员第一次申请序列九主材料由组织垫付（设计第九篇）。"""
+        if service.kind is not ServiceKind.MATERIAL or service.target is None:
+            return False
+        material = self._content.materials[service.target]
+        if (
+            material.role is not MaterialRole.MAIN
+            or material.sequence != FIRST_SEQUENCE
+        ):
+            return False
+        character = run.character
+        if character.sequence is not None:
+            return False
+        fmt = self._config.factions.sponsorship_flag_format
+        return not any(
+            fmt.format(short=_short(f)) in character.flags for f in character.factions
+        )
+
+    def _record_sponsorship(self, run: RunState, faction_id: str) -> None:
+        cfg = self._config.factions
+        flag = cfg.sponsorship_flag_format.format(short=_short(faction_id))
+        character = run.character
+        character.flags.add(flag)
+        contract = f"{flag}：服务契约"
+        character.credentials.add(contract)
+        character.cooldowns[f"{CREDENTIAL_EXPIRY}{contract}"] = (
+            run.world.day + cfg.sponsorship_contract_days
+        )
 
     def _label(self, service: Service) -> str:
         if service.target is None:

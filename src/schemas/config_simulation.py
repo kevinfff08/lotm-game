@@ -16,3 +16,6 @@ class SimulationConfig:
     work_days: int
     points_each: int
     age_spread: int
+    self_life_indulgence: int
+    self_life_humanity: int
+    humanity_weight: int

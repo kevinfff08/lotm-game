@@ -138,7 +138,13 @@ class EffectApplier:
             member.available = max(member.available + delta, 0)
             member.total += max(delta, 0)
             notes.append(f"{self._content.factions[faction].name}贡献{delta:+d}")
-        if effect.join_faction is not None:
+        slots = self._config.world.membership_slots
+        members = len([m for m in character.factions.values() if m.member])
+        current = character.factions.get(effect.join_faction or "")
+        already = current is not None and current.member
+        if effect.join_faction is not None and members >= slots and not already:
+            notes.append("你的成员身份已满，没能加入")
+        elif effect.join_faction is not None:
             member = character.factions.setdefault(effect.join_faction, Membership())
             member.member = True
             member.rank = max(member.rank, MEMBER_RANK)

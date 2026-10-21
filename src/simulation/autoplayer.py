@@ -3,11 +3,13 @@
 from dataclasses import dataclass
 
 from engine.catalog import ActionId, ActionOption
+from engine.resolution import ChoiceView
 from engine.session import GameSession, Phase
 from foundation.random_source import RandomSource
 from schemas.character_parts import FormulaStage
 from schemas.config_simulation import SimulationConfig
 from schemas.materials import FormulaKind
+from schemas.stats import Stat
 
 PERCENT = 100
 VERIFIED = (FormulaStage.UNVERIFIED, FormulaStage.VERIFIED)
@@ -68,9 +70,25 @@ class AutoPlayer:
         if not views:
             return 0
         safe = [v for v in views if not v.lethal] or views
-        return max(
-            safe, key=lambda v: v.percent if v.percent is not None else PERCENT
-        ).index
+        event = self._session.current_event()
+        weight = self._policy.config.humanity_weight
+
+        def score(view: ChoiceView) -> int:
+            percent = view.percent if view.percent is not None else PERCENT
+            if event is None:
+                return percent
+            choice = event.choices[view.index]
+            loss = sum(
+                -value
+                for outcome in (choice.success, choice.failure)
+                if outcome is not None
+                for effect in outcome.effects
+                for stat, value in effect.stats.items()
+                if stat is Stat.HUMANITY and value < 0
+            )
+            return percent - loss * weight
+
+        return max(safe, key=score).index
 
     def _pick_action(self) -> tuple[ActionOption, int]:
         session = self._session
@@ -84,6 +102,13 @@ class AutoPlayer:
         cfg = self._policy.config
         if character.fatigue >= cfg.rest_fatigue and ActionId.REST in by_action:
             return by_action[ActionId.REST][0], 1
+        drifting = (
+            character.indulgence >= cfg.self_life_indulgence
+            or character.humanity < cfg.self_life_humanity
+        )
+        if drifting and ActionId.SELF_LIFE in by_action:
+            if engine.acting.self_life_ready(session.run):
+                return by_action[ActionId.SELF_LIFE][0], 1
         if character.load >= cfg.rest_load:
             for action in (ActionId.SELF_LIFE, ActionId.REST):
                 if action in by_action:
@@ -119,7 +144,8 @@ class AutoPlayer:
         low = character.spirituality * PERCENT < spirit_max * cfg.low_spirit_percent
         if low and ActionId.REST in by_action:
             return by_action[ActionId.REST][0], 1
-        if character.cash < cfg.poor_cash and ActionId.WORK in by_action:
+        saving = self._shortfall() > character.cash
+        if (saving or character.cash < cfg.poor_cash) and ActionId.WORK in by_action:
             return by_action[ActionId.WORK][0], cfg.work_days
         for action in (
             ActionId.PRACTICE,
@@ -146,11 +172,48 @@ class AutoPlayer:
                 formula.pathway == self._policy.target
                 and character.formulas.get(target) not in VERIFIED
             )
-        material = engine.content.materials[target]
-        return (
-            material.pathway == self._policy.target
-            and character.items.get(target, 0) == 0
+        return self._needs_item(target)
+
+    def _shortfall(self) -> int:
+        """买齐下一份配方所缺材料需要的现金（取兑换与黑市中的最低价）。"""
+        engine = self._session.engine
+        run = self._session.run
+        prices: dict[str, int] = {}
+        for faction_id, membership in run.character.factions.items():
+            if not membership.member:
+                continue
+            for view in engine.factions.services(run, faction_id):
+                service = engine.factions.catalogue(faction_id)[view.index]
+                if service.target and self._needs_item(service.target):
+                    prices[service.target] = min(
+                        prices.get(service.target, view.cash), view.cash
+                    )
+        for offer in engine.market.offers(run):
+            if not offer.is_formula and self._needs_item(offer.target):
+                prices[offer.target] = min(
+                    prices.get(offer.target, offer.price), offer.price
+                )
+        return sum(prices.values())
+
+    def _needs_item(self, material_id: str) -> bool:
+        """下一份目标配方还缺这件材料。"""
+        engine = self._session.engine
+        character = self._session.run.character
+        next_seq = 9 if character.sequence is None else character.sequence - 1
+        if next_seq < 0:
+            return False
+        formula = next(
+            (
+                f
+                for f in engine.content.formulas.values()
+                if f.pathway == self._policy.target and f.sequence == next_seq
+            ),
+            None,
         )
+        if formula is None:
+            return False
+        needed = {**formula.main, **formula.auxiliary}.get(material_id, 0)
+        return character.items.get(material_id, 0) < needed
 
     def _needs_market(self) -> bool:
         engine = self._session.engine
@@ -172,11 +235,7 @@ class AutoPlayer:
                 and formula.sequence == next_seq
                 and formula.kind is FormulaKind.POTION
             )
-        material = engine.content.materials[target]
-        return (
-            material.pathway == self._policy.target
-            and character.items.get(target, 0) == 0
-        )
+        return self._needs_item(target)
 
     def _shop(self) -> None:
         session = self._session

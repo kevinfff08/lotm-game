@@ -125,6 +125,15 @@ class ActingEvaluator:
             notes.append("人性回温")
         return notes
 
+    def self_life_ready(self, run: RunState) -> bool:
+        """自我生活的沉溺或人性收益是否已过冷却。"""
+        day = run.world.day
+        cooldowns = run.character.cooldowns
+        return (
+            cooldowns.get(COOLDOWN_INDULGENCE, 0) <= day
+            or cooldowns.get(COOLDOWN_HUMANITY, 0) <= day
+        )
+
     def review(self, run: RunState, rule_id: str, correct: bool) -> str:
         """复盘一条守则猜想：吻合则记为一次复盘，满足证据簇数后验证。"""
         knowledge = run.character.rules.setdefault(rule_id, RuleKnowledge())
