@@ -47,6 +47,9 @@ class FactionConfig:
     heat_decay: int
     heat_decay_days: int
     betrayal_heat: int
+    duty_credential_format: str
+    duty_from_rank: int
+    hostile_flag_format: str
 
 
 @dataclass(frozen=True, slots=True)

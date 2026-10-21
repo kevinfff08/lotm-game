@@ -19,6 +19,7 @@ SAINT_RANK = 3
 ANGEL_RANK = 4
 SAINT_SEQUENCE = 4
 ANGEL_SEQUENCE = 2
+FACTION_PREFIX = "faction-"
 
 
 @dataclass(frozen=True, slots=True)
@@ -60,7 +61,7 @@ class FactionDesk:
             reasons.append("这个势力不接受申请")
         if membership.member:
             reasons.append("你已是成员")
-        if membership.hostile:
+        if membership.hostile or self._hostile_flag(run, faction_id):
             reasons.append("他们视你为敌")
         if membership.trust < self._config.factions.join_trust:
             reasons.append(f"信任需达到{self._config.factions.join_trust}")
@@ -104,6 +105,13 @@ class FactionDesk:
             reasons.append(f"信任需达到{cfg.rank_trust[nxt]}")
         if membership.total < cfg.rank_contribution[nxt]:
             reasons.append(f"累计贡献需达到{cfg.rank_contribution[nxt]}")
+        if nxt >= cfg.duty_from_rank:
+            title = self._content.factions[faction_id].rank_titles[nxt]
+            credential = cfg.duty_credential_format.format(
+                short=_short(faction_id), title=title
+            )
+            if credential not in run.character.credentials:
+                reasons.append(f"尚未完成{title}的履职任务")
         sequence = run.character.sequence
         if nxt >= SAINT_RANK and (sequence is None or sequence > SAINT_SEQUENCE):
             reasons.append("需要圣者位格")
@@ -241,6 +249,12 @@ class FactionDesk:
                 reasons.append("你已经有这份配方")
         return reasons
 
+    def _hostile_flag(self, run: RunState, faction_id: str) -> bool:
+        flag = self._config.factions.hostile_flag_format.format(
+            short=_short(faction_id)
+        )
+        return flag in run.character.flags
+
     def _exchanges(self, channels: tuple[Channel, ...], faction_id: str) -> bool:
         return any(
             c.kind is ChannelKind.FACTION and c.target == faction_id for c in channels
@@ -257,3 +271,7 @@ class FactionDesk:
             name = self._content.sequence(formula.pathway, formula.sequence).name
             return f"{service.kind.value}：{name}"
         return f"{service.kind.value}：{self._content.materials[service.target].name}"
+
+
+def _short(faction_id: str) -> str:
+    return faction_id.removeprefix(FACTION_PREFIX)

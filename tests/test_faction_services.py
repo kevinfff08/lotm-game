@@ -74,3 +74,20 @@ def _run(engine: Engine) -> RunState:
         allocation={a: 6 for a in Attribute},
     )
     return LifeFactory(engine).create(setup)
+
+
+def test_promotion_requires_duty_credential_and_hostile_flag_blocks_joining() -> None:
+    engine = _engine()
+    run = _run(engine)
+    run.character.factions["faction-night"] = Membership(
+        trust=50, available=0, total=200, rank=1, member=True
+    )
+    assert "尚未完成骨干的履职任务" in engine.factions.promotion_blockers(
+        run, "faction-night"
+    )
+    run.character.credentials.add("履职：night：骨干")
+    assert engine.factions.promotion_blockers(run, "faction-night") == []
+    outsider = _run(engine)
+    outsider.character.factions["faction-night"] = Membership(trust=50)
+    outsider.character.flags.add("势务：night：敌对")
+    assert "他们视你为敌" in engine.factions.join_blockers(outsider, "faction-night")
