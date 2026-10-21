@@ -38,14 +38,14 @@ def _simulator(max_steps: int) -> BatchSimulator:
 
 def test_autoplayer_reaches_first_sequence_without_getting_stuck() -> None:
     simulator = _simulator(FAST_STEPS)
-    stats = simulator.run("seer", lives=4)
+    stats = simulator.run("seer", "普通", lives=4)
     assert stats.lives == 4
     assert stats.share_at_least(9) > 0
-    assert "愚者" in simulator.report("seer", stats)
+    assert "愚者" in simulator.report("seer", "普通", stats)
 
 
 @pytest.mark.slow
 def test_long_lives_finish_or_hit_step_limit() -> None:
     simulator = _simulator(20000)
-    stats = simulator.run("seer", lives=20)
+    stats = simulator.run("seer", "冒进", lives=20)
     assert sum(stats.endings.values()) == 20

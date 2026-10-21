@@ -14,6 +14,7 @@ from engine.session import GameSession
 from foundation.random_source import RandomSource
 from schemas.archive import LifeRecord
 from schemas.character_parts import RuleStage
+from schemas.pathways import Aspect
 from ui.context import UiContext
 
 RISK_BAND = 500
@@ -100,6 +101,11 @@ class CharacterScreen(Screen[None]):
         lines += ["", theme.paint("能力", "focus")]
         for ability in engine.abilities.owned(c) or []:
             lines.append(f"  {ability.name}：{ability.description}")
+        for portion in c.absorbed:
+            seq = engine.content.sequence(portion.pathway, portion.sequence)
+            if Aspect.ABILITIES in seq.unknown:
+                note = f"  {seq.name}：能力原著未载"
+                lines.append(theme.paint(note, "unknown"))
         if not c.absorbed:
             lines.append(theme.paint("  尚无非凡能力", "muted"))
         lines += ["", theme.paint("恩赐", "focus")]

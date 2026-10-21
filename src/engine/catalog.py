@@ -252,9 +252,12 @@ class ActionCatalog:
             if formula.kind is FormulaKind.GRANT:
                 continue
             blockers = engine.market.brew_blockers(run, formula_id)
+            unrecorded = "" if formula.recorded else "（原著未载配方，仅需非凡特性）"
             name = engine.content.sequence(formula.pathway, formula.sequence).name
             options.append(
-                self._option(ActionId.BREW, f"调配：{name}", formula_id, blockers)
+                self._option(
+                    ActionId.BREW, f"调配：{name}{unrecorded}", formula_id, blockers
+                )
             )
         for index, potion in enumerate(character.potions):
             name = engine.content.sequence(potion.pathway, potion.sequence).name

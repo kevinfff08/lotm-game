@@ -68,3 +68,4 @@ class Formula:
     note: str = ""
     lethal_failure: bool = False
     kind: FormulaKind = FormulaKind.POTION
+    recorded: bool = True

@@ -7,7 +7,7 @@ from engine.resolution import ChoiceView
 from engine.session import GameSession, Phase
 from foundation.random_source import RandomSource
 from schemas.character_parts import FormulaStage
-from schemas.config_simulation import SimulationConfig
+from schemas.config_simulation import PersonaConfig, SimulationConfig
 from schemas.materials import FormulaKind
 from schemas.stats import Stat
 
@@ -21,6 +21,7 @@ class Policy:
 
     target: str
     config: SimulationConfig
+    persona: PersonaConfig
 
 
 class AutoPlayer:
@@ -71,7 +72,7 @@ class AutoPlayer:
             return 0
         safe = [v for v in views if not v.lethal] or views
         event = self._session.current_event()
-        weight = self._policy.config.humanity_weight
+        weight = self._policy.persona.humanity_weight
 
         def score(view: ChoiceView) -> int:
             percent = view.percent if view.percent is not None else PERCENT
@@ -99,7 +100,8 @@ class AutoPlayer:
         for option in options:
             by_action.setdefault(option.action, []).append(option)
         spirit_max = engine.derived.spirit_max(character)
-        cfg = self._policy.config
+        cfg = self._policy.persona
+        shared = self._policy.config
         if character.fatigue >= cfg.rest_fatigue and ActionId.REST in by_action:
             return by_action[ActionId.REST][0], 1
         drifting = (
@@ -141,12 +143,12 @@ class AutoPlayer:
             market = by_action.get(ActionId.MARKET)
             if market:
                 return market[0], 1
-        low = character.spirituality * PERCENT < spirit_max * cfg.low_spirit_percent
+        low = character.spirituality * PERCENT < spirit_max * shared.low_spirit_percent
         if low and ActionId.REST in by_action:
             return by_action[ActionId.REST][0], 1
         saving = self._shortfall() > character.cash
-        if (saving or character.cash < cfg.poor_cash) and ActionId.WORK in by_action:
-            return by_action[ActionId.WORK][0], cfg.work_days
+        if (saving or character.cash < shared.poor_cash) and ActionId.WORK in by_action:
+            return by_action[ActionId.WORK][0], shared.work_days
         for action in (
             ActionId.PRACTICE,
             ActionId.INVESTIGATE,

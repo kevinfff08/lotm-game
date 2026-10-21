@@ -11,6 +11,7 @@ from schemas.stats import Attribute
 from simulation.autoplayer import AutoPlayer, Policy
 
 TOP_SEQUENCE = 10
+REPORTED_SEQUENCES = (9, 8, 7, 5, 4, 2, 0)
 
 
 @dataclass(slots=True)
@@ -41,8 +42,10 @@ class BatchSimulator:
         self._background = background
         self._location = location
 
-    def run(self, pathway: str, lives: int, first_seed: int = 0) -> PathwayStats:
-        """模拟某意向途径的多局人生。"""
+    def run(
+        self, pathway: str, persona: str, lives: int, first_seed: int = 0
+    ) -> PathwayStats:
+        """以某种玩家风格模拟某意向途径的多局人生。"""
         stats = PathwayStats()
         factory = LifeFactory(self._engine)
         for seed in range(first_seed, first_seed + lives):
@@ -57,7 +60,11 @@ class BatchSimulator:
                 practice=True,
             )
             session = GameSession(self._engine, factory.create(setup))
-            policy = Policy(target=pathway, config=self._config)
+            policy = Policy(
+                target=pathway,
+                config=self._config,
+                persona=self._config.personas[persona],
+            )
             steps = AutoPlayer(session, policy, seed).play()
             run = session.run
             best = min(
@@ -74,14 +81,17 @@ class BatchSimulator:
             stats.steps += steps
         return stats
 
-    def report(self, pathway: str, stats: PathwayStats) -> str:
-        """一条途径的中文摘要。"""
+    def report(self, pathway: str, persona: str, stats: PathwayStats) -> str:
+        """一条途径在某种风格下的中文摘要。"""
         name = self._engine.content.pathways[pathway].name
+        years = stats.years / max(stats.lives, 1)
         lines = [
-            f"{name}：{stats.lives}局，平均{stats.years / max(stats.lives, 1):.1f}年，"
+            f"{name}·{persona}：{stats.lives}局，平均{years:.1f}年，"
             f"平均决策{stats.steps // max(stats.lives, 1)}步",
             "  到达比例："
-            + "  ".join(f"序列{s}≥{stats.share_at_least(s):.0%}" for s in (9, 7, 4, 0)),
+            + "  ".join(
+                f"序列{s}≥{stats.share_at_least(s):.0%}" for s in REPORTED_SEQUENCES
+            ),
             "  死因：" + "，".join(f"{k}{v}" for k, v in stats.causes.most_common(5)),
         ]
         return "\n".join(lines)

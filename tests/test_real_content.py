@@ -48,6 +48,7 @@ def test_autoplayer_survives_real_content() -> None:
         ROOT / "configs" / "simulation.toml", SimulationConfig
     )
     config = replace(config, max_steps=SMOKE_STEPS)
+    persona = next(iter(config.personas.values()))
     background = next(iter(engine.content.backgrounds))
     location = next(loc.id for loc in engine.content.locations.values() if loc.starting)
     for seed, pathway in enumerate(list(engine.content.pathways)[:SMOKE_PATHWAYS]):
@@ -62,7 +63,12 @@ def test_autoplayer_survives_real_content() -> None:
         )
         session = GameSession(engine, LifeFactory(engine).create(setup))
         assert (
-            AutoPlayer(session, Policy(target=pathway, config=config), seed).play() > 0
+            AutoPlayer(
+                session,
+                Policy(target=pathway, config=config, persona=persona),
+                seed,
+            ).play()
+            > 0
         )
 
 
