@@ -1,0 +1,2412 @@
+# 第二定律内容包；唯一依据为已定稿 design/18、13、15、16、12。
+# 资料支持：九至零名录、衰败君王、衰败／时光／疾病成分方向及兼容例外。
+# 能力分层、身体变化、守则、祭品、所有场景及桥接方案均为原创游戏化；完整原生途径名、零阶归属及原著开放层级待核。
+# 不另行声称已逐章或逐作者原帖核验。第十二篇主题：#CAB99C，╲⋮╱，消退的刻度。
+# group = eternal-darkness 仅表示最接近的展示组，兼容不等于实体相邻。
+# 零阶按本批要求保留三个实践编号，实际为互斥的一次神性目标；没有适应规则或循环收益。
+# 当前工程边界（只写内容、不改引擎）：Condition 尚不执行 boons/boon_level，所以可用处同时以已声明能力许可约束。
+# 五至一项目只做程序筹备，完成后从授权规程请求授予一次，避免项目内授予被本项目未完成重复计程序缺口。
+# 当前 Effect 无授权撤回/临时零阶恢复/外部实际组成转移字段；解除和神性成功使用既有收束结局，不伪称凭据会完成运行时事务。
+# 序列一适应、外部真实消化及实体归属缺少可查询条件；相应审计凭据是内容接入合同，当前引擎仅据阶段发证，尚不能强制这些领域核验。
+# 后续引擎须在签发处验证适应一万、逐份真实消化、唯一占有和原库扣减，原子注销同源授权并建立真实 absorbed 记录。
+# 桥接不能仅凭这些凭据算完成独立成神；不得把普通祭品当作实体或以阶段耗时代替消化。
+# 已知兼容例外共六对：下列五条标准途径，以及 second-law / eternal-aeon。
+# 永劫者一对复用 boons/eternal-aeon.toml 的 [[compatibilities]]（a = eternal-aeon，b = second-law，资料支持兼容）；遵守第十八篇对称关系只留一条，不改该文件。
+
+[[pathways]]
+id = "second-law"
+name = "第二定律"
+kind = "外神恩赐"
+provider = "衰败君王"
+components = ["衰败", "时光", "疾病成分"]
+group = "eternal-darkness"
+color = "#CAB99C"
+glyph = "╲⋮╱"
+theme = "消退的刻度；每一次延期，都有人承接它的终点。"
+playstyle = "沿病征、蛀蚀与时差查明损耗去向；保存承担者和原始条件，在短暂借权、自主解除与衰败实体承接间选择。"
+throne_project = "second-law-endgame"
+bridge_project = "second-law-bridge"
+entry_jobs = ["job-clinic-aide", "job-library-assistant"]
+
+[[pathways.sequences]]
+number = 9
+name = "病患"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "脸色发灰、四肢易冷，痛觉有时先于可见伤处。具体原著体征待核。"
+formula = "second-law-9"
+loss_of_control = "逐渐把他人的病痛与损耗视为衰败君王的账目；人格趋同，严重时提供者覆盖本人意愿。"
+practices = ["second-law-9-p1", "second-law-9-p2", "second-law-9-p3"]
+early_acting = []
+digestion_note = "层名依据第十八篇；能力分层、体征、适应守则及数值为原创游戏化，原著开放层级待核。本层暂映射疾病成分；适应不等于实体消化。"
+
+[[pathways.sequences.abilities]]
+id = "second-law-9-a1"
+name = "病征感知"
+description = "感知自身与一名在场凡人的病征变化，分辨疼痛是否被异常掩盖；不能诊断全部疾病，不能替代药物治疗。具体实现为原创游戏化。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["病征感知"]
+check_bonus = { "观察" = 10 }
+spirituality_cost = 0
+cooldown_days = 1
+use_event = "second-law-9-a1-use"
+limits = "来源暂映射疾病成分。每个场景一次；费用由选项支付，不在能力入口重复扣费。对象不高于本层位格，超界只可调查，不保证干预有效。不能延长自然寿限、复制资源或把代价转给未同意者。"
+
+[[pathways.sequences.rules]]
+id = "second-law-9-r1"
+meaning = "病痛是需要辨认的事实，不是无条件接受提供者指令的证明。"
+hint = "被抹掉的那一栏，究竟记着谁？"
+guess_options = ["凡是坏掉的东西都不必追究来源", "只记结果便可以省略承担者"]
+valid = [{ "all_tags" = ["观察", "验证"], "contexts" = ["边界已核对"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["隐瞒承担者"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "second-law-9-r2"
+meaning = "面对病患的角色冲动，保留本人记忆与已立责任；接受有限帮助不等于同意让衰败君王替你署名。"
+hint = "回声知道你的名字，但它是否记得你的承诺？"
+guess_options = ["越像提供者就越不会被覆盖", "否认一切代价就能保持自主"]
+valid = [{ "all_tags" = ["确认自我", "履约"], "contexts" = ["角色压力"] }]
+violation = [{ "all_tags" = ["违约"], "contexts" = ["角色压力"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 8
+name = "秘书"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "指尖沾着无法擦净的灰，书写间歇不自觉漏掉日期。具体原著体征待核。"
+formula = "second-law-8"
+loss_of_control = "逐渐把他人的病痛与损耗视为衰败君王的账目；人格趋同，严重时提供者覆盖本人意愿。"
+practices = ["second-law-8-p1", "second-law-8-p2", "second-law-8-p3"]
+early_acting = []
+digestion_note = "层名依据第十八篇；能力分层、体征、适应守则及数值为原创游戏化，原著开放层级待核。本层暂映射衰败；适应不等于实体消化。"
+
+[[pathways.sequences.abilities]]
+id = "second-law-8-a1"
+name = "衰败账目整理"
+description = "整理同一事故的损耗次序，辨出一处被涂改的衰败记录；你只能揭示已有事实，不能借登记改写真实寿数。具体实现为原创游戏化。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["衰败账目整理"]
+check_bonus = { "记录" = 10 }
+spirituality_cost = 0
+cooldown_days = 1
+use_event = "second-law-8-a1-use"
+limits = "来源暂映射衰败。每个场景一次；费用由选项支付，不在能力入口重复扣费。对象不高于本层位格，超界只可调查，不保证干预有效。不能延长自然寿限、复制资源或把代价转给未同意者。"
+
+[[pathways.sequences.rules]]
+id = "second-law-8-r1"
+meaning = "登记损耗须保留次序和承担者，不能以工整抄本掩盖被删去的人。"
+hint = "被抹掉的那一栏，究竟记着谁？"
+guess_options = ["凡是坏掉的东西都不必追究来源", "只记结果便可以省略承担者"]
+valid = [{ "all_tags" = ["记录", "验证"], "contexts" = ["边界已核对"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["隐瞒承担者"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "second-law-8-r2"
+meaning = "面对秘书的角色冲动，保留本人记忆与已立责任；接受有限帮助不等于同意让衰败君王替你署名。"
+hint = "回声知道你的名字，但它是否记得你的承诺？"
+guess_options = ["越像提供者就越不会被覆盖", "否认一切代价就能保持自主"]
+valid = [{ "all_tags" = ["确认自我", "履约"], "contexts" = ["角色压力"] }]
+violation = [{ "all_tags" = ["违约"], "contexts" = ["角色压力"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 7
+name = "蛀虫"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "指尖出现蛀孔似的凹点，碰触旧物时产生啃咬冲动。具体原著体征待核。"
+formula = "second-law-7"
+loss_of_control = "逐渐把他人的病痛与损耗视为衰败君王的账目；人格趋同，严重时提供者覆盖本人意愿。"
+practices = ["second-law-7-p1", "second-law-7-p2", "second-law-7-p3"]
+early_acting = []
+digestion_note = "层名依据第十八篇；能力分层、体征、适应守则及数值为原创游戏化，原著开放层级待核。本层暂映射衰败；适应不等于实体消化。"
+
+[[pathways.sequences.abilities]]
+id = "second-law-7-a1"
+name = "蛀蚀定位"
+description = "定位一件普通木制品或纸档的蛀蚀弱处，并使手掌范围内已经损坏的部分松解；不能凭空吞掉完整建筑。具体实现为原创游戏化。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["蛀蚀定位"]
+check_bonus = { "调查" = 10 }
+spirituality_cost = 0
+cooldown_days = 1
+use_event = "second-law-7-a1-use"
+limits = "来源暂映射衰败。每个场景一次；费用由选项支付，不在能力入口重复扣费。对象不高于本层位格，超界只可调查，不保证干预有效。不能延长自然寿限、复制资源或把代价转给未同意者。"
+
+[[pathways.sequences.rules]]
+id = "second-law-7-r1"
+meaning = "只沿既有损伤寻找蛀口，不把破坏完好物件说成自然损耗。"
+hint = "被抹掉的那一栏，究竟记着谁？"
+guess_options = ["凡是坏掉的东西都不必追究来源", "只记结果便可以省略承担者"]
+valid = [{ "all_tags" = ["调查", "验证"], "contexts" = ["边界已核对"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["隐瞒承担者"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "second-law-7-r2"
+meaning = "面对蛀虫的角色冲动，保留本人记忆与已立责任；接受有限帮助不等于同意让衰败君王替你署名。"
+hint = "回声知道你的名字，但它是否记得你的承诺？"
+guess_options = ["越像提供者就越不会被覆盖", "否认一切代价就能保持自主"]
+valid = [{ "all_tags" = ["确认自我", "履约"], "contexts" = ["角色压力"] }]
+violation = [{ "all_tags" = ["违约"], "contexts" = ["角色压力"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 6
+name = "疾病使者"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "咳嗽伴随他人的疼痛回声，代受的症状真实损伤身体。具体原著体征待核。"
+formula = "second-law-6"
+loss_of_control = "逐渐把他人的病痛与损耗视为衰败君王的账目；人格趋同，严重时提供者覆盖本人意愿。"
+practices = ["second-law-6-p1", "second-law-6-p2", "second-law-6-p3"]
+early_acting = []
+digestion_note = "层名依据第十八篇；能力分层、体征、适应守则及数值为原创游戏化，原著开放层级待核。本层暂映射疾病成分；适应不等于实体消化。"
+
+[[pathways.sequences.abilities]]
+id = "second-law-6-a1"
+name = "病势转移"
+description = "把一名自愿病患的一部分普通症状转至自身，争取就医时间；受术者并未痊愈，你必须承受实际生命损耗。具体实现为原创游戏化。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["病势转移"]
+check_bonus = { "治疗" = 10 }
+spirituality_cost = 0
+cooldown_days = 1
+use_event = "second-law-6-a1-use"
+limits = "来源暂映射疾病成分。每个场景一次；费用由选项支付，不在能力入口重复扣费。对象不高于本层位格，超界只可调查，不保证干预有效。不能延长自然寿限、复制资源或把代价转给未同意者。"
+
+[[pathways.sequences.rules]]
+id = "second-law-6-r1"
+meaning = "转移病势先取得同意，再由明确承担者接受真实症状，不得隐瞒去向。"
+hint = "被抹掉的那一栏，究竟记着谁？"
+guess_options = ["凡是坏掉的东西都不必追究来源", "只记结果便可以省略承担者"]
+valid = [{ "all_tags" = ["治疗", "验证"], "contexts" = ["边界已核对"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["隐瞒承担者"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "second-law-6-r2"
+meaning = "面对疾病使者的角色冲动，保留本人记忆与已立责任；接受有限帮助不等于同意让衰败君王替你署名。"
+hint = "回声知道你的名字，但它是否记得你的承诺？"
+guess_options = ["越像提供者就越不会被覆盖", "否认一切代价就能保持自主"]
+valid = [{ "all_tags" = ["确认自我", "履约"], "contexts" = ["角色压力"] }]
+violation = [{ "all_tags" = ["违约"], "contexts" = ["角色压力"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 5
+name = "腐烂之子"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "皮肤浮现腐叶色斑；个人卫生不能清除提供者印记。具体原著体征待核。"
+formula = "second-law-5"
+loss_of_control = "逐渐把终点与死亡视为衰败君王的账目；人格趋同，严重时提供者覆盖本人意愿。"
+practices = ["second-law-5-p1", "second-law-5-p2", "second-law-5-p3"]
+early_acting = []
+digestion_note = "层名依据第十八篇；能力分层、体征、适应守则及数值为原创游戏化，原著开放层级待核。本层暂映射衰败；适应不等于实体消化。"
+ritual = "second-law-5-ritual"
+
+[[pathways.sequences.abilities]]
+id = "second-law-5-a1"
+name = "定域腐解"
+description = "让封闭容器中的普通腐败物分解，降低外溢机会；必须保留密封边界与残渣，不能把病灶变成可售灵性材料。具体实现为原创游戏化。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["定域腐解"]
+check_bonus = { "守护" = 10 }
+spirituality_cost = 0
+cooldown_days = 1
+use_event = "second-law-5-a1-use"
+limits = "来源暂映射衰败。每个场景一次；费用由选项支付，不在能力入口重复扣费。对象不高于本层位格，超界只可调查，不保证干预有效。不能延长自然寿限、复制资源或把代价转给未同意者。"
+
+[[pathways.sequences.rules]]
+id = "second-law-5-r1"
+meaning = "腐解必须有边界，处理之后仍须为残渣及接触者负责。"
+hint = "被抹掉的那一栏，究竟记着谁？"
+guess_options = ["凡是坏掉的东西都不必追究来源", "只记结果便可以省略承担者"]
+valid = [{ "all_tags" = ["守护", "验证"], "contexts" = ["边界已核对"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["隐瞒承担者"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "second-law-5-r2"
+meaning = "面对腐烂之子的角色冲动，保留本人记忆与已立责任；接受有限帮助不等于同意让衰败君王替你署名。"
+hint = "回声知道你的名字，但它是否记得你的承诺？"
+guess_options = ["越像提供者就越不会被覆盖", "否认一切代价就能保持自主"]
+valid = [{ "all_tags" = ["确认自我", "履约"], "contexts" = ["角色压力"] }]
+violation = [{ "all_tags" = ["违约"], "contexts" = ["角色压力"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 4
+name = "必死之人"
+rank = "圣者"
+aliases = []
+evidence = "资料支持"
+body_change = "心跳像等待最后一下，幻觉中的死期不等于真实寿限。具体原著体征待核。"
+formula = "second-law-4"
+loss_of_control = "逐渐把终点与死亡视为衰败君王的账目；人格趋同，严重时提供者覆盖本人意愿。"
+practices = ["second-law-4-p1", "second-law-4-p2", "second-law-4-p3"]
+early_acting = []
+digestion_note = "层名依据第十八篇；能力分层、体征、适应守则及数值为原创游戏化，原著开放层级待核。本层暂映射衰败；适应不等于实体消化。"
+ritual = "second-law-4-ritual"
+
+[[pathways.sequences.abilities]]
+id = "second-law-4-a1"
+name = "必死条件核验"
+description = "核对一项指向自身的致死威胁，辨认必然命中依赖的媒介与成立条件；判断不是免死，不能靠换名字使攻击消失。具体实现为原创游戏化。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["必死条件核验"]
+check_bonus = { "验证" = 10 }
+spirituality_cost = 0
+cooldown_days = 1
+use_event = "second-law-4-a1-use"
+limits = "来源暂映射衰败。每个场景一次；费用由选项支付，不在能力入口重复扣费。对象不高于本层位格，超界只可调查，不保证干预有效。不能延长自然寿限、复制资源或把代价转给未同意者。"
+
+[[pathways.sequences.rules]]
+id = "second-law-4-r1"
+meaning = "所谓必死必须写出成立条件；恐惧与服从不是充分证据。"
+hint = "被抹掉的那一栏，究竟记着谁？"
+guess_options = ["凡是坏掉的东西都不必追究来源", "只记结果便可以省略承担者"]
+valid = [{ "all_tags" = ["验证"], "contexts" = ["边界已核对"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["隐瞒承担者"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "second-law-4-r2"
+meaning = "面对必死之人的角色冲动，保留本人记忆与已立责任；接受有限帮助不等于同意让衰败君王替你署名。"
+hint = "回声知道你的名字，但它是否记得你的承诺？"
+guess_options = ["越像提供者就越不会被覆盖", "否认一切代价就能保持自主"]
+valid = [{ "all_tags" = ["确认自我", "履约"], "contexts" = ["角色压力"] }]
+violation = [{ "all_tags" = ["违约"], "contexts" = ["角色压力"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 3
+name = "衰败左手"
+rank = "圣者"
+aliases = []
+evidence = "资料支持"
+body_change = "左手指节干枯，触物时灰白纹理向腕部蔓延。具体原著体征待核。"
+formula = "second-law-3"
+loss_of_control = "逐渐把终点与死亡视为衰败君王的账目；人格趋同，严重时提供者覆盖本人意愿。"
+practices = ["second-law-3-p1", "second-law-3-p2", "second-law-3-p3"]
+early_acting = []
+digestion_note = "层名依据第十八篇；能力分层、体征、适应守则及数值为原创游戏化，原著开放层级待核。本层暂映射衰败；适应不等于实体消化。"
+ritual = "second-law-3-ritual"
+
+[[pathways.sequences.abilities]]
+id = "second-law-3-a1"
+name = "衰败左手触解"
+description = "触及一段已隔离的非凡残留，使其承载物加速衰败；只能削弱圣者以下残留，不能抹去高位提供者的意志。具体实现为原创游戏化。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["衰败左手触解"]
+check_bonus = { "调查" = 10 }
+spirituality_cost = 0
+cooldown_days = 1
+use_event = "second-law-3-a1-use"
+limits = "来源暂映射衰败。每个场景一次；费用由选项支付，不在能力入口重复扣费。对象不高于本层位格，超界只可调查，不保证干预有效。不能延长自然寿限、复制资源或把代价转给未同意者。"
+
+[[pathways.sequences.rules]]
+id = "second-law-3-r1"
+meaning = "衰败要先找到真实载体，拆除的是联系而非假装原主从未存在。"
+hint = "被抹掉的那一栏，究竟记着谁？"
+guess_options = ["凡是坏掉的东西都不必追究来源", "只记结果便可以省略承担者"]
+valid = [{ "all_tags" = ["调查", "验证"], "contexts" = ["边界已核对"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["隐瞒承担者"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "second-law-3-r2"
+meaning = "面对衰败左手的角色冲动，保留本人记忆与已立责任；接受有限帮助不等于同意让衰败君王替你署名。"
+hint = "回声知道你的名字，但它是否记得你的承诺？"
+guess_options = ["越像提供者就越不会被覆盖", "否认一切代价就能保持自主"]
+valid = [{ "all_tags" = ["确认自我", "履约"], "contexts" = ["角色压力"] }]
+violation = [{ "all_tags" = ["违约"], "contexts" = ["角色压力"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 2
+name = "时光巨人"
+rank = "天使"
+aliases = []
+evidence = "资料支持"
+body_change = "动作与钟摆偶尔错开半拍；被延后的疲劳仍会到来。具体原著体征待核。"
+formula = "second-law-2"
+loss_of_control = "逐渐把所有人的生命期限视为衰败君王的账目；人格趋同，严重时提供者覆盖本人意愿。"
+practices = ["second-law-2-p1", "second-law-2-p2", "second-law-2-p3"]
+early_acting = []
+digestion_note = "层名依据第十八篇；能力分层、体征、适应守则及数值为原创游戏化，原著开放层级待核。本层暂映射时光；适应不等于实体消化。"
+ritual = "second-law-2-ritual"
+
+[[pathways.sequences.abilities]]
+id = "second-law-2-a1"
+name = "有限时差"
+description = "让一处普通机械的破坏进程暂缓一个行动窗口；你承接相应疲劳，旁置同材质试件先行老化，时差到期即结束。具体实现为原创游戏化。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["有限时差"]
+check_bonus = { "记录" = 10 }
+spirituality_cost = 0
+cooldown_days = 1
+use_event = "second-law-2-a1-use"
+limits = "来源暂映射时光。每个场景一次；费用由选项支付，不在能力入口重复扣费。对象不高于本层位格，超界只可调查，不保证干预有效。不能延长自然寿限、复制资源或把代价转给未同意者。"
+
+[[pathways.sequences.rules]]
+id = "second-law-2-r1"
+meaning = "时差有终点，必须登记暂缓对象、耗尽的试件和自身承受的疲劳。"
+hint = "被抹掉的那一栏，究竟记着谁？"
+guess_options = ["凡是坏掉的东西都不必追究来源", "只记结果便可以省略承担者"]
+valid = [{ "all_tags" = ["记录", "验证"], "contexts" = ["边界已核对"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["隐瞒承担者"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "second-law-2-r2"
+meaning = "面对时光巨人的角色冲动，保留本人记忆与已立责任；接受有限帮助不等于同意让衰败君王替你署名。"
+hint = "回声知道你的名字，但它是否记得你的承诺？"
+guess_options = ["越像提供者就越不会被覆盖", "否认一切代价就能保持自主"]
+valid = [{ "all_tags" = ["确认自我", "履约"], "contexts" = ["角色压力"] }]
+violation = [{ "all_tags" = ["违约"], "contexts" = ["角色压力"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 1
+name = "衰老之神"
+rank = "天使"
+aliases = []
+evidence = "资料支持"
+body_change = "皮肤交替呈现不同年龄的纹路，真实年龄不倒退。具体原著体征待核。"
+formula = "second-law-1"
+loss_of_control = "逐渐把所有人的生命期限视为衰败君王的账目；人格趋同，严重时提供者覆盖本人意愿。"
+practices = ["second-law-1-p1", "second-law-1-p2", "second-law-1-p3"]
+early_acting = []
+digestion_note = "层名依据第十八篇；能力分层、体征、适应守则及数值为原创游戏化，原著开放层级待核。本层暂映射时光；适应不等于实体消化。"
+ritual = "second-law-1-ritual"
+
+[[pathways.sequences.abilities]]
+id = "second-law-1-a1"
+name = "衰老边界辨认"
+description = "辨认一名自愿当事人的自然衰老与外来侵蚀边界，撤除错误延缓；不创造寿命，也不能让已死者恢复生存。具体实现为原创游戏化。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["衰老边界辨认"]
+check_bonus = { "验证" = 10 }
+spirituality_cost = 0
+cooldown_days = 1
+use_event = "second-law-1-a1-use"
+limits = "来源暂映射时光。每个场景一次；费用由选项支付，不在能力入口重复扣费。对象不高于本层位格，超界只可调查，不保证干预有效。不能延长自然寿限、复制资源或把代价转给未同意者。"
+
+[[pathways.sequences.rules]]
+id = "second-law-1-r1"
+meaning = "分清已经发生的衰老与外来侵蚀，不能把撤去延缓伪装成赐予永生。"
+hint = "被抹掉的那一栏，究竟记着谁？"
+guess_options = ["凡是坏掉的东西都不必追究来源", "只记结果便可以省略承担者"]
+valid = [{ "all_tags" = ["验证"], "contexts" = ["边界已核对"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["隐瞒承担者"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "second-law-1-r2"
+meaning = "面对衰老之神的角色冲动，保留本人记忆与已立责任；接受有限帮助不等于同意让衰败君王替你署名。"
+hint = "回声知道你的名字，但它是否记得你的承诺？"
+guess_options = ["越像提供者就越不会被覆盖", "否认一切代价就能保持自主"]
+valid = [{ "all_tags" = ["确认自我", "履约"], "contexts" = ["角色压力"] }]
+violation = [{ "all_tags" = ["违约"], "contexts" = ["角色压力"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 0
+rules = []
+name = "第二定律"
+rank = "真神"
+aliases = []
+evidence = "资料支持"
+body_change = "影子像被擦去的刻度；一日借权结束后仍保留原身体与印记。具体原著体征待核。"
+formula = "second-law-0"
+loss_of_control = "逐渐把所有人的生命期限视为衰败君王的账目；人格趋同，严重时提供者覆盖本人意愿。"
+practices = ["second-law-0-p1", "second-law-0-p2", "second-law-0-p3"]
+early_acting = []
+digestion_note = "层名依据第十八篇；能力分层、体征、适应守则及数值为原创游戏化，原著开放层级待核。本层暂映射衰败、时光、疾病成分联合供能；适应不等于实体消化。"
+ritual = "second-law-endgame"
+
+[[pathways.sequences.abilities]]
+id = "second-law-0-a1"
+name = "终点条件裁定"
+description = "在一次有效神性授权中，针对贝克兰德旧隔离院的末期病患、撤离木桥或封存病灶，执行事先选定的一次终点处置。具体实现为原创游戏化。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["终点条件裁定"]
+check_bonus = { "履行神职" = 10 }
+spirituality_cost = 0
+cooldown_days = 1
+use_event = "second-law-0-a1-use"
+limits = "来源暂映射衰败、时光、疾病成分联合供能。每个场景一次；费用由选项支付，不在能力入口重复扣费。对象为登记的病患、木桥或病灶；必须有一日通道，三目标互斥，不能无限暂停时间重复执行。不能延长自然寿限、复制资源或把代价转给未同意者。"
+
+[[materials]]
+id = "offering-second-law-9"
+name = "退热用旧棉巾"
+role = "普通物品"
+description = "普通物品，作为病患授权的具名祭品；没有非凡特性，也不代表任何人的寿命所有权。祭品献出一次，不能靠回收复制供能。"
+pathway = "second-law"
+sequence = 9
+price_pence = 12
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "遗迹项目", "target" = "second-law-relic-ledger" }]
+
+[[materials]]
+id = "offering-second-law-8"
+name = "双联损耗簿"
+role = "普通物品"
+description = "普通物品，作为秘书授权的具名祭品；没有非凡特性，也不代表任何人的寿命所有权。祭品献出一次，不能靠回收复制供能。"
+pathway = "second-law"
+sequence = 8
+price_pence = 18
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "遗迹项目", "target" = "second-law-relic-ledger" }]
+
+[[materials]]
+id = "offering-second-law-7"
+name = "虫蛀木片"
+role = "普通物品"
+description = "普通物品，作为蛀虫授权的具名祭品；没有非凡特性，也不代表任何人的寿命所有权。祭品献出一次，不能靠回收复制供能。"
+pathway = "second-law"
+sequence = 7
+price_pence = 24
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "遗迹项目", "target" = "second-law-relic-ledger" }]
+
+[[materials]]
+id = "offering-second-law-6"
+name = "洁净承病布"
+role = "普通物品"
+description = "普通物品，作为疾病使者授权的具名祭品；没有非凡特性，也不代表任何人的寿命所有权。祭品献出一次，不能靠回收复制供能。"
+pathway = "second-law"
+sequence = 6
+price_pence = 36
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "遗迹项目", "target" = "second-law-relic-ledger" }]
+
+[[materials]]
+id = "offering-second-law-5"
+name = "密封残渣罐"
+role = "普通物品"
+description = "普通物品，作为腐烂之子授权的具名祭品；没有非凡特性，也不代表任何人的寿命所有权。祭品献出一次，不能靠回收复制供能。"
+pathway = "second-law"
+sequence = 5
+price_pence = 60
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "遗迹项目", "target" = "second-law-relic-ledger" }]
+
+[[materials]]
+id = "offering-second-law-4"
+name = "具名遗嘱纸"
+role = "普通物品"
+description = "普通物品，作为必死之人授权的具名祭品；没有非凡特性，也不代表任何人的寿命所有权。祭品献出一次，不能靠回收复制供能。"
+pathway = "second-law"
+sequence = 4
+price_pence = 72
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "遗迹项目", "target" = "second-law-relic-ledger" }]
+
+[[materials]]
+id = "offering-second-law-3"
+name = "封存腐木匣"
+role = "普通物品"
+description = "普通物品，作为衰败左手授权的具名祭品；没有非凡特性，也不代表任何人的寿命所有权。祭品献出一次，不能靠回收复制供能。"
+pathway = "second-law"
+sequence = 3
+price_pence = 96
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "遗迹项目", "target" = "second-law-relic-ledger" }]
+
+[[materials]]
+id = "offering-second-law-2"
+name = "成对旧钟发条"
+role = "普通物品"
+description = "普通物品，作为时光巨人授权的具名祭品；没有非凡特性，也不代表任何人的寿命所有权。祭品献出一次，不能靠回收复制供能。"
+pathway = "second-law"
+sequence = 2
+price_pence = 144
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "遗迹项目", "target" = "second-law-relic-ledger" }]
+
+[[materials]]
+id = "offering-second-law-1"
+name = "分栏养老账册"
+role = "普通物品"
+description = "普通物品，作为衰老之神授权的具名祭品；没有非凡特性，也不代表任何人的寿命所有权。祭品献出一次，不能靠回收复制供能。"
+pathway = "second-law"
+sequence = 1
+price_pence = 180
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "遗迹项目", "target" = "second-law-relic-ledger" }]
+
+[[materials]]
+id = "offering-second-law-0"
+name = "一次性灰刻钟盘"
+role = "普通物品"
+description = "普通物品，作为第二定律授权的具名祭品；没有非凡特性，也不代表任何人的寿命所有权。祭品献出一次，不能靠回收复制供能。"
+pathway = "second-law"
+sequence = 0
+price_pence = 240
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "遗迹项目", "target" = "second-law-relic-ledger" }]
+
+[[formulas]]
+id = "second-law-9"
+pathway = "second-law"
+sequence = 9
+kind = "授权规程"
+main = { "offering-second-law-9" = 1 }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-decay-contacts" }, { "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "遗迹项目", "target" = "second-law-relic-ledger" }]
+note = "原创游戏化授权规程；真实提供者为衰败君王，灰钟访客仅为联络者。先核对媒介、供能与撤回条款，再献出普通祭品；授权不产生实体特性。低阶默认一日授予。每三十日履行一次隔离院末期记录义务，拒绝隐瞒承担者；逾期三日补救后可撤权，主动敌对可即时撤回。失败有真实伤势与残留印记，强行承载可能人格覆盖；不得把此程序宣称为原著仪式。"
+
+[[formulas]]
+id = "second-law-8"
+pathway = "second-law"
+sequence = 8
+kind = "授权规程"
+main = { "offering-second-law-8" = 1 }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-decay-contacts" }, { "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "遗迹项目", "target" = "second-law-relic-ledger" }]
+note = "原创游戏化授权规程；真实提供者为衰败君王，灰钟访客仅为联络者。先核对媒介、供能与撤回条款，再献出普通祭品；授权不产生实体特性。低阶默认一日授予。每三十日履行一次隔离院末期记录义务，拒绝隐瞒承担者；逾期三日补救后可撤权，主动敌对可即时撤回。失败有真实伤势与残留印记，强行承载可能人格覆盖；不得把此程序宣称为原著仪式。"
+
+[[formulas]]
+id = "second-law-7"
+pathway = "second-law"
+sequence = 7
+kind = "授权规程"
+main = { "offering-second-law-7" = 1 }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-decay-contacts" }, { "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "遗迹项目", "target" = "second-law-relic-ledger" }]
+note = "原创游戏化授权规程；真实提供者为衰败君王，灰钟访客仅为联络者。先核对媒介、供能与撤回条款，再献出普通祭品；授权不产生实体特性。低阶默认一日授予。每三十日履行一次隔离院末期记录义务，拒绝隐瞒承担者；逾期三日补救后可撤权，主动敌对可即时撤回。失败有真实伤势与残留印记，强行承载可能人格覆盖；不得把此程序宣称为原著仪式。"
+
+[[formulas]]
+id = "second-law-6"
+pathway = "second-law"
+sequence = 6
+kind = "授权规程"
+main = { "offering-second-law-6" = 1 }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-decay-contacts" }, { "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "遗迹项目", "target" = "second-law-relic-ledger" }]
+note = "原创游戏化授权规程；真实提供者为衰败君王，灰钟访客仅为联络者。先核对媒介、供能与撤回条款，再献出普通祭品；授权不产生实体特性。低阶默认一日授予。每三十日履行一次隔离院末期记录义务，拒绝隐瞒承担者；逾期三日补救后可撤权，主动敌对可即时撤回。失败有真实伤势与残留印记，强行承载可能人格覆盖；不得把此程序宣称为原著仪式。"
+
+[[formulas]]
+id = "second-law-5"
+pathway = "second-law"
+sequence = 5
+kind = "授权规程"
+main = { "offering-second-law-5" = 1 }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-decay-contacts" }, { "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "遗迹项目", "target" = "second-law-relic-ledger" }]
+note = "原创游戏化授权规程；真实提供者为衰败君王，灰钟访客仅为联络者。先核对媒介、供能与撤回条款，再献出普通祭品；授权不产生实体特性。先完成同阶筹备项目，再请求一次授予；项目不提前扣祭品或掷授予风险。每三十日履行一次隔离院末期记录义务，拒绝隐瞒承担者；逾期三日补救后可撤权，主动敌对可即时撤回。失败有真实伤势与残留印记，强行承载可能人格覆盖；不得把此程序宣称为原著仪式。"
+ritual = "second-law-5-ritual"
+
+[[formulas]]
+id = "second-law-4"
+pathway = "second-law"
+sequence = 4
+kind = "授权规程"
+main = { "offering-second-law-4" = 1 }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-decay-contacts" }, { "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "遗迹项目", "target" = "second-law-relic-ledger" }]
+note = "原创游戏化授权规程；真实提供者为衰败君王，灰钟访客仅为联络者。先核对媒介、供能与撤回条款，再献出普通祭品；授权不产生实体特性。先完成同阶筹备项目，再请求一次授予；项目不提前扣祭品或掷授予风险。每三十日履行一次隔离院末期记录义务，拒绝隐瞒承担者；逾期三日补救后可撤权，主动敌对可即时撤回。失败有真实伤势与残留印记，强行承载可能人格覆盖；不得把此程序宣称为原著仪式。"
+ritual = "second-law-4-ritual"
+
+[[formulas]]
+id = "second-law-3"
+pathway = "second-law"
+sequence = 3
+kind = "授权规程"
+main = { "offering-second-law-3" = 1 }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-decay-contacts" }, { "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "遗迹项目", "target" = "second-law-relic-ledger" }]
+note = "原创游戏化授权规程；真实提供者为衰败君王，灰钟访客仅为联络者。先核对媒介、供能与撤回条款，再献出普通祭品；授权不产生实体特性。先完成同阶筹备项目，再请求一次授予；项目不提前扣祭品或掷授予风险。每三十日履行一次隔离院末期记录义务，拒绝隐瞒承担者；逾期三日补救后可撤权，主动敌对可即时撤回。失败有真实伤势与残留印记，强行承载可能人格覆盖；不得把此程序宣称为原著仪式。"
+ritual = "second-law-3-ritual"
+
+[[formulas]]
+id = "second-law-2"
+pathway = "second-law"
+sequence = 2
+kind = "授权规程"
+main = { "offering-second-law-2" = 1 }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-decay-contacts" }, { "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "遗迹项目", "target" = "second-law-relic-ledger" }]
+note = "原创游戏化授权规程；真实提供者为衰败君王，灰钟访客仅为联络者。先核对媒介、供能与撤回条款，再献出普通祭品；授权不产生实体特性。先完成同阶筹备项目，再请求一次授予；项目不提前扣祭品或掷授予风险。每三十日履行一次隔离院末期记录义务，拒绝隐瞒承担者；逾期三日补救后可撤权，主动敌对可即时撤回。失败有真实伤势与残留印记，强行承载可能人格覆盖；不得把此程序宣称为原著仪式。"
+ritual = "second-law-2-ritual"
+
+[[formulas]]
+id = "second-law-1"
+pathway = "second-law"
+sequence = 1
+kind = "授权规程"
+main = { "offering-second-law-1" = 1 }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-decay-contacts" }, { "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "遗迹项目", "target" = "second-law-relic-ledger" }]
+note = "原创游戏化授权规程；真实提供者为衰败君王，灰钟访客仅为联络者。先核对媒介、供能与撤回条款，再献出普通祭品；授权不产生实体特性。先完成同阶筹备项目，再请求一次授予；项目不提前扣祭品或掷授予风险。每三十日履行一次隔离院末期记录义务，拒绝隐瞒承担者；逾期三日补救后可撤权，主动敌对可即时撤回。序列一必须在供能清单绑定衰败成分的一份实际序列一，禁止多人重复占用。失败有真实伤势与残留印记，强行承载可能人格覆盖；不得把此程序宣称为原著仪式。"
+ritual = "second-law-1-ritual"
+
+[[formulas]]
+id = "second-law-0"
+pathway = "second-law"
+sequence = 0
+kind = "授权规程"
+main = { "offering-second-law-0" = 1 }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-decay-contacts" }, { "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "遗迹项目", "target" = "second-law-relic-ledger" }]
+note = "原创游戏化授权规程；真实提供者为衰败君王，灰钟访客仅为联络者。先核对媒介、供能与撤回条款，再献出普通祭品；授权不产生实体特性。须完成六步终局并取得一日通道及唯一性供能许可，只执行预选的一次神性行动；原主仍持有唯一性。每三十日履行一次隔离院末期记录义务，拒绝隐瞒承担者；逾期三日补救后可撤权，主动敌对可即时撤回。失败有真实伤势与残留印记，强行承载可能人格覆盖；不得把此程序宣称为原著仪式。"
+ritual = "second-law-endgame"
+
+[[compatibilities]]
+a = "second-law"
+b = "darkness"
+relation = "资料支持兼容"
+note = "第十八篇第二定律兼容表：永暗、灾祸组可兼容；仅指恩赐并存，不推导实体相邻或源质融合，身体及疾病能力冲突待逐项核实。"
+
+[[compatibilities]]
+a = "second-law"
+b = "death"
+relation = "资料支持兼容"
+note = "第十八篇第二定律兼容表：永暗、灾祸组可兼容；仅指恩赐并存，不推导实体相邻或源质融合，身体及疾病能力冲突待逐项核实。"
+
+[[compatibilities]]
+a = "second-law"
+b = "twilight-giant"
+relation = "资料支持兼容"
+note = "第十八篇第二定律兼容表：永暗、灾祸组可兼容；仅指恩赐并存，不推导实体相邻或源质融合，身体及疾病能力冲突待逐项核实。"
+
+[[compatibilities]]
+a = "second-law"
+b = "demoness"
+relation = "资料支持兼容"
+note = "第十八篇第二定律兼容表：永暗、灾祸组可兼容；仅指恩赐并存，不推导实体相邻或源质融合，身体及疾病能力冲突待逐项核实。"
+
+[[compatibilities]]
+a = "second-law"
+b = "red-priest"
+relation = "资料支持兼容"
+note = "第十八篇第二定律兼容表：永暗、灾祸组可兼容；仅指恩赐并存，不推导实体相邻或源质融合，身体及疾病能力冲突待逐项核实。"
+
+[[events]]
+id = "second-law-9-p1"
+title = "湿毛巾下的冷汗"
+text = "诊所候诊室里，一名搬运工额头发冷，却坚持说自己已经退热。你也开始发抖，耳边有声音催你把两人的症状写成同一份病历。医助放下干净毛巾，等你说明哪些征兆确实来自眼前的人。"
+category = "实践"
+pathway = "second-law"
+sequence = 9
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 9, "abilities_any" = ["病征感知"] }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "核对两人的病征并保留独立病历"
+requires = { "abilities_any" = ["病征感知"], "stats_min" = { "生命" = 8 } }
+cost = { "spirituality" = 4, "life" = 0 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40, "ability_bonus" = { "观察" = 10 } }
+facts = [{ "tags" = ["观察", "验证"], "cluster" = "第二定律：湿毛巾下的冷汗", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["边界已核对"], "target_rank" = "凡人" }]
+success = { "text" = "你记下不同的发病次序，搬运工获准继续候诊；你的寒颤没有被算成他的康复。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "你没能完成全部处置，便停在已经确认的边界内。原始记录仍可追查，真实伤痛与未结责任没有因此取消。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "掩去真实承担者并交付虚假记录"
+risk = "承担者会受到隐瞒，提供者影响加深。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "第二定律：湿毛巾下的冷汗", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐瞒承担者"] }]
+success = { "text" = "收件人接过了失真的记录，无法追查真正的承担者。你省下眼前的劳动，却让提供者的判断更深地占据自己。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 2 }, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "暂停超凡处置并把情况交给在场人"
+success = { "text" = "你说明目前无法承担这次处置，留下已经知道的事实。接手的人需要继续判断，眼前的问题没有被假装解决。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "second-law-9-p2"
+title = "病床旁的空签名"
+text = "夜班医助请你把一份病情记录交给家属，你已答应如实抄写。落笔时，手却自行写出灰钟访客的落款。那声音说借用别人的名字可以少受一晚疼痛，家属正在门口等候你的解释。"
+category = "实践"
+pathway = "second-law"
+sequence = 9
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 9, "abilities_any" = ["病征感知"] }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "用本人的名字交付完整病情记录"
+requires = { "abilities_any" = ["病征感知"], "stats_min" = { "生命" = 8 } }
+cost = { "spirituality" = 4, "life" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "观察" = 10 } }
+facts = [{ "tags" = ["确认自我", "履约"], "cluster" = "第二定律：病床旁的空签名", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["角色压力"], "target_rank" = "凡人" }]
+success = { "text" = "你辨清了回声与自己的笔迹，按约交出记录；疼痛仍在，家属却知道该向谁追问。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "你没能完成全部处置，便停在已经确认的边界内。原始记录仍可追查，真实伤痛与未结责任没有因此取消。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "背弃原有承诺让回声替自己签名"
+risk = "承担者会受到隐瞒，提供者影响加深。"
+facts = [{ "tags" = ["违约"], "cluster" = "第二定律：病床旁的空签名", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["角色压力"] }]
+success = { "text" = "你把原约留给等候的人，允许回声替你交差。责任没有被履行，熟悉的笔迹却越来越像另一个人的习惯。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 2 }, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "暂停超凡处置并把情况交给在场人"
+success = { "text" = "你说明目前无法承担这次处置，留下已经知道的事实。接手的人需要继续判断，眼前的问题没有被假装解决。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "second-law-9-p3"
+title = "最后一张薄毯"
+text = "诊所只剩一张干燥薄毯。隔壁病患的冷汗已经浸湿床单，你的手脚同样冰冷。你答应过帮医助分清病情轻重，灰钟声却把每一次寒颤都说成别人欠你的债，催你先把薄毯带走。"
+category = "实践"
+pathway = "second-law"
+sequence = 9
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 9, "abilities_any" = ["病征感知"] }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "先辨明轻重再把薄毯交给急患"
+requires = { "abilities_any" = ["病征感知"], "stats_min" = { "生命" = 8 } }
+cost = { "spirituality" = 4, "life" = 0 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40, "ability_bonus" = { "观察" = 10 } }
+facts = [{ "tags" = ["观察", "验证"], "cluster" = "第二定律：最后一张薄毯", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["边界已核对"], "target_rank" = "凡人" }]
+success = { "text" = "你记录了自己的寒冷，把薄毯交给症状更重的人；这份帮助没有把你的伤势转移出去。", "effects" = [{ "stats" = { "疲劳" = 6 }, "set_flags" = ["第二定律：9阶后果已见证"] }] }
+failure = { "text" = "你没能完成全部处置，便停在已经确认的边界内。原始记录仍可追查，真实伤痛与未结责任没有因此取消。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "掩去真实承担者并交付虚假记录"
+risk = "承担者会受到隐瞒，提供者影响加深。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "第二定律：最后一张薄毯", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐瞒承担者"] }]
+success = { "text" = "收件人接过了失真的记录，无法追查真正的承担者。你省下眼前的劳动，却让提供者的判断更深地占据自己。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 2 }, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "暂停超凡处置并把情况交给在场人"
+success = { "text" = "你说明目前无法承担这次处置，留下已经知道的事实。接手的人需要继续判断，眼前的问题没有被假装解决。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "second-law-9-a1-use"
+title = "病征感知：隔离院复核"
+text = "旧隔离院请你复核一项尚未结清的处置：感知自身与一名在场凡人的病征变化，分辨疼痛是否被异常掩盖；不能诊断全部疾病，不能替代药物治疗。旁边的记录员保留原件，要求先写清对象和承担者，再决定是否继续。"
+category = "途径"
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 9, "abilities_any" = ["病征感知"] }
+weight = 0
+cooldown_days = 1
+
+[[events.choices]]
+text = "按能力边界复核并记下真实承担者"
+requires = { "abilities_any" = ["病征感知"], "stats_min" = { "生命" = 20 } }
+cost = { "spirituality" = 4, "life" = 0 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 40, "ability_bonus" = { "观察" = 10 } }
+facts = [{ "tags" = ["观察", "验证"], "cluster" = "第二定律：隔离院复核", "position" = "参与", "contexts" = ["边界已核对"], "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你只处理了已经登记的对象，真实代价由同意承担的人签收。原件留在院内，没有把这次复核变成新的寿命来源。", "effects" = [{ "stats" = { "疲劳" = 4 } }] }
+failure = { "text" = "复核没有得到足够证据，你停下处置并保留疑点。已经付出的精力与伤痛仍在，没有被记成他人的负担。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "封存本次请求并保留原始记录"
+success = { "text" = "请求留在封存柜中等待具备条件的人接手。你没有宣告成功，也没有让缺席者承担尚未发生的代价。" }
+
+[[events]]
+id = "second-law-8-p1"
+title = "被擦去的工伤日"
+text = "仓库把损坏的木箱列在账上，却删去了搬运工受伤的那一天。新账整齐得像从未修改，你能感到页边的灰先于墨迹落下。管事愿意付钱让你重抄，条件是别去查压在箱底的旧单。"
+category = "实践"
+pathway = "second-law"
+sequence = 8
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 8, "abilities_any" = ["衰败账目整理"] }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "比对损耗次序并补回工伤日期"
+requires = { "abilities_any" = ["衰败账目整理"], "stats_min" = { "生命" = 8 } }
+cost = { "spirituality" = 4, "life" = 0 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40, "ability_bonus" = { "记录" = 10 } }
+facts = [{ "tags" = ["记录", "验证"], "cluster" = "第二定律：被擦去的工伤日", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["边界已核对"], "target_rank" = "凡人" }]
+success = { "text" = "旧单与箱号对上了，损耗不再只属于货物；你保留了工人的伤期，没有制造新的债。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "你没能完成全部处置，便停在已经确认的边界内。原始记录仍可追查，真实伤痛与未结责任没有因此取消。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "掩去真实承担者并交付虚假记录"
+risk = "承担者会受到隐瞒，提供者影响加深。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "第二定律：被擦去的工伤日", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐瞒承担者"] }]
+success = { "text" = "收件人接过了失真的记录，无法追查真正的承担者。你省下眼前的劳动，却让提供者的判断更深地占据自己。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 2 }, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "暂停超凡处置并把情况交给在场人"
+success = { "text" = "你说明目前无法承担这次处置，留下已经知道的事实。接手的人需要继续判断，眼前的问题没有被假装解决。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "second-law-8-p2"
+title = "完美秘书的落款"
+text = "灰钟访客送来一份没有病人的损耗报表，要你用自己的名义递给诊所。你先前已答应让每一项损耗都能追到承担者。报表比真实账目更整洁，耳边的声音说只要抄完，就能不再想起那些脸。"
+category = "实践"
+pathway = "second-law"
+sequence = 8
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 8, "abilities_any" = ["衰败账目整理"] }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "保留本人署名并按约归还原账"
+requires = { "abilities_any" = ["衰败账目整理"], "stats_min" = { "生命" = 8 } }
+cost = { "spirituality" = 4, "life" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "记录" = 10 } }
+facts = [{ "tags" = ["确认自我", "履约"], "cluster" = "第二定律：完美秘书的落款", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["角色压力"], "target_rank" = "凡人" }]
+success = { "text" = "你拒绝让回声代笔，照约交出附有人名的原账；访客的赞许消失，责任仍有去处。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "你没能完成全部处置，便停在已经确认的边界内。原始记录仍可追查，真实伤痛与未结责任没有因此取消。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "背弃原有承诺让回声替自己签名"
+risk = "承担者会受到隐瞒，提供者影响加深。"
+facts = [{ "tags" = ["违约"], "cluster" = "第二定律：完美秘书的落款", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["角色压力"] }]
+success = { "text" = "你把原约留给等候的人，允许回声替你交差。责任没有被履行，熟悉的笔迹却越来越像另一个人的习惯。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 2 }, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "暂停超凡处置并把情况交给在场人"
+success = { "text" = "你说明目前无法承担这次处置，留下已经知道的事实。接手的人需要继续判断，眼前的问题没有被假装解决。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "second-law-8-p3"
+title = "停摆钟的结算页"
+text = "工坊停摆的旧钟压住最后一页工时簿。掌柜希望把整晚加班计为机器磨损，工人希望你记下每一次停机。你摸到纸角时听见自己的呼吸变慢，像整间屋子的疲惫都在等一个签收人。"
+category = "实践"
+pathway = "second-law"
+sequence = 8
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 8, "abilities_any" = ["衰败账目整理"] }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "逐笔核对停机与工人的休息记录"
+requires = { "abilities_any" = ["衰败账目整理"], "stats_min" = { "生命" = 8 } }
+cost = { "spirituality" = 4, "life" = 0 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40, "ability_bonus" = { "记录" = 10 } }
+facts = [{ "tags" = ["记录", "验证"], "cluster" = "第二定律：停摆钟的结算页", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["边界已核对"], "target_rank" = "凡人" }]
+success = { "text" = "你补回了缺失的休息时段，自担整理账页的疲劳；钟没有因此复原，工资也仍需结清。", "effects" = [{ "stats" = { "疲劳" = 6 }, "set_flags" = ["第二定律：8阶后果已见证"] }] }
+failure = { "text" = "你没能完成全部处置，便停在已经确认的边界内。原始记录仍可追查，真实伤痛与未结责任没有因此取消。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "掩去真实承担者并交付虚假记录"
+risk = "承担者会受到隐瞒，提供者影响加深。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "第二定律：停摆钟的结算页", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐瞒承担者"] }]
+success = { "text" = "收件人接过了失真的记录，无法追查真正的承担者。你省下眼前的劳动，却让提供者的判断更深地占据自己。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 2 }, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "暂停超凡处置并把情况交给在场人"
+success = { "text" = "你说明目前无法承担这次处置，留下已经知道的事实。接手的人需要继续判断，眼前的问题没有被假装解决。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "second-law-8-a1-use"
+title = "衰败账目整理：隔离院复核"
+text = "旧隔离院请你复核一项尚未结清的处置：整理同一事故的损耗次序，辨出一处被涂改的衰败记录；你只能揭示已有事实，不能借登记改写真实寿数。旁边的记录员保留原件，要求先写清对象和承担者，再决定是否继续。"
+category = "途径"
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 8, "abilities_any" = ["衰败账目整理"] }
+weight = 0
+cooldown_days = 1
+
+[[events.choices]]
+text = "按能力边界复核并记下真实承担者"
+requires = { "abilities_any" = ["衰败账目整理"], "stats_min" = { "生命" = 20 } }
+cost = { "spirituality" = 4, "life" = 0 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 40, "ability_bonus" = { "记录" = 10 } }
+facts = [{ "tags" = ["记录", "验证"], "cluster" = "第二定律：隔离院复核", "position" = "参与", "contexts" = ["边界已核对"], "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你只处理了已经登记的对象，真实代价由同意承担的人签收。原件留在院内，没有把这次复核变成新的寿命来源。", "effects" = [{ "stats" = { "疲劳" = 4 } }] }
+failure = { "text" = "复核没有得到足够证据，你停下处置并保留疑点。已经付出的精力与伤痛仍在，没有被记成他人的负担。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "封存本次请求并保留原始记录"
+success = { "text" = "请求留在封存柜中等待具备条件的人接手。你没有宣告成功，也没有让缺席者承担尚未发生的代价。" }
+
+[[events]]
+id = "second-law-7-p1"
+title = "柜背里的空洞"
+text = "档案柜背面发出细响，几册病历已被蛀成薄壳。管理员要你找出仍能搬动的一层，搬运工却准备直接拉倒整柜。你的指尖想把完好的木板一起掏空，柜里还留着尚未抄出的患者姓名。"
+category = "实践"
+pathway = "second-law"
+sequence = 7
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 7, "abilities_any" = ["蛀蚀定位"] }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "沿既有蛀孔松解损坏的柜背"
+requires = { "abilities_any" = ["蛀蚀定位"], "stats_min" = { "生命" = 8 } }
+cost = { "spirituality" = 4, "life" = 0 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40, "ability_bonus" = { "调查" = 10 } }
+facts = [{ "tags" = ["调查", "验证"], "cluster" = "第二定律：柜背里的空洞", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["边界已核对"], "target_rank" = "凡人" }]
+success = { "text" = "你拆下已经松坏的木板，保住尚可辨认的病历；蛀蚀没有被放任扩散到邻柜。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "你没能完成全部处置，便停在已经确认的边界内。原始记录仍可追查，真实伤痛与未结责任没有因此取消。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "掩去真实承担者并交付虚假记录"
+risk = "承担者会受到隐瞒，提供者影响加深。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "第二定律：柜背里的空洞", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐瞒承担者"] }]
+success = { "text" = "收件人接过了失真的记录，无法追查真正的承担者。你省下眼前的劳动，却让提供者的判断更深地占据自己。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 2 }, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "暂停超凡处置并把情况交给在场人"
+success = { "text" = "你说明目前无法承担这次处置，留下已经知道的事实。接手的人需要继续判断，眼前的问题没有被假装解决。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "second-law-7-p2"
+title = "要求完整的蛀口"
+text = "修理师已请你留下仍能承重的横梁，灰钟访客却许诺为完整坍塌付费。横梁上只有一小处旧蛀口，你的手指不断靠向好木。旁边的账册保留着你的原话，修理师等你兑现那项有限拆卸的承诺。"
+category = "实践"
+pathway = "second-law"
+sequence = 7
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 7, "abilities_any" = ["蛀蚀定位"] }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "守住原定拆卸范围并记录冲动"
+requires = { "abilities_any" = ["蛀蚀定位"], "stats_min" = { "生命" = 8 } }
+cost = { "spirituality" = 4, "life" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "调查" = 10 } }
+facts = [{ "tags" = ["确认自我", "履约"], "cluster" = "第二定律：要求完整的蛀口", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["角色压力"], "target_rank" = "凡人" }]
+success = { "text" = "你按约停在旧蛀口边，承认自己想把整根横梁毁掉；保留下来的支撑仍由人检查。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "你没能完成全部处置，便停在已经确认的边界内。原始记录仍可追查，真实伤痛与未结责任没有因此取消。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "背弃原有承诺让回声替自己签名"
+risk = "承担者会受到隐瞒，提供者影响加深。"
+facts = [{ "tags" = ["违约"], "cluster" = "第二定律：要求完整的蛀口", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["角色压力"] }]
+success = { "text" = "你把原约留给等候的人，允许回声替你交差。责任没有被履行，熟悉的笔迹却越来越像另一个人的习惯。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 2 }, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "暂停超凡处置并把情况交给在场人"
+success = { "text" = "你说明目前无法承担这次处置，留下已经知道的事实。接手的人需要继续判断，眼前的问题没有被假装解决。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "second-law-7-p3"
+title = "送不出的旧信箱"
+text = "院门口的旧信箱被蛀孔卡住，里面有尚未送出的临终口信。孩子愿意用晚餐换你赶快打开，管理员要求留下可辨的封口。你的指节开始作痛，灰钟声说只要把纸也磨成灰就不必再选择。"
+category = "实践"
+pathway = "second-law"
+sequence = 7
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 7, "abilities_any" = ["蛀蚀定位"] }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "松开受损箱盖并保全原信封口"
+requires = { "abilities_any" = ["蛀蚀定位"], "stats_min" = { "生命" = 8 } }
+cost = { "spirituality" = 4, "life" = 0 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40, "ability_bonus" = { "调查" = 10 } }
+facts = [{ "tags" = ["调查", "验证"], "cluster" = "第二定律：送不出的旧信箱", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["边界已核对"], "target_rank" = "凡人" }]
+success = { "text" = "信件被逐封取出，损坏的箱盖留作证物；你承担指节的疼痛，没有把口信变成祭品。", "effects" = [{ "stats" = { "疲劳" = 6 }, "set_flags" = ["第二定律：7阶后果已见证"] }] }
+failure = { "text" = "你没能完成全部处置，便停在已经确认的边界内。原始记录仍可追查，真实伤痛与未结责任没有因此取消。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "掩去真实承担者并交付虚假记录"
+risk = "承担者会受到隐瞒，提供者影响加深。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "第二定律：送不出的旧信箱", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐瞒承担者"] }]
+success = { "text" = "收件人接过了失真的记录，无法追查真正的承担者。你省下眼前的劳动，却让提供者的判断更深地占据自己。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 2 }, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "暂停超凡处置并把情况交给在场人"
+success = { "text" = "你说明目前无法承担这次处置，留下已经知道的事实。接手的人需要继续判断，眼前的问题没有被假装解决。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "second-law-7-a1-use"
+title = "蛀蚀定位：隔离院复核"
+text = "旧隔离院请你复核一项尚未结清的处置：定位一件普通木制品或纸档的蛀蚀弱处，并使手掌范围内已经损坏的部分松解；不能凭空吞掉完整建筑。旁边的记录员保留原件，要求先写清对象和承担者，再决定是否继续。"
+category = "途径"
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 7, "abilities_any" = ["蛀蚀定位"] }
+weight = 0
+cooldown_days = 1
+
+[[events.choices]]
+text = "按能力边界复核并记下真实承担者"
+requires = { "abilities_any" = ["蛀蚀定位"], "stats_min" = { "生命" = 20 } }
+cost = { "spirituality" = 4, "life" = 0 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 40, "ability_bonus" = { "调查" = 10 } }
+facts = [{ "tags" = ["调查", "验证"], "cluster" = "第二定律：隔离院复核", "position" = "参与", "contexts" = ["边界已核对"], "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你只处理了已经登记的对象，真实代价由同意承担的人签收。原件留在院内，没有把这次复核变成新的寿命来源。", "effects" = [{ "stats" = { "疲劳" = 4 } }] }
+failure = { "text" = "复核没有得到足够证据，你停下处置并保留疑点。已经付出的精力与伤痛仍在，没有被记成他人的负担。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "封存本次请求并保留原始记录"
+success = { "text" = "请求留在封存柜中等待具备条件的人接手。你没有宣告成功，也没有让缺席者承担尚未发生的代价。" }
+
+[[events]]
+id = "second-law-6-p1"
+title = "自愿代受的一口气"
+text = "隔离室里，一名普通肺病患者只能短促呼吸，医师正在安排转运。你可以暂时分担部分症状，患者却担心疼痛会落到门外的孩子身上。灰钟声没有回答，只让你的胸口先一步收紧，等你明确写下承担者。"
+category = "实践"
+pathway = "second-law"
+sequence = 6
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 6, "abilities_any" = ["病势转移"] }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "取得患者同意后由自己代受病势"
+requires = { "abilities_any" = ["病势转移"], "stats_min" = { "生命" = 20 } }
+cost = { "spirituality" = 12, "life" = 8 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60, "ability_bonus" = { "治疗" = 10 } }
+facts = [{ "tags" = ["治疗", "验证"], "cluster" = "第二定律：自愿代受的一口气", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["边界已核对"], "target_rank" = "凡人" }]
+success = { "text" = "患者得到等待转运的一小段喘息，你的胸口真实疼痛；病没有消失，孩子没有承担代价。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "你没能完成全部处置，便停在已经确认的边界内。原始记录仍可追查，真实伤痛与未结责任没有因此取消。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "掩去真实承担者并交付虚假记录"
+risk = "承担者会受到隐瞒，提供者影响加深。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "第二定律：自愿代受的一口气", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐瞒承担者"] }]
+success = { "text" = "收件人接过了失真的记录，无法追查真正的承担者。你省下眼前的劳动，却让提供者的判断更深地占据自己。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 2 }, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "暂停超凡处置并把情况交给在场人"
+success = { "text" = "你说明目前无法承担这次处置，留下已经知道的事实。接手的人需要继续判断，眼前的问题没有被假装解决。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "second-law-6-p2"
+title = "没有同意的空床"
+text = "病房空床上留着一件旧外套，访客说外套的主人可以替你分担今晚的咳嗽。你已答应患者只由本人承接症状，那人却没有在场。回声模仿患者的语气，催你把沉默当作许可并继续程序。"
+category = "实践"
+pathway = "second-law"
+sequence = 6
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 6, "abilities_any" = ["病势转移"] }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "守住代受承诺并保留本人病历"
+requires = { "abilities_any" = ["病势转移"], "stats_min" = { "生命" = 20 } }
+cost = { "spirituality" = 12, "life" = 8 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60, "ability_bonus" = { "治疗" = 10 } }
+facts = [{ "tags" = ["确认自我", "履约"], "cluster" = "第二定律：没有同意的空床", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["角色压力"], "target_rank" = "凡人" }]
+success = { "text" = "你承认想摆脱咳嗽的冲动，按约保留自己的伤势；空床没有被当作另一个人的同意。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "你没能完成全部处置，便停在已经确认的边界内。原始记录仍可追查，真实伤痛与未结责任没有因此取消。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "背弃原有承诺让回声替自己签名"
+risk = "承担者会受到隐瞒，提供者影响加深。"
+facts = [{ "tags" = ["违约"], "cluster" = "第二定律：没有同意的空床", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["角色压力"] }]
+success = { "text" = "你把原约留给等候的人，允许回声替你交差。责任没有被履行，熟悉的笔迹却越来越像另一个人的习惯。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 2 }, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "暂停超凡处置并把情况交给在场人"
+success = { "text" = "你说明目前无法承担这次处置，留下已经知道的事实。接手的人需要继续判断，眼前的问题没有被假装解决。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "second-law-6-p3"
+title = "转运车迟到之后"
+text = "转运车被雨堵在巷口，医师告诉你病患还需要等一阵。先前约定的代受窗口已经用尽，延长意味着你再次承受真实症状。护士要求重新核对双方状态，灰钟声却说旧签字足以替所有人决定。"
+category = "实践"
+pathway = "second-law"
+sequence = 6
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 6, "abilities_any" = ["病势转移"] }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "重新确认边界后承受有限病势"
+requires = { "abilities_any" = ["病势转移"], "stats_min" = { "生命" = 20 } }
+cost = { "spirituality" = 12, "life" = 8 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60, "ability_bonus" = { "治疗" = 10 } }
+facts = [{ "tags" = ["治疗", "验证"], "cluster" = "第二定律：转运车迟到之后", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["边界已核对"], "target_rank" = "凡人" }]
+success = { "text" = "双方重新确认了窗口，你付出身体代价帮病患等到交接；先前的同意没有被无限延长。", "effects" = [{ "stats" = { "疲劳" = 6 }, "set_flags" = ["第二定律：6阶后果已见证"] }] }
+failure = { "text" = "你没能完成全部处置，便停在已经确认的边界内。原始记录仍可追查，真实伤痛与未结责任没有因此取消。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "掩去真实承担者并交付虚假记录"
+risk = "承担者会受到隐瞒，提供者影响加深。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "第二定律：转运车迟到之后", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐瞒承担者"] }]
+success = { "text" = "收件人接过了失真的记录，无法追查真正的承担者。你省下眼前的劳动，却让提供者的判断更深地占据自己。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 2 }, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "暂停超凡处置并把情况交给在场人"
+success = { "text" = "你说明目前无法承担这次处置，留下已经知道的事实。接手的人需要继续判断，眼前的问题没有被假装解决。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "second-law-6-a1-use"
+title = "病势转移：隔离院复核"
+text = "旧隔离院请你复核一项尚未结清的处置：把一名自愿病患的一部分普通症状转至自身，争取就医时间；受术者并未痊愈，你必须承受实际生命损耗。旁边的记录员保留原件，要求先写清对象和承担者，再决定是否继续。"
+category = "途径"
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 6, "abilities_any" = ["病势转移"] }
+weight = 0
+cooldown_days = 1
+
+[[events.choices]]
+text = "按能力边界复核并记下真实承担者"
+requires = { "abilities_any" = ["病势转移"], "stats_min" = { "生命" = 20 } }
+cost = { "spirituality" = 12, "life" = 8 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 40, "ability_bonus" = { "治疗" = 10 } }
+facts = [{ "tags" = ["治疗", "验证"], "cluster" = "第二定律：隔离院复核", "position" = "参与", "contexts" = ["边界已核对"], "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你只处理了已经登记的对象，真实代价由同意承担的人签收。原件留在院内，没有把这次复核变成新的寿命来源。", "effects" = [{ "stats" = { "疲劳" = 4 } }] }
+failure = { "text" = "复核没有得到足够证据，你停下处置并保留疑点。已经付出的精力与伤痛仍在，没有被记成他人的负担。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "封存本次请求并保留原始记录"
+success = { "text" = "请求留在封存柜中等待具备条件的人接手。你没有宣告成功，也没有让缺席者承担尚未发生的代价。" }
+
+[[events]]
+id = "second-law-5-p1"
+title = "密封罐里的灰白圈"
+text = "隔离院把废弃敷料装进密封罐，罐口出现一圈灰白绒毛。清洁工想将内容物倒进水沟，你能让腐败物在封闭边界内分解，但必须留下残渣去向。有人在门外出价收购罐里的所谓灵性结晶。"
+category = "实践"
+pathway = "second-law"
+sequence = 5
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 5, "abilities_any" = ["定域腐解"] }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "封闭容器后定域腐解并登记残渣"
+requires = { "abilities_any" = ["定域腐解"], "stats_min" = { "生命" = 8 } }
+cost = { "spirituality" = 10, "life" = 0 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60, "ability_bonus" = { "守护" = 10 } }
+facts = [{ "tags" = ["守护", "验证"], "cluster" = "第二定律：密封罐里的灰白圈", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["边界已核对"], "target_rank" = "凡人" }]
+success = { "text" = "腐解停在罐内，残渣留待安全处置；你没有把废物卖成非凡材料，也没有污染水沟。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "你没能完成全部处置，便停在已经确认的边界内。原始记录仍可追查，真实伤痛与未结责任没有因此取消。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "掩去真实承担者并交付虚假记录"
+risk = "承担者会受到隐瞒，提供者影响加深。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "第二定律：密封罐里的灰白圈", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐瞒承担者"] }]
+success = { "text" = "收件人接过了失真的记录，无法追查真正的承担者。你省下眼前的劳动，却让提供者的判断更深地占据自己。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 2 }, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "暂停超凡处置并把情况交给在场人"
+success = { "text" = "你说明目前无法承担这次处置，留下已经知道的事实。接手的人需要继续判断，眼前的问题没有被假装解决。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "second-law-5-p2"
+title = "洁净证明上的缺口"
+text = "访客送来一张预先盖章的洁净证明，要求你省去残渣称量。你已向清洁工承诺记录每一次封存，灰钟声却说被忘掉的东西才算真正腐烂。台上两只罐子的重量不同，只有一只还有完整标签。"
+category = "实践"
+pathway = "second-law"
+sequence = 5
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 5, "abilities_any" = ["定域腐解"] }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "按约复核两只罐子并拒签空证"
+requires = { "abilities_any" = ["定域腐解"], "stats_min" = { "生命" = 8 } }
+cost = { "spirituality" = 10, "life" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60, "ability_bonus" = { "守护" = 10 } }
+facts = [{ "tags" = ["确认自我", "履约"], "cluster" = "第二定律：洁净证明上的缺口", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["角色压力"], "target_rank" = "凡人" }]
+success = { "text" = "你用自己的笔迹补回残渣记录，承认遗忘的诱惑；封存责任没有被一枚印章取消。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "你没能完成全部处置，便停在已经确认的边界内。原始记录仍可追查，真实伤痛与未结责任没有因此取消。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "背弃原有承诺让回声替自己签名"
+risk = "承担者会受到隐瞒，提供者影响加深。"
+facts = [{ "tags" = ["违约"], "cluster" = "第二定律：洁净证明上的缺口", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["角色压力"] }]
+success = { "text" = "你把原约留给等候的人，允许回声替你交差。责任没有被履行，熟悉的笔迹却越来越像另一个人的习惯。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 2 }, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "暂停超凡处置并把情况交给在场人"
+success = { "text" = "你说明目前无法承担这次处置，留下已经知道的事实。接手的人需要继续判断，眼前的问题没有被假装解决。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "second-law-5-p3"
+title = "没有出口的污水槽"
+text = "旧污水槽已经封闭，腐败物却仍在接缝处发热。清洁工提醒你，强行加快分解会让密封失效。你可以在限定体积内处理一次，再由自己承担现场守候的疲惫；把全部内容推给下游则更省事。"
+category = "实践"
+pathway = "second-law"
+sequence = 5
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 5, "abilities_any" = ["定域腐解"] }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "缩小处理体积并守住接缝边界"
+requires = { "abilities_any" = ["定域腐解"], "stats_min" = { "生命" = 8 } }
+cost = { "spirituality" = 10, "life" = 0 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60, "ability_bonus" = { "守护" = 10 } }
+facts = [{ "tags" = ["守护", "验证"], "cluster" = "第二定律：没有出口的污水槽", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["边界已核对"], "target_rank" = "凡人" }]
+success = { "text" = "你只处理了承诺的一份腐败物，接缝被保住；余量仍在原槽，疲惫没有由下游的人承担。", "effects" = [{ "stats" = { "疲劳" = 6 }, "set_flags" = ["第二定律：5阶后果已见证"] }] }
+failure = { "text" = "你没能完成全部处置，便停在已经确认的边界内。原始记录仍可追查，真实伤痛与未结责任没有因此取消。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "掩去真实承担者并交付虚假记录"
+risk = "承担者会受到隐瞒，提供者影响加深。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "第二定律：没有出口的污水槽", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐瞒承担者"] }]
+success = { "text" = "收件人接过了失真的记录，无法追查真正的承担者。你省下眼前的劳动，却让提供者的判断更深地占据自己。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 2 }, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "暂停超凡处置并把情况交给在场人"
+success = { "text" = "你说明目前无法承担这次处置，留下已经知道的事实。接手的人需要继续判断，眼前的问题没有被假装解决。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "second-law-5-a1-use"
+title = "定域腐解：隔离院复核"
+text = "旧隔离院请你复核一项尚未结清的处置：让封闭容器中的普通腐败物分解，降低外溢机会；必须保留密封边界与残渣，不能把病灶变成可售灵性材料。旁边的记录员保留原件，要求先写清对象和承担者，再决定是否继续。"
+category = "途径"
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 5, "abilities_any" = ["定域腐解"] }
+weight = 0
+cooldown_days = 1
+
+[[events.choices]]
+text = "按能力边界复核并记下真实承担者"
+requires = { "abilities_any" = ["定域腐解"], "stats_min" = { "生命" = 20 } }
+cost = { "spirituality" = 10, "life" = 0 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60, "ability_bonus" = { "守护" = 10 } }
+facts = [{ "tags" = ["守护", "验证"], "cluster" = "第二定律：隔离院复核", "position" = "参与", "contexts" = ["边界已核对"], "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你只处理了已经登记的对象，真实代价由同意承担的人签收。原件留在院内，没有把这次复核变成新的寿命来源。", "effects" = [{ "stats" = { "疲劳" = 4 } }] }
+failure = { "text" = "复核没有得到足够证据，你停下处置并保留疑点。已经付出的精力与伤痛仍在，没有被记成他人的负担。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "封存本次请求并保留原始记录"
+success = { "text" = "请求留在封存柜中等待具备条件的人接手。你没有宣告成功，也没有让缺席者承担尚未发生的代价。" }
+
+[[events]]
+id = "second-law-4-p1"
+title = "未必落下的最后一击"
+text = "封存室外，一枚旧符钉每到午夜便指向你的心口。访客称它必中，守门人却发现指向只在门牌齐全时成立。你能核对致死条件，不能把核对当成免死；今晚仍有人需要你决定是否撤离。"
+category = "实践"
+pathway = "second-law"
+sequence = 4
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 4, "abilities_any" = ["必死条件核验"] }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "核验符钉的媒介与成立条件"
+requires = { "abilities_any" = ["必死条件核验"], "stats_min" = { "生命" = 8 } }
+cost = { "spirituality" = 10, "life" = 0 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60, "ability_bonus" = { "验证" = 10 } }
+facts = [{ "tags" = ["验证"], "cluster" = "第二定律：未必落下的最后一击", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["边界已核对"], "target_rank" = "中序列" }]
+success = { "text" = "你发现威胁依赖门牌与距离，安排众人避开触发范围；符钉没有消失，你也并非不死。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "你没能完成全部处置，便停在已经确认的边界内。原始记录仍可追查，真实伤痛与未结责任没有因此取消。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "掩去真实承担者并交付虚假记录"
+risk = "承担者会受到隐瞒，提供者影响加深。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "第二定律：未必落下的最后一击", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐瞒承担者"] }]
+success = { "text" = "收件人接过了失真的记录，无法追查真正的承担者。你省下眼前的劳动，却让提供者的判断更深地占据自己。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 2 }, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "暂停超凡处置并把情况交给在场人"
+success = { "text" = "你说明目前无法承担这次处置，留下已经知道的事实。接手的人需要继续判断，眼前的问题没有被假装解决。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "second-law-4-p2"
+title = "预写好的死亡证明"
+text = "灰钟访客把写着你名字的死亡证明推到桌上，说照着它行事便能理解必死之人。你答应守门人在结论未定前不擅自触发符钉。证明上没有时间和媒介，只有你熟悉的笔迹，像某人已经替你接受了它。"
+category = "实践"
+pathway = "second-law"
+sequence = 4
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 4, "abilities_any" = ["必死条件核验"] }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "保留自我判断并履行不触发的约定"
+requires = { "abilities_any" = ["必死条件核验"], "stats_min" = { "生命" = 8 } }
+cost = { "spirituality" = 10, "life" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60, "ability_bonus" = { "验证" = 10 } }
+facts = [{ "tags" = ["确认自我", "履约"], "cluster" = "第二定律：预写好的死亡证明", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["角色压力"], "target_rank" = "中序列" }]
+success = { "text" = "你将证明列为未核线索，按约保持隔离；你承认恐惧，没有让提供者替本人决定死期。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "你没能完成全部处置，便停在已经确认的边界内。原始记录仍可追查，真实伤痛与未结责任没有因此取消。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "背弃原有承诺让回声替自己签名"
+risk = "承担者会受到隐瞒，提供者影响加深。"
+facts = [{ "tags" = ["违约"], "cluster" = "第二定律：预写好的死亡证明", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["角色压力"] }]
+success = { "text" = "你把原约留给等候的人，允许回声替你交差。责任没有被履行，熟悉的笔迹却越来越像另一个人的习惯。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 2 }, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "暂停超凡处置并把情况交给在场人"
+success = { "text" = "你说明目前无法承担这次处置，留下已经知道的事实。接手的人需要继续判断，眼前的问题没有被假装解决。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "second-law-4-p3"
+title = "守门人的第二班岗"
+text = "守门人已连续值班两夜，符钉的指向又改变了角度。他请求你核验新的条件，好让接班人安全入内。你的心跳越来越像倒数，灰钟声许诺只要撤掉警告牌，其他人就会替你证明这次判断。"
+category = "实践"
+pathway = "second-law"
+sequence = 4
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 4, "abilities_any" = ["必死条件核验"] }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "在隔离线外核验并交付真实警告"
+requires = { "abilities_any" = ["必死条件核验"], "stats_min" = { "生命" = 8 } }
+cost = { "spirituality" = 10, "life" = 0 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60, "ability_bonus" = { "验证" = 10 } }
+facts = [{ "tags" = ["验证"], "cluster" = "第二定律：守门人的第二班岗", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["边界已核对"], "target_rank" = "中序列" }]
+success = { "text" = "你确认了新的触发范围，亲自守到交班结束；无人被拿来试验，疲惫与风险仍由你承担。", "effects" = [{ "stats" = { "疲劳" = 6 }, "set_flags" = ["第二定律：4阶后果已见证"] }] }
+failure = { "text" = "你没能完成全部处置，便停在已经确认的边界内。原始记录仍可追查，真实伤痛与未结责任没有因此取消。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "掩去真实承担者并交付虚假记录"
+risk = "承担者会受到隐瞒，提供者影响加深。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "第二定律：守门人的第二班岗", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐瞒承担者"] }]
+success = { "text" = "收件人接过了失真的记录，无法追查真正的承担者。你省下眼前的劳动，却让提供者的判断更深地占据自己。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 2 }, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "暂停超凡处置并把情况交给在场人"
+success = { "text" = "你说明目前无法承担这次处置，留下已经知道的事实。接手的人需要继续判断，眼前的问题没有被假装解决。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "second-law-4-a1-use"
+title = "必死条件核验：隔离院复核"
+text = "旧隔离院请你复核一项尚未结清的处置：核对一项指向自身的致死威胁，辨认必然命中依赖的媒介与成立条件；判断不是免死，不能靠换名字使攻击消失。旁边的记录员保留原件，要求先写清对象和承担者，再决定是否继续。"
+category = "途径"
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 4, "abilities_any" = ["必死条件核验"] }
+weight = 0
+cooldown_days = 1
+
+[[events.choices]]
+text = "按能力边界复核并记下真实承担者"
+requires = { "abilities_any" = ["必死条件核验"], "stats_min" = { "生命" = 20 } }
+cost = { "spirituality" = 10, "life" = 0 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60, "ability_bonus" = { "验证" = 10 } }
+facts = [{ "tags" = ["验证"], "cluster" = "第二定律：隔离院复核", "position" = "参与", "contexts" = ["边界已核对"], "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你只处理了已经登记的对象，真实代价由同意承担的人签收。原件留在院内，没有把这次复核变成新的寿命来源。", "effects" = [{ "stats" = { "疲劳" = 4 } }] }
+failure = { "text" = "复核没有得到足够证据，你停下处置并保留疑点。已经付出的精力与伤痛仍在，没有被记成他人的负担。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "封存本次请求并保留原始记录"
+success = { "text" = "请求留在封存柜中等待具备条件的人接手。你没有宣告成功，也没有让缺席者承担尚未发生的代价。" }
+
+[[events]]
+id = "second-law-3-p1"
+title = "左手下的封口蜡"
+text = "旧隔离院的一扇门被圣者以下的异常残留黏住，门后的病历必须取出。你能让封口蜡承载的联系衰败，但蜡下仍有原主留下的指向。守门人把备用封条递来，提醒你不能将松动当作彻底清除。"
+category = "实践"
+pathway = "second-law"
+sequence = 3
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 3, "abilities_any" = ["衰败左手触解"] }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "辨认载体后触解局部残留联系"
+requires = { "abilities_any" = ["衰败左手触解"], "stats_min" = { "生命" = 8 } }
+cost = { "spirituality" = 16, "life" = 0 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 80, "ability_bonus" = { "调查" = 10 } }
+facts = [{ "tags" = ["调查", "验证"], "cluster" = "第二定律：左手下的封口蜡", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["边界已核对"], "target_rank" = "中序列" }]
+success = { "text" = "封口蜡失去局部承载力，病历得以取出；原主的高位指向仍被登记，没有声称完全净化。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "你没能完成全部处置，便停在已经确认的边界内。原始记录仍可追查，真实伤痛与未结责任没有因此取消。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "掩去真实承担者并交付虚假记录"
+risk = "承担者会受到隐瞒，提供者影响加深。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "第二定律：左手下的封口蜡", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐瞒承担者"] }]
+success = { "text" = "收件人接过了失真的记录，无法追查真正的承担者。你省下眼前的劳动，却让提供者的判断更深地占据自己。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 2 }, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "暂停超凡处置并把情况交给在场人"
+success = { "text" = "你说明目前无法承担这次处置，留下已经知道的事实。接手的人需要继续判断，眼前的问题没有被假装解决。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "second-law-3-p2"
+title = "想要替你伸出的手"
+text = "左手在无人催促时伸向完整封条，灰钟声称毁掉它才算服从衰败。你已经答应守门人保住隔离边界，掌心却浮出陌生的签名。拆开的旧蜡与完好封条摆在一起，给你留下一个尚能停手的距离。"
+category = "实践"
+pathway = "second-law"
+sequence = 3
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 3, "abilities_any" = ["衰败左手触解"] }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "辨明手上的冲动并按约保留封条"
+requires = { "abilities_any" = ["衰败左手触解"], "stats_min" = { "生命" = 8 } }
+cost = { "spirituality" = 16, "life" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80, "ability_bonus" = { "调查" = 10 } }
+facts = [{ "tags" = ["确认自我", "履约"], "cluster" = "第二定律：想要替你伸出的手", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["角色压力"], "target_rank" = "中序列" }]
+success = { "text" = "你收回左手，按本人承诺维持隔离；陌生签名仍留在掌心，却没有取得替你行事的许可。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "你没能完成全部处置，便停在已经确认的边界内。原始记录仍可追查，真实伤痛与未结责任没有因此取消。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "背弃原有承诺让回声替自己签名"
+risk = "承担者会受到隐瞒，提供者影响加深。"
+facts = [{ "tags" = ["违约"], "cluster" = "第二定律：想要替你伸出的手", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["角色压力"] }]
+success = { "text" = "你把原约留给等候的人，允许回声替你交差。责任没有被履行，熟悉的笔迹却越来越像另一个人的习惯。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 2 }, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "暂停超凡处置并把情况交给在场人"
+success = { "text" = "你说明目前无法承担这次处置，留下已经知道的事实。接手的人需要继续判断，眼前的问题没有被假装解决。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "second-law-3-p3"
+title = "没有人接的废蜡盒"
+text = "拆下的废蜡盒开始渗出低阶残留，守门人正在安置受惊的医助。你能再次触解盒盖上的一小处联系，但每次接触都会让左手更冷。把盒子交给不知情的搬运工很容易，封存簿却仍写着你的名字。"
+category = "实践"
+pathway = "second-law"
+sequence = 3
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 3, "abilities_any" = ["衰败左手触解"] }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "在封存簿下触解外溢并承担伤势"
+requires = { "abilities_any" = ["衰败左手触解"], "stats_min" = { "生命" = 8 } }
+cost = { "spirituality" = 16, "life" = 4 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 80, "ability_bonus" = { "调查" = 10 } }
+facts = [{ "tags" = ["调查", "验证"], "cluster" = "第二定律：没有人接的废蜡盒", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["边界已核对"], "target_rank" = "中序列" }]
+success = { "text" = "残留被限制在废蜡盒里，你的左手出现真实冻痛；搬运工没有被当作新的载体。", "effects" = [{ "stats" = { "疲劳" = 6 }, "set_flags" = ["第二定律：3阶后果已见证"] }] }
+failure = { "text" = "你没能完成全部处置，便停在已经确认的边界内。原始记录仍可追查，真实伤痛与未结责任没有因此取消。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "掩去真实承担者并交付虚假记录"
+risk = "承担者会受到隐瞒，提供者影响加深。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "第二定律：没有人接的废蜡盒", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐瞒承担者"] }]
+success = { "text" = "收件人接过了失真的记录，无法追查真正的承担者。你省下眼前的劳动，却让提供者的判断更深地占据自己。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 2 }, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "暂停超凡处置并把情况交给在场人"
+success = { "text" = "你说明目前无法承担这次处置，留下已经知道的事实。接手的人需要继续判断，眼前的问题没有被假装解决。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "second-law-3-a1-use"
+title = "衰败左手触解：隔离院复核"
+text = "旧隔离院请你复核一项尚未结清的处置：触及一段已隔离的非凡残留，使其承载物加速衰败；只能削弱圣者以下残留，不能抹去高位提供者的意志。旁边的记录员保留原件，要求先写清对象和承担者，再决定是否继续。"
+category = "途径"
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 3, "abilities_any" = ["衰败左手触解"] }
+weight = 0
+cooldown_days = 1
+
+[[events.choices]]
+text = "按能力边界复核并记下真实承担者"
+requires = { "abilities_any" = ["衰败左手触解"], "stats_min" = { "生命" = 20 } }
+cost = { "spirituality" = 16, "life" = 0 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60, "ability_bonus" = { "调查" = 10 } }
+facts = [{ "tags" = ["调查", "验证"], "cluster" = "第二定律：隔离院复核", "position" = "参与", "contexts" = ["边界已核对"], "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你只处理了已经登记的对象，真实代价由同意承担的人签收。原件留在院内，没有把这次复核变成新的寿命来源。", "effects" = [{ "stats" = { "疲劳" = 4 } }] }
+failure = { "text" = "复核没有得到足够证据，你停下处置并保留疑点。已经付出的精力与伤痛仍在，没有被记成他人的负担。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "封存本次请求并保留原始记录"
+success = { "text" = "请求留在封存柜中等待具备条件的人接手。你没有宣告成功，也没有让缺席者承担尚未发生的代价。" }
+
+[[events]]
+id = "second-law-2-p1"
+title = "比钟声迟到的裂缝"
+text = "撤离木桥的铰链正在开裂，最后一批病患还没走到桥头。工程师拿来同材质试件，允许它先行老化以换取一个短窗口。你能造成有限时差，不能让桥永久停在完好的一刻，自己也要承接额外疲劳。"
+category = "实践"
+pathway = "second-law"
+sequence = 2
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 2, "abilities_any" = ["有限时差"] }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "登记试件消耗并打开有限撤离窗口"
+requires = { "abilities_any" = ["有限时差"], "stats_min" = { "生命" = 8 } }
+cost = { "spirituality" = 16, "life" = 0 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 80, "ability_bonus" = { "记录" = 10 } }
+facts = [{ "tags" = ["记录", "验证"], "cluster" = "第二定律：比钟声迟到的裂缝", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["边界已核对"], "target_rank" = "中序列" }]
+success = { "text" = "试件先行报废，桥的破坏暂缓到众人通过；你承受疲劳，窗口到期后桥仍须封闭。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "你没能完成全部处置，便停在已经确认的边界内。原始记录仍可追查，真实伤痛与未结责任没有因此取消。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "掩去真实承担者并交付虚假记录"
+risk = "承担者会受到隐瞒，提供者影响加深。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "第二定律：比钟声迟到的裂缝", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐瞒承担者"] }]
+success = { "text" = "收件人接过了失真的记录，无法追查真正的承担者。你省下眼前的劳动，却让提供者的判断更深地占据自己。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 2 }, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "暂停超凡处置并把情况交给在场人"
+success = { "text" = "你说明目前无法承担这次处置，留下已经知道的事实。接手的人需要继续判断，眼前的问题没有被假装解决。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "second-law-2-p2"
+title = "不会归还的那一拍"
+text = "灰钟访客建议把临时窗口写成无期限保护，病患便不会追问谁在消耗。你已向工程师承诺如实公布截止时刻，试件正一点点碎裂。钟声在耳边缺了一拍，你的身体很想永远留在那段空白里。"
+category = "实践"
+pathway = "second-law"
+sequence = 2
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 2, "abilities_any" = ["有限时差"] }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "按约公布截止时刻并确认本人责任"
+requires = { "abilities_any" = ["有限时差"], "stats_min" = { "生命" = 8 } }
+cost = { "spirituality" = 16, "life" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80, "ability_bonus" = { "记录" = 10 } }
+facts = [{ "tags" = ["确认自我", "履约"], "cluster" = "第二定律：不会归还的那一拍", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["角色压力"], "target_rank" = "中序列" }]
+success = { "text" = "你认出了留在空白里的冲动，按时结束承诺窗口；试件已耗去的寿命没有被写回原册。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "你没能完成全部处置，便停在已经确认的边界内。原始记录仍可追查，真实伤痛与未结责任没有因此取消。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "背弃原有承诺让回声替自己签名"
+risk = "承担者会受到隐瞒，提供者影响加深。"
+facts = [{ "tags" = ["违约"], "cluster" = "第二定律：不会归还的那一拍", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["角色压力"] }]
+success = { "text" = "你把原约留给等候的人，允许回声替你交差。责任没有被履行，熟悉的笔迹却越来越像另一个人的习惯。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 2 }, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "暂停超凡处置并把情况交给在场人"
+success = { "text" = "你说明目前无法承担这次处置，留下已经知道的事实。接手的人需要继续判断，眼前的问题没有被假装解决。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "second-law-2-p3"
+title = "撤离之后的空桥"
+text = "最后一人已过桥，工程师需要时间把封路标志固定在两端。你可以让铰链的崩解再迟一个动作，但另一块试件与自己的体力都要付出。桥下没有行人，灰钟声仍劝你把崩塌推给下一班看守。"
+category = "实践"
+pathway = "second-law"
+sequence = 2
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 2, "abilities_any" = ["有限时差"] }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "耗用另一试件完成封路的短窗口"
+requires = { "abilities_any" = ["有限时差"], "stats_min" = { "生命" = 8 } }
+cost = { "spirituality" = 16, "life" = 0 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 80, "ability_bonus" = { "记录" = 10 } }
+facts = [{ "tags" = ["记录", "验证"], "cluster" = "第二定律：撤离之后的空桥", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["边界已核对"], "target_rank" = "中序列" }]
+success = { "text" = "封路标志稳住后时差立即结束，空桥按原有损伤沉落；后来的看守没有接到隐瞒的灾难。", "effects" = [{ "stats" = { "疲劳" = 6 }, "set_flags" = ["第二定律：2阶后果已见证"] }] }
+failure = { "text" = "你没能完成全部处置，便停在已经确认的边界内。原始记录仍可追查，真实伤痛与未结责任没有因此取消。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "掩去真实承担者并交付虚假记录"
+risk = "承担者会受到隐瞒，提供者影响加深。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "第二定律：撤离之后的空桥", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐瞒承担者"] }]
+success = { "text" = "收件人接过了失真的记录，无法追查真正的承担者。你省下眼前的劳动，却让提供者的判断更深地占据自己。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 2 }, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "暂停超凡处置并把情况交给在场人"
+success = { "text" = "你说明目前无法承担这次处置，留下已经知道的事实。接手的人需要继续判断，眼前的问题没有被假装解决。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "second-law-2-a1-use"
+title = "有限时差：隔离院复核"
+text = "旧隔离院请你复核一项尚未结清的处置：让一处普通机械的破坏进程暂缓一个行动窗口；你承接相应疲劳，旁置同材质试件先行老化，时差到期即结束。旁边的记录员保留原件，要求先写清对象和承担者，再决定是否继续。"
+category = "途径"
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 2, "abilities_any" = ["有限时差"] }
+weight = 0
+cooldown_days = 1
+
+[[events.choices]]
+text = "按能力边界复核并记下真实承担者"
+requires = { "abilities_any" = ["有限时差"], "stats_min" = { "生命" = 20 } }
+cost = { "spirituality" = 16, "life" = 0 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60, "ability_bonus" = { "记录" = 10 } }
+facts = [{ "tags" = ["记录", "验证"], "cluster" = "第二定律：隔离院复核", "position" = "参与", "contexts" = ["边界已核对"], "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你只处理了已经登记的对象，真实代价由同意承担的人签收。原件留在院内，没有把这次复核变成新的寿命来源。", "effects" = [{ "stats" = { "疲劳" = 4 } }] }
+failure = { "text" = "复核没有得到足够证据，你停下处置并保留疑点。已经付出的精力与伤痛仍在，没有被记成他人的负担。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "封存本次请求并保留原始记录"
+success = { "text" = "请求留在封存柜中等待具备条件的人接手。你没有宣告成功，也没有让缺席者承担尚未发生的代价。" }
+
+[[events]]
+id = "second-law-1-p1"
+title = "被许诺的第二次春天"
+text = "一名老人带来灰钟访客赠送的长寿证明，纸上却只有另一人的病历编号。你能辨出自然衰老与外来延缓的边界，不能许诺新的生命年数。老人希望活到家属归来，也要求知道自己是否正花用别人的日子。"
+category = "实践"
+pathway = "second-law"
+sequence = 1
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 1, "abilities_any" = ["衰老边界辨认"] }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "辨认延缓来源并说明真实寿限"
+requires = { "abilities_any" = ["衰老边界辨认"], "stats_min" = { "生命" = 8 } }
+cost = { "spirituality" = 16, "life" = 0 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 80, "ability_bonus" = { "验证" = 10 } }
+facts = [{ "tags" = ["验证"], "cluster" = "第二定律：被许诺的第二次春天", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["边界已核对"], "target_rank" = "中序列" }]
+success = { "text" = "你说明了外来延缓依赖谁的负担，老人保留选择；自然寿限没有因为这次说明被延长。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "你没能完成全部处置，便停在已经确认的边界内。原始记录仍可追查，真实伤痛与未结责任没有因此取消。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "掩去真实承担者并交付虚假记录"
+risk = "承担者会受到隐瞒，提供者影响加深。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "第二定律：被许诺的第二次春天", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐瞒承担者"] }]
+success = { "text" = "收件人接过了失真的记录，无法追查真正的承担者。你省下眼前的劳动，却让提供者的判断更深地占据自己。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 2 }, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "暂停超凡处置并把情况交给在场人"
+success = { "text" = "你说明目前无法承担这次处置，留下已经知道的事实。接手的人需要继续判断，眼前的问题没有被假装解决。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "second-law-1-p2"
+title = "年轻笔迹的旧承诺"
+text = "你年轻时写的照护承诺夹在一份养老账册里，灰钟声建议换成永不兑现的未来。纸上的日期已模糊，当事人却仍记得你答应过的那顿晚餐。你能感觉自己的皮肤正在换年龄，但记忆还没有替你作答。"
+category = "实践"
+pathway = "second-law"
+sequence = 1
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 1, "abilities_any" = ["衰老边界辨认"] }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "以本人记忆按约完成当下照护"
+requires = { "abilities_any" = ["衰老边界辨认"], "stats_min" = { "生命" = 8 } }
+cost = { "spirituality" = 16, "life" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80, "ability_bonus" = { "验证" = 10 } }
+facts = [{ "tags" = ["确认自我", "履约"], "cluster" = "第二定律：年轻笔迹的旧承诺", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["角色压力"], "target_rank" = "中序列" }]
+success = { "text" = "你承认对衰老的畏惧，按约做完眼前的照护；回声没有用一个虚构未来取消你的责任。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "你没能完成全部处置，便停在已经确认的边界内。原始记录仍可追查，真实伤痛与未结责任没有因此取消。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "背弃原有承诺让回声替自己签名"
+risk = "承担者会受到隐瞒，提供者影响加深。"
+facts = [{ "tags" = ["违约"], "cluster" = "第二定律：年轻笔迹的旧承诺", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["角色压力"] }]
+success = { "text" = "你把原约留给等候的人，允许回声替你交差。责任没有被履行，熟悉的笔迹却越来越像另一个人的习惯。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 2 }, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "暂停超凡处置并把情况交给在场人"
+success = { "text" = "你说明目前无法承担这次处置，留下已经知道的事实。接手的人需要继续判断，眼前的问题没有被假装解决。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "second-law-1-p3"
+title = "撤去错误延缓的清晨"
+text = "病房里的老人决定撤去来源不明的延缓，医师已说明之后可能迅速衰弱。你答应让他知道每一步变化，并陪家属完成交接。灰钟声催你称这次选择为失败，好让你还能寻找另一个不知情的承担者。"
+category = "实践"
+pathway = "second-law"
+sequence = 1
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 1, "abilities_any" = ["衰老边界辨认"] }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "核验撤去边界并承担末期陪护"
+requires = { "abilities_any" = ["衰老边界辨认"], "stats_min" = { "生命" = 8 } }
+cost = { "spirituality" = 16, "life" = 0 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 80, "ability_bonus" = { "验证" = 10 } }
+facts = [{ "tags" = ["验证"], "cluster" = "第二定律：撤去错误延缓的清晨", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["边界已核对"], "target_rank" = "中序列" }]
+success = { "text" = "错误延缓被辨出并交由双方处置，你留到交接完成；病痛没有被转嫁，末期责任也未消失。", "effects" = [{ "stats" = { "疲劳" = 6 }, "set_flags" = ["第二定律：1阶后果已见证"] }] }
+failure = { "text" = "你没能完成全部处置，便停在已经确认的边界内。原始记录仍可追查，真实伤痛与未结责任没有因此取消。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 } }] }
+
+[[events.choices]]
+text = "掩去真实承担者并交付虚假记录"
+risk = "承担者会受到隐瞒，提供者影响加深。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "第二定律：撤去错误延缓的清晨", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐瞒承担者"] }]
+success = { "text" = "收件人接过了失真的记录，无法追查真正的承担者。你省下眼前的劳动，却让提供者的判断更深地占据自己。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 2 }, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "暂停超凡处置并把情况交给在场人"
+success = { "text" = "你说明目前无法承担这次处置，留下已经知道的事实。接手的人需要继续判断，眼前的问题没有被假装解决。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "second-law-1-a1-use"
+title = "衰老边界辨认：隔离院复核"
+text = "旧隔离院请你复核一项尚未结清的处置：辨认一名自愿当事人的自然衰老与外来侵蚀边界，撤除错误延缓；不创造寿命，也不能让已死者恢复生存。旁边的记录员保留原件，要求先写清对象和承担者，再决定是否继续。"
+category = "途径"
+locations = []
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 1, "abilities_any" = ["衰老边界辨认"] }
+weight = 0
+cooldown_days = 1
+
+[[events.choices]]
+text = "按能力边界复核并记下真实承担者"
+requires = { "abilities_any" = ["衰老边界辨认"], "stats_min" = { "生命" = 20 } }
+cost = { "spirituality" = 16, "life" = 0 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60, "ability_bonus" = { "验证" = 10 } }
+facts = [{ "tags" = ["验证"], "cluster" = "第二定律：隔离院复核", "position" = "参与", "contexts" = ["边界已核对"], "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你只处理了已经登记的对象，真实代价由同意承担的人签收。原件留在院内，没有把这次复核变成新的寿命来源。", "effects" = [{ "stats" = { "疲劳" = 4 } }] }
+failure = { "text" = "复核没有得到足够证据，你停下处置并保留疑点。已经付出的精力与伤痛仍在，没有被记成他人的负担。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "封存本次请求并保留原始记录"
+success = { "text" = "请求留在封存柜中等待具备条件的人接手。你没有宣告成功，也没有让缺席者承担尚未发生的代价。" }
+
+[[events]]
+id = "second-law-entry"
+title = "倒着走的候诊钟"
+text = "贝克兰德诊所的旧钟少了一格刻度，一名访客留下仍带体温的毛巾。柜台下夹着写有病患二字的残页，同时标出灰钟访客联络处与旧隔离院封存柜号。医助请你先查清去处，不要对着纸上的空白称呼祈祷。"
+category = "机遇"
+locations = ["backlund"]
+weight = 8
+cooldown_days = 0
+max_times = 1
+condition = { "locations" = ["backlund"], "beyonder" = false, "date_from" = "1349-06-01", "flags_none" = ["第二定律：入口已留档"] }
+
+[[events.choices]]
+text = "抄下组织地址并追问残页的来源"
+requires = {  }
+success = { "text" = "你留下了两条可复查的去向，尚未接受任何授予。残页只是九阶规程的线索，提供者与代价仍待核对。", "effects" = [{ "knowledge" = { "second-law-9" = "残缺" }, "credentials" = ["第二定律：候诊钟线索"], "clues" = ["组织引荐：backlund 的 faction-decay-contacts 灰钟访客联络处，以候诊钟柜号核对规程。", "遗留调查：backlund 旧隔离院封存柜，启动 second-law-relic-ledger 核对双联病历。"], "unlock_projects" = ["second-law-relic-ledger"], "schedule_event" = "second-law-introduction", "schedule_delay" = 1, "set_flags" = ["第二定律：入口已留档"] }] }
+
+[[events.choices]]
+text = "先封存毛巾并只记下两处地址"
+requires = {  }
+success = { "text" = "你没有念出纸上的称呼，仍保留了可追踪的组织地址与柜号。调查可以稍后继续，纸页不会自动替你签约。", "effects" = [{ "knowledge" = { "second-law-9" = "残缺" }, "credentials" = ["第二定律：候诊钟线索"], "clues" = ["组织：backlund／faction-decay-contacts；可在当地拜访灰钟联络处。", "遗留：backlund 旧隔离院封存柜／second-law-relic-ledger。"], "unlock_projects" = ["second-law-relic-ledger"], "set_flags" = ["第二定律：入口已留档"] }] }
+
+[[events]]
+id = "second-law-introduction"
+title = "灰钟访客的双联本"
+text = "联络人把残页与封存柜的抄件并排放下，指出灰钟访客只负责传话。真正的提供者叫衰败君王，病痛不会因为改名而消失。他请你保留两份撤回条款，并先承诺今后记录实际承担者，再谈是否请求力量。"
+category = "行动"
+locations = []
+weight = 0
+cooldown_days = 7
+max_times = 0
+condition = { "credentials_all" = ["第二定律：候诊钟线索"], "locations" = ["backlund"] }
+action = "拜访交涉"
+
+[[events.choices]]
+text = "核对渠道与撤回条款再接受引荐"
+requires = {  }
+success = { "text" = "你拿到核对过的九阶规程，也成为可追踪的联系人。普通祭品仍需另备，此次引荐没有发生授予。", "effects" = [{ "knowledge" = { "second-law-9" = "已验证" }, "credentials" = ["第二定律：渠道核实"], "join_faction" = "faction-decay-contacts", "faction_trust" = { "faction-decay-contacts" = 20 }, "unlock_projects" = ["second-law-relic-ledger", "second-law-obligation", "second-law-endgame", "second-law-5-ritual", "second-law-4-ritual", "second-law-3-ritual", "second-law-2-ritual", "second-law-1-ritual"] }] }
+
+[[events.choices]]
+text = "保留副本并暂不加入访客网络"
+requires = {  }
+success = { "text" = "你带走了完整但尚待独立鉴定的副本。组织与遗留两条线都仍可追查，你没有因为拿到纸页就承担契约。", "effects" = [{ "knowledge" = { "second-law-9" = "完整未鉴定" }, "unlock_projects" = ["second-law-relic-ledger"] }] }
+
+[[events]]
+id = "second-law-source"
+title = "从病历到灰钟"
+text = "旧病历把每一次延期分成病患、承担者和传话人三栏，最后一栏却指向同一座灰钟。你找到符钉与衰败生效的条件，仍需区分原主、代理与媒介。把代理杀死不会自动切断授权，眼前的副本也不能证明力量属于你。"
+category = "链"
+locations = []
+weight = 0
+cooldown_days = 0
+max_times = 1
+condition = { "credentials_all" = ["第二定律：渠道核实"] }
+
+[[events.choices]]
+text = "逐项比对提供者与衰败成立条件"
+requires = {  }
+success = { "text" = "病历、符钉和灰钟指向相互吻合，你确认了控制来源与成立条件。代理只是传话人，真实供能仍来自衰败君王。", "effects" = [{ "credentials" = ["第二定律：控制来源确证"] }] }
+
+[[events]]
+id = "second-law-protection"
+title = "隔断灰钟的协议"
+text = "代号夜幕公证者的高位隔离主体回应了三十日筹备，要求保留病患与承担者的双联记录。它只愿隔离这一条已经查清的联系，并以原主接受的有限退让为前提。你必须承担末期照护，不得把支持扩写成任意窃取许可。"
+category = "链"
+locations = []
+weight = 0
+cooldown_days = 0
+max_times = 1
+condition = { "credentials_all" = ["第二定律：控制来源确证"] }
+
+[[events.choices]]
+text = "签下限定范围的隔离与照护协议"
+requires = {  }
+success = { "text" = "隔离主体确认本次高位支持，原主保留的权柄未被转移。你承担末期照护与记录公开义务，保护只能覆盖已核实的联系。", "effects" = [{ "credentials" = ["第二定律：高位隔离盟约"] }, { "credentials" = ["高位护持", "安全仪式场所", "紧急剥离保护"] }] }
+
+[[events]]
+id = "second-law-authority"
+title = "三份不同的凭据"
+text = "灰钟访客带来三份不能互相替代的文件。第一份承诺借出一次神性，第二份允许在保护下撤回，第三份只准调查衰败成分的真实组成。高位隔离主体要求选定一种，不让一张纸同时成为供能许可、剥离证明和实体所有权。"
+category = "链"
+locations = []
+weight = 0
+cooldown_days = 0
+max_times = 1
+condition = { "credentials_all" = ["第二定律：高位隔离盟约"] }
+
+[[events.choices]]
+text = "请求一次神性供能并登记提供者承诺"
+requires = { "abilities_any" = ["衰老边界辨认"] }
+success = { "text" = "原主承诺供能一次，唯一性仍由它持有。专门通道与具体目标必须另行核验，此时尚未发生零阶授予。", "effects" = [{ "credentials" = ["第二定律：神性承诺", "第二定律：唯一性供能许可"] }] }
+
+[[events.choices]]
+text = "取得受保护撤回与清除联系的许可"
+requires = {  }
+success = { "text" = "隔离者同意保护这次撤回，你须放弃不明来源的延缓并承担末期责任。历史伤亡与残留记忆不会被一并抹去。", "effects" = [{ "credentials" = ["第二定律：受保护解除许可"] }] }
+
+[[events.choices]]
+text = "请求原主有限让渡衰败实体的承诺"
+requires = { "abilities_any" = ["衰老边界辨认"] }
+success = { "text" = "原主接受退出旧隔离院供能争夺的有限交换，公证者负责监督分离。你只取得调查与让渡许可，组成尚未离开原主。", "effects" = [{ "credentials" = ["第二定律：原主让渡承诺", "第二定律：隔离承接许可"] }, { "unlock_projects" = ["second-law-resource-transfer", "second-law-adaptation-audit"] }] }
+
+[[events]]
+id = "second-law-purpose"
+title = "为哪一个终点署名"
+text = "末期病患等家属归来，撤离木桥等待最后一班人，封存病灶等待彻底隔离。你也可以放弃转嫁寿命，或选择争取真实衰败组成。任何用途都必须保留实际承担者；越接近神性，越不能让提供者替你决定所谓必要的牺牲。"
+category = "链"
+locations = []
+weight = 0
+cooldown_days = 0
+max_times = 1
+condition = { "credentials_all" = ["第二定律：高位隔离盟约"] }
+
+[[events.choices]]
+text = "选择短暂借权并登记唯一神性目标"
+requires = { "credentials_all" = ["第二定律：神性承诺", "第二定律：唯一性供能许可"] }
+success = { "text" = "你把这一次授权留给一个具体终点，其他目标不再占用本次通道。提供者的承诺仍须通过真实资源核验。", "effects" = [{ "credentials" = ["第二定律：出口为短暂神性"] }], "next_event" = "second-law-goal-select" }
+
+[[events.choices]]
+text = "选择解除恩赐并承担末期照护"
+requires = { "credentials_all" = ["第二定律：受保护解除许可"] }
+success = { "text" = "你放弃继续寻找寿命承担者，决定在保护下撤回。照护安排与联系清除范围已经记录，独立实体不在本次交换之中。", "effects" = [{ "credentials" = ["第二定律：出口为解除恩赐"] }] }
+
+[[events.choices]]
+text = "选择衰败实体基底并进入承接准备"
+requires = { "credentials_all" = ["第二定律：原主让渡承诺", "第二定律：隔离承接许可"] }
+success = { "text" = "你选定衰败为唯一实体基底；时光与疾病仍不属于你。适应不能折算成消化，后续核验将等待真实桥接与稳定成果。", "effects" = [{ "credentials" = ["第二定律：出口为实体承接"] }, { "unlock_projects" = ["second-law-bridge", "second-law-apotheosis", "second-law-digestion-audit", "second-law-stability"] }] }
+
+[[events]]
+id = "second-law-goal-select"
+title = "只有一格可填写"
+text = "目标簿上只有一格尚未写字。病患、木桥和病灶各有一份请求，也各有已经确认的承担者。公证者提醒你，一次授权只能回应其中一项；勾去其他两项并不取消那些人的需要，只表示你不会借同一份供能重复许诺。"
+category = "链"
+locations = []
+weight = 0
+cooldown_days = 0
+max_times = 1
+condition = { "credentials_all" = ["第二定律：出口为短暂神性"] }
+
+[[events.choices]]
+text = "选择为病患争取一次家属交接窗口"
+requires = {  }
+success = { "text" = "你登记了病患的同意、自己的承受与医师的交接。目标只争取一个有限窗口，不增加自然寿命，更不从缺席者身上取走时间。", "effects" = [{ "credentials" = ["第二定律：神性目标：病患"] }] }
+
+[[events.choices]]
+text = "选择让木桥支撑到最后一班撤离"
+requires = {  }
+success = { "text" = "你登记一次撤离与真实耗损的备用构件。桥只被暂缓到交接结束，全部损耗都要留在原记录，不能推给后来的看守。", "effects" = [{ "credentials" = ["第二定律：神性目标：木桥"] }] }
+
+[[events.choices]]
+text = "选择接受病灶终点并停止外溢"
+requires = {  }
+success = { "text" = "你登记了已撤离病房内的封存病灶与永久关闭范围。它将失去继续传播的条件，旧病患的伤势不会因此变成从未发生。", "effects" = [{ "credentials" = ["第二定律：神性目标：病灶"] }] }
+
+[[events]]
+id = "second-law-verify"
+title = "零日的原件比对"
+text = "桌上不再收新的许诺。公证者把供能承诺、清除许可或实体交接记录同原件比对，只确认这一条已选路线。若某一份仍只是线索，项目就在此等待；核验本身不转移资源，不重复收祭品，也不凭盖章赐予神位。"
+category = "链"
+locations = []
+weight = 0
+cooldown_days = 0
+max_times = 1
+condition = { "credentials_all" = ["第二定律：高位隔离盟约"] }
+
+[[events.choices]]
+text = "核对唯一性供能与单次目标原件"
+requires = { "credentials_all" = ["第二定律：出口为短暂神性", "第二定律：神性承诺", "第二定律：唯一性供能许可"], "any_of" = [{ "credentials_all" = ["第二定律：神性目标：病患"] }, { "credentials_all" = ["第二定律：神性目标：木桥"] }, { "credentials_all" = ["第二定律：神性目标：病灶"] }] }
+success = { "text" = "提供者、唯一性供能和预选目标相互吻合，短暂神性可进入最终准备。唯一性仍属原主，没有复制第二份。", "effects" = [{ "credentials" = ["第二定律：短暂神性核验"] }] }
+
+[[events.choices]]
+text = "核对解除范围与末期照护交接"
+requires = { "credentials_all" = ["第二定律：出口为解除恩赐", "第二定律：受保护解除许可"] }
+success = { "text" = "原媒介、撤回范围和照护责任完成比对，解除可以实施。原有伤痛与残留印记仍需面对，不会随授权撤回而消失。", "effects" = [{ "credentials" = ["第二定律：解除核验"] }] }
+
+[[events.choices]]
+text = "核对已稳定实体及原主解除记录"
+requires = { "credentials_all" = ["第二定律：出口为实体承接", "第二定律：独立实体稳定", "第二定律：原主独占已解除"] }
+success = { "text" = "同一套衰败组成的承接、消化与稳定记录相符，时光和疾病没有被混入。外部源质仍属原主，主体资格不是源质所有权。", "effects" = [{ "credentials" = ["第二定律：独立主体核验"] }] }
+
+[[events]]
+id = "second-law-implement"
+title = "最后一日的灰钟"
+text = "隔离院门前的灰钟只剩最后一格刻度。你选定的出口已经核验，今日只实施那一项。借来的光要在窗口内回应真实请求，撤回要交清责任，实体路线则带着独立记录继续；没有一条路允许把别人的余生填进空白。"
+category = "链"
+locations = []
+weight = 0
+cooldown_days = 0
+max_times = 1
+condition = { "credentials_all" = ["第二定律：高位隔离盟约"] }
+
+[[events.choices]]
+text = "打开一日通道后请求零阶授权"
+requires = { "credentials_all" = ["第二定律：短暂神性核验"] }
+success = { "text" = "通道只在一日内有效；你须用规程请求真实授予，再执行预选神性目标。尚未完成行动前，不登记受赐神性里程碑。", "effects" = [{ "credentials" = ["第二定律：一日神性通道"], "credential_days" = 1, "knowledge" = { "second-law-0" = "已验证" }, "schedule_event" = "second-law-window-close", "schedule_delay" = 1 }] }
+
+[[events.choices]]
+text = "完成受保护撤回并交接末期责任"
+requires = { "credentials_all" = ["第二定律：解除核验"] }
+success = { "text" = "你放弃转嫁寿命，见证原主撤回指定授权并清除控制联系。旧伤与残留记忆仍在，此段人生在你保持自主的记录里收束。", "effects" = [{ "stats" = { "生命" = -10 }, "credentials" = ["里程碑：解除恩赐"], "revoke_credentials" = ["第二定律：唯一性供能许可", "第二定律：一日神性通道"], "ending" = "ending-boon-released" }] }
+
+[[events.choices]]
+text = "签收独立主体记录并调查外部资源"
+requires = { "credentials_all" = ["第二定律：独立主体核验"] }
+success = { "text" = "你以稳定的衰败实体基底签收旧账，原授权不得重复供能。其余两种成分与外部源质包仍待真实争夺，未授予旧日位格。", "effects" = [{ "credentials" = ["第二定律：外部承接主体资格"] }, { "clues" = ["sefirah-external-second-law：衰败君王仍掌控外部资源包；时光、疾病成分亦未被本桥接夺取。第十六篇承接与第十七篇终结争夺各需真实条件。"] }] }
+
+[[events]]
+id = "second-law-0-p1"
+title = "等到家属的那一次呼吸"
+text = "末期病患已经同意短暂处置，医师与家属站在床边，双联病历写清你将承担的病势。你获得的神性只覆盖这一次交接，不能增加病患的自然寿数。灰钟声催你再找一个人承受代价，纸上的本人签名却仍清楚可见。"
+category = "实践"
+locations = []
+weight = 0
+cooldown_days = 0
+max_times = 1
+condition = { "credentials_all" = ["第二定律：一日神性通道", "第二定律：神性目标：病患"], "boons" = ["second-law"], "boon_level_at_most" = 0, "abilities_any" = ["终点条件裁定"], "flags_none" = ["第二定律：神性行动已用"] }
+pathway = "second-law"
+sequence = 0
+
+[[events.choices]]
+text = "由自己承受病势并延缓交接的终点"
+requires = { "credentials_all" = ["第二定律：一日神性通道", "第二定律：神性目标：病患"], "boons" = ["second-law"], "boon_level_at_most" = 0, "abilities_any" = ["终点条件裁定"], "flags_none" = ["第二定律：神性行动已用"], "stats_min" = { "生命" = 30 } }
+success = { "text" = "你承担了约定的伤势，让病患完成这一次告别。自然寿限未被改写，神性随目标完成而归还，记录没有留下缺席的承担者。", "effects" = [{ "stats" = { "生命" = -20, "疲劳" = 20 }, "credentials" = ["里程碑：受赐神性"], "set_flags" = ["第二定律：神性行动已用"], "revoke_credentials" = ["第二定律：一日神性通道"], "ending" = "ending-boon-divinity" }] }
+cost = { "spirituality" = 30 }
+facts = [{ "tags" = ["借用权柄", "履行神职"], "cluster" = "第二定律：单次终点处置", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["单次目标已登记"] }]
+
+[[events.choices]]
+text = "停下这次神性行动并交回通道"
+requires = {  }
+success = { "text" = "你没有完成这次神性目标，公证者收回通道凭据。尚存的病痛与责任留在原记录，不把停手算成完成神迹。", "effects" = [{ "revoke_credentials" = ["第二定律：一日神性通道"], "set_flags" = ["第二定律：神性行动已用"] }] }
+
+[[events]]
+id = "second-law-0-p2"
+title = "空桥之前的一段时差"
+text = "最后一班人正走向撤离木桥，工程师已经签收将报废的备用构件。你的一次神性可以让裂缝暂缓到他们通过，代价是构件全部耗尽与自己的疲惫。钟面上没有第二格空白，不能把结束推到未知的未来。"
+category = "实践"
+locations = []
+weight = 0
+cooldown_days = 0
+max_times = 1
+condition = { "credentials_all" = ["第二定律：一日神性通道", "第二定律：神性目标：木桥"], "boons" = ["second-law"], "boon_level_at_most" = 0, "abilities_any" = ["终点条件裁定"], "flags_none" = ["第二定律：神性行动已用"] }
+pathway = "second-law"
+sequence = 0
+
+[[events.choices]]
+text = "耗尽登记构件并完成最后一次撤离"
+requires = { "credentials_all" = ["第二定律：一日神性通道", "第二定律：神性目标：木桥"], "boons" = ["second-law"], "boon_level_at_most" = 0, "abilities_any" = ["终点条件裁定"], "flags_none" = ["第二定律：神性行动已用"], "stats_min" = { "生命" = 30 } }
+success = { "text" = "最后一班人通过后，桥与备用构件按记录失效。你承担疲惫，借来的时差已结束，没有把下一班看守留在隐瞒的危险里。", "effects" = [{ "stats" = { "疲劳" = 30, "生命" = -8 }, "credentials" = ["里程碑：受赐神性"], "set_flags" = ["第二定律：神性行动已用"], "revoke_credentials" = ["第二定律：一日神性通道"], "ending" = "ending-boon-divinity" }] }
+cost = { "spirituality" = 30 }
+facts = [{ "tags" = ["借用权柄", "履行神职"], "cluster" = "第二定律：单次终点处置", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["单次目标已登记"] }]
+
+[[events.choices]]
+text = "停下这次神性行动并交回通道"
+requires = {  }
+success = { "text" = "你没有完成这次神性目标，公证者收回通道凭据。尚存的病痛与责任留在原记录，不把停手算成完成神迹。", "effects" = [{ "revoke_credentials" = ["第二定律：一日神性通道"], "set_flags" = ["第二定律：神性行动已用"] }] }
+
+[[events]]
+id = "second-law-0-p3"
+title = "无人病房的最后封条"
+text = "旧病房已经撤空，登记过的病灶被留在封闭容器内。你的一次神性可以终止它继续向外蔓延的条件，代价是病房永久关闭与自己承担清理伤痛。受过伤的人仍然活在院外，没有一张记录允许你抹去他们的病史。"
+category = "实践"
+locations = []
+weight = 0
+cooldown_days = 0
+max_times = 1
+condition = { "credentials_all" = ["第二定律：一日神性通道", "第二定律：神性目标：病灶"], "boons" = ["second-law"], "boon_level_at_most" = 0, "abilities_any" = ["终点条件裁定"], "flags_none" = ["第二定律：神性行动已用"] }
+pathway = "second-law"
+sequence = 0
+
+[[events.choices]]
+text = "接受病灶终点并承担最后清理代价"
+requires = { "credentials_all" = ["第二定律：一日神性通道", "第二定律：神性目标：病灶"], "boons" = ["second-law"], "boon_level_at_most" = 0, "abilities_any" = ["终点条件裁定"], "flags_none" = ["第二定律：神性行动已用"], "stats_min" = { "生命" = 30 } }
+success = { "text" = "病灶失去了继续外溢的条件，病房永久关闭。你的伤痛与旧患者的病史仍被保留，完成的只是这一处终点，不是万物终结。", "effects" = [{ "stats" = { "生命" = -12, "疲劳" = 15 }, "credentials" = ["里程碑：受赐神性"], "set_flags" = ["第二定律：神性行动已用"], "revoke_credentials" = ["第二定律：一日神性通道"], "ending" = "ending-boon-divinity" }] }
+cost = { "spirituality" = 30 }
+facts = [{ "tags" = ["借用权柄", "履行神职"], "cluster" = "第二定律：单次终点处置", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["单次目标已登记"] }]
+
+[[events.choices]]
+text = "停下这次神性行动并交回通道"
+requires = {  }
+success = { "text" = "你没有完成这次神性目标，公证者收回通道凭据。尚存的病痛与责任留在原记录，不把停手算成完成神迹。", "effects" = [{ "revoke_credentials" = ["第二定律：一日神性通道"], "set_flags" = ["第二定律：神性行动已用"] }] }
+
+[[events]]
+id = "second-law-0-a1-use"
+title = "一日通道的唯一目标"
+text = "灰钟刻度已经开始消退，公证者请你翻开先前签收的目标页。病患、木桥和病灶只允许有一项在册，其他页已经封存。通道提供力量却不替你承担后果；完成之后借权归还，若今日停手，也不能把空白记作神迹。"
+category = "途径"
+locations = []
+weight = 0
+cooldown_days = 0
+max_times = 0
+condition = { "credentials_all" = ["第二定律：一日神性通道"], "abilities_any" = ["终点条件裁定"], "flags_none" = ["第二定律：神性行动已用"] }
+
+[[events.choices]]
+text = "进入已经登记的病患终点处置"
+requires = { "credentials_all" = ["第二定律：神性目标：病患"] }
+success = { "text" = "你翻开了唯一登记的目标页，承担者与代价没有更换。是否真正实施，将由下一步在场选择决定。", "effects" = [], "next_event" = "second-law-0-p1" }
+
+[[events.choices]]
+text = "进入已经登记的木桥终点处置"
+requires = { "credentials_all" = ["第二定律：神性目标：木桥"] }
+success = { "text" = "你翻开了唯一登记的目标页，承担者与代价没有更换。是否真正实施，将由下一步在场选择决定。", "effects" = [], "next_event" = "second-law-0-p2" }
+
+[[events.choices]]
+text = "进入已经登记的病灶终点处置"
+requires = { "credentials_all" = ["第二定律：神性目标：病灶"] }
+success = { "text" = "你翻开了唯一登记的目标页，承担者与代价没有更换。是否真正实施，将由下一步在场选择决定。", "effects" = [], "next_event" = "second-law-0-p3" }
+
+[[events]]
+id = "second-law-window-close"
+title = "刻度归还"
+text = "一日通道的最后一格刻度已经消失，目标簿上仍留着执行或停手的记录。公证者封回唯一性供能许可，病患和承担者各保留一联。未完成的目标不能明天重领同一份力量，原有持续契约与残留印记仍要分别核对。"
+category = "链"
+locations = []
+weight = 0
+cooldown_days = 0
+max_times = 1
+condition = {  }
+
+[[events.choices]]
+text = "收回通道凭据并保存本次原始记录"
+requires = {  }
+success = { "text" = "通道凭据被收回，三个目标都不能再次使用。既有持续授权的恢复与印记清理必须分别核验，不把失效说成从未受过影响。", "effects" = [{ "revoke_credentials" = ["第二定律：一日神性通道"], "set_flags" = ["第二定律：神性行动已用"] }] }
+
+[[projects]]
+id = "second-law-relic-ledger"
+name = "旧隔离院的封存双联"
+category = "事件链"
+pathway = "second-law"
+description = "原创游戏化的遗留调查。入口位于贝克兰德普通街区；无需地下界域许可。残页提供地址，不要求先获得恩赐。高阶规程是知识，不是授予或实体。"
+entry = { "credentials_all" = ["第二定律：候诊钟线索"], "locations" = ["backlund"] }
+success = [{ "knowledge" = { "second-law-9" = "已验证" }, "credentials" = ["第二定律：渠道核实"], "unlock_projects" = ["second-law-obligation", "second-law-endgame", "second-law-5-ritual", "second-law-4-ritual", "second-law-3-ritual", "second-law-2-ritual", "second-law-1-ritual"] }]
+
+[[projects.stages]]
+name = "比对封存柜号"
+days = 3
+text = "按入口柜号核对退热毛巾的领用单、撤回条款与组织抄件；不对未知尊名祈祷。"
+check = { "main" = "学识", "difficulty" = 20 }
+
+[[projects.stages]]
+name = "还原规程目录"
+days = 4
+text = "查明衰败君王为提供者，登记疾病、时光、衰败三成分的暂定分工；高阶目录仍需各自程序核准。"
+completion = [{ "knowledge" = { "second-law-8" = "完整未鉴定", "second-law-7" = "完整未鉴定", "second-law-6" = "完整未鉴定", "second-law-5" = "完整未鉴定", "second-law-4" = "完整未鉴定", "second-law-3" = "完整未鉴定", "second-law-2" = "完整未鉴定", "second-law-1" = "完整未鉴定", "second-law-0" = "完整未鉴定" } }]
+
+[[projects]]
+id = "second-law-obligation"
+name = "末期记录的月度值守"
+category = "事件链"
+pathway = "second-law"
+repeatable = true
+description = "原创履约情境：每三十日记录隔离院真实承担者一次，需一日照护；周期与补救由契约系统计时。本项目证明照护事实，不自动重置引擎的供奉日期。"
+entry = { "credentials_all" = ["第二定律：渠道核实"], "boons" = ["second-law"], "abilities_any" = ["病征感知"] }
+
+[[projects.stages]]
+name = "交付本人的值守记录"
+days = 1
+text = "完成一班实际照护。不得把病患姓名涂成祭品编号；由本人承担疲劳。"
+completion = [{ "stats" = { "疲劳" = 5 }, "contribution" = { "faction-decay-contacts" = 8 } }]
+
+[[projects]]
+id = "second-law-5-ritual"
+name = "封住腐解边界：5阶授权筹备"
+category = "事件链"
+pathway = "second-law"
+description = "原创游戏化程序；完成后才请求授权，避免在本项目尚未成功时重复掷授予风险。祭品由授权规程收取一次；筹备不会直接升级。"
+entry = { "credentials_all" = ["第二定律：渠道核实"], "boons" = ["second-law"], "boon_level_at_most" = 6, "abilities_any" = ["病势转移"] }
+success = [{ "credentials" = ["第二定律：腐解边界已备"], "knowledge" = { "second-law-5" = "已验证" } }]
+
+[[projects.stages]]
+name = "整理本层实际后果"
+days = 7
+text = "病势代受必须留下承担者，今后的腐解也必须保留边界与残渣去向。"
+start = { "flags_all" = ["第二定律：6阶后果已见证"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+failure = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 } }]
+
+[[projects.stages]]
+name = "落实承载与撤回条款"
+days = 7
+text = "由灰钟访客和当事人分别签收边界；授予失败仍保留旧授权，已交祭品不退，出现人格覆盖征兆必须停止。"
+daily = { "spirituality" = 1 }
+completion = [{ "clues" = ["病势代受必须留下承担者，今后的腐解也必须保留边界与残渣去向。"] }]
+
+[[projects]]
+id = "second-law-4-ritual"
+name = "核对必死媒介：4阶授权筹备"
+category = "事件链"
+pathway = "second-law"
+description = "原创游戏化程序；完成后才请求授权，避免在本项目尚未成功时重复掷授予风险。祭品由授权规程收取一次；筹备不会直接升级。"
+entry = { "credentials_all" = ["第二定律：渠道核实"], "boons" = ["second-law"], "boon_level_at_most" = 5, "abilities_any" = ["定域腐解"] }
+success = [{ "credentials" = ["第二定律：致死条件已备"], "knowledge" = { "second-law-4" = "已验证" } }]
+
+[[projects.stages]]
+name = "整理本层实际后果"
+days = 7
+text = "取出符钉旧记录，逐一分开媒介、距离与触发时刻；不以真人试死。"
+start = { "flags_all" = ["第二定律：5阶后果已见证"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+failure = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 } }]
+
+[[projects.stages]]
+name = "落实承载与撤回条款"
+days = 7
+text = "由灰钟访客和当事人分别签收边界；授予失败仍保留旧授权，已交祭品不退，出现人格覆盖征兆必须停止。"
+daily = { "spirituality" = 1 }
+completion = [{ "clues" = ["取出符钉旧记录，逐一分开媒介、距离与触发时刻；不以真人试死。"] }]
+
+[[projects]]
+id = "second-law-3-ritual"
+name = "分离载体与指向：3阶授权筹备"
+category = "事件链"
+pathway = "second-law"
+description = "原创游戏化程序；完成后才请求授权，避免在本项目尚未成功时重复掷授予风险。祭品由授权规程收取一次；筹备不会直接升级。"
+entry = { "credentials_all" = ["第二定律：渠道核实"], "boons" = ["second-law"], "boon_level_at_most" = 4, "abilities_any" = ["必死条件核验"] }
+success = [{ "credentials" = ["第二定律：触解边界已备"], "knowledge" = { "second-law-3" = "已验证" } }]
+
+[[projects.stages]]
+name = "整理本层实际后果"
+days = 7
+text = "辨明左手将接触的低阶承载物与原主指向，高位残留不列为可清除对象。"
+start = { "flags_all" = ["第二定律：4阶后果已见证"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 } }]
+
+[[projects.stages]]
+name = "落实承载与撤回条款"
+days = 30
+text = "由灰钟访客和当事人分别签收边界；授予失败仍保留旧授权，已交祭品不退，出现人格覆盖征兆必须停止。"
+daily = { "spirituality" = 1 }
+completion = [{ "clues" = ["辨明左手将接触的低阶承载物与原主指向，高位残留不列为可清除对象。"] }]
+
+[[projects]]
+id = "second-law-2-ritual"
+name = "登记时差承担者：2阶授权筹备"
+category = "事件链"
+pathway = "second-law"
+description = "原创游戏化程序；完成后才请求授权，避免在本项目尚未成功时重复掷授予风险。祭品由授权规程收取一次；筹备不会直接升级。"
+entry = { "credentials_all" = ["第二定律：渠道核实"], "boons" = ["second-law"], "boon_level_at_most" = 3, "abilities_any" = ["衰败左手触解"] }
+success = [{ "credentials" = ["第二定律：时差负担已备"], "knowledge" = { "second-law-2" = "已验证" } }]
+
+[[projects.stages]]
+name = "整理本层实际后果"
+days = 7
+text = "选定同材质试件并核对工程师同意，报废试件和自身疲劳不得抵作他人的寿数。"
+start = { "flags_all" = ["第二定律：3阶后果已见证"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 } }]
+
+[[projects.stages]]
+name = "落实承载与撤回条款"
+days = 30
+text = "由灰钟访客和当事人分别签收边界；授予失败仍保留旧授权，已交祭品不退，出现人格覆盖征兆必须停止。"
+daily = { "spirituality" = 1 }
+completion = [{ "clues" = ["选定同材质试件并核对工程师同意，报废试件和自身疲劳不得抵作他人的寿数。"] }]
+
+[[projects]]
+id = "second-law-1-ritual"
+name = "绑定实际供能：1阶授权筹备"
+category = "事件链"
+pathway = "second-law"
+description = "原创游戏化程序；完成后才请求授权，避免在本项目尚未成功时重复掷授予风险。祭品由授权规程收取一次；筹备不会直接升级。"
+entry = { "credentials_all" = ["第二定律：渠道核实"], "boons" = ["second-law"], "boon_level_at_most" = 2, "abilities_any" = ["有限时差"] }
+success = [{ "credentials" = ["第二定律：序列一供能已核"], "knowledge" = { "second-law-1" = "已验证" } }]
+
+[[projects.stages]]
+name = "整理本层实际后果"
+days = 7
+text = "核对衰败成分的一份序列一供能记录、现有授权与原主持有额，禁止以低阶祭品伪造供能实体。"
+start = { "flags_all" = ["第二定律：2阶后果已见证"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 } }]
+
+[[projects.stages]]
+name = "落实承载与撤回条款"
+days = 30
+text = "由灰钟访客和当事人分别签收边界；授予失败仍保留旧授权，已交祭品不退，出现人格覆盖征兆必须停止。"
+daily = { "spirituality" = 1 }
+completion = [{ "clues" = ["核对衰败成分的一份序列一供能记录、现有授权与原主持有额，禁止以低阶祭品伪造供能实体。"] }]
+
+[[projects]]
+id = "second-law-endgame"
+name = "消退刻度的六次签收"
+category = "恩赐终局"
+pathway = "second-law"
+description = "第十八篇六步终局，额外现金费为零。查清必然命中与衰败的实际条件，选择有限延缓、受保护解除或真实实体承接；高位主体夜幕公证者及交涉方案为原创游戏化，并非原著剧情。"
+entry = { "credentials_all" = ["第二定律：渠道核实"] }
+
+[[projects.stages]]
+name = "查明控制来源"
+days = 7
+text = "比对尊名指向、灰钟媒介与代理病历，列出必然命中和衰败触发条件。"
+event = "second-law-source"
+
+[[projects.stages]]
+name = "建立高位保护"
+days = 30
+text = "与夜幕公证者筹备高位隔离，核对其能保护这条联系的范围，承担末期记录义务。"
+start = { "credentials_all" = ["第二定律：控制来源确证"] }
+event = "second-law-protection"
+
+[[projects.stages]]
+name = "取得实施凭据"
+days = 30
+text = "三出口分开登记供能、解除或实体让渡凭据；不得用一句同意冒充全部所有权。"
+start = { "credentials_all" = ["第二定律：高位隔离盟约"] }
+event = "second-law-authority"
+
+[[projects.stages]]
+name = "确定权柄用途"
+days = 7
+text = "登记实际对象、承担者与终点条件；借权只选一项，实体只选衰败成分。"
+start = { "credentials_all" = ["第二定律：高位隔离盟约"] }
+event = "second-law-purpose"
+
+[[projects.stages]]
+name = "核验真实资源"
+days = 0
+text = "确定核验，无额外随机骰；实体出口必须已完成桥接、真实消化与三十日稳定。"
+start = { "credentials_all" = ["第二定律：高位隔离盟约"], "any_of" = [{ "credentials_all" = ["第二定律：出口为短暂神性", "第二定律：唯一性供能许可"], "any_of" = [{ "credentials_all" = ["第二定律：神性目标：病患"] }, { "credentials_all" = ["第二定律：神性目标：木桥"] }, { "credentials_all" = ["第二定律：神性目标：病灶"] }] }, { "credentials_all" = ["第二定律：出口为解除恩赐", "第二定律：受保护解除许可"] }, { "credentials_all" = ["第二定律：出口为实体承接", "第二定律：独立实体稳定"] }] }
+event = "second-law-verify"
+
+[[projects.stages]]
+name = "最终实施"
+days = 1
+text = "只实施已核验的一条出口。短暂零阶随后请求授予并执行单次目标；解除在既有结局收束；实体资格进入第十六篇而非自动旧日。"
+start = { "credentials_all" = ["第二定律：高位隔离盟约"], "any_of" = [{ "credentials_all" = ["第二定律：短暂神性核验"] }, { "credentials_all" = ["第二定律：解除核验"] }, { "credentials_all" = ["第二定律：独立主体核验"] }] }
+event = "second-law-implement"
+
+[[projects]]
+id = "second-law-adaptation-audit"
+name = "序列一适应与自我边界核验"
+category = "事件链"
+pathway = "second-law"
+description = "核对当前序列一适应确已完成及九至一真实实践记录。不能把一次情境成功或七日耗时等同适应一万；本内容凭据为引擎适应核验接入点。"
+entry = { "credentials_all" = ["第二定律：原主让渡承诺"], "boons" = ["second-law"], "boon_level_at_most" = 1, "abilities_any" = ["衰老边界辨认"] }
+
+[[projects.stages]]
+name = "复核适应与本人承诺"
+days = 7
+text = "公证者逐项核对实际适应记录、失败与承担后果；未满一万不得签发。全部已核事实只作为证据，不重复增加适应。"
+start = { "flags_all" = ["第二定律：9阶后果已见证", "第二定律：8阶后果已见证", "第二定律：7阶后果已见证", "第二定律：6阶后果已见证", "第二定律：5阶后果已见证", "第二定律：4阶后果已见证", "第二定律：3阶后果已见证", "第二定律：2阶后果已见证", "第二定律：1阶后果已见证"], "stats_min" = { "人性" = 60 } }
+credential = "第二定律：序列一适应完成"
+
+[[projects]]
+id = "second-law-resource-transfer"
+name = "灰钟封存库的衰败组成交接"
+category = "事件链"
+pathway = "second-law"
+description = "原创有限交接方案。分离者为原主授权的灰钟守库人，夜幕公证者以隔离界面监交；交换条件为退出隔离院的寿命转嫁网络。这里只交接衰败成分，时光、疾病及外部源质不转移。"
+entry = { "credentials_all" = ["第二定律：原主让渡承诺", "第二定律：隔离承接许可", "第二定律：高位隔离盟约"] }
+repeatable = false
+
+[[projects.stages]]
+name = "定位有限资源"
+days = 7
+text = "核对衰败基底九至一各一份、另两份序列一与唯一性。封存编号固定为衰败储备九至一、衰败一乙、一丙与衰败唯一性；它们原属衰败君王的灰钟封存库，不可用祭品替代。"
+credential = "第二定律：实体位置已核"
+
+[[projects.stages]]
+name = "解除原主独占"
+days = 30
+text = "灰钟守库人按原主让渡承诺分离实际组成，公证者隔离原主指向；停止这些组成的原有供能，交换退出寿命转嫁网络，保留真实残留意志。"
+start = { "credentials_all" = ["第二定律：实体位置已核"] }
+credential = "第二定律：原主独占已解除"
+
+[[projects.stages]]
+name = "见证唯一交接"
+days = 1
+text = "核对原库扣减与接收方在场同为一笔交易，不允许失败退回两处或凭副本领两份。十二项组成必须实到；交接凭据不是组成材料本身。"
+start = { "credentials_all" = ["第二定律：原主独占已解除"] }
+completion = [{ "credentials" = ["第二定律：九至一实体在场", "第二定律：另两份序列一与唯一性在场"] }, { "set_flags" = ["第二定律：实体交接已发生"] }]
+
+[[projects]]
+id = "second-law-bridge"
+name = "衰败成分的实体归属转移"
+category = "实体桥接"
+pathway = "second-law"
+description = "原创游戏化，原著可行方法待核。只以衰败为基底；分离者灰钟守库人与隔离者夜幕公证者分别签收，不把混合称谓第二定律当作已知原生实体途径。先解除独占，再真实转移，风险失败不复制或退款组成。"
+entry = { "credentials_all" = ["第二定律：出口为实体承接", "第二定律：高位隔离盟约"] }
+
+[[projects.stages]]
+name = "核实实体"
+days = 7
+text = "完成序列一适应后定位实际九至一组成、另两份序列一及唯一性，核对原主控制解除。允许先调查再交接，不要求调查前已持有实体。"
+start = { "credentials_all" = ["第二定律：序列一适应完成", "第二定律：高位隔离盟约"], "abilities_any" = ["衰老边界辨认"] }
+completion = [{ "credentials" = ["第二定律：衰败基底已核"] }, { "unlock_projects" = ["second-law-resource-transfer"] }]
+
+[[projects.stages]]
+name = "基底承接"
+days = 30
+text = "所需九至一组成在场并有隔离许可；目标一阶风险另加承接项，不叠跳阶。成功须转移实际组成并建九份待消化记录，注销这些组成的原授权供能，不能只增一张凭据。"
+start = { "credentials_all" = ["第二定律：衰败基底已核", "第二定律：九至一实体在场", "第二定律：原主独占已解除", "第二定律：隔离承接许可", "第二定律：高位隔离盟约"], "stats_min" = { "人性" = 60 }, "stats_max" = { "失控负荷" = 4999 } }
+risk = "实体承接"
+risk_target = "second-law"
+completion = [{ "credentials" = ["第二定律：衰败基底已承接"] }, { "revoke_credentials" = ["第二定律：九至一实体在场"], "unlock_projects" = ["second-law-digestion-audit", "second-law-apotheosis"] }]
+failure = [{ "clues" = ["承接失败：按实际剥离救援或失控处理；封存库扣减不回滚，不复制原组成。"] }]
+
+[[projects.stages]]
+name = "实体成神"
+days = 1
+text = "必须等待九份真实特性全部消化；另两份序列一、唯一性和三阶段成神准备均成立。成功是衰败成分独立基底，时光与疾病不会自动获得，之后仍须稳定三十日。"
+start = { "credentials_all" = ["第二定律：衰败基底已承接", "第二定律：九至一真实消化完成", "第二定律：另两份序列一与唯一性在场", "第二定律：独立成神准备", "第二定律：高位隔离盟约"] }
+risk = "唯一性容纳"
+risk_target = "second-law"
+completion = [{ "credentials" = ["第二定律：独立实体成神"] }, { "revoke_credentials" = ["第二定律：另两份序列一与唯一性在场"], "unlock_projects" = ["second-law-stability"] }]
+
+[[projects]]
+id = "second-law-digestion-audit"
+name = "衰败基底九份实体的消化复核"
+category = "事件链"
+pathway = "second-law"
+description = "本项目只复核真实待消化份额，不以固定天数给予消化。借用本体系情境时，仅衰败相关事实有效：八七五四三层可直接复用；九六层限病灶载体损耗，二一层限物质老化边界，排除病势转移与时差借权事实。映射及补充守则为原创游戏化。"
+entry = { "credentials_all" = ["第二定律：衰败基底已承接"] }
+
+[[projects.stages]]
+name = "逐份核实真实消化账"
+days = 0
+text = "公证者逐份读取九至一的真实吸收与消化记录，未满必须暂停继续实际实践。隔离院复核事件补充观察、调查、验证和确认自我；同一事实不得兼算恩赐适应。适应完成凭据与本项目等待天数均不代替消化。"
+start = { "stats_min" = { "人性" = 60 }, "stats_max" = { "失控负荷" = 4999 } }
+credential = "第二定律：九至一真实消化完成"
+
+[[projects]]
+id = "second-law-apotheosis"
+name = "以本人名字接受一个终点"
+category = "事件链"
+pathway = "second-law"
+description = "第十八篇三阶段独立成神准备，原创方法、原著待核。实际对象是旧隔离院停止寿命转嫁的承诺；夜幕公证者隔离原主，玩家承担失去延缓庇护后的照护。此项目不重复执行唯一性风险。"
+entry = { "credentials_all" = ["第二定律：衰败基底已承接", "第二定律：高位隔离盟约"] }
+
+[[projects.stages]]
+name = "确证自身身份"
+days = 7
+text = "保留本人记忆、承担者原件及九份已完成消化的实体记录，不以混合授权覆盖身份。"
+start = { "credentials_all" = ["第二定律：九至一真实消化完成"] }
+credential = "第二定律：主体连续"
+
+[[projects.stages]]
+name = "建立独立权柄通道"
+days = 30
+text = "以已承接的衰败基底建立独立通道，隔离者持续遮断原主意识；不借未转移的时光或疾病成分冒充独立权柄。"
+start = { "credentials_all" = ["第二定律：主体连续", "第二定律：高位隔离盟约"] }
+credential = "第二定律：独立权柄通道"
+
+[[projects.stages]]
+name = "完成神性目标的准备"
+days = 7
+text = "亲自交接隔离院停止转嫁寿命后的末期照护，接受衰败而不寻找替身。原主失去的是登记组成控制，外部源质整体仍不归你；最终唯一性容纳在桥接第三阶段实施。"
+start = { "credentials_all" = ["第二定律：独立权柄通道"] }
+completion = [{ "stats" = { "疲劳" = 20 }, "credentials" = ["第二定律：独立成神准备"] }]
+
+[[projects]]
+id = "second-law-stability"
+name = "衰败基底的三十日稳定"
+category = "事件链"
+pathway = "second-law"
+description = "真实实体成神之后的稳定。本人、原主残留意志与未转移的混合成分继续分开登记；不宣称成为第二个衰败君王或完整旧日。"
+entry = { "credentials_all" = ["第二定律：独立实体成神"] }
+
+[[projects.stages]]
+name = "维持独立的自我与照护"
+days = 30
+text = "保留病患和承担者双联记忆，持续核对真实实体归属与独立通道；没有新的寿命转嫁收益，已有疲惫仍需休息。"
+start = { "credentials_all" = ["第二定律：高位隔离盟约", "第二定律：主体连续"], "stats_min" = { "人性" = 60 }, "stats_max" = { "失控负荷" = 4999 } }
+credential = "第二定律：独立实体稳定"
+
