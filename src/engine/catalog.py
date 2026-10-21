@@ -324,7 +324,10 @@ class ActionCatalog:
         options: list[ActionOption] = []
         for project_id, progress in character.projects.items():
             template = engine.content.projects[project_id]
-            again = progress.status == SUCCEEDED and template.repeatable
+            again = (
+                progress.status == SUCCEEDED
+                and engine.projects.repeats_after_success(project_id)
+            )
             if progress.status not in (DISCOVERED, PAUSED, ACTIVE) and not again:
                 continue
             stage = template.stages[0 if again else progress.stage]

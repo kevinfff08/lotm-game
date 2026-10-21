@@ -1,4 +1,4 @@
-"""项目体系的测试：可重复项目在放弃或完成后可以重新开始，普通项目保持结束状态。"""
+"""项目体系的测试：可重复项目放弃后可重来，材料搜寻成功后可再做，仪式成果不重复领取。"""
 
 from dataclasses import replace
 from pathlib import Path
@@ -17,6 +17,7 @@ from tests.fixtures import minimal_content
 CONFIG = Path(__file__).resolve().parent.parent / "configs" / "default.toml"
 HUNT = "hunt"
 RITE = "rite"
+REDO = "redo"
 
 
 def _engine() -> Engine:
@@ -31,7 +32,8 @@ def _engine() -> Engine:
         repeatable=True,
     )
     rite = replace(hunt, id=RITE, name="仪式", repeatable=False)
-    bundle = replace(bundle, projects=(*bundle.projects, hunt, rite))
+    redo = replace(hunt, id=REDO, name="可重做仪式", category=ProjectCategory.RITUAL)
+    bundle = replace(bundle, projects=(*bundle.projects, hunt, rite, redo))
     config = TypedTomlReader().load_file(CONFIG, GameConfig)
     return Engine.build(ContentLibrary([bundle]), config)
 
@@ -45,7 +47,7 @@ def _run(engine: Engine) -> RunState:
         allocation={a: 6 for a in Attribute},
     )
     run = LifeFactory(engine).create(setup)
-    for project in (HUNT, RITE):
+    for project in (HUNT, RITE, REDO):
         engine.projects.discover(run, project)
     return run
 
@@ -82,3 +84,12 @@ def test_ordinary_project_stays_closed() -> None:
     engine.projects.abandon(run, RITE)
     assert run.character.projects[RITE].status == ABANDONED
     assert engine.projects.blockers(run, RITE)
+
+
+def test_repeatable_ritual_is_not_redone_after_success() -> None:
+    engine = _engine()
+    run = _run(engine)
+    _complete(engine, run, REDO)
+    assert run.character.projects[REDO].status == SUCCEEDED
+    assert engine.projects.blockers(run, REDO)
+    engine.projects.abandon(run, RITE)
