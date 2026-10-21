@@ -51,6 +51,7 @@ class FactionDesk:
         self._effects = effects
         self._control = control
         self._market = market
+        self._catalogues: dict[str, list[Service]] = {}
 
     def join_blockers(self, run: RunState, faction_id: str) -> list[str]:
         """加入势力的缺项。"""
@@ -144,6 +145,9 @@ class FactionDesk:
 
     def catalogue(self, faction_id: str) -> list[Service]:
         """势力的全部服务：条目自带服务，加上以该势力为兑换渠道的配方与材料。"""
+        cached = self._catalogues.get(faction_id)
+        if cached is not None:
+            return cached
         faction = self._content.factions[faction_id]
         cfg = self._config.factions
         result = list(faction.services)
@@ -175,6 +179,7 @@ class FactionDesk:
                         target=material.id,
                     )
                 )
+        self._catalogues[faction_id] = result
         return result
 
     def use(self, run: RunState, faction_id: str, index: int) -> list[str]:
