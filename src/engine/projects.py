@@ -9,7 +9,7 @@ from engine.conditions import ConditionEvaluator
 from engine.effects import CREDENTIAL_EXPIRY, EffectApplier
 from schemas.character_parts import ProjectProgress
 from schemas.events import Cost
-from schemas.projects import ProjectTemplate, Stage
+from schemas.projects import ProjectCategory, ProjectTemplate, Stage
 from schemas.stats import Stat
 from schemas.world_state import RunState
 
@@ -66,9 +66,9 @@ class ProjectRunner:
         progress = run.character.projects.get(project_id)
         if progress is None:
             return ["尚未发现这个项目"]
-        if (
-            progress.status in (SUCCEEDED, FAILED, ABANDONED)
-            and not template.repeatable
+        if progress.status in (SUCCEEDED, FAILED, ABANDONED) and not (
+            self.can_repeat(project_id)
+            and (progress.status != SUCCEEDED or self.repeats_after_success(project_id))
         ):
             return [f"项目已{progress.status}"]
         reasons = self._conditions.missing(template.entry, run)
@@ -164,10 +164,19 @@ class ProjectRunner:
         """放弃项目；已发生的事实保留。"""
         progress = run.character.projects[project_id]
         progress.status = ABANDONED
-        if self._content.projects[project_id].repeatable:
+        if self.can_repeat(project_id):
             self._restart(progress)
         if run.character.active_project == project_id:
             run.character.active_project = None
+
+    def can_repeat(self, project_id: str) -> bool:
+        """项目在放弃或失败后能否重新开始。"""
+        return self._content.projects[project_id].repeatable
+
+    def repeats_after_success(self, project_id: str) -> bool:
+        """项目成功后能否再次进行：只有材料搜寻会再次需要，仪式等成果不重复领取。"""
+        template = self._content.projects[project_id]
+        return template.repeatable and template.category is ProjectCategory.MATERIAL
 
     def discover(self, run: RunState, project_id: str) -> None:
         """登记一个已发现的项目。"""
@@ -199,7 +208,7 @@ class ProjectRunner:
                 result.notes += self._effects.apply(effect, run)
             result.notes.append("不可中断的仪式被打断，项目失败")
             project_id = run.character.active_project
-            if project_id is not None and self._content.projects[project_id].repeatable:
+            if project_id is not None and self.can_repeat(project_id):
                 self._restart(progress)
         else:
             progress.status = PAUSED
