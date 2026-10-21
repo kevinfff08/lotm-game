@@ -4,7 +4,7 @@ import enum
 from dataclasses import dataclass
 
 from engine.assembly import Engine
-from engine.projects import ACTIVE, DISCOVERED, PAUSED
+from engine.projects import ACTIVE, DISCOVERED, PAUSED, SUCCEEDED
 from schemas.character_parts import FormulaStage
 from schemas.materials import FormulaKind
 from schemas.stats import Attribute
@@ -323,10 +323,11 @@ class ActionCatalog:
         character = run.character
         options: list[ActionOption] = []
         for project_id, progress in character.projects.items():
-            if progress.status not in (DISCOVERED, PAUSED, ACTIVE):
-                continue
             template = engine.content.projects[project_id]
-            stage = template.stages[progress.stage]
+            again = progress.status == SUCCEEDED and template.repeatable
+            if progress.status not in (DISCOVERED, PAUSED, ACTIVE) and not again:
+                continue
+            stage = template.stages[0 if again else progress.stage]
             reasons = engine.projects.blockers(run, project_id)
             label = f"{template.name}：{stage.name}（{stage.days}日）"
             options.append(self._option(ActionId.PROJECT, label, project_id, reasons))
