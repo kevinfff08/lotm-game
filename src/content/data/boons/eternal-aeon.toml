@@ -1,0 +1,2179 @@
+# 永劫者／宿命之环。能力、层名与神话形态据作者2025-03-17帖；正文与设计第十八篇补充细节。
+# 无别名的层级保留空 aliases。失控具体场面、实践与事件为依据已知能力设计的游戏处境。
+# 守则除托钵僧侣原著心得外依名称深意推导；事件分支的金额、检定、时长与损伤均为游戏数值。
+# 第61章材料记录在九层规程与祈祷项目；原文未给材料用量，物品计数保持空值，备料按项目开支结算。
+# 第716章记载暗箱仪式，属于不定之雾，故本体系没有套用该例。
+# 入口日期为1352年后活动的游戏投放窗口，组织成立日期原著未载。黑市渠道使用已有地点trier。
+# 作者帖所列崇拜者组织：受难会、“罪人”、救赎学派、永劫轮回（西大陆）、命运之手、“虔诚之舞”、守贫会；现有势力表未登记其对应id。
+# 背离与收回事件依第36、37、87、875章恩赐关系设计具体处境；两次行动是本次遭遇，不构成定期义务。
+# 运用熟练度、越级减弱、序列一授予份数、序列零短暂授予及撤回均沿用引擎。
+# 零层实践由权柄运用事件转入，保留引擎的短暂授予结算。
+
+[[pathways]]
+id = "eternal-aeon"
+name = "永劫者"
+kind = "外神恩赐"
+provider = "宿命之环"
+components = ["永劫者"]
+group = "fate"
+color = "#DCC7A1"
+glyph = "↻·↻"
+theme = "在轮回、因果与宿命之间借得力量，也在每一次扮演中面对赐予者的意志。"
+playstyle = "以祭舞开始祈祷，经营有代价的契约，积压力量与命运；高阶制造环、施予苦难、改动因果并开辟命运支流。力量越熟练，越须面对人格趋同。"
+
+[[pathways.sequences]]
+number = 9
+name = "舞蹈家"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+formula = "eternal-aeon-9"
+body_change = "身体柔韧性显著提高，对节奏的把握趋于本能；固定异形外观原著未载。恩赐开始将身体、精神或灵改造得接近赐予者，舞动时的冲动可能逐渐压过原有习惯。"
+loss_of_control = "身体追随无人敲响的节拍，停步时反而恐慌；招摄而来的冲动与自己的念头混在一起。对回应的渴望使你一次次越过承受力，力量中的意志侵入人格，最终舞动的身体变成怪物或供他者驱使的傀儡。"
+practices = ["eternal-aeon-9-p1", "eternal-aeon-9-p2", "eternal-aeon-9-p3"]
+unknown = []
+sources = ["作者公众号《宿命之环途径》2025-03-17：https://mp.weixin.qq.com/s/vkLz05HqMI2z6yMF0_E5gg；中文存档：https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22The_Circle_of_Inevitability_Pathway%22", "《宿命之环》第36—37、87、152章：祈祷授予、可收回的污染、身体与人格趋同、扮演提高运用。失控征兆依此通用规律结合本阶能力描写。", "第61、72章：宿命领域祈祷材料及舞蹈家；第61章胸口约五毫升血为卢米安借封印力量的特定变体。", "舞蹈家守则依名称深意推导。"]
+digestion_note = "扮演提高恩赐的运用熟练度，力量所携赐予者意志也会加深人格趋同。记得自己在扮演，并以真实生活维持自我。"
+ritual = "eternal-aeon-9-prayer"
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-9-a1"
+name = "柔韧与节奏"
+description = "身体获得极高的柔韧性，能精确把握节拍与韵律，成为节奏大师。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["柔韧与节奏", "永劫者·舞蹈家"]
+check_bonus = { "身手" = 8 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-9-a2"
+name = "祭舞"
+description = "把舞姿、节奏和自身灵性结合，以舞蹈调动周围的自然力量，产生相应的神秘效果。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["祭舞"]
+check_bonus = { "表演" = 8 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-9-a3"
+name = "招摄之舞"
+description = "通过特殊舞蹈向不特定存在祈求回应，招摄怪异生物，使其附身并借用力量。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["招摄之舞"]
+check_bonus = { "表演" = 8 }
+limits = "回应中可能夹带所招摄存在的影响。"
+use_event = "eternal-aeon-9-use"
+spirituality_cost = 4
+cooldown_days = 7
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-9-r1"
+meaning = "让身体听见情境的节拍，以自己的意识组织舞蹈；回应越强，越要认清是谁在领舞。"
+hint = "齐声喝彩时，你还能选定最后一步。"
+guess_options = ["让最强烈的回应决定舞步，才能充分借力", "舞姿越复杂，越能掌握节奏"]
+valid = [{ "any_tags" = ["表演"], "contexts" = ["eternal-aeon-9-清醒实践"], "results" = ["成功", "失败", "中性"] }]
+violation = [{ "any_tags" = ["表演"], "contexts" = ["eternal-aeon-9-沉入角色"] }]
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-9-r2"
+meaning = "在舞蹈中与外界建立联系，也保留停步后的自己；赐予者的节拍是力量的来源，自身的姓名是归来的方向。"
+hint = "乐声停了以后，谁在催你继续？"
+guess_options = ["让神圣的节拍延续到所有日常动作", "以观众的认同取代对自己的辨认"]
+valid = [{ "any_tags" = ["确认自我"], "contexts" = ["eternal-aeon-9-清醒实践"], "results" = ["成功", "失败", "中性"] }]
+violation = [{ "any_tags" = ["表演"], "contexts" = ["eternal-aeon-9-沉入角色"] }]
+
+[[pathways.sequences]]
+number = 8
+name = "托钵僧侣"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+formula = "eternal-aeon-8"
+body_change = "灵性增强，身体更能承受极端环境；固定异形外观原著未载。长久遵循托钵僧侣的生活会使行事方式靠近赐予者，力量带来的改变延伸至身体、精神或灵。"
+loss_of_control = "饥饿与谦卑逐渐变成对人格的剥夺，你只会复述传教时的话，连求助也像背诵祷词。运势直觉里每个坏兆头都变成献身的命令；力量失去压制时，祭祀反噬令身体崩溃或异化，原有的性情被赐予者的影子取代。"
+practices = ["eternal-aeon-8-p1", "eternal-aeon-8-p2", "eternal-aeon-8-p3"]
+unknown = ["配方", "仪式"]
+sources = ["作者公众号《宿命之环途径》2025-03-17：https://mp.weixin.qq.com/s/vkLz05HqMI2z6yMF0_E5gg；中文存档：https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22The_Circle_of_Inevitability_Pathway%22", "《宿命之环》第36—37、87、152章：祈祷授予、可收回的污染、身体与人格趋同、扮演提高运用。失控征兆依此通用规律结合本阶能力描写。", "第152章及作者帖：守贫、谦卑、化缘、传教；自我距离部分依名称深意推导。", "本阶专属授予祭品、用量与仪式原著未载；按通用祈祷结算。"]
+digestion_note = "扮演提高恩赐的运用熟练度，力量所携赐予者意志也会加深人格趋同。记得自己在扮演，并以真实生活维持自我。"
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-8-a1"
+name = "灵性与耐受"
+description = "灵性增强，对极端环境有较强的承受能力，支撑漫长跋涉与艰苦生活。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["灵性与耐受", "永劫者·托钵僧侣"]
+check_bonus = { "体魄" = 10 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-8-a2"
+name = "运势直觉"
+description = "直观辨别好运、坏运、血光、桃花等粗略运势。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["运势直觉"]
+check_bonus = { "察觉" = 10 }
+limits = "感应呈现运势类别，具体事件仍需探查。"
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-8-a3"
+name = "祭祀知识"
+description = "掌握祭祀相关的神秘学知识，理解仪式的安排与施行。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["祭祀知识"]
+check_bonus = { "学识" = 10 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-8-a4"
+name = "五种仪式魔法"
+description = "掌握造畜之术、转运之术、预言之术、替代之术与驱鬼之术，分别涉及造畜、运势改变、未来启示、替代与驱逐鬼魂。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["五种仪式魔法"]
+check_bonus = { "学识" = 10 }
+limits = "本阶以仪式魔法施展，具体步骤按各术的正文记载。"
+use_event = "eternal-aeon-8-use"
+spirituality_cost = 6
+cooldown_days = 7
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-8-r1"
+meaning = "以守贫、谦卑、化缘、传教实践托钵僧侣，把需要与贪求分开，在依赖他人的生活里体会信仰。"
+hint = "钵里装的是今晚的饭，还是明天的统治？"
+guess_options = ["积存越多财物越有能力广布信仰", "让施舍者畏惧自己，化缘便能长久"]
+valid = [{ "any_tags" = ["克制欲望", "协商", "传授"], "contexts" = ["eternal-aeon-8-清醒实践"], "results" = ["成功", "失败", "中性"] }]
+violation = [{ "any_tags" = ["威慑"], "contexts" = ["eternal-aeon-8-沉入角色"] }]
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-8-r2"
+meaning = "传扬信仰时记得自己仍是行走的人；察觉教义正在替自己思考，仍为饥饿、羞耻和牵挂留下自己的回应。"
+hint = "祷词很熟，你自己的声音呢？"
+guess_options = ["舍去一切私人牵挂才算真正谦卑", "得到恩赐证明自己的每个念头都来自神"]
+valid = [{ "any_tags" = ["确认自我"], "contexts" = ["eternal-aeon-8-清醒实践"], "results" = ["成功", "失败", "中性"] }]
+violation = [{ "any_tags" = ["威慑"], "contexts" = ["eternal-aeon-8-沉入角色"] }]
+
+[[pathways.sequences]]
+number = 7
+name = "受契之人"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+formula = "eternal-aeon-7"
+body_change = "灵性大幅增长，柔韧性与极端环境耐受略有提升；固定异形外观原著未载。契约附带的代价与恩赐对身体的改造同时存在，自身承受力决定能接纳的力量。"
+loss_of_control = "每份借来的本领都像在催促你服从另一种习性。你把契约冲动误认成自己的愿望，继续索取新能力；契约代价与提供者污染挤垮身体和人格，最终变成拼接着异样表现的怪物，或被意志牵引的傀儡。"
+practices = ["eternal-aeon-7-p1", "eternal-aeon-7-p2", "eternal-aeon-7-p3"]
+unknown = ["配方", "仪式"]
+sources = ["作者公众号《宿命之环途径》2025-03-17：https://mp.weixin.qq.com/s/vkLz05HqMI2z6yMF0_E5gg；中文存档：https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22The_Circle_of_Inevitability_Pathway%22", "《宿命之环》第36—37、87、152章：祈祷授予、可收回的污染、身体与人格趋同、扮演提高运用。失控征兆依此通用规律结合本阶能力描写。", "第870章及正文能力索引：受契通常三约、最多五约。守则依名称深意推导。", "本阶专属授予祭品、用量与仪式原著未载；按通用祈祷结算。", "正文能力与章节索引：https://lordofthemysteries.fandom.com/wiki/Eternal_Aeon_Pathway/Abilities"]
+digestion_note = "扮演提高恩赐的运用熟练度，力量所携赐予者意志也会加深人格趋同。记得自己在扮演，并以真实生活维持自我。"
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-7-a1"
+name = "受契"
+description = "献祭对应事物，与相应生物订立契约，付出代价后各取得一种能力；通常承担三个契约，承受力允许时最多五个。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["受契", "永劫者·受契之人"]
+check_bonus = { "立约" = 12 }
+limits = "契约数量受具体能力位格、特质与代价影响。"
+use_event = "eternal-aeon-7-use"
+spirituality_cost = 8
+cooldown_days = 7
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-7-a2"
+name = "契约能力选择"
+description = "可获得的能力见于豢养小鬼、被杀后在杀人者身上重生、化身灵体、阴影埋葬与潜藏、影子替换、头痛诅咒、深渊魔花、隐身、缓慢飞行、骨头诅咒、摄魂秘法、内爆术、虚构之瓶、钢铁身躯、惨绿之箭、德拉因尔腺毒、光之化身、传送、衰弱射线、死神的召唤及诅咒。具体所得由所签契约决定。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["契约能力选择"]
+check_bonus = { "学识" = 12 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-7-a3"
+name = "身心与灵性增强"
+description = "灵性大幅提升，柔韧性和极端环境耐受略有增强，对运势的直觉也更为敏锐。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["身心与灵性增强"]
+check_bonus = { "察觉" = 12 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-7-a4"
+name = "招摄增强"
+description = "招摄之舞的影响范围扩大，可通过舞蹈强制附身的怪异生物位格提高。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["招摄增强"]
+check_bonus = { "表演" = 12 }
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-7-r1"
+meaning = "受契是接纳带有代价的关系：选取能够共同承担的能力，理解每份力量会怎样改变自己的生活。"
+hint = "三份本领都在身上，哪一种习惯属于你？"
+guess_options = ["能签下更多契约就证明承受力足够", "强力能力的收益总能抵消任何代价"]
+valid = [{ "any_tags" = ["立约", "履约"], "contexts" = ["eternal-aeon-7-清醒实践"], "results" = ["成功", "失败", "中性"] }]
+violation = [{ "any_tags" = ["立约"], "contexts" = ["eternal-aeon-7-沉入角色"] }]
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-7-r2"
+meaning = "在履约与使用借来的能力时辨认自己的意图；契约对象的习性与赐予者意志越鲜明，自我选择越要清楚。"
+hint = "它想要你做的事，恰好也是你想做的吗？"
+guess_options = ["完全顺从契约冲动能免去所有冲突", "借来的每一种性情都应成为新人格的一部分"]
+valid = [{ "any_tags" = ["确认自我"], "contexts" = ["eternal-aeon-7-清醒实践"], "results" = ["成功", "失败", "中性"] }]
+violation = [{ "any_tags" = ["立约"], "contexts" = ["eternal-aeon-7-沉入角色"] }]
+
+[[pathways.sequences]]
+number = 6
+name = "苦修士"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+formula = "eternal-aeon-6"
+body_change = "灵性与极端天气耐受进一步增强。释放积压的力量时身体短暂巨型化，力量、速度与敏捷足以抗衡黎明骑士一两分钟；平时的固定异形外观原著未载。"
+loss_of_control = "积压的愤怒与欲望挤破理智，释放力量时连宣泄对象也分辨不清。你把疼痛当成赐予者赞许，把继续忍耐当成唯一生活；超过承受力后，爆发变成失去控制的暴行，身体异化，意志沦为赐予者驱动的工具。"
+practices = ["eternal-aeon-6-p1", "eternal-aeon-6-p2", "eternal-aeon-6-p3"]
+unknown = ["配方", "仪式"]
+sources = ["作者公众号《宿命之环途径》2025-03-17：https://mp.weixin.qq.com/s/vkLz05HqMI2z6yMF0_E5gg；中文存档：https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22The_Circle_of_Inevitability_Pathway%22", "《宿命之环》第36—37、87、152章：祈祷授予、可收回的污染、身体与人格趋同、扮演提高运用。失控征兆依此通用规律结合本阶能力描写。", "设计第十八篇与正文能力索引：通常六约、最多八约。守则依名称深意推导。", "本阶专属授予祭品、用量与仪式原著未载；按通用祈祷结算。", "正文能力与章节索引：https://lordofthemysteries.fandom.com/wiki/Eternal_Aeon_Pathway/Abilities"]
+digestion_note = "扮演提高恩赐的运用熟练度，力量所携赐予者意志也会加深人格趋同。记得自己在扮演，并以真实生活维持自我。"
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-6-a1"
+name = "积压"
+description = "将情绪与欲望压下积蓄，在精神、物质及神秘领域积压力量；灵性、忍耐与极端天气适应能力进一步增强，契约能力的负面影响因而更易承受。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["积压", "永劫者·苦修士"]
+check_bonus = { "意志" = 14 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-6-a2"
+name = "释放积蓄"
+description = "平时压缩储存超出常人的灵性和力量，临战释放以恢复一次灵性并短暂巨型化；力量、速度、敏捷足以与黎明骑士抗衡一两分钟。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["释放积蓄"]
+check_bonus = { "体魄" = 14 }
+limits = "爆发依赖先前积压，巨型化的这一强度可维持一两分钟。"
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-6-a3"
+name = "仪式步骤积存"
+description = "预先积存仪式步骤，临战释放，让造畜之术、驱鬼之术等仪式魔法进入实战。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["仪式步骤积存"]
+check_bonus = { "学识" = 14 }
+limits = ""
+use_event = "eternal-aeon-6-use"
+spirituality_cost = 10
+cooldown_days = 7
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-6-a4"
+name = "契约扩展"
+description = "可签契约数相较受契之人翻倍；一般能承担六个，最多八个，具体仍取决于契约特质与能力位格。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["契约扩展"]
+check_bonus = { "立约" = 14 }
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-6-r1"
+meaning = "苦修把忍耐转化为可释放的积蓄：为了明确的时刻承受、积存，并在需要时真正付出力量。"
+hint = "忍耐到了此刻，你准备把什么释放出来？"
+guess_options = ["把积蓄留得越久就越接近苦修的终点", "痛苦本身便是修行的一切成果"]
+valid = [{ "any_tags" = ["承受痛苦", "谋划"], "contexts" = ["eternal-aeon-6-清醒实践"], "results" = ["成功", "失败", "中性"] }]
+violation = [{ "any_tags" = ["威慑"], "contexts" = ["eternal-aeon-6-沉入角色"] }]
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-6-r2"
+meaning = "积压情绪时承认情绪仍属于自己，释放后回到有欲望也有牵挂的人；赐予者推崇的忍耐会悄悄吞掉这一距离。"
+hint = "压住怒意的人，还记得为何生气。"
+guess_options = ["把所有欲望永久压灭就能获得安宁", "每次爆发都交给本能决定对象"]
+valid = [{ "any_tags" = ["确认自我"], "contexts" = ["eternal-aeon-6-清醒实践"], "results" = ["成功", "失败", "中性"] }]
+violation = [{ "any_tags" = ["威慑"], "contexts" = ["eternal-aeon-6-沉入角色"] }]
+
+[[pathways.sequences]]
+number = 5
+name = "猎命师"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+formula = "eternal-aeon-5"
+body_change = "柔韧性与忍耐能力进一步增强，仪式施展更加简便；本阶固定异形外观原著未载。身体、精神或灵继续接近宿命之环，接受更多力量会加深人格偏移。"
+loss_of_control = "他人的幸运、伤亡和际遇在你眼里只剩可攫取的片段，你开始憎恨任何脱离安排的活人。窥见危险命运时，污染沿观察侵入；贪求更多片段与契约使人格偏移、身体畸变，最终失去对猎取力量的驾驭。"
+practices = ["eternal-aeon-5-p1", "eternal-aeon-5-p2", "eternal-aeon-5-p3"]
+unknown = ["配方", "仪式"]
+sources = ["作者公众号《宿命之环途径》2025-03-17：https://mp.weixin.qq.com/s/vkLz05HqMI2z6yMF0_E5gg；中文存档：https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22The_Circle_of_Inevitability_Pathway%22", "《宿命之环》第36—37、87、152章：祈祷授予、可收回的污染、身体与人格趋同、扮演提高运用。失控征兆依此通用规律结合本阶能力描写。", "第703章：越级接受会减弱命运片段积压。守则依名称深意推导。", "本阶专属授予祭品、用量与仪式原著未载；按通用祈祷结算。"]
+digestion_note = "扮演提高恩赐的运用熟练度，力量所携赐予者意志也会加深人格趋同。记得自己在扮演，并以真实生活维持自我。"
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-5-a1"
+name = "观察与猎取命运"
+description = "观察目标命运，从中猎取需要的际遇与命运片段，夺得对自己有用的命运。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["观察与猎取命运", "永劫者·猎命师"]
+check_bonus = { "狩猎" = 16 }
+limits = ""
+use_event = "eternal-aeon-5-use"
+spirituality_cost = 12
+cooldown_days = 7
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-5-a2"
+name = "交换与积压命运"
+description = "交换命运，并将猎取或交换所得的命运片段积压保存，通常可积压三个。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["交换与积压命运"]
+check_bonus = { "察觉" = 16 }
+limits = "越级接受恩赐而缺少低阶修习时，可积压片段会降至两个或一个（第703章）。"
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-5-a3"
+name = "推动命运"
+description = "推动命运朝所选方向发展，让希望出现的际遇进入现实。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["推动命运"]
+check_bonus = { "谋划" = 16 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-5-a4"
+name = "十二契约与仪式强化"
+description = "通常能承担十二个契约，忍耐力与柔韧性增强，造畜等仪式的施展步骤更加简化。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["十二契约与仪式强化"]
+check_bonus = { "学识" = 16 }
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-5-r1"
+meaning = "猎取之前辨认命运的走向与猎物，交换之后承担所得际遇；猎命师也身处被猎取的可能中。"
+hint = "伸手抓住一段命运时，你也进入了它。"
+guess_options = ["能夺来的命运都值得存下", "猎命成功就说明自己已站到命运之外"]
+valid = [{ "any_tags" = ["狩猎", "观察"], "contexts" = ["eternal-aeon-5-清醒实践"], "results" = ["成功", "失败", "中性"] }]
+violation = [{ "any_tags" = ["狩猎"], "contexts" = ["eternal-aeon-5-沉入角色"] }]
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-5-r2"
+meaning = "将命运当作力量运用，同时保留自己选择猎物的理由；承认别人的一生也有自己的重量，抵住把众生全化为猎物的沉溺。"
+hint = "那段好运原先属于谁，你为何取它？"
+guess_options = ["把所有人视为猎物才能保持专业", "以所得命运重新定义自己就能免于犹疑"]
+valid = [{ "any_tags" = ["确认自我"], "contexts" = ["eternal-aeon-5-清醒实践"], "results" = ["成功", "失败", "中性"] }]
+violation = [{ "any_tags" = ["狩猎"], "contexts" = ["eternal-aeon-5-沉入角色"] }]
+
+[[pathways.sequences]]
+number = 4
+name = "环中人"
+rank = "圣者"
+aliases = []
+evidence = "资料支持"
+formula = "eternal-aeon-4"
+body_change = "获得部分神性，可显露不完整的神话生物形态；本阶具体头颅、躯体与手臂数目原著未载。恩赐对身体的改造逐渐逼近赐予者，显露神话形态会危及低位旁观者。"
+loss_of_control = "你在回返中逐渐忘记第一次为何停留，把亲友的恐惧看作值得重复的过程。现实里的伤口与环中的记忆混成一体，不完整神话形态在失控时暴露；最后剩下的是维持回返冲动的怪物，或听候赐予者安排的空壳。"
+practices = ["eternal-aeon-4-p1", "eternal-aeon-4-p2", "eternal-aeon-4-p3"]
+unknown = ["配方", "仪式"]
+sources = ["作者公众号《宿命之环途径》2025-03-17：https://mp.weixin.qq.com/s/vkLz05HqMI2z6yMF0_E5gg；中文存档：https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22The_Circle_of_Inevitability_Pathway%22", "《宿命之环》第36—37、87、152章：祈祷授予、可收回的污染、身体与人格趋同、扮演提高运用。失控征兆依此通用规律结合本阶能力描写。", "第870、881、886章：环的触发条件、一公里范围、三至九次循环、三分钟间隔与次数用尽后的注定结局；第73章：圣者的不完整神话生物形态。守则依名称深意推导。", "本阶专属授予祭品、用量与仪式原著未载；按通用祈祷结算。", "正文能力与章节索引：https://lordofthemysteries.fandom.com/wiki/Eternal_Aeon_Pathway/Abilities"]
+digestion_note = "扮演提高恩赐的运用熟练度，力量所携赐予者意志也会加深人格趋同。记得自己在扮演，并以真实生活维持自我。"
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-4-a1"
+name = "命运之环"
+description = "围绕敌人、环境或自身创造命运循环，将所选命运纳入重复与收束。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["命运之环", "永劫者·环中人"]
+check_bonus = { "维持循环" = 18 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-4-a2"
+name = "因果之环"
+description = "让原因、过程与结果形成循环，把目标困在相互衔接的因果里。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["因果之环"]
+check_bonus = { "布置陷阱" = 18 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-4-a3"
+name = "过去与现在之环"
+description = "建立过去与现在的循环：设定一个或多个触发条件，使目标回到起始状态；对象可以是约一公里范围的环境、单个个体或自身，以自身为对象时即使被天使杀死也能回返重来。按投入的力量循环三至九次，次数用尽后由施术者从目标命运中选定的注定结局降临。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["过去与现在之环"]
+check_bonus = { "维持循环" = 18 }
+limits = "同时只能维持一个环，同类环再次制造需间隔三分钟（第886章）。"
+use_event = "eternal-aeon-4-use"
+spirituality_cost = 15
+cooldown_days = 7
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-4-r1"
+meaning = "认清自己也在环中，掌握回返条件及终点；每次重复都为所选结果承担代价。"
+hint = "环回到起点，你最初想要的结局还在吗？"
+guess_options = ["重复足够多次便会自动产生正确结局", "只要还能回返，就可以把决定永远推后"]
+valid = [{ "any_tags" = ["维持循环"], "contexts" = ["eternal-aeon-4-清醒实践"], "results" = ["成功", "失败", "中性"] }]
+violation = [{ "any_tags" = ["维持循环"], "contexts" = ["eternal-aeon-4-沉入角色"] }]
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-4-r2"
+meaning = "面对一再重演的诱惑，仍记得环外的关系与建立循环的初衷；把终结留在自己的选择里。"
+hint = "你舍不得结束的，是使命还是那一刻的快意？"
+guess_options = ["让幸福一刻不断重现就是完整的人生", "反复回返会替自己消除一切责任"]
+valid = [{ "any_tags" = ["确认自我"], "contexts" = ["eternal-aeon-4-清醒实践"], "results" = ["成功", "失败", "中性"] }]
+violation = [{ "any_tags" = ["维持循环"], "contexts" = ["eternal-aeon-4-沉入角色"] }]
+
+[[pathways.sequences]]
+number = 3
+name = "受难者"
+rank = "圣者"
+aliases = []
+evidence = "资料支持"
+formula = "eternal-aeon-3"
+body_change = "圣者的不完整神话生物形态继续发展；本阶独有外观细节原著未载。承受直接伤害的能力增强，身体、精神或灵仍随恩赐向宿命之环趋同。"
+loss_of_control = "往日饥饿、灼烧与羞辱同时袭来，眼前每张脸都成了应受苦难的目标。你一面反复设定自己平静的状态，一面渴望更多苦难来加强攻击；人格在这种饥渴中靠近赐予者，躯体失去承受力后异化，连最亲近者也被当作施苦对象。"
+practices = ["eternal-aeon-3-p1", "eternal-aeon-3-p2", "eternal-aeon-3-p3"]
+unknown = ["配方", "仪式"]
+sources = ["作者公众号《宿命之环途径》2025-03-17：https://mp.weixin.qq.com/s/vkLz05HqMI2z6yMF0_E5gg；中文存档：https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22The_Circle_of_Inevitability_Pathway%22", "《宿命之环》第36—37、87、152章：祈祷授予、可收回的污染、身体与人格趋同、扮演提高运用。失控征兆依此通用规律结合本阶能力描写。", "第73章：不完整神话生物形态。守则依名称深意推导。", "本阶专属授予祭品、用量与仪式原著未载；按通用祈祷结算。"]
+digestion_note = "扮演提高恩赐的运用熟练度，力量所携赐予者意志也会加深人格趋同。记得自己在扮演，并以真实生活维持自我。"
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-3-a1"
+name = "施予苦难"
+description = "将自身曾遭受的苦难施加给目标作为攻击，经历过什么样的苦难，决定了这种攻击的威力与表现。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["施予苦难", "永劫者·受难者"]
+check_bonus = { "威慑" = 20 }
+limits = ""
+use_event = "eternal-aeon-3-use"
+spirituality_cost = 18
+cooldown_days = 7
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-3-a2"
+name = "现在状态"
+description = "代表现在，为自己设定现在的状态，在环保持原状时对抗欲望引爆、精神冲击等侵袭。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["现在状态"]
+check_bonus = { "确认自我" = 20 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-3-a3"
+name = "受难的承受力"
+description = "对直接伤害的忍受与抵抗能力显著提升，前序列各种能力随之增强。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["受难的承受力"]
+check_bonus = { "体魄" = 20 }
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-3-r1"
+meaning = "理解自己真实受过的苦难，把它变成能够施加的力量；辨清痛苦如何造就自己，再决定让谁承受。"
+hint = "伤痕属于你，下一声惨叫由谁选择？"
+guess_options = ["受的苦越多，人生就越有意义", "把痛苦给出去便能证明自己已经痊愈"]
+valid = [{ "any_tags" = ["承受痛苦", "威慑"], "contexts" = ["eternal-aeon-3-清醒实践"], "results" = ["成功", "失败", "中性"] }]
+violation = [{ "any_tags" = ["播撒灾祸"], "contexts" = ["eternal-aeon-3-沉入角色"] }]
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-3-r2"
+meaning = "立足现在承认痛苦和欲望，设定状态时仍记得自身经历；受难是扮演的角色，自身的全部还包括活着的理由。"
+hint = "你可以稳住现在，仍需知道为了什么活下去。"
+guess_options = ["固定平静状态就能让一切经历失去意义", "只留下受害者身份才会使攻击纯粹"]
+valid = [{ "any_tags" = ["确认自我"], "contexts" = ["eternal-aeon-3-清醒实践"], "results" = ["成功", "失败", "中性"] }]
+violation = [{ "any_tags" = ["播撒灾祸"], "contexts" = ["eternal-aeon-3-沉入角色"] }]
+
+[[pathways.sequences]]
+number = 2
+name = "罪人"
+rank = "天使"
+aliases = []
+evidence = "资料支持"
+formula = "eternal-aeon-2"
+body_change = "具备完整神话生物形态，表现为两头、两身、四臂。恩赐继续改造身体与精神，向赐予者靠近；两张脸所呈现的自我感也可能被同一意志吞没。"
+loss_of_control = "记忆中的过去反复涌上当下，你把未曾发生的原因也当作亲历，无法认出自己究竟为何动手。两具身体争夺同一个姓名，又渐渐说出相同的祷词；最终神性冲垮人格，完整神话形态成为疯狂的载体。"
+practices = ["eternal-aeon-2-p1", "eternal-aeon-2-p2", "eternal-aeon-2-p3"]
+unknown = ["配方", "仪式"]
+sources = ["作者公众号《宿命之环途径》2025-03-17：https://mp.weixin.qq.com/s/vkLz05HqMI2z6yMF0_E5gg；中文存档：https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22The_Circle_of_Inevitability_Pathway%22", "《宿命之环》第36—37、87、152章：祈祷授予、可收回的污染、身体与人格趋同、扮演提高运用。失控征兆依此通用规律结合本阶能力描写。", "守则依名称深意推导。", "本阶专属授予祭品、用量与仪式原著未载；按通用祈祷结算。"]
+digestion_note = "扮演提高恩赐的运用熟练度，力量所携赐予者意志也会加深人格趋同。记得自己在扮演，并以真实生活维持自我。"
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-2-a1"
+name = "回到过去"
+description = "初步接触过去与原因权柄，使自身状态回到过去任意一个时刻，并强化原有能力。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["回到过去", "永劫者·罪人"]
+check_bonus = { "回忆历史" = 22 }
+limits = "涉及唯一性的力量需当前执掌者同意；涉及源质的过去要到永劫者层次才能触及。"
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-2-a2"
+name = "锚定罪因"
+description = "锚定目标过去的罪，推动自己想要的现在之结果出现。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["锚定罪因"]
+check_bonus = { "审判" = 22 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-2-a3"
+name = "虚假原因"
+description = "向命运长河的过去植入虚假的命运片段，短暂构造一个原因，借此影响现在的结果。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["虚假原因"]
+check_bonus = { "欺骗" = 22 }
+limits = "虚假原因会被命运长河迅速冲刷，维持时间不超过一秒。"
+use_event = "eternal-aeon-2-use"
+spirituality_cost = 20
+cooldown_days = 7
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-2-r1"
+meaning = "罪使过去与现在相连：辨明谁做过什么、谁正在承受结果，再运用原因改变当下。"
+hint = "结果如愿以后，你还能说清它的来处。"
+guess_options = ["结果有利就足以证明过去合理", "把最有用的说法植入过去就等于查明真相"]
+valid = [{ "any_tags" = ["调查", "回忆历史"], "contexts" = ["eternal-aeon-2-清醒实践"], "results" = ["成功", "失败", "中性"] }]
+violation = [{ "any_tags" = ["欺骗"], "contexts" = ["eternal-aeon-2-沉入角色"] }]
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-2-r2"
+meaning = "掌控过去时保存对自身选择的认识；回退状态与虚构原因会诱使你改写自我评价，承认自己的责任才能留住人格。"
+hint = "身体已经回到从前，做过决定的人仍是你。"
+guess_options = ["回到受伤前也就回到尚未负责的人", "反复造出有利原因便能获得清白的自我"]
+valid = [{ "any_tags" = ["确认自我"], "contexts" = ["eternal-aeon-2-清醒实践"], "results" = ["成功", "失败", "中性"] }]
+violation = [{ "any_tags" = ["欺骗"], "contexts" = ["eternal-aeon-2-沉入角色"] }]
+
+[[pathways.sequences]]
+number = 1
+name = "救赎天使"
+rank = "天使"
+aliases = []
+evidence = "资料支持"
+formula = "eternal-aeon-1"
+body_change = "完整神话生物形态进一步发展为三头、三身、六臂的巨人，三具身体尚未连成不断循环的圆；救赎本能随力量出现，自身意愿与赐予者意志越来越难分。"
+loss_of_control = "救赎的冲动侵占每一次选择，你开始替所有人宣布他们应当到达的结局。三颗头颅以不同语气说出同一个意志，昔日牵挂变成固定命运的工具；越过临界后，你作为一个人消失，只剩执行赐予者意志的天使。"
+practices = ["eternal-aeon-1-p1", "eternal-aeon-1-p2", "eternal-aeon-1-p3"]
+unknown = ["配方", "仪式"]
+sources = ["作者公众号《宿命之环途径》2025-03-17：https://mp.weixin.qq.com/s/vkLz05HqMI2z6yMF0_E5gg；中文存档：https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22The_Circle_of_Inevitability_Pathway%22", "《宿命之环》第36—37、87、152章：祈祷授予、可收回的污染、身体与人格趋同、扮演提高运用。失控征兆依此通用规律结合本阶能力描写。", "守则依名称深意推导。", "本阶专属授予祭品、用量与仪式原著未载；按通用祈祷结算。"]
+digestion_note = "扮演提高恩赐的运用熟练度，力量所携赐予者意志也会加深人格趋同。记得自己在扮演，并以真实生活维持自我。"
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-1-a1"
+name = "开出命运支流"
+description = "初步掌控未来与结果，在注定的命运中创造新的可能，开出一条新的命运支流。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["开出命运支流", "永劫者·救赎天使"]
+check_bonus = { "救援" = 24 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-1-a2"
+name = "固定命运"
+description = "直接把目标命运固定到某条支流，指定结果出现，越过对过去与原因的依赖。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["固定命运"]
+check_bonus = { "执行规则" = 24 }
+limits = "目标位格高于自身时，容易遭受反噬。"
+use_event = "eternal-aeon-1-use"
+spirituality_cost = 25
+cooldown_days = 7
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-1-a3"
+name = "救赎本能"
+description = "随力量获得救赎本能，倾向于为注定的结局开辟新的可能；此本能也参与塑造受赐者的人格。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["救赎本能"]
+check_bonus = { "察觉" = 24 }
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-1-r1"
+meaning = "救赎是在注定之中开辟仍可抵达的可能，再承担把目标引向某种结果的选择。"
+hint = "有了新支流以后，谁来决定它通向哪里？"
+guess_options = ["让所有人归于同一结局才是最大的救赎", "选择风险最低的支流就完成了全部责任"]
+valid = [{ "any_tags" = ["救援", "回应愿望"], "contexts" = ["eternal-aeon-1-清醒实践"], "results" = ["成功", "失败", "中性"] }]
+violation = [{ "any_tags" = ["征服"], "contexts" = ["eternal-aeon-1-沉入角色"] }]
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-1-r2"
+meaning = "辨认救赎本能与自己的愿望，保留被救者和自身仍是活人的认识；赐予者的镜像会以最悦耳的救赎之名取代选择。"
+hint = "本能催你伸手，那个人想走向哪里？"
+guess_options = ["获救者的未来应永久交由救赎者安排", "把个人意愿全部交给本能才算无私"]
+valid = [{ "any_tags" = ["确认自我"], "contexts" = ["eternal-aeon-1-清醒实践"], "results" = ["成功", "失败", "中性"] }]
+violation = [{ "any_tags" = ["征服"], "contexts" = ["eternal-aeon-1-沉入角色"] }]
+
+[[pathways.sequences]]
+number = 0
+name = "永劫者"
+rank = "真神"
+aliases = []
+evidence = "资料支持"
+formula = "eternal-aeon-0"
+body_change = "银黑色巨人的三颗头颅、三具身体与六条手臂显现，三身组成循环的圆环；这是永劫者层次的神话生物形态。短暂恩赐中的身体与精神仍受宿命之环意志牵引。"
+loss_of_control = "过去的记忆、当下的感受与未来的冲动挤进同一个念头。你把每个人都看作待归位的因果，自己的姓名也失去意义；承受力崩溃时，循环的神话躯体失去人格统合，最终成为疯狂的怪物或宿命之环的傀儡。"
+practices = ["eternal-aeon-0-p1", "eternal-aeon-0-p2", "eternal-aeon-0-p3"]
+unknown = ["配方", "仪式"]
+sources = ["作者公众号《宿命之环途径》2025-03-17：https://mp.weixin.qq.com/s/vkLz05HqMI2z6yMF0_E5gg；中文存档：https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22The_Circle_of_Inevitability_Pathway%22", "《宿命之环》第36—37、87、152章：祈祷授予、可收回的污染、身体与人格趋同、扮演提高运用。失控征兆依此通用规律结合本阶能力描写。", "设计第十八篇；作者衰败君王帖第12问：序列零恩赐短暂授予，统一持续时长原著未载。", "本阶专属授予祭品、用量与仪式原著未载；按通用祈祷结算。"]
+digestion_note = "神性短暂授予，结束后回落原有层级；实践聚焦权柄运用与维持自我。"
+rules = []
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-0-a1"
+name = "轮回与宿命"
+description = "执掌轮回与宿命权柄，使过去、现在和未来作为整体受到掌控。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["轮回与宿命", "永劫者·永劫者"]
+check_bonus = { "借用权柄" = 26 }
+limits = ""
+use_event = "eternal-aeon-0-use"
+spirituality_cost = 30
+cooldown_days = 3
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-0-a2"
+name = "因果一体"
+description = "将原因、过程与结果作为一体支配，与轮回、宿命共同构成永劫者的权能；达到可触及涉及源质的过去的层次。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["因果一体"]
+check_bonus = { "借用权柄" = 26 }
+limits = ""
+use_event = "eternal-aeon-0-use"
+spirituality_cost = 30
+cooldown_days = 3
+
+[[formulas]]
+id = "eternal-aeon-9"
+pathway = "eternal-aeon"
+sequence = 9
+kind = "授权规程"
+recorded = true
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-sinners" }, { "kind" = "组织兑换", "target" = "faction-suffering-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+ritual = "eternal-aeon-9-prayer"
+note = "《宿命之环》第61章：宿命领域祈祷可用灰琥珀、郁金香、丁香、鹿麝香，任选两种制蜡烛，其余两种以草药、精油或提取液参与；含灰琥珀的香水可作精油。四种材料的具体用量原著未载。卢米安以胸口约五毫升血混入蜡烛材料、神位只放这一支蜡烛、唤醒象征以指向体内封印力量，是正文中的特定仪式变体。"
+lethal_failure = true
+
+[[formulas]]
+id = "eternal-aeon-8"
+pathway = "eternal-aeon"
+sequence = 8
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-sinners" }, { "kind" = "组织兑换", "target" = "faction-suffering-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "本阶专属祭品、用量与授予仪式原著未载。依已建立的尊名指向请求本层力量，按通用祈祷结算。"
+lethal_failure = true
+
+[[formulas]]
+id = "eternal-aeon-7"
+pathway = "eternal-aeon"
+sequence = 7
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-sinners" }, { "kind" = "组织兑换", "target" = "faction-suffering-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "本阶专属祭品、用量与授予仪式原著未载。依已建立的尊名指向请求本层力量，按通用祈祷结算。"
+lethal_failure = true
+
+[[formulas]]
+id = "eternal-aeon-6"
+pathway = "eternal-aeon"
+sequence = 6
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-sinners" }, { "kind" = "组织兑换", "target" = "faction-suffering-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "本阶专属祭品、用量与授予仪式原著未载。依已建立的尊名指向请求本层力量，按通用祈祷结算。"
+lethal_failure = true
+
+[[formulas]]
+id = "eternal-aeon-5"
+pathway = "eternal-aeon"
+sequence = 5
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-sinners" }, { "kind" = "组织兑换", "target" = "faction-suffering-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "本阶专属祭品、用量与授予仪式原著未载。依已建立的尊名指向请求本层力量，按通用祈祷结算。"
+lethal_failure = true
+
+[[formulas]]
+id = "eternal-aeon-4"
+pathway = "eternal-aeon"
+sequence = 4
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-sinners" }, { "kind" = "组织兑换", "target" = "faction-suffering-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "本阶专属祭品、用量与授予仪式原著未载。依已建立的尊名指向请求本层力量，按通用祈祷结算。"
+lethal_failure = true
+
+[[formulas]]
+id = "eternal-aeon-3"
+pathway = "eternal-aeon"
+sequence = 3
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-sinners" }, { "kind" = "组织兑换", "target" = "faction-suffering-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "本阶专属祭品、用量与授予仪式原著未载。依已建立的尊名指向请求本层力量，按通用祈祷结算。"
+lethal_failure = true
+
+[[formulas]]
+id = "eternal-aeon-2"
+pathway = "eternal-aeon"
+sequence = 2
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-sinners" }, { "kind" = "组织兑换", "target" = "faction-suffering-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "本阶专属祭品、用量与授予仪式原著未载。依已建立的尊名指向请求本层力量，按通用祈祷结算。"
+lethal_failure = true
+
+[[formulas]]
+id = "eternal-aeon-1"
+pathway = "eternal-aeon"
+sequence = 1
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-sinners" }, { "kind" = "组织兑换", "target" = "faction-suffering-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "本阶专属祭品、用量与授予仪式原著未载。依已建立的尊名指向请求本层力量，按通用祈祷结算。每条途径序列一恩赐通常最多授出两份，实际余量由引擎记录。"
+lethal_failure = true
+
+[[formulas]]
+id = "eternal-aeon-0"
+pathway = "eternal-aeon"
+sequence = 0
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-sinners" }, { "kind" = "组织兑换", "target" = "faction-suffering-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "本阶专属祭品、用量与授予仪式原著未载。依已建立的尊名指向请求本层力量，按通用祈祷结算。序列零恩赐短暂授予，终止后回落原层级；统一持续时长原著未载。"
+lethal_failure = true
+
+[[projects]]
+id = "eternal-aeon-9-prayer"
+name = "宿命领域的祈祷准备"
+category = "晋升仪式"
+pathway = "eternal-aeon"
+description = "据《宿命之环》第61章准备对应宿命领域的材料，以尊名与祈祷请求力量。力量会携带赐予者意志；第1037章说明，向不仁慈的存在祈求而祭品不足，可能崩溃、死亡或异化。"
+entry = { "flags_all" = ["eternal-aeon-已识祈祷指向"] }
+repeatable = true
+success = [{ "knowledge" = { "eternal-aeon-9" = "已验证" } }]
+
+[[projects.stages]]
+name = "准备宿命领域的材料"
+days = 1
+text = "从灰琥珀、郁金香、丁香、鹿麝香中选两种制蜡烛，另两种以草药、精油或提取液参与；含灰琥珀的香水也可按精油使用。具体用量原著未载。灰琥珀与鹿麝香在黑市上常被掺假，摊主也会留意谁在成套收购祭祀用料。"
+upfront = { "cash" = 96 }
+check = { "main" = "察觉", "difficulty" = 38 }
+failure = [{ "stats" = { "现金" = -40 }, "heat" = 2 }]
+
+[[projects.stages]]
+name = "确认尊名与祈祷指向"
+days = 1
+text = "以永恒轮回、注定命运、原因结果过程与过去现在未来所构成的尊名指向宿命之环，准备请求舞蹈家层级的恩赐。卢米安的血液与体内封印指向属于其个人仪式变体。念诵尊名时灵性会被另一端的注视牵动，心神一乱，回应便先落在精神上。"
+upfront = { "spirituality" = 5 }
+check = { "main" = "意志", "difficulty" = 40 }
+failure = [{ "stats" = { "生命" = -5, "失控负荷" = 60 }, "pollution" = { "宿命之环" = 1 } }]
+
+[[events]]
+id = "eternal-aeon-9-p1"
+title = "雨夜的祭舞"
+text = "暴雨把露天舞台变成泥塘，棚下挤着避雨的观众。有人愿出双倍报酬，要你继续那支已让风声发生变化的舞；你也感到，一种陌生的节拍正试着接管膝踝。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 9
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 9, "abilities_any" = ["永劫者·舞蹈家"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "踩稳湿滑的台沿，以自己的节奏调动自然力量，完成约定的舞段后收势。"
+cost = { "spirituality" = 6 }
+risk = "失败会负伤、损失现金，增加失控负荷与提供者污染。"
+lethal = false
+check = { "main" = "身手", "difficulty" = 42 }
+facts = [{ "tags" = ["表演", "确认自我"], "cluster" = "eternal-aeon-9-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["eternal-aeon-9-清醒实践"] }]
+success = { "text" = "雨幕中的风随舞姿偏转，棚布重新张起。你在喝彩里收住脚步，领到酬金，也记住自己曾经想继续跳下去的冲动。", "effects" = [{ "stats" = { "现金" = 48 } }] }
+failure = { "text" = "转身时脚下一滑，自然力量失去引导，棚架撞伤肩膀。观众散去，雇主扣下了修棚费用；那支舞仍在耳内催促。", "effects" = [{ "stats" = { "生命" = -8, "现金" = -24, "失控负荷" = 90 }, "pollution" = { "宿命之环" = 1 } }] }
+
+[[events.choices]]
+text = "出钱请乐手改用熟悉曲调，放弃祭舞，以普通舞技撑完演出。"
+cost = { "cash" = 24 }
+risk = "付乐手加班费，只拿原定酬金，放弃双倍报酬，也放过这次修习祭舞的机会。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "eternal-aeon-9-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["eternal-aeon-9-清醒实践"] }]
+success = { "text" = "熟悉的旋律让你找回自己的动作。雨水依旧，你付清乐手加班的钱，只拿到原定报酬。", "effects" = [{ "stats" = { "人性" = 1, "现金" = 24 } }] }
+
+[[events.choices]]
+text = "让陌生节拍带你跳到观众倾尽钱袋。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["表演"], "cluster" = "eternal-aeon-9-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["eternal-aeon-9-沉入角色"] }]
+success = { "text" = "舞步越来越轻松，投来的钱堆满帽子。你忘了原先约定的曲终，散场后双脚仍照着那个节拍抽动。", "effects" = [{ "stats" = { "现金" = 144, "失控负荷" = 120, "沉溺" = 4, "人性" = -2 }, "pollution" = { "宿命之环" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-9-p2"
+title = "门后的回应"
+text = "一户人家夜里听见死者般的脚步，愿拿出积蓄请你查明。你在门前跳起招摄之舞，周围的灵性开始向身体聚集；回应带来的本领诱人，附带的冲动也越来越清晰。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 9
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 9, "abilities_any" = ["永劫者·舞蹈家"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "保持自己选定的舞步与问题，让招摄的回应协助辨别门后的动静。"
+cost = { "spirituality" = 8 }
+risk = "失败会负伤，增加失控负荷与提供者污染。身份暴露会增加通缉热度。"
+lethal = false
+check = { "main" = "意志", "difficulty" = 48 }
+facts = [{ "tags" = ["表演", "确认自我"], "cluster" = "eternal-aeon-9-p2", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["eternal-aeon-9-清醒实践"] }]
+success = { "text" = "一种陌生的感知掠过身体，你辨出了门后徘徊的影响。你把所见说给家人，接过调查报酬，停舞后重新念了一遍自己的名字。", "effects" = [{ "stats" = { "现金" = 60 } }] }
+failure = { "text" = "回应猛地压过自身意识，你跌进门框，嘴里吐出连自己也不懂的话。家人惊逃，街口的巡查者注意到了异常。", "effects" = [{ "stats" = { "生命" = -10, "失控负荷" = 160 }, "pollution" = { "宿命之环" = 1 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "退下已开始的舞步，退回酬金，陪这一家离开房屋。"
+cost = { "cash" = 36 }
+risk = "退回酬金并垫付这家人的临时住宿，门后的脚步声原样留在屋里。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "eternal-aeon-9-p2", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["eternal-aeon-9-清醒实践"] }]
+success = { "text" = "你把钥匙交还，承担临时住宿的费用。脚步声仍留在原屋，今夜这家人与你都要在别处过夜。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+
+[[events.choices]]
+text = "主动迎合回应的冲动，以更强的异样表现索取全家的积蓄。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["表演", "威慑", "欺骗"], "cluster" = "eternal-aeon-9-p2", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["eternal-aeon-9-沉入角色"] }]
+success = { "text" = "陌生力量让房门自行震动，一家人把钱全交给你。你享受他们俯首的样子，醒来时发现自己也在模仿门后的脚步。", "effects" = [{ "stats" = { "现金" = 180, "失控负荷" = 120, "沉溺" = 4, "人性" = -2 }, "pollution" = { "宿命之环" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-9-p3"
+title = "持枪人的拍子"
+text = "夜场老板把一袋钱放在桌上，要你在舞台上替他吸引持枪追债者的注意，好让后门的人撤走。枪口随鼓点移动，你听得出射手的呼吸，也听见借来的节奏在催你靠近。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 9
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 9, "abilities_any" = ["永劫者·舞蹈家"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "用柔韧的动作错开枪口，自己决定每一次停顿，为后门争取时间。"
+cost = { "spirituality" = 5 }
+risk = "失败会负伤，增加失控负荷与提供者污染。身份暴露会增加通缉热度。"
+lethal = false
+check = { "main" = "身手", "difficulty" = 50 }
+facts = [{ "tags" = ["表演", "确认自我"], "cluster" = "eternal-aeon-9-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["eternal-aeon-9-清醒实践"] }]
+success = { "text" = "你贴着台沿折身，枪声落在空拍上。后门终于合拢，你带着擦伤领走约定报酬；决定何时落幕的人依然是你。", "effects" = [{ "stats" = { "现金" = 84, "生命" = -3 } }] }
+failure = { "text" = "你错估了停顿，子弹撕开腰侧，后门的脚步也暴露了。追债者记住了你的脸，老板只肯付一半钱。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 140, "现金" = 42 }, "pollution" = { "宿命之环" = 1 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "用酬金换取一次停火谈判，把撤离的人交给街上的公共视线保护。"
+cost = { "cash" = 72 }
+risk = "赔出整场演出的收入换取停火，老板会记恨隐蔽路线因此暴露。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "eternal-aeon-9-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["eternal-aeon-9-清醒实践"] }]
+success = { "text" = "你赔出了这场演出的收入，换到众人从正门离开的时间。老板恼怒于失去隐蔽，你保住了自己的选择。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+
+[[events.choices]]
+text = "把枪声也当作伴奏，沉浸在逼近死亡的喝彩里。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["表演"], "cluster" = "eternal-aeon-9-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["eternal-aeon-9-沉入角色"] }]
+success = { "text" = "惊险的动作征服了全场，老板另给了一笔赏钱。即使众人安全离去，你仍渴望枪口再响一次，平常的舞已难让你满足。", "effects" = [{ "stats" = { "现金" = 240, "失控负荷" = 120, "沉溺" = 4, "人性" = -2 }, "pollution" = { "宿命之环" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-8-p1"
+title = "钵底的金币"
+text = "寒风里，你端着钵走过施粥处。一位富商愿供你暖房和固定薪金，只要你用运势直觉替他的生意挑选客人；昨夜的饥饿让那间屋子格外诱人。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 8
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 8, "abilities_any" = ["永劫者·托钵僧侣"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "只求足够今天食用的饭，谦卑说明所需，继续守贫的行路。"
+cost = { "spirituality" = 2 }
+risk = "失败会负伤、损失现金，增加失控负荷与提供者污染。"
+lethal = false
+check = { "main" = "体魄", "difficulty" = 43 }
+facts = [{ "tags" = ["克制欲望", "确认自我"], "cluster" = "eternal-aeon-8-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["eternal-aeon-8-清醒实践"] }]
+success = { "text" = "你接过热粥，把多出的食物留给后面的人。寒风仍刺骨，身体却逐渐适应；运势的好坏感应清晰了一些，你也记得自己为何心动。", "effects" = [{ "living_covered_days" = 1, "stats" = { "疲劳" = -3 } }] }
+failure = { "text" = "守候施粥时你判断错了体力，冻伤与高热接踵而来。你仍完成化缘，却得付出医药费，才能继续行路。", "effects" = [{ "stats" = { "生命" = -12, "现金" = -18, "失控负荷" = 70 }, "pollution" = { "宿命之环" = 1 } }] }
+
+[[events.choices]]
+text = "向富商说明粗略运势所能告诉你的事，收取一次劳务费后离开。"
+cost = { "spirituality" = 3 }
+risk = "耗费灵性判断粗略运势，取得少量路费，放弃长期供养。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "eternal-aeon-8-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["eternal-aeon-8-清醒实践"] }]
+success = { "text" = "你替他指出近日血光的征兆，得到一餐和路费。暖房的邀约仍然令人留恋，你把它看作自己的愿望而非神意。", "effects" = [{ "stats" = { "人性" = 1, "现金" = 12 } }] }
+
+[[events.choices]]
+text = "以血光预兆威吓富商，索取长期供养与大笔预付款。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["威慑"], "cluster" = "eternal-aeon-8-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["eternal-aeon-8-沉入角色"] }]
+success = { "text" = "他把钱送入钵中，许诺替你挡住追问。你开始习惯让所有人低头，口中的谦卑逐渐只剩要求别人奉献的腔调。", "effects" = [{ "stats" = { "现金" = 240, "失控负荷" = 170, "沉溺" = 5, "人性" = -2 }, "pollution" = { "宿命之环" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-8-p2"
+title = "化缘路上的恶兆"
+text = "山道前的村民拒绝让陌生人借宿，你感到前路有血光。你耐得住寒冷，却还带着一名普通旅人；对方愿拿出全部行李，让你设法为他转运。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 8
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 8, "abilities_any" = ["永劫者·托钵僧侣"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "为旅人施行转运仪式，再与村民商议以劳务换取食宿，亲自留下陪他。"
+cost = { "spirituality" = 10 }
+risk = "失败会负伤、损失现金，增加失控负荷与提供者污染。"
+lethal = false
+check = { "main" = "学识", "difficulty" = 49 }
+facts = [{ "tags" = ["协商", "确认自我"], "cluster" = "eternal-aeon-8-p2", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["eternal-aeon-8-清醒实践"] }]
+success = { "text" = "仪式结束后，那股血光感逐渐退去。你们以一夜杂活换到草铺，向主人道谢时，你记起的还是两个疲惫旅人的处境。", "effects" = [{ "living_covered_days" = 1, "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "仪式受到干扰，旅人在进村前被野兽咬伤，你为救他也伤了手。村民终于开门，医药与误工消耗了你们的路费。", "effects" = [{ "stats" = { "生命" = -16, "现金" = -30, "失控负荷" = 120 }, "pollution" = { "宿命之环" = 1 } }] }
+
+[[events.choices]]
+text = "拿自己的旅费付两人的住宿，等天亮再请人带路。"
+cost = { "cash" = 60 }
+risk = "花光旅费付两人食宿，旅人的血光仍未化解，之后几天你要饿着行路。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "eternal-aeon-8-p2", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["eternal-aeon-8-清醒实践"] }]
+success = { "text" = "你们躲过夜路，把有限的零钱交到主人手中。天亮后旅人带走行李，你独自承担接下来的饥饿。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+
+[[events.choices]]
+text = "宣称血光是拒绝施舍的惩罚，迫使村民供出食宿和财物。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["威慑"], "cluster" = "eternal-aeon-8-p2", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["eternal-aeon-8-沉入角色"] }]
+success = { "text" = "人们害怕地腾出暖屋，把食物和钱堆到你面前。你发现自己越来越喜欢代替神意开口，粗布衣下滋长的是支配的欲望。", "effects" = [{ "stats" = { "现金" = 300, "失控负荷" = 170, "沉溺" = 5, "人性" = -2 }, "pollution" = { "宿命之环" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-8-p3"
+title = "驱鬼之后的讲道"
+text = "租屋里的住户被鬼魂折磨，凑钱请你主持驱鬼仪式。人们挤在门外等着听解释；只要你把恐惧说成某种神圣安排，今晚便能收下远超化缘所需的钱。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 8
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 8, "abilities_any" = ["永劫者·托钵僧侣"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "施行驱鬼之术，向住户传授自己所信，并坦然接受一顿饭作为答谢。"
+cost = { "spirituality" = 12 }
+risk = "失败会负伤，增加失控负荷与提供者污染。"
+lethal = false
+check = { "main" = "学识", "difficulty" = 52 }
+facts = [{ "tags" = ["传授", "确认自我"], "cluster" = "eternal-aeon-8-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["eternal-aeon-8-清醒实践"] }]
+success = { "text" = "鬼魂的干扰被逐出，住户终于能够入睡。你在饭桌旁谈起守贫与行路，听见自己的声音越来越像祷词，便也讲起途中真实的饥饿与犹豫。", "effects" = [{ "living_covered_days" = 1, "stats" = { "疲劳" = -3 } }] }
+failure = { "text" = "鬼魂在驱逐时扑向主持者，灵性透支的你被掀翻在地。住户带着伤者逃出房屋，余下费用都花在临时安置上。", "effects" = [{ "stats" = { "生命" = -14, "失控负荷" = 180, "灵性" = -8 }, "pollution" = { "宿命之环" = 1 } }] }
+
+[[events.choices]]
+text = "退还部分费用，陪住户向能够处置此事的人求援。"
+cost = { "cash" = 48 }
+risk = "退还费用并出马车钱求援，鬼魂仍占着房屋，驱鬼的修习机会落空。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "eternal-aeon-8-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["eternal-aeon-8-清醒实践"] }]
+success = { "text" = "你付了马车费，鬼魂占据的房屋留待后续处置。住户虽然失望，仍愿听你说清亲历的危险。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+
+[[events.choices]]
+text = "借驱鬼后的恐惧宣告神罚，要求每户交出积蓄作为虔诚证明。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["威慑"], "cluster" = "eternal-aeon-8-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["eternal-aeon-8-沉入角色"] }]
+success = { "text" = "你收到了整袋钱，也得到一圈跪下的听众。传教越来越顺畅，你却渐渐分不清自己是在说信仰，还是享受人们的恐惧。", "effects" = [{ "stats" = { "现金" = 360, "失控负荷" = 170, "沉溺" = 5, "人性" = -2 }, "pollution" = { "宿命之环" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-7-p1"
+title = "第三份契约"
+text = "仪式中的生物愿用隐身能力与你交换一项可承受的祭献；另一道回应则展示了更强的攻击，却带来明显更重的冲动。你已承担两份契约，身后还等着需要暗中救出的囚徒。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 7
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 7, "abilities_any" = ["永劫者·受契之人"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "围绕隐身订立第三份契约，承受约定代价，把救人所需与求强的冲动分清。"
+cost = { "spirituality" = 12 }
+risk = "失败会负伤，增加失控负荷与提供者污染。"
+lethal = false
+check = { "main" = "意志", "difficulty" = 53 }
+facts = [{ "tags" = ["立约", "确认自我"], "cluster" = "eternal-aeon-7-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["eternal-aeon-7-清醒实践"] }]
+success = { "text" = "隐身的本领在契约后出现。你辨明自己的步声与陌生习性，潜入关押处救出了囚徒，领到原定酬金。", "effects" = [{ "stats" = { "现金" = 120 } }] }
+failure = { "text" = "契约回应刺入意识，陌生习性令你误判了脚步。潜入时的动静引来枪火，你负伤撤出，囚徒仍被关在里面。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 200 }, "pollution" = { "宿命之环" = 1 } }] }
+
+[[events.choices]]
+text = "中止本次订约，付钱雇人打探关押处的换岗规律。"
+cost = { "cash" = 96 }
+risk = "雇人打探要花一笔钱，错过订立隐身契约的时机，囚徒还要多关几天。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "eternal-aeon-7-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["eternal-aeon-7-清醒实践"] }]
+success = { "text" = "你错过这次取得隐身的机会，换来下一班看守的行踪。那道强大回应消退时，你仍对它恋恋不舍。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+
+[[events.choices]]
+text = "立刻接受更强的攻击能力，任由暴烈冲动替自己决定闯入方式。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["立约"], "cluster" = "eternal-aeon-7-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["eternal-aeon-7-沉入角色"] }]
+success = { "text" = "看守被突然的袭击击溃，囚徒获救，你还夺走了他们的财物。暴烈的满足感压过原先的救人动机，契约的代价也开始侵占生活。", "effects" = [{ "stats" = { "现金" = 420, "失控负荷" = 220, "沉溺" = 6, "人性" = -2 }, "pollution" = { "宿命之环" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-7-p2"
+title = "借来的脚步"
+text = "你已有缓慢飞行的契约能力，接下的一次运送要穿过被封锁的屋顶。契约代价在此刻逼迫你中途停留，同行者却许诺加钱，只要你把借来本领的冲动彻底放开。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 7
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 7, "abilities_any" = ["永劫者·受契之人"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "履行已签契约的代价，重新选择起落点，让飞行服务于自己的运送计划。"
+cost = { "spirituality" = 10 }
+risk = "失败会负伤，增加失控负荷与提供者污染。身份暴露会增加通缉热度。"
+lethal = false
+check = { "main" = "身手", "difficulty" = 56 }
+facts = [{ "tags" = ["履约", "确认自我"], "cluster" = "eternal-aeon-7-p2", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["eternal-aeon-7-清醒实践"] }]
+success = { "text" = "你从一处屋顶缓缓升起，避过街面的巡逻，在约定窗口落下。酬金落袋时，你仍记得每一次停留是自己作出的安排。", "effects" = [{ "stats" = { "现金" = 144 } }] }
+failure = { "text" = "停留时被探照灯照中，枪弹击碎脚边瓦片。你坠向屋檐，既损伤了身体，也留下被追查的踪迹。", "effects" = [{ "stats" = { "生命" = -22, "失控负荷" = 160 }, "pollution" = { "宿命之环" = 1 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "避开探照灯，改用攀爬越过屋脊，承受擦伤与延误。"
+cost = { "life" = 8 }
+risk = "攀过碎瓦会受伤，急件延误将使你失去奖金。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "eternal-aeon-7-p2", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["eternal-aeon-7-清醒实践"] }]
+success = { "text" = "你靠柔韧性贴着屋脊前进，手掌被瓦片割破。急件送到时奖金已取消，你仍认得自己决定冒险的理由。", "effects" = [{ "stats" = { "现金" = 48, "疲劳" = 12, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "再签一份带强烈习性的契约，以更多力量冲过封锁。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["立约"], "cluster" = "eternal-aeon-7-p2", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["eternal-aeon-7-沉入角色"] }]
+success = { "text" = "你赶在限时前抵达，得到额外奖金。两个契约带来的冲动彼此撕扯，连睡梦中的动作都开始变得陌生。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 220, "沉溺" = 6, "人性" = -2 }, "pollution" = { "宿命之环" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-7-p3"
+title = "挑选自己的本领"
+text = "一个中间人愿高价雇你突袭据点，你正有机会用契约取得钢铁身躯。那能补上身前防护，却也意味着另一项真实代价；对方还鼓动你一次签到承受力的极限。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 7
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 7, "abilities_any" = ["永劫者·受契之人"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "选择钢铁身躯这一份契约，承担它的代价，以明确分工加入突袭。"
+cost = { "spirituality" = 14 }
+risk = "失败会负伤、损失现金，增加失控负荷与提供者污染。"
+lethal = false
+check = { "main" = "体魄", "difficulty" = 57 }
+facts = [{ "tags" = ["立约", "确认自我"], "cluster" = "eternal-aeon-7-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["eternal-aeon-7-清醒实践"] }]
+success = { "text" = "刀锋在硬化的身体上划出刺耳声响，你守住入口，让同行者完成任务。报酬到手后，你逐一认出仍属于自己的习惯。", "effects" = [{ "stats" = { "现金" = 180 } }] }
+failure = { "text" = "你对新能力的承受尚浅，动作迟滞，敌人绕过正面防护击伤了你。突袭提前中止，中间人扣下了失败赔偿。", "effects" = [{ "stats" = { "生命" = -24, "现金" = -72, "失控负荷" = 220 }, "pollution" = { "宿命之环" = 1 } }] }
+
+[[events.choices]]
+text = "拒绝加约，支付违约赔偿，把现有能力用在撤离同行者上。"
+cost = { "cash" = 144 }
+risk = "支付违约赔偿并放弃高额酬金，雇你的中间人会记住你临阵退出。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "eternal-aeon-7-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["eternal-aeon-7-清醒实践"] }]
+success = { "text" = "你放弃了高额酬金，还赔了一笔钱。同行者从侧门撤走，你保住已有契约下勉强稳定的生活。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+
+[[events.choices]]
+text = "尽量签满强力契约，以压倒性的本领争取全部酬劳。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["立约"], "cluster" = "eternal-aeon-7-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["eternal-aeon-7-沉入角色"] }]
+success = { "text" = "据点被攻破，酬金几乎全归了你。多重习性和代价涌进日常，你开始把这种人格拥挤当作强大的证明。", "effects" = [{ "stats" = { "现金" = 600, "失控负荷" = 220, "沉溺" = 6, "人性" = -2 }, "pollution" = { "宿命之环" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-6-p1"
+title = "积蓄到破门时"
+text = "被困的人正在门后敲击，持械看守守住长廊。你已经积压了灵性与力量，释放后便有足以与黎明骑士抗衡的短暂爆发；旧日受辱的怒意也在同一处等待宣泄。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 6
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 6, "abilities_any" = ["永劫者·苦修士"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "忍住先向看守复仇的冲动，等敲击声指出位置，再释放积蓄破门。"
+cost = { "spirituality" = 8 }
+risk = "失败会负伤，增加失控负荷与提供者污染。"
+lethal = false
+check = { "main" = "体魄", "difficulty" = 58 }
+facts = [{ "tags" = ["承受痛苦", "确认自我"], "cluster" = "eternal-aeon-6-p1", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["eternal-aeon-6-清醒实践"] }]
+success = { "text" = "积压的灵性重新充盈，身体骤然巨型化，力量与速度一同爆发。你撞开门锁，护送人群穿过长廊；当积蓄耗去，你扶着墙认出自己的疲惫和愤怒。获救者把事先筹好的酬金交给你。", "effects" = [{ "stats" = { "现金" = 240, "灵性" = 20 } }] }
+failure = { "text" = "爆发的时机被对手看破，侧面火力击中尚在转身的你。门被撞开，人群却没能及时通过，血流与虚脱把你拖倒。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 240 }, "pollution" = { "宿命之环" = 1 } }] }
+
+[[events.choices]]
+text = "花钱买通守门人，保留积蓄，沿后廊领人出去。"
+cost = { "cash" = 180 }
+risk = "买通守门人花掉租屋的钱，积蓄留着未用，羞辱过你的看守毫发无损。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "eternal-aeon-6-p1", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["eternal-aeon-6-清醒实践"] }]
+success = { "text" = "你赔掉原本可用来租屋的钱，换到后廊钥匙。离开时仍听得到看守的笑声，你承认自己想报复，却把众人带回了街上。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+
+[[events.choices]]
+text = "把积压的怒意一并释放，先以巨型化痛击羞辱过你的人。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["威慑"], "cluster" = "eternal-aeon-6-p1", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["eternal-aeon-6-沉入角色"] }]
+success = { "text" = "敌人在爆发中倒下，你夺得现金与武器出售所得。救人变成顺手之事，宣泄的快感让你渴望再次积压、再次伤害。", "effects" = [{ "stats" = { "现金" = 720, "失控负荷" = 270, "沉溺" = 7, "人性" = -3 }, "pollution" = { "宿命之环" = 3 } }] }
+
+[[events]]
+id = "eternal-aeon-6-p2"
+title = "未完成的驱鬼仪式"
+text = "鬼魂会在脚步进入楼梯时发起攻击。你早已积存驱鬼仪式的前段，同行者正等你给出进门信号；有人提议把惊恐的住户也赶进去，用他们吸引袭击便可省去探路。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 6
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 6, "abilities_any" = ["永劫者·苦修士"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "确认积存的步骤，在预定位置释放仪式，把住户撤离后再完成驱逐。"
+cost = { "spirituality" = 12 }
+risk = "失败会负伤，增加失控负荷与提供者污染。"
+lethal = false
+check = { "main" = "学识", "difficulty" = 58 }
+facts = [{ "tags" = ["谋划", "确认自我"], "cluster" = "eternal-aeon-6-p2", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["eternal-aeon-6-清醒实践"] }]
+success = { "text" = "积存的仪式在狭窄楼梯间展开，鬼魂的扑击被打断。你完成驱逐，领到酬劳，也允许自己在门外发抖，而非继续把恐惧压死。", "effects" = [{ "stats" = { "现金" = 240 } }] }
+failure = { "text" = "你释放步骤时受到干扰，积存的仪式失去衔接。鬼魂扑进身侧，同行者拖你出楼，住户付的钱全耗在救治上。", "effects" = [{ "stats" = { "生命" = -22, "失控负荷" = 260 }, "pollution" = { "宿命之环" = 1 } }] }
+
+[[events.choices]]
+text = "让住户先撤出，自己付费租下临时住处，等仪式准备更充分再进楼。"
+cost = { "cash" = 144 }
+risk = "付临时住处的房钱，楼梯里的鬼魂仍在，驱逐要改日再冒一次险。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "eternal-aeon-6-p2", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["eternal-aeon-6-清醒实践"] }]
+success = { "text" = "你们熬过了一夜，楼梯里的威胁仍然存在。你付出房钱与时机，也给自己留出了面对恐惧的时间。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+
+[[events.choices]]
+text = "威逼住户充当诱饵，把积存的仪式留给最有利的出手时机。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["威慑"], "cluster" = "eternal-aeon-6-p2", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["eternal-aeon-6-沉入角色"] }]
+success = { "text" = "鬼魂追逐人群时露出破绽，你一举驱逐它，省下支出并得到全额赏钱。惨叫声很快被你压入心底，下一次使用这种捷径已显得容易。", "effects" = [{ "stats" = { "现金" = 660, "失控负荷" = 270, "沉溺" = 7, "人性" = -3 }, "pollution" = { "宿命之环" = 3 } }] }
+
+[[events]]
+id = "eternal-aeon-6-p3"
+title = "苦修中的热汤"
+text = "长途护送终于抵达有人烟的驿舍，你仍把饥饿、疲惫与对同行者的愤怒积压着。委托人愿加钱请你通宵赶路，另一位旅人却为你递来热汤，问起你离家前的生活。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 6
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 6, "abilities_any" = ["永劫者·苦修士"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "承认身体和情绪的疲惫，完成这一程后停下，喝汤并说起仍在意的人。"
+cost = { "spirituality" = 4 }
+risk = "失败会负伤、损失现金，增加失控负荷与提供者污染。"
+lethal = false
+check = { "main" = "意志", "difficulty" = 54 }
+facts = [{ "tags" = ["承受痛苦", "确认自我"], "cluster" = "eternal-aeon-6-p3", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["eternal-aeon-6-清醒实践"] }]
+success = { "text" = "你放下行囊，把这一程的报酬分给同行者。积压没有消失，却重新有了可以选择的释放时机；你想起家人的语气，而非只听见忍耐的命令。", "effects" = [{ "stats" = { "现金" = 180 } }] }
+failure = { "text" = "你在交接途中终于压不住怒意，险些伤到同行者。旧伤裂开，你赔出医药费，才让众人愿意与你坐在同一张桌边。", "effects" = [{ "stats" = { "生命" = -15, "现金" = -120, "失控负荷" = 180 }, "pollution" = { "宿命之环" = 1 } }] }
+
+[[events.choices]]
+text = "自己承担前半夜的值守，让同行者先睡，并在天亮后接受他们换班。"
+cost = { "life" = 5 }
+risk = "继续劳作会牵动旧伤，放弃通宵赶路的加薪。"
+facts = [{ "tags" = ["承受痛苦", "确认自我"], "cluster" = "eternal-aeon-6-p3", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["eternal-aeon-6-清醒实践"] }]
+success = { "text" = "伤口隐痛着，你熬过半夜，把积压的怨气说给来换班的人听。对方接过行囊，你终于能够睡下，加付的那笔钱也随赶路机会一同错过。", "effects" = [{ "stats" = { "疲劳" = 12, "人性" = 2 } }] }
+
+[[events.choices]]
+text = "用积压维持冷硬，以惩罚威逼同行者赶完下一程，独占加付的酬劳。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["威慑"], "cluster" = "eternal-aeon-6-p3", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["eternal-aeon-6-沉入角色"] }]
+success = { "text" = "队伍在你的威吓下连夜出发，你拿到了双倍报酬。别人眼中的你像一具只会前进的器械，你却把这当成修行的成就。", "effects" = [{ "stats" = { "现金" = 540, "失控负荷" = 270, "沉溺" = 7, "人性" = -3 }, "pollution" = { "宿命之环" = 3 } }] }
+
+[[events]]
+id = "eternal-aeon-5-p1"
+title = "枪口前的幸运"
+text = "受雇追击的枪手总在最后一刻躲开致命袭击，你从他的命运中看见一段能救命的际遇。旁边逃命的普通人也有一段好命，取得它会容易得多。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 5
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 5, "abilities_any" = ["永劫者·猎命师"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "观察枪手的命运，猎取决定其逃脱的片段，亲自承担接近他的风险。"
+cost = { "spirituality" = 15 }
+risk = "失败会负伤，增加失控负荷与提供者污染。"
+lethal = false
+check = { "main" = "察觉", "difficulty" = 62 }
+facts = [{ "tags" = ["观察", "狩猎", "确认自我"], "cluster" = "eternal-aeon-5-p1", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["eternal-aeon-5-清醒实践"] }]
+success = { "text" = "你抓住那段际遇，枪手的退路在下一刻闭合。你拿到追捕报酬，积压下可用的命运，也记住自己曾想对旁人下手。", "effects" = [{ "stats" = { "现金" = 420 } }] }
+failure = { "text" = "命运深处的一幅危险景象迎面展开，你在眩晕中错失出手时机。枪手打伤你后逃脱，窥见的内容仍在脑内反复闪回。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 320 }, "pollution" = { "宿命之环" = 1 } }] }
+
+[[events.choices]]
+text = "支付赔偿结束追击，带普通人离开交火区。"
+cost = { "cash" = 240 }
+risk = "赔付雇主的损失并放走目标，那段能救命的际遇随他一起离开。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "eternal-aeon-5-p1", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["eternal-aeon-5-清醒实践"] }]
+success = { "text" = "目标带着那段幸运消失，你失去酬金并赔付误事的钱。活着离开的普通人向你道谢，让你重新感到猎物之外还有人。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+
+[[events.choices]]
+text = "窃取逃命者的有利际遇，用最容易得到的好运保全自己并反击枪手。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["狩猎", "窃取"], "cluster" = "eternal-aeon-5-p1", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["eternal-aeon-5-沉入角色"] }]
+success = { "text" = "你凭借夺来的好运赢得追击，收下全部赏金。逃命者倒在坏运里，你越来越习惯把这种交换视为高效的取舍。", "effects" = [{ "stats" = { "现金" = 900, "失控负荷" = 320, "沉溺" = 8, "人性" = -3 }, "pollution" = { "宿命之环" = 3 } }] }
+
+[[events]]
+id = "eternal-aeon-5-p2"
+title = "三个片段的取舍"
+text = "你已准备积压命运片段，应付一场高额报酬的伏击。目标将经过的街上还有无关行人；每多猎取一份方便使用的命运，就会有一个人的生活被你卷入。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 5
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 5, "abilities_any" = ["永劫者·猎命师"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "挑出伏击真正需要的命运片段，观察它们的关联后交换、积压，并亲自承担余下危险。"
+cost = { "spirituality" = 18 }
+risk = "失败会负伤、损失现金，增加失控负荷与提供者污染。"
+lethal = false
+check = { "main" = "察觉", "difficulty" = 64 }
+facts = [{ "tags" = ["观察", "确认自我"], "cluster" = "eternal-aeon-5-p2", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["eternal-aeon-5-清醒实践"] }]
+success = { "text" = "片段在你手中各有去处，目标按被推动的命运走进伏击。你收回约定报酬，仍能说清每次选择是为谁、为何而做。", "effects" = [{ "stats" = { "现金" = 480 } }] }
+failure = { "text" = "你误判了两段际遇的交错，伏击提前暴露。目标的反击伤及你，准备付诸东流，雇主也索回了预付金。", "effects" = [{ "stats" = { "生命" = -22, "现金" = -180, "失控负荷" = 280 }, "pollution" = { "宿命之环" = 1 } }] }
+
+[[events.choices]]
+text = "用自己的有利际遇交换一名行人的受伤命运，趁街面混乱掩护众人离开。"
+cost = { "spirituality" = 22, "life" = 12 }
+risk = "承接受伤的际遇，放弃这次伏击的报酬。"
+facts = [{ "tags" = ["观察", "确认自我"], "cluster" = "eternal-aeon-5-p2", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["eternal-aeon-5-清醒实践"] }]
+success = { "text" = "伤痛沿交换的命运落到你身上，原本将受伤的人得以奔出街口。目标乘乱离开，你带着真实伤势记住自己取舍过的两段命运。", "effects" = [{ "stats" = { "人性" = 2, "疲劳" = 8 } }] }
+
+[[events.choices]]
+text = "从行人身上窃取最顺手的命运，省去危险的接近与观察。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["狩猎", "窃取"], "cluster" = "eternal-aeon-5-p2", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["eternal-aeon-5-沉入角色"] }]
+success = { "text" = "行动变得异常顺利，省下的支出和雇主的奖金都进了口袋。你开始嫌弃普通人的命运太琐碎，却又忍不住再伸手。", "effects" = [{ "stats" = { "现金" = 1080, "失控负荷" = 320, "沉溺" = 8, "人性" = -3 }, "pollution" = { "宿命之环" = 3 } }] }
+
+[[events]]
+id = "eternal-aeon-5-p3"
+title = "推向成功的那一刻"
+text = "一次交易即将失败，你看出推动命运能让关键买家及时出现。更大的诱惑就在眼前：附近一位同业正迎来翻身的机会，夺走那段命运可以让所有买卖都落入你手。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 5
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 5, "abilities_any" = ["永劫者·猎命师"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "观察交易双方的去向，推动买家与卖方相遇，并辨认自己还想夺取更多的冲动。"
+cost = { "spirituality" = 15 }
+risk = "失败会损失现金，增加失控负荷与提供者污染。身份暴露会增加通缉热度。"
+lethal = false
+check = { "main" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["观察", "确认自我"], "cluster" = "eternal-aeon-5-p3", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["eternal-aeon-5-清醒实践"] }]
+success = { "text" = "买家在街角停步，交易得以完成。你得到酬金，仍记得自己曾想夺走另一个人的一生；能力的熟练也让那种念头显得更自然。", "effects" = [{ "stats" = { "现金" = 540 } }] }
+failure = { "text" = "你推动的时机错开了真实行程，买家遭遇盘查。交易流产，对方认出你的干预，索赔并向执法者提供了描述。", "effects" = [{ "stats" = { "现金" = -300, "失控负荷" = 240 }, "pollution" = { "宿命之环" = 1 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "赔付已经耽搁的时间，亲自寻找普通买家。"
+cost = { "cash" = 240 }
+risk = "赔付耽搁并亲自找买家，利润大减，推动命运的时机就此错过。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "eternal-aeon-5-p3", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["eternal-aeon-5-清醒实践"] }]
+success = { "text" = "你花钱稳住了卖方，最后以更低利润完成交易。等待的几小时里，你不断想起那段近在咫尺的好命。", "effects" = [{ "stats" = { "人性" = 1, "现金" = 300 } }] }
+
+[[events.choices]]
+text = "窃取同业的翻身命运，把本来分散的利益全部集中到自己身上。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["狩猎", "窃取"], "cluster" = "eternal-aeon-5-p3", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["eternal-aeon-5-沉入角色"] }]
+success = { "text" = "买家接连来到你面前，收益远超原先预期。对方的落败令你生出一丝快意，你很快就能用命运的安排替自己解释它。", "effects" = [{ "stats" = { "现金" = 1320, "失控负荷" = 320, "沉溺" = 8, "人性" = -3 }, "pollution" = { "宿命之环" = 3 } }] }
+
+[[events]]
+id = "eternal-aeon-4-p1"
+title = "巷口回返的枪声"
+text = "你把一名半神追杀者困入巷口的环，触发点是他向出口迈步的动作。每轮回返都能让你重新部署撤离，但被护送的人已被同一声枪响吓得失去方向。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 4
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 4, "abilities_any" = ["永劫者·环中人"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "维持已经选定的回返条件，把每轮争取的时间用于带人撤离，完成后解除环。"
+cost = { "spirituality" = 22 }
+risk = "失败会负伤，增加失控负荷与提供者污染。"
+lethal = false
+check = { "main" = "察觉", "difficulty" = 67 }
+facts = [{ "tags" = ["维持循环", "确认自我"], "cluster" = "eternal-aeon-4-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["eternal-aeon-4-清醒实践"] }]
+success = { "text" = "追杀者再次退回枪声之前，你将最后一人送出险地。解除环时，你仍能记起第一次出手的理由，拿到的报酬带着真实的重量。", "effects" = [{ "stats" = { "现金" = 720 } }] }
+failure = { "text" = "对手识破了你利用回返的时机，攻击先落在你身上。环中的熟悉感掩盖了新伤，你倒下时，撤离队伍还留在巷内。", "effects" = [{ "stats" = { "生命" = -32, "失控负荷" = 400 }, "pollution" = { "宿命之环" = 3 } }] }
+
+[[events.choices]]
+text = "解除困住追杀者的环，转为给自己设下濒死回返的环，亲自断后。"
+cost = { "spirituality" = 30, "life" = 15 }
+risk = "改换环时会受伤，接下来的交锋由你承受。"
+facts = [{ "tags" = ["维持循环", "确认自我"], "cluster" = "eternal-aeon-4-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["eternal-aeon-4-清醒实践"] }]
+success = { "text" = "你让撤离者先走，独自接下追杀。一次濒死回返让身体恢复到设定的起点，记忆里的痛苦却仍清晰；你抓住间隙脱身，错过了领取酬金的约定。", "effects" = [{ "stats" = { "疲劳" = 15, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "一轮轮维持环，让追杀者和被护送者都学会依赖你的决定，索取更高报酬。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["维持循环", "威慑"], "cluster" = "eternal-aeon-4-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["eternal-aeon-4-沉入角色"] }]
+success = { "text" = "每次回返都加重众人的恐惧，他们同意了你的新价码。你开始舍不得让这一幕结束，因为每个人都在等待你发话。", "effects" = [{ "stats" = { "现金" = 1800, "失控负荷" = 370, "沉溺" = 9, "人性" = -3 }, "pollution" = { "宿命之环" = 3 } }] }
+
+[[events]]
+id = "eternal-aeon-4-p2"
+title = "重复的告别"
+text = "你在临战前的房屋设下环境环，离去者踏过门槛便会触发回返。亲近的人正在房里向你告别，追杀你的半神也已逼近；每次重来都能再听见那句话，也能修正一次迎敌的准备。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 4
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 4, "abilities_any" = ["永劫者·环中人"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "维持环来修正迎敌的准备，认清告别的珍贵，在选好的这一轮解除环再出门。"
+cost = { "spirituality" = 20 }
+risk = "失败会负伤，增加失控负荷与提供者污染。"
+lethal = false
+check = { "main" = "意志", "difficulty" = 66 }
+facts = [{ "tags" = ["维持循环", "确认自我"], "cluster" = "eternal-aeon-4-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["eternal-aeon-4-清醒实践"] }]
+success = { "text" = "你把回返中发现的破绽用于战斗，终于穿过封锁。那句告别留在记忆里，而非下一次重演的借口；你的伤得到了包扎。", "effects" = [{ "stats" = { "生命" = 10, "人性" = 2 } }] }
+failure = { "text" = "你在出门时犹疑，错过积累的战机。袭击撕开身体防护，既定回返也接近耗尽，你带着重伤败退。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 360 }, "pollution" = { "宿命之环" = 3 } }] }
+
+[[events.choices]]
+text = "花钱安排亲近者的退路，解除房屋里的环境环后一起转移。"
+cost = { "cash" = 480 }
+risk = "大笔旅费用来安排退路，环中修正出的战机作废，告别只能听这一次。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "eternal-aeon-4-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["eternal-aeon-4-清醒实践"] }]
+success = { "text" = "你损失了准备和大笔旅费，终于听完一次真正会结束的告别。空下来的房间让你感到难受，也让你知道自己仍在生活。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+
+[[events.choices]]
+text = "继续维持回返，反复留住这段告别，并趁机恢复状态。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["维持循环"], "cluster" = "eternal-aeon-4-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["eternal-aeon-4-沉入角色"] }]
+success = { "text" = "身体回到预设状态，熟悉的声音再次出现。你一次次得到安慰，终于连最初为何设置这个环也不愿再想。", "effects" = [{ "stats" = { "现金" = 0, "失控负荷" = 370, "沉溺" = 9, "人性" = -3, "生命" = 20, "灵性" = 10 }, "pollution" = { "宿命之环" = 3 } }] }
+
+[[events]]
+id = "eternal-aeon-4-p3"
+title = "环中的追索"
+text = "一名持有关键情报的人反复利用同一条逃跑路线。你以因果之环将他的脱逃与返回连在一起，只需耐心追索便能得到线索；黑市买家愿出高价，买下让他长期滞留的机会。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 4
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 4, "abilities_any" = ["永劫者·环中人"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "维持因果之环观察脱逃的缘由，取得所需线索后收束追索。"
+cost = { "spirituality" = 25 }
+risk = "失败会负伤、损失现金，增加失控负荷与提供者污染。"
+lethal = false
+check = { "main" = "察觉", "difficulty" = 69 }
+facts = [{ "tags" = ["维持循环", "确认自我"], "cluster" = "eternal-aeon-4-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["eternal-aeon-4-清醒实践"] }]
+success = { "text" = "一次次回返暴露了交接情报的位置。你循线拿到报酬，解除环时仍记得自己追索的是线索，而非支配一个人的快感。", "effects" = [{ "stats" = { "现金" = 900 } }] }
+failure = { "text" = "目标借环的间隙设下反击，情报交接被迫中断。你遭到伏击，买家认定你泄露行动，原有酬劳也被扣下。", "effects" = [{ "stats" = { "生命" = -28, "现金" = -360, "失控负荷" = 420 }, "pollution" = { "宿命之环" = 3 } }] }
+
+[[events.choices]]
+text = "解除环，以高价向目标购买线索，接受他可能反悔的风险。"
+cost = { "cash" = 720 }
+risk = "高价买下的线索可能被对方反悔，持续掌控他的机会就此放弃。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "eternal-aeon-4-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["eternal-aeon-4-清醒实践"] }]
+success = { "text" = "你用自己的钱换来情报，将对方送到约定出口。持续掌控他的机会从手中消失，你承担这笔交易的成本。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+
+[[events.choices]]
+text = "接受买家的高价，维持循环让目标一次次重走绝望的逃路。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["维持循环", "协商"], "cluster" = "eternal-aeon-4-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["eternal-aeon-4-沉入角色"] }]
+success = { "text" = "巨额定金落袋，目标的每次反抗都重演为失败。你开始把他痛苦的反应当成检验环是否完美的乐趣。", "effects" = [{ "stats" = { "现金" = 2400, "失控负荷" = 370, "沉溺" = 9, "人性" = -3 }, "pollution" = { "宿命之环" = 3 } }] }
+
+[[events]]
+id = "eternal-aeon-3-p1"
+title = "把灼痛交还战场"
+text = "拦路的非凡者以为伤痕累累的你已无力还击。你曾真正承受过灼烧，那份苦难如今能够成为攻击；他身后还有惊慌的随从，扩大施苦对象便能更快逼出藏匿的财物。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 3
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 3, "abilities_any" = ["永劫者·受难者"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "回忆自己承受灼烧时的疼痛，把那份苦难施加给拦路者，给撤离者争取出口。"
+cost = { "spirituality" = 24 }
+risk = "失败会负伤，增加失控负荷与提供者污染。"
+lethal = false
+check = { "main" = "意志", "difficulty" = 70 }
+facts = [{ "tags" = ["威慑", "确认自我"], "cluster" = "eternal-aeon-3-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["eternal-aeon-3-清醒实践"] }]
+success = { "text" = "火烧般的痛楚在目标身上爆发，他的攻势当场中断。你护送人群离开，接过约定的报酬，仍能认出自己的愤怒来自何处。", "effects" = [{ "stats" = { "现金" = 1080 } }] }
+failure = { "text" = "目标顶着痛苦继续攻击，你沉入旧日的灼烧记忆，错失闪避。伤口添上新的伤口，撤离者被迫绕路逃生。", "effects" = [{ "stats" = { "生命" = -38, "失控负荷" = 420 }, "pollution" = { "宿命之环" = 3 } }] }
+
+[[events.choices]]
+text = "利用增强的伤害抵抗亲自挡住通道，承受攻击，让同行者先撤。"
+cost = { "spirituality" = 18, "life" = 20 }
+risk = "直接承担伤害，保护撤离者，放弃反击与夺财。"
+facts = [{ "tags" = ["承受痛苦", "确认自我"], "cluster" = "eternal-aeon-3-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["eternal-aeon-3-清醒实践"] }]
+success = { "text" = "武器和非凡力量落在身上，你凭承受力守住片刻。最后一人撤离后，你带伤退走，仍知道这些新伤是为了什么而留下。", "effects" = [{ "stats" = { "人性" = 2, "疲劳" = 12 } }] }
+
+[[events.choices]]
+text = "向随从一并播撒经历过的痛苦，迫使整群人交出财物。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "eternal-aeon-3-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["eternal-aeon-3-沉入角色"] }]
+success = { "text" = "痛叫让队伍迅速崩溃，财物堆到你的脚下。你忽然觉得旧伤很有价值，开始渴望世上更多人也尝一遍。", "effects" = [{ "stats" = { "现金" = 2880, "失控负荷" = 420, "沉溺" = 10, "人性" = -4 }, "pollution" = { "宿命之环" = 4 } }] }
+
+[[events]]
+id = "eternal-aeon-3-p2"
+title = "被引爆的欲望"
+text = "敌人在谈判中挑起你最深的欲望，随后准备将它引爆。你身上维持的环尚未触发；你可以设定现在状态稳住自身，也可以顺着欲望把往日苦难施向整个会场。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 3
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 3, "abilities_any" = ["永劫者·受难者"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "设定清醒的现在状态抵抗冲击，承认欲望属于自己，再集中应对施术者。"
+cost = { "spirituality" = 28 }
+risk = "失败会负伤、灵性透支、损失现金，增加失控负荷与提供者污染。"
+lethal = false
+check = { "main" = "意志", "difficulty" = 72 }
+facts = [{ "tags" = ["承受痛苦", "确认自我"], "cluster" = "eternal-aeon-3-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["eternal-aeon-3-清醒实践"] }]
+success = { "text" = "精神冲击撞上被你稳定的现在，既有的环保持原状。你挺过袭击，拿回谈判押金；清醒让你记得，自己确曾渴望对方许诺的东西。", "effects" = [{ "stats" = { "现金" = 1200 } }] }
+failure = { "text" = "你设定状态时已陷入欲望，冲击撕开了防线。灵性被抽空，会场在混乱中散去，押金和身份线索都落在对手手中。", "effects" = [{ "stats" = { "生命" = -25, "灵性" = -15, "现金" = -420, "失控负荷" = 500 }, "pollution" = { "宿命之环" = 3 } }] }
+
+[[events.choices]]
+text = "继续维持现在状态，让同行者携带押金先离开，自己承担精神冲击。"
+cost = { "spirituality" = 35, "life" = 10 }
+risk = "投入更多灵性并受伤，换取同行者撤离的时间。"
+facts = [{ "tags" = ["承受痛苦", "确认自我"], "cluster" = "eternal-aeon-3-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["eternal-aeon-3-清醒实践"] }]
+success = { "text" = "你把清醒维持到最后一人离席，额角不断渗血。同行者在外面归还了一部分押金，其余被敌人扣下；你仍记得自己选择留下的原因。", "effects" = [{ "stats" = { "现金" = 240, "人性" = 1, "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "以受过的苦难报复整个会场，在恐惧中夺走押金和对方的报价。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "eternal-aeon-3-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["eternal-aeon-3-沉入角色"] }]
+success = { "text" = "一阵阵痛苦压过了谈判声，你从混乱中拿到更多钱。所有人的恐惧都像在肯定你受过的伤，报复的范围随之变得模糊。", "effects" = [{ "stats" = { "现金" = 3120, "失控负荷" = 420, "沉溺" = 10, "人性" = -4 }, "pollution" = { "宿命之环" = 4 } }] }
+
+[[events]]
+id = "eternal-aeon-3-p3"
+title = "以饥饿为兵器"
+text = "一名敌对圣者带领围困者，正在断绝街区的食物，你记得自己曾经经历的长久饥饿。把那段苦难给他们，可以击溃封锁；有人劝你也让街区里的人尝到同样痛苦，这样他们就会永远依赖你的庇护。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 3
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 3, "abilities_any" = ["永劫者·受难者"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "直面旧日饥饿，把苦难施加给封锁者，为运粮的人打开道路。"
+cost = { "spirituality" = 26 }
+risk = "失败会负伤、损失现金，增加失控负荷与提供者污染。"
+lethal = false
+check = { "main" = "意志", "difficulty" = 71 }
+facts = [{ "tags" = ["承受痛苦", "威慑", "确认自我"], "cluster" = "eternal-aeon-3-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["eternal-aeon-3-清醒实践"] }]
+success = { "text" = "衰弱与饥饿袭向封锁者，运粮车从松动的封锁中穿过。你领到酬劳，在第一碗热汤前承认自己依然害怕再度挨饿。", "effects" = [{ "stats" = { "现金" = 1440 } }] }
+failure = { "text" = "回忆中的饥饿压过对战场的判断，敌人撑着痛苦截住粮车。你在突围中受伤，空下来的粮袋提醒你失败已落到众人身上。", "effects" = [{ "stats" = { "生命" = -32, "现金" = -600, "失控负荷" = 440 }, "pollution" = { "宿命之环" = 3 } }] }
+
+[[events.choices]]
+text = "自付粮款买下另一条运输通道，承受对方的高价盘剥。"
+cost = { "cash" = 960 }
+risk = "自掏粮款付给盘剥者，预期报酬全数赔进，封锁者毫发无损。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "eternal-aeon-3-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["eternal-aeon-3-清醒实践"] }]
+success = { "text" = "这次运粮耗尽了你预期的报酬，街区仍得到食物。对方的贪婪令你愤怒，你在饭桌边承认这一点。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+
+[[events.choices]]
+text = "把饥饿苦难播向街区，以免受折磨为条件收取庇护金。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "eternal-aeon-3-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["eternal-aeon-3-沉入角色"] }]
+success = { "text" = "钱很快收齐，人们也学会在看见你时低头。饥饿从旧日伤害变成你愿意反复施加的手段，你越来越像那个俯视苦难的意志。", "effects" = [{ "stats" = { "现金" = 3600, "失控负荷" = 420, "沉溺" = 10, "人性" = -4 }, "pollution" = { "宿命之环" = 4 } }] }
+
+[[events]]
+id = "eternal-aeon-2-p1"
+title = "回到受伤以前"
+text = "与另一位天使的战斗使你的身体濒临崩溃，你能把自身状态回到过去一个健康的时刻。追击者还在逼近，而曾被你错误决定牵连的同行者，正等你说明那次决定。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 2
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 2, "abilities_any" = ["永劫者·罪人"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "选取自己确实经历过的健康状态回退，恢复后承认先前的选择并接应同行者。"
+cost = { "spirituality" = 30 }
+risk = "失败会负伤，增加失控负荷与提供者污染。"
+lethal = false
+check = { "main" = "意志", "difficulty" = 74 }
+facts = [{ "tags" = ["回忆历史", "确认自我"], "cluster" = "eternal-aeon-2-p1", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["eternal-aeon-2-清醒实践"] }]
+success = { "text" = "身体回到受伤前，血流停住，灵性重新支撑动作。你把同行者带出险地，向他说明自己作过的决定；回退的是状态，记忆中的责任仍被你认领。", "effects" = [{ "stats" = { "生命" = 30, "灵性" = 20, "人性" = 2 } }] }
+failure = { "text" = "追击者在你选定过去之前再次出手，冲击打断了回退。你拖着重伤撤离，同行者被迫另寻生路。", "effects" = [{ "stats" = { "生命" = -42, "失控负荷" = 520 }, "pollution" = { "宿命之环" = 3 } }] }
+
+[[events.choices]]
+text = "放弃此刻反击，付出携带财物换取撤退时间，接受医治。"
+cost = { "cash" = 1200 }
+risk = "交出随身财物换取撤退时间，同行者的怒气要你当面承受。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "eternal-aeon-2-p1", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["eternal-aeon-2-清醒实践"] }]
+success = { "text" = "你买到短暂的喘息，耗去了原本可供生活许久的钱。同行者听完你的说明，仍然愤怒，你留下来承受这份关系的裂痕。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+
+[[events.choices]]
+text = "回退身体后声称一切从未发生，用虚假的清白换取同行者继续效命。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "eternal-aeon-2-p1", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["eternal-aeon-2-沉入角色"] }]
+success = { "text" = "你恢复了状态，还得到同行者为你带回的报酬。谎言让继续指挥变得容易，你逐渐只愿记住那个从未犯错的自己。", "effects" = [{ "stats" = { "现金" = 4200, "失控负荷" = 470, "沉溺" = 11, "人性" = -4, "生命" = 25 }, "pollution" = { "宿命之环" = 4 } }] }
+
+[[events]]
+id = "eternal-aeon-2-p2"
+title = "过去的罪因"
+text = "一名天使层次的策划者正躲在护卫身后，过去参与的袭击给你留下了可锚定的罪。另一名无辜者恰好站在更方便的位置；把虚假的原因塞给他，能让你更快取得眼下需要的结果。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 2
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 2, "abilities_any" = ["永劫者·罪人"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "调查并锚定策划者过去的罪，推动其藏身失败的现在结果。"
+cost = { "spirituality" = 32 }
+risk = "失败会负伤，增加失控负荷与提供者污染。"
+lethal = false
+check = { "main" = "学识", "difficulty" = 77 }
+facts = [{ "tags" = ["调查", "确认自我"], "cluster" = "eternal-aeon-2-p2", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["eternal-aeon-2-清醒实践"] }]
+success = { "text" = "过去的罪与眼下藏匿相连，护卫的遮挡失去作用，你逼出了真正的策划者。酬金到账时，你仍记得判断中承担的风险。", "effects" = [{ "stats" = { "现金" = 2160 } }] }
+failure = { "text" = "你把罪与结果之间的联系判断错了，力量受阻，策划者趁机反击。身体重创之外，那段危险的过去也留下持续侵入的影像。", "effects" = [{ "stats" = { "生命" = -38, "失控负荷" = 600 }, "pollution" = { "宿命之环" = 3 } }] }
+
+[[events.choices]]
+text = "放弃这次神秘追索，付费疏散现场，再用证人与实物追查。"
+cost = { "cash" = 1440 }
+risk = "支付疏散费用并失去即时赏金，策划者得到脱身的机会。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "eternal-aeon-2-p2", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["eternal-aeon-2-清醒实践"] }]
+success = { "text" = "策划者获得了离场的机会，你失去即时赏金并承担疏散费用。留下的证人愿讲述过去，你将听取他们付出的代价。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+
+[[events.choices]]
+text = "把便利的虚假原因植向无辜者，以他承担后果的瞬间攫取收益。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "eternal-aeon-2-p2", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["eternal-aeon-2-沉入角色"] }]
+success = { "text" = "所需结果在短暂的因果错位中出现，你得到了钱和脱身机会。片段很快被冲刷，受害者的痛苦却已发生，你开始把它归咎于自己的效率需要。", "effects" = [{ "stats" = { "现金" = 4800, "失控负荷" = 470, "沉溺" = 11, "人性" = -4 }, "pollution" = { "宿命之环" = 4 } }] }
+
+[[events]]
+id = "eternal-aeon-2-p3"
+title = "不足一秒的原因"
+text = "敌人借高位力量发出的攻击已经逼近，真实过去里没有现成的救命原因。你可以向命运长河植入一个虚假片段，让眼前结果短暂偏转；行动结束后，雇主还会追问这场灾难究竟因何发生。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 2
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 2, "abilities_any" = ["永劫者·罪人"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "回忆真实处境，植入救命所需的短暂原因，在它被冲刷前行动，并如实面对自己的干预。"
+cost = { "spirituality" = 35 }
+risk = "失败会负伤，增加失控负荷与提供者污染。"
+lethal = false
+check = { "main" = "察觉", "difficulty" = 78 }
+facts = [{ "tags" = ["回忆历史", "确认自我"], "cluster" = "eternal-aeon-2-p3", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["eternal-aeon-2-清醒实践"] }]
+success = { "text" = "不到一秒的虚假原因足以让攻击错过要害，你抓住空隙完成撤离。向雇主解释时，你承认自己怎样促成结果，得到约定报酬。", "effects" = [{ "stats" = { "现金" = 2400 } }] }
+failure = { "text" = "你迟了一瞬，虚假片段已被冲刷，攻击重新沿既有因果落下。伤势重到让神话形态也开始失稳，撤离宣告失败。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "宿命之环" = 3 } }] }
+
+[[events.choices]]
+text = "先将自身状态回到战斗前，再承受追击，为撤离队伍断后。"
+cost = { "spirituality" = 42, "life" = 15 }
+risk = "回退状态后仍会受到新的攻击，且失去反击的赏金。"
+facts = [{ "tags" = ["回忆历史", "确认自我"], "cluster" = "eternal-aeon-2-p3", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["eternal-aeon-2-清醒实践"] }]
+success = { "text" = "过去的健康状态替你撑住最初一击，新的高位攻击随即留下伤口。你带队退过转角，接受雇主撤回奖金，也承认眼前这些人因自己的选择活了下来。", "effects" = [{ "stats" = { "人性" = 2, "疲劳" = 18 } }] }
+
+[[events.choices]]
+text = "趁虚假原因生效取得胜利，随后把自己的干预包装成雇主的罪，索取封口费。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "eternal-aeon-2-p3", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["eternal-aeon-2-沉入角色"] }]
+success = { "text" = "你在瞬间翻转战局，又用一套自洽的解释换来巨额封口费。真实记忆越来越碍事，编造一个更体面的自己开始变得熟练。", "effects" = [{ "stats" = { "现金" = 5400, "失控负荷" = 470, "沉溺" = 11, "人性" = -4 }, "pollution" = { "宿命之环" = 4 } }] }
+
+[[events]]
+id = "eternal-aeon-1-p1"
+title = "注定的坍塌"
+text = "敌对的高位力量笼罩一片街区，你看见拥挤建筑里的命运正汇向坍塌，时间已逼近结局。救赎本能催促你伸手，而求救者各有想去的地方；给他们开出新支流，要比直接把所有人固定成你的追随者更费心力。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 1
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 1, "abilities_any" = ["永劫者·救赎天使"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "在注定坍塌中开出能活着离开的新支流，辨认求救者的愿望后引导他们抵达。"
+cost = { "spirituality" = 40 }
+risk = "失败会负伤，增加失控负荷与提供者污染。"
+lethal = false
+check = { "main" = "意志", "difficulty" = 80 }
+facts = [{ "tags" = ["救援", "确认自我"], "cluster" = "eternal-aeon-1-p1", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["eternal-aeon-1-清醒实践"] }]
+success = { "text" = "新的可能穿过原本闭合的结局，人群终于在坍塌前散开。你听见不同方向传来的道谢，也听见心底仍催促自己替他们安排一生的冲动。一些幸存者开始在祈祷里记住你。", "effects" = [{ "stats" = { "人性" = 2 }, "anchor_people" = 12 }] }
+failure = { "text" = "敌对力量将你开出的可能重新压紧，坍塌在撤离完成前发生。灵性耗竭，你在救援中遭到重创，幸存者眼里的期待变成追问。", "effects" = [{ "stats" = { "生命" = -45, "失控负荷" = 700, "灵性" = -15 }, "pollution" = { "宿命之环" = 3 } }] }
+
+[[events.choices]]
+text = "先转移能够直接抵达的人，付出财物雇人打开外围通道。"
+cost = { "cash" = 2400 }
+risk = "雇人打开外围通道要花大笔钱，困在深处的人仍可能来不及脱身。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "eternal-aeon-1-p1", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["eternal-aeon-1-清醒实践"] }]
+success = { "text" = "财物换来运输和救治，仍有人未能及时脱困。你带着失去他们的痛苦，记住自己所做选择的边界与重量。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+
+[[events.choices]]
+text = "把众人的未来固定为追随你，以他们全部财物换取统一的获救结局。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["征服"], "cluster" = "eternal-aeon-1-p1", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["eternal-aeon-1-沉入角色"] }]
+success = { "text" = "人群得救，财物与服从一并汇到你身边。救赎本能和支配欲相互应和，你越来越难容忍有人想离开。", "effects" = [{ "stats" = { "现金" = 7200, "失控负荷" = 520, "沉溺" = 12, "人性" = -4 }, "pollution" = { "宿命之环" = 4 } }] }
+
+[[events]]
+id = "eternal-aeon-1-p2"
+title = "比自己更高的命运"
+text = "一位位格高于你的敌人正追杀盟友，你可以尝试把敌人的命运固定到偏离追击的支流。盟友愿交出丰厚报酬；救赎本能和证明自身的欲望同时催促你出手。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 1
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 1, "abilities_any" = ["永劫者·救赎天使"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "以救援为目标固定追击者的一条支流，清楚承担高位反噬的风险。"
+cost = { "spirituality" = 45 }
+risk = "固定高位目标的命运可能反噬致死。"
+lethal = true
+check = { "main" = "意志", "difficulty" = 88 }
+facts = [{ "tags" = ["救援", "确认自我"], "cluster" = "eternal-aeon-1-p2", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["eternal-aeon-1-清醒实践"] }]
+success = { "text" = "命运被强行牵入另一条支流，盟友抓到脱离追击的机会。你撑过反噬，接过酬劳时仍承认恐惧，也认出逞强曾在其中占据位置。", "effects" = [{ "stats" = { "现金" = 3600 } }] }
+failure = { "text" = "更高位的命运逆冲而来，指定的结果击碎了你的神性稳定。身体与人格在反噬中崩解，救援成为你最后一次自主选择。", "effects" = [{ "death" = "固定高位目标的命运支流时遭到反噬，身体与人格一同崩解。" }] }
+
+[[events.choices]]
+text = "为盟友开辟新的逃生支流，自己留在交锋处吸引追击者。"
+cost = { "spirituality" = 50, "life" = 25 }
+risk = "避开强行固定高位敌人的反噬，代价是亲自受创并放弃酬劳。"
+facts = [{ "tags" = ["救援", "确认自我"], "cluster" = "eternal-aeon-1-p2", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["eternal-aeon-1-清醒实践"] }]
+success = { "text" = "盟友顺着新的可能离开，你在追击中负伤，靠先前准备的退路脱身。那笔报酬落在散失的行李里，救赎的本能终于与自己选择的理由短暂重合。", "effects" = [{ "stats" = { "人性" = 2, "疲劳" = 20 } }] }
+
+[[events.choices]]
+text = "转而征服盟友的命运，以永久服从换取你为他开出的逃生支流。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["征服"], "cluster" = "eternal-aeon-1-p2", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["eternal-aeon-1-沉入角色"] }]
+success = { "text" = "你绕开最危险的对手，收下财物和追随者。救赎变成压迫获救者的理由，他的恐惧在你耳里越来越像虔诚。", "effects" = [{ "stats" = { "现金" = 8400, "失控负荷" = 520, "沉溺" = 12, "人性" = -4 }, "pollution" = { "宿命之环" = 4 } }] }
+
+[[events]]
+id = "eternal-aeon-1-p3"
+title = "被救者的另一条路"
+text = "一个曾被你救下的人请求离开你的庇护。你能在他的未来里开辟新可能，也能把他固定在最适合你的支流；追随者已经为留下他准备了丰厚献礼。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 1
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 1, "abilities_any" = ["永劫者·救赎天使"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "回应他离开的愿望，开出一条新的命运支流，让救赎本能服务于这次选择。"
+cost = { "spirituality" = 38 }
+risk = "失败会负伤，增加失控负荷与提供者污染。即使成功，也会失去追随者准备的献礼。"
+lethal = false
+check = { "main" = "意志", "difficulty" = 79 }
+facts = [{ "tags" = ["回应愿望", "确认自我"], "cluster" = "eternal-aeon-1-p3", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["eternal-aeon-1-清醒实践"] }]
+success = { "text" = "他跨出你预先看见的结局，走向另一个未来。追随者撤回了给你的献礼，却重新听见一个人的愿望，而非命运中待安放的声音。", "effects" = [{ "stats" = { "现金" = -1200, "人性" = 3 } }] }
+failure = { "text" = "你开的支流在冲突的力量下崩折，离去者受伤，追随者也开始质疑。承受反噬时，你必须面对帮助未能成功的现实。", "effects" = [{ "stats" = { "生命" = -32, "失控负荷" = 600 }, "pollution" = { "宿命之环" = 3 } }] }
+
+[[events.choices]]
+text = "付出路费和保护费用，陪他走到已经能抵达的出口。"
+cost = { "cash" = 1800 }
+risk = "替他付路费和护卫钱，追随者会收回为你准备的献礼。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "eternal-aeon-1-p3", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["eternal-aeon-1-清醒实践"] }]
+success = { "text" = "他带着旅费离开，你的追随者收回了献礼。你仍渴望看见他的未来，却暂时把目光留在眼前的告别。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+
+[[events.choices]]
+text = "固定他的命运，让他在服从中得到安全，接受追随者的全部献礼。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["征服"], "cluster" = "eternal-aeon-1-p3", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["eternal-aeon-1-沉入角色"] }]
+success = { "text" = "安全的结局落定，献礼填满库房。那人不再提起远行，你把沉默解释成满足，自己的救赎也越来越接近赐予者的镜像。", "effects" = [{ "stats" = { "现金" = 6600, "失控负荷" = 520, "沉溺" = 12, "人性" = -4 }, "pollution" = { "宿命之环" = 4 } }] }
+
+[[events]]
+id = "eternal-aeon-0-p1"
+title = "短暂神性中的回返"
+text = "宿命之环短暂授予的神性正在你体内运转，一片聚居地卷入连续灾难。过去、现在和未来在感知中成为整体，你能够以轮回权柄介入；祈祷声也在催促你把所有人的一生安排妥当。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 0
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 0, "abilities_any" = ["永劫者·永劫者"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "运用轮回权柄推动灾难中的回返与收束，把自己仍在意的人和事作为选择的理由。"
+cost = { "spirituality" = 45 }
+risk = "失败会负伤，增加失控负荷与提供者污染。"
+lethal = false
+check = { "main" = "意志", "difficulty" = 84 }
+facts = [{ "tags" = ["借用权柄", "确认自我"], "cluster" = "eternal-aeon-0-p1", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["eternal-aeon-0-清醒实践"] }]
+success = { "text" = "灾难中的过程被重新衔接，聚居地获得继续生活的未来。祈祷声涌向你，你仍记得自己接受这次短暂力量前的姓名。", "effects" = [{ "stats" = { "人性" = 1 }, "anchor_people" = 25, "region_state" = { "秩序" = 6 } }] }
+failure = { "text" = "对抗中的神性冲击撕裂了你的统合，眼前的回返失去预想的收束。灾难仍在延展，你承受重创与更深的提供者污染。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 900 }, "pollution" = { "宿命之环" = 3 } }] }
+
+[[events.choices]]
+text = "把本次力量用于眼前的撤离，付出财物安置幸存者，让他们离开灾难中心。"
+cost = { "cash" = 3600, "spirituality" = 20 }
+risk = "积蓄与灵性都用于安置幸存者，灾难的根源原样留在聚居地。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "eternal-aeon-0-p1", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["eternal-aeon-0-清醒实践"] }]
+success = { "text" = "你将人群送到可以继续走下去的道路上，耗去积蓄与灵性。那些未能救下的人仍留在记忆里，你为他们保留哀伤。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+
+[[events.choices]]
+text = "让回返围绕对自己的崇拜展开，以固定的服从换取灾难中的生路。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["征服"], "cluster" = "eternal-aeon-0-p1", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["eternal-aeon-0-沉入角色"] }]
+success = { "text" = "生路出现，献礼和祈求也不断汇集。你开始把众人的未来都视作自己意志的延伸，那个接受恩赐的人变得越来越遥远。", "effects" = [{ "stats" = { "现金" = 12000, "失控负荷" = 570, "沉溺" = 13, "人性" = -5 }, "pollution" = { "宿命之环" = 5 } }] }
+
+[[events]]
+id = "eternal-aeon-0-p2"
+title = "原因与结果之间"
+text = "一次灾难性的追杀把你与众多人的命运交织。短暂的永劫者权柄让原因、过程和结果同时呈现，你可以整体干预，也能把对自己有利的结果强加给整片人群。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 0
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 0, "abilities_any" = ["永劫者·永劫者"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "以因果一体的权柄处理追杀的来由、过程与结局，让脱险成为完整的结果。"
+cost = { "spirituality" = 48 }
+risk = "失败会负伤，增加失控负荷与提供者污染。"
+lethal = false
+check = { "main" = "意志", "difficulty" = 86 }
+facts = [{ "tags" = ["借用权柄", "确认自我"], "cluster" = "eternal-aeon-0-p2", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["eternal-aeon-0-清醒实践"] }]
+success = { "text" = "纠缠的因果在权柄下重新衔接，追杀失去原先的结局。你望着脱险者各自离开，仍能承认自己为何曾想让他们全部留下。", "effects" = [{ "stats" = { "人性" = 1 }, "region_state" = { "秩序" = 4 }, "heat" = -5 }] }
+failure = { "text" = "另一股高位力量从交织处反击，原因与结果的冲突压进你的意识。身体重创，人性被神性的自洽解释吞去一部分，追杀仍未结束。", "effects" = [{ "stats" = { "生命" = -58, "失控负荷" = 1000, "人性" = -3 }, "pollution" = { "宿命之环" = 3 } }] }
+
+[[events.choices]]
+text = "为最急迫的一群人改变眼前处境，再耗费财物安排隐蔽撤离。"
+cost = { "cash" = 4200, "spirituality" = 20 }
+risk = "巨额安置费只够救出最急迫的一群人，其余纠缠的因果原样留下。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "eternal-aeon-0-p2", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["eternal-aeon-0-清醒实践"] }]
+success = { "text" = "人群离开交锋中心，你付出大笔安置费用。余下因果仍需面对，幸存者的具体面容帮你记住为何出手。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+
+[[events.choices]]
+text = "把整片人群的得救与向你献上一切连在一起。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["征服"], "cluster" = "eternal-aeon-0-p2", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["eternal-aeon-0-沉入角色"] }]
+success = { "text" = "追杀被收束，财富与服从成了得救的一部分。你享受这种原因与结果完全合意的世界，自身的欲望也越来越像赐予者安排命运的冲动。", "effects" = [{ "stats" = { "现金" = 14400, "失控负荷" = 570, "沉溺" = 13, "人性" = -5 }, "pollution" = { "宿命之环" = 5 } }] }
+
+[[events]]
+id = "eternal-aeon-0-p3"
+title = "神性退去前的名字"
+text = "短暂授予已接近结束，过去、现在和未来仍在你眼中连成一体。一群追随者请你替他们选定命运，也愿交出所有财物；你记起自己获得神性以前曾许下的一个普通承诺。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 0
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 0, "abilities_any" = ["永劫者·永劫者"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "趁权柄仍在，为追随者开辟可以继续前行的结果，并保留履行自己承诺的选择。"
+cost = { "spirituality" = 40 }
+risk = "失败会负伤，增加失控负荷与提供者污染。"
+lethal = false
+check = { "main" = "意志", "difficulty" = 83 }
+facts = [{ "tags" = ["借用权柄", "确认自我"], "cluster" = "eternal-aeon-0-p3", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["eternal-aeon-0-清醒实践"] }]
+success = { "text" = "你完成最后一次宿命干预，追随者走向各自的道路。你把手从他们的未来移开，重新念起那个普通承诺，准备承受神性结束后的生活。", "effects" = [{ "stats" = { "人性" = 3, "沉溺" = -3 } }] }
+failure = { "text" = "你在神性与个人记忆之间失去平衡，最后一次干预遭到反冲。痛苦将两者同时拉回眼前，力量退去后仍要承受伤势与人格侵蚀。", "effects" = [{ "stats" = { "生命" = -45, "失控负荷" = 850 }, "pollution" = { "宿命之环" = 3 } }] }
+
+[[events.choices]]
+text = "在短暂神性中保住自己的姓名与记忆，主动拒收献礼，去履行对旧友的承诺。"
+cost = { "spirituality" = 25 }
+risk = "失去献礼，承受神性与个人记忆冲突的负荷。"
+facts = [{ "tags" = ["借用权柄", "确认自我"], "cluster" = "eternal-aeon-0-p3", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["eternal-aeon-0-清醒实践"] }]
+success = { "text" = "你用仍然清晰的自己完成最后一次干预，然后收回目光。献礼被带走，旧友等到的仍是那个会迟到、会道歉的人。", "effects" = [{ "stats" = { "现金" = -2400, "失控负荷" = 120, "人性" = 3, "沉溺" = -2 } }] }
+
+[[events.choices]]
+text = "在神性结束前固定众人的服从，收下全部献礼，让他们今后也围绕你生活。"
+risk = "取得眼前的收益，付出人格趋同、沉溺与失控负荷。"
+facts = [{ "tags" = ["征服"], "cluster" = "eternal-aeon-0-p3", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["eternal-aeon-0-沉入角色"] }]
+success = { "text" = "献礼涌入你的手中，未来的服从被写进命运。神性终将结束，你却越来越厌恶回到那个需要解释、等待与道歉的人。", "effects" = [{ "stats" = { "现金" = 10800, "失控负荷" = 570, "沉溺" = 13, "人性" = -5 }, "pollution" = { "宿命之环" = 5 } }] }
+
+[[events]]
+id = "eternal-aeon-9-use"
+title = "无声房间里的舞步"
+text = "一间久未使用的房里传来拖曳声，屋主愿付钱请你辨明源头。这里没有乐手，你以呼吸为节拍开始招摄，回应正在贴近身体。"
+category = "途径"
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 9, "abilities_any" = ["永劫者·舞蹈家"] }
+
+[[events.choices]]
+text = "以招摄之舞取得回应，保持意识分辨陌生感知。"
+cost = { "spirituality" = 8 }
+risk = "回应可能压制自身意识，造成伤势与污染，并引来盘查。"
+check = { "main" = "意志", "difficulty" = 46 }
+facts = [{ "tags" = ["表演"], "cluster" = "eternal-aeon-9-use", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "舞步引来的感知沿墙面延伸，你指出了异常聚集的位置。屋主付了调查报酬，你在出门时逐渐找回自己的步速。", "effects" = [{ "stats" = { "现金" = 72 } }] }
+failure = { "text" = "回应压住了呼吸，你在地板上抽搐，直到撞破额头才恢复意识。屋主逃走，调查变成街坊口中的邪教传闻。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 140 }, "pollution" = { "宿命之环" = 1 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "退还预付款，停止舞蹈并离开房间。"
+cost = { "cash" = 36 }
+risk = "退还定金，异常继续留在屋中，这次以招摄取得感知的机会失去。"
+success = { "text" = "你赔出定金，听着拖曳声留在门后。这一次取得特殊感知的机会随舞步停止而消失。", "effects" = [{ "stats" = { "疲劳" = 5 } }] }
+
+[[events]]
+id = "eternal-aeon-8-use"
+title = "车夫的转运请求"
+text = "一名车夫连遇事故，带着钱请你举行转运仪式。你粗略感到血光，仪式所需已备妥，他却催你赶在下一趟生意前完成。"
+category = "途径"
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 8, "abilities_any" = ["永劫者·托钵僧侣"] }
+
+[[events.choices]]
+text = "依仪式施行转运，再用运势直觉观察变化。"
+cost = { "spirituality" = 12 }
+risk = "仪式失序可能使灵性反冲、损伤身体，车夫的血光也将继续。"
+check = { "main" = "学识", "difficulty" = 51 }
+facts = [{ "tags" = ["观察"], "cluster" = "eternal-aeon-8-use", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "仪式完成后，逼近的血光感减轻。车夫卸下那趟急货，付钱后去修理已松动的车轮，你也恢复了疲惫的呼吸。", "effects" = [{ "stats" = { "现金" = 120 } }] }
+failure = { "text" = "你在催促下失了次序，灵性反冲，车夫的血光仍然浓重。未能完成的委托耗掉酬金，还让你卧床数日。", "effects" = [{ "stats" = { "生命" = -14, "灵性" = -8, "失控负荷" = 160 }, "pollution" = { "宿命之环" = 1 }, "heat" = 0 }] }
+
+[[events.choices]]
+text = "赔出准备费用，请车夫暂停接单。"
+cost = { "cash" = 48 }
+risk = "赔出准备费用，车夫的血光未解，转运仪式的修习落空。"
+success = { "text" = "车夫失去一趟收入，带着你的赔款离开。那股血光没有凭一句安慰就消散。", "effects" = [{ "stats" = { "疲劳" = 5 } }] }
+
+[[events]]
+id = "eternal-aeon-7-use"
+title = "隔着契约的追击"
+text = "你借已签契约获得的隐身潜入敌人的仓房。对方开始凭门扇和尘土的变化搜寻，你能借能力绕到侧后，契约附带的冲动也正干扰耐心。"
+category = "途径"
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 7, "abilities_any" = ["永劫者·受契之人"] }
+
+[[events.choices]]
+text = "以契约隐身绕过搜寻，亲自克制想立刻出手的冲动。"
+cost = { "spirituality" = 14 }
+risk = "隐身仍可能被行迹暴露；枪伤、污染与通缉热度会随失败而来。"
+check = { "main" = "身手", "difficulty" = 59 }
+facts = [{ "tags" = ["履约", "伪装"], "cluster" = "eternal-aeon-7-use", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "守卫盯着门口时，你已绕到货箱背后取回委托物。隐身和自身的判断共同完成了潜入，契约代价仍随你离开。", "effects" = [{ "stats" = { "现金" = 240 } }] }
+failure = { "text" = "浮尘暴露了你，枪弹穿过看似空无一人的角落。你负伤遁走，守卫的证言将追查引向这片街区。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 220 }, "pollution" = { "宿命之环" = 1 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "付出被扣下的预付款，放弃这次潜入。"
+cost = { "cash" = 120 }
+risk = "预付款被扣下，委托物留在仓房，隐身带来的胜算白白放弃。"
+success = { "text" = "你沿来路退走，雇主收回押金。仓门在身后锁住，隐身带来的胜算仍让你心有不甘。", "effects" = [{ "stats" = { "疲劳" = 5 } }] }
+
+[[events]]
+id = "eternal-aeon-6-use"
+title = "楼梯间的骤发仪式"
+text = "护送钱款途中，追来的怪异生物已经越过楼梯转角，你先前积存的造畜仪式尚待释放。狭窄处容不下完整准备，却正适合突然施术。"
+category = "途径"
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 6, "abilities_any" = ["永劫者·苦修士"] }
+
+[[events.choices]]
+text = "释放积存的仪式步骤，以造畜之术改变追击者的形态。"
+cost = { "spirituality" = 15 }
+risk = "积存步骤释放时可能遭袭，失败会造成骨裂般的伤势与失控负荷。"
+check = { "main" = "学识", "difficulty" = 61 }
+facts = [{ "tags" = ["谋划"], "cluster" = "eternal-aeon-6-use", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "积存的步骤在一瞬衔接，追击者的身形变成兽类，脚步在楼梯上乱成一团。你趁机脱离追击，保住随身的钱。回到委托人身边后，你领走了这次护送的报酬。", "effects" = [{ "stats" = { "现金" = 180 } }] }
+failure = { "text" = "步骤释放时受到攻击，仪式失去衔接，追击者将你撞向栏杆。胸腹传来骨裂声，积压的怒意也随之涌出。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 260 }, "pollution" = { "宿命之环" = 1 }, "heat" = 0 }] }
+
+[[events.choices]]
+text = "交出携带的钱，换取经过者帮你堵住楼梯。"
+cost = { "cash" = 180 }
+risk = "护送的钱交给路人换几息时间，报酬落空，追击者仍在身后。"
+success = { "text" = "你用财物换到了几息逃生时间，留下尚未成功施展的仪式与紧追不舍的动静。", "effects" = [{ "stats" = { "疲劳" = 5 } }] }
+
+[[events]]
+id = "eternal-aeon-5-use"
+title = "在交火间夺取际遇"
+text = "一次交火中，对手即将获得脱身的机会。你已看见那段命运，猎取它就能扭转围堵，命运深处也有令灵性刺痛的景象。"
+category = "途径"
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 5, "abilities_any" = ["永劫者·猎命师"] }
+
+[[events.choices]]
+text = "观察并猎取那段脱身际遇，用它穿过封锁。"
+cost = { "spirituality" = 18 }
+risk = "观察命运可能接触危险景象，失手时会受伤并暴露行迹。"
+check = { "main" = "察觉", "difficulty" = 65 }
+facts = [{ "tags" = ["狩猎"], "cluster" = "eternal-aeon-5-use", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "命运的片段被你握住，对手错过了接应，你在下一次枪声前越过路口。完成委托后，报酬与那份经历一同留下。", "effects" = [{ "stats" = { "现金" = 420 } }] }
+failure = { "text" = "危险景象先刺入意识，你没能握住所需片段。枪声在耳畔炸响，伤口和幻觉一起妨碍逃脱。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 340 }, "pollution" = { "宿命之环" = 1 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "赔付委托定金，沿一条更远的道路徒步撤离。"
+cost = { "cash" = 240 }
+risk = "赔付定金并徒步绕远，对手带着那段脱身的际遇离开。"
+success = { "text" = "你耗去路费和时机，对手乘机离开。未取得的那段命运仍在记忆里闪动。", "effects" = [{ "stats" = { "疲劳" = 5 } }] }
+
+[[events]]
+id = "eternal-aeon-4-use"
+title = "仓库里的召唤阵"
+text = "码头仓库里，敌对的仪式者刚完成召唤，一只怪异生物正从阵中探出肢体。你可以把整座仓库纳入过去与现在之环，以“有东西越过阵缘”为触发条件，让这里一次次回到仪式完成之前；循环会持续三至九次，次数用尽后，你从这片场所的命运里选定的结局便会降临。"
+category = "途径"
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 4, "abilities_any" = ["永劫者·环中人"] }
+
+[[events.choices]]
+text = "以仓库为对象设下环，在每次回返的间隙毁去阵图，并为循环结束选定“召唤落空”的结局。"
+cost = { "spirituality" = 24 }
+risk = "仪式者可能识破触发条件，生物出阵时首当其冲的是你；失败会重伤、加深污染并留下行迹。"
+check = { "main" = "学识", "difficulty" = 70 }
+facts = [{ "tags" = ["维持循环", "布置陷阱"], "cluster" = "eternal-aeon-4-use", "position" = "主导", "intensity" = "突破" }]
+success = { "text" = "生物第三次探出肢体时，仓库连同阵图一起退回仪式之前。你趁每轮回返刮去一处关键符号，第七轮后环收束，召唤落空的结局如期降临。悬赏这名仪式者的人把酬金交到你手里。", "effects" = [{ "stats" = { "现金" = 780 } }] }
+failure = { "text" = "仪式者察觉了回返，改用自己的血重绘阵图，绕开了触发条件。环在第四轮崩散，半截出阵的生物扑到你身上，撕开肩背。", "effects" = [{ "stats" = { "生命" = -34, "失控负荷" = 400 }, "pollution" = { "宿命之环" = 3 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "放弃设环，点燃仓库后撤到码头外。"
+risk = "纵火会引来官方调查，召唤是否完成、仪式者逃往何处都无从得知。"
+success = { "text" = "火光吞没仓库，你退到码头外。召唤究竟有没有完成，无人知晓；第二天的报纸刊出纵火案，巡查者开始挨家询问码头工人。", "effects" = [{ "stats" = { "疲劳" = 5 }, "heat" = 6 }] }
+
+[[events]]
+id = "eternal-aeon-3-use"
+title = "旧伤成为攻击"
+text = "一名敌对圣者在近处举起武器，你记起自己曾受的骨折。那不是抽象的痛苦，而是曾让你彻夜无法呼吸的经历，如今可以原样化为施向他的攻击。"
+category = "途径"
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 3, "abilities_any" = ["永劫者·受难者"] }
+
+[[events.choices]]
+text = "将经历过的骨折苦难施加给袭击者，趁其失去攻势时脱险。"
+cost = { "spirituality" = 28 }
+risk = "目标可能撑过施予的苦难反击，造成新的伤势与失控负荷。"
+check = { "main" = "意志", "difficulty" = 73 }
+facts = [{ "tags" = ["威慑"], "cluster" = "eternal-aeon-3-use", "position" = "主导", "intensity" = "突破" }]
+success = { "text" = "骨折的苦难落在目标身上，剧痛令他的动作当场扭曲，武器落在地上。你跨过它离开险处，接应者给出约定酬金，旧伤的记忆仍在胸口沉着。", "effects" = [{ "stats" = { "现金" = 1080 } }] }
+failure = { "text" = "对手撑过苦难继续攻击，回忆中的剧痛妨碍了你的闪避。新的伤势落在旧伤附近，你被迫带血撤退。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 460 }, "pollution" = { "宿命之环" = 3 }, "heat" = 0 }] }
+
+[[events.choices]]
+text = "交出随身财物，以结束争斗换取离开的机会。"
+cost = { "cash" = 720 }
+risk = "交出随身财物并承受轻蔑，那名敌对圣者日后仍可能找上门。"
+success = { "text" = "对手拿走钱，你承受着轻蔑走出巷口。那份苦难依旧属于过去，也依旧可能被你用于下一场战斗。", "effects" = [{ "stats" = { "疲劳" = 5 } }] }
+
+[[events]]
+id = "eternal-aeon-2-use"
+title = "一秒钟的许可"
+text = "一座地下库房的封印只为“早已登记的持有人”开启，库中存放着你追查已久的证物，守库人正在换岗。你可以向命运长河的过去植入一个虚假片段：你早已登记在册。它会在不足一秒内被冲刷，封印认可你的也只有这一瞬。"
+category = "途径"
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 2, "abilities_any" = ["永劫者·罪人"] }
+
+[[events.choices]]
+text = "植入虚假的登记原因，赶在它被冲刷前穿过封印，取出证物。"
+cost = { "spirituality" = 32 }
+risk = "错过不足一秒的窗口，会被封印反冲贯穿并暴露形迹。"
+check = { "main" = "察觉", "difficulty" = 79 }
+facts = [{ "tags" = ["欺骗", "利用漏洞"], "cluster" = "eternal-aeon-2-use", "position" = "主导", "intensity" = "突破" }]
+success = { "text" = "封印的光纹认出了一份并不存在的登记，门缝开合只有一瞬，你已站在库内。虚假片段随即被命运冲走，封印重新闭合，证物却已在你手中。委托人付清了赏金。", "effects" = [{ "stats" = { "现金" = 1800 } }] }
+failure = { "text" = "你迟了一瞬，虚假片段已被冲刷，封印把你认作闯入者，反冲的力量贯穿胸口。警铃响起，守库人记下了你的身形。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 600 }, "pollution" = { "宿命之环" = 3 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "放弃闯入，出钱从守库人手里买下换岗时间表，改日再来。"
+cost = { "cash" = 960 }
+risk = "买到的只是一张时间表，证物可能在这期间被转移，守库人也可能转手出卖你。"
+success = { "text" = "守库人收了钱写下时间表，眼神却频频望向门外。你离开时证物还在库里，下一次来时它是否还在，没人能担保。", "effects" = [{ "stats" = { "疲劳" = 5 }, "heat" = 2 }] }
+
+[[events]]
+id = "eternal-aeon-1-use"
+title = "追击者的既定去向"
+text = "追击者正要抵达藏身处。你看见一条使他转向别处的命运支流，能直接固定目标的去向；对方正在借来更高的力量，反噬的压力已随目光靠近。"
+category = "途径"
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 1, "abilities_any" = ["永劫者·救赎天使"] }
+
+[[events.choices]]
+text = "直接固定目标命运于转向的支流，为藏身处的人争取离开。"
+cost = { "spirituality" = 40 }
+risk = "高位力量可能反噬固定，导致重伤与人格侵蚀。"
+check = { "main" = "意志", "difficulty" = 83 }
+facts = [{ "tags" = ["救援"], "cluster" = "eternal-aeon-1-use", "position" = "主导", "intensity" = "突破" }]
+success = { "text" = "结果被你指定，追击者在抵达前改道。人们从藏身处撤离，你获得约定的酬劳，也承受那道目光留下的刺痛。", "effects" = [{ "stats" = { "现金" = 3000 } }] }
+failure = { "text" = "借来的高位力量反击了你的固定，神性在身体中翻转。你从原本指定的结果里跌落，重伤与人格侵蚀同时发生。", "effects" = [{ "stats" = { "生命" = -52, "失控负荷" = 780 }, "pollution" = { "宿命之环" = 3 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "放弃固定目标，付钱启用备用藏身处。"
+cost = { "cash" = 2400 }
+risk = "大笔财物用于启用备用藏身处，原藏身处废弃，追击者仍在搜寻。"
+success = { "text" = "转移耗去大量财物，原藏身处被迫废弃。人们带着能拿走的行李离开，你继续承受救赎本能的催促。", "effects" = [{ "stats" = { "疲劳" = 5 } }] }
+
+[[events]]
+id = "eternal-aeon-0-use"
+title = "短暂神性的抉择"
+text = "永劫者的权柄暂时贯穿你的过去、现在与未来。纷乱的祈求同时传来，你记得自己仍是接受宿命之环恩赐的人，选择将这一刻的力量用向哪里。"
+category = "途径"
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 0, "abilities_any" = ["永劫者·永劫者"] }
+
+[[events.choices]]
+text = "回应灾难中的祈求，运用轮回与宿命。"
+risk = "将进入神性对抗，可能重伤并加深污染。"
+success = { "text" = "你把注意力投向正在重复降临的灾难，听见人们呼喊着各自亲人的名字。", "next_event" = "eternal-aeon-0-p1" }
+
+[[events.choices]]
+text = "审视纠缠的追杀，以因果一体介入。"
+risk = "原因、过程与结果的冲突会反噬意识。"
+success = { "text" = "追杀的来由与尚未落定的结果同时出现，你开始选择要改变的联系。", "next_event" = "eternal-aeon-0-p2" }
+
+[[events.choices]]
+text = "在授予结束前面对追随者，也记起自己的承诺。"
+risk = "神性收束时的选择将留下真实后果。"
+success = { "text" = "一声祈求让你想起曾经答应的普通小事，权柄与那个人的面容一同来到眼前。", "next_event" = "eternal-aeon-0-p3" }
+
+[[events]]
+id = "eternal-aeon-entry"
+title = "黑市里传来的祷词"
+text = "特里尔的黑市里，一个中间人谈起信奉宿命之环的“罪人”，又说有人自称来自守贫会。他愿传授一段尊名与舞蹈家祈祷的做法，收钱以前却先问你：若力量开始改变你的想法，你还认得出自己吗？"
+category = "机遇"
+locations = ["trier"]
+condition = { "date_from" = "1353-01-01", "attributes_min" = { "学识" = 20 }, "flags_none" = ["eternal-aeon-已闻祷词"], "none_of" = [{ "boons" = ["eternal-aeon"], "abilities_any" = ["永劫者·舞蹈家"] }] }
+weight = 12
+cooldown_days = 30
+max_times = 3
+
+[[events.choices]]
+text = "支付报酬，听清尊名、祈祷与宿命领域的材料。"
+cost = { "cash" = 96 }
+risk = "接触外神知识可能受到污染，并引来官方盘查。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 42 }
+facts = [{ "tags" = ["窥秘"], "cluster" = "eternal-aeon-entry", "position" = "参与" }]
+success = { "text" = "你听清了尊名：永恒的轮回，注定的命运，原因、结果与过程的化身，过去、现在和未来的象征。他说明了灰琥珀等四种材料的安排，你掌握了请求舞蹈家恩赐的规程，也发现那段祷词已很难忘掉。", "effects" = [{ "knowledge" = { "eternal-aeon-9" = "完整未鉴定" }, "set_flags" = ["eternal-aeon-已闻祷词", "eternal-aeon-已识祈祷指向"], "pollution" = { "宿命之环" = 1 }, "unlock_projects" = ["eternal-aeon-9-prayer"] }] }
+failure = { "text" = "四段祷词在脑中重叠，你只记住材料的零碎名称。中间人带钱离开，随后赶到的巡查者记下了你在此处逗留的样貌。", "effects" = [{ "knowledge" = { "eternal-aeon-9" = "残缺" }, "stats" = { "生命" = -6, "失控负荷" = 120 }, "pollution" = { "宿命之环" = 2 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "把听到的组织名称与交易地点交给烈阳教会。"
+risk = "失去这次购买规程的机会，黑市中的接触者会记恨你。"
+facts = [{ "tags" = ["揭露"], "cluster" = "eternal-aeon-entry", "position" = "主导" }]
+success = { "text" = "教会收下线索，黑市交易点很快散去。中间人没有再来，你也失去了当面取得那份祈祷规程的机会。", "effects" = [{ "faction_trust" = { "faction-sun" = 3 }, "set_flags" = ["eternal-aeon-已闻祷词"] }] }
+
+[[events.choices]]
+text = "付一笔封口钱离开，承担错过力量的代价。"
+cost = { "cash" = 24 }
+risk = "花钱脱身，暂时失去恩赐入口。"
+success = { "text" = "中间人收钱让路，身后仍有人在低声重复那些词。你失去了这次学会祈祷的机会，零钱也比来时更少；他说过些日子还会在这条街上出现。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-prayer-knowledge"
+title = "更高层级的请求"
+text = "你已知道宿命之环确实会回应祈祷。黑市里另一名受赐者讲起从托钵僧侣直至永劫者的层级，愿教你怎样沿已知指向请求更高的力量；他也坦言，自己所知的逐层专属祭品与仪式远不完整。"
+category = "机遇"
+locations = ["trier"]
+condition = { "boons" = ["eternal-aeon"], "flags_none" = ["eternal-aeon-已知层级请求"], "abilities_any" = ["永劫者·舞蹈家"] }
+max_times = 1
+
+[[events.choices]]
+text = "以一笔咨询费换取层级名录和通用祈祷的认识。"
+cost = { "cash" = 240 }
+risk = "理解更高的恩赐会加深与提供者的联系，实际授予仍伴随危险。"
+success = { "text" = "你学会按层级向已建立的指向提出请求。对方强调恩赐中的意志、越级时的减弱，以及短暂神性终将结束；这些名字从此成为可以主动请求的力量。", "effects" = [{ "knowledge" = { "eternal-aeon-0" = "完整未鉴定", "eternal-aeon-1" = "完整未鉴定", "eternal-aeon-2" = "完整未鉴定", "eternal-aeon-3" = "完整未鉴定", "eternal-aeon-4" = "完整未鉴定", "eternal-aeon-5" = "完整未鉴定", "eternal-aeon-6" = "完整未鉴定", "eternal-aeon-7" = "完整未鉴定", "eternal-aeon-8" = "完整未鉴定" }, "set_flags" = ["eternal-aeon-已知层级请求"], "pollution" = { "宿命之环" = 1 } }] }
+
+[[events.choices]]
+text = "拒绝用钱求取捷径，继续当前层级的生活。"
+risk = "暂时失去这次了解高层祈祷的机会。"
+success = { "text" = "受赐者收起谈兴，转去寻找愿意出价的人。你仍得面对已有力量，下一层的名字留在耳边，尚未成为自己的规程。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+
+[[events]]
+id = "eternal-aeon-defiance-first"
+title = "献祭前的迟疑"
+text = "与你接触的信徒准备把一个活人交上祭坛，并邀请你协助。体内恩赐带来的亲近与服从感正在增强，你也清楚：如果毁掉这次献祭，教团和赐予者都可能察觉你的背离。"
+category = "危险"
+condition = { "boons" = ["eternal-aeon"], "flags_none" = ["eternal-aeon-毁弃献祭", "eternal-aeon-持续背离"], "abilities_any" = ["永劫者·舞蹈家"] }
+max_times = 1
+
+[[events.choices]]
+text = "解开被献祭者，亲自带他逃离，承担背离的代价。"
+cost = { "spirituality" = 8 }
+risk = "暴露身份，引来信徒报复，并留下背离赐予者的行为。"
+facts = [{ "tags" = ["救援", "确认自我"], "cluster" = "eternal-aeon-defiance-first", "position" = "主导" }]
+success = { "text" = "你把祭坛上的人带出地下房间，背后响起信徒的呼喊。恩赐还在，却像一只贴着脊背的手，让你记起力量一直带有他者的意志。", "effects" = [{ "set_flags" = ["eternal-aeon-毁弃献祭"], "stats" = { "生命" = -10, "人性" = 2 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "接受教团报酬，参加献祭。"
+risk = "以他人的死亡换取酬劳，并加深提供者污染。"
+facts = [{ "tags" = ["献祭"], "cluster" = "eternal-aeon-defiance-first", "position" = "参与" }]
+success = { "text" = "祭坛上的人死去，教团把酬金放进你的手心。身体里的力量显得更为亲近，你发现自己正在用信徒的语言解释那条生命。", "effects" = [{ "stats" = { "现金" = 360, "人性" = -6, "沉溺" = 8, "失控负荷" = 180 }, "pollution" = { "宿命之环" = 4 } }] }
+
+[[events]]
+id = "eternal-aeon-defiance-again"
+title = "再一次违背"
+text = "你曾毁弃献祭并救走祭品，如今教团找到你，要你交出获救者的藏身线索。熟悉的祈祷再次唤起服从冲动；继续保护那个人，就意味着把先前的一次拒绝变成持续的背离。"
+category = "危险"
+condition = { "boons" = ["eternal-aeon"], "flags_all" = ["eternal-aeon-毁弃献祭"], "flags_none" = ["eternal-aeon-持续背离"], "abilities_any" = ["永劫者·舞蹈家"] }
+max_times = 1
+
+[[events.choices]]
+text = "耗费自己的积蓄帮助获救者迁走，拒绝交出线索。"
+cost = { "cash" = 180 }
+risk = "再次背离后，赐予者可能收回全部永劫者恩赐。"
+facts = [{ "tags" = ["守护", "确认自我"], "cluster" = "eternal-aeon-defiance-again", "position" = "主导" }]
+success = { "text" = "获救者乘车远去，你向教团明确拒绝。力量中那股亲近感突然变得冷漠，你意识到下一次变化可能直接发生在自己体内。", "effects" = [{ "set_flags" = ["eternal-aeon-持续背离"], "stats" = { "人性" = 3 }, "heat" = 8, "schedule_event" = "eternal-aeon-revoked", "schedule_delay" = 1 }] }
+
+[[events.choices]]
+text = "交出线索，以报酬和教团的重新接纳结束冲突。"
+risk = "获救者将遭追捕，你对服从的依赖也会加深。"
+facts = [{ "tags" = ["揭露"], "cluster" = "eternal-aeon-defiance-again", "position" = "主导" }]
+success = { "text" = "教团拿走地址，把钱交给你。脊背上压迫般的感觉缓和了，你却开始回避获救者曾经看你的眼神。", "effects" = [{ "clear_flags" = ["eternal-aeon-毁弃献祭"], "stats" = { "现金" = 480, "人性" = -8, "沉溺" = 10 }, "pollution" = { "宿命之环" = 5 } }] }
+
+[[events]]
+id = "eternal-aeon-revoked"
+title = "赐予者收回了手"
+text = "在你接连毁弃献祭、拒绝交出获救者之后，体内的恩赐骤然开始退去。舞步的灵性回应、借来的命运力量都被同一个意志抽回；宿命之环正在收回祂的赐予。"
+category = "强制"
+condition = { "boons" = ["eternal-aeon"], "flags_all" = ["eternal-aeon-持续背离"], "abilities_any" = ["永劫者·舞蹈家"] }
+max_times = 1
+
+[[events.choices]]
+text = "撑住身体，记住自己选择背离的理由。"
+risk = "失去全部永劫者恩赐，并承受退去时的伤害。"
+success = { "text" = "恩赐从身体中被收回，你跪倒在地，曾经轻而易举的动作重新变得艰难。那个人已经离开，你靠这个具体的事实撑过眩晕，旧有污染仍留在身上。", "effects" = [{ "revoke_boons" = ["eternal-aeon"], "stats" = { "生命" = -18, "灵性" = -12, "失控负荷" = 160, "人性" = 2 }, "clear_flags" = ["eternal-aeon-持续背离"] }] }
+
+[[events.choices]]
+text = "在力量退去时继续跪祷，试图挽回赐予者的注视。"
+risk = "本次收回已经发生，恳求仍可能加重人格侵蚀。"
+success = { "text" = "你的祷词越来越急，赐予仍被抽回。失去的力量让你恐慌，服从的冲动却留得更深，仿佛只要把自己完全交出去就能重新得到一切。", "effects" = [{ "revoke_boons" = ["eternal-aeon"], "stats" = { "生命" = -12, "失控负荷" = 300, "沉溺" = 8, "人性" = -4 }, "pollution" = { "宿命之环" = 3 }, "clear_flags" = ["eternal-aeon-持续背离"] }] }
+
+[[compatibilities]]
+a = "eternal-aeon"
+b = "wheel-of-fortune"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表；《宿命之环》第37、72、332、1164、1175章及该篇列举的作者问答。关系描述恩赐组合的相容性。"
+
+[[compatibilities]]
+a = "eternal-aeon"
+b = "fool"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表；《宿命之环》第37、72、332、1164、1175章及该篇列举的作者问答。关系描述恩赐组合的相容性。"
+
+[[compatibilities]]
+a = "eternal-aeon"
+b = "error"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表；《宿命之环》第37、72、332、1164、1175章及该篇列举的作者问答。关系描述恩赐组合的相容性。"
+
+[[compatibilities]]
+a = "eternal-aeon"
+b = "darkness"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表；《宿命之环》第37、72、332、1164、1175章及该篇列举的作者问答。关系描述恩赐组合的相容性。"
+
+[[compatibilities]]
+a = "eternal-aeon"
+b = "death"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表；《宿命之环》第37、72、332、1164、1175章及该篇列举的作者问答。关系描述恩赐组合的相容性。"
+
+[[compatibilities]]
+a = "eternal-aeon"
+b = "twilight-giant"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表；《宿命之环》第37、72、332、1164、1175章及该篇列举的作者问答。关系描述恩赐组合的相容性。"
+
+[[compatibilities]]
+a = "eternal-aeon"
+b = "demoness"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表；《宿命之环》第37、72、332、1164、1175章及该篇列举的作者问答。关系描述恩赐组合的相容性。"
+
+[[compatibilities]]
+a = "eternal-aeon"
+b = "red-priest"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表；《宿命之环》第37、72、332、1164、1175章及该篇列举的作者问答。关系描述恩赐组合的相容性。"
+
+[[compatibilities]]
+a = "eternal-aeon"
+b = "door"
+relation = "已证实排斥"
+note = "设计第十八篇兼容表：与门不兼容；正文第332章及相关作者问答。"
+
+# 设计第十八篇还确认与永生律（eternal-edict）、第二定律（second-law）、吞尾者（tail-devourer）兼容。
+# 这三个内容包当前未装载，保留下列关系记录；对应途径恢复后可启用，避免产生悬空引用。
+# [[compatibilities]]
+# a = "eternal-aeon"
+# b = "eternal-edict"
+# relation = "资料支持兼容"
+# note = "设计第十八篇兼容关系表已确认；正文第1164、1175章及该篇列举的作者问答。"
+# [[compatibilities]]
+# a = "eternal-aeon"
+# b = "second-law"
+# relation = "资料支持兼容"
+# note = "设计第十八篇兼容关系表已确认；正文第1164、1175章及该篇列举的作者问答。"
+# [[compatibilities]]
+# a = "eternal-aeon"
+# b = "tail-devourer"
+# relation = "资料支持兼容"
+# note = "设计第十八篇兼容关系表已确认；正文第1164、1175章及该篇列举的作者问答。"
+
