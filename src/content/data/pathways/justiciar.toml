@@ -1,0 +1,2979 @@
+# 审判者内容包。仅本文件新增；设计第三、四、六、七、十二、十三、十五篇优先。
+# 2026-10-21 核对入口（读者汇编与作者补充须分层；未完成原著逐章或作者原帖核验）：
+# https://lordofthemysteries.fandom.com/wiki/Justiciar_Pathway/Abilities
+# https://lordofthemysteries.fandom.com/wiki/Justiciar_Pathway/Advancement
+# https://lom.huijiwiki.com/wiki/仲裁人途径
+# https://lom.huijiwiki.com/wiki/非凡材料
+# 作者补充原帖入口：https://mp.weixin.qq.com/s/bT2hmE-QjbnU4II-ZDhp8g （本次无法直接读取）
+# 名录、身体变化、主题色与徽记按仓库定稿。能力主题有资料支持；效果数值、限域事件均原创。
+# 配方采用同阶特性替代生物主材。辅材规格有汇编支持；中文物种名、血媒含特性情况仍待原帖核验。
+# 已知仪式保留：5独自处决至少序列5通缉犯；4正式新法且万人实际受罚；
+# 3独立解决天使层次神秘事件；2大陆终结混乱且可维系百年平衡；
+# 1千万人建国或五千万人既有国度（本包不使用人口折减）；
+# 0异空间全部规则替换，以先立规则公正裁断真神重大事件并实际执行。
+# 守则、失控表现、人物动机、封存物及所有项目剧情为原创游戏化，不冒称原著既定事件。
+# 序列9—1的每条守则均由同阶三个实践证据簇覆盖，允许检定失败但实践有效。
+# 实践采用一日片段；当前schema没有可持续事实/场所标签字段，不伪造字段或把单次裁断乘七。
+# 普通失败不另加守则违背负荷；违背的通用惩罚交引擎，内容只给实际社会后果。
+# 高阶当前快照：4退役律令匣、3北门裁界石、2停战铜衡各一份；
+# 1甲威廉、乙黄铜封库、丙白玺封库恰好三份；唯一性为战神教会封存的同一本黄铜书。
+# 高阶转移用一次性标记、凭据和不可重复项目表达；schema未提供独立持有账本，绝不添加假字段。
+# justiciar-0-main只是禁售无渠道的聚合规格，不发放、不入配方；没有独立序列零特性。
+# 项目事件本身不以失败结果跳过必需成果。代理检定在独立筹备项目内，高位干预由真神担保者执行。
+# 窗口事件先以credential_days=30赋予神位凭据，项目success按合同重复确认但不清除原到期日。
+# 所有主动能力费用在选项支付；不重复扣除spirituality_cost。没有声明未经授权的特殊界域通行。
+
+[[pathways]]
+id = "justiciar"
+name = "审判者"
+group = "order"
+color = "#C5D7EF"
+glyph = "─⚖─"
+theme = "用裁断维系秩序，也让执行的后果回到自己身上。"
+playstyle = "调查与禁令解决具体争议，经营法域、判例和执行者；权威越大，程序义务与反噬越深。"
+throne_project = "justiciar-throne"
+entry_jobs = ["job-shop-clerk", "job-guard"]
+kind = "标准途径"
+
+[[pathways.sequences]]
+number = 9
+name = "仲裁人"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "justiciar-9"
+loss_of_control = "把每句异议都听成对王座的冒犯，嘴里不断重复未经委托的裁断。"
+practices = ["justiciar-9-p1", "justiciar-9-p2", "justiciar-9-p3"]
+early_acting = ["审判", "协商"]
+digestion_note = "守则均为资料主题的原创游戏化解释；三个基础情境依次承担日常应用、角色边界、承担后果。每条守则在三个不同证据簇均有独立有效选项；失败仍记录已发生的实践。本阶不需要仪式。"
+
+[[pathways.sequences.abilities]]
+id = "justiciar-9-a1"
+name = "威严与仲裁"
+description = "以令人信服的威严压住争执，让双方听取裁断；效果仍须面对实际争议与既有秩序。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["仲裁威严"]
+check_bonus = { "交涉" = 5 }
+use_event = "justiciar-9-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "灵性费用由实际执行的选项支付一次；只影响本事件明确对象与时段。低中序列不能强制更高位主体服从。不会自动取得特殊界域通行或源质代理授权。"
+
+[[pathways.sequences.rules]]
+id = "justiciar-9-r1"
+meaning = "以足以服众的裁断终止争执，给出当事人能够履行的安排；不能借权威把自己的偏私说成共同认可的规则。（原创游戏化）"
+hint = "争吵停下以后，还剩下什么？"
+guess_options = ["只要所有人害怕你，仲裁就完成了。", "仲裁人的职责是永远满足较弱的一方。"]
+valid = [{ "all_tags" = ["审判", "协商"], "positions" = ["主导"], "results" = ["成功", "失败"], "contexts" = ["审判者9：职责与对象已明确"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["明知偏置仲裁"] }]
+
+[[pathways.sequences.rules]]
+id = "justiciar-9-r2"
+meaning = "仲裁须落实既有秩序中的责任，不以私交偷换裁断依据；执行受阻不等于仲裁无效。（原创游戏化）"
+hint = "旧约在谁的手上？"
+guess_options = ["身份越高，越可以临时改变旧约。", "只有拿到赔款的裁断才有意义。"]
+valid = [{ "all_tags" = ["审判", "执行规则"], "positions" = ["主导"], "results" = ["成功", "失败"], "contexts" = ["审判者9：职责与对象已明确"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["明知偏置仲裁"] }]
+
+[[pathways.sequences]]
+number = 8
+name = "治安官"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "justiciar-8"
+loss_of_control = "听见每扇门后都有人逃跑，将整座城市看作自己身体上破损的牢房。"
+practices = ["justiciar-8-p1", "justiciar-8-p2", "justiciar-8-p3"]
+early_acting = ["调查", "追踪"]
+digestion_note = "守则均为资料主题的原创游戏化解释；三个基础情境依次承担日常应用、角色边界、承担后果。每条守则在三个不同证据簇均有独立有效选项；失败仍记录已发生的实践。本阶不需要仪式。"
+
+[[pathways.sequences.abilities]]
+id = "justiciar-8-a1"
+name = "辖区感应"
+description = "记住见过的面貌与走过的路线，察觉辖区内未遮蔽的异常并追踪。熟悉和实际巡查提供依据。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["辖区追踪"]
+check_bonus = { "察觉" = 5 }
+use_event = "justiciar-8-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "灵性费用由实际执行的选项支付一次；只影响本事件明确对象与时段。低中序列不能强制更高位主体服从。不会自动取得特殊界域通行或源质代理授权。"
+
+[[pathways.sequences.rules]]
+id = "justiciar-8-r1"
+meaning = "治安来自熟悉真实辖区并追查异常，不靠虚构罪犯证明自己不可缺少；允许追踪失败。（原创游戏化）"
+hint = "你记得巷口原本的样子吗？"
+guess_options = ["最有效的治安是让每个人都成为嫌疑人。", "无人报案便说明辖区没有问题。"]
+valid = [{ "all_tags" = ["调查", "追踪"], "positions" = ["主导"], "results" = ["成功", "失败"], "contexts" = ["审判者8：职责与对象已明确"] }]
+violation = [{ "all_tags" = ["破坏秩序"], "positions" = ["主导"], "contexts" = ["以私利放弃治安职责"] }]
+
+[[pathways.sequences.rules]]
+id = "justiciar-8-r2"
+meaning = "把辖区规则落实为对实际生活的维护；不能为收取私利故意放任已经掌握的破坏。（原创游戏化）"
+hint = "巡逻结束以后，谁还能走这条路？"
+guess_options = ["维护秩序等于服从出价最高的人。", "只有抓获嫌犯才算履行职责。"]
+valid = [{ "all_tags" = ["执行规则", "守护"], "positions" = ["主导"], "results" = ["成功", "失败"], "contexts" = ["审判者8：职责与对象已明确"] }]
+violation = [{ "all_tags" = ["破坏秩序"], "positions" = ["主导"], "contexts" = ["以私利放弃治安职责"] }]
+
+[[pathways.sequences]]
+number = 7
+name = "审讯者"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "justiciar-7"
+loss_of_control = "将所有哭喊听成供词，用越来越强的痛苦填补自己不愿承认的证据空白。"
+practices = ["justiciar-7-p1", "justiciar-7-p2", "justiciar-7-p3"]
+early_acting = ["调查", "验证"]
+digestion_note = "守则均为资料主题的原创游戏化解释；三个基础情境依次承担日常应用、角色边界、承担后果。每条守则在三个不同证据簇均有独立有效选项；失败仍记录已发生的实践。本阶不需要仪式。"
+
+[[pathways.sequences.abilities]]
+id = "justiciar-7-a1"
+name = "精神刺穿与鞭挞"
+description = "以精神刺穿或接触式鞭挞压制灵体和讯问对象，制造短暂突破口；痛苦不能自动证明口供真实。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["精神刺穿"]
+check_bonus = { "意志" = 5 }
+use_event = "justiciar-7-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "灵性费用由实际执行的选项支付一次；只影响本事件明确对象与时段。低中序列不能强制更高位主体服从。不会自动取得特殊界域通行或源质代理授权。"
+
+[[pathways.sequences.rules]]
+id = "justiciar-7-r1"
+meaning = "讯问的压力应服务于探明具体事实，让对象知道拒绝回答的实际后果；逼出想听的话再冒充真相并不算完成审讯。（原创游戏化）"
+hint = "沉默是否真的变成了答案？"
+guess_options = ["只要产生恐惧，对方说的就是真话。", "审讯必须让每个对象都承认同一套罪名。"]
+valid = [{ "all_tags" = ["调查", "威慑"], "positions" = ["主导"], "results" = ["成功", "失败"], "contexts" = ["审判者7：职责与对象已明确"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["伪造讯问结论"] }]
+
+[[pathways.sequences.rules]]
+id = "justiciar-7-r2"
+meaning = "区分痛苦、口供和证据，核验可查的回答；不能把精神力量当作不会出错的真伪判定。（原创游戏化）"
+hint = "那句话能在门外得到证实吗？"
+guess_options = ["最痛苦时说的话不需要核对。", "讯问没有得到结论就应当编出结论。"]
+valid = [{ "all_tags" = ["调查", "验证"], "positions" = ["主导"], "results" = ["成功", "失败"], "contexts" = ["审判者7：职责与对象已明确"] }]
+violation = [{ "all_tags" = ["欺骗"], "positions" = ["主导"], "contexts" = ["伪造讯问结论"] }]
+
+[[pathways.sequences]]
+number = 6
+name = "法官"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "justiciar-6"
+loss_of_control = "把呼吸、哭泣与自己的念头一并列为禁行之事，听见无形法槌昼夜落下。"
+practices = ["justiciar-6-p1", "justiciar-6-p2", "justiciar-6-p3"]
+early_acting = []
+digestion_note = "守则均为资料主题的原创游戏化解释；三个基础情境依次承担日常应用、角色边界、承担后果。每条守则在三个不同证据簇均有独立有效选项；失败仍记录已发生的实践。本阶不需要仪式。"
+
+[[pathways.sequences.abilities]]
+id = "justiciar-6-a1"
+name = "宣判与禁止"
+description = "在有限区域以神秘语言宣告具体禁令，束缚违犯者；法域内的己方同样受限，位格与灵性限制效力。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["法官禁令"]
+check_bonus = { "意志" = 5 }
+use_event = "justiciar-6-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "灵性费用由实际执行的选项支付一次；只影响本事件明确对象与时段。低中序列不能强制更高位主体服从。不会自动取得特殊界域通行或源质代理授权。"
+
+[[pathways.sequences.rules]]
+id = "justiciar-6-r1"
+meaning = "先明确辖域与可执行的禁令，再按同一标准裁定实际争议；不能在冲突发生后暗换标准偏袒自己。（原创游戏化）"
+hint = "宣告时谁站在界线里面？"
+guess_options = ["法官只需宣布对自己有利的结果。", "任何一句命令都能约束更高位存在。"]
+valid = [{ "all_tags" = ["制定规则", "审判"], "positions" = ["主导"], "results" = ["成功", "失败"], "contexts" = ["审判者6：职责与对象已明确"] }]
+violation = [{ "all_tags" = ["扭曲规则"], "positions" = ["主导"], "contexts" = ["临时豁免自身"] }]
+
+[[pathways.sequences.rules]]
+id = "justiciar-6-r2"
+meaning = "规则一经生效，执行者也须接受它对自身手段的约束；以权威临时制造私人豁免是逃避判决。（原创游戏化）"
+hint = "你也听见了那句禁止。"
+guess_options = ["禁令只为约束受审者而存在。", "为了执行判决可以随时免除自己的限制。"]
+valid = [{ "all_tags" = ["执行规则", "克制欲望"], "positions" = ["主导"], "results" = ["成功", "失败"], "contexts" = ["审判者6：职责与对象已明确"] }]
+violation = [{ "all_tags" = ["扭曲规则"], "positions" = ["主导"], "contexts" = ["临时豁免自身"] }]
+
+[[pathways.sequences]]
+number = 5
+name = "惩戒骑士"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "justiciar-5"
+loss_of_control = "在没有宣判时也看见每个人头顶的罪名，疼痛使自己误认惩罚永远不足。"
+practices = ["justiciar-5-p1", "justiciar-5-p2", "justiciar-5-p3"]
+early_acting = []
+digestion_note = "守则均为资料主题的原创游戏化解释；三个基础情境依次承担日常应用、角色边界、承担后果。每条守则在三个不同证据簇均有独立有效选项；失败仍记录已发生的实践。仪式语义有二手资料支持，作者原帖待核；场景和数值为原创。"
+ritual = "justiciar-5-ritual"
+
+[[pathways.sequences.abilities]]
+id = "justiciar-5-a1"
+name = "惩戒与剥夺"
+description = "对明确锁定的违犯者施加惩戒，短暂剥夺已辨识的一项手段；不复制其能力，不把怀疑直接当罪名。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["惩戒标记"]
+check_bonus = { "体魄" = 5 }
+use_event = "justiciar-5-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "灵性费用由实际执行的选项支付一次；只影响本事件明确对象与时段。低中序列不能强制更高位主体服从。不会自动取得特殊界域通行或源质代理授权。"
+
+[[pathways.sequences.rules]]
+id = "justiciar-5-r1"
+meaning = "惩戒须指向已确认的具体违犯，并把宣判落实；不以个人憎恶扩大已经承诺的处罚对象。（原创游戏化）"
+hint = "光落在谁的身上？"
+guess_options = ["最严重的惩罚永远最接近角色。", "只要厌恶对方就能省略判定。"]
+valid = [{ "all_tags" = ["审判", "执行规则"], "positions" = ["主导"], "results" = ["成功", "失败"], "contexts" = ["审判者5：职责与对象已明确"] }]
+violation = [{ "all_tags" = ["违约"], "positions" = ["主导"], "contexts" = ["超出已承诺的惩戒范围"] }]
+
+[[pathways.sequences.rules]]
+id = "justiciar-5-r2"
+meaning = "以自律保持执行的尺度，抵住报复和窥探的诱惑；承担执行受阻的代价，不违背对处罚范围的承诺。（原创游戏化）"
+hint = "握住剑的人能否先停住手？"
+guess_options = ["执行者的冲动不受任何承诺限制。", "惩戒遇到反抗就应追加对家属的处罚。"]
+valid = [{ "all_tags" = ["执行规则", "克制欲望"], "positions" = ["主导"], "results" = ["成功", "失败"], "contexts" = ["审判者5：职责与对象已明确"] }]
+violation = [{ "all_tags" = ["违约"], "positions" = ["主导"], "contexts" = ["超出已承诺的惩戒范围"] }]
+
+[[pathways.sequences]]
+number = 4
+name = "律令法师"
+rank = "圣者"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "justiciar-4"
+loss_of_control = "皮肤仿佛刻满不断覆盖的条文，试图用一句律令抹去所有不服从的生命。"
+practices = ["justiciar-4-p1", "justiciar-4-p2", "justiciar-4-p3"]
+early_acting = []
+digestion_note = "守则均为资料主题的原创游戏化解释；三个基础情境依次承担日常应用、角色边界、承担后果。每条守则在三个不同证据簇均有独立有效选项；失败仍记录已发生的实践。仪式语义有二手资料支持，作者原帖待核；场景和数值为原创。"
+ritual = "justiciar-4-ritual"
+
+[[pathways.sequences.abilities]]
+id = "justiciar-4-a1"
+name = "宽域律令"
+description = "短时调整区域内神秘与现实的强弱或限制运动；广泛律令持续更短，必须把己方一并计入。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["区域律令"]
+check_bonus = { "学识" = 5 }
+use_event = "justiciar-4-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "灵性费用由实际执行的选项支付一次；只影响本事件明确对象与时段。面对同阶及更高位对抗仍受检定与已成立权限限制。不会自动取得特殊界域通行或源质代理授权。"
+
+[[pathways.sequences.rules]]
+id = "justiciar-4-r1"
+meaning = "让宽泛律令具有清楚的范围、内容和终止安排，留下可核查的宣告；不能暗中改动适用者来制造服从的假象。（原创游戏化）"
+hint = "这道刻痕从哪里开始，又在哪里结束？"
+guess_options = ["范围越广且越模糊，律令就越强。", "律令无须留下任何能被旁人查证的形式。"]
+valid = [{ "all_tags" = ["制定规则", "记录"], "positions" = ["主导"], "results" = ["成功", "失败"], "contexts" = ["审判者4：职责与对象已明确"] }]
+violation = [{ "all_tags" = ["扭曲规则"], "positions" = ["主导"], "contexts" = ["暗改律令适用者"] }]
+
+[[pathways.sequences.rules]]
+id = "justiciar-4-r2"
+meaning = "把自己和己方也放进律令的因果中，以实际验证修正运用；不能为展示威力秘密放过自己的例外。（原创游戏化）"
+hint = "现实增强时，谁的护符也熄灭了？"
+guess_options = ["自己的非凡器具天然不受律令影响。", "律令没有奏效就应隐瞒这一结果。"]
+valid = [{ "all_tags" = ["执行规则", "验证"], "positions" = ["主导"], "results" = ["成功", "失败"], "contexts" = ["审判者4：职责与对象已明确"] }]
+violation = [{ "all_tags" = ["扭曲规则"], "positions" = ["主导"], "contexts" = ["暗改律令适用者"] }]
+
+[[pathways.sequences]]
+number = 3
+name = "混乱猎手"
+rank = "圣者"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "justiciar-3"
+loss_of_control = "将陌生事物一律看成混乱，沿不存在的足迹追逐自己的倒影。"
+practices = ["justiciar-3-p1", "justiciar-3-p2", "justiciar-3-p3"]
+early_acting = []
+digestion_note = "守则均为资料主题的原创游戏化解释；三个基础情境依次承担日常应用、角色边界、承担后果。每条守则在三个不同证据簇均有独立有效选项；失败仍记录已发生的实践。仪式语义有二手资料支持，作者原帖待核；场景和数值为原创。"
+ritual = "justiciar-3-ritual"
+
+[[pathways.sequences.abilities]]
+id = "justiciar-3-a1"
+name = "追索混乱与审判之剑"
+description = "感应并锁定扰乱现存秩序的目标，借辖区秩序接近并作出针对性的审判。压制不等于永久重写世界。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["混乱锁定"]
+check_bonus = { "察觉" = 5 }
+use_event = "justiciar-3-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "灵性费用由实际执行的选项支付一次；只影响本事件明确对象与时段。面对同阶及更高位对抗仍受检定与已成立权限限制。不会自动取得特殊界域通行或源质代理授权。"
+
+[[pathways.sequences.rules]]
+id = "justiciar-3-r1"
+meaning = "猎取正在破坏秩序的真实源头，分清异常和普通差异；不为证明自己的作用先制造混乱。（原创游戏化）"
+hint = "猎物留下的裂口在哪里？"
+guess_options = ["凡是不熟悉的生活习惯都是混乱。", "先制造一场异常才能保证有猎物可找。"]
+valid = [{ "all_tags" = ["调查", "追踪"], "positions" = ["主导"], "results" = ["成功", "失败"], "contexts" = ["审判者3：职责与对象已明确"] }]
+violation = [{ "all_tags" = ["破坏秩序"], "positions" = ["主导"], "contexts" = ["制造混乱充当猎物"] }]
+
+[[pathways.sequences.rules]]
+id = "justiciar-3-r2"
+meaning = "让审判针对已辨明的失序关系，并恢复可以运行的秩序；不得保留自己制造的破坏来延长追猎。（原创游戏化）"
+hint = "猎物倒下后，街道会恢复吗？"
+guess_options = ["只要施放审判，环境后果就不再重要。", "混乱越多越能说明猎手不可替代。"]
+valid = [{ "all_tags" = ["审判", "执行规则"], "positions" = ["主导"], "results" = ["成功", "失败"], "contexts" = ["审判者3：职责与对象已明确"] }]
+violation = [{ "all_tags" = ["破坏秩序"], "positions" = ["主导"], "contexts" = ["制造混乱充当猎物"] }]
+
+[[pathways.sequences]]
+number = 2
+name = "平衡者"
+rank = "天使"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "justiciar-2"
+loss_of_control = "强迫一切事物两两抵消，为维持静止的天平不断抹去真实差异。"
+practices = ["justiciar-2-p1", "justiciar-2-p2", "justiciar-2-p3"]
+early_acting = []
+digestion_note = "守则均为资料主题的原创游戏化解释；三个基础情境依次承担日常应用、角色边界、承担后果。每条守则在三个不同证据簇均有独立有效选项；失败仍记录已发生的实践。仪式语义有二手资料支持，作者原帖待核；场景和数值为原创。"
+ritual = "justiciar-2-ritual"
+
+[[pathways.sequences.abilities]]
+id = "justiciar-2-a1"
+name = "划分战场与平衡"
+description = "把冲突分隔为力量相称的局部，暂时排除超出平衡的一方；有限分隔不能使真神与凡人永久等价。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["战场平衡"]
+check_bonus = { "意志" = 5 }
+use_event = "justiciar-2-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "灵性费用由实际执行的选项支付一次；只影响本事件明确对象与时段。面对同阶及更高位对抗仍受检定与已成立权限限制。不会自动取得特殊界域通行或源质代理授权。"
+
+[[pathways.sequences.rules]]
+id = "justiciar-2-r1"
+meaning = "平衡要让真实力量关系形成可持续的约束，并容纳各方承担的条件；不能把一方永远失去资格称为平衡。（原创游戏化）"
+hint = "秤盘停住以后，谁还能走下来？"
+guess_options = ["平衡就是永远让较弱的一方获胜。", "只要所有力量都归自己，就再没有失衡。"]
+valid = [{ "all_tags" = ["制定规则", "协商"], "positions" = ["主导"], "results" = ["成功", "失败"], "contexts" = ["审判者2：职责与对象已明确"] }]
+violation = [{ "all_tags" = ["破坏秩序"], "positions" = ["主导"], "contexts" = ["借平衡永久独占"] }]
+
+[[pathways.sequences.rules]]
+id = "justiciar-2-r2"
+meaning = "执行平衡也约束自身介入的份量，抵住永久垄断裁决的诱惑；短时限制不是对一切差异的消灭。（原创游戏化）"
+hint = "你的手是否也压在秤盘上？"
+guess_options = ["平衡者可以不受自己设定的边界约束。", "排除所有不同意见就能永久保持均衡。"]
+valid = [{ "all_tags" = ["执行规则", "克制欲望"], "positions" = ["主导"], "results" = ["成功", "失败"], "contexts" = ["审判者2：职责与对象已明确"] }]
+violation = [{ "all_tags" = ["破坏秩序"], "positions" = ["主导"], "contexts" = ["借平衡永久独占"] }]
+
+[[pathways.sequences]]
+number = 1
+name = "秩序之手"
+rank = "天使"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "justiciar-1"
+loss_of_control = "把所有人的意志听成自己命令的回音，企图将每段人生刻成不可偏离的条文。"
+practices = ["justiciar-1-p1", "justiciar-1-p2", "justiciar-1-p3"]
+early_acting = []
+digestion_note = "守则均为资料主题的原创游戏化解释；三个基础情境依次承担日常应用、角色边界、承担后果。每条守则在三个不同证据簇均有独立有效选项；失败仍记录已发生的实践。仪式语义有二手资料支持，作者原帖待核；场景和数值为原创。"
+ritual = "justiciar-1-ritual"
+
+[[pathways.sequences.abilities]]
+id = "justiciar-1-a1"
+name = "秩序之手"
+description = "在城市或小国范围组织非底层秩序，临时修改相冲突的规则。源质代理须另获真实授权，能力不自动提供授权。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["秩序代理"]
+check_bonus = { "交涉" = 5 }
+use_event = "justiciar-1-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "灵性费用由实际执行的选项支付一次；只影响本事件明确对象与时段。面对同阶及更高位对抗仍受检定与已成立权限限制。不会自动取得特殊界域通行或源质代理授权。"
+
+[[pathways.sequences.rules]]
+id = "justiciar-1-r1"
+meaning = "将自己的意志组织成可运行且可传达的规则体系，指挥真实执行者承担明确职责；不能用临时反悔代替秩序。（原创游戏化）"
+hint = "没有你的声音时，他们知道下一步吗？"
+guess_options = ["秩序就是所有人每天等候你的临时口令。", "只需征服一位领袖就等于掌握全部生活。"]
+valid = [{ "all_tags" = ["制定规则", "指挥"], "positions" = ["主导"], "results" = ["成功", "失败"], "contexts" = ["审判者1：职责与对象已明确"] }]
+violation = [{ "all_tags" = ["违约"], "positions" = ["主导"], "contexts" = ["以自身意志废弃承诺"] }]
+
+[[pathways.sequences.rules]]
+id = "justiciar-1-r2"
+meaning = "让既定职责约束自己的后续行动，并兑现规则下成立的承诺；把一切承诺随心作废会使秩序失去依凭。（原创游戏化）"
+hint = "命令走远后，承诺还在谁手里？"
+guess_options = ["制定者随时否认旧约不影响秩序。", "让臣民服从便不必兑现对他们的责任。"]
+valid = [{ "all_tags" = ["执行规则", "履约"], "positions" = ["主导"], "results" = ["成功", "失败"], "contexts" = ["审判者1：职责与对象已明确"] }]
+violation = [{ "all_tags" = ["违约"], "positions" = ["主导"], "contexts" = ["以自身意志废弃承诺"] }]
+
+[[pathways.sequences]]
+number = 0
+name = "审判者"
+rank = "真神"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "justiciar-0"
+loss_of_control = "将一切存在视为待裁决的条目，自我与世界的律法不再能够区分。"
+practices = []
+early_acting = []
+digestion_note = "不设消化实践；履行神职与维持自我，服药后仍须经过三十日稳定。"
+rules = []
+ritual = "justiciar-apotheosis"
+
+[[pathways.sequences.abilities]]
+id = "justiciar-0-a1"
+name = "律法与规则权柄"
+description = "以神性律法规定具体法域的运行和审判，响应真实祈求；只结算预写裁决，不删除已经发生的因果。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["审判者神性律法"]
+check_bonus = { "意志" = 10 }
+use_event = "justiciar-0-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "灵性费用由实际执行的选项支付一次；只影响本事件明确对象与时段。神性法域仍受其他真实高位主体制约。不会自动取得特殊界域通行或源质代理授权。"
+
+# 主材料、专属辅材与十份配方；高阶渠道只指向本文件的具名项目。
+
+[[materials]]
+id = "justiciar-9-main"
+name = "仲裁人非凡特性"
+role = "主材料"
+pathway = "justiciar"
+sequence = 9
+description = "单份本阶非凡特性，采用同阶特性替代生物主材的配方路线；已知生物方案为白鬃狩猎者面部皮肤与皇冠猎隼尾羽三根，本包不同时吞服两套。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-mi9" }]
+tradable = true
+
+[[materials]]
+id = "aux-justiciar-9-kit"
+name = "仲裁人配方专属辅材组"
+role = "辅助材料"
+description = "一套含白鬃狩猎者血液100毫升、皇冠猎隼鸟爪1只、绿橄榄1枚；黄金另引用共享薄金箔，配方一份按1克计。各部件分别封装，不含目标特性。资料支持待核；分装、无特性血媒、封存寿命与用量打包为原创游戏化。"
+price_pence = 2388
+shelf_life_days = 30
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-mi9" }]
+tradable = true
+
+[[materials]]
+id = "justiciar-8-main"
+name = "治安官非凡特性"
+role = "主材料"
+pathway = "justiciar"
+sequence = 8
+description = "单份本阶非凡特性，采用同阶特性替代生物主材的配方路线；已知生物方案为恐惧魔虫双眼与银白战熊右掌，本包不同时吞服两套。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-mi9" }]
+tradable = true
+
+[[materials]]
+id = "aux-justiciar-8-kit"
+name = "治安官配方专属辅材组"
+role = "辅助材料"
+description = "一套含银白战熊血液100毫升、恐惧魔虫汁液20毫升、治安官或类似职务任命文书1份（不必属于服用者）、沟酸浆精油10滴。资料支持待核；分装、无特性血媒、封存寿命与用量打包为原创游戏化。"
+price_pence = 4800
+shelf_life_days = 30
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-mi9" }]
+tradable = true
+
+[[materials]]
+id = "justiciar-7-main"
+name = "审讯者非凡特性"
+role = "主材料"
+pathway = "justiciar"
+sequence = 7
+description = "单份本阶非凡特性，采用同阶特性替代生物主材的配方路线；已知生物方案为闪纹黑蛇之角与湖中精灵粉尘，本包不同时吞服两套。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-mi9" }]
+tradable = true
+
+[[materials]]
+id = "aux-justiciar-7-kit"
+name = "审讯者配方专属辅材组"
+role = "辅助材料"
+description = "一套含闪纹黑蛇血液90毫升、湖中精灵衍生物10克、雷击焦木1块、电气石1颗；衍生物的中文称谓待作者原帖复核。资料支持待核；分装、无特性血媒、封存寿命与用量打包为原创游戏化。"
+price_pence = 9600
+shelf_life_days = 30
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-mi9" }]
+tradable = true
+
+[[materials]]
+id = "justiciar-6-main"
+name = "法官非凡特性"
+role = "主材料"
+pathway = "justiciar"
+sequence = 6
+description = "单份本阶非凡特性，采用同阶特性替代生物主材的配方路线；已知生物方案为黑域领主头皮与异纹巨虎尾巴，本包不同时吞服两套。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-mi9" }]
+tradable = true
+
+[[materials]]
+id = "aux-justiciar-6-kit"
+name = "法官配方专属辅材组"
+role = "辅助材料"
+description = "一套含黑域领主血液120毫升、异纹巨虎牙齿2颗、审判庭使用超过10年的法槌1柄、黄色不凋花1朵。资料支持待核；分装、无特性血媒、封存寿命与用量打包为原创游戏化。"
+price_pence = 19200
+shelf_life_days = 30
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-mi9" }]
+tradable = true
+
+[[materials]]
+id = "justiciar-5-main"
+name = "惩戒骑士非凡特性"
+role = "主材料"
+pathway = "justiciar"
+sequence = 5
+description = "单份本阶非凡特性，采用同阶特性替代生物主材的配方路线；已知生物方案为金属巨猿心脏与复仇石灵额前尖刺，本包不同时吞服两套。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-mi9" }]
+tradable = true
+
+[[materials]]
+id = "aux-justiciar-5-kit"
+name = "惩戒骑士配方专属辅材组"
+role = "辅助材料"
+description = "一套含金属巨猿脓液80毫升、复仇石灵剥落物20克、黑色羔羊尾巴1条、莳萝精油13滴。资料支持待核；分装、无特性血媒、封存寿命与用量打包为原创游戏化。"
+price_pence = 48000
+shelf_life_days = 30
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-mi9" }]
+tradable = true
+
+[[materials]]
+id = "justiciar-4-main"
+name = "律令法师非凡特性"
+role = "主材料"
+pathway = "justiciar"
+sequence = 4
+description = "军情九处封存物「第三庭退役律令匣」，保存一份已剥离低阶组成的律令法师特性；其前持有者为原创法官埃德加·维恩，已确认终结。资料中的替代方案：铜表邪灵结晶与面具精灵石牙。本局只转移具名特性。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "死亡回收", "target" = "justiciar-4-search" }]
+tradable = false
+
+[[materials]]
+id = "aux-justiciar-4-kit"
+name = "律令法师配方专属辅材组"
+role = "辅助材料"
+description = "一套含面具精灵血液100毫升、铜表邪灵锈迹沉淀物10克、当前国度主要法典原本1册、曼德拉草纯露10滴。原本由王室法档授权交付。资料支持待核；分装、无特性血媒、封存寿命与用量打包为原创游戏化。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "死亡回收", "target" = "justiciar-4-search" }]
+tradable = false
+
+[[materials]]
+id = "justiciar-3-main"
+name = "混乱猎手非凡特性"
+role = "主材料"
+pathway = "justiciar"
+sequence = 3
+description = "特伦索斯特遗产线的「北门裁界石」，保存一份混乱猎手特性，前持有者为原创混乱猎手伊莲·卡恩，已终结且无召回。资料中的替代方案：铜色精灵手掌与自然卫士舌头。本局只转移具名特性。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "justiciar-3-search" }]
+tradable = false
+
+[[materials]]
+id = "aux-justiciar-3-kit"
+name = "混乱猎手配方专属辅材组"
+role = "辅助材料"
+description = "一套含自然卫士血液120毫升、铜色精灵头发10根、本人猎杀的半神尸骸1片、吊死过至少千名罪犯的绞刑架木屑30克。自猎尸骸只能由专属搜集项目取得；绝不以他人的猎杀替代。资料支持待核；分装、无特性血媒、封存寿命与用量打包为原创游戏化。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "狩猎项目", "target" = "justiciar-3-reagents" }]
+tradable = false
+
+[[materials]]
+id = "justiciar-2-main"
+name = "平衡者非凡特性"
+role = "主材料"
+pathway = "justiciar"
+sequence = 2
+description = "奥古斯都王室「停战铜衡」封存物，保存一份平衡者特性及前持有者原创天使阿德尔的封存血媒。资料中的替代方案：律令之神或负岛巨龟的平衡者特性。本局只转移具名特性。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "justiciar-2-search" }]
+tradable = false
+
+[[materials]]
+id = "aux-justiciar-2-kit"
+name = "平衡者配方专属辅材组"
+role = "辅助材料"
+description = "一套含平衡者阿德尔封存血液150毫升、只会赞美太阳的物品1件、诱人堕落的心灵深渊气息1缕、熵之公爵对应事物污染物150克。取材规格有二手资料支持，具名供货来源原创，污染保留。资料支持待核；分装、无特性血媒、封存寿命与用量打包为原创游戏化。"
+price_pence = 0
+shelf_life_days = 0
+pollution = { "心灵深渊与熵之公爵残留" = 5 }
+channels = [{ "kind" = "遗迹项目", "target" = "justiciar-2-search" }]
+tradable = false
+
+[[materials]]
+id = "justiciar-1-main"
+name = "秩序之手非凡特性"
+role = "主材料"
+pathway = "justiciar"
+sequence = 1
+description = "本局三份固定登记：甲由威廉·奥古斯都一世容纳；乙封存于奥古斯都王室「黄铜封库」；丙封存于卡斯蒂亚王室「白玺封库」。乙丙归属及甲的让渡动机均为原创游戏化快照，不宣称原著确定分配。甲只由搜寻项目交付一份；乙丙只由神位第五步交付两份，不复制甲。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "justiciar-1-search" }]
+tradable = false
+
+[[materials]]
+id = "aux-justiciar-1-kit"
+name = "秩序之手配方专属辅材组"
+role = "辅助材料"
+description = "一套含施行超过300年未改的法典1部、秩序破坏者血液9000份（每份5毫升）、已废除的异常律令9条、陨落真神造成的污染物100克。采用未折减数量，不自行发明高位折算率。资料支持待核；分装、无特性血媒、封存寿命与用量打包为原创游戏化。"
+price_pence = 0
+shelf_life_days = 0
+pollution = { "陨落神性残留" = 5 }
+channels = [{ "kind" = "遗迹项目", "target" = "justiciar-1-ritual" }]
+tradable = false
+
+[[materials]]
+id = "justiciar-0-main"
+name = "审判者聚合规格（非独立特性）"
+role = "主材料"
+pathway = "justiciar"
+sequence = 0
+description = "仅供图鉴说明三份序列一与唯一性聚合。无渠道、不可交易、无任何发放效果，零阶配方不引用此条，不存在独立序列零特性。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = []
+tradable = false
+
+[[materials]]
+id = "aux-justiciar-0-kit"
+name = "审判者配方专属辅材组"
+role = "辅助材料"
+description = "异空间「静衡庭」的唯一现场使用媒介，原有规则已全部被本人的秩序替代。仅编码在场使用权，调配消耗媒介而非复制或装瓶空间；由成神项目建立和验收。资料支持待核；分装、无特性血媒、封存寿命与用量打包为原创游戏化。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "justiciar-apotheosis" }]
+tradable = false
+
+[[materials]]
+id = "justiciar-uniqueness"
+name = "审判者唯一性：特伦索斯特黄铜书"
+role = "主材料"
+pathway = "justiciar"
+sequence = 0
+description = "唯一真实实例，绑定活化的特伦索斯特黄铜书。采用战神教会封存、奥古斯都与遗产线留有规则副本的原创当前快照；副本没有唯一性组成。只有神位第五步在真实高位封印后移交一次，不把读过书当作容纳。"
+price_pence = 0
+shelf_life_days = 0
+pollution = { "活化律法残响" = 8 }
+channels = [{ "kind" = "遗迹项目", "target" = "justiciar-throne" }]
+tradable = false
+
+[[formulas]]
+id = "justiciar-9"
+pathway = "justiciar"
+sequence = 9
+main = { "justiciar-9-main" = 1 }
+auxiliary = { "aux-justiciar-9-kit" = 1, "aux-gold-leaf" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-mi9" }]
+kind = "魔药配方"
+note = "原料与仪式语义按作者补充的中英文资料汇编，原帖未直接核验，具体中文词与规格待核。选择同阶特性替代生物主材；容器、渠道、具名来源及辅材打包为原创游戏化配方。共享薄金箔一份按黄金1克计，非额外非凡组成。主材料不同时叠加生物方案。"
+
+[[formulas]]
+id = "justiciar-8"
+pathway = "justiciar"
+sequence = 8
+main = { "justiciar-8-main" = 1 }
+auxiliary = { "aux-justiciar-8-kit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-mi9" }]
+kind = "魔药配方"
+note = "原料与仪式语义按作者补充的中英文资料汇编，原帖未直接核验，具体中文词与规格待核。选择同阶特性替代生物主材；容器、渠道、具名来源及辅材打包为原创游戏化配方。主材料不同时叠加生物方案。"
+
+[[formulas]]
+id = "justiciar-7"
+pathway = "justiciar"
+sequence = 7
+main = { "justiciar-7-main" = 1 }
+auxiliary = { "aux-justiciar-7-kit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-mi9" }]
+kind = "魔药配方"
+note = "原料与仪式语义按作者补充的中英文资料汇编，原帖未直接核验，具体中文词与规格待核。选择同阶特性替代生物主材；容器、渠道、具名来源及辅材打包为原创游戏化配方。主材料不同时叠加生物方案。"
+
+[[formulas]]
+id = "justiciar-6"
+pathway = "justiciar"
+sequence = 6
+main = { "justiciar-6-main" = 1 }
+auxiliary = { "aux-justiciar-6-kit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-mi9" }]
+kind = "魔药配方"
+note = "原料与仪式语义按作者补充的中英文资料汇编，原帖未直接核验，具体中文词与规格待核。选择同阶特性替代生物主材；容器、渠道、具名来源及辅材打包为原创游戏化配方。主材料不同时叠加生物方案。"
+
+[[formulas]]
+id = "justiciar-5"
+pathway = "justiciar"
+sequence = 5
+main = { "justiciar-5-main" = 1 }
+auxiliary = { "aux-justiciar-5-kit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-mi9" }]
+kind = "魔药配方"
+note = "原料与仪式语义按作者补充的中英文资料汇编，原帖未直接核验，具体中文词与规格待核。选择同阶特性替代生物主材；容器、渠道、具名来源及辅材打包为原创游戏化配方。主材料不同时叠加生物方案。"
+ritual = "justiciar-5-ritual"
+
+[[formulas]]
+id = "justiciar-4"
+pathway = "justiciar"
+sequence = 4
+main = { "justiciar-4-main" = 1 }
+auxiliary = { "aux-justiciar-4-kit" = 1 }
+channels = [{ "kind" = "死亡回收", "target" = "justiciar-4-search" }]
+kind = "魔药配方"
+note = "原料与仪式语义按作者补充的中英文资料汇编，原帖未直接核验，具体中文词与规格待核。选择同阶特性替代生物主材；容器、渠道、具名来源及辅材打包为原创游戏化配方。主材料不同时叠加生物方案。"
+ritual = "justiciar-4-ritual"
+
+[[formulas]]
+id = "justiciar-3"
+pathway = "justiciar"
+sequence = 3
+main = { "justiciar-3-main" = 1 }
+auxiliary = { "aux-justiciar-3-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "justiciar-3-search" }]
+kind = "魔药配方"
+note = "原料与仪式语义按作者补充的中英文资料汇编，原帖未直接核验，具体中文词与规格待核。选择同阶特性替代生物主材；容器、渠道、具名来源及辅材打包为原创游戏化配方。主材料不同时叠加生物方案。"
+ritual = "justiciar-3-ritual"
+
+[[formulas]]
+id = "justiciar-2"
+pathway = "justiciar"
+sequence = 2
+main = { "justiciar-2-main" = 1 }
+auxiliary = { "aux-justiciar-2-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "justiciar-2-search" }]
+kind = "魔药配方"
+note = "原料与仪式语义按作者补充的中英文资料汇编，原帖未直接核验，具体中文词与规格待核。选择同阶特性替代生物主材；容器、渠道、具名来源及辅材打包为原创游戏化配方。主材料不同时叠加生物方案。"
+ritual = "justiciar-2-ritual"
+
+[[formulas]]
+id = "justiciar-1"
+pathway = "justiciar"
+sequence = 1
+main = { "justiciar-1-main" = 1 }
+auxiliary = { "aux-justiciar-1-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "justiciar-1-search" }]
+kind = "魔药配方"
+note = "原料与仪式语义按作者补充的中英文资料汇编，原帖未直接核验，具体中文词与规格待核。选择同阶特性替代生物主材；容器、渠道、具名来源及辅材打包为原创游戏化配方。主材料不同时叠加生物方案。"
+ritual = "justiciar-1-ritual"
+
+[[formulas]]
+id = "justiciar-0"
+pathway = "justiciar"
+sequence = 0
+main = { "justiciar-1-main" = 2, "justiciar-uniqueness" = 1 }
+auxiliary = { "aux-justiciar-0-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "justiciar-throne" }]
+kind = "魔药配方"
+note = "原料与仪式语义按作者补充的中英文资料汇编，原帖未直接核验，具体中文词与规格待核。选择同阶特性替代生物主材；容器、渠道、具名来源及辅材打包为原创游戏化配方。角色已有一份序列一，main仅收另外两份与唯一性；静衡庭媒介指向真实在场的异空间。主材料不同时叠加生物方案。"
+ritual = "justiciar-apotheosis"
+
+# 实践事件
+
+[[events]]
+id = "justiciar-9-p1"
+title = "争执的货秤"
+text = "雨水渗进仓房，两名搬运工争执谁该赔偿受潮的货袋。店主请你居中裁断，原有分工和交货条款都放在桌上。双方都等着一句让对手闭嘴的话，却没人愿意先说明自己签下的责任。门外还有一车货等着卸下。"
+category = "实践"
+pathway = "justiciar"
+sequence = 9
+locations = []
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "依交货旧约协商双方承担的损失"
+cost = { "cash" = 0 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["审判", "协商"], "cluster" = "审判者·仲裁人·争执的货秤", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["审判者9：职责与对象已明确"] }]
+success = { "text" = "双方暂时接受了你的处理，原本悬置的职责得到明确。你留下了可以复查的经过，也承担这次工作的疲惫。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "事情没有按预期解决，你仍完成了所选的调查或裁断。已做的工作保留记录，未完成的结果没有被伪称成功。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "按签字条款裁定并督促双方履行"
+cost = { "cash" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["审判", "执行规则"], "cluster" = "审判者·仲裁人·争执的货秤", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["审判者9：职责与对象已明确"] }]
+success = { "text" = "你把边界落实到自己的行为中，眼前事务得以继续。过程没有消除所有损失，既定职责却没有被悄悄改写。", "effects" = [{ "stats" = { "疲劳" = 4 }, "region_state" = { "秩序" = 1 } }] }
+failure = { "text" = "执行遭遇阻力，你付出了额外代价，仍守住已选的职责边界。事务尚未解决，失败并没有变成一次虚假的完成。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把亲近者的责任谎称为对方所负"
+risk = "这项行为确实改变责任或破坏既有职责，可能招致追责。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "审判者·仲裁人·争执的货秤", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["明知偏置仲裁"] }]
+success = { "text" = "你得到了眼下的便利，却实际破坏了曾经依凭的职责。旁人留下异议记录，便宜之外已有新的风险积累。", "effects" = [{ "heat" = 6, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "暂缓新增处置并保留原责等候交接"
+success = { "text" = "你保留已经承担的责任，今天不再新增处置，等候正式交接。尚未解决的事务照旧存在，这次停顿没有形成扮演证据。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "justiciar-9-p2"
+title = "借来的座椅"
+text = "街坊请你主持一次房屋使用争议。出钱最多的人替你搬来高背椅，暗示裁断应当照顾自己。租约却明确保留另一户使用通道的权利。你刚获得的威严足以让屋里安静，也足以让一份明显失真的说法暂时无人反驳。"
+category = "实践"
+pathway = "justiciar"
+sequence = 9
+locations = []
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "先让两户说明利益再提出可行裁断"
+cost = { "cash" = 0 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["审判", "协商"], "cluster" = "审判者·仲裁人·借来的座椅", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["审判者9：职责与对象已明确"] }]
+success = { "text" = "双方暂时接受了你的处理，原本悬置的职责得到明确。你留下了可以复查的经过，也承担这次工作的疲惫。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "事情没有按预期解决，你仍完成了所选的调查或裁断。已做的工作保留记录，未完成的结果没有被伪称成功。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "依租约判定通行并亲自监督开门"
+cost = { "cash" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["审判", "执行规则"], "cluster" = "审判者·仲裁人·借来的座椅", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["审判者9：职责与对象已明确"] }]
+success = { "text" = "你把边界落实到自己的行为中，眼前事务得以继续。过程没有消除所有损失，既定职责却没有被悄悄改写。", "effects" = [{ "stats" = { "疲劳" = 4 }, "region_state" = { "秩序" = 1 } }] }
+failure = { "text" = "执行遭遇阻力，你付出了额外代价，仍守住已选的职责边界。事务尚未解决，失败并没有变成一次虚假的完成。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "宣称租约允许出钱者独占通道"
+risk = "这项行为确实改变责任或破坏既有职责，可能招致追责。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "审判者·仲裁人·借来的座椅", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["明知偏置仲裁"] }]
+success = { "text" = "你得到了眼下的便利，却实际破坏了曾经依凭的职责。旁人留下异议记录，便宜之外已有新的风险积累。", "effects" = [{ "heat" = 6, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "暂缓新增处置并保留原责等候交接"
+success = { "text" = "你保留已经承担的责任，今天不再新增处置，等候正式交接。尚未解决的事务照旧存在，这次停顿没有形成扮演证据。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "justiciar-9-p3"
+title = "不能履行的赔偿"
+text = "你此前主持的赔偿已经到期。欠款人因停工无法一次付清，受偿者拿着旧裁断来索要承诺，围观者问你是否准备收回原话。两人仍愿意听你处理，但任何新安排都会使其中一方承担眼下的损失，旧责任也不会消失。"
+category = "实践"
+pathway = "justiciar"
+sequence = 9
+locations = []
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "在承认旧债的前提下协商分期裁断"
+cost = { "cash" = 0 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["审判", "协商"], "cluster" = "审判者·仲裁人·不能履行的赔偿", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["审判者9：职责与对象已明确"] }]
+success = { "text" = "双方暂时接受了你的处理，原本悬置的职责得到明确。你留下了可以复查的经过，也承担这次工作的疲惫。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "事情没有按预期解决，你仍完成了所选的调查或裁断。已做的工作保留记录，未完成的结果没有被伪称成功。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "依原裁断登记欠款并承担催执行费用"
+cost = { "cash" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["审判", "执行规则"], "cluster" = "审判者·仲裁人·不能履行的赔偿", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["审判者9：职责与对象已明确"] }]
+success = { "text" = "你把边界落实到自己的行为中，眼前事务得以继续。过程没有消除所有损失，既定职责却没有被悄悄改写。", "effects" = [{ "stats" = { "疲劳" = 4 }, "region_state" = { "秩序" = 1 } }] }
+failure = { "text" = "执行遭遇阻力，你付出了额外代价，仍守住已选的职责边界。事务尚未解决，失败并没有变成一次虚假的完成。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "谎称原裁断没有约定任何赔偿"
+risk = "这项行为确实改变责任或破坏既有职责，可能招致追责。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "审判者·仲裁人·不能履行的赔偿", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["明知偏置仲裁"] }]
+success = { "text" = "你得到了眼下的便利，却实际破坏了曾经依凭的职责。旁人留下异议记录，便宜之外已有新的风险积累。", "effects" = [{ "heat" = 6, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "暂缓新增处置并保留原责等候交接"
+success = { "text" = "你保留已经承担的责任，今天不再新增处置，等候正式交接。尚未解决的事务照旧存在，这次停顿没有形成扮演证据。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "justiciar-8-p1"
+title = "消失的灯油"
+text = "街坊委托你巡看夜间仓街。连续两晚，路灯的油都在交班前少了一半，送货者因此走进暗沟。你走过这里，记得每道门和守夜人的面貌。今夜有人提议交一笔保护费，换你暂时忽略靠近油仓的那扇小门。"
+category = "实践"
+pathway = "justiciar"
+sequence = 8
+locations = []
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "核查交班记录并沿熟悉路线追踪"
+cost = { "cash" = 0 }
+check = { "main" = "察觉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["调查", "追踪"], "cluster" = "审判者·治安官·消失的灯油", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["审判者8：职责与对象已明确"] }]
+success = { "text" = "双方暂时接受了你的处理，原本悬置的职责得到明确。你留下了可以复查的经过，也承担这次工作的疲惫。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "事情没有按预期解决，你仍完成了所选的调查或裁断。已做的工作保留记录，未完成的结果没有被伪称成功。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "按巡夜约定保护送货者穿过暗段"
+cost = { "cash" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["执行规则", "守护"], "cluster" = "审判者·治安官·消失的灯油", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["审判者8：职责与对象已明确"] }]
+success = { "text" = "你把边界落实到自己的行为中，眼前事务得以继续。过程没有消除所有损失，既定职责却没有被悄悄改写。", "effects" = [{ "stats" = { "疲劳" = 4 }, "region_state" = { "秩序" = 1 } }] }
+failure = { "text" = "执行遭遇阻力，你付出了额外代价，仍守住已选的职责边界。事务尚未解决，失败并没有变成一次虚假的完成。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "收下保护费并故意撤走油仓巡守"
+risk = "这项行为确实改变责任或破坏既有职责，可能招致追责。"
+facts = [{ "tags" = ["破坏秩序"], "cluster" = "审判者·治安官·消失的灯油", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["以私利放弃治安职责"] }]
+success = { "text" = "你得到了眼下的便利，却实际破坏了曾经依凭的职责。旁人留下异议记录，便宜之外已有新的风险积累。", "effects" = [{ "heat" = 6, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "暂缓新增处置并保留原责等候交接"
+success = { "text" = "你保留已经承担的责任，今天不再新增处置，等候正式交接。尚未解决的事务照旧存在，这次停顿没有形成扮演证据。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "justiciar-8-p2"
+title = "旧识的通行证"
+text = "一名旧识带着没有登记的火药车来到巡查线前。他声称只借道片刻，却拒绝说明卸货地点。居民授予你的巡查职责写得很窄，不能据此接管全城。你认得他的脸，也认得车轮上的泥来自另一条被封的街。"
+category = "实践"
+pathway = "justiciar"
+sequence = 8
+locations = []
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "在辖区内调查车辙并追踪交接点"
+cost = { "cash" = 0 }
+check = { "main" = "察觉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["调查", "追踪"], "cluster" = "审判者·治安官·旧识的通行证", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["审判者8：职责与对象已明确"] }]
+success = { "text" = "双方暂时接受了你的处理，原本悬置的职责得到明确。你留下了可以复查的经过，也承担这次工作的疲惫。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "事情没有按预期解决，你仍完成了所选的调查或裁断。已做的工作保留记录，未完成的结果没有被伪称成功。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "依已公告的货运规则守住居民入口"
+cost = { "cash" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["执行规则", "守护"], "cluster" = "审判者·治安官·旧识的通行证", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["审判者8：职责与对象已明确"] }]
+success = { "text" = "你把边界落实到自己的行为中，眼前事务得以继续。过程没有消除所有损失，既定职责却没有被悄悄改写。", "effects" = [{ "stats" = { "疲劳" = 4 }, "region_state" = { "秩序" = 1 } }] }
+failure = { "text" = "执行遭遇阻力，你付出了额外代价，仍守住已选的职责边界。事务尚未解决，失败并没有变成一次虚假的完成。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "收取私费撤开警戒任火药车穿行"
+risk = "这项行为确实改变责任或破坏既有职责，可能招致追责。"
+facts = [{ "tags" = ["破坏秩序"], "cluster" = "审判者·治安官·旧识的通行证", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["以私利放弃治安职责"] }]
+success = { "text" = "你得到了眼下的便利，却实际破坏了曾经依凭的职责。旁人留下异议记录，便宜之外已有新的风险积累。", "effects" = [{ "heat" = 6, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "暂缓新增处置并保留原责等候交接"
+success = { "text" = "你保留已经承担的责任，今天不再新增处置，等候正式交接。尚未解决的事务照旧存在，这次停顿没有形成扮演证据。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "justiciar-8-p3"
+title = "漏查的后门"
+text = "你漏查的一扇后门昨夜被人撬开，店员失去一周的工钱。主人要求你当众宣布已经抓到窃贼，但眼下只有半截鞋印。居民仍请你维持今晚的巡查，缺失的灯油和维修费却必须由承担这次职责的人先补上。"
+category = "实践"
+pathway = "justiciar"
+sequence = 8
+locations = []
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "补录漏查时段并循鞋印继续追踪"
+cost = { "cash" = 0 }
+check = { "main" = "察觉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["调查", "追踪"], "cluster" = "审判者·治安官·漏查的后门", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["审判者8：职责与对象已明确"] }]
+success = { "text" = "双方暂时接受了你的处理，原本悬置的职责得到明确。你留下了可以复查的经过，也承担这次工作的疲惫。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "事情没有按预期解决，你仍完成了所选的调查或裁断。已做的工作保留记录，未完成的结果没有被伪称成功。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "自费修门并按夜巡约定守护住户"
+cost = { "cash" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["执行规则", "守护"], "cluster" = "审判者·治安官·漏查的后门", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["审判者8：职责与对象已明确"] }]
+success = { "text" = "你把边界落实到自己的行为中，眼前事务得以继续。过程没有消除所有损失，既定职责却没有被悄悄改写。", "effects" = [{ "stats" = { "疲劳" = 4 }, "region_state" = { "秩序" = 1 } }] }
+failure = { "text" = "执行遭遇阻力，你付出了额外代价，仍守住已选的职责边界。事务尚未解决，失败并没有变成一次虚假的完成。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "替窃贼拆去封条换取一份赃款"
+risk = "这项行为确实改变责任或破坏既有职责，可能招致追责。"
+facts = [{ "tags" = ["破坏秩序"], "cluster" = "审判者·治安官·漏查的后门", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["以私利放弃治安职责"] }]
+success = { "text" = "你得到了眼下的便利，却实际破坏了曾经依凭的职责。旁人留下异议记录，便宜之外已有新的风险积累。", "effects" = [{ "heat" = 6, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "暂缓新增处置并保留原责等候交接"
+success = { "text" = "你保留已经承担的责任，今天不再新增处置，等候正式交接。尚未解决的事务照旧存在，这次停顿没有形成扮演证据。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "justiciar-7-p1"
+title = "两份不同的口供"
+text = "一名仓库看守被指控打开了封存室，他承认收过钱，却说不知道箱中装着什么。桌上两份口供的开门时间相差一刻钟。调查者请你继续讯问，旁边已经备好出入登记。你可以制造压力，但每个回答仍要与门外的事实相碰。"
+category = "实践"
+pathway = "justiciar"
+sequence = 7
+locations = []
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "说明可执行的追责后果并继续讯问"
+cost = { "cash" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["调查", "威慑"], "cluster" = "审判者·审讯者·两份不同的口供", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["审判者7：职责与对象已明确"] }]
+success = { "text" = "对象在明确压力下给出可继续追查的回答。你记录问答，并把口供保留为线索，尚未把它写成已经证实的事实。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "对象仍然沉默，你已完成限定范围内的施压讯问。没有得到答案的空白留在报告中，你承担了这次工作的疲惫。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "逐项询问时间并与出入登记核验"
+cost = { "cash" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["调查", "验证"], "cluster" = "审判者·审讯者·两份不同的口供", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["审判者7：职责与对象已明确"] }]
+success = { "text" = "你把边界落实到自己的行为中，眼前事务得以继续。过程没有消除所有损失，既定职责却没有被悄悄改写。", "effects" = [{ "stats" = { "疲劳" = 4 }, "region_state" = { "秩序" = 1 } }] }
+failure = { "text" = "执行遭遇阻力，你付出了额外代价，仍守住已选的职责边界。事务尚未解决，失败并没有变成一次虚假的完成。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把自己的猜测写成看守亲口供认"
+risk = "这项行为确实改变责任或破坏既有职责，可能招致追责。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "审判者·审讯者·两份不同的口供", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["伪造讯问结论"] }]
+success = { "text" = "你得到了眼下的便利，却实际破坏了曾经依凭的职责。旁人留下异议记录，便宜之外已有新的风险积累。", "effects" = [{ "heat" = 6, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "暂缓新增处置并保留原责等候交接"
+success = { "text" = "你保留已经承担的责任，今天不再新增处置，等候正式交接。尚未解决的事务照旧存在，这次停顿没有形成扮演证据。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "justiciar-7-p2"
+title = "迟来的求饶"
+text = "受讯者开始求饶，答应承认你提出的任何事。负责移交的人催你立刻签结案书，他甚至替你写好了供词。窗外传来换班铃声，另一个证人的记录尚未送到。你能控制眼前的恐惧，却不能因此知道未曾发生在面前的经过。"
+category = "实践"
+pathway = "justiciar"
+sequence = 7
+locations = []
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "限定讯问范围并说明拒答的后果"
+cost = { "cash" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["调查", "威慑"], "cluster" = "审判者·审讯者·迟来的求饶", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["审判者7：职责与对象已明确"] }]
+success = { "text" = "对象在明确压力下给出可继续追查的回答。你记录问答，并把口供保留为线索，尚未把它写成已经证实的事实。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "对象仍然沉默，你已完成限定范围内的施压讯问。没有得到答案的空白留在报告中，你承担了这次工作的疲惫。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "暂停施压并调查独立证人的记录"
+cost = { "cash" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["调查", "验证"], "cluster" = "审判者·审讯者·迟来的求饶", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["审判者7：职责与对象已明确"] }]
+success = { "text" = "你把边界落实到自己的行为中，眼前事务得以继续。过程没有消除所有损失，既定职责却没有被悄悄改写。", "effects" = [{ "stats" = { "疲劳" = 4 }, "region_state" = { "秩序" = 1 } }] }
+failure = { "text" = "执行遭遇阻力，你付出了额外代价，仍守住已选的职责边界。事务尚未解决，失败并没有变成一次虚假的完成。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "声称精神力量已确认代写口供属实"
+risk = "这项行为确实改变责任或破坏既有职责，可能招致追责。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "审判者·审讯者·迟来的求饶", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["伪造讯问结论"] }]
+success = { "text" = "你得到了眼下的便利，却实际破坏了曾经依凭的职责。旁人留下异议记录，便宜之外已有新的风险积累。", "effects" = [{ "heat" = 6, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "暂缓新增处置并保留原责等候交接"
+success = { "text" = "你保留已经承担的责任，今天不再新增处置，等候正式交接。尚未解决的事务照旧存在，这次停顿没有形成扮演证据。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "justiciar-7-p3"
+title = "撤回的证言"
+text = "昨天的讯问使证人精神恍惚，他今天撤回了部分说法。已经付费的委托人要求维持原结论，否则要追讨酬金。你还保留着每次问答和休息的时间，可以重问，也可以核查外部证据；修正报告将暴露你曾经的判断不足。"
+category = "实践"
+pathway = "justiciar"
+sequence = 7
+locations = []
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "承担退费风险重新限定问题讯问"
+cost = { "cash" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["调查", "威慑"], "cluster" = "审判者·审讯者·撤回的证言", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["审判者7：职责与对象已明确"] }]
+success = { "text" = "对象在明确压力下给出可继续追查的回答。你记录问答，并把口供保留为线索，尚未把它写成已经证实的事实。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "对象仍然沉默，你已完成限定范围内的施压讯问。没有得到答案的空白留在报告中，你承担了这次工作的疲惫。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "重访现场核验撤回证言中的细节"
+cost = { "cash" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["调查", "验证"], "cluster" = "审判者·审讯者·撤回的证言", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["审判者7：职责与对象已明确"] }]
+success = { "text" = "你把边界落实到自己的行为中，眼前事务得以继续。过程没有消除所有损失，既定职责却没有被悄悄改写。", "effects" = [{ "stats" = { "疲劳" = 4 }, "region_state" = { "秩序" = 1 } }] }
+failure = { "text" = "执行遭遇阻力，你付出了额外代价，仍守住已选的职责边界。事务尚未解决，失败并没有变成一次虚假的完成。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "隐去撤回记录并捏造第二份确认"
+risk = "这项行为确实改变责任或破坏既有职责，可能招致追责。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "审判者·审讯者·撤回的证言", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["伪造讯问结论"] }]
+success = { "text" = "你得到了眼下的便利，却实际破坏了曾经依凭的职责。旁人留下异议记录，便宜之外已有新的风险积累。", "effects" = [{ "heat" = 6, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "暂缓新增处置并保留原责等候交接"
+success = { "text" = "你保留已经承担的责任，今天不再新增处置，等候正式交接。尚未解决的事务照旧存在，这次停顿没有形成扮演证据。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "justiciar-6-p1"
+title = "争夺出口的人群"
+text = "仓街的临时听证室挤满了索款人。屋内已有推搡，外面的楼梯只容两人并行。双方把疏散权限交给你，请你建立短时秩序。你可以禁止攻击并裁断离场次序，也能按相同限制护送证人；你自己的护卫同样站在法域之内。"
+category = "实践"
+pathway = "justiciar"
+sequence = 6
+locations = []
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "公开禁令后依拥堵情况裁定离场次序"
+cost = { "cash" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["制定规则", "审判"], "cluster" = "审判者·法官·争夺出口的人群", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者6：职责与对象已明确"] }]
+success = { "text" = "双方暂时接受了你的处理，原本悬置的职责得到明确。你留下了可以复查的经过，也承担这次工作的疲惫。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "事情没有按预期解决，你仍完成了所选的调查或裁断。已做的工作保留记录，未完成的结果没有被伪称成功。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "按同一禁令约束护卫并停止推搡"
+cost = { "cash" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["执行规则", "克制欲望"], "cluster" = "审判者·法官·争夺出口的人群", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者6：职责与对象已明确"] }]
+success = { "text" = "你把边界落实到自己的行为中，眼前事务得以继续。过程没有消除所有损失，既定职责却没有被悄悄改写。", "effects" = [{ "stats" = { "疲劳" = 4 }, "region_state" = { "秩序" = 1 } }] }
+failure = { "text" = "执行遭遇阻力，你付出了额外代价，仍守住已选的职责边界。事务尚未解决，失败并没有变成一次虚假的完成。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "宣告己方护卫可以例外攻击索款人"
+risk = "这项行为确实改变责任或破坏既有职责，可能招致追责。"
+facts = [{ "tags" = ["扭曲规则"], "cluster" = "审判者·法官·争夺出口的人群", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["临时豁免自身"] }]
+success = { "text" = "你得到了眼下的便利，却实际破坏了曾经依凭的职责。旁人留下异议记录，便宜之外已有新的风险积累。", "effects" = [{ "heat" = 6, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "暂缓新增处置并保留原责等候交接"
+success = { "text" = "你保留已经承担的责任，今天不再新增处置，等候正式交接。尚未解决的事务照旧存在，这次停顿没有形成扮演证据。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "justiciar-6-p2"
+title = "亲属在禁令之内"
+text = "你已在听证室宣布禁止携刃逼近证人。一位亲属随后拔刀，声称只是要吓住说谎的人。所有人都看着你，等待是否会出现新的例外。证人仍在桌后，禁令也仍能约束两边；临时改变解释会使屋内再无人相信此前的宣告。"
+category = "实践"
+pathway = "justiciar"
+sequence = 6
+locations = []
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "确认原禁令范围并裁定亲属违犯"
+cost = { "cash" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["制定规则", "审判"], "cluster" = "审判者·法官·亲属在禁令之内", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者6：职责与对象已明确"] }]
+success = { "text" = "双方暂时接受了你的处理，原本悬置的职责得到明确。你留下了可以复查的经过，也承担这次工作的疲惫。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "事情没有按预期解决，你仍完成了所选的调查或裁断。已做的工作保留记录，未完成的结果没有被伪称成功。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "忍住袒护冲动并依禁令收缴刀具"
+cost = { "cash" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["执行规则", "克制欲望"], "cluster" = "审判者·法官·亲属在禁令之内", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者6：职责与对象已明确"] }]
+success = { "text" = "你把边界落实到自己的行为中，眼前事务得以继续。过程没有消除所有损失，既定职责却没有被悄悄改写。", "effects" = [{ "stats" = { "疲劳" = 4 }, "region_state" = { "秩序" = 1 } }] }
+failure = { "text" = "执行遭遇阻力，你付出了额外代价，仍守住已选的职责边界。事务尚未解决，失败并没有变成一次虚假的完成。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把亲属持刀改称不受禁令限制的礼节"
+risk = "这项行为确实改变责任或破坏既有职责，可能招致追责。"
+facts = [{ "tags" = ["扭曲规则"], "cluster" = "审判者·法官·亲属在禁令之内", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["临时豁免自身"] }]
+success = { "text" = "你得到了眼下的便利，却实际破坏了曾经依凭的职责。旁人留下异议记录，便宜之外已有新的风险积累。", "effects" = [{ "heat" = 6, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "暂缓新增处置并保留原责等候交接"
+success = { "text" = "你保留已经承担的责任，今天不再新增处置，等候正式交接。尚未解决的事务照旧存在，这次停顿没有形成扮演证据。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "justiciar-6-p3"
+title = "约束自己的手"
+text = "你为防争斗宣布的禁令也妨碍了自己的搜查。嫌疑人借桌椅阻隔逃向后院，护卫催你把己方从限制中删去。还有一条较慢的合法通道可走，但很可能错过人影。你必须决定这份法域是否还包括制定它的人。"
+category = "实践"
+pathway = "justiciar"
+sequence = 6
+locations = []
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "公开界定后院权限并裁定新的搜查范围"
+cost = { "cash" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["制定规则", "审判"], "cluster" = "审判者·法官·约束自己的手", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者6：职责与对象已明确"] }]
+success = { "text" = "双方暂时接受了你的处理，原本悬置的职责得到明确。你留下了可以复查的经过，也承担这次工作的疲惫。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "事情没有按预期解决，你仍完成了所选的调查或裁断。已做的工作保留记录，未完成的结果没有被伪称成功。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "遵守仍生效的禁令改走较慢通道"
+cost = { "cash" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["执行规则", "克制欲望"], "cluster" = "审判者·法官·约束自己的手", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者6：职责与对象已明确"] }]
+success = { "text" = "你把边界落实到自己的行为中，眼前事务得以继续。过程没有消除所有损失，既定职责却没有被悄悄改写。", "effects" = [{ "stats" = { "疲劳" = 4 }, "region_state" = { "秩序" = 1 } }] }
+failure = { "text" = "执行遭遇阻力，你付出了额外代价，仍守住已选的职责边界。事务尚未解决，失败并没有变成一次虚假的完成。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "悄悄把自己的搜查排除在禁令以外"
+risk = "这项行为确实改变责任或破坏既有职责，可能招致追责。"
+facts = [{ "tags" = ["扭曲规则"], "cluster" = "审判者·法官·约束自己的手", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["临时豁免自身"] }]
+success = { "text" = "你得到了眼下的便利，却实际破坏了曾经依凭的职责。旁人留下异议记录，便宜之外已有新的风险积累。", "effects" = [{ "heat" = 6, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "暂缓新增处置并保留原责等候交接"
+success = { "text" = "你保留已经承担的责任，今天不再新增处置，等候正式交接。尚未解决的事务照旧存在，这次停顿没有形成扮演证据。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "justiciar-5-p1"
+title = "违反封存令的人"
+text = "一名非凡押运员被现场抓到拆开禁运箱。双方此前约定，查实后只解除他的武装并扣留货物。箱上的残留仍在侵蚀木地板，围观工人开始向门口退去。你能迅速锁定目标，却需要在执行时区分押运员和仍受雇于他的普通人。"
+category = "实践"
+pathway = "justiciar"
+sequence = 5
+locations = []
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "依封存令判定违犯并执行扣押"
+cost = { "cash" = 0 }
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["审判", "执行规则"], "cluster" = "审判者·惩戒骑士·违反封存令的人", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者5：职责与对象已明确"] }]
+success = { "text" = "双方暂时接受了你的处理，原本悬置的职责得到明确。你留下了可以复查的经过，也承担这次工作的疲惫。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "事情没有按预期解决，你仍完成了所选的调查或裁断。已做的工作保留记录，未完成的结果没有被伪称成功。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "克制报复冲动按原约解除目标武装"
+cost = { "cash" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["执行规则", "克制欲望"], "cluster" = "审判者·惩戒骑士·违反封存令的人", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者5：职责与对象已明确"] }]
+success = { "text" = "你把边界落实到自己的行为中，眼前事务得以继续。过程没有消除所有损失，既定职责却没有被悄悄改写。", "effects" = [{ "stats" = { "疲劳" = 4 }, "region_state" = { "秩序" = 1 } }] }
+failure = { "text" = "执行遭遇阻力，你付出了额外代价，仍守住已选的职责边界。事务尚未解决，失败并没有变成一次虚假的完成。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "违背原约把无关搬运工一并处罚"
+risk = "这项行为确实改变责任或破坏既有职责，可能招致追责。"
+facts = [{ "tags" = ["违约"], "cluster" = "审判者·惩戒骑士·违反封存令的人", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["超出已承诺的惩戒范围"] }]
+success = { "text" = "你得到了眼下的便利，却实际破坏了曾经依凭的职责。旁人留下异议记录，便宜之外已有新的风险积累。", "effects" = [{ "heat" = 6, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "暂缓新增处置并保留原责等候交接"
+success = { "text" = "你保留已经承担的责任，今天不再新增处置，等候正式交接。尚未解决的事务照旧存在，这次停顿没有形成扮演证据。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "justiciar-5-p2"
+title = "仇人的手套"
+text = "被你锁定的违犯者曾伤害一位朋友，现在他已经失去抵抗能力。移交协议明确禁止在交付前追加伤害，审查员正在赶来。你仍能感到惩戒力量催促下一击，旁边的手套沾着旧血，却不能替代眼前已经写定的处罚边界。"
+category = "实践"
+pathway = "justiciar"
+sequence = 5
+locations = []
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "只就本案已证实违犯裁定并执行"
+cost = { "cash" = 0 }
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["审判", "执行规则"], "cluster" = "审判者·惩戒骑士·仇人的手套", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者5：职责与对象已明确"] }]
+success = { "text" = "双方暂时接受了你的处理，原本悬置的职责得到明确。你留下了可以复查的经过，也承担这次工作的疲惫。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "事情没有按预期解决，你仍完成了所选的调查或裁断。已做的工作保留记录，未完成的结果没有被伪称成功。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "收起追加惩戒按移交协议看守目标"
+cost = { "cash" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["执行规则", "克制欲望"], "cluster" = "审判者·惩戒骑士·仇人的手套", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者5：职责与对象已明确"] }]
+success = { "text" = "你把边界落实到自己的行为中，眼前事务得以继续。过程没有消除所有损失，既定职责却没有被悄悄改写。", "effects" = [{ "stats" = { "疲劳" = 4 }, "region_state" = { "秩序" = 1 } }] }
+failure = { "text" = "执行遭遇阻力，你付出了额外代价，仍守住已选的职责边界。事务尚未解决，失败并没有变成一次虚假的完成。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "毁弃移交承诺继续惩戒以偿私怨"
+risk = "这项行为确实改变责任或破坏既有职责，可能招致追责。"
+facts = [{ "tags" = ["违约"], "cluster" = "审判者·惩戒骑士·仇人的手套", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["超出已承诺的惩戒范围"] }]
+success = { "text" = "你得到了眼下的便利，却实际破坏了曾经依凭的职责。旁人留下异议记录，便宜之外已有新的风险积累。", "effects" = [{ "heat" = 6, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "暂缓新增处置并保留原责等候交接"
+success = { "text" = "你保留已经承担的责任，今天不再新增处置，等候正式交接。尚未解决的事务照旧存在，这次停顿没有形成扮演证据。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "justiciar-5-p3"
+title = "封印前的最后一分钟"
+text = "惩戒对象的异常仍未完全消退，接手者请求你留下撑到封印完成。你先前承诺只剥夺他正在伤人的手段，不波及旁人。留下会耗尽灵性，撤离则应交出尚未结束的职责。有人建议把整条街都算作共犯，以更大惩罚结束麻烦。"
+category = "实践"
+pathway = "justiciar"
+sequence = 5
+locations = []
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "核清剩余违犯并维持针对性的惩戒"
+cost = { "cash" = 0 }
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["审判", "执行规则"], "cluster" = "审判者·惩戒骑士·封印前的最后一分钟", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者5：职责与对象已明确"] }]
+success = { "text" = "双方暂时接受了你的处理，原本悬置的职责得到明确。你留下了可以复查的经过，也承担这次工作的疲惫。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "事情没有按预期解决，你仍完成了所选的调查或裁断。已做的工作保留记录，未完成的结果没有被伪称成功。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "按承诺限制手段撑到封印交接结束"
+cost = { "cash" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["执行规则", "克制欲望"], "cluster" = "审判者·惩戒骑士·封印前的最后一分钟", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者5：职责与对象已明确"] }]
+success = { "text" = "你把边界落实到自己的行为中，眼前事务得以继续。过程没有消除所有损失，既定职责却没有被悄悄改写。", "effects" = [{ "stats" = { "疲劳" = 4 }, "region_state" = { "秩序" = 1 } }] }
+failure = { "text" = "执行遭遇阻力，你付出了额外代价，仍守住已选的职责边界。事务尚未解决，失败并没有变成一次虚假的完成。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "违背不株连的承诺向整条街施罚"
+risk = "这项行为确实改变责任或破坏既有职责，可能招致追责。"
+facts = [{ "tags" = ["违约"], "cluster" = "审判者·惩戒骑士·封印前的最后一分钟", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["超出已承诺的惩戒范围"] }]
+success = { "text" = "你得到了眼下的便利，却实际破坏了曾经依凭的职责。旁人留下异议记录，便宜之外已有新的风险积累。", "effects" = [{ "heat" = 6, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "暂缓新增处置并保留原责等候交接"
+success = { "text" = "你保留已经承担的责任，今天不再新增处置，等候正式交接。尚未解决的事务照旧存在，这次停顿没有形成扮演证据。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "justiciar-4-p1"
+title = "护符失灵的仓库"
+text = "仓库内的残留法术互相激发，工人已退到门边，普通支架反而比护符更可靠。管理者把本次处置权限交给你，你可以短时减弱神秘影响。随行者依赖的照明护符也会熄灭，宣告前必须有人知道范围，并准备真实的油灯。"
+category = "实践"
+pathway = "justiciar"
+sequence = 4
+locations = []
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "写定范围时限再宣告神秘减弱"
+cost = { "cash" = 0 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["制定规则", "记录"], "cluster" = "审判者·律令法师·护符失灵的仓库", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者4：职责与对象已明确"] }]
+success = { "text" = "双方暂时接受了你的处理，原本悬置的职责得到明确。你留下了可以复查的经过，也承担这次工作的疲惫。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "事情没有按预期解决，你仍完成了所选的调查或裁断。已做的工作保留记录，未完成的结果没有被伪称成功。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "按已宣告律令测试支架和己方护符"
+cost = { "cash" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["执行规则", "验证"], "cluster" = "审判者·律令法师·护符失灵的仓库", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者4：职责与对象已明确"] }]
+success = { "text" = "你把边界落实到自己的行为中，眼前事务得以继续。过程没有消除所有损失，既定职责却没有被悄悄改写。", "effects" = [{ "stats" = { "疲劳" = 4 }, "region_state" = { "秩序" = 1 } }] }
+failure = { "text" = "执行遭遇阻力，你付出了额外代价，仍守住已选的职责边界。事务尚未解决，失败并没有变成一次虚假的完成。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "暗改适用者让己方护符保持例外"
+risk = "这项行为确实改变责任或破坏既有职责，可能招致追责。"
+facts = [{ "tags" = ["扭曲规则"], "cluster" = "审判者·律令法师·护符失灵的仓库", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暗改律令适用者"] }]
+success = { "text" = "你得到了眼下的便利，却实际破坏了曾经依凭的职责。旁人留下异议记录，便宜之外已有新的风险积累。", "effects" = [{ "heat" = 6, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "暂缓新增处置并保留原责等候交接"
+success = { "text" = "你保留已经承担的责任，今天不再新增处置，等候正式交接。尚未解决的事务照旧存在，这次停顿没有形成扮演证据。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "justiciar-4-p2"
+title = "没有写出的例外"
+text = "两家工坊共同请你压制试验场的非凡干扰，并已签收相同限制。资助者却私下要求保留自己机器的特殊效力，理由是它关系到交付利润。你能将例外藏进复杂的律令，现场没有凡人能立即辨认，但测试会由真实材料承担。"
+category = "实践"
+pathway = "justiciar"
+sequence = 4
+locations = []
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "公开重写双方都可查验的试验律令"
+cost = { "cash" = 0 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["制定规则", "记录"], "cluster" = "审判者·律令法师·没有写出的例外", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者4：职责与对象已明确"] }]
+success = { "text" = "双方暂时接受了你的处理，原本悬置的职责得到明确。你留下了可以复查的经过，也承担这次工作的疲惫。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "事情没有按预期解决，你仍完成了所选的调查或裁断。已做的工作保留记录，未完成的结果没有被伪称成功。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "拒绝暗中豁免并验证同等限制效果"
+cost = { "cash" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["执行规则", "验证"], "cluster" = "审判者·律令法师·没有写出的例外", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者4：职责与对象已明确"] }]
+success = { "text" = "你把边界落实到自己的行为中，眼前事务得以继续。过程没有消除所有损失，既定职责却没有被悄悄改写。", "effects" = [{ "stats" = { "疲劳" = 4 }, "region_state" = { "秩序" = 1 } }] }
+failure = { "text" = "执行遭遇阻力，你付出了额外代价，仍守住已选的职责边界。事务尚未解决，失败并没有变成一次虚假的完成。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "不告知另一方就改写资助者的适用项"
+risk = "这项行为确实改变责任或破坏既有职责，可能招致追责。"
+facts = [{ "tags" = ["扭曲规则"], "cluster" = "审判者·律令法师·没有写出的例外", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暗改律令适用者"] }]
+success = { "text" = "你得到了眼下的便利，却实际破坏了曾经依凭的职责。旁人留下异议记录，便宜之外已有新的风险积累。", "effects" = [{ "heat" = 6, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "暂缓新增处置并保留原责等候交接"
+success = { "text" = "你保留已经承担的责任，今天不再新增处置，等候正式交接。尚未解决的事务照旧存在，这次停顿没有形成扮演证据。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "justiciar-4-p3"
+title = "现实过重的屋顶"
+text = "你上一道减弱神秘的律令救下了仓内的人，却使依赖法术支撑的屋顶开始下沉。现场仍在你的短期法域内，所有人等待下一条命令。负责测量的人已经指出受力变化；重新宣告和支撑都要花时间，且会留下可追责的记录。"
+category = "实践"
+pathway = "justiciar"
+sequence = 4
+locations = []
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "记录上次影响后制定公开的终止安排"
+cost = { "cash" = 0 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["制定规则", "记录"], "cluster" = "审判者·律令法师·现实过重的屋顶", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者4：职责与对象已明确"] }]
+success = { "text" = "双方暂时接受了你的处理，原本悬置的职责得到明确。你留下了可以复查的经过，也承担这次工作的疲惫。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "事情没有按预期解决，你仍完成了所选的调查或裁断。已做的工作保留记录，未完成的结果没有被伪称成功。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "照原定边界撤令并验证支撑是否恢复"
+cost = { "cash" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+facts = [{ "tags" = ["执行规则", "验证"], "cluster" = "审判者·律令法师·现实过重的屋顶", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者4：职责与对象已明确"] }]
+success = { "text" = "你把边界落实到自己的行为中，眼前事务得以继续。过程没有消除所有损失，既定职责却没有被悄悄改写。", "effects" = [{ "stats" = { "疲劳" = 4 }, "region_state" = { "秩序" = 1 } }] }
+failure = { "text" = "执行遭遇阻力，你付出了额外代价，仍守住已选的职责边界。事务尚未解决，失败并没有变成一次虚假的完成。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "暗改坍塌范围把责任推给邻近工坊"
+risk = "这项行为确实改变责任或破坏既有职责，可能招致追责。"
+facts = [{ "tags" = ["扭曲规则"], "cluster" = "审判者·律令法师·现实过重的屋顶", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暗改律令适用者"] }]
+success = { "text" = "你得到了眼下的便利，却实际破坏了曾经依凭的职责。旁人留下异议记录，便宜之外已有新的风险积累。", "effects" = [{ "heat" = 6, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "暂缓新增处置并保留原责等候交接"
+success = { "text" = "你保留已经承担的责任，今天不再新增处置，等候正式交接。尚未解决的事务照旧存在，这次停顿没有形成扮演证据。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "justiciar-3-p1"
+title = "倒行的站台"
+text = "站台上的钟正常走动，旅客却不断走回刚离开的检票口。调度员保留着第一轮出错的票根，请你查找异常源头。这里的出入规则原本运作良好，只有一处交接被改写。你能感知失序，却仍需分清来源与被卷入的人。"
+category = "实践"
+pathway = "justiciar"
+sequence = 3
+locations = []
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "循首轮错票调查并追踪失序源头"
+cost = { "cash" = 0 }
+check = { "main" = "察觉", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["调查", "追踪"], "cluster" = "审判者·混乱猎手·倒行的站台", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者3：职责与对象已明确"] }]
+success = { "text" = "双方暂时接受了你的处理，原本悬置的职责得到明确。你留下了可以复查的经过，也承担这次工作的疲惫。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "事情没有按预期解决，你仍完成了所选的调查或裁断。已做的工作保留记录，未完成的结果没有被伪称成功。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "依据原出入规则审判已定位的异常"
+cost = { "cash" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
+facts = [{ "tags" = ["审判", "执行规则"], "cluster" = "审判者·混乱猎手·倒行的站台", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者3：职责与对象已明确"] }]
+success = { "text" = "你把边界落实到自己的行为中，眼前事务得以继续。过程没有消除所有损失，既定职责却没有被悄悄改写。", "effects" = [{ "stats" = { "疲劳" = 4 }, "region_state" = { "秩序" = 1 } }] }
+failure = { "text" = "执行遭遇阻力，你付出了额外代价，仍守住已选的职责边界。事务尚未解决，失败并没有变成一次虚假的完成。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "先扰乱相邻站台再宣称发现新猎物"
+risk = "这项行为确实改变责任或破坏既有职责，可能招致追责。"
+facts = [{ "tags" = ["破坏秩序"], "cluster" = "审判者·混乱猎手·倒行的站台", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["制造混乱充当猎物"] }]
+success = { "text" = "你得到了眼下的便利，却实际破坏了曾经依凭的职责。旁人留下异议记录，便宜之外已有新的风险积累。", "effects" = [{ "heat" = 6, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "暂缓新增处置并保留原责等候交接"
+success = { "text" = "你保留已经承担的责任，今天不再新增处置，等候正式交接。尚未解决的事务照旧存在，这次停顿没有形成扮演证据。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "justiciar-3-p2"
+title = "不一致的习惯"
+text = "异乡商队在临时辖区内按不同方式排列货物，居民把这种陌生习惯当作混乱。真正的异常却是封条反复回到昨日编号，影响双方的交割。你可以循着失序追索，也可以先处理已确定的封条问题；两种工作都要对实际对象负责。"
+category = "实践"
+pathway = "justiciar"
+sequence = 3
+locations = []
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "区分普通差异并追踪封条失序来源"
+cost = { "cash" = 0 }
+check = { "main" = "察觉", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["调查", "追踪"], "cluster" = "审判者·混乱猎手·不一致的习惯", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者3：职责与对象已明确"] }]
+success = { "text" = "双方暂时接受了你的处理，原本悬置的职责得到明确。你留下了可以复查的经过，也承担这次工作的疲惫。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "事情没有按预期解决，你仍完成了所选的调查或裁断。已做的工作保留记录，未完成的结果没有被伪称成功。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "按已认可的交割规则裁断异常封条"
+cost = { "cash" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
+facts = [{ "tags" = ["审判", "执行规则"], "cluster" = "审判者·混乱猎手·不一致的习惯", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者3：职责与对象已明确"] }]
+success = { "text" = "你把边界落实到自己的行为中，眼前事务得以继续。过程没有消除所有损失，既定职责却没有被悄悄改写。", "effects" = [{ "stats" = { "疲劳" = 4 }, "region_state" = { "秩序" = 1 } }] }
+failure = { "text" = "执行遭遇阻力，你付出了额外代价，仍守住已选的职责边界。事务尚未解决，失败并没有变成一次虚假的完成。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "毁坏商队货物以制造可供追猎的混乱"
+risk = "这项行为确实改变责任或破坏既有职责，可能招致追责。"
+facts = [{ "tags" = ["破坏秩序"], "cluster" = "审判者·混乱猎手·不一致的习惯", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["制造混乱充当猎物"] }]
+success = { "text" = "你得到了眼下的便利，却实际破坏了曾经依凭的职责。旁人留下异议记录，便宜之外已有新的风险积累。", "effects" = [{ "heat" = 6, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "暂缓新增处置并保留原责等候交接"
+success = { "text" = "你保留已经承担的责任，今天不再新增处置，等候正式交接。尚未解决的事务照旧存在，这次停顿没有形成扮演证据。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "justiciar-3-p3"
+title = "追猎后留下的街口"
+text = "被你压制的异常已停止扩散，街口仍残留错置的路牌和中断的供货。有人请你把它们留作威名的证据，让每个过路人都记得你的审判。最初的异常源头可能还有一段残留，收尾既费精力，也不会再得到追猎时的喝彩。"
+category = "实践"
+pathway = "justiciar"
+sequence = 3
+locations = []
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "调查残留波动并追踪最后的失序节点"
+cost = { "cash" = 0 }
+check = { "main" = "察觉", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["调查", "追踪"], "cluster" = "审判者·混乱猎手·追猎后留下的街口", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者3：职责与对象已明确"] }]
+success = { "text" = "双方暂时接受了你的处理，原本悬置的职责得到明确。你留下了可以复查的经过，也承担这次工作的疲惫。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "事情没有按预期解决，你仍完成了所选的调查或裁断。已做的工作保留记录，未完成的结果没有被伪称成功。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "依据恢复方案裁断冲突并执行善后"
+cost = { "cash" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
+facts = [{ "tags" = ["审判", "执行规则"], "cluster" = "审判者·混乱猎手·追猎后留下的街口", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者3：职责与对象已明确"] }]
+success = { "text" = "你把边界落实到自己的行为中，眼前事务得以继续。过程没有消除所有损失，既定职责却没有被悄悄改写。", "effects" = [{ "stats" = { "疲劳" = 4 }, "region_state" = { "秩序" = 1 } }] }
+failure = { "text" = "执行遭遇阻力，你付出了额外代价，仍守住已选的职责边界。事务尚未解决，失败并没有变成一次虚假的完成。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "故意重启异常让街坊继续依赖追猎"
+risk = "这项行为确实改变责任或破坏既有职责，可能招致追责。"
+facts = [{ "tags" = ["破坏秩序"], "cluster" = "审判者·混乱猎手·追猎后留下的街口", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["制造混乱充当猎物"] }]
+success = { "text" = "你得到了眼下的便利，却实际破坏了曾经依凭的职责。旁人留下异议记录，便宜之外已有新的风险积累。", "effects" = [{ "heat" = 6, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "暂缓新增处置并保留原责等候交接"
+success = { "text" = "你保留已经承担的责任，今天不再新增处置，等候正式交接。尚未解决的事务照旧存在，这次停顿没有形成扮演证据。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "justiciar-2-p1"
+title = "不等重的谈判席"
+text = "停战谈判的两方来到旧城门前，一方有非凡守卫，另一方只有运粮的普通代表。双方请求你临时划分警戒区，使谈判不被武力挟持。援军仍在路上，粮车也不能久等；你必须给分隔设下终止条件，而不能让自己的力量成为新的占领。"
+category = "实践"
+pathway = "justiciar"
+sequence = 2
+locations = []
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "协商警戒边界并制定对等撤离规则"
+cost = { "cash" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["制定规则", "协商"], "cluster" = "审判者·平衡者·不等重的谈判席", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["审判者2：职责与对象已明确"] }]
+success = { "text" = "双方暂时接受了你的处理，原本悬置的职责得到明确。你留下了可以复查的经过，也承担这次工作的疲惫。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "事情没有按预期解决，你仍完成了所选的调查或裁断。已做的工作保留记录，未完成的结果没有被伪称成功。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "按分隔规则限制己方援手继续加码"
+cost = { "cash" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
+facts = [{ "tags" = ["执行规则", "克制欲望"], "cluster" = "审判者·平衡者·不等重的谈判席", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["审判者2：职责与对象已明确"] }]
+success = { "text" = "你把边界落实到自己的行为中，眼前事务得以继续。过程没有消除所有损失，既定职责却没有被悄悄改写。", "effects" = [{ "stats" = { "疲劳" = 4 }, "region_state" = { "秩序" = 1 } }] }
+failure = { "text" = "执行遭遇阻力，你付出了额外代价，仍守住已选的职责边界。事务尚未解决，失败并没有变成一次虚假的完成。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "永久封闭一方出口以独占谈判权"
+risk = "这项行为确实改变责任或破坏既有职责，可能招致追责。"
+facts = [{ "tags" = ["破坏秩序"], "cluster" = "审判者·平衡者·不等重的谈判席", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["借平衡永久独占"] }]
+success = { "text" = "你得到了眼下的便利，却实际破坏了曾经依凭的职责。旁人留下异议记录，便宜之外已有新的风险积累。", "effects" = [{ "heat" = 6, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "暂缓新增处置并保留原责等候交接"
+success = { "text" = "你保留已经承担的责任，今天不再新增处置，等候正式交接。尚未解决的事务照旧存在，这次停顿没有形成扮演证据。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "justiciar-2-p2"
+title = "被请走的援军"
+text = "你的盟友带来额外力量，要求越过刚刚确定的战场分隔。他声称帮助你就不算破坏平衡。对面已经交出部分防御位置，若你默许援军进入，原约束便失去作用。你有能力暂时排除过强者，也有欲望把这种优势握在自己手里。"
+category = "实践"
+pathway = "justiciar"
+sequence = 2
+locations = []
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "重新协商力量变化并制定公开边界"
+cost = { "cash" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["制定规则", "协商"], "cluster" = "审判者·平衡者·被请走的援军", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["审判者2：职责与对象已明确"] }]
+success = { "text" = "双方暂时接受了你的处理，原本悬置的职责得到明确。你留下了可以复查的经过，也承担这次工作的疲惫。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "事情没有按预期解决，你仍完成了所选的调查或裁断。已做的工作保留记录，未完成的结果没有被伪称成功。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "限制盟友越界并按原方案维持分隔"
+cost = { "cash" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
+facts = [{ "tags" = ["执行规则", "克制欲望"], "cluster" = "审判者·平衡者·被请走的援军", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["审判者2：职责与对象已明确"] }]
+success = { "text" = "你把边界落实到自己的行为中，眼前事务得以继续。过程没有消除所有损失，既定职责却没有被悄悄改写。", "effects" = [{ "stats" = { "疲劳" = 4 }, "region_state" = { "秩序" = 1 } }] }
+failure = { "text" = "执行遭遇阻力，你付出了额外代价，仍守住已选的职责边界。事务尚未解决，失败并没有变成一次虚假的完成。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "毁弃分隔秩序让己方永久控制出口"
+risk = "这项行为确实改变责任或破坏既有职责，可能招致追责。"
+facts = [{ "tags" = ["破坏秩序"], "cluster" = "审判者·平衡者·被请走的援军", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["借平衡永久独占"] }]
+success = { "text" = "你得到了眼下的便利，却实际破坏了曾经依凭的职责。旁人留下异议记录，便宜之外已有新的风险积累。", "effects" = [{ "heat" = 6, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "暂缓新增处置并保留原责等候交接"
+success = { "text" = "你保留已经承担的责任，今天不再新增处置，等候正式交接。尚未解决的事务照旧存在，这次停顿没有形成扮演证据。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "justiciar-2-p3"
+title = "停火后的水井"
+text = "你隔开冲突的地区终于停火，唯一水井却落在原警戒线内。两方都要求先取水，并拿出真实的伤者名单。守住旧边界最为省事，却会让停战失去生活基础。你可以协商新的取水次序，也必须接受自己支持的一方同样等待。"
+category = "实践"
+pathway = "justiciar"
+sequence = 2
+locations = []
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "协商用水份额并制定可终止的新规则"
+cost = { "cash" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["制定规则", "协商"], "cluster" = "审判者·平衡者·停火后的水井", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["审判者2：职责与对象已明确"] }]
+success = { "text" = "双方暂时接受了你的处理，原本悬置的职责得到明确。你留下了可以复查的经过，也承担这次工作的疲惫。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "事情没有按预期解决，你仍完成了所选的调查或裁断。已做的工作保留记录，未完成的结果没有被伪称成功。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "抑制偏袒冲动依现有协议轮流放行"
+cost = { "cash" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
+facts = [{ "tags" = ["执行规则", "克制欲望"], "cluster" = "审判者·平衡者·停火后的水井", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["审判者2：职责与对象已明确"] }]
+success = { "text" = "你把边界落实到自己的行为中，眼前事务得以继续。过程没有消除所有损失，既定职责却没有被悄悄改写。", "effects" = [{ "stats" = { "疲劳" = 4 }, "region_state" = { "秩序" = 1 } }] }
+failure = { "text" = "执行遭遇阻力，你付出了额外代价，仍守住已选的职责边界。事务尚未解决，失败并没有变成一次虚假的完成。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "破坏共同取水秩序把水井据为己有"
+risk = "这项行为确实改变责任或破坏既有职责，可能招致追责。"
+facts = [{ "tags" = ["破坏秩序"], "cluster" = "审判者·平衡者·停火后的水井", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["借平衡永久独占"] }]
+success = { "text" = "你得到了眼下的便利，却实际破坏了曾经依凭的职责。旁人留下异议记录，便宜之外已有新的风险积累。", "effects" = [{ "heat" = 6, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "暂缓新增处置并保留原责等候交接"
+success = { "text" = "你保留已经承担的责任，今天不再新增处置，等候正式交接。尚未解决的事务照旧存在，这次停顿没有形成扮演证据。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "justiciar-1-p1"
+title = "两套救济命令"
+text = "你经营的法域接到两套互相冲突的救济命令，仓库不敢放粮，登记处却已经向居民发出领取承诺。执行者向你请求统一权限，说明各自真实库存与运送能力。你能让规则重新衔接，但不能仅以更高位格抹掉已经成立的责任。"
+category = "实践"
+pathway = "justiciar"
+sequence = 1
+locations = []
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "制定统一交接规则并指挥两处落实"
+cost = { "cash" = 0 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["制定规则", "指挥"], "cluster" = "审判者·秩序之手·两套救济命令", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["审判者1：职责与对象已明确"] }]
+success = { "text" = "双方暂时接受了你的处理，原本悬置的职责得到明确。你留下了可以复查的经过，也承担这次工作的疲惫。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "事情没有按预期解决，你仍完成了所选的调查或裁断。已做的工作保留记录，未完成的结果没有被伪称成功。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "按已承诺份额执行救济并补足运输"
+cost = { "cash" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
+facts = [{ "tags" = ["执行规则", "履约"], "cluster" = "审判者·秩序之手·两套救济命令", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["审判者1：职责与对象已明确"] }]
+success = { "text" = "你把边界落实到自己的行为中，眼前事务得以继续。过程没有消除所有损失，既定职责却没有被悄悄改写。", "effects" = [{ "stats" = { "疲劳" = 4 }, "region_state" = { "秩序" = 1 } }] }
+failure = { "text" = "执行遭遇阻力，你付出了额外代价，仍守住已选的职责边界。事务尚未解决，失败并没有变成一次虚假的完成。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "宣称自己从未承诺放粮以免除责任"
+risk = "这项行为确实改变责任或破坏既有职责，可能招致追责。"
+facts = [{ "tags" = ["违约"], "cluster" = "审判者·秩序之手·两套救济命令", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["以自身意志废弃承诺"] }]
+success = { "text" = "你得到了眼下的便利，却实际破坏了曾经依凭的职责。旁人留下异议记录，便宜之外已有新的风险积累。", "effects" = [{ "heat" = 6, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "暂缓新增处置并保留原责等候交接"
+success = { "text" = "你保留已经承担的责任，今天不再新增处置，等候正式交接。尚未解决的事务照旧存在，这次停顿没有形成扮演证据。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "justiciar-1-p2"
+title = "自己的名字也在名单中"
+text = "法域的损失清册列出了你控制的仓库，依据你亲自颁行的规则，它也应承担供应责任。执行者不敢签字，等待你给一个例外。你可以公开组织新的缴付安排，也可以让现行职责落到自己名下；隐去名单会让整个制度只剩命令者的喜好。"
+category = "实践"
+pathway = "justiciar"
+sequence = 1
+locations = []
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "制定公开缴付次序并指挥属下执行"
+cost = { "cash" = 0 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["制定规则", "指挥"], "cluster" = "审判者·秩序之手·自己的名字也在名单中", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["审判者1：职责与对象已明确"] }]
+success = { "text" = "双方暂时接受了你的处理，原本悬置的职责得到明确。你留下了可以复查的经过，也承担这次工作的疲惫。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "事情没有按预期解决，你仍完成了所选的调查或裁断。已做的工作保留记录，未完成的结果没有被伪称成功。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "兑现仓库承担的供应承诺接受登记"
+cost = { "cash" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
+facts = [{ "tags" = ["执行规则", "履约"], "cluster" = "审判者·秩序之手·自己的名字也在名单中", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["审判者1：职责与对象已明确"] }]
+success = { "text" = "你把边界落实到自己的行为中，眼前事务得以继续。过程没有消除所有损失，既定职责却没有被悄悄改写。", "effects" = [{ "stats" = { "疲劳" = 4 }, "region_state" = { "秩序" = 1 } }] }
+failure = { "text" = "执行遭遇阻力，你付出了额外代价，仍守住已选的职责边界。事务尚未解决，失败并没有变成一次虚假的完成。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "否认已签的供应承诺并撤去自己姓名"
+risk = "这项行为确实改变责任或破坏既有职责，可能招致追责。"
+facts = [{ "tags" = ["违约"], "cluster" = "审判者·秩序之手·自己的名字也在名单中", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["以自身意志废弃承诺"] }]
+success = { "text" = "你得到了眼下的便利，却实际破坏了曾经依凭的职责。旁人留下异议记录，便宜之外已有新的风险积累。", "effects" = [{ "heat" = 6, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "暂缓新增处置并保留原责等候交接"
+success = { "text" = "你保留已经承担的责任，今天不再新增处置，等候正式交接。尚未解决的事务照旧存在，这次停顿没有形成扮演证据。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "justiciar-1-p3"
+title = "远处的分署"
+text = "远处的分署仍用旧表格执行你更新后的命令，承诺的救济因此迟迟未达。居民不是反叛者，执行者也无法凭空知道新规则。你可重建传达与交接，或先履行尚未结清的旧承诺；两者都意味着承担由自己的秩序产生的延误。"
+category = "实践"
+pathway = "justiciar"
+sequence = 1
+locations = []
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "修订传达规则并指挥分署重新交接"
+cost = { "cash" = 0 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["制定规则", "指挥"], "cluster" = "审判者·秩序之手·远处的分署", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["审判者1：职责与对象已明确"] }]
+success = { "text" = "双方暂时接受了你的处理，原本悬置的职责得到明确。你留下了可以复查的经过，也承担这次工作的疲惫。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "事情没有按预期解决，你仍完成了所选的调查或裁断。已做的工作保留记录，未完成的结果没有被伪称成功。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
+[[events.choices]]
+text = "先执行旧承诺补齐已经拖欠的救济"
+cost = { "cash" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
+facts = [{ "tags" = ["执行规则", "履约"], "cluster" = "审判者·秩序之手·远处的分署", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["审判者1：职责与对象已明确"] }]
+success = { "text" = "你把边界落实到自己的行为中，眼前事务得以继续。过程没有消除所有损失，既定职责却没有被悄悄改写。", "effects" = [{ "stats" = { "疲劳" = 4 }, "region_state" = { "秩序" = 1 } }] }
+failure = { "text" = "执行遭遇阻力，你付出了额外代价，仍守住已选的职责边界。事务尚未解决，失败并没有变成一次虚假的完成。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "宣布全部旧承诺无效以掩盖失职"
+risk = "这项行为确实改变责任或破坏既有职责，可能招致追责。"
+facts = [{ "tags" = ["违约"], "cluster" = "审判者·秩序之手·远处的分署", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["以自身意志废弃承诺"] }]
+success = { "text" = "你得到了眼下的便利，却实际破坏了曾经依凭的职责。旁人留下异议记录，便宜之外已有新的风险积累。", "effects" = [{ "heat" = 6, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "暂缓新增处置并保留原责等候交接"
+success = { "text" = "你保留已经承担的责任，今天不再新增处置，等候正式交接。尚未解决的事务照旧存在，这次停顿没有形成扮演证据。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+# 行动事件
+
+[[events]]
+id = "justiciar-9-a1-use"
+title = "压住一场争吵"
+text = "市场里的交货争执堵住入口，双方都声称愿意接受仲裁，却不断抢过对方的话。货单与原约就在桌面，没有非凡力量藏在其中。你可以借威严让谈判开始，也可以慢慢听完各方理由；强迫他们安静并不能自动证明哪一方正确。"
+category = "行动"
+pathway = "justiciar"
+sequence = 9
+action = "拜访交涉"
+condition = { "abilities_any" = ["仲裁威严"] }
+locations = []
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "以仲裁威严让双方依次说明争议"
+requires = { "abilities_any" = ["仲裁威严"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 40 }
+success = { "text" = "双方停止抢话，愿意按你指出的旧约继续协商。你获得一次委托酬金，事情的真伪仍以货单和后续履约为准。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 3 }, "clues" = ["审判者：压住一场争吵的调查记录"], "unlock_projects" = [] }] }
+failure = { "text" = "力量没有取得预期效果，你停止扩大作用范围，承受了已发生的消耗。相关档案仍可查阅，但这次处置不能冒称完成。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 80 }, "unlock_projects" = [] }] }
+
+[[events.choices]]
+text = "暂不动用力量并把现场记录交给接手者"
+success = { "text" = "你没有把未施行的能力写成事实，只把已有信息交给接手者。眼前的问题仍待处理，你也没有因此获得处置成果。", "effects" = [{ "stats" = { "疲劳" = 2 }, "unlock_projects" = [] }] }
+
+[[events]]
+id = "justiciar-8-a1-use"
+title = "追到灯下的脚印"
+text = "巡查委托人交来一张清晰素描，并带你走完失窃者最后出现的街道。你曾巡过这片区域，路线记忆与异常感应可以缩小范围。附近只有普通人和低阶痕迹，没有足以遮断追踪的高位封锁；查不到也不意味着素描上的人有罪。"
+category = "行动"
+pathway = "justiciar"
+sequence = 8
+action = "定向调查"
+condition = { "abilities_any" = ["辖区追踪"] }
+locations = []
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "运用辖区感应沿已走过的路线追查"
+requires = { "abilities_any" = ["辖区追踪"] }
+cost = { "spirituality" = 5 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+success = { "text" = "路线记忆与现场痕迹吻合，你找到交接过赃物的空屋。记录可供委托方接着调查，嫌疑仍须另行审查。", "effects" = [{ "stats" = { "疲劳" = 5 }, "clues" = ["审判者：追到灯下的脚印的调查记录"], "unlock_projects" = [] }] }
+failure = { "text" = "力量没有取得预期效果，你停止扩大作用范围，承受了已发生的消耗。相关档案仍可查阅，但这次处置不能冒称完成。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 80 }, "unlock_projects" = [] }] }
+
+[[events.choices]]
+text = "暂不动用力量并把现场记录交给接手者"
+success = { "text" = "你没有把未施行的能力写成事实，只把已有信息交给接手者。眼前的问题仍待处理，你也没有因此获得处置成果。", "effects" = [{ "stats" = { "疲劳" = 2 }, "unlock_projects" = [] }] }
+
+[[events]]
+id = "justiciar-7-a1-use"
+title = "贴近门槛的怨灵"
+text = "一只中序列以下的怨灵堵住封存室门槛，正扑向搬运遗物的工人。门旁还留着可以撤离的走道，你有机会在它靠近时用精神力量打断攻击。此刻没有可供审讯的口供，只有一场必须区分攻击者与被袭者的真实危险。"
+category = "行动"
+pathway = "justiciar"
+sequence = 7
+action = "定向调查"
+condition = { "abilities_any" = ["精神刺穿"] }
+locations = []
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "用精神刺穿打断怨灵这次近距离攻击"
+requires = { "abilities_any" = ["精神刺穿"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+success = { "text" = "怨灵的扑击被精神刺穿打断，工人沿走道撤到门外。你仅争取到封门的时间，没有消灭或占有它的特性。", "effects" = [{ "stats" = { "疲劳" = 7 }, "clues" = ["审判者：贴近门槛的怨灵的调查记录"], "unlock_projects" = [] }] }
+failure = { "text" = "力量没有取得预期效果，你停止扩大作用范围，承受了已发生的消耗。相关档案仍可查阅，但这次处置不能冒称完成。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 80 }, "unlock_projects" = [] }] }
+
+[[events.choices]]
+text = "暂不动用力量并把现场记录交给接手者"
+success = { "text" = "你没有把未施行的能力写成事实，只把已有信息交给接手者。眼前的问题仍待处理，你也没有因此获得处置成果。", "effects" = [{ "stats" = { "疲劳" = 2 }, "unlock_projects" = [] }] }
+
+[[events]]
+id = "justiciar-6-a1-use"
+title = "法域里的枪声"
+text = "一次移交即将演变成枪战，双方的普通枪手都还在你能够宣判的短时范围内。委托人已授权你维持移交安全，也提供了清楚的边界。你可以宣告禁止射击，但同行护卫同样受禁令约束；只要有人脱离范围，就不能靠这句话约束他。"
+category = "行动"
+pathway = "justiciar"
+sequence = 6
+action = "定向调查"
+condition = { "abilities_any" = ["法官禁令"] }
+locations = []
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "宣布范围内禁止射击并约束己方护卫"
+requires = { "abilities_any" = ["法官禁令"] }
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+success = { "text" = "禁令为移交争取到短暂的安静，双方放低枪口。你没有取得范围外的管辖权，移交记录另附一项追缉委托。", "effects" = [{ "stats" = { "疲劳" = 6 }, "region_state" = { "秩序" = 2 }, "unlock_projects" = ["justiciar-5-ritual"] }] }
+failure = { "text" = "力量没有取得预期效果，你停止扩大作用范围，承受了已发生的消耗。相关档案仍可查阅，但这次处置不能冒称完成。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 80 }, "unlock_projects" = ["justiciar-5-ritual"] }] }
+
+[[events.choices]]
+text = "暂不动用力量并把现场记录交给接手者"
+success = { "text" = "你没有把未施行的能力写成事实，只把已有信息交给接手者。眼前的问题仍待处理，你也没有因此获得处置成果。", "effects" = [{ "stats" = { "疲劳" = 2 }, "unlock_projects" = ["justiciar-5-ritual"] }] }
+
+[[events]]
+id = "justiciar-5-a1-use"
+title = "只剥夺那只手"
+text = "封存令的违犯者正在使用一项已辨明的中序列攻击能力，向尚未离场的人群施压。调查记录、宣判和对象身份都已对上，你可以将惩戒锁定在他身上。其同伴还有其他手段，短暂剥夺一种攻击不能替你完成整场拘捕。"
+category = "行动"
+pathway = "justiciar"
+sequence = 5
+action = "定向调查"
+condition = { "abilities_any" = ["惩戒标记"] }
+locations = []
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "标记已裁定目标并剥夺这项攻击手段"
+requires = { "abilities_any" = ["惩戒标记"] }
+cost = { "spirituality" = 12 }
+check = { "main" = "体魄", "sub" = "学识", "difficulty" = 60 }
+success = { "text" = "目标的攻击被暂时切断，人群获得撤离机会。交接者接过后续拘捕职责，并提供退役律令匣及立法筹备的线索。", "effects" = [{ "stats" = { "疲劳" = 8 }, "region_state" = { "秩序" = 2 }, "unlock_projects" = ["justiciar-4-search", "justiciar-4-ritual"] }] }
+failure = { "text" = "力量没有取得预期效果，你停止扩大作用范围，承受了已发生的消耗。相关档案仍可查阅，但这次处置不能冒称完成。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 80 }, "unlock_projects" = ["justiciar-4-search", "justiciar-4-ritual"] }] }
+
+[[events.choices]]
+text = "暂不动用力量并把现场记录交给接手者"
+success = { "text" = "你没有把未施行的能力写成事实，只把已有信息交给接手者。眼前的问题仍待处理，你也没有因此获得处置成果。", "effects" = [{ "stats" = { "疲劳" = 2 }, "unlock_projects" = ["justiciar-4-search", "justiciar-4-ritual"] }] }
+
+[[events]]
+id = "justiciar-4-a1-use"
+title = "让木梁重新承重"
+text = "一间封存工坊发生神秘干扰，支架受到相互冲突的效果拉扯。工人已退出，场内留下普通木梁和依靠法术悬挂的器具。管理者请你短时削弱神秘影响，并愿意按你声明的范围撤去己方护符。地面仍须有人做真实的加固。"
+category = "行动"
+pathway = "justiciar"
+sequence = 4
+action = "定向调查"
+condition = { "abilities_any" = ["区域律令"] }
+locations = []
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "宣告神秘减弱并检查己方支撑一并失效"
+requires = { "abilities_any" = ["区域律令"] }
+cost = { "spirituality" = 15 }
+check = { "main" = "学识", "sub" = "学识", "difficulty" = 80 }
+success = { "text" = "干扰短暂减弱，工人用木梁固定了危险载体。你记录己方护符受限的事实，获得法域筹备与王室封存档案的入口。", "effects" = [{ "stats" = { "疲劳" = 10 }, "region_state" = { "秩序" = 2 }, "unlock_projects" = ["justiciar-3-search", "justiciar-3-reagents", "justiciar-3-ritual", "justiciar-domain", "justiciar-throne"] }] }
+failure = { "text" = "力量没有取得预期效果，你停止扩大作用范围，承受了已发生的消耗。相关档案仍可查阅，但这次处置不能冒称完成。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 80 }, "unlock_projects" = ["justiciar-3-search", "justiciar-3-reagents", "justiciar-3-ritual", "justiciar-domain", "justiciar-throne"] }] }
+
+[[events.choices]]
+text = "暂不动用力量并把现场记录交给接手者"
+success = { "text" = "你没有把未施行的能力写成事实，只把已有信息交给接手者。眼前的问题仍待处理，你也没有因此获得处置成果。", "effects" = [{ "stats" = { "疲劳" = 2 }, "unlock_projects" = ["justiciar-3-search", "justiciar-3-reagents", "justiciar-3-ritual", "justiciar-domain", "justiciar-throne"] }] }
+
+[[events]]
+id = "justiciar-3-a1-use"
+title = "裁断错位的街道"
+text = "一段街道因残留诅咒反复把出口引回原处，已有数名居民被困。你掌握旧街道的真实走向，能够感到一块石碑正在偏离周围秩序。目标只是圣者层次的残留，没有天使在暗中主持。你必须定位根源，才有条件作出对应审判。"
+category = "行动"
+pathway = "justiciar"
+sequence = 3
+action = "定向调查"
+condition = { "abilities_any" = ["混乱锁定"] }
+locations = []
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "循混乱锁定石碑并执行针对性的审判"
+requires = { "abilities_any" = ["混乱锁定"] }
+cost = { "spirituality" = 18 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 80 }
+success = { "text" = "石碑的错置联系被切开，出口重新接回街道。它没有产生新的特性，善后人员交来停战铜衡与大陆调停的线索。", "effects" = [{ "stats" = { "疲劳" = 10 }, "region_state" = { "秩序" = 2 }, "unlock_projects" = ["justiciar-2-search", "justiciar-2-ritual"] }] }
+failure = { "text" = "力量没有取得预期效果，你停止扩大作用范围，承受了已发生的消耗。相关档案仍可查阅，但这次处置不能冒称完成。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 80 }, "unlock_projects" = ["justiciar-2-search", "justiciar-2-ritual"] }] }
+
+[[events.choices]]
+text = "暂不动用力量并把现场记录交给接手者"
+success = { "text" = "你没有把未施行的能力写成事实，只把已有信息交给接手者。眼前的问题仍待处理，你也没有因此获得处置成果。", "effects" = [{ "stats" = { "疲劳" = 2 }, "unlock_projects" = ["justiciar-2-search", "justiciar-2-ritual"] }] }
+
+[[events]]
+id = "justiciar-2-a1-use"
+title = "将战场分成两半"
+text = "两支势力的交锋逼近救护点，一方的圣者试图越过普通人的防线。双方事先接受了救护点不得参与争斗的约定，现在却都想借混战改变位置。你有能力把冲突暂时分开，让实力相近者留在同一片区域，同时为平民留下撤离空隙。"
+category = "行动"
+pathway = "justiciar"
+sequence = 2
+action = "定向调查"
+condition = { "abilities_any" = ["战场平衡"] }
+locations = []
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "划分战场并暂时排除越过平衡的一方"
+requires = { "abilities_any" = ["战场平衡"] }
+cost = { "spirituality" = 22 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
+success = { "text" = "过强的一方被暂时排除在局部战场之外，救护队趁空隙撤离。平衡没有永久消除冲突，你收到国度秩序筹备的档案。", "effects" = [{ "stats" = { "疲劳" = 12 }, "region_state" = { "秩序" = 2 }, "unlock_projects" = ["justiciar-1-search", "justiciar-1-ritual"] }] }
+failure = { "text" = "力量没有取得预期效果，你停止扩大作用范围，承受了已发生的消耗。相关档案仍可查阅，但这次处置不能冒称完成。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 80 }, "unlock_projects" = ["justiciar-1-search", "justiciar-1-ritual"] }] }
+
+[[events.choices]]
+text = "暂不动用力量并把现场记录交给接手者"
+success = { "text" = "你没有把未施行的能力写成事实，只把已有信息交给接手者。眼前的问题仍待处理，你也没有因此获得处置成果。", "effects" = [{ "stats" = { "疲劳" = 2 }, "unlock_projects" = ["justiciar-1-search", "justiciar-1-ritual"] }] }
+
+[[events]]
+id = "justiciar-1-a1-use"
+title = "撤下互相冲突的命令"
+text = "城市救济的两套命令正在互相阻断，仓库与运输署都不敢执行下一步。两处执行者已提供权限和库存的真实记录，请你临时统一非底层规则。你能够确立有限交接次序，却不能把粮食从无中变出，也没有得到失序之国的任何代理授权。"
+category = "行动"
+pathway = "justiciar"
+sequence = 1
+action = "拜访交涉"
+condition = { "abilities_any" = ["秩序代理"] }
+locations = []
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "临时重整交接规则并指挥两署执行"
+requires = { "abilities_any" = ["秩序代理"] }
+cost = { "spirituality" = 25 }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 80 }
+success = { "text" = "互相抵触的交接条件被暂时撤去，真实库存重新流动。两署保留你的责任记录，新的法域也需要后续维护。", "effects" = [{ "stats" = { "疲劳" = 12 }, "region_state" = { "秩序" = 2 }, "unlock_projects" = ["justiciar-apotheosis"] }] }
+failure = { "text" = "力量没有取得预期效果，你停止扩大作用范围，承受了已发生的消耗。相关档案仍可查阅，但这次处置不能冒称完成。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 80 }, "unlock_projects" = ["justiciar-apotheosis"] }] }
+
+[[events.choices]]
+text = "暂不动用力量并把现场记录交给接手者"
+success = { "text" = "你没有把未施行的能力写成事实，只把已有信息交给接手者。眼前的问题仍待处理，你也没有因此获得处置成果。", "effects" = [{ "stats" = { "疲劳" = 2 }, "unlock_projects" = ["justiciar-apotheosis"] }] }
+
+[[events]]
+id = "justiciar-0-a1-use"
+title = "祈祷中的裁判席"
+text = "法域内的居民为两条互相冲突的禁令祈祷，运送救济的人已被困在边界。你知道每道禁令的来源，也知道规则相撞造成的真实损失。作为审判者，你能以神性律法明确效力，但仍须回应已经成立的责任，并记得自己曾向其中一些人作过承诺。"
+category = "行动"
+pathway = "justiciar"
+sequence = 0
+action = "拜访交涉"
+condition = { "abilities_any" = ["审判者神性律法"] }
+locations = []
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "以神性律法裁断禁令效力并履行旧诺"
+requires = { "abilities_any" = ["审判者神性律法"] }
+cost = { "spirituality" = 30 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
+success = { "text" = "冲突的禁令得到确定裁断，救济通道重新生效。你承担神职而未抹去原有承诺，居民仍以真实经历辨认回应者。", "effects" = [{ "stats" = { "疲劳" = 10, "人性" = 1 }, "region_state" = { "秩序" = 2 }, "unlock_projects" = [] }] }
+failure = { "text" = "力量没有取得预期效果，你停止扩大作用范围，承受了已发生的消耗。相关档案仍可查阅，但这次处置不能冒称完成。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 80 }, "unlock_projects" = [] }] }
+
+[[events.choices]]
+text = "暂不动用力量并把现场记录交给接手者"
+success = { "text" = "你没有把未施行的能力写成事实，只把已有信息交给接手者。眼前的问题仍待处理，你也没有因此获得处置成果。", "effects" = [{ "stats" = { "疲劳" = 2 }, "unlock_projects" = [] }] }
+
+# 链事件
+
+[[events]]
+id = "justiciar-4-search-route"
+title = "第三庭退役律令匣的两份索引"
+text = "你面前有两份指向第三庭退役律令匣的记录，一份保留现任保管方的授权线索，另一份留下旧封存处的接触办法。它们描述的是同一份特性。走授权路线需要承担查档费用，沿旧记录接近则会留下更明显的追索痕迹，最终都必须核对真实归属。"
+category = "链"
+pathway = "justiciar"
+condition = { "flags_none" = ["审判者：4阶主材已交付"] }
+locations = []
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "支付查档费用沿军情九处授权复核接近"
+cost = { "cash" = 240 }
+success = { "text" = "保管方接受这次查档申请，标出交接手续和封存位置。你取得接近路线，尚未拿到匣内的实际特性。", "effects" = [{ "credentials" = ["审判者：4阶搜寻路线"], "clues" = ["第三庭退役律令匣：军情九处授权复核"] }] }
+
+[[events.choices]]
+text = "携旧档沿遗产线旧收据追索确认位置"
+success = { "text" = "旧记录与封存编号吻合，你找到另一处接触入口。调查引来额外关注，旧索引仍不能代替材料所有权。", "effects" = [{ "credentials" = ["审判者：4阶搜寻路线"], "heat" = 4, "stats" = { "疲劳" = 6 }, "clues" = ["第三庭退役律令匣：遗产线旧收据追索"] }] }
+
+[[events]]
+id = "justiciar-3-search-route"
+title = "北门裁界石的两份索引"
+text = "你面前有两份指向北门裁界石的记录，一份保留现任保管方的授权线索，另一份留下旧封存处的接触办法。它们描述的是同一份特性。走授权路线需要承担查档费用，沿旧记录接近则会留下更明显的追索痕迹，最终都必须核对真实归属。"
+category = "链"
+pathway = "justiciar"
+condition = { "flags_none" = ["审判者：3阶主材已交付"] }
+locations = []
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "支付查档费用沿遗产线保管协议接近"
+cost = { "cash" = 240 }
+success = { "text" = "保管方接受这次查档申请，标出交接手续和封存位置。你取得接近路线，尚未拿到匣内的实际特性。", "effects" = [{ "credentials" = ["审判者：3阶搜寻路线"], "clues" = ["北门裁界石：遗产线保管协议"] }] }
+
+[[events.choices]]
+text = "携旧档沿拜朗遗迹旧廊道确认位置"
+success = { "text" = "旧记录与封存编号吻合，你找到另一处接触入口。调查引来额外关注，旧索引仍不能代替材料所有权。", "effects" = [{ "credentials" = ["审判者：3阶搜寻路线"], "heat" = 4, "stats" = { "疲劳" = 6 }, "clues" = ["北门裁界石：拜朗遗迹旧廊道"] }] }
+
+[[events]]
+id = "justiciar-2-search-route"
+title = "停战铜衡的两份索引"
+text = "你面前有两份指向停战铜衡的记录，一份保留现任保管方的授权线索，另一份留下旧封存处的接触办法。它们描述的是同一份特性。走授权路线需要承担查档费用，沿旧记录接近则会留下更明显的追索痕迹，最终都必须核对真实归属。"
+category = "链"
+pathway = "justiciar"
+condition = { "flags_none" = ["审判者：2阶主材已交付"] }
+locations = []
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "支付查档费用沿王室封存契约接近"
+cost = { "cash" = 240 }
+success = { "text" = "保管方接受这次查档申请，标出交接手续和封存位置。你取得接近路线，尚未拿到匣内的实际特性。", "effects" = [{ "credentials" = ["审判者：2阶搜寻路线"], "clues" = ["停战铜衡：王室封存契约"] }] }
+
+[[events.choices]]
+text = "携旧档沿军情九处事故回收确认位置"
+success = { "text" = "旧记录与封存编号吻合，你找到另一处接触入口。调查引来额外关注，旧索引仍不能代替材料所有权。", "effects" = [{ "credentials" = ["审判者：2阶搜寻路线"], "heat" = 4, "stats" = { "疲劳" = 6 }, "clues" = ["停战铜衡：军情九处事故回收"] }] }
+
+[[events]]
+id = "justiciar-1-polity"
+title = "把人口写进真实的规则"
+text = "两份政治文书已经过户籍核查。一份允许你在南大陆建立拥有一千万人口的新国，另一份提供接管五千万人口既有国度的程序。人口及授权是本局原创快照，都不来自锚群数字。选择只确定筹备路线，尚未让任何居民实际服从你的规则。"
+category = "链"
+pathway = "justiciar"
+condition = { "sequence_at_most" = 2 }
+locations = []
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "以千万居民的建国协议开始组织新国"
+success = { "text" = "地方代表提交真实户籍与建国授权，接受随后建立统一规则的程序。国度尚待运行，协议没有直接完成秩序之手仪式。", "effects" = [{ "credentials" = ["审判者：国度规模与授权核实"], "set_flags" = ["审判者：千万新国路线"] }] }
+
+[[events.choices]]
+text = "依既有程序接管五千万人口国度"
+success = { "text" = "既有国度的合法让渡程序与五千万人户籍得到核实。你接下的是真实治理职责，尚须使自身意志成为可运行秩序。", "effects" = [{ "credentials" = ["审判者：国度规模与授权核实"], "set_flags" = ["审判者：五千万接管路线"] }] }
+
+[[events]]
+id = "justiciar-throne-1"
+title = "王室的三行账与一本书"
+text = "王室目录留下三行不同的封存记录：威廉所持的甲份、黄铜封库的乙份、白玺封库的丙份。战神教会保管的黄铜书则有独立编号，抄本均不含唯一性。你可向军情九处核查，或沿遗产线查对原始收据；两条路必须落到同四件真实对象。"
+category = "链"
+pathway = "justiciar"
+condition = { "sequence_at_most" = 4 }
+locations = []
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "经军情九处交叉核查王室占有与封存账"
+success = { "text" = "三份序列一与黄铜书分别得到确证：甲在威廉体内，乙丙封存，唯一性在战神教会。没有据此取得任何材料。", "effects" = [{ "credentials" = ["审判者：三份序列一与唯一性确证"] }, { "clues" = ["审判者甲：威廉·奥古斯都一世；乙：黄铜封库；丙：白玺封库；唯一性：战神教会封存黄铜书。"] }] }
+
+[[events.choices]]
+text = "沿特伦索斯特遗产线比对原始交接收据"
+cost = { "cash" = 240 }
+success = { "text" = "旧收据与现任持有记录互相印证，确认的是同三份特性和同一本黄铜书。历史抄本不被计作额外组成。", "effects" = [{ "credentials" = ["审判者：三份序列一与唯一性确证"] }, { "clues" = ["审判者：旧夜皇已陨落；当前争夺对象为王室资源封锁与活化唯一性，不虚构在位旧神。"] }] }
+
+[[events]]
+id = "justiciar-throne-2"
+title = "封存契约没有覆盖的移交"
+text = "黄铜书的活化规则仍在封存区内自行扩张，原保管契约却保留了依法转移执行对象的条款。只有现任保管者签署、法域履约成立且真神见证同时在场时，这条款才可作用。威廉另提出主动让渡甲份，以换取王室继任秩序和自身主体的保护。"
+category = "链"
+pathway = "justiciar"
+condition = { "credentials_all" = ["审判者：三份序列一与唯一性确证"] }
+locations = []
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "查验原契约中的合法移交条款及其范围"
+success = { "text" = "原契约的移交条件与活化条文之间存在可用空隙，但仍需真实高位力量封住扩张。你取得合法作用的依据。", "effects" = [{ "credentials" = ["审判者：合法规则漏洞确证"] }] }
+
+[[events.choices]]
+text = "核对威廉让渡动机并取得保管方移交条件"
+success = { "text" = "威廉认可保留主体与继任秩序的条件，保管方认可依法更换执行对象。双方书面约定仍须真神担保才能履行。", "effects" = [{ "credentials" = ["审判者：合法规则漏洞确证"] }] }
+
+[[events]]
+id = "justiciar-throne-3"
+title = "只可交付一次的法域成果"
+text = "仓街与集市的服务已经实际完成，成果可以换取一次真神担保。黑夜教会提供隐秘隔离渠道，蒸汽教会提供神性封存渠道；两者都要求独占履约成果，并接受等待你成长的暂存条款。保护、资源分配及撤约原因已经写入契约，不以好感代替签署。"
+category = "链"
+pathway = "justiciar"
+condition = { "credentials_all" = ["审判者：合法规则漏洞确证", "审判者：执行法域履约成果"] }
+locations = []
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "交付法域成果请求黑夜女神担保本次移交"
+requires = { "credentials_all" = ["审判者：执行法域履约成果"] }
+success = { "text" = "黑夜女神回应并签定隐秘隔离与主体保护的盟约。你交付一次服务成果，取得指定代理资格；资源仍未离开原持有者。", "effects" = [{ "revoke_credentials" = ["审判者：执行法域履约成果"], "credentials" = ["审判者：高位担保盟约", "审判者：指定法域代理资格", "高位护持"], "set_flags" = ["审判者：黑夜担保"], "faction_trust" = { "faction-evernight" = 5 }, "unlock_projects" = ["justiciar-seal-preparation"] }] }
+
+[[events.choices]]
+text = "交付法域成果请求蒸汽之神担保本次移交"
+requires = { "credentials_all" = ["审判者：执行法域履约成果"] }
+success = { "text" = "蒸汽与机械之神同意实施神性封存和主体保护。法域成果独占交付，你成为指定代理；资源等待后续真实解除与交接。", "effects" = [{ "revoke_credentials" = ["审判者：执行法域履约成果"], "credentials" = ["审判者：高位担保盟约", "审判者：指定法域代理资格", "高位护持"], "set_flags" = ["审判者：蒸汽担保"], "faction_trust" = { "faction-steam" = 5 }, "unlock_projects" = ["justiciar-seal-preparation"] }] }
+
+[[events]]
+id = "justiciar-throne-4"
+title = "把扩张的律法送入封闭载体"
+text = "三十日筹备后，保管者带来签署原本，担保神灵的力量已经接到封存边界。你的职责只是提交合法条款和锁定执行对象，不能凭一场检定压倒唯一性。成功之后由担保者封闭黄铜书的扩张，并按威廉的自愿约定保护主体、解除甲份的实际占有。"
+category = "链"
+pathway = "justiciar"
+condition = { "credentials_all" = ["审判者：高位担保盟约", "审判者：指定法域代理资格", "审判者：合法规则漏洞确证"] }
+locations = []
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "提交已确认条款请黑夜执行隐秘隔离"
+requires = { "flags_all" = ["审判者：黑夜担保"], "credentials_all" = ["审判者：高位担保盟约", "审判者：指定法域代理资格", "审判者：合法规则漏洞确证", "审判者：新法域有效"] }
+cost = { "spirituality" = 20 }
+success = { "text" = "你准确完成代理步骤，黑夜女神隔离活化规则并护持威廉的自愿剥离。甲份转入盟约暂存，乙丙封锁解除，书被真实封印。", "effects" = [{ "credentials" = ["审判者：活化规则控制解除"], "set_flags" = ["审判者：书与王室控制已解除"], "stats" = { "失控负荷" = 180, "疲劳" = 15 }, "unlock_projects" = ["justiciar-1-search"] }] }
+
+[[events.choices]]
+text = "提交已确认条款请蒸汽执行神性封存"
+requires = { "flags_all" = ["审判者：蒸汽担保"], "credentials_all" = ["审判者：高位担保盟约", "审判者：指定法域代理资格", "审判者：合法规则漏洞确证", "审判者：新法域有效"] }
+cost = { "spirituality" = 20 }
+success = { "text" = "代理步骤完成后，蒸汽与机械之神以神性封存限制书的扩张，并护持自愿剥离。三份组成各有去向，尚未交到玩家手中。", "effects" = [{ "credentials" = ["审判者：活化规则控制解除"], "set_flags" = ["审判者：书与王室控制已解除"], "stats" = { "失控负荷" = 180, "疲劳" = 15 }, "unlock_projects" = ["justiciar-1-search"] }] }
+
+[[events]]
+id = "justiciar-throne-5"
+title = "裁定移交不是多出一份"
+text = "第一封印匣的甲份已经交付给你，可能仍在保管，也可能已用于正常晋升。现在运抵的是黄铜封库的乙份、白玺封库的丙份和封印后的黄铜书。双方在同一法域中核对归属与召回，你必须把三批转移连成一份清楚的账，而不是再领一次甲份。"
+category = "链"
+pathway = "justiciar"
+condition = { "credentials_all" = ["审判者：活化规则控制解除", "审判者：甲份已接管"], "flags_none" = ["审判者：乙丙与唯一性已交付"] }
+locations = []
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "以王室注销书和实物编号裁定移交"
+requires = { "flags_none" = ["审判者：乙丙与唯一性已交付"] }
+success = { "text" = "裁定确认旧持有已注销、复生召回不成立。你接收乙丙两份与唯一性，甲份不再发放，三份序列一总量保持不变。", "effects" = [{ "add_items" = { "justiciar-1-main" = 2, "justiciar-uniqueness" = 1 }, "credentials" = ["审判者：四项资源归属裁定"], "set_flags" = ["审判者：乙丙与唯一性已交付"], "knowledge" = { "justiciar-0" = "已验证" }, "unlock_projects" = ["justiciar-apotheosis", "justiciar-1-ritual"] }] }
+
+[[events.choices]]
+text = "以遗产收据和独立封印验收裁定移交"
+requires = { "flags_none" = ["审判者：乙丙与唯一性已交付"] }
+success = { "text" = "两路证据对上同一批实体，书的活化被限制而非已经被容纳。你只领取尚未交付的乙丙两份和唯一性。", "effects" = [{ "add_items" = { "justiciar-1-main" = 2, "justiciar-uniqueness" = 1 }, "credentials" = ["审判者：四项资源归属裁定"], "set_flags" = ["审判者：乙丙与唯一性已交付"], "knowledge" = { "justiciar-0" = "已验证" }, "unlock_projects" = ["justiciar-apotheosis", "justiciar-1-ritual"] }] }
+
+[[events]]
+id = "justiciar-throne-6"
+title = "自己选择的最后窗口"
+text = "新法域仍在运行，国度秩序与涉及真神的判决均已核实，你也已经成为秩序之手。担保者请你在准备齐备后主动启用三十日的隔离窗口。实体可以已合法聚合在药液中，不必把它们重复放回材料架；窗口结束后只能复核原物，不能重新领奖。"
+category = "链"
+pathway = "justiciar"
+condition = { "pathways" = ["justiciar"], "sequence_at_most" = 1, "sequence_at_least" = 1, "credentials_all" = ["审判者：四项资源归属裁定", "审判者：登神仪式完成", "审判者：新法域有效"] }
+locations = []
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "以法庭封印为界主动启用三十日窗口"
+success = { "text" = "你确认现在开始计时，三十日内可按服药流程完成晋升。神位资格随窗口到期，护持没有代替你承担最终服药风险。", "effects" = [{ "credentials" = ["审判者：三十日施仪窗口", "神位空缺：justiciar"], "credential_days" = 30, "set_flags" = ["审判者：窗口曾启用"], "unlock_projects" = ["justiciar-window-renewal"] }] }
+
+[[events.choices]]
+text = "以担保见证为界主动启用三十日窗口"
+success = { "text" = "见证安排从此刻生效，三十日内的施仪资格成立。没有自动喝药或授予神格，逾期只可核对同一批资源并续约一次。", "effects" = [{ "credentials" = ["审判者：三十日施仪窗口", "神位空缺：justiciar"], "credential_days" = 30, "set_flags" = ["审判者：窗口曾启用"], "unlock_projects" = ["justiciar-window-renewal"] }] }
+
+[[events]]
+id = "justiciar-apotheosis-verdict"
+title = "神也在先前的规则之下"
+text = "静衡庭已按你的秩序运行，庭外的灾后封存却阻断了十万人的救济。查证表明，命令来自蒸汽与机械之神，灾时有其必要，灾后继续维持已违背此前公布的解除条件。神灵、教会与受害者分别陈述，你必须按先立规则裁断责任，并使结果实际执行。"
+category = "链"
+pathway = "justiciar"
+condition = { "credentials_all" = ["审判者：异空间规则全部替换", "审判者：真神重大事件证据完备"] }
+locations = []
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "依既有解除条件裁定撤封并补偿受阻救济"
+success = { "text" = "裁定区分灾时必要措施与灾后延误，要求撤销神性封锁、补足救济并公开记录责任。各方收到同一文本，尚待实际执行。", "effects" = [{ "credentials" = ["审判者：涉及真神的公正判决"] }] }
+
+[[events.choices]]
+text = "先确认灾时权限再裁定灾后的撤封与补偿"
+success = { "text" = "听证先核实当时权限，再依早已公布的期限裁定撤封与补偿。神的位格不构成豁免，判决也没有改用临时创造的标准。", "effects" = [{ "credentials" = ["审判者：涉及真神的公正判决"] }] }
+
+# 多日项目：材料搜寻、晋升仪式、法域履约、六步神位争夺与一次窗口复核。
+
+[[projects]]
+id = "justiciar-4-search"
+name = "退役律令匣的交付"
+category = "材料搜寻"
+description = "军情九处确认埃德加·维恩已终结，低阶组成另行封存；匣内只有一份律令法师特性。本局持有物、路线及交接为原创游戏化。两路线共用一次交付标记，授权查档与追索原物都不能刷新特性。"
+pathway = "justiciar"
+entry = { "pathways" = ["justiciar"], "sequence_at_most" = 5, "locations" = ["backlund"], "flags_none" = ["审判者：4阶主材已交付"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "锁定同一具名物"
+days = 1
+text = "军情九处确认埃德加·维恩已终结，低阶组成另行封存；匣内只有一份律令法师特性。"
+event = "justiciar-4-search-route"
+
+[[projects.stages]]
+name = "准备封存与归属复核"
+days = 7
+text = "携选定路线进入保管程序，支付普通封存材料费用；仍未取得目标特性。"
+start = { "credentials_all" = ["审判者：4阶搜寻路线"] }
+upfront = { "cash" = 120 }
+
+[[projects.stages]]
+name = "解除残留并取得移交许可"
+days = 1
+text = "在保管者见证下处理第三庭退役律令匣的残留，核对是否存在复生召回；成功只确认当前物可移交。"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 180, "疲劳" = 10 } }]
+credential = "审判者：4阶封存可移交"
+
+[[projects.stages]]
+name = "清点后一次交付"
+days = 1
+text = "核对原封存物与收据，原持有方注销同一份额。只在此阶段交付一次，之后所有入口由标记关闭。"
+start = { "credentials_all" = ["审判者：4阶封存可移交"], "flags_none" = ["审判者：4阶主材已交付"] }
+completion = [{ "add_items" = { "justiciar-4-main" = 1, "aux-justiciar-4-kit" = 1 }, "set_flags" = ["审判者：4阶主材已交付"], "knowledge" = { "justiciar-4" = "已验证" }, "unlock_projects" = ["justiciar-4-ritual"] }]
+
+[[projects]]
+id = "justiciar-3-search"
+name = "北门裁界石的回收"
+category = "材料搜寻"
+description = "伊莲·卡恩的混乱猎手特性封在北门裁界石内，由特伦索斯特遗产线保管；两条线路指向同一块石。本局持有物、路线及交接为原创游戏化。两路线共用一次交付标记，授权查档与追索原物都不能刷新特性。"
+pathway = "justiciar"
+entry = { "pathways" = ["justiciar"], "sequence_at_most" = 4, "locations" = ["south-continent"], "flags_none" = ["审判者：3阶主材已交付"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "锁定同一具名物"
+days = 1
+text = "伊莲·卡恩的混乱猎手特性封在北门裁界石内，由特伦索斯特遗产线保管；两条线路指向同一块石。"
+event = "justiciar-3-search-route"
+
+[[projects.stages]]
+name = "准备封存与归属复核"
+days = 7
+text = "携选定路线进入保管程序，支付普通封存材料费用；仍未取得目标特性。"
+start = { "credentials_all" = ["审判者：3阶搜寻路线"] }
+upfront = { "cash" = 120 }
+
+[[projects.stages]]
+name = "解除残留并取得移交许可"
+days = 1
+text = "在保管者见证下处理北门裁界石的残留，核对是否存在复生召回；成功只确认当前物可移交。"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 180, "疲劳" = 10 } }]
+credential = "审判者：3阶封存可移交"
+
+[[projects.stages]]
+name = "清点后一次交付"
+days = 1
+text = "核对原封存物与收据，原持有方注销同一份额。只在此阶段交付一次，之后所有入口由标记关闭。"
+start = { "credentials_all" = ["审判者：3阶封存可移交"], "flags_none" = ["审判者：3阶主材已交付"] }
+completion = [{ "add_items" = { "justiciar-3-main" = 1 }, "set_flags" = ["审判者：3阶主材已交付"], "knowledge" = { "justiciar-3" = "已验证" }, "unlock_projects" = ["justiciar-3-ritual"] }]
+
+[[projects]]
+id = "justiciar-2-search"
+name = "停战铜衡的封存交接"
+category = "材料搜寻"
+description = "王室停战铜衡内封存阿德尔遗留的一份平衡者特性；同匣封存的血媒不另含特性，取出不生成第二位天使。本局持有物、路线及交接为原创游戏化。两路线共用一次交付标记，授权查档与追索原物都不能刷新特性。"
+pathway = "justiciar"
+entry = { "pathways" = ["justiciar"], "sequence_at_most" = 3, "locations" = ["backlund"], "flags_none" = ["审判者：2阶主材已交付"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "锁定同一具名物"
+days = 1
+text = "王室停战铜衡内封存阿德尔遗留的一份平衡者特性；同匣封存的血媒不另含特性，取出不生成第二位天使。"
+event = "justiciar-2-search-route"
+
+[[projects.stages]]
+name = "准备封存与归属复核"
+days = 7
+text = "携选定路线进入保管程序，支付普通封存材料费用；仍未取得目标特性。"
+start = { "credentials_all" = ["审判者：2阶搜寻路线"] }
+upfront = { "cash" = 120 }
+
+[[projects.stages]]
+name = "解除残留并取得移交许可"
+days = 1
+text = "在保管者见证下处理停战铜衡的残留，核对是否存在复生召回；成功只确认当前物可移交。"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 180, "疲劳" = 10 } }]
+credential = "审判者：2阶封存可移交"
+
+[[projects.stages]]
+name = "清点后一次交付"
+days = 1
+text = "核对原封存物与收据，原持有方注销同一份额。只在此阶段交付一次，之后所有入口由标记关闭。"
+start = { "credentials_all" = ["审判者：2阶封存可移交"], "flags_none" = ["审判者：2阶主材已交付"] }
+completion = [{ "add_items" = { "justiciar-2-main" = 1, "aux-justiciar-2-kit" = 1 }, "set_flags" = ["审判者：2阶主材已交付"], "knowledge" = { "justiciar-2" = "已验证" }, "unlock_projects" = ["justiciar-2-ritual"] }]
+
+[[projects]]
+id = "justiciar-5-ritual"
+name = "独自执行已确证的处决"
+category = "晋升仪式"
+description = "资料支持待核：选定至少序列五通缉犯，确定罪行，独自追踪、锁定并处决。原创目标为序列五惩戒骑士「赤线书记塞弗」，其挟持与杀人证据来自独立案卷；不以无辜者或更低位对象替代。阶段费用与耗时原创。"
+pathway = "justiciar"
+entry = { "pathways" = ["justiciar"], "sequence_at_most" = 6, "locations" = ["backlund"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["审判者：惩戒骑士仪式完成"] }]
+
+[[projects.stages]]
+name = "确认通缉与实际罪行"
+days = 7
+text = "核查塞弗的通缉文书、被害者证据和序列五身份，通缉本身不代替事实。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 8 } }]
+credential = "审判者：塞弗罪行与位格确证"
+
+[[projects.stages]]
+name = "独自追踪并锁定"
+days = 14
+text = "不接受他人代追或远程锁定，凭本人线索找到塞弗藏身的废置押运站。"
+start = { "credentials_all" = ["审判者：塞弗罪行与位格确证"] }
+upfront = { "cash" = 120 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 80 }
+failure = [{ "heat" = 6, "stats" = { "疲劳" = 12 } }]
+credential = "审判者：塞弗由本人锁定"
+
+[[projects.stages]]
+name = "独自执行处决"
+days = 1
+text = "塞弗仍具序列五抵抗力。独自承受其反击并执行已经确定的处决；其他人不提供战斗、封锁或代杀。"
+start = { "credentials_all" = ["审判者：塞弗由本人锁定"] }
+upfront = { "spirituality" = 18 }
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 80 }
+failure = [{ "stats" = { "生命" = -18, "失控负荷" = 250 } }]
+completion = [{ "set_flags" = ["审判者：塞弗已终结"], "stats" = { "生命" = -5 } }]
+credential = "审判者：独自处决塞弗"
+
+[[projects.stages]]
+name = "核验终结与回收责任"
+days = 1
+text = "确认并无替身和复生；特性由军情九处按委托回收封存，不在仪式奖励中再发一份主材料。"
+start = { "credentials_all" = ["审判者：独自处决塞弗"] }
+
+[[projects]]
+id = "justiciar-4-ritual"
+name = "万人受罚的正式新法"
+category = "晋升仪式"
+description = "资料支持待核：制定与现行法律不同但不冲突的新法，经过当前国家立法程序颁行；一万人违反该法并受到相应惩罚后服药。原创方案为鲁恩仓储称量申报法，处罚为真实罚款与整改；不制造违法、不把宣传人数当作受罚人数。"
+pathway = "justiciar"
+entry = { "pathways" = ["justiciar"], "sequence_at_most" = 5, "locations" = ["backlund"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["审判者：律令法师仪式完成"] }]
+
+[[projects.stages]]
+name = "拟定不冲突的新法"
+days = 30
+text = "查明旧法未覆盖的仓储计量申报漏洞，提出新义务、比例罚款与申诉程序。"
+upfront = { "cash" = 2400 }
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 10 } }]
+credential = "审判者：新法兼容审查"
+
+[[projects.stages]]
+name = "通过国家立法程序"
+days = 90
+text = "向鲁恩立法机关提交草案，经审议、表决和公布取得正式效力；个人禁令不能替代国家立法。"
+start = { "credentials_all" = ["审判者：新法兼容审查"] }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 80 }
+failure = [{ "faction_trust" = { "faction-mi9" = -3 } }]
+credential = "审判者：仓储新法正式颁行"
+
+[[projects.stages]]
+name = "执行一万名真实违犯者的处罚"
+days = 365
+text = "按全国实际查获案件执行一万名不同违犯者的相应罚款与整改；逐案保留送达、缴付和申诉结果。未受罚、撤销或重复姓名不计；此阶段代表完整万人执行里程碑。"
+start = { "credentials_all" = ["审判者：仓储新法正式颁行"] }
+upfront = { "cash" = 12000 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 18 }, "region_state" = { "秩序" = -2 } }]
+completion = [{ "region_state" = { "秩序" = 4 }, "credentials" = ["审判者：新法一万人受罚核实"] }]
+
+[[projects.stages]]
+name = "审计万人处罚与法效"
+days = 7
+text = "独立核验完整执行名册，确认新法仍有效。完成仅提供服药仪式条件，不自动晋升。"
+start = { "credentials_all" = ["审判者：新法一万人受罚核实"] }
+
+[[projects]]
+id = "justiciar-3-reagents"
+name = "本人猎杀留下的辅材"
+category = "材料搜寻"
+description = "资料规格待核；原创目标为遗产线失控的圣者生物「灰面卫士」格雷，确有律令法师位格且无复生。本人猎杀后只取去特性尸骸一片，其主特性由遗产线接收封存，不给玩家重复主材。其余三类辅材来自该线旧藏。"
+pathway = "justiciar"
+entry = { "pathways" = ["justiciar"], "sequence_at_most" = 4, "locations" = ["south-continent"], "flags_none" = ["审判者：自猎辅材已领"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "确认半神与收殓约定"
+days = 7
+text = "核实格雷并非普通傀儡，确认失控且构成实际威胁；签定尸骸取样与特性归遗产线的条款。"
+upfront = { "cash" = 240 }
+credential = "审判者：灰面卫士猎杀授权"
+
+[[projects.stages]]
+name = "由本人完成猎杀"
+days = 1
+text = "玩家亲自压制并猎杀圣者格雷，不用旁人杀死的遗体替代。失败只受伤，不生成尸骸。"
+start = { "credentials_all" = ["审判者：灰面卫士猎杀授权"] }
+upfront = { "spirituality" = 20 }
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 80 }
+failure = [{ "stats" = { "生命" = -20, "失控负荷" = 300 } }]
+credential = "审判者：本人猎杀半神记录"
+
+[[projects.stages]]
+name = "等待凝聚并取去特性尸骸"
+days = 1
+text = "等待特性凝聚并由遗产线封存，只取普通残骸一片；核对旧藏绞刑架确有至少千名受刑者的记录。"
+start = { "credentials_all" = ["审判者：本人猎杀半神记录"] }
+
+[[projects.stages]]
+name = "封装完整辅材组"
+days = 1
+text = "加入自然卫士血液、铜色精灵头发与绞刑架木屑。领取一次，不能从同一遗体再次领取。"
+start = { "flags_none" = ["审判者：自猎辅材已领"] }
+completion = [{ "add_items" = { "aux-justiciar-3-kit" = 1 }, "set_flags" = ["审判者：自猎辅材已领"] }]
+
+[[projects]]
+id = "justiciar-3-ritual"
+name = "独自收束天使层次失序"
+category = "晋升仪式"
+description = "资料支持待核：独立处理至少涉及天使层次力量的神秘事件，使受影响区域恢复正常秩序，损失越小越好。原创事件为「停战铜衡」早年天使律令残留引起的南大陆渡口禁行循环；源头虽非在场天使，真实作用层次仍为天使。"
+pathway = "justiciar"
+entry = { "pathways" = ["justiciar"], "sequence_at_most" = 4, "locations" = ["south-continent"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["审判者：混乱猎手仪式完成"] }]
+
+[[projects.stages]]
+name = "查明天使律令残留"
+days = 7
+text = "独自调查渡口循环，核实它来自阿德尔的真实天使律令，不以普通失序冒充。"
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 200 } }]
+credential = "审判者：天使失序源头核实"
+
+[[projects.stages]]
+name = "建立独立解决方案"
+days = 14
+text = "本人比对相冲突的通行条款，准备常规撤离通道。没有其他非凡者代为干涉源头或解除规则。"
+upfront = { "cash" = 480 }
+start = { "credentials_all" = ["审判者：天使失序源头核实"] }
+
+[[projects.stages]]
+name = "独自终止异常作用"
+days = 1
+text = "利用原律令自身的终止条款关闭循环，并非以圣者蛮力压倒天使。独自处置失败时源头仍在，不能领取恢复成果。"
+upfront = { "spirituality" = 25 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 100 }
+failure = [{ "stats" = { "生命" = -15, "失控负荷" = 350 }, "region_state" = { "供应" = -3 } }]
+credential = "审判者：天使异常由本人收束"
+
+[[projects.stages]]
+name = "核验恢复与损失"
+days = 14
+text = "确认渡口真实复航，清点受伤者、货损和受影响住户，不以压制声音代替恢复正常生活。"
+start = { "credentials_all" = ["审判者：天使异常由本人收束"] }
+completion = [{ "region_state" = { "秩序" = 4, "供应" = 3 }, "stats" = { "疲劳" = 10 } }]
+
+[[projects]]
+id = "justiciar-domain"
+name = "执行法域的地区履约"
+category = "锚群建立"
+description = "原创游戏化：为贝克兰德仓街六百名工人与集市四百名住户建立可申诉的交接与赔偿程序，分别提供事故清点、救济送达两项真实服务。只有独立认同者入锚，同一千人只登记一次。成果凭据在神位盟约中独占交付并撤销，已付费用不再收。"
+pathway = "justiciar"
+entry = { "pathways" = ["justiciar"], "sequence_at_most" = 4, "locations" = ["backlund"], "flags_none" = ["审判者：法域服务已结算"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["审判者：执行法域履约成果", "审判者：新法域有效"], "anchor_people" = 1000, "set_flags" = ["审判者：法域服务已结算"] }]
+
+[[projects.stages]]
+name = "登记真实群体与职责"
+days = 7
+text = "两群体各自委托并保留申诉途径，公示辖界与执行职责，不依精神控制强迫认同。"
+
+[[projects.stages]]
+name = "执行事故与救济两项服务"
+days = 30
+text = "清点仓街事故赔偿并完成集市救济送达，服务全程接受住户核对。两笔不同工作共服务原有一千人，不凭空增加人口。"
+upfront = { "cash" = 12000 }
+final = { "cash" = 12000 }
+completion = [{ "region_state" = { "秩序" = 3, "供应" = 2 } }]
+
+[[projects.stages]]
+name = "核验独立认同与完整履约"
+days = 7
+text = "分别访查工人与住户，确认一千人的指向与服务事实；成果可用于签订一次高位盟约。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 12 } }]
+
+[[projects]]
+id = "justiciar-2-ritual"
+name = "使一片大陆重获长期平衡"
+category = "晋升仪式"
+description = "资料支持待核：终结一片大陆的混乱，促成可保持至少百年的各势力平衡；不必主导，但本人必须发挥关键作用。原创南大陆方案绑定地方政权、灵教团与大地教会的撤军、供给与相互制约。百年是结构可维持期限，不偷换成观察几日，也不擅加必须等待百年的原著要求。"
+pathway = "justiciar"
+entry = { "pathways" = ["justiciar"], "sequence_at_most" = 3, "locations" = ["south-continent"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["审判者：平衡者仪式完成"] }]
+
+[[projects.stages]]
+name = "查清大陆冲突与依赖"
+days = 90
+text = "清点大陆既有政权、供给与武力依赖，形成覆盖受冲突影响全域的名单；一座渡口的停火不能替代大陆条件。"
+upfront = { "cash" = 2400 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 15 } }]
+credential = "审判者：大陆失衡全域清册"
+
+[[projects.stages]]
+name = "以关键调停促成制约协议"
+days = 180
+text = "本人促成原本拒绝谈判的政权与教团交换撤军担保，解决跨区粮路控制；没有这次介入协议不会成立。"
+start = { "credentials_all" = ["审判者：大陆失衡全域清册"] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 100 }
+failure = [{ "faction_trust" = { "faction-numinous" = -5, "faction-earth" = -3 } }]
+credential = "审判者：大陆平衡关键调停"
+
+[[projects.stages]]
+name = "终结实际混乱而非宣告停火"
+days = 365
+text = "监督各方真实撤军、开放运输、解除掠夺据点。覆盖完整大陆的行动完成后才确认终结当前混乱；不以纸面签字计成。"
+upfront = { "cash" = 24000 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 100 }
+failure = [{ "region_state" = { "战争" = 5 }, "stats" = { "疲劳" = 20 } }]
+completion = [{ "region_state" = { "战争" = -25, "秩序" = 12, "供应" = 8 } }]
+credential = "审判者：大陆混乱实际终结"
+
+[[projects.stages]]
+name = "建立至少百年的维系结构"
+days = 180
+text = "落实不依赖本人在场的继任仲裁、供给替补和交叉担保，按至少百年存续逐项核验各方寿命、继任与资源承诺；短命签署者须有合法继任安排。"
+start = { "credentials_all" = ["审判者：大陆平衡关键调停", "审判者：大陆混乱实际终结"] }
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 100 }
+failure = [{ "stats" = { "疲劳" = 18 }, "region_state" = { "秩序" = -3 } }]
+credential = "审判者：百年平衡结构核实"
+
+[[projects.stages]]
+name = "审计本人作用与当前平衡"
+days = 30
+text = "由相互独立的既有参与方核验当前平衡和本人关键作用。任何缺少的百年维系条件都不计完成。"
+start = { "credentials_all" = ["审判者：百年平衡结构核实"] }
+
+[[projects]]
+id = "justiciar-1-ritual"
+name = "使自身意志成为国度秩序"
+category = "晋升仪式"
+description = "资料支持待核：建立至少千万人新国，或控制至少五千万人既有国度，以自身意志形成严密完整规则体系；高位居民可减少人口要求但最低百万。本方案不使用折减，两个政治入口与实际人口均为原创剧情快照。三百年未改法典与九千份血媒等辅材另经实物核验，不用锚人数替代。"
+pathway = "justiciar"
+entry = { "pathways" = ["justiciar"], "sequence_at_most" = 2, "credentials_all" = ["审判者：大陆混乱实际终结"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["审判者：秩序之手仪式完成"] }]
+
+[[projects.stages]]
+name = "核验真实国度与授权"
+days = 90
+text = "经现有政权中介核验两种政治入口的真实户籍、领土和授权；选定其中一种，不能只收集赞同签名。"
+upfront = { "cash" = 12000 }
+event = "justiciar-1-polity"
+
+[[projects.stages]]
+name = "建立完整而严密的规则体系"
+days = 180
+text = "把本人意志形成司法、供给、继任与执行相互衔接的具体体系，在所选国度正式生效。"
+start = { "credentials_all" = ["审判者：国度规模与授权核实"] }
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 100 }
+failure = [{ "stats" = { "疲劳" = 20 } }]
+credential = "审判者：国度完整规则颁行"
+
+[[projects.stages]]
+name = "让国度实际按此运行"
+days = 365
+text = "本人主持而非名义挂职，覆盖已核实的全体人口，纠正分署不执行与相互冲突的条款。国度实际运行才产生里程碑。"
+upfront = { "cash" = 120000 }
+start = { "credentials_all" = ["审判者：国度完整规则颁行"] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 100 }
+failure = [{ "stats" = { "疲劳" = 20 }, "region_state" = { "秩序" = -4 } }]
+completion = [{ "region_state" = { "秩序" = 10 } }]
+credential = "审判者：意志已成为国度秩序"
+
+[[projects.stages]]
+name = "核收四类专属辅材"
+days = 30
+text = "按血样记录取得九千名真实秩序破坏者各5毫升血液；核验未修改施行三百年的旧国法典、九条已废异常律令及特伦索斯特陨落残留100克。持有者按政治协议交付，血媒已验无特性。"
+start = { "credentials_all" = ["审判者：意志已成为国度秩序"] }
+upfront = { "cash" = 4800 }
+completion = [{ "add_items" = { "aux-justiciar-1-kit" = 1 }, "set_flags" = ["审判者：秩序之手辅材已交付"] }]
+
+[[projects.stages]]
+name = "核对治理与自我边界"
+days = 7
+text = "核实相应人口规模和实际统治仍存在，维持自身姓名、记忆与承诺，不将国家意志误认为唯一自我。"
+start = { "credentials_all" = ["审判者：意志已成为国度秩序"] }
+
+[[projects]]
+id = "justiciar-1-search"
+name = "领取盟约暂存的甲份"
+category = "材料搜寻"
+description = "原创游戏化死亡回收替代路线：采用自愿让渡，不伪造威廉死亡。甲份由威廉在真神担保下合法剥离，主体与剩余组成由原王室保管，甲份移入唯一的「第一封印匣」。军情九处验收或遗产线复核都指向该匣；只发甲一份，乙丙由神位第五步发放。"
+pathway = "justiciar"
+entry = { "pathways" = ["justiciar"], "sequence_at_most" = 4, "credentials_all" = ["审判者：活化规则控制解除"], "flags_none" = ["审判者：甲份已交付"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "锁定第一封印匣"
+days = 1
+text = "根据原王室记录和盟约共同定位已剥离的甲份；不再声称它同时处于威廉体内。"
+event = "justiciar-1-search-route"
+
+[[projects.stages]]
+name = "复核剥离与保管"
+days = 7
+text = "军情九处与遗产线两份记录均可证明同一合法转移，核对真神保护下的主体连续与无召回条件。"
+start = { credentials_all = ["审判者：甲份接近路线"] }
+upfront = { "cash" = 120 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 10 } }]
+credential = "审判者：甲份归属核实"
+
+[[projects.stages]]
+name = "取得暂存保管权"
+days = 1
+text = "盟约允许圣者代理人先保管甲份，尚不具备序列一服药条件时仍不可跳过正常晋升。"
+start = { "credentials_all" = ["审判者：甲份归属核实", "审判者：高位担保盟约"] }
+
+[[projects.stages]]
+name = "交付甲份并注销旧持有"
+days = 1
+text = "第一封印匣的唯一甲份转给玩家，旧方保管记录注销；这一项目不含乙丙或唯一性。"
+start = { "flags_none" = ["审判者：甲份已交付"] }
+completion = [{ "add_items" = { "justiciar-1-main" = 1 }, "set_flags" = ["审判者：甲份已交付"], "credentials" = ["审判者：甲份已接管"], "knowledge" = { "justiciar-1" = "已验证" } }]
+
+[[projects]]
+id = "justiciar-throne"
+name = "审判者神位争夺：王室与活化律法"
+category = "神位争夺"
+description = "固定六步，采用第七篇审判者蓝图。原创当前快照：旧夜皇已陨落，争夺对象是王室三份序列一的控制及活化黄铜书，不凭空复活在位真神。甲来自威廉自愿让渡，乙丙来自具名封库；神性剥离方式、政治动机与具体封印条款均原创待核。军情九处和遗产线为两资源入口，黑夜和蒸汽为两真神担保渠道。担保者可暂存等待成长；死亡、第三方夺取、违约应撤约，未模拟自由神灵日程。"
+pathway = "justiciar"
+entry = { "sequence_at_most" = 4 }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["神位空缺：justiciar"] }]
+
+[[projects.stages]]
+name = "一：清点王室份额与活化唯一性"
+days = 7
+text = "核实三份序列一和唯一性的真实占有，线索不能等于实物。"
+event = "justiciar-throne-1"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+
+[[projects.stages]]
+name = "二：找到可合法作用的规则漏洞"
+days = 7
+text = "从原封存契约取得具体突破条件，并核对主动让渡的动机。"
+start = { "credentials_all" = ["审判者：三份序列一与唯一性确证"] }
+event = "justiciar-throne-2"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+
+[[projects.stages]]
+name = "三：以执行法域换取高位担保"
+days = 7
+text = "交付一次已完成的地区履约成果，真神承诺实际隔离、主体保护、资源暂存和等待成长；这里不再收取地区建设现金。"
+start = { "credentials_all" = ["审判者：合法规则漏洞确证", "审判者：执行法域履约成果"] }
+event = "justiciar-throne-3"
+
+[[projects.stages]]
+name = "四：解除指定活化规则的控制"
+days = 30
+text = "真神执行高位干预，玩家只检定被许可的代理步骤；成功后资源转入盟约保管，尚未直接归玩家。"
+start = { "credentials_all" = ["审判者：高位担保盟约", "审判者：合法规则漏洞确证", "审判者：新法域有效", "审判者：代理执行准备确证"], "any_of" = [{ "sequence_at_most" = 2 }, { "credentials_all" = ["审判者：指定法域代理资格"] }] }
+event = "justiciar-throne-4"
+
+[[projects.stages]]
+name = "五：有效裁定移交并核对份额"
+days = 1
+text = "先完成独立甲份领取，再确认乙丙与唯一性的真实转移。此处不重复奖励甲，也不以配方知识替代实际所有权。"
+start = { "credentials_all" = ["审判者：活化规则控制解除", "审判者：甲份已接管"] }
+event = "justiciar-throne-5"
+
+[[projects.stages]]
+name = "六：新法域与仪式完备的最后窗口"
+days = 0
+text = "玩家可在第五步后暂停，完成逐阶晋升、消化与成神仪式。主动确认才启动三十日窗口；期限作用于最终神位凭据，逾期不自动晋升。"
+start = { "pathways" = ["justiciar"], "sequence_at_most" = 1, "sequence_at_least" = 1, "credentials_all" = ["审判者：四项资源归属裁定", "审判者：登神仪式完成", "审判者：新法域有效"] }
+event = "justiciar-throne-6"
+
+[[projects]]
+id = "justiciar-seal-preparation"
+name = "合法条款的代理执行准备"
+category = "事件链"
+description = "原创游戏化：只检定玩家标定和传送条款的代理工作，不以检定代替真神力量。筹备成功后才允许神位第四步的实际干预；失败留在本项目阶段，不会越过失败发出控制解除成果。"
+pathway = "justiciar"
+entry = { "sequence_at_most" = 4, "credentials_all" = ["审判者：高位担保盟约", "审判者：指定法域代理资格", "审判者：合法规则漏洞确证"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["审判者：代理执行准备确证"] }]
+
+[[projects.stages]]
+name = "复核执行对象与退路"
+days = 7
+text = "将具名黄铜书与三处真实持有区分，确定向封闭载体传送条款的路径。"
+upfront = { "cash" = 480 }
+
+[[projects.stages]]
+name = "完成有边界的代理标定"
+days = 7
+text = "在担保者允许的范围内标定合法移交条款的执行位置，玩家只承担情报与程序部分。"
+upfront = { "spirituality" = 20 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 100 }
+failure = [{ "stats" = { "生命" = -10, "失控负荷" = 300 } }]
+
+[[projects.stages]]
+name = "交付可执行标定"
+days = 1
+text = "真神见证者验收代理标定；仍未解除黄铜书的活化控制。"
+
+[[projects]]
+id = "justiciar-apotheosis"
+name = "先立律法再裁及真神"
+category = "晋升仪式"
+description = "资料支持待核：在原有规则全部替换为自身秩序的异空间，以先前制定的规则对涉及真神的重大事件作出足够公正的判决，并确保真正执行，再服药。原创静衡庭与十万人救济封锁案不冒称原著剧情；蒸汽与机械之神依事先接受的程序撤封，玩家不靠检定击败真神。"
+pathway = "justiciar"
+entry = { "pathways" = ["justiciar"], "sequence_at_most" = 1, "sequence_at_least" = 1, "credentials_all" = ["审判者：四项资源归属裁定", "审判者：新法域有效", "审判者：高位担保盟约"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["审判者：登神仪式完成"] }]
+
+[[projects.stages]]
+name = "建立原规则全部替换的异空间"
+days = 180
+text = "担保者按盟约提供真实封闭异空间「静衡庭」。本人逐项替换其原有规则为自己的秩序，并预先公布管辖、证据、灾时限制与解除条件；仅改装一间房屋不算。"
+upfront = { "cash" = 24000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 100 }
+failure = [{ "stats" = { "失控负荷" = 500 } }]
+credential = "审判者：异空间规则全部替换"
+
+[[projects.stages]]
+name = "查证涉及真神的重大事件"
+days = 30
+text = "核查神性封存命令与十万人救济受阻的因果，听取神灵、教会和居民意见，区分必要措施与灾后延误。"
+start = { "credentials_all" = ["审判者：异空间规则全部替换"] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 15 } }]
+credential = "审判者：真神重大事件证据完备"
+
+[[projects.stages]]
+name = "按先立规则公正裁断"
+days = 7
+text = "依立庭时已公布的条款裁定，不临时制造罪名或替神灵设豁免。"
+start = { "credentials_all" = ["审判者：真神重大事件证据完备"] }
+event = "justiciar-apotheosis-verdict"
+
+[[projects.stages]]
+name = "使判决在现实中实际执行"
+days = 30
+text = "蒸汽与机械之神依已接受的裁决撤去神性封锁，教会以真实库藏补足十万人应得救济；本人监督完成，不把神灵点头当成执行完毕。"
+start = { "credentials_all" = ["审判者：涉及真神的公正判决"] }
+completion = [{ "region_state" = { "供应" = 8, "秩序" = 4 }, "credentials" = ["审判者：真神判决已实际执行"] }]
+
+[[projects.stages]]
+name = "验证执行并交付现场媒介"
+days = 1
+text = "独立回访确认封锁解除与救济送达，静衡庭仍完全由本人秩序运行。交付不可复制的现场媒介；服药仍由正规晋升流程结算。"
+start = { "credentials_all" = ["审判者：真神判决已实际执行"], "flags_none" = ["审判者：登神辅材已交付"] }
+completion = [{ "add_items" = { "aux-justiciar-0-kit" = 1 }, "set_flags" = ["审判者：登神辅材已交付"] }]
+
+[[projects]]
+id = "justiciar-window-renewal"
+name = "一次施仪窗口复核"
+category = "事件链"
+description = "原创游戏化：三十日窗口到期后，仅一次复核原有归属、法域和仪式，再次开启三十日窗口；不重新发放主材、唯一性或异空间媒介。原物已在药液中时仍由调配与服药检查真实组成，不强求重复拿出已消耗原料。"
+pathway = "justiciar"
+entry = { "pathways" = ["justiciar"], "sequence_at_most" = 1, "sequence_at_least" = 1, "flags_all" = ["审判者：窗口曾启用"], "none_of" = [{ "credentials_all" = ["审判者：三十日施仪窗口"] }], "credentials_all" = ["审判者：四项资源归属裁定", "审判者：登神仪式完成", "审判者：高位担保盟约"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["神位空缺：justiciar", "审判者：三十日施仪窗口"], "credential_days" = 30 }]
+
+[[projects.stages]]
+name = "复核同一批资源与有效法域"
+days = 7
+text = "追踪原有实物或其合法调配药液，确认没有转给第三方；只核验现有状态，不再颁发份额。"
+start = { "credentials_all" = ["审判者：新法域有效"] }
+upfront = { "cash" = 480 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 12 } }]
+
+[[projects.stages]]
+name = "重新确认隔离开始时点"
+days = 1
+text = "向原担保者确认法域和判决执行仍有效，主动启用最后一次三十日窗口。"
+
+# 甲份的两条实际接近路线共用同一物、同一领取标记。
+[[events]]
+id = "justiciar-1-search-route"
+title = "第一封印匣的两位见证"
+text = "甲份已从威廉体内合法剥离，暂存在盟约指定的第一封印匣中。军情九处持有现行验收单，特伦索斯特遗产线持有此前的组成比对记录。你可以选择任一渠道接近原物，但两份文件都不是材料，最终只能从同一个匣中领取一次。"
+category = "链"
+pathway = "justiciar"
+condition = { credentials_all = ["审判者：活化规则控制解除"], flags_none = ["审判者：甲份已交付"] }
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "经军情九处验收单申请接近第一封印匣"
+cost = { cash = 240 }
+success = { text = "验收方核对你在盟约中的代理身份，开放第一封印匣的接触手续。它仍保管着同一甲份，尚未完成实际交付。", effects = [{ credentials = ["审判者：甲份接近路线"] }] }
+
+[[events.choices]]
+text = "经遗产线组成记录追索第一封印匣"
+success = { text = "旧组成记录与现行匣号吻合，你获得沿遗产线接近原物的手续。追索留下额外关注，不产生第二份可领取的甲份。", effects = [{ credentials = ["审判者：甲份接近路线"], heat = 4, stats = { "疲劳" = 6 } }] }
+
+
