@@ -8,7 +8,7 @@ from schemas.conditions import Condition
 from schemas.effects import Effect
 from schemas.events import Event, EventCategory, Outcome
 from schemas.materials import Channel, ChannelKind
-from schemas.pathways import Aspect
+from schemas.pathways import Aspect, PathwayKind
 from schemas.projects import ProjectTemplate
 from schemas.stats import Attribute
 
@@ -83,8 +83,11 @@ class ContentValidator:
             where = f"途径 {pathway.id}"
             if pathway.group not in lib.groups:
                 self._fail(f"{where} 的相邻组 {pathway.group} 不存在")
-            if pathway.throne_project not in lib.projects:
-                self._fail(f"{where} 的神位争夺项目 {pathway.throne_project} 不存在")
+            throne = pathway.throne_project
+            if pathway.kind is PathwayKind.STANDARD and throne is None:
+                self._fail(f"{where} 是标准途径，必须有神位争夺项目")
+            if throne is not None and throne not in lib.projects:
+                self._fail(f"{where} 的神位争夺项目 {throne} 不存在")
             numbers = tuple(s.number for s in pathway.sequences)
             if numbers != SEQUENCE_NUMBERS:
                 self._fail(f"{where} 的序列必须按九到零排列，实际为 {numbers}")
@@ -312,12 +315,6 @@ class ContentValidator:
                     pathway.practice_source,
                     lib.pathways,
                     f"途径 {pathway.id} 的情境来源",
-                )
-            if pathway.bridge_project is not None:
-                self._check_ref(
-                    pathway.bridge_project,
-                    lib.projects,
-                    f"途径 {pathway.id} 的桥接项目",
                 )
         for template in lib.projects.values():
             for stage in template.stages:
