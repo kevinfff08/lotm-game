@@ -19,6 +19,7 @@ AMBIENT = (
 )
 PERCENT = 100
 CONCEALMENT_KEY = "隐匿"
+ANYWHERE = ""
 
 
 class EventDirector:
@@ -37,6 +38,12 @@ class EventDirector:
         self._cfg = config.events
         self._conditions = conditions
         self._abilities = abilities
+        self._index: dict[str, dict[str, list[Event]]] = {}
+        for event in content.events.values():
+            key = event.action if event.action is not None else event.category.value
+            places = event.locations or (ANYWHERE,)
+            for place in places:
+                self._index.setdefault(key, {}).setdefault(place, []).append(event)
         self._dice = dice
 
     def eligible(self, event: Event, run: RunState) -> bool:
@@ -121,11 +128,7 @@ class EventDirector:
 
     def for_action(self, run: RunState, action: str) -> Event | None:
         """抽取某基础行动当天的专属事件。"""
-        candidates = [
-            e
-            for e in self._content.events.values()
-            if e.action == action and self.eligible(e, run)
-        ]
+        candidates = [e for e in self._candidates(action, run) if self.eligible(e, run)]
         if not candidates:
             return None
         return self._weighted(run, candidates)
@@ -133,9 +136,13 @@ class EventDirector:
     def _pool(self, run: RunState, category: EventCategory) -> list[Event]:
         return [
             e
-            for e in self._content.events.values()
-            if e.category is category and e.action is None and self.eligible(e, run)
+            for e in self._candidates(category.value, run)
+            if e.action is None and self.eligible(e, run)
         ]
+
+    def _candidates(self, key: str, run: RunState) -> list[Event]:
+        by_place = self._index.get(key, {})
+        return by_place.get(run.character.location, []) + by_place.get(ANYWHERE, [])
 
     def _weighted(self, run: RunState, candidates: list[Event]) -> Event | None:
         weights = [self._weight(run, e) for e in candidates]
