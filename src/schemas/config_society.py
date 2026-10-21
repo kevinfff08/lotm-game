@@ -50,6 +50,8 @@ class FactionConfig:
     duty_credential_format: str
     duty_from_rank: int
     hostile_flag_format: str
+    sponsorship_flag_format: str
+    sponsorship_contract_days: int
 
 
 @dataclass(frozen=True, slots=True)
