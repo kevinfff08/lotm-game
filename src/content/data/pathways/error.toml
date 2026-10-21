@@ -1,12 +1,11 @@
-# 错误途径内容包；设计第三、四、六、七、十二、十三、十五篇为准。
-# 资料核查日：2026-10-20。能力入口：https://lordofthemysteries.fandom.com/wiki/Error_Pathway/Abilities
-# 配方仪式入口：https://lordofthemysteries.fandom.com/wiki/Error_Pathway/Advancement
-# 整理引作者公众号《偷盗者途径全部魔药配方》及正文第1206章；未完成原帖与逐章核验。
-# 采用第一部常见能力范围，未叠加后续途径版本差异；守则均为原创游戏化判例。
-# 身体变化字段落实第三篇表，不以神话形态代替性征变化。
-# 序列零无独立特性：error-0-main 仅保留合同要求的编号作禁交易说明，不进入配方或奖励。
-# 高阶具名封存物在项目绑定；原创持有者不冒充原著NPC。
-# 当前项目模型不撤销成功状态；完成后的服药时效仍待引擎支持，窗口会约束仪式阶段。
+# 错误途径；设定依据为原著正文与作者明确补充。
+# 2026-10-21：通过 Fandom MediaWiki API 核对两篇作者帖的中文全文存档。
+# 能力采用作者公开的完整版本；各阶 sources 另列阿蒙版差异。
+# 数值、价格、检定、证据簇与调度属于游戏机制；材料条目的每份计量见 description。
+# 零日仪式阶段用于确认实际条件；服药时仍须满足原著规定的正在发生状态。
+# 原著未载：这些通用情境中特定材料实例的现时持有者与取得路线。
+# 本文件只登记原著材料，不指定原著人物交付、死亡或降序。
+# 主材料互斥替代方案分别列为配方；主配方优先使用已公开生物材料。
 
 [[pathways]]
 id = "error"
@@ -14,8 +13,8 @@ name = "错误"
 group = "mystery"
 color = "#E5C987"
 glyph = "◷≠◷"
-theme = "从财物到意图、身份与时间，窃取总要面对真正的主人。"
-playstyle = "调查归属，制造误判，在有限窗口行动；以本名和明确交接抵御反寄生。"
+theme = "窃取财物、力量、梦境、命运与时间，成为规则中的错误。"
+playstyle = "隐蔽窃取，编织骗局，解读秘密；以寄生和分身延续自身，以命运和时间的漏洞改变局势。"
 throne_project = "error-throne"
 kind = "标准途径"
 entry_jobs = ["job-shop-clerk", "job-street-performer"]
@@ -28,51 +27,55 @@ aliases = []
 evidence = "资料支持"
 body_change = "无"
 formula = "error-9"
-loss_of_control = "占有欲无法抑制，肢体随不断伸出的手扭曲。"
+loss_of_control = "魔药精神烙印冲击自我。"
 practices = ["error-9-p1", "error-9-p2", "error-9-p3"]
-early_acting = ["观察", "谋划"]
-digestion_note = "三个证据簇：错误9·日常应用、错误9·角色边界、错误9·承担后果；每簇支持两条守则。重复抽取不是新证据。"
+early_acting = []
+digestion_note = "通过本阶三个不同情境体会名称深意，始终记得自己在扮演。"
+unknown = []
+sources = ["作者《偷盗者途径魔药配方》（2025-05-05）：https://mp.weixin.qq.com/s/dNqbNdUhaPXPue7HoFWjBw", "中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Complete_Potion_Formulas_of_the_Marauder_Pathway%22", "作者《偷盗者途径能力》（2025-05-12）：https://mp.weixin.qq.com/s/6KXSzyg4K7pzAwgUfsVLjQ", "中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Marauder_Pathway_Abilities%22", "序列9—6无晋升仪式；作者配方帖从序列5起列仪式。", "《诡秘之主》第65章及作者能力帖：偷盗如同履行使命；r1优先采用此含义，r2依名称深意推导。"]
 
 [[pathways.sequences.abilities]]
 id = "error-9-a1"
-name = "敏捷的窃手"
-description = "观察持物习惯后，在近距离转移一件未受高位封印的实物。 资料主题；数值与事件裁定为原创游戏化。"
-kinds = ["解锁行动", "开放选项"]
+name = "窃取"
+description = "以敏捷而隐蔽的手法取走目标口袋中的物品。"
+kinds = ["开放选项"]
 permissions = ["实物窃取"]
+limits = ""
 use_event = "error-9-a1-use"
-spirituality_cost = 0
-cooldown_days = 3
-limits = "不能偷走知识、能力、意图或命运。 费用在具体选项支付。"
-
 
 [[pathways.sequences.abilities]]
 id = "error-9-a2"
-name = "盗贼体能"
-description = "原有能力的有限增强，按实际吸收特性生效；数值为原创游戏化。"
+name = "敏捷之手与短兵器"
+description = "手腕和手指的稳定性、灵活度提升，体质增强，精通匕首、短剑等短兵器。"
 kinds = ["改写派生量", "检定修正"]
+permissions = ["错误：敏捷之手与短兵器"]
+limits = ""
 derived = { "身手" = 5 }
-check_bonus = { "察觉" = 5 }
-limits = "受引擎加值上限约束，不替代证据、位格或权限。"
+check_bonus = { "窃取" = 5 }
 
+[[pathways.sequences.abilities]]
+id = "error-9-a3"
+name = "卓越观察"
+description = "直接感应十米内的贵重物品，循感应寻找财物。"
+kinds = ["开放选项"]
+permissions = ["错误：卓越观察"]
+limits = "感应提供贵重物品的存在信息，具体种类需进一步辨认。"
 
 [[pathways.sequences.rules]]
 id = "error-9-r1"
-meaning = "先识别持有者的注意与防备，再实际实施窃取方案；以暴力迫使交出财物属于抢夺。（原创游戏化）"
-hint = "手伸出去之前，先看谁在看。"
-guess_options = ["只要财物易主就算偷盗", "拿得越昂贵越接近本质"]
-valid = [{ "all_tags" = ["观察", "谋划"], "positions" = ["参与", "主导"] }]
-violation = [{ "all_tags" = ["威慑", "窃取"], "positions" = ["主导"] }]
-
+meaning = "将窃取当作值得钻研的技艺与使命，观察防备，在注意的空隙中取走目标。"
+hint = "目光转开时，手已经抵达。"
+guess_options = ["以财物价格衡量全部技艺", "用威吓代替隐蔽手法"]
+valid = [{ "all_tags" = ["观察", "窃取"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["表演"], "contexts" = ["错误9：将角色当作全部自我"], "positions" = ["主导"] }]
 
 [[pathways.sequences.rules]]
 id = "error-9-r2"
-meaning = "扮演偷盗者仍要记得本名；能放弃额外赃物，不让占有欲逼你当众抢劫。（原创游戏化）"
-hint = "空下的手也在作选择。"
-guess_options = ["每次必须把能拿的全拿走", "从不偷窃才算保持自我"]
-valid = [{ "all_tags" = ["克制欲望", "确认自我"], "positions" = ["参与", "主导"] }]
-violation = [{ "all_tags" = ["威慑", "窃取"], "positions" = ["主导"] }]
-
-
+meaning = "享受发现机会和完成窃取的过程，从一次得手中找到下一次更巧妙的手法。"
+hint = "真正令你满足的是哪一个瞬间？"
+guess_options = ["财物到手便停止钻研", "偷盗只是维持生活的差事"]
+valid = [{ "all_tags" = ["窃取", "谋划"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["表演"], "contexts" = ["错误9：将角色当作全部自我"], "positions" = ["主导"] }]
 
 [[pathways.sequences]]
 number = 8
@@ -82,51 +85,53 @@ aliases = []
 evidence = "资料支持"
 body_change = "无"
 formula = "error-8"
-loss_of_control = "谎言吞没记忆，对熟人也只能使用虚构身份。"
+loss_of_control = "服药时伴随剧痛，魔药精神烙印冲击自我。"
 practices = ["error-8-p1", "error-8-p2", "error-8-p3"]
-early_acting = ["欺骗", "观察"]
-digestion_note = "三个证据簇：错误8·日常应用、错误8·角色边界、错误8·承担后果；每簇支持两条守则。重复抽取不是新证据。"
+early_acting = []
+digestion_note = "通过本阶三个不同情境体会名称深意，始终记得自己在扮演。"
+unknown = []
+sources = ["作者《偷盗者途径魔药配方》（2025-05-05）：https://mp.weixin.qq.com/s/dNqbNdUhaPXPue7HoFWjBw", "中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Complete_Potion_Formulas_of_the_Marauder_Pathway%22", "作者《偷盗者途径能力》（2025-05-12）：https://mp.weixin.qq.com/s/6KXSzyg4K7pzAwgUfsVLjQ", "中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Marauder_Pathway_Abilities%22", "序列9—6无晋升仪式；作者配方帖从序列5起列仪式。", "作者能力帖区分：此处采用天尊版；阿蒙版的卓越观察质变在序列4返还。", "作者能力帖：以欺诈别人为乐；r1采用此含义，r2依名称深意推导。"]
 
 [[pathways.sequences.abilities]]
 id = "error-8-a1"
-name = "诈骗话术"
-description = "利用欲望与信息差，让具体对象接受一个刻意设置的错误判断。 资料主题；数值与事件裁定为原创游戏化。"
-kinds = ["解锁行动", "开放选项"]
+name = "口才与思维误导"
+description = "话术附加使人信服的非凡效果；通过语言、动作、姿态与环境布置误导目标的思维。"
+kinds = ["开放选项"]
 permissions = ["话术误导"]
+limits = ""
 use_event = "error-8-a1-use"
-spirituality_cost = 0
-cooldown_days = 3
-limits = "依赖对方可接受的理由，不等同直接控制思想。 费用在具体选项支付。"
-
 
 [[pathways.sequences.abilities]]
 id = "error-8-a2"
-name = "察言观色"
-description = "原有能力的有限增强，按实际吸收特性生效；数值为原创游戏化。"
-kinds = ["检定修正"]
-derived = {  }
-check_bonus = { "交涉" = 10 }
-limits = "受引擎加值上限约束，不替代证据、位格或权限。"
+name = "魅力与卓越观察"
+description = "亲和力与魅力增强，更容易获得信任；从微表情与细小动作把握目标状态，敏捷与速度也有明显提升。"
+kinds = ["开放选项"]
+permissions = ["错误：魅力与卓越观察"]
+limits = ""
 
+[[pathways.sequences.abilities]]
+id = "error-8-a3"
+name = "精神干扰"
+description = "干扰目标精神，使其产生一定的幻觉。"
+kinds = ["开放选项"]
+permissions = ["错误：精神干扰"]
+limits = ""
 
 [[pathways.sequences.rules]]
 id = "error-8-r1"
-meaning = "诈骗借对方既有的期待与盲点建立可信假象；不能用公开威胁换来的服从冒充信任。（原创游戏化）"
-hint = "他为什么愿意相信你？"
-guess_options = ["谎话足够离奇就会生效", "对方害怕你就等于相信你"]
+meaning = "以欺诈为乐，抓住对方的欲望与期待，让他主动把虚构的故事当作事实。"
+hint = "让对方替你的故事补上最后一句。"
+guess_options = ["谎言越离奇越容易成功", "恐惧中的服从就是信任"]
 valid = [{ "all_tags" = ["欺骗", "观察"], "positions" = ["参与", "主导"] }]
-violation = [{ "all_tags" = ["威慑", "征服"], "positions" = ["主导"] }]
-
+violation = [{ "all_tags" = ["表演"], "contexts" = ["错误8：将角色当作全部自我"], "positions" = ["主导"] }]
 
 [[pathways.sequences.rules]]
 id = "error-8-r2"
-meaning = "骗局要有退出安排，并清楚区分角色与本人；不能将虚构身份当成真实的统治权。（原创游戏化）"
-hint = "先给故事写好出口。"
-guess_options = ["永远不能退出虚构身份", "让所有人服从便无需退路"]
-valid = [{ "all_tags" = ["谋划", "确认自我"], "positions" = ["参与", "主导"] }]
-violation = [{ "all_tags" = ["威慑", "征服"], "positions" = ["主导"] }]
-
-
+meaning = "将言语、姿态与现场细节编织成同一个骗局，体会自己如何引导别人得出错误结论。"
+hint = "最好的台词也写在周围的布置里。"
+guess_options = ["背熟说辞便足够", "所有对象都吃同一套话术"]
+valid = [{ "all_tags" = ["欺骗", "谋划"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["表演"], "contexts" = ["错误8：将角色当作全部自我"], "positions" = ["主导"] }]
 
 [[pathways.sequences]]
 number = 7
@@ -136,52 +141,46 @@ aliases = []
 evidence = "资料支持"
 body_change = "无"
 formula = "error-7"
-loss_of_control = "把偶然都当成暗语，持续追索高位注视。"
+loss_of_control = "服药时头脑刺痛，仿佛皮层被剥离。"
 practices = ["error-7-p1", "error-7-p2", "error-7-p3"]
-early_acting = ["解密", "验证"]
-digestion_note = "三个证据簇：错误7·日常应用、错误7·角色边界、错误7·承担后果；每簇支持两条守则。重复抽取不是新证据。"
+early_acting = []
+digestion_note = "通过本阶三个不同情境体会名称深意，始终记得自己在扮演。"
+unknown = []
+sources = ["作者《偷盗者途径魔药配方》（2025-05-05）：https://mp.weixin.qq.com/s/dNqbNdUhaPXPue7HoFWjBw", "中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Complete_Potion_Formulas_of_the_Marauder_Pathway%22", "作者《偷盗者途径能力》（2025-05-12）：https://mp.weixin.qq.com/s/6KXSzyg4K7pzAwgUfsVLjQ", "中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Marauder_Pathway_Abilities%22", "序列9—6无晋升仪式；作者配方帖从序列5起列仪式。", "作者能力帖区分：阿蒙版对细微线索的额外观察提升在序列4返还。", "扮演守则依名称深意推导：解密学者；原著未载本阶完整的逐条扮演守则。", "作者《诡秘设定集（2）》（2020-05-16）；《诡秘之主》第981章；《宿命之环》第300章：解密依赖信息。"]
 
 [[pathways.sequences.abilities]]
 id = "error-7-a1"
-name = "解读隐秘痕迹"
-description = "依据残存线索还原暗语、符咒与掩饰，推断可验证的结论。 资料主题；数值与事件裁定为原创游戏化。"
-kinds = ["解锁行动", "开放选项"]
+name = "神秘学解密"
+description = "结合神秘学知识、灵性直觉与观察推导，从蛛丝马迹还原神秘学事件、推断发展，解析梦境、幻象与敌人方位。"
+kinds = ["开放选项"]
 permissions = ["线索解密"]
+limits = "解密依赖线索与信息；涉及高层次存在的秘密可能引来注视。"
 use_event = "error-7-a1-use"
-spirituality_cost = 0
-cooldown_days = 3
-limits = "必须存在证据；解密不是无条件占卜，高位秘密可能引来注视。 费用在具体选项支付。"
-
 
 [[pathways.sequences.abilities]]
 id = "error-7-a2"
-name = "痕迹辨读"
-description = "原有能力的有限增强，按实际吸收特性生效；数值为原创游戏化。 辨读公共通道与墓穴入口的避险标识，提供特里尔地下往返；不包含第四纪深层遗迹。"
+name = "卓越观察与联想"
+description = "捕捉细微线索，将表面无关的痕迹联系起来，辨明伪装、幻象和隐藏的结构。"
 kinds = ["检定修正", "开放选项"]
-derived = {  }
+permissions = ["错误：卓越观察与联想"]
+limits = ""
 check_bonus = { "解密" = 10, "察觉" = 5 }
-limits = "受引擎加值上限约束，不替代证据、位格或权限。"
-permissions = ["特里尔地下安全通行"]
-
 
 [[pathways.sequences.rules]]
 id = "error-7-r1"
-meaning = "从实际残片提出解释并用独立证据验证；否定猜测仍是解密，编造答案诱人接触禁忌不是。（原创游戏化）"
-hint = "裂缝不能说明什么？"
-guess_options = ["被否定的解释毫无价值", "越危险的猜测越接近真相"]
-valid = [{ "all_tags" = ["解密", "验证"], "positions" = ["参与", "主导"] }]
-violation = [{ "all_tags" = ["欺骗", "窥秘"], "positions" = ["主导"] }]
-
+meaning = "把痕迹视作密码，从细节之间的关系中重建隐藏的意义。"
+hint = "空白也可能是排列的一部分。"
+guess_options = ["神秘学答案只靠灵感猜测", "最醒目的线索总是关键"]
+valid = [{ "all_tags" = ["解密", "推理"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["表演"], "contexts" = ["错误7：将角色当作全部自我"], "positions" = ["主导"] }]
 
 [[pathways.sequences.rules]]
 id = "error-7-r2"
-meaning = "记录依据与停止位置，克制对高位秘密求全的冲动，不把未知包装成安全咒文。（原创游戏化）"
-hint = "留一页空白。"
-guess_options = ["任何谜团都必须当场解完", "不念完整咒文就是无能"]
-valid = [{ "all_tags" = ["记录", "克制欲望"], "positions" = ["参与", "主导"] }]
-violation = [{ "all_tags" = ["欺骗", "窥秘"], "positions" = ["主导"] }]
-
-
+meaning = "主动把梦境、幻象和日常异常当作课题，以学者的方式追问其结构与规律。"
+hint = "同一个符号为何在两处含义不同？"
+guess_options = ["解开一个暗号就结束研究", "古老符号都具有同一个答案"]
+valid = [{ "all_tags" = ["研究", "解密"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["表演"], "contexts" = ["错误7：将角色当作全部自我"], "positions" = ["主导"] }]
 
 [[pathways.sequences]]
 number = 6
@@ -191,106 +190,110 @@ aliases = []
 evidence = "资料支持"
 body_change = "无"
 formula = "error-6"
-loss_of_control = "窃来的能力争夺控制，双手伸向不可承受的目标。"
+loss_of_control = "服药时如同吞饮火焰。"
 practices = ["error-6-p1", "error-6-p2", "error-6-p3"]
 early_acting = []
-digestion_note = "三个证据簇：错误6·日常应用、错误6·角色边界、错误6·承担后果；每簇支持两条守则。重复抽取不是新证据。"
+digestion_note = "通过本阶三个不同情境体会名称深意，始终记得自己在扮演。"
+unknown = []
+sources = ["作者《偷盗者途径魔药配方》（2025-05-05）：https://mp.weixin.qq.com/s/dNqbNdUhaPXPue7HoFWjBw", "中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Complete_Potion_Formulas_of_the_Marauder_Pathway%22", "作者《偷盗者途径能力》（2025-05-12）：https://mp.weixin.qq.com/s/6KXSzyg4K7pzAwgUfsVLjQ", "中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Marauder_Pathway_Abilities%22", "序列9—6无晋升仪式；作者配方帖从序列5起列仪式。", "作者能力帖区分：阿蒙版的隔空窃取、卓越观察增强及精神污染抗性在序列4返还。", "扮演守则依名称深意推导：盗火人；原著未载本阶完整的逐条扮演守则。"]
 
 [[pathways.sequences.abilities]]
 id = "error-6-a1"
 name = "盗取非凡能力"
-description = "从眼前非凡者盗取一项已出现的能力，立即用于当前事件。 资料主题；数值与事件裁定为原创游戏化。"
-kinds = ["解锁行动", "开放选项"]
+description = "从五十米内的目标身上窃取一项非凡能力，令目标失去该能力，自己熟练使用十分钟；原主到第二天恢复。也可将神奇物品中的精神污染作为非凡能力窃取。"
+kinds = ["开放选项"]
 permissions = ["能力窃取"]
+limits = "了解目标越深，越容易选中所需能力；目标序列越高，失败概率越大。窃取精神污染会承担污染风险。"
 use_event = "error-6-a1-use"
-spirituality_cost = 0
-cooldown_days = 3
-limits = "只借用错误九实物窃取能力一次；不产生永久技能或跨事件库存。 费用在具体选项支付。"
-
 
 [[pathways.sequences.abilities]]
 id = "error-6-a2"
-name = "灵性容器"
-description = "原有能力的有限增强，按实际吸收特性生效；数值为原创游戏化。"
-kinds = ["改写派生量"]
-derived = { "灵性上限" = 20 }
-check_bonus = {  }
-limits = "受引擎加值上限约束，不替代证据、位格或权限。"
+name = "隔空窃取"
+description = "在五十米内隐蔽地取走物品，或把危险物品放进目标手中；也能窃来火焰。"
+kinds = ["开放选项"]
+permissions = ["错误：隔空窃取"]
+limits = ""
 
+[[pathways.sequences.abilities]]
+id = "error-6-a3"
+name = "寻宝与身体强化"
+description = "感应五十米内贵重物品的位置、大致价值和可能种类；体质、力量、速度以及精神污染抗性增强。"
+kinds = ["开放选项"]
+permissions = ["错误：寻宝与身体强化"]
+limits = "隐秘或克制观察的非凡力量会遮蔽寻宝感应。"
 
 [[pathways.sequences.rules]]
 id = "error-6-r1"
-meaning = "先观察具体非凡能力，再窃取并试用；逼迫原主替自己施术不等于盗火。（原创游戏化）"
-hint = "火现在在谁手里？"
-guess_options = ["命令强者办事就算盗火", "只能偷真实火焰"]
-valid = [{ "all_tags" = ["窃取", "观察"], "positions" = ["参与", "主导"] }]
-violation = [{ "all_tags" = ["威慑", "征服"], "positions" = ["主导"] }]
-
+meaning = "从他人手中窃得力量，将原本属于对方的优势变成自己的火种。"
+hint = "他的强项，此刻由谁施展？"
+guess_options = ["指使强者便等同盗火", "盗火只指偷取燃烧的火焰"]
+valid = [{ "all_tags" = ["观察", "窃取"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["表演"], "contexts" = ["错误6：将角色当作全部自我"], "positions" = ["主导"] }]
 
 [[pathways.sequences.rules]]
 id = "error-6-r2"
-meaning = "记住借来力量的边界与本名，能克制再次盗取的欲望，不因短暂得势自称其主人。（原创游戏化）"
-hint = "借来的力量不会替你署名。"
-guess_options = ["偷到能力就获得原主位格", "征服目标才能保住力量"]
-valid = [{ "all_tags" = ["克制欲望", "确认自我"], "positions" = ["参与", "主导"] }]
-violation = [{ "all_tags" = ["威慑", "征服"], "positions" = ["主导"] }]
-
-
+meaning = "理解并运用窃来的力量，让新的用途体现盗火者自己的意志与创造。"
+hint = "拿到火之后，你要照亮什么？"
+guess_options = ["取得力量后只照搬原主习惯", "力量的原主人替你决定用途"]
+valid = [{ "all_tags" = ["窃取", "谋划"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["表演"], "contexts" = ["错误6：将角色当作全部自我"], "positions" = ["主导"] }]
 
 [[pathways.sequences]]
 number = 5
 name = "窃梦家"
 rank = "中序列"
-aliases = []
+aliases = ["窃梦者"]
 evidence = "资料支持"
 body_change = "无"
 formula = "error-5"
-loss_of_control = "外来念头连续驱动身体，无法辨别自己的意图。"
+loss_of_control = "服药时产生致死的窒息感。"
 practices = ["error-5-p1", "error-5-p2", "error-5-p3"]
 early_acting = []
-digestion_note = "三个证据簇：错误5·日常应用、错误5·角色边界、错误5·承担后果；每簇支持两条守则。重复抽取不是新证据。"
+digestion_note = "通过本阶三个不同情境体会名称深意，始终记得自己在扮演。"
+unknown = []
+sources = ["作者《偷盗者途径魔药配方》（2025-05-05）：https://mp.weixin.qq.com/s/dNqbNdUhaPXPue7HoFWjBw", "中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Complete_Potion_Formulas_of_the_Marauder_Pathway%22", "作者《偷盗者途径能力》（2025-05-12）：https://mp.weixin.qq.com/s/6KXSzyg4K7pzAwgUfsVLjQ", "中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Marauder_Pathway_Abilities%22", "作者能力帖区分：能力保存与盗天机按天尊版；阿蒙版的伪装在序列4返还符咒部分、序列3返还战斗部分。", "扮演守则依名称深意推导：窃梦家；原著未载本阶完整的逐条扮演守则。"]
 ritual = "error-5-ritual"
 
 [[pathways.sequences.abilities]]
 id = "error-5-a1"
-name = "窃取意图"
-description = "盗走对象正要实施的念头，使其短暂茫然，并由自己执行相应行为。 资料主题；数值与事件裁定为原创游戏化。"
-kinds = ["解锁行动", "开放选项"]
+name = "窃取意图、记忆与梦境"
+description = "窃取目标的记忆、理想和梦境；盗走即将付诸实践的念头，使目标短暂呆滞，自己随即执行相应动作。"
+kinds = ["开放选项"]
 permissions = ["意图窃取"]
+limits = "本阶窃取的行动意图须由自身立即代为执行。"
 use_event = "error-5-a1-use"
-spirituality_cost = 0
-cooldown_days = 3
-limits = "不能任意储存待执行的意图；窃梦不等于进入神灵梦境。 费用在具体选项支付。"
-
 
 [[pathways.sequences.abilities]]
 id = "error-5-a2"
-name = "意图辨识"
-description = "原有能力的有限增强，按实际吸收特性生效；数值为原创游戏化。"
-kinds = ["检定修正"]
-derived = {  }
-check_bonus = { "察觉" = 10, "操纵心智" = 10 }
-limits = "受引擎加值上限约束，不替代证据、位格或权限。"
+name = "能力保存"
+description = "窃取范围增至八十米；窃来的能力可连续使用半小时，启用前可保存一周。原主在能力使用完毕或保存期限届满后恢复，另服对应魔药也可恢复。"
+kinds = ["开放选项"]
+permissions = ["错误：能力保存"]
+limits = "半小时使用时间连续计算。"
 
+[[pathways.sequences.abilities]]
+id = "error-5-a3"
+name = "伪装与盗天机"
+description = "伪装成其他神灵的信徒，绕过防备窃取回应，制作对应符咒；在战斗中通过较长咒文或预先布置，窃取加持或能力。"
+kinds = ["开放选项"]
+permissions = ["错误：伪装与盗天机"]
+limits = "对应神灵灵智越高，伪装失败的概率越大。"
 
 [[pathways.sequences.rules]]
 id = "error-5-r1"
-meaning = "盗走将付诸行动的意图，就承担这次代行动；不能承诺接过危险后撒谎让原主独自执行。（原创游戏化）"
-hint = "动作仍要有人做。"
-guess_options = ["偷来念头可以永远搁置", "目标迟疑就说明一切受控"]
+meaning = "把他人的梦、理想和记忆视作可触及的珍藏，窃走支配其行动的内在图景。"
+hint = "最珍贵的收藏也许从未被说出口。"
+guess_options = ["窃梦只是在熟睡者身旁等待", "理想与回忆永远属于抽象谈资"]
 valid = [{ "all_tags" = ["窃取", "操纵心智"], "positions" = ["参与", "主导"] }]
-violation = [{ "all_tags" = ["欺骗", "违约"], "positions" = ["主导"] }]
-
+violation = [{ "all_tags" = ["表演"], "contexts" = ["错误5：将角色当作全部自我"], "positions" = ["主导"] }]
 
 [[pathways.sequences.rules]]
 id = "error-5-r2"
-meaning = "辨认外来念头与自己的愿望，执行后及时收手；不让窃来的冲动成为推卸责任的借口。（原创游戏化）"
-hint = "这是谁想做的事？"
-guess_options = ["偷来的欲望都是你的本性", "念头来自别人便无需负责"]
-valid = [{ "all_tags" = ["确认自我", "克制欲望"], "positions" = ["参与", "主导"] }]
-violation = [{ "all_tags" = ["欺骗", "违约"], "positions" = ["主导"] }]
-
-
+meaning = "体会窃来的意图怎样驱动动作，在替别人完成念头时辨清自己的愿望。"
+hint = "同一个动作，可以有两个愿望的主人。"
+guess_options = ["别人想做什么就是我的本性", "窃来的念头可以留到任意时候"]
+valid = [{ "all_tags" = ["窃取", "确认自我"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["表演"], "contexts" = ["错误5：将角色当作全部自我"], "positions" = ["主导"] }]
 
 [[pathways.sequences]]
 number = 4
@@ -300,52 +303,62 @@ aliases = []
 evidence = "资料支持"
 body_change = "无"
 formula = "error-4"
-loss_of_control = "宿主的冲动吞没本名，寄生联系失去边界。"
+loss_of_control = "晋升失败而仍存活且保持形体者，可能成为受魔药本能驱动的寄生载体。"
 practices = ["error-4-p1", "error-4-p2", "error-4-p3"]
 early_acting = []
-digestion_note = "三个证据簇：错误4·日常应用、错误4·角色边界、错误4·承担后果；每簇支持两条守则。重复抽取不是新证据。"
+digestion_note = "通过本阶三个不同情境体会名称深意，始终记得自己在扮演。"
+unknown = []
+sources = ["作者《偷盗者途径魔药配方》（2025-05-05）：https://mp.weixin.qq.com/s/dNqbNdUhaPXPue7HoFWjBw", "中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Complete_Potion_Formulas_of_the_Marauder_Pathway%22", "作者《偷盗者途径能力》（2025-05-12）：https://mp.weixin.qq.com/s/6KXSzyg4K7pzAwgUfsVLjQ", "中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Marauder_Pathway_Abilities%22", "分身条件见作者能力帖评论区第10问：消化较好时可少量分身，否则到序列3掌握；《诡秘之主》第633、980、986章记寄生模式、宿主影响及分身风险。", "扮演守则依名称深意推导：寄生者；原著未载本阶完整的逐条扮演守则。"]
 ritual = "error-4-ritual"
 
 [[pathways.sequences.abilities]]
 id = "error-4-a1"
-name = "时之虫寄生"
-description = "以时之虫建立浅层寄生，借宿主耳目隐匿；深入寄生会侵入控制并加重身份风险。 资料主题；数值与事件裁定为原创游戏化。"
-kinds = ["解锁行动", "开放选项"]
+name = "初步寄生与全面控制"
+description = "以时之虫寄生宿主。初步寄生借宿主耳目隐匿自身、延长生命并恢复伤势；深层寄生与宿主灵体近乎融合，监听思想、了解意图并全面接管身体。"
+kinds = ["开放选项"]
 permissions = ["寄生联系"]
+limits = "初步寄生通过宿主感官获取外界信息，宿主须主动发声交流；更换宿主消耗力量，宿主的身体和激素会反过来影响寄生者。"
 use_event = "error-4-a1-use"
-spirituality_cost = 0
-cooldown_days = 3
-limits = "只建立一个临时宿主的浅层联系，不读取未说出的思想，不复制特性或免费永生。 费用在具体选项支付。"
-
 
 [[pathways.sequences.abilities]]
 id = "error-4-a2"
-name = "宿主遮蔽"
-description = "原有能力的有限增强，按实际吸收特性生效；数值为原创游戏化。"
-kinds = ["改写派生量"]
-derived = { "隐匿" = 15 }
-check_bonus = {  }
-limits = "受引擎加值上限约束，不替代证据、位格或权限。"
+name = "时之虫与分身"
+description = "身体部分虫化，能够承受非要害伤害。消化较好的寄生者可以分离部分特性制造少量分身，分身在不同位置独立行动，共同承载自身。"
+kinds = ["开放选项"]
+permissions = ["错误：时之虫与分身"]
+limits = "要害受创仍有死亡危险；分身达到与本体同阶会带来精神不稳定与反叛风险。"
 
+[[pathways.sequences.abilities]]
+id = "error-4-a3"
+name = "概念窃取"
+description = "大范围窃取通用能力，盗取位置、距离等概念；可长久保留窃来的事物并择时释放，窃来的行动意图也可保留。较精准地选择目标能力，通常三选一，使用时间可达两小时。"
+kinds = ["开放选项"]
+permissions = ["错误：概念窃取"]
+limits = "每次能力窃取取得一种；目标层次较低且掌握充分时，选择所需能力更准确。"
+
+[[pathways.sequences.abilities]]
+id = "error-4-a4"
+name = "伪装回应"
+description = "以神灵信徒的身份窃取回应，制作对应类型的符咒。"
+kinds = ["开放选项"]
+permissions = ["错误：伪装回应"]
+limits = "成功率受对应神灵灵智影响。"
 
 [[pathways.sequences.rules]]
 id = "error-4-r1"
-meaning = "浅层寄生依靠宿主的感官观察；承诺浅寄生后强占其行动，不是观察的升级。（原创游戏化）"
-hint = "声音总有一双耳朵。"
-guess_options = ["浅层寄生也能直接读心", "宿主越痛苦信息越准确"]
+meaning = "依附宿主而生活，把他的感官、身体和生命变成自身隐匿、恢复与行动的依托。"
+hint = "借来的眼睛，看见了怎样的日常？"
+guess_options = ["寄生只是远远观察", "所有宿主都只是临时耳朵"]
 valid = [{ "all_tags" = ["寄生", "观察"], "positions" = ["参与", "主导"] }]
-violation = [{ "all_tags" = ["操纵心智", "违约"], "positions" = ["主导"] }]
-
+violation = [{ "all_tags" = ["表演"], "contexts" = ["错误4：将角色当作全部自我"], "positions" = ["主导"] }]
 
 [[pathways.sequences.rules]]
 id = "error-4-r2"
-meaning = "寄居不等于变成宿主；维持本名、记忆和约定，克制深占冲动，不借他人身体抹去自己的责任。（原创游戏化）"
-hint = "谁还记得回去？"
-guess_options = ["彻底认同宿主才稳定", "第二具身体可以免除责任"]
-valid = [{ "all_tags" = ["确认自我", "克制欲望"], "positions" = ["参与", "主导"] }]
-violation = [{ "all_tags" = ["操纵心智", "违约"], "positions" = ["主导"] }]
-
-
+meaning = "在共用的身体与生活中保持寄生者的自我，体会宿主的习性如何渗入自身。"
+hint = "你说出的口头禅，最初属于谁？"
+guess_options = ["把宿主经历全部当成自身过去", "依附越深越应忘却本来身份"]
+valid = [{ "all_tags" = ["寄生", "确认自我"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["表演"], "contexts" = ["错误4：将角色当作全部自我"], "positions" = ["主导"] }]
 
 [[pathways.sequences]]
 number = 3
@@ -355,52 +368,54 @@ aliases = []
 evidence = "资料支持"
 body_change = "无"
 formula = "error-3"
-loss_of_control = "相信每个谎言都是真实，开始欺骗自身感官。"
+loss_of_control = "服药时身体与灵魂出现崩裂的冲击。"
 practices = ["error-3-p1", "error-3-p2", "error-3-p3"]
-early_acting = ["利用漏洞"]
-digestion_note = "三个证据簇：错误3·日常应用、错误3·角色边界、错误3·承担后果；每簇支持两条守则。重复抽取不是新证据。"
+early_acting = []
+digestion_note = "通过本阶三个不同情境体会名称深意，始终记得自己在扮演。"
+unknown = []
+sources = ["作者《偷盗者途径魔药配方》（2025-05-05）：https://mp.weixin.qq.com/s/dNqbNdUhaPXPue7HoFWjBw", "中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Complete_Potion_Formulas_of_the_Marauder_Pathway%22", "作者《偷盗者途径能力》（2025-05-12）：https://mp.weixin.qq.com/s/6KXSzyg4K7pzAwgUfsVLjQ", "中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Marauder_Pathway_Abilities%22", "扮演守则依名称深意推导：欺瞒导师；原著未载本阶完整的逐条扮演守则。"]
 ritual = "error-3-ritual"
 
 [[pathways.sequences.abilities]]
 id = "error-3-a1"
-name = "欺瞒规则"
-description = "让既有判定沿一处已经查证的矛盾作出错误判断。 资料主题；数值与事件裁定为原创游戏化。"
-kinds = ["解锁行动", "开放选项"]
+name = "欺瞒"
+description = "误导敌人的判断，从行动中抓住弱点；进一步欺诈自然规则，使规则按错误的判断运转。"
+kinds = ["开放选项"]
 permissions = ["规则欺瞒"]
+limits = ""
 use_event = "error-3-a1-use"
-spirituality_cost = 0
-cooldown_days = 3
-limits = "必须有现成规则与漏洞；不能无中生有或越位否决神灵。 费用在具体选项支付。"
-
 
 [[pathways.sequences.abilities]]
 id = "error-3-a2"
-name = "发现矛盾"
-description = "原有能力的有限增强，按实际吸收特性生效；数值为原创游戏化。"
-kinds = ["检定修正"]
-derived = {  }
-check_bonus = { "利用漏洞" = 15, "学识" = 5 }
-limits = "受引擎加值上限约束，不替代证据、位格或权限。"
+name = "三重窃取与分身"
+description = "一次窃取三种非凡能力，熟练分出时之虫建立分身，从多个位置实施窃取和欺瞒。"
+kinds = ["开放选项"]
+permissions = ["错误：三重窃取与分身"]
+limits = ""
 
+[[pathways.sequences.abilities]]
+id = "error-3-a3"
+name = "窃取神灵加持"
+description = "在战斗中通过咒文或布置窃取神灵的加持与能力。"
+kinds = ["开放选项"]
+permissions = ["错误：窃取神灵加持"]
+limits = "对应神灵灵智越低，成功可能越高。"
 
 [[pathways.sequences.rules]]
 id = "error-3-r1"
-meaning = "让既存规则沿真实漏洞作出错误判断才是欺瞒；拆毁执行者并威逼群众只是暴力。（原创游戏化）"
-hint = "让门自己承认你。"
-guess_options = ["规则不服从就拆掉它", "不存在的规则最好利用"]
-valid = [{ "all_tags" = ["利用漏洞", "欺骗"], "positions" = ["参与", "主导"] }]
-violation = [{ "all_tags" = ["破坏秩序", "威慑"], "positions" = ["主导"] }]
-
+meaning = "像导师一样洞悉判断如何形成，布置误导，使对手和规则沿你设计的解释行动。"
+hint = "让规则亲自替你的谎言作证。"
+guess_options = ["欺瞒导师只需要反复说谎", "规则的表面措辞就是全部含义"]
+valid = [{ "all_tags" = ["欺骗", "利用漏洞"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["表演"], "contexts" = ["错误3：将角色当作全部自我"], "positions" = ["主导"] }]
 
 [[pathways.sequences.rules]]
 id = "error-3-r2"
-meaning = "核实漏洞边界，分清扮演身份与自己；不能相信自己的欺瞒已赋予无限权柄。（原创游戏化）"
-hint = "也核对自己的谎言。"
-guess_options = ["骗过一次就能永远骗过", "相信谎言便能拥有神性"]
-valid = [{ "all_tags" = ["验证", "确认自我"], "positions" = ["参与", "主导"] }]
-violation = [{ "all_tags" = ["破坏秩序", "威慑"], "positions" = ["主导"] }]
-
-
+meaning = "以一处弱点带动一连串误判，把单次骗局扩展为能支配局势的欺瞒。"
+hint = "第一处错认会教出多少个错误？"
+guess_options = ["每次误判都彼此孤立", "导师的成就只看信徒多少"]
+valid = [{ "all_tags" = ["谋划", "利用漏洞"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["表演"], "contexts" = ["错误3：将角色当作全部自我"], "positions" = ["主导"] }]
 
 [[pathways.sequences]]
 number = 2
@@ -410,52 +425,54 @@ aliases = ["命运小偷"]
 evidence = "资料支持"
 body_change = "无"
 formula = "error-2"
-loss_of_control = "借来的名字争夺本体，命运联系拖拽无主躯壳。"
+loss_of_control = "服药时如同沉入命运之河，产生溺水感。"
 practices = ["error-2-p1", "error-2-p2", "error-2-p3"]
-early_acting = ["伪装"]
-digestion_note = "三个证据簇：错误2·日常应用、错误2·角色边界、错误2·承担后果；每簇支持两条守则。重复抽取不是新证据。"
+early_acting = []
+digestion_note = "通过本阶三个不同情境体会名称深意，始终记得自己在扮演。"
+unknown = []
+sources = ["作者《偷盗者途径魔药配方》（2025-05-05）：https://mp.weixin.qq.com/s/dNqbNdUhaPXPue7HoFWjBw", "中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Complete_Potion_Formulas_of_the_Marauder_Pathway%22", "作者《偷盗者途径能力》（2025-05-12）：https://mp.weixin.qq.com/s/6KXSzyg4K7pzAwgUfsVLjQ", "中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Marauder_Pathway_Abilities%22", "作者两篇补充均明确别名命运小偷；从序列2起阿蒙版与天尊版一致。《诡秘之主》第1374—1375章记身份冲突及命运代价。", "扮演守则依名称深意推导：命运木马；原著未载本阶完整的逐条扮演守则。"]
 ritual = "error-2-ritual"
 
 [[pathways.sequences.abilities]]
 id = "error-2-a1"
-name = "命运木马"
-description = "替入一个具体身份的命运位置，承接其通行资格以及随附追踪。 资料主题；数值与事件裁定为原创游戏化。"
-kinds = ["解锁行动", "开放选项"]
+name = "命运与身份窃取"
+description = "窃取命运、身份、自我认知和非凡特性；将目标后续命运嫁接到自己身上，并把自身较短的未来交给目标。也可长期夺走其命运和身份，令原主成为与现实失去关联、逐渐死去的无运者。"
+kinds = ["开放选项"]
 permissions = ["命运窃换"]
+limits = "承接身份也会承接其命运中的福祸；高层次目标的自我认知可能引发身份冲突。"
 use_event = "error-2-a1-use"
-spirituality_cost = 0
-cooldown_days = 3
-limits = "借用有明确对象与返还节点；不复制物品、信众或高位权柄。 费用在具体选项支付。"
-
 
 [[pathways.sequences.abilities]]
 id = "error-2-a2"
-name = "多重身份的承载"
-description = "原有能力的有限增强，按实际吸收特性生效；数值为原创游戏化。"
-kinds = ["改写派生量"]
-derived = { "灵性上限" = 30, "隐匿" = 10 }
-check_bonus = {  }
-limits = "受引擎加值上限约束，不替代证据、位格或权限。"
+name = "命运漏洞与感知"
+description = "在他人的命运中制造错误，利用命运与规则的漏洞；借分身死亡造成的命运波动追索扰动源头。"
+kinds = ["开放选项"]
+permissions = ["错误：命运漏洞与感知"]
+limits = ""
 
+[[pathways.sequences.abilities]]
+id = "error-2-a3"
+name = "寄生物品与六重窃取"
+description = "寄生具有活着特性的神奇物品，显著降低负面效果；一次窃取六种能力，使用时间一周，并可欺诈这一时限。"
+kinds = ["开放选项"]
+permissions = ["错误：寄生物品与六重窃取"]
+limits = ""
 
 [[pathways.sequences.rules]]
 id = "error-2-r1"
-meaning = "命运替代对应真实主体及其关系位置，承接资格也承接代价；虚称借用却拒绝履行交接约定不是完整替代。（原创游戏化）"
-hint = "空位后面还牵着谁？"
-guess_options = ["改名就能改命", "命运只有好处没有追索"]
-valid = [{ "all_tags" = ["借用命运", "伪装"], "positions" = ["参与", "主导"] }]
-violation = [{ "all_tags" = ["违约", "欺骗"], "positions" = ["主导"] }]
-
+meaning = "如木马般进入他人的命运，从内部取代其身份，让关系与遭遇自然地围绕自己展开。"
+hint = "门已经打开，谁被当成了主人？"
+guess_options = ["身份替代只需换上衣服", "命运窃取总要约定归还日期"]
+valid = [{ "all_tags" = ["窃取", "伪装"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["表演"], "contexts" = ["错误2：将角色当作全部自我"], "positions" = ["主导"] }]
 
 [[pathways.sequences.rules]]
 id = "error-2-r2"
-meaning = "记得本名，在已经约定的归还节点实际解除占用；不能用新身份否认旧承诺。（原创游戏化）"
-hint = "借来的称呼有归期。"
-guess_options = ["替代越彻底越该抹掉本名", "归还会否定此前全部实践"]
-valid = [{ "all_tags" = ["确认自我", "交换命运"], "positions" = ["参与", "主导"] }]
-violation = [{ "all_tags" = ["违约", "欺骗"], "positions" = ["主导"] }]
-
-
+meaning = "亲自承接被窃命运带来的福祸，在别人的人生中掌握自己的目的。"
+hint = "接过他的明天，也接过了什么？"
+guess_options = ["只承接身份带来的利益", "借来的社会关系决定自己的全部愿望"]
+valid = [{ "all_tags" = ["窃取", "确认自我"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["表演"], "contexts" = ["错误2：将角色当作全部自我"], "positions" = ["主导"] }]
 
 [[pathways.sequences]]
 number = 1
@@ -465,1320 +482,732 @@ aliases = []
 evidence = "资料支持"
 body_change = "无"
 formula = "error-1"
-loss_of_control = "记忆失去先后，时之虫反复啃噬同一瞬间。"
+loss_of_control = "服药时遭受时光冲刷和切割。"
 practices = ["error-1-p1", "error-1-p2", "error-1-p3"]
 early_acting = []
-digestion_note = "三个证据簇：错误1·日常应用、错误1·角色边界、错误1·承担后果；每簇支持两条守则。重复抽取不是新证据。"
+digestion_note = "通过本阶三个不同情境体会名称深意，始终记得自己在扮演。"
+unknown = []
+sources = ["作者《偷盗者途径魔药配方》（2025-05-05）：https://mp.weixin.qq.com/s/dNqbNdUhaPXPue7HoFWjBw", "中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Complete_Potion_Formulas_of_the_Marauder_Pathway%22", "作者《偷盗者途径能力》（2025-05-12）：https://mp.weixin.qq.com/s/6KXSzyg4K7pzAwgUfsVLjQ", "中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Marauder_Pathway_Abilities%22", "《诡秘之主》第1205章及作者能力帖记序列2分身接替本体；《宿命之环》第766章记近期历史画面；作者2025-05-12能力帖评论区确认以时间倒流或转交存活时间恢复被窃寿命均可成立。", "扮演守则依名称深意推导：时之虫；原著未载本阶完整的逐条扮演守则。"]
 ritual = "error-1-ritual"
 
 [[pathways.sequences.abilities]]
 id = "error-1-a1"
-name = "窃取时间"
-description = "夺取眼前对象的一段时间，使追踪、封印或救援获得短暂窗口。 资料主题；数值与事件裁定为原创游戏化。"
-kinds = ["解锁行动", "开放选项"]
+name = "时间窃取"
+description = "显现古老石钟虚影，令范围内的时间加速或减慢，偷走限时能力的维持时间；也可短暂窃取锚与权柄。对于刚被窃走的寿命，可用时间倒流恢复，也可转交窃得的存活时间。"
+kinds = ["开放选项"]
 permissions = ["时间窃取"]
+limits = ""
 use_event = "error-1-a1-use"
-spirituality_cost = 0
-cooldown_days = 3
-limits = "只改变当前事件的局部时限；不重置日期、物品与既往事实，不将衰老等同成长。 费用在具体选项支付。"
-
 
 [[pathways.sequences.abilities]]
 id = "error-1-a2"
-name = "时间感知"
-description = "原有能力的有限增强，按实际吸收特性生效；数值为原创游戏化。"
-kinds = ["改写派生量", "检定修正"]
-derived = { "灵性上限" = 50 }
-check_bonus = { "察觉" = 10 }
-limits = "受引擎加值上限约束，不替代证据、位格或权限。"
+name = "衰老与历史显现"
+description = "偷走目标的存活时间，使其剩余寿命减少并呈现衰老；将一定范围内最近发生的事情以画面重现。"
+kinds = ["开放选项"]
+permissions = ["错误：衰老与历史显现"]
+limits = "衰老作用于存活时间，年龄增长的外观是寿命被窃取的象征。"
 
+[[pathways.sequences.abilities]]
+id = "error-1-a3"
+name = "分身由辅变主"
+description = "分出序列二分身；本体死亡时，分身可窃取本体的灵体、意识、精神、命运、锚与身份，接替为本体。"
+kinds = ["开放选项"]
+permissions = ["错误：分身由辅变主"]
+limits = "接替依赖预先分出的序列二分身。"
 
 [[pathways.sequences.rules]]
 id = "error-1-r1"
-meaning = "时间窃取作用于真实时限；利用眼前时间差，不能靠销毁记录冒称过去已被改写。（原创游戏化）"
-hint = "钟停时谁在付代价？"
-guess_options = ["改掉钟面就能改掉日历", "没有记录的死亡从未发生"]
-valid = [{ "all_tags" = ["利用漏洞", "窃取"], "positions" = ["参与", "主导"] }]
-violation = [{ "all_tags" = ["欺骗", "破坏秩序"], "positions" = ["主导"] }]
-
+meaning = "像侵蚀时间的虫豸，寻找持续、先后与时限中的缝隙，把别人的时间变为自己的机会。"
+hint = "一项力量还剩多少时间可被取走？"
+guess_options = ["时间只是钟盘上的数字", "每次改变时间都要重演整段历史"]
+valid = [{ "all_tags" = ["窃取", "利用漏洞"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["表演"], "contexts" = ["错误1：将角色当作全部自我"], "positions" = ["主导"] }]
 
 [[pathways.sequences.rules]]
 id = "error-1-r2"
-meaning = "以连续记忆确认时间变化前后的自己；保留真实顺序，不把短暂停顿当成抹去责任的退路。（原创游戏化）"
-hint = "留一只不替你说谎的钟。"
-guess_options = ["所有失败都能倒流取消", "有时间权柄便不需见证"]
-valid = [{ "all_tags" = ["确认自我", "记录"], "positions" = ["参与", "主导"] }]
-violation = [{ "all_tags" = ["欺骗", "破坏秩序"], "positions" = ["主导"] }]
-
-
+meaning = "在寿命、时序和分身的延续中体会时间的流动，以连续的自我驾驭被盗走的片段。"
+hint = "钟摆换了方向，行动者仍记得什么？"
+guess_options = ["衰老就是获得成长经验", "每个分身都应拥有互不相干的自我"]
+valid = [{ "all_tags" = ["窃取", "确认自我"], "positions" = ["参与", "主导"] }]
+violation = [{ "all_tags" = ["表演"], "contexts" = ["错误1：将角色当作全部自我"], "positions" = ["主导"] }]
 
 [[pathways.sequences]]
 number = 0
 name = "错误"
 rank = "真神"
+rules = []
 aliases = []
 evidence = "资料支持"
 body_change = "无"
 formula = "error-0"
-loss_of_control = "视自身为一切规则的例外，连本名也不断被替换。"
+loss_of_control = "容纳时承受神性与精神烙印的冲击。"
 practices = []
 early_acting = []
-digestion_note = "不再消化；回应真实请求，保留记忆，限制权柄的作用范围。"
-rules = []
+digestion_note = "通过权柄运用与自我认识维持容纳稳定。"
+unknown = []
+sources = ["作者《偷盗者途径魔药配方》（2025-05-05）：https://mp.weixin.qq.com/s/dNqbNdUhaPXPue7HoFWjBw", "中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Complete_Potion_Formulas_of_the_Marauder_Pathway%22", "作者《偷盗者途径能力》（2025-05-12）：https://mp.weixin.qq.com/s/6KXSzyg4K7pzAwgUfsVLjQ", "中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Marauder_Pathway_Abilities%22", "《诡秘之主》第1206章记取代成神仪式，第1385—1386章记窃取权柄与错误条件；作者能力帖评论区明确目标可来自任意途径。"]
 ritual = "error-apotheosis"
 
 [[pathways.sequences.abilities]]
 id = "error-0-a1"
-name = "错误的化身"
-description = "在真实规则的矛盾处制造或修补错误；行动只裁定已写明的祈祷错投与封锁漏洞。 资料主题；数值与事件裁定为原创游戏化。"
-kinds = ["解锁行动", "开放选项"]
+name = "错误"
+description = "成为规则漏洞与错误的化身，以假代真窃取模仿对象的权限，制造漏洞避开攻击；混淆分身与本体，使分身逃脱等同本体逃脱、攻击分身等同攻击本体。"
+kinds = ["开放选项"]
 permissions = ["错误权柄"]
-use_event = "error-0-a1-use"
-spirituality_cost = 0
-cooldown_days = 3
-limits = "不能生成特性、改写既往死亡或自动获得源堡。 费用在具体选项支付。"
-
+limits = "同层次运用依赖合适的相似性、联系、逻辑矛盾或规则缺口，也可通过构筑充满错误的神国环境发挥作用。"
 
 [[pathways.sequences.abilities]]
 id = "error-0-a2"
-name = "神性容量"
-description = "原有能力的有限增强，按实际吸收特性生效；数值为原创游戏化。"
-kinds = ["改写派生量"]
-derived = { "灵性上限" = 100 }
-check_bonus = {  }
-limits = "受引擎加值上限约束，不替代证据、位格或权限。"
-
-
-# 错误9·日常应用；以单日片段复用，不虚构连续七日已完成。
-
-[[events]]
-id = "error-9-p1"
-title = "帽檐下的收据"
-text = "雨后的寄存柜前，代客办事的掮客把收据塞进外衣。他刚借一张假票扣住你的行李，袖口却露出真正的柜号。你已经看出他每次扶帽都会移开视线；旁边的钱袋更鼓，碰它便会偏离取回收据的计划。"
-category = "实践"
-pathway = "error"
-sequence = 9
-condition = { "beyonder" = true }
-locations = []
-weight = 10
-cooldown_days = 7
-max_times = 0
-
-[[events.choices]]
-text = "认清盲点后只取收据并记住本名"
-requires = {  }
-cost = { "spirituality" = 0 }
-check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
-facts = [{ "tags" = ["观察", "谋划", "克制欲望", "确认自我"], "cluster" = "错误9·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
-success = { "text" = "你趁扶帽取出了收据，按预定路线离开，钱袋仍留在原处；柜台退还了押金。", "effects" = [{ "stats" = { "现金" = 30 }, "heat" = -1 }] }
-failure = { "text" = "你已观察并实施伸手方案，也忍住了顺走钱袋的欲望；衣料绊住手指，只能空手离开。", "effects" = [{ "stats" = { "疲劳" = 8, "现金" = -12 }, "heat" = 4 }] }
-
-
-[[events.choices]]
-text = "当众亮刀逼他交出全部财物"
-risk = "以失控风险换取眼前收益。"
-facts = [{ "tags" = ["威慑", "窃取"], "cluster" = "错误9·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
-success = { "text" = "他交出了钱袋，你也承认自己只想占有更多；周围人记住了这张持刀的脸。", "effects" = [{ "stats" = { "现金" = 60, "人性" = -2 }, "heat" = 10 }] }
-
-
-[[events.choices]]
-text = "暂且付钱重新办理行李寄存"
-cost = { "cash" = 12 }
-success = { "text" = "你结清了这次退出的费用，把未解决的问题留在原处；没有实施当前角色要求的行为。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
-
-
-# 错误9·角色边界；以单日片段复用，不虚构连续七日已完成。
-
-[[events]]
-id = "error-9-p2"
-title = "第二只口袋"
-text = "一位债主让你取回藏在账房口袋里的借据，却临时暗示里面还有他的仇人名册。账房正翻找钥匙，你已摸清走廊上的退路。你的旧名字写在委托底稿上，提醒你此行只为一张借据，不为成为谁的私人打手。"
-category = "实践"
-pathway = "error"
-sequence = 9
-condition = { "beyonder" = true }
-locations = []
-weight = 10
-cooldown_days = 7
-max_times = 0
-
-[[events.choices]]
-text = "照原计划接近借据并拒取名册"
-requires = {  }
-cost = { "spirituality" = 0 }
-check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
-facts = [{ "tags" = ["观察", "谋划", "克制欲望", "确认自我"], "cluster" = "错误9·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
-success = { "text" = "你只带走借据，留下了名册与额外酬金的诱惑；债主虽不满意，仍付清约好的报酬。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = -12 }, "heat" = -1 }] }
-failure = { "text" = "你按观察到的习惯伸手，却被突然回头的账房阻断；退路与本名都还记得，未转而拔刀。", "effects" = [{ "stats" = { "疲劳" = 8, "现金" = -12 }, "heat" = 4 }] }
-
-
-[[events.choices]]
-text = "堵住账房威逼交出两份文件"
-risk = "以失控风险换取眼前收益。"
-facts = [{ "tags" = ["威慑", "窃取"], "cluster" = "错误9·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
-success = { "text" = "你为了多占一份酬金强抢了两份文件，借据上的旧事从此又添一名可以指认你的证人。", "effects" = [{ "stats" = { "现金" = 60, "人性" = -2 }, "heat" = 10 }] }
-
-
-[[events.choices]]
-text = "交回委托底稿并支付违约杂费"
-cost = { "cash" = 12 }
-success = { "text" = "你结清了这次退出的费用，把未解决的问题留在原处；没有实施当前角色要求的行为。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
-
-
-# 错误9·承担后果；以单日片段复用，不虚构连续七日已完成。
-
-[[events]]
-id = "error-9-p3"
-title = "错认的窃贼"
-text = "市场有人把上一桩失窃归到一个学徒身上，真正的掮客却拿着那张当票准备离开。你能从他换手的动作判断藏票处，也知道偷回当票不能抹去自己的旧账。学徒看着你，等一个不会把他也拖进抢劫案的决定。"
-category = "实践"
-pathway = "error"
-sequence = 9
-condition = { "beyonder" = true }
-locations = []
-weight = 10
-cooldown_days = 7
-max_times = 0
-
-[[events.choices]]
-text = "记清旧账再按换手间隙取票"
-requires = {  }
-cost = { "spirituality" = 0 }
-check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
-facts = [{ "tags" = ["观察", "谋划", "克制欲望", "确认自我"], "cluster" = "错误9·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
-success = { "text" = "当票被你带到学徒面前；你没有多拿掮客的钱，仍需承担此前留下的怀疑与追查。", "effects" = [{ "stats" = { "人性" = 1, "现金" = -24 }, "heat" = -1 }] }
-failure = { "text" = "你认准藏票处并实施取票，却因人群推挤失手；你守住原定边界，自己承担跟踪风险。", "effects" = [{ "stats" = { "疲劳" = 8, "现金" = -12 }, "heat" = 4 }] }
-
-
-[[events.choices]]
-text = "威胁学徒配合并强抢掮客钱袋"
-risk = "以失控风险换取眼前收益。"
-facts = [{ "tags" = ["威慑", "窃取"], "cluster" = "错误9·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
-success = { "text" = "你借学徒的恐惧逼出了一条路，抢来的钱压在掌心；原先的失窃如今变成公开的抢劫。", "effects" = [{ "stats" = { "现金" = 60, "人性" = -2 }, "heat" = 10 }] }
-
-
-[[events.choices]]
-text = "留下普通证言后退出这场争执"
-cost = { "cash" = 12 }
-success = { "text" = "你结清了这次退出的费用，把未解决的问题留在原处；没有实施当前角色要求的行为。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
-
-
-# 错误8·日常应用；以单日片段复用，不虚构连续七日已完成。
-
-[[events]]
-id = "error-8-p1"
-title = "过期的邀请"
-text = "拍卖行门前的小职员急于在主管面前证明眼力。你拿到一张已过期的邀请函，知道他最想听见的是主管认可的暗号。你已安排好冒名失败后的退出说辞，也记得真正姓名；守门人的警棍则给了另一种更粗暴的诱惑。"
-category = "实践"
-pathway = "error"
-sequence = 8
-condition = { "beyonder" = true }
-locations = []
-weight = 10
-cooldown_days = 7
-max_times = 0
-
-[[events.choices]]
-text = "观察期待后冒称受邀并留退路"
-requires = {  }
-cost = { "spirituality" = 0 }
-check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
-facts = [{ "tags" = ["欺骗", "观察", "谋划", "确认自我"], "cluster" = "错误8·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
-success = { "text" = "职员接受了你的说辞，你在核对前离场，只赚到一次介绍费，没有相信自己真是贵宾。", "effects" = [{ "stats" = { "现金" = 30 }, "heat" = -1 }] }
-failure = { "text" = "你已针对他的期待说出谎言并按计划退出，但旧日期暴露了破绽；计划保住了本名。", "effects" = [{ "stats" = { "疲劳" = 8, "现金" = -12 }, "heat" = 4 }] }
-
-
-[[events.choices]]
-text = "威胁职员后以贵宾身份夺权"
-risk = "以失控风险换取眼前收益。"
-facts = [{ "tags" = ["威慑", "征服"], "cluster" = "错误8·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
-success = { "text" = "职员让开是因为恐惧，你却把这当作自己真有权力，逼他交出值班簿与抽屉里的零钱。", "effects" = [{ "stats" = { "现金" = 60, "人性" = -2 }, "heat" = 10 }] }
-
-
-[[events.choices]]
-text = "按普通访客程序缴费等待接待"
-cost = { "cash" = 12 }
-success = { "text" = "你结清了这次退出的费用，把未解决的问题留在原处；没有实施当前角色要求的行为。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
-
-
-# 错误8·角色边界；以单日片段复用，不虚构连续七日已完成。
-
-[[events]]
-id = "error-8-p2"
-title = "一声经理"
-text = "临时受雇的伙计把你的假经理头衔叫得越来越顺口。货栈主人还未到场，几个人已经问你是否能决定他们的工钱。你原只想骗过一名倒卖凭证的商人；观察到众人的依赖后，必须为这个假职位写出明确的退场时刻。"
-category = "实践"
-pathway = "error"
-sequence = 8
-condition = { "beyonder" = true }
-locations = []
-weight = 10
-cooldown_days = 7
-max_times = 0
-
-[[events.choices]]
-text = "借商人的贪心设局并退出职位"
-requires = {  }
-cost = { "spirituality" = 0 }
-check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
-facts = [{ "tags" = ["欺骗", "观察", "谋划", "确认自我"], "cluster" = "错误8·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
-success = { "text" = "商人因错估权限交出了押款，你随即让伙计找真正主管，没把他们的信任当作自己的职位。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = -12 }, "heat" = -1 }] }
-failure = { "text" = "商人识破了诱饵，但你确已观察并实施骗局，按预案放下头衔；付出的场地费无法取回。", "effects" = [{ "stats" = { "疲劳" = 8, "现金" = -12 }, "heat" = 4 }] }
-
-
-[[events.choices]]
-text = "以假经理名义威逼伙计服从"
-risk = "以失控风险换取眼前收益。"
-facts = [{ "tags" = ["威慑", "征服"], "cluster" = "错误8·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
-success = { "text" = "你压住了质疑，逼伙计交出一笔款项；这次服从依靠威胁，你却开始相信那个头衔属于自己。", "effects" = [{ "stats" = { "现金" = 60, "人性" = -2 }, "heat" = 10 }] }
-
-
-[[events.choices]]
-text = "停止冒名并赔付当日场地费用"
-cost = { "cash" = 12 }
-success = { "text" = "你结清了这次退出的费用，把未解决的问题留在原处；没有实施当前角色要求的行为。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
-
-
-# 错误8·承担后果；以单日片段复用，不虚构连续七日已完成。
-
-[[events]]
-id = "error-8-p3"
-title = "谎言的账单"
-text = "曾被你骗过的票贩堵在雨棚下，要求一个解释。旁边的买家只想追回自己的订金，票贩则怕丢掉熟客。你看清两人的期待，可以设计一次让票贩自行退钱的假消息，但那需要你预先安排退场，并承担自己的部分损失。"
-category = "实践"
-pathway = "error"
-sequence = 8
-condition = { "beyonder" = true }
-locations = []
-weight = 10
-cooldown_days = 7
-max_times = 0
-
-[[events.choices]]
-text = "利用熟客压力设局并自付损失"
-requires = {  }
-cost = { "spirituality" = 0 }
-check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
-facts = [{ "tags" = ["欺骗", "观察", "谋划", "确认自我"], "cluster" = "错误8·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
-success = { "text" = "票贩相信了虚构的查账消息，退还订金；你按预案赔上介绍费，仍记得自己不是调查员。", "effects" = [{ "stats" = { "人性" = 1, "现金" = -24 }, "heat" = -1 }] }
-failure = { "text" = "假消息已被你有意传出，但票贩查证后拒付；你按原定退路退出，损失由自己承担。", "effects" = [{ "stats" = { "疲劳" = 8, "现金" = -12 }, "heat" = 4 }] }
-
-
-[[events.choices]]
-text = "冒充执法者威胁并接管票摊"
-risk = "以失控风险换取眼前收益。"
-facts = [{ "tags" = ["威慑", "征服"], "cluster" = "错误8·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
-success = { "text" = "票贩在恐惧中交出了钱，你把摊位也当作战利品；买家得到退款，却记住了你的威胁。", "effects" = [{ "stats" = { "现金" = 60, "人性" = -2 }, "heat" = 10 }] }
-
-
-[[events.choices]]
-text = "记录欠款交普通调解人处理"
-cost = { "cash" = 12 }
-success = { "text" = "你结清了这次退出的费用，把未解决的问题留在原处；没有实施当前角色要求的行为。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
-
-
-# 错误7·日常应用；以单日片段复用，不虚构连续七日已完成。
-
-[[events]]
-id = "error-7-p1"
-title = "抄本的空格"
-text = "旧货商带来一本夹着空白行的航运账册，声称那是失踪仓库的地址。纸张边缘有盐印，数字却像按另一种日期排列。你可以拿公开船期作独立对照，也可以顺着末页那段未译完的祷词继续追下去；空白处仿佛正在变窄。"
-category = "实践"
-pathway = "error"
-sequence = 7
-condition = { "beyonder" = true }
-locations = []
-weight = 10
-cooldown_days = 7
-max_times = 0
-
-[[events.choices]]
-text = "解读空格并用船期逐项验证"
-requires = {  }
-cost = { "spirituality" = 3 }
-check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
-facts = [{ "tags" = ["解密", "验证", "记录", "克制欲望"], "cluster" = "错误7·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
-success = { "text" = "地址与你记录的船期相符，你把未明祷词留空后交出结果；商人付了一笔有限的鉴定费。", "effects" = [{ "stats" = { "现金" = 30 }, "heat" = -1 }] }
-failure = { "text" = "对照船期否定了你的译法，你保留了反证并停止追念祷词；没有地址，却得到了真实检验。", "effects" = [{ "stats" = { "疲劳" = 8, "现金" = -12 }, "heat" = 4 }] }
-
-
-[[events.choices]]
-text = "编造安全译文并试念禁忌祷词"
-risk = "以失控风险换取眼前收益。"
-facts = [{ "tags" = ["欺骗", "窥秘"], "cluster" = "错误7·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
-success = { "text" = "你把猜测当成已证实的结论卖出，又亲自念了未知段落；纸面安静下来，耳后却出现呼吸。", "effects" = [{ "stats" = { "现金" = 60, "人性" = -2 }, "heat" = 10 }] }
-
-
-[[events.choices]]
-text = "封存账册并支付普通保管费用"
-cost = { "cash" = 12 }
-success = { "text" = "你结清了这次退出的费用，把未解决的问题留在原处；没有实施当前角色要求的行为。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
-
-
-# 错误7·角色边界；以单日片段复用，不虚构连续七日已完成。
-
-[[events]]
-id = "error-7-p2"
-title = "门上的半句"
-text = "墓穴入口的旧告示只剩半句话，巡道工坚持它是安全通行的口诀。旁边新旧两层封泥留下相反记号。你能在公开的检修图上验证一层含义，也能追索被涂掉的神名。这里的目标只是返回公共通道，并不是回答所有问题。"
-category = "实践"
-pathway = "error"
-sequence = 7
-condition = { "beyonder" = true }
-locations = []
-weight = 10
-cooldown_days = 7
-max_times = 0
-
-[[events.choices]]
-text = "核对封泥与检修图并记录边界"
-requires = {  }
-cost = { "spirituality" = 3 }
-check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
-facts = [{ "tags" = ["解密", "验证", "记录", "克制欲望"], "cluster" = "错误7·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
-success = { "text" = "你确认告示说的是封闭支路，记录绕行位置后带巡道工返回；被涂掉的部分仍保持空白。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = -12 }, "heat" = -1 }] }
-failure = { "text" = "图纸与封泥不能相互印证，你记录矛盾后停在公共通道；虽没找到捷径，也没有冒充读懂。", "effects" = [{ "stats" = { "疲劳" = 8, "现金" = -12 }, "heat" = 4 }] }
-
-
-[[events.choices]]
-text = "宣称完整读懂并呼唤被涂神名"
-risk = "以失控风险换取眼前收益。"
-facts = [{ "tags" = ["欺骗", "窥秘"], "cluster" = "错误7·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
-success = { "text" = "巡道工因你的保证靠近封门，你则把未知神名念出；短暂的回声让你得到报酬，也留下注视。", "effects" = [{ "stats" = { "现金" = 60, "人性" = -2 }, "heat" = 10 }] }
-
-
-[[events.choices]]
-text = "付费请巡道工带你原路返回"
-cost = { "cash" = 12 }
-success = { "text" = "你结清了这次退出的费用，把未解决的问题留在原处；没有实施当前角色要求的行为。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
-
-
-# 错误7·承担后果；以单日片段复用，不虚构连续七日已完成。
-
-[[events]]
-id = "error-7-p3"
-title = "错误译名"
-text = "上一份译稿把一名工人的姓氏当成了仓库暗号，他因此被扣住工钱。你拿到了原始抄页和另一份独立收据，足以检验旧结论。抄页背面还有一个向内旋转的符号；要承认错误，还是借更危险的解释让雇主继续相信你？"
-category = "实践"
-pathway = "error"
-sequence = 7
-condition = { "beyonder" = true }
-locations = []
-weight = 10
-cooldown_days = 7
-max_times = 0
-
-[[events.choices]]
-text = "以收据复核译稿并保留更正"
-requires = {  }
-cost = { "spirituality" = 3 }
-check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
-facts = [{ "tags" = ["解密", "验证", "记录", "克制欲望"], "cluster" = "错误7·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
-success = { "text" = "你写明了旧译的错误与新证据，停止追索背面符号；工人取回工资，你退回部分鉴定费。", "effects" = [{ "stats" = { "人性" = 1, "现金" = -24 }, "heat" = -1 }] }
-failure = { "text" = "收据仍不能锁定正确译名，你如实记录不确定性并撤回旧保证；复核失败不等于没有实践。", "effects" = [{ "stats" = { "疲劳" = 8, "现金" = -12 }, "heat" = 4 }] }
-
-
-[[events.choices]]
-text = "伪称神谕证实旧译并触碰符号"
-risk = "以失控风险换取眼前收益。"
-facts = [{ "tags" = ["欺骗", "窥秘"], "cluster" = "错误7·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
-success = { "text" = "你保住了报酬，却让工人继续受疑；向内旋转的痕迹沿纸缘爬上手背，谎言没有变成证据。", "effects" = [{ "stats" = { "现金" = 60, "人性" = -2 }, "heat" = 10 }] }
-
-
-[[events.choices]]
-text = "退回稿件并补偿一次抄录费用"
-cost = { "cash" = 12 }
-success = { "text" = "你结清了这次退出的费用，把未解决的问题留在原处；没有实施当前角色要求的行为。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
-
-
-# 错误6·日常应用；以单日片段复用，不虚构连续七日已完成。
-
-[[events]]
-id = "error-6-p1"
-title = "贼手的贼"
-text = "一名低序列偷盗者刚展示了异常灵巧的指法，又把赃票锁进袖口。你近距离看清这项能力，足以窃走并试用一次。邻桌的财物也在伸手范围内；若借来的力量使你忘了自己的身份，取票就会变成对整间店的索取。"
-category = "实践"
-pathway = "error"
-sequence = 6
-condition = { "beyonder" = true }
-locations = []
-weight = 10
-cooldown_days = 7
-max_times = 0
-
-[[events.choices]]
-text = "窃取指法后只取赃票并收手"
-requires = { "abilities_any" = ["能力窃取"] }
-cost = { "spirituality" = 8 }
-check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
-facts = [{ "tags" = ["窃取", "观察", "克制欲望", "确认自我"], "cluster" = "错误6·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "低序列" }]
-success = { "text" = "你试用偷来的指法取回赃票，报出自己的真实委托关系后离开；其余钱袋没有被碰过。", "effects" = [{ "stats" = { "现金" = 30 }, "heat" = -1 }] }
-failure = { "text" = "指法已经被窃取并试用，但赃票卡在缝线里；你辨清借力与本身的差别，停止继续索取。", "effects" = [{ "stats" = { "疲劳" = 8, "现金" = -12 }, "heat" = 4 }] }
-
-
-[[events.choices]]
-text = "威逼偷盗者代取店内所有钱袋"
-risk = "以失控风险换取眼前收益。"
-facts = [{ "tags" = ["威慑", "征服"], "cluster" = "错误6·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
-success = { "text" = "他在威胁下替你偷钱，你却自称已经拥有他的全部本领；店主开始追查这位新出现的主人。", "effects" = [{ "stats" = { "现金" = 60, "人性" = -2 }, "heat" = 10 }] }
-
-
-[[events.choices]]
-text = "支付茶钱后放弃这次追赃机会"
-cost = { "cash" = 12 }
-success = { "text" = "你结清了这次退出的费用，把未解决的问题留在原处；没有实施当前角色要求的行为。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
-
-
-# 错误6·角色边界；以单日片段复用，不虚构连续七日已完成。
-
-[[events]]
-id = "error-6-p2"
-title = "借来的熟练"
-text = "看守愿意让你近看一名被捕偷盗者的手法，但不同意把人交给你。你已经确认能窃取的是实物指法，无法借此读出他的供词。桌上的证物只需取出一张折纸；看守的沉默让你很容易误以为，借来的力量也带来了处置权。"
-category = "实践"
-pathway = "error"
-sequence = 6
-condition = { "beyonder" = true }
-locations = []
-weight = 10
-cooldown_days = 7
-max_times = 0
-
-[[events.choices]]
-text = "窃取并试用指法且拒越过约定"
-requires = { "abilities_any" = ["能力窃取"] }
-cost = { "spirituality" = 8 }
-check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
-facts = [{ "tags" = ["窃取", "观察", "克制欲望", "确认自我"], "cluster" = "错误6·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "低序列" }]
-success = { "text" = "折纸被完整取出，你停止使用窃来的指法，没有把看守的沉默当成授权；证物仍由原处保管。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = -12 }, "heat" = -1 }] }
-failure = { "text" = "指法转移与试用确已发生，折纸却被封蜡黏住；你承认边界，支付了受损封套的费用。", "effects" = [{ "stats" = { "疲劳" = 8, "现金" = -12 }, "heat" = 4 }] }
-
-
-[[events.choices]]
-text = "威逼囚徒代劳并宣称拥有其人"
-risk = "以失控风险换取眼前收益。"
-facts = [{ "tags" = ["威慑", "征服"], "cluster" = "错误6·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
-success = { "text" = "囚徒因威胁交出夹藏的钱，你把胁迫当作窃来的权柄；看守记下了你的越界行为。", "effects" = [{ "stats" = { "现金" = 60, "人性" = -2 }, "heat" = 10 }] }
-
-
-[[events.choices]]
-text = "照价赔付查看费用并交回证物"
-cost = { "cash" = 12 }
-success = { "text" = "你结清了这次退出的费用，把未解决的问题留在原处；没有实施当前角色要求的行为。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
-
-
-# 错误6·承担后果；以单日片段复用，不虚构连续七日已完成。
-
-[[events]]
-id = "error-6-p3"
-title = "归来的指法"
-text = "受你窃取影响的偷盗者暂时失去了熟练指法，雇主却已派人催他交货。他再次靠近你，想以另一件赃物换回安宁。你看清其残留能力后还能完成一次有限试用，但无论交货是否成功，这种暂时失能都不能成为永久奴役的理由。"
-category = "实践"
-pathway = "error"
-sequence = 6
-condition = { "beyonder" = true }
-locations = []
-weight = 10
-cooldown_days = 7
-max_times = 0
-
-[[events.choices]]
-text = "有限窃取并试用后承认自身责任"
-requires = { "abilities_any" = ["能力窃取"] }
-cost = { "spirituality" = 8 }
-check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
-facts = [{ "tags" = ["窃取", "观察", "克制欲望", "确认自我"], "cluster" = "错误6·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "低序列" }]
-success = { "text" = "你按观察到的手法取出退货单，结清这次借力的后果；你放过额外赃物，自己支付赔偿。", "effects" = [{ "stats" = { "人性" = 1, "现金" = -24 }, "heat" = -1 }] }
-failure = { "text" = "你确实窃取并试用了指法，雇主却已离开；你没有把借力变成支配，仍替这次失败付出代价。", "effects" = [{ "stats" = { "疲劳" = 8, "现金" = -12 }, "heat" = 4 }] }
-
-
-[[events.choices]]
-text = "以再次剥夺能力威胁他长期效命"
-risk = "以失控风险换取眼前收益。"
-facts = [{ "tags" = ["威慑", "征服"], "cluster" = "错误6·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
-success = { "text" = "他交出存款换取片刻自由，你却把其恐惧当成自己的本领；这份控制没有完成任何盗火。", "effects" = [{ "stats" = { "现金" = 60, "人性" = -2 }, "heat" = 10 }] }
-
-
-[[events.choices]]
-text = "停止交易并自付一次退货差价"
-cost = { "cash" = 12 }
-success = { "text" = "你结清了这次退出的费用，把未解决的问题留在原处；没有实施当前角色要求的行为。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
-
-
-# 错误5·日常应用；以单日片段复用，不虚构连续七日已完成。
-
-[[events]]
-id = "error-5-p1"
-title = "点灯的念头"
-text = "密谈室外的守卫正要点亮门灯，光一亮，屋里的人便会看见你的影子。你能偷走他即将实施的念头，却必须亲自完成点灯动作。廊柱后还有一盏备用灯；若分清自己的目的与借来的冲动，你也许能在亮起它后取回藏在暗处的信。"
-category = "实践"
-pathway = "error"
-sequence = 5
-condition = { "beyonder" = true }
-locations = []
-weight = 10
-cooldown_days = 7
-max_times = 0
-
-[[events.choices]]
-text = "窃取点灯意图并亲自点备用灯"
-requires = { "abilities_any" = ["意图窃取"] }
-cost = { "spirituality" = 8 }
-check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
-facts = [{ "tags" = ["窃取", "操纵心智", "确认自我", "克制欲望"], "cluster" = "错误5·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "中序列" }]
-success = { "text" = "守卫迟疑时，你已完成点灯动作并取到信；外来的念头到此结束，你没有继续替他巡夜。", "effects" = [{ "stats" = { "现金" = 30 }, "heat" = -1 }] }
-failure = { "text" = "你成功偷走意图并亲自点灯，信却已被移走；你认清念头归属并及时收手，巡逻仍可能发现你。", "effects" = [{ "stats" = { "疲劳" = 8, "现金" = -12 }, "heat" = 4 }] }
-
-
-[[events.choices]]
-text = "谎称已接过点灯任务却违约离开"
-risk = "以失控风险换取眼前收益。"
-facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "错误5·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
-success = { "text" = "你答应守卫替他点灯，实际没有窃取也没有执行；他因此独自被追责，你收下的好处留在口袋。", "effects" = [{ "stats" = { "现金" = 60, "人性" = -2 }, "heat" = 10 }] }
-
-
-[[events.choices]]
-text = "绕回大厅支付普通递信费用"
-cost = { "cash" = 12 }
-success = { "text" = "你结清了这次退出的费用，把未解决的问题留在原处；没有实施当前角色要求的行为。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
-
-
-# 错误5·角色边界；以单日片段复用，不虚构连续七日已完成。
-
-[[events]]
-id = "error-5-p2"
-title = "举起的杯子"
-text = "谈判者要举杯作暗号，埋伏者会据此扣住传信人。你答应传信人截下这一动作，却知道窃取后自己也必须举杯。桌角的一只空杯能让动作发生在帘幕后。你不能假装念头会永远留在手里，更不能把完成动作后的每个冲动都算成自己的。"
-category = "实践"
-pathway = "error"
-sequence = 5
-condition = { "beyonder" = true }
-locations = []
-weight = 10
-cooldown_days = 7
-max_times = 0
-
-[[events.choices]]
-text = "窃取举杯意图后在帘后举空杯"
-requires = { "abilities_any" = ["意图窃取"] }
-cost = { "spirituality" = 8 }
-check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
-facts = [{ "tags" = ["窃取", "操纵心智", "确认自我", "克制欲望"], "cluster" = "错误5·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "中序列" }]
-success = { "text" = "埋伏者没看见暗号，传信人走出了门；你举完杯便停止行动，仍按自己的名字结清费用。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = -12 }, "heat" = -1 }] }
-failure = { "text" = "意图已经被你窃走，空杯也被举起，但另一名守卫拦住了出口；你没把新冲动误认成命令。", "effects" = [{ "stats" = { "疲劳" = 8, "现金" = -12 }, "heat" = 4 }] }
-
-
-[[events.choices]]
-text = "承诺截断暗号却撒谎违约收钱"
-risk = "以失控风险换取眼前收益。"
-facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "错误5·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
-success = { "text" = "你并未承担那次动作，却告诉传信人已经安全；暗号照常出现，你拿走了对方预付的酬金。", "effects" = [{ "stats" = { "现金" = 60, "人性" = -2 }, "heat" = 10 }] }
-
-
-[[events.choices]]
-text = "取消委托并补偿一笔更换路线费"
-cost = { "cash" = 12 }
-success = { "text" = "你结清了这次退出的费用，把未解决的问题留在原处；没有实施当前角色要求的行为。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
-
-
-# 错误5·承担后果；以单日片段复用，不虚构连续七日已完成。
-
-[[events]]
-id = "error-5-p3"
-title = "合上的箱盖"
-text = "搬运工想合上箱盖，让里面的求救声不再传出。你已经答应替他承担开箱后的盘问，能窃走的却正是合盖这一念头。身旁还有空箱可承接动作。救援能否赶到仍不确定，你必须先做完借来的动作，再决定以自己的身份承担什么。"
-category = "实践"
-pathway = "error"
-sequence = 5
-condition = { "beyonder" = true }
-locations = []
-weight = 10
-cooldown_days = 7
-max_times = 0
-
-[[events.choices]]
-text = "窃取合盖意图并合上身旁空箱"
-requires = { "abilities_any" = ["意图窃取"] }
-cost = { "spirituality" = 8 }
-check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
-facts = [{ "tags" = ["窃取", "操纵心智", "确认自我", "克制欲望"], "cluster" = "错误5·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "中序列" }]
-success = { "text" = "你完成了被窃的动作，求救者因而被带出；你没有继续受搬运工的冲动驱使，留下接受盘问。", "effects" = [{ "stats" = { "人性" = 1, "现金" = -24 }, "heat" = -1 }] }
-failure = { "text" = "你确已窃取意图并合了空箱，求救者仍被卡住；你分清两种意愿，留下承担约定的盘问。", "effects" = [{ "stats" = { "疲劳" = 8, "现金" = -12 }, "heat" = 4 }] }
-
-
-[[events.choices]]
-text = "谎称救援完成并违约抛下搬运工"
-risk = "以失控风险换取眼前收益。"
-facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "错误5·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
-success = { "text" = "你带走预支报酬，许诺的承担却没有发生；搬运工独自面对追责，箱里的声音也没有停止。", "effects" = [{ "stats" = { "现金" = 60, "人性" = -2 }, "heat" = 10 }] }
-
-
-[[events.choices]]
-text = "叫来普通救援者并支付开箱费"
-cost = { "cash" = 12 }
-success = { "text" = "你结清了这次退出的费用，把未解决的问题留在原处；没有实施当前角色要求的行为。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
-
-
-# 错误4·日常应用；以单日片段复用，不虚构连续七日已完成。
-
-[[events]]
-id = "error-4-p1"
-title = "借来的耳朵"
-text = "一名信使同意让你浅层寄居片刻，借他的耳朵听清隔壁的交接暗号。你们约定不接管身体，结束后由他自己离开。寄生建立后，你只听到他说出的词句，也感到饥饿与困倦；这不是读取心声的证据，更不是你已经变成信使。"
-category = "实践"
-pathway = "error"
-sequence = 4
-condition = { "beyonder" = true }
-locations = []
-weight = 10
-cooldown_days = 7
-max_times = 0
-
-[[events.choices]]
-text = "浅层寄居倾听并反复确认本名"
-requires = { "abilities_any" = ["寄生联系"] }
-cost = { "spirituality" = 8 }
-check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
-facts = [{ "tags" = ["寄生", "观察", "确认自我", "克制欲望"], "cluster" = "错误4·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "中序列" }]
-success = { "text" = "你从真实听见的暗号里找到了时间，按约退出；信使去吃晚饭，你仍记得自己的来路。", "effects" = [{ "stats" = { "现金" = 30 }, "heat" = -1 }] }
-failure = { "text" = "浅层联系与倾听确已完成，但隔壁改用了手势；你克制接管冲动，退出时自己承受灵性耗损。", "effects" = [{ "stats" = { "疲劳" = 8, "现金" = -12 }, "heat" = 4 }] }
-
-
-[[events.choices]]
-text = "违背浅寄约定并强行接管身体"
-risk = "以失控风险换取眼前收益。"
-facts = [{ "tags" = ["操纵心智", "违约"], "cluster" = "错误4·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
-success = { "text" = "你夺走信使的行动权，逼他交出了报酬；他的饥饿变得像你的记忆，双方约定被你抹掉。", "effects" = [{ "stats" = { "现金" = 60, "人性" = -2 }, "heat" = 10 }] }
-
-
-[[events.choices]]
-text = "取消寄居并支付信使等候费用"
-cost = { "cash" = 12 }
-success = { "text" = "你结清了这次退出的费用，把未解决的问题留在原处；没有实施当前角色要求的行为。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
-
-
-# 错误4·角色边界；以单日片段复用，不虚构连续七日已完成。
-
-[[events]]
-id = "error-4-p2"
-title = "看不见的答复"
-text = "宿主看着一封信，始终没有读出最后一句。你们原约定只借视觉观察封面，他不愿让你接触私事。你可以保持浅寄生，辨认火漆和纸边的痕迹，再以自己的记忆校对身份；也可以把他的沉默误当背叛，试图夺走那双手。"
-category = "实践"
-pathway = "error"
-sequence = 4
-condition = { "beyonder" = true }
-locations = []
-weight = 10
-cooldown_days = 7
-max_times = 0
-
-[[events.choices]]
-text = "只借感官观察并守住自己的记忆"
-requires = { "abilities_any" = ["寄生联系"] }
-cost = { "spirituality" = 8 }
-check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
-facts = [{ "tags" = ["寄生", "观察", "确认自我", "克制欲望"], "cluster" = "错误4·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "中序列" }]
-success = { "text" = "你凭封面痕迹确认了来信批次，依约退出，没把看不见的私事写进报告；双方仍能交谈。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = -12 }, "heat" = -1 }] }
-failure = { "text" = "你保持浅寄生并核对本名，火漆却无法辨明；你没有因失败夺取身体，需另付一次调查费用。", "effects" = [{ "stats" = { "疲劳" = 8, "现金" = -12 }, "heat" = 4 }] }
-
-
-[[events.choices]]
-text = "撕毁浅寄约定并控制宿主拆信"
-risk = "以失控风险换取眼前收益。"
-facts = [{ "tags" = ["操纵心智", "违约"], "cluster" = "错误4·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
-success = { "text" = "你操纵他的手拆开私信，并以其身份取走零钱；私事曝光后，你开始分不清谁在承担羞耻。", "effects" = [{ "stats" = { "现金" = 60, "人性" = -2 }, "heat" = 10 }] }
-
-
-[[events.choices]]
-text = "结束联系并自行另寻公开线索"
-cost = { "cash" = 12 }
-success = { "text" = "你结清了这次退出的费用，把未解决的问题留在原处；没有实施当前角色要求的行为。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
-
-
-# 错误4·承担后果；以单日片段复用，不虚构连续七日已完成。
-
-[[events]]
-id = "error-4-p3"
-title = "回家的人"
-text = "一段浅层寄生结束前，宿主的孩子叫了一声父亲，你感到一阵不属于自己的安心。宿主曾同意让你旁听追踪者的动静，条件是不得介入家庭。门外脚步还没远去；你可以借他的听觉判断风险，同时反复确认自己并不属于这张餐桌。"
-category = "实践"
-pathway = "error"
-sequence = 4
-condition = { "beyonder" = true }
-locations = []
-weight = 10
-cooldown_days = 7
-max_times = 0
-
-[[events.choices]]
-text = "保持浅寄倾听并按本名退出"
-requires = { "abilities_any" = ["寄生联系"] }
-cost = { "spirituality" = 8 }
-check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
-facts = [{ "tags" = ["寄生", "观察", "确认自我", "克制欲望"], "cluster" = "错误4·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "中序列" }]
-success = { "text" = "你判断出追踪者离去的方向，按约离开宿主；餐桌仍属于那一家，你自行承担脱身的危险。", "effects" = [{ "stats" = { "人性" = 1, "现金" = -24 }, "heat" = -1 }] }
-failure = { "text" = "联系与倾听真实发生，脚步却混入雨声；你仍以本名结束寄居，没把暂得的温暖据为己有。", "effects" = [{ "stats" = { "疲劳" = 8, "现金" = -12 }, "heat" = 4 }] }
-
-
-[[events.choices]]
-text = "违约控制宿主并认领他的家庭"
-risk = "以失控风险换取眼前收益。"
-facts = [{ "tags" = ["操纵心智", "违约"], "cluster" = "错误4·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
-success = { "text" = "你操纵宿主留下，取走原属他的生活费；孩子没有发现异常，你却把这份错认当成了归宿。", "effects" = [{ "stats" = { "现金" = 60, "人性" = -2 }, "heat" = 10 }] }
-
-
-[[events.choices]]
-text = "立即结束联系并支付宿主补偿"
-cost = { "cash" = 12 }
-success = { "text" = "你结清了这次退出的费用，把未解决的问题留在原处；没有实施当前角色要求的行为。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
-
-
-# 错误3·日常应用；以单日片段复用，不虚构连续七日已完成。
-
-[[events]]
-id = "error-3-p1"
-title = "两份有效告示"
-text = "关卡同时挂着两份互不相容的告示：交回通行牌才准离开，持牌者又必须留在登记处。你已验证两道判定确实共存，可以让守卫把归还与留置误认成同一动作。你的假身份只用于这道门，走出去后仍要自己承担货物的归属。"
-category = "实践"
-pathway = "error"
-sequence = 3
-condition = { "beyonder" = true }
-locations = []
-weight = 10
-cooldown_days = 7
-max_times = 0
-
-[[events.choices]]
-text = "验证矛盾后欺瞒关卡并确认本名"
-requires = { "abilities_any" = ["规则欺瞒"] }
-cost = { "spirituality" = 15 }
-check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
-facts = [{ "tags" = ["利用漏洞", "欺骗", "验证", "确认自我"], "cluster" = "错误3·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "中序列" }]
-success = { "text" = "两道判定在交接瞬间相互覆盖，货物通过了门；你收起假身份，仍以自己名义支付运费。", "effects" = [{ "stats" = { "现金" = 30 }, "heat" = -1 }] }
-failure = { "text" = "漏洞确已被利用，守卫也出现误判，但第二道实体栅栏未开；你记录边界，没有自称无所不能。", "effects" = [{ "stats" = { "疲劳" = 8, "现金" = -12 }, "heat" = 4 }] }
-
-
-[[events.choices]]
-text = "砸毁关卡并威逼守卫放行货物"
-risk = "以失控风险换取眼前收益。"
-facts = [{ "tags" = ["破坏秩序", "威慑"], "cluster" = "错误3·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
-success = { "text" = "门因暴力打开，守卫因恐惧退让；你收取了通行报酬，却没有让任何规则作出错误判断。", "effects" = [{ "stats" = { "现金" = 60, "人性" = -2 }, "heat" = 10 }] }
-
-
-[[events.choices]]
-text = "缴纳正常仓储费用等待规则澄清"
-cost = { "cash" = 12 }
-success = { "text" = "你结清了这次退出的费用，把未解决的问题留在原处；没有实施当前角色要求的行为。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
-
-
-# 错误3·角色边界；以单日片段复用，不虚构连续七日已完成。
-
-[[events]]
-id = "error-3-p2"
-title = "只准一次"
-text = "封存室的规则只容许同一访客开门一次，交接条款却把换班后的保管者当成新访客。你用旧登记验证了这处矛盾，能让规则将你的短暂假身份误算为接班人。墙后的低语邀请你把这种一次性的机会，称作永久属于自己的权力。"
-category = "实践"
-pathway = "error"
-sequence = 3
-condition = { "beyonder" = true }
-locations = []
-weight = 10
-cooldown_days = 7
-max_times = 0
-
-[[events.choices]]
-text = "利用交接矛盾开门后撤下假身份"
-requires = { "abilities_any" = ["规则欺瞒"] }
-cost = { "spirituality" = 15 }
-check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
-facts = [{ "tags" = ["利用漏洞", "欺骗", "验证", "确认自我"], "cluster" = "错误3·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "中序列" }]
-success = { "text" = "封存室接受了这次交接，你带出准许交付的文书后结束欺瞒；永久权限仍不属于你。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = -12 }, "heat" = -1 }] }
-failure = { "text" = "判定已被短暂欺瞒，内层锁却没有接受交接；你承认验证只覆盖外门，仍保存自己的本名。", "effects" = [{ "stats" = { "疲劳" = 8, "现金" = -12 }, "heat" = 4 }] }
-
-
-[[events.choices]]
-text = "拆毁封存规则并威胁保管者交权"
-risk = "以失控风险换取眼前收益。"
-facts = [{ "tags" = ["破坏秩序", "威慑"], "cluster" = "错误3·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
-success = { "text" = "你逼保管者交出了押金，打碎的封条不再限制任何人；污染也随之向走廊扩散。", "effects" = [{ "stats" = { "现金" = 60, "人性" = -2 }, "heat" = 10 }] }
-
-
-[[events.choices]]
-text = "停止尝试并支付封存室维护费用"
-cost = { "cash" = 12 }
-success = { "text" = "你结清了这次退出的费用，把未解决的问题留在原处；没有实施当前角色要求的行为。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
-
-
-# 错误3·承担后果；以单日片段复用，不虚构连续七日已完成。
-
-[[events]]
-id = "error-3-p3"
-title = "错投的索偿"
-text = "一项因你此前欺瞒而产生的索偿，被送到了无关住户手中。你拿到两份判定记录，确认错误依赖一个已被利用的同名条件。你可以沿同一漏洞把索偿导回自己，再核对实际边界；也可以拆毁登记所，让所有人都无法证明该找谁。"
-category = "实践"
-pathway = "error"
-sequence = 3
-condition = { "beyonder" = true }
-locations = []
-weight = 10
-cooldown_days = 7
-max_times = 0
-
-[[events.choices]]
-text = "复核同名漏洞并将索偿引回自己"
-requires = { "abilities_any" = ["规则欺瞒"] }
-cost = { "spirituality" = 15 }
-check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
-facts = [{ "tags" = ["利用漏洞", "欺骗", "验证", "确认自我"], "cluster" = "错误3·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "中序列" }]
-success = { "text" = "误判沿原漏洞回到你的名下，你结束假身份并支付损失；住户拿到了可以说明归属的记录。", "effects" = [{ "stats" = { "人性" = 1, "现金" = -24 }, "heat" = -1 }] }
-failure = { "text" = "你已验证并利用同名条件，索偿却被另一条规则扣住；你如实标出边界，仍承担调查的费用。", "effects" = [{ "stats" = { "疲劳" = 8, "现金" = -12 }, "heat" = 4 }] }
-
-
-[[events.choices]]
-text = "毁掉索偿记录并威逼住户沉默"
-risk = "以失控风险换取眼前收益。"
-facts = [{ "tags" = ["破坏秩序", "威慑"], "cluster" = "错误3·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
-success = { "text" = "登记所失去效力，住户被迫退让；你暂时保住现金，却让整条街的正常索偿也无法进行。", "effects" = [{ "stats" = { "现金" = 60, "人性" = -2 }, "heat" = 10 }] }
-
-
-[[events.choices]]
-text = "自费请普通公证人保全争议记录"
-cost = { "cash" = 12 }
-success = { "text" = "你结清了这次退出的费用，把未解决的问题留在原处；没有实施当前角色要求的行为。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
-
-
-# 错误2·日常应用；以单日片段复用，不虚构连续七日已完成。
-
-[[events]]
-id = "error-2-p1"
-title = "被等待的旅客"
-text = "一名持票旅客愿让你暂借他的命运位置，以查清车站为何总把他送回同一候车室。你先用外貌与口音接近其身份，再承担随票而来的追踪，离站前必须归还。名单上的姓名轻轻挪动，你的本名却仍写在随身的折纸上。"
-category = "实践"
-pathway = "error"
-sequence = 2
-condition = { "beyonder" = true }
-locations = []
-weight = 10
-cooldown_days = 7
-max_times = 0
-
-[[events.choices]]
-text = "替入旅客命运并在出口归还"
-requires = { "abilities_any" = ["命运窃换"] }
-cost = { "spirituality" = 15 }
-check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 80 }
-facts = [{ "tags" = ["借用命运", "伪装", "确认自我", "交换命运"], "cluster" = "错误2·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "中序列" }]
-success = { "text" = "你承接了查验与追踪，记录出异常入口后归还命运；旅客重新被认作本人，你收取约定报酬。", "effects" = [{ "stats" = { "现金" = 30 }, "heat" = -1 }] }
-failure = { "text" = "命运替入与归还都完成了，异常入口却未显现；你保住本名，仍为承接的追踪付出代价。", "effects" = [{ "stats" = { "疲劳" = 8, "现金" = -12 }, "heat" = 4 }] }
-
-
-[[events.choices]]
-text = "骗称已经归还却违约占住身份"
-risk = "以失控风险换取眼前收益。"
-facts = [{ "tags" = ["违约", "欺骗"], "cluster" = "错误2·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
-success = { "text" = "你否认约定的归期，继续用那张命运位置领取津贴；真正的旅客在名单上越来越模糊。", "effects" = [{ "stats" = { "现金" = 60, "人性" = -2 }, "heat" = 10 }] }
-
-
-[[events.choices]]
-text = "谢绝命运交接并购买普通车票"
-cost = { "cash" = 12 }
-success = { "text" = "你结清了这次退出的费用，把未解决的问题留在原处；没有实施当前角色要求的行为。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
-
-
-# 错误2·角色边界；以单日片段复用，不虚构连续七日已完成。
-
-[[events]]
-id = "error-2-p2"
-title = "不属于你的问候"
-text = "你暂借一位档案保管者的命运，约定仅用一班时间寻找失踪卷宗。老同事向你问起童年往事，你的伪装足以接上话，记忆却并不属于你。交班铃已经响过，归还身份不会保证找到卷宗，却能让你辨认何种问候不是在称呼自己。"
-category = "实践"
-pathway = "error"
-sequence = 2
-condition = { "beyonder" = true }
-locations = []
-weight = 10
-cooldown_days = 7
-max_times = 0
-
-[[events.choices]]
-text = "完成替入查验并在交班时归还"
-requires = { "abilities_any" = ["命运窃换"] }
-cost = { "spirituality" = 15 }
-check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 80 }
-facts = [{ "tags" = ["借用命运", "伪装", "确认自我", "交换命运"], "cluster" = "错误2·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "中序列" }]
-success = { "text" = "卷宗的位置终于确认，你在约定节点归还命运；同事的问候回到原主，你留下自己的记录。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = -12 }, "heat" = -1 }] }
-failure = { "text" = "你已替入并承接查验，卷宗却被移走；交班时仍归还身份，调查失利没有抹去这次承担。", "effects" = [{ "stats" = { "疲劳" = 8, "现金" = -12 }, "heat" = 4 }] }
-
-
-[[events.choices]]
-text = "谎称仍在查验并违约拒绝交班"
-risk = "以失控风险换取眼前收益。"
-facts = [{ "tags" = ["违约", "欺骗"], "cluster" = "错误2·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
-success = { "text" = "你用原主的位置领取了额外补贴，却否认他催还身份的声音；熟悉的称呼开始吞没本名。", "effects" = [{ "stats" = { "现金" = 60, "人性" = -2 }, "heat" = 10 }] }
-
-
-[[events.choices]]
-text = "放弃借位并支付普通调档费用"
-cost = { "cash" = 12 }
-success = { "text" = "你结清了这次退出的费用，把未解决的问题留在原处；没有实施当前角色要求的行为。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
-
-
-# 错误2·承担后果；以单日片段复用，不虚构连续七日已完成。
-
-[[events]]
-id = "error-2-p3"
-title = "替位后的追索"
-text = "你此前借用的商人命运带来了一笔真实索偿，索偿人并不知道现在面对的是谁。商人允许再替位一次以完成核验，条件是当面交还并留下你的姓名。你不能只取走进入商会的便利，却把这次随命运而来的责任说成与自己无关。"
-category = "实践"
-pathway = "error"
-sequence = 2
-condition = { "beyonder" = true }
-locations = []
-weight = 10
-cooldown_days = 7
-max_times = 0
-
-[[events.choices]]
-text = "替位核验索偿后以本名交还"
-requires = { "abilities_any" = ["命运窃换"] }
-cost = { "spirituality" = 15 }
-check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 80 }
-facts = [{ "tags" = ["借用命运", "伪装", "确认自我", "交换命运"], "cluster" = "错误2·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "中序列" }]
-success = { "text" = "索偿记录被核实，你承接应付的一段费用后归还命运；原主重新获得自己的关系位置。", "effects" = [{ "stats" = { "人性" = 1, "现金" = -24 }, "heat" = -1 }] }
-failure = { "text" = "替位和归还已真实发生，金额仍无法核清；你留下本名并支付保全费，追索没有被神奇抹去。", "effects" = [{ "stats" = { "疲劳" = 8, "现金" = -12 }, "heat" = 4 }] }
-
-
-[[events.choices]]
-text = "谎称索偿已结清并违约扣住身份"
-risk = "以失控风险换取眼前收益。"
-facts = [{ "tags" = ["违约", "欺骗"], "cluster" = "错误2·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
-success = { "text" = "你用被占住的身份取走商会款项，把真实索偿留给失去位置的原主；谎言并未解除联系。", "effects" = [{ "stats" = { "现金" = 60, "人性" = -2 }, "heat" = 10 }] }
-
-
-[[events.choices]]
-text = "自费保全单据并退出替位交易"
-cost = { "cash" = 12 }
-success = { "text" = "你结清了这次退出的费用，把未解决的问题留在原处；没有实施当前角色要求的行为。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
-
-
-# 错误1·日常应用；以单日片段复用，不虚构连续七日已完成。
-
-[[events]]
-id = "error-1-p1"
-title = "落下前的一息"
-text = "一扇仓库闸门将在钟声结束时落下，尚有搬运工被堵在里面。机械判定只读取门轴与钟声之间的间隔，你已确认可以窃取这段局部时间。旁边的独立记录钟仍在走；它提醒你，延迟关门不等于把已经受伤的人改写成从未受伤。"
-category = "实践"
-pathway = "error"
-sequence = 1
-condition = { "beyonder" = true }
-locations = []
-weight = 10
-cooldown_days = 7
-max_times = 0
-
-[[events.choices]]
-text = "利用时限窃取间隔并保留记录"
-requires = { "abilities_any" = ["时间窃取"] }
-cost = { "spirituality" = 15 }
-check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
-facts = [{ "tags" = ["利用漏洞", "窃取", "确认自我", "记录"], "cluster" = "错误1·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "中序列" }]
-success = { "text" = "门轴迟滞的一息让最后一人离开，你记下实际顺序与本名；受伤者仍需支付真正的治疗费。", "effects" = [{ "stats" = { "现金" = 30 }, "heat" = -1 }] }
-failure = { "text" = "你确已偷走局部间隔，闸门却被变形铁轨卡住；记录保留了窃取与失败，救援责任仍在。", "effects" = [{ "stats" = { "疲劳" = 8, "现金" = -12 }, "heat" = 4 }] }
-
-
-[[events.choices]]
-text = "砸毁记录钟并谎称事故从未发生"
-risk = "以失控风险换取眼前收益。"
-facts = [{ "tags" = ["欺骗", "破坏秩序"], "cluster" = "错误1·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
-success = { "text" = "你收下宣称救援成功的酬金，销毁的却只是记录；仓库秩序失效，受伤者并未恢复。", "effects" = [{ "stats" = { "现金" = 60, "人性" = -2 }, "heat" = 10 }] }
-
-
-[[events.choices]]
-text = "请普通工匠停机并支付抢修费"
-cost = { "cash" = 12 }
-success = { "text" = "你结清了这次退出的费用，把未解决的问题留在原处；没有实施当前角色要求的行为。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
-
-
-# 错误1·角色边界；以单日片段复用，不虚构连续七日已完成。
-
-[[events]]
-id = "error-1-p2"
-title = "没有少的一天"
-text = "保管员请你让一份封印提前失效，想用这点时间差掩盖迟到的交接。你可以窃取封印剩余的一小段持续时间，但账簿上的日期不会因此少一天。桌上有两套独立记录，你需要保留它们，也需要辨认自己究竟改变了哪个对象。"
-category = "实践"
-pathway = "error"
-sequence = 1
-condition = { "beyonder" = true }
-locations = []
-weight = 10
-cooldown_days = 7
-max_times = 0
-
-[[events.choices]]
-text = "窃取封印余时并如实登记交接"
-requires = { "abilities_any" = ["时间窃取"] }
-cost = { "spirituality" = 15 }
-check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
-facts = [{ "tags" = ["利用漏洞", "窃取", "确认自我", "记录"], "cluster" = "错误1·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "中序列" }]
-success = { "text" = "封印提前松动，你完成局部操作后留下完整时间顺序；迟到仍记在账上，货物才得以取出。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = -12 }, "heat" = -1 }] }
-failure = { "text" = "余时确已被偷走，但第二道封印仍在；你记录两者的不同，没有谎称整天已经被取消。", "effects" = [{ "stats" = { "疲劳" = 8, "现金" = -12 }, "heat" = 4 }] }
-
-
-[[events.choices]]
-text = "销毁两套账簿并宣称倒流成功"
-risk = "以失控风险换取眼前收益。"
-facts = [{ "tags" = ["欺骗", "破坏秩序"], "cluster" = "错误1·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
-success = { "text" = "保管员付钱买下你的说法，交接秩序却被毁掉；实际逾期与封印都没有因此消失。", "effects" = [{ "stats" = { "现金" = 60, "人性" = -2 }, "heat" = 10 }] }
-
-
-[[events.choices]]
-text = "拒绝改动时间并支付正常逾期费"
-cost = { "cash" = 12 }
-success = { "text" = "你结清了这次退出的费用，把未解决的问题留在原处；没有实施当前角色要求的行为。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
-
-
-# 错误1·承担后果；以单日片段复用，不虚构连续七日已完成。
-
-[[events]]
-id = "error-1-p3"
-title = "保留下来的失败"
-text = "一次局部时间操作没有救回受损的货物，受雇见证人带着原始记录来找你。残留封锁仍有一处可以窃取的时限，你能争取取出证据的窗口，却不能把先前失败擦掉。门外索赔者等着，你的名字必须与两次操作的顺序一起留下。"
-category = "实践"
-pathway = "error"
-sequence = 1
-condition = { "beyonder" = true }
-locations = []
-weight = 10
-cooldown_days = 7
-max_times = 0
-
-[[events.choices]]
-text = "窃取余下时限并记录全部失败"
-requires = { "abilities_any" = ["时间窃取"] }
-cost = { "spirituality" = 15 }
-check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
-facts = [{ "tags" = ["利用漏洞", "窃取", "确认自我", "记录"], "cluster" = "错误1·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "中序列" }]
-success = { "text" = "证据被带出，你连同先前失败一并登记，承认货物损失；这段新时间没有变成旧事的赦免。", "effects" = [{ "stats" = { "人性" = 1, "现金" = -24 }, "heat" = -1 }] }
-failure = { "text" = "你实施了时间窃取并保留连续记录，证据箱却未能打开；失败由自己的名字承担，没有被倒写。", "effects" = [{ "stats" = { "疲劳" = 8, "现金" = -12 }, "heat" = 4 }] }
-
-
-[[events.choices]]
-text = "撕毁记录并谎称旧损失已撤销"
-risk = "以失控风险换取眼前收益。"
-facts = [{ "tags" = ["欺骗", "破坏秩序"], "cluster" = "错误1·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
-success = { "text" = "你逼索赔者接受一张虚假的完好证明，收回押金；被毁的是追索秩序，不是曾经发生的损失。", "effects" = [{ "stats" = { "现金" = 60, "人性" = -2 }, "heat" = 10 }] }
-
-
-[[events.choices]]
-text = "保全原记录并照付一次赔偿费用"
-cost = { "cash" = 12 }
-success = { "text" = "你结清了这次退出的费用，把未解决的问题留在原处；没有实施当前角色要求的行为。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
-
-
-# 材料、配方；序列零说明占位无任何发放路径。
+name = "欺诈、窃取与时空权柄"
+description = "执掌欺诈、窃取和时间权柄，并掌握部分空间权柄；窃取可作用于神灵权柄，时间与空间的联系支持相应运用。"
+kinds = ["开放选项"]
+permissions = ["错误：欺诈、窃取与时空权柄"]
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "error-0-a3"
+name = "高位分身"
+description = "可分离出两个序列一级别的分身，配合错误权柄混淆主体关系。"
+kinds = ["开放选项"]
+permissions = ["错误：高位分身"]
+limits = ""
 
 [[materials]]
 id = "error-9-main"
 name = "偷盗者非凡特性"
 role = "主材料"
-description = "一份已析出的偷盗者非凡特性；采用同阶特性替代器官组合，不把两套方案同时投入。取得时扣减世界同阶储备；黑市只提供报价与鉴定机会。"
+description = "一份已析出的同序列非凡特性，可替代本阶生物主材料组合。"
 pathway = "error"
 sequence = 9
-price_pence = 0
-shelf_life_days = 0
 tradable = true
-pollution = {  }
 channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
 
 [[materials]]
 id = "error-8-main"
 name = "诈骗师非凡特性"
 role = "主材料"
-description = "一份已析出的诈骗师非凡特性；采用同阶特性替代器官组合，不把两套方案同时投入。取得时扣减世界同阶储备；黑市只提供报价与鉴定机会。"
+description = "一份已析出的同序列非凡特性，可替代本阶生物主材料组合。"
 pathway = "error"
 sequence = 8
-price_pence = 0
-shelf_life_days = 0
 tradable = true
-pollution = {  }
 channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
 
 [[materials]]
 id = "error-7-main"
 name = "解密学者非凡特性"
 role = "主材料"
-description = "一份已析出的解密学者非凡特性；采用同阶特性替代器官组合，不把两套方案同时投入。取得时扣减世界同阶储备；黑市只提供报价与鉴定机会。"
+description = "一份已析出的同序列非凡特性，可替代本阶生物主材料组合。"
 pathway = "error"
 sequence = 7
-price_pence = 0
-shelf_life_days = 0
 tradable = true
-pollution = {  }
 channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
 
 [[materials]]
 id = "error-6-main"
 name = "盗火人非凡特性"
 role = "主材料"
-description = "一份已析出的盗火人非凡特性；采用同阶特性替代器官组合，不把两套方案同时投入。取得时扣减世界同阶储备；黑市只提供报价与鉴定机会。"
+description = "一份已析出的同序列非凡特性，可替代本阶生物主材料组合。"
 pathway = "error"
 sequence = 6
-price_pence = 0
-shelf_life_days = 0
 tradable = true
-pollution = {  }
 channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
 
 [[materials]]
 id = "error-5-main"
 name = "窃梦家非凡特性"
 role = "主材料"
-description = "一份已析出的窃梦家非凡特性；采用同阶特性替代器官组合，不把两套方案同时投入。取得时扣减世界同阶储备；黑市只提供报价与鉴定机会。"
+description = "一份已析出的同序列非凡特性，可替代本阶生物主材料组合。"
 pathway = "error"
 sequence = 5
-price_pence = 0
-shelf_life_days = 0
 tradable = true
-pollution = {  }
 channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
 
 [[materials]]
 id = "error-4-main"
 name = "寄生者非凡特性"
 role = "主材料"
-description = "一份已析出的寄生者非凡特性；采用同阶特性替代器官组合，不把两套方案同时投入。原创持有者马修·索恩死亡后的凝聚物，现封存于贝克兰德雅各灰匣；双路线争取同一份。"
+description = "一份已析出的同序列非凡特性，可替代本阶生物主材料组合。"
 pathway = "error"
 sequence = 4
-price_pence = 0
-shelf_life_days = 0
 tradable = false
-pollution = { "精神残留" = 5 }
-channels = [{ "kind" = "遗迹项目", "target" = "error-4-search" }, { "kind" = "死亡回收", "target" = "error-4-search" }]
+channels = []
 
 [[materials]]
 id = "error-3-main"
 name = "欺瞒导师非凡特性"
 role = "主材料"
-description = "一份已析出的欺瞒导师非凡特性；采用同阶特性替代器官组合，不把两套方案同时投入。原创持有者维尔登·赛斯的遗留，现封存于特里尔伪经匣；只允许一次真实转移。"
+description = "一份已析出的同序列非凡特性，可替代本阶生物主材料组合。"
 pathway = "error"
 sequence = 3
-price_pence = 0
-shelf_life_days = 0
 tradable = false
-pollution = { "精神残留" = 5 }
-channels = [{ "kind" = "遗迹项目", "target" = "error-3-search" }, { "kind" = "死亡回收", "target" = "error-3-search" }]
+channels = []
 
 [[materials]]
 id = "error-2-main"
 name = "命运木马非凡特性"
 role = "主材料"
-description = "一份已析出的命运木马非凡特性；采用同阶特性替代器官组合，不把两套方案同时投入。原创雅各旁支欧文的遗留，现封存于南大陆折名棺；不冒充原著角色或无主新生材料。"
+description = "一份已析出的同序列非凡特性，可替代本阶生物主材料组合。"
 pathway = "error"
 sequence = 2
-price_pence = 0
-shelf_life_days = 0
 tradable = false
-pollution = { "精神残留" = 5 }
-channels = [{ "kind" = "遗迹项目", "target" = "error-2-search" }, { "kind" = "死亡回收", "target" = "error-2-search" }]
+channels = []
 
 [[materials]]
 id = "error-1-main"
 name = "时之虫非凡特性"
 role = "主材料"
-description = "一份已析出的时之虫非凡特性；采用同阶特性替代器官组合，不把两套方案同时投入。开局三份记账：阿蒙持有两份，帕列斯持有一份。搜寻项目仅交接帕列斯主动降序后的一份；神位链交接阿蒙的另外两份。"
+description = "一份已析出的同序列非凡特性，可替代本阶生物主材料组合。"
 pathway = "error"
 sequence = 1
-price_pence = 0
-shelf_life_days = 0
 tradable = false
-pollution = {  }
-channels = [{ "kind" = "遗迹项目", "target" = "error-1-search" }, { "kind" = "狩猎项目", "target" = "error-1-search" }]
+channels = []
 
 [[materials]]
-id = "error-0-main"
-name = "错误唯一性说明（不可取得）"
+id = "error-9-ingredient-1"
+name = "血斑黑蚊"
 role = "主材料"
-description = "编号占位说明：错误没有独立序列零特性。本条只说明唯一性，实际实例仅用error-uniqueness；不可取得、不可交易、不可投入配方。"
+description = "一只；作者配方所列主材料。"
 pathway = "error"
-sequence = 0
+sequence = 9
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-9-ingredient-2"
+name = "食烛之灵的核心"
+role = "主材料"
+description = "一份；作者配方所列主材料。"
+pathway = "error"
+sequence = 9
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-9-aux-1"
+name = "他人之血"
+role = "辅助材料"
+description = "每份100毫升；用于偷盗者配方。"
+price_pence = 24
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-9-aux-2"
+name = "来源于不同人的指甲碎片"
+role = "辅助材料"
+description = "每份九个；用于偷盗者配方。"
+price_pence = 24
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-9-aux-3"
+name = "蓝宝石"
+role = "辅助材料"
+description = "每份一颗；用于偷盗者配方。"
+price_pence = 24
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-9-aux-4"
+name = "马鞭草粉末"
+role = "辅助材料"
+description = "每份10克；用于偷盗者配方。"
+price_pence = 24
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-8-ingredient-1"
+name = "人面笼草"
+role = "主材料"
+description = "一朵；作者配方所列主材料。"
+pathway = "error"
+sequence = 8
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-8-ingredient-2"
+name = "迷魂虫群的幼虫"
+role = "主材料"
+description = "一条；作者配方所列主材料。"
+pathway = "error"
+sequence = 8
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-8-aux-1"
+name = "纯水"
+role = "辅助材料"
+description = "每份100毫升；用于诈骗师配方。"
+price_pence = 24
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-8-aux-2"
+name = "他人眼泪"
+role = "辅助材料"
+description = "每份20毫升；用于诈骗师配方。"
+price_pence = 24
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-8-aux-3"
+name = "青金石"
+role = "辅助材料"
+description = "每份一颗；用于诈骗师配方。"
+price_pence = 24
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-8-aux-4"
+name = "白栗香膏"
+role = "辅助材料"
+description = "每份10克；用于诈骗师配方。"
+price_pence = 24
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-7-ingredient-1"
+name = "狮身人的大脑"
+role = "主材料"
+description = "一个；作者配方所列主材料。"
+pathway = "error"
+sequence = 7
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-7-ingredient-2"
+name = "迷魂虫群的成虫"
+role = "主材料"
+description = "一条；作者配方所列主材料。"
+pathway = "error"
+sequence = 7
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-7-aux-1"
+name = "狮身人的血液"
+role = "辅助材料"
+description = "每份80毫升；用于解密学者配方。"
+price_pence = 24
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-7-aux-2"
+name = "迷魂虫群遗留的黏液"
+role = "辅助材料"
+description = "每份10滴；用于解密学者配方。"
+price_pence = 24
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-7-aux-3"
+name = "月长石"
+role = "辅助材料"
+description = "每份一颗；用于解密学者配方。"
+price_pence = 24
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-7-aux-4"
+name = "野玫瑰"
+role = "辅助材料"
+description = "每份一朵；用于解密学者配方。"
+price_pence = 24
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-7-aux-5"
+name = "自身设计的密码"
+role = "辅助材料"
+description = "每份一套，写于纸上；用于解密学者配方。"
 price_pence = 0
-shelf_life_days = 0
 tradable = false
-pollution = {  }
+channels = []
+
+[[materials]]
+id = "error-6-ingredient-1"
+name = "水晶线虫"
+role = "主材料"
+description = "一条；作者配方所列主材料。"
+pathway = "error"
+sequence = 6
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-6-ingredient-2"
+name = "披袍幽魂的附着物"
+role = "主材料"
+description = "一份；作者配方所列主材料。"
+pathway = "error"
+sequence = 6
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-6-aux-1"
+name = "刚偷来的美酒"
+role = "辅助材料"
+description = "每份100毫升；用于盗火人配方。"
+price_pence = 0
+tradable = false
+channels = []
+
+[[materials]]
+id = "error-6-aux-2"
+name = "披袍幽魂的残留粉末"
+role = "辅助材料"
+description = "每份10克；用于盗火人配方。"
+price_pence = 24
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-6-aux-3"
+name = "黄水晶"
+role = "辅助材料"
+description = "每份一颗；用于盗火人配方。"
+price_pence = 24
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-6-aux-4"
+name = "落叶松精油"
+role = "辅助材料"
+description = "每份10滴；用于盗火人配方。"
+price_pence = 24
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-6-aux-5"
+name = "火种"
+role = "辅助材料"
+description = "每份一个；用于盗火人配方。"
+price_pence = 24
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-5-ingredient-1"
+name = "食梦鼠的心脏"
+role = "主材料"
+description = "一颗；作者配方所列主材料。"
+pathway = "error"
+sequence = 5
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-5-ingredient-2"
+name = "堕落之气的灵"
+role = "主材料"
+description = "一份；作者配方所列主材料。"
+pathway = "error"
+sequence = 5
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-5-aux-1"
+name = "食梦鼠的血液"
+role = "辅助材料"
+description = "每份30毫升；用于窃梦家配方。"
+price_pence = 24
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-5-aux-2"
+name = "失去灵性的堕落之气"
+role = "辅助材料"
+description = "每份30毫升；用于窃梦家配方。"
+price_pence = 24
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-5-aux-3"
+name = "天青石"
+role = "辅助材料"
+description = "每份一颗；用于窃梦家配方。"
+price_pence = 24
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-5-aux-4"
+name = "薰衣草纯露"
+role = "辅助材料"
+description = "每份10滴；用于窃梦家配方。"
+price_pence = 24
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "error-5-aux-5"
+name = "因理想破碎而流下的他人眼泪"
+role = "辅助材料"
+description = "每份50毫升；用于窃梦家配方。"
+price_pence = 0
+tradable = false
+channels = []
+
+[[materials]]
+id = "error-4-ingredient-1"
+name = "夺魂怪死后的结晶"
+role = "主材料"
+description = "一份；作者配方所列主材料。"
+pathway = "error"
+sequence = 4
+tradable = false
+channels = []
+
+[[materials]]
+id = "error-4-ingredient-2"
+name = "傀儡邪虫"
+role = "主材料"
+description = "一条；作者配方所列主材料。"
+pathway = "error"
+sequence = 4
+tradable = false
+channels = []
+
+[[materials]]
+id = "error-4-aux-1"
+name = "夺魂怪的血液"
+role = "辅助材料"
+description = "每份100毫升；用于寄生者配方。"
+price_pence = 0
+tradable = false
+channels = []
+
+[[materials]]
+id = "error-4-aux-2"
+name = "傀儡邪虫的分泌物"
+role = "辅助材料"
+description = "每份9滴；用于寄生者配方。"
+price_pence = 0
+tradable = false
+channels = []
+
+[[materials]]
+id = "error-4-aux-3"
+name = "紫水晶"
+role = "辅助材料"
+description = "每份一枚；用于寄生者配方。"
+price_pence = 0
+tradable = false
+channels = []
+
+[[materials]]
+id = "error-4-aux-4"
+name = "樱桃李汁液"
+role = "辅助材料"
+description = "每份10滴；用于寄生者配方。"
+price_pence = 0
+tradable = false
+channels = []
+
+[[materials]]
+id = "error-4-aux-5"
+name = "被囚禁的灵魂"
+role = "辅助材料"
+description = "每份一个；用于寄生者配方。"
+price_pence = 0
+tradable = false
+channels = []
+
+[[materials]]
+id = "error-3-ingredient-1"
+name = "沼泽巨人的双掌"
+role = "主材料"
+description = "一双；作者配方所列主材料。"
+pathway = "error"
+sequence = 3
+tradable = false
+channels = []
+
+[[materials]]
+id = "error-3-ingredient-2"
+name = "亵渎祭司的核心"
+role = "主材料"
+description = "一份；亵渎祭司是一类灵界生物，呈无面孔、披菌毯长袍的虚幻人形。"
+pathway = "error"
+sequence = 3
+tradable = false
+channels = []
+
+[[materials]]
+id = "error-3-aux-1"
+name = "沼泽巨人的血液"
+role = "辅助材料"
+description = "每份80毫升；用于欺瞒导师配方。"
+price_pence = 0
+tradable = false
+channels = []
+
+[[materials]]
+id = "error-3-aux-2"
+name = "亵渎祭司的菌毯"
+role = "辅助材料"
+description = "每份20克；用于欺瞒导师配方。"
+price_pence = 0
+tradable = false
+channels = []
+
+[[materials]]
+id = "error-3-aux-3"
+name = "黄金"
+role = "辅助材料"
+description = "每份30克；用于欺瞒导师配方。"
+price_pence = 0
+tradable = false
+channels = []
+
+[[materials]]
+id = "error-3-aux-4"
+name = "水堇纯露"
+role = "辅助材料"
+description = "每份10滴；用于欺瞒导师配方。"
+price_pence = 0
+tradable = false
+channels = []
+
+[[materials]]
+id = "error-3-aux-5"
+name = "因晋升者误导而死去的灵界怨灵"
+role = "辅助材料"
+description = "每份九个；用于欺瞒导师配方。"
+price_pence = 0
+tradable = false
+channels = []
+
+[[materials]]
+id = "error-2-ingredient-1"
+name = "王庭祭祀死后的结晶"
+role = "主材料"
+description = "一份；王庭指巨人王庭；作者配方所列主材料。"
+pathway = "error"
+sequence = 2
+tradable = false
+channels = []
+
+[[materials]]
+id = "error-2-aux-1"
+name = "古老之河的河水"
+role = "辅助材料"
+description = "每份100毫升；取自具有一千年历史且未改道的河流；用于命运木马配方。"
+price_pence = 0
+tradable = false
+channels = []
+
+[[materials]]
+id = "error-2-aux-2"
+name = "灵之虫"
+role = "辅助材料"
+description = "每份一条；用于命运木马配方。"
+price_pence = 0
+tradable = false
+channels = []
+
+[[materials]]
+id = "error-2-aux-3"
+name = "星之虫"
+role = "辅助材料"
+description = "每份一条；用于命运木马配方。"
+price_pence = 0
+tradable = false
+channels = []
+
+[[materials]]
+id = "error-2-aux-4"
+name = "被认为是真实的虚假历史"
+role = "辅助材料"
+description = "每份大量，记录在纸上；用于命运木马配方。"
+price_pence = 0
+tradable = false
+channels = []
+
+[[materials]]
+id = "error-1-aux-1"
+name = "古老的钟表"
+role = "辅助材料"
+description = "每份一个；用于时之虫配方。"
+price_pence = 0
+tradable = false
+channels = []
+
+[[materials]]
+id = "error-1-aux-2"
+name = "曾经使用过的历书"
+role = "辅助材料"
+description = "每份一本；用于时之虫配方。"
+price_pence = 0
+tradable = false
+channels = []
+
+[[materials]]
+id = "error-1-aux-3"
+name = "被隐藏起来的命运"
+role = "辅助材料"
+description = "每份一段；用于时之虫配方。"
+price_pence = 0
+tradable = false
+channels = []
+
+[[materials]]
+id = "error-0-aux-1"
+name = "从命运长河中提取的道标"
+role = "辅助材料"
+description = "每份一个；用于错误配方。"
+price_pence = 0
+tradable = false
+channels = []
+
+[[materials]]
+id = "error-2-king-eye"
+name = "夺魂怪之王的竖眼"
+role = "主材料"
+description = "一枚；作者配方中的替代主材料。"
+pathway = "error"
+sequence = 2
+tradable = false
+channels = []
+
+[[materials]]
+id = "error-1-aurmir-eye"
+name = "奥尔米尔的右眼"
+role = "主材料"
+description = "一枚；作者配方中的替代主材料。"
+pathway = "error"
+sequence = 1
+tradable = false
 channels = []
 
 [[materials]]
 id = "error-uniqueness"
 name = "错误唯一性"
 role = "主材料"
-description = "本局唯一一件，开局由阿蒙容纳；阿蒙此时是高位竞争者，不预写为序列零。只有神位争夺第五步解除其分身转移后交接。搜寻渠道仅揭示此绑定，不额外发放。"
+description = "错误途径唯一性；成神所需的唯一性。"
 pathway = "error"
 sequence = 0
-price_pence = 0
-shelf_life_days = 0
-tradable = false
-channels = [{ "kind" = "遗迹项目", "target" = "error-1-search" }]
-
-[[materials]]
-id = "aux-error-blood"
-name = "他人的封存血液"
-role = "辅助材料"
-description = "100毫升，由采集者有偿自愿提供的非玩家血液；不赋予对应人物特性。价格与采集渠道为原创游戏化。"
-price_pence = 48
-shelf_life_days = 30
-channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
-
-[[materials]]
-id = "aux-error-nails"
-name = "九人指甲碎片"
-role = "辅助材料"
-description = "九位不同人的指甲各一片，单独封装并登记采集者，不含特性。价格与采集渠道为原创游戏化。"
-price_pence = 24
-shelf_life_days = 0
-channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
-
-[[materials]]
-id = "aux-error-sapphire"
-name = "蓝宝石"
-role = "辅助材料"
-description = "一枚小型蓝宝石，作偷盗者配方媒介；普通宝石不含目标特性。价格与采集渠道为原创游戏化。"
-price_pence = 120
-shelf_life_days = 0
-channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
-
-[[materials]]
-id = "aux-error-tears"
-name = "他人的眼泪"
-role = "辅助材料"
-description = "20毫升，有偿收集并封存的非玩家眼泪；不以制造伤害为取得条件。价格与采集渠道为原创游戏化。"
-price_pence = 36
-shelf_life_days = 30
-channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
-
-[[materials]]
-id = "aux-error-lapis"
-name = "青金石"
-role = "辅助材料"
-description = "一枚普通青金石，作诈骗师调配媒介，不是灵性来源。价格与采集渠道为原创游戏化。"
-price_pence = 72
-shelf_life_days = 0
-channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
-
-[[materials]]
-id = "aux-error-balm"
-name = "白栗香膏"
-role = "辅助材料"
-description = "10克白栗香膏；名称据资料整理译写，中文用字与原帖规格待核。价格与采集渠道为原创游戏化。"
-price_pence = 36
-shelf_life_days = 30
-channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
-
-[[materials]]
-id = "error-region-writ"
-name = "反寄生地区履约原契"
-role = "普通物品"
-description = "贝克兰德旧货栈街区反寄生工程的独占履约原契；高位盟约只收取一次，副本不能再次交付。"
-price_pence = 0
 tradable = false
 channels = []
 
@@ -1786,84 +1215,184 @@ channels = []
 id = "error-9"
 pathway = "error"
 sequence = 9
-main = { "error-9-main" = 1 }
-auxiliary = { "aux-error-blood" = 1, "aux-error-nails" = 1, "aux-error-sapphire" = 1, "aux-verbena" = 1 }
+main = { "error-9-ingredient-1" = 1, "error-9-ingredient-2" = 1 }
+auxiliary = { "error-9-aux-1" = 1, "error-9-aux-2" = 1, "error-9-aux-3" = 1, "error-9-aux-4" = 1 }
 channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
-note = "资料整理提供特性替代方案及辅材名称；作者原帖待核。血液100毫升、九位不同人的指甲碎片、蓝宝石一枚、马鞭草粉10克。共享马鞭草一份在本配方按10克研粉称量；规格换算为原创游戏化。"
+recorded = true
 kind = "魔药配方"
+note = "依据作者2025-05-05配方帖；每个材料条目的“一份”对应其说明中的完整计量。"
+
+[[formulas]]
+id = "error-9-characteristic"
+pathway = "error"
+sequence = 9
+main = { "error-9-main" = 1 }
+auxiliary = { "error-9-aux-1" = 1, "error-9-aux-2" = 1, "error-9-aux-3" = 1, "error-9-aux-4" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+recorded = true
+kind = "魔药配方"
+note = "同序列非凡特性替代整套生物主材料；辅材和仪式保持相同。"
 
 [[formulas]]
 id = "error-8"
 pathway = "error"
 sequence = 8
-main = { "error-8-main" = 1 }
-auxiliary = { "aux-distilled-water" = 1, "aux-error-tears" = 1, "aux-error-lapis" = 1, "aux-error-balm" = 1 }
+main = { "error-8-ingredient-1" = 1, "error-8-ingredient-2" = 1 }
+auxiliary = { "error-8-aux-1" = 1, "error-8-aux-2" = 1, "error-8-aux-3" = 1, "error-8-aux-4" = 1 }
 channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
-note = "资料整理提供特性替代方案及辅材名称；作者原帖待核。纯水100毫升、他人眼泪20毫升、青金石一枚、白栗香膏10克；共享蒸馏水一份按100毫升称量。规格换算为原创游戏化。"
+recorded = true
 kind = "魔药配方"
+note = "依据作者2025-05-05配方帖；每个材料条目的“一份”对应其说明中的完整计量。"
+
+[[formulas]]
+id = "error-8-characteristic"
+pathway = "error"
+sequence = 8
+main = { "error-8-main" = 1 }
+auxiliary = { "error-8-aux-1" = 1, "error-8-aux-2" = 1, "error-8-aux-3" = 1, "error-8-aux-4" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+recorded = true
+kind = "魔药配方"
+note = "同序列非凡特性替代整套生物主材料；辅材和仪式保持相同。"
 
 [[formulas]]
 id = "error-7"
 pathway = "error"
 sequence = 7
-main = { "error-7-main" = 1 }
-auxiliary = { "aux-distilled-water" = 1, "aux-quartz" = 1, "aux-rosemary" = 1 }
+main = { "error-7-ingredient-1" = 1, "error-7-ingredient-2" = 1 }
+auxiliary = { "error-7-aux-1" = 1, "error-7-aux-2" = 1, "error-7-aux-3" = 1, "error-7-aux-4" = 1, "error-7-aux-5" = 1 }
 channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
-note = "原创游戏化配方：采用同序列已析出特性与现有辅材的可结算替代方案；原著器官组合与作者补充的专用辅材未逐项复核，不将本辅助组合宣称为原著。"
+recorded = true
 kind = "魔药配方"
+note = "依据作者2025-05-05配方帖；每个材料条目的“一份”对应其说明中的完整计量。"
+
+[[formulas]]
+id = "error-7-characteristic"
+pathway = "error"
+sequence = 7
+main = { "error-7-main" = 1 }
+auxiliary = { "error-7-aux-1" = 1, "error-7-aux-2" = 1, "error-7-aux-3" = 1, "error-7-aux-4" = 1, "error-7-aux-5" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+recorded = true
+kind = "魔药配方"
+note = "同序列非凡特性替代整套生物主材料；辅材和仪式保持相同。"
 
 [[formulas]]
 id = "error-6"
 pathway = "error"
 sequence = 6
-main = { "error-6-main" = 1 }
-auxiliary = { "aux-red-wine" = 1, "aux-amber" = 1, "aux-cedar" = 1 }
+main = { "error-6-ingredient-1" = 1, "error-6-ingredient-2" = 1 }
+auxiliary = { "error-6-aux-1" = 1, "error-6-aux-2" = 1, "error-6-aux-3" = 1, "error-6-aux-4" = 1, "error-6-aux-5" = 1 }
 channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
-note = "原创游戏化配方：采用同序列已析出特性与现有辅材的可结算替代方案；原著器官组合与作者补充的专用辅材未逐项复核，不将本辅助组合宣称为原著。"
+recorded = true
 kind = "魔药配方"
+note = "依据作者2025-05-05配方帖；每个材料条目的“一份”对应其说明中的完整计量。"
+
+[[formulas]]
+id = "error-6-characteristic"
+pathway = "error"
+sequence = 6
+main = { "error-6-main" = 1 }
+auxiliary = { "error-6-aux-1" = 1, "error-6-aux-2" = 1, "error-6-aux-3" = 1, "error-6-aux-4" = 1, "error-6-aux-5" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+recorded = true
+kind = "魔药配方"
+note = "同序列非凡特性替代整套生物主材料；辅材和仪式保持相同。"
 
 [[formulas]]
 id = "error-5"
 pathway = "error"
 sequence = 5
-main = { "error-5-main" = 1 }
-auxiliary = { "aux-lavender" = 1, "aux-spirit-dew" = 1, "aux-moonflower" = 1 }
+main = { "error-5-ingredient-1" = 1, "error-5-ingredient-2" = 1 }
+auxiliary = { "error-5-aux-1" = 1, "error-5-aux-2" = 1, "error-5-aux-3" = 1, "error-5-aux-4" = 1, "error-5-aux-5" = 1 }
 channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
-note = "原创游戏化配方：采用同序列已析出特性与现有辅材的可结算替代方案；原著器官组合与作者补充的专用辅材未逐项复核，不将本辅助组合宣称为原著。"
+recorded = true
 kind = "魔药配方"
+note = "依据作者2025-05-05配方帖；每个材料条目的“一份”对应其说明中的完整计量。"
+ritual = "error-5-ritual"
+
+[[formulas]]
+id = "error-5-characteristic"
+pathway = "error"
+sequence = 5
+main = { "error-5-main" = 1 }
+auxiliary = { "error-5-aux-1" = 1, "error-5-aux-2" = 1, "error-5-aux-3" = 1, "error-5-aux-4" = 1, "error-5-aux-5" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+recorded = true
+kind = "魔药配方"
+note = "同序列非凡特性替代整套生物主材料；辅材和仪式保持相同。"
 ritual = "error-5-ritual"
 
 [[formulas]]
 id = "error-4"
 pathway = "error"
 sequence = 4
-main = { "error-4-main" = 1 }
-auxiliary = { "aux-ruin-resin" = 1, "aux-mugwort" = 1, "aux-silver-powder" = 1 }
-channels = [{ "kind" = "遗迹项目", "target" = "error-4-search" }, { "kind" = "死亡回收", "target" = "error-4-search" }]
-note = "原创游戏化配方：采用同序列已析出特性与现有辅材的可结算替代方案；原著器官组合与作者补充的专用辅材未逐项复核，不将本辅助组合宣称为原著。"
+main = { "error-4-ingredient-1" = 1, "error-4-ingredient-2" = 1 }
+auxiliary = { "error-4-aux-1" = 1, "error-4-aux-2" = 1, "error-4-aux-3" = 1, "error-4-aux-4" = 1, "error-4-aux-5" = 1 }
+channels = []
+recorded = true
 kind = "魔药配方"
+note = "依据作者2025-05-05配方帖；每个材料条目的“一份”对应其说明中的完整计量。"
+ritual = "error-4-ritual"
+
+[[formulas]]
+id = "error-4-characteristic"
+pathway = "error"
+sequence = 4
+main = { "error-4-main" = 1 }
+auxiliary = { "error-4-aux-1" = 1, "error-4-aux-2" = 1, "error-4-aux-3" = 1, "error-4-aux-4" = 1, "error-4-aux-5" = 1 }
+channels = []
+recorded = true
+kind = "魔药配方"
+note = "同序列非凡特性替代整套生物主材料；辅材和仪式保持相同。"
 ritual = "error-4-ritual"
 
 [[formulas]]
 id = "error-3"
 pathway = "error"
 sequence = 3
-main = { "error-3-main" = 1 }
-auxiliary = { "aux-gold-leaf" = 1, "aux-grain-spirit" = 1, "aux-frankincense" = 1 }
-channels = [{ "kind" = "遗迹项目", "target" = "error-3-search" }, { "kind" = "死亡回收", "target" = "error-3-search" }]
-note = "原创游戏化配方：采用同序列已析出特性与现有辅材的可结算替代方案；原著器官组合与作者补充的专用辅材未逐项复核，不将本辅助组合宣称为原著。"
+main = { "error-3-ingredient-1" = 1, "error-3-ingredient-2" = 1 }
+auxiliary = { "error-3-aux-1" = 1, "error-3-aux-2" = 1, "error-3-aux-3" = 1, "error-3-aux-4" = 1, "error-3-aux-5" = 1 }
+channels = []
+recorded = true
 kind = "魔药配方"
+note = "依据作者2025-05-05配方帖；每个材料条目的“一份”对应其说明中的完整计量。"
+ritual = "error-3-ritual"
+
+[[formulas]]
+id = "error-3-characteristic"
+pathway = "error"
+sequence = 3
+main = { "error-3-main" = 1 }
+auxiliary = { "error-3-aux-1" = 1, "error-3-aux-2" = 1, "error-3-aux-3" = 1, "error-3-aux-4" = 1, "error-3-aux-5" = 1 }
+channels = []
+recorded = true
+kind = "魔药配方"
+note = "同序列非凡特性替代整套生物主材料；辅材和仪式保持相同。"
 ritual = "error-3-ritual"
 
 [[formulas]]
 id = "error-2"
 pathway = "error"
 sequence = 2
-main = { "error-2-main" = 1 }
-auxiliary = { "aux-mirror-dust" = 1, "aux-spirit-dew" = 1, "aux-ruin-resin" = 1 }
-channels = [{ "kind" = "遗迹项目", "target" = "error-2-search" }, { "kind" = "死亡回收", "target" = "error-2-search" }]
-note = "原创游戏化配方：采用同序列已析出特性与现有辅材的可结算替代方案；原著器官组合与作者补充的专用辅材未逐项复核，不将本辅助组合宣称为原著。"
+main = { "error-2-ingredient-1" = 1 }
+auxiliary = { "error-2-aux-1" = 1, "error-2-aux-2" = 1, "error-2-aux-3" = 1, "error-2-aux-4" = 1 }
+channels = []
+recorded = true
 kind = "魔药配方"
+note = "依据作者2025-05-05配方帖；每个材料条目的“一份”对应其说明中的完整计量。 王庭祭祀结晶、夺魂怪之王竖眼与命运木马特性为三种互斥主材料方案；另列替代配方。古老之河定义见同帖评论区。"
+ritual = "error-2-ritual"
+
+[[formulas]]
+id = "error-2-characteristic"
+pathway = "error"
+sequence = 2
+main = { "error-2-main" = 1 }
+auxiliary = { "error-2-aux-1" = 1, "error-2-aux-2" = 1, "error-2-aux-3" = 1, "error-2-aux-4" = 1 }
+channels = []
+recorded = true
+kind = "魔药配方"
+note = "同序列非凡特性替代整套生物主材料；辅材和仪式保持相同。"
 ritual = "error-2-ritual"
 
 [[formulas]]
@@ -1871,1031 +1400,1218 @@ id = "error-1"
 pathway = "error"
 sequence = 1
 main = { "error-1-main" = 1 }
-auxiliary = { "aux-obsidian" = 1, "aux-silver-powder" = 1, "aux-spirit-dew" = 1 }
-channels = [{ "kind" = "遗迹项目", "target" = "error-1-search" }, { "kind" = "狩猎项目", "target" = "error-1-search" }]
-note = "原创游戏化配方：采用同序列已析出特性与现有辅材的可结算替代方案；原著器官组合与作者补充的专用辅材未逐项复核，不将本辅助组合宣称为原著。"
+auxiliary = { "error-1-aux-1" = 1, "error-1-aux-2" = 1, "error-1-aux-3" = 1 }
+channels = []
+recorded = true
 kind = "魔药配方"
+note = "依据作者2025-05-05配方帖；每个材料条目的“一份”对应其说明中的完整计量。"
 ritual = "error-1-ritual"
 
 [[formulas]]
 id = "error-0"
 pathway = "error"
 sequence = 0
-main = { "error-1-main" = 2, "error-uniqueness" = 1 }
-auxiliary = { "aux-spirit-dew" = 3, "aux-gold-leaf" = 1 }
-channels = [{ "kind" = "遗迹项目", "target" = "error-1-search" }]
-note = "原创游戏化配方：采用同序列已析出特性与现有辅材的可结算替代方案；原著器官组合与作者补充的专用辅材未逐项复核，不将本辅助组合宣称为原著。体内已有一份序列一，main仅投入另外两份和唯一性；不制造序列零特性。命运信标辅材的来源与实体表示待核，暂用三份灵界凝露作原创媒介。"
+main = { "error-1-main" = 3, "error-uniqueness" = 1 }
+auxiliary = { "error-0-aux-1" = 3 }
+channels = []
+recorded = true
 kind = "魔药配方"
+note = "依据作者2025-05-05配方帖；每个材料条目的“一份”对应其说明中的完整计量。 成神组成是三份时之虫特性与错误唯一性；辅材为命运长河道标三个。"
 ritual = "error-apotheosis"
+
+[[formulas]]
+id = "error-2-eye"
+pathway = "error"
+sequence = 2
+main = { "error-2-king-eye" = 1 }
+auxiliary = { "error-2-aux-1" = 1, "error-2-aux-2" = 1, "error-2-aux-3" = 1, "error-2-aux-4" = 1 }
+channels = []
+recorded = true
+kind = "魔药配方"
+note = "作者配方列出的互斥主材料方案；辅材与仪式相同。"
+ritual = "error-2-ritual"
+
+[[formulas]]
+id = "error-1-eye"
+pathway = "error"
+sequence = 1
+main = { "error-1-aurmir-eye" = 1 }
+auxiliary = { "error-1-aux-1" = 1, "error-1-aux-2" = 1, "error-1-aux-3" = 1 }
+channels = []
+recorded = true
+kind = "魔药配方"
+note = "作者配方列出的互斥主材料方案；辅材与仪式相同。"
+ritual = "error-1-ritual"
+
+[[events]]
+id = "error-9-p1"
+title = "换手的零钱"
+text = "拥挤柜台旁，顾客反复把零钱换到另一只手。你的手指能感到衣料的轻微拉扯，机会藏在他转头说话时。"
+category = "实践"
+pathway = "error"
+sequence = 9
+condition = { "beyonder" = true }
+cooldown_days = 7
+
+[[events.choices]]
+text = "观察换手习惯，顺势取走钱袋"
+requires = { "abilities_any" = ["实物窃取"] }
+cost = { "spirituality" = 0 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "窃取", "谋划"], "cluster" = "错误9·换手的零钱", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你让碰触融进人群的推挤，钱袋落入掌心；这次得手让你看清了注意转移的节奏。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "顾客突然收紧袖口，你循原路线抽回手；下一次机会需要更细致的观察。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把偷盗者视为自己的全部人生，舍弃原有身份与牵挂"
+facts = [{ "tags" = ["表演"], "contexts" = ["错误9：将角色当作全部自我"], "cluster" = "错误9·换手的零钱", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把这次角色体验当作全部自我，原有的记忆与关系被你主动放到一旁，魔药的冲动占据了生活。", "effects" = [{ "stats" = { "沉溺" = 5 } }] }
+
+[[events.choices]]
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "error-9-p2"
+title = "抽屉里的光"
+text = "你感应到柜台十米内藏着贵重物品。店主每次找货都会背过身，抽屉边缘留着磨损痕迹。"
+category = "实践"
+pathway = "error"
+sequence = 9
+condition = { "beyonder" = true }
+cooldown_days = 7
+
+[[events.choices]]
+text = "循感应判断藏处，趁取货时窃走首饰"
+requires = { "abilities_any" = ["实物窃取"] }
+cost = { "spirituality" = 0 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "窃取", "谋划"], "cluster" = "错误9·抽屉里的光", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "感应引你找到首饰，手腕的微小转动把它藏进袖中；你开始琢磨怎样让动作更自然。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "抽屉的摩擦声引来目光，你转身避开；声音成为下一次手法需要处理的细节。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把偷盗者视为自己的全部人生，舍弃原有身份与牵挂"
+facts = [{ "tags" = ["表演"], "contexts" = ["错误9：将角色当作全部自我"], "cluster" = "错误9·抽屉里的光", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把这次角色体验当作全部自我，原有的记忆与关系被你主动放到一旁，魔药的冲动占据了生活。", "effects" = [{ "stats" = { "沉溺" = 5 } }] }
+
+[[events.choices]]
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "error-9-p3"
+title = "第二道防备"
+text = "失主把钱袋移到内侧口袋，并让同行者留意近身的人。两道目光交错，仍有短暂的空白。"
+category = "实践"
+pathway = "error"
+sequence = 9
+condition = { "beyonder" = true }
+cooldown_days = 7
+
+[[events.choices]]
+text = "制造交谈契机，在目光交错间取物"
+requires = { "abilities_any" = ["实物窃取"] }
+cost = { "spirituality" = 0 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "窃取", "谋划"], "cluster" = "错误9·第二道防备", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你用一场自然的交谈错开两人的注意，财物悄然易手，新的防备催生了新的手法。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "同行者提前回头，你在触到口袋时退出人群，记住这次时机为何错开。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把偷盗者视为自己的全部人生，舍弃原有身份与牵挂"
+facts = [{ "tags" = ["表演"], "contexts" = ["错误9：将角色当作全部自我"], "cluster" = "错误9·第二道防备", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把这次角色体验当作全部自我，原有的记忆与关系被你主动放到一旁，魔药的冲动占据了生活。", "effects" = [{ "stats" = { "沉溺" = 5 } }] }
+
+[[events.choices]]
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
 
 [[events]]
 id = "error-9-a1-use"
-title = "袖口的账票"
-text = "债务中间人扣住了一张能证明重复收费的账票。他只把纸条露出一角，没有同意交付。你站在他伸手取茶的位置，看得清袖口与桌面的距离；这次行动能拿走的是那张实物，纸上所记的知识仍要在之后读懂。"
+title = "换手的零钱"
+text = "拥挤柜台旁，顾客反复把零钱换到另一只手。你的手指能感到衣料的轻微拉扯，机会藏在他转头说话时。"
 category = "行动"
 pathway = "error"
 sequence = 9
 condition = { "abilities_any" = ["实物窃取"] }
-locations = []
+cooldown_days = 0
 action = "定向调查"
-cooldown_days = 3
 
 [[events.choices]]
-text = "近身窃取账票并把它交还债户"
+text = "观察换手习惯，顺势取走钱袋"
 requires = { "abilities_any" = ["实物窃取"] }
-cost = { "spirituality" = 2 }
-check = { "main" = "身手", "difficulty" = 40 }
-success = { "text" = "你将账票从袖口转到掌中，债户据此追回重复费用，给你的酬金只是其中约好的一部分。", "effects" = [{ "stats" = { "现金" = 36 } }] }
-failure = { "text" = "袖口比预想更紧，你没能拿到纸条；中间人看到了你的手，追查从这张脸开始。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 25 }, "heat" = 5 }] }
-
+cost = { "spirituality" = 0 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "窃取", "谋划"], "cluster" = "错误9·换手的零钱", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你让碰触融进人群的推挤，钱袋落入掌心；这次得手让你看清了注意转移的节奏。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "顾客突然收紧袖口，你循原路线抽回手；下一次机会需要更细致的观察。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
 
 [[events.choices]]
-text = "保留线索并支付普通调查费用"
-cost = { "cash" = 12 }
-success = { "text" = "你暂时停止超凡干预，留下现有记录并结清调查费用；尚未解决的问题仍需另寻办法。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
 
+[[events]]
+id = "error-8-p1"
+title = "抢先成交"
+text = "买家急于抢到一批货，反复打听是否还有竞争者。你的亲和姿态让他愿意继续听下去。"
+category = "实践"
+pathway = "error"
+sequence = 8
+condition = { "beyonder" = true }
+cooldown_days = 7
+
+[[events.choices]]
+text = "观察买家的期待，编出竞争者的消息"
+requires = { "abilities_any" = ["话术误导"] }
+cost = { "spirituality" = 0 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["欺骗", "观察", "谋划"], "cluster" = "错误8·抢先成交", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "买家主动补全了你的说辞，仓促接受价格；你体会到欲望怎样替谎言铺路。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "买家要求见到竞争者，你的故事在这个细节上露出缝隙。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把诈骗师视为自己的全部人生，舍弃原有身份与牵挂"
+facts = [{ "tags" = ["表演"], "contexts" = ["错误8：将角色当作全部自我"], "cluster" = "错误8·抢先成交", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把这次角色体验当作全部自我，原有的记忆与关系被你主动放到一旁，魔药的冲动占据了生活。", "effects" = [{ "stats" = { "沉溺" = 5 } }] }
+
+[[events.choices]]
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "error-8-p2"
+title = "可信的来客"
+text = "门房见惯了摆架子的客人，却对熟悉内部琐事的人格外客气。来往人员的动作提供了许多线索。"
+category = "实践"
+pathway = "error"
+sequence = 8
+condition = { "beyonder" = true }
+cooldown_days = 7
+
+[[events.choices]]
+text = "配合环境细节，诱导门房把你当成熟客"
+requires = { "abilities_any" = ["话术误导"] }
+cost = { "spirituality" = 0 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["欺骗", "观察", "谋划"], "cluster" = "错误8·可信的来客", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你的称呼、停顿与熟悉的路线组成同一印象，门房主动替你开门。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "一个过时的称呼引起疑问，你看见了布置与台词之间的破绽。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把诈骗师视为自己的全部人生，舍弃原有身份与牵挂"
+facts = [{ "tags" = ["表演"], "contexts" = ["错误8：将角色当作全部自我"], "cluster" = "错误8·可信的来客", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把这次角色体验当作全部自我，原有的记忆与关系被你主动放到一旁，魔药的冲动占据了生活。", "effects" = [{ "stats" = { "沉溺" = 5 } }] }
+
+[[events.choices]]
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "error-8-p3"
+title = "另一种声音"
+text = "谈判者过分信赖自己的听觉，常把旁人的窃语当成议价线索。你能用精神干扰制造短暂幻听。"
+category = "实践"
+pathway = "error"
+sequence = 8
+condition = { "beyonder" = true }
+cooldown_days = 7
+
+[[events.choices]]
+text = "制造附和的幻觉，再用话术推动成交"
+requires = { "abilities_any" = ["话术误导"] }
+cost = { "spirituality" = 0 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["欺骗", "观察", "谋划"], "cluster" = "错误8·另一种声音", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "对方把幻听当成旁证，接受了由你引导出的结论。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "对方察觉两次声音过于相似，你的幻觉暴露了安排。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把诈骗师视为自己的全部人生，舍弃原有身份与牵挂"
+facts = [{ "tags" = ["表演"], "contexts" = ["错误8：将角色当作全部自我"], "cluster" = "错误8·另一种声音", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把这次角色体验当作全部自我，原有的记忆与关系被你主动放到一旁，魔药的冲动占据了生活。", "effects" = [{ "stats" = { "沉溺" = 5 } }] }
+
+[[events.choices]]
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
 
 [[events]]
 id = "error-8-a1-use"
-title = "急于成交的人"
-text = "一名伪造回执的掮客急着卖出一批假货，反复询问你是否认识查账员。你看见他最怕的是库存被公开核验，可以借这点恐惧构造可信的退款理由。话术不会控制他的思想；如果他要求现场核对，你必须自己承担骗局暴露的后果。"
+title = "抢先成交"
+text = "买家急于抢到一批货，反复打听是否还有竞争者。你的亲和姿态让他愿意继续听下去。"
 category = "行动"
 pathway = "error"
 sequence = 8
 condition = { "abilities_any" = ["话术误导"] }
-locations = []
+cooldown_days = 0
 action = "定向调查"
-cooldown_days = 3
 
 [[events.choices]]
-text = "利用核验传闻诱使掮客退回款项"
+text = "观察买家的期待，编出竞争者的消息"
 requires = { "abilities_any" = ["话术误导"] }
-cost = { "spirituality" = 2 }
-check = { "main" = "交涉", "difficulty" = 40 }
-success = { "text" = "掮客接受了你编造的核验消息，退回少量款项以换取离场；他没有因此变成听命于你的傀儡。", "effects" = [{ "stats" = { "现金" = 48 }, "heat" = 1 }] }
-failure = { "text" = "掮客要求出示原始通知，话术没能填补这个缺口；你支付撤场费用，并留下了明显印象。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 25 }, "heat" = 5 }] }
-
+cost = { "spirituality" = 0 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["欺骗", "观察", "谋划"], "cluster" = "错误8·抢先成交", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "买家主动补全了你的说辞，仓促接受价格；你体会到欲望怎样替谎言铺路。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "买家要求见到竞争者，你的故事在这个细节上露出缝隙。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
 
 [[events.choices]]
-text = "保留线索并支付普通调查费用"
-cost = { "cash" = 12 }
-success = { "text" = "你暂时停止超凡干预，留下现有记录并结清调查费用；尚未解决的问题仍需另寻办法。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
 
+[[events]]
+id = "error-7-p1"
+title = "空白中的密码"
+text = "一页账册留下规则的空白，数字却与表面日期不相配。字距、墨色和笔压都保存着线索。"
+category = "实践"
+pathway = "error"
+sequence = 7
+condition = { "beyonder" = true }
+cooldown_days = 7
+
+[[events.choices]]
+text = "比较空白与数字，推导真正的编码"
+requires = { "abilities_any" = ["线索解密"] }
+cost = { "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["解密", "推理", "研究"], "cluster" = "错误7·空白中的密码", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "重复的空白成为分组标记，你还原了纸上被隐藏的讯息。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "新页推翻了最初的分组，你据此重新建立密码结构。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把解密学者视为自己的全部人生，舍弃原有身份与牵挂"
+facts = [{ "tags" = ["表演"], "contexts" = ["错误7：将角色当作全部自我"], "cluster" = "错误7·空白中的密码", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把这次角色体验当作全部自我，原有的记忆与关系被你主动放到一旁，魔药的冲动占据了生活。", "effects" = [{ "stats" = { "沉溺" = 5 } }] }
+
+[[events.choices]]
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "error-7-p2"
+title = "反复出现的梦"
+text = "委托人每次讲述梦境，都会略去同一扇窗。床边的草图和清醒时的习惯提供了互相照应的细节。"
+category = "实践"
+pathway = "error"
+sequence = 7
+condition = { "beyonder" = true }
+cooldown_days = 7
+
+[[events.choices]]
+text = "把梦境与现实线索作为同一课题解析"
+requires = { "abilities_any" = ["线索解密"] }
+cost = { "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["解密", "推理", "研究"], "cluster" = "错误7·反复出现的梦", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "窗口对应着被隐去的经历，你从碎片中重建了梦境的含义。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "现实线索与梦中顺序相反，你找到新的问题并继续研究。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把解密学者视为自己的全部人生，舍弃原有身份与牵挂"
+facts = [{ "tags" = ["表演"], "contexts" = ["错误7：将角色当作全部自我"], "cluster" = "错误7·反复出现的梦", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把这次角色体验当作全部自我，原有的记忆与关系被你主动放到一旁，魔药的冲动占据了生活。", "effects" = [{ "stats" = { "沉溺" = 5 } }] }
+
+[[events.choices]]
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "error-7-p3"
+title = "重复的脚步"
+text = "追踪者借幻象掩饰方位，墙上的影子与地面声响却有微小错位。"
+category = "实践"
+pathway = "error"
+sequence = 7
+condition = { "beyonder" = true }
+cooldown_days = 7
+
+[[events.choices]]
+text = "结合直觉与细微痕迹，解析幻象中的方位"
+requires = { "abilities_any" = ["线索解密"] }
+cost = { "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["解密", "推理", "研究"], "cluster" = "错误7·重复的脚步", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "声影错位暴露了真实位置，你循推导绕到追踪者侧面。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "幻象中途变换，你保留已识别的规律，改从新的痕迹继续解析。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把解密学者视为自己的全部人生，舍弃原有身份与牵挂"
+facts = [{ "tags" = ["表演"], "contexts" = ["错误7：将角色当作全部自我"], "cluster" = "错误7·重复的脚步", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把这次角色体验当作全部自我，原有的记忆与关系被你主动放到一旁，魔药的冲动占据了生活。", "effects" = [{ "stats" = { "沉溺" = 5 } }] }
+
+[[events.choices]]
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
 
 [[events]]
 id = "error-7-a1-use"
-title = "遗产目录的折页"
-text = "旧书摊的一页目录把雅各灰匣、索罗亚斯德旧钟与三份份额记在不同栏里。纸边藏有公开可查的日期，足以检验暗语，并指向几份仪式与封存记录。解开目录只会给出下一步入口；那些高位存在不会因为一页纸就把材料交给你。"
+title = "空白中的密码"
+text = "一页账册留下规则的空白，数字却与表面日期不相配。字距、墨色和笔压都保存着线索。"
 category = "行动"
 pathway = "error"
 sequence = 7
 condition = { "abilities_any" = ["线索解密"] }
-locations = []
+cooldown_days = 0
 action = "定向调查"
-cooldown_days = 3
 
 [[events.choices]]
-text = "依日期解密目录并逐项记录来源"
+text = "比较空白与数字，推导真正的编码"
 requires = { "abilities_any" = ["线索解密"] }
 cost = { "spirituality" = 5 }
-check = { "main" = "学识", "difficulty" = 40 }
-success = { "text" = "你辨出了目录的分类法，得到材料、仪式与争夺项目的入口；具名物品仍在各自持有者手中。", "effects" = [{ "unlock_projects" = ["error-5-ritual", "error-4-ritual", "error-3-ritual", "error-2-ritual", "error-1-ritual", "error-4-search", "error-3-search", "error-2-search", "error-1-search", "error-throne", "error-apotheosis", "error-region", "error-window-renewal"], "knowledge" = { "error-6" = "残缺", "error-5" = "残缺" }, "clues" = ["错误遗产目录：入口不是取得证明"] }] }
-failure = { "text" = "独立日期否定了这次译法，目录没有变成可用地址；你记下反证，损失了一次抄录费用。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 25 }, "heat" = 5 }] }
-
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["解密", "推理", "研究"], "cluster" = "错误7·空白中的密码", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "重复的空白成为分组标记，你还原了纸上被隐藏的讯息。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "新页推翻了最初的分组，你据此重新建立密码结构。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
 
 [[events.choices]]
-text = "保留线索并支付普通调查费用"
-cost = { "cash" = 12 }
-success = { "text" = "你暂时停止超凡干预，留下现有记录并结清调查费用；尚未解决的问题仍需另寻办法。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
 
+[[events]]
+id = "error-6-p1"
+title = "偷走逃生手段"
+text = "对手准备穿过门板脱离战斗，你已观察到他施术时的变化，双方相距不到五十米。"
+category = "实践"
+pathway = "error"
+sequence = 6
+condition = { "beyonder" = true }
+cooldown_days = 7
+
+[[events.choices]]
+text = "窃取穿门能力，用它进入侧面的房间"
+requires = { "abilities_any" = ["能力窃取"] }
+cost = { "spirituality" = 5 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["观察", "窃取", "谋划"], "cluster" = "错误6·偷走逃生手段", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "穿门能力被你夺走，你熟练穿过门板取得有利位置；力量在随后十分钟内供你使用。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "目标身上的光彩交错，所需能力被隐藏在其他变化中，这次窃取落空。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把盗火人视为自己的全部人生，舍弃原有身份与牵挂"
+facts = [{ "tags" = ["表演"], "contexts" = ["错误6：将角色当作全部自我"], "cluster" = "错误6·偷走逃生手段", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把这次角色体验当作全部自我，原有的记忆与关系被你主动放到一旁，魔药的冲动占据了生活。", "effects" = [{ "stats" = { "沉溺" = 5 } }] }
+
+[[events.choices]]
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "error-6-p2"
+title = "火从何来"
+text = "灯火熄灭，远处炉膛仍有火苗。守门人的钥匙和一件危险物品也处于五十米范围内。"
+category = "实践"
+pathway = "error"
+sequence = 6
+condition = { "beyonder" = true }
+cooldown_days = 7
+
+[[events.choices]]
+text = "隔空窃来火焰照明，再转移钥匙"
+requires = { "abilities_any" = ["能力窃取"] }
+cost = { "spirituality" = 5 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["观察", "窃取", "谋划"], "cluster" = "错误6·火从何来", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "火焰在近处燃起，钥匙悄然落入你手中；原有的守门优势被你改成通路。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "钥匙被及时收入受保护的容器，你带着已经窃来的火光寻找另一处入口。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把盗火人视为自己的全部人生，舍弃原有身份与牵挂"
+facts = [{ "tags" = ["表演"], "contexts" = ["错误6：将角色当作全部自我"], "cluster" = "错误6·火从何来", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把这次角色体验当作全部自我，原有的记忆与关系被你主动放到一旁，魔药的冲动占据了生活。", "effects" = [{ "stats" = { "沉溺" = 5 } }] }
+
+[[events.choices]]
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "error-6-p3"
+title = "强者的术式"
+text = "一位更高序列的敌人展示了强力术式。你从此前交锋中掌握了它的表现，准备冒险夺取。"
+category = "实践"
+pathway = "error"
+sequence = 6
+condition = { "beyonder" = true }
+cooldown_days = 7
+
+[[events.choices]]
+text = "辨认术式对应的光彩，窃来后改变攻击方向"
+requires = { "abilities_any" = ["能力窃取"] }
+cost = { "spirituality" = 5 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["观察", "窃取", "谋划"], "cluster" = "错误6·强者的术式", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "你抓住了高位力量的一个瞬间，将窃来的能力用于自己的战术。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "高位目标抵住窃取，暴露的位置让你承受反击；失败促使你重新研究施术节奏。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把盗火人视为自己的全部人生，舍弃原有身份与牵挂"
+facts = [{ "tags" = ["表演"], "contexts" = ["错误6：将角色当作全部自我"], "cluster" = "错误6·强者的术式", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把这次角色体验当作全部自我，原有的记忆与关系被你主动放到一旁，魔药的冲动占据了生活。", "effects" = [{ "stats" = { "沉溺" = 5 } }] }
+
+[[events.choices]]
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
 
 [[events]]
 id = "error-6-a1-use"
-title = "偷盗者的保险箱"
-text = "一名低序列偷盗者正用异常灵巧的指法取回自己的暗箱，箱里有受害人托你寻找的票据。你能窃取的对象已经明确，就是错误序列九的实物窃取能力。行动只容许一次立即试用；偷来指法不会让整个保险箱或对方的特性凭空归你。"
+title = "偷走逃生手段"
+text = "对手准备穿过门板脱离战斗，你已观察到他施术时的变化，双方相距不到五十米。"
 category = "行动"
 pathway = "error"
 sequence = 6
 condition = { "abilities_any" = ["能力窃取"] }
-locations = []
+cooldown_days = 0
 action = "定向调查"
-cooldown_days = 3
 
 [[events.choices]]
-text = "盗取实物窃取能力并立即取出票据"
+text = "窃取穿门能力，用它进入侧面的房间"
 requires = { "abilities_any" = ["能力窃取"] }
 cost = { "spirituality" = 5 }
-check = { "main" = "察觉", "difficulty" = 40 }
-success = { "text" = "你借错误九的指法取出票据，完成一次即时使用后停止借力；受害人支付了预先约定的报酬。", "effects" = [{ "stats" = { "现金" = 60 }, "heat" = 2 }] }
-failure = { "text" = "对方及时遮住了动作，能力窃取失败，没有借来技能或取出票据；暗箱随他一起离开。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 25 }, "heat" = 5 }] }
-
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["观察", "窃取", "谋划"], "cluster" = "错误6·偷走逃生手段", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "穿门能力被你夺走，你熟练穿过门板取得有利位置；力量在随后十分钟内供你使用。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "目标身上的光彩交错，所需能力被隐藏在其他变化中，这次窃取落空。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
 
 [[events.choices]]
-text = "保留线索并支付普通调查费用"
-cost = { "cash" = 12 }
-success = { "text" = "你暂时停止超凡干预，留下现有记录并结清调查费用；尚未解决的问题仍需另寻办法。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
 
+[[events]]
+id = "error-5-p1"
+title = "将要发出的警报"
+text = "看守准备呼喊你的所在，旁边的传声管通向另一条走廊。你能在声音发出前偷走这个念头。"
+category = "实践"
+pathway = "error"
+sequence = 5
+condition = { "beyonder" = true }
+cooldown_days = 7
+
+[[events.choices]]
+text = "窃走呼喊意图，向另一条走廊喊出警报"
+requires = { "abilities_any" = ["意图窃取"] }
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["窃取", "操纵心智", "确认自我"], "cluster" = "错误5·将要发出的警报", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "看守短暂呆滞，你完成他的呼喊动作，将声源变成自己安排的误导。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "呼喊抢先响起，你改换路线，重新辨认即将付诸动作的念头。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把窃梦家视为自己的全部人生，舍弃原有身份与牵挂"
+facts = [{ "tags" = ["表演"], "contexts" = ["错误5：将角色当作全部自我"], "cluster" = "错误5·将要发出的警报", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把这次角色体验当作全部自我，原有的记忆与关系被你主动放到一旁，魔药的冲动占据了生活。", "effects" = [{ "stats" = { "沉溺" = 5 } }] }
+
+[[events.choices]]
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "error-5-p2"
+title = "梦想的重量"
+text = "一个人靠某个理想支撑每一天的生活，也把相关经历反复讲给你听。那幅内在图景已成为清晰的目标。"
+category = "实践"
+pathway = "error"
+sequence = 5
+condition = { "beyonder" = true }
+cooldown_days = 7
+
+[[events.choices]]
+text = "窃取理想和相关记忆，体会其对行动的牵引"
+requires = { "abilities_any" = ["意图窃取"] }
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["窃取", "操纵心智", "确认自我"], "cluster" = "错误5·梦想的重量", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "理想与记忆离开原主，你感到它们的吸引，同时辨明自己原本追求的事。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "目标强烈的精神反应扰乱了窃取，你借此认识到理想与行动联系得有多深。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把窃梦家视为自己的全部人生，舍弃原有身份与牵挂"
+facts = [{ "tags" = ["表演"], "contexts" = ["错误5：将角色当作全部自我"], "cluster" = "错误5·梦想的重量", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把这次角色体验当作全部自我，原有的记忆与关系被你主动放到一旁，魔药的冲动占据了生活。", "effects" = [{ "stats" = { "沉溺" = 5 } }] }
+
+[[events.choices]]
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "error-5-p3"
+title = "被收藏的梦"
+text = "你获得了接触梦境的机会，梦里反复出现同一段离别。醒来的人仍把梦的情绪带进日常。"
+category = "实践"
+pathway = "error"
+sequence = 5
+condition = { "beyonder" = true }
+cooldown_days = 7
+
+[[events.choices]]
+text = "窃走这段梦，辨认梦中愿望与自己的愿望"
+requires = { "abilities_any" = ["意图窃取"] }
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["窃取", "操纵心智", "确认自我"], "cluster" = "错误5·被收藏的梦", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "离别之梦成为你的收藏，你体会到梦境如何影响一个人的选择，并保持对自身愿望的认识。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "梦境在接触时破碎，你辨认残片，继续寻找其中最稳定的愿望。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把窃梦家视为自己的全部人生，舍弃原有身份与牵挂"
+facts = [{ "tags" = ["表演"], "contexts" = ["错误5：将角色当作全部自我"], "cluster" = "错误5·被收藏的梦", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把这次角色体验当作全部自我，原有的记忆与关系被你主动放到一旁，魔药的冲动占据了生活。", "effects" = [{ "stats" = { "沉溺" = 5 } }] }
+
+[[events.choices]]
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
 
 [[events]]
 id = "error-5-a1-use"
-title = "尚未说出口的名字"
-text = "传令员将要喊出你的假名，廊外的搜查者会随即转身。你可以窃取这一呼喊意图，却要由自己喊出相同的名字。附近一条传声管通向空院，足以承担这个动作；声源能否误导追踪者仍需判断，也不会抹去此前已经留下的线索。"
+title = "将要发出的警报"
+text = "看守准备呼喊你的所在，旁边的传声管通向另一条走廊。你能在声音发出前偷走这个念头。"
 category = "行动"
 pathway = "error"
 sequence = 5
 condition = { "abilities_any" = ["意图窃取"] }
-locations = []
+cooldown_days = 0
 action = "定向调查"
-cooldown_days = 3
 
 [[events.choices]]
-text = "窃取呼喊意图并向传声管喊出"
+text = "窃走呼喊意图，向另一条走廊喊出警报"
 requires = { "abilities_any" = ["意图窃取"] }
 cost = { "spirituality" = 10 }
-check = { "main" = "意志", "difficulty" = 60 }
-success = { "text" = "传令员短暂茫然，你向空院喊出那个名字，完成代行动；追踪者误判方向，眼前暴露有所降低。", "effects" = [{ "heat" = -12, "stats" = { "疲劳" = 4 } }] }
-failure = { "text" = "意图窃取没能赶在呼喊前完成，你没有获得可储存的念头；传令员继续报出位置，追查逼近。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 25 }, "heat" = 5 }] }
-
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["窃取", "操纵心智", "确认自我"], "cluster" = "错误5·将要发出的警报", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "看守短暂呆滞，你完成他的呼喊动作，将声源变成自己安排的误导。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "呼喊抢先响起，你改换路线，重新辨认即将付诸动作的念头。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
 
 [[events.choices]]
-text = "保留线索并支付普通调查费用"
-cost = { "cash" = 12 }
-success = { "text" = "你暂时停止超凡干预，留下现有记录并结清调查费用；尚未解决的问题仍需另寻办法。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
 
+[[events]]
+id = "error-4-p1"
+title = "借来的耳目"
+text = "你以初步寄生藏在一名旅人身上。他从街道走进热闹的店铺，听到的每一句话都进入你的感知。"
+category = "实践"
+pathway = "error"
+sequence = 4
+condition = { "beyonder" = true }
+cooldown_days = 7
+
+[[events.choices]]
+text = "随宿主生活，借感官确认周围线索"
+requires = { "abilities_any" = ["寄生联系"] }
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["寄生", "观察", "确认自我"], "cluster" = "错误4·借来的耳目", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "旅人的日常成为你的藏身处，你同时体会到借宿主恢复的力量和他的生活节奏。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "宿主疲惫的感官使线索模糊，你调整观察方式，重新适应这具身体。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把寄生者视为自己的全部人生，舍弃原有身份与牵挂"
+facts = [{ "tags" = ["表演"], "contexts" = ["错误4：将角色当作全部自我"], "cluster" = "错误4·借来的耳目", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把这次角色体验当作全部自我，原有的记忆与关系被你主动放到一旁，魔药的冲动占据了生活。", "effects" = [{ "stats" = { "沉溺" = 5 } }] }
+
+[[events.choices]]
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "error-4-p2"
+title = "身体的主人"
+text = "深层寄生让宿主的意图向你展开，你可以接管行动。熟悉的口头禅开始在你的思绪里出现。"
+category = "实践"
+pathway = "error"
+sequence = 4
+condition = { "beyonder" = true }
+cooldown_days = 7
+
+[[events.choices]]
+text = "监听意图并接管动作，同时辨认宿主习惯的影响"
+requires = { "abilities_any" = ["寄生联系"] }
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["寄生", "观察", "确认自我"], "cluster" = "错误4·身体的主人", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "身体按你的意志行动；你识别出宿主的习惯，并以自己的记忆维持内在身份。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "身体本能与安排冲突，你重新协调动作，体会寄生双方的相互影响。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把寄生者视为自己的全部人生，舍弃原有身份与牵挂"
+facts = [{ "tags" = ["表演"], "contexts" = ["错误4：将角色当作全部自我"], "cluster" = "错误4·身体的主人", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把这次角色体验当作全部自我，原有的记忆与关系被你主动放到一旁，魔药的冲动占据了生活。", "effects" = [{ "stats" = { "沉溺" = 5 } }] }
+
+[[events.choices]]
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "error-4-p3"
+title = "另一处生活"
+text = "你已熟悉宿主的身体，准备在更深的消化中尝试分出时之虫，让自身在另一处延续活动。"
+category = "实践"
+pathway = "error"
+sequence = 4
+condition = { "beyonder" = true }
+cooldown_days = 7
+
+[[events.choices]]
+text = "观察宿主生活，练习分离时之虫并维持自我联系"
+requires = { "abilities_any" = ["寄生联系"] }
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["寄生", "观察", "确认自我"], "cluster" = "错误4·另一处生活", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "分离与寄生的练习让你更清楚地认识多个行动位置和同一自我的关系。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "分离带来的精神负担使练习中止，你在宿主的日常中重新聚拢意识。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把寄生者视为自己的全部人生，舍弃原有身份与牵挂"
+facts = [{ "tags" = ["表演"], "contexts" = ["错误4：将角色当作全部自我"], "cluster" = "错误4·另一处生活", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把这次角色体验当作全部自我，原有的记忆与关系被你主动放到一旁，魔药的冲动占据了生活。", "effects" = [{ "stats" = { "沉溺" = 5 } }] }
+
+[[events.choices]]
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
 
 [[events]]
 id = "error-4-a1-use"
-title = "信使的窗边"
-text = "信使只答应让你借耳目经过一扇窗口，并约定抵达巷口便解除联系。他说话时停顿很长，未说出口的部分并不属于浅层寄生能够听见的范围。你将以一个临时宿主完成这次调查，若把他的身体当成备用人生，约定便会失去意义。"
+title = "借来的耳目"
+text = "你以初步寄生藏在一名旅人身上。他从街道走进热闹的店铺，听到的每一句话都进入你的感知。"
 category = "行动"
 pathway = "error"
 sequence = 4
 condition = { "abilities_any" = ["寄生联系"] }
-locations = []
+cooldown_days = 0
 action = "定向调查"
-cooldown_days = 3
 
 [[events.choices]]
-text = "建立浅层寄生并按约在巷口退出"
+text = "随宿主生活，借感官确认周围线索"
 requires = { "abilities_any" = ["寄生联系"] }
 cost = { "spirituality" = 10 }
-check = { "main" = "意志", "difficulty" = 60 }
-success = { "text" = "你通过信使实际听见的声音取得了路线线索，按约解除联系；对他的借用没有生成第二份特性。", "effects" = [{ "clues" = ["窗口交接：真实耳目所得"], "heat" = -6, "stats" = { "疲劳" = 5 } }] }
-failure = { "text" = "联系未能稳定建立，你没有听见任何隐秘心声；信使仍须获得补偿，你承担了额外精神负担。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 80 }, "heat" = 5 }] }
-
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["寄生", "观察", "确认自我"], "cluster" = "错误4·借来的耳目", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "旅人的日常成为你的藏身处，你同时体会到借宿主恢复的力量和他的生活节奏。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "宿主疲惫的感官使线索模糊，你调整观察方式，重新适应这具身体。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
 
 [[events.choices]]
-text = "保留线索并支付普通调查费用"
-cost = { "cash" = 12 }
-success = { "text" = "你暂时停止超凡干预，留下现有记录并结清调查费用；尚未解决的问题仍需另寻办法。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
 
+[[events]]
+id = "error-3-p1"
+title = "被规则误认"
+text = "封锁依赖对进入者的判定，你已经找到判断中的缝隙。对手正确信封锁会按预期生效。"
+category = "实践"
+pathway = "error"
+sequence = 3
+condition = { "beyonder" = true }
+cooldown_days = 7
+
+[[events.choices]]
+text = "欺瞒判定，让封锁把你的行动识别为另一种情况"
+requires = { "abilities_any" = ["规则欺瞒"] }
+cost = { "spirituality" = 10 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["欺骗", "利用漏洞", "谋划"], "cluster" = "错误3·被规则误认", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "规则沿错误的判断运行，你从对手预料之外的位置接近。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "对手的额外布置改变了判断条件，你从新反应中抓住另一处弱点。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把欺瞒导师视为自己的全部人生，舍弃原有身份与牵挂"
+facts = [{ "tags" = ["表演"], "contexts" = ["错误3：将角色当作全部自我"], "cluster" = "错误3·被规则误认", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把这次角色体验当作全部自我，原有的记忆与关系被你主动放到一旁，魔药的冲动占据了生活。", "effects" = [{ "stats" = { "沉溺" = 5 } }] }
+
+[[events.choices]]
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "error-3-p2"
+title = "连锁的误判"
+text = "几名追踪者彼此传递判断，任何一人的结论都会成为其他人的前提。"
+category = "实践"
+pathway = "error"
+sequence = 3
+condition = { "beyonder" = true }
+cooldown_days = 7
+
+[[events.choices]]
+text = "布置第一处误导，引导后续判断沿同一漏洞扩散"
+requires = { "abilities_any" = ["规则欺瞒"] }
+cost = { "spirituality" = 10 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["欺骗", "利用漏洞", "谋划"], "cluster" = "错误3·连锁的误判", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "一个错误被当作依据反复传递，整个追踪方向按你的布置偏转。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "有人回看原始线索，连锁误判在中途停住；你观察到最薄弱的环节。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把欺瞒导师视为自己的全部人生，舍弃原有身份与牵挂"
+facts = [{ "tags" = ["表演"], "contexts" = ["错误3：将角色当作全部自我"], "cluster" = "错误3·连锁的误判", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把这次角色体验当作全部自我，原有的记忆与关系被你主动放到一旁，魔药的冲动占据了生活。", "effects" = [{ "stats" = { "沉溺" = 5 } }] }
+
+[[events.choices]]
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "error-3-p3"
+title = "自然的例外"
+text = "敌人的术式依赖某种自然规则发挥效用，你通过观察掌握了规则被调用的时刻。"
+category = "实践"
+pathway = "error"
+sequence = 3
+condition = { "beyonder" = true }
+cooldown_days = 7
+
+[[events.choices]]
+text = "抓住术式依赖的判断，欺诈自然规则"
+requires = { "abilities_any" = ["规则欺瞒"] }
+cost = { "spirituality" = 10 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["欺骗", "利用漏洞", "谋划"], "cluster" = "错误3·自然的例外", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "术式在关键时刻按错误关系运行，对手的优势成为你安排后续行动的契机。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "敌人改变了术式的使用方式，你继续分析规则与效果之间的联系。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把欺瞒导师视为自己的全部人生，舍弃原有身份与牵挂"
+facts = [{ "tags" = ["表演"], "contexts" = ["错误3：将角色当作全部自我"], "cluster" = "错误3·自然的例外", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把这次角色体验当作全部自我，原有的记忆与关系被你主动放到一旁，魔药的冲动占据了生活。", "effects" = [{ "stats" = { "沉溺" = 5 } }] }
+
+[[events.choices]]
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
 
 [[events]]
 id = "error-3-a1-use"
-title = "登记机的矛盾"
-text = "旧登记机把交回号码牌的人算作已经离开，却又把正在领取退押款的人算作仍在场。你拿到两种记录，确认它们确会同时生效。你可以在这处具体漏洞上欺瞒追查，让同一个名字暂时失去位置；这并不是所有封锁从此对你失效。"
+title = "被规则误认"
+text = "封锁依赖对进入者的判定，你已经找到判断中的缝隙。对手正确信封锁会按预期生效。"
 category = "行动"
 pathway = "error"
 sequence = 3
 condition = { "abilities_any" = ["规则欺瞒"] }
-locations = []
+cooldown_days = 0
 action = "定向调查"
-cooldown_days = 3
 
 [[events.choices]]
-text = "利用交还矛盾误导当前追查"
+text = "欺瞒判定，让封锁把你的行动识别为另一种情况"
 requires = { "abilities_any" = ["规则欺瞒"] }
 cost = { "spirituality" = 10 }
-check = { "main" = "学识", "difficulty" = 60 }
-success = { "text" = "登记机把你的去向分配到两个不相容的位置，追查短暂偏离；真实身份与既往记录都没有消失。", "effects" = [{ "heat" = -15, "stats" = { "疲劳" = 6 } }] }
-failure = { "text" = "规则的内层校验识别了矛盾，欺瞒没有生效；你留下新的异常记录，需要承担额外盘查。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 80 }, "heat" = 5 }] }
-
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["欺骗", "利用漏洞", "谋划"], "cluster" = "错误3·被规则误认", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "规则沿错误的判断运行，你从对手预料之外的位置接近。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "对手的额外布置改变了判断条件，你从新反应中抓住另一处弱点。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
 
 [[events.choices]]
-text = "保留线索并支付普通调查费用"
-cost = { "cash" = 12 }
-success = { "text" = "你暂时停止超凡干预，留下现有记录并结清调查费用；尚未解决的问题仍需另寻办法。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
 
+[[events]]
+id = "error-2-p1"
+title = "走进另一种人生"
+text = "目标的身份连接着工作、家庭和未完成的事务。你准备窃取这条命运，从内部取代其位置。"
+category = "实践"
+pathway = "error"
+sequence = 2
+condition = { "beyonder" = true }
+cooldown_days = 7
+
+[[events.choices]]
+text = "窃取命运与身份，以原主身份进入关系圈"
+requires = { "abilities_any" = ["命运窃换"] }
+cost = { "spirituality" = 20 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["窃取", "伪装", "确认自我"], "cluster" = "错误2·走进另一种人生", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "周围的人沿既有关系接纳你，原主逐渐失去与现实的关联；那些关系也将新的遭遇带向你。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "目标的命运牵连引发冲突，你辨清反噬来源后重新筹备。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把命运木马视为自己的全部人生，舍弃原有身份与牵挂"
+facts = [{ "tags" = ["表演"], "contexts" = ["错误2：将角色当作全部自我"], "cluster" = "错误2·走进另一种人生", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把这次角色体验当作全部自我，原有的记忆与关系被你主动放到一旁，魔药的冲动占据了生活。", "effects" = [{ "stats" = { "沉溺" = 5 } }] }
+
+[[events.choices]]
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "error-2-p2"
+title = "接来的灾祸"
+text = "一场即将到来的遭遇正指向你，另一人的未来呈现不同走向。命运的交换可以改变承受者。"
+category = "实践"
+pathway = "error"
+sequence = 2
+condition = { "beyonder" = true }
+cooldown_days = 7
+
+[[events.choices]]
+text = "把目标后续命运接到自身，交出自己较短的未来"
+requires = { "abilities_any" = ["命运窃换"] }
+cost = { "spirituality" = 20 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["窃取", "伪装", "确认自我"], "cluster" = "错误2·接来的灾祸", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "两段未来交换了归属，你承接新的福祸，并继续推进自己的目的。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "命运的牵连比预期复杂，交换受阻；你循波动寻找真正的接点。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把命运木马视为自己的全部人生，舍弃原有身份与牵挂"
+facts = [{ "tags" = ["表演"], "contexts" = ["错误2：将角色当作全部自我"], "cluster" = "错误2·接来的灾祸", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把这次角色体验当作全部自我，原有的记忆与关系被你主动放到一旁，魔药的冲动占据了生活。", "effects" = [{ "stats" = { "沉溺" = 5 } }] }
+
+[[events.choices]]
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "error-2-p3"
+title = "木马里的目光"
+text = "已被你取代的身份引来旧相识。熟悉的经历与原主的自我认知一同冲击你的判断。"
+category = "实践"
+pathway = "error"
+sequence = 2
+condition = { "beyonder" = true }
+cooldown_days = 7
+
+[[events.choices]]
+text = "以被窃身份应对旧相识，同时保持自己的目的"
+requires = { "abilities_any" = ["命运窃换"] }
+cost = { "spirituality" = 20 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["窃取", "伪装", "确认自我"], "cluster" = "错误2·木马里的目光", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "对方把你当作记忆中的人；你承接这段关系，也辨清内在两种认知的来源。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "旧相识的反应暴露了身份中的空缺，你在压力下重新聚拢自我。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把命运木马视为自己的全部人生，舍弃原有身份与牵挂"
+facts = [{ "tags" = ["表演"], "contexts" = ["错误2：将角色当作全部自我"], "cluster" = "错误2·木马里的目光", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把这次角色体验当作全部自我，原有的记忆与关系被你主动放到一旁，魔药的冲动占据了生活。", "effects" = [{ "stats" = { "沉溺" = 5 } }] }
+
+[[events.choices]]
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
 
 [[events]]
 id = "error-2-a1-use"
-title = "交接处的空位"
-text = "一名被追踪的保管者同意让你暂借其命运位置，条件是完成一轮交接便归还。你会获得他在这条关系中的通行资格，也会面对追踪者认出的那个人。桌上的封存物仍属原主；这次命运替代只解决接近交接记录的机会，不复制任何资源。"
+title = "走进另一种人生"
+text = "目标的身份连接着工作、家庭和未完成的事务。你准备窃取这条命运，从内部取代其位置。"
 category = "行动"
 pathway = "error"
 sequence = 2
 condition = { "abilities_any" = ["命运窃换"] }
-locations = []
+cooldown_days = 0
 action = "定向调查"
-cooldown_days = 3
 
 [[events.choices]]
-text = "暂借保管者命运并完成交接后归还"
+text = "窃取命运与身份，以原主身份进入关系圈"
 requires = { "abilities_any" = ["命运窃换"] }
 cost = { "spirituality" = 20 }
-check = { "main" = "意志", "difficulty" = 80 }
-success = { "text" = "你承接查验，看到了记录，随即归还命运；原主重新站回关系位置，你带走的只有一次真实见证。", "effects" = [{ "clues" = ["命运交接：追踪沿原主体关系传播"], "stats" = { "人性" = 1 }, "heat" = 3 }] }
-failure = { "text" = "替位被高位追踪识破，没有取得通行资格；你保住本名退出，追踪却已记下新的介入者。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 80 }, "heat" = 5 }] }
-
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["窃取", "伪装", "确认自我"], "cluster" = "错误2·走进另一种人生", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "周围的人沿既有关系接纳你，原主逐渐失去与现实的关联；那些关系也将新的遭遇带向你。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "目标的命运牵连引发冲突，你辨清反噬来源后重新筹备。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
 
 [[events.choices]]
-text = "保留线索并支付普通调查费用"
-cost = { "cash" = 12 }
-success = { "text" = "你暂时停止超凡干预，留下现有记录并结清调查费用；尚未解决的问题仍需另寻办法。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
 
+[[events]]
+id = "error-1-p1"
+title = "被偷走的时限"
+text = "限时封锁仍在维持，外侧的行动者必须等待它结束。你感知到维持时间中的可乘之隙。"
+category = "实践"
+pathway = "error"
+sequence = 1
+condition = { "beyonder" = true }
+cooldown_days = 7
+
+[[events.choices]]
+text = "加速封锁的时间流逝，窃走剩余时限"
+requires = { "abilities_any" = ["时间窃取"] }
+cost = { "spirituality" = 20 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["窃取", "利用漏洞", "确认自我"], "cluster" = "错误1·被偷走的时限", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "封锁提前消散，等待转成行动机会；你掌握了持续时间与效果之间的缝隙。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "对方的高位力量干扰了时间变化，你承受灵性消耗并重新寻找接点。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把时之虫视为自己的全部人生，舍弃原有身份与牵挂"
+facts = [{ "tags" = ["表演"], "contexts" = ["错误1：将角色当作全部自我"], "cluster" = "错误1·被偷走的时限", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把这次角色体验当作全部自我，原有的记忆与关系被你主动放到一旁，魔药的冲动占据了生活。", "effects" = [{ "stats" = { "沉溺" = 5 } }] }
+
+[[events.choices]]
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "error-1-p2"
+title = "寿命的刻度"
+text = "目标以悠长生命为底气与你对峙。你能够窃走的是他尚可存活的岁月。"
+category = "实践"
+pathway = "error"
+sequence = 1
+condition = { "beyonder" = true }
+cooldown_days = 7
+
+[[events.choices]]
+text = "偷取存活时间，观察衰老如何显现"
+requires = { "abilities_any" = ["时间窃取"] }
+cost = { "spirituality" = 20 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["窃取", "利用漏洞", "确认自我"], "cluster" = "错误1·寿命的刻度", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "目标的剩余寿命缩短，衰老在身体上呈现；你体会到时间被夺走后留下的缺口。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "目标抵住了窃取，时间的反冲让你重新稳定自身节奏。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把时之虫视为自己的全部人生，舍弃原有身份与牵挂"
+facts = [{ "tags" = ["表演"], "contexts" = ["错误1：将角色当作全部自我"], "cluster" = "错误1·寿命的刻度", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把这次角色体验当作全部自我，原有的记忆与关系被你主动放到一旁，魔药的冲动占据了生活。", "effects" = [{ "stats" = { "沉溺" = 5 } }] }
+
+[[events.choices]]
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "error-1-p3"
+title = "多个位置的此刻"
+text = "你已分出序列二分身，两个行动位置面对不同的时间变化。过去的现场可被石钟投出的画面重现。"
+category = "实践"
+pathway = "error"
+sequence = 1
+condition = { "beyonder" = true }
+cooldown_days = 7
+
+[[events.choices]]
+text = "呈现近期历史，让本体与分身协同窃取追踪时限"
+requires = { "abilities_any" = ["时间窃取"] }
+cost = { "spirituality" = 20 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["窃取", "利用漏洞", "确认自我"], "cluster" = "错误1·多个位置的此刻", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "历史画面揭示追踪开始的时刻，两处行动合成同一安排；你保持着分身与本体之间连续的自我。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "追踪中的隐秘使画面残缺，你在两个位置核对线索，继续维持意识联系。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把时之虫视为自己的全部人生，舍弃原有身份与牵挂"
+facts = [{ "tags" = ["表演"], "contexts" = ["错误1：将角色当作全部自我"], "cluster" = "错误1·多个位置的此刻", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把这次角色体验当作全部自我，原有的记忆与关系被你主动放到一旁，魔药的冲动占据了生活。", "effects" = [{ "stats" = { "沉溺" = 5 } }] }
+
+[[events.choices]]
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
 
 [[events]]
 id = "error-1-a1-use"
-title = "封锁最后一息"
-text = "临时封锁将在钟摆到点时合拢，几名搬运者仍困在外侧。你能够盗走的是这次封锁剩余的持续时间，让它提前结束；墙上的日历与其他街区的钟不会因此改变。独立见证人已经记下开始时刻，事后仍会要求你承担真实发生的风险。"
+title = "被偷走的时限"
+text = "限时封锁仍在维持，外侧的行动者必须等待它结束。你感知到维持时间中的可乘之隙。"
 category = "行动"
 pathway = "error"
 sequence = 1
 condition = { "abilities_any" = ["时间窃取"] }
-locations = []
+cooldown_days = 0
 action = "定向调查"
-cooldown_days = 3
 
 [[events.choices]]
-text = "窃取封锁余时并核对真实顺序"
+text = "加速封锁的时间流逝，窃走剩余时限"
 requires = { "abilities_any" = ["时间窃取"] }
 cost = { "spirituality" = 20 }
-check = { "main" = "意志", "difficulty" = 80 }
-success = { "text" = "封锁提前结束，搬运者穿过出口；你在见证记录上保留原始日期，这次救援没有重写过去。", "effects" = [{ "stats" = { "人性" = 1 }, "heat" = -10, "region_state" = { "秩序" = 1 } }] }
-failure = { "text" = "目标的高位保护抵住了窃取，时间没有按你的意图改变；搬运者改道，你承担了暴露与灵性损耗。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 80 }, "heat" = 5 }] }
-
-
-[[events.choices]]
-text = "保留线索并支付普通调查费用"
-cost = { "cash" = 12 }
-success = { "text" = "你暂时停止超凡干预，留下现有记录并结清调查费用；尚未解决的问题仍需另寻办法。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
-
-
-[[events]]
-id = "error-0-a1-use"
-title = "回应错投的祈求"
-text = "街区居民的求救在两个已经损坏的仪式指向之间反复错投，回应迟迟没有抵达。你能以错误权柄修补这一处矛盾，也能借它临时替代封锁对居民的判定。两个方案都只涉及眼前的指向与通行，不产生信众人数，也不转移其他神灵的唯一性。"
-category = "行动"
-pathway = "error"
-sequence = 0
-condition = { "abilities_any" = ["错误权柄"] }
-locations = []
-action = "定向调查"
-cooldown_days = 3
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["窃取", "利用漏洞", "确认自我"], "cluster" = "错误1·被偷走的时限", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+success = { "text" = "封锁提前消散，等待转成行动机会；你掌握了持续时间与效果之间的缝隙。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "对方的高位力量干扰了时间变化，你承受灵性消耗并重新寻找接点。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 2 }] }
 
 [[events.choices]]
-text = "修补错投规则并回应眼前请求"
-requires = { "abilities_any" = ["错误权柄"] }
-cost = { "spirituality" = 30 }
-check = { "main" = "意志", "difficulty" = 80 }
-success = { "text" = "你使请求重新指向真实求助者，错投停止，街区恢复一段秩序；你仍以自己的名字承担回应。", "effects" = [{ "stats" = { "人性" = 2 }, "region_state" = { "秩序" = 5, "污染" = -2 } }] }
-failure = { "text" = "外来权柄抵住了修补，错投暂未停止；你没有抹去请求，而是承受了这次接触带来的精神压力。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 80 }, "heat" = 5 }] }
-
-
-[[events.choices]]
-text = "利用矛盾使居民暂获通行资格"
-requires = { "abilities_any" = ["错误权柄"] }
-cost = { "spirituality" = 35 }
-success = { "text" = "你让封锁把真实居民暂判为已获准者，并承担所有异常回流；通路开启没有改变任何特性归属。", "effects" = [{ "region_state" = { "秩序" = 3 }, "stats" = { "失控负荷" = 100, "人性" = 1 } }] }
-
-
-[[events.choices]]
-text = "保留线索并支付普通调查费用"
-cost = { "cash" = 12 }
-success = { "text" = "你暂时停止超凡干预，留下现有记录并结清调查费用；尚未解决的问题仍需另寻办法。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
-
-
-[[events]]
-id = "error-4-search-route"
-title = "雅各灰匣的两条路"
-text = "贝克兰德的封存记录表明，马修·索恩死后的那份特性仍在雅各灰匣里。你既能从遗嘱和旧档确认开启顺序，也能沿当年回收队留下的标记潜入原现场。两条路指向同一个容器；选过其中一条，不会让另一条多出一份遗留。"
-category = "链"
-pathway = "error"
-
-[[events.choices]]
-text = "购买旧档并沿遗嘱核实封存地址"
-cost = { "cash" = 240 }
-success = { "text" = "旧档把封存容器与死亡记录联系起来，你获得合法接近的线索；材料仍要在现场验明后交付。", "effects" = [{ "set_flags" = ["错误：4阶遗留路线"], "heat" = -2 }] }
-
-
-[[events.choices]]
-text = "沿回收队痕迹潜入原封存现场"
-cost = { "spirituality" = 15 }
-success = { "text" = "你在回收队留下的痕迹旁确认了入口，同时也留下新的气息；这仍是原来那一份材料。", "effects" = [{ "set_flags" = ["错误：4阶遗留路线"], "heat" = 8, "stats" = { "疲劳" = 6 } }] }
-
-
-[[events]]
-id = "error-3-search-route"
-title = "伪经匣的两条路"
-text = "特里尔的封存记录表明，维尔登·赛斯死后的那份特性仍在伪经匣里。你既能从遗嘱和旧档确认开启顺序，也能沿当年回收队留下的标记潜入原现场。两条路指向同一个容器；选过其中一条，不会让另一条多出一份遗留。"
-category = "链"
-pathway = "error"
-
-[[events.choices]]
-text = "购买旧档并沿遗嘱核实封存地址"
-cost = { "cash" = 240 }
-success = { "text" = "旧档把封存容器与死亡记录联系起来，你获得合法接近的线索；材料仍要在现场验明后交付。", "effects" = [{ "set_flags" = ["错误：3阶遗留路线"], "heat" = -2 }] }
-
-
-[[events.choices]]
-text = "沿回收队痕迹潜入原封存现场"
-cost = { "spirituality" = 15 }
-success = { "text" = "你在回收队留下的痕迹旁确认了入口，同时也留下新的气息；这仍是原来那一份材料。", "effects" = [{ "set_flags" = ["错误：3阶遗留路线"], "heat" = 8, "stats" = { "疲劳" = 6 } }] }
-
-
-[[events]]
-id = "error-2-search-route"
-title = "折名棺的两条路"
-text = "南大陆遗迹带的封存记录表明，欧文·雅各死后的那份特性仍在折名棺里。你既能从遗嘱和旧档确认开启顺序，也能沿当年回收队留下的标记潜入原现场。两条路指向同一个容器；选过其中一条，不会让另一条多出一份遗留。"
-category = "链"
-pathway = "error"
-
-[[events.choices]]
-text = "购买旧档并沿遗嘱核实封存地址"
-cost = { "cash" = 240 }
-success = { "text" = "旧档把封存容器与死亡记录联系起来，你获得合法接近的线索；材料仍要在现场验明后交付。", "effects" = [{ "set_flags" = ["错误：2阶遗留路线"], "heat" = -2 }] }
-
-
-[[events.choices]]
-text = "沿回收队痕迹潜入原封存现场"
-cost = { "spirituality" = 15 }
-success = { "text" = "你在回收队留下的痕迹旁确认了入口，同时也留下新的气息；这仍是原来那一份材料。", "effects" = [{ "set_flags" = ["错误：2阶遗留路线"], "heat" = 8, "stats" = { "疲劳" = 6 } }] }
-
-
-[[events]]
-id = "error-1-search-route"
-title = "旧钟的两种交接"
-text = "帕列斯愿在阿蒙的转移网被切断后，主动剥离自己的一份时之虫特性，换取黑夜庇护下的隐秘退居。旧钟保险箱与截断追索后的护送是两条交接路线，交付主体都是同一位生者；他不会因为你选了死亡回收的说法就凭空死去。"
-category = "链"
-pathway = "error"
-
-[[events.choices]]
-text = "由伦纳德转交旧钟保险箱的密契"
-cost = { "cash" = 480 }
-success = { "text" = "伦纳德只负责传递约定，帕列斯亲自确认降序与退居条件；保险箱将保管那唯一的一份析出物。", "effects" = [{ "set_flags" = ["错误：旧钟交接已约定"] }] }
-
-
-[[events.choices]]
-text = "追查残余窃取者后护送同一份遗留"
-cost = { "spirituality" = 30 }
-success = { "text" = "你沿既有追索链确认护送线路，帕列斯同意在庇护内交付；危险增加，材料数量并未增加。", "effects" = [{ "set_flags" = ["错误：旧钟交接已约定"], "heat" = 12 }] }
-
-
-[[projects]]
-id = "error-4-search"
-name = "雅各灰匣的真实遗留"
-category = "材料搜寻"
-description = "原创游戏化支线。具名原持有者马修·索恩已死亡，凝聚物由贝克兰德具名封存物雅各灰匣持有。遗迹文书与死亡回收痕迹为两条接近路线，共享一份特性及已交接标记；保留精神残留，不重复生成。"
-pathway = "error"
-entry = { "sequence_at_most" = 5, "locations" = ["backlund"], "flags_none" = ["错误：4阶遗留已交接"] }
-repeatable = false
-abandonable = true
-
-[[projects.stages]]
-name = "选择接近路线"
-days = 7
-text = "先核对遗留的同一性，再在旧档与回收现场之间选择。"
-event = "error-4-search-route"
-
-
-[[projects.stages]]
-name = "核实终结与封存"
-days = 7
-text = "确认原持有者已经终结、没有其他载体仍占用此份；检查封存印记。失败不产生材料。"
-start = { "flags_all" = ["错误：4阶遗留路线"] }
-check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
-credential = "错误：4阶遗留验明"
-failure = [{ "stats" = { "失控负荷" = 100 }, "heat" = 4 }]
-
-
-[[projects.stages]]
-name = "封存交接"
-days = 1
-text = "将同一个容器中的一份特性转交玩家，原封存处不再持有；残留随物转移。"
-start = { "credentials_all" = ["错误：4阶遗留验明"] }
-completion = [{ "add_items" = { "error-4-main" = 1 }, "set_flags" = ["错误：4阶遗留已交接"], "knowledge" = { "error-4" = "已验证" } }]
-
-
-[[projects]]
-id = "error-3-search"
-name = "伪经匣的真实遗留"
-category = "材料搜寻"
-description = "原创游戏化支线。具名原持有者维尔登·赛斯已死亡，凝聚物由特里尔具名封存物伪经匣持有。遗迹文书与死亡回收痕迹为两条接近路线，共享一份特性及已交接标记；保留精神残留，不重复生成。"
-pathway = "error"
-entry = { "sequence_at_most" = 4, "locations" = ["trier"], "flags_none" = ["错误：3阶遗留已交接"] }
-repeatable = false
-abandonable = true
-
-[[projects.stages]]
-name = "选择接近路线"
-days = 7
-text = "先核对遗留的同一性，再在旧档与回收现场之间选择。"
-event = "error-3-search-route"
-
-
-[[projects.stages]]
-name = "核实终结与封存"
-days = 7
-text = "确认原持有者已经终结、没有其他载体仍占用此份；检查封存印记。失败不产生材料。"
-start = { "flags_all" = ["错误：3阶遗留路线"] }
-check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
-credential = "错误：3阶遗留验明"
-failure = [{ "stats" = { "失控负荷" = 100 }, "heat" = 4 }]
-
-
-[[projects.stages]]
-name = "封存交接"
-days = 1
-text = "将同一个容器中的一份特性转交玩家，原封存处不再持有；残留随物转移。"
-start = { "credentials_all" = ["错误：3阶遗留验明"] }
-completion = [{ "add_items" = { "error-3-main" = 1 }, "set_flags" = ["错误：3阶遗留已交接"], "knowledge" = { "error-3" = "已验证" } }]
-
-
-[[projects]]
-id = "error-2-search"
-name = "折名棺的真实遗留"
-category = "材料搜寻"
-description = "原创游戏化支线。具名原持有者欧文·雅各已死亡，凝聚物由南大陆遗迹带具名封存物折名棺持有。遗迹文书与死亡回收痕迹为两条接近路线，共享一份特性及已交接标记；保留精神残留，不重复生成。"
-pathway = "error"
-entry = { "sequence_at_most" = 3, "locations" = ["south-continent"], "flags_none" = ["错误：2阶遗留已交接"] }
-repeatable = false
-abandonable = true
-
-[[projects.stages]]
-name = "选择接近路线"
-days = 7
-text = "先核对遗留的同一性，再在旧档与回收现场之间选择。"
-event = "error-2-search-route"
-
-
-[[projects.stages]]
-name = "核实终结与封存"
-days = 7
-text = "确认原持有者已经终结、没有其他载体仍占用此份；检查封存印记。失败不产生材料。"
-start = { "flags_all" = ["错误：2阶遗留路线"] }
-check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
-credential = "错误：2阶遗留验明"
-failure = [{ "stats" = { "失控负荷" = 100 }, "heat" = 4 }]
-
-
-[[projects.stages]]
-name = "封存交接"
-days = 1
-text = "将同一个容器中的一份特性转交玩家，原封存处不再持有；残留随物转移。"
-start = { "credentials_all" = ["错误：2阶遗留验明"] }
-completion = [{ "add_items" = { "error-2-main" = 1 }, "set_flags" = ["错误：2阶遗留已交接"], "knowledge" = { "error-2" = "已验证" } }]
-
-
-[[projects]]
-id = "error-1-search"
-name = "帕列斯的旧钟交接"
-category = "材料搜寻"
-description = "架空历史分支。开局第三份序列一由帕列斯持有；前两份归阿蒙。解除阿蒙分身转移后，帕列斯以自愿降序换取黑夜持续庇护，先支持七日混时仪式，再交出自己的那一份；不写死亡、不另生第四份。两渠道分别是旧钟封存遗迹与追猎残余追索者后的护送。"
-pathway = "error"
-entry = { "sequence_at_most" = 2, "locations" = ["backlund", "tingen"], "credentials_all" = ["错误：转移后手已解除", "错误：时之虫仪式完成"], "flags_none" = ["错误：帕列斯份额已交接"] }
-repeatable = false
-abandonable = true
-
-[[projects.stages]]
-name = "确认主动让渡"
-days = 7
-text = "帕列斯以保全自我和摆脱阿蒙追索为动机签约；他保留低阶组成及人格，不交出性命。"
-event = "error-1-search-route"
-
-
-[[projects.stages]]
-name = "验证剥离与退居"
-days = 7
-text = "黑夜作为真神执行隐秘隔离，帕列斯配合剥离。检定只核对交付记录，不以骰子夺取天使能力。"
-start = { "flags_all" = ["错误：旧钟交接已约定"] }
-check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
-failure = [{ "stats" = { "疲劳" = 10 }, "heat" = 5 }]
-credential = "错误：旧钟份额验明"
-
-
-[[projects.stages]]
-name = "接收第三份"
-days = 1
-text = "将帕列斯析出并封存的一份序列一转移给玩家；原主体已降序，旧钟不再保留可取的份额。"
-start = { "credentials_all" = ["错误：旧钟份额验明"] }
-completion = [{ "add_items" = { "error-1-main" = 1 }, "set_flags" = ["错误：帕列斯份额已交接"], "knowledge" = { "error-1" = "已验证", "error-0" = "已验证" } }]
-
+text = "结束这次尝试，回到日常生活"
+success = { "text" = "你离开眼前的情境，整理自己的生活与思绪。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
 
 [[projects]]
 id = "error-5-ritual"
 name = "三十人的梦中角色"
 category = "晋升仪式"
-description = "资料整理：至少三十人的无意识梦中，以重要配角或反派出现，服药时梦仍发生；原帖待核。不可把自己能窃梦误作已经能入梦。"
+description = "在至少三十个人无意识的梦里成为重要配角或主要反派，服药时这些梦须同时发生。作者配方帖允许借助他人的能力完成。"
 pathway = "error"
-entry = { "pathways" = ["error"], "sequence_at_most" = 6, "locations" = ["backlund"] }
-repeatable = false
+entry = { "pathways" = ["error"], "sequence_at_most" = 6 }
 abandonable = true
+repeatable = false
 success = [{ "credentials" = ["错误：窃梦家仪式完成"] }]
 
 [[projects.stages]]
-name = "建立真实印象"
-days = 7
-text = "在贝克兰德旧货栈街区的三十六名成人面前完成一桩明确的骗局，使自己成为其记忆中的关键角色；人数由登记名册固定，不由重试增加。"
-upfront = { "cash" = 240 }
-check = { "main" = "交涉", "difficulty" = 60 }
-failure = [{ "heat" = 6 }]
-credential = "错误：梦中角色样本"
-
+name = "进入梦中的故事"
+days = 0
+text = "通过现实中的印象、欺骗，或借助他人的梦境能力，使至少三十人在无意识的梦中把你当作重要配角或主要反派。"
 
 [[projects.stages]]
-name = "验证无意识梦境"
-days = 7
-text = "经事先约定的普通梦后记录与窃梦观察，确认至少三十人自然梦中出现自己；不是逼三十人照读脚本。缺额则本阶段失败。"
-start = { "credentials_all" = ["错误：梦中角色样本"] }
-check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
-failure = [{ "stats" = { "疲劳" = 10 } }]
-
-
-[[projects.stages]]
-name = "保持梦境重叠"
-days = 1
-text = "在至少三十人确实同时做梦的那夜保持其梦中角色，抓住梦境重叠的时刻准备服药；此时的梦中角色与本人仍须分辨清楚。"
-daily = { "spirituality" = 10 }
+name = "在同时发生的梦中服药"
+days = 0
+text = "确认至少三十场梦正在发生，在这一状态中进入服药。梦持续的天数按实际情况记录。"
 uninterruptible = true
-
 
 [[projects]]
 id = "error-4-ritual"
-name = "九人的自愿供养"
+name = "九次自愿供养"
 category = "晋升仪式"
-description = "资料整理：令九名对象自愿交出所拥有的一切来供养晋升者；原帖待核。对象、辨别自愿的检验与事后责任为原创，不将普通捐款偷换成全部供养。"
+description = "让九个目标心甘情愿地供养你，奉献自身拥有的一切；人数依作者配方帖评论区澄清。"
 pathway = "error"
-entry = { "pathways" = ["error"], "sequence_at_most" = 5, "locations" = ["backlund"] }
-repeatable = false
+entry = { "pathways" = ["error"], "sequence_at_most" = 5 }
 abandonable = true
+repeatable = false
 success = [{ "credentials" = ["错误：寄生者仪式完成"] }]
 
 [[projects.stages]]
-name = "说明供养对象"
-days = 7
-text = "九名原创结社成人了解供养对象为玩家本人；逐人清点其所有财物与可交付权利，不把未同意的家属财产算入。"
-upfront = { "cash" = 480 }
-check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 60 }
-failure = [{ "heat" = 5 }]
-
+name = "第1个供养者"
+days = 0
+text = "使一名新的目标心甘情愿地供养你，并实际奉献自身拥有的一切。"
 
 [[projects.stages]]
-name = "独立确认意愿"
-days = 7
-text = "九人分别在不受直接心智操控时确认将全部可拥有之物交出；任一人拒绝便不能以威胁代替。"
-check = { "main" = "交涉", "sub" = "意志", "difficulty" = 80 }
-failure = [{ "stats" = { "疲劳" = 8 }, "heat" = 3 }]
-credential = "错误：九人自愿供养"
-
+name = "第2个供养者"
+days = 0
+text = "使一名新的目标心甘情愿地供养你，并实际奉献自身拥有的一切。"
 
 [[projects.stages]]
-name = "实际承担供养"
-days = 1
-text = "九份清点后的全部交付共同用于仪式供养，而非九笔象征性零钱；晋升者承担其生活后续，不能把他们直接登记为有效锚。"
-start = { "credentials_all" = ["错误：九人自愿供养"] }
-upfront = { "cash" = 480 }
-completion = [{ "stats" = { "人性" = -1 } }]
+name = "第3个供养者"
+days = 0
+text = "使一名新的目标心甘情愿地供养你，并实际奉献自身拥有的一切。"
 
+[[projects.stages]]
+name = "第4个供养者"
+days = 0
+text = "使一名新的目标心甘情愿地供养你，并实际奉献自身拥有的一切。"
+
+[[projects.stages]]
+name = "第5个供养者"
+days = 0
+text = "使一名新的目标心甘情愿地供养你，并实际奉献自身拥有的一切。"
+
+[[projects.stages]]
+name = "第6个供养者"
+days = 0
+text = "使一名新的目标心甘情愿地供养你，并实际奉献自身拥有的一切。"
+
+[[projects.stages]]
+name = "第7个供养者"
+days = 0
+text = "使一名新的目标心甘情愿地供养你，并实际奉献自身拥有的一切。"
+
+[[projects.stages]]
+name = "第8个供养者"
+days = 0
+text = "使一名新的目标心甘情愿地供养你，并实际奉献自身拥有的一切。"
+
+[[projects.stages]]
+name = "第9个供养者"
+days = 0
+text = "使一名新的目标心甘情愿地供养你，并实际奉献自身拥有的一切。"
 
 [[projects]]
 id = "error-3-ritual"
-name = "不流血的停摆"
+name = "秩序的漏洞"
 category = "晋升仪式"
-description = "资料整理：不靠暴力，利用规则漏洞使至少村庄规模地区的秩序暂时崩溃；原帖待核。具体登记冲突与损失为原创。"
+description = "以非暴力方式找到并利用规则漏洞，使至少一个乡村规模区域的秩序暂时瓦解。区域须能在灵界形成整体投影。"
 pathway = "error"
-entry = { "pathways" = ["error"], "sequence_at_most" = 4, "locations" = ["backlund"] }
-repeatable = false
+entry = { "pathways" = ["error"], "sequence_at_most" = 4 }
 abandonable = true
+repeatable = false
 success = [{ "credentials" = ["错误：欺瞒导师仪式完成"] }]
 
 [[projects.stages]]
-name = "查证地区矛盾"
-days = 7
-text = "在贝克兰德外围货栈聚落核对互相排斥的通行与配给规定，范围包括整座实际聚落，不以一间房冒充地区。"
-check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
-failure = [{ "stats" = { "疲劳" = 8 } }]
-
+name = "找到区域秩序的缺口"
+days = 0
+text = "选择至少乡村规模的实际区域，研究维持其秩序的规则与漏洞。"
 
 [[projects.stages]]
-name = "令规则自行停摆"
-days = 7
-text = "通过批量交接申请使现存规定相互拒绝，物流、通行和登记同时停摆；不砸毁设施，不攻击执行者。检定失败说明尚未达到规模。"
-upfront = { "cash" = 720 }
-check = { "main" = "学识", "sub" = "交涉", "difficulty" = 80 }
-failure = [{ "heat" = 8 }]
-completion = [{ "region_state" = { "秩序" = -8, "供应" = -4 }, "heat" = 10 }]
-credential = "错误：聚落非暴力停摆"
-
-
-[[projects.stages]]
-name = "承担恢复代价"
-days = 1
-text = "在停摆仍被明确记录时准备服药，并向原执行者交回恢复秩序所需的完整记录；没有自动抹去居民损失。"
-start = { "credentials_all" = ["错误：聚落非暴力停摆"] }
-upfront = { "cash" = 720 }
-completion = [{ "region_state" = { "秩序" = 4, "供应" = 2 } }]
-
+name = "令秩序暂时瓦解"
+days = 0
+text = "以欺骗、安排和漏洞利用推动规则自行失效，以非暴力方式造成区域秩序的实际瓦解。"
 
 [[projects]]
 id = "error-2-ritual"
-name = "不用能力的长久替身"
+name = "成为另一个人"
 category = "晋升仪式"
-description = "资料整理：不用非凡能力替代真实身份并获得其关系圈信任；一般须延续至该身份自然终结，不得选濒死或三年内将死者。采用高位对象缩短至至少六个月的分支，原帖及适用位格待核；不把六个月写成六日。"
+description = "通过伪装、欺骗等普通手段取得另一身份及其社会关系的信任，持续至身份自然死亡；高位目标按原著可缩短至至少半年。"
 pathway = "error"
-entry = { "pathways" = ["error"], "sequence_at_most" = 3, "locations" = ["backlund"] }
-repeatable = false
+entry = { "pathways" = ["error"], "sequence_at_most" = 3 }
 abandonable = true
+repeatable = false
 success = [{ "credentials" = ["错误：命运木马仪式完成"] }]
 
 [[projects.stages]]
-name = "绑定非濒死的高位对象"
-days = 7
-text = "原创天使伊诺·维斯因长期隐匿愿提供其公开收藏家身份作为试验，原人健在且无三年内将死的已知条件。固定其家仆、商人和三位长期合作者，不复制特性。"
-upfront = { "cash" = 1200 }
-
+name = "选择身份"
+days = 0
+text = "选择实际存在的对象，采用普通伪装与欺骗手段。目标应处于生命正常延续的状态；濒死者与三年内会死去的对象属于仪式排除项。"
 
 [[projects.stages]]
-name = "用普通手段接管生活"
-days = 7
-text = "仅凭衣着、笔迹、口音及公开学习进入原关系圈；本项目禁用非凡伪装、寄生、命运偷换，不能靠未来能力倒填前置。"
-check = { "main" = "交涉", "sub" = "学识", "difficulty" = 80 }
-failure = [{ "heat" = 10 }]
-credential = "错误：普通身份替代成立"
-
+name = "维持关系中的信任"
+days = 0
+text = "以该身份生活，持续取得相应社会关系的信任，实际经历所需时间。"
 
 [[projects.stages]]
-name = "维持至少六个月"
-days = 183
-text = "在原社会关系中处理真实来往并持续获得信任；全程不用非凡力量完成替代。183个实过日不受时间窃取缩短；中断则本项目失败。高位缩时口径待原帖复核。"
-start = { "credentials_all" = ["错误：普通身份替代成立"] }
-daily = { "cash" = 12 }
-check = { "main" = "交涉", "sub" = "意志", "difficulty" = 80 }
-uninterruptible = true
-failure = [{ "stats" = { "失控负荷" = 200 }, "heat" = 10 }]
-
+name = "确认身份历程的终点"
+days = 0
+text = "一般身份持续至自然死亡；目标位格越高，所需时间越短，最短半年。此阶段确认已经发生的持续经历。"
 
 [[projects]]
 id = "error-1-ritual"
-name = "七日错时之城"
+name = "城市的时光混乱"
 category = "晋升仪式"
-description = "资料整理：让一座城市陷入至少七日时间混乱；原帖待核。由仍为时之虫的帕列斯依盟约借力，玩家负责真实错时网络；不能把拨快钟表算作改变时间。"
+description = "让一座城市陷入时光混乱至少七天。可以借助既有力量与安排造成混乱，所用对象和力量由实际经历确定。"
 pathway = "error"
-entry = { "pathways" = ["error"], "sequence_at_most" = 2, "locations" = ["backlund"] }
-repeatable = false
+entry = { "pathways" = ["error"], "sequence_at_most" = 2 }
 abandonable = true
+repeatable = false
 success = [{ "credentials" = ["错误：时之虫仪式完成"] }]
 
 [[projects.stages]]
-name = "取得真实时间权柄援助"
-days = 7
-text = "阿蒙的转移后手已被解除。帕列斯在交出自己特性之前，以时之虫权限维持贝克兰德多个时限之间的矛盾；黑夜隔离外部干预，援助来自具名主体。"
-start = { "credentials_all" = ["错误：转移后手已解除"] }
-upfront = { "cash" = 1200 }
-credential = "错误：帕列斯借时盟约"
-
-
-[[projects.stages]]
-name = "城市七日时间混乱"
-days = 7
-text = "令真实交通、封印、交接时限在整座城市内前后错位，持续七个实际日；帕列斯供能，玩家维持规则接点并承担供应后果。日历仍正常推进。"
-start = { "credentials_all" = ["错误：帕列斯借时盟约"] }
-daily = { "spirituality" = 15 }
-uninterruptible = true
-check = { "main" = "意志", "sub" = "学识", "difficulty" = 100 }
-completion = [{ "region_state" = { "秩序" = -10, "供应" = -6 }, "heat" = 15 }]
-failure = [{ "stats" = { "失控负荷" = 300 } }]
-
-
-[[projects.stages]]
-name = "核对独立时序"
-days = 1
-text = "独立记录确认城市确有七日混时，恢复关键接点以免居民继续受害；费用由晋升者承担，帕列斯之后才可安全降序。"
-upfront = { "cash" = 1200 }
-completion = [{ "region_state" = { "秩序" = 5, "供应" = 3 } }]
-
-
-[[projects]]
-id = "error-region"
-name = "旧货栈街区反寄生工程"
-category = "事件链"
-description = "原创地区履约项目。保护已有住户与货栈工人，识别阿蒙的低阶代理接点；不把被寄生者视作敌人，不自动创建锚。完成后的独占原契用于换取黑夜的高位介入。"
-pathway = "error"
-entry = { "sequence_at_most" = 4, "locations" = ["backlund"], "flags_none" = ["错误：地区原契已发放"] }
-repeatable = false
-abandonable = true
-
-[[projects.stages]]
-name = "建立本人核验"
-days = 7
-text = "由独立家属与雇主核对旧货栈街区的身份记录，区分证据与猜疑，不公开被调查者姓名。"
-upfront = { "cash" = 1200 }
-check = { "main" = "察觉", "sub" = "学识", "difficulty" = 80 }
-failure = [{ "heat" = 5 }]
-
-
-[[projects.stages]]
-name = "持续执行隔离"
-days = 30
-text = "值夜者提供庇护，玩家寻找低阶寄生的感官接点并撤离住户；高位剥离由黑夜体系完成，不靠低阶检定拔除阿蒙本体。"
-upfront = { "cash" = 1200 }
-daily = { "spirituality" = 5 }
-check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
-failure = [{ "stats" = { "失控负荷" = 150 }, "region_state" = { "秩序" = -2 } }]
-
-
-[[projects.stages]]
-name = "独立复核地区结果"
-days = 7
-text = "对同一批真实住户复核三十日的记录，确认没有把强制替代误写为自由；发出唯一一份履约原契。"
-completion = [{ "add_items" = { "error-region-writ" = 1 }, "set_flags" = ["错误：地区原契已发放"], "faction_trust" = { "faction-evernight" = 10 }, "region_state" = { "秩序" = 4, "污染" = -3 } }]
-credential = "错误：地区反寄生成果"
-
-
-[[events]]
-id = "error-throne-1"
-title = "不是每只乌鸦都有一份"
-text = "你把阿蒙的分身记录与索罗亚斯德的旧账放在一起。开局三份时之虫中，两份归阿蒙，一份归帕列斯，唯一性也由阿蒙容纳。他此时并非错误真神；清点的难处在于分身携带与本体占有不能重复相加，疑点必须回到同一批资源。"
-category = "链"
-pathway = "error"
-
-[[events.choices]]
-text = "从雅各遗产目录核对实际份额"
-success = { "text" = "你沿遗产记录区分了分身携带和本体占有；剩下的检定只验证这些线索，不会奖励一份新材料。", "effects" = [{ "clues" = ["错误开局归属：阿蒙两份与唯一性，帕列斯一份"] }] }
-cost = { "cash" = 240 }
-
-
-[[events.choices]]
-text = "委托伦纳德转交旧账的核验问题"
-success = { "text" = "伦纳德转交了问题，回应仍由帕列斯本人决定；你多了一条核验来源，却没有借此成为他的主人。", "effects" = [{ "npc" = "npc-leonard", "trust" = 2, "heat" = 3 }] }
-cost = { "spirituality" = 10 }
-
-
-[[events]]
-id = "error-throne-2"
-title = "一个宿主的两次署名"
-text = "已经查证的宿主曾在同一时段用两种名字签署交接，一份转移凭据却只认旧名。这是针对当前阿蒙分身网络的实际缺口，不是所有寄生都天然可解。你可以对照签名，或者跟随那次真实转移；两种方法都可能让网络注意到你。"
-category = "链"
-pathway = "error"
-
-[[events.choices]]
-text = "用两份署名验证宿主替代漏洞"
-success = { "text" = "你取得了相互矛盾的署名原件，准备检验转移凭据的适用边界；原主与寄生者仍需进一步区分。", "effects" = [{ "clues" = ["错误突破依据：旧名限定的转移凭据"] }] }
-cost = { "cash" = 240 }
-
-
-[[events.choices]]
-text = "跟随同一次转移确认实际落点"
-success = { "text" = "你沿真实发生的联系接近落点，证据更直接，代价是向对方暴露了自己的追踪方式。", "effects" = [{ "heat" = 10, "stats" = { "疲劳" = 5 } }] }
-cost = { "spirituality" = 20 }
-
-
-[[events]]
-id = "error-throne-3"
-title = "反寄生的代价"
-text = "旧货栈街区已经完成反寄生工程，独占原契在你手中。黑夜愿以真神位格封锁阿蒙的指定转移链，换取这项真实地区成果及后续维护。盟约写明两份特性与唯一性交给你，并允许在成长期间暂存；帕列斯那一份仍须另行取得本人同意。"
-category = "链"
-pathway = "error"
-
-[[events.choices]]
-text = "由值夜者递交原契并承担公开维护"
-success = { "text" = "黑夜的封锁指向具体网络；你承诺维护原街区，资源可暂存，盟约因提供者终结、资源被夺或违约失效。", "effects" = [{ "faction_trust" = { "faction-evernight" = 3 }, "heat" = 5 }] }
-
-
-[[events.choices]]
-text = "由伦纳德传递原契并接受隐秘监督"
-success = { "text" = "帕列斯提供识别线索，黑夜承担实际高位封锁；你接受监督，不能将盟约中的资源份额转卖给阿蒙。", "effects" = [{ "npc" = "npc-leonard", "trust" = 3, "stats" = { "疲劳" = 5 } }] }
-
-
-[[events]]
-id = "error-throne-4"
-title = "同时失效的后手"
-text = "隐秘封锁已经由黑夜亲自张开，帕列斯指出本次目标仍可调用的宿主转移凭据。你的任务是把这些真实接点同时送入封锁，而不是凭一场检定击败阿蒙。只有名单、旧名漏洞和高位力量同时成立，后手才会失效；任何漏项都要重新处理。"
-category = "链"
-pathway = "error"
-
-[[events.choices]]
-text = "以原宿主名单同步暴露转移接点"
-success = { "text" = "你把既定名单交给执行封锁的高位主体，并承担现场暴露；后续检定只裁定接点是否同步送达。", "effects" = [{ "heat" = 15 }] }
-cost = { "spirituality" = 30 }
-
-
-[[events.choices]]
-text = "借独立交接记录交叉封闭同组接点"
-success = { "text" = "你用独立记录逐一排除替身混淆，交给黑夜封闭的是同一组真实接点；需要额外的人手与保全费。", "effects" = [{ "stats" = { "疲劳" = 8 } }] }
-cost = { "cash" = 1200 }
-
-
-[[events]]
-id = "error-throne-5"
-title = "汇回后的清点"
-text = "分身转移后手已失效，黑夜封锁下的阿蒙无法再将本次被争取的组成送入替身。汇回的两份时之虫与唯一性正在逐一核验。帕列斯仍持有第三份；你接收的是既有组成，不能把每只消散的分身都登记成一份新特性。"
-category = "链"
-pathway = "error"
-
-[[events.choices]]
-text = "由盟约见证核对并亲自接管封存物"
-success = { "text" = "你对照盟约确认两份时之虫和唯一性的归属，按唯一账目接管；帕列斯的第三份没有被重复计入。", "effects" = [{ "heat" = 5 }] }
-
-
-[[events.choices]]
-text = "增加隔离封装后接管同一批封存物"
-success = { "text" = "你支付额外的隔离封装费用后接收同一批物品；封装改变运输风险，不改变特性数量或原有污染。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
-cost = { "cash" = 480 }
-
-
-[[events]]
-id = "error-throne-6"
-title = "自行启用的窗口"
-text = "三份序列一的交接已经落实，你也已成为时之虫。黑夜没有在你尚不能准备时偷偷计时，现在才等候你主动启用反窃取封锁。窗口持续三十日，伯特利归来仪式的替代另有项目；逾期要追踪现有资源并重新封锁，不能复制第二套材料。"
-category = "链"
-pathway = "error"
-
-[[events.choices]]
-text = "以隐秘联络启用三十日反窃取窗口"
-success = { "text" = "你确认现在开始计时，盟约各方把反窃取保护集中到这次施仪；已交接的资源仍需真实保管。", "effects" = [{ "heat" = 3 }] }
-
-
-[[events.choices]]
-text = "支付额外警戒后启用同长仪式窗口"
-success = { "text" = "额外警戒降低了眼前的追踪压力，但窗口仍只有三十日；费用不延长天数，也不会补发材料。", "effects" = [{ "heat" = -5 }] }
-cost = { "cash" = 720 }
-
-
-[[events]]
-id = "error-window-expired"
-title = "封锁不再替你等待"
-text = "三十日的反窃取窗口已经结束。黑夜保留已经发生的盟约与资源交接记录，但不再替尚未完成的仪式维持这次集中保护。现有特性仍在原持有处，旧凭据不能生成新的材料；若你还未完成施仪，只能追踪现有资源并筹备一次新的有效封锁。"
-category = "强制"
-pathway = "error"
-condition = { "flags_all" = ["错误：反窃取窗口有效"], "sequence_at_least" = 1 }
-weight = 0
-max_times = 0
-
-[[events.choices]]
-text = "登记窗口过期并追踪现有资源"
-requires = { "sequence_at_least" = 1 }
-success = { "text" = "你保留真实资源与过去的成果，当前仪式阶段因保护结束而暂停；新的窗口仍须付出实际准备。", "effects" = [{ "clear_flags" = ["错误：反窃取窗口有效"], "set_flags" = ["错误：反窃取窗口过期"], "unlock_projects" = ["error-window-renewal"], "heat" = 10 }] }
-
-[[events.choices]]
-text = "以已登神的身份结清旧窗口记录"
-requires = { "sequence_at_most" = 0 }
-success = { "text" = "你已在窗口内完成登神，旧保护的结束只需登记；既有神位与已消耗的材料不会因此回退。", "effects" = [{ "clear_flags" = ["错误：反窃取窗口有效"] }] }
-
-
-[[events]]
-id = "error-apotheosis-replace"
-title = "正在归来的名字"
-text = "伯特利的归来与成神仪式已经实际开始，外来的污染被黑夜暂时隔离。这是盟约推动的架空历史窗口，不是让一位凡人扮演神灵便能替代的仪式。你能争取的是正在发生的仪式中的主体位置；门途径的特性并不因此自动计入你的身体。"
-category = "链"
-pathway = "error"
-
-[[events.choices]]
-text = "在隔离成立时替代仪式主体位置"
-success = { "text" = "你用命运替代与时间漏洞切入正在进行的仪式，由自己承担替代的回流；此事不赠送门的特性。", "effects" = [{ "credentials" = ["错误：成神仪式主体已替代"], "stats" = { "失控负荷" = 300 }, "heat" = 20 }] }
-cost = { "spirituality" = 40 }
-
-
-[[events.choices]]
-text = "请盟友加强隔离后承接同一主体位"
-success = { "text" = "黑夜加固了已建立的隔离，你随后完成真实主体替代；原有污染并未被抹去，只是由约定的封锁承受。", "effects" = [{ "credentials" = ["错误：成神仪式主体已替代"], "stats" = { "失控负荷" = 180, "人性" = -1 } }] }
-cost = { "cash" = 2400, "spirituality" = 30 }
-
-
-[[projects]]
-id = "error-throne"
-name = "缺口中的神座"
-category = "神位争夺"
-description = "依第七篇错误蓝图固定六步。开局神位未被阿蒙占据，仍须解除其资源垄断；本链后续为架空历史。黑夜以反寄生地区成果换取高位封锁，帕列斯协助识别；两份与唯一性从阿蒙处交接，第三份从帕列斯处自愿交接。第五步后允许成长，最终主动开窗。"
-pathway = "error"
-entry = { "sequence_at_most" = 4 }
-abandonable = true
-repeatable = false
-success = [{ "credentials" = ["神位空缺：error"] }]
-
-[[projects.stages]]
-name = "一：查明真实主人"
-days = 7
-text = "阿蒙两份与唯一性、帕列斯一份分别记账；调查的是同一批资源，不从分身数量推算份额。"
-event = "error-throne-1"
-check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
-credential = "错误：三份与唯一性归属确证"
-failure = [{ "heat" = 5 }]
-
-
-[[projects.stages]]
-name = "二：揭露宿主替代漏洞"
-days = 7
-text = "验证旧名转移凭据与实际替代记录的冲突。"
-start = { "credentials_all" = ["错误：三份与唯一性归属确证"] }
-event = "error-throne-2"
-check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
-credential = "错误：宿主替代漏洞确证"
-failure = [{ "heat" = 10 }]
-
-
-[[projects.stages]]
-name = "三：以地区成果换高位封锁"
-days = 7
-text = "黑夜为真神级执行者，帕列斯提供识别协助；地区原契只交付一次。盟约明确代理资格、份额、成长等待与失效条件。"
-start = { "credentials_all" = ["错误：宿主替代漏洞确证", "错误：地区反寄生成果"] }
-final = { "items" = { "error-region-writ" = 1 } }
-event = "error-throne-3"
-credential = "错误：反窃取盟约"
-completion = [{ "set_flags" = ["错误：高位封锁盟约有效"], "credentials" = ["错误：黑夜代理资格"] }]
-
-
-[[projects.stages]]
-name = "四：同时解除替身转移"
-days = 30
-text = "凭黑夜代理资格实施；黑夜隐秘权柄实际隔离阿蒙的转移，帕列斯识别寄生联系。骰子只裁定情报同步，不代表凡人或圣者弑神。"
-start = { "credentials_all" = ["错误：宿主替代漏洞确证", "错误：反窃取盟约", "错误：黑夜代理资格"], "flags_all" = ["错误：高位封锁盟约有效"] }
-event = "error-throne-4"
-check = { "main" = "察觉", "sub" = "意志", "difficulty" = 100 }
-credential = "错误：转移后手已解除"
-failure = [{ "heat" = 20, "stats" = { "失控负荷" = 300 } }]
-
-
-[[projects.stages]]
-name = "五：清点汇回的真实组成"
-days = 1
-text = "架空历史：黑夜解除阿蒙对两份序列一和唯一性的控制，阿蒙的既有组成被转交，不另建序列零特性。第三份仍在帕列斯处，玩家可在此步后暂停成长。"
-start = { "credentials_all" = ["错误：转移后手已解除"], "flags_none" = ["错误：阿蒙资源已领取"] }
-event = "error-throne-5"
-credential = "错误：阿蒙份额已交接"
-completion = [{ "add_items" = { "error-1-main" = 2, "error-uniqueness" = 1 }, "set_flags" = ["错误：阿蒙资源已领取"], "knowledge" = { "error-1" = "已验证", "error-0" = "已验证" }, "unlock_projects" = ["error-1-search", "error-1-ritual", "error-apotheosis"] }]
-
-
-[[projects.stages]]
-name = "六：启用反窃取施仪窗口"
+name = "使城市陷入时间混乱"
 days = 0
-text = "纯条件确认：已成为时之虫，帕列斯份额也已交接；玩家主动启用窗口，随后才推进成神仪式与服药。零日确认本身不产生资源或消化。"
-start = { "sequence_at_most" = 1, "credentials_all" = ["错误：阿蒙份额已交接", "错误：时之虫仪式完成"], "flags_all" = ["错误：帕列斯份额已交接", "错误：高位封锁盟约有效"] }
-event = "error-throne-6"
-completion = [{ "set_flags" = ["错误：反窃取窗口有效"], "clear_flags" = ["错误：反窃取窗口过期"], "schedule_event" = "error-window-expired", "schedule_delay" = 30 }]
-
-
-[[projects]]
-id = "error-window-renewal"
-name = "一次重新封锁"
-category = "事件链"
-description = "首次窗口过期后的有限替代追踪路线。追踪既有份额并更新黑夜封锁，只补一次窗口，不刷新物品、神位凭据、材料项目或已用证据簇。"
-pathway = "error"
-entry = { "sequence_at_most" = 1, "flags_all" = ["错误：反窃取窗口过期", "错误：高位封锁盟约有效"], "credentials_all" = ["神位空缺：error"] }
-abandonable = true
-repeatable = false
+text = "在一座实际城市中造成时光混乱。"
 
 [[projects.stages]]
-name = "重新追踪保管链"
+name = "维持至少七天"
 days = 7
-text = "检查已交接的同一批资源是否仍由玩家保管，并向盟友报告新的追索线索。"
-upfront = { "cash" = 1200 }
-check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
-failure = [{ "heat" = 10 }]
-
-
-[[projects.stages]]
-name = "再次集中保护"
-days = 1
-text = "黑夜重新启用一次三十日反窃取封锁；再度过期后不自动给无限续窗。"
-completion = [{ "set_flags" = ["错误：反窃取窗口有效"], "clear_flags" = ["错误：反窃取窗口过期"], "schedule_event" = "error-window-expired", "schedule_delay" = 30 }]
-
+text = "持续七天维持城市范围的时光混乱，随后进入服药。"
+uninterruptible = true
 
 [[projects]]
 id = "error-apotheosis"
-name = "替代正在成神者"
+name = "取代成神仪式中的主体"
 category = "晋升仪式"
-description = "核心语义据正文第1206章相关资料整理：在他人的序列零成神仪式期间取代对方，不必吞下对方途径的所有材料。原章待复核。本项目将伯特利正在归来的仪式作为真实目标，黑夜隔离外来污染；全部盟约与事件走向为架空历史，不是原著必然结局。"
+description = "在另一位存在的成神仪式中顶替其位置；目标可来自任意途径。依据《诡秘之主》第1206章、作者配方帖及能力帖评论区。"
 pathway = "error"
-entry = { "pathways" = ["error"], "sequence_at_most" = 1, "credentials_all" = ["神位空缺：error", "错误：反窃取盟约"], "flags_all" = ["错误：反窃取窗口有效"] }
+entry = { "pathways" = ["error"], "sequence_at_most" = 1 }
 abandonable = true
 repeatable = false
 success = [{ "credentials" = ["错误：成神仪式完成"] }]
 
 [[projects.stages]]
-name = "绑定实际仪式与隔离力量"
-days = 7
-text = "以亚伯拉罕遗产记录确认伯特利的归来指向，黑夜执行外来污染隔离。确认这是实际发生的成神仪式，不用舞台假仪式代替。"
-start = { "flags_all" = ["错误：反窃取窗口有效", "错误：高位封锁盟约有效"] }
-upfront = { "cash" = 1200 }
-check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
-failure = [{ "stats" = { "失控负荷" = 200 }, "heat" = 10 }]
-credential = "错误：伯特利施仪指向已核"
-
+name = "找到正在成神的对象"
+days = 0
+text = "确定一场实际开始的成神仪式及其主体。"
 
 [[projects.stages]]
-name = "取代正在施仪的主体"
-days = 1
-text = "时间与命运接点真实成立后取代仪式主体；不把高位替代裁定为单次幸运骰，实际隔离来自盟约的真神力量。"
-start = { "credentials_all" = ["错误：伯特利施仪指向已核"], "flags_all" = ["错误：反窃取窗口有效"] }
-event = "error-apotheosis-replace"
+name = "顶替仪式主体"
+days = 0
+text = "在仪式进行期间，以窃取和替代真正占据施仪者的位置，完成错误途径成神仪式。"
 uninterruptible = true
 
+[[projects]]
+id = "error-throne"
+name = "错误的成神准备"
+category = "神位争夺"
+description = "取得同途径三份时之虫特性、错误唯一性，并完成取代他人成神仪式的要求。资源取得依实际经历；阶段确认既有资源与仪式结果。"
+pathway = "error"
+entry = { "pathways" = ["error"], "sequence_at_most" = 1 }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["神位空缺：error"] }]
 
 [[projects.stages]]
-name = "在保护中保持自我并备药"
-days = 1
-text = "复核替代已经发生，保持反窃取封锁，准备自己已持有的两份额外时之虫与错误唯一性；服药风险由引擎处理，此项目不直接授予序列零或结局。"
-start = { "credentials_all" = ["错误：成神仪式主体已替代"], "flags_all" = ["错误：反窃取窗口有效"] }
-daily = { "spirituality" = 20 }
-uninterruptible = true
+name = "取得三份时之虫特性"
+days = 0
+text = "汇集成神所需的同途径三份序列一特性。"
+final = { "items" = { "error-1-main" = 3 } }
+completion = [{ "add_items" = { "error-1-main" = 3 } }]
 
+[[projects.stages]]
+name = "取得错误唯一性"
+days = 0
+text = "取得并保有错误途径唯一性。"
+start = { "items_all" = ["error-uniqueness"] }
+
+[[projects.stages]]
+name = "完成成神仪式"
+days = 0
+text = "确认已经在他人的成神仪式中顶替其位置，并将全部主材料备妥。"
+start = { "credentials_all" = ["错误：成神仪式完成"], "items_all" = ["error-uniqueness"] }
+final = { "items" = { "error-1-main" = 3 } }
+completion = [{ "add_items" = { "error-1-main" = 3 } }]
