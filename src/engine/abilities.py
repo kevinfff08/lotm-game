@@ -37,7 +37,7 @@ class AbilityRegistry:
         return list(seen.values())
 
     def factor(self, character: CharacterState, ability_id: str) -> float:
-        """恩赐当前层能力按适应度折减；实体特性与已越过的层为全额。"""
+        """恩赐当前层能力按熟练度折减，越级接受再打折；实体特性与已越过的层为全额。"""
         for pathway_id, contract in character.boons.items():
             if (
                 contract.status != BOON_ACTIVE
@@ -51,7 +51,10 @@ class AbilityRegistry:
                     for t in self._boons.adaptation_thresholds
                     if contract.adaptation >= t
                 )
-                return self._boons.adaptation_factors[tier]
+                factor = self._boons.adaptation_factors[tier]
+                return (
+                    factor * self._boons.skipped_factor if contract.skipped else factor
+                )
         return 1.0
 
     def permissions(self, character: CharacterState) -> set[str]:

@@ -1,29 +1,27 @@
-"""外神恩赐：授予风险与结算、提供者容量、印记底线、周期义务与撤权（设计第十八篇）。"""
+"""外神恩赐：祈祷授予、越级、序列一份数、短暂的序列零授予与收回（设计第十八篇）。"""
 
 from dataclasses import dataclass, field
 
 from content.library import ContentLibrary
-from engine.abilities import AbilityRegistry
 from engine.advancement import RiskReport
 from engine.control import ControlSystem
-from engine.derived import DerivedStats
 from engine.dice import Dice
 from engine.effects import EffectApplier
 from schemas.beyond import Relation
 from schemas.character import CharacterState
-from schemas.character_parts import BoonContract
+from schemas.character_parts import BOON_ACTIVE, BOON_REVOKED, BoonContract
 from schemas.config import GameConfig
 from schemas.materials import Formula, FormulaKind
 from schemas.pathways import PathwayKind
 from schemas.stats import Stat
 from schemas.world_state import RunState
 
-ACTIVE = "生效"
-REVOKED = "已撤回"
 ROLL_SIDES = 10000
 FIRST_LEVEL = 9
+ANGEL_LEVEL = 1
+DIVINE_LEVEL = 0
 PROJECT_SUCCESS = "成功"
-CAPACITY_KEY = "恩赐占用："
+ANGEL_GRANTS_KEY = "序列一恩赐已授出："
 
 
 @dataclass(slots=True)
@@ -35,14 +33,12 @@ class GrantOutcome:
 
 
 class BoonSystem:
-    """处理恩赐契约。"""
+    """处理恩赐的授予、短暂神性授予的回落与收回。"""
 
     def __init__(
         self,
         content: ContentLibrary,
         config: GameConfig,
-        abilities: AbilityRegistry,
-        derived: DerivedStats,
         effects: EffectApplier,
         control: ControlSystem,
         dice: Dice,
@@ -50,27 +46,24 @@ class BoonSystem:
         self._content = content
         self._config = config
         self._cfg = config.boons
-        self._abilities = abilities
-        self._derived = derived
         self._effects = effects
         self._control = control
         self._dice = dice
 
     def active(self, character: CharacterState) -> dict[str, BoonContract]:
-        """仍然生效的契约。"""
-        return {k: c for k, c in character.boons.items() if c.status == ACTIVE}
+        """仍然生效的恩赐。"""
+        return {k: c for k, c in character.boons.items() if c.status == BOON_ACTIVE}
 
     def target_level(self, character: CharacterState, pathway_id: str) -> int:
         """下一次请求授予的层级。"""
         contract = character.boons.get(pathway_id)
-        if contract is None or contract.status != ACTIVE:
+        if contract is None or contract.status != BOON_ACTIVE:
             return FIRST_LEVEL
         return contract.level - 1
 
     def assess(self, run: RunState, formula: Formula) -> RiskReport:
-        """一份授权规程的风险构成与阻碍。"""
+        """一次祈祷授予的风险构成与阻碍。"""
         character = run.character
-        cfg = self._cfg
         adv = self._config.advancement
         report = RiskReport(pathway=formula.pathway, sequence=formula.sequence)
         pathway = self._content.pathways[formula.pathway]
@@ -78,20 +71,27 @@ class BoonSystem:
             formula.kind is not FormulaKind.GRANT
             or pathway.kind is PathwayKind.STANDARD
         ):
-            report.blockers.append("这不是一份授权规程")
+            report.blockers.append("这不是一份恩赐祈祷")
             return report
         target = self.target_level(character, formula.pathway)
         if formula.sequence > target:
-            report.blockers.append("你已经拥有这一层授权")
+            report.blockers.append("你已经拥有这一层恩赐")
+        if formula.sequence == ANGEL_LEVEL and (
+            self._angel_grants(run, formula.pathway)
+            >= self._cfg.angel_grants_per_pathway
+        ):
+            report.blockers.append("这条途径的序列一恩赐已全部授出")
         report.lines.append(("基础风险", adv.base_risk_by_sequence[formula.sequence]))
         if formula.sequence < target:
-            report.lines.append(("跳阶", adv.skip_each * (target - formula.sequence)))
+            report.lines.append(("越级", adv.skip_each * (target - formula.sequence)))
         contract = character.boons.get(formula.pathway)
-        if contract is not None and contract.status == ACTIVE:
+        if contract is not None and contract.status == BOON_ACTIVE:
             full = self._config.digestion.full
-            unadapted = (full - contract.adaptation) / full
-            if unadapted:
-                report.lines.append(("未适应", int(adv.undigested_factor * unadapted)))
+            unpracticed = (full - contract.adaptation) / full
+            if unpracticed:
+                report.lines.append(
+                    ("运用尚浅", int(adv.undigested_factor * unpracticed))
+                )
         if character.load:
             report.lines.append(("失控负荷", character.load // adv.load_divisor))
         polluted = sum(character.pollution.values())
@@ -99,27 +99,22 @@ class BoonSystem:
             report.lines.append(("污染", polluted * adv.pollution_factor))
         relation = self._relation_risk(character, formula.pathway)
         if relation:
-            report.lines.append(("兼容附加", relation))
-        others = len([k for k in self.active(character) if k != formula.pathway])
-        if others:
-            report.lines.append(("其他提供者", others * cfg.other_provider_risk))
+            report.lines.append(("力量冲突", relation))
         if formula.ritual is not None:
             progress = character.projects.get(formula.ritual)
             if progress is None or progress.status != PROJECT_SUCCESS:
-                report.lines.append(("程序未完成", adv.ritual_gap))
+                report.lines.append(("仪式未完成", adv.ritual_gap))
         for item, count in formula.main.items():
             if character.items.get(item, 0) < count:
                 report.blockers.append(
                     f"缺少祭品：{self._content.materials[item].name}"
                 )
-        if self._capacity_left(run, formula.pathway) < self._cost(formula.sequence):
-            report.blockers.append("提供者已无力再授予这一层")
         raw = sum(value for _, value in report.lines)
         report.total = min(max(raw, adv.risk_min), adv.risk_max)
         return report
 
     def grant(self, run: RunState, formula: Formula) -> GrantOutcome:
-        """请求授予并结算；阻碍存在时不消耗祭品。"""
+        """祈祷并结算授予；阻碍存在时不消耗祭品。"""
         report = self.assess(run, formula)
         if report.blockers:
             return GrantOutcome(False, list(report.blockers))
@@ -131,82 +126,47 @@ class BoonSystem:
         if self._dice.roll(run, "恩赐授予", ROLL_SIDES) <= report.total:
             self._effects.change_stat(character, Stat.LIFE, -self._cfg.failure_life)
             self._control.add(run, self._cfg.failure_load)
-            return GrantOutcome(False, ["新的力量没能在你身上稳定下来"])
-        previous = character.boons.get(formula.pathway)
-        old_cost = (
-            self._cost(previous.level) if previous and previous.status == ACTIVE else 0
-        )
-        key = f"{CAPACITY_KEY}{formula.pathway}"
-        run.world.stock[key] = (
-            run.world.stock.get(key, 0) + self._cost(formula.sequence) - old_cost
-        )
-        character.boons[formula.pathway] = BoonContract(
+            return GrantOutcome(False, ["赐予的力量没能在你身上稳定下来"])
+        previous = self.active(character).get(formula.pathway)
+        contract = BoonContract(
             level=formula.sequence,
-            obligation_day=run.world.day + self._cfg.obligation_days,
+            skipped=formula.sequence < self.target_level(character, formula.pathway),
         )
+        if formula.sequence == DIVINE_LEVEL:
+            contract.expires_day = run.world.day + self._cfg.divine_grant_days
+            contract.previous_level = previous.level if previous is not None else None
+        if formula.sequence == ANGEL_LEVEL:
+            key = f"{ANGEL_GRANTS_KEY}{formula.pathway}"
+            run.world.stock[key] = run.world.stock.get(key, 0) + 1
+        character.boons[formula.pathway] = contract
         base = self._config.advancement.base_risk_by_sequence[formula.sequence]
         self._control.add(run, base // self._config.advancement.success_load_divisor)
-        self.apply_mark_floor(character)
         name = self._content.sequence(formula.pathway, formula.sequence).name
-        return GrantOutcome(True, [f"你得到了授予：{name}"])
-
-    def fulfil(self, run: RunState, pathway_id: str) -> list[str]:
-        """履行一次周期义务。"""
-        character = run.character
-        contract = character.boons[pathway_id]
-        if character.cash < self._cfg.obligation_cash:
-            return ["你备不齐这次供奉"]
-        self._effects.change_stat(character, Stat.CASH, -self._cfg.obligation_cash)
-        contract.obligation_day = run.world.day + self._cfg.obligation_days
-        return ["你履行了对提供者的义务"]
+        return GrantOutcome(True, [f"你得到了恩赐：{name}"])
 
     def daily(self, run: RunState) -> list[str]:
-        """日终：印记底线与逾期撤权。"""
+        """日终：短暂的序列零授予到期，回落到原有层级。"""
         notes: list[str] = []
-        character = run.character
-        for pathway_id, contract in self.active(character).items():
-            if run.world.day > contract.obligation_day + self._cfg.grace_days:
-                self.revoke(run, pathway_id)
-                notes.append("你没有履行义务，授予被撤回了")
-        self.apply_mark_floor(character)
+        for pathway_id, contract in self.active(run.character).items():
+            if not contract.expires_day or run.world.day + 1 < contract.expires_day:
+                continue
+            if contract.previous_level is None:
+                contract.status = BOON_REVOKED
+            else:
+                contract.level = contract.previous_level
+                contract.expires_day = 0
+                contract.previous_level = None
+            notes.append(f"{self._content.pathways[pathway_id].name}的神性授予结束了")
         return notes
 
-    def revoke(self, run: RunState, pathway_id: str) -> None:
-        """撤回授予：能力消失、容量释放，印记保留。"""
-        contract = run.character.boons[pathway_id]
-        key = f"{CAPACITY_KEY}{pathway_id}"
-        run.world.stock[key] = max(
-            run.world.stock.get(key, 0) - self._cost(contract.level), 0
-        )
-        contract.status = REVOKED
-        if run.character.focus == pathway_id:
-            run.character.focus = None
-
-    def apply_mark_floor(self, character: CharacterState) -> None:
-        """持续授权的印记强度不低于该层底线。"""
-        for pathway_id, contract in self.active(character).items():
-            source = self._provider(pathway_id)
-            floor = self._cfg.mark_floor_by_sequence[contract.level]
-            if character.pollution.get(source, 0) < floor:
-                character.pollution[source] = floor
-
-    def _provider(self, pathway_id: str) -> str:
-        pathway = self._content.pathways[pathway_id]
-        return pathway.provider or pathway.name
-
-    def _cost(self, level: int) -> int:
-        return self._cfg.capacity_cost_by_sequence[level]
-
-    def _capacity_left(self, run: RunState, pathway_id: str) -> int:
-        used = run.world.stock.get(f"{CAPACITY_KEY}{pathway_id}", 0)
-        return self._cfg.provider_capacity - used
+    def _angel_grants(self, run: RunState, pathway_id: str) -> int:
+        return run.world.stock.get(f"{ANGEL_GRANTS_KEY}{pathway_id}", 0)
 
     def _relation_risk(self, character: CharacterState, pathway_id: str) -> int:
         held = {p.pathway for p in character.absorbed} | set(self.active(character))
         held.discard(pathway_id)
         risks = [
-            self._cfg.relation_risk[self._relation(pathway_id, other).value]
-            for other in held
+            self._cfg.relation_risk[self._relation(pathway_id, o).value] for o in held
         ]
         return max(risks, default=0)
 

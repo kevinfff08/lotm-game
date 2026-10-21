@@ -361,8 +361,6 @@ class GameSession:
             for note in granted.notes:
                 self._log(note)
             return granted.notes, None
-        if action is ActionId.OBLIGATION and target is not None:
-            return engine.boons.fulfil(run, target), None
         if action is ActionId.ABILITY and target is not None:
             return self._use_ability(target)
         return [], None

@@ -4,6 +4,8 @@ from content.library import ContentLibrary
 from engine.derived import DerivedStats
 from schemas.character import CharacterState
 from schemas.character_parts import (
+    BOON_ACTIVE,
+    BOON_REVOKED,
     AnchorGroup,
     FormulaStage,
     Membership,
@@ -239,6 +241,14 @@ class EffectApplier:
                 run.world.day + effect.living_covered_days
             )
             notes.append(f"接下来{effect.living_covered_days}日的食宿有了着落")
+        for pathway_id in effect.revoke_boons:
+            contract = run.character.boons.get(pathway_id)
+            if contract is None or contract.status != BOON_ACTIVE:
+                continue
+            contract.status = BOON_REVOKED
+            if run.character.focus == pathway_id:
+                run.character.focus = None
+            notes.append(f"{self._content.pathways[pathway_id].provider}收回了恩赐")
         if effect.travel_to is not None:
             run.character.location = effect.travel_to
             notes.append(f"来到{self._content.locations[effect.travel_to].name}")

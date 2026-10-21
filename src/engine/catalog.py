@@ -44,7 +44,6 @@ class ActionId(enum.StrEnum):
     DRINK = "服用魔药"
     ABILITY = "运用能力"
     GRANT = "请求授予"
-    OBLIGATION = "履行恩赐义务"
     FOCUS = "设定实践目标"
     TRAVEL = "普通旅行"
     PROJECT = "项目推进"
@@ -71,7 +70,6 @@ ENTRY_OF = {
     ActionId.DRINK: Entry.PATHWAY,
     ActionId.ABILITY: Entry.PATHWAY,
     ActionId.GRANT: Entry.PATHWAY,
-    ActionId.OBLIGATION: Entry.PATHWAY,
     ActionId.FOCUS: Entry.PATHWAY,
     ActionId.TRAVEL: Entry.TRAVEL,
     ActionId.PROJECT: Entry.GOALS,
@@ -292,17 +290,6 @@ class ActionCatalog:
                 )
             )
         active = engine.boons.active(character)
-        for pathway_id, contract in active.items():
-            pathway = engine.content.pathways[pathway_id]
-            due = engine.calendar.text(contract.obligation_day)
-            options.append(
-                self._option(
-                    ActionId.OBLIGATION,
-                    f"履行对{pathway.provider}的义务（期限{due}）",
-                    pathway_id,
-                    [],
-                )
-            )
         if active:
             current = character.focus
             label = "实践目标：体内魔药" + ("（当前）" if current is None else "")

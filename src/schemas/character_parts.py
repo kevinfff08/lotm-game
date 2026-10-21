@@ -4,6 +4,7 @@ import enum
 from dataclasses import dataclass, field
 
 BOON_ACTIVE = "生效"
+BOON_REVOKED = "已收回"
 
 
 class RuleStage(enum.StrEnum):
@@ -26,13 +27,19 @@ class FormulaStage(enum.StrEnum):
 
 @dataclass(slots=True)
 class BoonContract:
-    """与一个外神恩赐体系（或受箓传承）的主契约。adaptation 为当前层适应度。"""
+    """从一个外神恩赐体系（或受箓传承）得到的恩赐。
+
+    adaptation 为当前层运用熟练度；skipped 表示越级接受；
+    序列零的短暂授予在 expires_day 回落到 previous_level（为空则恩赐结束）。
+    """
 
     level: int
     adaptation: int = 0
-    obligation_day: int = 0
     status: str = BOON_ACTIVE
     marks_given: int = 0
+    skipped: bool = False
+    expires_day: int = 0
+    previous_level: int | None = None
 
 
 @dataclass(slots=True)
