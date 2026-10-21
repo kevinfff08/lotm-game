@@ -366,6 +366,8 @@ class ContentValidator:
             self._check_ref(formula, lib.formulas, f"{where} 效果的配方")
         for project in effect.unlock_projects:
             self._check_ref(project, lib.projects, f"{where} 效果的项目")
+        for pathway in effect.revoke_boons:
+            self._check_ref(pathway, lib.pathways, f"{where} 效果收回的恩赐")
         refs = (
             (effect.npc, lib.npcs, "人物"),
             (effect.schedule_event, lib.events, "预约事件"),

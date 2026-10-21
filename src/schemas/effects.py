@@ -33,6 +33,7 @@ class Effect:
     credentials: tuple[str, ...] = ()
     credential_days: int = 0
     revoke_credentials: tuple[str, ...] = ()
+    revoke_boons: tuple[str, ...] = ()
     unlock_projects: tuple[str, ...] = ()
     schedule_event: str | None = None
     schedule_delay: int = 0

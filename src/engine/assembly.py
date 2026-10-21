@@ -75,7 +75,7 @@ class Engine:
         control = ControlSystem(config, abilities, derived, effects, dice)
         anchors = AnchorCalculator(config)
         market = Market(content, config, effects)
-        boons = BoonSystem(content, config, abilities, derived, effects, control, dice)
+        boons = BoonSystem(content, config, effects, control, dice)
         ascension = AscensionJudge(
             content, config, derived, control, anchors, boons, dice
         )

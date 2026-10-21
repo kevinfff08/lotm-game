@@ -1,4 +1,4 @@
-"""恩赐与序列之上的测试：授予、适应、印记、撤权、源质融合风险与里程碑结局。"""
+"""恩赐与序列之上的测试：授予、熟练度、越级、序列一份数、神性授予回落、收回、源质融合与里程碑结局。"""
 
 from dataclasses import replace
 from pathlib import Path
@@ -12,8 +12,9 @@ from engine.session import GameSession, Phase
 from foundation.typed_toml import TypedTomlReader
 from schemas.behavior import BehaviorFact, FactResult
 from schemas.beyond import Sefirah
-from schemas.character_parts import FormulaStage
+from schemas.character_parts import BOON_REVOKED, BoonContract, FormulaStage
 from schemas.config import GameConfig
+from schemas.effects import Effect
 from schemas.materials import Formula, FormulaKind, Material, MaterialRole
 from schemas.pathways import PathwayKind
 from schemas.projects import Stage, StageRisk
@@ -111,16 +112,14 @@ def _granted(engine: Engine) -> RunState:
     raise AssertionError("低风险授予应当有成功的种子")
 
 
-def test_grant_creates_contract_and_mark_floor() -> None:
+def test_grant_gives_boon_without_characteristic() -> None:
     engine = _engine()
     run = _granted(engine)
     contract = run.character.boons[BOON]
     assert contract.level == 9
+    assert not contract.skipped
     assert run.character.items["offering"] == 2
-    assert (
-        run.character.pollution[PROVIDER]
-        == engine.config.boons.mark_floor_by_sequence[9]
-    )
+    assert not run.character.absorbed
     abilities = {a.id for a in engine.abilities.owned(run.character)}
     assert f"{BOON}-a9" in abilities
 
@@ -136,15 +135,55 @@ def test_focused_practice_adapts_instead_of_digesting() -> None:
     assert not run.character.absorbed
 
 
-def test_missed_obligation_revokes_after_grace() -> None:
+def test_provider_revokes_boon_by_effect() -> None:
     engine = _engine()
     run = _granted(engine)
-    contract = run.character.boons[BOON]
-    run.world.day = contract.obligation_day + engine.config.boons.grace_days + 1
-    engine.boons.daily(run)
-    assert contract.status == "已撤回"
+    run.character.focus = BOON
+    engine.effects.apply(Effect(revoke_boons=(BOON,)), run)
+    assert run.character.boons[BOON].status == BOON_REVOKED
+    assert run.character.focus is None
     assert not any(a.id.startswith(BOON) for a in engine.abilities.owned(run.character))
-    assert PROVIDER in run.character.pollution
+
+
+def test_skipped_grant_weakens_current_level() -> None:
+    engine = _engine()
+    run = _run(engine)
+    run.character.boons[BOON] = BoonContract(level=9, adaptation=10000, skipped=True)
+    ability = engine.content.pathways[BOON].sequence(9).abilities[0].id
+    expected = (
+        engine.config.boons.adaptation_factors[-1] * engine.config.boons.skipped_factor
+    )
+    assert engine.abilities.factor(run.character, ability) == expected
+
+
+def test_angel_grants_are_limited_per_pathway() -> None:
+    engine = _engine()
+    run = _run(engine)
+    run.character.boons[BOON] = BoonContract(level=2)
+    formula = engine.content.formulas[f"{BOON}-1"]
+    assert not engine.boons.assess(run, formula).blockers
+    run.world.stock[f"序列一恩赐已授出：{BOON}"] = (
+        engine.config.boons.angel_grants_per_pathway
+    )
+    assert (
+        "这条途径的序列一恩赐已全部授出" in engine.boons.assess(run, formula).blockers
+    )
+
+
+def test_divine_grant_falls_back_when_expired() -> None:
+    engine = _engine()
+    run = _run(engine)
+    run.character.boons[BOON] = BoonContract(level=0, expires_day=5, previous_level=1)
+    run.world.day = 3
+    assert not engine.boons.daily(run)
+    run.world.day = 4
+    assert engine.boons.daily(run)
+    contract = run.character.boons[BOON]
+    assert (contract.level, contract.expires_day, contract.previous_level) == (
+        1,
+        0,
+        None,
+    )
 
 
 def test_sefirah_fusion_risk_formula() -> None:

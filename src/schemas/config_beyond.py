@@ -5,21 +5,17 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True, slots=True)
 class BoonConfig:
-    """恩赐授予、适应、印记与义务。"""
+    """恩赐授予、运用熟练度、人格趋同、越级削弱与序列零短暂授予。"""
 
-    provider_capacity: int
-    capacity_cost_by_sequence: tuple[int, ...]
-    mark_floor_by_sequence: tuple[int, ...]
     mark_steps: tuple[int, ...]
     adaptation_thresholds: tuple[int, ...]
     adaptation_factors: tuple[float, ...]
-    other_provider_risk: int
+    skipped_factor: float
+    angel_grants_per_pathway: int
+    divine_grant_days: int
     relation_risk: dict[str, int]
     failure_life: int
     failure_load: int
-    obligation_days: int
-    grace_days: int
-    obligation_cash: int
 
 
 @dataclass(frozen=True, slots=True)

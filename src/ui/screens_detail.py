@@ -112,11 +112,16 @@ class CharacterScreen(Screen[None]):
         for pathway_id, contract in c.boons.items():
             system = engine.content.pathways[pathway_id]
             level = engine.content.sequence(pathway_id, contract.level).name
-            due = engine.calendar.text(contract.obligation_day)
             adapted = engine.derived.digestion_text(contract.adaptation)
+            skipped = "，越级" if contract.skipped else ""
+            until = (
+                f"，神性授予至{engine.calendar.text(contract.expires_day)}"
+                if contract.expires_day
+                else ""
+            )
             lines.append(
                 f"  {system.name}（{system.provider}）：{level}，{contract.status}，"
-                f"适应：{adapted}，义务期限{due}"
+                f"熟练度：{adapted}{skipped}{until}"
             )
         if not c.boons:
             lines.append(theme.paint("  没有任何外神的授予", "muted"))
