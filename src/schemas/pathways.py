@@ -113,13 +113,12 @@ class Pathway:
     theme: str
     playstyle: str
     sequences: tuple[Sequence, ...]
-    throne_project: str
+    throne_project: str | None = None
     entry_jobs: tuple[str, ...] = ()
     kind: PathwayKind = PathwayKind.STANDARD
     provider: str = ""
     components: tuple[str, ...] = ()
     practice_source: str | None = None
-    bridge_project: str | None = None
 
     def sequence(self, number: int) -> Sequence:
         """按序列数取序列条目。"""
