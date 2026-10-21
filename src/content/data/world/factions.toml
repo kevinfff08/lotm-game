@@ -1,150 +1,161 @@
-# 第九篇完整势力/网络登记。未来组织、家族遗产及未核准渠道 joinable=false 且不设服务。
-# 正式引荐和核验任务由后续事件批次补 join_event；本批只写可由现有状态判定的信任、所在地、通缉条件，不虚构已完成任务凭据。
-# rank_titles 是本作任职映射，不把自创行政称谓冒充原著编制；非物品服务定价为原创游戏化。
-# NPC 是 1349 年六月初位置快照，后续时钟负责迁移与死亡；原著时间线不确定处在 description 标待核。
-# 核对线索：https://lordofthemysteries.fandom.com/wiki/Dunn_Smith?page=2
-# 核对线索：https://lordofthemysteries.fandom.com/wiki/Audrey_Hall/History
-# 核对线索：https://lordofthemysteries.fandom.com/wiki/Derrick_Berg/History
+# 原著势力、家族与人物。依据 design/09、11、18 及两份审核报告的正文／作者补充索引。
+# rank_titles 为 design/09 的游戏关系索引，非组织职衔；服务费用为游戏参数。
+# 家族历史 ID 中的 legacy 仅用于既有引用兼容，实体名称与组织形态均为原著家族。
+# 人物采用1349年起点；具体生日、迁移、死亡与晋升由时代事件更新。
+# eternal-aeon、chaos-primogenitor、patriarch、chaos-mist、everlasting 引用并行修订的体系。
+# condenser、second-law、sublunary-eye、eternal-edict、tail-devourer 本轮不新增，相应 pathways 留空。
+# 作者仅公布名录的组织登记名称与信仰；描述中的力量属于信仰对象，具体组织活动原著未载。
+# 外神组织依据：作者2025年1—3月十篇途径帖（链接见 .audit/audit_report_boons.md 第0节）。
+# 训练、鉴定、服务价格与敌对交互为游戏机制；敌对对象按其真实时代出现。
 
+# 配方／主材渠道同时由引擎从途径条目生成，已有目录项不在 services 重复；序列九／八配方贡献10／20，九阶主材30并付市价20%。
 [[factions]]
 id = "faction-evernight"
 name = "黑夜女神教会／值夜者"
 kind = "教会"
-description = "安魂、调查与保密值勤相连，回收物须按制度归公；联系部分愚者与死神资源不代表独占全部配方。"
+description = "黑荆棘安保公司的门后，是值夜者的调查与安魂工作。教会提供神秘学训练、治疗和庇护，成员也要面对封印物与失控者，守护城市的夜晚。"
 pathways = ["darkness", "fool", "death"]
 locations = ["tingen", "backlund", "pritz-harbor"]
 join = { "faction" = "faction-evernight", "faction_trust_min" = 20, "locations" = ["tingen", "backlund", "pritz-harbor"], "heat_max" = 24 }
-rank_titles = ["接洽人", "文职或队员", "小队负责人", "地区核心", "教会决策层"]
-enemies = ["faction-aurora", "faction-demoness"]
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = ["faction-aurora", "faction-demoness", "faction-rose-indulgence", "faction-truth-school", "faction-dreamseekers", "faction-sinners", "faction-divine-descent-school", "faction-night-strolling-society", "faction-rose-primordial-moon", "faction-celestial-sect", "faction-bliss-society", "faction-entrants", "faction-sickness-church", "faction-all-extinction-society", "faction-hostel", "faction-delicious-school", "faction-blood-sanctify", "faction-nois-family", "faction-andrerad-family", "faction-beria-family"]
 joinable = true
 services = [{ "kind" = "安抚治疗", "contribution" = 10, "cash" = 120, "rank_min" = 1 }, { "kind" = "宗教庇护", "contribution" = 5, "cash" = 24, "rank_min" = 1 }, { "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
 
+# 配方／主材渠道同时由引擎从途径条目生成，已有目录项不在 services 重复；序列九／八配方贡献10／20，九阶主材30并付市价20%。
 [[factions]]
 id = "faction-storms"
 name = "风暴之主教会／代罚者"
 kind = "教会"
-description = "海上秩序与危险巡查是成员义务，航海庇护不能替代真实船只和通路。"
+description = "风暴之主的信仰随船只遍布港口。代罚者巡视海域、调查非凡案件，教会的训练与庇护伴随着海上的险情和严厉的纪律。"
 pathways = ["tyrant"]
 locations = ["tingen", "backlund", "pritz-harbor", "bayam", "damir"]
 join = { "faction" = "faction-storms", "faction_trust_min" = 20, "locations" = ["tingen", "backlund", "pritz-harbor", "bayam", "damir"], "heat_max" = 24 }
-rank_titles = ["接洽人", "文职或队员", "小队负责人", "地区核心", "教会决策层"]
-enemies = ["faction-aurora"]
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = ["faction-aurora", "faction-rose-indulgence", "faction-truth-school", "faction-dreamseekers", "faction-sinners", "faction-divine-descent-school", "faction-night-strolling-society", "faction-rose-primordial-moon", "faction-celestial-sect", "faction-bliss-society", "faction-entrants", "faction-sickness-church", "faction-all-extinction-society", "faction-hostel", "faction-delicious-school", "faction-blood-sanctify", "faction-nois-family", "faction-andrerad-family", "faction-beria-family"]
 joinable = true
 services = [{ "kind" = "宗教庇护", "contribution" = 5, "cash" = 24, "rank_min" = 1 }, { "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
 
+# 配方／主材渠道同时由引擎从途径条目生成，已有目录项不在 services 重复；序列九／八配方贡献10／20，九阶主材30并付市价20%。
 [[factions]]
 id = "faction-sun"
 name = "永恒烈阳教会"
 kind = "教会"
-description = "净化、公证与契约事务受信仰制度约束，开局不采用后来的神位变动。"
+description = "因蒂斯国教崇奉永恒烈阳，教堂承接祈祷、净化与驱邪事务。特里尔和科尔杜的信众由当地教士接触教会，非凡事务牵连信仰与政治；1358年4月9日之后，科尔杜只余灾后遗址。"
 pathways = ["sun"]
 locations = ["trier", "cordu"]
-join = { "faction" = "faction-sun", "faction_trust_min" = 20, "locations" = ["trier", "cordu"], "heat_max" = 24 }
-rank_titles = ["接洽人", "文职或队员", "小队负责人", "地区核心", "教会决策层"]
-enemies = ["faction-aurora"]
+join = { "faction" = "faction-sun", "faction_trust_min" = 20, "locations" = ["trier", "cordu"], "heat_max" = 24, "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }] }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = ["faction-aurora", "faction-rose-indulgence", "faction-truth-school", "faction-dreamseekers", "faction-sinners", "faction-divine-descent-school", "faction-night-strolling-society", "faction-rose-primordial-moon", "faction-celestial-sect", "faction-bliss-society", "faction-entrants", "faction-sickness-church", "faction-all-extinction-society", "faction-hostel", "faction-delicious-school", "faction-blood-sanctify", "faction-nois-family", "faction-andrerad-family", "faction-beria-family"]
 joinable = true
 services = [{ "kind" = "宗教庇护", "contribution" = 5, "cash" = 24, "rank_min" = 1 }, { "kind" = "净化", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
 
+# 配方／主材渠道同时由引擎从途径条目生成，已有目录项不在 services 重复；序列九／八配方贡献10／20，九阶主材30并付市价20%。
 [[factions]]
 id = "faction-wisdom"
 name = "知识与智慧之神教会"
 kind = "教会"
-description = "教会提供学习与调查的渠道，也审查敏感知识的传播。"
+description = "伦堡的教会学校与学术传统围绕知识与智慧之神发展。学习、研究和调查带来接触神秘学的机会，禁忌知识也会招来危险。"
 pathways = ["white-tower"]
 locations = ["lenburg"]
 join = { "faction" = "faction-wisdom", "faction_trust_min" = 20, "locations" = ["lenburg"], "heat_max" = 24 }
-rank_titles = ["接洽人", "文职或队员", "小队负责人", "地区核心", "教会决策层"]
-enemies = []
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = ["faction-rose-indulgence", "faction-truth-school", "faction-dreamseekers", "faction-sinners", "faction-divine-descent-school", "faction-night-strolling-society", "faction-rose-primordial-moon", "faction-celestial-sect", "faction-bliss-society", "faction-entrants", "faction-sickness-church", "faction-all-extinction-society", "faction-hostel", "faction-delicious-school", "faction-blood-sanctify", "faction-nois-family", "faction-andrerad-family", "faction-beria-family"]
 joinable = true
 services = [{ "kind" = "鉴定", "contribution" = 10, "cash" = 120, "rank_min" = 1 }, { "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
 
+# 配方／主材渠道同时由引擎从途径条目生成，已有目录项不在 services 重复；序列九／八配方贡献10／20，九阶主材30并付市价20%。
 [[factions]]
 id = "faction-steam"
 name = "蒸汽与机械之神教会／机械之心"
 kind = "教会"
-description = "工坊、鉴定与封印物管理相连，技术贡献不能凭空兑换高阶实体库存。"
+description = "工坊的齿轮声与实验室的灯光映照蒸汽与机械之神的信仰。机械之心参与非凡调查，教会提供技术训练、鉴定与封印物研究渠道。"
 pathways = ["paragon", "hermit"]
 locations = ["tingen", "backlund", "pritz-harbor", "trier"]
 join = { "faction" = "faction-steam", "faction_trust_min" = 20, "locations" = ["tingen", "backlund", "pritz-harbor", "trier"], "heat_max" = 24 }
-rank_titles = ["接洽人", "文职或队员", "小队负责人", "地区核心", "教会决策层"]
-enemies = ["faction-aurora"]
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = ["faction-aurora", "faction-rose-indulgence", "faction-truth-school", "faction-dreamseekers", "faction-sinners", "faction-divine-descent-school", "faction-night-strolling-society", "faction-rose-primordial-moon", "faction-celestial-sect", "faction-bliss-society", "faction-entrants", "faction-sickness-church", "faction-all-extinction-society", "faction-hostel", "faction-delicious-school", "faction-blood-sanctify", "faction-nois-family", "faction-andrerad-family", "faction-beria-family"]
 joinable = true
 services = [{ "kind" = "鉴定", "contribution" = 10, "cash" = 120, "rank_min" = 1 }, { "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
 
+# 配方／主材渠道同时由引擎从途径条目生成，已有目录项不在 services 重复；序列九／八配方贡献10／20，九阶主材30并付市价20%。
 [[factions]]
 id = "faction-earth"
 name = "大地母神教会"
 kind = "教会"
-description = "医治与农事照护构成公开事务，月亮网络联系不向凡人泄露教会背后的隐秘身份。"
-pathways = ["mother", "moon"]
+description = "大地母神教会以医疗和农业服务信众，活动于费内波特等地。诊所、教堂与丰收祈祷连接普通生活，治疗者也会遭遇生命异变与污染。"
+pathways = ["mother"]
 locations = ["feynapotter", "backlund"]
 join = { "faction" = "faction-earth", "faction_trust_min" = 20, "locations" = ["feynapotter", "backlund"], "heat_max" = 24 }
-rank_titles = ["接洽人", "文职或队员", "小队负责人", "地区核心", "教会决策层"]
-enemies = []
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = ["faction-rose-indulgence", "faction-truth-school", "faction-dreamseekers", "faction-sinners", "faction-divine-descent-school", "faction-night-strolling-society", "faction-rose-primordial-moon", "faction-celestial-sect", "faction-bliss-society", "faction-entrants", "faction-sickness-church", "faction-all-extinction-society", "faction-hostel", "faction-delicious-school", "faction-blood-sanctify", "faction-nois-family", "faction-andrerad-family", "faction-beria-family"]
 joinable = true
 services = [{ "kind" = "安抚治疗", "contribution" = 10, "cash" = 120, "rank_min" = 1 }, { "kind" = "净化", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
 
+# 配方／主材渠道同时由引擎从途径条目生成，已有目录项不在 services 重复；序列九／八配方贡献10／20，九阶主材30并付市价20%。
 [[factions]]
 id = "faction-combat"
 name = "战神教会"
 kind = "教会"
-description = "战神仍在位，护送与猎魔伴随军旅责任，不能采用神战后的教会状态。"
+description = "费萨克帝国的国教崇奉战神巴德海尔，巨人传统与军旅生活深深相连。1349年战神在位，教会的猎魔与守护职责随着战争局势变化。"
 pathways = ["twilight-giant"]
-locations = ["feysac-border"]
-join = { "faction" = "faction-combat", "faction_trust_min" = 20, "locations" = ["feysac-border"], "heat_max" = 24 }
-rank_titles = ["接洽人", "文职或队员", "小队负责人", "地区核心", "教会决策层"]
-enemies = []
+locations = ["feysac", "saint-millom"]
+join = { "faction" = "faction-combat", "faction_trust_min" = 20, "heat_max" = 24, "locations" = ["feysac", "saint-millom"] }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = ["faction-rose-indulgence", "faction-truth-school", "faction-dreamseekers", "faction-sinners", "faction-divine-descent-school", "faction-night-strolling-society", "faction-rose-primordial-moon", "faction-celestial-sect", "faction-bliss-society", "faction-entrants", "faction-sickness-church", "faction-all-extinction-society", "faction-hostel", "faction-delicious-school", "faction-blood-sanctify", "faction-nois-family", "faction-andrerad-family", "faction-beria-family"]
 joinable = true
 services = [{ "kind" = "宗教庇护", "contribution" = 5, "cash" = 24, "rank_min" = 1 }, { "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
 
+# 原著未载：固定驻点；locations保留原著活动城市，作为游戏接触区域。
 [[factions]]
 id = "faction-secret-order"
 name = "密修会"
 kind = "秘密组织"
-description = "隐秘身份网与愚者资源受严密控制，接触者须防范组织对身份和高位遗留的追索。"
+description = "查拉图家族在第四纪元末建立的隐秘组织，传承占卜家途径，追寻安提哥努斯的遗物。古老笔记与成员的行踪提供接触线索，高位存在也沿这些线索追索来者。"
 pathways = ["fool"]
 locations = ["backlund", "trier"]
 join = { "faction" = "faction-secret-order", "faction_trust_min" = 20, "locations" = ["backlund", "trier"] }
-rank_titles = ["外围联系人", "正式成员", "骨干", "地区核心", "决策层"]
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
 joinable = true
 services = [{ "kind" = "鉴定", "contribution" = 10, "cash" = 120, "rank_min" = 1 }]
 
+# 原著未载：1349年6月1日家族驻地。
 [[factions]]
 id = "faction-amon"
-name = "阿蒙家族及相关遗留"
+name = "阿蒙家族"
 kind = "家族"
-description = "危险遗留与冒名活动的登记，不是供人申请的现代家族公会；一三四九年具体活动坐标待核。"
+description = "阿蒙家族在第四纪元留下错误途径的历史，四皇之战后衰落。与阿蒙相关的遗迹和身份往往伴随寄生与欺骗的危险。"
 pathways = ["error"]
-locations = ["forsaken-land"]
-join = { "faction" = "faction-amon", "faction_trust_min" = 20, "locations" = ["forsaken-land"] }
-rank_titles = ["家族联系人", "受信成员", "事务负责人", "家族核心", "家族决策层"]
+locations = []
+join = { "faction" = "faction-amon", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
 joinable = false
 services = []
 
 [[factions]]
 id = "faction-jacob-legacy"
-name = "雅各遗产线"
-kind = "网络"
-description = "追踪消散家族的文书与遗物，不宣称该家族仍以完整组织公开活动；具体保管人待核。"
+name = "雅各家族"
+kind = "家族"
+description = "第四纪元的错误途径家族，墓葬留在特里尔地下第四层。家族历史与遗物为探索者提供线索，也将他们带向地下深处的危险。"
 pathways = ["error"]
-locations = ["backlund"]
-join = { "faction" = "faction-jacob-legacy", "faction_trust_min" = 20, "locations" = ["backlund"] }
-rank_titles = ["线索接触者", "可信联系人", "联络负责人", "核心保管者", "协议主持者"]
+locations = ["trier-fourth-epoch"]
+join = { "faction" = "faction-jacob-legacy", "faction_trust_min" = 20, "locations" = ["trier-fourth-epoch"] }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
 joinable = false
 services = []
 
 [[factions]]
 id = "faction-zoroast-legacy"
-name = "索罗亚斯德遗产线"
-kind = "网络"
-description = "隐匿的遗产与寄生风险相伴，不能从网络名称推知高位主体的寄居对象。"
+name = "索罗亚斯德家族"
+kind = "家族"
+description = "第四纪元的错误途径家族，帕列斯·索罗亚斯德是其成员。特里尔地下第四层保存家族墓葬，历史、寄生与身份的秘密交织于此。"
 pathways = ["error"]
-locations = ["tingen", "backlund"]
-join = { "faction" = "faction-zoroast-legacy", "faction_trust_min" = 20, "locations" = ["tingen", "backlund"] }
-rank_titles = ["线索接触者", "可信联系人", "联络负责人", "核心保管者", "协议主持者"]
+locations = ["trier-fourth-epoch"]
+join = { "faction" = "faction-zoroast-legacy", "faction_trust_min" = 20, "locations" = ["trier-fourth-epoch"] }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
 joinable = false
 services = []
@@ -153,11 +164,11 @@ services = []
 id = "faction-abraham"
 name = "亚伯拉罕家族"
 kind = "家族"
-description = "分散的家族成员保留旅行与记录知识，诅咒和信任审查限制外来者接触；具体地方分支待核。"
+description = "古老的门途径家族以分散的成员延续传承。旅行和记录的知识吸引求学者，1349年家族仍承受伯特利的呓语与诅咒；1358年诅咒已经解除。"
 pathways = ["door"]
 locations = ["backlund", "pritz-harbor"]
 join = { "faction" = "faction-abraham", "faction_trust_min" = 20, "locations" = ["backlund", "pritz-harbor"] }
-rank_titles = ["家族联系人", "受信成员", "事务负责人", "家族核心", "家族决策层"]
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
 joinable = true
 services = [{ "kind" = "鉴定", "contribution" = 10, "cash" = 120, "rank_min" = 1 }, { "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
@@ -166,11 +177,11 @@ services = [{ "kind" = "鉴定", "contribution" = 10, "cash" = 120, "rank_min" =
 id = "faction-psychology"
 name = "心理炼金会"
 kind = "秘密组织"
-description = "心理训练与治疗也是观察他人的手段，早期成员能力依当时序列而定。"
+description = "心理炼金会以心理学研究连接鲁恩、因蒂斯、费内波特、费萨克与伦堡的成员。治疗和学术交流提供接触机会，观察者也可能成为他人的研究对象。"
 pathways = ["visionary"]
-locations = ["backlund"]
-join = { "faction" = "faction-psychology", "faction_trust_min" = 20, "locations" = ["backlund"] }
-rank_titles = ["外围联系人", "正式成员", "骨干", "地区核心", "决策层"]
+locations = ["backlund", "trier"]
+join = { "faction" = "faction-psychology", "faction_trust_min" = 20, "locations" = ["backlund", "trier"] }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
 joinable = true
 services = [{ "kind" = "安抚治疗", "contribution" = 10, "cash" = 120, "rank_min" = 1 }, { "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
@@ -179,11 +190,11 @@ services = [{ "kind" = "安抚治疗", "contribution" = 10, "cash" = 120, "rank_
 id = "faction-aurora"
 name = "极光会"
 kind = "秘密组织"
-description = "教团的仪式、呓语与委托有明确的信仰指向，接近配方渠道也意味着受到注视。"
-pathways = ["hanged-man"]
+description = "崇奉真实造物主的秘密组织，以倒吊人途径和隐秘仪式活动。成员掌握命运之轮及残缺的门途径资源；配方与力量背后是神灵的呓语和注视。"
+pathways = ["hanged-man", "wheel-of-fortune", "door"]
 locations = ["tingen", "backlund", "trier"]
 join = { "faction" = "faction-aurora", "faction_trust_min" = 20, "locations" = ["tingen", "backlund", "trier"] }
-rank_titles = ["外围联系人", "正式成员", "骨干", "地区核心", "决策层"]
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = ["faction-evernight", "faction-storms", "faction-sun", "faction-steam"]
 joinable = true
 services = [{ "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
@@ -192,24 +203,25 @@ services = [{ "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" =
 id = "faction-numinous"
 name = "灵教团"
 kind = "秘密组织"
-description = "不同派系围绕亡者与复活计划活动，不能把各派的资源和控制权合成无条件共享库存。"
+description = "灵教团活动于南大陆，各派围绕死神信仰、拜朗历史与复活计划行动。亡者遗迹和教团成员连接死神途径知识，派系争斗与复活实验伴随沉重代价。"
 pathways = ["death"]
-locations = ["south-continent", "backlund"]
-join = { "faction" = "faction-numinous", "faction_trust_min" = 20, "locations" = ["south-continent", "backlund"] }
-rank_titles = ["外围联系人", "正式成员", "骨干", "地区核心", "决策层"]
+locations = ["south-continent"]
+join = { "faction" = "faction-numinous", "faction_trust_min" = 20, "locations" = ["south-continent"] }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
 joinable = true
 services = [{ "kind" = "鉴定", "contribution" = 10, "cash" = 120, "rank_min" = 1 }]
 
+# 艾格斯家族／阿兹克原文索引：第一部第697、807章；皇族为第四纪元历史身份。
 [[factions]]
 id = "faction-eggers-legacy"
-name = "艾格斯遗产网络"
-kind = "网络"
-description = "帝国遗产散在后裔、文书与亡者遗迹之间，网络只登记调查联系，真实保管人逐事件确认。"
+name = "艾格斯家族"
+kind = "家族"
+description = "艾格斯家族曾是第四纪元拜朗帝国皇族，传承死神途径，阿兹克·艾格斯出自这一家族。帝国崩溃后的家族后裔与灵教团相连，古老死亡信仰延续在南大陆的历史中。"
 pathways = ["death"]
 locations = ["south-continent"]
 join = { "faction" = "faction-eggers-legacy", "faction_trust_min" = 20, "locations" = ["south-continent"] }
-rank_titles = ["线索接触者", "可信联系人", "联络负责人", "核心保管者", "协议主持者"]
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
 joinable = false
 services = []
@@ -218,50 +230,51 @@ services = []
 id = "faction-demoness"
 name = "魔女教派"
 kind = "秘密组织"
-description = "镜界知识与身份任务由教派控制，身体变化和义务必须在接受前说明。"
+description = "崇奉原初魔女的古老教派，自第四纪元延续至今。成员学习诅咒、镜面与灾祸相关力量，晋升中的身体变化和教派任务深刻改变个人命运。"
 pathways = ["demoness"]
 locations = ["trier", "backlund"]
 join = { "faction" = "faction-demoness", "faction_trust_min" = 20, "locations" = ["trier", "backlund"] }
-rank_titles = ["外围联系人", "正式成员", "骨干", "地区核心", "决策层"]
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = ["faction-evernight", "faction-mi9"]
 joinable = true
 services = [{ "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
 
+# 原著未载：1349年地方联络点；特里尔为第二部已知活动地。
 [[factions]]
 id = "faction-iron-cross"
 name = "铁血十字会"
 kind = "秘密组织"
-description = "军团训练与战争责任相连；一三四九年具体地方联络点待核，后期人员不提前加入。"
+description = "拥有约两百年历史的秘密组织，传承红祭司途径，重视军团、战争与集体行动。第二部中成员在特里尔活动，军事训练与组织目标紧密相连。"
 pathways = ["red-priest"]
-locations = ["trier", "feysac-border"]
-join = { "faction" = "faction-iron-cross", "faction_trust_min" = 20, "locations" = ["trier", "feysac-border"] }
-rank_titles = ["外围联系人", "正式成员", "骨干", "地区核心", "决策层"]
+locations = ["trier"]
+join = { "faction" = "faction-iron-cross", "faction_trust_min" = 20, "locations" = ["trier"] }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
 joinable = true
 services = [{ "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
 
 [[factions]]
 id = "faction-sauron"
-name = "索伦家族网络"
+name = "索伦家族"
 kind = "家族"
-description = "旧贵族网络留存军事与红祭司线索，家族资格不等于继承任意高阶特性。"
+description = "因蒂斯前王室，传承红祭司途径。衰落的家族仍与贵族政治及军事历史相连，旧日荣光和现实利益塑造成员的选择。"
 pathways = ["red-priest"]
 locations = ["trier"]
 join = { "faction" = "faction-sauron", "faction_trust_min" = 20, "locations" = ["trier"] }
-rank_titles = ["家族联系人", "受信成员", "事务负责人", "家族核心", "家族决策层"]
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
 joinable = true
 services = [{ "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
 
 [[factions]]
 id = "faction-einhorn"
-name = "艾因霍恩家族网络"
+name = "艾因霍恩家族"
 kind = "家族"
-description = "军事贵族联系战争与高阶遗留，任职须服务于实际家族目标。"
+description = "费萨克帝国皇室，传承红祭司途径。皇室、军队与帝国政治共同维系家族地位，接近其资源也意味着卷入王朝的利益与战争。"
 pathways = ["red-priest"]
-locations = ["feysac-border"]
-join = { "faction" = "faction-einhorn", "faction_trust_min" = 20, "locations" = ["feysac-border"] }
-rank_titles = ["家族联系人", "受信成员", "事务负责人", "家族核心", "家族决策层"]
+locations = ["feysac", "saint-millom"]
+join = { "faction" = "faction-einhorn", "faction_trust_min" = 20, "locations" = ["feysac", "saint-millom"] }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
 joinable = true
 services = [{ "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
@@ -270,11 +283,11 @@ services = [{ "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" =
 id = "faction-moses"
 name = "摩斯苦修会"
 kind = "秘密组织"
-description = "神秘知识伴随隐匿贤者的注视，不能把知识灌输当作无污染的教学。"
-pathways = ["hermit"]
-locations = ["tingen", "backlund"]
-join = { "faction" = "faction-moses", "faction_trust_min" = 20, "locations" = ["tingen", "backlund"] }
-rank_titles = ["外围联系人", "正式成员", "骨干", "地区核心", "决策层"]
+description = "斯蒂亚诺等人建立的古老组织，传承隐者与完美者途径，总部位于北海阿瓦隆。求知者接触神秘学知识，也要承受隐匿贤者灌输知识带来的污染。"
+pathways = ["hermit", "paragon"]
+locations = ["avalon"]
+join = { "faction" = "faction-moses", "faction_trust_min" = 20, "locations" = ["avalon"] }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = ["faction-element-dawn"]
 joinable = true
 services = [{ "kind" = "鉴定", "contribution" = 10, "cash" = 120, "rank_min" = 1 }]
@@ -283,11 +296,11 @@ services = [{ "kind" = "鉴定", "contribution" = 10, "cash" = 120, "rank_min" =
 id = "faction-element-dawn"
 name = "要素黎明"
 kind = "秘密组织"
-description = "以不同于摩斯苦修会的立场处理神秘知识；一三四九年大陆联络点待核。"
+description = "伯纳黛特建立的神秘组织，总部在迷雾海拉夏岛翡翠城，活动于因蒂斯。成员研究隐者途径的知识，与摩斯苦修会的对抗贯穿其行动。"
 pathways = ["hermit"]
-locations = ["trier"]
-join = { "faction" = "faction-element-dawn", "faction_trust_min" = 20, "locations" = ["trier"] }
-rank_titles = ["外围联系人", "正式成员", "骨干", "地区核心", "决策层"]
+locations = ["rasha-emerald-city", "trier"]
+join = { "faction" = "faction-element-dawn", "faction_trust_min" = 20, "locations" = ["rasha-emerald-city", "trier"] }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = ["faction-moses"]
 joinable = true
 services = [{ "kind" = "鉴定", "contribution" = 10, "cash" = 120, "rank_min" = 1 }, { "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
@@ -296,24 +309,24 @@ services = [{ "kind" = "鉴定", "contribution" = 10, "cash" = 120, "rank_min" =
 id = "faction-life-school"
 name = "生命学派"
 kind = "秘密组织"
-description = "命运与血族联系并存，派系目标与庇护协议需要分别确认。"
+description = "由威尔·昂赛汀领导，保存命运之轮与月亮途径知识。命运探索、药剂和内部派系相互交织，其中原初之月信仰造成了分裂。"
 pathways = ["wheel-of-fortune", "moon"]
-locations = ["backlund", "bayam"]
-join = { "faction" = "faction-life-school", "faction_trust_min" = 20, "locations" = ["backlund", "bayam"] }
-rank_titles = ["外围联系人", "正式成员", "骨干", "地区核心", "决策层"]
+locations = ["backlund"]
+join = { "faction" = "faction-life-school", "faction_trust_min" = 20, "locations" = ["backlund"] }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
 joinable = true
 services = [{ "kind" = "安抚治疗", "contribution" = 10, "cash" = 120, "rank_min" = 1 }, { "kind" = "鉴定", "contribution" = 10, "cash" = 120, "rank_min" = 1 }]
 
 [[factions]]
 id = "faction-sanguine"
-name = "血族家族网络"
+name = "血族"
 kind = "家族"
-description = "氏族重视身份、药剂与仪式承诺，交易联系不等于自动取得血缘成员资格。"
+description = "血族以家族延续月亮途径的传承。药剂、仪式与漫长生命构成日常，埃姆林·怀特等成员生活在贝克兰德，古老信仰与家族关系牵动其选择。"
 pathways = ["moon"]
-locations = ["backlund", "feynapotter"]
-join = { "faction" = "faction-sanguine", "faction_trust_min" = 20, "locations" = ["backlund", "feynapotter"] }
-rank_titles = ["家族联系人", "受信成员", "事务负责人", "家族核心", "家族决策层"]
+locations = ["backlund"]
+join = { "faction" = "faction-sanguine", "faction_trust_min" = 20, "locations" = ["backlund"] }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
 joinable = false
 services = []
@@ -322,396 +335,1108 @@ services = []
 id = "faction-blood-sanctify"
 name = "拜血教"
 kind = "秘密组织"
-description = "恶意交易与犯罪线索是接触入口，深渊联系及外神侵蚀须区分真实来源。"
+description = "第四纪元形成的深渊途径组织。隐秘信仰与恶魔的活动相连，追查犯罪和仪式痕迹会接近其成员，也会招致恶意与追索。"
 pathways = ["abyss"]
 locations = ["backlund", "south-continent"]
 join = { "faction" = "faction-blood-sanctify", "faction_trust_min" = 20, "locations" = ["backlund", "south-continent"] }
-rank_titles = ["外围联系人", "正式成员", "骨干", "地区核心", "决策层"]
-enemies = []
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = ["faction-evernight", "faction-storms", "faction-sun", "faction-wisdom", "faction-steam", "faction-earth", "faction-combat"]
 joinable = true
 services = [{ "kind" = "鉴定", "contribution" = 10, "cash" = 120, "rank_min" = 1 }]
-
-[[factions]]
-id = "faction-devil-families"
-name = "恶魔家族网络"
-kind = "家族"
-description = "登记恶魔家族之间的隐秘线索，不编造统一公开首领；具体家族驻地与年代待核。"
-pathways = ["abyss"]
-locations = ["south-continent"]
-join = { "faction" = "faction-devil-families", "faction_trust_min" = 20, "locations" = ["south-continent"] }
-rank_titles = ["家族联系人", "受信成员", "事务负责人", "家族核心", "家族决策层"]
-enemies = []
-joinable = false
-services = []
 
 [[factions]]
 id = "faction-rose-temperance"
 name = "玫瑰学派节制派"
 kind = "秘密组织"
-description = "以克制维持自我，成员受放纵派追索，庇护必须有真实可用的保护者。"
+description = "玫瑰学派的节制派以克制欲望维持自我，莎伦和马里奇是其成员。互助与庇护维系流亡生活，放纵派的追杀始终逼近。"
 pathways = ["chained"]
 locations = ["backlund", "south-continent"]
 join = { "faction" = "faction-rose-temperance", "faction_trust_min" = 20, "locations" = ["backlund", "south-continent"] }
-rank_titles = ["外围联系人", "正式成员", "骨干", "地区核心", "决策层"]
-enemies = ["faction-rose-indulgence"]
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = ["faction-rose-indulgence", "faction-rose-primordial-moon"]
 joinable = true
 services = [{ "kind" = "安抚治疗", "contribution" = 10, "cash" = 120, "rank_min" = 1 }, { "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
 
 [[factions]]
 id = "faction-rose-indulgence"
 name = "玫瑰学派放纵派"
-kind = "秘密组织"
-description = "放纵、诅咒与外神控制形成危险义务，教派自称的神名不等于独立序列零身份。"
-pathways = ["chained", "abyss"]
+kind = "外神信徒"
+description = "玫瑰学派的放纵派信奉欲望母树，1349年已在南大陆活动。被缚者途径的传承与主父恩赐联系并存，纵欲、诅咒和外神侵蚀构成其力量的代价。"
+pathways = ["chained", "patriarch"]
 locations = ["south-continent"]
 join = { "faction" = "faction-rose-indulgence", "faction_trust_min" = 20, "locations" = ["south-continent"] }
-rank_titles = ["外围联系人", "正式成员", "骨干", "地区核心", "决策层"]
-enemies = ["faction-rose-temperance"]
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = ["faction-rose-temperance", "faction-evernight", "faction-storms", "faction-sun", "faction-wisdom", "faction-steam", "faction-earth", "faction-combat", "faction-rose-primordial-moon"]
 joinable = true
 services = [{ "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
 
+# 配方／主材渠道同时由引擎从途径条目生成，已有目录项不在 services 重复；序列九／八配方贡献10／20，九阶主材30并付市价20%。
 [[factions]]
 id = "faction-mi9"
 name = "鲁恩军情九处"
 kind = "官方"
-description = "法律身份与秘密任务服务国家利益，敏感知识和资源受政治审查。"
+description = "鲁恩军情九处的总部位于贝克兰德西区，掌握审判者与黑皇帝途径。调查、情报和秘密任务为国家利益服务，任职者面对政治审查与敌对势力。"
 pathways = ["justiciar", "black-emperor"]
-locations = ["backlund", "pritz-harbor"]
-join = { "faction" = "faction-mi9", "faction_trust_min" = 20, "locations" = ["backlund", "pritz-harbor"], "heat_max" = 24 }
-rank_titles = ["联络对象", "正式雇员", "行动负责人", "地区主管", "最高决策层"]
+locations = ["backlund"]
+join = { "faction" = "faction-mi9", "faction_trust_min" = 20, "locations" = ["backlund"], "heat_max" = 24 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = ["faction-demoness"]
 joinable = true
-services = [{ "kind" = "鉴定", "contribution" = 10, "cash" = 120, "rank_min" = 1 }, { "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
+services = [{ "kind" = "鉴定", "contribution" = 10, "cash" = 120, "rank_min" = 1 }, { "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }, { "kind" = "配方兑换", "contribution" = 10, "cash" = 0, "rank_min" = 1, "target" = "black-emperor-9" }, { "kind" = "配方兑换", "contribution" = 20, "cash" = 0, "rank_min" = 1, "target" = "black-emperor-8" }, { "kind" = "材料申请", "contribution" = 30, "cash" = 12480, "rank_min" = 1, "target" = "black-emperor-9-main" }]
 
 [[factions]]
 id = "faction-augustus"
 name = "奥古斯都王室"
 kind = "家族"
-description = "王室资源属于真实持有者，效忠或雇佣不等于获得血缘与继承身份。"
+description = "鲁恩王室，掌握审判者与黑皇帝相关传承。王宫、军情机构与贵族政治构成权力中心，王朝目标左右资源的分配。"
 pathways = ["justiciar", "black-emperor"]
 locations = ["backlund"]
 join = { "faction" = "faction-augustus", "faction_trust_min" = 20, "locations" = ["backlund"] }
-rank_titles = ["家族联系人", "受信成员", "事务负责人", "家族核心", "家族决策层"]
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
 joinable = false
 services = []
 
+# 原著未载：第五纪元家族驻地。保留历史数据 ID，实体为家族。
 [[factions]]
 id = "faction-solomon-legacy"
-name = "所罗门遗产线"
-kind = "网络"
-description = "追踪第四纪元陵寝与遗产文书，不把历史王朝写成一三四九年的完整组织；入口地点待核。"
+name = "所罗门家族"
+kind = "家族"
+description = "第四纪元所罗门帝国的皇族，联系黑皇帝途径。北大陆的帝国历史保存着家族的踪迹，陵寝与文献承载昔日权力的回声。"
 pathways = ["black-emperor"]
-locations = ["south-continent"]
-join = { "faction" = "faction-solomon-legacy", "faction_trust_min" = 20, "locations" = ["south-continent"] }
-rank_titles = ["线索接触者", "可信联系人", "联络负责人", "核心保管者", "协议主持者"]
+locations = []
+join = { "faction" = "faction-solomon-legacy", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
 joinable = false
 services = []
 
 [[factions]]
 id = "faction-tudor-legacy"
-name = "图铎遗产线"
-kind = "网络"
-description = "第四纪元遗留与灾祸历史交错，历史关联不意味着两途径可以普通相邻互换。"
+name = "图铎家族"
+kind = "家族"
+description = "第四纪元图铎王朝的家族，历史涉及黑皇帝与红祭司途径。除朱迪丝一支后裔外家族已灭亡，第四纪元特里尔保留其时代的遗迹。"
 pathways = ["black-emperor", "red-priest"]
 locations = ["trier", "trier-fourth-epoch"]
 join = { "faction" = "faction-tudor-legacy", "faction_trust_min" = 20, "locations" = ["trier", "trier-fourth-epoch"] }
-rank_titles = ["线索接触者", "可信联系人", "联络负责人", "核心保管者", "协议主持者"]
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
 joinable = false
 services = []
 
+# 原著未载：第五纪元家族驻地。保留历史数据 ID，实体为家族。
 [[factions]]
 id = "faction-trunsoest-legacy"
-name = "特伦索斯特遗产线"
-kind = "网络"
-description = "规则异常与古老贵族遗产构成线索，不能凭名字认领黄铜书或唯一性。"
+name = "特伦索斯特家族"
+kind = "家族"
+description = "第四纪元特伦索斯特王朝的家族，联系审判者途径。特伦索斯特黄铜书由失序之国侵蚀审判者唯一性而成，承载扭曲规则的危险。"
 pathways = ["justiciar"]
-locations = ["backlund"]
-join = { "faction" = "faction-trunsoest-legacy", "faction_trust_min" = 20, "locations" = ["backlund"] }
-rank_titles = ["线索接触者", "可信联系人", "联络负责人", "核心保管者", "协议主持者"]
+locations = []
+join = { "faction" = "faction-trunsoest-legacy", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
 joinable = false
 services = []
 
 [[factions]]
 id = "faction-tarot"
-name = "塔罗会及早期外围"
+name = "塔罗会"
 kind = "秘密组织"
-description = "一三四九年六月二十八日前尚未成立，此后也仅按真实成员渠道交流；没有公开申请按钮，不预置成熟外围。"
+description = "1349年6月28日成立的隐秘聚会，成员在灰雾之上交换情报、知识与委托。现实中的成员联系和等价交换逐渐扩展聚会的影响。"
 pathways = ["fool", "tyrant", "visionary"]
 locations = ["tingen", "backlund", "bayam"]
 join = { "faction" = "faction-tarot", "faction_trust_min" = 20, "locations" = ["tingen", "backlund", "bayam"], "date_from" = "1349-06-28" }
-rank_titles = ["外围联系人", "正式成员", "骨干", "地区核心", "决策层"]
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
 joinable = false
 services = []
 
+# date_from为1349年单一开局推进后的时代下界，按原著成立与迁移发展。
+# 配方／主材渠道同时由引擎从途径条目生成，已有目录项不在 services 重复；序列九／八配方贡献10／20，九阶主材30并付市价20%。
 [[factions]]
 id = "faction-fool-church"
-name = "愚者教会及成熟塔罗会外围"
+name = "愚者教会"
 kind = "教会"
-description = "后期内容占位，一三四九年尚未建立此种教会与成熟外围；成立、迁移与引荐事件后才可开放服务。"
+description = "愚者的信仰在拜亚姆发展，后来接纳走出神弃之地的白银城与月城居民。教会提供信仰、救助与非凡事务渠道，1358年已形成稳定的教会活动。"
 pathways = ["fool", "sun"]
-locations = ["bayam", "silver-city", "moon-city"]
-join = { "faction" = "faction-fool-church", "faction_trust_min" = 20, "locations" = ["bayam", "silver-city", "moon-city"], "heat_max" = 24 }
-rank_titles = ["接洽人", "文职或队员", "小队负责人", "地区核心", "教会决策层"]
+locations = ["bayam"]
+join = { "faction" = "faction-fool-church", "faction_trust_min" = 20, "heat_max" = 24, "locations" = ["bayam"], "date_from" = "1352-01-01" }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
-joinable = false
-services = []
+joinable = true
+services = [{ "kind" = "宗教庇护", "contribution" = 5, "cash" = 24, "rank_min" = 1 }, { "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }, { "kind" = "配方兑换", "contribution" = 10, "cash" = 0, "rank_min" = 1, "target" = "sun-9" }, { "kind" = "配方兑换", "contribution" = 20, "cash" = 0, "rank_min" = 1, "target" = "sun-8" }, { "kind" = "材料申请", "contribution" = 30, "cash" = 12480, "rank_min" = 1, "target" = "sun-9-main" }]
 
+# 原著未载：准确成立日期、统一配方库存。date_from为时代下界；成员身份依原著穿越者背景。
 [[factions]]
 id = "faction-baboons"
 name = "卷毛狒狒研究会"
 kind = "秘密组织"
-description = "宿命时代内容登记，成立时间与一三四九年状态待核；暂不开放，原创当地人不自动拥有穿越者身份。"
-pathways = ["hermit", "paragon", "door"]
-locations = ["trier"]
-join = { "faction" = "faction-baboons", "faction_trust_min" = 20, "locations" = ["trier"] }
-rank_titles = ["外围联系人", "正式成员", "骨干", "地区核心", "决策层"]
+description = "1352年克莱恩释放源堡中的穿越者后成立的研究会，总部位于黑夜之国。成员分享异乡记忆与研究成果，1358年已有成熟活动，内部派系也有各自的信仰与目标。"
+pathways = []
+locations = ["nation-of-evernight", "trier"]
+join = { "faction" = "faction-baboons", "faction_trust_min" = 20, "locations" = ["nation-of-evernight", "trier"], "date_from" = "1352-01-01" }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
 joinable = false
 services = []
 
+# 原著未载：准确成立日期、派系统一掌握的途径。1357-04-01为已存在的聚会日期；date_from仅为1352年后时代下界。
 [[factions]]
 id = "faction-april-fools"
 name = "愚人节派系"
 kind = "秘密组织"
-description = "研究会内危险派系的后期登记，成立与人员状态待核；不是愚者教会，也不是塔罗会分部。"
-pathways = ["error", "visionary"]
+description = "洛基创建的卷毛狒狒研究会内部派系，信奉福生玄黄天尊。1357年4月1日已有聚会记录，成员的恶作剧与隐秘谋划带来危险。"
+pathways = []
 locations = ["trier"]
-join = { "faction" = "faction-april-fools", "faction_trust_min" = 20, "locations" = ["trier"] }
-rank_titles = ["外围联系人", "正式成员", "骨干", "地区核心", "决策层"]
+join = { "faction" = "faction-april-fools", "faction_trust_min" = 20, "locations" = ["trier"], "date_from" = "1357-04-01" }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
 joinable = false
 services = []
 
+# 原著未载：准确成立日、固定总部；date_from仅为1352年后时代下界。
+# 原著未载：可确认的固定驻地；接触依实际取得的组织引荐。
 [[factions]]
 id = "faction-truth-school"
 name = "真理学派"
 kind = "外神信徒"
-description = "不定之雾的混沌迷雾授权渠道，成立及一三四九年通路待核；本快照不开放，提供者受阻必须停止空售授权。"
+description = "1352年后形成的真理学派信奉不定之雾，掮客与暗箱的力量使交易通向未知。鉴别交换物能换来财富与知识，也可能把自我置于外神影响和教会追查中。1359年漩涡计划后，不定之雾被亚当所伤，随后六十年无法授予恩赐。"
 pathways = ["chaos-mist"]
-locations = ["trier"]
-join = { "faction" = "faction-truth-school", "faction_trust_min" = 20, "locations" = ["trier"] }
-rank_titles = ["渠道接触者", "受信联络人", "仪式主持者", "地区代理", "高位代理"]
-enemies = []
-joinable = false
-services = []
+locations = []
+join = { "faction" = "faction-truth-school", "faction_trust_min" = 20, "date_from" = "1352-01-01" }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = ["faction-evernight", "faction-storms", "faction-sun", "faction-wisdom", "faction-steam", "faction-earth", "faction-combat"]
+joinable = true
+services = [{ "kind" = "鉴定", "contribution" = 10, "cash" = 120, "rank_min" = 1 }, { "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
 
+# 原著未载：准确成立日；date_from仅为1352年后时代下界。
 [[factions]]
 id = "faction-dreamseekers"
 name = "寻梦者"
 kind = "外神信徒"
-description = "与命运女神联系的慈善及隐秘义务网络，一三四九年地方存在与首领待核，暂不开放。"
-pathways = ["eternal-edict"]
+description = "埃洛伊丝创建的寻梦者信奉命运女神，总部在特里尔第二区11号，1358年已在活动。永生律的改命诱惑与外神意志一同抵达，寻梦者也要躲避正神教会对隐秘信仰的追查。"
+pathways = []
 locations = ["trier"]
-join = { "faction" = "faction-dreamseekers", "faction_trust_min" = 20, "locations" = ["trier"] }
-rank_titles = ["渠道接触者", "受信联络人", "仪式主持者", "地区代理", "高位代理"]
-enemies = []
-joinable = false
-services = []
+join = { "faction" = "faction-dreamseekers", "faction_trust_min" = 20, "locations" = ["trier"], "date_from" = "1352-01-01" }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = ["faction-evernight", "faction-storms", "faction-sun", "faction-wisdom", "faction-steam", "faction-earth", "faction-combat"]
+joinable = true
+services = [{ "kind" = "鉴定", "contribution" = 10, "cash" = 120, "rank_min" = 1 }, { "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
 
+# 原著未载：准确成立日；date_from仅为1352年后的时代下界，并非成立日期。
+# 原著未载：可确认的固定驻地；接触依实际取得的组织引荐。
 [[factions]]
-id = "faction-ring-contacts"
-name = "闭环抄写人网络"
+id = "faction-sinners"
+name = "罪人"
 kind = "外神信徒"
-description = "原创游戏化联系人网络，真实提供者为宿命之环；一三四九年通道待核，暂不开放，后续以引荐及遗留调查两条事件渠道核实供能。"
+description = "罪人崇奉宿命之环。第二部第332章中，纪尧姆·贝内自称该组织大主教，并将奥萝尔体内复苏的原身人格与罪人联系起来。宿命的力量诱人改变困局，赐予者的意志却会逐渐侵蚀自我，教会也在追查其信徒。"
 pathways = ["eternal-aeon"]
-locations = ["trier"]
-join = { "faction" = "faction-ring-contacts", "faction_trust_min" = 20, "locations" = ["trier"] }
-rank_titles = ["渠道接触者", "受信联络人", "仪式主持者", "地区代理", "高位代理"]
+locations = []
+join = { "faction" = "faction-sinners", "faction_trust_min" = 20, "date_from" = "1352-01-01" }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = ["faction-evernight", "faction-storms", "faction-sun", "faction-wisdom", "faction-steam", "faction-earth", "faction-combat"]
+joinable = true
+services = [{ "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-suffering-society"
+name = "受难会"
+kind = "外神信徒"
+description = "受难会崇奉宿命之环。祂的力量把曾经承受的苦难施加给他人，轮回又使过去的伤痛重返眼前；寻求救赎的人也会承受赐予者意志的侵入。"
+pathways = ["eternal-aeon"]
+locations = []
+join = { "faction" = "faction-suffering-society", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
 joinable = false
 services = []
 
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
 [[factions]]
-id = "faction-womb-contacts"
-name = "红土园圃网络"
+id = "faction-redemption-school"
+name = "救赎学派"
 kind = "外神信徒"
-description = "原创游戏化联系人网络，真实提供者为堕落母神；一三四九年通道待核，暂不开放，后续以引荐及遗留调查两条事件渠道核实供能。"
+description = "救赎学派的信仰指向宿命之环。在既定命运中开出支流是祂所授力量的一面，救赎的诱惑与宿命的束缚出自同一源头。"
+pathways = ["eternal-aeon"]
+locations = []
+join = { "faction" = "faction-redemption-school", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-hand-of-fate"
+name = "命运之手"
+kind = "外神信徒"
+description = "命运之手列于宿命之环的崇拜组织之中。猎取、交换命运能将一次胜利搬到自己身上，借来的力量也会使人的意志逐渐靠向祂。"
+pathways = ["eternal-aeon"]
+locations = []
+join = { "faction" = "faction-hand-of-fate", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-devout-dance"
+name = "虔诚之舞"
+kind = "外神信徒"
+description = "虔诚之舞信奉宿命之环。祭舞可以调动自然力量、招来未知存在的回应，舞者渴求的启示与侵蚀可能一同抵达。"
+pathways = ["eternal-aeon"]
+locations = []
+join = { "faction" = "faction-devout-dance", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-poverty-society"
+name = "守贫会"
+kind = "外神信徒"
+description = "守贫会所奉的是宿命之环。祂的托钵僧侣在守贫、化缘与传教中使用恩赐，放下财富的修行也让宿命的力量深入日常。"
+pathways = ["eternal-aeon"]
+locations = []
+join = { "faction" = "faction-poverty-society", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立日；date_from仅为1352年后的时代下界，并非成立日期。
+# 原著未载：可确认的固定驻地；接触依实际取得的组织引荐。
+[[factions]]
+id = "faction-divine-descent-school"
+name = "神降学派"
+kind = "外神信徒"
+description = "1352年后出现的神降学派崇奉堕落母神，联系混沌原胎恩赐。生命与现实的力量吸引求助者，也可能重塑他们的身体；接受教团的训练意味着接近外神污染，并承受正神教会的追查。"
 pathways = ["chaos-primogenitor"]
-locations = ["feynapotter"]
-join = { "faction" = "faction-womb-contacts", "faction_trust_min" = 20, "locations" = ["feynapotter"] }
-rank_titles = ["渠道接触者", "受信联络人", "仪式主持者", "地区代理", "高位代理"]
-enemies = []
-joinable = false
-services = []
+locations = []
+join = { "faction" = "faction-divine-descent-school", "faction_trust_min" = 20, "date_from" = "1352-01-01" }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = ["faction-evernight", "faction-storms", "faction-sun", "faction-wisdom", "faction-steam", "faction-earth", "faction-combat"]
+joinable = true
+services = [{ "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
+
+# 原著未载：准确成立日；date_from仅为1352年后的时代下界，并非成立日期。
+# 原著未载：可确认的固定驻地；接触依实际取得的组织引荐。
+[[factions]]
+id = "faction-night-strolling-society"
+name = "夜游会"
+kind = "外神信徒"
+description = "夜游会在1352年后的外神信仰活动中出现，所奉的是堕落母神。她所授力量涉及生命、繁衍与邪术，求取这些知识的人也承受人格趋同和身体畸变，隐秘联系一旦暴露便会引来教会调查。"
+pathways = ["chaos-primogenitor"]
+locations = []
+join = { "faction" = "faction-night-strolling-society", "faction_trust_min" = 20, "date_from" = "1352-01-01" }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = ["faction-evernight", "faction-storms", "faction-sun", "faction-wisdom", "faction-steam", "faction-earth", "faction-combat"]
+joinable = true
+services = [{ "kind" = "鉴定", "contribution" = 10, "cash" = 120, "rank_min" = 1 }, { "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
 
 [[factions]]
-id = "faction-tree-contacts"
-name = "低语枝条网络"
+id = "faction-rose-primordial-moon"
+name = "玫瑰学派原初之月派"
 kind = "外神信徒"
-description = "原创游戏化联系人网络，真实提供者为欲望母树；一三四九年通道待核，暂不开放，后续以引荐及遗留调查两条事件渠道核实供能。"
-pathways = ["patriarch"]
+description = "玫瑰学派原初之月派延续被缚者途径，原初之月信仰背后是堕落母神，也联系混沌原胎恩赐。南大陆的派系冲突让力量与庇护显得诱人，外神侵蚀与教会追查却随信仰一同深入生活。"
+pathways = ["chained", "chaos-primogenitor"]
 locations = ["south-continent"]
-join = { "faction" = "faction-tree-contacts", "faction_trust_min" = 20, "locations" = ["south-continent"] }
-rank_titles = ["渠道接触者", "受信联络人", "仪式主持者", "地区代理", "高位代理"]
+join = { "faction" = "faction-rose-primordial-moon", "faction_trust_min" = 20, "locations" = ["south-continent"] }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = ["faction-evernight", "faction-storms", "faction-sun", "faction-wisdom", "faction-steam", "faction-earth", "faction-combat", "faction-rose-temperance", "faction-rose-indulgence"]
+joinable = true
+services = [{ "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-holy-mother-society"
+name = "圣母会"
+kind = "外神信徒"
+description = "圣母会的崇拜对象是堕落母神。赋予生命与繁衍的力量令人渴望，而来自母神的回应同样可能使身体发生畸变。"
+pathways = ["chaos-primogenitor"]
+locations = []
+join = { "faction" = "faction-holy-mother-society", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-grain-mother"
+name = "五谷妈妈"
+kind = "外神信徒"
+description = "五谷妈妈列在堕落母神的信仰名录中。母神恩赐中的树神又称谷神，繁殖繁衍的权柄连着丰饶，也连着失控增生的恐怖。"
+pathways = ["chaos-primogenitor"]
+locations = []
+join = { "faction" = "faction-grain-mother", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-spiritualist-society"
+name = "唯灵会"
+kind = "外神信徒"
+description = "唯灵会信奉堕落母神。万物有灵属于她已知力量的高处，寻常事物也可能被赋予生命；受赐者的精神与肉体随力量靠向母神。"
+pathways = ["chaos-primogenitor"]
+locations = []
+join = { "faction" = "faction-spiritualist-society", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-great-mother"
+name = "伟大母亲"
+kind = "外神信徒"
+description = "伟大母亲崇奉堕落母神。她仍保有现实支柱的象征，生命的赠予与收回都在其力量之中，祈求者的身体也会成为侵蚀的落点。"
+pathways = ["chaos-primogenitor"]
+locations = []
+join = { "faction" = "faction-great-mother", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-tree-god-cult"
+name = "树神教"
+kind = "外神信徒"
+description = "树神教所敬奉的外神是堕落母神。树神、谷神之名对应她的高位恩赐，治疗与繁衍的诱惑背后，生命会按赐予者的意志改变。"
+pathways = ["chaos-primogenitor"]
+locations = []
+join = { "faction" = "faction-tree-god-cult", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-existence-school"
+name = "存在学派"
+kind = "外神信徒"
+description = "存在学派信奉堕落母神。混沌原胎与世界两条途径将原罪、现实和繁衍交织，获取这份力量的人也会被其精神影响重塑。"
+pathways = ["chaos-primogenitor"]
+locations = []
+join = { "faction" = "faction-existence-school", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
 joinable = false
 services = []
 
 [[factions]]
-id = "faction-star-contacts"
-name = "夜航观星人网络"
+id = "faction-celestial-sect"
+name = "天体教派"
 kind = "外神信徒"
-description = "原创游戏化联系人网络，真实提供者为超星主宰；一三四九年通道待核，暂不开放，后续以引荐及遗留调查两条事件渠道核实供能。"
-pathways = ["condenser"]
-locations = ["bayam"]
-join = { "faction" = "faction-star-contacts", "faction_trust_min" = 20, "locations" = ["bayam"] }
-rank_titles = ["渠道接触者", "受信联络人", "仪式主持者", "地区代理", "高位代理"]
+description = "奥拉维岛的天体教派崇奉欲望母树，联系主父恩赐，第一部第630章已出现其活动。欲望可以换来力量，也让人格逐渐趋向赐予者；秘密暴露后，信徒将面对官方非凡者的追查。"
+pathways = ["patriarch"]
+locations = ["oravi-island"]
+join = { "faction" = "faction-celestial-sect", "faction_trust_min" = 20, "locations" = ["oravi-island"] }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = ["faction-evernight", "faction-storms", "faction-sun", "faction-wisdom", "faction-steam", "faction-earth", "faction-combat"]
+joinable = true
+services = [{ "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
+
+# 原著未载：准确成立日；date_from仅为1352年后的时代下界，并非成立日期。
+[[factions]]
+id = "faction-bliss-society"
+name = "至福会"
+kind = "外神信徒"
+description = "至福会在1352年后的特里尔活动，崇奉欲望母树。主父恩赐使情欲、爱与支配成为力量，放纵带来的满足也可能把人格交给母树，外神崇拜还会引来教会的围剿。"
+pathways = ["patriarch"]
+locations = ["trier"]
+join = { "faction" = "faction-bliss-society", "faction_trust_min" = 20, "locations" = ["trier"], "date_from" = "1352-01-01" }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = ["faction-evernight", "faction-storms", "faction-sun", "faction-wisdom", "faction-steam", "faction-earth", "faction-combat"]
+joinable = true
+services = [{ "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-tree-worship-cult"
+name = "拜树教"
+kind = "外神信徒"
+description = "拜树教崇奉欲望母树。祈树的力量能唤树为人、驱使树人，求知与求生的欲望也成为母树影响人的入口。"
+pathways = ["patriarch"]
+locations = []
+join = { "faction" = "faction-tree-worship-cult", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
 joinable = false
 services = []
 
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
 [[factions]]
-id = "faction-whisper-contacts"
-name = "无眠讲述人网络"
+id = "faction-non-self-society"
+name = "非我会"
 kind = "外神信徒"
-description = "原创游戏化联系人网络，真实提供者为不熄的呓语；一三四九年通道待核，暂不开放，后续以引荐及遗留调查两条事件渠道核实供能。"
+description = "非我会的信仰指向欲望母树。祂的恩赐可以触及理智、剥夺理智，赐予者的情感与意识也会逐渐挤入受赐者的自我。"
+pathways = ["patriarch"]
+locations = []
+join = { "faction" = "faction-non-self-society", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-hall-of-honor"
+name = "荣誉殿堂"
+kind = "外神信徒"
+description = "荣誉殿堂信奉欲望母树。祂所授力量能以成功与认可的渴求催发身体，追逐荣誉的激情同样可能变成支配人的欲望。"
+pathways = ["patriarch"]
+locations = []
+join = { "faction" = "faction-hall-of-honor", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-love-only-society"
+name = "唯爱会"
+kind = "外神信徒"
+description = "唯爱会敬奉欲望母树。情爱在祂的权柄下具有支配力量，渴求亲近的人也可能连自己的爱憎都交给了赐予者。"
+pathways = ["patriarch"]
+locations = []
+join = { "faction" = "faction-love-only-society", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-knowledge-seekers"
+name = "求知者"
+kind = "外神信徒"
+description = "求知者崇奉欲望母树。求知欲与求生欲同属祂的力量所及，知识的诱惑和保全自身的渴望都能把祈求者引向更深的依赖。"
+pathways = ["patriarch"]
+locations = []
+join = { "faction" = "faction-knowledge-seekers", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：1349年6月1日家族驻地；家族传承深渊魔药。
+[[factions]]
+id = "faction-nois-family"
+name = "诺伊斯家族"
+kind = "家族"
+description = "诺伊斯是传承深渊途径的恶魔家族之一，信奉欲望母树。古老家族的力量联系恶魔与欲望，也伴随母树的侵蚀。"
+pathways = ["abyss"]
+locations = []
+join = { "faction" = "faction-nois-family", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = ["faction-evernight", "faction-storms", "faction-sun", "faction-wisdom", "faction-steam", "faction-earth", "faction-combat"]
+joinable = false
+services = []
+
+# 原著未载：1349年6月1日家族驻地；家族传承深渊魔药。
+[[factions]]
+id = "faction-andrerad-family"
+name = "安德瑞尔家族"
+kind = "家族"
+description = "安德瑞尔家族延续深渊途径的恶魔传承，信仰联系欲望母树。家族的非凡力量与邪恶欲求把后裔卷入外神影响。"
+pathways = ["abyss"]
+locations = []
+join = { "faction" = "faction-andrerad-family", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = ["faction-evernight", "faction-storms", "faction-sun", "faction-wisdom", "faction-steam", "faction-earth", "faction-combat"]
+joinable = false
+services = []
+
+# 原著未载：1349年6月1日家族驻地；家族传承深渊魔药。
+[[factions]]
+id = "faction-beria-family"
+name = "贝利亚家族"
+kind = "家族"
+description = "贝利亚家族属于深渊途径的恶魔家族，崇奉欲望母树。恶魔的力量在家族中延续，欲望与外神侵蚀也随传承纠缠。"
+pathways = ["abyss"]
+locations = []
+join = { "faction" = "faction-beria-family", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = ["faction-evernight", "faction-storms", "faction-sun", "faction-wisdom", "faction-steam", "faction-earth", "faction-combat"]
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-tide-school"
+name = "潮汐学派"
+kind = "外神信徒"
+description = "潮汐学派信奉超星主宰。引力在祂的力量中掀起潮汐，海面与群星由此相连；向星空索取启示，也会招来污染。"
+pathways = []
+locations = []
+join = { "faction" = "faction-tide-school", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-star-herders"
+name = "牧星人"
+kind = "外神信徒"
+description = "牧星人崇奉超星主宰。祂所授高位力量可以牧放小行星、影响行星，遥远星体带来的知识足以令人的精神震颤。"
+pathways = []
+locations = []
+join = { "faction" = "faction-star-herders", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-cosmos-research-society"
+name = "宇宙研究会"
+kind = "外神信徒"
+description = "宇宙研究会的信仰指向超星主宰。聚变、裂变与辐射包含在其已知力量中，探寻宇宙的好奇心也会把视线引向屏障之外。"
+pathways = []
+locations = []
+join = { "faction" = "faction-cosmos-research-society", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-star-worship-cult"
+name = "拜星教"
+kind = "外神信徒"
+description = "拜星教信奉超星主宰。群星之语能够带来命运启示，聆听者在知识与疯狂之间承受来自星空的影响。"
+pathways = []
+locations = []
+join = { "faction" = "faction-star-worship-cult", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-starry-beacon"
+name = "星空道标"
+kind = "外神信徒"
+description = "星空道标崇奉超星主宰。祂的恩赐涉及空间、维度与领航，寻找道路的目光可能同时落入外神的注视。"
+pathways = []
+locations = []
+join = { "faction" = "faction-starry-beacon", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-human-insignificance-society"
+name = "人类渺小会"
+kind = "外神信徒"
+description = "人类渺小会敬奉超星主宰。改变行星轨道与制造宇宙环境的力量显露星空的浩瀚，凡人的求知与敬畏也可能被这种力量吞没。"
+pathways = []
+locations = []
+join = { "faction" = "faction-human-insignificance-society", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-guides"
+name = "引路人"
+kind = "外神信徒"
+description = "引路人信奉超星主宰。祂的力量能引来外星生物协助，跨越遥远距离的联系则将异星的危险一同带近。"
+pathways = []
+locations = []
+join = { "faction" = "faction-guides", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立日；date_from仅为1352年后的时代下界，并非成立日期。
+[[factions]]
+id = "faction-entrants"
+name = "入门之人"
+kind = "外神信徒"
+description = "特里尔的入门之人崇奉不熄的呓语，第二部第407章写出其活动。精神飞升带来知识与特殊能力，旧日思想也沿这份联系渗入心灵；教会的追查使求知者同时面临现实中的暴露。"
 pathways = ["everlasting"]
 locations = ["trier"]
-join = { "faction" = "faction-whisper-contacts", "faction_trust_min" = 20, "locations" = ["trier"] }
-rank_titles = ["渠道接触者", "受信联络人", "仪式主持者", "地区代理", "高位代理"]
+join = { "faction" = "faction-entrants", "faction_trust_min" = 20, "locations" = ["trier"], "date_from" = "1352-01-01" }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = ["faction-evernight", "faction-storms", "faction-sun", "faction-wisdom", "faction-steam", "faction-earth", "faction-combat"]
+joinable = true
+services = [{ "kind" = "鉴定", "contribution" = 10, "cash" = 120, "rank_min" = 1 }, { "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-council"
+name = "评议团"
+kind = "外神信徒"
+description = "评议团崇奉不熄的呓语。意识与认知能经演说投向听者，思想的交流在这种力量下也可能成为精神侵入的通道。"
+pathways = ["everlasting"]
+locations = []
+join = { "faction" = "faction-council", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
 joinable = false
 services = []
 
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
 [[factions]]
-id = "faction-decay-contacts"
-name = "灰钟访客网络"
+id = "faction-messengers"
+name = "信使"
 kind = "外神信徒"
-description = "原创游戏化联系人网络，真实提供者为衰败君王；一三四九年通道待核，暂不开放，后续以引荐及遗留调查两条事件渠道核实供能。"
-pathways = ["second-law"]
-locations = ["backlund"]
-join = { "faction" = "faction-decay-contacts", "faction_trust_min" = 20, "locations" = ["backlund"] }
-rank_titles = ["渠道接触者", "受信联络人", "仪式主持者", "地区代理", "高位代理"]
+description = "信使敬奉不熄的呓语。高位恩赐使人接收旧日的声音与思想，所建立的联系也让传递消息者的安危系于那些存在。"
+pathways = ["everlasting"]
+locations = []
+join = { "faction" = "faction-messengers", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
 joinable = false
 services = []
 
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
 [[factions]]
-id = "faction-eye-contacts"
-name = "异景画室网络"
+id = "faction-experiencing-immortality"
+name = "感受不朽"
 kind = "外神信徒"
-description = "原创游戏化联系人网络，真实提供者为高维俯视者；一三四九年通道待核，暂不开放，后续以引荐及遗留调查两条事件渠道核实供能。"
-pathways = ["sublunary-eye"]
+description = "感受不朽的信仰指向不熄的呓语。纯粹意识与精神的存续是其力量的一面，肉身之外的长存诱惑伴着旧日思想的占据。"
+pathways = ["everlasting"]
+locations = []
+join = { "faction" = "faction-experiencing-immortality", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-first-philosophy"
+name = "第一哲学"
+kind = "外神信徒"
+description = "第一哲学崇奉不熄的呓语。祂的恩赐可以把目标拉入哲学世界，认知的改变能引发失控，思想因而有了伤及生命的重量。"
+pathways = ["everlasting"]
+locations = []
+join = { "faction" = "faction-first-philosophy", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-holy-attendants-society"
+name = "圣侍会"
+kind = "外神信徒"
+description = "圣侍会信奉不熄的呓语。成为承载旧日思想的精神存在意味着接近浩瀚知识，也意味着自己的意识与祂越来越难以分离。"
+pathways = ["everlasting"]
+locations = []
+join = { "faction" = "faction-holy-attendants-society", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-shadow-preaching-society"
+name = "阴影布道会"
+kind = "外神信徒"
+description = "阴影布道会敬奉不熄的呓语。祂的力量能让秘密传入目标心中，危险知识随理解而深入，思索本身也可能延续侵蚀。"
+pathways = ["everlasting"]
+locations = []
+join = { "faction" = "faction-shadow-preaching-society", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立日；date_from仅为1352年后的时代下界，并非成立日期。
+[[factions]]
+id = "faction-sickness-church"
+name = "病教"
+kind = "外神信徒"
+description = "特里尔的病教崇奉衰败君王，见第二部第359章。疾病、腐烂与衰败使受赐者掌握杀人的力量，自身也逐步承受外神的精神影响；散播信仰与疾病会引来教会追猎。"
+pathways = []
 locations = ["trier"]
-join = { "faction" = "faction-eye-contacts", "faction_trust_min" = 20, "locations" = ["trier"] }
-rank_titles = ["渠道接触者", "受信联络人", "仪式主持者", "地区代理", "高位代理"]
-enemies = []
-joinable = false
-services = []
+join = { "faction" = "faction-sickness-church", "faction_trust_min" = 20, "locations" = ["trier"], "date_from" = "1352-01-01" }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = ["faction-evernight", "faction-storms", "faction-sun", "faction-wisdom", "faction-steam", "faction-earth", "faction-combat"]
+joinable = true
+services = [{ "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
 
+# 原著未载：准确成立日；date_from仅为1352年后的时代下界，并非成立日期。
+# 原著未载：可确认的固定驻地；接触依实际取得的组织引荐。
 [[factions]]
-id = "faction-hunger-contacts"
-name = "空盘旅人网络"
+id = "faction-all-extinction-society"
+name = "万物终灭会"
 kind = "外神信徒"
-description = "原创游戏化联系人网络，真实提供者为原初饥饿；一三四九年通道待核，暂不开放，后续以引荐及遗留调查两条事件渠道核实供能。"
-pathways = ["tail-devourer"]
-locations = ["damir"]
-join = { "faction" = "faction-hunger-contacts", "faction_trust_min" = 20, "locations" = ["damir"] }
-rank_titles = ["渠道接触者", "受信联络人", "仪式主持者", "地区代理", "高位代理"]
+description = "万物终灭会崇奉衰败君王，第二部第341章已有其踪迹。祂的力量把疾病、时光与衰败相连，末日的诱惑裹挟着人格侵蚀，官方非凡者也会追查这类外神联系。"
+pathways = []
+locations = []
+join = { "faction" = "faction-all-extinction-society", "faction_trust_min" = 20, "date_from" = "1352-01-01" }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = ["faction-evernight", "faction-storms", "faction-sun", "faction-wisdom", "faction-steam", "faction-earth", "faction-combat"]
+joinable = true
+services = [{ "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-apocalypse-doctrine"
+name = "末日论"
+kind = "外神信徒"
+description = "末日论崇奉衰败君王。熵增与万物终朽属于祂的力量，疾病和腐败可以沿着同一象征指向宇宙的终点。"
+pathways = []
+locations = []
+join = { "faction" = "faction-apocalypse-doctrine", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-aging-society"
+name = "老龄社会"
+kind = "外神信徒"
+description = "老龄社会信奉衰败君王。时光与衰败交汇能赋予必然衰老，躯体的强健也会在这种高位力量下走向枯朽。"
+pathways = []
+locations = []
+join = { "faction" = "faction-aging-society", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-mortals"
+name = "必死之人"
+kind = "外神信徒"
+description = "必死之人敬奉衰败君王。祂所授力量可以散播疾病和衰败，让死亡逼近目标；施力者自身也承受外神意志的侵蚀。"
+pathways = []
+locations = []
+join = { "faction" = "faction-mortals", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-elders-council"
+name = "长老会"
+kind = "外神信徒"
+description = "长老会的崇拜对象是衰败君王。祂的时光力量能够加速、减慢和切割时间，追逐它的人也把自己的生命带到衰朽的阴影下。"
+pathways = []
+locations = []
+join = { "faction" = "faction-elders-council", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-rotting-ones"
+name = "腐烂者"
+kind = "外神信徒"
+description = "腐烂者信奉衰败君王。腐烂、病原体化身与复制属于其恩赐的表现，力量的增长可以伴着身体和精神向赐予者转变。"
+pathways = []
+locations = []
+join = { "faction" = "faction-rotting-ones", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-celestial-research-society"
+name = "天体研修会"
+kind = "外神信徒"
+description = "天体研修会崇奉衰败君王，第一部第1297章已有其踪迹。祂的权柄横跨衰败、时光和疾病，窥探星空把宇宙的终朽与眼前的生命相连。"
+pathways = []
+locations = []
+join = { "faction" = "faction-celestial-research-society", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立日；date_from仅为1352年后的时代下界，并非成立日期。
+# 1358年9月为已知仪式月份，门槛以月初编码，准确日期原著未载。
+[[factions]]
+id = "faction-hostel"
+name = "旅舍"
+kind = "外神信徒"
+description = "旅舍崇奉高维俯视者，1358年9月在特里尔举行的仪式见第二部第459章。维度与幻想的力量能将寻常城市拖向陌生处境；参与者承受外神污染与教会追查，自己也可能成为仪式的猎物。"
+pathways = []
+locations = ["trier"]
+join = { "faction" = "faction-hostel", "faction_trust_min" = 20, "locations" = ["trier"], "date_from" = "1358-09-01" }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = ["faction-evernight", "faction-storms", "faction-sun", "faction-wisdom", "faction-steam", "faction-earth", "faction-combat"]
+joinable = true
+services = [{ "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-water-fearers"
+name = "恐水人"
+kind = "外神信徒"
+description = "恐水人信奉高维俯视者。维度与幻想混合于祂的恩赐，感知到的空间可以展开陌生层次，观察者也可能成为被观察的对象。"
+pathways = []
+locations = []
+join = { "faction" = "faction-water-fearers", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-strings"
+name = "弦"
+kind = "外神信徒"
+description = "弦崇奉高维俯视者。祂的高位恩赐包含弦之弹奏者，维度的力量使空间有了可被拨动的另一面，深入者承受外神的精神影响。"
+pathways = []
+locations = []
+join = { "faction" = "faction-strings", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-eyes"
+name = "眼"
+kind = "外神信徒"
+description = "眼的崇拜对象是高维俯视者。观察与维度在祂的力量中相联，越渴求看清现实背后，越可能把自身暴露给远高于人的目光。"
+pathways = []
+locations = []
+join = { "faction" = "faction-eyes", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-fantasy-association"
+name = "幻想协会"
+kind = "外神信徒"
+description = "幻想协会敬奉高维俯视者。幻想是其混合恩赐的一条组成，想象与现实因力量发生联系，理解这些景象也可能带来污染。"
+pathways = []
+locations = []
+join = { "faction" = "faction-fantasy-association", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-real-news"
+name = "真实新闻"
+kind = "外神信徒"
+description = "真实新闻信奉高维俯视者。祂所授途径包含记者与观察者，对真实的追索通向更广阔的视野，也通向外神的注视。"
+pathways = []
+locations = []
+join = { "faction" = "faction-real-news", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-peaceful-development-society"
+name = "和平发展会"
+kind = "外神信徒"
+description = "和平发展会崇奉高维俯视者。祂的维度力量让世界呈现不同于日常的结构，寻求这种眼界的人会与屏障外的意志建立联系。"
+pathways = []
+locations = []
+join = { "faction" = "faction-peaceful-development-society", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-observers"
+name = "观察者"
+kind = "外神信徒"
+description = "观察者敬奉高维俯视者。尘世之眼对应维度相关的高位力量，俯视世界的诱惑伴随着自身心灵逐步向祂靠近。"
+pathways = []
+locations = []
+join = { "faction" = "faction-observers", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立日；date_from仅为1352年后的时代下界，并非成立日期。
+# 原著未载：可确认的固定驻地；接触依实际取得的组织引荐。
+[[factions]]
+id = "faction-delicious-school"
+name = "美味学派"
+kind = "外神信徒"
+description = "美味学派崇奉原初饥饿，见第二部第865章。吞食力量的诱惑与永不满足的饥饿相伴，外神意志逐渐改变受赐者；隐秘信仰暴露时，追来的还有官方非凡者。"
+pathways = []
+locations = []
+join = { "faction" = "faction-delicious-school", "faction_trust_min" = 20, "date_from" = "1352-01-01" }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = ["faction-evernight", "faction-storms", "faction-sun", "faction-wisdom", "faction-steam", "faction-earth", "faction-combat"]
+joinable = true
+services = [{ "kind" = "鉴定", "contribution" = 10, "cash" = 120, "rank_min" = 1 }, { "kind" = "训练", "contribution" = 20, "cash" = 240, "rank_min" = 1 }]
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-food-encyclopedia"
+name = "食物图鉴"
+kind = "外神信徒"
+description = "食物图鉴信奉原初饥饿。吞尾者的力量由吞食不断深入，取得更多力量的渴望会与越来越难填满的饥饿纠缠。"
+pathways = []
+locations = []
+join = { "faction" = "faction-food-encyclopedia", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-devouring-vortex"
+name = "吞噬漩涡"
+kind = "外神信徒"
+description = "吞噬漩涡崇奉原初饥饿。摄取与吞噬贯穿祂的恩赐，贪求可以成为力量来源，也会让受赐者被自己的欲求驱使。"
+pathways = []
+locations = []
+join = { "faction" = "faction-devouring-vortex", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-hunters"
+name = "狩猎者"
+kind = "外神信徒"
+description = "狩猎者所敬奉的是原初饥饿。剥夺与吞食属于其力量的展开，猎物所带来的满足会把人引向下一次更危险的索取。"
+pathways = []
+locations = []
+join = { "faction" = "faction-hunters", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-holy-stomach-society"
+name = "圣胃会"
+kind = "外神信徒"
+description = "圣胃会信奉原初饥饿。混沌胃液与吞尾者位于这条途径的高处，万物成为吞食对象的诱惑也裹挟着外神侵蚀。"
+pathways = []
+locations = []
+join = { "faction" = "faction-holy-stomach-society", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
+enemies = []
+joinable = false
+services = []
+
+# 原著未载：准确成立年代、驻地、成员编制与接触方式；仅登记作者公布的名称和信仰。
+[[factions]]
+id = "faction-hydra"
+name = "九头蛇"
+kind = "外神信徒"
+description = "九头蛇崇奉原初饥饿，祂的恩赐中也有同名高位层级。吞噬的力量由饥饿推动，受赐者的身体和精神会随之发生改变。"
+pathways = []
+locations = []
+join = { "faction" = "faction-hydra", "faction_trust_min" = 20 }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
 joinable = false
 services = []
 
 [[factions]]
-id = "faction-west-river"
-name = "永暗之河代理传承"
-kind = "网络"
-description = "原创游戏化传承登记；永暗之河相关受箓制度有资料线索，正式派名、编制与一三四九年代理者待核，须先建立西大陆真实通路和授权，不把代理写成源质所有者。"
+id = "faction-haoli-lineage"
+name = "蒿里一脉"
+kind = "秘密组织"
+description = "西大陆与永暗之河相连的传承，幽冥道人、蒿里派主是历代合道者。受箓者从源质获得力量，合道则使自身成为源质意识的一部分，等同死亡。"
 pathways = ["darkness", "death", "twilight-giant"]
-locations = ["west-continent", "west-sefirah-domain"]
-join = { "faction" = "faction-west-river", "faction_trust_min" = 20, "locations" = ["west-sefirah-domain"] }
-rank_titles = ["问道者", "受箓履职者", "辖域执事", "合道代理", "传承主持者"]
+locations = ["west-continent"]
+join = { "faction" = "faction-haoli-lineage", "faction_trust_min" = 20, "locations" = ["west-continent"], "date_from" = "1359-01-01" }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
-joinable = false
+joinable = true
 services = []
 
 [[factions]]
-id = "faction-west-calamity"
-name = "灾祸之城代理传承"
-kind = "网络"
-description = "原创游戏化传承登记；灾祸之城相关受箓制度有资料线索，正式派名、编制与一三四九年代理者待核，须先建立西大陆真实通路和授权，不把代理写成源质所有者。"
-pathways = ["demoness", "red-priest"]
-locations = ["west-continent", "west-sefirah-domain"]
-join = { "faction" = "faction-west-calamity", "faction_trust_min" = 20, "locations" = ["west-sefirah-domain"] }
-rank_titles = ["问道者", "受箓履职者", "辖域执事", "合道代理", "传承主持者"]
-enemies = []
-joinable = false
-services = []
-
-[[factions]]
-id = "faction-west-knowledge"
-name = "知识荒野代理传承"
-kind = "网络"
-description = "原创游戏化传承登记；知识荒野相关受箓制度有资料线索，正式派名、编制与一三四九年代理者待核，须先建立西大陆真实通路和授权，不把代理写成源质所有者。"
+id = "faction-daoist-celestial-masters"
+name = "道教天师"
+kind = "秘密组织"
+description = "西大陆道教天师一系联系知识荒野，通过受箓借取半活化源质的力量。第四纪元特里尔与阿瓦隆的知识荒野遗留提供外界线索，隐匿贤者的诞生亦与母巢对知识荒野的影响有关。"
 pathways = ["hermit", "paragon"]
-locations = ["west-continent", "west-sefirah-domain"]
-join = { "faction" = "faction-west-knowledge", "faction_trust_min" = 20, "locations" = ["west-sefirah-domain"] }
-rank_titles = ["问道者", "受箓履职者", "辖域执事", "合道代理", "传承主持者"]
+locations = ["west-continent"]
+join = { "faction" = "faction-daoist-celestial-masters", "faction_trust_min" = 20, "locations" = ["west-continent"], "date_from" = "1359-01-01" }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
-joinable = false
+joinable = true
 services = []
 
 [[factions]]
-id = "faction-west-light"
-name = "光之钥代理传承"
-kind = "网络"
-description = "原创游戏化传承登记；光之钥相关受箓制度有资料线索，正式派名、编制与一三四九年代理者待核，须先建立西大陆真实通路和授权，不把代理写成源质所有者。"
-pathways = ["wheel-of-fortune"]
-locations = ["west-continent", "west-sefirah-domain"]
-join = { "faction" = "faction-west-light", "faction_trust_min" = 20, "locations" = ["west-sefirah-domain"] }
-rank_titles = ["问道者", "受箓履职者", "辖域执事", "合道代理", "传承主持者"]
-enemies = []
-joinable = false
-services = []
-
-[[factions]]
-id = "faction-west-brood"
-name = "母巢代理传承"
-kind = "网络"
-description = "原创游戏化传承登记；母巢相关受箓制度有资料线索，正式派名、编制与一三四九年代理者待核，须先建立西大陆真实通路和授权，不把代理写成源质所有者。"
+id = "faction-luo-sect"
+name = "罗教"
+kind = "秘密组织"
+description = "西大陆罗教奉母巢为无生老母。母巢在第一纪元已有自我觉醒，信仰与受箓联系生命、繁衍及源质的意志。"
 pathways = ["mother", "moon"]
-locations = ["west-continent", "west-sefirah-domain"]
-join = { "faction" = "faction-west-brood", "faction_trust_min" = 20, "locations" = ["west-sefirah-domain"] }
-rank_titles = ["问道者", "受箓履职者", "辖域执事", "合道代理", "传承主持者"]
+locations = ["west-continent"]
+join = { "faction" = "faction-luo-sect", "faction_trust_min" = 20, "locations" = ["west-continent"], "date_from" = "1359-01-01" }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
-joinable = false
+joinable = true
 services = []
 
 [[factions]]
-id = "faction-west-shadow"
-name = "暗影世界代理传承"
-kind = "网络"
-description = "原创游戏化传承登记；暗影世界相关受箓制度有资料线索，正式派名、编制与一三四九年代理者待核，须先建立西大陆真实通路和授权，不把代理写成源质所有者。"
-pathways = ["abyss", "chained"]
-locations = ["west-continent", "west-sefirah-domain"]
-join = { "faction" = "faction-west-shadow", "faction_trust_min" = 20, "locations" = ["west-sefirah-domain"] }
-rank_titles = ["问道者", "受箓履职者", "辖域执事", "合道代理", "传承主持者"]
+id = "faction-buddhist-tradition"
+name = "佛门"
+kind = "秘密组织"
+description = "西大陆与光之钥相连的传统，光明佛国、金佛与圣僧构成已知联系。合道者成为源质意识的一部分，个人命运随之终结。"
+pathways = ["wheel-of-fortune"]
+locations = ["west-continent"]
+join = { "faction" = "faction-buddhist-tradition", "faction_trust_min" = 20, "locations" = ["west-continent"], "date_from" = "1359-01-01" }
+rank_titles = ["关系等级零", "关系等级一", "关系等级二", "关系等级三", "关系等级四"]
 enemies = []
-joinable = false
-services = []
-
-[[factions]]
-id = "faction-west-order"
-name = "失序之国代理传承"
-kind = "网络"
-description = "原创游戏化传承登记；失序之国相关受箓制度有资料线索，正式派名、编制与一三四九年代理者待核，须先建立西大陆真实通路和授权，不把代理写成源质所有者。"
-pathways = ["black-emperor", "justiciar"]
-locations = ["west-continent", "west-sefirah-domain"]
-join = { "faction" = "faction-west-order", "faction_trust_min" = 20, "locations" = ["west-sefirah-domain"] }
-rank_titles = ["问道者", "受箓履职者", "辖域执事", "合道代理", "传承主持者"]
-enemies = []
-joinable = false
+joinable = true
 services = []
 
 [[npcs]]
 id = "npc-klein"
 name = "克莱恩·莫雷蒂"
-description = "大学历史系毕业生，尚未预置六月二十八日后的灰雾权限与占卜家力量。"
+description = "霍伊大学历史系毕业生，与班森、梅丽莎生活在廷根。1349年6月1日仍是原主克莱恩，周明瑞于6月28日到来。"
 location = "tingen"
 canon = true
 
@@ -725,7 +1450,7 @@ canon = true
 [[npcs]]
 id = "npc-melissa"
 name = "梅丽莎·莫雷蒂"
-description = "对机械结构感兴趣的学生，开局不赋予后来才取得的非凡身份。"
+description = "莫雷蒂家的学生，对机械结构怀有浓厚兴趣，常为家里的日常开支操心。"
 location = "tingen"
 canon = true
 
@@ -737,51 +1462,57 @@ location = "tingen"
 canon = true
 pathway = "darkness"
 faction = "faction-evernight"
+sequence = 7
 
 [[npcs]]
 id = "npc-leonard"
 name = "伦纳德·米切尔"
-description = "廷根值夜者的一员，诗意姿态之下仍有必须履行的日常值勤。"
+description = "廷根值夜者的一员，习惯以诗意姿态掩饰秘密。帕列斯·索罗亚斯德寄生在他体内，古老天使的声音伴着日常值勤，也把阿蒙与错误途径的危险带近。"
 location = "tingen"
 canon = true
 pathway = "darkness"
 faction = "faction-evernight"
+sequence = 8
 
 [[npcs]]
 id = "npc-neil"
 name = "老尼尔"
-description = "值夜者的神秘学老手，公开指导不代表其私下状态已被玩家知晓。"
+description = "廷根值夜者的神秘学老手，隐者途径序列9窥秘人，负责传授仪式知识。他的私下尝试正伴随着隐匿贤者的危险影响。"
 location = "tingen"
 canon = true
 pathway = "hermit"
 faction = "faction-evernight"
+sequence = 9
 
 [[npcs]]
 id = "npc-frye"
 name = "弗莱"
-description = "廷根值夜者中的收尸人途径成员，以冷静态度处理遗体和调查。"
+description = "廷根值夜者，1349年6月为死神途径序列9收尸人，以冷静态度处理遗体和调查。廷根事件后晋升掘墓人。"
 location = "tingen"
 canon = true
 pathway = "death"
 faction = "faction-evernight"
+sequence = 9
 
 [[npcs]]
 id = "npc-seeka"
 name = "西迦·特昂"
-description = "廷根值夜者成员，承担外勤与教会事务，具体值勤排班待核。"
+description = "廷根值夜者成员，黑暗途径序列8午夜诗人，承担外勤与教会事务。"
 location = "tingen"
 canon = true
 pathway = "darkness"
 faction = "faction-evernight"
+sequence = 8
 
 [[npcs]]
 id = "npc-kenley"
 name = "科恩黎·怀特"
-description = "廷根值夜者成员，仍处于故事起点的岗位，尚未发生灾祸中的命运。"
+description = "廷根值夜者成员，黑暗途径序列9不眠者，参与小队的非凡调查。"
 location = "tingen"
 canon = true
 pathway = "darkness"
 faction = "faction-evernight"
+sequence = 9
 
 [[npcs]]
 id = "npc-roxanne"
@@ -802,167 +1533,108 @@ faction = "faction-evernight"
 [[npcs]]
 id = "npc-azik"
 name = "阿兹克·艾格斯"
-description = "大学教员，被记忆缺口困扰，公开身份不泄露其高位来历与完整能力。"
+description = "霍伊大学历史教员，阿兹克·艾格斯被记忆缺口困扰。他与死神途径和拜朗皇族的联系藏在漫长的往事之中。"
 location = "tingen"
 canon = true
 pathway = "death"
+faction = "faction-eggers-legacy"
 
 [[npcs]]
 id = "npc-audrey"
 name = "奥黛丽·霍尔"
-description = "霍尔家的年轻贵族，对神秘学好奇，开局尚无未来的观众力量和塔罗会席位。"
+description = "贝克兰德霍尔家的年轻贵族，对神秘学充满好奇，社交生活之外向往更广阔的世界。1349年6月1日仍是普通人。"
 location = "backlund"
 canon = true
 
 [[npcs]]
 id = "npc-fors"
 name = "佛尔思·沃尔"
-description = "在贝克兰德写作并与休相识，具体六月初住址待核，不预置旅行家或塔罗会身份。"
+description = "生活在贝克兰德的作家，与休相识，1346年已成为门途径序列9学徒。写作与非凡委托共同支撑她的生活。"
 location = "backlund"
 canon = true
 pathway = "door"
+sequence = 9
 
+# 第一部第452章：离家来到贝克兰德，为重振家族荣光与恢复父亲名誉。
 [[npcs]]
 id = "npc-xio"
 name = "休·迪尔查"
-description = "在贝克兰德处理街头纠纷和委托，具体六月初住址待核，不预置后来职位。"
+description = "贝克兰德的赏金猎人，审判者途径序列9，常在街头处理纠纷与委托。她离开母亲与弟弟来到首都，希望重振家族荣光、恢复父亲的名誉。"
 location = "backlund"
 canon = true
 pathway = "justiciar"
+sequence = 9
 
 [[npcs]]
 id = "npc-emlyn"
 name = "埃姆林·怀特"
-description = "居住贝克兰德的血族青年，尚未把未来教会经历与塔罗会身份写入开局。"
+description = "贝克兰德的血族青年，月亮途径，热衷人偶收藏，掌握药剂方面的知识。"
 location = "backlund"
 canon = true
 pathway = "moon"
 faction = "faction-sanguine"
 
+# 原著未载：1349年6月1日的确切所在地；location登记正文已知活动城市。
 [[npcs]]
 id = "npc-sharron"
 name = "莎伦"
-description = "坚持节制的玫瑰学派成员，贝克兰德隐蔽落脚点及六月初在场状态待核。"
+description = "坚持节制的玫瑰学派成员，被缚者途径序列5怨魂，与马里奇共同面对放纵派的追杀。"
 location = "backlund"
 canon = true
 pathway = "chained"
 faction = "faction-rose-temperance"
+sequence = 5
 
+# 原著未载：1349年6月1日的确切所在地；location登记正文已知活动城市。
 [[npcs]]
 id = "npc-maric"
 name = "马里奇"
-description = "与莎伦同行的节制派成员，具体六月初落脚点待核，借助克制维持自我。"
+description = "与莎伦同行的节制派成员，被缚者途径序列6活尸，借助克制对抗欲望与疯狂。"
 location = "backlund"
 canon = true
 pathway = "chained"
 faction = "faction-rose-temperance"
+sequence = 6
 
 [[npcs]]
 id = "npc-isengard"
 name = "艾辛格·斯坦顿"
-description = "贝克兰德的侦探，以证据和推理接受委托，具体六月初日程待核。"
+description = "贝克兰德的私家侦探，白塔途径序列7侦探，以观察、证据和推理接受委托。"
 location = "backlund"
 canon = true
 pathway = "white-tower"
+sequence = 7
 
 [[npcs]]
 id = "npc-derrick"
 name = "戴里克·伯格"
-description = "生活在隔绝黑暗中的白银城少年，开局不预置塔罗会联系和后来取得的太阳力量。"
+description = "在神弃之地白银城长大的少年，黑暗中的狩猎与城墙值守构成他的生活，他渴望看见真正的太阳。"
 location = "silver-city"
 canon = true
 
 [[npcs]]
 id = "npc-colin"
 name = "科林·伊利亚特"
-description = "白银城首席，在狩猎和守卫之间维持聚落的生存。"
+description = "白银城六人议会首席，黄昏巨人途径序列3银骑士，在狩猎和守卫之间维持聚落生存。"
 location = "silver-city"
 canon = true
 pathway = "twilight-giant"
+sequence = 3
 
 [[npcs]]
 id = "npc-lovia"
-name = "洛薇雅"
-description = "白银城长老，公开职责与隐秘信仰必须分层揭示，具体六月初内部状态待核。"
+name = "洛薇雅·蒂芙尼"
+description = "洛薇雅·蒂芙尼是白银城六人议会长老，倒吊人途径序列4黑骑士。她为聚落寻求出路，也背负隐秘信仰。"
 location = "silver-city"
 canon = true
 pathway = "hanged-man"
+sequence = 4
 
 [[npcs]]
 id = "npc-nim"
 name = "尼姆"
-description = "月城的大祭司，带领聚落等待黑暗中的出路，中文名及六月初任职细节待核。"
+description = "月城三位大祭司之一，黑暗途径序列4守夜人，带领居民守望灰雾、寻找出路，后来担任愚者教会大主教。"
 location = "moon-city"
 canon = true
-
-[[npcs]]
-id = "npc-martin-reed"
-name = "马丁·里德"
-description = "原创工友，愿意解释工厂排班与安全规矩，帮助不包括伪造出勤。"
-location = "tingen"
-canon = false
-closeness = 20
-trust = 30
-
-[[npcs]]
-id = "npc-helen-vale"
-name = "海伦·维尔"
-description = "原创教师，替学生介绍公共阅览和抄录工作，拒绝替无来源的结论作证。"
-location = "tingen"
-canon = false
-closeness = 20
-trust = 30
-
-[[npcs]]
-id = "npc-edwin-moore"
-name = "埃德温·莫尔"
-description = "原创店主，以实际销售和履约记录判断雇员是否可靠。"
-location = "backlund"
-canon = false
-closeness = 20
-trust = 30
-
-[[npcs]]
-id = "npc-jonah-payne"
-name = "乔纳·佩恩"
-description = "原创船员，熟悉码头雇佣与常规航路，不为陌生海域提供虚假的安全保证。"
-location = "pritz-harbor"
-canon = false
-closeness = 20
-trust = 30
-
-[[npcs]]
-id = "npc-lydia-ward"
-name = "莉迪亚·沃德"
-description = "原创医师，记得乡村医助的手艺，愿意介绍诊所杂务而非出售执业资格。"
-location = "feynapotter"
-canon = false
-closeness = 20
-trust = 30
-
-[[npcs]]
-id = "npc-lucy-wayne"
-name = "露西·韦恩"
-description = "原创流动艺人，能带同行认识演出场地，也要求按约分担场租。"
-location = "trier"
-canon = false
-closeness = 20
-trust = 30
-
-[[npcs]]
-id = "npc-henry-watson"
-name = "亨利·沃森"
-description = "原创印刷行熟人，可在可信的故交权益下承诺一次普通引荐，兑现后不重复担保。"
-location = "backlund"
-canon = false
-closeness = 20
-trust = 30
-
-[[npcs]]
-id = "npc-celine-march"
-name = "塞琳·马尔什"
-description = "原创档案抄写员，愿为注明来源的旧地图核对页码，拒绝保证地下遗迹无人占有。"
-location = "trier"
-canon = false
-closeness = 20
-trust = 30
+sequence = 4
+pathway = "darkness"
