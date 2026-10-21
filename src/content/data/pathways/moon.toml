@@ -1,0 +1,3151 @@
+# 月亮内容包；只引用本文件与 core/world/materials 已有编号。
+# 名录、身体变化、色彩徽记：design/03、12；机制与蓝图：design/04、06、07、13、15。
+# 查核于2026-10-21：作者配方补充原帖 https://mp.weixin.qq.com/s/nV_bVWDEW1rPLwLp-NCT_g （本次不可读）
+# 配方转载 https://www.reddit.com/r/LordofTheMysteries/comments/1o5aw7z/lotm_v8_apothecary_pathway_potion_formulas/
+# 能力补充原帖 https://mp.weixin.qq.com/s/7bA6E9BGGjh27LuJ14a9WQ （本次不可读）
+# 能力转载 https://www.reddit.com/r/LordofTheMysteries/comments/1oh5h7t/lotm_v8_apothecary_pathway_abilities/
+# 中文交叉入口 https://lom.huijiwiki.com/wiki/药师途径 ；仅搜索摘录可读，未完成逐章原文核验。
+# 资料支持不等于原著逐章证实。生物中文名、剂量异文、高阶持有快照与能力细节待核。
+# 所有守则、情境、持有者、数值、贸易封包、具体护送与让渡均为原创游戏化/架空历史。
+# 主材料共十种：9至1各一种，加序列0唯一性；不造moon-0-main这个不存在的序列零特性。
+# 早期主材器官按整套计数，一套只含一份对应组成；辅材封包不额外携带可晋升特性份额。
+# 每阶两守则使用不同标签对；三个证据簇均覆盖两条，并给第二条独立选项，适配引擎每次只学习最强一条的行为。
+# 实践每次一个当日片段；过程事实适用于成功和失败。中性选项为合格交接，不是弃责。
+# 引擎边界：当前schema无长眠专属模式/寿命替代/五处分身状态。三百年必须真实经过，不能用凭据冒充已过去。
+# 五处分存项目的短时服药凭据和长眠托管凭据记录要求，不声称现有引擎已强制所有身体状态与期限。
+# 已有引擎只按项目成功识别仪式；服药窗口过期后的复核仍须引擎支持。本文件不修改该行为。
+# 已有引擎无NPC高阶份额转移字段，以具名文本、非重复项目和互斥领取标记限定本包唯一发放出口。
+
+
+[[pathways]]
+id = "moon"
+name = "月亮"
+group = "life"
+color = "#F3B1BE"
+glyph = "〔☽〕"
+theme = "在血、药剂与月相之间辨明生命联系，承受召唤与美的回望。"
+playstyle = "以药剂和驯养起步，管理血液需求、召唤契约与月相污染；用真实庇护交换高位见证。"
+throne_project = "moon-throne"
+entry_jobs = ["job-clinic-aide", "job-farmhand"]
+kind = "标准途径"
+
+[[pathways.sequences]]
+number = 9
+name = "药师"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "moon-9"
+loss_of_control = "病灶成为甜美的色斑，手指不断把有毒粉末推入所有杯中。"
+practices = ["moon-9-p1", "moon-9-p2", "moon-9-p3"]
+early_acting = ["治疗"]
+digestion_note = "名称依设计第三篇；能力据作者补充转载，原帖与正文待核。守则为原创游戏化。证据簇见三个实践情境，均覆盖两条守则；每次只结算当日片段，不把反复打开算新簇。本阶不要求独立晋升仪式。"
+
+[[pathways.sequences.abilities]]
+id = "moon-9-a1"
+name = "健康灵视与药剂"
+description = "观察病征，利用配成的药剂处理普通伤病；绝症只能缓解。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["药师诊治"]
+use_event = "moon-9-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "行动消耗统一由选项支付；只作用于事件指定对象、当日现场和允许位格，费用与效果为原创游戏化。不能凭文字解除外神控制。"
+
+[[pathways.sequences.abilities]]
+id = "moon-9-a2"
+name = "健康灵视"
+description = "强化察觉相关的实际检定。仅改变已登记派生量或检定，不补发未吸收的低阶能力。"
+kinds = ["检定修正"]
+check_bonus = { "察觉" = 6 }
+limits = "数值为原创游戏化。身体寿命不以生命上限代替；长期存续按仪式与引擎支持范围处理。"
+
+[[pathways.sequences.rules]]
+id = "moon-9-r1"
+meaning = "药师要让剂量与病情相配，真正制作并施治；药苦、病人不满或疗效不足都不等于失职。（原创游戏化）"
+hint = "能治与不能治之间，有一张处方。"
+guess_options = ["药越猛烈就越能证明药师本领", "只要病人称赞便算治好了"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["制作", "治疗"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["欺骗"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "moon-9-r2"
+meaning = "看见病人的状况，也要留下能被复查的记录；不能为了维持神医声望隐瞒禁忌或撤回已承诺的观察。（原创游戏化）"
+hint = "病历最后一栏仍空着。"
+guess_options = ["治病凭直觉，不必记下剂量", "无法根治的病人不值得接诊"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["观察", "记录"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["违约"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 8
+name = "驯兽师"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "moon-8"
+loss_of_control = "动物的饥饿涌进脑海，自己的声音变成无法停止的驱赶口令。"
+practices = ["moon-8-p1", "moon-8-p2", "moon-8-p3"]
+early_acting = ["驯养"]
+digestion_note = "名称依设计第三篇；能力据作者补充转载，原帖与正文待核。守则为原创游戏化。证据簇见三个实践情境，均覆盖两条守则；每次只结算当日片段，不把反复打开算新簇。本阶不要求独立晋升仪式。"
+
+[[pathways.sequences.abilities]]
+id = "moon-8-a1"
+name = "兽类感应"
+description = "接触真实动物的感官与情绪，训练它执行有限指令。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["兽类感应"]
+use_event = "moon-8-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "行动消耗统一由选项支付；只作用于事件指定对象、当日现场和允许位格，费用与效果为原创游戏化。不能凭文字解除外神控制。"
+
+[[pathways.sequences.abilities]]
+id = "moon-8-a2"
+name = "野兽体魄"
+description = "强化体魄相关的实际检定。仅改变已登记派生量或检定，不补发未吸收的低阶能力。"
+kinds = ["检定修正", "改写派生量"]
+check_bonus = { "体魄" = 7 }
+limits = "数值为原创游戏化。身体寿命不以生命上限代替；长期存续按仪式与引擎支持范围处理。"
+derived = { "生命上限" = 10 }
+
+[[pathways.sequences.rules]]
+id = "moon-8-r1"
+meaning = "驯服来自持续理解和训练，越有独立反应的生物越能检验训练；一次惊吓造成的僵住不算服从。（原创游戏化）"
+hint = "它没动，也许并没有听懂。"
+guess_options = ["让动物害怕自己便算驯服", "听话的动物永远无需再观察"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["驯养", "观察"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["欺骗"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "moon-8-r2"
+meaning = "驯兽师发出的指令须有可验证的反馈，并承担约定的照护；不能把动物当作成功后即可丢弃的道具。（原创游戏化）"
+hint = "召回的口令也在契约里。"
+guess_options = ["只对观众负责，不必管训练对象", "动物失败便足以解除一切照护义务"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["指挥", "记录"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["违约"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 7
+name = "吸血鬼"
+rank = "中序列"
+aliases = ["血族"]
+evidence = "资料支持"
+body_change = "无"
+formula = "moon-7"
+loss_of_control = "心脏声盖过人声，所有熟悉面孔都只剩盛血容器的轮廓。"
+practices = ["moon-7-p1", "moon-7-p2", "moon-7-p3"]
+early_acting = []
+digestion_note = "名称依设计第三篇；能力据作者补充转载，原帖与正文待核。守则为原创游戏化。证据簇见三个实践情境，均覆盖两条守则；每次只结算当日片段，不把反复打开算新簇。本阶不要求独立晋升仪式。"
+
+[[pathways.sequences.abilities]]
+id = "moon-7-a1"
+name = "黑暗之翼"
+description = "以黑暗凝成短程飞行的翼，越过现场障碍；不能据此穿越界域。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["黑暗之翼"]
+use_event = "moon-7-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "行动消耗统一由选项支付；只作用于事件指定对象、当日现场和允许位格，费用与效果为原创游戏化。不能凭文字解除外神控制。"
+
+[[pathways.sequences.abilities]]
+id = "moon-7-a2"
+name = "血族恢复"
+description = "强化身手相关的实际检定。身体恢复压缩为生命容量，嗜血与畏光在事件中结算，不等于永生。"
+kinds = ["检定修正", "改写派生量"]
+check_bonus = { "身手" = 9 }
+limits = "数值为原创游戏化。身体寿命不以生命上限代替；长期存续按仪式与引擎支持范围处理。"
+derived = { "生命上限" = 15 }
+
+[[pathways.sequences.rules]]
+id = "moon-7-r1"
+meaning = "承认嗜血需求并有目的地获取血液，同时维持节制；狩猎须有对象，饥饿失控的滥伤不等于扮演。（原创游戏化）"
+hint = "杯中有血，杯外还有别人。"
+guess_options = ["彻底否认饥饿才能维持人性", "吸血越多就越像合格血族"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["狩猎", "克制欲望"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["播撒灾祸"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "moon-7-r2"
+meaning = "血族的长期身份需要由自己维持；掩饰异状不等于抛弃旧有自我，更不能拿血族称号撤销已经触发的承诺。（原创游戏化）"
+hint = "长夜没有抹去旧名字。"
+guess_options = ["扮成贵族就不必承担旧承诺", "凡人的关系会阻碍一切消化"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["伪装", "确认自我"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["违约"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 6
+name = "魔药教授"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "moon-6"
+loss_of_control = "血管像混杂药瓶般自行沸腾，每个气味都催促再加入一种配方。"
+practices = ["moon-6-p1", "moon-6-p2", "moon-6-p3"]
+early_acting = ["研究", "传授"]
+digestion_note = "名称依设计第三篇；能力据作者补充转载，原帖与正文待核。守则为原创游戏化。证据簇见三个实践情境，均覆盖两条守则；每次只结算当日片段，不把反复打开算新簇。本阶不要求独立晋升仪式。"
+
+[[pathways.sequences.abilities]]
+id = "moon-6-a1"
+name = "超凡药剂与香水"
+description = "研究真实原料间的作用，以药剂干预有限现场；药剂有配伍禁忌与保质期。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["超凡药剂调配"]
+use_event = "moon-6-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "行动消耗统一由选项支付；只作用于事件指定对象、当日现场和允许位格，费用与效果为原创游戏化。不能凭文字解除外神控制。"
+
+[[pathways.sequences.abilities]]
+id = "moon-6-a2"
+name = "灵性材料辨识"
+description = "强化学识相关的实际检定。仅改变已登记派生量或检定，不补发未吸收的低阶能力。"
+kinds = ["检定修正"]
+check_bonus = { "学识" = 10 }
+limits = "数值为原创游戏化。身体寿命不以生命上限代替；长期存续按仪式与引擎支持范围处理。"
+
+[[pathways.sequences.rules]]
+id = "moon-6-r1"
+meaning = "教授要把已掌握的药理变成可检验的配伍，不以堆叠更多药剂代替研究；失败试样也能提供真实认识。（原创游戏化）"
+hint = "这两瓶能在同一张桌上吗？"
+guess_options = ["喝下所有药剂便能兼得所有效果", "任何新配方都比旧配方更有效"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["研究", "制作"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["欺骗"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "moon-6-r2"
+meaning = "传授须让接收者能够复核步骤与禁忌；研究者应履行监测和纠错承诺，不能把危险转交学生便视为结题。（原创游戏化）"
+hint = "学生留下的不是你的掌声。"
+guess_options = ["只教结论即可避免学生犯错", "教授不必负责已经售出的教学试样"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["传授", "记录"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["违约"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 5
+name = "深红学者"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "moon-5"
+loss_of_control = "天幕在眼底层叠，每次眨眼都让邻近灵体误以为满月降临。"
+practices = ["moon-5-p1", "moon-5-p2", "moon-5-p3"]
+early_acting = []
+digestion_note = "名称依设计第三篇；能力据作者补充转载，原帖与正文待核。守则为原创游戏化。证据簇见三个实践情境，均覆盖两条守则；每次只结算当日片段，不把反复打开算新簇。"
+ritual = "moon-5-ritual"
+
+[[pathways.sequences.abilities]]
+id = "moon-5-a1"
+name = "满月与隐月"
+description = "研究月相作用，局部增强或压低灵性活跃；满月也会增强亡灵威胁。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["月相调节"]
+use_event = "moon-5-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "行动消耗统一由选项支付；只作用于事件指定对象、当日现场和允许位格，费用与效果为原创游戏化。不能凭文字解除外神控制。"
+
+[[pathways.sequences.abilities]]
+id = "moon-5-a2"
+name = "月光化"
+description = "强化身手相关的实际检定。仅改变已登记派生量或检定，不补发未吸收的低阶能力。"
+kinds = ["检定修正", "改写派生量"]
+check_bonus = { "身手" = 10 }
+limits = "数值为原创游戏化。身体寿命不以生命上限代替；长期存续按仪式与引擎支持范围处理。"
+derived = { "隐匿" = 8 }
+
+[[pathways.sequences.rules]]
+id = "moon-5-r1"
+meaning = "学者以观测和对照理解月亮领域，力量依赖理解；不能把一次巧合或自己的喜好当作月相定律。（原创游戏化）"
+hint = "月色相同，回应却不同。"
+guess_options = ["月亮越红，所有法术就越安全", "只记录符合预期的现象足以成学"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["研究", "观察"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["欺骗"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "moon-5-r2"
+meaning = "记录须能让他人区分月相效应与污染，遵守已声明的观测边界；不能为了报告好看隐匿反例或擅自扩大试验。（原创游戏化）"
+hint = "失败的那夜也有日期。"
+guess_options = ["隐去反例能让结论更清晰", "研究获得赞助后便不必遵守边界"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["验证", "记录"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["违约"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 4
+name = "巫王"
+rank = "圣者"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "moon-4"
+loss_of_control = "绯红纸影从皮肤下展开，每个影子都坚持自己才拥有那颗心脏。"
+practices = ["moon-4-p1", "moon-4-p2", "moon-4-p3"]
+early_acting = []
+digestion_note = "名称依设计第三篇；能力据作者补充转载，原帖与正文待核。守则为原创游戏化。证据簇见三个实践情境，均覆盖两条守则；每次只结算当日片段，不把反复打开算新簇。"
+ritual = "moon-4-ritual"
+
+[[pathways.sequences.abilities]]
+id = "moon-4-a1"
+name = "月亮纸人与替身巫术"
+description = "用月光塑造自身替身承担有限异常联系；不能复制特性或替代真实服药主体。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["月亮纸人"]
+use_event = "moon-4-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "行动消耗统一由选项支付；只作用于事件指定对象、当日现场和允许位格，费用与效果为原创游戏化。不能凭文字解除外神控制。"
+
+[[pathways.sequences.abilities]]
+id = "moon-4-a2"
+name = "血蝠形体"
+description = "强化身手相关的实际检定。血蝠形体提高逃脱能力，心脏仍是弱点。"
+kinds = ["检定修正", "改写派生量"]
+check_bonus = { "身手" = 12 }
+limits = "数值为原创游戏化。身体寿命不以生命上限代替；长期存续按仪式与引擎支持范围处理。"
+derived = { "生命上限" = 10 }
+
+[[pathways.sequences.rules]]
+id = "moon-4-r1"
+meaning = "驾驭巫术要辨清替身与本体的因果联系，并检验承接边界；替身坏了不等于主体已获无限免责。（原创游戏化）"
+hint = "纸上的伤，落在谁身上？"
+guess_options = ["纸人可以承担任何位格的代价", "只要有替身便无需核验指向"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["制作", "验证"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["欺骗"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "moon-4-r2"
+meaning = "王者能支配复杂巫术而不被巫术身份支配；保留本体的记忆和承诺，不能把纸人的行为冒称自己履行的义务。（原创游戏化）"
+hint = "王冠下面还应有一个名字。"
+guess_options = ["让纸人代替所有关系就没有弱点", "巫王的每个替身都是独立晋升主体"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["确认自我", "记录"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["违约"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 3
+name = "召唤大师"
+rank = "圣者"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "moon-3"
+loss_of_control = "所有门缝都传来同一个回应，名字逐渐成为门外存在的召唤词。"
+practices = ["moon-3-p1", "moon-3-p2", "moon-3-p3"]
+early_acting = []
+digestion_note = "名称依设计第三篇；能力据作者补充转载，原帖与正文待核。守则为原创游戏化。证据簇见三个实践情境，均覆盖两条守则；每次只结算当日片段，不把反复打开算新簇。"
+ritual = "moon-3-ritual"
+
+[[pathways.sequences.abilities]]
+id = "moon-3-a1"
+name = "召唤之门"
+description = "呼唤灵界生物并约束短暂协作；越强的对象越可能抵抗协议。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["召唤之门"]
+use_event = "moon-3-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "行动消耗统一由选项支付；只作用于事件指定对象、当日现场和允许位格，费用与效果为原创游戏化。不能凭文字解除外神控制。"
+
+[[pathways.sequences.abilities]]
+id = "moon-3-a2"
+name = "召唤指向辨识"
+description = "强化察觉相关的实际检定。仅改变已登记派生量或检定，不补发未吸收的低阶能力。"
+kinds = ["检定修正"]
+check_bonus = { "察觉" = 12 }
+limits = "数值为原创游戏化。身体寿命不以生命上限代替；长期存续按仪式与引擎支持范围处理。"
+
+[[pathways.sequences.rules]]
+id = "moon-3-r1"
+meaning = "召唤必须辨认来者并划定召唤范围；能开门不是知道门外是谁，伪造指向验证会令契约失去对象。（原创游戏化）"
+hint = "回应的声音也会学会名字。"
+guess_options = ["听见正确称呼便能确认召唤者身份", "召来更强生物总能弥补错误仪式"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["验证", "立约"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["欺骗"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "moon-3-r2"
+meaning = "大师管理双方真实义务并承担遣返，不能把召来的生命当作无需归还的工具；办事失败不消除已经成立的契约。（原创游戏化）"
+hint = "五分钟以后，谁还留在门内？"
+guess_options = ["召唤成功后双方约定自动失效", "帮助不够大便可以扣留报酬"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["指挥", "履约"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["违约"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 2
+name = "创生者"
+rank = "天使"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "moon-2"
+loss_of_control = "周围器物长出温热脉络，维生的意愿与吞食生命的冲动再也分不开。"
+practices = ["moon-2-p1", "moon-2-p2", "moon-2-p3"]
+early_acting = []
+digestion_note = "名称依设计第三篇；能力据作者补充转载，原帖与正文待核。守则为原创游戏化。证据簇见三个实践情境，均覆盖两条守则；每次只结算当日片段，不把反复打开算新簇。"
+ritual = "moon-2-ritual"
+
+[[pathways.sequences.abilities]]
+id = "moon-2-a1"
+name = "创生与灵性调节"
+description = "使尚存生命恢复活力，调节灵性失衡；不以治疗复活已经真正死亡的主体。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["创生赐予"]
+use_event = "moon-2-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "行动消耗统一由选项支付；只作用于事件指定对象、当日现场和允许位格，费用与效果为原创游戏化。不能凭文字解除外神控制。"
+
+[[pathways.sequences.abilities]]
+id = "moon-2-a2"
+name = "生命与灵性的容器"
+description = "强化意志相关的实际检定。扩大生命与灵性容量，并提供自身生命稳定的有限晋升保护。"
+kinds = ["改写派生量", "提供保护"]
+limits = "数值为原创游戏化。身体寿命不以生命上限代替；长期存续按仪式与引擎支持范围处理。"
+derived = { "生命上限" = 25, "灵性上限" = 20 }
+protection = 200
+
+[[pathways.sequences.rules]]
+id = "moon-2-r1"
+meaning = "创生要接触仍然存在的生命及其延续条件，观察实际生长；把残留抽搐伪报为复活不是创造。（原创游戏化）"
+hint = "有了心跳，之后呢？"
+guess_options = ["短暂活动的东西必定已经活过来", "只要赋予力量便无需观察适应"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["生命培育", "观察"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["欺骗"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "moon-2-r2"
+meaning = "赋予生命力意味着承担已经约定的照护，生命有自己的发展；不能把创造者身份当作撤去承诺或任意索回生命的理由。（原创游戏化）"
+hint = "你的作品开始自己做决定。"
+guess_options = ["创造者拥有受造者的一切选择", "存活与否都可以归咎于材料"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["守护", "履约"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["违约"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 1
+name = "美神"
+rank = "天使"
+aliases = []
+evidence = "资料支持"
+body_change = "转为女性身体；不自动改名、称谓或自我认同，变化本身不扣人性。"
+formula = "moon-1"
+loss_of_control = "每片反光都要求被注视，旧日记忆被完美的自画像一页页覆盖。"
+practices = ["moon-1-p1", "moon-1-p2", "moon-1-p3"]
+early_acting = []
+digestion_note = "名称依设计第三篇；能力据作者补充转载，原帖与正文待核。守则为原创游戏化。证据簇见三个实践情境，均覆盖两条守则；每次只结算当日片段，不把反复打开算新簇。"
+ritual = "moon-1-ritual"
+
+[[pathways.sequences.abilities]]
+id = "moon-1-a1"
+name = "美与生命的召引"
+description = "以概念层面的美吸引生命和非凡生物，压低直接对抗；凝视的精神风险须由帷幕限制。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["美之召引"]
+use_event = "moon-1-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "行动消耗统一由选项支付；只作用于事件指定对象、当日现场和允许位格，费用与效果为原创游戏化。不能凭文字解除外神控制。"
+
+[[pathways.sequences.abilities]]
+id = "moon-1-a2"
+name = "月下的神性形体"
+description = "强化交涉相关的实际检定。仅改变已登记派生量或检定，不补发未吸收的低阶能力。"
+kinds = ["检定修正", "改写派生量"]
+check_bonus = { "交涉" = 15 }
+limits = "数值为原创游戏化。身体寿命不以生命上限代替；长期存续按仪式与引擎支持范围处理。"
+derived = { "生命上限" = 10 }
+
+[[pathways.sequences.rules]]
+id = "moon-1-r1"
+meaning = "呈现美不等于沉醉于自身映像；保持对显现尺度的控制，不把被强制扭曲的赞美误作真正的欣赏。（原创游戏化）"
+hint = "镜面之外，还有看不见你的人。"
+guess_options = ["所有赞美都能证明自己的完美", "让所有目击者失去判断便是最高境界"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["表演", "克制欲望"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["操纵心智"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "moon-1-r2"
+meaning = "美神仍需辨认本体与被记住的形象，保存真实经历并履行旧有承诺；神性外貌不能代替自己的选择。（原创游戏化）"
+hint = "被记住的形象未必就是你。"
+guess_options = ["形象足够完美便可以重写自己经历", "变得美丽后过去的约定自然作废"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["确认自我", "记录"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["违约"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 0
+name = "月亮"
+rank = "真神"
+aliases = []
+evidence = "资料支持"
+body_change = "转为女性身体；身体形态不替代自我认同。"
+formula = "moon-0"
+ritual = "moon-apotheosis"
+loss_of_control = "神性将所有生命联系收束为同一轮绯月，回应者忘记了自己的名字。"
+practices = []
+early_acting = []
+digestion_note = "序列零无普通扮演守则；通过回应旧有承诺、处置月相污染与维护锚保持自我。神性效应为资料主题的有限事件化。"
+rules = []
+
+[[pathways.sequences.abilities]]
+id = "moon-0-a1"
+name = "神性月相"
+description = "以银月切断指定绯月媒介的联系，或以满月使一地生命与灵性恢复平衡；不等于解除所有外神权柄。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["神性月相"]
+use_event = "moon-0-a1-use"
+spirituality_cost = 0
+cooldown_days = 30
+limits = "真实位格与对象限制保留；只有预写事件内的污染和地区变化可结算。"
+
+[[pathways.sequences.abilities]]
+id = "moon-0-a2"
+name = "星界中的月之象征"
+description = "以真神形体在已知星界接触域保持定向与返回，提供世界路线所需的星界往返。"
+kinds = ["开放选项", "改写派生量"]
+permissions = ["星界往返"]
+derived = { "灵性上限" = 40 }
+limits = "许可仅供已存在的双向路线；不提供源堡、屏障或源质所有权。"
+
+[[materials]]
+id = "moon-9-main"
+name = "成年独角飞马的角与皇冠水母毒晶"
+role = "主材料"
+description = "一套含一根成年独角飞马的角与三克皇冠水母毒液结晶，合计一份药师组成。整套计数，不再重复加入同阶特性。"
+pathway = "moon"
+sequence = 9
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-earth" }, { "kind" = "组织兑换", "target" = "faction-sanguine" }]
+
+[[materials]]
+id = "moon-8-main"
+name = "精灵之泉髓质结晶与大王剑花果实"
+role = "主材料"
+description = "一套含精灵之泉髓质结晶与大王剑花果实，合计一份驯兽师组成。物种中文名据资料，最终正文待核。"
+pathway = "moon"
+sequence = 8
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-earth" }, { "kind" = "组织兑换", "target" = "faction-sanguine" }]
+
+[[materials]]
+id = "moon-7-main"
+name = "吸血鬼的血之精华"
+role = "主材料"
+description = "一份对应序列的吸血鬼血之精华；以纯净同序列特性方案计数，不免费附赠未登记的低阶组成。"
+pathway = "moon"
+sequence = 7
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-earth" }, { "kind" = "组织兑换", "target" = "faction-sanguine" }]
+
+[[materials]]
+id = "moon-6-main"
+name = "巨怪智者脑与黑暗蝙蝠翅膀"
+role = "主材料"
+description = "一套巨怪智者大脑与黑暗蝙蝠翅膀，合成一份魔药教授组成；来源和中文名称待原帖复核。"
+pathway = "moon"
+sequence = 6
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-earth" }, { "kind" = "组织兑换", "target" = "faction-sanguine" }]
+
+[[materials]]
+id = "moon-5-main"
+name = "拜月异变者血晶与古老蝙蝠翅膀"
+role = "主材料"
+description = "一套拜月异变者血晶与古老蝙蝠翅膀，合成一份深红学者组成；不能把辅材心脏再算一份特性。"
+pathway = "moon"
+sequence = 5
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-earth" }, { "kind" = "组织兑换", "target" = "faction-sanguine" }]
+
+[[materials]]
+id = "moon-4-main"
+name = "夜泉匣中的巫王遗留"
+role = "主材料"
+description = "原创具名封存物夜泉匣，由血族保管人伊莲娜·索恩保管于费内波特地窖，仅含一份巫王组成。血族授权检修与大地教会事故回收两路共取同一匣，不刷新。"
+pathway = "moon"
+sequence = 4
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "遗迹项目", "target" = "moon-4-search" }]
+
+[[materials]]
+id = "moon-3-main"
+name = "无声门环中的侯爵遗留"
+role = "主材料"
+description = "原创封存物无声门环，由南大陆旧墓守库者马泰奥·维尔保管，登记一份已终结侯爵的召唤大师组成。可走血族遗赠核验或教会修复通道，均转移同一件遗留。"
+pathway = "moon"
+sequence = 3
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "死亡回收", "target" = "moon-3-search" }]
+
+[[materials]]
+id = "moon-2-main"
+name = "赤芽育房中的公爵遗留"
+role = "主材料"
+description = "原创封存地赤芽育房，由费内波特守库者塞西莉亚·洛恩保管的一份创生者遗留。药圃修复与污染隔离是接近同一份组成的两路。"
+pathway = "moon"
+sequence = 2
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "遗迹项目", "target" = "moon-2-search" }]
+
+[[materials]]
+id = "moon-1-main"
+name = "美神非凡特性"
+role = "主材料"
+description = "本局有限三份：奥尔尼娅旧棺遗留甲一份，莉莉丝控制的乙、丙各一份；前者经搜寻项目转移，后两份仅由神位链第五步交付。此分配为原创架空历史，时代持有关系待核，不据名字新生特性。"
+pathway = "moon"
+sequence = 1
+price_pence = 0
+shelf_life_days = 0
+channels = [{ "kind" = "遗迹项目", "target" = "moon-1-search" }]
+
+[[materials]]
+id = "moon-uniqueness"
+name = "月亮唯一性"
+role = "主材料"
+description = "绯红月形的唯一实体。本局与美神乙、丙份额同由莉莉丝控制；保管不等于容纳，移交不等于已解除星界月亮概念的占据。此持有快照与让渡剧情为原创架空历史。"
+pathway = "moon"
+sequence = 0
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "moon-uniqueness-search" }]
+
+[[materials]]
+id = "aux-moon-0-kit"
+name = "源质子嗣之血封管"
+role = "辅助材料"
+description = "源质子嗣之血一份，具名来源为莉莉丝所保管的母巢旧遗留封管；来源实物与让渡为原创架空历史，不能把普通神血或玩家血液替代。原帖未明确体积，本批按一封管计。配方组成据作者补充转载，封包规格、价格及稳定封存为原创游戏化；可晋升特性份额只记入主材料。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "moon-uniqueness-search" }]
+tradable = false
+
+[[materials]]
+id = "aux-moon-1-kit"
+name = "美神仪式辅材封包"
+role = "辅助材料"
+description = "自身羊水1份（本批选用有依据的模拟方案）、公认卓绝艺术品1件、神灵子嗣之血1份、新芽槲寄生1株。无原帖剂量者按一份封装，模拟和保管过程属原创实现。配方组成据作者补充转载，封包规格、价格及稳定封存为原创游戏化；可晋升特性份额只记入主材料。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "moon-1-search" }]
+tradable = false
+
+[[materials]]
+id = "aux-moon-2-kit"
+name = "创生者仪式辅材封包"
+role = "辅助材料"
+description = "母亲制作的护身符1件、自身血脉造物的毛发10根、对应公爵留存血液100毫升、橡树种子1颗。母亲可取象征义，但不能把随手购买的护符冒称有来源。配方组成据作者补充转载，封包规格、价格及稳定封存为原创游戏化；可晋升特性份额只记入主材料。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "moon-2-search" }]
+tradable = false
+
+[[materials]]
+id = "aux-moon-3-kit"
+name = "侯爵血液与指甲封包"
+role = "辅助材料"
+description = "对应序列血族留存的血液100毫升和指甲3片；本人的月亮纸人与真实灰雾侵染物分别另列。保存条件为原创，捐献不附赠特性。配方组成据作者补充转载，封包规格、价格及稳定封存为原创游戏化；可晋升特性份额只记入主材料。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "死亡回收", "target" = "moon-3-search" }]
+tradable = false
+
+[[materials]]
+id = "aux-moon-4-kit"
+name = "巫王辅材封包"
+role = "辅助材料"
+description = "对应序列血族捐献的血液100毫升及指甲3片、月见花精油10滴、黑暗生物胚胎1枚；本包不含可晋升特性。捐献与保存安排为原创。配方组成据作者补充转载，封包规格、价格及稳定封存为原创游戏化；可晋升特性份额只记入主材料。"
+price_pence = 0
+shelf_life_days = 0
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "moon-4-search" }]
+tradable = false
+
+[[materials]]
+id = "aux-moon-5-kit"
+name = "深红学者辅材封包"
+role = "辅助材料"
+description = "拜月异变者心脏1颗、古老蝙蝠眼珠1对、经血月照耀七次且每次至少十五分钟的水100毫升、深红赞颂花纯露10滴；供货已完成照耀，不能以普通月光替换。配方组成据作者补充转载，封包规格、价格及稳定封存为原创游戏化；可晋升特性份额只记入主材料。"
+price_pence = 9600
+shelf_life_days = 30
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-sanguine" }, { "kind" = "组织兑换", "target" = "faction-earth" }]
+tradable = true
+
+[[materials]]
+id = "aux-moon-6-kit"
+name = "魔药教授外购辅材封包"
+role = "辅助材料"
+description = "巨怪智者血液100毫升、黑暗蝙蝠绒毛7根、六月雪精油10滴；自身发明药剂另列，不能买来的药剂冒充本人发明。配方组成据作者补充转载，封包规格、价格及稳定封存为原创游戏化；可晋升特性份额只记入主材料。"
+price_pence = 3840
+shelf_life_days = 30
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-sanguine" }, { "kind" = "组织兑换", "target" = "faction-earth" }]
+tradable = true
+
+[[materials]]
+id = "aux-moon-7-kit"
+name = "吸血鬼辅材封包"
+role = "辅助材料"
+description = "嗜血兽血液100毫升、红头蝙蝠牙齿3颗、长耳兔绒毛10根、桂花纯露10滴；合为一份封包。中文生物名待核。配方组成据作者补充转载，封包规格、价格及稳定封存为原创游戏化；可晋升特性份额只记入主材料。"
+price_pence = 1920
+shelf_life_days = 30
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-sanguine" }, { "kind" = "组织兑换", "target" = "faction-earth" }]
+tradable = true
+
+[[materials]]
+id = "aux-moon-8-kit"
+name = "驯兽师辅材封包"
+role = "辅助材料"
+description = "精灵之泉泉水100毫升、大王剑花花朵1朵、野茄提炼汁液10滴、动物尸油10克；合为一份封包。配方组成据作者补充转载，封包规格、价格及稳定封存为原创游戏化；可晋升特性份额只记入主材料。"
+price_pence = 960
+shelf_life_days = 30
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-earth" }]
+tradable = true
+
+[[materials]]
+id = "aux-moon-9-kit"
+name = "药师辅材封包"
+role = "辅助材料"
+description = "成年独角飞马血液100毫升、皇冠水母触须7根、砷粉10克、黑莨菪根茎10克；合为一份封包。配方组成据作者补充转载，封包规格、价格及稳定封存为原创游戏化；可晋升特性份额只记入主材料。"
+price_pence = 480
+shelf_life_days = 30
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-earth" }]
+tradable = true
+
+[[materials]]
+id = "aux-moon-own-potion"
+name = "自身发明的药剂"
+role = "辅助材料"
+description = "由服用者亲自研制并经实际试样验证的一剂药；配方教授的辅材，不能由购物替代发明。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "moon-6-research" }]
+
+[[materials]]
+id = "aux-moon-paper-effigy"
+name = "属于自身的月亮纸人"
+role = "辅助材料"
+description = "以自身月光、血液与记忆制作的一具纸人，不能用他人的纸人替代身份媒介。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "moon-3-preparation" }]
+
+[[materials]]
+id = "aux-moon-gray-fog-token"
+name = "受源堡灰雾侵染的银扣"
+role = "辅助材料"
+description = "由克莱恩实际寄存于塔罗会的灰雾侵染银扣，经有偿护送任务交换。该物交接为原创架空支线，不提供源堡准入。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "moon-3-preparation" }]
+
+[[materials]]
+id = "aux-moon-lunar-collection"
+name = "不同月相的仪式集合"
+role = "辅助材料"
+description = "代表新月、上弦、满月、下弦的金属、宝石与非凡生物血液各一组；四组及具体选样是原创实现，不能用一包普通银粉替代。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "moon-5-ritual" }]
+
+[[formulas]]
+id = "moon-9"
+pathway = "moon"
+sequence = 9
+main = { "moon-9-main" = 1 }
+auxiliary = { "aux-moon-9-kit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-earth" }, { "kind" = "组织兑换", "target" = "faction-sanguine" }]
+kind = "魔药配方"
+note = "主辅材组成据作者补充转载，非逐章原文核验；异译名称待核。采用封包聚合计量，非凡组成只在主材料登记。原创游戏化配方：封装、渠道、价格、纯单份组成与保存方案为游戏化；不声称原著有这些供应方式。不要求独立仪式。"
+
+[[formulas]]
+id = "moon-8"
+pathway = "moon"
+sequence = 8
+main = { "moon-8-main" = 1 }
+auxiliary = { "aux-moon-8-kit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-earth" }, { "kind" = "组织兑换", "target" = "faction-sanguine" }]
+kind = "魔药配方"
+note = "主辅材组成据作者补充转载，非逐章原文核验；异译名称待核。采用封包聚合计量，非凡组成只在主材料登记。原创游戏化配方：封装、渠道、价格、纯单份组成与保存方案为游戏化；不声称原著有这些供应方式。不要求独立仪式。"
+
+[[formulas]]
+id = "moon-7"
+pathway = "moon"
+sequence = 7
+main = { "moon-7-main" = 1 }
+auxiliary = { "aux-moon-7-kit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-earth" }, { "kind" = "组织兑换", "target" = "faction-sanguine" }]
+kind = "魔药配方"
+note = "主辅材组成据作者补充转载，非逐章原文核验；异译名称待核。采用封包聚合计量，非凡组成只在主材料登记。原创游戏化配方：封装、渠道、价格、纯单份组成与保存方案为游戏化；不声称原著有这些供应方式。不要求独立仪式。"
+
+[[formulas]]
+id = "moon-6"
+pathway = "moon"
+sequence = 6
+main = { "moon-6-main" = 1 }
+auxiliary = { "aux-moon-6-kit" = 1, "aux-moon-own-potion" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-earth" }, { "kind" = "组织兑换", "target" = "faction-sanguine" }]
+kind = "魔药配方"
+note = "主辅材组成据作者补充转载，非逐章原文核验；异译名称待核。采用封包聚合计量，非凡组成只在主材料登记。原创游戏化配方：封装、渠道、价格、纯单份组成与保存方案为游戏化；不声称原著有这些供应方式。不要求独立仪式。"
+
+[[formulas]]
+id = "moon-5"
+pathway = "moon"
+sequence = 5
+main = { "moon-5-main" = 1 }
+auxiliary = { "aux-moon-5-kit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-earth" }, { "kind" = "组织兑换", "target" = "faction-sanguine" }]
+kind = "魔药配方"
+note = "主辅材组成据作者补充转载，非逐章原文核验；异译名称待核。采用封包聚合计量，非凡组成只在主材料登记。原创游戏化配方：封装、渠道、价格、纯单份组成与保存方案为游戏化；不声称原著有这些供应方式。仪式见对应项目。"
+ritual = "moon-5-ritual"
+
+[[formulas]]
+id = "moon-4"
+pathway = "moon"
+sequence = 4
+main = { "moon-4-main" = 1 }
+auxiliary = { "aux-moon-4-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "moon-4-search" }]
+kind = "魔药配方"
+note = "主辅材组成据作者补充转载，非逐章原文核验；异译名称待核。采用封包聚合计量，非凡组成只在主材料登记。原创游戏化配方：封装、渠道、价格、纯单份组成与保存方案为游戏化；不声称原著有这些供应方式。仪式见对应项目。"
+ritual = "moon-4-ritual"
+
+[[formulas]]
+id = "moon-3"
+pathway = "moon"
+sequence = 3
+main = { "moon-3-main" = 1 }
+auxiliary = { "aux-moon-3-kit" = 1, "aux-moon-paper-effigy" = 1, "aux-moon-gray-fog-token" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "moon-3-search" }]
+kind = "魔药配方"
+note = "主辅材组成据作者补充转载，非逐章原文核验；异译名称待核。采用封包聚合计量，非凡组成只在主材料登记。原创游戏化配方：封装、渠道、价格、纯单份组成与保存方案为游戏化；不声称原著有这些供应方式。仪式见对应项目。"
+ritual = "moon-3-ritual"
+
+[[formulas]]
+id = "moon-2"
+pathway = "moon"
+sequence = 2
+main = { "moon-2-main" = 1 }
+auxiliary = { "aux-moon-2-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "moon-2-search" }]
+kind = "魔药配方"
+note = "主辅材组成据作者补充转载，非逐章原文核验；异译名称待核。采用封包聚合计量，非凡组成只在主材料登记。原创游戏化配方：封装、渠道、价格、纯单份组成与保存方案为游戏化；不声称原著有这些供应方式。仪式见对应项目。"
+ritual = "moon-2-ritual"
+
+[[formulas]]
+id = "moon-1"
+pathway = "moon"
+sequence = 1
+main = { "moon-1-main" = 1 }
+auxiliary = { "aux-moon-1-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "moon-1-search" }]
+kind = "魔药配方"
+note = "主辅材组成据作者补充转载，非逐章原文核验；异译名称待核。采用封包聚合计量，非凡组成只在主材料登记。原创游戏化配方：封装、渠道、价格、纯单份组成与保存方案为游戏化；不声称原著有这些供应方式。仪式见对应项目。"
+ritual = "moon-1-ritual"
+
+[[formulas]]
+id = "moon-0"
+pathway = "moon"
+sequence = 0
+main = { "moon-1-main" = 2, "moon-uniqueness" = 1 }
+auxiliary = { "aux-moon-0-kit" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "moon-uniqueness-search" }]
+kind = "魔药配方"
+note = "主辅材组成据作者补充转载，非逐章原文核验；异译名称待核。采用封包聚合计量，非凡组成只在主材料登记。原创游戏化配方：封装、渠道、价格、纯单份组成与保存方案为游戏化；不声称原著有这些供应方式。已有的一份美神组成计入三份总量，本配方只另取两份与唯一性；不设序列零特性。"
+ritual = "moon-apotheosis"
+
+[[events]]
+id = "moon-9-p1"
+title = "潮湿的药柜"
+text = "诊所的药柜受潮，一名码头搬运工仍坚持领走旧药。他的咳嗽暂时停了，指尖却有异常的暗色。家属把剩下的钱放在柜台，问你是否能保证他明早复工。你答应检查药材并留下当日记录，另一名等药的人已经开始催促。"
+category = "实践"
+pathway = "moon"
+sequence = 9
+locations = []
+condition = { "pathways" = ["moon"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "检查病征后重配药剂并记下剂量"
+cost = { "cash" = 12, "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["制作", "治疗", "观察", "记录"], "cluster" = "月亮·药师·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "苦药没有立刻让他好转，但病征与用量都有记录，诊所按实际工作结清了费用。", "effects" = [{ "stats" = { "现金" = 36, "疲劳" = 4 } }] }
+failure = { "text" = "他的咳嗽加重，你停止继续加量并请人接诊。药材耗尽，准确的记录仍保留了这次施治的边界。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 9 } }] }
+
+[[events.choices]]
+text = "接过病历观察病人并记录真实变化"
+cost = { "cash" = 6, "spirituality" = 2 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "记录"], "cluster" = "月亮·药师·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你把病征与先前用量逐条对照，留下可供下一位医助复查的记录。没有根治的许诺，观察本身也没有被省略。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sanguine" = 1 } }] }
+failure = { "text" = "复查仍未说明全部病情，你保留所见与未知的区别。时间已经花去，记录没有为了显得可靠而改写。", "effects" = [{ "stats" = { "疲劳" = 7 }, "heat" = 1 }] }
+
+[[events.choices]]
+text = "隐去受潮记录并谎称旧药必能根治"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "月亮·药师·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+risk = "这会留下真实伤害或破坏已经成立的承诺。"
+success = { "text" = "眼前的麻烦被推到别人身上，你保住了一笔收入。见证者记得原先的约定，关系与公开处境开始恶化。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sanguine" = -3, "faction-earth" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请合适的人接手并承担当日交接费用"
+success = { "text" = "你说明暂时无法处理，请在场的照护者接手。交接费用已付，这次退让没有被记作扮演的证据。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = -2 } }], "facts" = [] }
+
+[[events]]
+id = "moon-9-p2"
+title = "只剩缓解的夜晚"
+text = "一位久病的老人把床边的药瓶按颜色排好，认定最亮的一瓶能够根治病灶。你答应为他观察一夜，家人却愿意多付钱买一个肯定答复。健康灵视显示病变已越过普通药剂能够逆转的范围，止痛与许诺之间只隔着那张未写完的处方。"
+category = "实践"
+pathway = "moon"
+sequence = 9
+locations = []
+condition = { "pathways" = ["moon"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "说明疗效边界后施药观察到天明"
+cost = { "cash" = 12, "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["制作", "治疗", "观察", "记录"], "cluster" = "月亮·药师·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "痛苦有所减轻，你把不能逆转的病变也写进记录。家人失望，却知道下一次求助该带上什么。", "effects" = [{ "faction_trust" = { "faction-sanguine" = 2 }, "stats" = { "疲劳" = 4 } }] }
+failure = { "text" = "药效短于预计，你继续记录并及时停药。老人仍然疼痛，你没有把治疗失败藏进虚假的保证。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 9 } }] }
+
+[[events.choices]]
+text = "接过病历观察病人并记录真实变化"
+cost = { "cash" = 6, "spirituality" = 2 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "记录"], "cluster" = "月亮·药师·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你把病征与先前用量逐条对照，留下可供下一位医助复查的记录。没有根治的许诺，观察本身也没有被省略。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sanguine" = 1 } }] }
+failure = { "text" = "复查仍未说明全部病情，你保留所见与未知的区别。时间已经花去，记录没有为了显得可靠而改写。", "effects" = [{ "stats" = { "疲劳" = 7 }, "heat" = 1 }] }
+
+[[events.choices]]
+text = "收下加价后伪造痊愈记录并离开"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "月亮·药师·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+risk = "这会留下真实伤害或破坏已经成立的承诺。"
+success = { "text" = "眼前的麻烦被推到别人身上，你保住了一笔收入。见证者记得原先的约定，关系与公开处境开始恶化。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sanguine" = -3, "faction-earth" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请合适的人接手并承担当日交接费用"
+success = { "text" = "你说明暂时无法处理，请在场的照护者接手。交接费用已付，这次退让没有被记作扮演的证据。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = -2 } }], "facts" = [] }
+
+[[events]]
+id = "moon-9-p3"
+title = "退回来的药瓶"
+text = "上周接受过治疗的女工带回半瓶药，手腕上多了一片疹子。她并未指责你，只拿出当时约定复查的纸条。工头建议把疹子归咎于脏水，免得诊所赔钱。瓶口残留与原配方不同，你需要重新核对，眼前的伤病不会等争论结束。"
+category = "实践"
+pathway = "moon"
+sequence = 9
+locations = []
+condition = { "pathways" = ["moon"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "重新施治并把复查差异写回病历"
+cost = { "cash" = 12, "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["制作", "治疗", "观察", "记录"], "cluster" = "月亮·药师·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你重新处理皮疹并公开实际用量，赔付了一部分药费。问题未被一句借口推给病人。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6 }, "faction_trust" = { "faction-earth" = 2 } }] }
+failure = { "text" = "复查未能找出全部诱因，你仍完成处理与记录。额外耗材由你承担，后续诊治有了可靠起点。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 9 } }] }
+
+[[events.choices]]
+text = "接过病历观察病人并记录真实变化"
+cost = { "cash" = 6, "spirituality" = 2 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["观察", "记录"], "cluster" = "月亮·药师·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你把病征与先前用量逐条对照，留下可供下一位医助复查的记录。没有根治的许诺，观察本身也没有被省略。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sanguine" = 1 } }] }
+failure = { "text" = "复查仍未说明全部病情，你保留所见与未知的区别。时间已经花去，记录没有为了显得可靠而改写。", "effects" = [{ "stats" = { "疲劳" = 7 }, "heat" = 1 }] }
+
+[[events.choices]]
+text = "把疹子谎称为康复迹象并拒绝复查"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "月亮·药师·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+risk = "这会留下真实伤害或破坏已经成立的承诺。"
+success = { "text" = "眼前的麻烦被推到别人身上，你保住了一笔收入。见证者记得原先的约定，关系与公开处境开始恶化。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sanguine" = -3, "faction-earth" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请合适的人接手并承担当日交接费用"
+success = { "text" = "你说明暂时无法处理，请在场的照护者接手。交接费用已付，这次退让没有被记作扮演的证据。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = -2 } }], "facts" = [] }
+
+[[events]]
+id = "moon-8-p1"
+title = "马厩里的空铃"
+text = "送货马在旧桥前总会停住。马夫答应把它交给你训练，要求傍晚归还并检查擦伤。桥上最近装了铜铃，风声一来它就绷紧背部。围观的人建议立刻挥鞭，货主只在乎车轮是否转动，桥头留下的几道蹄印却没有同样方向。"
+category = "实践"
+pathway = "moon"
+sequence = 8
+locations = []
+condition = { "pathways" = ["moon"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "观察惊惧来源并分步训练过桥口令"
+cost = { "cash" = 12, "spirituality" = 4 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["驯养", "观察", "指挥", "记录"], "cluster" = "月亮·驯兽师·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你记录了对铃声的反应，让马按短口令完成试走。归还时马夫学会了同一套停止信号。", "effects" = [{ "stats" = { "现金" = 36, "疲劳" = 4 } }] }
+failure = { "text" = "马仍不肯走到桥心，但你完成分步训练与照护。耽搁的车钱由你补上，记录指出了下一次的界限。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 9 } }] }
+
+[[events.choices]]
+text = "发出停止口令并记录动物的实际反应"
+cost = { "cash" = 6, "spirituality" = 2 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["指挥", "记录"], "cluster" = "月亮·驯兽师·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你向动物发出停止口令，记下实际反应并按约照护。指挥留下可核验的反馈，没有被热闹的表演遮住。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sanguine" = 1 } }] }
+failure = { "text" = "动物没有稳定服从，你仍发出召回口令并记下反应，履行当日照护。指挥未达预期，没有被伪报为已经驯服。", "effects" = [{ "stats" = { "疲劳" = 7 }, "heat" = 1 }] }
+
+[[events.choices]]
+text = "谎报已经驯服并违约交还受伤的马"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "月亮·驯兽师·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+risk = "这会留下真实伤害或破坏已经成立的承诺。"
+success = { "text" = "眼前的麻烦被推到别人身上，你保住了一笔收入。见证者记得原先的约定，关系与公开处境开始恶化。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sanguine" = -3, "faction-earth" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请合适的人接手并承担当日交接费用"
+success = { "text" = "你说明暂时无法处理，请在场的照护者接手。交接费用已付，这次退让没有被记作扮演的证据。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = -2 } }], "facts" = [] }
+
+[[events]]
+id = "moon-8-p2"
+title = "猎犬没有咬下去"
+text = "仓库主人希望你让受训猎犬咬住一个偷粮的孩子。它能辨认失物气味，却从未接受攻击人的指令。你原本只答应追踪和召回训练，主人把旧协议揉在掌心，声称只要动物服从就算完成工作。猎犬来回嗅着孩子留下的布条。"
+category = "实践"
+pathway = "moon"
+sequence = 8
+locations = []
+condition = { "pathways" = ["moon"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "记录猎犬反馈并训练追踪与召回"
+cost = { "cash" = 12, "spirituality" = 4 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["驯养", "观察", "指挥", "记录"], "cluster" = "月亮·驯兽师·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "猎犬停在布条旁等待下一道口令，你把实际掌握的指令交还主人，约定的照护也一并完成。", "effects" = [{ "faction_trust" = { "faction-sanguine" = 2 }, "stats" = { "疲劳" = 4 } }] }
+failure = { "text" = "猎犬被街声打断，你仍完成训练和召回尝试。主人扣去部分酬劳，失败没有被伪报成控制成功。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 9 } }] }
+
+[[events.choices]]
+text = "发出停止口令并记录动物的实际反应"
+cost = { "cash" = 6, "spirituality" = 2 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["指挥", "记录"], "cluster" = "月亮·驯兽师·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你向动物发出停止口令，记下实际反应并按约照护。指挥留下可核验的反馈，没有被热闹的表演遮住。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sanguine" = 1 } }] }
+failure = { "text" = "动物没有稳定服从，你仍发出召回口令并记下反应，履行当日照护。指挥未达预期，没有被伪报为已经驯服。", "effects" = [{ "stats" = { "疲劳" = 7 }, "heat" = 1 }] }
+
+[[events.choices]]
+text = "骗称它已会攻击并毁掉原照护协议"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "月亮·驯兽师·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+risk = "这会留下真实伤害或破坏已经成立的承诺。"
+success = { "text" = "眼前的麻烦被推到别人身上，你保住了一笔收入。见证者记得原先的约定，关系与公开处境开始恶化。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sanguine" = -3, "faction-earth" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请合适的人接手并承担当日交接费用"
+success = { "text" = "你说明暂时无法处理，请在场的照护者接手。交接费用已付，这次退让没有被记作扮演的证据。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = -2 } }], "facts" = [] }
+
+[[events]]
+id = "moon-8-p3"
+title = "逃笼后的哨声"
+text = "你照护的夜鸟撞开了笼门，栖在药铺烟囱旁。掌柜拿出你签过的归还约定，要求你负责屋顶修补。旁人递来另一只颜色相近的鸟，暗示只要主人看不出便算解决。原来的鸟仍会回应半段哨音，听到最后一拍却向更高处退去。"
+category = "实践"
+pathway = "moon"
+sequence = 8
+locations = []
+condition = { "pathways" = ["moon"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "追认原鸟反应并继续训练归笼口令"
+cost = { "cash" = 12, "spirituality" = 4 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["驯养", "观察", "指挥", "记录"], "cluster" = "月亮·驯兽师·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "夜鸟终于靠近熟悉的栖杆，你记录新的恐惧反应并交还原鸟。修缮费从自己的报酬中扣除。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6 }, "faction_trust" = { "faction-earth" = 2 } }] }
+failure = { "text" = "它没有落下，你仍付出照护和训练。屋顶维修先由你支付，未完成的归还没有被一只替鸟遮住。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 9 } }] }
+
+[[events.choices]]
+text = "发出停止口令并记录动物的实际反应"
+cost = { "cash" = 6, "spirituality" = 2 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["指挥", "记录"], "cluster" = "月亮·驯兽师·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你向动物发出停止口令，记下实际反应并按约照护。指挥留下可核验的反馈，没有被热闹的表演遮住。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sanguine" = 1 } }] }
+failure = { "text" = "动物没有稳定服从，你仍发出召回口令并记下反应，履行当日照护。指挥未达预期，没有被伪报为已经驯服。", "effects" = [{ "stats" = { "疲劳" = 7 }, "heat" = 1 }] }
+
+[[events.choices]]
+text = "用替鸟骗取验收并放弃原鸟照护"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "月亮·驯兽师·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+risk = "这会留下真实伤害或破坏已经成立的承诺。"
+success = { "text" = "眼前的麻烦被推到别人身上，你保住了一笔收入。见证者记得原先的约定，关系与公开处境开始恶化。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sanguine" = -3, "faction-earth" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请合适的人接手并承担当日交接费用"
+success = { "text" = "你说明暂时无法处理，请在场的照护者接手。交接费用已付，这次退让没有被记作扮演的证据。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = -2 } }], "facts" = [] }
+
+[[events]]
+id = "moon-7-p1"
+title = "屠场后面的野兽"
+text = "受雇的夜间巡守还没结束，你已经能听见整条街的脉搏。屠夫告知郊外有一头受伤的野猪，允许你取走猎获后的血液，却不许闯入工人宿舍。你仍穿着白天的外衣，口袋里的旧名片提醒你，饥饿并没有替你取消巡守的约定。"
+category = "实践"
+pathway = "moon"
+sequence = 7
+locations = []
+condition = { "pathways" = ["moon"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "掩好异状并克制冲动追猎野猪"
+cost = { "cash" = 12, "spirituality" = 4 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["狩猎", "克制欲望", "伪装", "确认自我"], "cluster" = "月亮·吸血鬼·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你取回了猎物的血液，按原身份结束巡守。饥饿得到回应，宿舍里的熟人仍只是熟人。", "effects" = [{ "stats" = { "现金" = 36, "疲劳" = 4 } }] }
+failure = { "text" = "猎物逃进灌木，你带伤返回且没有袭击工人。狩猎与自我约束都发生过，身体仍须付出饥饿的代价。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 9 } }] }
+
+[[events.choices]]
+text = "维持外在身份并确认自己原先的承诺"
+cost = { "cash" = 6, "spirituality" = 2 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["伪装", "确认自我"], "cluster" = "月亮·吸血鬼·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你遮住不宜暴露的异状，在旧身份下确认原先承诺。血族的需要仍然存在，名字与责任没有被饥饿撤销。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sanguine" = 1 } }] }
+failure = { "text" = "外表的遮掩没能完全成功，引来旁人的疑虑。你仍辨认自己的身份和承诺，没有借夜色改写已经发生的事。", "effects" = [{ "stats" = { "疲劳" = 7 }, "heat" = 1 }] }
+
+[[events.choices]]
+text = "毁约闯入宿舍制造失血恐慌"
+facts = [{ "tags" = ["播撒灾祸", "违约"], "cluster" = "月亮·吸血鬼·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+risk = "这会留下真实伤害或破坏已经成立的承诺。"
+success = { "text" = "眼前的麻烦被推到别人身上，你保住了一笔收入。见证者记得原先的约定，关系与公开处境开始恶化。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sanguine" = -3, "faction-earth" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请合适的人接手并承担当日交接费用"
+success = { "text" = "你说明暂时无法处理，请在场的照护者接手。交接费用已付，这次退让没有被记作扮演的证据。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = -2 } }], "facts" = [] }
+
+[[events]]
+id = "moon-7-p2"
+title = "宴会厅的红酒"
+text = "家族联系人邀你参加晚宴，席间有人把一个迷路的侍者称作应有的猎物。你今晚还答应护送宾客穿过有流浪恶犬的街巷。杯中的羊血已不足以平息嗅觉，你必须决定怎样维持外表和真实需求，而不是让那句血族的玩笑替自己做决定。"
+category = "实践"
+pathway = "moon"
+sequence = 7
+locations = []
+condition = { "pathways" = ["moon"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "维持宾客身份并节制追猎街外恶犬"
+cost = { "cash" = 12, "spirituality" = 4 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["狩猎", "克制欲望", "伪装", "确认自我"], "cluster" = "月亮·吸血鬼·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你在无人处处理威胁并适量取血，依旧按约送客。长夜的需要没有替代你选择对象的责任。", "effects" = [{ "faction_trust" = { "faction-sanguine" = 2 }, "stats" = { "疲劳" = 4 } }] }
+failure = { "text" = "恶犬逃走并咬伤了手臂，你仍守住了宾客与猎物的界限。晚宴的从容只是伪装，旧承诺仍被记得。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 9 } }] }
+
+[[events.choices]]
+text = "维持外在身份并确认自己原先的承诺"
+cost = { "cash" = 6, "spirituality" = 2 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["伪装", "确认自我"], "cluster" = "月亮·吸血鬼·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你遮住不宜暴露的异状，在旧身份下确认原先承诺。血族的需要仍然存在，名字与责任没有被饥饿撤销。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sanguine" = 1 } }] }
+failure = { "text" = "外表的遮掩没能完全成功，引来旁人的疑虑。你仍辨认自己的身份和承诺，没有借夜色改写已经发生的事。", "effects" = [{ "stats" = { "疲劳" = 7 }, "heat" = 1 }] }
+
+[[events.choices]]
+text = "撕毁护送承诺并在席间制造血案"
+facts = [{ "tags" = ["播撒灾祸", "违约"], "cluster" = "月亮·吸血鬼·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+risk = "这会留下真实伤害或破坏已经成立的承诺。"
+success = { "text" = "眼前的麻烦被推到别人身上，你保住了一笔收入。见证者记得原先的约定，关系与公开处境开始恶化。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sanguine" = -3, "faction-earth" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请合适的人接手并承担当日交接费用"
+success = { "text" = "你说明暂时无法处理，请在场的照护者接手。交接费用已付，这次退让没有被记作扮演的证据。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = -2 } }], "facts" = [] }
+
+[[events]]
+id = "moon-7-p3"
+title = "染红的袖口"
+text = "你在雨夜追猎一头撞伤路人的野兽，袖口已露出不自然的血色。被救者坚持叫出你白天使用的名字，提醒你答应陪他等医生。附近有人愿意掩盖现场，只要你放任野兽冲进另一条街。血的气味越来越近，等待反而比追逐更难。"
+category = "实践"
+pathway = "moon"
+sequence = 7
+locations = []
+condition = { "pathways" = ["moon"], "sequence_at_most" = 7, "sequence_at_least" = 7 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "遮住异状后限量取血并留下等候"
+cost = { "cash" = 12, "spirituality" = 4 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["狩猎", "克制欲望", "伪装", "确认自我"], "cluster" = "月亮·吸血鬼·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你收住追猎时的冲动，在旧名字下陪伤者等到援助。制服野兽没有成为继续伤人的借口。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6 }, "faction_trust" = { "faction-earth" = 2 } }] }
+failure = { "text" = "野兽挣脱，你只能负伤返回等候。狩猎失败，克制与身份边界仍清楚地留在了这次经历里。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 9 } }] }
+
+[[events.choices]]
+text = "维持外在身份并确认自己原先的承诺"
+cost = { "cash" = 6, "spirituality" = 2 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["伪装", "确认自我"], "cluster" = "月亮·吸血鬼·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你遮住不宜暴露的异状，在旧身份下确认原先承诺。血族的需要仍然存在，名字与责任没有被饥饿撤销。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sanguine" = 1 } }] }
+failure = { "text" = "外表的遮掩没能完全成功，引来旁人的疑虑。你仍辨认自己的身份和承诺，没有借夜色改写已经发生的事。", "effects" = [{ "stats" = { "疲劳" = 7 }, "heat" = 1 }] }
+
+[[events.choices]]
+text = "放兽伤人转移视线并抛下等候者"
+facts = [{ "tags" = ["播撒灾祸", "违约"], "cluster" = "月亮·吸血鬼·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "target_rank" = "凡人" }]
+risk = "这会留下真实伤害或破坏已经成立的承诺。"
+success = { "text" = "眼前的麻烦被推到别人身上，你保住了一笔收入。见证者记得原先的约定，关系与公开处境开始恶化。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sanguine" = -3, "faction-earth" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请合适的人接手并承担当日交接费用"
+success = { "text" = "你说明暂时无法处理，请在场的照护者接手。交接费用已付，这次退让没有被记作扮演的证据。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = -2 } }], "facts" = [] }
+
+[[events]]
+id = "moon-6-p1"
+title = "互不相容的两瓶药"
+text = "学徒把两瓶已配好的药剂放进同一只保温盒，一瓶压低气味，另一瓶令阴影变浓。你答应在交货前演示配伍限制，买家却急着赶夜船。瓶壁已有细小震动，旧实验记录里出现过相似现象，但当时的失败页被夹在册子最后。"
+category = "实践"
+pathway = "moon"
+sequence = 6
+locations = []
+condition = { "pathways" = ["moon"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "重做小样并向学徒讲明配伍记录"
+cost = { "cash" = 12, "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["研究", "制作", "传授", "记录"], "cluster" = "月亮·魔药教授·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "小样暴露出两瓶药剂的冲突，你交付了分装步骤。少赚一笔急单，学徒却能复核危险从何而来。", "effects" = [{ "stats" = { "现金" = 36, "疲劳" = 4 } }] }
+failure = { "text" = "试样报废，你仍记录反应并完成教学。交货延误带来赔偿，没有人被告知两瓶可以任意混用。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 9 } }] }
+
+[[events.choices]]
+text = "向学徒传授已知禁忌并留下核验记录"
+cost = { "cash" = 6, "spirituality" = 2 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["传授", "记录"], "cluster" = "月亮·魔药教授·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你把实际掌握的步骤和禁忌讲给学徒，记下仍然不能解释的部分。教授的工作没有只剩下一个漂亮结论。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sanguine" = 1 } }] }
+failure = { "text" = "学徒仍未能重现全部效果，你保留步骤记录并继续说明。教学没有达到预期，所传内容仍有真实根据。", "effects" = [{ "stats" = { "疲劳" = 7 }, "heat" = 1 }] }
+
+[[events.choices]]
+text = "隐瞒冲突并违约出售混装药剂"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "月亮·魔药教授·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+risk = "这会留下真实伤害或破坏已经成立的承诺。"
+success = { "text" = "眼前的麻烦被推到别人身上，你保住了一笔收入。见证者记得原先的约定，关系与公开处境开始恶化。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sanguine" = -3, "faction-earth" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请合适的人接手并承担当日交接费用"
+success = { "text" = "你说明暂时无法处理，请在场的照护者接手。交接费用已付，这次退让没有被记作扮演的证据。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = -2 } }], "facts" = [] }
+
+[[events]]
+id = "moon-6-p2"
+title = "教授自己的秘方"
+text = "一名同行愿意收购你刚发明的药剂，条件是删掉尚不稳定的那一项作用。学生已经按你承诺的课程带来原料，准备亲手复核。瓶底的沉淀没有再次出现，赞助人便把这解释为完美配方，而你知道同一种现象也可能只是温度不同。"
+category = "实践"
+pathway = "moon"
+sequence = 6
+locations = []
+condition = { "pathways" = ["moon"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "带学生重配试样并记录温度差异"
+cost = { "cash" = 12, "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["研究", "制作", "传授", "记录"], "cluster" = "月亮·魔药教授·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你把自己的猜想与实测分开讲明，留下能重做的配方。同行压低报价，课程仍兑现了复核的承诺。", "effects" = [{ "faction_trust" = { "faction-sanguine" = 2 }, "stats" = { "疲劳" = 4 } }] }
+failure = { "text" = "新的试样未重现作用，你如实记下并教会学生排查。发明暂未成熟，失败仍构成药理研究。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 9 } }] }
+
+[[events.choices]]
+text = "向学徒传授已知禁忌并留下核验记录"
+cost = { "cash" = 6, "spirituality" = 2 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["传授", "记录"], "cluster" = "月亮·魔药教授·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你把实际掌握的步骤和禁忌讲给学徒，记下仍然不能解释的部分。教授的工作没有只剩下一个漂亮结论。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sanguine" = 1 } }] }
+failure = { "text" = "学徒仍未能重现全部效果，你保留步骤记录并继续说明。教学没有达到预期，所传内容仍有真实根据。", "effects" = [{ "stats" = { "疲劳" = 7 }, "heat" = 1 }] }
+
+[[events.choices]]
+text = "伪造稳定结论并取消已约定的复核"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "月亮·魔药教授·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+risk = "这会留下真实伤害或破坏已经成立的承诺。"
+success = { "text" = "眼前的麻烦被推到别人身上，你保住了一笔收入。见证者记得原先的约定，关系与公开处境开始恶化。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sanguine" = -3, "faction-earth" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请合适的人接手并承担当日交接费用"
+success = { "text" = "你说明暂时无法处理，请在场的照护者接手。交接费用已付，这次退让没有被记作扮演的证据。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = -2 } }], "facts" = [] }
+
+[[events]]
+id = "moon-6-p3"
+title = "香水失效之后"
+text = "一批隐去气味的香水在护送途中提前失效，买家带着账单回来。你曾承诺查明保质期，学徒却提议把标签改成昨日，假装对方保管不当。剩下的原料足够做一次对照，仓库温度记录也还在。你必须承担实验和退货同时到来的成本。"
+category = "实践"
+pathway = "moon"
+sequence = 6
+locations = []
+condition = { "pathways" = ["moon"], "sequence_at_most" = 6, "sequence_at_least" = 6 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "重配对照并公开向学徒讲解误差"
+cost = { "cash" = 12, "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["研究", "制作", "传授", "记录"], "cluster" = "月亮·魔药教授·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "对照指出保管条件的影响，你修正标签并按约赔付。学生记下真实边界，配方没有被包装成永不失效。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6 }, "faction_trust" = { "faction-earth" = 2 } }] }
+failure = { "text" = "对照仍未定位全部原因，你保留失败记录并完成说明。退款已经支付，问题没有被转嫁给买家。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 9 } }] }
+
+[[events.choices]]
+text = "向学徒传授已知禁忌并留下核验记录"
+cost = { "cash" = 6, "spirituality" = 2 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["传授", "记录"], "cluster" = "月亮·魔药教授·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你把实际掌握的步骤和禁忌讲给学徒，记下仍然不能解释的部分。教授的工作没有只剩下一个漂亮结论。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sanguine" = 1 } }] }
+failure = { "text" = "学徒仍未能重现全部效果，你保留步骤记录并继续说明。教学没有达到预期，所传内容仍有真实根据。", "effects" = [{ "stats" = { "疲劳" = 7 }, "heat" = 1 }] }
+
+[[events.choices]]
+text = "倒改日期欺骗买家并拒绝追查"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "月亮·魔药教授·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+risk = "这会留下真实伤害或破坏已经成立的承诺。"
+success = { "text" = "眼前的麻烦被推到别人身上，你保住了一笔收入。见证者记得原先的约定，关系与公开处境开始恶化。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sanguine" = -3, "faction-earth" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请合适的人接手并承担当日交接费用"
+success = { "text" = "你说明暂时无法处理，请在场的照护者接手。交接费用已付，这次退让没有被记作扮演的证据。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = -2 } }], "facts" = [] }
+
+[[events]]
+id = "moon-5-p1"
+title = "满月下的病房"
+text = "病房里的一位通灵者在月光下睡得安稳，隔壁的残留灵却开始敲墙。你答应只在隔离帘内比较月相作用，记录员递来两份相反的报告。有人要求把整栋楼都变得更明亮，仿佛满月只会带来平静。墙后的敲击正在跟随你的呼吸。"
+category = "实践"
+pathway = "moon"
+sequence = 5
+locations = []
+condition = { "pathways" = ["moon"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "在约定边界内观察并验证月相差异"
+cost = { "cash" = 12, "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["研究", "观察", "验证", "记录"], "cluster" = "月亮·深红学者·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你留下两组相反的结果，调节只覆盖了隔离帘。通灵者的安稳与残留灵的活跃都被如实记录。", "effects" = [{ "stats" = { "现金" = 36, "疲劳" = 4 } }] }
+failure = { "text" = "两组结果仍有干扰，你停止扩大范围并保留反例。观察没有完成证明，却仍是有边界的研究。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 9 } }] }
+
+[[events.choices]]
+text = "验证已有观测并完整保存反例记录"
+cost = { "cash" = 6, "spirituality" = 2 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["验证", "记录"], "cluster" = "月亮·深红学者·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你用现存记录逐项检验判断，将与预期相反的那页一并保存。学会收到的是可核对的结论边界。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sanguine" = 1 } }] }
+failure = { "text" = "已有记录不足以确认判断，你保留反例与未解问题。验证未得到答案，却没有把无知伪装成证明。", "effects" = [{ "stats" = { "疲劳" = 7 }, "heat" = 1 }] }
+
+[[events.choices]]
+text = "删掉灵体活跃记录并擅自扩大试验"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "月亮·深红学者·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+risk = "这会留下真实伤害或破坏已经成立的承诺。"
+success = { "text" = "眼前的麻烦被推到别人身上，你保住了一笔收入。见证者记得原先的约定，关系与公开处境开始恶化。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sanguine" = -3, "faction-earth" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请合适的人接手并承担当日交接费用"
+success = { "text" = "你说明暂时无法处理，请在场的照护者接手。交接费用已付，这次退让没有被记作扮演的证据。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = -2 } }], "facts" = [] }
+
+[[events]]
+id = "moon-5-p2"
+title = "被遮住的坏天气"
+text = "学会收到七份关于绯月的观测，其中六份支持赞助人的结论。最后一份来自亲历异常的守夜人，记录的时刻却与其余报告不同。你答应让所有原件进入比对，赞助人把一笔补助放在桌上，只要求少收录一张不够体面的纸。"
+category = "实践"
+pathway = "moon"
+sequence = 5
+locations = []
+condition = { "pathways" = ["moon"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "保留异议并逐项验证观测条件"
+cost = { "cash" = 12, "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["研究", "观察", "验证", "记录"], "cluster" = "月亮·深红学者·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你核对了时间与环境差异，让反例留在报告里。补助减少，关于月亮的理解却没有被多数票代替。", "effects" = [{ "faction_trust" = { "faction-sanguine" = 2 }, "stats" = { "疲劳" = 4 } }] }
+failure = { "text" = "比对未能消除矛盾，你仍记下无法解释的部分。报告暂缓发布，守夜人的记录没有被悄悄抽走。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 9 } }] }
+
+[[events.choices]]
+text = "验证已有观测并完整保存反例记录"
+cost = { "cash" = 6, "spirituality" = 2 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["验证", "记录"], "cluster" = "月亮·深红学者·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你用现存记录逐项检验判断，将与预期相反的那页一并保存。学会收到的是可核对的结论边界。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sanguine" = 1 } }] }
+failure = { "text" = "已有记录不足以确认判断，你保留反例与未解问题。验证未得到答案，却没有把无知伪装成证明。", "effects" = [{ "stats" = { "疲劳" = 7 }, "heat" = 1 }] }
+
+[[events.choices]]
+text = "收下补助后伪称异议原件已经丢失"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "月亮·深红学者·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+risk = "这会留下真实伤害或破坏已经成立的承诺。"
+success = { "text" = "眼前的麻烦被推到别人身上，你保住了一笔收入。见证者记得原先的约定，关系与公开处境开始恶化。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sanguine" = -3, "faction-earth" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请合适的人接手并承担当日交接费用"
+success = { "text" = "你说明暂时无法处理，请在场的照护者接手。交接费用已付，这次退让没有被记作扮演的证据。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = -2 } }], "facts" = [] }
+
+[[events]]
+id = "moon-5-p3"
+title = "提前苏醒的亡灵"
+text = "你调亮过月光的旧宅开始有人听见低语。屋主拿着当初约定的影响范围，要求你解释为何隔墙的地下室也有回应。同行建议把一切归于屋主迷信，免得学会追究。地下室门缝透出微弱红光，先前的观察纸上却没有这一行。"
+category = "实践"
+pathway = "moon"
+sequence = 5
+locations = []
+condition = { "pathways" = ["moon"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "实地观察外溢并验证此前记录"
+cost = { "cash" = 12, "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["研究", "观察", "验证", "记录"], "cluster" = "月亮·深红学者·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你补上遗漏的作用范围并公开责任，协助隔离地下室。研究的代价落在自己身上，记录也因此完整。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6 }, "faction_trust" = { "faction-earth" = 2 } }] }
+failure = { "text" = "外溢未能立即压下，你仍完成检查并记录反例。额外封存费已支付，失败不使观测失去价值。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 9 } }] }
+
+[[events.choices]]
+text = "验证已有观测并完整保存反例记录"
+cost = { "cash" = 6, "spirituality" = 2 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["验证", "记录"], "cluster" = "月亮·深红学者·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+success = { "text" = "你用现存记录逐项检验判断，将与预期相反的那页一并保存。学会收到的是可核对的结论边界。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sanguine" = 1 } }] }
+failure = { "text" = "已有记录不足以确认判断，你保留反例与未解问题。验证未得到答案，却没有把无知伪装成证明。", "effects" = [{ "stats" = { "疲劳" = 7 }, "heat" = 1 }] }
+
+[[events.choices]]
+text = "否认做过调节并毁掉隔离承诺"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "月亮·深红学者·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+risk = "这会留下真实伤害或破坏已经成立的承诺。"
+success = { "text" = "眼前的麻烦被推到别人身上，你保住了一笔收入。见证者记得原先的约定，关系与公开处境开始恶化。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sanguine" = -3, "faction-earth" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请合适的人接手并承担当日交接费用"
+success = { "text" = "你说明暂时无法处理，请在场的照护者接手。交接费用已付，这次退让没有被记作扮演的证据。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = -2 } }], "facts" = [] }
+
+[[events]]
+id = "moon-4-p1"
+title = "纸人背面的针眼"
+text = "家族库房中的一份旧咒约会刺伤开锁者，你受托以月亮纸人试探承接范围。保管人要求所有针眼都留在记录里。纸人展开时出现一张近似你的脸，助手提议把它留在库房代办此后的一切事务，连与你熟悉的人的会面也交给它。"
+category = "实践"
+pathway = "moon"
+sequence = 4
+locations = []
+condition = { "pathways" = ["moon"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "制作替身并核验咒约与本体联系"
+cost = { "cash" = 48, "spirituality" = 12 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["制作", "验证", "确认自我", "记录"], "cluster" = "月亮·巫王·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "中序列" }]
+success = { "text" = "针眼停在预定部位，你记下本体仍承受的牵连。开锁成功，纸人没有获得替你承担所有生活的资格。", "effects" = [{ "stats" = { "现金" = 120, "疲劳" = 4 } }] }
+failure = { "text" = "纸人提前破裂，你承受了少量反噬并留下准确记录。替身边界被查明，失败没有混淆谁是本体。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 9 } }] }
+
+[[events.choices]]
+text = "核对本体的记忆并记录替身的界限"
+cost = { "cash" = 6, "spirituality" = 6 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["确认自我", "记录"], "cluster" = "月亮·巫王·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "中序列" }]
+success = { "text" = "你确认旧事由哪个主体亲历，把本体与纸人的作用分别记下。巫术仍在运作，生活中的人没有被替换。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sanguine" = 1 } }] }
+failure = { "text" = "记录尚不能说明所有异常，你仍保留本体记忆的出处。未能解释的联系没有被冒认成另一位自己的经历。", "effects" = [{ "stats" = { "疲劳" = 7 }, "heat" = 1 }] }
+
+[[events.choices]]
+text = "谎称纸人毫无牵连并撤销看守承诺"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "月亮·巫王·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "中序列" }]
+risk = "这会留下真实伤害或破坏已经成立的承诺。"
+success = { "text" = "眼前的麻烦被推到别人身上，你保住了一笔收入。见证者记得原先的约定，关系与公开处境开始恶化。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sanguine" = -3, "faction-earth" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请合适的人接手并承担当日交接费用"
+success = { "text" = "你说明暂时无法处理，请在场的照护者接手。交接费用已付，这次退让没有被记作扮演的证据。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = -2 } }], "facts" = [] }
+
+[[events]]
+id = "moon-4-p2"
+title = "替你赴约的影子"
+text = "旧友托人送来一封私信，信中提到只有你亲历过的一场雨。与此同时，受托检查的诅咒器具开始震动，你可以让纸人代为试探。助手认为既然脸和声音都一样，不如也让纸人回复私信。两张写着你名字的纸被压在同一盏灯下。"
+category = "实践"
+pathway = "moon"
+sequence = 4
+locations = []
+condition = { "pathways" = ["moon"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "验证纸人试探并由本体记下旧事"
+cost = { "cash" = 48, "spirituality" = 12 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["制作", "验证", "确认自我", "记录"], "cluster" = "月亮·巫王·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "中序列" }]
+success = { "text" = "你让替身处理指定的异常联系，自己保留并记录旧友的记忆。法术完成工作，没有吞掉写信的人。", "effects" = [{ "faction_trust" = { "faction-sanguine" = 2 }, "stats" = { "疲劳" = 4 } }] }
+failure = { "text" = "异常穿透了部分替身，你负担反噬并记录限制。旧事仍由本体确认，不因巫术失手转交给影子。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 9 } }] }
+
+[[events.choices]]
+text = "核对本体的记忆并记录替身的界限"
+cost = { "cash" = 6, "spirituality" = 6 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["确认自我", "记录"], "cluster" = "月亮·巫王·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "中序列" }]
+success = { "text" = "你确认旧事由哪个主体亲历，把本体与纸人的作用分别记下。巫术仍在运作，生活中的人没有被替换。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sanguine" = 1 } }] }
+failure = { "text" = "记录尚不能说明所有异常，你仍保留本体记忆的出处。未能解释的联系没有被冒认成另一位自己的经历。", "effects" = [{ "stats" = { "疲劳" = 7 }, "heat" = 1 }] }
+
+[[events.choices]]
+text = "伪造本体回忆并废弃已许下的约定"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "月亮·巫王·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "中序列" }]
+risk = "这会留下真实伤害或破坏已经成立的承诺。"
+success = { "text" = "眼前的麻烦被推到别人身上，你保住了一笔收入。见证者记得原先的约定，关系与公开处境开始恶化。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sanguine" = -3, "faction-earth" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请合适的人接手并承担当日交接费用"
+success = { "text" = "你说明暂时无法处理，请在场的照护者接手。交接费用已付，这次退让没有被记作扮演的证据。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = -2 } }], "facts" = [] }
+
+[[events]]
+id = "moon-4-p3"
+title = "没有回来的替身"
+text = "一具替身留在污染井边后迟迟没有散去，守井人按照你的承诺等候回收。它从井底传来与你相同的呼救声，甚至提起你害怕的往事。旁观者愿意把这当作另一个独立的你，从此不再追问责任。你还能感觉到自己心脏的一处刺痛。"
+category = "实践"
+pathway = "moon"
+sequence = 4
+locations = []
+condition = { "pathways" = ["moon"], "sequence_at_most" = 4, "sequence_at_least" = 4 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "重制校验纸人并核对本体记忆"
+cost = { "cash" = 48, "spirituality" = 12 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["制作", "验证", "确认自我", "记录"], "cluster" = "月亮·巫王·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "中序列" }]
+success = { "text" = "校验确认了错误联系，你承担回收损失并记下发生经过。井底的声音没有获得替代本体的身份。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6 }, "faction_trust" = { "faction-earth" = 2 } }] }
+failure = { "text" = "校验被打断，你仍保存本体定位与破损纸片。反噬和费用由你承担，回收责任没有随替身消失。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 9 } }] }
+
+[[events.choices]]
+text = "核对本体的记忆并记录替身的界限"
+cost = { "cash" = 6, "spirituality" = 6 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["确认自我", "记录"], "cluster" = "月亮·巫王·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "中序列" }]
+success = { "text" = "你确认旧事由哪个主体亲历，把本体与纸人的作用分别记下。巫术仍在运作，生活中的人没有被替换。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sanguine" = 1 } }] }
+failure = { "text" = "记录尚不能说明所有异常，你仍保留本体记忆的出处。未能解释的联系没有被冒认成另一位自己的经历。", "effects" = [{ "stats" = { "疲劳" = 7 }, "heat" = 1 }] }
+
+[[events.choices]]
+text = "谎称井底另有其人并抛弃回收约定"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "月亮·巫王·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "中序列" }]
+risk = "这会留下真实伤害或破坏已经成立的承诺。"
+success = { "text" = "眼前的麻烦被推到别人身上，你保住了一笔收入。见证者记得原先的约定，关系与公开处境开始恶化。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sanguine" = -3, "faction-earth" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请合适的人接手并承担当日交接费用"
+success = { "text" = "你说明暂时无法处理，请在场的照护者接手。交接费用已付，这次退让没有被记作扮演的证据。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = -2 } }], "facts" = [] }
+
+[[events]]
+id = "moon-3-p1"
+title = "门外索要报酬者"
+text = "一名灵界来客应约替你寻找遗失的药箱，门上还留着短时协议的符文。它带回半张箱签，却要求用新的血祭补足报酬。你记得原本约定的是香料与一次指路。门外另有声音模仿它的称呼，五分钟的合作正在接近尽头。"
+category = "实践"
+pathway = "moon"
+sequence = 3
+locations = []
+condition = { "pathways" = ["moon"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "核验来客身份后明确指令并履约"
+cost = { "cash" = 48, "spirituality" = 12 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["验证", "立约", "指挥", "履约"], "cluster" = "月亮·召唤大师·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "中序列" }]
+success = { "text" = "你确认了来客与契约的对应，支付原定报酬并结束协作。箱签留下线索，门外的模仿声没能混入。", "effects" = [{ "stats" = { "现金" = 120, "疲劳" = 4 } }] }
+failure = { "text" = "箱签无法定位药箱，你仍核验身份并支付应付报酬。调查失败，来客得到了约定的遣返。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 9 } }] }
+
+[[events.choices]]
+text = "按已签短约指挥来客并结清返程义务"
+cost = { "cash" = 6, "spirituality" = 6 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["指挥", "履约"], "cluster" = "月亮·召唤大师·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "中序列" }]
+success = { "text" = "你依已核验的短约发出有限指令，支付报酬并履行返程安排。来客离去时，双方都知道哪些义务已经完成。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sanguine" = 1 } }] }
+failure = { "text" = "来客没能完成全部工作，你仍按约指挥、支付并遣返。失败未使短约作废，召唤者没有据此扣留对方。", "effects" = [{ "stats" = { "疲劳" = 7 }, "heat" = 1 }] }
+
+[[events.choices]]
+text = "伪造来客身份凭据并扣留应付报酬"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "月亮·召唤大师·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "中序列" }]
+risk = "这会留下真实伤害或破坏已经成立的承诺。"
+success = { "text" = "眼前的麻烦被推到别人身上，你保住了一笔收入。见证者记得原先的约定，关系与公开处境开始恶化。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sanguine" = -3, "faction-earth" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请合适的人接手并承担当日交接费用"
+success = { "text" = "你说明暂时无法处理，请在场的照护者接手。交接费用已付，这次退让没有被记作扮演的证据。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = -2 } }], "facts" = [] }
+
+[[events]]
+id = "moon-3-p2"
+title = "熟悉称呼的陌客"
+text = "召唤之门中出现一张熟悉的脸，它能答出曾与你交谈的细节，却无法复述上次约定的返程标记。你原本只召请一位引路者，同行催你趁强援仍在赶快出发。另一侧的影子已经跨过门槛，足以让你看清熟悉声音并不等于同一主体。"
+category = "实践"
+pathway = "moon"
+sequence = 3
+locations = []
+condition = { "pathways" = ["moon"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "验证返程标记后重订并执行短约"
+cost = { "cash" = 48, "spirituality" = 12 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["验证", "立约", "指挥", "履约"], "cluster" = "月亮·召唤大师·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "中序列" }]
+success = { "text" = "你拒绝错误指向，确认真正来客后按短约完成协作。有限的指令和返程没有被相貌替代。", "effects" = [{ "faction_trust" = { "faction-sanguine" = 2 }, "stats" = { "疲劳" = 4 } }] }
+failure = { "text" = "核验拖慢了任务，你仍只向确认的来客发令并履行短约。错失时机的损失由你承担。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 9 } }] }
+
+[[events.choices]]
+text = "按已签短约指挥来客并结清返程义务"
+cost = { "cash" = 6, "spirituality" = 6 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["指挥", "履约"], "cluster" = "月亮·召唤大师·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "中序列" }]
+success = { "text" = "你依已核验的短约发出有限指令，支付报酬并履行返程安排。来客离去时，双方都知道哪些义务已经完成。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sanguine" = 1 } }] }
+failure = { "text" = "来客没能完成全部工作，你仍按约指挥、支付并遣返。失败未使短约作废，召唤者没有据此扣留对方。", "effects" = [{ "stats" = { "疲劳" = 7 }, "heat" = 1 }] }
+
+[[events.choices]]
+text = "冒称已核验陌客并撕去返程约定"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "月亮·召唤大师·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "中序列" }]
+risk = "这会留下真实伤害或破坏已经成立的承诺。"
+success = { "text" = "眼前的麻烦被推到别人身上，你保住了一笔收入。见证者记得原先的约定，关系与公开处境开始恶化。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sanguine" = -3, "faction-earth" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请合适的人接手并承担当日交接费用"
+success = { "text" = "你说明暂时无法处理，请在场的照护者接手。交接费用已付，这次退让没有被记作扮演的证据。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = -2 } }], "facts" = [] }
+
+[[events]]
+id = "moon-3-p3"
+title = "被留在岸边的向导"
+text = "受召的向导完成带路后仍停在岸边。你曾答应指挥一次撤离并送它返回，它却说门后的标记被污染了。助手想强迫它继续搬运伤员，声称灵界生物不在意疲惫。岸上的人确实需要帮助，但那份已经触发的返程义务也真实存在。"
+category = "实践"
+pathway = "moon"
+sequence = 3
+locations = []
+condition = { "pathways" = ["moon"], "sequence_at_most" = 3, "sequence_at_least" = 3 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "核验出口并按新约指挥和遣返"
+cost = { "cash" = 48, "spirituality" = 12 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["验证", "立约", "指挥", "履约"], "cluster" = "月亮·召唤大师·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "中序列" }]
+success = { "text" = "你确认出口后履行原约，并征得新的协作范围。向导离开前留下路标，撤离责任仍由你承担。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6 }, "faction_trust" = { "faction-earth" = 2 } }] }
+failure = { "text" = "出口受阻，撤离未能全部完成；你仍核验、协商并支付原定代价。向导没有被强行扣留作补偿。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 9 } }] }
+
+[[events.choices]]
+text = "按已签短约指挥来客并结清返程义务"
+cost = { "cash" = 6, "spirituality" = 6 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["指挥", "履约"], "cluster" = "月亮·召唤大师·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "中序列" }]
+success = { "text" = "你依已核验的短约发出有限指令，支付报酬并履行返程安排。来客离去时，双方都知道哪些义务已经完成。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sanguine" = 1 } }] }
+failure = { "text" = "来客没能完成全部工作，你仍按约指挥、支付并遣返。失败未使短约作废，召唤者没有据此扣留对方。", "effects" = [{ "stats" = { "疲劳" = 7 }, "heat" = 1 }] }
+
+[[events.choices]]
+text = "谎称出口已毁并强行扣留向导"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "月亮·召唤大师·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "中序列" }]
+risk = "这会留下真实伤害或破坏已经成立的承诺。"
+success = { "text" = "眼前的麻烦被推到别人身上，你保住了一笔收入。见证者记得原先的约定，关系与公开处境开始恶化。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sanguine" = -3, "faction-earth" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请合适的人接手并承担当日交接费用"
+success = { "text" = "你说明暂时无法处理，请在场的照护者接手。交接费用已付，这次退让没有被记作扮演的证据。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = -2 } }], "facts" = [] }
+
+[[events]]
+id = "moon-2-p1"
+title = "病圃里新生的叶"
+text = "家族疗养院的小院只剩几株活着的药草。你答应扶持它们恢复，并保护正在发芽的根系。工匠希望你让整片土壤一夜繁盛，好把成功献给捐助人。死去的根和仍有生机的芽混在一起，温热的灵性已经吸引来不属于花圃的虫影。"
+category = "实践"
+pathway = "moon"
+sequence = 2
+locations = []
+condition = { "pathways" = ["moon"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "观察存活根系并培育守护新芽"
+cost = { "cash" = 48, "spirituality" = 12 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["生命培育", "观察", "守护", "履约"], "cluster" = "月亮·创生者·日常应用", "position" = "主导", "scale" = "地区", "intensity" = "一般", "target_rank" = "圣者" }]
+success = { "text" = "新叶在真实的根上生长，你继续履行照护。死去的植株仍被单独登记，繁盛没有掩盖生命的边界。", "effects" = [{ "stats" = { "现金" = 120, "疲劳" = 4 } }] }
+failure = { "text" = "部分幼芽未能存活，你仍完成观察与照护。消耗的灵性无法收回，剩下生命没有被遗弃。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 9 } }] }
+
+[[events.choices]]
+text = "守护已经培育的生命并履行照护约定"
+cost = { "cash" = 6, "spirituality" = 6 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["守护", "履约"], "cluster" = "月亮·创生者·日常应用", "position" = "主导", "scale" = "地区", "intensity" = "一般", "target_rank" = "圣者" }]
+success = { "text" = "你把资源留给正在承受变化的生命，兑现已经触发的照护承诺。创造没有被当作一场结束便可离场的展示。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sanguine" = 1 } }] }
+failure = { "text" = "照护没能挽回所有损耗，你仍完成约定的守护。代价由自己承担，剩余生命没有因成果不佳而失去照料。", "effects" = [{ "stats" = { "疲劳" = 7 }, "heat" = 1 }] }
+
+[[events.choices]]
+text = "把抽搐枯根谎报复活并撤去守护"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "月亮·创生者·日常应用", "position" = "主导", "scale" = "地区", "intensity" = "一般", "target_rank" = "圣者" }]
+risk = "这会留下真实伤害或破坏已经成立的承诺。"
+success = { "text" = "眼前的麻烦被推到别人身上，你保住了一笔收入。见证者记得原先的约定，关系与公开处境开始恶化。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sanguine" = -3, "faction-earth" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请合适的人接手并承担当日交接费用"
+success = { "text" = "你说明暂时无法处理，请在场的照护者接手。交接费用已付，这次退让没有被记作扮演的证据。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = -2 } }], "facts" = [] }
+
+[[events]]
+id = "moon-2-p2"
+title = "不肯照图生长"
+text = "你培育的一群小兽没有按原定花纹生长，照护者担心捐助人因此收回支持。你答应让它们有适应环境的时间，有人却提出直接抹去不合图样的个体。小兽正在试探围栏，生命力既来自你的赐予，也已经表现出自己的方向。"
+category = "实践"
+pathway = "moon"
+sequence = 2
+locations = []
+condition = { "pathways" = ["moon"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "观察适应差异并继续培育和护持"
+cost = { "cash" = 48, "spirituality" = 12 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["生命培育", "观察", "守护", "履约"], "cluster" = "月亮·创生者·角色边界", "position" = "主导", "scale" = "地区", "intensity" = "一般", "target_rank" = "圣者" }]
+success = { "text" = "你调整照护而非强改图样，履行了适应期的约定。小兽有了稳定的食物和空间，捐助额度却缩减了。", "effects" = [{ "faction_trust" = { "faction-sanguine" = 2 }, "stats" = { "疲劳" = 4 } }] }
+failure = { "text" = "适应仍不顺利，你继续记录并守护剩余个体。培育有真实损耗，生命没有被报告中的标准替代。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 9 } }] }
+
+[[events.choices]]
+text = "守护已经培育的生命并履行照护约定"
+cost = { "cash" = 6, "spirituality" = 6 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["守护", "履约"], "cluster" = "月亮·创生者·角色边界", "position" = "主导", "scale" = "地区", "intensity" = "一般", "target_rank" = "圣者" }]
+success = { "text" = "你把资源留给正在承受变化的生命，兑现已经触发的照护承诺。创造没有被当作一场结束便可离场的展示。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sanguine" = 1 } }] }
+failure = { "text" = "照护没能挽回所有损耗，你仍完成约定的守护。代价由自己承担，剩余生命没有因成果不佳而失去照料。", "effects" = [{ "stats" = { "疲劳" = 7 }, "heat" = 1 }] }
+
+[[events.choices]]
+text = "伪报全群适应并撤销照护约定"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "月亮·创生者·角色边界", "position" = "主导", "scale" = "地区", "intensity" = "一般", "target_rank" = "圣者" }]
+risk = "这会留下真实伤害或破坏已经成立的承诺。"
+success = { "text" = "眼前的麻烦被推到别人身上，你保住了一笔收入。见证者记得原先的约定，关系与公开处境开始恶化。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sanguine" = -3, "faction-earth" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请合适的人接手并承担当日交接费用"
+success = { "text" = "你说明暂时无法处理，请在场的照护者接手。交接费用已付，这次退让没有被记作扮演的证据。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = -2 } }], "facts" = [] }
+
+[[events]]
+id = "moon-2-p3"
+title = "停止赐予的清晨"
+text = "你曾护持的一片街区重新有了生机，照护名单上却出现几名依赖赐予的病人。承诺的过渡期还没有结束，赞助人已要求你将力量转投另一处展示。药铺门外传来求助，窗边的一株新苗仍在长。成果无法只留下最适合被看见的部分。"
+category = "实践"
+pathway = "moon"
+sequence = 2
+locations = []
+condition = { "pathways" = ["moon"], "sequence_at_most" = 2, "sequence_at_least" = 2 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "观察依赖者并培育后续照护条件"
+cost = { "cash" = 48, "spirituality" = 12 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["生命培育", "观察", "守护", "履约"], "cluster" = "月亮·创生者·承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "target_rank" = "圣者" }]
+success = { "text" = "你守住过渡期的承诺，使恢复有了可持续的条件。资源被留在原街区，展示计划因此推迟。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6 }, "faction_trust" = { "faction-earth" = 2 } }] }
+failure = { "text" = "部分依赖未能及时解除，你仍照护并记录变化。额外支出已经发生，没有人被突然抽走生命支撑。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 9 } }] }
+
+[[events.choices]]
+text = "守护已经培育的生命并履行照护约定"
+cost = { "cash" = 6, "spirituality" = 6 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["守护", "履约"], "cluster" = "月亮·创生者·承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "target_rank" = "圣者" }]
+success = { "text" = "你把资源留给正在承受变化的生命，兑现已经触发的照护承诺。创造没有被当作一场结束便可离场的展示。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sanguine" = 1 } }] }
+failure = { "text" = "照护没能挽回所有损耗，你仍完成约定的守护。代价由自己承担，剩余生命没有因成果不佳而失去照料。", "effects" = [{ "stats" = { "疲劳" = 7 }, "heat" = 1 }] }
+
+[[events.choices]]
+text = "伪称过渡期结束并撤回生命护持"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "月亮·创生者·承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "target_rank" = "圣者" }]
+risk = "这会留下真实伤害或破坏已经成立的承诺。"
+success = { "text" = "眼前的麻烦被推到别人身上，你保住了一笔收入。见证者记得原先的约定，关系与公开处境开始恶化。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sanguine" = -3, "faction-earth" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请合适的人接手并承担当日交接费用"
+success = { "text" = "你说明暂时无法处理，请在场的照护者接手。交接费用已付，这次退让没有被记作扮演的证据。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = -2 } }], "facts" = [] }
+
+[[events]]
+id = "moon-1-p1"
+title = "帷幕后的一次露面"
+text = "接待厅里的人已听过无数关于你的美的传闻。你答应短暂露面并记下他们在帷幕前后的真实反应，随从却希望撤掉遮挡，让每个人都无法移开目光。桌上摆着一面镜子，映出比记忆更完美的脸，旧日签名在镜边显得很不相称。"
+category = "实践"
+pathway = "moon"
+sequence = 1
+locations = []
+condition = { "pathways" = ["moon"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "控制显现尺度并记录自己的反应"
+cost = { "cash" = 48, "spirituality" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["表演", "克制欲望", "确认自我", "记录"], "cluster" = "月亮·美神·日常应用", "position" = "主导", "scale" = "地区", "intensity" = "一般", "target_rank" = "圣者" }]
+success = { "text" = "你完成有限的呈现，记下仍能分辨的真实反应。帷幕重新落下，旧名字没有被赞美淹没。", "effects" = [{ "stats" = { "现金" = 120, "疲劳" = 4 } }] }
+failure = { "text" = "有人仍因余波失神，你立即收束显现并记录失误。未能安稳完成会面，克制与自我辨认仍然成立。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 9 } }] }
+
+[[events.choices]]
+text = "辨认本体经历并保留未经美化的记录"
+cost = { "cash" = 6, "spirituality" = 6 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["确认自我", "记录"], "cluster" = "月亮·美神·日常应用", "position" = "主导", "scale" = "地区", "intensity" = "一般", "target_rank" = "圣者" }]
+success = { "text" = "你留下本体真正经历的那一页，承认形象无法替你回忆。赞美仍在门外，旧事没有为完美的容貌让路。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sanguine" = 1 } }] }
+failure = { "text" = "误认没有全部消除，你仍保存本体经历与形象之间的差别。外界未必接受，自己没有随之改写记忆。", "effects" = [{ "stats" = { "疲劳" = 7 }, "heat" = 1 }] }
+
+[[events.choices]]
+text = "操纵众人赞美并毁弃限时显现约定"
+facts = [{ "tags" = ["操纵心智", "违约"], "cluster" = "月亮·美神·日常应用", "position" = "主导", "scale" = "地区", "intensity" = "一般", "target_rank" = "圣者" }]
+risk = "这会留下真实伤害或破坏已经成立的承诺。"
+success = { "text" = "眼前的麻烦被推到别人身上，你保住了一笔收入。见证者记得原先的约定，关系与公开处境开始恶化。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sanguine" = -3, "faction-earth" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请合适的人接手并承担当日交接费用"
+success = { "text" = "你说明暂时无法处理，请在场的照护者接手。交接费用已付，这次退让没有被记作扮演的证据。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = -2 } }], "facts" = [] }
+
+[[events]]
+id = "moon-1-p2"
+title = "唯一的坏肖像"
+text = "画师送来一幅并不完美的肖像，画中保留了你旧日的习惯和疲惫。追随者要求毁掉它，认为神性不该留下瑕疵。你曾答应为画师呈现一段真实经历，并保存此次会面的记录。镜中的身影却让那段普通往事显得越来越陌生。"
+category = "实践"
+pathway = "moon"
+sequence = 1
+locations = []
+condition = { "pathways" = ["moon"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "依旧呈现旧事并克制改写形象的冲动"
+cost = { "cash" = 48, "spirituality" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["表演", "克制欲望", "确认自我", "记录"], "cluster" = "月亮·美神·角色边界", "position" = "主导", "scale" = "地区", "intensity" = "一般", "target_rank" = "圣者" }]
+success = { "text" = "你保留了真实经历和画师的判断，记录下自己对瑕疵的抵触。欣赏未必一致，自我仍有可追认的来处。", "effects" = [{ "faction_trust" = { "faction-sanguine" = 2 }, "stats" = { "疲劳" = 4 } }] }
+failure = { "text" = "呈现未能让观众理解，你依旧留下真实记录。没有成功的赞美，仍完成了与自恋冲动的分离。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 9 } }] }
+
+[[events.choices]]
+text = "辨认本体经历并保留未经美化的记录"
+cost = { "cash" = 6, "spirituality" = 6 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["确认自我", "记录"], "cluster" = "月亮·美神·角色边界", "position" = "主导", "scale" = "地区", "intensity" = "一般", "target_rank" = "圣者" }]
+success = { "text" = "你留下本体真正经历的那一页，承认形象无法替你回忆。赞美仍在门外，旧事没有为完美的容貌让路。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sanguine" = 1 } }] }
+failure = { "text" = "误认没有全部消除，你仍保存本体经历与形象之间的差别。外界未必接受，自己没有随之改写记忆。", "effects" = [{ "stats" = { "疲劳" = 7 }, "heat" = 1 }] }
+
+[[events.choices]]
+text = "强改画师认知并撤销保留肖像承诺"
+facts = [{ "tags" = ["操纵心智", "违约"], "cluster" = "月亮·美神·角色边界", "position" = "主导", "scale" = "地区", "intensity" = "一般", "target_rank" = "圣者" }]
+risk = "这会留下真实伤害或破坏已经成立的承诺。"
+success = { "text" = "眼前的麻烦被推到别人身上，你保住了一笔收入。见证者记得原先的约定，关系与公开处境开始恶化。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sanguine" = -3, "faction-earth" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请合适的人接手并承担当日交接费用"
+success = { "text" = "你说明暂时无法处理，请在场的照护者接手。交接费用已付，这次退让没有被记作扮演的证据。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = -2 } }], "facts" = [] }
+
+[[events]]
+id = "moon-1-p3"
+title = "替身留下的欢呼"
+text = "长期代你出现的形象受到欢迎，人们开始把你未做过的事也记到你的名下。你答应向见证者呈现本体的真实经历，随从建议直接让所有人记住一个更完美的版本。欢呼声中有人叫出旧称呼，那声音很轻，却没有随着赞美一起变化。"
+category = "实践"
+pathway = "moon"
+sequence = 1
+locations = []
+condition = { "pathways" = ["moon"], "sequence_at_most" = 1, "sequence_at_least" = 1 }
+weight = 10
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "呈现本体经历并克制占有虚名的欲望"
+cost = { "cash" = 48, "spirituality" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["表演", "克制欲望", "确认自我", "记录"], "cluster" = "月亮·美神·承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "target_rank" = "圣者" }]
+success = { "text" = "你记下本体与形象之间的差异，接受一部分欢呼离开。旧称呼仍有真实回应，魅力没有替你编造过去。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6 }, "faction_trust" = { "faction-earth" = 2 } }] }
+failure = { "text" = "叙述未能纠正全部误认，你仍保留差异记录并约束显现。声望受损，自我确认没有随结果一同失效。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 9 } }] }
+
+[[events.choices]]
+text = "辨认本体经历并保留未经美化的记录"
+cost = { "cash" = 6, "spirituality" = 6 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["确认自我", "记录"], "cluster" = "月亮·美神·承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "target_rank" = "圣者" }]
+success = { "text" = "你留下本体真正经历的那一页，承认形象无法替你回忆。赞美仍在门外，旧事没有为完美的容貌让路。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sanguine" = 1 } }] }
+failure = { "text" = "误认没有全部消除，你仍保存本体经历与形象之间的差别。外界未必接受，自己没有随之改写记忆。", "effects" = [{ "stats" = { "疲劳" = 7 }, "heat" = 1 }] }
+
+[[events.choices]]
+text = "操纵见证者记忆并撕毁澄清承诺"
+facts = [{ "tags" = ["操纵心智", "违约"], "cluster" = "月亮·美神·承担后果", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "target_rank" = "圣者" }]
+risk = "这会留下真实伤害或破坏已经成立的承诺。"
+success = { "text" = "眼前的麻烦被推到别人身上，你保住了一笔收入。见证者记得原先的约定，关系与公开处境开始恶化。", "effects" = [{ "stats" = { "现金" = 48 }, "faction_trust" = { "faction-sanguine" = -3, "faction-earth" = -2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请合适的人接手并承担当日交接费用"
+success = { "text" = "你说明暂时无法处理，请在场的照护者接手。交接费用已付，这次退让没有被记作扮演的证据。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = -2 } }], "facts" = [] }
+
+[[events]]
+id = "moon-9-a1-use"
+title = "药柜前的问诊"
+text = "候诊者把一瓶颜色异常的药放到桌上，请你先看过再给孩子使用。窗边的光线照出瓶中细屑，健康灵视却显示他的疲倦另有原因。你可以先处理眼前的普通伤病，也可以检查药剂留下的记录；门外仍有人等着一份不会夸口的答复。"
+category = "行动"
+pathway = "moon"
+sequence = 9
+action = "谋生"
+weight = 0
+cooldown_days = 7
+condition = { "abilities_any" = ["药师诊治"] }
+
+[[events.choices]]
+text = "检查健康征兆并配药处理伤病"
+requires = { "abilities_any" = ["药师诊治"] }
+cost = { "cash" = 18, "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+success = { "text" = "你处理了能确认的普通伤病，收下约定的问诊费。无法保证的部分写在处方边缘，没有被明亮药色盖住。", "effects" = [{ "stats" = { "现金" = 60, "疲劳" = 3 } }] }
+failure = { "text" = "预定的作用没能稳定下来，你停止继续扩大影响。灵性与准备已经消耗，现场留下的反噬仍须由自己承担。", "effects" = [{ "stats" = { "生命" = -4, "失控负荷" = 60, "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "按已知剂量处理自己的普通伤口"
+requires = { "abilities_any" = ["药师诊治"] }
+cost = { "cash" = 24, "spirituality" = 4 }
+success = { "text" = "清洗与药剂让伤口稳定下来，你把剩药封好。眼前的恢复不意味着今后可以无视感染和毒物。", "effects" = [{ "stats" = { "生命" = 8, "疲劳" = 2 } }] }
+
+[[events.choices]]
+text = "收起媒介并交还现场的处置责任"
+success = { "text" = "你说明能力目前能够覆盖的范围，收起尚未投入的媒介。现场交回照护者，今日没有产生额外成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "moon-8-a1-use"
+title = "借来的兽眼"
+text = "货栈里丢失的包裹沾着浓烈鱼腥，受训的鼠类已在空箱附近停下。货主只愿支付一次调查费，不许你拆开所有货架。你可以通过兽类感应理解它的惊惧，或先用食物训练新的停止口令；狭窄缝隙里传来的气味并不都属于货物。"
+category = "行动"
+pathway = "moon"
+sequence = 8
+action = "定向调查"
+weight = 0
+cooldown_days = 7
+condition = { "abilities_any" = ["兽类感应"] }
+
+[[events.choices]]
+text = "借受训动物感官追索货栈线索"
+requires = { "abilities_any" = ["兽类感应"] }
+cost = { "cash" = 12, "spirituality" = 6 }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 40 }
+success = { "text" = "你从动物的反应找到被移动的箱角，交出可复查的线索。货主付了调查费，动物也得到了约定的食物。", "effects" = [{ "stats" = { "现金" = 72 }, "clues" = ["月亮：货栈暗道的兽类感官记录"] }] }
+failure = { "text" = "预定的作用没能稳定下来，你停止继续扩大影响。灵性与准备已经消耗，现场留下的反噬仍须由自己承担。", "effects" = [{ "stats" = { "生命" = -4, "失控负荷" = 60, "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "用食物训练安全召回的停止口令"
+requires = { "abilities_any" = ["兽类感应"] }
+cost = { "cash" = 18, "spirituality" = 3 }
+success = { "text" = "你完成当日训练并归还动物，照护者学会辨认停止信号。一次训练没有凭空变出新的动物伙伴。", "effects" = [{ "faction_trust" = { "faction-earth" = 2 }, "stats" = { "疲劳" = 3 } }] }
+
+[[events.choices]]
+text = "收起媒介并交还现场的处置责任"
+success = { "text" = "你说明能力目前能够覆盖的范围，收起尚未投入的媒介。现场交回照护者，今日没有产生额外成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "moon-7-a1-use"
+title = "楼檐间的伤者"
+text = "巡夜时有人跌落在隔街的低檐上，楼梯已被火场烟雾堵住。风里混着血味，让黑暗之翼比平时更容易成形。街口的人愿意替你遮掩，只求你把伤者送回地面；若决定先取血恢复力气，屠场仍有一份封存羊血可以购买。"
+category = "行动"
+pathway = "moon"
+sequence = 7
+action = "定向调查"
+weight = 0
+cooldown_days = 7
+condition = { "abilities_any" = ["黑暗之翼"] }
+
+[[events.choices]]
+text = "展开黑暗之翼越过低檐救人"
+requires = { "abilities_any" = ["黑暗之翼"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "身手", "sub" = "体魄", "difficulty" = 40 }
+success = { "text" = "你带着伤者越过低檐，在围观者看清翼形前落地。对方记住了援手，街角也多了几道关于你的传闻。", "effects" = [{ "faction_trust" = { "faction-earth" = 3 }, "heat" = 2 }] }
+failure = { "text" = "预定的作用没能稳定下来，你停止继续扩大影响。灵性与准备已经消耗，现场留下的反噬仍须由自己承担。", "effects" = [{ "stats" = { "生命" = -4, "失控负荷" = 60, "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "取用封存羊血压下身体的饥渴"
+requires = { "abilities_any" = ["黑暗之翼"] }
+cost = { "items" = { "aux-sheep-blood" = 1 }, "spirituality" = 2 }
+success = { "text" = "封存血液缓和了饥渴，你重新辨清街边的人脸。它只是一次补给，无法让身体永远不再需要血液。", "effects" = [{ "stats" = { "生命" = 10, "疲劳" = -5 } }, { "unlock_projects" = ["moon-6-research"] }] }
+
+[[events.choices]]
+text = "收起媒介并交还现场的处置责任"
+success = { "text" = "你说明能力目前能够覆盖的范围，收起尚未投入的媒介。现场交回照护者，今日没有产生额外成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "moon-6-a1-use"
+title = "无味的护送箱"
+text = "药铺收到一批需要秘密送出的普通药材，追索者已经认得木箱的气味。你掌握的香水可以暂时遮住这条线索，但旧瓶标签提醒你不可与阴影药剂混用。负责交接的人愿意为一批新配试样付钱，也肯接受你明确指出无法处理的部分。"
+category = "行动"
+pathway = "moon"
+sequence = 6
+action = "谋生"
+weight = 0
+cooldown_days = 7
+condition = { "abilities_any" = ["超凡药剂调配"] }
+
+[[events.choices]]
+text = "重新调制无味香水协助药材交接"
+requires = { "abilities_any" = ["超凡药剂调配"] }
+cost = { "items" = { "aux-grain-spirit" = 1, "aux-rosemary" = 1 }, "spirituality" = 8 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+success = { "text" = "新配香水掩去这一批木箱的气味，你在当天完成交接。酬劳来自真实药材护送，药效没有延伸到所有追踪。", "effects" = [{ "stats" = { "现金" = 120 }, "heat" = -3, "unlock_projects" = ["moon-6-research"] }] }
+failure = { "text" = "预定的作用没能稳定下来，你停止继续扩大影响。灵性与准备已经消耗，现场留下的反噬仍须由自己承担。", "effects" = [{ "stats" = { "生命" = -4, "失控负荷" = 60, "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "整理配伍样本并复核发明的步骤"
+requires = { "abilities_any" = ["超凡药剂调配"] }
+cost = { "cash" = 36, "spirituality" = 4 }
+success = { "text" = "你把试样与原始记录逐一比对，找到可以继续研究的方向。资料进入发明项目，尚未直接变成一瓶成药。", "effects" = [{ "unlock_projects" = ["moon-6-research"], "clues" = ["月亮：自身药剂发明的试样方向"] }, { "unlock_projects" = ["moon-5-ritual"] }] }
+
+[[events.choices]]
+text = "收起媒介并交还现场的处置责任"
+success = { "text" = "你说明能力目前能够覆盖的范围，收起尚未投入的媒介。现场交回照护者，今日没有产生额外成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "moon-5-a1-use"
+title = "不该满月的仓房"
+text = "仓房里寄存的灵性器物开始自行碰撞，照看者把原因归咎于锁坏了。墙上明明没有窗，地面却有一块红光。你能调整局部月相效应，选择使这片光隐去，或在隔离范围内增强灵性来查清来源。两种办法不会同时让所有对象受益。"
+category = "行动"
+pathway = "moon"
+sequence = 5
+action = "定向调查"
+weight = 0
+cooldown_days = 7
+condition = { "abilities_any" = ["月相调节"] }
+
+[[events.choices]]
+text = "隐去局部月光以压低灵性躁动"
+requires = { "abilities_any" = ["月相调节"] }
+cost = { "spirituality" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+success = { "text" = "器物的碰撞减轻，你把影响限制在仓房内。守库者重新接管现场，灵性的安静没有被宣称为永久净化。", "effects" = [{ "stats" = { "失控负荷" = -60 }, "faction_trust" = { "faction-sanguine" = 3 }, "unlock_projects" = ["moon-5-ritual"] }] }
+failure = { "text" = "预定的作用没能稳定下来，你停止继续扩大影响。灵性与准备已经消耗，现场留下的反噬仍须由自己承担。", "effects" = [{ "stats" = { "生命" = -4, "失控负荷" = 60, "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "在隔离帘内制造满月以检查残留"
+requires = { "abilities_any" = ["月相调节"] }
+cost = { "spirituality" = 10 }
+success = { "text" = "残留在满月效应中变得清晰，也显露出更强的活动。你留下一份可核验的记录，同时付出了额外精神负担。", "effects" = [{ "stats" = { "失控负荷" = 50 }, "clues" = ["月亮：局部月相对残留的增强记录"], "unlock_projects" = ["moon-5-ritual"] }, { "unlock_projects" = ["moon-4-search", "moon-4-ritual", "moon-refuge", "moon-throne"] }] }
+
+[[events.choices]]
+text = "收起媒介并交还现场的处置责任"
+success = { "text" = "你说明能力目前能够覆盖的范围，收起尚未投入的媒介。现场交回照护者，今日没有产生额外成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "moon-4-a1-use"
+title = "折起的月光"
+text = "一封带有诅咒残留的信件被封在银盒里，保管人希望你用替身检查它是否仍指向活人。你带来了普通纸张与自己的记忆，窗下的月光渐渐有了折痕。纸人可以承受有限的联系，也可以留作今后确认本体的媒介，不能同时完成两种交付。"
+category = "行动"
+pathway = "moon"
+sequence = 4
+action = "定向调查"
+weight = 0
+cooldown_days = 7
+condition = { "abilities_any" = ["月亮纸人"] }
+
+[[events.choices]]
+text = "制作月亮纸人承接信件的异常联系"
+requires = { "abilities_any" = ["月亮纸人"] }
+cost = { "items" = { "aux-silver-powder" = 1 }, "spirituality" = 14 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+success = { "text" = "纸人代受了这封信的有限诅咒，你封回剩余联系。保护只对该信成立，保管人支付了实际处理费用。", "effects" = [{ "stats" = { "现金" = 180 }, "unlock_projects" = ["moon-4-search", "moon-4-ritual", "moon-3-preparation", "moon-throne"] }] }
+failure = { "text" = "预定的作用没能稳定下来，你停止继续扩大影响。灵性与准备已经消耗，现场留下的反噬仍须由自己承担。", "effects" = [{ "stats" = { "生命" = -4, "失控负荷" = 60, "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "凝成属于自身的纸人留作仪式媒介"
+requires = { "abilities_any" = ["月亮纸人"], "none_of" = [{ "items_all" = ["aux-moon-paper-effigy"] }] }
+cost = { "items" = { "aux-silver-powder" = 1, "aux-moonflower" = 1 }, "spirituality" = 18 }
+success = { "text" = "你把本体记忆与月光联系固定在纸人上，妥善收起它。纸人没有非凡特性，也没有替你取得晋升资格。", "effects" = [{ "add_items" = { "aux-moon-paper-effigy" = 1 }, "unlock_projects" = ["moon-3-preparation"] }, { "unlock_projects" = ["moon-3-search", "moon-3-ritual"] }] }
+
+[[events.choices]]
+text = "收起媒介并交还现场的处置责任"
+success = { "text" = "你说明能力目前能够覆盖的范围，收起尚未投入的媒介。现场交回照护者，今日没有产生额外成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "moon-3-a1-use"
+title = "五分钟的门缝"
+text = "召唤之门只张开一道窄缝，门外的引路者提出替你辨认一处灵界标记。它愿意接受短约，却要求你先说明返程安排。符文之外还有没有报名的声音，正模仿已知称呼。你可以召请经过核验的协作者，也可以在来客越界前结束这次接触。"
+category = "行动"
+pathway = "moon"
+sequence = 3
+action = "定向调查"
+weight = 0
+cooldown_days = 7
+condition = { "abilities_any" = ["召唤之门"] }
+
+[[events.choices]]
+text = "核验来客后以短约召请指路者"
+requires = { "abilities_any" = ["召唤之门"] }
+cost = { "spirituality" = 18, "items" = { "aux-frankincense" = 1 } }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 60 }
+success = { "text" = "引路者在约定时间内给出路线并返回，你取得可复查的标记。短约只约束这一位来客，不保护所有召唤。", "effects" = [{ "clues" = ["月亮：灵界真名候选的对照标记"], "unlock_projects" = ["moon-3-search", "moon-3-ritual", "moon-2-search"] }] }
+failure = { "text" = "预定的作用没能稳定下来，你停止继续扩大影响。灵性与准备已经消耗，现场留下的反噬仍须由自己承担。", "effects" = [{ "stats" = { "生命" = -4, "失控负荷" = 60, "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "支付联络代价后关闭尚未完成的召唤"
+requires = { "abilities_any" = ["召唤之门"] }
+cost = { "spirituality" = 6 }
+success = { "text" = "你终止接触并收回自己的指向，门外的声音未能获得新约。联络已经耗费灵性，但没有留下一位被扣押的来客。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+
+[[events.choices]]
+text = "收起媒介并交还现场的处置责任"
+success = { "text" = "你说明能力目前能够覆盖的范围，收起尚未投入的媒介。现场交回照护者，今日没有产生额外成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "moon-2-a1-use"
+title = "尚未冷却的生命"
+text = "疗养院送来一名仍有微弱心跳的伤者，照护者要求你明确说明赐予的范围。旁边还摆着一位已经真正死亡者的遗物，家属希望两者得到相同回答。院中的枯苗随着灵性波动轻轻抬起，你可以挽回尚存的生命，也可以先稳定自己失衡的灵性。"
+category = "行动"
+pathway = "moon"
+sequence = 2
+action = "拜访交涉"
+weight = 0
+cooldown_days = 7
+condition = { "abilities_any" = ["创生赐予"] }
+
+[[events.choices]]
+text = "向尚存生命赐予恢复并安排照护"
+requires = { "abilities_any" = ["创生赐予"] }
+cost = { "spirituality" = 22 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+success = { "text" = "伤者重新稳定下来，你把后续照护交给院方。旁边的遗物仍属于逝者，生命权柄没有被说成抹去死亡。", "effects" = [{ "faction_trust" = { "faction-earth" = 5 }, "region_state" = { "秩序" = 1 }, "unlock_projects" = ["moon-2-ritual", "moon-1-search"] }] }
+failure = { "text" = "预定的作用没能稳定下来，你停止继续扩大影响。灵性与准备已经消耗，现场留下的反噬仍须由自己承担。", "effects" = [{ "stats" = { "生命" = -4, "失控负荷" = 60, "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "调节自身灵性并修复尚存的创伤"
+requires = { "abilities_any" = ["创生赐予"] }
+cost = { "spirituality" = 18 }
+success = { "text" = "你让仍属于自己的生命重新稳定，伤口逐渐合拢。恢复没有创造新的身体主体，也没有消除外来的所有污染。", "effects" = [{ "stats" = { "生命" = 25, "失控负荷" = -80 } }] }
+
+[[events.choices]]
+text = "收起媒介并交还现场的处置责任"
+success = { "text" = "你说明能力目前能够覆盖的范围，收起尚未投入的媒介。现场交回照护者，今日没有产生额外成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "moon-1-a1-use"
+title = "帷幕外的争执"
+text = "护送者在大厅外争执不下，其中一人坚持要亲眼确认你的身份。帷幕后的人影已让他们放低声音，但直接凝视仍可能让低位生命失去判断。你可以有限地呈现美以促成停手，也可以收束显现并保留一份平常的会面记录，旧称呼正在门外被轻声念出。"
+category = "行动"
+pathway = "moon"
+sequence = 1
+action = "拜访交涉"
+weight = 0
+cooldown_days = 7
+condition = { "abilities_any" = ["美之召引"] }
+
+[[events.choices]]
+text = "隔帷幕显现以召引争执者暂时停手"
+requires = { "abilities_any" = ["美之召引"] }
+cost = { "spirituality" = 24 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 80 }
+success = { "text" = "争执在有限显现中停下，你给出明确的离场范围。对方未被登记为新的锚，片刻倾慕不等于持续信仰。", "effects" = [{ "heat" = -5, "faction_trust" = { "faction-sanguine" = 4 }, "unlock_projects" = ["moon-throne", "moon-apotheosis"] }] }
+failure = { "text" = "预定的作用没能稳定下来，你停止继续扩大影响。灵性与准备已经消耗，现场留下的反噬仍须由自己承担。", "effects" = [{ "stats" = { "生命" = -4, "失控负荷" = 60, "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "收束显现并用旧身份回应一封来信"
+requires = { "abilities_any" = ["美之召引"] }
+cost = { "cash" = 24, "spirituality" = 8 }
+success = { "text" = "你在普通纸页上写下旧称呼和仍须履行的约定，收起镜子。记忆没有被新的容貌替代，神性暂时退到帷幕后。", "effects" = [{ "stats" = { "沉溺" = -5, "疲劳" = 3 } }] }
+
+[[events.choices]]
+text = "收起媒介并交还现场的处置责任"
+success = { "text" = "你说明能力目前能够覆盖的范围，收起尚未投入的媒介。现场交回照护者，今日没有产生额外成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "moon-0-a1-use"
+title = "银月照过旧病房"
+text = "旧病房中有人仍按你未成神时的称呼祈祷。窗边残留的绯月媒介正在使药草疯长，照护者担心今夜会失去最后一批清醒的病人。你可以让银月隔断这个已经辨认的联系，也可以用满月恢复局部生命秩序；两种回应都需要留下明确的边界。"
+category = "行动"
+pathway = "moon"
+sequence = 0
+action = "拜访交涉"
+weight = 0
+cooldown_days = 30
+condition = { "abilities_any" = ["神性月相"] }
+
+[[events.choices]]
+text = "以银月切断已辨明的绯月残留联系"
+requires = { "abilities_any" = ["神性月相"] }
+cost = { "spirituality" = 35 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+success = { "text" = "银光沿着已知媒介截断联系，病房重新听得见普通呼吸。你回应了旧称呼，未把一处隔离称作战胜所有外神。", "effects" = [{ "pollution" = { "月亮错误指向" = -15 }, "region_state" = { "污染" = -3 }, "stats" = { "失控负荷" = -120 } }] }
+failure = { "text" = "预定的作用没能稳定下来，你停止继续扩大影响。灵性与准备已经消耗，现场留下的反噬仍须由自己承担。", "effects" = [{ "stats" = { "生命" = -4, "失控负荷" = 60, "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "以满月稳定病房内仍存的生命"
+requires = { "abilities_any" = ["神性月相"] }
+cost = { "spirituality" = 30 }
+success = { "text" = "你让病房的生命与灵性恢复平衡，留下可持续的照护安排。旧日的承诺得到回应，死去的人没有因此重返病床。", "effects" = [{ "stats" = { "生命" = 30 }, "region_state" = { "供应" = 2, "秩序" = 2 } }] }
+
+[[events.choices]]
+text = "收起媒介并交还现场的处置责任"
+success = { "text" = "你说明能力目前能够覆盖的范围，收起尚未投入的媒介。现场交回照护者，今日没有产生额外成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "moon-4-search-route"
+title = "夜泉匣的两份入库记录"
+text = "伊莲娜·索恩保管着夜泉匣的封存记录。血族可以凭旧日遗赠允许核查，大地教会也接受清理污染、修复库房的交换。两条文书都指向同一件实物，见证人要求先写清保管责任。接触记录不等于取得其中的特性，任何人都不能再领第二份。"
+category = "链"
+pathway = "moon"
+weight = 0
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "接受血族遗赠核验并承担保管费用"
+cost = { "cash" = 240 }
+success = { "text" = "你交付核验费用并签收同一件遗留的记录，获得进入保管处的资格。特性仍在原处，没有提前转入你的行囊。", "effects" = [{ "credentials" = ["月亮：夜泉匣接近资格"], "faction_trust" = { "faction-sanguine" = 2 } }] }
+
+[[events.choices]]
+text = "接受教会修复委托换取共同查验"
+cost = { "cash" = 120, "spirituality" = 12 }
+success = { "text" = "你承担修复与隔离的职责，教会签发共同查验安排。双方确认这是另一条接近原物的路，不是另一份特性。", "effects" = [{ "credentials" = ["月亮：夜泉匣接近资格"], "faction_trust" = { "faction-earth" = 2 }, "stats" = { "疲劳" = 6 } }] }
+
+[[events]]
+id = "moon-3-search-route"
+title = "无声门环的两份入库记录"
+text = "马泰奥·维尔保管着无声门环的封存记录。血族可以凭旧日遗赠允许核查，大地教会也接受清理污染、修复库房的交换。两条文书都指向同一件实物，见证人要求先写清保管责任。接触记录不等于取得其中的特性，任何人都不能再领第二份。"
+category = "链"
+pathway = "moon"
+weight = 0
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "接受血族遗赠核验并承担保管费用"
+cost = { "cash" = 240 }
+success = { "text" = "你交付核验费用并签收同一件遗留的记录，获得进入保管处的资格。特性仍在原处，没有提前转入你的行囊。", "effects" = [{ "credentials" = ["月亮：无声门环接近资格"], "faction_trust" = { "faction-sanguine" = 2 } }] }
+
+[[events.choices]]
+text = "接受教会修复委托换取共同查验"
+cost = { "cash" = 120, "spirituality" = 12 }
+success = { "text" = "你承担修复与隔离的职责，教会签发共同查验安排。双方确认这是另一条接近原物的路，不是另一份特性。", "effects" = [{ "credentials" = ["月亮：无声门环接近资格"], "faction_trust" = { "faction-earth" = 2 }, "stats" = { "疲劳" = 6 } }] }
+
+[[events]]
+id = "moon-2-search-route"
+title = "赤芽育房的两份入库记录"
+text = "塞西莉亚·洛恩保管着赤芽育房的封存记录。血族可以凭旧日遗赠允许核查，大地教会也接受清理污染、修复库房的交换。两条文书都指向同一件实物，见证人要求先写清保管责任。接触记录不等于取得其中的特性，任何人都不能再领第二份。"
+category = "链"
+pathway = "moon"
+weight = 0
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "接受血族遗赠核验并承担保管费用"
+cost = { "cash" = 240 }
+success = { "text" = "你交付核验费用并签收同一件遗留的记录，获得进入保管处的资格。特性仍在原处，没有提前转入你的行囊。", "effects" = [{ "credentials" = ["月亮：赤芽育房接近资格"], "faction_trust" = { "faction-sanguine" = 2 } }] }
+
+[[events.choices]]
+text = "接受教会修复委托换取共同查验"
+cost = { "cash" = 120, "spirituality" = 12 }
+success = { "text" = "你承担修复与隔离的职责，教会签发共同查验安排。双方确认这是另一条接近原物的路，不是另一份特性。", "effects" = [{ "credentials" = ["月亮：赤芽育房接近资格"], "faction_trust" = { "faction-earth" = 2 }, "stats" = { "疲劳" = 6 } }] }
+
+[[events]]
+id = "moon-1-search-route"
+title = "奥尔尼娅旧棺的两份入库记录"
+text = "血族遗产见证人莉奥娜·韦恩保管着奥尔尼娅旧棺的封存记录。血族可以凭旧日遗赠允许核查，大地教会也接受清理污染、修复库房的交换。两条文书都指向同一件实物，见证人要求先写清保管责任。接触记录不等于取得其中的特性，任何人都不能再领第二份。"
+category = "链"
+pathway = "moon"
+weight = 0
+cooldown_days = 0
+max_times = 0
+
+[[events.choices]]
+text = "接受血族遗赠核验并承担保管费用"
+cost = { "cash" = 240 }
+success = { "text" = "你交付核验费用并签收同一件遗留的记录，获得进入保管处的资格。特性仍在原处，没有提前转入你的行囊。", "effects" = [{ "credentials" = ["月亮：奥尔尼娅旧棺接近资格"], "faction_trust" = { "faction-sanguine" = 2 } }] }
+
+[[events.choices]]
+text = "接受教会修复委托换取共同查验"
+cost = { "cash" = 120, "spirituality" = 12 }
+success = { "text" = "你承担修复与隔离的职责，教会签发共同查验安排。双方确认这是另一条接近原物的路，不是另一份特性。", "effects" = [{ "credentials" = ["月亮：奥尔尼娅旧棺接近资格"], "faction_trust" = { "faction-earth" = 2 }, "stats" = { "疲劳" = 6 } }] }
+
+[[events]]
+id = "moon-throne-s1"
+title = "同一轮月的三份账目"
+text = "血族旧簿把奥尔尼娅遗留列为一份美神组成，另两份与唯一性记在莉莉丝的控制下。大地教会保存着可供比对的保管印记，血族见证人则能查验旧棺。你面对的是两条通往同一账目的路，绯红月影仍不能替代真正握在谁手中的实物。"
+category = "链"
+pathway = "moon"
+weight = 0
+cooldown_days = 0
+max_times = 0
+condition = {  }
+
+[[events.choices]]
+text = "从血族旧棺与遗赠记录核对持有链"
+cost = { "cash" = 480 }
+success = { "text" = "你核对旧棺编号与保管印记，确认三份美神和一件唯一性。去向获得证据，任何一份都没有因此被复制。", "effects" = [{ "credentials" = ["月亮：高位资源持有核对"], "unlock_projects" = ["moon-1-search", "moon-uniqueness-search", "moon-refuge"] }] }
+
+[[events.choices]]
+text = "通过大地教会保管印记反查旧账"
+cost = { "cash" = 240, "spirituality" = 12 }
+success = { "text" = "教会允许对照控制印记与血族名册，账目仍指向同一批资源。协助查验只提供证据，尚未改变任何所有权。", "effects" = [{ "credentials" = ["月亮：高位资源持有核对"], "faction_trust" = { "faction-earth" = 3 }, "unlock_projects" = ["moon-1-search", "moon-uniqueness-search", "moon-refuge"] }] }
+
+[[events]]
+id = "moon-throne-s2"
+title = "回应者没有说出的名字"
+text = "比对两份账目后，你发现一枚镜背召唤铭牌会把请求引向冒名的母性声音。真实保管印记留下的停顿与它不同。血族愿意提供旧称呼，大地教会愿意提供独立记录；只有两者能够互相检验时，才能说明你要切断的是哪个错误指向。"
+category = "链"
+pathway = "moon"
+weight = 0
+cooldown_days = 0
+max_times = 0
+condition = { "credentials_all" = ["月亮：高位资源持有核对"] }
+
+[[events.choices]]
+text = "用旧称呼和独立记录交叉核验"
+cost = { "spirituality" = 15 }
+success = { "text" = "你保留两方证词并定位镜背铭牌上的错误指向。辨明的是具体媒介，尚未声称能抵抗其背后的高位存在。", "effects" = [{ "credentials" = ["月亮：错误召唤指向辨明"], "clues" = ["月亮：镜背召唤铭牌是本次错误指向的具体媒介"] }] }
+
+[[events.choices]]
+text = "支付隔离费用后拆封铭牌核验"
+cost = { "cash" = 1200, "spirituality" = 8 }
+success = { "text" = "见证人隔离铭牌后让你检查实际刻痕，错误指向有了可追踪的载体。额外费用买来验证机会，没有买来结论。", "effects" = [{ "credentials" = ["月亮：错误召唤指向辨明"], "stats" = { "疲劳" = 8 } }] }
+
+[[events]]
+id = "moon-throne-s3"
+title = "药房之外的见证"
+text = "避难药房的名册与供药记录已送到两位见证人的桌上。莉莉丝愿意以持续庇护和外来指向隔离换取资源交接，黑夜一方则要求保留独立监督。两方都不接受被魅惑者的赞美充当服务成果，名单里的实际生命才是这一场谈判的代价。"
+category = "链"
+pathway = "moon"
+weight = 0
+cooldown_days = 0
+max_times = 0
+condition = { "credentials_all" = ["月亮：错误召唤指向辨明", "月亮：血族庇护成果"] }
+
+[[events.choices]]
+text = "接受莉莉丝让渡条件与教会监督"
+cost = { "cash" = 2400 }
+requires = { "credentials_all" = ["月亮：血族庇护成果"] }
+success = { "text" = "莉莉丝确认按庇护与隔离成果让渡指定资源，教会保留监督。高位行动由祂承担，你只取得有边界的代理职责。", "effects" = [{ "credentials" = ["月亮：高位见证盟约", "月亮：莉莉丝让渡授权"], "faction_trust" = { "faction-earth" = 5 } }] }
+
+[[events.choices]]
+text = "接受黑夜独立见证与血族共同托管"
+cost = { "cash" = 2400, "spirituality" = 15 }
+requires = { "credentials_all" = ["月亮：血族庇护成果"] }
+success = { "text" = "黑夜一方同意见证隔离，莉莉丝确认既定让渡条件。资源仍按事前约定分配，托管没有把盟友的权柄转给你。", "effects" = [{ "credentials" = ["月亮：高位见证盟约", "月亮：莉莉丝让渡授权"], "faction_trust" = { "faction-evernight" = 5 } }] }
+
+[[events]]
+id = "moon-throne-s4"
+title = "铭牌与控制印记"
+text = "镜背铭牌已经从库房墙上取下，仍在没有月光的地方发红。莉莉丝的让渡印记与见证者的隔离边界同时在场。你可以按指令断开刻痕，也可以把整块媒介送入隐秘封存。真正撤去资源控制的是授权主体，玩家的手法只决定代理工作是否完成。"
+category = "链"
+pathway = "moon"
+weight = 0
+cooldown_days = 0
+max_times = 0
+condition = { "credentials_all" = ["月亮：高位见证盟约"] }
+
+[[events.choices]]
+text = "按莉莉丝授权断开铭牌并交出印记"
+cost = { "spirituality" = 25 }
+requires = { "credentials_all" = ["月亮：高位见证盟约", "月亮：莉莉丝让渡授权"] }
+success = { "text" = "具体铭牌的错误联系被切断，莉莉丝实际撤去本次交付封锁。残留污染仍被登记，星界月亮的原有占据尚未消失。", "effects" = [{ "credentials" = ["月亮：交付封锁解除"], "set_flags" = ["月亮：资源控制已让渡"], "pollution" = { "月亮错误指向" = 5 } }] }
+
+[[events.choices]]
+text = "委托黑夜封存铭牌再办理实物解封"
+cost = { "cash" = 4800, "spirituality" = 15 }
+requires = { "credentials_all" = ["月亮：高位见证盟约", "月亮：莉莉丝让渡授权"] }
+success = { "text" = "黑夜见证者封存整块铭牌，莉莉丝随后撤去实物控制。代价与污染仍在记录中，此次隔离没有变成战胜外神。", "effects" = [{ "credentials" = ["月亮：交付封锁解除"], "set_flags" = ["月亮：资源控制已让渡"], "stats" = { "疲劳" = 10 } }] }
+
+[[events]]
+id = "moon-throne-s5"
+title = "谁交出了那轮绯月"
+text = "实物交接桌上摆着三份编号记录与唯一性的封存印。见证人先核验交付者确为授权主体，再询问奥尔尼娅旧棺的一份是否已归你所有。已经吸收的组成也必须算入总数。母巢旧遗留的血封管单独放置，不能当作第四份特性或另一轮月亮。"
+category = "链"
+pathway = "moon"
+weight = 0
+cooldown_days = 0
+max_times = 0
+condition = { "credentials_all" = ["月亮：交付封锁解除"], "flags_none" = ["月亮：全部高位组成已交接"] }
+
+[[events.choices]]
+text = "登记已领甲份后接收另两份与唯一性"
+requires = { "flags_all" = ["月亮：美神甲已交接"], "flags_none" = ["月亮：全部高位组成已交接"] }
+success = { "text" = "见证人核销已经领取的甲份，只交付乙丙及唯一性和血封管。实体与保管记录同时移转，没有补发旧棺的组成。", "effects" = [{ "set_flags" = ["月亮：全部高位组成已交接", "月亮：美神甲已交接"], "credentials" = ["月亮：真实份额交接"], "knowledge" = { "moon-1" = "已验证", "moon-0" = "已验证" }, "unlock_projects" = ["moon-1-ritual", "moon-apotheosis", "moon-window-renewal"], "add_items" = { "moon-1-main" = 2, "moon-uniqueness" = 1, "aux-moon-0-kit" = 1 } }] }
+
+[[events.choices]]
+text = "将尚未领取的三份与唯一性一并签收"
+requires = { "flags_none" = ["月亮：美神甲已交接", "月亮：全部高位组成已交接"] }
+success = { "text" = "甲乙丙三份与唯一性全部完成实体交接，旧棺领取口随之关闭。个人仪式辅材另行封存，三份组成各自只有一次来源。", "effects" = [{ "set_flags" = ["月亮：全部高位组成已交接", "月亮：美神甲已交接"], "credentials" = ["月亮：真实份额交接"], "knowledge" = { "moon-1" = "已验证", "moon-0" = "已验证" }, "unlock_projects" = ["moon-1-ritual", "moon-apotheosis", "moon-window-renewal"], "add_items" = { "moon-1-main" = 3, "moon-uniqueness" = 1, "aux-moon-1-kit" = 1, "aux-moon-0-kit" = 1 } }] }
+
+[[events]]
+id = "moon-throne-s6"
+title = "等待过后才开始计时"
+text = "组成交接已成为旧事，你如今以本体站在见证人面前。星界中月亮概念仍有高位占据，盟约只能提供一处短暂的刻名缝隙，不能宣称整个概念无人控制。你可以使用双方准备的三十日窗口，也可以选择隔离更严而时间更短的护送安排。"
+category = "链"
+pathway = "moon"
+weight = 0
+cooldown_days = 0
+max_times = 0
+condition = { "sequence_at_most" = 1, "credentials_all" = ["月亮：真实份额交接", "月亮：替身被长期记住"] }
+
+[[events.choices]]
+text = "确认本体准备后启用三十日刻名窗口"
+cost = { "cash" = 2400, "spirituality" = 20 }
+success = { "text" = "见证人启用约定的接触缝隙，三十日从现在开始计算。若未完成，你必须重新追踪缝隙与指向，不能复制已经交接的资源。", "effects" = [{ "credentials" = ["月亮：刻名窗口", "高位护持"], "credential_days" = 30, "unlock_projects" = ["moon-apotheosis", "moon-window-renewal"] }] }
+
+[[events.choices]]
+text = "支付额外隔离费用启用十四日护送"
+cost = { "cash" = 4800, "spirituality" = 10 }
+success = { "text" = "短期护送与隔离已经生效，十四日内须完成星界刻名。时间不会替你倒回；失约后只能另行核验同一条接触路线。", "effects" = [{ "credentials" = ["月亮：刻名窗口", "高位护持"], "credential_days" = 14, "unlock_projects" = ["moon-apotheosis", "moon-window-renewal"] }] }
+
+[[events]]
+id = "moon-escort-return"
+title = "尚在等待的返回端"
+text = "护送契约留下的返回标记仍在，另一侧是费内波特的封存室。见证者提醒你，继续停留不会自动延长刻名窗口，也不会让错误的真名变成正确答案。你可以支付撤离费用回到现实，保留已经取得的线索；下一次接触仍须重新核对真实条件。"
+category = "行动"
+action = "普通旅行"
+pathway = "moon"
+weight = 10
+cooldown_days = 0
+condition = { "any_of" = [{ "locations" = ["spirit-world"], "credentials_all" = ["月亮：灵界护送往返约"] }, { "locations" = ["astral"], "credentials_all" = ["月亮：真实份额交接"] }] }
+
+[[events.choices]]
+text = "支付返回费用并撤回费内波特封存室"
+cost = { "cash" = 120, "spirituality" = 8 }
+success = { "text" = "护送者按原约打开返回端，你回到费内波特。原先取得的线索仍在，尚未完成的仪式没有因此获得成功。", "effects" = [{ "travel_to" = "feynapotter", "stats" = { "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "留在护送边界内继续核对接触记录"
+cost = { "spirituality" = 3 }
+success = { "text" = "你继续核对接触记录，护送者维持已有边界。真实日期照常向前，过期的窗口不会因为等待重新生效。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+
+[[projects]]
+id = "moon-4-search"
+name = "夜泉匣的单次回收"
+category = "材料搜寻"
+description = "原创游戏化。伊莲娜·索恩在费内波特库房保管夜泉匣，仅有一份序列4组成。先从血族遗赠或大地教会修复两路接近，再在同一保管处核验交接。配套个人辅材由持有者协助核查本人来源后装封，不复制特性。"
+pathway = "moon"
+entry = { "sequence_at_most" = 5, "flags_none" = ["月亮：夜泉匣已交接"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "moon-4-main" = 1, "aux-moon-4-kit" = 1 }, "set_flags" = ["月亮：夜泉匣已交接"], "credentials" = ["月亮：夜泉匣交接记录"], "knowledge" = { "moon-4" = "已验证" }, "unlock_projects" = ["moon-4-ritual", "moon-3-search"] }]
+
+[[projects.stages]]
+name = "锁定同一具名遗留"
+days = 1
+text = "从两条有偿合作路线选择一条，绑定伊莲娜·索恩保管的夜泉匣。"
+event = "moon-4-search-route"
+
+[[projects.stages]]
+name = "准备隔离与交接文书"
+days = 7
+text = "验证原物与文书，布置适合其位格的封存容器；不消除已存在的污染。"
+start = { "credentials_all" = ["月亮：夜泉匣接近资格"], "locations" = ["feynapotter"] }
+upfront = { "cash" = 120 }
+daily = { "spirituality" = 1 }
+
+[[projects.stages]]
+name = "核对遗留身份与份额"
+days = 1
+text = "检查遗赠主体确已终结、器物未被替换以及此次转移仅有一个来源。失败保留同一线索，不发掉落。"
+start = { "credentials_all" = ["月亮：夜泉匣接近资格"], "locations" = ["feynapotter"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 10 }, "faction_trust" = { "faction-sanguine" = -2 } }]
+
+[[projects.stages]]
+name = "封存并交付唯一一份"
+days = 1
+text = "原保管者注销本次所有权，记录新持有者；对应辅材在本人来源得到确认后完成封装。"
+start = { "credentials_all" = ["月亮：夜泉匣接近资格"], "locations" = ["feynapotter"], "flags_none" = ["月亮：夜泉匣已交接"] }
+final = { "spirituality" = 10 }
+
+[[projects]]
+id = "moon-3-search"
+name = "无声门环的单次回收"
+category = "材料搜寻"
+description = "原创游戏化。马泰奥·维尔在南大陆旧墓保管无声门环，仅有一份序列3组成。先从血族遗赠或大地教会修复两路接近，再在同一保管处核验交接。配套个人辅材由持有者协助核查本人来源后装封，不复制特性。"
+pathway = "moon"
+entry = { "sequence_at_most" = 4, "flags_none" = ["月亮：无声门环已交接"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "moon-3-main" = 1, "aux-moon-3-kit" = 1 }, "set_flags" = ["月亮：无声门环已交接"], "credentials" = ["月亮：无声门环交接记录"], "knowledge" = { "moon-3" = "已验证" }, "unlock_projects" = ["moon-3-ritual", "moon-2-search"] }]
+
+[[projects.stages]]
+name = "锁定同一具名遗留"
+days = 1
+text = "从两条有偿合作路线选择一条，绑定马泰奥·维尔保管的无声门环。"
+event = "moon-3-search-route"
+
+[[projects.stages]]
+name = "准备隔离与交接文书"
+days = 7
+text = "验证原物与文书，布置适合其位格的封存容器；不消除已存在的污染。"
+start = { "credentials_all" = ["月亮：无声门环接近资格"], "locations" = ["south-continent"] }
+upfront = { "cash" = 120 }
+daily = { "spirituality" = 1 }
+
+[[projects.stages]]
+name = "核对遗留身份与份额"
+days = 1
+text = "检查遗赠主体确已终结、器物未被替换以及此次转移仅有一个来源。失败保留同一线索，不发掉落。"
+start = { "credentials_all" = ["月亮：无声门环接近资格"], "locations" = ["south-continent"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 10 }, "faction_trust" = { "faction-sanguine" = -2 } }]
+
+[[projects.stages]]
+name = "封存并交付唯一一份"
+days = 1
+text = "原保管者注销本次所有权，记录新持有者；对应辅材在本人来源得到确认后完成封装。"
+start = { "credentials_all" = ["月亮：无声门环接近资格"], "locations" = ["south-continent"], "flags_none" = ["月亮：无声门环已交接"] }
+final = { "spirituality" = 10 }
+
+[[projects]]
+id = "moon-2-search"
+name = "赤芽育房的单次回收"
+category = "材料搜寻"
+description = "原创游戏化。塞西莉亚·洛恩在费内波特库房保管赤芽育房，仅有一份序列2组成。先从血族遗赠或大地教会修复两路接近，再在同一保管处核验交接。配套个人辅材由持有者协助核查本人来源后装封，不复制特性。"
+pathway = "moon"
+entry = { "sequence_at_most" = 3, "flags_none" = ["月亮：赤芽育房已交接"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "moon-2-main" = 1, "aux-moon-2-kit" = 1 }, "set_flags" = ["月亮：赤芽育房已交接"], "credentials" = ["月亮：赤芽育房交接记录"], "knowledge" = { "moon-2" = "已验证" }, "unlock_projects" = ["moon-2-ritual", "moon-1-search"] }]
+
+[[projects.stages]]
+name = "锁定同一具名遗留"
+days = 1
+text = "从两条有偿合作路线选择一条，绑定塞西莉亚·洛恩保管的赤芽育房。"
+event = "moon-2-search-route"
+
+[[projects.stages]]
+name = "准备隔离与交接文书"
+days = 7
+text = "验证原物与文书，布置适合其位格的封存容器；不消除已存在的污染。"
+start = { "credentials_all" = ["月亮：赤芽育房接近资格"], "locations" = ["feynapotter"] }
+upfront = { "cash" = 120 }
+daily = { "spirituality" = 1 }
+
+[[projects.stages]]
+name = "核对遗留身份与份额"
+days = 1
+text = "检查遗赠主体确已终结、器物未被替换以及此次转移仅有一个来源。失败保留同一线索，不发掉落。"
+start = { "credentials_all" = ["月亮：赤芽育房接近资格"], "locations" = ["feynapotter"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 10 }, "faction_trust" = { "faction-sanguine" = -2 } }]
+
+[[projects.stages]]
+name = "封存并交付唯一一份"
+days = 1
+text = "原保管者注销本次所有权，记录新持有者；对应辅材在本人来源得到确认后完成封装。"
+start = { "credentials_all" = ["月亮：赤芽育房接近资格"], "locations" = ["feynapotter"], "flags_none" = ["月亮：赤芽育房已交接"] }
+final = { "spirituality" = 10 }
+
+[[projects]]
+id = "moon-1-search"
+name = "奥尔尼娅旧棺的单次回收"
+category = "材料搜寻"
+description = "原创游戏化。血族遗产见证人莉奥娜·韦恩在费内波特库房保管奥尔尼娅旧棺，仅有一份序列1组成。先从血族遗赠或大地教会修复两路接近，再在同一保管处核验交接。配套个人辅材由持有者协助核查本人来源后装封，不复制特性。"
+pathway = "moon"
+entry = { "sequence_at_most" = 2, "flags_none" = ["月亮：美神甲已交接"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "moon-1-main" = 1, "aux-moon-1-kit" = 1 }, "set_flags" = ["月亮：美神甲已交接"], "credentials" = ["月亮：美神甲交接记录"], "knowledge" = { "moon-1" = "已验证" }, "unlock_projects" = ["moon-1-ritual"] }]
+
+[[projects.stages]]
+name = "锁定同一具名遗留"
+days = 1
+text = "从两条有偿合作路线选择一条，绑定血族遗产见证人莉奥娜·韦恩保管的奥尔尼娅旧棺。"
+event = "moon-1-search-route"
+
+[[projects.stages]]
+name = "准备隔离与交接文书"
+days = 7
+text = "验证原物与文书，布置适合其位格的封存容器；不消除已存在的污染。"
+start = { "credentials_all" = ["月亮：奥尔尼娅旧棺接近资格"], "locations" = ["feynapotter"] }
+upfront = { "cash" = 120 }
+daily = { "spirituality" = 1 }
+
+[[projects.stages]]
+name = "核对遗留身份与份额"
+days = 1
+text = "检查遗赠主体确已终结、器物未被替换以及此次转移仅有一个来源。失败保留同一线索，不发掉落。"
+start = { "credentials_all" = ["月亮：奥尔尼娅旧棺接近资格"], "locations" = ["feynapotter"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 10 }, "faction_trust" = { "faction-sanguine" = -2 } }]
+
+[[projects.stages]]
+name = "封存并交付唯一一份"
+days = 1
+text = "原保管者注销本次所有权，记录新持有者；对应辅材在本人来源得到确认后完成封装。"
+start = { "credentials_all" = ["月亮：奥尔尼娅旧棺接近资格"], "locations" = ["feynapotter"], "flags_none" = ["月亮：美神甲已交接"] }
+final = { "spirituality" = 10 }
+
+[[projects]]
+id = "moon-uniqueness-search"
+name = "追索绯月唯一性保管簿"
+category = "材料搜寻"
+description = "本局唯一性由莉莉丝控制，美神乙丙与源质子嗣之血一并列在保管簿。原创架空持有快照；本项目只取得信息及神位链入口，真实交付仅发生在该链第五步。"
+pathway = "moon"
+entry = { "sequence_at_most" = 4 }
+abandonable = true
+repeatable = false
+success = [{ "unlock_projects" = ["moon-throne", "moon-refuge"], "knowledge" = { "moon-0" = "完整未鉴定" }, "clues" = ["月亮：唯一性与美神乙丙由莉莉丝控制；源质子嗣之血封管属于同一保管簿。"] }]
+
+[[projects.stages]]
+name = "比对血族与教会账目"
+days = 7
+text = "付费取得两方记载，血族见证与大地教会档案均可指向莉莉丝，不能将影像计作第二件唯一性。"
+upfront = { "cash" = 240 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 7 } }]
+
+[[projects]]
+id = "moon-6-research"
+name = "亲自发明一剂药"
+category = "材料搜寻"
+description = "原创游戏化供材项目。序列七主体利用已掌握的药剂基础做真实试样，取得本人发明的辅材；不把尚未拥有的魔药教授能力作为晋升前提。"
+pathway = "moon"
+entry = { "sequence_at_most" = 7 }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "aux-moon-own-potion" = 1 }, "knowledge" = { "moon-6" = "已验证" }, "credentials" = ["月亮：自身药剂研发记录"] }]
+
+[[projects.stages]]
+name = "拟定可复核的小型药剂"
+days = 7
+text = "研究普通止味药液的配伍，只选择自己已掌握的材料。"
+upfront = { "items" = { "aux-grain-spirit" = 1, "aux-mint" = 1 }, "cash" = 60 }
+
+[[projects.stages]]
+name = "制作并复测本人试样"
+days = 7
+text = "保留失败记录，检定只决定能否得到稳定试样。"
+daily = { "spirituality" = 1 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+failure = [{ "stats" = { "疲劳" = 8 } }]
+
+[[projects]]
+id = "moon-3-preparation"
+name = "纸人与灰雾银扣"
+category = "材料搜寻"
+description = "原创架空支线。本人在家族导师协助下制作自身纸人，塔罗会经克莱恩寄存物交换真实灰雾银扣；不复制源堡，不提供进入源堡的许可。"
+pathway = "moon"
+entry = { "sequence_at_most" = 4 }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "aux-moon-paper-effigy" = 1, "aux-moon-gray-fog-token" = 1 }, "credentials" = ["月亮：灰雾媒介交接记录"], "unlock_projects" = ["moon-3-ritual"] }]
+
+[[projects.stages]]
+name = "本人制作身份纸人"
+days = 7
+text = "以自身血液与记忆固定月光联系；转途径者由家族导师指导，成果仍属本人。"
+upfront = { "cash" = 240, "items" = { "aux-silver-powder" = 1, "aux-moonflower" = 1 } }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = [{ "stats" = { "失控负荷" = 80 } }]
+
+[[projects.stages]]
+name = "护送塔罗会寄存物"
+days = 7
+text = "按家族与塔罗会的书面约定护送普通药材，换取克莱恩寄存银扣。只交出这一件已真实侵染物。"
+upfront = { "cash" = 480 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 60 }
+failure = [{ "heat" = 5, "stats" = { "疲劳" = 10 } }]
+
+[[projects.stages]]
+name = "核验本人及银扣来源"
+days = 1
+text = "普通镜尘不能冒充灰雾侵染；交接后将两个媒介分别封存，供召唤大师调药使用。"
+
+[[projects]]
+id = "moon-refuge"
+name = "血族避难药房"
+category = "锚群建立"
+description = "原创游戏化。保护贝克兰德既有的一千名血族网络受助者及家属，建立持续照护。来自同一名册的群体只登记一次；血族与大地教会均可核验，成果用于交换高位见证。"
+pathway = "moon"
+entry = { "sequence_at_most" = 4, "locations" = ["backlund"] }
+abandonable = true
+repeatable = false
+success = [{ "anchor_people" = 1000, "credentials" = ["月亮：血族庇护成果"], "faction_trust" = { "faction-sanguine" = 12, "faction-earth" = 8 }, "unlock_projects" = ["moon-throne"] }]
+
+[[projects.stages]]
+name = "登记真实指向与名册"
+days = 7
+text = "双方核对既有受助人和自愿认同，不能把受控血仆算作信众。"
+upfront = { "cash" = 12000 }
+
+[[projects.stages]]
+name = "维持药房与庇护"
+days = 30
+text = "连续提供药剂、护送和合格供血，减少血族依赖掠食普通居民的压力。"
+daily = { "spirituality" = 2 }
+final = { "cash" = 12000 }
+
+[[projects.stages]]
+name = "独立确认持续认同"
+days = 7
+text = "由教会与家族互相核验真实服务；失败不增加人数，仍可保留实际服务记录。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "faction_trust" = { "faction-sanguine" = -3 } }]
+
+[[projects]]
+id = "moon-5-ritual"
+name = "满月下的诸相集合"
+category = "晋升仪式"
+description = "仪式语义据作者补充转载：在满月照耀下聚齐代表不同月相的金属、宝石与非凡生物血液。四组采样及观察天数是原创实现；普通银粉、白水晶仅用于固定容器，不代替集合本身。"
+pathway = "moon"
+entry = { "sequence_at_most" = 6 }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "逐相记录与委托采集"
+days = 28
+text = "完整记录一轮月相，向血族核验采集不同月相对应的金属、宝石和非凡生物血液，逐件封存。"
+upfront = { "cash" = 1200 }
+completion = [{ "add_items" = { "aux-moon-lunar-collection" = 1 } }]
+
+[[projects.stages]]
+name = "布置能受真实月光的场所"
+days = 7
+text = "把各组材料按实测对应关系排列，人工照亮不算真实满月；银粉与水晶用于稳定祭台。"
+upfront = { "items" = { "aux-silver-powder" = 1, "aux-quartz" = 1 } }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 8 } }]
+
+[[projects.stages]]
+name = "在观测确认的满月下汇聚"
+days = 1
+text = "由家族观测记录确认满月后完成陈列；集合实际投入仪式，不能反复领取或再次出售。"
+start = { "items_all" = ["aux-moon-lunar-collection"] }
+final = { "items" = { "aux-moon-lunar-collection" = 1 }, "spirituality" = 15 }
+credential = "月亮：诸相在满月汇聚"
+
+[[projects]]
+id = "moon-4-ritual"
+name = "辨明月亮的认可"
+category = "晋升仪式"
+description = "仪式语义据作者补充转载：真正获得月亮的认可。有的月亮始终危险，有的只在特定时刻危险，也有自身心中的月亮。本批采用自我之月的回应验证；外在信号与判据为原创，不把一声回应直接当认可。"
+pathway = "moon"
+entry = { "sequence_at_most" = 5 }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "比对召请指向"
+days = 7
+text = "请血族导师核验月相记录与自身经历，排除把外来母性声音当作自身之月。"
+upfront = { "cash" = 480 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
+failure = [{ "pollution" = { "月亮错误指向" = 8 } }]
+
+[[projects.stages]]
+name = "建立自我之月的可辨联系"
+days = 7
+text = "使用已掌握的月光化与真实记忆，保持身体心脏、本名和承诺的同一性。联系尚不足以声明仪式完成。"
+daily = { "spirituality" = 2 }
+credential = "月亮：自我之月定位"
+
+[[projects.stages]]
+name = "接受并验证真实认可"
+days = 1
+text = "回应必须与先前独立记录相符；检定失败表明未能建立认可，而非导师口头证明即过关。"
+start = { "credentials_all" = ["月亮：自我之月定位"] }
+final = { "spirituality" = 20 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "pollution" = { "月亮错误指向" = 12 }, "stats" = { "失控负荷" = 160 } }]
+credential = "月亮：真实认可"
+
+[[projects]]
+id = "moon-3-ritual"
+name = "灵界深处的真名"
+category = "晋升仪式"
+description = "语义据作者补充转载：寻找与自身过去、现在、未来密切相连且与月亮深层缠绕的信息，举行仪式定义为神秘学真名。选错会成为月亮的奴仆。具名护送者、辨伪流程为原创，不赠送永久灵界通行。"
+pathway = "moon"
+entry = { "sequence_at_most" = 4 }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "雇请护送并留返程记录"
+days = 7
+text = "原创召唤大师瑟拉菲娜·诺尔依有偿家族契约护送本人进入已确认的灵界深处；留下费内波特返回端。"
+upfront = { "cash" = 2400 }
+completion = [{ "travel_to" = "spirit-world", "credentials" = ["月亮：灵界护送往返约"] }]
+
+[[projects.stages]]
+name = "寻找三时相连的信息"
+days = 7
+text = "由本人比对过去经历、当前身份及具有月亮联系的未来信息，不凭名字好听选择真名。"
+start = { "locations" = ["spirit-world"], "credentials_all" = ["月亮：灵界护送往返约"] }
+daily = { "spirituality" = 3 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 80 }
+failure = [{ "pollution" = { "月亮错误指向" = 15 }, "stats" = { "失控负荷" = 200 } }]
+
+[[projects.stages]]
+name = "定义本人的神秘学真名"
+days = 1
+text = "由本人将已确证信息定义为真名，护送者只负责边界；失败不得以护送者名字代替。"
+start = { "locations" = ["spirit-world"] }
+final = { "spirituality" = 25 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "pollution" = { "月亮错误指向" = 25 }, "stats" = { "失控负荷" = 400 } }]
+credential = "月亮：真名确证"
+completion = [{ "travel_to" = "feynapotter" }]
+
+[[projects]]
+id = "moon-2-ritual"
+name = "五处封存与心脏中的药"
+category = "晋升仪式"
+description = "语义据作者补充转载：自身分为五部分，毁坏并分别封印，在彻底死亡前由含心脏的部分服药。以下阶段完成的是服药前的真实身体布置，服药仍由晋升系统执行；不能用五具纸人替代本体。具体保命与喂药安排为原创。"
+pathway = "moon"
+entry = { "sequence_at_most" = 3, "stats_min" = { "生命" = 70 } }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "安排五处封存与喂药者"
+days = 7
+text = "五处具名封存位置为费内波特旧井、石仓、地窖、钟室与心室；家族契约指定喂药者及停止信号。"
+upfront = { "cash" = 4800 }
+credential = "月亮：五处封存接应"
+
+[[projects.stages]]
+name = "验证存活及含心部分的入口"
+days = 7
+text = "检验再生、封印和喂药装置能同时运作，不先损毁身体来碰运气；同阶导师依约提供救援。"
+start = { "credentials_all" = ["月亮：五处封存接应"] }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 12, "失控负荷" = 120 } }]
+credential = "紧急剥离保护"
+
+[[projects.stages]]
+name = "分割毁坏并分别封存本体"
+days = 1
+text = "在已核验的维生条件下分割、毁坏并分别封存本体五部分，含心脏部分保持存活与喂药入口；立刻接续调药服用。"
+start = { "stats_min" = { "生命" = 70 }, "credentials_all" = ["月亮：五处封存接应", "紧急剥离保护"], "items_all" = ["moon-2-main", "aux-moon-2-kit"] }
+final = { "life" = 40, "spirituality" = 20 }
+uninterruptible = true
+completion = [{ "credentials" = ["月亮：心脏部分可服药"], "credential_days" = 2 }]
+failure = [{ "stats" = { "失控负荷" = 300 } }]
+
+[[projects]]
+id = "moon-1-ritual"
+name = "地下三百年的本体"
+category = "晋升仪式"
+description = "语义据作者补充转载：月亮纸人替身长期活动不被揭穿并被大量生物记住，本体在棺内深埋地下至少三百年，最后由本体服药。采用109800真实日保守覆盖三百年，不能改成三百日。长眠期间世界时钟继续；专用生存及替身长期监管仍需引擎完整支持。"
+pathway = "moon"
+entry = { "sequence_at_most" = 2 }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "建立替身身份与维生托管"
+days = 30
+text = "本人制作长期月亮纸人替身，由血族和教会两方建立轮替维护制度；原身体入棺、地下封存、精神照护与天使存续条件分别确认。"
+upfront = { "cash" = 24000, "items" = { "aux-silver-powder" = 1, "aux-moonflower" = 1 } }
+completion = [{ "credentials" = ["月亮：长眠维生", "月亮：天使寿命核验", "月亮：长眠精神维护", "月亮：地下棺封存"] }]
+
+[[projects.stages]]
+name = "本体深埋而替身长期行走"
+days = 109800
+text = "本体保持棺内地下状态，纸人代为行走并接受不同世代生物的认识。长期制度维护费用每日支付，不把替身的活动算本体每日扮演。"
+start = { "sequence_at_most" = 2, "credentials_all" = ["月亮：长眠维生", "月亮：天使寿命核验", "月亮：长眠精神维护", "月亮：地下棺封存"], "locations" = ["feynapotter"] }
+daily = { "cash" = 2 }
+uninterruptible = true
+failure = [{ "revoke_credentials" = ["月亮：地下棺封存"], "stats" = { "失控负荷" = 400 } }]
+credential = "月亮：本体地下三百年"
+
+[[projects.stages]]
+name = "核对跨世代认知与本体归来"
+days = 1
+text = "对照家族、教会与多地生物留下的真实记忆，确认替身长期未被揭穿；只有本体出棺服药，替身不获得特性。"
+start = { "credentials_all" = ["月亮：本体地下三百年"] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 300 } }]
+credential = "月亮：替身被长期记住"
+
+[[projects]]
+id = "moon-throne"
+name = "绯月的指向与交接"
+category = "神位争夺"
+description = "按第七篇月亮蓝图固定六步。血族与大地教会两路指向同一有限资源；莉莉丝的让渡、黑夜见证及母巢接触缝隙为原创架空历史。神位未有独立月亮真神不表示星界月亮概念无主；撤去的是本次资源控制，刻名仍须独立成神仪式。"
+pathway = "moon"
+entry = { "sequence_at_most" = 4 }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["神位空缺：moon"] }]
+
+[[projects.stages]]
+name = "一：核对血族遗留与权柄控制"
+days = 7
+text = "以两条实际文书路线清点三份美神与唯一性，先不交付资源。"
+event = "moon-throne-s1"
+
+[[projects.stages]]
+name = "二：辨明召唤指向的真伪"
+days = 7
+text = "把可检验的错误指向绑定镜背铭牌，不能以传闻代替漏洞。"
+start = { "credentials_all" = ["月亮：高位资源持有核对"] }
+event = "moon-throne-s2"
+
+[[projects.stages]]
+name = "三：用血族庇护成果换取见证"
+days = 7
+text = "独立完成药房庇护后换取莉莉丝真实让渡与黑夜见证。"
+start = { "credentials_all" = ["月亮：错误召唤指向辨明", "月亮：血族庇护成果"] }
+event = "moon-throne-s3"
+
+[[projects.stages]]
+name = "四：解除错误指向与指定封锁"
+days = 7
+text = "高位盟友实际撤去控制，玩家代理断开或封存指定媒介。"
+start = { "credentials_all" = ["月亮：高位见证盟约", "月亮：莉莉丝让渡授权"] }
+event = "moon-throne-s4"
+
+[[projects.stages]]
+name = "五：验证交付主体与真实份额"
+days = 1
+text = "甲已交接时仅交乙丙；否则共交三份，唯一性只交一次。之后允许暂停晋升、长眠与消化，不提前倒计时。"
+start = { "credentials_all" = ["月亮：交付封锁解除"], "flags_none" = ["月亮：全部高位组成已交接"] }
+event = "moon-throne-s5"
+
+[[projects.stages]]
+name = "六：在专属条件下主动开启窗口"
+days = 1
+text = "本体成为美神并结束长期准备后才能启动刻名窗口。窗口过期走续约追踪，不重发组成。"
+start = { "sequence_at_most" = 1, "credentials_all" = ["月亮：真实份额交接", "月亮：替身被长期记住"] }
+event = "moon-throne-s6"
+
+[[projects]]
+id = "moon-window-renewal"
+name = "重新追踪刻名缝隙"
+category = "事件链"
+description = "原创游戏化。窗口过期后允许一次重新追踪同一媒介与高位授权；不重发特性、不重做神位争夺，不回拨已过去的日期。"
+pathway = "moon"
+entry = { "sequence_at_most" = 1, "credentials_all" = ["月亮：交付封锁解除", "月亮：真实份额交接", "神位空缺：moon"], "none_of" = [{ "credentials_all" = ["月亮：刻名窗口"] }] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["月亮：刻名窗口", "高位护持"], "credential_days" = 30 }]
+
+[[projects.stages]]
+name = "追踪同一接触位置"
+days = 7
+text = "重新核验莉莉丝让渡授权仍对应原有实物，确认隐秘隔离没有变成新的冒名指向。"
+upfront = { "cash" = 2400 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "pollution" = { "月亮错误指向" = 8 } }]
+
+[[projects.stages]]
+name = "重新确认有限授权"
+days = 1
+text = "重新设立三十日接触与返回安排，窗口从本日计算；费用与时间不退还。"
+final = { "spirituality" = 20 }
+
+[[projects]]
+id = "moon-apotheosis"
+name = "在星界月亮中刻入真名"
+category = "晋升仪式"
+description = "语义据作者补充转载：进入星界，占据月亮概念或将真名刻入其中。本批采用刻名方案。母神及母巢的既有占据保留为真实阻碍，莉莉丝与黑夜的短时接触协作是原创架空解法，绝非原著已有成功先例；不能用凡间满月或摧毁铭牌代替。"
+pathway = "moon"
+entry = { "sequence_at_most" = 1, "credentials_all" = ["神位空缺：moon", "月亮：刻名窗口", "月亮：真实份额交接"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "以高位护送进入星界接触域"
+days = 1
+text = "在盟约许可下由见证者护送本体与返回定位进入星界。此为一次项目护送，不赠送尚未拥有的永久星界能力。"
+start = { "credentials_all" = ["月亮：刻名窗口", "高位护持"] }
+upfront = { "cash" = 4800, "spirituality" = 20 }
+completion = [{ "travel_to" = "astral" }]
+
+[[projects.stages]]
+name = "抵达月亮象征并确认真实自我"
+days = 7
+text = "星界月亮不只属于屏障之内；对照自身真名与旧有记忆，承受既有占据对刻名缝隙的挤压。"
+start = { "locations" = ["astral"], "credentials_all" = ["月亮：刻名窗口", "月亮：真名确证"] }
+daily = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 100 }
+failure = [{ "pollution" = { "月亮错误指向" = 30 }, "stats" = { "失控负荷" = 500 } }]
+
+[[projects.stages]]
+name = "将本体真名刻入月亮概念"
+days = 1
+text = "趁接触缝隙仍有效完成真实刻名并返回服药。此步不自行授予神位、不消费三份组成；已有一份加另两份及唯一性由服药系统结算。"
+start = { "locations" = ["astral"], "credentials_all" = ["月亮：刻名窗口"], "items_all" = ["moon-1-main", "moon-uniqueness", "aux-moon-0-kit"] }
+final = { "spirituality" = 30 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 100 }
+failure = [{ "pollution" = { "月亮错误指向" = 50 }, "stats" = { "失控负荷" = 800 } }]
+credential = "月亮：星界月亮真名刻入"
+completion = [{ "travel_to" = "feynapotter" }]
+
