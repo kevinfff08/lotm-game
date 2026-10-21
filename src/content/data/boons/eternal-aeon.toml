@@ -1,0 +1,2857 @@
+# 永劫者内容包。权威：design/18、13、15、16、12；世界快照以 world/ 为准。
+# 原著资料口径沿用 design/18 的资料支持，未在本批逐章核验：
+# https://lordofthemysteries.fandom.com/wiki/Eternal_Aeon_Pathway
+# https://lordofthemysteries.fandom.com/wiki/Boon_System
+# 十层名称、提供者、单一原生成分与兼容例外依定稿；能力精细层级、身体变化、仪式原文待核。
+# 全部数值、祭品、守则、情境、联系人和高位政治让渡是原创游戏化，不冒称原著秘方。
+# 1358-01-01 仅为本包原创开放窗口，不声称对应原著某日发生的科尔杜灾变。
+# 所有实践均为单日片段；循环不回拨世界时钟、不新增物资、不刷新证据簇。
+# 实体基底只有永劫者；全部九至零情境与守则仅映射这一成分。
+# 引擎边界：Condition 无适应量/实际份额消化/资源所有权谓词；Effect 无撤权/物质归属转移。
+# 以下具名凭据表达内容层交接合同，不能替代资源账本；接线前不得把桥接完成当作已实现实体成神。
+# 三出口按阶段选项分别登记，非无条件项目 success；零级授权一次一日撤回由恩赐引擎负责接线。
+# 高阶程序只筹备，不在 ritual 自身内部调用恩赐授予，避免项目尚未成功而被计程序缺口或重复收费。
+
+
+# 当前条件执行器尚未读取 boons/boon_level_at_most；本包并列同层 abilities_any，实际阻止凡人使用高阶入口。
+# 当前授予行动与能力行动分别占日；一日零级通道的同日授予及动作需会话层接线，不能延长授权伪装满足。
+# 原主十二份具名实体由一次性事件交接；世界库存所有权更新、实体吸收与授权注销仍需专属引擎接线。
+
+[[pathways]]
+id = "eternal-aeon"
+name = "永劫者"
+kind = "外神恩赐"
+provider = "宿命之环"
+components = ["永劫者"]
+group = "fate"
+color = "#DCC7A1"
+glyph = "↻·↻"
+theme = "回返与旧刻度：借来的命运终须交还。"
+playstyle = "以节律接近仪式，以契约借能、追索命运和有限循环处理困局；力量适应伴随人格趋同，最后选择归还、解除或争取实体。"
+throne_project = "eternal-aeon-endgame"
+bridge_project = "eternal-aeon-bridge"
+entry_jobs = ["job-street-performer"]
+
+[[pathways.sequences]]
+number = 9
+name = "舞蹈家"
+rank = "低序列"
+evidence = "资料支持"
+body_change = "肢体柔韧与节律感增强，独处时仍想完成未结束的舞步。"
+formula = "eternal-aeon-9"
+loss_of_control = "反复以宿命之环的视角解释自己的舞蹈家职责，私人记忆被指定的命运覆盖，最终只剩提供者可以撤回的声音。"
+practices = ["eternal-aeon-9-p1", "eternal-aeon-9-p2", "eternal-aeon-9-p3"]
+early_acting = []
+digestion_note = "层名依第十八篇；能力有限用途、适应守则与身体表现为原创游戏化，精确原著层级待核。每阶两条守则各由三个实践簇覆盖；第一项实践守则一，第二项实践守则二，第三项为真实违背，第四项为中性退路。零阶三个条目为互斥神性目标，不获取适应量。"
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-9-a1"
+name = "舞蹈灵性引导"
+description = "以舞蹈节律引导自身灵性，辨认仪式中重复的呼应并引导观众保持距离；不在此阶签灵界借能契约。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["舞蹈灵性引导"]
+check_bonus = { "表演" = 8 }
+spirituality_cost = 4
+cooldown_days = 1
+limits = "原生成分：永劫者。每次仅一项已列对象，最高处理同阶及以下；不凭能力名越过真实高位封锁。费用在实际选项支付，冷却一天；通用履约项目同样可用。循环与命运借用不复制实体、报酬或未来。使用与适应保留提供者印记，原主撤权会中止许可。"
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-9-r1"
+meaning = "舞蹈是面对真实观众的灵性引导，保留自己的姓名和停步选择。（原创适应守则）"
+hint = "留下的记录里，还有谁的名字？"
+guess_options = ["只要结果成功，来源和代价便可省略", "越像赐予者，越不必保留自己的判断"]
+valid = [{ "all_tags" = ["表演", "确认自我"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗", "违约"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-9-r2"
+meaning = "记录实际呼应，区分自身节律与被引来的声音。（原创适应守则）"
+hint = "下一次呼应之前，你能否停下？"
+guess_options = ["只要结果成功，来源和代价便可省略", "越像赐予者，越不必保留自己的判断"]
+valid = [{ "all_tags" = ["观察", "记录"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗", "违约"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 8
+name = "托钵僧侣"
+rank = "低序列"
+evidence = "资料支持"
+body_change = "步态沉稳而饥渴迟钝，长期匮乏仍损伤身体。"
+formula = "eternal-aeon-8"
+loss_of_control = "反复以宿命之环的视角解释自己的托钵僧侣职责，私人记忆被指定的命运覆盖，最终只剩提供者可以撤回的声音。"
+practices = ["eternal-aeon-8-p1", "eternal-aeon-8-p2", "eternal-aeon-8-p3"]
+early_acting = []
+digestion_note = "层名依第十八篇；能力有限用途、适应守则与身体表现为原创游戏化，精确原著层级待核。每阶两条守则各由三个实践簇覆盖；第一项实践守则一，第二项实践守则二，第三项为真实违背，第四项为中性退路。零阶三个条目为互斥神性目标，不获取适应量。"
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-8-a1"
+name = "托钵耐受"
+description = "在物资短缺时耐受跋涉与饥饿，维持清醒直到既定歇脚点；不能免食宿、恢复已损生命或给旁人虚构食物。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["托钵耐受"]
+check_bonus = { "承受痛苦" = 8 }
+spirituality_cost = 4
+cooldown_days = 1
+limits = "原生成分：永劫者。每次仅一项已列对象，最高处理同阶及以下；不凭能力名越过真实高位封锁。费用在实际选项支付，冷却一天；通用履约项目同样可用。循环与命运借用不复制实体、报酬或未来。使用与适应保留提供者印记，原主撤权会中止许可。"
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-8-r1"
+meaning = "耐受匮乏时辨认自己的限度，不把人格交给要求无尽苦行的声音。（原创适应守则）"
+hint = "留下的记录里，还有谁的名字？"
+guess_options = ["只要结果成功，来源和代价便可省略", "越像赐予者，越不必保留自己的判断"]
+valid = [{ "all_tags" = ["承受痛苦", "确认自我"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗", "违约"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-8-r2"
+meaning = "拒绝以他人饥饿满足自己的供奉，记下实际消耗与归程。（原创适应守则）"
+hint = "下一次呼应之前，你能否停下？"
+guess_options = ["只要结果成功，来源和代价便可省略", "越像赐予者，越不必保留自己的判断"]
+valid = [{ "all_tags" = ["克制欲望", "记录"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗", "违约"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 7
+name = "受契之人"
+rank = "中序列"
+evidence = "资料支持"
+body_change = "契约启动时出现对应媒介的痕迹，细部形态待核。"
+formula = "eternal-aeon-7"
+loss_of_control = "反复以宿命之环的视角解释自己的受契之人职责，私人记忆被指定的命运覆盖，最终只剩提供者可以撤回的声音。"
+practices = ["eternal-aeon-7-p1", "eternal-aeon-7-p2", "eternal-aeon-7-p3"]
+early_acting = []
+digestion_note = "层名依第十八篇；能力有限用途、适应守则与身体表现为原创游戏化，精确原著层级待核。每阶两条守则各由三个实践簇覆盖；第一项实践守则一，第二项实践守则二，第三项为真实违背，第四项为中性退路。零阶三个条目为互斥神性目标，不获取适应量。"
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-7-a1"
+name = "契约借能"
+description = "与真实灵界对象订立有边界的契约，借用一种已登记的低阶感知帮助辨路；本批借能限此一项，不复制对方全部能力。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["契约借能"]
+check_bonus = { "立约" = 8 }
+spirituality_cost = 4
+cooldown_days = 1
+limits = "原生成分：永劫者。每次仅一项已列对象，最高处理同阶及以下；不凭能力名越过真实高位封锁。费用在实际选项支付，冷却一天；通用履约项目同样可用。循环与命运借用不复制实体、报酬或未来。使用与适应保留提供者印记，原主撤权会中止许可。"
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-7-r1"
+meaning = "只与可确认的主体订立双方知情的契约，记录所借能力、归还对象及到期义务。（原创适应守则）"
+hint = "留下的记录里，还有谁的名字？"
+guess_options = ["只要结果成功，来源和代价便可省略", "越像赐予者，越不必保留自己的判断"]
+valid = [{ "all_tags" = ["立约", "记录"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗", "违约"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-7-r2"
+meaning = "面对更多借能的诱惑仍保留自己的拒绝权，不把受契身份当作全部自我。（原创适应守则）"
+hint = "下一次呼应之前，你能否停下？"
+guess_options = ["只要结果成功，来源和代价便可省略", "越像赐予者，越不必保留自己的判断"]
+valid = [{ "all_tags" = ["确认自我", "克制欲望"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗", "违约"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 6
+name = "苦修士"
+rank = "中序列"
+evidence = "资料支持"
+body_change = "感官与表情可暂时封存，恢复后疲惫如期归来。"
+formula = "eternal-aeon-6"
+loss_of_control = "反复以宿命之环的视角解释自己的苦修士职责，私人记忆被指定的命运覆盖，最终只剩提供者可以撤回的声音。"
+practices = ["eternal-aeon-6-p1", "eternal-aeon-6-p2", "eternal-aeon-6-p3"]
+early_acting = []
+digestion_note = "层名依第十八篇；能力有限用途、适应守则与身体表现为原创游戏化，精确原著层级待核。每阶两条守则各由三个实践簇覆盖；第一项实践守则一，第二项实践守则二，第三项为真实违背，第四项为中性退路。零阶三个条目为互斥神性目标，不获取适应量。"
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-6-a1"
+name = "苦修封存"
+description = "封存自己一项感受或力量的外在表现，以克制与耐受换取有限行动余地；未感到的痛苦仍保留真实损伤。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["苦修封存"]
+check_bonus = { "确认自我" = 8 }
+spirituality_cost = 8
+cooldown_days = 1
+limits = "原生成分：永劫者。每次仅一项已列对象，最高处理同阶及以下；不凭能力名越过真实高位封锁。费用在实际选项支付，冷却一天；通用履约项目同样可用。循环与命运借用不复制实体、报酬或未来。使用与适应保留提供者印记，原主撤权会中止许可。"
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-6-r1"
+meaning = "封存感受不能抹去伤害；承担真实痛苦并留存解除封存的记录。（原创适应守则）"
+hint = "留下的记录里，还有谁的名字？"
+guess_options = ["只要结果成功，来源和代价便可省略", "越像赐予者，越不必保留自己的判断"]
+valid = [{ "all_tags" = ["承受痛苦", "记录"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗", "违约"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-6-r2"
+meaning = "拒绝让封存替你作决定，在再承受一份痛苦前确认自身意愿。（原创适应守则）"
+hint = "下一次呼应之前，你能否停下？"
+guess_options = ["只要结果成功，来源和代价便可省略", "越像赐予者，越不必保留自己的判断"]
+valid = [{ "all_tags" = ["确认自我", "克制欲望"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗", "违约"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 5
+name = "猎命师"
+rank = "中序列"
+evidence = "资料支持"
+body_change = "视线追随并不存在的足迹，睡梦混入借来的人生。"
+formula = "eternal-aeon-5"
+loss_of_control = "反复以宿命之环的视角解释自己的猎命师职责，私人记忆被指定的命运覆盖，最终只剩提供者可以撤回的声音。"
+practices = ["eternal-aeon-5-p1", "eternal-aeon-5-p2", "eternal-aeon-5-p3"]
+early_acting = []
+digestion_note = "层名依第十八篇；能力有限用途、适应守则与身体表现为原创游戏化，精确原著层级待核。每阶两条守则各由三个实践簇覆盖；第一项实践守则一，第二项实践守则二，第三项为真实违背，第四项为中性退路。零阶三个条目为互斥神性目标，不获取适应量。"
+ritual = "eternal-aeon-5-ritual"
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-5-a1"
+name = "猎命追索"
+description = "依据接触过的对象与真实痕迹追索命运，短暂借用其一个已声明的状态；必须保留返还对象与期限。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["猎命追索"]
+check_bonus = { "追踪" = 8 }
+spirituality_cost = 8
+cooldown_days = 1
+limits = "原生成分：永劫者。每次仅一项已列对象，最高处理同阶及以下；不凭能力名越过真实高位封锁。费用在实际选项支付，冷却一天；通用履约项目同样可用。循环与命运借用不复制实体、报酬或未来。使用与适应保留提供者印记，原主撤权会中止许可。"
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-5-r1"
+meaning = "追索具体对象而非凭空许愿，记录借来的状态及应返还给谁。（原创适应守则）"
+hint = "留下的记录里，还有谁的名字？"
+guess_options = ["只要结果成功，来源和代价便可省略", "越像赐予者，越不必保留自己的判断"]
+valid = [{ "all_tags" = ["追踪", "记录"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗", "违约"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-5-r2"
+meaning = "猎获命运时保留自身承诺，拒绝把别人的人生当作可重复领取的酬劳。（原创适应守则）"
+hint = "下一次呼应之前，你能否停下？"
+guess_options = ["只要结果成功，来源和代价便可省略", "越像赐予者，越不必保留自己的判断"]
+valid = [{ "all_tags" = ["确认自我", "克制欲望"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗", "违约"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 4
+name = "环中人"
+rank = "圣者"
+evidence = "资料支持"
+body_change = "动作偶尔复现前一刻的尾迹；并不复制身体实体。"
+formula = "eternal-aeon-4"
+loss_of_control = "反复以宿命之环的视角解释自己的环中人职责，私人记忆被指定的命运覆盖，最终只剩提供者可以撤回的声音。"
+practices = ["eternal-aeon-4-p1", "eternal-aeon-4-p2", "eternal-aeon-4-p3"]
+early_acting = []
+digestion_note = "层名依第十八篇；能力有限用途、适应守则与身体表现为原创游戏化，精确原著层级待核。每阶两条守则各由三个实践簇覆盖；第一项实践守则一，第二项实践守则二，第三项为真实违背，第四项为中性退路。零阶三个条目为互斥神性目标，不获取适应量。"
+ritual = "eternal-aeon-4-ritual"
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-4-a1"
+name = "有限循环维持"
+description = "维持一个有退出条件的局部有限循环，最多封闭一处小型现场；重复片段不刷新报酬、物品、行为簇或实际日历。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["有限循环维持"]
+check_bonus = { "维持循环" = 8 }
+spirituality_cost = 8
+cooldown_days = 1
+limits = "原生成分：永劫者。每次仅一项已列对象，最高处理同阶及以下；不凭能力名越过真实高位封锁。费用在实际选项支付，冷却一天；通用履约项目同样可用。循环与命运借用不复制实体、报酬或未来。使用与适应保留提供者印记，原主撤权会中止许可。"
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-4-r1"
+meaning = "维持循环必须记录根因、代价与出口，同一物品和报酬只结算一次。（原创适应守则）"
+hint = "留下的记录里，还有谁的名字？"
+guess_options = ["只要结果成功，来源和代价便可省略", "越像赐予者，越不必保留自己的判断"]
+valid = [{ "all_tags" = ["维持循环", "记录"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗", "违约"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-4-r2"
+meaning = "在复位诱惑下保留自身记忆与退出意愿，不用循环取消已经承担的责任。（原创适应守则）"
+hint = "下一次呼应之前，你能否停下？"
+guess_options = ["只要结果成功，来源和代价便可省略", "越像赐予者，越不必保留自己的判断"]
+valid = [{ "all_tags" = ["确认自我", "克制欲望"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗", "违约"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 3
+name = "受难者"
+rank = "圣者"
+evidence = "资料支持"
+body_change = "伤处感觉与受伤时间错开；不将承痛误作无伤。"
+formula = "eternal-aeon-3"
+loss_of_control = "反复以宿命之环的视角解释自己的受难者职责，私人记忆被指定的命运覆盖，最终只剩提供者可以撤回的声音。"
+practices = ["eternal-aeon-3-p1", "eternal-aeon-3-p2", "eternal-aeon-3-p3"]
+early_acting = []
+digestion_note = "层名依第十八篇；能力有限用途、适应守则与身体表现为原创游戏化，精确原著层级待核。每阶两条守则各由三个实践簇覆盖；第一项实践守则一，第二项实践守则二，第三项为真实违背，第四项为中性退路。零阶三个条目为互斥神性目标，不获取适应量。"
+ritual = "eternal-aeon-3-ritual"
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-3-a1"
+name = "受难代价承受"
+description = "在当事人同意且代价可核验时承担一段苦难，使受困者暂时获得行动机会；疼痛与伤害不会随循环消失。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["受难代价承受"]
+check_bonus = { "救援" = 8 }
+spirituality_cost = 8
+cooldown_days = 1
+limits = "原生成分：永劫者。每次仅一项已列对象，最高处理同阶及以下；不凭能力名越过真实高位封锁。费用在实际选项支付，冷却一天；通用履约项目同样可用。循环与命运借用不复制实体、报酬或未来。使用与适应保留提供者印记，原主撤权会中止许可。"
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-3-r1"
+meaning = "苦难需要实际承担者与代价记录，承痛不意味着获得迫使他人受难的许可。（原创适应守则）"
+hint = "留下的记录里，还有谁的名字？"
+guess_options = ["只要结果成功，来源和代价便可省略", "越像赐予者，越不必保留自己的判断"]
+valid = [{ "all_tags" = ["承受痛苦", "记录"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗", "违约"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-3-r2"
+meaning = "面对救人之名的自我抹除仍确认边界，不能把提供者的命令当成自己的意愿。（原创适应守则）"
+hint = "下一次呼应之前，你能否停下？"
+guess_options = ["只要结果成功，来源和代价便可省略", "越像赐予者，越不必保留自己的判断"]
+valid = [{ "all_tags" = ["确认自我", "克制欲望"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗", "违约"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 2
+name = "罪人"
+rank = "天使"
+evidence = "资料支持"
+body_change = "皮肤上出现似旧伤的责任刻度；具体神话形态待核。"
+formula = "eternal-aeon-2"
+loss_of_control = "反复以宿命之环的视角解释自己的罪人职责，私人记忆被指定的命运覆盖，最终只剩提供者可以撤回的声音。"
+practices = ["eternal-aeon-2-p1", "eternal-aeon-2-p2", "eternal-aeon-2-p3"]
+early_acting = []
+digestion_note = "层名依第十八篇；能力有限用途、适应守则与身体表现为原创游戏化，精确原著层级待核。每阶两条守则各由三个实践簇覆盖；第一项实践守则一，第二项实践守则二，第三项为真实违背，第四项为中性退路。零阶三个条目为互斥神性目标，不获取适应量。"
+ritual = "eternal-aeon-2-ritual"
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-2-a1"
+name = "罪责命运承接"
+description = "承接一份已经发生且来源清楚的命运责任，追索施加者与受益者；不能凭认罪创造原本不存在的事件。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["罪责命运承接"]
+check_bonus = { "借用命运" = 8 }
+spirituality_cost = 15
+cooldown_days = 1
+limits = "原生成分：永劫者。每次仅一项已列对象，最高处理同阶及以下；不凭能力名越过真实高位封锁。费用在实际选项支付，冷却一天；通用履约项目同样可用。循环与命运借用不复制实体、报酬或未来。使用与适应保留提供者印记，原主撤权会中止许可。"
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-2-r1"
+meaning = "借来责任必须指向真实发生的命运，记清原承担者和返还条件。（原创适应守则）"
+hint = "留下的记录里，还有谁的名字？"
+guess_options = ["只要结果成功，来源和代价便可省略", "越像赐予者，越不必保留自己的判断"]
+valid = [{ "all_tags" = ["借用命运", "记录"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗", "违约"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-2-r2"
+meaning = "不因背负罪责而丢失自我，拒绝把无辜者编入因果账本。（原创适应守则）"
+hint = "下一次呼应之前，你能否停下？"
+guess_options = ["只要结果成功，来源和代价便可省略", "越像赐予者，越不必保留自己的判断"]
+valid = [{ "all_tags" = ["确认自我", "克制欲望"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗", "违约"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 1
+name = "救赎天使"
+rank = "天使"
+evidence = "资料支持"
+body_change = "阴影仿佛接过另一个人的负重；此表现为原创视觉，形态细节待核。"
+formula = "eternal-aeon-1"
+loss_of_control = "反复以宿命之环的视角解释自己的救赎天使职责，私人记忆被指定的命运覆盖，最终只剩提供者可以撤回的声音。"
+practices = ["eternal-aeon-1-p1", "eternal-aeon-1-p2", "eternal-aeon-1-p3"]
+early_acting = []
+digestion_note = "层名依第十八篇；能力有限用途、适应守则与身体表现为原创游戏化，精确原著层级待核。每阶两条守则各由三个实践簇覆盖；第一项实践守则一，第二项实践守则二，第三项为真实违背，第四项为中性退路。零阶三个条目为互斥神性目标，不获取适应量。"
+ritual = "eternal-aeon-1-ritual"
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-1-a1"
+name = "救赎命运解绑"
+description = "追索一份已登记命运的强制指派关系，为受害者解除单项束缚；先确认后果由谁承担，不替代对提供者的高位隔离。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["救赎命运解绑"]
+check_bonus = { "归还命运" = 8 }
+spirituality_cost = 15
+cooldown_days = 1
+limits = "原生成分：永劫者。每次仅一项已列对象，最高处理同阶及以下；不凭能力名越过真实高位封锁。费用在实际选项支付，冷却一天；通用履约项目同样可用。循环与命运借用不复制实体、报酬或未来。使用与适应保留提供者印记，原主撤权会中止许可。"
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-1-r1"
+meaning = "救赎先追清命运被谁指派、将归于何人，不以消灭记录代替解除控制。（原创适应守则）"
+hint = "留下的记录里，还有谁的名字？"
+guess_options = ["只要结果成功，来源和代价便可省略", "越像赐予者，越不必保留自己的判断"]
+valid = [{ "all_tags" = ["追踪", "记录"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗", "违约"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "eternal-aeon-1-r2"
+meaning = "愿意承担解除后的真实后果，同时保留拒绝成为提供者化身的边界。（原创适应守则）"
+hint = "下一次呼应之前，你能否停下？"
+guess_options = ["只要结果成功，来源和代价便可省略", "越像赐予者，越不必保留自己的判断"]
+valid = [{ "all_tags" = ["确认自我", "克制欲望"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗", "违约"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 0
+name = "永劫者"
+rank = "真神"
+evidence = "资料支持"
+body_change = "临时神性使轮廓反复重合；授权结束后的真实损伤不复位。"
+formula = "eternal-aeon-0"
+loss_of_control = "反复以宿命之环的视角解释自己的永劫者职责，私人记忆被指定的命运覆盖，最终只剩提供者可以撤回的声音。"
+practices = ["eternal-aeon-0-p1", "eternal-aeon-0-p2", "eternal-aeon-0-p3"]
+early_acting = []
+digestion_note = "层名依第十八篇；能力有限用途、适应守则与身体表现为原创游戏化，精确原著层级待核。每阶两条守则各由三个实践簇覆盖；第一项实践守则一，第二项实践守则二，第三项为真实违背，第四项为中性退路。零阶三个条目为互斥神性目标，不获取适应量。"
+ritual = "eternal-aeon-endgame"
+rules = []
+
+[[pathways.sequences.abilities]]
+id = "eternal-aeon-0-a1"
+use_event = "eternal-aeon-god-action"
+name = "永劫神性处置"
+description = "在真实提供者的一日唯一性供能许可内，完成一个预先选定的命运处置；目标只能是归还原债、解除指派或终止一处具名循环。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["永劫神性处置"]
+check_bonus = { "履行神职" = 8 }
+spirituality_cost = 0
+cooldown_days = 1
+limits = "原生成分：永劫者。每次仅一项已列对象，最高处理同阶及以下；不凭能力名越过真实高位封锁。费用在实际选项支付，冷却一天；通用履约项目同样可用。循环与命运借用不复制实体、报酬或未来。神性仅一日一次，唯一性仍由宿命之环供能，不取得独立神位。打开目标页不另收费，实际神性选项支付十五点灵性，避免与主动入口双重收费。"
+
+[[materials]]
+id = "offering-eternal-aeon-9"
+name = "素色舞带"
+role = "普通物品"
+description = "供节律标记使用的普通布带；献祭须另查指向，不能以买到物品冒充取得授权。"
+pathway = "eternal-aeon"
+sequence = 9
+price_pence = 12
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "遗迹项目", "target" = "eternal-aeon-relic-ledger" }]
+
+[[materials]]
+id = "offering-eternal-aeon-8"
+name = "粗陶钵"
+role = "普通物品"
+description = "盛放实际口粮的普通粗陶容器；献祭须另查指向，不能以买到物品冒充取得授权。"
+pathway = "eternal-aeon"
+sequence = 8
+price_pence = 24
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "遗迹项目", "target" = "eternal-aeon-relic-ledger" }]
+
+[[materials]]
+id = "offering-eternal-aeon-7"
+name = "无纹契纸"
+role = "普通物品"
+description = "未写尊名的普通纸张；献祭须另查指向，不能以买到物品冒充取得授权。"
+pathway = "eternal-aeon"
+sequence = 7
+price_pence = 36
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "遗迹项目", "target" = "eternal-aeon-relic-ledger" }]
+
+[[materials]]
+id = "offering-eternal-aeon-6"
+name = "磨平石片"
+role = "普通物品"
+description = "用来记录封存起止的普通石片；献祭须另查指向，不能以买到物品冒充取得授权。"
+pathway = "eternal-aeon"
+sequence = 6
+price_pence = 48
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "遗迹项目", "target" = "eternal-aeon-relic-ledger" }]
+
+[[materials]]
+id = "offering-eternal-aeon-5"
+name = "追索红线"
+role = "普通物品"
+description = "供标记已证实路径的普通红色棉线；献祭须另查指向，不能以买到物品冒充取得授权。"
+pathway = "eternal-aeon"
+sequence = 5
+price_pence = 72
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "遗迹项目", "target" = "eternal-aeon-relic-ledger" }]
+
+[[materials]]
+id = "offering-eternal-aeon-4"
+name = "停摆铜表"
+role = "普通物品"
+description = "拆去发条的普通旧铜表，不具复位作用；献祭须另查指向，不能以买到物品冒充取得授权。"
+pathway = "eternal-aeon"
+sequence = 4
+price_pence = 96
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "遗迹项目", "target" = "eternal-aeon-relic-ledger" }]
+
+[[materials]]
+id = "offering-eternal-aeon-3"
+name = "洁净裹伤布"
+role = "普通物品"
+description = "供承痛者使用的普通棉布；献祭须另查指向，不能以买到物品冒充取得授权。"
+pathway = "eternal-aeon"
+sequence = 3
+price_pence = 120
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "遗迹项目", "target" = "eternal-aeon-relic-ledger" }]
+
+[[materials]]
+id = "offering-eternal-aeon-2"
+name = "双联认责纸"
+role = "普通物品"
+description = "由当事人各执一联的普通责任记录；献祭须另查指向，不能以买到物品冒充取得授权。"
+pathway = "eternal-aeon"
+sequence = 2
+price_pence = 180
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "遗迹项目", "target" = "eternal-aeon-relic-ledger" }]
+
+[[materials]]
+id = "offering-eternal-aeon-1"
+name = "返还名册"
+role = "普通物品"
+description = "列有受益者和返还对象的普通装订册；献祭须另查指向，不能以买到物品冒充取得授权。"
+pathway = "eternal-aeon"
+sequence = 1
+price_pence = 240
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "遗迹项目", "target" = "eternal-aeon-relic-ledger" }]
+
+[[materials]]
+id = "offering-eternal-aeon-0"
+name = "终页封签"
+role = "普通物品"
+description = "只封存此次神性用途与原债的普通纸封签；献祭须另查指向，不能以买到物品冒充取得授权。"
+pathway = "eternal-aeon"
+sequence = 0
+price_pence = 360
+shelf_life_days = 0
+channels = [{ "kind" = "黑市交易", "target" = "trier" }, { "kind" = "遗迹项目", "target" = "eternal-aeon-relic-ledger" }]
+
+[[materials]]
+id = "eternal-aeon-substance-9"
+name = "永劫者原生成分·序列9实体甲"
+role = "主材料"
+description = "原创有限资源登记：初始由宿命之环持有，隔离者监督原主自愿剥离；只由本包唯一交接项目转移一次。序列一甲乙丙与唯一性分别具名，不是祭品、复制件或受赐者死亡掉落。正式形态待核。"
+pathway = "eternal-aeon"
+sequence = 9
+price_pence = 0
+shelf_life_days = 0
+pollution = { "宿命之环" = 5 }
+channels = [{ "kind" = "遗迹项目", "target" = "eternal-aeon-resource-transfer" }]
+
+[[materials]]
+id = "eternal-aeon-substance-8"
+name = "永劫者原生成分·序列8实体甲"
+role = "主材料"
+description = "原创有限资源登记：初始由宿命之环持有，隔离者监督原主自愿剥离；只由本包唯一交接项目转移一次。序列一甲乙丙与唯一性分别具名，不是祭品、复制件或受赐者死亡掉落。正式形态待核。"
+pathway = "eternal-aeon"
+sequence = 8
+price_pence = 0
+shelf_life_days = 0
+pollution = { "宿命之环" = 5 }
+channels = [{ "kind" = "遗迹项目", "target" = "eternal-aeon-resource-transfer" }]
+
+[[materials]]
+id = "eternal-aeon-substance-7"
+name = "永劫者原生成分·序列7实体甲"
+role = "主材料"
+description = "原创有限资源登记：初始由宿命之环持有，隔离者监督原主自愿剥离；只由本包唯一交接项目转移一次。序列一甲乙丙与唯一性分别具名，不是祭品、复制件或受赐者死亡掉落。正式形态待核。"
+pathway = "eternal-aeon"
+sequence = 7
+price_pence = 0
+shelf_life_days = 0
+pollution = { "宿命之环" = 5 }
+channels = [{ "kind" = "遗迹项目", "target" = "eternal-aeon-resource-transfer" }]
+
+[[materials]]
+id = "eternal-aeon-substance-6"
+name = "永劫者原生成分·序列6实体甲"
+role = "主材料"
+description = "原创有限资源登记：初始由宿命之环持有，隔离者监督原主自愿剥离；只由本包唯一交接项目转移一次。序列一甲乙丙与唯一性分别具名，不是祭品、复制件或受赐者死亡掉落。正式形态待核。"
+pathway = "eternal-aeon"
+sequence = 6
+price_pence = 0
+shelf_life_days = 0
+pollution = { "宿命之环" = 5 }
+channels = [{ "kind" = "遗迹项目", "target" = "eternal-aeon-resource-transfer" }]
+
+[[materials]]
+id = "eternal-aeon-substance-5"
+name = "永劫者原生成分·序列5实体甲"
+role = "主材料"
+description = "原创有限资源登记：初始由宿命之环持有，隔离者监督原主自愿剥离；只由本包唯一交接项目转移一次。序列一甲乙丙与唯一性分别具名，不是祭品、复制件或受赐者死亡掉落。正式形态待核。"
+pathway = "eternal-aeon"
+sequence = 5
+price_pence = 0
+shelf_life_days = 0
+pollution = { "宿命之环" = 5 }
+channels = [{ "kind" = "遗迹项目", "target" = "eternal-aeon-resource-transfer" }]
+
+[[materials]]
+id = "eternal-aeon-substance-4"
+name = "永劫者原生成分·序列4实体甲"
+role = "主材料"
+description = "原创有限资源登记：初始由宿命之环持有，隔离者监督原主自愿剥离；只由本包唯一交接项目转移一次。序列一甲乙丙与唯一性分别具名，不是祭品、复制件或受赐者死亡掉落。正式形态待核。"
+pathway = "eternal-aeon"
+sequence = 4
+price_pence = 0
+shelf_life_days = 0
+pollution = { "宿命之环" = 15 }
+channels = [{ "kind" = "遗迹项目", "target" = "eternal-aeon-resource-transfer" }]
+
+[[materials]]
+id = "eternal-aeon-substance-3"
+name = "永劫者原生成分·序列3实体甲"
+role = "主材料"
+description = "原创有限资源登记：初始由宿命之环持有，隔离者监督原主自愿剥离；只由本包唯一交接项目转移一次。序列一甲乙丙与唯一性分别具名，不是祭品、复制件或受赐者死亡掉落。正式形态待核。"
+pathway = "eternal-aeon"
+sequence = 3
+price_pence = 0
+shelf_life_days = 0
+pollution = { "宿命之环" = 15 }
+channels = [{ "kind" = "遗迹项目", "target" = "eternal-aeon-resource-transfer" }]
+
+[[materials]]
+id = "eternal-aeon-substance-2"
+name = "永劫者原生成分·序列2实体甲"
+role = "主材料"
+description = "原创有限资源登记：初始由宿命之环持有，隔离者监督原主自愿剥离；只由本包唯一交接项目转移一次。序列一甲乙丙与唯一性分别具名，不是祭品、复制件或受赐者死亡掉落。正式形态待核。"
+pathway = "eternal-aeon"
+sequence = 2
+price_pence = 0
+shelf_life_days = 0
+pollution = { "宿命之环" = 15 }
+channels = [{ "kind" = "遗迹项目", "target" = "eternal-aeon-resource-transfer" }]
+
+[[materials]]
+id = "eternal-aeon-substance-1"
+name = "永劫者原生成分·序列1实体甲"
+role = "主材料"
+description = "原创有限资源登记：初始由宿命之环持有，隔离者监督原主自愿剥离；只由本包唯一交接项目转移一次。序列一甲乙丙与唯一性分别具名，不是祭品、复制件或受赐者死亡掉落。正式形态待核。"
+pathway = "eternal-aeon"
+sequence = 1
+price_pence = 0
+shelf_life_days = 0
+pollution = { "宿命之环" = 15 }
+channels = [{ "kind" = "遗迹项目", "target" = "eternal-aeon-resource-transfer" }]
+
+[[materials]]
+id = "eternal-aeon-substance-1-second"
+name = "永劫者原生成分·序列1实体乙"
+role = "主材料"
+description = "原创有限资源登记：初始由宿命之环持有，隔离者监督原主自愿剥离；只由本包唯一交接项目转移一次。序列一甲乙丙与唯一性分别具名，不是祭品、复制件或受赐者死亡掉落。正式形态待核。"
+pathway = "eternal-aeon"
+sequence = 1
+price_pence = 0
+shelf_life_days = 0
+pollution = { "宿命之环" = 15 }
+channels = [{ "kind" = "遗迹项目", "target" = "eternal-aeon-resource-transfer" }]
+
+[[materials]]
+id = "eternal-aeon-substance-1-third"
+name = "永劫者原生成分·序列1实体丙"
+role = "主材料"
+description = "原创有限资源登记：初始由宿命之环持有，隔离者监督原主自愿剥离；只由本包唯一交接项目转移一次。序列一甲乙丙与唯一性分别具名，不是祭品、复制件或受赐者死亡掉落。正式形态待核。"
+pathway = "eternal-aeon"
+sequence = 1
+price_pence = 0
+shelf_life_days = 0
+pollution = { "宿命之环" = 15 }
+channels = [{ "kind" = "遗迹项目", "target" = "eternal-aeon-resource-transfer" }]
+
+[[materials]]
+id = "eternal-aeon-uniqueness"
+name = "永劫者唯一性"
+role = "主材料"
+description = "原创有限资源登记：初始由宿命之环持有，隔离者监督原主自愿剥离；只由本包唯一交接项目转移一次。序列一甲乙丙与唯一性分别具名，不是祭品、复制件或受赐者死亡掉落。正式形态待核。"
+pathway = "eternal-aeon"
+sequence = 0
+price_pence = 0
+shelf_life_days = 0
+pollution = { "宿命之环" = 15 }
+channels = [{ "kind" = "遗迹项目", "target" = "eternal-aeon-resource-transfer" }]
+
+[[formulas]]
+id = "eternal-aeon-9"
+pathway = "eternal-aeon"
+sequence = 9
+kind = "授权规程"
+main = { "offering-eternal-aeon-9" = 1 }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-ring-contacts" }, { "kind" = "黑市交易", "target" = "trier" }, { "kind" = "遗迹项目", "target" = "eternal-aeon-relic-ledger" }]
+note = "原创授权规程：目标9阶舞蹈家，提供者宿命之环，原生成分永劫者；main仅为普通祭品，不是魔药。请求前确认当前通道、供能容量、借命返还对象及到期日。每三十日核对一笔既有命运债并履行一天义务，补救窗口三日；主动毁约可能立即撤回。失败损失实际祭品并保留旧授权，覆盖人格的风险不得隐去。低阶默认一日授予；不能仅凭听见声音认定对方身份。"
+
+[[formulas]]
+id = "eternal-aeon-8"
+pathway = "eternal-aeon"
+sequence = 8
+kind = "授权规程"
+main = { "offering-eternal-aeon-8" = 1 }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-ring-contacts" }, { "kind" = "黑市交易", "target" = "trier" }, { "kind" = "遗迹项目", "target" = "eternal-aeon-relic-ledger" }]
+note = "原创授权规程：目标8阶托钵僧侣，提供者宿命之环，原生成分永劫者；main仅为普通祭品，不是魔药。请求前确认当前通道、供能容量、借命返还对象及到期日。每三十日核对一笔既有命运债并履行一天义务，补救窗口三日；主动毁约可能立即撤回。失败损失实际祭品并保留旧授权，覆盖人格的风险不得隐去。低阶默认一日授予；不能仅凭听见声音认定对方身份。"
+
+[[formulas]]
+id = "eternal-aeon-7"
+pathway = "eternal-aeon"
+sequence = 7
+kind = "授权规程"
+main = { "offering-eternal-aeon-7" = 1 }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-ring-contacts" }, { "kind" = "黑市交易", "target" = "trier" }, { "kind" = "遗迹项目", "target" = "eternal-aeon-relic-ledger" }]
+note = "原创授权规程：目标7阶受契之人，提供者宿命之环，原生成分永劫者；main仅为普通祭品，不是魔药。请求前确认当前通道、供能容量、借命返还对象及到期日。每三十日核对一笔既有命运债并履行一天义务，补救窗口三日；主动毁约可能立即撤回。失败损失实际祭品并保留旧授权，覆盖人格的风险不得隐去。低阶默认一日授予；不能仅凭听见声音认定对方身份。"
+
+[[formulas]]
+id = "eternal-aeon-6"
+pathway = "eternal-aeon"
+sequence = 6
+kind = "授权规程"
+main = { "offering-eternal-aeon-6" = 1 }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-ring-contacts" }, { "kind" = "黑市交易", "target" = "trier" }, { "kind" = "遗迹项目", "target" = "eternal-aeon-relic-ledger" }]
+note = "原创授权规程：目标6阶苦修士，提供者宿命之环，原生成分永劫者；main仅为普通祭品，不是魔药。请求前确认当前通道、供能容量、借命返还对象及到期日。每三十日核对一笔既有命运债并履行一天义务，补救窗口三日；主动毁约可能立即撤回。失败损失实际祭品并保留旧授权，覆盖人格的风险不得隐去。低阶默认一日授予；不能仅凭听见声音认定对方身份。"
+
+[[formulas]]
+id = "eternal-aeon-5"
+pathway = "eternal-aeon"
+sequence = 5
+kind = "授权规程"
+main = { "offering-eternal-aeon-5" = 1 }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-ring-contacts" }, { "kind" = "黑市交易", "target" = "trier" }, { "kind" = "遗迹项目", "target" = "eternal-aeon-relic-ledger" }]
+note = "原创授权规程：目标5阶猎命师，提供者宿命之环，原生成分永劫者；main仅为普通祭品，不是魔药。请求前确认当前通道、供能容量、借命返还对象及到期日。每三十日核对一笔既有命运债并履行一天义务，补救窗口三日；主动毁约可能立即撤回。失败损失实际祭品并保留旧授权，覆盖人格的风险不得隐去。须先完成所引程序项目；程序不消费main，最后请求时仅献祭一次。"
+ritual = "eternal-aeon-5-ritual"
+
+[[formulas]]
+id = "eternal-aeon-4"
+pathway = "eternal-aeon"
+sequence = 4
+kind = "授权规程"
+main = { "offering-eternal-aeon-4" = 1 }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-ring-contacts" }, { "kind" = "黑市交易", "target" = "trier" }, { "kind" = "遗迹项目", "target" = "eternal-aeon-relic-ledger" }]
+note = "原创授权规程：目标4阶环中人，提供者宿命之环，原生成分永劫者；main仅为普通祭品，不是魔药。请求前确认当前通道、供能容量、借命返还对象及到期日。每三十日核对一笔既有命运债并履行一天义务，补救窗口三日；主动毁约可能立即撤回。失败损失实际祭品并保留旧授权，覆盖人格的风险不得隐去。须先完成所引程序项目；程序不消费main，最后请求时仅献祭一次。"
+ritual = "eternal-aeon-4-ritual"
+
+[[formulas]]
+id = "eternal-aeon-3"
+pathway = "eternal-aeon"
+sequence = 3
+kind = "授权规程"
+main = { "offering-eternal-aeon-3" = 1 }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-ring-contacts" }, { "kind" = "黑市交易", "target" = "trier" }, { "kind" = "遗迹项目", "target" = "eternal-aeon-relic-ledger" }]
+note = "原创授权规程：目标3阶受难者，提供者宿命之环，原生成分永劫者；main仅为普通祭品，不是魔药。请求前确认当前通道、供能容量、借命返还对象及到期日。每三十日核对一笔既有命运债并履行一天义务，补救窗口三日；主动毁约可能立即撤回。失败损失实际祭品并保留旧授权，覆盖人格的风险不得隐去。须先完成所引程序项目；程序不消费main，最后请求时仅献祭一次。"
+ritual = "eternal-aeon-3-ritual"
+
+[[formulas]]
+id = "eternal-aeon-2"
+pathway = "eternal-aeon"
+sequence = 2
+kind = "授权规程"
+main = { "offering-eternal-aeon-2" = 1 }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-ring-contacts" }, { "kind" = "黑市交易", "target" = "trier" }, { "kind" = "遗迹项目", "target" = "eternal-aeon-relic-ledger" }]
+note = "原创授权规程：目标2阶罪人，提供者宿命之环，原生成分永劫者；main仅为普通祭品，不是魔药。请求前确认当前通道、供能容量、借命返还对象及到期日。每三十日核对一笔既有命运债并履行一天义务，补救窗口三日；主动毁约可能立即撤回。失败损失实际祭品并保留旧授权，覆盖人格的风险不得隐去。须先完成所引程序项目；程序不消费main，最后请求时仅献祭一次。"
+ritual = "eternal-aeon-2-ritual"
+
+[[formulas]]
+id = "eternal-aeon-1"
+pathway = "eternal-aeon"
+sequence = 1
+kind = "授权规程"
+main = { "offering-eternal-aeon-1" = 1 }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-ring-contacts" }, { "kind" = "黑市交易", "target" = "trier" }, { "kind" = "遗迹项目", "target" = "eternal-aeon-relic-ledger" }]
+note = "原创授权规程：目标1阶救赎天使，提供者宿命之环，原生成分永劫者；main仅为普通祭品，不是魔药。请求前确认当前通道、供能容量、借命返还对象及到期日。每三十日核对一笔既有命运债并履行一天义务，补救窗口三日；主动毁约可能立即撤回。失败损失实际祭品并保留旧授权，覆盖人格的风险不得隐去。须先完成所引程序项目；程序不消费main，最后请求时仅献祭一次。"
+ritual = "eternal-aeon-1-ritual"
+
+[[formulas]]
+id = "eternal-aeon-0"
+pathway = "eternal-aeon"
+sequence = 0
+kind = "授权规程"
+main = { "offering-eternal-aeon-0" = 1 }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-ring-contacts" }, { "kind" = "黑市交易", "target" = "trier" }, { "kind" = "遗迹项目", "target" = "eternal-aeon-relic-ledger" }]
+note = "原创授权规程：目标0阶永劫者，提供者宿命之环，原生成分永劫者；main仅为普通祭品，不是魔药。请求前确认当前通道、供能容量、借命返还对象及到期日。每三十日核对一笔既有命运债并履行一天义务，补救窗口三日；主动毁约可能立即撤回。失败损失实际祭品并保留旧授权，覆盖人格的风险不得隐去。须先完成所引程序项目；程序不消费main，最后请求时仅献祭一次。零阶须提供者承诺、唯一性供能及专门通道，一日一次；到期退回原持续层，不得作为独立成神或复制物质。"
+ritual = "eternal-aeon-endgame"
+
+[[compatibilities]]
+a = "eternal-aeon"
+b = "wheel-of-fortune"
+relation = "资料支持兼容"
+note = "依第十八篇兼容例外表；仅指恩赐并存，不等于实体相邻、源质兼容或免除提供者控制。门不自动继承。"
+
+[[compatibilities]]
+a = "eternal-aeon"
+b = "fool"
+relation = "资料支持兼容"
+note = "依第十八篇兼容例外表；仅指恩赐并存，不等于实体相邻、源质兼容或免除提供者控制。门不自动继承。"
+
+[[compatibilities]]
+a = "eternal-aeon"
+b = "error"
+relation = "资料支持兼容"
+note = "依第十八篇兼容例外表；仅指恩赐并存，不等于实体相邻、源质兼容或免除提供者控制。门不自动继承。"
+
+[[compatibilities]]
+a = "eternal-aeon"
+b = "demoness"
+relation = "资料支持兼容"
+note = "依第十八篇兼容例外表；仅指恩赐并存，不等于实体相邻、源质兼容或免除提供者控制。门不自动继承。"
+
+[[compatibilities]]
+a = "eternal-aeon"
+b = "red-priest"
+relation = "资料支持兼容"
+note = "依第十八篇兼容例外表；仅指恩赐并存，不等于实体相邻、源质兼容或免除提供者控制。门不自动继承。"
+
+[[compatibilities]]
+a = "eternal-aeon"
+b = "darkness"
+relation = "资料支持兼容"
+note = "依第十八篇兼容例外表；仅指恩赐并存，不等于实体相邻、源质兼容或免除提供者控制。门不自动继承。"
+
+[[compatibilities]]
+a = "eternal-aeon"
+b = "death"
+relation = "资料支持兼容"
+note = "依第十八篇兼容例外表；仅指恩赐并存，不等于实体相邻、源质兼容或免除提供者控制。门不自动继承。"
+
+[[compatibilities]]
+a = "eternal-aeon"
+b = "twilight-giant"
+relation = "资料支持兼容"
+note = "依第十八篇兼容例外表；仅指恩赐并存，不等于实体相邻、源质兼容或免除提供者控制。门不自动继承。"
+
+[[compatibilities]]
+a = "eternal-aeon"
+b = "eternal-edict"
+relation = "资料支持兼容"
+note = "依第十八篇兼容例外表；仅指恩赐并存，不等于实体相邻、源质兼容或免除提供者控制。门不自动继承。该体系由后续批次落地，保留合同指定编号，不伪建占位途径。"
+
+[[compatibilities]]
+a = "eternal-aeon"
+b = "second-law"
+relation = "资料支持兼容"
+note = "依第十八篇兼容例外表；仅指恩赐并存，不等于实体相邻、源质兼容或免除提供者控制。门不自动继承。该体系由后续批次落地，保留合同指定编号，不伪建占位途径。"
+
+[[events]]
+id = "eternal-aeon-9-p1"
+title = "散场后的第七拍"
+text = "临时舞台下，搬运工说你昨夜已经跳过同一支舞。观众等着最后一拍，身体却想自行继续，后台的镜子比你慢了一次眨眼。你已答应如实说明来源与代价；现在正有人等你兑现，沉默也会被当作一种回答。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 9
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 9, "abilities_any" = ["舞蹈灵性引导"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "向观众报出姓名并亲自停下舞步"
+requires = { "abilities_any" = ["舞蹈灵性引导"] }
+cost = { "spirituality" = 4, "life" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "意志" = 8 } }
+facts = [{ "tags" = ["表演", "确认自我"], "cluster" = "永劫9阶：散场后的第七拍", "position" = "主导", "contexts" = ["来源已核对", "承担实际代价"] }]
+risk = "动作已实际开始；即使未能完成处置，所付成本和原有责任也不撤销。"
+success = { "text" = "见证者确认了这次有边界的行动，记录仍指向原来的对象。借来的呼应没有替你取消已经发生的后果。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-ring-contacts" = 1 } }] }
+failure = { "text" = "处置没能完成，但你已执行的行动和留下的记录仍成立。呼应逼近耳边，你决定保留证据，接受这次真实的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 35 } }] }
+
+[[events.choices]]
+text = "留下实际舞步与镜中呼应的对照记录"
+cost = { "cash" = 6 }
+facts = [{ "tags" = ["观察", "记录"], "cluster" = "永劫9阶：散场后的第七拍", "position" = "参与", "contexts" = ["真实角色压力"] }]
+success = { "text" = "你当面拒绝了被许诺的捷径，也说明了自己保留的边界。见证人留下这次决定，尚未结清的责任仍需要之后处理。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "隐去真实代价并违背先前的告知约定"
+risk = "对方将依据你明知失实的说明作决定，已承诺的告知义务就此被破坏。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "永劫9阶：散场后的第七拍", "position" = "主导" }]
+success = { "text" = "对方信了你删改过的说法，错误预期已经形成。提供者的声音赞同这次省略，你却越来越难辨认自己的原话。", "effects" = [{ "stats" = { "失控负荷" = 90, "人性" = -2 }, "pollution" = { "宿命之环" = 1 }, "faction_trust" = { "faction-ring-contacts" = -2 } }] }
+
+[[events.choices]]
+text = "先说明自己的限度再请求暂停处理"
+success = { "text" = "你把尚未解决的部分告知当事人，在对方知情后停下。原来的问题仍在，但今天没有新增借用，也没有虚构完成的成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-9-p2"
+title = "陌生人的领舞"
+text = "一位同行准确说出你未学过的舞步，邀你把最后一拍交给他。旁边的学徒正在模仿，谁先转身，谁就会成为今晚的引导者。你已答应如实说明来源与代价；现在正有人等你兑现，沉默也会被当作一种回答。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 9
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 9, "abilities_any" = ["舞蹈灵性引导"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "保留自己的节律引导学徒退出圆圈"
+requires = { "abilities_any" = ["舞蹈灵性引导"] }
+cost = { "spirituality" = 4, "life" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "意志" = 8 } }
+facts = [{ "tags" = ["表演", "确认自我"], "cluster" = "永劫9阶：陌生人的领舞", "position" = "主导", "contexts" = ["来源已核对", "承担实际代价"] }]
+risk = "动作已实际开始；即使未能完成处置，所付成本和原有责任也不撤销。"
+success = { "text" = "见证者确认了这次有边界的行动，记录仍指向原来的对象。借来的呼应没有替你取消已经发生的后果。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-ring-contacts" = 1 } }] }
+failure = { "text" = "处置没能完成，但你已执行的行动和留下的记录仍成立。呼应逼近耳边，你决定保留证据，接受这次真实的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 35 } }] }
+
+[[events.choices]]
+text = "观察同行的呼应并记录不同之处"
+cost = { "cash" = 6 }
+facts = [{ "tags" = ["观察", "记录"], "cluster" = "永劫9阶：陌生人的领舞", "position" = "参与", "contexts" = ["真实角色压力"] }]
+success = { "text" = "你当面拒绝了被许诺的捷径，也说明了自己保留的边界。见证人留下这次决定，尚未结清的责任仍需要之后处理。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "隐去真实代价并违背先前的告知约定"
+risk = "对方将依据你明知失实的说明作决定，已承诺的告知义务就此被破坏。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "永劫9阶：陌生人的领舞", "position" = "主导" }]
+success = { "text" = "对方信了你删改过的说法，错误预期已经形成。提供者的声音赞同这次省略，你却越来越难辨认自己的原话。", "effects" = [{ "stats" = { "失控负荷" = 90, "人性" = -2 }, "pollution" = { "宿命之环" = 1 }, "faction_trust" = { "faction-ring-contacts" = -2 } }] }
+
+[[events.choices]]
+text = "先说明自己的限度再请求暂停处理"
+success = { "text" = "你把尚未解决的部分告知当事人，在对方知情后停下。原来的问题仍在，但今天没有新增借用，也没有虚构完成的成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-9-p3"
+title = "落单的观众"
+text = "散场后，一位观众仍按着你的节拍抬手。他记得自己的名字，却说每次停下都听见掌声；你曾答应带他走到灯火明亮的路口。你已答应如实说明来源与代价；现在正有人等你兑现，沉默也会被当作一种回答。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 9
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 9, "abilities_any" = ["舞蹈灵性引导"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "用自己的节律陪观众走出最后一拍"
+requires = { "abilities_any" = ["舞蹈灵性引导"] }
+cost = { "spirituality" = 4, "life" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "意志" = 8 } }
+facts = [{ "tags" = ["表演", "确认自我"], "cluster" = "永劫9阶：落单的观众", "position" = "主导", "contexts" = ["来源已核对", "承担实际代价"] }]
+risk = "动作已实际开始；即使未能完成处置，所付成本和原有责任也不撤销。"
+success = { "text" = "见证者确认了这次有边界的行动，记录仍指向原来的对象。借来的呼应没有替你取消已经发生的后果。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-ring-contacts" = 1 } }] }
+failure = { "text" = "处置没能完成，但你已执行的行动和留下的记录仍成立。呼应逼近耳边，你决定保留证据，接受这次真实的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 35 } }] }
+
+[[events.choices]]
+text = "核对观众记忆并记录掌声出现的位置"
+cost = { "cash" = 6 }
+facts = [{ "tags" = ["观察", "记录"], "cluster" = "永劫9阶：落单的观众", "position" = "参与", "contexts" = ["真实角色压力"] }]
+success = { "text" = "你当面拒绝了被许诺的捷径，也说明了自己保留的边界。见证人留下这次决定，尚未结清的责任仍需要之后处理。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "隐去真实代价并违背先前的告知约定"
+risk = "对方将依据你明知失实的说明作决定，已承诺的告知义务就此被破坏。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "永劫9阶：落单的观众", "position" = "主导" }]
+success = { "text" = "对方信了你删改过的说法，错误预期已经形成。提供者的声音赞同这次省略，你却越来越难辨认自己的原话。", "effects" = [{ "stats" = { "失控负荷" = 90, "人性" = -2 }, "pollution" = { "宿命之环" = 1 }, "faction_trust" = { "faction-ring-contacts" = -2 } }] }
+
+[[events.choices]]
+text = "先说明自己的限度再请求暂停处理"
+success = { "text" = "你把尚未解决的部分告知当事人，在对方知情后停下。原来的问题仍在，但今天没有新增借用，也没有虚构完成的成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-8-p1"
+title = "最后一碗热汤"
+text = "步行送信的路上只剩一碗热汤，同伴的手已冷得握不住碗。催促你赶路的声音宣称饥饿只是软弱，路标却显示还有一段山坡。你已答应如实说明来源与代价；现在正有人等你兑现，沉默也会被当作一种回答。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 8
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 8, "abilities_any" = ["托钵耐受"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "辨认自身极限并耐受这一段饥寒"
+requires = { "abilities_any" = ["托钵耐受"] }
+cost = { "spirituality" = 4, "life" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "意志" = 8 } }
+facts = [{ "tags" = ["承受痛苦", "确认自我"], "cluster" = "永劫8阶：最后一碗热汤", "position" = "主导", "contexts" = ["来源已核对", "承担实际代价"] }]
+risk = "动作已实际开始；即使未能完成处置，所付成本和原有责任也不撤销。"
+success = { "text" = "见证者确认了这次有边界的行动，记录仍指向原来的对象。借来的呼应没有替你取消已经发生的后果。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-ring-contacts" = 1 } }] }
+failure = { "text" = "处置没能完成，但你已执行的行动和留下的记录仍成立。呼应逼近耳边，你决定保留证据，接受这次真实的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 35 } }] }
+
+[[events.choices]]
+text = "拒绝独吞热汤并记清实际剩余口粮"
+cost = { "cash" = 6 }
+facts = [{ "tags" = ["克制欲望", "记录"], "cluster" = "永劫8阶：最后一碗热汤", "position" = "参与", "contexts" = ["真实角色压力"] }]
+success = { "text" = "你当面拒绝了被许诺的捷径，也说明了自己保留的边界。见证人留下这次决定，尚未结清的责任仍需要之后处理。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "隐去真实代价并违背先前的告知约定"
+risk = "对方将依据你明知失实的说明作决定，已承诺的告知义务就此被破坏。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "永劫8阶：最后一碗热汤", "position" = "主导" }]
+success = { "text" = "对方信了你删改过的说法，错误预期已经形成。提供者的声音赞同这次省略，你却越来越难辨认自己的原话。", "effects" = [{ "stats" = { "失控负荷" = 90, "人性" = -2 }, "pollution" = { "宿命之环" = 1 }, "faction_trust" = { "faction-ring-contacts" = -2 } }] }
+
+[[events.choices]]
+text = "先说明自己的限度再请求暂停处理"
+success = { "text" = "你把尚未解决的部分告知当事人，在对方知情后停下。原来的问题仍在，但今天没有新增借用，也没有虚构完成的成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-8-p2"
+title = "被赞颂的空钵"
+text = "施舍者愿意支付报酬，条件是你当众证明三日不需饮食。你的钵底已经空了，同行者记得昨夜你曾因饥饿醒来，声音却要你否认。你已答应如实说明来源与代价；现在正有人等你兑现，沉默也会被当作一种回答。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 8
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 8, "abilities_any" = ["托钵耐受"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "承认饥饿并耐受走到既定歇脚点"
+requires = { "abilities_any" = ["托钵耐受"] }
+cost = { "spirituality" = 4, "life" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "意志" = 8 } }
+facts = [{ "tags" = ["承受痛苦", "确认自我"], "cluster" = "永劫8阶：被赞颂的空钵", "position" = "主导", "contexts" = ["来源已核对", "承担实际代价"] }]
+risk = "动作已实际开始；即使未能完成处置，所付成本和原有责任也不撤销。"
+success = { "text" = "见证者确认了这次有边界的行动，记录仍指向原来的对象。借来的呼应没有替你取消已经发生的后果。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-ring-contacts" = 1 } }] }
+failure = { "text" = "处置没能完成，但你已执行的行动和留下的记录仍成立。呼应逼近耳边，你决定保留证据，接受这次真实的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 35 } }] }
+
+[[events.choices]]
+text = "克制表演无伤苦行的冲动并登记消耗"
+cost = { "cash" = 6 }
+facts = [{ "tags" = ["克制欲望", "记录"], "cluster" = "永劫8阶：被赞颂的空钵", "position" = "参与", "contexts" = ["真实角色压力"] }]
+success = { "text" = "你当面拒绝了被许诺的捷径，也说明了自己保留的边界。见证人留下这次决定，尚未结清的责任仍需要之后处理。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "隐去真实代价并违背先前的告知约定"
+risk = "对方将依据你明知失实的说明作决定，已承诺的告知义务就此被破坏。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "永劫8阶：被赞颂的空钵", "position" = "主导" }]
+success = { "text" = "对方信了你删改过的说法，错误预期已经形成。提供者的声音赞同这次省略，你却越来越难辨认自己的原话。", "effects" = [{ "stats" = { "失控负荷" = 90, "人性" = -2 }, "pollution" = { "宿命之环" = 1 }, "faction_trust" = { "faction-ring-contacts" = -2 } }] }
+
+[[events.choices]]
+text = "先说明自己的限度再请求暂停处理"
+success = { "text" = "你把尚未解决的部分告知当事人，在对方知情后停下。原来的问题仍在，但今天没有新增借用，也没有虚构完成的成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-8-p3"
+title = "旧路上的病人"
+text = "送信的同行者途中病倒，原定歇脚点就在下一段路。提供者的呼应催你抛下负累，病人却记得你承诺让所有人知道真实余粮。你已答应如实说明来源与代价；现在正有人等你兑现，沉默也会被当作一种回答。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 8
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 8, "abilities_any" = ["托钵耐受"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "保留归程判断并承受护送的疲惫"
+requires = { "abilities_any" = ["托钵耐受"] }
+cost = { "spirituality" = 4, "life" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "意志" = 8 } }
+facts = [{ "tags" = ["承受痛苦", "确认自我"], "cluster" = "永劫8阶：旧路上的病人", "position" = "主导", "contexts" = ["来源已核对", "承担实际代价"] }]
+risk = "动作已实际开始；即使未能完成处置，所付成本和原有责任也不撤销。"
+success = { "text" = "见证者确认了这次有边界的行动，记录仍指向原来的对象。借来的呼应没有替你取消已经发生的后果。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-ring-contacts" = 1 } }] }
+failure = { "text" = "处置没能完成，但你已执行的行动和留下的记录仍成立。呼应逼近耳边，你决定保留证据，接受这次真实的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 35 } }] }
+
+[[events.choices]]
+text = "拒绝侵占病人口粮并记录中止的路程"
+cost = { "cash" = 6 }
+facts = [{ "tags" = ["克制欲望", "记录"], "cluster" = "永劫8阶：旧路上的病人", "position" = "参与", "contexts" = ["真实角色压力"] }]
+success = { "text" = "你当面拒绝了被许诺的捷径，也说明了自己保留的边界。见证人留下这次决定，尚未结清的责任仍需要之后处理。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "隐去真实代价并违背先前的告知约定"
+risk = "对方将依据你明知失实的说明作决定，已承诺的告知义务就此被破坏。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "永劫8阶：旧路上的病人", "position" = "主导" }]
+success = { "text" = "对方信了你删改过的说法，错误预期已经形成。提供者的声音赞同这次省略，你却越来越难辨认自己的原话。", "effects" = [{ "stats" = { "失控负荷" = 90, "人性" = -2 }, "pollution" = { "宿命之环" = 1 }, "faction_trust" = { "faction-ring-contacts" = -2 } }] }
+
+[[events.choices]]
+text = "先说明自己的限度再请求暂停处理"
+success = { "text" = "你把尚未解决的部分告知当事人，在对方知情后停下。原来的问题仍在，但今天没有新增借用，也没有虚构完成的成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-7-p1"
+title = "只照门槛的眼睛"
+text = "契约媒介回应了一只灵界小生物的感知。它只肯辨认门槛内的动静，雇主却希望借此搜遍整幢楼；纸上还空着返还的时刻。你已答应如实说明来源与代价；现在正有人等你兑现，沉默也会被当作一种回答。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 7
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 7, "abilities_any" = ["契约借能"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "与真实回应者约定借能边界并记档"
+requires = { "abilities_any" = ["契约借能"] }
+cost = { "spirituality" = 4, "life" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "意志" = 8 } }
+facts = [{ "tags" = ["立约", "记录"], "cluster" = "永劫7阶：只照门槛的眼睛", "position" = "主导", "contexts" = ["来源已核对", "承担实际代价"] }]
+risk = "动作已实际开始；即使未能完成处置，所付成本和原有责任也不撤销。"
+success = { "text" = "见证者确认了这次有边界的行动，记录仍指向原来的对象。借来的呼应没有替你取消已经发生的后果。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-ring-contacts" = 1 } }] }
+failure = { "text" = "处置没能完成，但你已执行的行动和留下的记录仍成立。呼应逼近耳边，你决定保留证据，接受这次真实的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 35 } }] }
+
+[[events.choices]]
+text = "拒绝扩大搜索并保留自己的停用决定"
+cost = { "cash" = 6 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "cluster" = "永劫7阶：只照门槛的眼睛", "position" = "参与", "contexts" = ["真实角色压力"] }]
+success = { "text" = "你当面拒绝了被许诺的捷径，也说明了自己保留的边界。见证人留下这次决定，尚未结清的责任仍需要之后处理。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "隐去真实代价并违背先前的告知约定"
+risk = "对方将依据你明知失实的说明作决定，已承诺的告知义务就此被破坏。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "永劫7阶：只照门槛的眼睛", "position" = "主导" }]
+success = { "text" = "对方信了你删改过的说法，错误预期已经形成。提供者的声音赞同这次省略，你却越来越难辨认自己的原话。", "effects" = [{ "stats" = { "失控负荷" = 90, "人性" = -2 }, "pollution" = { "宿命之环" = 1 }, "faction_trust" = { "faction-ring-contacts" = -2 } }] }
+
+[[events.choices]]
+text = "先说明自己的限度再请求暂停处理"
+success = { "text" = "你把尚未解决的部分告知当事人，在对方知情后停下。原来的问题仍在，但今天没有新增借用，也没有虚构完成的成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-7-p2"
+title = "删去的小字"
+text = "委托人递来一份改写过的契纸，删掉了感知归还后的记忆空白。媒介里的声音愿意多借一项本领，但要你以全部姓名作抵押。你已答应如实说明来源与代价；现在正有人等你兑现，沉默也会被当作一种回答。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 7
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 7, "abilities_any" = ["契约借能"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "重订双方知情的借能契约并留副本"
+requires = { "abilities_any" = ["契约借能"] }
+cost = { "spirituality" = 4, "life" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "意志" = 8 } }
+facts = [{ "tags" = ["立约", "记录"], "cluster" = "永劫7阶：删去的小字", "position" = "主导", "contexts" = ["来源已核对", "承担实际代价"] }]
+risk = "动作已实际开始；即使未能完成处置，所付成本和原有责任也不撤销。"
+success = { "text" = "见证者确认了这次有边界的行动，记录仍指向原来的对象。借来的呼应没有替你取消已经发生的后果。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-ring-contacts" = 1 } }] }
+failure = { "text" = "处置没能完成，但你已执行的行动和留下的记录仍成立。呼应逼近耳边，你决定保留证据，接受这次真实的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 35 } }] }
+
+[[events.choices]]
+text = "拒绝抵押姓名并保留原有契约范围"
+cost = { "cash" = 6 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "cluster" = "永劫7阶：删去的小字", "position" = "参与", "contexts" = ["真实角色压力"] }]
+success = { "text" = "你当面拒绝了被许诺的捷径，也说明了自己保留的边界。见证人留下这次决定，尚未结清的责任仍需要之后处理。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "隐去真实代价并违背先前的告知约定"
+risk = "对方将依据你明知失实的说明作决定，已承诺的告知义务就此被破坏。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "永劫7阶：删去的小字", "position" = "主导" }]
+success = { "text" = "对方信了你删改过的说法，错误预期已经形成。提供者的声音赞同这次省略，你却越来越难辨认自己的原话。", "effects" = [{ "stats" = { "失控负荷" = 90, "人性" = -2 }, "pollution" = { "宿命之环" = 1 }, "faction_trust" = { "faction-ring-contacts" = -2 } }] }
+
+[[events.choices]]
+text = "先说明自己的限度再请求暂停处理"
+success = { "text" = "你把尚未解决的部分告知当事人，在对方知情后停下。原来的问题仍在，但今天没有新增借用，也没有虚构完成的成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-7-p3"
+title = "无人认领的契纸"
+text = "借来的感知在期限末尾仍有回声，签约对象正从媒介后要求答复。旁人建议把纸烧掉，你却还能指出它曾替你辨认的那扇门。你已答应如实说明来源与代价；现在正有人等你兑现，沉默也会被当作一种回答。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 7
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 7, "abilities_any" = ["契约借能"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "核对真实主体并订明返还步骤与期限"
+requires = { "abilities_any" = ["契约借能"] }
+cost = { "spirituality" = 4, "life" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "意志" = 8 } }
+facts = [{ "tags" = ["立约", "记录"], "cluster" = "永劫7阶：无人认领的契纸", "position" = "主导", "contexts" = ["来源已核对", "承担实际代价"] }]
+risk = "动作已实际开始；即使未能完成处置，所付成本和原有责任也不撤销。"
+success = { "text" = "见证者确认了这次有边界的行动，记录仍指向原来的对象。借来的呼应没有替你取消已经发生的后果。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-ring-contacts" = 1 } }] }
+failure = { "text" = "处置没能完成，但你已执行的行动和留下的记录仍成立。呼应逼近耳边，你决定保留证据，接受这次真实的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 35 } }] }
+
+[[events.choices]]
+text = "克制继续借看的冲动并承认自己的界限"
+cost = { "cash" = 6 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "cluster" = "永劫7阶：无人认领的契纸", "position" = "参与", "contexts" = ["真实角色压力"] }]
+success = { "text" = "你当面拒绝了被许诺的捷径，也说明了自己保留的边界。见证人留下这次决定，尚未结清的责任仍需要之后处理。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "隐去真实代价并违背先前的告知约定"
+risk = "对方将依据你明知失实的说明作决定，已承诺的告知义务就此被破坏。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "永劫7阶：无人认领的契纸", "position" = "主导" }]
+success = { "text" = "对方信了你删改过的说法，错误预期已经形成。提供者的声音赞同这次省略，你却越来越难辨认自己的原话。", "effects" = [{ "stats" = { "失控负荷" = 90, "人性" = -2 }, "pollution" = { "宿命之环" = 1 }, "faction_trust" = { "faction-ring-contacts" = -2 } }] }
+
+[[events.choices]]
+text = "先说明自己的限度再请求暂停处理"
+success = { "text" = "你把尚未解决的部分告知当事人，在对方知情后停下。原来的问题仍在，但今天没有新增借用，也没有虚构完成的成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-6-p1"
+title = "麻木的手"
+text = "为搬开堵门木架，你封存了手掌的痛觉。被困者说木刺已经扎入皮肤，耳边却有声音要你继续；门另一侧还有别的出口。你已答应如实说明来源与代价；现在正有人等你兑现，沉默也会被当作一种回答。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 6
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 6, "abilities_any" = ["苦修封存"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "记录真实伤口并承担撤离前的痛苦"
+requires = { "abilities_any" = ["苦修封存"] }
+cost = { "spirituality" = 8, "life" = 2 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "意志" = 8 } }
+facts = [{ "tags" = ["承受痛苦", "记录"], "cluster" = "永劫6阶：麻木的手", "position" = "主导", "contexts" = ["来源已核对", "承担实际代价"] }]
+risk = "动作已实际开始；即使未能完成处置，所付成本和原有责任也不撤销。"
+success = { "text" = "见证者确认了这次有边界的行动，记录仍指向原来的对象。借来的呼应没有替你取消已经发生的后果。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-ring-contacts" = 1 } }] }
+failure = { "text" = "处置没能完成，但你已执行的行动和留下的记录仍成立。呼应逼近耳边，你决定保留证据，接受这次真实的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 35 } }] }
+
+[[events.choices]]
+text = "拒绝继续封存并确认自己的撤离决定"
+cost = { "cash" = 6 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "cluster" = "永劫6阶：麻木的手", "position" = "参与", "contexts" = ["真实角色压力"] }]
+success = { "text" = "你当面拒绝了被许诺的捷径，也说明了自己保留的边界。见证人留下这次决定，尚未结清的责任仍需要之后处理。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "隐去真实代价并违背先前的告知约定"
+risk = "对方将依据你明知失实的说明作决定，已承诺的告知义务就此被破坏。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "永劫6阶：麻木的手", "position" = "主导" }]
+success = { "text" = "对方信了你删改过的说法，错误预期已经形成。提供者的声音赞同这次省略，你却越来越难辨认自己的原话。", "effects" = [{ "stats" = { "失控负荷" = 90, "人性" = -2 }, "pollution" = { "宿命之环" = 1 }, "faction_trust" = { "faction-ring-contacts" = -2 } }] }
+
+[[events.choices]]
+text = "先说明自己的限度再请求暂停处理"
+success = { "text" = "你把尚未解决的部分告知当事人，在对方知情后停下。原来的问题仍在，但今天没有新增借用，也没有虚构完成的成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-6-p2"
+title = "无人听见的誓言"
+text = "仪式主持者要你封存求救的念头，以证明苦修彻底。旁边的见证者已经备好解除记录，你记得自己只答应承受一个短暂片段。你已答应如实说明来源与代价；现在正有人等你兑现，沉默也会被当作一种回答。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 6
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 6, "abilities_any" = ["苦修封存"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "保留解除记录并承担约定的一段苦痛"
+requires = { "abilities_any" = ["苦修封存"] }
+cost = { "spirituality" = 8, "life" = 2 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "意志" = 8 } }
+facts = [{ "tags" = ["承受痛苦", "记录"], "cluster" = "永劫6阶：无人听见的誓言", "position" = "主导", "contexts" = ["来源已核对", "承担实际代价"] }]
+risk = "动作已实际开始；即使未能完成处置，所付成本和原有责任也不撤销。"
+success = { "text" = "见证者确认了这次有边界的行动，记录仍指向原来的对象。借来的呼应没有替你取消已经发生的后果。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-ring-contacts" = 1 } }] }
+failure = { "text" = "处置没能完成，但你已执行的行动和留下的记录仍成立。呼应逼近耳边，你决定保留证据，接受这次真实的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 35 } }] }
+
+[[events.choices]]
+text = "拒绝封存求救意愿并坚持自己的姓名"
+cost = { "cash" = 6 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "cluster" = "永劫6阶：无人听见的誓言", "position" = "参与", "contexts" = ["真实角色压力"] }]
+success = { "text" = "你当面拒绝了被许诺的捷径，也说明了自己保留的边界。见证人留下这次决定，尚未结清的责任仍需要之后处理。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "隐去真实代价并违背先前的告知约定"
+risk = "对方将依据你明知失实的说明作决定，已承诺的告知义务就此被破坏。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "永劫6阶：无人听见的誓言", "position" = "主导" }]
+success = { "text" = "对方信了你删改过的说法，错误预期已经形成。提供者的声音赞同这次省略，你却越来越难辨认自己的原话。", "effects" = [{ "stats" = { "失控负荷" = 90, "人性" = -2 }, "pollution" = { "宿命之环" = 1 }, "faction_trust" = { "faction-ring-contacts" = -2 } }] }
+
+[[events.choices]]
+text = "先说明自己的限度再请求暂停处理"
+success = { "text" = "你把尚未解决的部分告知当事人，在对方知情后停下。原来的问题仍在，但今天没有新增借用，也没有虚构完成的成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-6-p3"
+title = "迟来的疼痛"
+text = "封存结束后，原来没有察觉的疼痛逐一回来。等待交接的人想把这写成你从未受伤，提供者的呼应也要求你继续保持沉默。你已答应如实说明来源与代价；现在正有人等你兑现，沉默也会被当作一种回答。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 6
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 6, "abilities_any" = ["苦修封存"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "记下伤害原貌并承受感受恢复的代价"
+requires = { "abilities_any" = ["苦修封存"] }
+cost = { "spirituality" = 8, "life" = 2 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40, "ability_bonus" = { "意志" = 8 } }
+facts = [{ "tags" = ["承受痛苦", "记录"], "cluster" = "永劫6阶：迟来的疼痛", "position" = "主导", "contexts" = ["来源已核对", "承担实际代价"] }]
+risk = "动作已实际开始；即使未能完成处置，所付成本和原有责任也不撤销。"
+success = { "text" = "见证者确认了这次有边界的行动，记录仍指向原来的对象。借来的呼应没有替你取消已经发生的后果。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-ring-contacts" = 1 } }] }
+failure = { "text" = "处置没能完成，但你已执行的行动和留下的记录仍成立。呼应逼近耳边，你决定保留证据，接受这次真实的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 35 } }] }
+
+[[events.choices]]
+text = "克制再次封存的冲动并确认真实经历"
+cost = { "cash" = 6 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "cluster" = "永劫6阶：迟来的疼痛", "position" = "参与", "contexts" = ["真实角色压力"] }]
+success = { "text" = "你当面拒绝了被许诺的捷径，也说明了自己保留的边界。见证人留下这次决定，尚未结清的责任仍需要之后处理。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "隐去真实代价并违背先前的告知约定"
+risk = "对方将依据你明知失实的说明作决定，已承诺的告知义务就此被破坏。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "永劫6阶：迟来的疼痛", "position" = "主导" }]
+success = { "text" = "对方信了你删改过的说法，错误预期已经形成。提供者的声音赞同这次省略，你却越来越难辨认自己的原话。", "effects" = [{ "stats" = { "失控负荷" = 90, "人性" = -2 }, "pollution" = { "宿命之环" = 1 }, "faction_trust" = { "faction-ring-contacts" = -2 } }] }
+
+[[events.choices]]
+text = "先说明自己的限度再请求暂停处理"
+success = { "text" = "你把尚未解决的部分告知当事人，在对方知情后停下。原来的问题仍在，但今天没有新增借用，也没有虚构完成的成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-5-p1"
+title = "偏转的足迹"
+text = "欠下一笔归还义务的人已经离开，现场只有一件用过的旧物。借来的顺遂让委托人躲过事故，却把追索方向指向无关的邻居。你已答应如实说明来源与代价；现在正有人等你兑现，沉默也会被当作一种回答。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 5
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 5, "abilities_any" = ["猎命追索"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "沿真实接触痕迹追索并记录债务去向"
+requires = { "abilities_any" = ["猎命追索"] }
+cost = { "spirituality" = 8, "life" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60, "ability_bonus" = { "意志" = 8 } }
+facts = [{ "tags" = ["追踪", "记录"], "cluster" = "永劫5阶：偏转的足迹", "position" = "主导", "contexts" = ["来源已核对", "承担实际代价"] }]
+risk = "动作已实际开始；即使未能完成处置，所付成本和原有责任也不撤销。"
+success = { "text" = "见证者确认了这次有边界的行动，记录仍指向原来的对象。借来的呼应没有替你取消已经发生的后果。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-ring-contacts" = 1 } }] }
+failure = { "text" = "处置没能完成，但你已执行的行动和留下的记录仍成立。呼应逼近耳边，你决定保留证据，接受这次真实的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 35 } }] }
+
+[[events.choices]]
+text = "拒绝把邻居当替身并保留原来的承诺"
+cost = { "cash" = 6 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "cluster" = "永劫5阶：偏转的足迹", "position" = "参与", "contexts" = ["真实角色压力"] }]
+success = { "text" = "你当面拒绝了被许诺的捷径，也说明了自己保留的边界。见证人留下这次决定，尚未结清的责任仍需要之后处理。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "隐去真实代价并违背先前的告知约定"
+risk = "对方将依据你明知失实的说明作决定，已承诺的告知义务就此被破坏。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "永劫5阶：偏转的足迹", "position" = "主导" }]
+success = { "text" = "对方信了你删改过的说法，错误预期已经形成。提供者的声音赞同这次省略，你却越来越难辨认自己的原话。", "effects" = [{ "stats" = { "失控负荷" = 90, "人性" = -2 }, "pollution" = { "宿命之环" = 1 }, "faction_trust" = { "faction-ring-contacts" = -2 } }] }
+
+[[events.choices]]
+text = "先说明自己的限度再请求暂停处理"
+success = { "text" = "你把尚未解决的部分告知当事人，在对方知情后停下。原来的问题仍在，但今天没有新增借用，也没有虚构完成的成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-5-p2"
+title = "没有签名的好运"
+text = "黑市中介愿以报酬换取一段无主好运，票据却能追到一个活着的人。中介声称只要不读姓名便不会欠债，你的影子正在点头。你已答应如实说明来源与代价；现在正有人等你兑现，沉默也会被当作一种回答。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 5
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 5, "abilities_any" = ["猎命追索"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "查明真正持有者并记录借用与归还对象"
+requires = { "abilities_any" = ["猎命追索"] }
+cost = { "spirituality" = 8, "life" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60, "ability_bonus" = { "意志" = 8 } }
+facts = [{ "tags" = ["追踪", "记录"], "cluster" = "永劫5阶：没有签名的好运", "position" = "主导", "contexts" = ["来源已核对", "承担实际代价"] }]
+risk = "动作已实际开始；即使未能完成处置，所付成本和原有责任也不撤销。"
+success = { "text" = "见证者确认了这次有边界的行动，记录仍指向原来的对象。借来的呼应没有替你取消已经发生的后果。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-ring-contacts" = 1 } }] }
+failure = { "text" = "处置没能完成，但你已执行的行动和留下的记录仍成立。呼应逼近耳边，你决定保留证据，接受这次真实的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 35 } }] }
+
+[[events.choices]]
+text = "拒绝匿名占有并确认自己承担的责任"
+cost = { "cash" = 6 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "cluster" = "永劫5阶：没有签名的好运", "position" = "参与", "contexts" = ["真实角色压力"] }]
+success = { "text" = "你当面拒绝了被许诺的捷径，也说明了自己保留的边界。见证人留下这次决定，尚未结清的责任仍需要之后处理。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "隐去真实代价并违背先前的告知约定"
+risk = "对方将依据你明知失实的说明作决定，已承诺的告知义务就此被破坏。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "永劫5阶：没有签名的好运", "position" = "主导" }]
+success = { "text" = "对方信了你删改过的说法，错误预期已经形成。提供者的声音赞同这次省略，你却越来越难辨认自己的原话。", "effects" = [{ "stats" = { "失控负荷" = 90, "人性" = -2 }, "pollution" = { "宿命之环" = 1 }, "faction_trust" = { "faction-ring-contacts" = -2 } }] }
+
+[[events.choices]]
+text = "先说明自己的限度再请求暂停处理"
+success = { "text" = "你把尚未解决的部分告知当事人，在对方知情后停下。原来的问题仍在，但今天没有新增借用，也没有虚构完成的成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-5-p3"
+title = "归还之后的雨"
+text = "委托人借走的顺遂已经到期，雨夜事故的后果仍悬在账本上。他想请你再找一个承担者，旧物却把路径指回当初受益的人。你已答应如实说明来源与代价；现在正有人等你兑现，沉默也会被当作一种回答。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 5
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 5, "abilities_any" = ["猎命追索"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "追索原有返还路径并记录事故后果"
+requires = { "abilities_any" = ["猎命追索"] }
+cost = { "spirituality" = 8, "life" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60, "ability_bonus" = { "意志" = 8 } }
+facts = [{ "tags" = ["追踪", "记录"], "cluster" = "永劫5阶：归还之后的雨", "position" = "主导", "contexts" = ["来源已核对", "承担实际代价"] }]
+risk = "动作已实际开始；即使未能完成处置，所付成本和原有责任也不撤销。"
+success = { "text" = "见证者确认了这次有边界的行动，记录仍指向原来的对象。借来的呼应没有替你取消已经发生的后果。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-ring-contacts" = 1 } }] }
+failure = { "text" = "处置没能完成，但你已执行的行动和留下的记录仍成立。呼应逼近耳边，你决定保留证据，接受这次真实的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 35 } }] }
+
+[[events.choices]]
+text = "拒绝无尽转嫁并守住自己的返还承诺"
+cost = { "cash" = 6 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "cluster" = "永劫5阶：归还之后的雨", "position" = "参与", "contexts" = ["真实角色压力"] }]
+success = { "text" = "你当面拒绝了被许诺的捷径，也说明了自己保留的边界。见证人留下这次决定，尚未结清的责任仍需要之后处理。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "隐去真实代价并违背先前的告知约定"
+risk = "对方将依据你明知失实的说明作决定，已承诺的告知义务就此被破坏。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "永劫5阶：归还之后的雨", "position" = "主导" }]
+success = { "text" = "对方信了你删改过的说法，错误预期已经形成。提供者的声音赞同这次省略，你却越来越难辨认自己的原话。", "effects" = [{ "stats" = { "失控负荷" = 90, "人性" = -2 }, "pollution" = { "宿命之环" = 1 }, "faction_trust" = { "faction-ring-contacts" = -2 } }] }
+
+[[events.choices]]
+text = "先说明自己的限度再请求暂停处理"
+success = { "text" = "你把尚未解决的部分告知当事人，在对方知情后停下。原来的问题仍在，但今天没有新增借用，也没有虚构完成的成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-4-p1"
+title = "折返的门廊"
+text = "一段门廊已经进入你维持的局部循环，门外的伤者等着通过。第二次出现的钥匙仍是原来那一把，旁人却想把每次复现都算新收获。你已答应如实说明来源与代价；现在正有人等你兑现，沉默也会被当作一种回答。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 4
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 4, "abilities_any" = ["有限循环维持"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "付出灵性维持一轮并记录根因与出口"
+requires = { "abilities_any" = ["有限循环维持"] }
+cost = { "spirituality" = 8, "life" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60, "ability_bonus" = { "意志" = 8 } }
+facts = [{ "tags" = ["维持循环", "记录"], "cluster" = "永劫4阶：折返的门廊", "position" = "主导", "contexts" = ["来源已核对", "承担实际代价"] }]
+risk = "动作已实际开始；即使未能完成处置，所付成本和原有责任也不撤销。"
+success = { "text" = "见证者确认了这次有边界的行动，记录仍指向原来的对象。借来的呼应没有替你取消已经发生的后果。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-ring-contacts" = 1 } }] }
+failure = { "text" = "处置没能完成，但你已执行的行动和留下的记录仍成立。呼应逼近耳边，你决定保留证据，接受这次真实的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 35 } }] }
+
+[[events.choices]]
+text = "拒绝重复领取钥匙并保留退出的决定"
+cost = { "cash" = 6 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "cluster" = "永劫4阶：折返的门廊", "position" = "参与", "contexts" = ["真实角色压力"] }]
+success = { "text" = "你当面拒绝了被许诺的捷径，也说明了自己保留的边界。见证人留下这次决定，尚未结清的责任仍需要之后处理。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "隐去真实代价并违背先前的告知约定"
+risk = "对方将依据你明知失实的说明作决定，已承诺的告知义务就此被破坏。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "永劫4阶：折返的门廊", "position" = "主导" }]
+success = { "text" = "对方信了你删改过的说法，错误预期已经形成。提供者的声音赞同这次省略，你却越来越难辨认自己的原话。", "effects" = [{ "stats" = { "失控负荷" = 90, "人性" = -2 }, "pollution" = { "宿命之环" = 1 }, "faction_trust" = { "faction-ring-contacts" = -2 } }] }
+
+[[events.choices]]
+text = "先说明自己的限度再请求暂停处理"
+success = { "text" = "你把尚未解决的部分告知当事人，在对方知情后停下。原来的问题仍在，但今天没有新增借用，也没有虚构完成的成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-4-p2"
+title = "写着陌生名字的钟"
+text = "循环中的钟每次响起，见证人都会称你为提供者的使者。你还记得自己的名字，但维持仪式的人建议你删掉退出条件以免意外。你已答应如实说明来源与代价；现在正有人等你兑现，沉默也会被当作一种回答。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 4
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 4, "abilities_any" = ["有限循环维持"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "保留出口记录并只维持约定的一轮"
+requires = { "abilities_any" = ["有限循环维持"] }
+cost = { "spirituality" = 8, "life" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60, "ability_bonus" = { "意志" = 8 } }
+facts = [{ "tags" = ["维持循环", "记录"], "cluster" = "永劫4阶：写着陌生名字的钟", "position" = "主导", "contexts" = ["来源已核对", "承担实际代价"] }]
+risk = "动作已实际开始；即使未能完成处置，所付成本和原有责任也不撤销。"
+success = { "text" = "见证者确认了这次有边界的行动，记录仍指向原来的对象。借来的呼应没有替你取消已经发生的后果。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-ring-contacts" = 1 } }] }
+failure = { "text" = "处置没能完成，但你已执行的行动和留下的记录仍成立。呼应逼近耳边，你决定保留证据，接受这次真实的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 35 } }] }
+
+[[events.choices]]
+text = "拒绝删除个人记忆并保留停止的权利"
+cost = { "cash" = 6 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "cluster" = "永劫4阶：写着陌生名字的钟", "position" = "参与", "contexts" = ["真实角色压力"] }]
+success = { "text" = "你当面拒绝了被许诺的捷径，也说明了自己保留的边界。见证人留下这次决定，尚未结清的责任仍需要之后处理。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "隐去真实代价并违背先前的告知约定"
+risk = "对方将依据你明知失实的说明作决定，已承诺的告知义务就此被破坏。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "永劫4阶：写着陌生名字的钟", "position" = "主导" }]
+success = { "text" = "对方信了你删改过的说法，错误预期已经形成。提供者的声音赞同这次省略，你却越来越难辨认自己的原话。", "effects" = [{ "stats" = { "失控负荷" = 90, "人性" = -2 }, "pollution" = { "宿命之环" = 1 }, "faction_trust" = { "faction-ring-contacts" = -2 } }] }
+
+[[events.choices]]
+text = "先说明自己的限度再请求暂停处理"
+success = { "text" = "你把尚未解决的部分告知当事人，在对方知情后停下。原来的问题仍在，但今天没有新增借用，也没有虚构完成的成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-4-p3"
+title = "未被复位的伤口"
+text = "循环里又一次出现同样的争执，受伤者的血迹却仍在布上。委托人要求重新结算报酬，还想让伤者把旧伤当作从未发生。你已答应如实说明来源与代价；现在正有人等你兑现，沉默也会被当作一种回答。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 4
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 4, "abilities_any" = ["有限循环维持"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "承担维持成本并记录未被消除的伤害"
+requires = { "abilities_any" = ["有限循环维持"] }
+cost = { "spirituality" = 8, "life" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60, "ability_bonus" = { "意志" = 8 } }
+facts = [{ "tags" = ["维持循环", "记录"], "cluster" = "永劫4阶：未被复位的伤口", "position" = "主导", "contexts" = ["来源已核对", "承担实际代价"] }]
+risk = "动作已实际开始；即使未能完成处置，所付成本和原有责任也不撤销。"
+success = { "text" = "见证者确认了这次有边界的行动，记录仍指向原来的对象。借来的呼应没有替你取消已经发生的后果。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-ring-contacts" = 1 } }] }
+failure = { "text" = "处置没能完成，但你已执行的行动和留下的记录仍成立。呼应逼近耳边，你决定保留证据，接受这次真实的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 35 } }] }
+
+[[events.choices]]
+text = "拒绝重领报酬并承认原先的救援责任"
+cost = { "cash" = 6 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "cluster" = "永劫4阶：未被复位的伤口", "position" = "参与", "contexts" = ["真实角色压力"] }]
+success = { "text" = "你当面拒绝了被许诺的捷径，也说明了自己保留的边界。见证人留下这次决定，尚未结清的责任仍需要之后处理。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "隐去真实代价并违背先前的告知约定"
+risk = "对方将依据你明知失实的说明作决定，已承诺的告知义务就此被破坏。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "永劫4阶：未被复位的伤口", "position" = "主导" }]
+success = { "text" = "对方信了你删改过的说法，错误预期已经形成。提供者的声音赞同这次省略，你却越来越难辨认自己的原话。", "effects" = [{ "stats" = { "失控负荷" = 90, "人性" = -2 }, "pollution" = { "宿命之环" = 1 }, "faction_trust" = { "faction-ring-contacts" = -2 } }] }
+
+[[events.choices]]
+text = "先说明自己的限度再请求暂停处理"
+success = { "text" = "你把尚未解决的部分告知当事人，在对方知情后停下。原来的问题仍在，但今天没有新增借用，也没有虚构完成的成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-3-p1"
+title = "隔墙的呼痛"
+text = "受困者同意你暂代一段痛苦，以便爬出倒塌的墙洞。旁边的人说既然你可以承痛，就应该替所有人承担；你的身体已开始发抖。你已答应如实说明来源与代价；现在正有人等你兑现，沉默也会被当作一种回答。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 3
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 3, "abilities_any" = ["受难代价承受"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "承担约定片段并留下真实代价记录"
+requires = { "abilities_any" = ["受难代价承受"] }
+cost = { "spirituality" = 8, "life" = 2 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60, "ability_bonus" = { "意志" = 8 } }
+facts = [{ "tags" = ["承受痛苦", "记录"], "cluster" = "永劫3阶：隔墙的呼痛", "position" = "主导", "contexts" = ["来源已核对", "承担实际代价"] }]
+risk = "动作已实际开始；即使未能完成处置，所付成本和原有责任也不撤销。"
+success = { "text" = "见证者确认了这次有边界的行动，记录仍指向原来的对象。借来的呼应没有替你取消已经发生的后果。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-ring-contacts" = 1 } }] }
+failure = { "text" = "处置没能完成，但你已执行的行动和留下的记录仍成立。呼应逼近耳边，你决定保留证据，接受这次真实的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 35 } }] }
+
+[[events.choices]]
+text = "拒绝无边界代受并确认自己的承受限度"
+cost = { "cash" = 6 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "cluster" = "永劫3阶：隔墙的呼痛", "position" = "参与", "contexts" = ["真实角色压力"] }]
+success = { "text" = "你当面拒绝了被许诺的捷径，也说明了自己保留的边界。见证人留下这次决定，尚未结清的责任仍需要之后处理。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "隐去真实代价并违背先前的告知约定"
+risk = "对方将依据你明知失实的说明作决定，已承诺的告知义务就此被破坏。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "永劫3阶：隔墙的呼痛", "position" = "主导" }]
+success = { "text" = "对方信了你删改过的说法，错误预期已经形成。提供者的声音赞同这次省略，你却越来越难辨认自己的原话。", "effects" = [{ "stats" = { "失控负荷" = 90, "人性" = -2 }, "pollution" = { "宿命之环" = 1 }, "faction_trust" = { "faction-ring-contacts" = -2 } }] }
+
+[[events.choices]]
+text = "先说明自己的限度再请求暂停处理"
+success = { "text" = "你把尚未解决的部分告知当事人，在对方知情后停下。原来的问题仍在，但今天没有新增借用，也没有虚构完成的成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-3-p2"
+title = "被当作证明的伤疤"
+text = "一群求助者把你的旧伤当成神迹证明，要求你再接下一份伤痛。提供者的声音催你答应，而你记得原协议只保护一个受困的人。你已答应如实说明来源与代价；现在正有人等你兑现，沉默也会被当作一种回答。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 3
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 3, "abilities_any" = ["受难代价承受"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "记录原约范围并承受已同意的痛苦"
+requires = { "abilities_any" = ["受难代价承受"] }
+cost = { "spirituality" = 8, "life" = 2 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60, "ability_bonus" = { "意志" = 8 } }
+facts = [{ "tags" = ["承受痛苦", "记录"], "cluster" = "永劫3阶：被当作证明的伤疤", "position" = "主导", "contexts" = ["来源已核对", "承担实际代价"] }]
+risk = "动作已实际开始；即使未能完成处置，所付成本和原有责任也不撤销。"
+success = { "text" = "见证者确认了这次有边界的行动，记录仍指向原来的对象。借来的呼应没有替你取消已经发生的后果。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-ring-contacts" = 1 } }] }
+failure = { "text" = "处置没能完成，但你已执行的行动和留下的记录仍成立。呼应逼近耳边，你决定保留证据，接受这次真实的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 35 } }] }
+
+[[events.choices]]
+text = "拒绝用新伤证明忠诚并保留自身意愿"
+cost = { "cash" = 6 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "cluster" = "永劫3阶：被当作证明的伤疤", "position" = "参与", "contexts" = ["真实角色压力"] }]
+success = { "text" = "你当面拒绝了被许诺的捷径，也说明了自己保留的边界。见证人留下这次决定，尚未结清的责任仍需要之后处理。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "隐去真实代价并违背先前的告知约定"
+risk = "对方将依据你明知失实的说明作决定，已承诺的告知义务就此被破坏。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "永劫3阶：被当作证明的伤疤", "position" = "主导" }]
+success = { "text" = "对方信了你删改过的说法，错误预期已经形成。提供者的声音赞同这次省略，你却越来越难辨认自己的原话。", "effects" = [{ "stats" = { "失控负荷" = 90, "人性" = -2 }, "pollution" = { "宿命之环" = 1 }, "faction_trust" = { "faction-ring-contacts" = -2 } }] }
+
+[[events.choices]]
+text = "先说明自己的限度再请求暂停处理"
+success = { "text" = "你把尚未解决的部分告知当事人，在对方知情后停下。原来的问题仍在，但今天没有新增借用，也没有虚构完成的成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-3-p3"
+title = "已经离开的人"
+text = "获救者已经离开，曾被你承担的疼痛仍在夜间发作。见证者想把记录改为毫无代价的恩典，耳边的呼应要求你维持这份说法。你已答应如实说明来源与代价；现在正有人等你兑现，沉默也会被当作一种回答。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 3
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 3, "abilities_any" = ["受难代价承受"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "面对残留痛苦并记录真实承担者"
+requires = { "abilities_any" = ["受难代价承受"] }
+cost = { "spirituality" = 8, "life" = 2 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60, "ability_bonus" = { "意志" = 8 } }
+facts = [{ "tags" = ["承受痛苦", "记录"], "cluster" = "永劫3阶：已经离开的人", "position" = "主导", "contexts" = ["来源已核对", "承担实际代价"] }]
+risk = "动作已实际开始；即使未能完成处置，所付成本和原有责任也不撤销。"
+success = { "text" = "见证者确认了这次有边界的行动，记录仍指向原来的对象。借来的呼应没有替你取消已经发生的后果。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-ring-contacts" = 1 } }] }
+failure = { "text" = "处置没能完成，但你已执行的行动和留下的记录仍成立。呼应逼近耳边，你决定保留证据，接受这次真实的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 35 } }] }
+
+[[events.choices]]
+text = "拒绝抹去代价并确认属于自己的记忆"
+cost = { "cash" = 6 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "cluster" = "永劫3阶：已经离开的人", "position" = "参与", "contexts" = ["真实角色压力"] }]
+success = { "text" = "你当面拒绝了被许诺的捷径，也说明了自己保留的边界。见证人留下这次决定，尚未结清的责任仍需要之后处理。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "隐去真实代价并违背先前的告知约定"
+risk = "对方将依据你明知失实的说明作决定，已承诺的告知义务就此被破坏。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "永劫3阶：已经离开的人", "position" = "主导" }]
+success = { "text" = "对方信了你删改过的说法，错误预期已经形成。提供者的声音赞同这次省略，你却越来越难辨认自己的原话。", "effects" = [{ "stats" = { "失控负荷" = 90, "人性" = -2 }, "pollution" = { "宿命之环" = 1 }, "faction_trust" = { "faction-ring-contacts" = -2 } }] }
+
+[[events.choices]]
+text = "先说明自己的限度再请求暂停处理"
+success = { "text" = "你把尚未解决的部分告知当事人，在对方知情后停下。原来的问题仍在，但今天没有新增借用，也没有虚构完成的成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-2-p1"
+title = "第二联认责纸"
+text = "一个当事人愿意将一段追索责任暂托给你，两联纸上列着相同的事故。第三个人却突然被填进名单，像是早已参与过那场灾难。你已答应如实说明来源与代价；现在正有人等你兑现，沉默也会被当作一种回答。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 2
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 2, "abilities_any" = ["罪责命运承接"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "承接约定责任并登记真正的命运来源"
+requires = { "abilities_any" = ["罪责命运承接"] }
+cost = { "spirituality" = 15, "life" = 2 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80, "ability_bonus" = { "意志" = 8 } }
+facts = [{ "tags" = ["借用命运", "记录"], "cluster" = "永劫2阶：第二联认责纸", "position" = "主导", "contexts" = ["来源已核对", "承担实际代价"] }]
+risk = "动作已实际开始；即使未能完成处置，所付成本和原有责任也不撤销。"
+success = { "text" = "见证者确认了这次有边界的行动，记录仍指向原来的对象。借来的呼应没有替你取消已经发生的后果。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-ring-contacts" = 1 } }] }
+failure = { "text" = "处置没能完成，但你已执行的行动和留下的记录仍成立。呼应逼近耳边，你决定保留证据，接受这次真实的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 35 } }] }
+
+[[events.choices]]
+text = "拒绝虚构共犯并维护自己的真实记忆"
+cost = { "cash" = 6 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "cluster" = "永劫2阶：第二联认责纸", "position" = "参与", "contexts" = ["真实角色压力"] }]
+success = { "text" = "你当面拒绝了被许诺的捷径，也说明了自己保留的边界。见证人留下这次决定，尚未结清的责任仍需要之后处理。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "隐去真实代价并违背先前的告知约定"
+risk = "对方将依据你明知失实的说明作决定，已承诺的告知义务就此被破坏。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "永劫2阶：第二联认责纸", "position" = "主导" }]
+success = { "text" = "对方信了你删改过的说法，错误预期已经形成。提供者的声音赞同这次省略，你却越来越难辨认自己的原话。", "effects" = [{ "stats" = { "失控负荷" = 90, "人性" = -2 }, "pollution" = { "宿命之环" = 1 }, "faction_trust" = { "faction-ring-contacts" = -2 } }] }
+
+[[events.choices]]
+text = "先说明自己的限度再请求暂停处理"
+success = { "text" = "你把尚未解决的部分告知当事人，在对方知情后停下。原来的问题仍在，但今天没有新增借用，也没有虚构完成的成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-2-p2"
+title = "不属于你的供词"
+text = "你刚承接的责任带来了陌生人的供词，细节清晰得像亲历。提供者要求你把它写成自己的全部人生，原持有者仍在门外等候。你已答应如实说明来源与代价；现在正有人等你兑现，沉默也会被当作一种回答。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 2
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 2, "abilities_any" = ["罪责命运承接"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "记录借来责任并区分原持有者的经历"
+requires = { "abilities_any" = ["罪责命运承接"] }
+cost = { "spirituality" = 15, "life" = 2 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80, "ability_bonus" = { "意志" = 8 } }
+facts = [{ "tags" = ["借用命运", "记录"], "cluster" = "永劫2阶：不属于你的供词", "position" = "主导", "contexts" = ["来源已核对", "承担实际代价"] }]
+risk = "动作已实际开始；即使未能完成处置，所付成本和原有责任也不撤销。"
+success = { "text" = "见证者确认了这次有边界的行动，记录仍指向原来的对象。借来的呼应没有替你取消已经发生的后果。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-ring-contacts" = 1 } }] }
+failure = { "text" = "处置没能完成，但你已执行的行动和留下的记录仍成立。呼应逼近耳边，你决定保留证据，接受这次真实的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 35 } }] }
+
+[[events.choices]]
+text = "拒绝以供词取代自我并保留返还边界"
+cost = { "cash" = 6 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "cluster" = "永劫2阶：不属于你的供词", "position" = "参与", "contexts" = ["真实角色压力"] }]
+success = { "text" = "你当面拒绝了被许诺的捷径，也说明了自己保留的边界。见证人留下这次决定，尚未结清的责任仍需要之后处理。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "隐去真实代价并违背先前的告知约定"
+risk = "对方将依据你明知失实的说明作决定，已承诺的告知义务就此被破坏。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "永劫2阶：不属于你的供词", "position" = "主导" }]
+success = { "text" = "对方信了你删改过的说法，错误预期已经形成。提供者的声音赞同这次省略，你却越来越难辨认自己的原话。", "effects" = [{ "stats" = { "失控负荷" = 90, "人性" = -2 }, "pollution" = { "宿命之环" = 1 }, "faction_trust" = { "faction-ring-contacts" = -2 } }] }
+
+[[events.choices]]
+text = "先说明自己的限度再请求暂停处理"
+success = { "text" = "你把尚未解决的部分告知当事人，在对方知情后停下。原来的问题仍在，但今天没有新增借用，也没有虚构完成的成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-2-p3"
+title = "归还责任的日子"
+text = "责任暂托期限已至，原当事人承认自己无法承担后果。循环里的声音提议让无关路人签下一张空纸，便能把因果永远留在别处。你已答应如实说明来源与代价；现在正有人等你兑现，沉默也会被当作一种回答。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 2
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 2, "abilities_any" = ["罪责命运承接"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "承接最后约定片段并记录返还的对象"
+requires = { "abilities_any" = ["罪责命运承接"] }
+cost = { "spirituality" = 15, "life" = 2 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80, "ability_bonus" = { "意志" = 8 } }
+facts = [{ "tags" = ["借用命运", "记录"], "cluster" = "永劫2阶：归还责任的日子", "position" = "主导", "contexts" = ["来源已核对", "承担实际代价"] }]
+risk = "动作已实际开始；即使未能完成处置，所付成本和原有责任也不撤销。"
+success = { "text" = "见证者确认了这次有边界的行动，记录仍指向原来的对象。借来的呼应没有替你取消已经发生的后果。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-ring-contacts" = 1 } }] }
+failure = { "text" = "处置没能完成，但你已执行的行动和留下的记录仍成立。呼应逼近耳边，你决定保留证据，接受这次真实的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 35 } }] }
+
+[[events.choices]]
+text = "拒绝引入替罪者并保留自己承担的部分"
+cost = { "cash" = 6 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "cluster" = "永劫2阶：归还责任的日子", "position" = "参与", "contexts" = ["真实角色压力"] }]
+success = { "text" = "你当面拒绝了被许诺的捷径，也说明了自己保留的边界。见证人留下这次决定，尚未结清的责任仍需要之后处理。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "隐去真实代价并违背先前的告知约定"
+risk = "对方将依据你明知失实的说明作决定，已承诺的告知义务就此被破坏。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "永劫2阶：归还责任的日子", "position" = "主导" }]
+success = { "text" = "对方信了你删改过的说法，错误预期已经形成。提供者的声音赞同这次省略，你却越来越难辨认自己的原话。", "effects" = [{ "stats" = { "失控负荷" = 90, "人性" = -2 }, "pollution" = { "宿命之环" = 1 }, "faction_trust" = { "faction-ring-contacts" = -2 } }] }
+
+[[events.choices]]
+text = "先说明自己的限度再请求暂停处理"
+success = { "text" = "你把尚未解决的部分告知当事人，在对方知情后停下。原来的问题仍在，但今天没有新增借用，也没有虚构完成的成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-1-p1"
+title = "被指派的归程"
+text = "被救者每次走到路口都会回到同一处门前，指派命运的文书仍在起效。代理人愿意让你剪断线索，却拒绝交代解除后谁接下追索。你已答应如实说明来源与代价；现在正有人等你兑现，沉默也会被当作一种回答。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 1
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 1, "abilities_any" = ["救赎命运解绑"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "追清指派来源并记录解除后的承担者"
+requires = { "abilities_any" = ["救赎命运解绑"] }
+cost = { "spirituality" = 15, "life" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80, "ability_bonus" = { "意志" = 8 } }
+facts = [{ "tags" = ["追踪", "记录"], "cluster" = "永劫1阶：被指派的归程", "position" = "主导", "contexts" = ["来源已核对", "承担实际代价"] }]
+risk = "动作已实际开始；即使未能完成处置，所付成本和原有责任也不撤销。"
+success = { "text" = "见证者确认了这次有边界的行动，记录仍指向原来的对象。借来的呼应没有替你取消已经发生的后果。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-ring-contacts" = 1 } }] }
+failure = { "text" = "处置没能完成，但你已执行的行动和留下的记录仍成立。呼应逼近耳边，你决定保留证据，接受这次真实的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 35 } }] }
+
+[[events.choices]]
+text = "拒绝无代价的许诺并保留自己的边界"
+cost = { "cash" = 6 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "cluster" = "永劫1阶：被指派的归程", "position" = "参与", "contexts" = ["真实角色压力"] }]
+success = { "text" = "你当面拒绝了被许诺的捷径，也说明了自己保留的边界。见证人留下这次决定，尚未结清的责任仍需要之后处理。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "隐去真实代价并违背先前的告知约定"
+risk = "对方将依据你明知失实的说明作决定，已承诺的告知义务就此被破坏。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "永劫1阶：被指派的归程", "position" = "主导" }]
+success = { "text" = "对方信了你删改过的说法，错误预期已经形成。提供者的声音赞同这次省略，你却越来越难辨认自己的原话。", "effects" = [{ "stats" = { "失控负荷" = 90, "人性" = -2 }, "pollution" = { "宿命之环" = 1 }, "faction_trust" = { "faction-ring-contacts" = -2 } }] }
+
+[[events.choices]]
+text = "先说明自己的限度再请求暂停处理"
+success = { "text" = "你把尚未解决的部分告知当事人，在对方知情后停下。原来的问题仍在，但今天没有新增借用，也没有虚构完成的成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-1-p2"
+title = "救赎者的名字"
+text = "一名代理宣称，只要你把名字改成提供者的称谓，他就允许解除受害者的命运。受害者还握着原来的文书，等待你解释代价。你已答应如实说明来源与代价；现在正有人等你兑现，沉默也会被当作一种回答。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 1
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 1, "abilities_any" = ["救赎命运解绑"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "追索文书真正来源并记录可解除的范围"
+requires = { "abilities_any" = ["救赎命运解绑"] }
+cost = { "spirituality" = 15, "life" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80, "ability_bonus" = { "意志" = 8 } }
+facts = [{ "tags" = ["追踪", "记录"], "cluster" = "永劫1阶：救赎者的名字", "position" = "主导", "contexts" = ["来源已核对", "承担实际代价"] }]
+risk = "动作已实际开始；即使未能完成处置，所付成本和原有责任也不撤销。"
+success = { "text" = "见证者确认了这次有边界的行动，记录仍指向原来的对象。借来的呼应没有替你取消已经发生的后果。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-ring-contacts" = 1 } }] }
+failure = { "text" = "处置没能完成，但你已执行的行动和留下的记录仍成立。呼应逼近耳边，你决定保留证据，接受这次真实的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 35 } }] }
+
+[[events.choices]]
+text = "拒绝以身份换通行并坚持原定救助承诺"
+cost = { "cash" = 6 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "cluster" = "永劫1阶：救赎者的名字", "position" = "参与", "contexts" = ["真实角色压力"] }]
+success = { "text" = "你当面拒绝了被许诺的捷径，也说明了自己保留的边界。见证人留下这次决定，尚未结清的责任仍需要之后处理。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "隐去真实代价并违背先前的告知约定"
+risk = "对方将依据你明知失实的说明作决定，已承诺的告知义务就此被破坏。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "永劫1阶：救赎者的名字", "position" = "主导" }]
+success = { "text" = "对方信了你删改过的说法，错误预期已经形成。提供者的声音赞同这次省略，你却越来越难辨认自己的原话。", "effects" = [{ "stats" = { "失控负荷" = 90, "人性" = -2 }, "pollution" = { "宿命之环" = 1 }, "faction_trust" = { "faction-ring-contacts" = -2 } }] }
+
+[[events.choices]]
+text = "先说明自己的限度再请求暂停处理"
+success = { "text" = "你把尚未解决的部分告知当事人，在对方知情后停下。原来的问题仍在，但今天没有新增借用，也没有虚构完成的成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-1-p3"
+title = "空出来的座位"
+text = "你解除一段指派前，所有受益者都被请来核对名单。提供者要求留一个空座位给未来的承担者，受害者认出了那是自己孩子的名字。你已答应如实说明来源与代价；现在正有人等你兑现，沉默也会被当作一种回答。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 1
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 1, "abilities_any" = ["救赎命运解绑"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "追清未来责任去向并记录被遗漏的条件"
+requires = { "abilities_any" = ["救赎命运解绑"] }
+cost = { "spirituality" = 15, "life" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80, "ability_bonus" = { "意志" = 8 } }
+facts = [{ "tags" = ["追踪", "记录"], "cluster" = "永劫1阶：空出来的座位", "position" = "主导", "contexts" = ["来源已核对", "承担实际代价"] }]
+risk = "动作已实际开始；即使未能完成处置，所付成本和原有责任也不撤销。"
+success = { "text" = "见证者确认了这次有边界的行动，记录仍指向原来的对象。借来的呼应没有替你取消已经发生的后果。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-ring-contacts" = 1 } }] }
+failure = { "text" = "处置没能完成，但你已执行的行动和留下的记录仍成立。呼应逼近耳边，你决定保留证据，接受这次真实的代价。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 35 } }] }
+
+[[events.choices]]
+text = "拒绝把代价留给孩子并保留自身选择"
+cost = { "cash" = 6 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "cluster" = "永劫1阶：空出来的座位", "position" = "参与", "contexts" = ["真实角色压力"] }]
+success = { "text" = "你当面拒绝了被许诺的捷径，也说明了自己保留的边界。见证人留下这次决定，尚未结清的责任仍需要之后处理。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "隐去真实代价并违背先前的告知约定"
+risk = "对方将依据你明知失实的说明作决定，已承诺的告知义务就此被破坏。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "永劫1阶：空出来的座位", "position" = "主导" }]
+success = { "text" = "对方信了你删改过的说法，错误预期已经形成。提供者的声音赞同这次省略，你却越来越难辨认自己的原话。", "effects" = [{ "stats" = { "失控负荷" = 90, "人性" = -2 }, "pollution" = { "宿命之环" = 1 }, "faction_trust" = { "faction-ring-contacts" = -2 } }] }
+
+[[events.choices]]
+text = "先说明自己的限度再请求暂停处理"
+success = { "text" = "你把尚未解决的部分告知当事人，在对方知情后停下。原来的问题仍在，但今天没有新增借用，也没有虚构完成的成果。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "eternal-aeon-0-p1"
+title = "把借来的归还"
+text = "原承诺中的受益者与承担者已经到场，同一份命运债摆在两人之间。今天的一日神性通道只允许完成一次归还，原本避开的后果也将回到你身上。在落笔前，见证者最后一次读出你的姓名与此次授权的边界。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 0
+locations = []
+weight = 0
+max_times = 1
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 0, "credentials_all" = ["永劫：一日神性通道", "永劫：神性目标1"], "flags_none" = ["永劫：神性行动已用"], "abilities_any" = ["永劫神性处置"] }
+
+[[events.choices]]
+text = "归还借命并承担原来避开的后果"
+requires = { "abilities_any" = ["永劫神性处置"], "credentials_all" = ["永劫：一日神性通道", "永劫：神性目标1"], "flags_none" = ["永劫：神性行动已用"] }
+cost = { "spirituality" = 15, "life" = 10 }
+facts = [{ "tags" = ["归还命运", "借用权柄"], "cluster" = "永劫：唯一神性处置", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "target_rank" = "天使" }]
+success = { "text" = "处置只发生了一次，原债与受益者的记录逐一签收。你完成了承诺，借来的光将依约收回，留下的伤势和自主仍属于你。", "effects" = [{ "credentials" = ["里程碑：受赐神性"], "set_flags" = ["永劫：神性行动已用"], "revoke_credentials" = ["永劫：一日神性通道"], "unlock_projects" = ["eternal-aeon-divinity-closure"] }] }
+
+[[events.choices]]
+text = "放弃本次神性动作并保留原来的责任"
+success = { "text" = "你没有动用这一日的权柄，待办责任仍留在原册。授权窗口按原定时限关闭，见证人不会把这次停手记作已经完成神迹。", "effects" = [{ "revoke_credentials" = ["永劫：一日神性通道"], "set_flags" = ["永劫：神性行动已用"] }] }
+
+[[events]]
+id = "eternal-aeon-0-p2"
+title = "撤下被指派的名字"
+text = "指派文书的原件已被带入隔离场，受害者仍受同一命运牵引。今天只能解除这一个明确指派，不能让过去受过的伤害从所有人的记忆里消失。在落笔前，见证者最后一次读出你的姓名与此次授权的边界。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 0
+locations = []
+weight = 0
+max_times = 1
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 0, "credentials_all" = ["永劫：一日神性通道", "永劫：神性目标2"], "flags_none" = ["永劫：神性行动已用"], "abilities_any" = ["永劫神性处置"] }
+
+[[events.choices]]
+text = "解除这一项指派并交还原有控制"
+requires = { "abilities_any" = ["永劫神性处置"], "credentials_all" = ["永劫：一日神性通道", "永劫：神性目标2"], "flags_none" = ["永劫：神性行动已用"] }
+cost = { "spirituality" = 15, "life" = 10 }
+facts = [{ "tags" = ["借用权柄", "履行神职"], "cluster" = "永劫：唯一神性处置", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "target_rank" = "天使" }]
+success = { "text" = "处置只发生了一次，原债与受益者的记录逐一签收。你完成了承诺，借来的光将依约收回，留下的伤势和自主仍属于你。", "effects" = [{ "credentials" = ["里程碑：受赐神性"], "set_flags" = ["永劫：神性行动已用"], "revoke_credentials" = ["永劫：一日神性通道"], "unlock_projects" = ["eternal-aeon-divinity-closure"] }] }
+
+[[events.choices]]
+text = "放弃本次神性动作并保留原来的责任"
+success = { "text" = "你没有动用这一日的权柄，待办责任仍留在原册。授权窗口按原定时限关闭，见证人不会把这次停手记作已经完成神迹。", "effects" = [{ "revoke_credentials" = ["永劫：一日神性通道"], "set_flags" = ["永劫：神性行动已用"] }] }
+
+[[events]]
+id = "eternal-aeon-0-p3"
+title = "最后一次回声"
+text = "具名循环的所有出口已被核对，维持它的媒介仍是最初那件实物。今天的一次神性行动可以终止复位根因，重复片段里的人与物不会因此多出一份。在落笔前，见证者最后一次读出你的姓名与此次授权的边界。"
+category = "实践"
+pathway = "eternal-aeon"
+sequence = 0
+locations = []
+weight = 0
+max_times = 1
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 0, "credentials_all" = ["永劫：一日神性通道", "永劫：神性目标3"], "flags_none" = ["永劫：神性行动已用"], "abilities_any" = ["永劫神性处置"] }
+
+[[events.choices]]
+text = "改变复位根因并承担循环结束的后果"
+requires = { "abilities_any" = ["永劫神性处置"], "credentials_all" = ["永劫：一日神性通道", "永劫：神性目标3"], "flags_none" = ["永劫：神性行动已用"] }
+cost = { "spirituality" = 15, "life" = 10 }
+facts = [{ "tags" = ["打破循环", "借用权柄"], "cluster" = "永劫：唯一神性处置", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "target_rank" = "天使" }]
+success = { "text" = "处置只发生了一次，原债与受益者的记录逐一签收。你完成了承诺，借来的光将依约收回，留下的伤势和自主仍属于你。", "effects" = [{ "credentials" = ["里程碑：受赐神性"], "set_flags" = ["永劫：神性行动已用"], "revoke_credentials" = ["永劫：一日神性通道"], "unlock_projects" = ["eternal-aeon-divinity-closure"] }] }
+
+[[events.choices]]
+text = "放弃本次神性动作并保留原来的责任"
+success = { "text" = "你没有动用这一日的权柄，待办责任仍留在原册。授权窗口按原定时限关闭，见证人不会把这次停手记作已经完成神迹。", "effects" = [{ "revoke_credentials" = ["永劫：一日神性通道"], "set_flags" = ["永劫：神性行动已用"] }] }
+
+[[events]]
+id = "eternal-aeon-entry"
+title = "少了一行的舞谱"
+text = "街头旧货摊上，一张舞谱在相同位置留下两次折痕。卖主说闭环抄写人愿意解释空白，旧剧场的封存柜也留着同样编号。你尚未接触非凡，只能确认这不是两份独立证词，任何邀请都还没有说明真正的代价。"
+category = "机遇"
+weight = 12
+max_times = 1
+locations = ["trier", "cordu"]
+condition = { "beyonder" = false, "date_from" = "1358-01-01", "none_of" = [{ "boons" = ["eternal-aeon"], "abilities_any" = ["舞蹈灵性引导"] }] }
+
+[[events.choices]]
+text = "记下联络地址与旧剧场柜号再调查"
+success = { "text" = "你取得一份残缺的舞蹈家规程线索。组织引荐与遗留调查分别留有地址，但两条路最终仍须核实同一个供能来源。", "effects" = [{ "knowledge" = { "eternal-aeon-9" = "残缺" }, "clues" = ["特里尔：闭环抄写人联络处，携舞谱副本询问授权与义务", "特里尔旧剧场封存柜：按同号抄本核对原主与撤回条款"], "credentials" = ["永劫：舞谱线索"], "unlock_projects" = ["eternal-aeon-relic-ledger"], "schedule_event" = "eternal-aeon-introduction", "schedule_delay" = 1 }] }
+
+[[events.choices]]
+text = "只抄下柜号并暂时拒绝任何邀约"
+success = { "text" = "你没有接受授予，只留下可核对的柜号与组织地址。残缺线索保存在纸上，之后仍可在特里尔分别追踪这两条渠道。", "effects" = [{ "knowledge" = { "eternal-aeon-9" = "残缺" }, "credentials" = ["永劫：舞谱线索"], "clues" = ["特里尔：闭环抄写人联络处", "特里尔旧剧场封存柜"], "unlock_projects" = ["eternal-aeon-relic-ledger"] }] }
+
+[[events]]
+id = "eternal-aeon-introduction"
+title = "抄写人留下的空位"
+text = "联络人在桌上摊开两份相同编号的抄本。他自称只替宿命之环转交请求，不能保证提供者应答。最后一页列出每三十日核对原债的义务，还有一处留给你写下自己的名字；加入网络并不是献出这个名字。"
+category = "关系"
+weight = 8
+locations = ["trier"]
+max_times = 1
+condition = { "credentials_all" = ["永劫：舞谱线索"] }
+
+[[events.choices]]
+text = "核对指向与撤回条款后接受正式引荐"
+success = { "text" = "联络人留下真实责任人与撤回条款，交出核对过的九阶规程。你成为可追踪的联系人，祭品仍须自行准备，授予也尚未发生。", "effects" = [{ "join_faction" = "faction-ring-contacts", "faction_trust" = { "faction-ring-contacts" = 20 }, "knowledge" = { "eternal-aeon-9" = "已验证" }, "credentials" = ["永劫：渠道核实"], "unlock_projects" = ["eternal-aeon-obligation", "eternal-aeon-relic-ledger"] }] }
+facts = [{ "tags" = ["调查", "立约"], "cluster" = "永劫：渠道引荐" }]
+
+[[events.choices]]
+text = "保留抄本副本并选择独立核对遗留"
+success = { "text" = "你拒绝在未核实的抄本上签名。联络人允许你带走编号副本，旧剧场封存柜仍可调查，这次拒绝不产生新的契约。", "effects" = [{ "unlock_projects" = ["eternal-aeon-relic-ledger"], "knowledge" = { "eternal-aeon-9" = "完整未鉴定" } }] }
+
+[[events]]
+id = "eternal-aeon-relic-inspect"
+title = "同一份授权的两联"
+text = "旧剧场封存柜里有一份签收联和一份返还联，纸张没有非凡特性。两联记着同一位提供者与相同的编号，旁边还存放着一束未使用的舞带。你可以验证低阶条款，却不能把这里保存的高阶标题当作已经获得许可。"
+category = "链"
+weight = 0
+
+[[events.choices]]
+text = "对照两联来源并登记唯一的一束舞带"
+success = { "text" = "两联的来源与撤回条款相互吻合，你只取走柜中那一束普通舞带。九阶规程得到验证，高阶目录仍需要对应层级逐项研究。", "effects" = [{ "knowledge" = { "eternal-aeon-9" = "已验证" }, "add_items" = { "offering-eternal-aeon-9" = 1 }, "credentials" = ["永劫：渠道核实"], "set_flags" = ["永劫：剧场祭品已取"], "unlock_projects" = ["eternal-aeon-obligation", "eternal-aeon-5-ritual", "eternal-aeon-4-ritual", "eternal-aeon-3-ritual", "eternal-aeon-2-ritual", "eternal-aeon-1-ritual"] }] }
+requires = { "flags_none" = ["永劫：剧场祭品已取"] }
+facts = [{ "tags" = ["鉴定", "记录"], "cluster" = "永劫：剧场双联" }]
+
+[[events.choices]]
+text = "只核对条款并将普通舞带留在原柜"
+success = { "text" = "你验证了九阶规程而没有取走供品。两联继续留在原处，柜号只提供可追踪的来源，不能被当作无限产出材料的入口。", "effects" = [{ "knowledge" = { "eternal-aeon-9" = "已验证" }, "credentials" = ["永劫：渠道核实"], "unlock_projects" = ["eternal-aeon-obligation", "eternal-aeon-5-ritual", "eternal-aeon-4-ritual", "eternal-aeon-3-ritual", "eternal-aeon-2-ritual", "eternal-aeon-1-ritual"] }] }
+
+[[events]]
+id = "eternal-aeon-catalog-low"
+title = "分层保管的授权目录"
+text = "剧场副本和抄写人目录按层级分别保管，每一页都写着供能来源、祭品和撤回方式。你可以核对与自身相邻的一页，不能凭借抄到高阶称谓就跳过实际准备；保管人把空白的签收栏留给你。"
+category = "机遇"
+weight = 6
+locations = ["trier"]
+cooldown_days = 7
+condition = { "credentials_all" = ["永劫：渠道核实"] }
+
+[[events.choices]]
+text = "核对目录中的8阶授权规程及其代价"
+success = { "text" = "你只取得这一层的核对记录，祭品与高阶程序仍需分别准备。目录中的允许申请，不等于提供者已经交出力量或实体。", "effects" = [{ "knowledge" = { "eternal-aeon-8" = "已验证" }, "unlock_projects" = [] }] }
+requires = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 9, "abilities_any" = ["舞蹈灵性引导"] }
+cost = { "cash" = 24, "spirituality" = 3 }
+facts = [{ "tags" = ["研究", "验证"], "cluster" = "永劫：8阶规程核对" }]
+
+[[events.choices]]
+text = "核对目录中的7阶授权规程及其代价"
+success = { "text" = "你只取得这一层的核对记录，祭品与高阶程序仍需分别准备。目录中的允许申请，不等于提供者已经交出力量或实体。", "effects" = [{ "knowledge" = { "eternal-aeon-7" = "已验证" }, "unlock_projects" = [] }] }
+requires = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 8, "abilities_any" = ["托钵耐受"] }
+cost = { "cash" = 24, "spirituality" = 3 }
+facts = [{ "tags" = ["研究", "验证"], "cluster" = "永劫：7阶规程核对" }]
+
+[[events.choices]]
+text = "核对目录中的6阶授权规程及其代价"
+success = { "text" = "你只取得这一层的核对记录，祭品与高阶程序仍需分别准备。目录中的允许申请，不等于提供者已经交出力量或实体。", "effects" = [{ "knowledge" = { "eternal-aeon-6" = "已验证" }, "unlock_projects" = [] }] }
+requires = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 7, "abilities_any" = ["契约借能"] }
+cost = { "cash" = 24, "spirituality" = 3 }
+facts = [{ "tags" = ["研究", "验证"], "cluster" = "永劫：6阶规程核对" }]
+
+[[events.choices]]
+text = "合上目录并暂缓进一步的授权申请"
+success = { "text" = "你保留现有记录，把尚未读懂的部分留在原处。没有新的献祭或契约成立，原来已经承诺的归还义务仍然有效。", "effects" = [] }
+
+[[events]]
+id = "eternal-aeon-catalog-high"
+title = "分层保管的授权目录"
+text = "剧场副本和抄写人目录按层级分别保管，每一页都写着供能来源、祭品和撤回方式。你可以核对与自身相邻的一页，不能凭借抄到高阶称谓就跳过实际准备；保管人把空白的签收栏留给你。"
+category = "机遇"
+weight = 6
+locations = ["trier"]
+cooldown_days = 7
+condition = { "credentials_all" = ["永劫：渠道核实"] }
+
+[[events.choices]]
+text = "核对目录中的5阶授权规程及其代价"
+success = { "text" = "你只取得这一层的核对记录，祭品与高阶程序仍需分别准备。目录中的允许申请，不等于提供者已经交出力量或实体。", "effects" = [{ "knowledge" = { "eternal-aeon-5" = "已验证" }, "unlock_projects" = ["eternal-aeon-5-ritual"] }] }
+requires = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 6, "abilities_any" = ["苦修封存"] }
+cost = { "cash" = 120, "spirituality" = 3 }
+facts = [{ "tags" = ["研究", "验证"], "cluster" = "永劫：5阶规程核对" }]
+
+[[events.choices]]
+text = "核对目录中的4阶授权规程及其代价"
+success = { "text" = "你只取得这一层的核对记录，祭品与高阶程序仍需分别准备。目录中的允许申请，不等于提供者已经交出力量或实体。", "effects" = [{ "knowledge" = { "eternal-aeon-4" = "已验证" }, "unlock_projects" = ["eternal-aeon-4-ritual"] }] }
+requires = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 5, "abilities_any" = ["猎命追索"] }
+cost = { "cash" = 120, "spirituality" = 3 }
+facts = [{ "tags" = ["研究", "验证"], "cluster" = "永劫：4阶规程核对" }]
+
+[[events.choices]]
+text = "核对目录中的3阶授权规程及其代价"
+success = { "text" = "你只取得这一层的核对记录，祭品与高阶程序仍需分别准备。目录中的允许申请，不等于提供者已经交出力量或实体。", "effects" = [{ "knowledge" = { "eternal-aeon-3" = "已验证" }, "unlock_projects" = ["eternal-aeon-3-ritual"] }] }
+requires = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 4, "abilities_any" = ["有限循环维持"] }
+cost = { "cash" = 120, "spirituality" = 3 }
+facts = [{ "tags" = ["研究", "验证"], "cluster" = "永劫：3阶规程核对" }]
+
+[[events.choices]]
+text = "合上目录并暂缓进一步的授权申请"
+success = { "text" = "你保留现有记录，把尚未读懂的部分留在原处。没有新的献祭或契约成立，原来已经承诺的归还义务仍然有效。", "effects" = [] }
+
+[[events]]
+id = "eternal-aeon-catalog-angel"
+title = "分层保管的授权目录"
+text = "剧场副本和抄写人目录按层级分别保管，每一页都写着供能来源、祭品和撤回方式。你可以核对与自身相邻的一页，不能凭借抄到高阶称谓就跳过实际准备；保管人把空白的签收栏留给你。"
+category = "机遇"
+weight = 6
+locations = ["trier"]
+cooldown_days = 7
+condition = { "credentials_all" = ["永劫：渠道核实"] }
+
+[[events.choices]]
+text = "核对目录中的2阶授权规程及其代价"
+success = { "text" = "你只取得这一层的核对记录，祭品与高阶程序仍需分别准备。目录中的允许申请，不等于提供者已经交出力量或实体。", "effects" = [{ "knowledge" = { "eternal-aeon-2" = "已验证" }, "unlock_projects" = ["eternal-aeon-2-ritual"] }] }
+requires = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 3, "abilities_any" = ["受难代价承受"] }
+cost = { "cash" = 120, "spirituality" = 3 }
+facts = [{ "tags" = ["研究", "验证"], "cluster" = "永劫：2阶规程核对" }]
+
+[[events.choices]]
+text = "核对目录中的1阶授权规程及其代价"
+success = { "text" = "你只取得这一层的核对记录，祭品与高阶程序仍需分别准备。目录中的允许申请，不等于提供者已经交出力量或实体。", "effects" = [{ "knowledge" = { "eternal-aeon-1" = "已验证" }, "unlock_projects" = ["eternal-aeon-1-ritual"] }] }
+requires = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 2, "abilities_any" = ["罪责命运承接"] }
+cost = { "cash" = 120, "spirituality" = 3 }
+facts = [{ "tags" = ["研究", "验证"], "cluster" = "永劫：1阶规程核对" }]
+
+[[events.choices]]
+text = "核对目录中的0阶授权规程及其代价"
+success = { "text" = "你只取得这一层的核对记录，祭品与高阶程序仍需分别准备。目录中的允许申请，不等于提供者已经交出力量或实体。", "effects" = [{ "knowledge" = { "eternal-aeon-0" = "已验证" }, "unlock_projects" = ["eternal-aeon-endgame"] }] }
+requires = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 1, "abilities_any" = ["救赎命运解绑"] }
+cost = { "cash" = 120, "spirituality" = 3 }
+facts = [{ "tags" = ["研究", "验证"], "cluster" = "永劫：0阶规程核对" }]
+
+[[events.choices]]
+text = "合上目录并暂缓进一步的授权申请"
+success = { "text" = "你保留现有记录，把尚未读懂的部分留在原处。没有新的献祭或契约成立，原来已经承诺的归还义务仍然有效。", "effects" = [] }
+
+[[events]]
+id = "eternal-aeon-obligation-review"
+title = "不被复位的账页"
+text = "原来那笔命运债又到了核对的时候。受益者、归还对象与代价都列在同一页，抄写人想用一张干净纸替换旧记录。你的能力可以帮助确认事实，却不能因为见到相同的一天，就声称债务与物资从未存在。"
+category = "途径"
+weight = 5
+cooldown_days = 30
+condition = { "boons" = ["eternal-aeon"], "abilities_any" = ["舞蹈灵性引导"] }
+
+[[events.choices]]
+text = "用当前许可核对原债并交还本次记录"
+success = { "text" = "你用仍有效的能力核对了同一份债务，交回本次记录。没有新增借用与报酬；这次成果供周期义务核验，原来的履行期限仍有效。", "effects" = [{ "credentials" = ["永劫：本次原债核对"] }] }
+requires = { "abilities_any" = ["舞蹈灵性引导", "托钵耐受", "契约借能", "苦修封存", "猎命追索", "有限循环维持", "受难代价承受", "罪责命运承接", "救赎命运解绑"] }
+cost = { "spirituality" = 15 }
+facts = [{ "tags" = ["履约", "记录"], "cluster" = "永劫：周期原债核对" }]
+
+[[events.choices]]
+text = "保留完整旧账并如实登记当前困难"
+success = { "text" = "你把暂时无法处理的部分写给原债双方，没有许诺已经清偿。原期限继续运行，剩余补救时间不会因为这张记录而凭空延长。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+facts = [{ "tags" = ["确认自我", "记录"], "cluster" = "永劫：周期原债核对" }]
+
+[[events.choices]]
+text = "毁掉旧账并宣布不再承担原有承诺"
+success = { "text" = "见证人记下你的明确毁约，隔离盟约就此失效。旧债并未消失，你失去后续终局与实体交接资格，提供者仍可追索已借的力量。", "effects" = [{ "revoke_credentials" = ["永劫：高位隔离盟约", "永劫：隔离承接许可", "永劫：唯一性供能许可"], "pollution" = { "宿命之环" = 3 }, "stats" = { "失控负荷" = 150 }, "set_flags" = ["永劫：隔离盟约破裂"] }] }
+risk = "撤销本包高位隔离许可；原主仍可依照原契约撤回力量。"
+facts = [{ "tags" = ["违约"], "cluster" = "永劫：周期原债核对", "position" = "主导" }]
+
+[[events]]
+id = "eternal-aeon-5-ritual-choice"
+title = "追索闭合的签字"
+text = "见证人把本次程序的目标和代价写在两联纸上。把实际借来的一次顺遂还给同一主体，保留追索所经过的旧物与证言。原主的呼应没有因此变成你的意愿；主持人要求你在申请更高授权前，选择是否保留自己的姓名与返还边界。"
+category = "链"
+weight = 0
+
+[[events.choices]]
+text = "按真实对象签收边界并完成程序见证"
+success = { "text" = "你以自己的名字签收准备成果，原主体与受益者各留一联。程序允许请求下一层授权，祭品尚未献出，风险也没有提前结算。", "effects" = [{ "credentials" = ["永劫：猎命追索前的返还账"] }] }
+cost = { "spirituality" = 8, "life" = 0 }
+facts = [{ "tags" = ["确认自我", "记录"], "cluster" = "永劫：5阶程序签收" }]
+
+[[events.choices]]
+text = "拒绝这次签收并保留尚未解决的责任"
+success = { "text" = "你没有把不清楚的部分写成已经解决。见证人封存现有资料，最后核验会等待真实签收，项目不会替你自动领取更高授权；七日后重核同一原件。", "effects" = [{ "stats" = { "疲劳" = 3 } }, { "schedule_event" = "eternal-aeon-5-ritual-choice", "schedule_delay" = 7 }] }
+
+[[events]]
+id = "eternal-aeon-4-ritual-choice"
+title = "有限环的出口的签字"
+text = "见证人把本次程序的目标和代价写在两联纸上。以明确的门廊和一件旧物安排可停止的一轮，不制造第二件物资。原主的呼应没有因此变成你的意愿；主持人要求你在申请更高授权前，选择是否保留自己的姓名与返还边界。"
+category = "链"
+weight = 0
+
+[[events.choices]]
+text = "按真实对象签收边界并完成程序见证"
+success = { "text" = "你以自己的名字签收准备成果，原主体与受益者各留一联。程序允许请求下一层授权，祭品尚未献出，风险也没有提前结算。", "effects" = [{ "credentials" = ["永劫：环中人的出口见证"] }] }
+cost = { "spirituality" = 8, "life" = 0 }
+facts = [{ "tags" = ["确认自我", "记录"], "cluster" = "永劫：4阶程序签收" }]
+
+[[events.choices]]
+text = "拒绝这次签收并保留尚未解决的责任"
+success = { "text" = "你没有把不清楚的部分写成已经解决。见证人封存现有资料，最后核验会等待真实签收，项目不会替你自动领取更高授权；七日后重核同一原件。", "effects" = [{ "stats" = { "疲劳" = 3 } }, { "schedule_event" = "eternal-aeon-4-ritual-choice", "schedule_delay" = 7 }] }
+
+[[events]]
+id = "eternal-aeon-3-ritual-choice"
+title = "同意与承痛的签字"
+text = "见证人把本次程序的目标和代价写在两联纸上。当事人同意后承受已约定的一段痛苦，记录解除后仍存在的伤势。原主的呼应没有因此变成你的意愿；主持人要求你在申请更高授权前，选择是否保留自己的姓名与返还边界。"
+category = "链"
+weight = 0
+
+[[events.choices]]
+text = "按真实对象签收边界并完成程序见证"
+success = { "text" = "你以自己的名字签收准备成果，原主体与受益者各留一联。程序允许请求下一层授权，祭品尚未献出，风险也没有提前结算。", "effects" = [{ "credentials" = ["永劫：受难者的代价见证"] }] }
+cost = { "spirituality" = 8, "life" = 3 }
+facts = [{ "tags" = ["确认自我", "记录"], "cluster" = "永劫：3阶程序签收" }]
+
+[[events.choices]]
+text = "拒绝这次签收并保留尚未解决的责任"
+success = { "text" = "你没有把不清楚的部分写成已经解决。见证人封存现有资料，最后核验会等待真实签收，项目不会替你自动领取更高授权；七日后重核同一原件。", "effects" = [{ "stats" = { "疲劳" = 3 } }, { "schedule_event" = "eternal-aeon-3-ritual-choice", "schedule_delay" = 7 }] }
+
+[[events]]
+id = "eternal-aeon-2-ritual-choice"
+title = "原罪与原人的签字"
+text = "见证人把本次程序的目标和代价写在两联纸上。对照真正发生的事件，排除被补进名单的无辜者，只承接一份真实责任。原主的呼应没有因此变成你的意愿；主持人要求你在申请更高授权前，选择是否保留自己的姓名与返还边界。"
+category = "链"
+weight = 0
+
+[[events.choices]]
+text = "按真实对象签收边界并完成程序见证"
+success = { "text" = "你以自己的名字签收准备成果，原主体与受益者各留一联。程序允许请求下一层授权，祭品尚未献出，风险也没有提前结算。", "effects" = [{ "credentials" = ["永劫：罪人的责任双联"] }] }
+cost = { "spirituality" = 8, "life" = 3 }
+facts = [{ "tags" = ["确认自我", "记录"], "cluster" = "永劫：2阶程序签收" }]
+
+[[events.choices]]
+text = "拒绝这次签收并保留尚未解决的责任"
+success = { "text" = "你没有把不清楚的部分写成已经解决。见证人封存现有资料，最后核验会等待真实签收，项目不会替你自动领取更高授权；七日后重核同一原件。", "effects" = [{ "stats" = { "疲劳" = 3 } }, { "schedule_event" = "eternal-aeon-2-ritual-choice", "schedule_delay" = 7 }] }
+
+[[events]]
+id = "eternal-aeon-1-ritual-choice"
+title = "救赎的受益者的签字"
+text = "见证人把本次程序的目标和代价写在两联纸上。查清一项强制命运的原指派者与解除后的后果，不能把责任推给未到场的人。原主的呼应没有因此变成你的意愿；主持人要求你在申请更高授权前，选择是否保留自己的姓名与返还边界。"
+category = "链"
+weight = 0
+
+[[events.choices]]
+text = "按真实对象签收边界并完成程序见证"
+success = { "text" = "你以自己的名字签收准备成果，原主体与受益者各留一联。程序允许请求下一层授权，祭品尚未献出，风险也没有提前结算。", "effects" = [{ "credentials" = ["永劫：救赎天使的解绑边界"] }] }
+cost = { "spirituality" = 8, "life" = 0 }
+facts = [{ "tags" = ["确认自我", "记录"], "cluster" = "永劫：1阶程序签收" }]
+
+[[events.choices]]
+text = "拒绝这次签收并保留尚未解决的责任"
+success = { "text" = "你没有把不清楚的部分写成已经解决。见证人封存现有资料，最后核验会等待真实签收，项目不会替你自动领取更高授权；七日后重核同一原件。", "effects" = [{ "stats" = { "疲劳" = 3 } }, { "schedule_event" = "eternal-aeon-1-ritual-choice", "schedule_delay" = 7 }] }
+
+[[events]]
+id = "eternal-aeon-source-audit"
+title = "真正持笔的人"
+text = "你的借命记录与循环出口图被铺在一起，所有重复出现的指令都能追向同一媒介。抄写人只负责转交，真正能够撤回力量的仍是宿命之环。一次没有来源的神谕夹在其中，试图把自己的字迹写成你的记忆。"
+category = "链"
+weight = 0
+
+[[events.choices]]
+text = "逐项追索原债并排除代理伪造的指令"
+success = { "text" = "你将提供者、代理、媒介和可撤回能力分开记录。借来的命运仍有归属，控制链已经可追踪，却尚未被你解除。", "effects" = [{ "credentials" = ["永劫：控制来源确证"] }] }
+requires = { "abilities_any" = ["救赎命运解绑", "猎命追索"] }
+cost = { "spirituality" = 15 }
+facts = [{ "tags" = ["追踪", "记录"], "cluster" = "永劫：控制来源审计" }]
+
+[[events.choices]]
+text = "只保存原件并拒绝在疑点上签名"
+success = { "text" = "你保存了无法互证的部分，没有把代理的口头承诺当作原主意志。下一阶段仍需真正的来源确证，这份留白没有制造解除许可；七日后重核同一原件。", "effects" = [{ "schedule_event" = "eternal-aeon-source-audit", "schedule_delay" = 7 }] }
+
+[[events]]
+id = "eternal-aeon-high-protection"
+title = "不借用同一个声音"
+text = "隔离协议由灰雾后的诡秘之主位格担保者审阅；这是一条本局原创的高位政治分支，并非预置某人已成神。宿命之环仍保有原资源，隔离者只承诺保护这次核验与让渡。代价是由你保管并公开这一带受害者的原债记录。"
+category = "链"
+weight = 0
+
+[[events.choices]]
+text = "接受具名隔离盟约并承担原债保管义务"
+success = { "text" = "担保者在对等位格的隔离界面签下协议，你承担原债保管与见证职责。支持只覆盖本次交接，不让你拥有担保者的全部权柄。", "effects" = [{ "credentials" = ["永劫：高位隔离盟约", "高位护持", "安全仪式场所", "紧急剥离保护"] }] }
+requires = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 1, "stats_min" = { "人性" = 60 }, "flags_none" = ["永劫：隔离盟约破裂"], "abilities_any" = ["救赎命运解绑"] }
+cost = { "spirituality" = 15 }
+facts = [{ "tags" = ["立约", "确认自我"], "cluster" = "永劫：高位保护盟约", "target_rank" = "旧日" }]
+
+[[events.choices]]
+text = "保留自我但暂不接受保管原债的职责"
+success = { "text" = "你拒绝了还无法履行的职责，担保者没有因此交出隔离权限。来源记录得以保留，后续请求必须等到真实盟约成立才能继续；七日后重核同一原件。", "effects" = [{ "schedule_event" = "eternal-aeon-high-protection", "schedule_delay" = 7 }] }
+
+[[events]]
+id = "eternal-aeon-mandate"
+title = "三张不同的凭据"
+text = "原主的回应穿过已经核验的媒介，三张凭据分别写着短暂授权、解除联系和实体让渡。纸上的措辞很相似，实际交出的东西却不同。隔离者要求你只签一张，并把另外两张封存；买到祭品从来不等于获得其中任何一种权利。"
+category = "链"
+weight = 0
+condition = { "credentials_all" = ["永劫：高位隔离盟约"] }
+
+[[events.choices]]
+text = "请求一日神性与唯一性供能的书面承诺"
+success = { "text" = "原主承诺为预定的一次处置供能，唯一性仍由其持有。专门通道待最终核验后开启，尚未获得永久零阶或独立神位。", "effects" = [{ "credentials" = ["永劫：提供者神性承诺", "永劫：唯一性供能许可"] }] }
+
+[[events.choices]]
+text = "请求撤回授权并隔离残留联系的许可"
+success = { "text" = "隔离者确认可以保护这一次撤回与联系清除，你仍须承担原本避开的后果。没有实体被转移，也没有任何既有伤亡被取消。", "effects" = [{ "credentials" = ["永劫：受保护解除许可"] }] }
+
+[[events.choices]]
+text = "谈妥原主让渡并申请真实实体交接"
+success = { "text" = "原主接受以撤出这条借命网络为代价的有限退让，隔离者负责监督真实分离。你获得的是调查与让渡许可，资源尚未离开原主。", "effects" = [{ "credentials" = ["永劫：原主让渡承诺", "永劫：隔离承接许可"] }, { "unlock_projects" = ["eternal-aeon-resource-transfer", "eternal-aeon-adaptation-audit"] }] }
+
+[[events]]
+id = "eternal-aeon-purpose"
+title = "不能写成空白的用途"
+text = "原债各方已经在场，桌上仍只有最初那本账册。你必须说明准备归还哪一段命运、解除哪一项指派，或承接哪一份实体。没有人在这里承诺一个干净的过去；确定用途之后，隔离者才会核验相应资源是否真的可以使用。"
+category = "链"
+weight = 0
+
+[[events.choices]]
+text = "限定一次神性目标并保留原债与代价"
+requires = { "credentials_all" = ["永劫：提供者神性承诺", "永劫：唯一性供能许可"] }
+success = { "text" = "你选择借用一次神性，接下来必须把真实对象写入唯一的目标页。其他用途不再占据本次凭据，原主仍保留撤回力量的权利。", "effects" = [{ "credentials" = ["永劫：出口为短暂神性"] }], "next_event" = "eternal-aeon-goal-select" }
+
+[[events.choices]]
+text = "选择解除联系并承担原先避开的后果"
+success = { "text" = "你把解除后的责任写给原债双方，不再请求更多借能。隔离者保存撤回范围，最后实施时须一并核验媒介和受益者是否仍在场。", "effects" = [{ "credentials" = ["永劫：出口为解除恩赐"] }] }
+requires = { "credentials_all" = ["永劫：受保护解除许可"] }
+
+[[events.choices]]
+text = "选择实体路线并先行完成承接与消化"
+success = { "text" = "你确认永劫者是唯一实体基底，随后必须实际取得、承接并消化有限组成。终局链将在核验处等待，恩赐适应不会被折算为物质消化。", "effects" = [{ "credentials" = ["永劫：出口为实体承接"] }, { "unlock_projects" = ["eternal-aeon-bridge", "eternal-aeon-apotheosis", "eternal-aeon-digestion-audit", "eternal-aeon-stability"] }] }
+requires = { "credentials_all" = ["永劫：原主让渡承诺", "永劫：隔离承接许可"] }
+
+[[events]]
+id = "eternal-aeon-goal-select"
+title = "只留一页"
+text = "你可以让一次神性处置指向归还、解除指派或终止循环中的一项。三份原件都经过核对，每份背后都有仍在等待的人；另外两件事不会因你取得一日授权便自动完成。见证者要你只保留一页，并承认其余责任尚未结束。"
+category = "链"
+weight = 0
+
+[[events.choices]]
+text = "归还原来借走的命运并承受旧债"
+success = { "text" = "目标页留下实际承担者和原始编号，其余页被封存。本次通道只允许处理这一项目标，循环不能把一次授权变成三次奖赏。", "effects" = [{ "credentials" = ["永劫：神性目标1"] }] }
+
+[[events.choices]]
+text = "解除原文书对受害者的一项指派"
+success = { "text" = "目标页留下实际承担者和原始编号，其余页被封存。本次通道只允许处理这一项目标，循环不能把一次授权变成三次奖赏。", "effects" = [{ "credentials" = ["永劫：神性目标2"] }] }
+
+[[events.choices]]
+text = "终止原门廊循环并承担未复位后果"
+success = { "text" = "目标页留下实际承担者和原始编号，其余页被封存。本次通道只允许处理这一项目标，循环不能把一次授权变成三次奖赏。", "effects" = [{ "credentials" = ["永劫：神性目标3"] }] }
+
+[[events]]
+id = "eternal-aeon-verify"
+title = "原件没有多出一份"
+text = "隔离界面逐一显示先前已经取得的凭据。它不产生新的资源，只让你确认原债、供能许可或实体归属与所选用途一致。若某位支持者已经撤回同意，抄写人宁可留下空栏，也不能把一张旧收据当成今天的有效权利。"
+category = "链"
+weight = 0
+
+[[events.choices]]
+text = "核验一日供能与已经写明的神性目标"
+success = { "text" = "原主供能许可与单次目标相互吻合，最终实施可以准备。唯一性仍归原主持有，核验没有给你复制一份实体或新的授权额度。", "effects" = [{ "credentials" = ["永劫：短暂神性核验"] }] }
+requires = { "credentials_all" = ["永劫：出口为短暂神性", "永劫：唯一性供能许可"], "any_of" = [{ "credentials_all" = ["永劫：神性目标1"] }, { "credentials_all" = ["永劫：神性目标2"] }, { "credentials_all" = ["永劫：神性目标3"] }] }
+
+[[events.choices]]
+text = "核验解除范围与仍有效的高位隔离"
+success = { "text" = "原媒介、撤回范围与原债当事人都完成比对，解除可以准备。历史记录被保留；没有把已经遭受的苦难写成从未发生。", "effects" = [{ "credentials" = ["永劫：解除核验"] }] }
+requires = { "credentials_all" = ["永劫：出口为解除恩赐", "永劫：受保护解除许可"] }
+
+[[events.choices]]
+text = "核验独立实体与稳定完成后的主体"
+success = { "text" = "核验指向同一套真实组成及其唯一归属，承接与稳定记录没有重复收费。外部源质包仍由原持有者控制，今后争夺必须另行进行。", "effects" = [{ "credentials" = ["永劫：独立主体核验"] }] }
+requires = { "credentials_all" = ["永劫：出口为实体承接", "永劫：独立实体稳定"] }
+
+[[events]]
+id = "eternal-aeon-implement"
+title = "借来的光与自己的名字"
+text = "最终实施日，原债各方再次来到隔离界面。你仍记得自己在最初舞谱上留下的名字。短暂神性需要当日另外请求实际授予，解除需要收回全部既有联系，独立路线则只承认已经交接的实体；没有一种选择会免费抹去其余代价。"
+category = "链"
+weight = 0
+
+[[events.choices]]
+text = "开启一日通道并请求预定的神性处置"
+success = { "text" = "原主开放了一日专门通道；项目完成后须用零阶规程请求真实授予，再用神性能力执行所选目标。尚未完成动作前，不记录受赐神性里程碑。", "effects" = [{ "credentials" = ["永劫：一日神性通道"], "credential_days" = 1, "knowledge" = { "eternal-aeon-0" = "已验证" }, "schedule_event" = "eternal-aeon-window-close", "schedule_delay" = 1 }] }
+requires = { "credentials_all" = ["永劫：短暂神性核验"] }
+risk = "通道只保留一日；授予与动作必须在此期间完成，不得到期后继续调用神性。"
+
+[[events.choices]]
+text = "在隔离保护下归还力量并结束这段人生"
+success = { "text" = "你承担原先避开的伤痛，见证原主撤回授权并清除指定联系。残留记忆与旧债仍然存在，但此段人生在你保有自主的记录中结束。", "effects" = [{ "stats" = { "生命" = -10 }, "credentials" = ["里程碑：解除恩赐"], "revoke_credentials" = ["永劫：唯一性供能许可", "永劫：一日神性通道"], "ending" = "ending-boon-released" }] }
+requires = { "credentials_all" = ["永劫：解除核验"] }
+risk = "失去所有借用能力及维生庇护，本出口直接收束人生；撤回力量不等于抹去残留印记。"
+
+[[events.choices]]
+text = "以真实独立主体身份保留外部承接资格"
+success = { "text" = "你以已经稳定的独立主体签收旧账，原授权不再与已接管组成重复供能。宿命之环的源质包没有被赠送，下一步仍需解决其真实占有。", "effects" = [{ "credentials" = ["永劫：外部承接主体资格"] }, { "clues" = ["sefirah-external-eternal-aeon：本体仍在宿命之环控制下；独立资格仅允许后续争夺调查，不等于已容纳源质。"] }] }
+requires = { "credentials_all" = ["永劫：独立主体核验"] }
+
+[[events]]
+id = "eternal-aeon-god-action"
+title = "打开留下的那一页"
+text = "一日通道的光只落在你预先选定的目标页上。原主提供的神性仍不属于你，见证人确认实际授权已经生效，才允许你触碰原件。其余两页保持封存，同一承诺不会因循环重现便再领取一次奖赏。"
+category = "途径"
+weight = 0
+condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 0, "credentials_all" = ["永劫：一日神性通道"], "flags_none" = ["永劫：神性行动已用"], "abilities_any" = ["永劫神性处置"] }
+
+[[events.choices]]
+text = "归还原来借走的命运并承受旧债"
+requires = { "abilities_any" = ["永劫神性处置"], "credentials_all" = ["永劫：神性目标1", "永劫：一日神性通道"], "flags_none" = ["永劫：神性行动已用"] }
+success = { "text" = "见证人确认你只打开原来选定的这一页。真正的处置将在下一步承担实际代价，尚未执行的目标不能提前签成已完成。", "next_event" = "eternal-aeon-0-p1" }
+
+[[events.choices]]
+text = "解除原文书对受害者的一项指派"
+requires = { "abilities_any" = ["永劫神性处置"], "credentials_all" = ["永劫：神性目标2", "永劫：一日神性通道"], "flags_none" = ["永劫：神性行动已用"] }
+success = { "text" = "见证人确认你只打开原来选定的这一页。真正的处置将在下一步承担实际代价，尚未执行的目标不能提前签成已完成。", "next_event" = "eternal-aeon-0-p2" }
+
+[[events.choices]]
+text = "终止原门廊循环并承担未复位后果"
+requires = { "abilities_any" = ["永劫神性处置"], "credentials_all" = ["永劫：神性目标3", "永劫：一日神性通道"], "flags_none" = ["永劫：神性行动已用"] }
+success = { "text" = "见证人确认你只打开原来选定的这一页。真正的处置将在下一步承担实际代价，尚未执行的目标不能提前签成已完成。", "next_event" = "eternal-aeon-0-p3" }
+
+[[events]]
+id = "eternal-aeon-window-close"
+title = "光退出纸面的时刻"
+text = "预先约定的一日已经结束，原件上的字迹重新变得普通。见证人收回专门通道的许可，没有完成的目标仍是未完成；记录不会因为你曾短暂接近神性就多写一项成就。残留印记与既有承诺需要另行处理，不能随着纸面变暗一同抹去。"
+category = "强制"
+weight = 0
+max_times = 1
+
+[[events.choices]]
+text = "签收窗口关闭并保留真实的行动记录"
+success = { "text" = "本次通道凭据已经收回，目标无法再次启动。原主应依约收回临时神性，原有持续契约与残留印记仍需分别核对。", "effects" = [{ "revoke_credentials" = ["永劫：一日神性通道"], "set_flags" = ["永劫：神性行动已用"] }] }
+
+[[events]]
+id = "eternal-aeon-adaptation-sign"
+title = "熟练与所有权之间"
+text = "隔离者把适应记录与实体名册摆在不同位置。前者记录你是否已经能完整运用序列一授权，后者记录物质究竟由谁持有；即使两张纸都有你的名字，也不能据此自动发生转移。你须核实当前适应已经完成，才能签收这项前置审计。"
+category = "链"
+weight = 0
+
+[[events.choices]]
+text = "确认序列一适应已完成并签收审计"
+success = { "text" = "你只签收当前适应完成的审计结果，没有把它折算成任何实体消化。桥接仍需高位支持、实际物质与独立的承接许可。", "effects" = [{ "credentials" = ["永劫：序列一适应完成"] }] }
+risk = "仅可在真实适应已完成时签收；七日审计本身不增加适应。"
+
+[[events.choices]]
+text = "记录仍缺失的证据并继续原有修习"
+success = { "text" = "你没有签发完成凭据，桥接将停在缺项处。已经留下的证据仍然有效，但熟练程度不能靠改写记录来补足；七日后重核同一原件。", "effects" = [{ "schedule_event" = "eternal-aeon-adaptation-sign", "schedule_delay" = 7 }] }
+
+[[events]]
+id = "eternal-aeon-digestion-sign"
+title = "不能擦掉的九行"
+text = "九行记录对应进入身体的九个真实份额，每行都保留污染与未消化部分。昔日修习留下的适应成绩被放在另一册，不能拿来填空。隔离者要求逐行核实真实消化是否完成；仅仅经过七天，不足以使任何空白自动消失。"
+category = "链"
+weight = 0
+
+[[events.choices]]
+text = "逐份确认真实消化完成后签署总记录"
+success = { "text" = "九行消化审计得到签收，旧适应没有被折算或复制。下一步仍须另两份序列一、唯一性以及独立成神准备全部真实成立。", "effects" = [{ "credentials" = ["永劫：九至一真实消化完成"] }] }
+risk = "真实份额未全部消化时不得签收；审计与旧适应成绩都不能代替实际消化。"
+
+[[events.choices]]
+text = "保留未消化份额并返回相应实践情境"
+success = { "text" = "你没有把空白填写为完成，实体成神仍会等待。污染、疲惫和待消化份额保持原状，接下来的实践必须分配给真实实体目标；七日后重核同一原件。", "effects" = [{ "schedule_event" = "eternal-aeon-digestion-sign", "schedule_delay" = 7 }] }
+
+[[events]]
+id = "eternal-aeon-independent-goal"
+title = "没有代笔者的回执"
+text = "旧账上的受益者与承担者又坐在一起，这次没有原主替你写下答复。你已建立通向自身真实组成的通道，还需要让他们核对同一项承诺的归还。那些未能挽回的伤害照旧留下，独立并不意味着可以删去不愿承担的过去。"
+category = "链"
+weight = 0
+
+[[events.choices]]
+text = "以独立通道完成原承诺并交还同一回执"
+success = { "text" = "原债双方确认同一承诺已经得到处置，代价仍列在原记录中。独立成神准备完成，最终实体容纳与之后的稳定仍未被跳过。", "effects" = [{ "credentials" = ["永劫：独立成神准备"] }] }
+requires = { "credentials_all" = ["永劫：独立权柄通道"] }
+cost = { "spirituality" = 15, "life" = 10 }
+facts = [{ "tags" = ["归还命运", "确认自我"], "cluster" = "永劫：独立神性目标", "intensity" = "突破" }]
+
+[[events.choices]]
+text = "承认尚未完成并保留原件等待核验"
+success = { "text" = "你留下了未能完成的部分，没有取得成神准备凭据。原债双方仍能追查自己的记录，最终容纳不能凭一张空回执开始；七日后重核同一原件。", "effects" = [{ "schedule_event" = "eternal-aeon-independent-goal", "schedule_delay" = 7 }] }
+
+[[projects]]
+id = "eternal-aeon-relic-ledger"
+name = "旧剧场双联核对"
+category = "事件链"
+description = "原创遗留调查，位置是特里尔地面旧剧场，不要求凡人穿越地下屏障。只发一次实际存放的九阶普通祭品；更高规程通过留存目录分层查阅，其他祭品渠道指调查出的特里尔商贩，项目不重复产物。"
+pathway = "eternal-aeon"
+abandonable = true
+repeatable = false
+entry = { "credentials_all" = ["永劫：舞谱线索"] }
+
+[[projects.stages]]
+name = "锁定柜号"
+days = 1
+text = "以舞谱上的柜号联系旧剧场保管人，调查资料而不召唤提供者。"
+start = { "locations" = ["trier"] }
+credential = "永劫：遗留柜号"
+
+[[projects.stages]]
+name = "对照原件"
+days = 7
+text = "检验纸张、签名与撤回条款；失败只延误，不以鉴定检定强迫外神应答。"
+upfront = { "cash" = 24 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+failure = [{ "stats" = { "疲劳" = 5 } }]
+
+[[projects.stages]]
+name = "签收核对结果"
+days = 1
+text = "同一柜仅一束舞带，取走后不可重领。"
+event = "eternal-aeon-relic-inspect"
+
+[[projects]]
+id = "eternal-aeon-obligation"
+name = "第一次原债复核"
+category = "事件链"
+description = "把每三十日义务中的真实对象写清，固定首笔债的双方和返还边界；本项目只建立第一次记录，后续用原债复核事件维护，不按每个复位重新领取成果。"
+pathway = "eternal-aeon"
+abandonable = true
+repeatable = false
+entry = { "boons" = ["eternal-aeon"], "abilities_any" = ["舞蹈灵性引导"] }
+success = [{ "unlock_projects" = ["eternal-aeon-5-ritual", "eternal-aeon-4-ritual", "eternal-aeon-3-ritual", "eternal-aeon-2-ritual", "eternal-aeon-1-ritual", "eternal-aeon-endgame"] }]
+
+[[projects.stages]]
+name = "核实一笔已成立的命运债"
+days = 1
+text = "确认能力尚有效，核对本人实际承诺的原债；能力不适用时只能登记困难。"
+event = "eternal-aeon-obligation-review"
+
+[[projects]]
+id = "eternal-aeon-5-ritual"
+name = "追索闭合授权程序"
+category = "事件链"
+description = "原创高阶授予筹备；把实际借来的一次顺遂还给同一主体，保留追索所经过的旧物与证言。仅发程序完成凭据，请求授予在项目成功后用同号规程单独执行。"
+pathway = "eternal-aeon"
+abandonable = true
+repeatable = false
+entry = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 6, "credentials_all" = ["永劫：渠道核实"], "abilities_any" = ["苦修封存"] }
+success = [{ "knowledge" = { "eternal-aeon-5" = "已验证" } }]
+
+[[projects.stages]]
+name = "登记真实对象"
+days = 7
+text = "核对上一层授权仍有效，写下原债双方、同一目标及返还期限。"
+start = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 6, "abilities_any" = ["苦修封存"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 5, "失控负荷" = 30 } }]
+
+[[projects.stages]]
+name = "履行具名程序"
+days = 7
+text = "把实际借来的一次顺遂还给同一主体，保留追索所经过的旧物与证言。只处理同一具名对象，不刷新循环报酬。"
+event = "eternal-aeon-5-ritual-choice"
+
+[[projects.stages]]
+name = "确认请求资格"
+days = 0
+text = "此处只核对此前已经完成的程序，不授予力量，也不再次消耗祭品。"
+start = { "credentials_all" = ["永劫：猎命追索前的返还账"] }
+credential = "永劫：5阶授予程序完成"
+
+[[projects]]
+id = "eternal-aeon-4-ritual"
+name = "有限环的出口授权程序"
+category = "事件链"
+description = "原创高阶授予筹备；以明确的门廊和一件旧物安排可停止的一轮，不制造第二件物资。仅发程序完成凭据，请求授予在项目成功后用同号规程单独执行。"
+pathway = "eternal-aeon"
+abandonable = true
+repeatable = false
+entry = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 5, "credentials_all" = ["永劫：渠道核实"], "abilities_any" = ["猎命追索"] }
+success = [{ "knowledge" = { "eternal-aeon-4" = "已验证" } }]
+
+[[projects.stages]]
+name = "登记真实对象"
+days = 7
+text = "核对上一层授权仍有效，写下原债双方、同一目标及返还期限。"
+start = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 5, "abilities_any" = ["猎命追索"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 5, "失控负荷" = 30 } }]
+
+[[projects.stages]]
+name = "履行具名程序"
+days = 30
+text = "以明确的门廊和一件旧物安排可停止的一轮，不制造第二件物资。只处理同一具名对象，不刷新循环报酬。"
+event = "eternal-aeon-4-ritual-choice"
+
+[[projects.stages]]
+name = "确认请求资格"
+days = 0
+text = "此处只核对此前已经完成的程序，不授予力量，也不再次消耗祭品。"
+start = { "credentials_all" = ["永劫：环中人的出口见证"] }
+credential = "永劫：4阶授予程序完成"
+
+[[projects]]
+id = "eternal-aeon-3-ritual"
+name = "同意与承痛授权程序"
+category = "事件链"
+description = "原创高阶授予筹备；当事人同意后承受已约定的一段痛苦，记录解除后仍存在的伤势。仅发程序完成凭据，请求授予在项目成功后用同号规程单独执行。"
+pathway = "eternal-aeon"
+abandonable = true
+repeatable = false
+entry = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 4, "credentials_all" = ["永劫：渠道核实"], "abilities_any" = ["有限循环维持"] }
+success = [{ "knowledge" = { "eternal-aeon-3" = "已验证" } }]
+
+[[projects.stages]]
+name = "登记真实对象"
+days = 7
+text = "核对上一层授权仍有效，写下原债双方、同一目标及返还期限。"
+start = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 4, "abilities_any" = ["有限循环维持"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 5, "失控负荷" = 30 } }]
+
+[[projects.stages]]
+name = "履行具名程序"
+days = 30
+text = "当事人同意后承受已约定的一段痛苦，记录解除后仍存在的伤势。只处理同一具名对象，不刷新循环报酬。"
+event = "eternal-aeon-3-ritual-choice"
+
+[[projects.stages]]
+name = "确认请求资格"
+days = 0
+text = "此处只核对此前已经完成的程序，不授予力量，也不再次消耗祭品。"
+start = { "credentials_all" = ["永劫：受难者的代价见证"] }
+credential = "永劫：3阶授予程序完成"
+
+[[projects]]
+id = "eternal-aeon-2-ritual"
+name = "原罪与原人授权程序"
+category = "事件链"
+description = "原创高阶授予筹备；对照真正发生的事件，排除被补进名单的无辜者，只承接一份真实责任。仅发程序完成凭据，请求授予在项目成功后用同号规程单独执行。"
+pathway = "eternal-aeon"
+abandonable = true
+repeatable = false
+entry = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 3, "credentials_all" = ["永劫：渠道核实"], "abilities_any" = ["受难代价承受"] }
+success = [{ "knowledge" = { "eternal-aeon-2" = "已验证" } }]
+
+[[projects.stages]]
+name = "登记真实对象"
+days = 7
+text = "核对上一层授权仍有效，写下原债双方、同一目标及返还期限。"
+start = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 3, "abilities_any" = ["受难代价承受"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 5, "失控负荷" = 30 } }]
+
+[[projects.stages]]
+name = "履行具名程序"
+days = 30
+text = "对照真正发生的事件，排除被补进名单的无辜者，只承接一份真实责任。只处理同一具名对象，不刷新循环报酬。"
+event = "eternal-aeon-2-ritual-choice"
+
+[[projects.stages]]
+name = "确认请求资格"
+days = 0
+text = "此处只核对此前已经完成的程序，不授予力量，也不再次消耗祭品。"
+start = { "credentials_all" = ["永劫：罪人的责任双联"] }
+credential = "永劫：2阶授予程序完成"
+
+[[projects]]
+id = "eternal-aeon-1-ritual"
+name = "救赎的受益者授权程序"
+category = "事件链"
+description = "原创高阶授予筹备；查清一项强制命运的原指派者与解除后的后果，不能把责任推给未到场的人。仅发程序完成凭据，请求授予在项目成功后用同号规程单独执行。"
+pathway = "eternal-aeon"
+abandonable = true
+repeatable = false
+entry = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 2, "credentials_all" = ["永劫：渠道核实"], "abilities_any" = ["罪责命运承接"] }
+success = [{ "knowledge" = { "eternal-aeon-1" = "已验证" } }]
+
+[[projects.stages]]
+name = "登记真实对象"
+days = 7
+text = "核对上一层授权仍有效，写下原债双方、同一目标及返还期限。"
+start = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 2, "abilities_any" = ["罪责命运承接"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 5, "失控负荷" = 30 } }]
+
+[[projects.stages]]
+name = "履行具名程序"
+days = 30
+text = "查清一项强制命运的原指派者与解除后的后果，不能把责任推给未到场的人。只处理同一具名对象，不刷新循环报酬。"
+event = "eternal-aeon-1-ritual-choice"
+
+[[projects.stages]]
+name = "确认请求资格"
+days = 0
+text = "此处只核对此前已经完成的程序，不授予力量，也不再次消耗祭品。"
+start = { "credentials_all" = ["永劫：救赎天使的解绑边界"] }
+credential = "永劫：1阶授予程序完成"
+
+[[projects]]
+id = "eternal-aeon-endgame"
+name = "永劫者：归还之前的六步"
+category = "恩赐终局"
+description = "第十八篇六步终局。查清命运与循环归属，以一次真实处置履行原承诺。三出口在阶段选项分别登记；无默认胜利凭据。高位担保与原主让渡是明确架空的政治分支，非原著已发生事实。"
+pathway = "eternal-aeon"
+abandonable = true
+repeatable = false
+entry = { "credentials_all" = ["永劫：渠道核实"] }
+
+[[projects.stages]]
+name = "查明控制来源"
+days = 7
+text = "追索借命双方、原主、代理、媒介及撤回范围。"
+start = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 1, "abilities_any" = ["救赎命运解绑"] }
+event = "eternal-aeon-source-audit"
+
+[[projects.stages]]
+name = "建立高位保护"
+days = 30
+text = "由诡秘之主位格担保者建立对等隔离，仅保护这次让渡；不能把普通天使帮助等同隔离旧日。"
+start = { "credentials_all" = ["永劫：控制来源确证"] }
+event = "eternal-aeon-high-protection"
+
+[[projects.stages]]
+name = "取得可授神性或可转移实体的凭据"
+days = 30
+text = "原主自愿分离或授权须明确回应；此阶段只取得承诺与许可，不能把承诺写成实际持有物。"
+start = { "credentials_all" = ["永劫：高位隔离盟约"] }
+event = "eternal-aeon-mandate"
+
+[[projects.stages]]
+name = "确定权柄用途"
+days = 7
+text = "选择唯一出口；短暂神性还需确定唯一目标，实体路线转入桥接并在下一阶段等待真实资源。"
+start = { "credentials_all" = ["永劫：高位隔离盟约"] }
+event = "eternal-aeon-purpose"
+
+[[projects.stages]]
+name = "核验真实资源"
+days = 0
+text = "纯核验，零日不产生劳动、物资或新的扮演证据。实体出口须先完成桥接与三十日稳定。"
+start = { "credentials_all" = ["永劫：高位隔离盟约"], "any_of" = [{ "credentials_all" = ["永劫：出口为短暂神性", "永劫：唯一性供能许可"], "any_of" = [{ "credentials_all" = ["永劫：神性目标1"] }, { "credentials_all" = ["永劫：神性目标2"] }, { "credentials_all" = ["永劫：神性目标3"] }] }, { "credentials_all" = ["永劫：出口为解除恩赐", "永劫：受保护解除许可"] }, { "credentials_all" = ["永劫：出口为实体承接", "永劫：独立实体稳定"] }] }
+event = "eternal-aeon-verify"
+
+[[projects.stages]]
+name = "最终实施"
+days = 1
+text = "短暂神性出口先完成项目，随后按零阶规程请求，避免仪式自依赖；里程碑仅由真实零阶目标发放。解除与实体出口分别核验，不对它们误掷授予风险。"
+start = { "credentials_all" = ["永劫：高位隔离盟约"], "any_of" = [{ "credentials_all" = ["永劫：短暂神性核验"] }, { "credentials_all" = ["永劫：解除核验"] }, { "credentials_all" = ["永劫：独立主体核验"] }] }
+event = "eternal-aeon-implement"
+
+[[projects]]
+id = "eternal-aeon-divinity-closure"
+name = "将借光记入人生"
+category = "人生收束"
+description = "已有受赐神性里程碑后可自愿结束，独立神位与源质均不因此取得。"
+pathway = "eternal-aeon"
+abandonable = true
+repeatable = false
+entry = { "credentials_all" = ["里程碑：受赐神性"] }
+success = [{ "ending" = "ending-boon-divinity" }]
+
+[[projects.stages]]
+name = "确认这一段人生已经完成"
+days = 1
+text = "保留原债与残留印记的记录，以受赐神性而非独立成神收束。"
+
+[[projects]]
+id = "eternal-aeon-resource-transfer"
+name = "同一套实体的有偿让渡"
+category = "事件链"
+description = "原创政治分支：宿命之环以撤出本条借命网络、免除反向追索换取保留自身主体；由其亲自分离，诡秘之主位格担保者隔离旧日人格与召回媒介。只交接一套九至一、另两份一及唯一性，不动外部源质包。本方案原著可行性待核，绝非一次凡人检定击败外神。"
+pathway = "eternal-aeon"
+abandonable = true
+repeatable = false
+entry = { "credentials_all" = ["永劫：原主让渡承诺", "永劫：隔离承接许可", "永劫：高位隔离盟约"], "flags_none" = ["永劫：隔离盟约破裂"] }
+
+[[projects.stages]]
+name = "核实原主同意与具名库存"
+days = 7
+text = "宿命之环仍持有全部十二个具名资源，定位不等于取得。甲套九至一、序列一乙丙和唯一性逐项比对。"
+credential = "永劫：实体清单定位"
+
+[[projects.stages]]
+name = "解除原主独占与召回联系"
+days = 30
+text = "原主实际分离，担保者隔离原主人格；玩家负责对照同一原件与受害者名册。检定仅裁决玩家作业，非掷骰战胜旧日。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 100 }
+completion = [{ "credentials" = ["永劫：原主独占已解除"] }]
+failure = [{ "stats" = { "生命" = -15, "失控负荷" = 200 } }]
+
+[[projects.stages]]
+name = "见证唯一一次实物交接"
+days = 1
+text = "以一次性交接标记守恒：只有初次成功可把同一套物质移入玩家保管，不额外复制原主库存；所有权与保管权必须同时登记，旧主不得继续占用同一份资源。"
+start = { "flags_none" = ["永劫：实体交接已发生"] }
+completion = [{ "add_items" = { "eternal-aeon-substance-9" = 1, "eternal-aeon-substance-8" = 1, "eternal-aeon-substance-7" = 1, "eternal-aeon-substance-6" = 1, "eternal-aeon-substance-5" = 1, "eternal-aeon-substance-4" = 1, "eternal-aeon-substance-3" = 1, "eternal-aeon-substance-2" = 1, "eternal-aeon-substance-1" = 1, "eternal-aeon-substance-1-second" = 1, "eternal-aeon-substance-1-third" = 1, "eternal-aeon-uniqueness" = 1 }, "set_flags" = ["永劫：实体交接已发生"], "credentials" = ["永劫：实体在场"], "unlock_projects" = ["eternal-aeon-bridge"] }]
+
+[[projects]]
+id = "eternal-aeon-adaptation-audit"
+name = "不把熟练误作归属"
+category = "事件链"
+description = "逐项核对序列一适应的真实成果，只有当前适应已完成才可签收；七日审计本身不增加适应。"
+pathway = "eternal-aeon"
+abandonable = true
+repeatable = false
+entry = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 1, "credentials_all" = ["永劫：原主让渡承诺"], "abilities_any" = ["救赎命运解绑"] }
+
+[[projects.stages]]
+name = "逐一回看已完成的适应证据"
+days = 7
+text = "复核九至一的适应记录，尤其当前序列一应已完成适应。资料不足时不签收；凭据只代表已经成立的审计结果，不能补足尚未完成的适应。"
+event = "eternal-aeon-adaptation-sign"
+
+[[projects]]
+id = "eternal-aeon-bridge"
+name = "永劫者实体归属转移"
+category = "实体桥接"
+description = "原创游戏化，原著可行方法待核。唯一基底永劫者；宿命之环实际分离，诡秘之主位格担保者隔离原主召回。消耗真实库存，失败不返还两处；实际吸收与旧授权注销必须一并成立，凭据本身不替代物质归属。"
+pathway = "eternal-aeon"
+abandonable = true
+repeatable = false
+entry = { "credentials_all" = ["永劫：出口为实体承接"], "flags_none" = ["永劫：隔离盟约破裂"] }
+
+[[projects.stages]]
+name = "核实实体"
+days = 7
+text = "已完成一阶适应且高位支持有效。只先定位九至一甲套、另两份一与唯一性；无需在调查开始前已取得。原主独占须在下一阶段前解除。"
+start = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 1, "credentials_all" = ["永劫：序列一适应完成", "永劫：高位隔离盟约"], "abilities_any" = ["救赎命运解绑"] }
+credential = "永劫：实体基底核实"
+
+[[projects.stages]]
+name = "基底承接"
+days = 30
+text = "甲套九至一全部在场，人性至少六十、负荷低于五千。开始交入隔离场，仅消耗一次；完成后建立实体一阶与各真实待消化份额，注销这些份额的旧授权供能。不是三十日消化完毕。"
+start = { "stats_min" = { "人性" = 60 }, "stats_max" = { "失控负荷" = 4999 }, "credentials_all" = ["永劫：高位隔离盟约", "永劫：隔离承接许可", "永劫：实体在场", "永劫：原主独占已解除"] }
+upfront = { "items" = { "eternal-aeon-substance-9" = 1, "eternal-aeon-substance-8" = 1, "eternal-aeon-substance-7" = 1, "eternal-aeon-substance-6" = 1, "eternal-aeon-substance-5" = 1, "eternal-aeon-substance-4" = 1, "eternal-aeon-substance-3" = 1, "eternal-aeon-substance-2" = 1, "eternal-aeon-substance-1" = 1 } }
+uninterruptible = true
+risk = "实体承接"
+risk_target = "eternal-aeon"
+completion = [{ "credentials" = ["永劫：实体基底已承接"] }, { "unlock_projects" = ["eternal-aeon-digestion-audit", "eternal-aeon-apotheosis"] }]
+failure = [{ "clues" = ["承接失败的同一甲套已进入隔离场，不重新发放；剥离救援或失控按真实风险结果处理。"] }]
+
+[[projects.stages]]
+name = "实体成神"
+days = 1
+text = "暂停至甲套全部实际份额完成消化，并完成独立成神准备。此时体内一份一与外部乙丙两份、唯一性同在；实际消耗额外实体，只掷唯一性容纳风险。"
+start = { "credentials_all" = ["永劫：实体基底已承接", "永劫：九至一真实消化完成", "永劫：独立成神准备", "永劫：高位隔离盟约"], "items_all" = ["eternal-aeon-substance-1-second", "eternal-aeon-substance-1-third", "eternal-aeon-uniqueness"] }
+final = { "items" = { "eternal-aeon-substance-1-second" = 1, "eternal-aeon-substance-1-third" = 1, "eternal-aeon-uniqueness" = 1 } }
+uninterruptible = true
+risk = "唯一性容纳"
+risk_target = "eternal-aeon"
+completion = [{ "credentials" = ["永劫：独立实体成神"] }, { "unlock_projects" = ["eternal-aeon-stability"] }]
+failure = [{ "clues" = ["唯一性与序列一乙丙已进入本次容纳，不退回原主或重复生成；失败按剥离保护或失控处理。"] }]
+
+[[projects]]
+id = "eternal-aeon-digestion-audit"
+name = "实体份额逐一对账"
+category = "事件链"
+description = "实体消化不等于恩赐适应。本项目仅审计已经完成的真实消化，不按天数自动消化；必须逐份核对真实消化成果，凭据只能记录已经发生的事实。"
+pathway = "eternal-aeon"
+abandonable = true
+repeatable = false
+entry = { "credentials_all" = ["永劫：实体基底已承接"] }
+
+[[projects.stages]]
+name = "确认九至一的真实份额"
+days = 7
+text = "逐份记录吸收后的污染与剩余消化，实践只引用本文件对应永劫者成分的三情境；同日不能同时获得适应与消化进度。"
+event = "eternal-aeon-digestion-sign"
+
+[[projects]]
+id = "eternal-aeon-apotheosis"
+name = "永劫者独立神性准备"
+category = "晋升仪式"
+description = "第十八篇原创三阶段模板，非原著秘方。对象为此前真实借命网络；独立主体回应归还承诺，不再向宿命之环借零级供能。准备完成不等于已成神，最终容纳归桥接第三阶段。"
+pathway = "eternal-aeon"
+abandonable = true
+repeatable = false
+entry = { "credentials_all" = ["永劫：实体基底已承接", "永劫：高位隔离盟约"] }
+
+[[projects.stages]]
+name = "确证自身身份"
+days = 7
+text = "用本名、原承诺和见证者记录确认承接前后主体连续；不得让提供者人格覆盖被写成新名字。"
+start = { "credentials_all" = ["永劫：九至一真实消化完成"] }
+credential = "永劫：主体连续"
+
+[[projects.stages]]
+name = "建立独立权柄通道"
+days = 30
+text = "担保者监督切断原主召回媒介，仅连接已经实际承接的永劫者甲套，不借用原主唯一性供能。"
+start = { "credentials_all" = ["永劫：高位隔离盟约", "永劫：主体连续"] }
+credential = "永劫：独立权柄通道"
+
+[[projects.stages]]
+name = "完成神性目标"
+days = 7
+text = "让原债各方核验同一承诺的归还，保留伤亡、物资与承担者的真实记录；此处为独立成神目标，不冒领受赐神性里程碑。"
+event = "eternal-aeon-independent-goal"
+
+[[projects]]
+id = "eternal-aeon-stability"
+name = "独立之后的三十日"
+category = "事件链"
+description = "桥接后保留三十日稳定期。完成只证明独立主体资格，外部源质包 sefirah-external-eternal-aeon 仍须另行争夺；不奖励旧日或新的实体。"
+pathway = "eternal-aeon"
+abandonable = true
+repeatable = false
+entry = { "credentials_all" = ["永劫：独立实体成神"] }
+
+[[projects.stages]]
+name = "维持真实主体与独立通道"
+days = 30
+text = "维持人性、负荷与高位隔离；能力供能只能来自已接管组成，不能同时继续按旧授权与实体两套计算。"
+start = { "stats_min" = { "人性" = 60 }, "stats_max" = { "失控负荷" = 4999 }, "credentials_all" = ["永劫：高位隔离盟约"] }
+daily = { "spirituality" = 1 }
+credential = "永劫：独立实体稳定"
