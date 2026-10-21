@@ -1,0 +1,3141 @@
+# 黑皇帝单文件内容包。权威：design/ 第三、四、六、七、十二、十三、十五篇。
+# 2026-10-21 核对设计定稿与二手资料；没有完成原著正文和作者原帖逐项核验。
+# 资料入口：https://lordofthemysteries.fandom.com/wiki/Black_Emperor_Pathway/Advancement
+# 资料入口：https://lordofthemysteries.fandom.com/wiki/Black_Emperor_Pathway/Abilities
+# 低阶配方及仪式参考二手条目；所有守则解释、事件、具名封存物与政治变迁为原创游戏化。
+# 序列九至一采用二手配方线索，中文名与作者原帖待核；序列零共享辅材为原创替代。
+# 高阶资源两条路线共用同一组实体；仅材料项目末尾一次发放，不在事件再次发放。
+# 序列零 main 是自身以外的两份序列一和唯一性；0-main 只是不可取得的目录规格。
+# 新增许可只用于明确的事件，不以扭曲规则名义开放特殊界域路线。
+# 凭据到期：神位链第六步 completion 先设置三十日有效期，success 不清除到期记录。
+# 陵寝损毁撤回空位凭据；祭仪开始后改为三日实际现场，超时重查同批资源。
+
+[[pathways]]
+id = "black-emperor"
+name = "黑皇帝"
+group = "order"
+color = "#D6B985"
+glyph = "╱♛╲"
+theme = "在秩序的缝隙中取得权力，也成为自己制度的债务人。"
+playstyle = "用辩护、利益交换和规则扭曲改写事件选择；经营国度与陵寝，面对旧皇召回和制度债务。"
+throne_project = "black-emperor-throne"
+kind = "标准途径"
+entry_jobs = ["job-library-assistant", "job-shop-clerk"]
+
+[[pathways.sequences]]
+number = 9
+name = "律师"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "black-emperor-9"
+loss_of_control = "不停替空气辩护，坚信任何一句反对都可以被文字抹去。"
+practices = ["black-emperor-9-p1", "black-emperor-9-p2", "black-emperor-9-p3"]
+early_acting = ["利用漏洞", "说服"]
+digestion_note = "两条守则均由本阶日常应用、角色边界、承担后果三个固定证据簇支持；中性退出不产生事实。守则解释为原创游戏化。本阶不需要晋升仪式。"
+
+[[pathways.sequences.abilities]]
+id = "black-emperor-9-a1"
+name = "律师辩护"
+description = "理解现行条文与表达方式，指出矛盾、组织辩护；可以利用漏洞，但不能凭空创造法律。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["律师辩护"]
+check_bonus = { "交涉" = 5 }
+use_event = "black-emperor-9-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "能力仅作用于事件指定对象。费用由选项扣除一次；不能绕过位格、复制特性或改写历史事实。"
+
+[[pathways.sequences.rules]]
+id = "black-emperor-9-r1"
+meaning = "立足现行制度寻找可用解释，以实际辩护争取结果；捏造一部不存在的法律不是钻漏洞。（原创游戏化）"
+hint = "门缝和画出的门有什么区别？"
+guess_options = ["赢下争议就不必管法律是否存在。", "只有最严格的字面解释才算律师。"]
+valid = [{ "all_tags" = ["利用漏洞", "说服"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["明知现行条文却伪造授权"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "black-emperor-9-r2"
+meaning = "摸清规则与裁量者，核实有利和不利条文再决定策略；失败不能把真实调查变成无效扮演。（原创游戏化）"
+hint = "桌上还缺哪一页？"
+guess_options = ["只收集对委托人有利的说法。", "查明事实就必须接受对方的结论。"]
+valid = [{ "all_tags" = ["调查", "验证"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["明知现行条文却伪造授权"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 8
+name = "野蛮人"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "black-emperor-8"
+loss_of_control = "把所有阻碍都看成必须撞碎的东西，肌肉先于意志行动。"
+practices = ["black-emperor-8-p1", "black-emperor-8-p2", "black-emperor-8-p3"]
+early_acting = ["威慑", "破坏秩序"]
+digestion_note = "两条守则均由本阶日常应用、角色边界、承担后果三个固定证据簇支持；中性退出不产生事实。守则解释为原创游戏化。本阶不需要晋升仪式。"
+
+[[pathways.sequences.abilities]]
+id = "black-emperor-8-a1"
+name = "野蛮冲撞"
+description = "以强化的体魄和直接冲撞突破实体障碍；无法用言辞命令代替真实的身体对抗。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["野蛮冲撞"]
+check_bonus = { "体魄" = 5 }
+use_event = "black-emperor-8-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "能力仅作用于事件指定对象。费用由选项扣除一次；不能绕过位格、复制特性或改写历史事实。"
+
+[[pathways.sequences.rules]]
+id = "black-emperor-8-r1"
+meaning = "面对异质秩序，以真实力量正面冲破对方的强制；野蛮不是把弱者受伤当作胜利。（原创游戏化）"
+hint = "那道门靠什么关着？"
+guess_options = ["破坏的物品越多，扮演越充分。", "只能遵守对方划定的争斗礼节。"]
+valid = [{ "all_tags" = ["威慑", "破坏秩序"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["用伪造身份回避既定正面对抗"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "black-emperor-8-r2"
+meaning = "知道自己的对抗对象和可承受的后果，再让力量说话；不能只装作凶狠却靠假头衔取消对抗。（原创游戏化）"
+hint = "拳头落下以前先认清什么？"
+guess_options = ["野蛮人必须永远不思考。", "虚张声势与真实的力量没有区别。"]
+valid = [{ "all_tags" = ["威慑", "谋划"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["用伪造身份回避既定正面对抗"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 7
+name = "贿赂者"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "black-emperor-7"
+loss_of_control = "把关系都听成欠款，无法辨认拒绝与接受。"
+practices = ["black-emperor-7-p1", "black-emperor-7-p2", "black-emperor-7-p3"]
+early_acting = ["贿赂", "观察"]
+digestion_note = "两条守则均由本阶日常应用、角色边界、承担后果三个固定证据簇支持；中性退出不产生事实。守则解释为原创游戏化。本阶不需要晋升仪式。"
+
+[[pathways.sequences.abilities]]
+id = "black-emperor-7-a1"
+name = "贿赂削弱"
+description = "向确有裁量权的对象提供被接纳的利益，建立贿赂联系，削弱敌意与执行力。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["贿赂削弱"]
+check_bonus = { "交涉" = 5 }
+use_event = "black-emperor-7-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "能力仅作用于事件指定对象。费用由选项扣除一次；不能绕过位格、复制特性或改写历史事实。"
+
+[[pathways.sequences.rules]]
+id = "black-emperor-7-r1"
+meaning = "找到能改变决策的利益关节，给出对方确实接纳的好处；不要把送礼次数当作贿赂的尺度。（原创游戏化）"
+hint = "钥匙不一定在最富的人手里。"
+guess_options = ["礼物越贵必然越有效。", "必须把机构里每个人都买通。"]
+valid = [{ "all_tags" = ["贿赂", "观察"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["明知无利益交付却宣称已贿赂"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "black-emperor-7-r2"
+meaning = "让对方的私利与自己的请求发生真实联系，承担交换被追查的后果；空口假称付款不能替代交换。（原创游戏化）"
+hint = "对方为什么愿意替你转身？"
+guess_options = ["只要对方高兴就算改变了决策。", "承诺永远不用兑现也能维持联系。"]
+valid = [{ "all_tags" = ["贿赂", "谋划"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["明知无利益交付却宣称已贿赂"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 6
+name = "腐化男爵"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "black-emperor-6"
+loss_of_control = "每句话都长出互相排斥的解释，仍确信他人必须服从。"
+practices = ["black-emperor-6-p1", "black-emperor-6-p2", "black-emperor-6-p3"]
+early_acting = []
+digestion_note = "两条守则均由本阶日常应用、角色边界、承担后果三个固定证据簇支持；中性退出不产生事实。守则解释为原创游戏化。本阶不需要晋升仪式。"
+
+[[pathways.sequences.abilities]]
+id = "black-emperor-6-a1"
+name = "意图扭曲"
+description = "扭曲话语和行为意图的对应，把明确的拦截命令偏转到已经存在的另一项义务。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["意图扭曲"]
+check_bonus = { "交涉" = 10 }
+use_event = "black-emperor-6-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "能力仅作用于事件指定对象。费用由选项扣除一次；不能绕过位格、复制特性或改写历史事实。"
+
+[[pathways.sequences.rules]]
+id = "black-emperor-6-r1"
+meaning = "从内部扭曲仍在运转的制度，让它偏向自己；把制度整个砸毁便失去了腐化的载体。（原创游戏化）"
+hint = "印章为什么还要留下？"
+guess_options = ["腐化就是宣布所有条文作废。", "只要违规就一定属于腐化。"]
+valid = [{ "all_tags" = ["扭曲规则", "利用漏洞"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["破坏秩序"], "contexts" = ["为掩盖失利摧毁赖以腐化的制度"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "black-emperor-6-r2"
+meaning = "把偏向自己的例外嵌入他人的日常选择，使受益者主动维持它；不能只靠一次强迫假装制度已改变。（原创游戏化）"
+hint = "谁会在你离开后继续签字？"
+guess_options = ["每次都亲自威胁便是稳固制度。", "只要自己获利就不必留存执行方式。"]
+valid = [{ "all_tags" = ["扭曲规则", "谋划"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["破坏秩序"], "contexts" = ["为掩盖失利摧毁赖以腐化的制度"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 5
+name = "混乱导师"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "black-emperor-5"
+loss_of_control = "反复颠倒指令，直到连呼吸的先后都不能维持。"
+practices = ["black-emperor-5-p1", "black-emperor-5-p2", "black-emperor-5-p3"]
+early_acting = []
+digestion_note = "两条守则均由本阶日常应用、角色边界、承担后果三个固定证据簇支持；中性退出不产生事实。守则解释为原创游戏化。仪式线索见项目说明，未将二手补充当作正文核验。"
+ritual = "black-emperor-5-ritual"
+
+[[pathways.sequences.abilities]]
+id = "black-emperor-5-a1"
+name = "混乱引导"
+description = "扰乱已识别的命令次序与目标关系，使低位围堵者不能按原计划合围。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["混乱引导"]
+check_bonus = { "意志" = 10 }
+use_event = "black-emperor-5-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "能力仅作用于事件指定对象。费用由选项扣除一次；不能绕过位格、复制特性或改写历史事实。"
+
+[[pathways.sequences.rules]]
+id = "black-emperor-5-r1"
+meaning = "让别人学会发现并扰乱实际存在的秩序，混乱导师的成果不能只有自己的一次失手。（原创游戏化）"
+hint = "离开讲台后谁还会行动？"
+guess_options = ["只要现场嘈杂就完成了教学。", "必须由导师代替所有人破坏。"]
+valid = [{ "all_tags" = ["破坏秩序", "传授"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["执行规则"], "contexts" = ["为保住导师权威强制恢复原有压制"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "black-emperor-5-r2"
+meaning = "理解不同命令之间的冲突并推动其失效，接受失序会反过来影响自己；不能临场把绝对服从当作唯一答案。（原创游戏化）"
+hint = "哪一道命令开始互相抵消？"
+guess_options = ["混乱只需让别人承担。", "导师必须建立永不被质疑的纪律。"]
+valid = [{ "all_tags" = ["破坏秩序", "指挥"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["执行规则"], "contexts" = ["为保住导师权威强制恢复原有压制"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 4
+name = "堕落伯爵"
+rank = "圣者"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "black-emperor-4"
+loss_of_control = "把自然与人情都看成可勒索的漏洞，身体边缘出现不相容的动作。"
+practices = ["black-emperor-4-p1", "black-emperor-4-p2", "black-emperor-4-p3"]
+early_acting = []
+digestion_note = "两条守则均由本阶日常应用、角色边界、承担后果三个固定证据簇支持；中性退出不产生事实。守则解释为原创游戏化。仪式线索见项目说明，未将二手补充当作正文核验。"
+ritual = "black-emperor-4-ritual"
+
+[[pathways.sequences.abilities]]
+id = "black-emperor-4-a1"
+name = "规则利用"
+description = "利用自然规律中的既存间隙，延长离地状态越过断桥；本事件以短距离运送替代无限飞行。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["规则利用"]
+check_bonus = { "意志" = 10 }
+use_event = "black-emperor-4-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "能力仅作用于事件指定对象。费用由选项扣除一次；不能绕过位格、复制特性或改写历史事实。"
+
+[[pathways.sequences.rules]]
+id = "black-emperor-4-r1"
+meaning = "利用尚存规则的不完备，让规则替自己延长优势；不能把彻底毁灭对象冒称发现了漏洞。（原创游戏化）"
+hint = "借来的台阶承重多久？"
+guess_options = ["力量足够就不必存在任何规则。", "每个漏洞都能无限延伸。"]
+valid = [{ "all_tags" = ["利用漏洞", "扭曲规则"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["破坏秩序"], "contexts" = ["否认存在任何规则并销毁可用结构"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "black-emperor-4-r2"
+meaning = "把优势组织成实际的依附与利益关系，并承认维持关系有代价；伯爵的地位不能只靠自封。（原创游戏化）"
+hint = "谁愿意维护这段不平等？"
+guess_options = ["头衔本身能产生臣属。", "获得依附以后再无任何义务。"]
+valid = [{ "all_tags" = ["利用漏洞", "立约"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["破坏秩序"], "contexts" = ["否认存在任何规则并销毁可用结构"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 3
+name = "狂乱法师"
+rank = "圣者"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "black-emperor-3"
+loss_of_control = "每个微小意图都被放大成无法收回的动作，笑声压过思考。"
+practices = ["black-emperor-3-p1", "black-emperor-3-p2", "black-emperor-3-p3"]
+early_acting = []
+digestion_note = "两条守则均由本阶日常应用、角色边界、承担后果三个固定证据簇支持；中性退出不产生事实。守则解释为原创游戏化。仪式线索见项目说明，未将二手补充当作正文核验。"
+ritual = "black-emperor-3-ritual"
+
+[[pathways.sequences.abilities]]
+id = "black-emperor-3-a1"
+name = "狂乱放大"
+description = "放大已发生的破坏与失序，使封锁节点的反应越过原有稳定范围；自身也承受随机反冲的固定分支。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["狂乱放大"]
+check_bonus = { "意志" = 10 }
+use_event = "black-emperor-3-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "能力仅作用于事件指定对象。费用由选项扣除一次；不能绕过位格、复制特性或改写历史事实。"
+
+[[pathways.sequences.rules]]
+id = "black-emperor-3-r1"
+meaning = "进入真实失序并放大其变化，以应变驾驭无法完全预定的过程；机械复刻安全程序不能冒称狂乱。（原创游戏化）"
+hint = "被改掉的一笔会落在哪里？"
+guess_options = ["狂乱意味着永远选择最安全的动作。", "反冲越大越应该不加处理。"]
+valid = [{ "all_tags" = ["扭曲规则", "破坏秩序"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["制定规则"], "contexts" = ["为逃避未知只准机械复刻既有程序"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "black-emperor-3-r2"
+meaning = "容许力量越过熟悉的尺度，同时保留决定何时停止的自己；狂乱不是主动交出判断。（原创游戏化）"
+hint = "是谁仍能说出停止？"
+guess_options = ["失去自己才是最高的扮演。", "保持清醒就必须拒绝所有不确定性。"]
+valid = [{ "all_tags" = ["扭曲规则", "确认自我"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["制定规则"], "contexts" = ["为逃避未知只准机械复刻既有程序"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 2
+name = "熵之公爵"
+rank = "天使"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "black-emperor-2"
+loss_of_control = "周围行动的次序不断散开，无法分清自己的决定与噪声。"
+practices = ["black-emperor-2-p1", "black-emperor-2-p2", "black-emperor-2-p3"]
+early_acting = []
+digestion_note = "两条守则均由本阶日常应用、角色边界、承担后果三个固定证据簇支持；中性退出不产生事实。守则解释为原创游戏化。仪式线索见项目说明，未将二手补充当作正文核验。"
+ritual = "black-emperor-2-ritual"
+
+[[pathways.sequences.abilities]]
+id = "black-emperor-2-a1"
+name = "熵增失序"
+description = "使指定封锁的维持过程逐渐失序，为撤离创造局部缺口；必须隔开撤离人群，失序不等于受控爆破。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["熵增失序"]
+check_bonus = { "扭曲规则" = 10 }
+use_event = "black-emperor-2-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "能力仅作用于事件指定对象。费用由选项扣除一次；不能绕过位格、复制特性或改写历史事实。"
+
+[[pathways.sequences.rules]]
+id = "black-emperor-2-r1"
+meaning = "推动已存在的组织逐渐失去协调，观察失序如何积累；一次砸毁物品不能冒充整个过程。（原创游戏化）"
+hint = "哪一轮交接开始多出误差？"
+guess_options = ["熵只指火焰或爆炸。", "只要所有人同时服从就是失序。"]
+valid = [{ "all_tags" = ["破坏秩序", "观察"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["执行规则"], "contexts" = ["把持续失序伪报为静止服从"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "black-emperor-2-r2"
+meaning = "把累积的失序导向目标的维持机制，承认自己也处在后果范围；不能靠抹掉报告假装一切受控。（原创游戏化）"
+hint = "崩塌会先切断哪条回路？"
+guess_options = ["只要写下秩序稳定便能取消后果。", "目标失序后自己绝不会受影响。"]
+valid = [{ "all_tags" = ["破坏秩序", "谋划"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["执行规则"], "contexts" = ["把持续失序伪报为静止服从"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 1
+name = "弑序亲王"
+rank = "天使"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "black-emperor-1"
+loss_of_control = "听见一切承诺自行撤销，自己的名字也不再约束自己。"
+practices = ["black-emperor-1-p1", "black-emperor-1-p2", "black-emperor-1-p3"]
+early_acting = []
+digestion_note = "两条守则均由本阶日常应用、角色边界、承担后果三个固定证据簇支持；中性退出不产生事实。守则解释为原创游戏化。仪式线索见项目说明，未将二手补充当作正文核验。"
+ritual = "black-emperor-1-ritual"
+
+[[pathways.sequences.abilities]]
+id = "black-emperor-1-a1"
+name = "弑序废止"
+description = "以废止秩序的权能解除一个已定位的低位禁令连接；只开放已写明的封锁处置。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["弑序废止"]
+check_bonus = { "扭曲规则" = 10 }
+use_event = "black-emperor-1-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "能力仅作用于事件指定对象。费用由选项扣除一次；不能绕过位格、复制特性或改写历史事实。"
+
+[[pathways.sequences.rules]]
+id = "black-emperor-1-r1"
+meaning = "在旧秩序的外壳内建立实际运转的新关系，让旧约束失去作用；更换口号而维持全部旧机制不算替换。（原创游戏化）"
+hint = "真正决定结果的是哪张名单？"
+guess_options = ["只要公开称王就已经弑序。", "继承旧职位就自动改变其秩序。"]
+valid = [{ "all_tags" = ["扭曲规则", "制定规则"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["执行规则"], "contexts" = ["用绝对服从原秩序代替隐序替换"], "positions" = ["主导"] }]
+
+[[pathways.sequences.rules]]
+id = "black-emperor-1-r2"
+meaning = "以隐蔽的安排持续替换权力来源，辨认比自己更强的控制者；不把绝对效忠旧秩序伪装成掌握它。（原创游戏化）"
+hint = "上位者看到的是哪一层？"
+guess_options = ["只要更强就无需任何隐蔽安排。", "替旧主完成全部命令便会自动取代他。"]
+valid = [{ "all_tags" = ["扭曲规则", "谋划"], "positions" = ["参与", "主导"], "results" = ["成功", "失败"] }]
+violation = [{ "all_tags" = ["执行规则"], "contexts" = ["用绝对服从原秩序代替隐序替换"], "positions" = ["主导"] }]
+
+[[pathways.sequences]]
+number = 0
+name = "黑皇帝"
+rank = "真神"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "black-emperor-0"
+loss_of_control = "把每个人视为自己秩序的影子，连私人的记忆也被敕令改写。"
+practices = []
+early_acting = []
+digestion_note = "不刷消化；维持国度与个人承诺，按设计完成三十日自我与神性稳定。"
+rules = []
+ritual = "black-emperor-apotheosis"
+
+[[pathways.sequences.abilities]]
+id = "black-emperor-0-a1"
+name = "黑皇帝神性扭曲"
+description = "以神性扭曲既有秩序的适用，将指定征税义务转向承担国库责任的自己；结算真实供应与现金代价。"
+kinds = ["解锁行动", "检定修正"]
+permissions = ["黑皇帝神性扭曲"]
+check_bonus = { "扭曲规则" = 10 }
+use_event = "black-emperor-0-a1-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = "能力仅作用于事件指定对象。费用由选项扣除一次；不能绕过位格、复制特性或改写历史事实。复生依赖陵寝及存续秩序，本能力不自动取消死亡结算。"
+
+[[materials]]
+id = "aux-black-emperor-parrot-blood"
+name = "迷宫鹦鹉血"
+role = "辅助材料"
+description = "配方资料线索，非逐章核验。一密封瓶九十毫升，中文物种译名待核。"
+price_pence = 120
+shelf_life_days = 30
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "aux-black-emperor-black-olive"
+name = "黑橄榄"
+role = "辅助材料"
+description = "配方资料线索，非逐章核验。一枚完整黑橄榄。"
+price_pence = 6
+shelf_life_days = 30
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "aux-black-emperor-cypress-oil"
+name = "柏树皮精油"
+role = "辅助材料"
+description = "配方资料线索，非逐章核验。一管九滴，植物中文名待核。"
+price_pence = 36
+shelf_life_days = 30
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "aux-black-emperor-white-jasmine"
+name = "白茉莉花"
+role = "辅助材料"
+description = "配方资料线索，非逐章核验。一朵新鲜白茉莉。"
+price_pence = 12
+shelf_life_days = 30
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "aux-black-emperor-walnut"
+name = "深纹胡桃"
+role = "辅助材料"
+description = "配方资料线索，非逐章核验。一枚深纹胡桃；中文植物名待正文核对。"
+price_pence = 24
+shelf_life_days = 30
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "aux-black-emperor-hornet-grass"
+name = "香角蜂草"
+role = "辅助材料"
+description = "配方资料线索，非逐章核验。一株；英文资料称 Fragrance Hornet Grass，中文名为暂译待核。"
+price_pence = 30
+shelf_life_days = 30
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "aux-black-emperor-poplar-extract"
+name = "杨树皮浸液"
+role = "辅助材料"
+description = "配方资料线索，非逐章核验。一瓶十毫升；杨树品种待核。"
+price_pence = 24
+shelf_life_days = 30
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "aux-black-emperor-golden-jimsonweed"
+name = "金色曼陀罗汁液"
+role = "辅助材料"
+description = "配方资料线索，非逐章核验。一管五滴，不以普通曼陀罗根片替代。"
+price_pence = 60
+shelf_life_days = 30
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "aux-black-emperor-black-jimsonweed"
+name = "黑色曼陀罗汁液"
+role = "辅助材料"
+description = "配方资料线索，非逐章核验。一管五滴，不以普通曼陀罗根片替代。"
+price_pence = 60
+shelf_life_days = 30
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "aux-black-emperor-fantasy-grass"
+name = "幻想草精油"
+role = "辅助材料"
+description = "配方资料线索，非逐章核验。一管四滴；中文名为暂译待核。"
+price_pence = 48
+shelf_life_days = 30
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "black-emperor-9-main"
+name = "律师非凡特性"
+role = "主材料"
+pathway = "black-emperor"
+sequence = 9
+description = "一份同序列特性替代生物主材组合；不与生物主材叠加服用，不预赠已有低阶组成。"
+price_pence = 0
+shelf_life_days = 0
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "black-emperor-8-main"
+name = "野蛮人非凡特性"
+role = "主材料"
+pathway = "black-emperor"
+sequence = 8
+description = "一份同序列特性替代生物主材组合；不与生物主材叠加服用，不预赠已有低阶组成。"
+price_pence = 0
+shelf_life_days = 0
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "black-emperor-7-main"
+name = "贿赂者非凡特性"
+role = "主材料"
+pathway = "black-emperor"
+sequence = 7
+description = "一份同序列特性替代生物主材组合；不与生物主材叠加服用，不预赠已有低阶组成。"
+price_pence = 0
+shelf_life_days = 0
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "black-emperor-6-main"
+name = "腐化男爵非凡特性"
+role = "主材料"
+pathway = "black-emperor"
+sequence = 6
+description = "一份同序列特性替代生物主材组合；不与生物主材叠加服用，不预赠已有低阶组成。"
+price_pence = 0
+shelf_life_days = 0
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "black-emperor-5-main"
+name = "混乱导师非凡特性"
+role = "主材料"
+pathway = "black-emperor"
+sequence = 5
+description = "一份同序列特性替代生物主材组合；不与生物主材叠加服用，不预赠已有低阶组成。"
+price_pence = 0
+shelf_life_days = 0
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "black-emperor-4-main"
+name = "堕落伯爵非凡特性"
+role = "主材料"
+pathway = "black-emperor"
+sequence = 4
+description = "南大陆黑账墓室所封存的「维尔纳伯爵遗蜕」。具名封存处为原创游戏化；两条接近路线共用同一份额记录，不重复刷新。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "black-emperor-4-search" }, { "kind" = "死亡回收", "target" = "black-emperor-4-search" }]
+
+[[materials]]
+id = "black-emperor-3-main"
+name = "狂乱法师非凡特性"
+role = "主材料"
+pathway = "black-emperor"
+sequence = 3
+description = "特里尔遗库所封存的「塔伦破钟之心」。具名封存处为原创游戏化；两条接近路线共用同一份额记录，不重复刷新。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "black-emperor-3-search" }, { "kind" = "死亡回收", "target" = "black-emperor-3-search" }]
+
+[[materials]]
+id = "black-emperor-2-main"
+name = "熵之公爵非凡特性"
+role = "主材料"
+pathway = "black-emperor"
+sequence = 2
+description = "南大陆断敕棺所封存的「埃德里克公爵遗章」。具名封存处为原创游戏化；两条接近路线共用同一份额记录，不重复刷新。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "black-emperor-2-search" }, { "kind" = "死亡回收", "target" = "black-emperor-2-search" }]
+
+[[materials]]
+id = "black-emperor-1-main"
+name = "弑序亲王非凡特性"
+role = "主材料"
+pathway = "black-emperor"
+sequence = 1
+description = "罗塞尔复生关联下的三份真实组成，架空追踪记录分别为「罗塞尔陵寝召回位」「奥古斯都王库暂存位」「所罗门遗库暂存位」。具名封存处为原创游戏化；两条接近路线共用同一份额记录，不重复刷新。全局恰好三份；只在召回控制解除后由一次交接全部移交，其中一份供自身晋升。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "black-emperor-1-search" }, { "kind" = "死亡回收", "target" = "black-emperor-1-search" }]
+
+[[materials]]
+id = "black-emperor-0-main"
+name = "黑皇帝成神主材组合规格"
+role = "主材料"
+pathway = "black-emperor"
+sequence = 0
+description = "仅供目录说明三份序列一加唯一性的组成规格，不是独立序列零特性，不可交易、不可取得、不投入配方。自身一份已在体内，配方只再消耗两份序列一与唯一性。"
+tradable = false
+channels = []
+
+[[materials]]
+id = "black-emperor-uniqueness"
+name = "黑皇帝唯一性"
+role = "主材料"
+pathway = "black-emperor"
+sequence = 0
+description = "唯一真实实例；本局架空保管记录为罗塞尔最后陵寝的黑冠封存位，仍受旧皇复生与污染关联约束。由黑冠交接项目一次转移，不把目录规格当第二份唯一性。"
+tradable = false
+pollution = { "旧皇陵寝残留" = 10 }
+channels = [{ "kind" = "遗迹项目", "target" = "black-emperor-1-search" }, { "kind" = "死亡回收", "target" = "black-emperor-1-search" }]
+
+[[formulas]]
+id = "black-emperor-9"
+pathway = "black-emperor"
+sequence = 9
+main = { "black-emperor-9-main" = 1 }
+auxiliary = { "aux-black-emperor-parrot-blood" = 1, "aux-black-emperor-black-olive" = 1, "aux-black-emperor-cypress-oil" = 1, "aux-black-emperor-white-jasmine" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+kind = "魔药配方"
+note = "资料支持的同阶特性替代主材方案；辅材据二手配方条目，中文物种名、剂量和出处待正文核对。使用特性代替智慧果实与迷宫鹦鹉舌组合；不额外叠加。"
+
+[[formulas]]
+id = "black-emperor-8"
+pathway = "black-emperor"
+sequence = 8
+main = { "black-emperor-8-main" = 1 }
+auxiliary = { "aux-black-emperor-walnut" = 1, "aux-black-emperor-hornet-grass" = 1, "aux-black-emperor-poplar-extract" = 1, "aux-grain-spirit" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+kind = "魔药配方"
+note = "资料支持的同阶特性替代主材方案；辅材据二手配方条目，中文物种名、剂量和出处待正文核对。谷物酒精一份按本配方计烈酒一百毫升；酒种替代属原创游戏化配方。"
+
+[[formulas]]
+id = "black-emperor-7"
+pathway = "black-emperor"
+sequence = 7
+main = { "black-emperor-7-main" = 1 }
+auxiliary = { "aux-black-emperor-golden-jimsonweed" = 1, "aux-black-emperor-black-jimsonweed" = 1, "aux-black-emperor-fantasy-grass" = 1, "aux-red-wine" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+kind = "魔药配方"
+note = "资料支持的同阶特性替代主材方案；辅材据二手配方条目，中文物种名、剂量和出处待正文核对。红葡萄酒一份按本配方计八十毫升。"
+
+[[formulas]]
+id = "black-emperor-6"
+pathway = "black-emperor"
+sequence = 6
+main = { "black-emperor-6-main" = 1 }
+auxiliary = { "aux-black-emperor-baboon-blood" = 1, "aux-black-emperor-gray-amber-perfume" = 1, "aux-black-emperor-fruit-spirit" = 1, "aux-black-emperor-lead-powder" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+kind = "魔药配方"
+note = "同阶特性替代生物主材，辅材及剂量据二手作者补充线索，中文名、原帖与成分待核。原创游戏化配方：具名来源、封存方式和污染的游戏裁定不是原著已证实事实；每种辅材一份按材料条目完整规格计。"
+
+[[formulas]]
+id = "black-emperor-5"
+pathway = "black-emperor"
+sequence = 5
+main = { "black-emperor-5-main" = 1 }
+auxiliary = { "aux-black-emperor-forest-child-blood" = 1, "aux-black-emperor-cedar-hydrolat" = 1, "aux-black-emperor-betrayer-ear" = 1, "aux-black-emperor-frangipani" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+kind = "魔药配方"
+ritual = "black-emperor-5-ritual"
+note = "同阶特性替代生物主材，辅材及剂量据二手作者补充线索，中文名、原帖与成分待核。原创游戏化配方：具名来源、封存方式和污染的游戏裁定不是原著已证实事实；每种辅材一份按材料条目完整规格计。"
+
+[[formulas]]
+id = "black-emperor-4"
+pathway = "black-emperor"
+sequence = 4
+main = { "black-emperor-4-main" = 1 }
+auxiliary = { "aux-black-emperor-woodland-spirit-blood" = 1, "aux-black-emperor-ghost-shadow-nails" = 1, "aux-black-emperor-camellia-oil" = 1, "aux-black-emperor-fallen-hairs" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "black-emperor-4-search" }, { "kind" = "死亡回收", "target" = "black-emperor-4-search" }]
+kind = "魔药配方"
+ritual = "black-emperor-4-ritual"
+note = "同阶特性替代生物主材，辅材及剂量据二手作者补充线索，中文名、原帖与成分待核。原创游戏化配方：具名来源、封存方式和污染的游戏裁定不是原著已证实事实；每种辅材一份按材料条目完整规格计。"
+
+[[formulas]]
+id = "black-emperor-3"
+pathway = "black-emperor"
+sequence = 3
+main = { "black-emperor-3-main" = 1 }
+auxiliary = { "aux-black-emperor-mountain-lord-blood" = 1, "aux-black-emperor-violent-ape-teeth" = 1, "aux-black-emperor-gold-measure" = 1, "aux-black-emperor-mutation-remains" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "black-emperor-3-search" }, { "kind" = "死亡回收", "target" = "black-emperor-3-search" }]
+kind = "魔药配方"
+ritual = "black-emperor-3-ritual"
+note = "同阶特性替代生物主材，辅材及剂量据二手作者补充线索，中文名、原帖与成分待核。原创游戏化配方：具名来源、封存方式和污染的游戏裁定不是原著已证实事实；每种辅材一份按材料条目完整规格计。"
+
+[[formulas]]
+id = "black-emperor-2"
+pathway = "black-emperor"
+sequence = 2
+main = { "black-emperor-2-main" = 1 }
+auxiliary = { "aux-black-emperor-duke-blood" = 1, "aux-black-emperor-martial-law" = 1, "aux-black-emperor-balancer-residue" = 1, "aux-black-emperor-luminous-gem" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "black-emperor-2-search" }, { "kind" = "死亡回收", "target" = "black-emperor-2-search" }]
+kind = "魔药配方"
+ritual = "black-emperor-2-ritual"
+note = "同阶特性替代生物主材，辅材及剂量据二手作者补充线索，中文名、原帖与成分待核。原创游戏化配方：具名来源、封存方式和污染的游戏裁定不是原著已证实事实；每种辅材一份按材料条目完整规格计。"
+
+[[formulas]]
+id = "black-emperor-1"
+pathway = "black-emperor"
+sequence = 1
+main = { "black-emperor-1-main" = 1 }
+auxiliary = { "aux-black-emperor-sovereign-blood" = 1, "aux-black-emperor-empire-law" = 1, "aux-black-emperor-betrayed-god-fluid" = 1, "aux-black-emperor-issued-currency" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "black-emperor-1-search" }, { "kind" = "死亡回收", "target" = "black-emperor-1-search" }]
+kind = "魔药配方"
+ritual = "black-emperor-1-ritual"
+note = "同阶特性替代生物主材，辅材及剂量据二手作者补充线索，中文名、原帖与成分待核。原创游戏化配方：具名来源、封存方式和污染的游戏裁定不是原著已证实事实；每种辅材一份按材料条目完整规格计。"
+
+[[formulas]]
+id = "black-emperor-0"
+pathway = "black-emperor"
+sequence = 0
+main = { "black-emperor-1-main" = 2, "black-emperor-uniqueness" = 1 }
+auxiliary = { "aux-obsidian" = 1, "aux-gold-leaf" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "black-emperor-1-search" }]
+ritual = "black-emperor-apotheosis"
+note = "三份序列一含已在体内的一份；另两份和唯一性实际消耗。原创游戏化配方：共享辅材只承担本游戏调配媒介；作者补充所列特殊辅材与唯一性容纳细节待核，不宣称完整复刻。"
+kind = "魔药配方"
+
+[[events]]
+id = "black-emperor-9-p1"
+title = "被雨泡开的附页"
+text = "工场扣下了工人的末周工资，理由写在门口新贴的告示上。工人带来一份旧合同，附页被雨泡开，却还能读出生效日期。主管允许你在交班前说明异议。桌边的人只想听一句能拿到钱的话，你已经看见合同也有不利的一项。"
+category = "实践"
+pathway = "black-emperor"
+sequence = 9
+locations = []
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 9 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "援引生效日期争取保留工资"
+risk = "对方可能拒绝，既成行为与实际后果仍被记录。"
+cost = { "cash" = 0, "spirituality" = 0 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["利用漏洞", "说服"], "cluster" = "黑皇帝·律师·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "眼前的阻碍出现了缺口，对方按新的条件作出让步。你收下本次收益，也留下了可以被追查的痕迹。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+failure = { "text" = "对方最终保住了原有优势，你付出的力气没能换来预期结果。已经发生的对抗与干预仍留下记录，不能改写成没有做过。", "effects" = [{ "stats" = { "疲劳" = 6, "生命" = -2 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "核对旧合同和告示的适用对象"
+risk = "安排可能失败，已付出的成本不会退还。"
+cost = { "cash" = 0, "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["调查", "验证"], "cluster" = "黑皇帝·律师·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "安排被参与者实际采用，你取得了下一次接触的机会。代价写进账里，没有人承诺这份优势永远有效。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 3 }, "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "参与者没有照你的安排行动，你只得承担额外支出。但调查、交换或干预已经实际发生，失败没有抹掉这次经历。", "effects" = [{ "stats" = { "疲劳" = 6, "生命" = -2 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "伪造市政批文命令主管交钱"
+facts = [{ "tags" = ["欺骗"], "cluster" = "黑皇帝·律师·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["明知现行条文却伪造授权"], "target_rank" = "凡人" }]
+success = { "text" = "你用眼前的便利掩盖了自己放弃的条件。损失暂时落到别人身上，留下的记录却与你声称扮演的角色发生了冲突。", "effects" = [{ "stats" = { "现金" = 48, "沉溺" = 2 }, "heat" = 8, "faction_trust" = { "faction-solomon-legacy" = -2 } }] }
+
+[[events.choices]]
+text = "结清已经发生的费用并退出本次争执"
+success = { "text" = "你付清交通与抄录费用，把尚未作出的决定留给当事人。事情会继续发展，这次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+cost = { "cash" = 12 }
+
+[[events]]
+id = "black-emperor-9-p2"
+title = "封住的听证门"
+text = "听证员拒绝让未登记的家属发言，但允许当事人指定代读书面意见。委托人要你直接闯入，声称获胜以后无人会计较手续。你手里已有签过字的委托书，只是代读可能暴露另一笔欠款。门后正在叫最后一名证人。"
+category = "实践"
+pathway = "black-emperor"
+sequence = 9
+locations = []
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 9 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "用代读条款为家属提出异议"
+risk = "对方可能拒绝，既成行为与实际后果仍被记录。"
+cost = { "cash" = 0, "spirituality" = 0 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["利用漏洞", "说服"], "cluster" = "黑皇帝·律师·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "眼前的阻碍出现了缺口，对方按新的条件作出让步。你收下本次收益，也留下了可以被追查的痕迹。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+failure = { "text" = "对方最终保住了原有优势，你付出的力气没能换来预期结果。已经发生的对抗与干预仍留下记录，不能改写成没有做过。", "effects" = [{ "stats" = { "疲劳" = 6, "生命" = -2 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "核实委托范围后说明欠款风险"
+risk = "安排可能失败，已付出的成本不会退还。"
+cost = { "cash" = 0, "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["调查", "验证"], "cluster" = "黑皇帝·律师·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "安排被参与者实际采用，你取得了下一次接触的机会。代价写进账里，没有人承诺这份优势永远有效。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 3 }, "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "参与者没有照你的安排行动，你只得承担额外支出。但调查、交换或干预已经实际发生，失败没有抹掉这次经历。", "effects" = [{ "stats" = { "疲劳" = 6, "生命" = -2 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "谎称获有法官特许强行入场"
+facts = [{ "tags" = ["欺骗"], "cluster" = "黑皇帝·律师·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["明知现行条文却伪造授权"], "target_rank" = "凡人" }]
+success = { "text" = "你用眼前的便利掩盖了自己放弃的条件。损失暂时落到别人身上，留下的记录却与你声称扮演的角色发生了冲突。", "effects" = [{ "stats" = { "现金" = 48, "沉溺" = 2 }, "heat" = 8, "faction_trust" = { "faction-solomon-legacy" = -2 } }] }
+
+[[events.choices]]
+text = "结清已经发生的费用并退出本次争执"
+success = { "text" = "你付清交通与抄录费用，把尚未作出的决定留给当事人。事情会继续发展，这次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+cost = { "cash" = 12 }
+
+[[events]]
+id = "black-emperor-9-p3"
+title = "败诉后的账单"
+text = "你此前援引的免责条款被法庭作了不利解释，委托人现在要支付额外费用。账单尚有一项重复收费，他希望你保证上诉必胜。书记员仍接受核对申请，也愿意让你查阅裁决依据。街上已经有人说，律师只是替失败寻找新说辞。"
+category = "实践"
+pathway = "black-emperor"
+sequence = 9
+locations = []
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 9 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "针对重复收费提出有限申辩"
+risk = "对方可能拒绝，既成行为与实际后果仍被记录。"
+cost = { "cash" = 24, "spirituality" = 0 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["利用漏洞", "说服"], "cluster" = "黑皇帝·律师·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "眼前的阻碍出现了缺口，对方按新的条件作出让步。你收下本次收益，也留下了可以被追查的痕迹。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+failure = { "text" = "对方最终保住了原有优势，你付出的力气没能换来预期结果。已经发生的对抗与干预仍留下记录，不能改写成没有做过。", "effects" = [{ "stats" = { "疲劳" = 6, "生命" = -2 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "核对判词并把不利解释交给委托人"
+risk = "安排可能失败，已付出的成本不会退还。"
+cost = { "cash" = 24, "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["调查", "验证"], "cluster" = "黑皇帝·律师·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "安排被参与者实际采用，你取得了下一次接触的机会。代价写进账里，没有人承诺这份优势永远有效。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 3 }, "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "参与者没有照你的安排行动，你只得承担额外支出。但调查、交换或干预已经实际发生，失败没有抹掉这次经历。", "effects" = [{ "stats" = { "疲劳" = 6, "生命" = -2 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "篡改判词声称法院已经撤销费用"
+facts = [{ "tags" = ["欺骗"], "cluster" = "黑皇帝·律师·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["明知现行条文却伪造授权"], "target_rank" = "凡人" }]
+success = { "text" = "你用眼前的便利掩盖了自己放弃的条件。损失暂时落到别人身上，留下的记录却与你声称扮演的角色发生了冲突。", "effects" = [{ "stats" = { "现金" = 48, "沉溺" = 2 }, "heat" = 8, "faction_trust" = { "faction-solomon-legacy" = -2 } }] }
+
+[[events.choices]]
+text = "结清已经发生的费用并退出本次争执"
+success = { "text" = "你付清交通与抄录费用，把尚未作出的决定留给当事人。事情会继续发展，这次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+cost = { "cash" = 12 }
+
+[[events]]
+id = "black-emperor-8-p1"
+title = "栅栏后的装卸队"
+text = "货场的私设栅栏堵住了搬运通道，守门人坚持只承认本帮派的顺序。工头的介绍信被扔进泥里，对方已经用肩膀把第一名搬运工撞回人群。你可以真正上前冲开横杆，也可以先看清支点与退路。货车里的食物经不起再等一天。"
+category = "实践"
+pathway = "black-emperor"
+sequence = 8
+locations = []
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 8 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "正面撞开横杆迫使守门人退开"
+risk = "对方可能拒绝，既成行为与实际后果仍被记录。"
+cost = { "cash" = 0, "spirituality" = 0 }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["威慑", "破坏秩序"], "cluster" = "黑皇帝·野蛮人·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "眼前的阻碍出现了缺口，对方按新的条件作出让步。你收下本次收益，也留下了可以被追查的痕迹。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+failure = { "text" = "对方最终保住了原有优势，你付出的力气没能换来预期结果。已经发生的对抗与干预仍留下记录，不能改写成没有做过。", "effects" = [{ "stats" = { "疲劳" = 6, "生命" = -2 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "先看清支点再以力量逼开路口"
+risk = "安排可能失败，已付出的成本不会退还。"
+cost = { "cash" = 0, "spirituality" = 0 }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["威慑", "谋划"], "cluster" = "黑皇帝·野蛮人·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "安排被参与者实际采用，你取得了下一次接触的机会。代价写进账里，没有人承诺这份优势永远有效。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 3 }, "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "参与者没有照你的安排行动，你只得承担额外支出。但调查、交换或干预已经实际发生，失败没有抹掉这次经历。", "effects" = [{ "stats" = { "疲劳" = 6, "生命" = -2 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "冒称军官亲属要求对方立即退开"
+facts = [{ "tags" = ["欺骗"], "cluster" = "黑皇帝·野蛮人·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["用伪造身份回避既定正面对抗"], "target_rank" = "凡人" }]
+success = { "text" = "你用眼前的便利掩盖了自己放弃的条件。损失暂时落到别人身上，留下的记录却与你声称扮演的角色发生了冲突。", "effects" = [{ "stats" = { "现金" = 48, "沉溺" = 2 }, "heat" = 8, "faction_trust" = { "faction-solomon-legacy" = -2 } }] }
+
+[[events.choices]]
+text = "结清已经发生的费用并退出本次争执"
+success = { "text" = "你付清交通与抄录费用，把尚未作出的决定留给当事人。事情会继续发展，这次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+cost = { "cash" = 12 }
+
+[[events]]
+id = "black-emperor-8-p2"
+title = "石阶上的决斗"
+text = "街头团伙用自己的比斗规矩收取过路钱，今晚却把一个无力应战的送货人推上石阶。首领同意由你代替，但要求你赤手挡住一次冲撞。围观者等着看你是否只会喊话。你已摸到石阶湿滑的边沿，知道落脚失误会伤到自己。"
+category = "实践"
+pathway = "black-emperor"
+sequence = 8
+locations = []
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 8 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "亲自承受冲撞打破收费规矩"
+risk = "对方可能拒绝，既成行为与实际后果仍被记录。"
+cost = { "cash" = 0, "spirituality" = 0 }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["威慑", "破坏秩序"], "cluster" = "黑皇帝·野蛮人·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "眼前的阻碍出现了缺口，对方按新的条件作出让步。你收下本次收益，也留下了可以被追查的痕迹。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+failure = { "text" = "对方最终保住了原有优势，你付出的力气没能换来预期结果。已经发生的对抗与干预仍留下记录，不能改写成没有做过。", "effects" = [{ "stats" = { "疲劳" = 6, "生命" = -2 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "选定稳固落脚点后正面逼退首领"
+risk = "安排可能失败，已付出的成本不会退还。"
+cost = { "cash" = 0, "spirituality" = 0 }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["威慑", "谋划"], "cluster" = "黑皇帝·野蛮人·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "安排被参与者实际采用，你取得了下一次接触的机会。代价写进账里，没有人承诺这份优势永远有效。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 3 }, "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "参与者没有照你的安排行动，你只得承担额外支出。但调查、交换或干预已经实际发生，失败没有抹掉这次经历。", "effects" = [{ "stats" = { "疲劳" = 6, "生命" = -2 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "伪造教会身份让巡警替自己出面"
+facts = [{ "tags" = ["欺骗"], "cluster" = "黑皇帝·野蛮人·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["用伪造身份回避既定正面对抗"], "target_rank" = "凡人" }]
+success = { "text" = "你用眼前的便利掩盖了自己放弃的条件。损失暂时落到别人身上，留下的记录却与你声称扮演的角色发生了冲突。", "effects" = [{ "stats" = { "现金" = 48, "沉溺" = 2 }, "heat" = 8, "faction_trust" = { "faction-solomon-legacy" = -2 } }] }
+
+[[events.choices]]
+text = "结清已经发生的费用并退出本次争执"
+success = { "text" = "你付清交通与抄录费用，把尚未作出的决定留给当事人。事情会继续发展，这次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+cost = { "cash" = 12 }
+
+[[events]]
+id = "black-emperor-8-p3"
+title = "折断的门梁"
+text = "你昨日强行打通的通道使仓库门梁折断，货主扣住了搬运队的工具。护院说只有能把断梁搬走的人才有资格谈放行。伤痛尚未消退，工友也不愿再跟你冲一次。你可以亲自承担这场对抗，或者利用护院的站位争取不伤人的出口。"
+category = "实践"
+pathway = "black-emperor"
+sequence = 8
+locations = []
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 8 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "抬开断梁让护院不能继续扣押"
+risk = "对方可能拒绝，既成行为与实际后果仍被记录。"
+cost = { "cash" = 24, "spirituality" = 0 }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["威慑", "破坏秩序"], "cluster" = "黑皇帝·野蛮人·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "眼前的阻碍出现了缺口，对方按新的条件作出让步。你收下本次收益，也留下了可以被追查的痕迹。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+failure = { "text" = "对方最终保住了原有优势，你付出的力气没能换来预期结果。已经发生的对抗与干预仍留下记录，不能改写成没有做过。", "effects" = [{ "stats" = { "疲劳" = 6, "生命" = -2 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "安排工友退到侧面再独自施压"
+risk = "安排可能失败，已付出的成本不会退还。"
+cost = { "cash" = 24, "spirituality" = 0 }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["威慑", "谋划"], "cluster" = "黑皇帝·野蛮人·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "安排被参与者实际采用，你取得了下一次接触的机会。代价写进账里，没有人承诺这份优势永远有效。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 3 }, "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "参与者没有照你的安排行动，你只得承担额外支出。但调查、交换或干预已经实际发生，失败没有抹掉这次经历。", "effects" = [{ "stats" = { "疲劳" = 6, "生命" = -2 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "伪造赔偿收据逃避已经约定的比试"
+facts = [{ "tags" = ["欺骗"], "cluster" = "黑皇帝·野蛮人·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["用伪造身份回避既定正面对抗"], "target_rank" = "凡人" }]
+success = { "text" = "你用眼前的便利掩盖了自己放弃的条件。损失暂时落到别人身上，留下的记录却与你声称扮演的角色发生了冲突。", "effects" = [{ "stats" = { "现金" = 48, "沉溺" = 2 }, "heat" = 8, "faction_trust" = { "faction-solomon-legacy" = -2 } }] }
+
+[[events.choices]]
+text = "结清已经发生的费用并退出本次争执"
+success = { "text" = "你付清交通与抄录费用，把尚未作出的决定留给当事人。事情会继续发展，这次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+cost = { "cash" = 12 }
+
+[[events]]
+id = "black-emperor-7-p1"
+title = "一只看得见的信封"
+text = "货物放行要经过三张桌子，最显眼的主管其实只负责盖章。真正决定顺序的抄录员正为母亲的药费发愁。他不愿接受空泛许诺，也不打算冒险放走违禁品。你的箱子只是迟交了单据，若能让他先处理，就能赶上最后一班车。"
+category = "实践"
+pathway = "black-emperor"
+sequence = 7
+locations = []
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 7 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "付出药费换取抄录员提前处理"
+risk = "对方可能拒绝，既成行为与实际后果仍被记录。"
+cost = { "cash" = 60, "spirituality" = 0 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["贿赂", "观察"], "cluster" = "黑皇帝·贿赂者·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "眼前的阻碍出现了缺口，对方按新的条件作出让步。你收下本次收益，也留下了可以被追查的痕迹。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+failure = { "text" = "对方最终保住了原有优势，你付出的力气没能换来预期结果。已经发生的对抗与干预仍留下记录，不能改写成没有做过。", "effects" = [{ "stats" = { "疲劳" = 6, "生命" = -2 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "交付定金并约定办结后的余款"
+risk = "安排可能失败，已付出的成本不会退还。"
+cost = { "cash" = 36, "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["贿赂", "谋划"], "cluster" = "黑皇帝·贿赂者·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "安排被参与者实际采用，你取得了下一次接触的机会。代价写进账里，没有人承诺这份优势永远有效。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 3 }, "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "参与者没有照你的安排行动，你只得承担额外支出。但调查、交换或干预已经实际发生，失败没有抹掉这次经历。", "effects" = [{ "stats" = { "疲劳" = 6, "生命" = -2 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "递上空信封却声称里面足额付款"
+facts = [{ "tags" = ["欺骗"], "cluster" = "黑皇帝·贿赂者·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["明知无利益交付却宣称已贿赂"], "target_rank" = "凡人" }]
+success = { "text" = "你用眼前的便利掩盖了自己放弃的条件。损失暂时落到别人身上，留下的记录却与你声称扮演的角色发生了冲突。", "effects" = [{ "stats" = { "现金" = 48, "沉溺" = 2 }, "heat" = 8, "faction_trust" = { "faction-solomon-legacy" = -2 } }] }
+
+[[events.choices]]
+text = "结清已经发生的费用并退出本次争执"
+success = { "text" = "你付清交通与抄录费用，把尚未作出的决定留给当事人。事情会继续发展，这次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+cost = { "cash" = 12 }
+
+[[events]]
+id = "black-emperor-7-p2"
+title = "不收钱的看守"
+text = "看守把钱袋推回桌上，说自己从未拿过走私者的银币。他却不断询问被扣留的弟弟能否得到雇工推荐。你确实有一份临时抄写工作可以介绍，但接受这份交换意味着把自己的名字留在登记册上。夜班很快就要换人。"
+category = "实践"
+pathway = "black-emperor"
+sequence = 7
+locations = []
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 7 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "交付真实推荐让看守改排次序"
+risk = "对方可能拒绝，既成行为与实际后果仍被记录。"
+cost = { "cash" = 60, "spirituality" = 0 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["贿赂", "观察"], "cluster" = "黑皇帝·贿赂者·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "眼前的阻碍出现了缺口，对方按新的条件作出让步。你收下本次收益，也留下了可以被追查的痕迹。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+failure = { "text" = "对方最终保住了原有优势，你付出的力气没能换来预期结果。已经发生的对抗与干预仍留下记录，不能改写成没有做过。", "effects" = [{ "stats" = { "疲劳" = 6, "生命" = -2 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "写明雇佣安排并请看守优先核件"
+risk = "安排可能失败，已付出的成本不会退还。"
+cost = { "cash" = 36, "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["贿赂", "谋划"], "cluster" = "黑皇帝·贿赂者·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "安排被参与者实际采用，你取得了下一次接触的机会。代价写进账里，没有人承诺这份优势永远有效。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 3 }, "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "参与者没有照你的安排行动，你只得承担额外支出。但调查、交换或干预已经实际发生，失败没有抹掉这次经历。", "effects" = [{ "stats" = { "疲劳" = 6, "生命" = -2 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "假称已经安排工作骗取一次放行"
+facts = [{ "tags" = ["欺骗"], "cluster" = "黑皇帝·贿赂者·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["明知无利益交付却宣称已贿赂"], "target_rank" = "凡人" }]
+success = { "text" = "你用眼前的便利掩盖了自己放弃的条件。损失暂时落到别人身上，留下的记录却与你声称扮演的角色发生了冲突。", "effects" = [{ "stats" = { "现金" = 48, "沉溺" = 2 }, "heat" = 8, "faction_trust" = { "faction-solomon-legacy" = -2 } }] }
+
+[[events.choices]]
+text = "结清已经发生的费用并退出本次争执"
+success = { "text" = "你付清交通与抄录费用，把尚未作出的决定留给当事人。事情会继续发展，这次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+cost = { "cash" = 12 }
+
+[[events]]
+id = "black-emperor-7-p3"
+title = "收礼人的传票"
+text = "接受你礼物的抄录员被传去问话，放行记录也被查封。他愿意退回部分好处，条件是你替他找一名能解释流程的代理人。你发现调查员的助手掌握着尚未上交的排期。旧交易开始索取新的代价，沉默也不再是免费的选择。"
+category = "实践"
+pathway = "black-emperor"
+sequence = 7
+locations = []
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 7 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "交付代理费用换取旧交易记录"
+risk = "对方可能拒绝，既成行为与实际后果仍被记录。"
+cost = { "cash" = 60, "spirituality" = 0 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["贿赂", "观察"], "cluster" = "黑皇帝·贿赂者·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "眼前的阻碍出现了缺口，对方按新的条件作出让步。你收下本次收益，也留下了可以被追查的痕迹。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+failure = { "text" = "对方最终保住了原有优势，你付出的力气没能换来预期结果。已经发生的对抗与干预仍留下记录，不能改写成没有做过。", "effects" = [{ "stats" = { "疲劳" = 6, "生命" = -2 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "付费调取排期并安排各方接触"
+risk = "安排可能失败，已付出的成本不会退还。"
+cost = { "cash" = 36, "spirituality" = 0 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["贿赂", "谋划"], "cluster" = "黑皇帝·贿赂者·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "安排被参与者实际采用，你取得了下一次接触的机会。代价写进账里，没有人承诺这份优势永远有效。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 3 }, "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "参与者没有照你的安排行动，你只得承担额外支出。但调查、交换或干预已经实际发生，失败没有抹掉这次经历。", "effects" = [{ "stats" = { "疲劳" = 6, "生命" = -2 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "伪造回执声称双方早已退还礼物"
+facts = [{ "tags" = ["欺骗"], "cluster" = "黑皇帝·贿赂者·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["明知无利益交付却宣称已贿赂"], "target_rank" = "凡人" }]
+success = { "text" = "你用眼前的便利掩盖了自己放弃的条件。损失暂时落到别人身上，留下的记录却与你声称扮演的角色发生了冲突。", "effects" = [{ "stats" = { "现金" = 48, "沉溺" = 2 }, "heat" = 8, "faction_trust" = { "faction-solomon-legacy" = -2 } }] }
+
+[[events.choices]]
+text = "结清已经发生的费用并退出本次争执"
+success = { "text" = "你付清交通与抄录费用，把尚未作出的决定留给当事人。事情会继续发展，这次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+cost = { "cash" = 12 }
+
+[[events]]
+id = "black-emperor-6-p1"
+title = "临时仓储的解释"
+text = "仓库的管理章程允许临时保管物资，但没有写清由谁决定临时的期限。你已受聘管理这一层货架，几名经手人希望从延期中抽取费用。工人仍需要正常出入，彻底停工会使全部收益消失。今晚的新解释将被抄进下月的账本。"
+category = "实践"
+pathway = "black-emperor"
+sequence = 6
+locations = []
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 6 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "扭曲临时期限让自己的货物免罚"
+risk = "对方可能拒绝，既成行为与实际后果仍被记录。"
+cost = { "cash" = 0, "spirituality" = 6 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["扭曲规则", "利用漏洞"], "cluster" = "黑皇帝·腐化男爵·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "眼前的阻碍出现了缺口，对方按新的条件作出让步。你收下本次收益，也留下了可以被追查的痕迹。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+failure = { "text" = "对方最终保住了原有优势，你付出的力气没能换来预期结果。已经发生的对抗与干预仍留下记录，不能改写成没有做过。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "安排经手人按新解释持续分成"
+risk = "安排可能失败，已付出的成本不会退还。"
+cost = { "cash" = 0, "spirituality" = 6 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["扭曲规则", "谋划"], "cluster" = "黑皇帝·腐化男爵·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "安排被参与者实际采用，你取得了下一次接触的机会。代价写进账里，没有人承诺这份优势永远有效。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 3 }, "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "参与者没有照你的安排行动，你只得承担额外支出。但调查、交换或干预已经实际发生，失败没有抹掉这次经历。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "焚毁账本宣布仓库不必再守章程"
+facts = [{ "tags" = ["破坏秩序"], "cluster" = "黑皇帝·腐化男爵·日常应用", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["为掩盖失利摧毁赖以腐化的制度"], "target_rank" = "凡人" }]
+success = { "text" = "你用眼前的便利掩盖了自己放弃的条件。损失暂时落到别人身上，留下的记录却与你声称扮演的角色发生了冲突。", "effects" = [{ "stats" = { "现金" = 48, "沉溺" = 2 }, "heat" = 8, "faction_trust" = { "faction-solomon-legacy" = -2 } }] }
+
+[[events.choices]]
+text = "结清已经发生的费用并退出本次争执"
+success = { "text" = "你付清交通与抄录费用，把尚未作出的决定留给当事人。事情会继续发展，这次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+cost = { "cash" = 12 }
+
+[[events]]
+id = "black-emperor-6-p2"
+title = "盖章人的座位"
+text = "委员会允许副手在主任缺席时签字，却要求主任次日追认。你想让几项对自己有利的支出持续通过，副手则要求知道自己能得到什么。有人提议砸坏档案柜，让一切无法追究。门外还有等着领取正常款项的工匠。"
+category = "实践"
+pathway = "black-emperor"
+sequence = 6
+locations = []
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 6 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "把追认解释为默认同意先行拨款"
+risk = "对方可能拒绝，既成行为与实际后果仍被记录。"
+cost = { "cash" = 0, "spirituality" = 6 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["扭曲规则", "利用漏洞"], "cluster" = "黑皇帝·腐化男爵·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "眼前的阻碍出现了缺口，对方按新的条件作出让步。你收下本次收益，也留下了可以被追查的痕迹。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+failure = { "text" = "对方最终保住了原有优势，你付出的力气没能换来预期结果。已经发生的对抗与干预仍留下记录，不能改写成没有做过。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "安排副手从延期条款中持续受益"
+risk = "安排可能失败，已付出的成本不会退还。"
+cost = { "cash" = 0, "spirituality" = 6 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["扭曲规则", "谋划"], "cluster" = "黑皇帝·腐化男爵·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "安排被参与者实际采用，你取得了下一次接触的机会。代价写进账里，没有人承诺这份优势永远有效。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 3 }, "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "参与者没有照你的安排行动，你只得承担额外支出。但调查、交换或干预已经实际发生，失败没有抹掉这次经历。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "毁掉全部档案掩盖本次支出失败"
+facts = [{ "tags" = ["破坏秩序"], "cluster" = "黑皇帝·腐化男爵·角色边界", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["为掩盖失利摧毁赖以腐化的制度"], "target_rank" = "凡人" }]
+success = { "text" = "你用眼前的便利掩盖了自己放弃的条件。损失暂时落到别人身上，留下的记录却与你声称扮演的角色发生了冲突。", "effects" = [{ "stats" = { "现金" = 48, "沉溺" = 2 }, "heat" = 8, "faction_trust" = { "faction-solomon-legacy" = -2 } }] }
+
+[[events.choices]]
+text = "结清已经发生的费用并退出本次争执"
+success = { "text" = "你付清交通与抄录费用，把尚未作出的决定留给当事人。事情会继续发展，这次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+cost = { "cash" = 12 }
+
+[[events]]
+id = "black-emperor-6-p3"
+title = "例外开始反噬"
+text = "你建立的特批流程如今被另一名承办人借走，自己的货物反而排在最后。几名受益者仍想保住这个流程，只要求你拿出新的解释。拆掉整个制度很容易，代价是所有人都会失去收入。有人已经把昨晚的争执记在了案卷背面。"
+category = "实践"
+pathway = "black-emperor"
+sequence = 6
+locations = []
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 6 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "扭转优先条件把本次申请排回前列"
+risk = "对方可能拒绝，既成行为与实际后果仍被记录。"
+cost = { "cash" = 24, "spirituality" = 6 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["扭曲规则", "利用漏洞"], "cluster" = "黑皇帝·腐化男爵·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "眼前的阻碍出现了缺口，对方按新的条件作出让步。你收下本次收益，也留下了可以被追查的痕迹。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+failure = { "text" = "对方最终保住了原有优势，你付出的力气没能换来预期结果。已经发生的对抗与干预仍留下记录，不能改写成没有做过。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "重排受益比例让经手人维护例外"
+risk = "安排可能失败，已付出的成本不会退还。"
+cost = { "cash" = 24, "spirituality" = 6 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["扭曲规则", "谋划"], "cluster" = "黑皇帝·腐化男爵·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "安排被参与者实际采用，你取得了下一次接触的机会。代价写进账里，没有人承诺这份优势永远有效。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 3 }, "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "参与者没有照你的安排行动，你只得承担额外支出。但调查、交换或干预已经实际发生，失败没有抹掉这次经历。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "封毁办理窗口使所有申请同时失效"
+facts = [{ "tags" = ["破坏秩序"], "cluster" = "黑皇帝·腐化男爵·承担后果", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["为掩盖失利摧毁赖以腐化的制度"], "target_rank" = "凡人" }]
+success = { "text" = "你用眼前的便利掩盖了自己放弃的条件。损失暂时落到别人身上，留下的记录却与你声称扮演的角色发生了冲突。", "effects" = [{ "stats" = { "现金" = 48, "沉溺" = 2 }, "heat" = 8, "faction_trust" = { "faction-solomon-legacy" = -2 } }] }
+
+[[events.choices]]
+text = "结清已经发生的费用并退出本次争执"
+success = { "text" = "你付清交通与抄录费用，把尚未作出的决定留给当事人。事情会继续发展，这次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+cost = { "cash" = 12 }
+
+[[events]]
+id = "black-emperor-5-p1"
+title = "同一时刻的两道命令"
+text = "街区巡查要求商户同一时刻闭门，货税告示却要求他们留门等候清点。几名学徒只会抱怨，不明白两道命令为何可以互相利用。你能教他们实际打乱执行次序，也能组织不同街口同时提出相反要求。巡查者正走向第一家店。"
+category = "实践"
+pathway = "black-emperor"
+sequence = 5
+locations = []
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 5 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "教会学徒利用命令冲突拒绝闭门"
+risk = "对方可能拒绝，既成行为与实际后果仍被记录。"
+cost = { "cash" = 0, "spirituality" = 6 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["破坏秩序", "传授"], "cluster" = "黑皇帝·混乱导师·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "眼前的阻碍出现了缺口，对方按新的条件作出让步。你收下本次收益，也留下了可以被追查的痕迹。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+failure = { "text" = "对方最终保住了原有优势，你付出的力气没能换来预期结果。已经发生的对抗与干预仍留下记录，不能改写成没有做过。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "分派各街口同时要求互斥的检查"
+risk = "安排可能失败，已付出的成本不会退还。"
+cost = { "cash" = 0, "spirituality" = 6 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["破坏秩序", "指挥"], "cluster" = "黑皇帝·混乱导师·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "安排被参与者实际采用，你取得了下一次接触的机会。代价写进账里，没有人承诺这份优势永远有效。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 3 }, "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "参与者没有照你的安排行动，你只得承担额外支出。但调查、交换或干预已经实际发生，失败没有抹掉这次经历。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "替巡查者惩罚异议恢复原有服从"
+facts = [{ "tags" = ["执行规则"], "cluster" = "黑皇帝·混乱导师·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["为保住导师权威强制恢复原有压制"], "target_rank" = "凡人" }]
+success = { "text" = "你用眼前的便利掩盖了自己放弃的条件。损失暂时落到别人身上，留下的记录却与你声称扮演的角色发生了冲突。", "effects" = [{ "stats" = { "现金" = 48, "沉溺" = 2 }, "heat" = 8, "faction_trust" = { "faction-solomon-legacy" = -2 } }] }
+
+[[events.choices]]
+text = "结清已经发生的费用并退出本次争执"
+success = { "text" = "你付清交通与抄录费用，把尚未作出的决定留给当事人。事情会继续发展，这次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+cost = { "cash" = 12 }
+
+[[events]]
+id = "black-emperor-5-p2"
+title = "不听话的学生"
+text = "跟随你的年轻人学会了调换交接顺序，今晚却想把相同办法用在你主持的集会上。组织者请你宣布绝对服从，免得所有安排失效。你也可以让他们说明真正要破坏的约束，并亲自承受议程被打乱的结果。门口仍有人等着发言。"
+category = "实践"
+pathway = "black-emperor"
+sequence = 5
+locations = []
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 5 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "让学生当场拆解议程中的冲突"
+risk = "对方可能拒绝，既成行为与实际后果仍被记录。"
+cost = { "cash" = 0, "spirituality" = 6 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["破坏秩序", "传授"], "cluster" = "黑皇帝·混乱导师·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "眼前的阻碍出现了缺口，对方按新的条件作出让步。你收下本次收益，也留下了可以被追查的痕迹。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+failure = { "text" = "对方最终保住了原有优势，你付出的力气没能换来预期结果。已经发生的对抗与干预仍留下记录，不能改写成没有做过。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "分派学生扰乱自己制定的发言次序"
+risk = "安排可能失败，已付出的成本不会退还。"
+cost = { "cash" = 0, "spirituality" = 6 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["破坏秩序", "指挥"], "cluster" = "黑皇帝·混乱导师·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "安排被参与者实际采用，你取得了下一次接触的机会。代价写进账里，没有人承诺这份优势永远有效。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 3 }, "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "参与者没有照你的安排行动，你只得承担额外支出。但调查、交换或干预已经实际发生，失败没有抹掉这次经历。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "以导师名义强制恢复原有发言禁令"
+facts = [{ "tags" = ["执行规则"], "cluster" = "黑皇帝·混乱导师·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["为保住导师权威强制恢复原有压制"], "target_rank" = "凡人" }]
+success = { "text" = "你用眼前的便利掩盖了自己放弃的条件。损失暂时落到别人身上，留下的记录却与你声称扮演的角色发生了冲突。", "effects" = [{ "stats" = { "现金" = 48, "沉溺" = 2 }, "heat" = 8, "faction_trust" = { "faction-solomon-legacy" = -2 } }] }
+
+[[events.choices]]
+text = "结清已经发生的费用并退出本次争执"
+success = { "text" = "你付清交通与抄录费用，把尚未作出的决定留给当事人。事情会继续发展，这次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+cost = { "cash" = 12 }
+
+[[events]]
+id = "black-emperor-5-p3"
+title = "错开的配给日"
+text = "你传授的失序办法使两个仓库错开了配给时间，受益者拿走先到的货物，后来者却空手而归。参与者正在相互推卸责任，有人要求你用旧的惩罚条例压住争论。你仍可教他们继续拆解垄断，但下一轮缺货也会影响自己的住处。"
+category = "实践"
+pathway = "black-emperor"
+sequence = 5
+locations = []
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 5 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "以实际缺货教参与者辨认秩序断点"
+risk = "对方可能拒绝，既成行为与实际后果仍被记录。"
+cost = { "cash" = 24, "spirituality" = 6 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["破坏秩序", "传授"], "cluster" = "黑皇帝·混乱导师·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "眼前的阻碍出现了缺口，对方按新的条件作出让步。你收下本次收益，也留下了可以被追查的痕迹。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+failure = { "text" = "对方最终保住了原有优势，你付出的力气没能换来预期结果。已经发生的对抗与干预仍留下记录，不能改写成没有做过。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "组织各队继续打乱垄断的交接安排"
+risk = "安排可能失败，已付出的成本不会退还。"
+cost = { "cash" = 24, "spirituality" = 6 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["破坏秩序", "指挥"], "cluster" = "黑皇帝·混乱导师·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = [], "target_rank" = "凡人" }]
+success = { "text" = "安排被参与者实际采用，你取得了下一次接触的机会。代价写进账里，没有人承诺这份优势永远有效。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 3 }, "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "参与者没有照你的安排行动，你只得承担额外支出。但调查、交换或干预已经实际发生，失败没有抹掉这次经历。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "调用旧惩罚条例逼参与者停止异议"
+facts = [{ "tags" = ["执行规则"], "cluster" = "黑皇帝·混乱导师·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["为保住导师权威强制恢复原有压制"], "target_rank" = "凡人" }]
+success = { "text" = "你用眼前的便利掩盖了自己放弃的条件。损失暂时落到别人身上，留下的记录却与你声称扮演的角色发生了冲突。", "effects" = [{ "stats" = { "现金" = 48, "沉溺" = 2 }, "heat" = 8, "faction_trust" = { "faction-solomon-legacy" = -2 } }] }
+
+[[events.choices]]
+text = "结清已经发生的费用并退出本次争执"
+success = { "text" = "你付清交通与抄录费用，把尚未作出的决定留给当事人。事情会继续发展，这次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+cost = { "cash" = 12 }
+
+[[events]]
+id = "black-emperor-4-p1"
+title = "没有落地的货箱"
+text = "吊桥的中段被冲走，货箱悬在半空，守桥人仍按旧条例收取通过费。你已经看见下坠与离地之间可以延长的间隙。几名商人愿意交出日后的优先安排来换取一次过桥，条件是你真的护住货物。桥下的水声盖住了还价。"
+category = "实践"
+pathway = "black-emperor"
+sequence = 4
+locations = []
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 4 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "利用离地间隙把货箱送到对岸"
+risk = "对方可能拒绝，既成行为与实际后果仍被记录。"
+cost = { "cash" = 0, "spirituality" = 6 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["利用漏洞", "扭曲规则"], "cluster" = "黑皇帝·堕落伯爵·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [], "target_rank" = "中序列" }]
+success = { "text" = "眼前的阻碍出现了缺口，对方按新的条件作出让步。你收下本次收益，也留下了可以被追查的痕迹。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+failure = { "text" = "对方最终保住了原有优势，你付出的力气没能换来预期结果。已经发生的对抗与干预仍留下记录，不能改写成没有做过。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "以真实过桥安排换取商人的依附"
+risk = "安排可能失败，已付出的成本不会退还。"
+cost = { "cash" = 0, "spirituality" = 6 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["利用漏洞", "立约"], "cluster" = "黑皇帝·堕落伯爵·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [], "target_rank" = "中序列" }]
+success = { "text" = "安排被参与者实际采用，你取得了下一次接触的机会。代价写进账里，没有人承诺这份优势永远有效。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 3 }, "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "参与者没有照你的安排行动，你只得承担额外支出。但调查、交换或干预已经实际发生，失败没有抹掉这次经历。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "炸毁两岸桥台宣称规则从未存在"
+facts = [{ "tags" = ["破坏秩序"], "cluster" = "黑皇帝·堕落伯爵·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["否认存在任何规则并销毁可用结构"], "target_rank" = "中序列" }]
+success = { "text" = "你用眼前的便利掩盖了自己放弃的条件。损失暂时落到别人身上，留下的记录却与你声称扮演的角色发生了冲突。", "effects" = [{ "stats" = { "现金" = 48, "沉溺" = 2 }, "heat" = 8, "faction_trust" = { "faction-solomon-legacy" = -2 } }] }
+
+[[events.choices]]
+text = "结清已经发生的费用并退出本次争执"
+success = { "text" = "你付清交通与抄录费用，把尚未作出的决定留给当事人。事情会继续发展，这次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+cost = { "cash" = 12 }
+
+[[events]]
+id = "black-emperor-4-p2"
+title = "借来的豁免期"
+text = "仓库的非凡封条只在点名时检查每个人，间隔里允许既有人员移动。你能延长这一间隙，却不能创造一张从未存在的姓名。受困者愿意以后替你办事，保管员则警告封条仍有其他触发条件。最后一次点名刚刚结束。"
+category = "实践"
+pathway = "black-emperor"
+sequence = 4
+locations = []
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 4 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "利用点名间隙延长自己的移动机会"
+risk = "对方可能拒绝，既成行为与实际后果仍被记录。"
+cost = { "cash" = 0, "spirituality" = 6 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["利用漏洞", "扭曲规则"], "cluster" = "黑皇帝·堕落伯爵·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [], "target_rank" = "中序列" }]
+success = { "text" = "眼前的阻碍出现了缺口，对方按新的条件作出让步。你收下本次收益，也留下了可以被追查的痕迹。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+failure = { "text" = "对方最终保住了原有优势，你付出的力气没能换来预期结果。已经发生的对抗与干预仍留下记录，不能改写成没有做过。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "以真实带离机会订立后续效劳约定"
+risk = "安排可能失败，已付出的成本不会退还。"
+cost = { "cash" = 0, "spirituality" = 6 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["利用漏洞", "立约"], "cluster" = "黑皇帝·堕落伯爵·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [], "target_rank" = "中序列" }]
+success = { "text" = "安排被参与者实际采用，你取得了下一次接触的机会。代价写进账里，没有人承诺这份优势永远有效。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 3 }, "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "参与者没有照你的安排行动，你只得承担额外支出。但调查、交换或干预已经实际发生，失败没有抹掉这次经历。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "毁掉全部支架否认封条还有约束"
+facts = [{ "tags" = ["破坏秩序"], "cluster" = "黑皇帝·堕落伯爵·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["否认存在任何规则并销毁可用结构"], "target_rank" = "中序列" }]
+success = { "text" = "你用眼前的便利掩盖了自己放弃的条件。损失暂时落到别人身上，留下的记录却与你声称扮演的角色发生了冲突。", "effects" = [{ "stats" = { "现金" = 48, "沉溺" = 2 }, "heat" = 8, "faction_trust" = { "faction-solomon-legacy" = -2 } }] }
+
+[[events.choices]]
+text = "结清已经发生的费用并退出本次争执"
+success = { "text" = "你付清交通与抄录费用，把尚未作出的决定留给当事人。事情会继续发展，这次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+cost = { "cash" = 12 }
+
+[[events]]
+id = "black-emperor-4-p3"
+title = "从属者的索偿"
+text = "受你庇护的货主按照约定送来收益，也带来一份损失清单。你此前延长的通行间隙已经结束，货物被另一道禁令扣住。对方要求你再次提供优势，而不是只接受称呼。你可以寻找禁令之间的空隙，但必须拿自己的抵押物承担失败。"
+category = "实践"
+pathway = "black-emperor"
+sequence = 4
+locations = []
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 4 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "抵押私物再利用禁令适用的空隙"
+risk = "对方可能拒绝，既成行为与实际后果仍被记录。"
+cost = { "cash" = 24, "spirituality" = 6 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["利用漏洞", "扭曲规则"], "cluster" = "黑皇帝·堕落伯爵·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [], "target_rank" = "中序列" }]
+success = { "text" = "眼前的阻碍出现了缺口，对方按新的条件作出让步。你收下本次收益，也留下了可以被追查的痕迹。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+failure = { "text" = "对方最终保住了原有优势，你付出的力气没能换来预期结果。已经发生的对抗与干预仍留下记录，不能改写成没有做过。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "重订收益与庇护范围维持依附关系"
+risk = "安排可能失败，已付出的成本不会退还。"
+cost = { "cash" = 24, "spirituality" = 6 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["利用漏洞", "立约"], "cluster" = "黑皇帝·堕落伯爵·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [], "target_rank" = "中序列" }]
+success = { "text" = "安排被参与者实际采用，你取得了下一次接触的机会。代价写进账里，没有人承诺这份优势永远有效。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 3 }, "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "参与者没有照你的安排行动，你只得承担额外支出。但调查、交换或干预已经实际发生，失败没有抹掉这次经历。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "拆毁所有仓储设施否认先前的结构"
+facts = [{ "tags" = ["破坏秩序"], "cluster" = "黑皇帝·堕落伯爵·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["否认存在任何规则并销毁可用结构"], "target_rank" = "中序列" }]
+success = { "text" = "你用眼前的便利掩盖了自己放弃的条件。损失暂时落到别人身上，留下的记录却与你声称扮演的角色发生了冲突。", "effects" = [{ "stats" = { "现金" = 48, "沉溺" = 2 }, "heat" = 8, "faction_trust" = { "faction-solomon-legacy" = -2 } }] }
+
+[[events.choices]]
+text = "结清已经发生的费用并退出本次争执"
+success = { "text" = "你付清交通与抄录费用，把尚未作出的决定留给当事人。事情会继续发展，这次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+cost = { "cash" = 12 }
+
+[[events]]
+id = "black-emperor-3-p1"
+title = "过度响应的钟"
+text = "旧街的报时钟同时支配三道非凡栅栏，一次轻微的错拍已经使其中一道迟开。你可以把这点偏差放大，也可能让自己的动作被迫跟着加速。维修人只愿意站在白线之外。今晚没有可照抄的图纸，城内却仍有一队人等待返回。"
+category = "实践"
+pathway = "black-emperor"
+sequence = 3
+locations = []
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 3 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "放大错拍使栅栏的响应进一步失序"
+risk = "对方可能拒绝，既成行为与实际后果仍被记录。"
+cost = { "cash" = 0, "spirituality" = 6 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["扭曲规则", "破坏秩序"], "cluster" = "黑皇帝·狂乱法师·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [], "target_rank" = "中序列" }]
+success = { "text" = "眼前的阻碍出现了缺口，对方按新的条件作出让步。你收下本次收益，也留下了可以被追查的痕迹。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+failure = { "text" = "对方最终保住了原有优势，你付出的力气没能换来预期结果。已经发生的对抗与干预仍留下记录，不能改写成没有做过。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "改动响应后念出名字确认停止时点"
+risk = "安排可能失败，已付出的成本不会退还。"
+cost = { "cash" = 0, "spirituality" = 6 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["扭曲规则", "确认自我"], "cluster" = "黑皇帝·狂乱法师·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [], "target_rank" = "中序列" }]
+success = { "text" = "安排被参与者实际采用，你取得了下一次接触的机会。代价写进账里，没有人承诺这份优势永远有效。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 3 }, "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "参与者没有照你的安排行动，你只得承担额外支出。但调查、交换或干预已经实际发生，失败没有抹掉这次经历。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "强迫钟声完全复刻旧谱冒称狂乱"
+facts = [{ "tags" = ["制定规则"], "cluster" = "黑皇帝·狂乱法师·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["为逃避未知只准机械复刻既有程序"], "target_rank" = "中序列" }]
+success = { "text" = "你用眼前的便利掩盖了自己放弃的条件。损失暂时落到别人身上，留下的记录却与你声称扮演的角色发生了冲突。", "effects" = [{ "stats" = { "现金" = 48, "沉溺" = 2 }, "heat" = 8, "faction_trust" = { "faction-solomon-legacy" = -2 } }] }
+
+[[events.choices]]
+text = "结清已经发生的费用并退出本次争执"
+success = { "text" = "你付清交通与抄录费用，把尚未作出的决定留给当事人。事情会继续发展，这次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+cost = { "cash" = 12 }
+
+[[events]]
+id = "black-emperor-3-p2"
+title = "不能预排的回应"
+text = "盟友给你一个只能短暂开启的试验场，允许改变一项仪式描述，却无法保证它会怎样回应。记录员建议把旧流程原封不动执行，再把报告写成创新。你已察觉场内反应与上次不同。自己的姓名卡放在桌边，是失序开始后的定位物。"
+category = "实践"
+pathway = "black-emperor"
+sequence = 3
+locations = []
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 3 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "扭转描述并承受未能预排的回应"
+risk = "对方可能拒绝，既成行为与实际后果仍被记录。"
+cost = { "cash" = 0, "spirituality" = 6 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["扭曲规则", "破坏秩序"], "cluster" = "黑皇帝·狂乱法师·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [], "target_rank" = "中序列" }]
+success = { "text" = "眼前的阻碍出现了缺口，对方按新的条件作出让步。你收下本次收益，也留下了可以被追查的痕迹。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+failure = { "text" = "对方最终保住了原有优势，你付出的力气没能换来预期结果。已经发生的对抗与干预仍留下记录，不能改写成没有做过。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "改变连接后凭自身记忆选择停手"
+risk = "安排可能失败，已付出的成本不会退还。"
+cost = { "cash" = 0, "spirituality" = 6 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["扭曲规则", "确认自我"], "cluster" = "黑皇帝·狂乱法师·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [], "target_rank" = "中序列" }]
+success = { "text" = "安排被参与者实际采用，你取得了下一次接触的机会。代价写进账里，没有人承诺这份优势永远有效。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 3 }, "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "参与者没有照你的安排行动，你只得承担额外支出。但调查、交换或干预已经实际发生，失败没有抹掉这次经历。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "严格复刻旧仪程并伪称发生了变化"
+facts = [{ "tags" = ["制定规则"], "cluster" = "黑皇帝·狂乱法师·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["为逃避未知只准机械复刻既有程序"], "target_rank" = "中序列" }]
+success = { "text" = "你用眼前的便利掩盖了自己放弃的条件。损失暂时落到别人身上，留下的记录却与你声称扮演的角色发生了冲突。", "effects" = [{ "stats" = { "现金" = 48, "沉溺" = 2 }, "heat" = 8, "faction_trust" = { "faction-solomon-legacy" = -2 } }] }
+
+[[events.choices]]
+text = "结清已经发生的费用并退出本次争执"
+success = { "text" = "你付清交通与抄录费用，把尚未作出的决定留给当事人。事情会继续发展，这次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+cost = { "cash" = 12 }
+
+[[events]]
+id = "black-emperor-3-p3"
+title = "放大的余波"
+text = "昨天被你放大的失序尚未散尽，地板每一次颤动都会让窗户提前震响。修复者催你按旧手册封死场所，连同其中的记录一起放弃。你还能试着改变余波的作用方向，却必须承受它经过自身的那一刻。窗外有人喊着你原来的名字。"
+category = "实践"
+pathway = "black-emperor"
+sequence = 3
+locations = []
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 3 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "再次扭转余波使旧封锁难以维持"
+risk = "对方可能拒绝，既成行为与实际后果仍被记录。"
+cost = { "cash" = 24, "spirituality" = 6 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["扭曲规则", "破坏秩序"], "cluster" = "黑皇帝·狂乱法师·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [], "target_rank" = "中序列" }]
+success = { "text" = "眼前的阻碍出现了缺口，对方按新的条件作出让步。你收下本次收益，也留下了可以被追查的痕迹。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+failure = { "text" = "对方最终保住了原有优势，你付出的力气没能换来预期结果。已经发生的对抗与干预仍留下记录，不能改写成没有做过。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "让余波经过自己同时回应旧日姓名"
+risk = "安排可能失败，已付出的成本不会退还。"
+cost = { "cash" = 24, "spirituality" = 6 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["扭曲规则", "确认自我"], "cluster" = "黑皇帝·狂乱法师·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [], "target_rank" = "中序列" }]
+success = { "text" = "安排被参与者实际采用，你取得了下一次接触的机会。代价写进账里，没有人承诺这份优势永远有效。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 3 }, "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "参与者没有照你的安排行动，你只得承担额外支出。但调查、交换或干预已经实际发生，失败没有抹掉这次经历。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "只准机械复刻旧手册并否认异常"
+facts = [{ "tags" = ["制定规则"], "cluster" = "黑皇帝·狂乱法师·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["为逃避未知只准机械复刻既有程序"], "target_rank" = "中序列" }]
+success = { "text" = "你用眼前的便利掩盖了自己放弃的条件。损失暂时落到别人身上，留下的记录却与你声称扮演的角色发生了冲突。", "effects" = [{ "stats" = { "现金" = 48, "沉溺" = 2 }, "heat" = 8, "faction_trust" = { "faction-solomon-legacy" = -2 } }] }
+
+[[events.choices]]
+text = "结清已经发生的费用并退出本次争执"
+success = { "text" = "你付清交通与抄录费用，把尚未作出的决定留给当事人。事情会继续发展，这次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+cost = { "cash" = 12 }
+
+[[events]]
+id = "black-emperor-2-p1"
+title = "越来越迟的换岗"
+text = "封锁仓库的几组守卫本来轮换严密，现在每次交接都多出一处无人负责的空隙。你能把这种偏差推向持续失序，但仓内的补给也会一起受损。搬运者愿意等候明确的撤离时点，谁也不相信一次巨响就能解决全部封锁。"
+category = "实践"
+pathway = "black-emperor"
+sequence = 2
+locations = []
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 2 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "推动交接继续失序并观察累积误差"
+risk = "对方可能拒绝，既成行为与实际后果仍被记录。"
+cost = { "cash" = 0, "spirituality" = 6 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["破坏秩序", "观察"], "cluster" = "黑皇帝·熵之公爵·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [], "target_rank" = "圣者" }]
+success = { "text" = "眼前的阻碍出现了缺口，对方按新的条件作出让步。你收下本次收益，也留下了可以被追查的痕迹。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+failure = { "text" = "对方最终保住了原有优势，你付出的力气没能换来预期结果。已经发生的对抗与干预仍留下记录，不能改写成没有做过。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把失序导向封锁回路并安排退路"
+risk = "安排可能失败，已付出的成本不会退还。"
+cost = { "cash" = 0, "spirituality" = 6 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["破坏秩序", "谋划"], "cluster" = "黑皇帝·熵之公爵·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [], "target_rank" = "圣者" }]
+success = { "text" = "安排被参与者实际采用，你取得了下一次接触的机会。代价写进账里，没有人承诺这份优势永远有效。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 3 }, "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "参与者没有照你的安排行动，你只得承担额外支出。但调查、交换或干预已经实际发生，失败没有抹掉这次经历。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "替守卫恢复原排班却伪报封锁失序"
+facts = [{ "tags" = ["执行规则"], "cluster" = "黑皇帝·熵之公爵·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["把持续失序伪报为静止服从"], "target_rank" = "圣者" }]
+success = { "text" = "你用眼前的便利掩盖了自己放弃的条件。损失暂时落到别人身上，留下的记录却与你声称扮演的角色发生了冲突。", "effects" = [{ "stats" = { "现金" = 48, "沉溺" = 2 }, "heat" = 8, "faction_trust" = { "faction-solomon-legacy" = -2 } }] }
+
+[[events.choices]]
+text = "结清已经发生的费用并退出本次争执"
+success = { "text" = "你付清交通与抄录费用，把尚未作出的决定留给当事人。事情会继续发展，这次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+cost = { "cash" = 12 }
+
+[[events]]
+id = "black-emperor-2-p2"
+title = "受保护的控制室"
+text = "你的合作者请求保留一间控制室，让所有混乱都在外面发生。可是控制室的供能也来自正在被扰乱的系统，切断联系就无法继续影响外部。你可以观察它与其他节点一起退化，也可以提前安排撤离次序。窗上的灯正在逐盏错开。"
+category = "实践"
+pathway = "black-emperor"
+sequence = 2
+locations = []
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 2 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "让控制室进入失序并记录真实变化"
+risk = "对方可能拒绝，既成行为与实际后果仍被记录。"
+cost = { "cash" = 0, "spirituality" = 6 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["破坏秩序", "观察"], "cluster" = "黑皇帝·熵之公爵·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [], "target_rank" = "圣者" }]
+success = { "text" = "眼前的阻碍出现了缺口，对方按新的条件作出让步。你收下本次收益，也留下了可以被追查的痕迹。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+failure = { "text" = "对方最终保住了原有优势，你付出的力气没能换来预期结果。已经发生的对抗与干预仍留下记录，不能改写成没有做过。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "切开互相依赖的回路为自己留退路"
+risk = "安排可能失败，已付出的成本不会退还。"
+cost = { "cash" = 0, "spirituality" = 6 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["破坏秩序", "谋划"], "cluster" = "黑皇帝·熵之公爵·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [], "target_rank" = "圣者" }]
+success = { "text" = "安排被参与者实际采用，你取得了下一次接触的机会。代价写进账里，没有人承诺这份优势永远有效。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 3 }, "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "参与者没有照你的安排行动，你只得承担额外支出。但调查、交换或干预已经实际发生，失败没有抹掉这次经历。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "恢复全部旧连接并伪报失序已经扩散"
+facts = [{ "tags" = ["执行规则"], "cluster" = "黑皇帝·熵之公爵·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["把持续失序伪报为静止服从"], "target_rank" = "圣者" }]
+success = { "text" = "你用眼前的便利掩盖了自己放弃的条件。损失暂时落到别人身上，留下的记录却与你声称扮演的角色发生了冲突。", "effects" = [{ "stats" = { "现金" = 48, "沉溺" = 2 }, "heat" = 8, "faction_trust" = { "faction-solomon-legacy" = -2 } }] }
+
+[[events.choices]]
+text = "结清已经发生的费用并退出本次争执"
+success = { "text" = "你付清交通与抄录费用，把尚未作出的决定留给当事人。事情会继续发展，这次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+cost = { "cash" = 12 }
+
+[[events]]
+id = "black-emperor-2-p3"
+title = "最后一份正确报表"
+text = "封锁已经松动，前线传回的报表却越来越互相矛盾。盟友希望你签字证明过程完全受控，以便把损失归给办事员。你知道失序并不因一道签名就停止，自己的运输队也在受影响。剩下的力量只能维持一次引导或一次细致观察。"
+category = "实践"
+pathway = "black-emperor"
+sequence = 2
+locations = []
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 2 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "继续推动节点失序并核实真实损失"
+risk = "对方可能拒绝，既成行为与实际后果仍被记录。"
+cost = { "cash" = 24, "spirituality" = 6 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["破坏秩序", "观察"], "cluster" = "黑皇帝·熵之公爵·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [], "target_rank" = "圣者" }]
+success = { "text" = "眼前的阻碍出现了缺口，对方按新的条件作出让步。你收下本次收益，也留下了可以被追查的痕迹。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+failure = { "text" = "对方最终保住了原有优势，你付出的力气没能换来预期结果。已经发生的对抗与干预仍留下记录，不能改写成没有做过。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "把余下失序导离撤离队的联络点"
+risk = "安排可能失败，已付出的成本不会退还。"
+cost = { "cash" = 24, "spirituality" = 6 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["破坏秩序", "谋划"], "cluster" = "黑皇帝·熵之公爵·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [], "target_rank" = "圣者" }]
+success = { "text" = "安排被参与者实际采用，你取得了下一次接触的机会。代价写进账里，没有人承诺这份优势永远有效。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 3 }, "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "参与者没有照你的安排行动，你只得承担额外支出。但调查、交换或干预已经实际发生，失败没有抹掉这次经历。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "按旧制度强制归零误差并伪报稳定"
+facts = [{ "tags" = ["执行规则"], "cluster" = "黑皇帝·熵之公爵·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["把持续失序伪报为静止服从"], "target_rank" = "圣者" }]
+success = { "text" = "你用眼前的便利掩盖了自己放弃的条件。损失暂时落到别人身上，留下的记录却与你声称扮演的角色发生了冲突。", "effects" = [{ "stats" = { "现金" = 48, "沉溺" = 2 }, "heat" = 8, "faction_trust" = { "faction-solomon-legacy" = -2 } }] }
+
+[[events.choices]]
+text = "结清已经发生的费用并退出本次争执"
+success = { "text" = "你付清交通与抄录费用，把尚未作出的决定留给当事人。事情会继续发展，这次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+cost = { "cash" = 12 }
+
+[[events]]
+id = "black-emperor-1-p1"
+title = "仍盖旧印的名单"
+text = "各处窗口还在使用旧王朝的印章，真正决定配给顺序的却已换成你安排的名册。上级没有察觉，也没有把全部权限交给你。今晚需要处理第一次名册冲突，你可以让隐蔽的新关系继续运转，或者借旧流程的漏洞再迁移一项决定权。"
+category = "实践"
+pathway = "black-emperor"
+sequence = 1
+locations = []
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 1 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "以旧印外观实施自己的新配给关系"
+risk = "对方可能拒绝，既成行为与实际后果仍被记录。"
+cost = { "cash" = 0, "spirituality" = 6 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["扭曲规则", "制定规则"], "cluster" = "黑皇帝·弑序亲王·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [], "target_rank" = "圣者" }]
+success = { "text" = "眼前的阻碍出现了缺口，对方按新的条件作出让步。你收下本次收益，也留下了可以被追查的痕迹。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+failure = { "text" = "对方最终保住了原有优势，你付出的力气没能换来预期结果。已经发生的对抗与干预仍留下记录，不能改写成没有做过。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "安排双层核对把决定权移出旧职位"
+risk = "安排可能失败，已付出的成本不会退还。"
+cost = { "cash" = 0, "spirituality" = 6 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["扭曲规则", "谋划"], "cluster" = "黑皇帝·弑序亲王·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [], "target_rank" = "圣者" }]
+success = { "text" = "安排被参与者实际采用，你取得了下一次接触的机会。代价写进账里，没有人承诺这份优势永远有效。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 3 }, "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "参与者没有照你的安排行动，你只得承担额外支出。但调查、交换或干预已经实际发生，失败没有抹掉这次经历。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "全部依照旧名册执行却声称已换序"
+facts = [{ "tags" = ["执行规则"], "cluster" = "黑皇帝·弑序亲王·日常应用", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["用绝对服从原秩序代替隐序替换"], "target_rank" = "圣者" }]
+success = { "text" = "你用眼前的便利掩盖了自己放弃的条件。损失暂时落到别人身上，留下的记录却与你声称扮演的角色发生了冲突。", "effects" = [{ "stats" = { "现金" = 48, "沉溺" = 2 }, "heat" = 8, "faction_trust" = { "faction-solomon-legacy" = -2 } }] }
+
+[[events.choices]]
+text = "结清已经发生的费用并退出本次争执"
+success = { "text" = "你付清交通与抄录费用，把尚未作出的决定留给当事人。事情会继续发展，这次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+cost = { "cash" = 12 }
+
+[[events]]
+id = "black-emperor-1-p2"
+title = "比自己强的人"
+text = "强大的盟友要求你把隐蔽的议事记录全部交出。他保护了这座城，却没有同意让你成为最高权威。旧的公开条例仍在，你可以借其限制调整真实的决策程序，也可以让两套记录保持不同层级。走廊里已经传来使者的脚步声。"
+category = "实践"
+pathway = "black-emperor"
+sequence = 1
+locations = []
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 1 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "利用公开条例另立真实议事次序"
+risk = "对方可能拒绝，既成行为与实际后果仍被记录。"
+cost = { "cash" = 0, "spirituality" = 6 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["扭曲规则", "制定规则"], "cluster" = "黑皇帝·弑序亲王·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [], "target_rank" = "圣者" }]
+success = { "text" = "眼前的阻碍出现了缺口，对方按新的条件作出让步。你收下本次收益，也留下了可以被追查的痕迹。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+failure = { "text" = "对方最终保住了原有优势，你付出的力气没能换来预期结果。已经发生的对抗与干预仍留下记录，不能改写成没有做过。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "安排分层记录维持隐序的实际控制"
+risk = "安排可能失败，已付出的成本不会退还。"
+cost = { "cash" = 0, "spirituality" = 6 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["扭曲规则", "谋划"], "cluster" = "黑皇帝·弑序亲王·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [], "target_rank" = "圣者" }]
+success = { "text" = "安排被参与者实际采用，你取得了下一次接触的机会。代价写进账里，没有人承诺这份优势永远有效。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 3 }, "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "参与者没有照你的安排行动，你只得承担额外支出。但调查、交换或干预已经实际发生，失败没有抹掉这次经历。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "无条件交出决定权并恢复旧制服从"
+facts = [{ "tags" = ["执行规则"], "cluster" = "黑皇帝·弑序亲王·角色边界", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["用绝对服从原秩序代替隐序替换"], "target_rank" = "圣者" }]
+success = { "text" = "你用眼前的便利掩盖了自己放弃的条件。损失暂时落到别人身上，留下的记录却与你声称扮演的角色发生了冲突。", "effects" = [{ "stats" = { "现金" = 48, "沉溺" = 2 }, "heat" = 8, "faction_trust" = { "faction-solomon-legacy" = -2 } }] }
+
+[[events.choices]]
+text = "结清已经发生的费用并退出本次争执"
+success = { "text" = "你付清交通与抄录费用，把尚未作出的决定留给当事人。事情会继续发展，这次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+cost = { "cash" = 12 }
+
+[[events]]
+id = "black-emperor-1-p3"
+title = "新秩序的第一场饥荒"
+text = "你建立的隐蔽配给网络第一次面对粮荒，旧官员准备把全部责任推给一名抄录员。新关系如果只在丰年有效，就仍依附旧王朝的命令。你可以承担国库支出让新程序继续运转，也能迁移短缺时的裁量权。窗外的人仍不知道真正的签字者。"
+category = "实践"
+pathway = "black-emperor"
+sequence = 1
+locations = []
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 1 }
+cooldown_days = 7
+
+[[events.choices]]
+text = "承担支出让隐序取代旧有配给办法"
+risk = "对方可能拒绝，既成行为与实际后果仍被记录。"
+cost = { "cash" = 24, "spirituality" = 6 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["扭曲规则", "制定规则"], "cluster" = "黑皇帝·弑序亲王·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [], "target_rank" = "圣者" }]
+success = { "text" = "眼前的阻碍出现了缺口，对方按新的条件作出让步。你收下本次收益，也留下了可以被追查的痕迹。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+failure = { "text" = "对方最终保住了原有优势，你付出的力气没能换来预期结果。已经发生的对抗与干预仍留下记录，不能改写成没有做过。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "借缺粮条款安排裁量权继续迁移"
+risk = "安排可能失败，已付出的成本不会退还。"
+cost = { "cash" = 24, "spirituality" = 6 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+facts = [{ "tags" = ["扭曲规则", "谋划"], "cluster" = "黑皇帝·弑序亲王·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [], "target_rank" = "圣者" }]
+success = { "text" = "安排被参与者实际采用，你取得了下一次接触的机会。代价写进账里，没有人承诺这份优势永远有效。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 3 }, "stats" = { "疲劳" = 3 } }] }
+failure = { "text" = "参与者没有照你的安排行动，你只得承担额外支出。但调查、交换或干预已经实际发生，失败没有抹掉这次经历。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 40 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "恢复旧官员独占分配却宣称隐序仍在"
+facts = [{ "tags" = ["执行规则"], "cluster" = "黑皇帝·弑序亲王·承担后果", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["用绝对服从原秩序代替隐序替换"], "target_rank" = "圣者" }]
+success = { "text" = "你用眼前的便利掩盖了自己放弃的条件。损失暂时落到别人身上，留下的记录却与你声称扮演的角色发生了冲突。", "effects" = [{ "stats" = { "现金" = 48, "沉溺" = 2 }, "heat" = 8, "faction_trust" = { "faction-solomon-legacy" = -2 } }] }
+
+[[events.choices]]
+text = "结清已经发生的费用并退出本次争执"
+success = { "text" = "你付清交通与抄录费用，把尚未作出的决定留给当事人。事情会继续发展，这次没有形成新的扮演证据。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+cost = { "cash" = 12 }
+
+[[events]]
+id = "black-emperor-9-a1-use"
+title = "夹在契据里的异议"
+text = "两名摊主争执同一块摊位的使用权，一份契据限定时段，另一份只写了位置。收费员愿意听完解释再下结论，但不会接受你凭空增加条款。你有机会把真实的文字组织成辩护，也可以把材料留给双方自行查核。雨棚下已经围了几个人。"
+category = "行动"
+pathway = "black-emperor"
+sequence = 9
+action = "拜访交涉"
+condition = { "abilities_any" = ["律师辩护"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "据时段条款为委托人提出辩护"
+requires = { "abilities_any" = ["律师辩护"] }
+cost = { "spirituality" = 0, "cash" = 0 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["说服"], "cluster" = "黑皇帝·能力应用·9", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "收费员接受了有限的解释，委托人保住了约定时段。你收取本次文书费，没有许诺以后所有争执都能获胜。", "effects" = [{ "stats" = { "现金" = 36 }, "contribution" = { "faction-solomon-legacy" = 2 }, "unlock_projects" = ["black-emperor-5-ritual"] }] }
+failure = { "text" = "能力没有按预期打开局面。你及时停止干预，已支付的成本与留下的异常仍然存在，对方也记住了这次尝试。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 30 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请普通经手人处理并支付本次等候费用"
+cost = { "cash" = 12 }
+success = { "text" = "经手人接过材料安排普通处理，你没有继续施加能力。等待与生活仍需成本，也没有凭空获得能力成果。", "effects" = [{ "stats" = { "疲劳" = 2 }, "unlock_projects" = ["black-emperor-5-ritual"] }] }
+
+[[events]]
+id = "black-emperor-8-a1-use"
+title = "堵死的库房门"
+text = "一辆失控的货车堵住了库房的门，里面的工人只能从缝隙递出湿透的衣物。铰链已经弯曲，钥匙不起作用。你可以以强化的力量冲开侧框，也可以花钱请来绞盘。门边仍有一根承重柱，必须避开它才不会让屋顶一起落下。"
+category = "行动"
+pathway = "black-emperor"
+sequence = 8
+action = "拜访交涉"
+condition = { "abilities_any" = ["野蛮冲撞"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "避开承重柱以身体冲开侧框"
+requires = { "abilities_any" = ["野蛮冲撞"] }
+cost = { "spirituality" = 0, "cash" = 0 }
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["救援"], "cluster" = "黑皇帝·能力应用·8", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "侧框终于裂开，工人沿留下的空隙走出。你的肩膀承受了冲撞，没有把救援的完成当作身体毫无损伤。", "effects" = [{ "stats" = { "生命" = -3 }, "faction_trust" = { "faction-solomon-legacy" = 2 }, "unlock_projects" = ["black-emperor-5-ritual"] }] }
+failure = { "text" = "能力没有按预期打开局面。你及时停止干预，已支付的成本与留下的异常仍然存在，对方也记住了这次尝试。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 30 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请普通经手人处理并支付本次等候费用"
+cost = { "cash" = 12 }
+success = { "text" = "经手人接过材料安排普通处理，你没有继续施加能力。等待与生活仍需成本，也没有凭空获得能力成果。", "effects" = [{ "stats" = { "疲劳" = 2 }, "unlock_projects" = ["black-emperor-5-ritual"] }] }
+
+[[events]]
+id = "black-emperor-7-a1-use"
+title = "值班者收下的礼物"
+text = "稽查员正在检查你的合法货箱，却以补单为由拖延到夜间。你看出他愿意收下一笔临时服务费，接受利益后敌意便可能被贿赂联系削弱。他的同僚仍在隔壁，没有任何礼物能让一整队人永久失去判断。最后一盏灯就要熄灭。"
+category = "行动"
+pathway = "black-emperor"
+sequence = 7
+action = "拜访交涉"
+condition = { "abilities_any" = ["贿赂削弱"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "交付真实服务费并削弱对方敌意"
+requires = { "abilities_any" = ["贿赂削弱"] }
+cost = { "spirituality" = 6, "cash" = 60 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["贿赂"], "cluster" = "黑皇帝·能力应用·7", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "稽查员接纳了利益，本次敌意随联系减弱，货箱终于完成检查。收据留下了你的名字，今后仍可能被追查。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 3, "unlock_projects" = ["black-emperor-5-ritual"] }] }
+failure = { "text" = "能力没有按预期打开局面。你及时停止干预，已支付的成本与留下的异常仍然存在，对方也记住了这次尝试。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 30 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请普通经手人处理并支付本次等候费用"
+cost = { "cash" = 12 }
+success = { "text" = "经手人接过材料安排普通处理，你没有继续施加能力。等待与生活仍需成本，也没有凭空获得能力成果。", "effects" = [{ "stats" = { "疲劳" = 2 }, "unlock_projects" = ["black-emperor-5-ritual"] }] }
+
+[[events]]
+id = "black-emperor-6-a1-use"
+title = "必须保护的清单"
+text = "仓库守卫收到一条同时要求保护登记人员和阻止外出的命令，清单上恰好有你的委托人。你能扭曲这次拦截意图，使守卫先把人带离漏水的库房。指令并非出自高位封印，作用范围也只到院门。屋内的水已没过箱脚。"
+category = "行动"
+pathway = "black-emperor"
+sequence = 6
+action = "拜访交涉"
+condition = { "abilities_any" = ["意图扭曲"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "扭曲拦截意图使守卫先护送人员"
+requires = { "abilities_any" = ["意图扭曲"] }
+cost = { "spirituality" = 6, "cash" = 0 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["扭曲规则"], "cluster" = "黑皇帝·能力应用·6", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "守卫将名单上的人送到了院门外，才意识到原来的拦截没有完成。委托人脱离了危险，你的干预也留下嫌疑。", "effects" = [{ "heat" = 3, "faction_trust" = { "faction-solomon-legacy" = 3 }, "unlock_projects" = ["black-emperor-5-ritual", "black-emperor-4-search", "black-emperor-4-ritual"] }] }
+failure = { "text" = "能力没有按预期打开局面。你及时停止干预，已支付的成本与留下的异常仍然存在，对方也记住了这次尝试。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 30 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请普通经手人处理并支付本次等候费用"
+cost = { "cash" = 12 }
+success = { "text" = "经手人接过材料安排普通处理，你没有继续施加能力。等待与生活仍需成本，也没有凭空获得能力成果。", "effects" = [{ "stats" = { "疲劳" = 2 }, "unlock_projects" = ["black-emperor-5-ritual", "black-emperor-4-search", "black-emperor-4-ritual"] }] }
+
+[[events]]
+id = "black-emperor-5-a1-use"
+title = "互相冲撞的哨令"
+text = "两队追堵者同时接到合围命令，其中一队必须等另一队清空巷口才能前进。你的接应者被困在中间，可以用敲窗发出撤离信号。你能扰乱这次命令的先后对应，也可能让自己错过出口。普通谈判的时间已经所剩无几。"
+category = "行动"
+pathway = "black-emperor"
+sequence = 5
+action = "定向调查"
+condition = { "abilities_any" = ["混乱引导"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "扰乱合围命令的先后让接应者撤离"
+requires = { "abilities_any" = ["混乱引导"] }
+cost = { "spirituality" = 6, "cash" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["破坏秩序"], "cluster" = "黑皇帝·能力应用·5", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "两队人堵住彼此的路线，接应者趁空隙离开。混乱持续得很短，你必须及时退出，无法继续指挥对方。", "effects" = [{ "heat" = -5, "stats" = { "疲劳" = 3 }, "unlock_projects" = ["black-emperor-5-ritual", "black-emperor-4-search", "black-emperor-4-ritual"] }] }
+failure = { "text" = "能力没有按预期打开局面。你及时停止干预，已支付的成本与留下的异常仍然存在，对方也记住了这次尝试。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 30 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请普通经手人处理并支付本次等候费用"
+cost = { "cash" = 12 }
+success = { "text" = "经手人接过材料安排普通处理，你没有继续施加能力。等待与生活仍需成本，也没有凭空获得能力成果。", "effects" = [{ "stats" = { "疲劳" = 2 }, "unlock_projects" = ["black-emperor-5-ritual", "black-emperor-4-search", "black-emperor-4-ritual"] }] }
+
+[[events]]
+id = "black-emperor-4-a1-use"
+title = "断桥上的一步"
+text = "洪水已经退去，渡桥却缺了中间一段，药箱只能停在岸边。你可以延长自己离地的状态，带一只箱子跨过缺口。运货人已在对岸留下接应绳，但没有人愿意把整队人的生命押在一句保证上。天色正逐渐暗下来。"
+category = "行动"
+pathway = "black-emperor"
+sequence = 4
+action = "定向调查"
+condition = { "abilities_any" = ["规则利用"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "延长离地状态把一箱药送往对岸"
+requires = { "abilities_any" = ["规则利用"] }
+cost = { "spirituality" = 10, "cash" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["利用漏洞"], "cluster" = "黑皇帝·能力应用·4", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "药箱落到接应者手中，这次短距离运送确实完成。你回到稳定地面，没有把一次利用误认成永远不会下坠。", "effects" = [{ "contribution" = { "faction-solomon-legacy" = 8 }, "stats" = { "疲劳" = 4 }, "unlock_projects" = ["black-emperor-throne", "black-emperor-country", "black-emperor-mausoleums", "black-emperor-1-search", "black-emperor-4-ritual", "black-emperor-3-ritual", "black-emperor-2-ritual", "black-emperor-1-ritual", "black-emperor-4-search", "black-emperor-3-search", "black-emperor-2-search"] }] }
+failure = { "text" = "能力没有按预期打开局面。你及时停止干预，已支付的成本与留下的异常仍然存在，对方也记住了这次尝试。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 80 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请普通经手人处理并支付本次等候费用"
+cost = { "cash" = 12 }
+success = { "text" = "经手人接过材料安排普通处理，你没有继续施加能力。等待与生活仍需成本，也没有凭空获得能力成果。", "effects" = [{ "stats" = { "疲劳" = 2 }, "unlock_projects" = ["black-emperor-throne", "black-emperor-country", "black-emperor-mausoleums", "black-emperor-1-search", "black-emperor-4-ritual", "black-emperor-3-ritual", "black-emperor-2-ritual", "black-emperor-1-ritual", "black-emperor-4-search", "black-emperor-3-search", "black-emperor-2-search"] }] }
+
+[[events]]
+id = "black-emperor-3-a1-use"
+title = "放大一道裂口"
+text = "封存室的锁链已出现一道微小裂口，里面的物资今晚就会变质。守库者只允许你放大这一处破坏，不准把整间楼房卷进狂乱。你能感觉到锁链的反应会传回手臂。普通拆卸仍可尝试，只是赶不上下一轮配给。"
+category = "行动"
+pathway = "black-emperor"
+sequence = 3
+action = "定向调查"
+condition = { "abilities_any" = ["狂乱放大"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "放大裂口并承受传回自身的反冲"
+requires = { "abilities_any" = ["狂乱放大"] }
+cost = { "spirituality" = 10, "cash" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["扭曲规则"], "cluster" = "黑皇帝·能力应用·3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "裂口扩展到足以切断锁链，货物被及时搬出。你的手臂留下震颤，狂乱没有替你免去亲自承受的伤害。", "effects" = [{ "stats" = { "生命" = -5 }, "region_state" = { "供应" = 2 }, "unlock_projects" = ["black-emperor-throne", "black-emperor-country", "black-emperor-mausoleums", "black-emperor-1-search", "black-emperor-4-ritual", "black-emperor-3-ritual", "black-emperor-2-ritual", "black-emperor-1-ritual", "black-emperor-4-search", "black-emperor-3-search", "black-emperor-2-search"] }] }
+failure = { "text" = "能力没有按预期打开局面。你及时停止干预，已支付的成本与留下的异常仍然存在，对方也记住了这次尝试。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 80 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请普通经手人处理并支付本次等候费用"
+cost = { "cash" = 12 }
+success = { "text" = "经手人接过材料安排普通处理，你没有继续施加能力。等待与生活仍需成本，也没有凭空获得能力成果。", "effects" = [{ "stats" = { "疲劳" = 2 }, "unlock_projects" = ["black-emperor-throne", "black-emperor-country", "black-emperor-mausoleums", "black-emperor-1-search", "black-emperor-4-ritual", "black-emperor-3-ritual", "black-emperor-2-ritual", "black-emperor-1-ritual", "black-emperor-4-search", "black-emperor-3-search", "black-emperor-2-search"] }] }
+
+[[events]]
+id = "black-emperor-2-a1-use"
+title = "失序中的撤离窗"
+text = "封锁器械依靠四处节点交替供能，维修队困在内圈，只能用灯光回应。你可以让交替过程逐渐失序，使封锁在短时间内失效，但不能保证每根导线都按预想断开。队长已同意先把人员退到白线内，留下设备承担损坏。"
+category = "行动"
+pathway = "black-emperor"
+sequence = 2
+action = "定向调查"
+condition = { "abilities_any" = ["熵增失序"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "使供能次序失序并掩护维修队撤出"
+requires = { "abilities_any" = ["熵增失序"] }
+cost = { "spirituality" = 15, "cash" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["破坏秩序"], "cluster" = "黑皇帝·能力应用·2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "封锁在错误的交接中停顿，维修队撤离了内圈。几台设备无法修复，释放的失序也让附近货物延期到达。", "effects" = [{ "stats" = { "生命" = -3 }, "region_state" = { "供应" = -1 }, "contribution" = { "faction-solomon-legacy" = 10 }, "unlock_projects" = ["black-emperor-throne", "black-emperor-country", "black-emperor-mausoleums", "black-emperor-1-search", "black-emperor-4-ritual", "black-emperor-3-ritual", "black-emperor-2-ritual", "black-emperor-1-ritual", "black-emperor-4-search", "black-emperor-3-search", "black-emperor-2-search"] }] }
+failure = { "text" = "能力没有按预期打开局面。你及时停止干预，已支付的成本与留下的异常仍然存在，对方也记住了这次尝试。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 80 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请普通经手人处理并支付本次等候费用"
+cost = { "cash" = 12 }
+success = { "text" = "经手人接过材料安排普通处理，你没有继续施加能力。等待与生活仍需成本，也没有凭空获得能力成果。", "effects" = [{ "stats" = { "疲劳" = 2 }, "unlock_projects" = ["black-emperor-throne", "black-emperor-country", "black-emperor-mausoleums", "black-emperor-1-search", "black-emperor-4-ritual", "black-emperor-3-ritual", "black-emperor-2-ritual", "black-emperor-1-ritual", "black-emperor-4-search", "black-emperor-3-search", "black-emperor-2-search"] }] }
+
+[[events]]
+id = "black-emperor-1-a1-use"
+title = "失效的禁令边界"
+text = "一条圣者留下的禁令阻断了仓库出口，执守者已被撤离，规则却仍沿着门框自行重复。你能找到它依附的连接并废止本次作用，也可以先由普通搬运队从侧门转移货物。门外等候的人不愿走进一场没有界限的权柄对抗。"
+category = "行动"
+pathway = "black-emperor"
+sequence = 1
+action = "定向调查"
+condition = { "abilities_any" = ["弑序废止"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "废止已定位的低位禁令连接"
+requires = { "abilities_any" = ["弑序废止"] }
+cost = { "spirituality" = 15, "cash" = 0 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["扭曲规则"], "cluster" = "黑皇帝·能力应用·1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "门框上的禁令不再响应本次穿越，搬运队将实际货物带到街面。你留下新的边界，避免余波扩散到住宅。", "effects" = [{ "region_state" = { "供应" = 2 }, "contribution" = { "faction-solomon-legacy" = 8 }, "unlock_projects" = ["black-emperor-throne", "black-emperor-country", "black-emperor-mausoleums", "black-emperor-1-search", "black-emperor-4-ritual", "black-emperor-3-ritual", "black-emperor-2-ritual", "black-emperor-1-ritual", "black-emperor-4-search", "black-emperor-3-search", "black-emperor-2-search"] }] }
+failure = { "text" = "能力没有按预期打开局面。你及时停止干预，已支付的成本与留下的异常仍然存在，对方也记住了这次尝试。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 80 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请普通经手人处理并支付本次等候费用"
+cost = { "cash" = 12 }
+success = { "text" = "经手人接过材料安排普通处理，你没有继续施加能力。等待与生活仍需成本，也没有凭空获得能力成果。", "effects" = [{ "stats" = { "疲劳" = 2 }, "unlock_projects" = ["black-emperor-throne", "black-emperor-country", "black-emperor-mausoleums", "black-emperor-1-search", "black-emperor-4-ritual", "black-emperor-3-ritual", "black-emperor-2-ritual", "black-emperor-1-ritual", "black-emperor-4-search", "black-emperor-3-search", "black-emperor-2-search"] }] }
+
+[[events]]
+id = "black-emperor-0-a1-use"
+title = "王冠下的欠款"
+text = "国度的征粮条例把短缺全部压给了沿河的居民，地方官请求你维持原判。旧法确实留下了一条可让国库承担义务的解释。你能够以神性扭曲将其落实，却必须交付实际补给。祈祷里的人等待的是粮食，不是一段宣告自己无所不能的声音。"
+category = "行动"
+pathway = "black-emperor"
+sequence = 0
+action = "定向调查"
+condition = { "abilities_any" = ["黑皇帝神性扭曲"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "以神性扭曲把征粮义务转给国库"
+requires = { "abilities_any" = ["黑皇帝神性扭曲"] }
+cost = { "spirituality" = 15, "cash" = 240 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["履行神职"], "cluster" = "黑皇帝·能力应用·0", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "国库承担了本轮补给，居民得到真实粮食。你改变的是这项义务的承担者，旧有损失并未随敕令消失。", "effects" = [{ "stats" = {  }, "region_state" = { "供应" = 4 }, "heat" = -3, "unlock_projects" = ["black-emperor-throne", "black-emperor-country", "black-emperor-mausoleums", "black-emperor-1-search", "black-emperor-4-ritual", "black-emperor-3-ritual", "black-emperor-2-ritual", "black-emperor-1-ritual", "black-emperor-4-search", "black-emperor-3-search", "black-emperor-2-search", "black-emperor-mausoleum-repair"] }] }
+failure = { "text" = "能力没有按预期打开局面。你及时停止干预，已支付的成本与留下的异常仍然存在，对方也记住了这次尝试。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 80 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "请普通经手人处理并支付本次等候费用"
+cost = { "cash" = 12 }
+success = { "text" = "经手人接过材料安排普通处理，你没有继续施加能力。等待与生活仍需成本，也没有凭空获得能力成果。", "effects" = [{ "stats" = { "疲劳" = 2 }, "unlock_projects" = ["black-emperor-throne", "black-emperor-country", "black-emperor-mausoleums", "black-emperor-1-search", "black-emperor-4-ritual", "black-emperor-3-ritual", "black-emperor-2-ritual", "black-emperor-1-ritual", "black-emperor-4-search", "black-emperor-3-search", "black-emperor-2-search", "black-emperor-mausoleum-repair"] }] }
+
+[[events]]
+id = "black-emperor-4-search-route"
+title = "南大陆黑账墓室的两份回执"
+text = "保管者把两份回执放在灯下。一份要求依据遗库契约重新验封，另一份允许查验原持有者终结后的凝聚记录。它们指向同一批真实组成，不是两次领取机会。你必须选定接近方式，承担调查成本；旧皇关联尚未解除的份额仍不能带走。"
+category = "链"
+pathway = "black-emperor"
+weight = 0
+cooldown_days = 0
+
+[[events.choices]]
+text = "按遗库契约核对封存物与移交权限"
+cost = { "cash" = 120 }
+success = { "text" = "遗库联系人接受了查验请求，留下封存位置和办理次序。你取得的是接近同一批资源的许可，尚未获得材料。", "effects" = [{ "credentials" = ["黑皇帝：4阶保管路线"], "clues" = ["南大陆黑账墓室：遗迹契约路线已选定。"] }] }
+
+[[events.choices]]
+text = "追查死亡回收记录并核对原主终结"
+cost = { "spirituality" = 5 }
+success = { "text" = "回收档案确认了需核查的原主与保管处，遗留没有因多一份回执而增加。后续仍须解除实际保管控制。", "effects" = [{ "credentials" = ["黑皇帝：4阶保管路线"], "stats" = { "疲劳" = 4 }, "clues" = ["南大陆黑账墓室：死亡回收复核路线已选定；旧皇不是已终结原主。"] }] }
+
+[[events]]
+id = "black-emperor-3-search-route"
+title = "特里尔遗库的两份回执"
+text = "保管者把两份回执放在灯下。一份要求依据遗库契约重新验封，另一份允许查验原持有者终结后的凝聚记录。它们指向同一批真实组成，不是两次领取机会。你必须选定接近方式，承担调查成本；旧皇关联尚未解除的份额仍不能带走。"
+category = "链"
+pathway = "black-emperor"
+weight = 0
+cooldown_days = 0
+
+[[events.choices]]
+text = "按遗库契约核对封存物与移交权限"
+cost = { "cash" = 120 }
+success = { "text" = "遗库联系人接受了查验请求，留下封存位置和办理次序。你取得的是接近同一批资源的许可，尚未获得材料。", "effects" = [{ "credentials" = ["黑皇帝：3阶保管路线"], "clues" = ["特里尔遗库：遗迹契约路线已选定。"] }] }
+
+[[events.choices]]
+text = "追查死亡回收记录并核对原主终结"
+cost = { "spirituality" = 5 }
+success = { "text" = "回收档案确认了需核查的原主与保管处，遗留没有因多一份回执而增加。后续仍须解除实际保管控制。", "effects" = [{ "credentials" = ["黑皇帝：3阶保管路线"], "stats" = { "疲劳" = 4 }, "clues" = ["特里尔遗库：死亡回收复核路线已选定；旧皇不是已终结原主。"] }] }
+
+[[events]]
+id = "black-emperor-2-search-route"
+title = "南大陆断敕棺的两份回执"
+text = "保管者把两份回执放在灯下。一份要求依据遗库契约重新验封，另一份允许查验原持有者终结后的凝聚记录。它们指向同一批真实组成，不是两次领取机会。你必须选定接近方式，承担调查成本；旧皇关联尚未解除的份额仍不能带走。"
+category = "链"
+pathway = "black-emperor"
+weight = 0
+cooldown_days = 0
+
+[[events.choices]]
+text = "按遗库契约核对封存物与移交权限"
+cost = { "cash" = 120 }
+success = { "text" = "遗库联系人接受了查验请求，留下封存位置和办理次序。你取得的是接近同一批资源的许可，尚未获得材料。", "effects" = [{ "credentials" = ["黑皇帝：2阶保管路线"], "clues" = ["南大陆断敕棺：遗迹契约路线已选定。"] }] }
+
+[[events.choices]]
+text = "追查死亡回收记录并核对原主终结"
+cost = { "spirituality" = 5 }
+success = { "text" = "回收档案确认了需核查的原主与保管处，遗留没有因多一份回执而增加。后续仍须解除实际保管控制。", "effects" = [{ "credentials" = ["黑皇帝：2阶保管路线"], "stats" = { "疲劳" = 4 }, "clues" = ["南大陆断敕棺：死亡回收复核路线已选定；旧皇不是已终结原主。"] }] }
+
+[[events]]
+id = "black-emperor-1-search-route"
+title = "黑冠清算所的两份回执"
+text = "保管者把两份回执放在灯下。一份要求依据遗库契约重新验封，另一份允许查验原持有者终结后的凝聚记录。它们指向同一批真实组成，不是两次领取机会。你必须选定接近方式，承担调查成本；旧皇关联尚未解除的份额仍不能带走。"
+category = "链"
+pathway = "black-emperor"
+weight = 0
+cooldown_days = 0
+
+[[events.choices]]
+text = "按遗库契约核对封存物与移交权限"
+cost = { "cash" = 120 }
+success = { "text" = "遗库联系人接受了查验请求，留下封存位置和办理次序。你取得的是接近同一批资源的许可，尚未获得材料。", "effects" = [{ "credentials" = ["黑皇帝：1阶保管路线"], "clues" = ["黑冠清算所：遗迹契约路线已选定。"] }] }
+
+[[events.choices]]
+text = "追查死亡回收记录并核对原主终结"
+cost = { "spirituality" = 5 }
+success = { "text" = "回收档案确认了需核查的原主与保管处，遗留没有因多一份回执而增加。后续仍须解除实际保管控制。", "effects" = [{ "credentials" = ["黑皇帝：1阶保管路线"], "stats" = { "疲劳" = 4 }, "clues" = ["黑冠清算所：死亡回收复核路线已选定；旧皇不是已终结原主。"] }] }
+
+[[events]]
+id = "black-emperor-tomb-breach"
+title = "第九陵的沉降"
+text = "孤丘冠顶陵的基石出现断裂，守陵人确认核心符号已经断开，不能再作为完整陵寝使用。其余八处暂未受损。有人建议继续使用旧验收书，免得影响盟约；另一名监工则要求先报明真实情况，再决定是否修复。尘土仍从陵门内慢慢涌出。"
+category = "链"
+pathway = "black-emperor"
+weight = 0
+cooldown_days = 0
+condition = { "credentials_all" = ["黑皇帝：九陵完备"] }
+max_times = 1
+
+[[events.choices]]
+text = "公开核心断裂并安排后续真实修复"
+success = { "text" = "你撤回第九陵与九陵总验收，承认成神条件已经受损。修复项目开放，其他八陵的完好记录仍然保留。", "effects" = [{ "revoke_credentials" = ["黑皇帝：孤丘冠顶陵完好", "黑皇帝：九陵完备", "黑皇帝：加冕窗口", "神位空缺：black-emperor"], "set_flags" = ["黑皇帝：第九陵毁坏"], "unlock_projects" = ["black-emperor-mausoleum-repair"] }] }
+
+[[events.choices]]
+text = "封闭现场并支付临时守卫保护其余陵寝"
+cost = { "cash" = 240 }
+success = { "text" = "守卫封闭了受损现场，既有损坏没有被费用抹掉。第九陵与总验收暂时失效，修复仍需国民实际施工。", "effects" = [{ "revoke_credentials" = ["黑皇帝：孤丘冠顶陵完好", "黑皇帝：九陵完备", "黑皇帝：加冕窗口", "神位空缺：black-emperor"], "set_flags" = ["黑皇帝：第九陵毁坏"], "unlock_projects" = ["black-emperor-mausoleum-repair"], "heat" = -3 }] }
+
+[[events]]
+id = "black-emperor-throne-1"
+title = "散落的王冠记录"
+text = "所罗门遗产线送来一份陵寝清单，奥古斯都王库的旧账则记录着另一批暂存物。两份档案都保留了罗塞尔的召回痕迹。你要核对三份弑序亲王组成与唯一性，而不是把暂存者当作最终主人。旧皇的死亡并不等于这些联系已经断开。"
+category = "链"
+pathway = "black-emperor"
+weight = 0
+cooldown_days = 0
+condition = {  }
+
+[[events.choices]]
+text = "从所罗门遗库核对陵寝召回记录"
+requires = {  }
+cost = { "cash" = 0 }
+success = { "text" = "三份序列一和唯一性分别记入同一清点表，暂存与召回权被分开记录。你得到的是位置与关系，尚未取得实体。", "effects" = [{ "credentials" = ["黑皇帝：四项真实归属已核"] }] }
+
+[[events.choices]]
+text = "从奥古斯都王库交叉核验暂存记录"
+requires = {  }
+cost = { "cash" = 120 }
+success = { "text" = "三份序列一和唯一性分别记入同一清点表，暂存与召回权被分开记录。你得到的是位置与关系，尚未取得实体。", "effects" = [{ "credentials" = ["黑皇帝：四项真实归属已核"], "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "black-emperor-throne-2"
+title = "旧皇仍能返回的理由"
+text = "调查指向罗塞尔最后陵寝与仍在延续的旧有制度。即使毁掉石头，也不能证明复生依赖全已消失。封存者提出两条可行依据：取得旧皇愿意让渡的真实动机，或把本次所有召回媒介交给能够施加神级隐秘的盟友。两条路都需要实际见证。"
+category = "链"
+pathway = "black-emperor"
+weight = 0
+cooldown_days = 0
+condition = {  }
+
+[[events.choices]]
+text = "核对旧皇暂止复生以隔离污染的意愿"
+requires = {  }
+cost = { "cash" = 0 }
+success = { "text" = "见证记录确认罗塞尔仍有复生关联，并列出最后陵寝、三份特性、唯一性与旧制度联系。单纯死亡不能证明空缺。", "effects" = [{ "credentials" = ["黑皇帝：复生控制清单"] }] }
+
+[[events.choices]]
+text = "逐项核对召回媒介及其存续秩序联系"
+requires = {  }
+cost = { "cash" = 120 }
+success = { "text" = "见证记录确认罗塞尔仍有复生关联，并列出最后陵寝、三份特性、唯一性与旧制度联系。单纯死亡不能证明空缺。", "effects" = [{ "credentials" = ["黑皇帝：复生控制清单"], "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "black-emperor-throne-3"
+title = "国度成果换来的盟约"
+text = "黑夜女神的代理人愿意谈判：你必须交付已完成的国度秩序成果，长期维护当地避难通路。作为交换，神级隐秘将隔离罗塞尔的本次召回与污染接触。女神不索取黑皇帝份额，但要求真实保管与成长期间的维护义务写入同一契约。"
+category = "链"
+pathway = "black-emperor"
+weight = 0
+cooldown_days = 0
+condition = { "credentials_all" = ["黑皇帝：国度秩序履约成果"] }
+
+[[events.choices]]
+text = "经值夜者渠道交付国度成果并承担守护"
+requires = { "credentials_all" = ["黑皇帝：国度秩序履约成果"] }
+cost = { "cash" = 0 }
+success = { "text" = "国度成果被独占交付，黑夜神性护持按约覆盖本次隔离。三份特性与唯一性归你保管，等待成长；违约将失去窗口。", "effects" = [{ "credentials" = ["黑皇帝：神级隐秘盟约", "黑皇帝：高位代理资格"], "revoke_credentials" = ["黑皇帝：国度秩序履约成果"], "set_flags" = ["黑皇帝：隐秘盟约已立"], "clues" = ["阿曼妮西斯以真神级隐秘承担本次隔离；国度存续、守约与媒介未被第三方夺走时持续有效。"] }] }
+
+[[events.choices]]
+text = "经所罗门见证渠道交付成果并承担保管"
+requires = { "credentials_all" = ["黑皇帝：国度秩序履约成果"] }
+cost = { "cash" = 120 }
+success = { "text" = "国度成果被独占交付，黑夜神性护持按约覆盖本次隔离。三份特性与唯一性归你保管，等待成长；违约将失去窗口。", "effects" = [{ "credentials" = ["黑皇帝：神级隐秘盟约", "黑皇帝：高位代理资格"], "stats" = { "疲劳" = 2 }, "revoke_credentials" = ["黑皇帝：国度秩序履约成果"], "set_flags" = ["黑皇帝：隐秘盟约已立"], "clues" = ["阿曼妮西斯以真神级隐秘承担本次隔离；国度存续、守约与媒介未被第三方夺走时持续有效。"] }] }
+
+[[events]]
+id = "black-emperor-throne-4"
+title = "在隐秘中断开的召回"
+text = "最后陵寝的门仍然紧闭，旧皇的回应没有完全平息。黑夜女神已经依盟约施加神级隐秘，能够真正作用于这段复生联系。你负责把清单上的媒介纳入同一隔离范围，或见证旧皇同意暂止召回的交接。任何个人检定都不能替代这份高位力量。"
+category = "链"
+pathway = "black-emperor"
+weight = 0
+cooldown_days = 0
+condition = {  }
+
+[[events.choices]]
+text = "依真实让渡意愿封存旧皇的本次召回"
+requires = { "credentials_all" = ["黑皇帝：神级隐秘盟约"] }
+cost = { "cash" = 0 }
+success = { "text" = "神级隐秘切断了本次资源召回的可达联系，原污染被隔离保管而非抹除。旧皇仍有历史存在，个人武力没有杀死真神。", "effects" = [{ "credentials" = ["黑皇帝：旧皇召回已隔离"], "unlock_projects" = ["black-emperor-1-search"] }] }
+
+[[events.choices]]
+text = "以神级隐秘隔离清单中的全部召回媒介"
+requires = { "credentials_all" = ["黑皇帝：神级隐秘盟约"] }
+cost = { "cash" = 120 }
+success = { "text" = "神级隐秘切断了本次资源召回的可达联系，原污染被隔离保管而非抹除。旧皇仍有历史存在，个人武力没有杀死真神。", "effects" = [{ "credentials" = ["黑皇帝：旧皇召回已隔离"], "stats" = { "疲劳" = 2 }, "unlock_projects" = ["black-emperor-1-search"] }] }
+
+[[events]]
+id = "black-emperor-throne-5"
+title = "清算所的四种重量"
+text = "黑冠清算所已依盟约交付三份序列一与唯一性。你可能已经把其中一份用于自身晋升，账本因此同时核对体内组成与外部封存。召回没有立即发生，旧皇污染的残留仍须处理。保管者提醒你，可以先停在这里完成消化、仪式和新国度的准备。"
+category = "链"
+pathway = "black-emperor"
+weight = 0
+cooldown_days = 0
+condition = {  }
+
+[[events.choices]]
+text = "以交接回执核对组成和污染保管责任"
+requires = {  }
+cost = { "cash" = 0 }
+success = { "text" = "真实交接与召回隔离得到双重确认，没有再次发放材料。你可暂停成长，最终仪式窗口尚未开始计时。", "effects" = [{ "credentials" = ["黑皇帝：神位交接已核"] }] }
+
+[[events.choices]]
+text = "邀请独立见证复核同一批资源的去向"
+requires = {  }
+cost = { "cash" = 120 }
+success = { "text" = "真实交接与召回隔离得到双重确认，没有再次发放材料。你可暂停成长，最终仪式窗口尚未开始计时。", "effects" = [{ "credentials" = ["黑皇帝：神位交接已核"], "stats" = { "疲劳" = 2 } }] }
+
+[[events]]
+id = "black-emperor-throne-6"
+title = "由你决定开启的三十日"
+text = "新国度的名号已经公开，九座陵寝当前完好，多城典礼的准备也已完成。盟友请你主动选择启用隔离下的最终窗口。三十日从这次确认起计算，届时再核验同一批资源与存续条件。若错过窗口，只能重新追踪现有保管，不会再领一套材料。"
+category = "链"
+pathway = "black-emperor"
+weight = 0
+cooldown_days = 0
+condition = { "flags_none" = ["黑皇帝：首次窗口已开启"] }
+
+[[events.choices]]
+text = "在灰堤王陵对应的庆典日开启窗口"
+requires = {  }
+cost = { "cash" = 0 }
+success = { "text" = "多城的筹备进入同一时段，三十日窗口现在才开始。九陵与国度仍须保持，正式服药另由晋升流程裁决。", "effects" = [{ "credentials" = ["黑皇帝：加冕窗口"], "credential_days" = 30, "set_flags" = ["黑皇帝：首次窗口已开启"] }] }
+
+[[events.choices]]
+text = "在孤丘冠顶陵对应的庆典日开启窗口"
+requires = {  }
+cost = { "cash" = 120 }
+success = { "text" = "多城的筹备进入同一时段，三十日窗口现在才开始。九陵与国度仍须保持，正式服药另由晋升流程裁决。", "effects" = [{ "credentials" = ["黑皇帝：加冕窗口"], "credential_days" = 30, "stats" = { "疲劳" = 2 }, "set_flags" = ["黑皇帝：首次窗口已开启"] }] }
+
+[[events]]
+id = "black-emperor-window-renewal"
+title = "过期回执后的同一座陵寝"
+text = "旧回执的日期已经过去，保管者没有再拿出任何新材料。国度与九陵如果仍然合格，你可以重查同一批组成的召回关联，并请各城重新安排祭仪。若留下了失效条件，就只能继续追踪原有资源。一次盖章不能替代尚未修复的陵寝。"
+category = "行动"
+pathway = "black-emperor"
+sequence = 1
+action = "定向调查"
+cooldown_days = 7
+condition = { "pathways" = ["black-emperor"], "sequence_at_most" = 1, "flags_all" = ["黑皇帝：首次窗口已开启"], "none_of" = [{ "credentials_all" = ["神位空缺：black-emperor"] }] }
+
+[[events.choices]]
+text = "复核同一交接并重新安排多城同步祭仪"
+requires = { "credentials_all" = ["黑皇帝：神位交接已核", "黑皇帝：旧皇召回已隔离", "黑皇帝：神级隐秘盟约", "黑皇帝：九陵完备", "黑皇帝：合格国度", "黑皇帝：成神仪式准备"], "flags_none" = ["黑皇帝：第九陵毁坏"] }
+cost = { "cash" = 1200, "spirituality" = 15 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+success = { "text" = "同批组成的控制与归属重新确认，各城重新举行祭仪，你再次入陵。新现场只维持三日，没有复制资源或清除残留污染。", "effects" = [{ "credentials" = ["黑皇帝：加冕窗口", "黑皇帝：祭仪现场", "神位空缺：black-emperor", "安全仪式场所"], "credential_days" = 3 }] }
+failure = { "text" = "见证者无法确认本次隔离仍满足全部要求，因而没有签发新窗口。原材料去向继续保留，调查费用与精神压力已经发生。", "effects" = [{ "stats" = { "失控负荷" = 100 }, "clues" = ["继续追查同批组成的召回联系，不生成替代材料。"] }] }
+
+[[events.choices]]
+text = "暂缓加冕并回到同一批资源的保管调查"
+success = { "text" = "你没有把过期回执当作永久空位。保管记录继续指向同一批资源，损坏的陵寝需要修复后才能再次申请核验。", "effects" = [{ "stats" = { "疲劳" = 2 }, "unlock_projects" = ["black-emperor-mausoleum-repair"] }] }
+
+[[projects]]
+id = "black-emperor-4-search"
+name = "南大陆黑账墓室的真实交接"
+category = "材料搜寻"
+description = "原创游戏化资源路线。具名持有记录见 black-emperor-4-main；遗迹契约与死亡回收档案两路共用一组封存物，项目不可重复。原主维尔纳、塔伦或埃德里克为本局已终结的原创人物，遗物由具名遗库保管；不要求杀害原著善意角色。"
+pathway = "black-emperor"
+entry = { "sequence_at_most" = 5, "locations" = ["south-continent"], "flags_none" = ["黑皇帝：4阶组成已交接"], "pathways" = ["black-emperor"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "black-emperor-4-main" = 1, "aux-black-emperor-woodland-spirit-blood" = 1, "aux-black-emperor-ghost-shadow-nails" = 1, "aux-black-emperor-camellia-oil" = 1, "aux-black-emperor-fallen-hairs" = 1 }, "set_flags" = ["黑皇帝：4阶组成已交接"], "credentials" = ["黑皇帝：4阶组成已交接"], "knowledge" = { "black-emperor-4" = "完整未鉴定" }, "unlock_projects" = ["black-emperor-4-ritual"] }]
+
+[[projects.stages]]
+name = "选定真实保管渠道"
+days = 1
+text = "选择一条接近同一封存物的路线。"
+event = "black-emperor-4-search-route"
+
+[[projects.stages]]
+name = "核对封印与回收权"
+days = 7
+text = "检定只负责档案和封存核验，不承担越位杀死持有者。"
+start = { "credentials_all" = ["黑皇帝：4阶保管路线"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "heat" = 10, "stats" = { "疲劳" = 6 } }]
+
+[[projects.stages]]
+name = "解除获准处理的封存"
+days = 1
+text = "保管者依回执打开遗物外层，内部特性仍属于同一具名来源。"
+start = { "credentials_all" = ["黑皇帝：4阶保管路线"] }
+
+[[projects.stages]]
+name = "一次清点并移交"
+days = 1
+text = "签收真实组成并注销原保管权；不同时发放击杀掉落。"
+
+[[projects]]
+id = "black-emperor-3-search"
+name = "特里尔遗库的真实交接"
+category = "材料搜寻"
+description = "原创游戏化资源路线。具名持有记录见 black-emperor-3-main；遗迹契约与死亡回收档案两路共用一组封存物，项目不可重复。原主维尔纳、塔伦或埃德里克为本局已终结的原创人物，遗物由具名遗库保管；不要求杀害原著善意角色。"
+pathway = "black-emperor"
+entry = { "sequence_at_most" = 4, "locations" = ["trier"], "flags_none" = ["黑皇帝：3阶组成已交接"], "pathways" = ["black-emperor"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "black-emperor-3-main" = 1, "aux-black-emperor-mountain-lord-blood" = 1, "aux-black-emperor-violent-ape-teeth" = 1, "aux-black-emperor-gold-measure" = 1, "aux-black-emperor-mutation-remains" = 1 }, "set_flags" = ["黑皇帝：3阶组成已交接"], "credentials" = ["黑皇帝：3阶组成已交接"], "knowledge" = { "black-emperor-3" = "完整未鉴定" }, "unlock_projects" = ["black-emperor-3-ritual"] }]
+
+[[projects.stages]]
+name = "选定真实保管渠道"
+days = 1
+text = "选择一条接近同一封存物的路线。"
+event = "black-emperor-3-search-route"
+
+[[projects.stages]]
+name = "核对封印与回收权"
+days = 7
+text = "检定只负责档案和封存核验，不承担越位杀死持有者。"
+start = { "credentials_all" = ["黑皇帝：3阶保管路线"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "heat" = 10, "stats" = { "疲劳" = 6 } }]
+
+[[projects.stages]]
+name = "解除获准处理的封存"
+days = 1
+text = "保管者依回执打开遗物外层，内部特性仍属于同一具名来源。"
+start = { "credentials_all" = ["黑皇帝：3阶保管路线"] }
+
+[[projects.stages]]
+name = "一次清点并移交"
+days = 1
+text = "签收真实组成并注销原保管权；不同时发放击杀掉落。"
+
+[[projects]]
+id = "black-emperor-2-search"
+name = "南大陆断敕棺的真实交接"
+category = "材料搜寻"
+description = "原创游戏化资源路线。具名持有记录见 black-emperor-2-main；遗迹契约与死亡回收档案两路共用一组封存物，项目不可重复。原主维尔纳、塔伦或埃德里克为本局已终结的原创人物，遗物由具名遗库保管；不要求杀害原著善意角色。"
+pathway = "black-emperor"
+entry = { "sequence_at_most" = 3, "locations" = ["south-continent"], "flags_none" = ["黑皇帝：2阶组成已交接"], "pathways" = ["black-emperor"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "black-emperor-2-main" = 1, "aux-black-emperor-duke-blood" = 1, "aux-black-emperor-martial-law" = 1, "aux-black-emperor-balancer-residue" = 1, "aux-black-emperor-luminous-gem" = 1 }, "set_flags" = ["黑皇帝：2阶组成已交接"], "credentials" = ["黑皇帝：2阶组成已交接"], "knowledge" = { "black-emperor-2" = "完整未鉴定" }, "unlock_projects" = ["black-emperor-2-ritual"] }]
+
+[[projects.stages]]
+name = "选定真实保管渠道"
+days = 1
+text = "选择一条接近同一封存物的路线。"
+event = "black-emperor-2-search-route"
+
+[[projects.stages]]
+name = "核对封印与回收权"
+days = 7
+text = "检定只负责档案和封存核验，不承担越位杀死持有者。"
+start = { "credentials_all" = ["黑皇帝：2阶保管路线"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "heat" = 10, "stats" = { "疲劳" = 6 } }]
+
+[[projects.stages]]
+name = "解除获准处理的封存"
+days = 1
+text = "保管者依回执打开遗物外层，内部特性仍属于同一具名来源。"
+start = { "credentials_all" = ["黑皇帝：2阶保管路线"] }
+
+[[projects.stages]]
+name = "一次清点并移交"
+days = 1
+text = "签收真实组成并注销原保管权；不同时发放击杀掉落。"
+
+[[projects]]
+id = "black-emperor-1-search"
+name = "黑冠清算所的真实交接"
+category = "材料搜寻"
+description = "原创游戏化资源路线。具名持有记录见 black-emperor-1-main；遗迹契约与死亡回收档案两路共用一组封存物，项目不可重复。三份序列一与唯一性均在罗塞尔复生召回关系下；死亡回收只是调查历史保管链，不以罗塞尔已死推定空位。黑夜神性隔离后统一转入黑冠清算所，再交给玩家。"
+pathway = "black-emperor"
+entry = { "sequence_at_most" = 2, "locations" = ["south-continent"], "flags_none" = ["黑皇帝：1阶组成已交接"], "credentials_all" = ["黑皇帝：旧皇召回已隔离", "黑皇帝：神级隐秘盟约"], "pathways" = ["black-emperor"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "black-emperor-1-main" = 3, "black-emperor-uniqueness" = 1 }, "set_flags" = ["黑皇帝：1阶组成已交接"], "credentials" = ["黑皇帝：1阶组成已交接"], "knowledge" = { "black-emperor-1" = "完整未鉴定", "black-emperor-0" = "完整未鉴定" }, "unlock_projects" = ["black-emperor-1-ritual", "black-emperor-apotheosis", "black-emperor-regalia"] }]
+
+[[projects.stages]]
+name = "选定真实保管渠道"
+days = 1
+text = "选择一条接近同一封存物的路线。"
+event = "black-emperor-1-search-route"
+
+[[projects.stages]]
+name = "核对封印与回收权"
+days = 7
+text = "检定只负责档案和封存核验，不承担越位杀死持有者。"
+start = { "credentials_all" = ["黑皇帝：1阶保管路线"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "heat" = 10, "stats" = { "疲劳" = 6 } }]
+
+[[projects.stages]]
+name = "解除获准处理的封存"
+days = 1
+text = "依神级盟约由黑夜女神隔离罗塞尔召回与污染接触，玩家不亲自对抗真神。组成的残留污染继续登记。"
+start = { "credentials_all" = ["黑皇帝：旧皇召回已隔离", "黑皇帝：神级隐秘盟约"] }
+
+[[projects.stages]]
+name = "一次清点并移交"
+days = 1
+text = "签收真实组成并注销原保管权；不同时发放击杀掉落。"
+
+[[projects]]
+id = "black-emperor-5-ritual"
+name = "地下秩序的九十日"
+category = "晋升仪式"
+description = "二手作者补充线索待原帖及中文正文核验；阶段分解、人物和数值为原创游戏化，不把待核条件声明为已逐章证实。采用城市地下主导、犯罪率超过原基线十倍并维持至少三个月的待核语义；本局三个月按九十日连续计算。伤害社会秩序是仪式实际代价，不包装成一般公益。"
+pathway = "black-emperor"
+entry = { "sequence_at_most" = 6, "locations" = ["backlund"], "pathways" = ["black-emperor"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["黑皇帝：地下失序仪式成立"], "unlock_projects" = ["black-emperor-4-search", "black-emperor-4-ritual"] }]
+
+[[projects.stages]]
+name = "接管地下协调席"
+days = 14
+text = "向三个真实地下团伙提供调解与分配，取得贝克兰德该地下网络的实际主导权。"
+upfront = { "cash" = 2400 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+credential = "黑皇帝：地下主导权"
+failure = [{ "heat" = 10 }]
+
+[[projects.stages]]
+name = "记录城市基线并扩散失序"
+days = 30
+text = "以登记案卷建立城市犯罪基线，推动网络把实际违法活动提高到该基线十倍以上；不是把账册数字改大。"
+start = { "credentials_all" = ["黑皇帝：地下主导权"] }
+upfront = { "cash" = 1200 }
+completion = [{ "region_state" = { "秩序" = -15 }, "heat" = 15 }]
+credential = "黑皇帝：十倍犯罪基线"
+
+[[projects.stages]]
+name = "连续维持三个三十日"
+days = 90
+text = "保持地下主导与实际犯罪激增九十日；阶段不可中断，生活费用与追捕照常发生。"
+start = { "credentials_all" = ["黑皇帝：地下主导权", "黑皇帝：十倍犯罪基线"] }
+daily = { "cash" = 12 }
+uninterruptible = true
+failure = [{ "heat" = 20, "stats" = { "失控负荷" = 200 } }]
+
+[[projects.stages]]
+name = "在主导仍存时封存仪式记录"
+days = 1
+text = "确认不是短暂暴乱或伪造报表；服药由晋升流程另行支付材料和裁决。"
+completion = [{ "region_state" = { "秩序" = -5 } }]
+
+[[projects]]
+id = "black-emperor-4-ritual"
+name = "七席共同的私利"
+category = "晋升仪式"
+description = "二手作者补充线索待原帖及中文正文核验；阶段分解、人物和数值为原创游戏化，不把待核条件声明为已逐章证实。采用取得国家中高层职位、腐化七名同层官员并推行利己而损害民众的国家政策之语义。职位、政策与利益团体为架空历史。"
+pathway = "black-emperor"
+entry = { "sequence_at_most" = 5, "locations" = ["backlund"], "pathways" = ["black-emperor"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["黑皇帝：七席腐化仪式成立"], "unlock_projects" = ["black-emperor-throne", "black-emperor-country", "black-emperor-3-search"] }]
+
+[[projects.stages]]
+name = "接受国家物资署职位"
+days = 30
+text = "奥古斯都王室为转嫁物资亏空，任命玩家为全国仓储政策副专员；职位权限真实覆盖随后政策。"
+upfront = { "cash" = 4800 }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 80 }
+credential = "黑皇帝：国家中高层职位"
+failure = [{ "stats" = { "疲劳" = 10 } }]
+
+[[projects.stages]]
+name = "联结七名同层官员"
+days = 30
+text = "把原创官员巴特、赫尔、雷恩、米洛、沃尔、法恩、科特七人纳入仓储附加费分成，形成实际共同利益。"
+start = { "credentials_all" = ["黑皇帝：国家中高层职位"] }
+upfront = { "cash" = 7200 }
+credential = "黑皇帝：七席利益共同体"
+
+[[projects.stages]]
+name = "使国家政策真正施行"
+days = 30
+text = "将利于玩家和七席的额外仓储费推行全国，物价与供应受损；不能用草拟或公开否决代替施行。"
+start = { "credentials_all" = ["黑皇帝：七席利益共同体"] }
+completion = [{ "stats" = { "现金" = 240 }, "region_state" = { "供应" = -10, "秩序" = -5 }, "heat" = 10 }]
+
+[[projects.stages]]
+name = "确认受益与损失已经发生"
+days = 1
+text = "查验真实收支与受害报告，准备以这项实际后果承接魔药。"
+
+[[projects]]
+id = "black-emperor-3-ritual"
+name = "三次不可预排的回应"
+category = "晋升仪式"
+description = "二手作者补充线索待原帖及中文正文核验；阶段分解、人物和数值为原创游戏化，不把待核条件声明为已逐章证实。三场各涉及至少天使力量的仪式，关键描述靠直觉修改且超出本人知识，逐场执行并存活；未知响应不得改成三次常规研究。"
+pathway = "black-emperor"
+entry = { "sequence_at_most" = 4, "pathways" = ["black-emperor"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["黑皇帝：三场狂乱后存活"], "unlock_projects" = ["black-emperor-2-search", "black-emperor-2-ritual"] }]
+
+[[projects.stages]]
+name = "取得三个真实高位接触对象"
+days = 14
+text = "由所罗门遗产线接触天使遗物「断敕残章」，由黑夜教会借用「隐秘祈应镜」，由王室库房借用「末席敕印」。三件原创封存物只提供天使级回应，不赠特性。"
+upfront = { "cash" = 2400 }
+credential = "黑皇帝：三处天使接触"
+
+[[projects.stages]]
+name = "凭直觉改写第1场仪式"
+days = 1
+text = "在断敕残章面前修改超出知识范围的关键描述，实际引出至少天使级力量并承受不可预排的回应。"
+start = { "credentials_all" = ["黑皇帝：三处天使接触"] }
+upfront = { "spirituality" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+completion = [{ "stats" = { "生命" = -5, "失控负荷" = 100 } }]
+failure = [{ "stats" = { "生命" = -15, "失控负荷" = 300 } }]
+
+[[projects.stages]]
+name = "凭直觉改写第2场仪式"
+days = 1
+text = "在隐秘祈应镜面前修改超出知识范围的关键描述，实际引出至少天使级力量并承受不可预排的回应。"
+start = { "credentials_all" = ["黑皇帝：三处天使接触"] }
+upfront = { "spirituality" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+completion = [{ "stats" = { "生命" = -5, "失控负荷" = 100 } }]
+failure = [{ "stats" = { "生命" = -15, "失控负荷" = 300 } }]
+
+[[projects.stages]]
+name = "凭直觉改写第3场仪式"
+days = 1
+text = "在末席敕印面前修改超出知识范围的关键描述，实际引出至少天使级力量并承受不可预排的回应。"
+start = { "credentials_all" = ["黑皇帝：三处天使接触"] }
+upfront = { "spirituality" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+completion = [{ "stats" = { "生命" = -5, "失控负荷" = 100 } }]
+failure = [{ "stats" = { "生命" = -15, "失控负荷" = 300 } }]
+
+[[projects.stages]]
+name = "确认三次回应之后仍保持自身"
+days = 1
+text = "三个阶段都已实际执行并存活，保留反冲与污染，不宣称仪式会自动修复损伤。"
+
+[[projects]]
+id = "black-emperor-2-ritual"
+name = "从内部瓦解的联邦"
+category = "晋升仪式"
+description = "二手作者补充线索待原帖及中文正文核验；阶段分解、人物和数值为原创游戏化，不把待核条件声明为已逐章证实。采用至少一千万人口国家在无外部直接干预下逐渐内溃的语义；本局不使用高位居民折算减少人口。赫尔曼联邦为南大陆架空政治共同体，非原著新增国家。"
+pathway = "black-emperor"
+entry = { "sequence_at_most" = 3, "locations" = ["south-continent"], "pathways" = ["black-emperor"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["黑皇帝：千万联邦内部崩解"], "unlock_projects" = ["black-emperor-1-ritual", "black-emperor-throne", "black-emperor-country"] }]
+
+[[projects.stages]]
+name = "核实国家与内部身份"
+days = 30
+text = "查验赫尔曼联邦的一千万人口、财政与行政网络；以本地受任顾问身份进入内部，不借外部军队或神战摧毁它。"
+upfront = { "cash" = 24000 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+credential = "黑皇帝：千万联邦内部身份"
+failure = [{ "stats" = { "疲劳" = 10 } }]
+
+[[projects.stages]]
+name = "让内部利益切断协调"
+days = 180
+text = "推动联邦各署互扣税粮与配给，冲突由内部制度持续产生；本阶段时间为原创游戏化过程预算。"
+start = { "credentials_all" = ["黑皇帝：千万联邦内部身份"] }
+daily = { "cash" = 24 }
+completion = [{ "region_state" = { "供应" = -20, "秩序" = -20, "战争" = 10 } }]
+
+[[projects.stages]]
+name = "承担内溃的真实后果"
+days = 30
+text = "财政和执行机构已停止共同运作，居民流离与地方争斗成为事实；不得用账簿造假或一次外部攻击代替。"
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 80 }
+failure = [{ "heat" = 15, "stats" = { "失控负荷" = 200 } }]
+completion = [{ "heat" = 20, "region_state" = { "秩序" = -10 } }]
+
+[[projects]]
+id = "black-emperor-1-ritual"
+name = "旧帝国里的三年隐序"
+category = "晋升仪式"
+description = "二手作者补充线索待原帖及中文正文核验；阶段分解、人物和数值为原创游戏化，不把待核条件声明为已逐章证实。采用在帝国内并非最强者、以隐序替换部分原秩序并维持三年的语义；完整一千零九十五日不可压成短期证书。隐序舞台为独立于新国度的架空所罗门遗民帝国。"
+pathway = "black-emperor"
+entry = { "sequence_at_most" = 2, "locations" = ["south-continent"], "pathways" = ["black-emperor"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["黑皇帝：三年隐序成立"] }]
+
+[[projects.stages]]
+name = "进入更强者掌握的帝国"
+days = 30
+text = "序列一天使「塞维林」掌握架空遗民帝国。玩家以熵之公爵进入，明知自己不是最强者；这位原创持有者属于审判者相邻途径，不新增黑皇帝第四份序列一。"
+credential = "黑皇帝：帝国内存在更强者"
+
+[[projects.stages]]
+name = "替换一段真正的财政秩序"
+days = 30
+text = "保留公开职位，改以玩家安排的真实配给网络决定三省财政流转；不是给旧流程换名。"
+start = { "credentials_all" = ["黑皇帝：帝国内存在更强者"] }
+upfront = { "cash" = 12000 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 80 }
+credential = "黑皇帝：隐序实际替换"
+failure = [{ "heat" = 10 }]
+
+[[projects.stages]]
+name = "隐序连续运转三年"
+days = 1095
+text = "帝国与更强者持续存在，隐蔽配给网络实际替换旧制并保持三年；中断即失败，日常消耗和世界风险照常结算。"
+start = { "credentials_all" = ["黑皇帝：帝国内存在更强者", "黑皇帝：隐序实际替换"], "sequence_at_least" = 2 }
+daily = { "cash" = 12 }
+uninterruptible = true
+failure = [{ "stats" = { "失控负荷" = 200 }, "revoke_credentials" = ["黑皇帝：隐序实际替换"] }]
+
+[[projects.stages]]
+name = "核验真实三年而非纸面追认"
+days = 1
+text = "逐年文书与实际流转对照，成功只提供仪式条件，不赠序列一特性。"
+
+[[projects]]
+id = "black-emperor-country"
+name = "灰堤国的秩序与公共承诺"
+category = "锚群建立"
+description = "原创架空历史：南大陆灰堤聚落联盟在旧保护者退出后以议约交付统治权，形成玩家自己的灰堤国。三城公共服务覆盖同一批一万人，锚只登记一次；公开皇帝名号与全国秩序不是付钱买来的空头凭据。国度人口不用于替代熵之公爵的千万人仪式。"
+pathway = "black-emperor"
+entry = { "sequence_at_most" = 4, "locations" = ["south-continent"], "pathways" = ["black-emperor"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["黑皇帝：合格国度", "黑皇帝：国度秩序履约成果"], "anchor_people" = 10000, "set_flags" = ["黑皇帝：灰堤国成立"], "unlock_projects" = ["black-emperor-mausoleums", "black-emperor-throne", "black-emperor-regalia"] }]
+
+[[projects.stages]]
+name = "建立真实指向与统治议约"
+days = 7
+text = "灰堤、石渠、南闸三座情境城市的代表承认玩家对本国司法、征税与公共工程的真实权限；公开本名与皇帝称号的对应。城市是南大陆项目节点，不新增旅行地点。"
+upfront = { "cash" = 120000 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 10 } }]
+
+[[projects.stages]]
+name = "完成跨城供粮与异常法典建设"
+days = 90
+text = "建立持续供粮，实施严格复杂且反常的门牌、建筑朝向、日程及征税规则；三城的法规与建筑真实改变，居民实际经历这套秩序。强制执行不直接产生信仰。"
+daily = { "cash" = 24 }
+final = { "cash" = 120000 }
+completion = [{ "region_state" = { "供应" = 8, "秩序" = 5 } }]
+
+[[projects.stages]]
+name = "确认全国称号与独立认同"
+days = 7
+text = "国境各地公开确认皇帝名号与本名；服务对象中的一万人自愿把持续庇护指向玩家的真实身份。法令下的被迫口号不计锚。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 8 } }]
+
+[[projects]]
+id = "black-emperor-mausoleums"
+name = "九座秘密金字塔陵寝"
+category = "事件链"
+description = "原创节点名与施工预算；保留国民秘密修建九座金字塔式陵寝的设计和资料语义。陵寝属于玩家的新国度，不与罗塞尔最后陵寝混记。每座有独立完好凭据，第九陵毁坏事件可使总凭据失效。"
+pathway = "black-emperor"
+entry = { "sequence_at_most" = 4, "locations" = ["south-continent"], "credentials_all" = ["黑皇帝：合格国度"], "pathways" = ["black-emperor"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["黑皇帝：九陵完备"], "unlock_projects" = ["black-emperor-apotheosis"], "schedule_event" = "black-emperor-tomb-breach", "schedule_delay" = 30 }]
+
+[[projects.stages]]
+name = "秘密修建第1至3陵"
+days = 90
+text = "由本国国民实际修建灰堤王陵、石渠逆阶陵、南闸长影陵，均为金字塔式陵寝；保留具体地点与监工记录，不以九次付款代替建筑。"
+upfront = { "cash" = 24000 }
+completion = [{ "credentials" = ["黑皇帝：灰堤王陵完好", "黑皇帝：石渠逆阶陵完好", "黑皇帝：南闸长影陵完好"] }]
+credential = "黑皇帝：第1组陵寝验收"
+
+[[projects.stages]]
+name = "秘密修建第4至6陵"
+days = 90
+text = "由本国国民实际修建芦岸无窗陵、盐坡折线陵、暮港空钟陵，均为金字塔式陵寝；保留具体地点与监工记录，不以九次付款代替建筑。"
+upfront = { "cash" = 24000 }
+completion = [{ "credentials" = ["黑皇帝：芦岸无窗陵完好", "黑皇帝：盐坡折线陵完好", "黑皇帝：暮港空钟陵完好"] }]
+credential = "黑皇帝：第2组陵寝验收"
+
+[[projects.stages]]
+name = "秘密修建第7至9陵"
+days = 90
+text = "由本国国民实际修建赤砂回廊陵、黑杉双门陵、孤丘冠顶陵，均为金字塔式陵寝；保留具体地点与监工记录，不以九次付款代替建筑。"
+upfront = { "cash" = 24000 }
+completion = [{ "credentials" = ["黑皇帝：赤砂回廊陵完好", "黑皇帝：黑杉双门陵完好", "黑皇帝：孤丘冠顶陵完好"] }]
+credential = "黑皇帝：第3组陵寝验收"
+
+[[projects.stages]]
+name = "复核九处与国度的真实联系"
+days = 7
+text = "三组施工验收分别覆盖九个具名节点，核查地基、符号与保密；没有残缺陵寝可以靠总证书补齐。"
+start = { "credentials_all" = ["黑皇帝：第1组陵寝验收", "黑皇帝：第2组陵寝验收", "黑皇帝：第3组陵寝验收"] }
+
+[[projects.stages]]
+name = "登记九陵当前完好状态"
+days = 1
+text = "登记只是当前成果，遇到本文件的毁陵事件会撤回相应节点与总凭据。"
+
+[[projects]]
+id = "black-emperor-mausoleum-repair"
+name = "修复孤丘冠顶陵"
+category = "事件链"
+description = "一次实际毁陵后的修复；不生成第十座陵寝，不重发锚与材料。"
+pathway = "black-emperor"
+entry = { "locations" = ["south-continent"], "flags_all" = ["黑皇帝：第九陵毁坏"], "credentials_all" = ["黑皇帝：合格国度"], "pathways" = ["black-emperor"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["黑皇帝：孤丘冠顶陵完好", "黑皇帝：九陵完备"], "clear_flags" = ["黑皇帝：第九陵毁坏"], "clues" = ["九陵已修复；旧的限时窗口不自动恢复，需另行核验。"] }]
+
+[[projects.stages]]
+name = "清理断裂核心并追回施工记录"
+days = 7
+text = "查清基石与符号的断裂原因，核对同一座孤丘冠顶陵。"
+upfront = { "cash" = 1200 }
+
+[[projects.stages]]
+name = "由本国国民实际重建"
+days = 30
+text = "复建基石、通道与核心符号，并维持其他八陵；没有付款即完工的捷径。"
+upfront = { "cash" = 7200 }
+
+[[projects.stages]]
+name = "逐处复核三组验收"
+days = 1
+text = "修复第九陵后确认其余八陵没有新的毁坏。"
+start = { "credentials_all" = ["黑皇帝：灰堤王陵完好", "黑皇帝：石渠逆阶陵完好", "黑皇帝：南闸长影陵完好", "黑皇帝：芦岸无窗陵完好", "黑皇帝：盐坡折线陵完好", "黑皇帝：暮港空钟陵完好", "黑皇帝：赤砂回廊陵完好", "黑皇帝：黑杉双门陵完好"] }
+
+[[projects]]
+id = "black-emperor-throne"
+name = "黑皇帝神位争夺"
+category = "神位争夺"
+description = "设计第七篇六步蓝图的原创架空分支。起点罗塞尔处于死亡、污染与复生关联中，不直接视为空神位。所罗门遗库与奥古斯都王库提供两条调查路线，值夜者与所罗门见证提供两条盟友接触路线，均指向同一位真实神级隔离者阿曼妮西斯。隔离效果和让渡情节是游戏架空，不是原著既成事件。"
+pathway = "black-emperor"
+entry = { "sequence_at_most" = 4 }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["神位空缺：black-emperor"] }]
+
+[[projects.stages]]
+name = "一：核实陵寝、遗留与召回"
+days = 7
+text = "绑定三份序列一和唯一性的真实保管与召回记录。"
+event = "black-emperor-throne-1"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "疲劳" = 8 } }]
+
+[[projects.stages]]
+name = "二：查明旧皇复生所依凭据"
+days = 7
+text = "不把已死亡当作不可能返回，查明全套关联。"
+start = { "credentials_all" = ["黑皇帝：四项真实归属已核"] }
+event = "black-emperor-throne-2"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = [{ "stats" = { "失控负荷" = 80 } }]
+
+[[projects.stages]]
+name = "三：用国度秩序成果签政治盟约"
+days = 7
+text = "交付国度项目独占成果，不重复收取建设成本；神级盟约由两条实际联络渠道之一确认。"
+start = { "credentials_all" = ["黑皇帝：复生控制清单", "黑皇帝：国度秩序履约成果"] }
+event = "black-emperor-throne-3"
+
+[[projects.stages]]
+name = "四：真实解除本次复生控制"
+days = 30
+text = "玩家可作为圣者代理，神级隔离由真实盟友执行。检定仅核对媒介接入，失败不解除控制。"
+start = { "credentials_all" = ["黑皇帝：神级隐秘盟约", "黑皇帝：高位代理资格", "黑皇帝：复生控制清单"] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 100 }
+failure = [{ "stats" = { "失控负荷" = 200 }, "revoke_credentials" = ["黑皇帝：旧皇召回已隔离"] }]
+event = "black-emperor-throne-4"
+
+[[projects.stages]]
+name = "五：确认不会立即召回后转移"
+days = 1
+text = "先完成材料搜寻的真实交接；本阶段仅核实回执，不重复奖励组成。可在此后暂停，完成晋升与消化。"
+start = { "credentials_all" = ["黑皇帝：旧皇召回已隔离", "黑皇帝：1阶组成已交接"] }
+event = "black-emperor-throne-5"
+
+[[projects.stages]]
+name = "六：在合格国度与九陵中开启窗口"
+days = 1
+text = "自身已至序列一且成神仪式准备成立才由玩家主动开启。首次超时走同批资源复核事件。阶段完成先登记神位凭据的三十日失效时间，项目成功只确认同一凭据，不清除其到期日。"
+start = { "sequence_at_most" = 1, "credentials_all" = ["黑皇帝：神位交接已核", "黑皇帝：合格国度", "黑皇帝：九陵完备", "黑皇帝：成神仪式准备"], "flags_none" = ["黑皇帝：第九陵毁坏"] }
+event = "black-emperor-throne-6"
+completion = [{ "credentials" = ["神位空缺：black-emperor"], "credential_days" = 30 }]
+
+[[projects]]
+id = "black-emperor-apotheosis"
+name = "在九陵与国度之间加冕"
+category = "晋升仪式"
+description = "成神仪式与神位争夺分开。保留拥有自己的国度、皇帝名号与本人广为人知、严格复杂的反常规则及建筑、国民秘密修建九座金字塔陵寝、本人进入其中一座、国民绝大多数在各城参与对应仪式之语义。工程规模与同步凭据是原创游戏化表达；不把群众祭仪自动解释为屠杀。准备可在神位链第五步后进行，最终环节才要求窗口，避免依赖环。"
+pathway = "black-emperor"
+entry = { "pathways" = ["black-emperor"], "sequence_at_most" = 1, "locations" = ["south-continent"], "credentials_all" = ["黑皇帝：合格国度", "黑皇帝：神位交接已核"] }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["黑皇帝：祭仪现场", "安全仪式场所", "神位空缺：black-emperor"], "credential_days" = 3, "set_flags" = ["黑皇帝：祭仪曾启动"] }]
+
+[[projects.stages]]
+name = "核实名号、国度与反常制度"
+days = 7
+text = "检查皇帝名号确实对应玩家本名并为全国知晓；反常法典与建筑已在国度真实运行，不能仅提交宣言。"
+start = { "credentials_all" = ["黑皇帝：合格国度"] }
+
+[[projects.stages]]
+name = "逐一核验前八座陵寝"
+days = 1
+text = "按具名节点逐处确认前八陵当前完好，未毁坏的旧证据可以复核，不重复支付施工款。"
+start = { "credentials_all" = ["黑皇帝：灰堤王陵完好", "黑皇帝：石渠逆阶陵完好", "黑皇帝：南闸长影陵完好", "黑皇帝：芦岸无窗陵完好", "黑皇帝：盐坡折线陵完好", "黑皇帝：暮港空钟陵完好", "黑皇帝：赤砂回廊陵完好", "黑皇帝：黑杉双门陵完好"] }
+
+[[projects.stages]]
+name = "核验第九陵并完成多城筹备"
+days = 7
+text = "确认第九陵完好，调度各城国民绝大多数参加对应祭仪；本阶段只是筹备，尚未声称同步举行或实际服药。"
+start = { "credentials_all" = ["黑皇帝：孤丘冠顶陵完好", "黑皇帝：九陵完备"], "flags_none" = ["黑皇帝：第九陵毁坏"] }
+upfront = { "cash" = 2400 }
+credential = "黑皇帝：成神仪式准备"
+
+[[projects.stages]]
+name = "入陵并启动多城同时祭仪"
+days = 1
+text = "本人进入灰堤王陵或孤丘冠顶陵，国民绝大多数同时在各城参与祭仪。持续三日现场窗口容纳调配与一天服药；未喝药则需真实重新集会，材料不在项目内重复消耗。"
+start = { "credentials_all" = ["黑皇帝：加冕窗口", "神位空缺：black-emperor", "黑皇帝：九陵完备", "黑皇帝：合格国度"], "flags_none" = ["黑皇帝：第九陵毁坏"] }
+upfront = { "spirituality" = 15 }
+uninterruptible = true
+failure = [{ "revoke_credentials" = ["黑皇帝：加冕窗口", "神位空缺：black-emperor"] }]
+
+[[materials]]
+id = "aux-black-emperor-sovereign-blood"
+name = "真实皇帝之血"
+role = "辅助材料"
+description = "二手配方线索，中文名与原帖待核。每份规格：一百三十毫升，由拥有灰堤国的玩家实际提供。依皇帝辅材项目一次取得。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "black-emperor-regalia" }]
+
+[[materials]]
+id = "aux-black-emperor-empire-law"
+name = "帝国原始法律残页"
+role = "辅助材料"
+description = "二手配方线索，中文名与原帖待核。每份规格：一段，来自所罗门遗库原始法律实物。依皇帝辅材项目一次取得。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "black-emperor-regalia" }]
+
+[[materials]]
+id = "aux-black-emperor-betrayed-god-fluid"
+name = "遭背叛陨落真神的残液"
+role = "辅助材料"
+description = "二手配方线索，中文名与原帖待核。每份规格：三滴；架空绑定所罗门遗库真神遗骸封管，原著来源与成分待核。依皇帝辅材项目一次取得。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "black-emperor-regalia" }]
+pollution = { "配方封存残留" = 5 }
+
+[[materials]]
+id = "aux-black-emperor-issued-currency"
+name = "本人发行且流通的货币样组"
+role = "辅助材料"
+description = "二手配方线索，中文名与原帖待核。每份规格：一套，由玩家发行且已广泛流通，不以临时铸币替代。依皇帝辅材项目一次取得。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "black-emperor-regalia" }]
+
+[[materials]]
+id = "aux-black-emperor-duke-blood"
+name = "熵之公爵血"
+role = "辅助材料"
+description = "二手配方线索，中文名与原帖待核。每份规格：一百一十毫升。与本阶主特性同处具名遗库的封存调配材料盒，只随同一项目交付一次。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "black-emperor-2-search" }]
+
+[[materials]]
+id = "aux-black-emperor-martial-law"
+name = "有效王室戒严令"
+role = "辅助材料"
+description = "二手配方线索，中文名与原帖待核。每份规格：一份真实有效王室戒严令，不是随意抄本。与本阶主特性同处具名遗库的封存调配材料盒，只随同一项目交付一次。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "black-emperor-2-search" }]
+
+[[materials]]
+id = "aux-black-emperor-balancer-residue"
+name = "平衡者污染残留"
+role = "辅助材料"
+description = "二手配方线索，中文名与原帖待核。每份规格：一百四十克；不含完整特性，本局作为污染媒介处理，成分待核。与本阶主特性同处具名遗库的封存调配材料盒，只随同一项目交付一次。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "black-emperor-2-search" }]
+pollution = { "配方封存残留" = 5 }
+
+[[materials]]
+id = "aux-black-emperor-luminous-gem"
+name = "发光宝石"
+role = "辅助材料"
+description = "二手配方线索，中文名与原帖待核。每份规格：一枚；具体品类待核。与本阶主特性同处具名遗库的封存调配材料盒，只随同一项目交付一次。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "black-emperor-2-search" }]
+
+[[materials]]
+id = "aux-black-emperor-mountain-lord-blood"
+name = "黑山领主血"
+role = "辅助材料"
+description = "二手配方线索，中文名与原帖待核。每份规格：二百毫升。与本阶主特性同处具名遗库的封存调配材料盒，只随同一项目交付一次。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "black-emperor-3-search" }]
+
+[[materials]]
+id = "aux-black-emperor-violent-ape-teeth"
+name = "狂暴人猿牙齿"
+role = "辅助材料"
+description = "二手配方线索，中文名与原帖待核。每份规格：四颗。与本阶主特性同处具名遗库的封存调配材料盒，只随同一项目交付一次。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "black-emperor-3-search" }]
+
+[[materials]]
+id = "aux-black-emperor-gold-measure"
+name = "配方用黄金"
+role = "辅助材料"
+description = "二手配方线索，中文名与原帖待核。每份规格：十五克。与本阶主特性同处具名遗库的封存调配材料盒，只随同一项目交付一次。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "black-emperor-3-search" }]
+
+[[materials]]
+id = "aux-black-emperor-mutation-remains"
+name = "仪式畸变亡者面皮封包"
+role = "辅助材料"
+description = "二手配方线索，中文名与原帖待核。每份规格：九份；九名已死亡事故参与者的封存遗物，不新增杀害任务。与本阶主特性同处具名遗库的封存调配材料盒，只随同一项目交付一次。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "black-emperor-3-search" }]
+
+[[materials]]
+id = "aux-black-emperor-woodland-spirit-blood"
+name = "巨型林灵血"
+role = "辅助材料"
+description = "二手配方线索，中文名与原帖待核。每份规格：一百五十毫升。与本阶主特性同处具名遗库的封存调配材料盒，只随同一项目交付一次。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "black-emperor-4-search" }]
+
+[[materials]]
+id = "aux-black-emperor-ghost-shadow-nails"
+name = "猫面鬼影指甲"
+role = "辅助材料"
+description = "二手配方线索，中文名与原帖待核。每份规格：三片。与本阶主特性同处具名遗库的封存调配材料盒，只随同一项目交付一次。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "black-emperor-4-search" }]
+
+[[materials]]
+id = "aux-black-emperor-camellia-oil"
+name = "山茶精油"
+role = "辅助材料"
+description = "二手配方线索，中文名与原帖待核。每份规格：十滴。与本阶主特性同处具名遗库的封存调配材料盒，只随同一项目交付一次。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "black-emperor-4-search" }]
+
+[[materials]]
+id = "aux-black-emperor-fallen-hairs"
+name = "堕落者发丝"
+role = "辅助材料"
+description = "二手配方线索，中文名与原帖待核。每份规格：十三根。与本阶主特性同处具名遗库的封存调配材料盒，只随同一项目交付一次。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "black-emperor-4-search" }]
+
+[[materials]]
+id = "aux-black-emperor-forest-child-blood"
+name = "森林之子血"
+role = "辅助材料"
+description = "二手配方线索，中文名与原帖待核。每份规格：一百毫升；指非人类生物。黑市封存与供货场景为原创游戏化。"
+price_pence = 120
+shelf_life_days = 30
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "aux-black-emperor-cedar-hydrolat"
+name = "雪松纯露"
+role = "辅助材料"
+description = "二手配方线索，中文名与原帖待核。每份规格：七滴；不以雪松木脂替代。黑市封存与供货场景为原创游戏化。"
+price_pence = 30
+shelf_life_days = 30
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "aux-black-emperor-betrayer-ear"
+name = "两度背叛者遗耳"
+role = "辅助材料"
+description = "二手配方线索，中文名与原帖待核。每份规格：一枚；原创地下人物雷姆死亡后已封存的遗物，两次背叛有档案记录。黑市封存与供货场景为原创游戏化。"
+price_pence = 180
+shelf_life_days = 30
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "aux-black-emperor-frangipani"
+name = "鸡蛋花"
+role = "辅助材料"
+description = "二手配方线索，中文名与原帖待核。每份规格：一朵。黑市封存与供货场景为原创游戏化。"
+price_pence = 12
+shelf_life_days = 30
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "aux-black-emperor-baboon-blood"
+name = "人面狒狒血"
+role = "辅助材料"
+description = "二手配方线索，中文名与原帖待核。每份规格：六十毫升。黑市封存与供货场景为原创游戏化。"
+price_pence = 90
+shelf_life_days = 30
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "aux-black-emperor-gray-amber-perfume"
+name = "灰琥珀香水"
+role = "辅助材料"
+description = "二手配方线索，中文名与原帖待核。每份规格：十滴。黑市封存与供货场景为原创游戏化。"
+price_pence = 60
+shelf_life_days = 30
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "aux-black-emperor-fruit-spirit"
+name = "烈性果酒"
+role = "辅助材料"
+description = "二手配方线索，中文名与原帖待核。每份规格：六十毫升。黑市封存与供货场景为原创游戏化。"
+price_pence = 24
+shelf_life_days = 30
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[materials]]
+id = "aux-black-emperor-lead-powder"
+name = "铅粉"
+role = "辅助材料"
+description = "二手配方线索，中文名与原帖待核。每份规格：十克。黑市封存与供货场景为原创游戏化。"
+price_pence = 12
+shelf_life_days = 30
+tradable = true
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+
+[[projects]]
+id = "black-emperor-regalia"
+name = "皇帝之血与流通货币"
+category = "材料搜寻"
+description = "序列一辅材的真实筹备。已拥有自己国度的皇帝提供血液，货币必须由本人发行且广泛流通；真神残液和帝国原始法律绑定同一所罗门遗库封存物。取得场景为原创游戏化，不在黑市无限供应。"
+pathway = "black-emperor"
+entry = { "pathways" = ["black-emperor"], "sequence_at_most" = 2, "locations" = ["south-continent"], "credentials_all" = ["黑皇帝：合格国度", "黑皇帝：1阶组成已交接"] }
+abandonable = true
+repeatable = false
+success = [{ "add_items" = { "aux-black-emperor-sovereign-blood" = 1, "aux-black-emperor-empire-law" = 1, "aux-black-emperor-betrayed-god-fluid" = 1, "aux-black-emperor-issued-currency" = 1 }, "credentials" = ["黑皇帝：皇帝辅材齐备"] }]
+
+[[projects.stages]]
+name = "按盟约接收封存辅材"
+days = 7
+text = "核对所罗门遗库法律原件与真神残液的真实保管链，封管只交付一次；污染随实物保留。"
+
+[[projects.stages]]
+name = "发行并使货币实际流通"
+days = 90
+text = "依真实统治权限发行灰堤国货币，经过税收、采购和跨城支付形成广泛流通；九十日为原创预算。"
+upfront = { "cash" = 24000 }
+
+[[projects.stages]]
+name = "采集皇帝血并登记全部材料"
+days = 1
+text = "从实际统治灰堤国的玩家采集一百三十毫升血，连同已经流通的币样、法律原件与封管登记。"
+upfront = { "life" = 3 }
+completion = [{ "pollution" = { "真神残液接触" = 5 } }]
+
