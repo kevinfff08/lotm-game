@@ -66,7 +66,10 @@ class ProjectRunner:
         progress = run.character.projects.get(project_id)
         if progress is None:
             return ["尚未发现这个项目"]
-        if progress.status in (SUCCEEDED, FAILED, ABANDONED):
+        if (
+            progress.status in (SUCCEEDED, FAILED, ABANDONED)
+            and not template.repeatable
+        ):
             return [f"项目已{progress.status}"]
         reasons = self._conditions.missing(template.entry, run)
         stage = template.stages[progress.stage]
@@ -81,6 +84,8 @@ class ProjectRunner:
         if reasons:
             return reasons
         progress = run.character.projects[project_id]
+        if progress.status == SUCCEEDED:
+            self._restart(progress)
         stage = self.stage(run, project_id)
         if progress.status != ACTIVE:
             self._pay(run, stage.upfront)
@@ -159,6 +164,8 @@ class ProjectRunner:
         """放弃项目；已发生的事实保留。"""
         progress = run.character.projects[project_id]
         progress.status = ABANDONED
+        if self._content.projects[project_id].repeatable:
+            self._restart(progress)
         if run.character.active_project == project_id:
             run.character.active_project = None
 
@@ -191,11 +198,21 @@ class ProjectRunner:
             for effect in stage.failure:
                 result.notes += self._effects.apply(effect, run)
             result.notes.append("不可中断的仪式被打断，项目失败")
+            project_id = run.character.active_project
+            if project_id is not None and self._content.projects[project_id].repeatable:
+                self._restart(progress)
         else:
             progress.status = PAUSED
             result.notes.append(note)
         run.character.active_project = None
         result.finished = True
+
+    @staticmethod
+    def _restart(progress: ProjectProgress) -> None:
+        """可重复项目回到可筹备状态，从第一阶段重新开始。"""
+        progress.status = DISCOVERED
+        progress.stage = 0
+        progress.days = 0
 
     def _affordability(self, run: RunState, cost: Cost) -> list[str]:
         character = run.character
