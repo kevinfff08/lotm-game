@@ -1,0 +1,1826 @@
+# 事实依据：设计第十八篇；《宿命之环》712—720章；作者2025-02-03《不定之雾》及问答。
+# 作者原帖：https://mp.weixin.qq.com/s/MVDN8EkTOoEi6k8DmQL2dQ
+# 中文全文与问答：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22The_Uncertain_Mist_Pathway%22
+# 情境、守则推导与数值属于玩法层；情境中的一般人物和交易不指代正文既定剧情。
+# 能力运用的灵性消耗与冷却写在能力的 spirituality_cost、cooldown_days，发动时结算；运用事件中选项的 cost 只计额外支出。实践情境的费用由选项 cost 支付。恩赐熟练度、越级折减、序列一份数和序列零回落由引擎结算。
+# 原帖只有一项核心权能的层级按实际条目保留，不以拆名凑数。
+# 同时以本层已有能力权限判定恩赐层级，兼容当前条件判定器；权限随恩赐收回而消失。
+
+[[pathways]]
+id = "chaos-mist"
+name = "混沌迷雾"
+kind = "外神恩赐"
+provider = "不定之雾"
+components = ["混沌迷雾"]
+group = "order"
+color = "#C6CAD9"
+glyph = "≋□≋"
+theme = "在秩序与阴影之间撮合交易，以灰色定义世界，让确定之事重归不定。"
+playstyle = "以口才和联系谋生，借影子、宣罪与暗箱突破危局，进而监督交易、窃取力量和定义灰色。祈祷带来力量，扮演加深掌握，也让自己的判断逐渐染上不定之雾的意志。"
+
+[[pathways.sequences]]
+number = 9
+name = "掮客"
+rank = "低序列"
+evidence = "资料支持"
+formula = "chaos-mist-9"
+unknown = ["配方", "仪式"]
+practices = ["chaos-mist-9-p1", "chaos-mist-9-p2", "chaos-mist-9-p3"]
+body_change = "本层专属外形原著未载。恩赐使身体、精神或灵逐渐接近不定之雾；低层也已承受这一改造。"
+loss_of_control = "别人的每句话都被你听成报价，亲人的问候也只剩可利用的需求。你开始用赐予者的冷淡口吻评价自己；力量继续涌入时，肉体承受不住改造，异化为怪物，或只剩替不定之雾牵线的傀儡。"
+digestion_note = "撮合与维系联系可提高运用熟练度；力量中的赐予者意志也会借一次次扮演侵入你的判断。"
+sources = ["《宿命之环》第714—715章：秩序与阴影之间的桥梁、撮合、口才、情绪识别与灰色领域感知。", "作者《不定之雾》2025-02-03：https://mp.weixin.qq.com/s/MVDN8EkTOoEi6k8DmQL2dQ；问答第4问与设计第十八篇：单一途径。", "守则依名称深意推导：掮客的价值在联系与促成交换；《宿命之环》第37、87、152章：身体改造、人格趋同与扮演。"]
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-9-a1"
+name = "出众口才与情绪识别"
+description = "精于语言表达，从对方的表情和言语中辨认情绪，把握交涉的切口。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "说服" = 6, "观察" = 4 }
+permissions = ["混沌迷雾：交涉"]
+use_event = "chaos-mist-9-use"
+spirituality_cost = 0
+cooldown_days = 7
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-9-a2"
+name = "灰色领域感知"
+description = "感知秩序与无序之间的灰色领域，找到黑白交界处可以周旋的空间。"
+kinds = ["检定修正"]
+check_bonus = { "利用漏洞" = 6 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-9-a3"
+name = "撮合与联系"
+description = "敏锐捕捉需求，找到合适的交易双方，以口才、人脉和事先谈妥的报酬促成交换；也可放弃佣金来建立、维系联系。这份本领通过实际交往发挥。"
+kinds = ["检定修正"]
+check_bonus = { "协商" = 6 }
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "chaos-mist-9-r1"
+meaning = "找到双方各自缺少的东西，让联系因交换而延续；佣金只是联系的一次兑现。"
+hint = "钱拿走以后，两边还愿意经过你找对方吗？"
+guess_options = ["掮客应把每次委托的佣金推到最高。", "维系关系就是总替出价较高的一方说话。"]
+valid = [{ all_tags = ["协商", "观察"], contexts = ["掮客：接通需求"] }]
+violation = [{ all_tags = ["欺骗"], contexts = ["掮客：榨干联系"] }]
+
+[[pathways.sequences.rules]]
+id = "chaos-mist-9-r2"
+meaning = "把自己放在联系双方的位置，同时保留一段无需报价的私人生活；扮演中间人，也记得自己是谁。"
+hint = "哪一句话，是你以自己的身份说的？"
+guess_options = ["最可靠的中间人应当永远没有个人立场。", "把亲近也折成价钱，就能保持公允。"]
+valid = [{ all_tags = ["协商", "确认自我"], contexts = ["掮客：接通需求"] }]
+violation = [{ all_tags = ["欺骗"], contexts = ["掮客：榨干联系"] }]
+
+[[pathways.sequences]]
+number = 8
+name = "阴影商人"
+rank = "低序列"
+evidence = "资料支持"
+formula = "chaos-mist-8"
+unknown = ["配方", "仪式"]
+practices = ["chaos-mist-8-p1", "chaos-mist-8-p2", "chaos-mist-8-p3"]
+body_change = "可将自身化作影子并潜入阴影，这是已知能力形态；本层永久外形改变原著未载。身体、精神或灵随恩赐向赐予者靠近。"
+loss_of_control = "你开始怀疑走在脚边的影子才是订约的人，自己只是被它牵着的抵押物。阴影中的细语与不定之雾的意志挤入思考，违约般的刺痛遍及灵体；最终自我被交易欲吞没，身体畸变，任由赐予者驱使。"
+sources = ["《宿命之环》第715章：影子契约、安抚光环、影子利用、阴影生物交易及真实限制。", "作者《不定之雾》2025-02-03：https://mp.weixin.qq.com/s/MVDN8EkTOoEi6k8DmQL2dQ。", "守则依名称深意推导：阴影承载交易与隐匿；《宿命之环》第37、87、152章：恩赐改造与镜像化。"]
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-8-a1"
+name = "影子契约"
+description = "以双方影子见证契约，直接连接彼此灵体。违约时影子伤害违约者的灵，如强力诅咒；还可利用象征之影，在签约瞬间暗改关键条款，使契约向自己倾斜。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["混沌迷雾：影约"]
+check_bonus = { "立约" = 8, "扭曲规则" = 5 }
+use_event = "chaos-mist-8-use"
+spirituality_cost = 6
+cooldown_days = 7
+limits = "违约的灵体伤害同样落在自己身上。"
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-8-a2"
+name = "安抚光环"
+description = "自身散发的光环自动削弱周围生物的恶意，为接近危险交易者创造机会。"
+kinds = ["检定修正"]
+check_bonus = { "安抚" = 8 }
+limits = "目标层次越高，光环效果越弱。"
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-8-a3"
+name = "影子化与潜藏"
+description = "利用真实及象征意义的影子，制造假影误导敌人，化作影子移动较远距离、躲避物理伤害，并潜藏于阴影。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["混沌迷雾：影遁"]
+check_bonus = { "伪装" = 8, "身手" = 5 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-8-a4"
+name = "阴影生物交易"
+description = "感知黑暗、阴影中神秘而危险的生物，安然接近并撮合交易。联系和交换贵重物品的本领增强，可尝试搜寻半神层次的物品。"
+kinds = ["检定修正"]
+check_bonus = { "协商" = 5, "探索" = 5 }
+limits = "窥见危险存在会承受污染；主动攻击、暗中损害对方或交易时怀有被察觉的恶意会失去安全。战场的无差别伤害仍会波及自身，交战生物会继续战斗。半神物品往往耗时很长且难以成交。"
+
+[[pathways.sequences.rules]]
+id = "chaos-mist-8-r1"
+meaning = "让藏于明面之外的需求得到交易，运用影子的隐匿和契约的约束，把危险的接触做成生意。"
+hint = "藏起来的是身份，还是你赖以成交的承诺？"
+guess_options = ["阴影商人最好的生意就是让对方永远找不到自己。", "藏得越深，契约越可以留待以后处理。"]
+valid = [{ all_tags = ["立约", "协商"], contexts = ["阴影商人：以影成约"] }]
+violation = [{ all_tags = ["违约"], contexts = ["阴影商人：吞下抵押"] }]
+
+[[pathways.sequences.rules]]
+id = "chaos-mist-8-r2"
+meaning = "在影子中扮演商人，清楚自己交出了什么、仍保有谁的身份；让影子替你见证，而把选择留给自己。"
+hint = "如果影子替你答应了一切，明天醒来的人是谁？"
+guess_options = ["把所有决定交给影约，自己就能从代价中抽身。", "最完美的潜藏，是连自己的旧生活也一并舍去。"]
+valid = [{ all_tags = ["立约", "确认自我"], contexts = ["阴影商人：以影成约"] }]
+violation = [{ all_tags = ["违约"], contexts = ["阴影商人：吞下抵押"] }]
+
+[[pathways.sequences]]
+number = 7
+name = "公诉人"
+rank = "中序列"
+evidence = "资料支持"
+formula = "chaos-mist-7"
+unknown = ["配方", "仪式"]
+practices = ["chaos-mist-7-p1", "chaos-mist-7-p2", "chaos-mist-7-p3"]
+body_change = "本层专属外形原著未载。秩序之言是获得的非凡语言知识；身体与灵的改造继续带着不定之雾的意志。"
+loss_of_control = "你在任何声音中都听见罪名，连自己的呼吸也像亵渎。宣罪的冲动压过记忆和亲疏，不定之雾的立场逐渐成了唯一尺度；力量反噬时，你的灵体与肉身一同崩溃，留下不断宣判的疯狂傀儡。"
+sources = ["《宿命之环》第712、715章：秩序之言、罪行辨认、宣罪、行动限制与即时死亡或失控的惩罚。", "作者《不定之雾》2025-02-03：https://mp.weixin.qq.com/s/MVDN8EkTOoEi6k8DmQL2dQ。", "守则依名称深意推导：把罪诉诸外在秩序并承担宣告的后果；第37、87、152章：力量中的意志及人格趋同。"]
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-7-a1"
+name = "秩序之言与辨罪"
+description = "初步掌握秩序之言，辨认目标身上的罪，为非凡的指控提供依据。"
+kinds = ["检定修正"]
+check_bonus = { "调查" = 7 }
+limits = "辨罪只呈现罪行，看不到犯罪经过；罪如何被认定，连公诉人自己也说不清。"
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-7-a2"
+name = "宣罪惩罚"
+description = "以秩序之言宣告目标有罪、指控相应罪名，引来某种存在或世界本身的惩罚。不同罪名产生不同伤害，严重时让目标当场死亡或失控。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["混沌迷雾：宣罪"]
+check_bonus = { "审判" = 10 }
+use_event = "chaos-mist-7-use"
+spirituality_cost = 6
+cooldown_days = 7
+limits = "具体惩罚随罪名与严重程度变化，公诉人只能参照过去案例估计。"
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-7-a3"
+name = "现行罪指控"
+description = "针对正在进行的犯罪直接发出指控，省去逐项列举罪名，使目标行动及使用能力变得困难。"
+kinds = ["检定修正"]
+check_bonus = { "威慑" = 9, "救援" = 5 }
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "chaos-mist-7-r1"
+meaning = "把辨认出的罪转成明确指控，让惩罚进入正在发生的冲突；公诉的锋芒落向罪，而你承担开口后的局面。"
+hint = "声音落下以后，你还看得见受害者吗？"
+guess_options = ["公诉的成效只由惩罚有多惨烈衡量。", "辨认出罪之后，所有后果都归世界负责。"]
+valid = [{ all_tags = ["审判", "执行规则"], contexts = ["公诉人：承担宣罪"] }]
+violation = [{ all_tags = ["威慑"], contexts = ["公诉人：以宣罪经营恐惧"] }]
+
+[[pathways.sequences.rules]]
+id = "chaos-mist-7-r2"
+meaning = "使用公诉的声音时保留个人判断，分清自己的愤怒与力量催促宣罪的欲望；扮演宣告者，记住自己也活在宣告之后。"
+hint = "你想终止的是罪，还是听见别人求饶？"
+guess_options = ["每次愤怒都是秩序借我发出的判词。", "只要惩罚确实发生，我的动机便已获得认可。"]
+valid = [{ all_tags = ["审判", "确认自我"], contexts = ["公诉人：承担宣罪"] }]
+violation = [{ all_tags = ["威慑"], contexts = ["公诉人：以宣罪经营恐惧"] }]
+
+[[pathways.sequences]]
+number = 6
+name = "野心家"
+rank = "中序列"
+evidence = "资料支持"
+formula = "chaos-mist-6"
+unknown = ["配方", "仪式"]
+practices = ["chaos-mist-6-p1", "chaos-mist-6-p2", "chaos-mist-6-p3"]
+body_change = "野心带来强健体魄、敏锐感知和出众灵性；本层专属异形外观原著未载。恩赐仍持续改造身体，使之靠近赐予者。"
+loss_of_control = "每次胜利都会立刻变成不足，疲惫也被解释成敌人夺走了你的时间。你以燃烧身体换取永不停步，直到野心再也说不出原来的目标；不定之雾的意志填满空缺，留下狂暴的怪物或服从命令的空壳。"
+sources = ["《宿命之环》第712、715章：野心驱动的体魄、感知、灵性、战斗提升及抵抗入梦、昏迷。", "作者《不定之雾》2025-02-03：https://mp.weixin.qq.com/s/MVDN8EkTOoEi6k8DmQL2dQ。", "守则依名称深意推导：欲望指向行动与自选目标；第37、87、152章：恩赐意志与镜像化。"]
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-6-a1"
+name = "野心驱动"
+description = "无穷野心带来强健的体魄、敏锐的感知和出众的灵性，把追逐目标的意愿化作行动力量。"
+kinds = ["检定修正"]
+check_bonus = { "体魄" = 8, "察觉" = 6 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-6-a2"
+name = "抗拒沉眠"
+description = "燃烧的野心使自身抗拒停歇，抵抗强制入梦、昏迷等使人失去行动的状态，并迅速争取苏醒的机会。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["混沌迷雾：抗拒沉眠"]
+check_bonus = { "意志" = 9 }
+use_event = "chaos-mist-6-use"
+spirituality_cost = 6
+cooldown_days = 7
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-6-a3"
+name = "战斗精进"
+description = "野心持续驱动自身提高战斗本领，使体魄、感知和灵性在搏杀中发挥更强的作用。"
+kinds = ["检定修正"]
+check_bonus = { "狩猎" = 8, "身手" = 6 }
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "chaos-mist-6-r1"
+meaning = "把尚未得到的未来化成眼前可执行的争取，主动迎向有分量的阻力，让野心驱动自己成长。"
+hint = "下一次出手，要替哪个未来打开路？"
+guess_options = ["永远接下更大的挑战，就自然拥有野心。", "只要让所有人知道我的目标，目标就已推动成长。"]
+valid = [{ all_tags = ["谋划", "承受痛苦"], contexts = ["野心家：自选目标"] }]
+violation = [{ all_tags = ["征服"], contexts = ["野心家：胜利吞没目的"] }]
+
+[[pathways.sequences.rules]]
+id = "chaos-mist-6-r2"
+meaning = "定期认出自己为何追逐这个未来，让胜负服务于那份愿望；扮演野心家，把决定终点的权力握在自己手中。"
+hint = "如今追逐的东西，还能用最初那句话说清吗？"
+guess_options = ["每次获胜都该立刻换成更大的目标。", "最强烈的欲望一定最接近真实的自己。"]
+valid = [{ all_tags = ["谋划", "确认自我"], contexts = ["野心家：自选目标"] }]
+violation = [{ all_tags = ["征服"], contexts = ["野心家：胜利吞没目的"] }]
+
+[[pathways.sequences]]
+number = 5
+name = "暗箱"
+rank = "中序列"
+evidence = "资料支持"
+formula = "chaos-mist-5"
+unknown = ["配方", "仪式"]
+practices = ["chaos-mist-5-p1", "chaos-mist-5-p2", "chaos-mist-5-p3"]
+body_change = "本层专属外形原著未载。恩赐对身体、精神或灵的改造继续加深，人的习惯与赐予者意志逐渐纠缠。"
+loss_of_control = "你连呼吸也想拿去换结果，坚信桌下总有一位客人愿意替你支付。未知回应逐渐盖过自己的声音，你在清醒时也向空椅子报价；承受不住的力量将躯体撕裂，自我成为赐予者手里可以转交的空壳。"
+sources = ["《宿命之环》第712、716、720章：暗箱两种用法、灰色倾向、成交限制与骗子风险。第716章：杰布斯为仪式把交易得来的物品全部交易出去；完整仪式及具体祭品原著未载。", "作者《不定之雾》2025-02-03：https://mp.weixin.qq.com/s/MVDN8EkTOoEi6k8DmQL2dQ。", "守则依名称深意推导：以实际交换换取隐蔽结果，承受未知执行过程；第37、87、152章：恩赐改造与人格趋同。"]
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-5-a1"
+name = "战斗中的暗箱交易"
+description = "在战斗或紧急处境中营造隐秘、安静的交易气氛，以有价值的事物为交换，强使敌人接受自己的要求。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["混沌迷雾：暗箱"]
+check_bonus = { "协商" = 10 }
+use_event = "chaos-mist-5-use"
+spirituality_cost = 6
+cooldown_days = 7
+limits = "成功受目标灰色领域倾向与经历影响；极端光明者极难受影响。施术者须保持自然，异常言行、旁人提醒或交易期间伤害及改变目标状态会令对方醒悟。"
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-5-a2"
+name = "封闭空间的暗箱"
+description = "在勉强封闭的空间中形成真正的暗箱，提出需求并交出对方想要的事物，让身份与执行方式未知的交易者实现结果；交易可串联三方、四方乃至更多参与者。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["混沌迷雾：封闭交易"]
+check_bonus = { "立约" = 10 }
+limits = "本层布置需要时间。成交受任务难度与支付物约束；未知交易者可能暗藏恶意、绕过规则，甚至骗走所付之物。"
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-5-a3"
+name = "灰色倾向判断"
+description = "感知目标在灰色领域的经历与倾向，据此判断对方接受暗箱交易的可能，选择交易对象与时机。"
+kinds = ["检定修正"]
+check_bonus = { "观察" = 8, "谋划" = 6 }
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "chaos-mist-5-r1"
+meaning = "让明面上僵住的局面在桌下流动，抓住对方真正想要的东西，以交换促成结果。"
+hint = "桌下伸来的手，究竟在索取什么？"
+guess_options = ["暗箱的精髓是把支付永远留在最后。", "过程越神秘，所得就越值得接受。"]
+valid = [{ all_tags = ["协商", "利用漏洞"], contexts = ["暗箱：付价换结果"] }]
+violation = [{ all_tags = ["欺骗"], contexts = ["暗箱：以自我填价"] }]
+
+[[pathways.sequences.rules]]
+id = "chaos-mist-5-r2"
+meaning = "容纳自己看不见的交易过程，同时亲自认领所付代价；扮演暗箱，保有决定哪些关系值得留下的自我。"
+hint = "你愿意让谁为这个看不见的过程付账？"
+guess_options = ["让代价离开自己的视线，就能保持客观。", "一个好结果足以替自己解释全部牺牲。"]
+valid = [{ all_tags = ["协商", "确认自我"], contexts = ["暗箱：付价换结果"] }]
+violation = [{ all_tags = ["欺骗"], contexts = ["暗箱：以自我填价"] }]
+
+[[pathways.sequences]]
+number = 4
+name = "监督者"
+rank = "圣者"
+evidence = "资料支持"
+formula = "chaos-mist-4"
+unknown = ["配方", "仪式"]
+practices = ["chaos-mist-4-p1", "chaos-mist-4-p2", "chaos-mist-4-p3"]
+body_change = "获得部分神性，显露不完整的神话生物形态；该途径的完整形态为不定变幻的迷雾。本层不完整形态的具体轮廓原著未载，强行显露会付出失控代价。"
+loss_of_control = "监督范围里的每次心跳都像违约信号，你把无关的秘密也当成对自己的冒犯。惩戒冲动与赐予者意志重叠，幻化的受害者和自己的记忆混在一起；神性击穿自我后，不完整的异形彻底失去控制，只余疯狂的监视与报复。"
+sources = ["作者《不定之雾》2025-02-03：监督范围、合约自动惩罚、受害方显化、免疫反还、两到三击保护、影子与暗箱增强。https://mp.weixin.qq.com/s/MVDN8EkTOoEi6k8DmQL2dQ", "《宿命之环》第718、729、731章：封闭空间暗箱放宽、宣罪质变（持续追索至死、转向或使攻击失效、借用他人能力、罪过重时惩罚者瓦解）、秩序之言揭露隐藏空间；神话形态见作者欲望母树帖问答第7问（不定变幻的迷雾），圣者阶段采用不完整形态通则。", "守则依名称深意推导：监督使约定与罪的后果落实；第37、87、152章：恩赐意志及镜像化。"]
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-4-a1"
+name = "范围监督"
+description = "监督数百至上千米范围内的所有事情，包括秘密；在监督中看见隐藏的事物，以秩序之言施加影响，宣告“监督者看见一切秘密”可让藏身的空间显形并被摧毁。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["混沌迷雾：监督"]
+check_bonus = { "观察" = 14, "调查" = 10 }
+use_event = "chaos-mist-4-use"
+spirituality_cost = 10
+cooldown_days = 7
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-4-a2"
+name = "履约惩戒与罪的追索"
+description = "监督合约对象，使违约自动受罚；对于尚未得到执行的罪，让受害方幻化出来攻击相应人员。"
+kinds = ["检定修正"]
+check_bonus = { "执行规则" = 14, "审判" = 10 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-4-a3"
+name = "神圣监督与保护"
+description = "监督具有神圣意义：免疫无神性者的攻击，并使攻击化为惩戒返回。面对有神性者，强调保护可形成无形屏障，抵挡两到三击，每次使攻击者承受一定惩罚。"
+kinds = ["开放选项"]
+permissions = ["混沌迷雾：神圣保护"]
+limits = "针对有神性者的这道屏障可承受两到三击。"
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-4-a4"
+name = "强化影子与迅捷暗箱"
+description = "更熟练、更强地利用影子，并加快暗箱交易，迅速借封闭空间促成交换。"
+kinds = ["检定修正"]
+check_bonus = { "伪装" = 9, "协商" = 9 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-4-a5"
+name = "宣罪的质变"
+description = "宣罪发生质变：惩罚会以不同形态持续追索，直到目标真正死去；宣罪可以让对手的攻击和能力转向乃至失效，也能借用目标身边他人的力量作为惩罚的形式。"
+kinds = ["检定修正"]
+check_bonus = { "审判" = 12, "破坏秩序" = 8 }
+limits = "罪过于严重、惩罚者无法直接显化时，显化的惩罚者会在目标面前瓦解。"
+
+[[pathways.sequences.rules]]
+id = "chaos-mist-4-r1"
+meaning = "让被看见的约定与罪产生后果，把监督落实在执行上，使躲在秘密里的行为也要面对回响。"
+hint = "看见之后，有哪一项后果真正落下？"
+guess_options = ["监督就是让所有人时刻感到我的存在。", "知道全部秘密便已经完成监督。"]
+valid = [{ all_tags = ["观察", "执行规则"], contexts = ["监督者：落实后果"] }]
+violation = [{ all_tags = ["威慑"], contexts = ["监督者：占有被监督者"] }]
+
+[[pathways.sequences.rules]]
+id = "chaos-mist-4-r2"
+meaning = "区分监督职责和占有他人的冲动，完成执行后回到自己的生活；以人的身份承认神圣目光也是借来的力量。"
+hint = "当职责结束，你还能移开目光吗？"
+guess_options = ["被我保护的人，其秘密自然归我所有。", "神圣保护证明了我的每个念头都值得执行。"]
+valid = [{ all_tags = ["执行规则", "确认自我"], contexts = ["监督者：落实后果"] }]
+violation = [{ all_tags = ["威慑"], contexts = ["监督者：占有被监督者"] }]
+
+[[pathways.sequences]]
+number = 3
+name = "漩涡编织者"
+rank = "圣者"
+evidence = "资料支持"
+formula = "chaos-mist-3"
+unknown = ["配方", "仪式"]
+practices = ["chaos-mist-3-p1", "chaos-mist-3-p2", "chaos-mist-3-p3"]
+body_change = "仍处于不完整神话生物形态阶段；漩涡交易中可化作白色雾气，融入漩涡，在其中隐现。身体与灵愈发接近赐予者。"
+loss_of_control = "每一方都借你的嘴要求另一方兑现，你逐渐分不清哪个需求最初属于自己。雾中的声音替代了内心独白，交易继续牵动你已无法统合的身体；最后只剩由赐予者意志支配的漩涡，人的身份被撕成互相索取的碎片。"
+sources = ["作者《不定之雾》2025-02-03：交易核心、无前提跨空间、仪式庇护下跨位格交易。https://mp.weixin.qq.com/s/MVDN8EkTOoEi6k8DmQL2dQ", "《宿命之环》第864—866、875、883章：雾化入漩涡、秩序之言宣告、多方供力维持与重伤存续。", "守则依名称深意推导：编织多方交换使其彼此带动；第37、87、152章：赐予者意志与自我侵蚀。"]
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-3-a1"
+name = "跨空间交易核心"
+description = "成为多方交易的核心，将众多参与者的需求、物品、信息与力量连接成复杂的交易漩涡；发起交易可直接跨越空间距离。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["混沌迷雾：漩涡交易"]
+check_bonus = { "协商" = 15, "指挥" = 10 }
+use_event = "chaos-mist-3-use"
+spirituality_cost = 14
+cooldown_days = 7
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-3-a2"
+name = "跨位格交换"
+description = "在仪式庇护下无视序列与位格差距发起交易，使悬殊层次的参与者进入同一场交换。"
+kinds = ["检定修正"]
+check_bonus = { "立约" = 15 }
+limits = "跨位格交易需要仪式庇护。"
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-3-a3"
+name = "雾中漩涡"
+description = "化为白雾融入漩涡并在其中隐现，以秩序之言宣告交易。参与者持续供力至各自交易完成，使成形的漩涡极难摧毁；重伤的编织者仍可借雾维持存续。"
+kinds = ["检定修正"]
+check_bonus = { "伪装" = 12, "承受痛苦" = 10 }
+limits = "编织者彻底死亡会使漩涡停止。"
+
+[[pathways.sequences.rules]]
+id = "chaos-mist-3-r1"
+meaning = "把彼此错开的需求编成能够互相兑现的交换，让多方利益共同维持漩涡，成为联系的核心。"
+hint = "哪一方的所得，会推动下一方交付？"
+guess_options = ["把参与者聚得足够多，漩涡就会自行形成。", "核心的力量来自让每一方都欠自己更多。"]
+valid = [{ all_tags = ["协商", "指挥"], contexts = ["漩涡编织者：多方兑现"] }]
+violation = [{ all_tags = ["违约"], contexts = ["漩涡编织者：扣住所有出口"] }]
+
+[[pathways.sequences.rules]]
+id = "chaos-mist-3-r2"
+meaning = "在汇聚的诉求里保留自己的声音，辨认哪些承诺出自自己；扮演漩涡的核心，同时容许完成交换的人离开。"
+hint = "所有客人走后，你还剩下哪一个愿望？"
+guess_options = ["只要漩涡持续，我是谁便不再重要。", "让任何一方离开，都是核心地位的损失。"]
+valid = [{ all_tags = ["指挥", "确认自我"], contexts = ["漩涡编织者：多方兑现"] }]
+violation = [{ all_tags = ["违约"], contexts = ["漩涡编织者：扣住所有出口"] }]
+
+[[pathways.sequences]]
+number = 2
+name = "亵渎者"
+aliases = ["亵渎天使"]
+rank = "天使"
+evidence = "资料支持"
+formula = "chaos-mist-2"
+unknown = ["配方", "仪式"]
+practices = ["chaos-mist-2-p1", "chaos-mist-2-p2", "chaos-mist-2-p3"]
+body_change = "成为完整神话生物，形态是不定变幻的迷雾；恩赐使身体、精神或灵接近赐予者，雾中的自我面临更深侵蚀。"
+loss_of_control = "你试图拆解每一份敬畏，却连自己为何珍惜某个人也拆得粉碎。偷来的力量夹带更高存在的意志，雾的轮廓再也聚不成你；轻则成为不定之雾的镜像傀儡，窃取旧日力量时更可能直接崩溃死亡。"
+sources = ["作者《不定之雾》2025-02-03及问答第5问：亵渎天使、交易窃取、解构；窃取上限可达旧日，可能崩溃死亡。https://mp.weixin.qq.com/s/MVDN8EkTOoEi6k8DmQL2dQ", "作者欲望母树帖问答第7问：不定之雾途径神话形态；《宿命之环》第37、87、152章：恩赐改造与自我侵蚀。", "守则依名称深意推导：把受敬畏的力量带入交换与解构，并认出窃取者自身。"]
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-2-a1"
+name = "交易窃取"
+description = "从交易中窃取力量，即使交易涉及高位存在也能下手。作者明确说明，所窃取力量的上限可达旧日层次。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["混沌迷雾：亵渎窃取"]
+check_bonus = { "窃取" = 20 }
+use_event = "chaos-mist-2-use"
+spirituality_cost = 14
+cooldown_days = 7
+limits = "窃取旧日力量很可能使自身崩溃死亡。"
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-2-a2"
+name = "解构"
+description = "解构所有的神圣与邪恶、光明与黑暗：无论对方的力量站在哪一端，都可以被亵渎者拆解。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["混沌迷雾：解构"]
+check_bonus = { "扭曲规则" = 18 }
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "chaos-mist-2-r1"
+meaning = "把受敬畏的高位力量也带入交易，从交换中夺得力量，以解构触碰神圣与邪恶的本质。"
+hint = "敬畏落下以后，交易中哪一部分已握在你手里？"
+guess_options = ["亵渎越接近公开辱骂，力量就越强。", "夺到的力量越多，便越能说明自己理解亵渎。"]
+valid = [{ all_tags = ["窃取", "扭曲规则"], contexts = ["亵渎者：辨认所窃之力"] }]
+violation = [{ all_tags = ["窥秘"], contexts = ["亵渎者：以窃取吞没自我"] }]
+
+[[pathways.sequences.rules]]
+id = "chaos-mist-2-r2"
+meaning = "敢于亵渎，也认出窃来的力量带着谁的声音；把敬畏拆开之后，保留自己仍愿珍惜的关系。"
+hint = "此刻想继续拿走一切的，是哪一个声音？"
+guess_options = ["敢于窃取旧日力量，就证明自己已经摆脱赐予者。", "所有依恋都该随神圣一起被拆解。"]
+valid = [{ all_tags = ["窃取", "确认自我"], contexts = ["亵渎者：辨认所窃之力"] }]
+violation = [{ all_tags = ["窥秘"], contexts = ["亵渎者：以窃取吞没自我"] }]
+
+[[pathways.sequences]]
+number = 1
+name = "真理"
+rank = "天使"
+evidence = "资料支持"
+formula = "chaos-mist-1"
+unknown = ["配方", "仪式"]
+practices = ["chaos-mist-1-p1", "chaos-mist-1-p2", "chaos-mist-1-p3"]
+body_change = "保持完整的不定迷雾神话形态；本层额外外形改变原著未载。来自赐予者的意志深入身体、精神或灵，使自身的定义越来越像祂的定义。"
+loss_of_control = "你连昨天爱过谁都开始重新定义，所有记忆只剩服务眼前欲望的解释。灰色中的权能与不定之雾的意志合流，自我被一次次改口擦去；完整的迷雾继续行动，原来的那个人已被赐予者的镜像取代。"
+sources = ["作者《不定之雾》2025-02-03：灰色地带的一切由真理定义，并谈及人情世故与神际交往。https://mp.weixin.qq.com/s/MVDN8EkTOoEi6k8DmQL2dQ", "作者欲望母树帖问答第7问：迷雾形态；《宿命之环》第37、87、152章：人格趋同。", "守则依名称深意推导：掌握灰色中的定义与交往，同时维系自我的连续性。"]
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-1-a1"
+name = "灰色中的真理"
+description = "定义灰色地带的一切，掌握其中事物与规则的定义权。光明、黑暗、秩序和阴影之间的灰色由自身作出裁定。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["混沌迷雾：定义灰色"]
+check_bonus = { "制定规则" = 24, "扭曲规则" = 18 }
+use_event = "chaos-mist-1-use"
+spirituality_cost = 28
+cooldown_days = 7
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "chaos-mist-1-r1"
+meaning = "在互相抵牾的立场之间握住灰色的定义权，让自己的解释真正改变事物与交往的走向。"
+hint = "两边都说自己正确时，谁决定中间那一片意味着什么？"
+guess_options = ["真理就是替所有人找出折中的意见。", "只要说得足够坚定，任何地方都会成为灰色。"]
+valid = [{ all_tags = ["制定规则", "扭曲规则"], contexts = ["真理：定义灰色"] }]
+violation = [{ all_tags = ["扭曲规则"], contexts = ["真理：抹去自己的过去"] }]
+
+[[pathways.sequences.rules]]
+id = "chaos-mist-1-r2"
+meaning = "理解人情与神际交往中的立场，定义局面时记得自己也有来历；扮演真理，让曾经的自己仍能认出今日的选择。"
+hint = "世界接受了你的解释，记忆中的你会怎样回答？"
+guess_options = ["自己的过去也随每一次新定义重写，才算一致。", "既然我能定义灰色，其他人的动机便已失去价值。"]
+valid = [{ all_tags = ["制定规则", "确认自我"], contexts = ["真理：定义灰色"] }]
+violation = [{ all_tags = ["扭曲规则"], contexts = ["真理：抹去自己的过去"] }]
+
+[[pathways.sequences]]
+number = 0
+name = "混沌迷雾"
+rank = "真神"
+evidence = "资料支持"
+formula = "chaos-mist-0"
+unknown = ["配方", "仪式"]
+practices = ["chaos-mist-0-p1", "chaos-mist-0-p2", "chaos-mist-0-p3"]
+rules = []
+body_change = "以不定变幻的迷雾承载短暂的序列零力量，身体、精神或灵进一步接近赐予者；本层额外外形细节原著未载。"
+loss_of_control = "你使结局失去确定，也逐渐无法确认哪段人生曾属于自己。短暂神性涌过承受极限时，记忆、意志和躯体一同崩解；迷雾仍在变幻，其中只剩不定之雾的意志，或已失去主体的疯狂怪物。"
+digestion_note = "序列零恩赐短暂维持，到期回落原层级。实践呈现权能的运用与人性代价，赐予者仍可收回力量。"
+sources = ["作者《不定之雾》2025-02-03：混沌之子的混沌体现，使命运轨迹、注定结局、当面言语与刚发生之事不再确定。https://mp.weixin.qq.com/s/MVDN8EkTOoEi6k8DmQL2dQ", "作者衰败君王帖问答第12问：序列零恩赐短暂授予；《宿命之环》第36—37、87章：收回、改造与承受风险。", "作者欲望母树帖问答第7问：不定变幻的迷雾形态。"]
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-0-a1"
+name = "命运与结局的不确定化"
+description = "体现混沌之子的混沌，使原本确定的命运轨迹与注定结局重新变得不确定，动摇必然的发展。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["混沌迷雾：不确定"]
+check_bonus = { "扭曲规则" = 28 }
+use_event = "chaos-mist-0-use"
+spirituality_cost = 28
+cooldown_days = 3
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "chaos-mist-0-a2"
+name = "言语与既成之事的不确定化"
+description = "让面对面刚说出的话语、刚刚发生的事情也失去确定性，将混沌带入已经呈现的局面。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["混沌迷雾：既成不定"]
+check_bonus = { "破坏秩序" = 28 }
+limits = ""
+
+[[events]]
+id = "chaos-mist-9-p1"
+title = "煤尘里的三方价"
+text = "煤铺要甩掉一批来路含糊的货，欠薪的搬运工急着换现钱，买家却怕官方上门。三方都愿意付你佣金，也都希望你瞒住另外两方。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 9
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 9, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 8, "abilities_any" = ["混沌迷雾：影约"] }], "abilities_any" = ["混沌迷雾：交涉"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "辨认三方顾虑，撮合分批付款；留出回家照料病人的时间"
+cost = { "cash" = 12 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 45 }
+risk = "谈判破裂会挨打、损失医药钱，并引来巡警注意。"
+facts = [{ "tags" = ["协商", "观察", "确认自我"], "cluster" = "chaos-mist-9-p1", "position" = "主导", "intensity" = "一般", "contexts" = ["掮客：接通需求"] }]
+success = { "text" = "你从买家握杯的手看出他怕的是追责，让货主承担验货、工人先领工钱。佣金不多，却有了三条往来；回家时，你仍记得自己的晚饭和家人。", "effects" = [{ "stats" = { "现金" = 72 }, "pollution" = { "不定之雾" = 1 } }] }
+failure = { "text" = "买家被门外的脚步吓走，货主认定你泄了底。你替工人挡下一顿拳脚，付出医药钱，出入仓库的模样也落进巡警眼里。", "effects" = [{ "stats" = { "生命" = -10, "现金" = -36, "失控负荷" = 120 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "把同一批货说成已获两方担保，收下三笔全额佣金"
+cost = {  }
+risk = "三笔佣金立即到手；关系被榨干，沉溺、失控负荷与污染上升。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "chaos-mist-9-p1", "position" = "主导", "intensity" = "一般", "contexts" = ["掮客：榨干联系"] }]
+success = { "text" = "三方抢着把钱塞给你，等他们发现口头担保互相矛盾，你已经离开。丰厚佣金到手，脑中却开始自动给家人的病痛估价。", "effects" = [{ "stats" = { "现金" = 216, "失控负荷" = 200, "沉溺" = 10, "人性" = -2 }, "pollution" = { "不定之雾" = 3 } }] }
+[[events]]
+id = "chaos-mist-9-p2"
+title = "门房没有说的名字"
+text = "一名黑市买家寻找失踪的同伴。旅馆门房知道去向，却怕被走私者报复；走私者悬赏的，恰好是买家的落脚处。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 9
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 9, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 8, "abilities_any" = ["混沌迷雾：影约"] }], "abilities_any" = ["混沌迷雾：交涉"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "从迟疑里找出门房要的保障，撮合消息与搬家费用"
+cost = { "spirituality" = 1 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 45 }
+risk = "门房反悔可能让走私者循线追来，造成伤势与暴露。"
+facts = [{ "tags" = ["协商", "观察", "确认自我"], "cluster" = "chaos-mist-9-p2", "position" = "主导", "intensity" = "一般", "contexts" = ["掮客：接通需求"] }]
+success = { "text" = "你听出门房提到孩子时声音发紧，把部分酬金让给他的搬家安排，再将线索交给买家。你留下自己的姓名而非走私者给的暗号，承认这是你选择承担的危险。", "effects" = [{ "stats" = { "现金" = 96 }, "pollution" = { "不定之雾" = 1 } }] }
+failure = { "text" = "门房临时反悔，走私者尾随你追到巷口。你在逃跑中被划伤，黑市里也传开了你正在打听失踪者。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 150 }, "heat" = 3, "pollution" = { "不定之雾" = 2 } }] }
+
+[[events.choices]]
+text = "把买家的落脚处卖给走私者，谎称线索已经断了"
+cost = {  }
+risk = "悬赏丰厚，但出卖落脚处会暴露行踪并侵蚀自我。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "chaos-mist-9-p2", "position" = "主导", "intensity" = "一般", "contexts" = ["掮客：榨干联系"] }]
+success = { "text" = "悬赏足够抵上数月辛劳，你还省去了保护门房的麻烦。敲门求援的声音从此让你先想到能卖多少，不定之雾的冷意顺着这份便利扎下根。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 250, "沉溺" = 12, "人性" = -3 }, "heat" = 8, "pollution" = { "不定之雾" = 3 } }] }
+[[events]]
+id = "chaos-mist-9-p3"
+title = "祈祷前的介绍费"
+text = "真理学派的接触者让你介绍一个肯出钱的客户。那人想要力量，却连自己愿付什么都说不清；若你把他包装成狂热信徒，介绍费会立刻翻倍。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 9
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 9, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 8, "abilities_any" = ["混沌迷雾：影约"] }], "abilities_any" = ["混沌迷雾：交涉"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "把客户的真实所求说清，安排双方商谈并保留自己的判断"
+cost = { "spirituality" = 1 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 45 }
+risk = "介绍失败会遭搜身殴打，并损失真理学派信任。"
+facts = [{ "tags" = ["协商", "观察", "确认自我"], "cluster" = "chaos-mist-9-p3", "position" = "主导", "intensity" = "一般", "contexts" = ["掮客：接通需求"] }]
+success = { "text" = "你看准两边的顾虑，让客户亲自谈价，收下约定的介绍费。接触者赞许你的口才；那赞许让你短暂想把每个朋友都带来，你认出了这并非原本的愿望。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-truth-school" = 3 }, "pollution" = { "不定之雾" = 1 } }] }
+failure = { "text" = "接触者察觉你犹豫，切断谈话并派人搜身。客户在惊恐中指认了你，你带着伤离开，真理学派的信任随之下降。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 180 }, "faction_trust" = { "faction-truth-school" = -8 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "把客户的迟疑说成虔诚的沉默，拿走双倍介绍费"
+cost = {  }
+risk = "双倍报酬来自歪曲客户意愿，逐渐把熟人也当作可售需求。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "chaos-mist-9-p3", "position" = "主导", "intensity" = "一般", "contexts" = ["掮客：榨干联系"] }]
+success = { "text" = "对方愿意为这位所谓虔诚信徒付更多钱。你收钱时笑得恰到好处，回头却发现，自己已开始用同一副笑容挑选下一位熟人。", "effects" = [{ "stats" = { "现金" = 240, "失控负荷" = 240, "沉溺" = 10 }, "pollution" = { "不定之雾" = 3 } }] }
+[[events]]
+id = "chaos-mist-8-p1"
+title = "墙后的买主"
+text = "潮湿地下室里，烛火照出的影子多了一道。阴影里的生物愿意卖出一条逃亡路线，款项已由双方约定；它迟迟没有显出面孔，却能听出你语气中的恶意。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 8
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 8, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 7, "abilities_any" = ["混沌迷雾：宣罪"] }], "abilities_any" = ["混沌迷雾：影约"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "以影子立约，确认价码后交付；把窥看的冲动压回去"
+cost = { "cash" = 72, "spirituality" = 3 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 48 }
+risk = "订金可能被骗走，窥见阴影深处还会损伤灵性并受污染。"
+facts = [{ "tags" = ["立约", "协商", "确认自我"], "cluster" = "chaos-mist-8-p1", "position" = "主导", "intensity" = "一般", "contexts" = ["阴影商人：以影成约"] }]
+success = { "text" = "双方影子贴在墙上，契约把交付与路线连在一起。你拿到逃亡方向，记住自己为何来这里，及时移开望向阴影深处的目光。", "effects" = [{ "stats" = { "失控负荷" = 60 }, "clues" = ["阴影交易提供了一条逃亡路线"], "pollution" = { "不定之雾" = 1 } }] }
+failure = { "text" = "你误把阴影收缩当成成交，先交的钱被留下，路线却没有说完。更深处的一瞥刺穿了灵性，你流着鼻血从地下室爬出。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -8, "失控负荷" = 350 }, "pollution" = { "阴影中的未知生物" = 4 } }] }
+
+[[events.choices]]
+text = "拿到路线后扣下已答应的款项，承担影约惩罚换取现钱"
+cost = {  }
+risk = "省下付款，代价是影约对灵体的真实伤害与加深的沉溺。"
+facts = [{ "tags" = ["违约"], "cluster" = "chaos-mist-8-p1", "position" = "主导", "intensity" = "一般", "contexts" = ["阴影商人：吞下抵押"] }]
+success = { "text" = "你抢先离开，足够安置同行者的钱仍握在手里。脚下影子猛地收紧，灵体如遭诅咒撕咬；你仍开始计算，下次怎样让这份痛更划算。", "effects" = [{ "stats" = { "生命" = -16, "灵性" = -8, "失控负荷" = 300, "沉溺" = 10 }, "pollution" = { "不定之雾" = 3 } }] }
+[[events]]
+id = "chaos-mist-8-p2"
+title = "灯光扫过的交货"
+text = "两名互相猜忌的走私者约你在巡夜间隙交割。一个已经拔枪，另一个愿意把全部定金交给你，只求借影子逃走。你与他们订下的保管承诺仍在。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 8
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 8, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 7, "abilities_any" = ["混沌迷雾：宣罪"] }], "abilities_any" = ["混沌迷雾：影约"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "用光环压低恶意，重订交付顺序，化影替双方探过巷口"
+cost = { "spirituality" = 4 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 48 }
+risk = "光环未压住恶意时，交火会造成伤势并暴露交货地点。"
+facts = [{ "tags" = ["立约", "协商", "确认自我"], "cluster" = "chaos-mist-8-p2", "position" = "主导", "intensity" = "一般", "contexts" = ["阴影商人：以影成约"] }]
+success = { "text" = "枪口慢慢垂下，影子契约把定金与交货扣在一起。你以假影引开远处目光，再回到桌边完成保管；离开时，你仍把自己认作这次交易的参与者。", "effects" = [{ "stats" = { "现金" = 48 }, "pollution" = { "不定之雾" = 1 } }] }
+failure = { "text" = "光环没能压住被惊动的枪手。你尚未来得及化影，一发流弹便穿过肩头；护送的行动又让巡夜者记住了这条巷子。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 220 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "借化影带走代管的定金，把今晚的危险留给两位客户"
+cost = {  }
+risk = "代管定金可被占有，影约会伤及灵体，客户也会追索。"
+facts = [{ "tags" = ["违约"], "cluster" = "chaos-mist-8-p2", "position" = "主导", "intensity" = "一般", "contexts" = ["阴影商人：吞下抵押"] }]
+success = { "text" = "你遁出巷口，怀里的定金足够买下一个月安稳生活。影子见证过你的承诺，刺入灵体的疼痛一路追来；你听见自己把两位客户叫成了用过的筹码。", "effects" = [{ "stats" = { "现金" = 360, "生命" = -15, "失控负荷" = 280, "沉溺" = 10 }, "heat" = 8, "pollution" = { "不定之雾" = 3 } }] }
+[[events]]
+id = "chaos-mist-8-p3"
+title = "签字瞬间的余地"
+text = "一位雇主用苛刻的影约收购你探来的消息。你能在签字刹那暗改期限，也能立刻交出消息，取走报酬后利用影遁逃过余下的服务。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 8
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 8, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 7, "abilities_any" = ["混沌迷雾：宣罪"] }], "abilities_any" = ["混沌迷雾：影约"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "暗改交付期限争得喘息，按改后的约定完成交易"
+cost = { "spirituality" = 4 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 48 }
+risk = "暗改期限被发现会遭驱逐殴打，报酬与隐秘身份一并受损。"
+facts = [{ "tags" = ["立约", "协商", "确认自我"], "cluster" = "chaos-mist-8-p3", "position" = "主导", "intensity" = "一般", "contexts" = ["阴影商人：以影成约"] }]
+success = { "text" = "你的影子在字迹下滑过，期限悄然变长。你利用赢来的时间付清欠下的人情，再将消息交出；这次对条款的操纵出自清醒选择，而非影子替你决定余生。", "effects" = [{ "stats" = { "现金" = 180 }, "pollution" = { "不定之雾" = 1 } }] }
+failure = { "text" = "雇主察觉期限异常，在你付出灵性后撕毁了交易。护卫将你推下楼梯，报酬落空，你的隐秘手段也传到了其他客户耳中。", "effects" = [{ "stats" = { "生命" = -14, "失控负荷" = 210 }, "heat" = 4, "pollution" = { "不定之雾" = 2 } }] }
+
+[[events.choices]]
+text = "拿到预付款便遁走，把履约之痛当作买断后续服务的代价"
+cost = {  }
+risk = "预付款留在手里，违约诅咒将以伤势与失控压力兑现。"
+facts = [{ "tags" = ["违约"], "cluster" = "chaos-mist-8-p3", "position" = "主导", "intensity" = "一般", "contexts" = ["阴影商人：吞下抵押"] }]
+success = { "text" = "整笔预付款都留下了，你终于从耗时的差事抽身。灵体随违约被重重绞紧，疼痛却被你解释成精明；原本只是工具的影子逐渐像一个替你作主的生意人。", "effects" = [{ "stats" = { "现金" = 480, "生命" = -18, "失控负荷" = 320, "沉溺" = 12 }, "pollution" = { "不定之雾" = 3 } }] }
+[[events]]
+id = "chaos-mist-7-p1"
+title = "卸货场的现行罪"
+text = "持刀者正逼一个搬运工签下认罪书，围观者躲在煤堆后。你辨出了正在发生的罪，只要一句秩序之言便能插进这场胁迫。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 7
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 7, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 6, "abilities_any" = ["混沌迷雾：抗拒沉眠"] }], "abilities_any" = ["混沌迷雾：宣罪"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "直接指控现行罪，趁行动受限带走搬运工，并承担追索"
+cost = { "spirituality" = 5 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 51 }
+risk = "宣罪迟疑会给刀锋留下空隙，救援也会暴露身份。"
+facts = [{ "tags" = ["审判", "执行规则", "确认自我"], "cluster" = "chaos-mist-7-p1", "position" = "主导", "intensity" = "一般", "contexts" = ["公诉人：承担宣罪"] }]
+success = { "text" = "秩序之言落下，持刀者的动作顿住，能力也难以施展。你把搬运工带过院门，记住自己最初要救的人，压下继续宣罪听取惨叫的冲动。", "effects" = [{ "stats" = { "人性" = 1 }, "heat" = 4, "pollution" = { "不定之雾" = 1 } }] }
+failure = { "text" = "你的指控迟了一瞬，刀锋先划过了手臂。敌人趁混乱追出，虽然搬运工挣开了束缚，你已暴露身份，还要承受力量失稳的眩晕。", "effects" = [{ "stats" = { "生命" = -16, "失控负荷" = 270 }, "heat" = 5, "pollution" = { "不定之雾" = 2 } }] }
+
+[[events.choices]]
+text = "用宣罪威胁整个卸货场，收取今后替他们闭嘴的钱"
+cost = {  }
+risk = "取得封口费，沉迷他人恐惧会让公诉者角色吞没自我。"
+facts = [{ "tags" = ["威慑"], "cluster" = "chaos-mist-7-p1", "position" = "主导", "intensity" = "一般", "contexts" = ["公诉人：以宣罪经营恐惧"] }]
+success = { "text" = "持刀者和货主同时掏钱，周围人都开始害怕你的声音。你很快尝到被请求宽恕的滋味，越来越难分清自己在追罪，还是在经营恐惧。", "effects" = [{ "stats" = { "现金" = 240, "失控负荷" = 300, "沉溺" = 10, "人性" = -2 }, "pollution" = { "不定之雾" = 3 } }] }
+[[events]]
+id = "chaos-mist-7-p2"
+title = "无人愿接的指控"
+text = "一个靠诈骗获利的人躲进宴席，赃款足够买下许多沉默。你已经辨认出他的罪，主人却请你给足体面，允诺一笔更大的封口费。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 7
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 7, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 6, "abilities_any" = ["混沌迷雾：抗拒沉眠"] }], "abilities_any" = ["混沌迷雾：宣罪"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "以秩序之言宣告罪名，留在现场处置惩罚后的混乱"
+cost = { "spirituality" = 6 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 51 }
+risk = "惩罚引发的踩踏会让你受伤、损失现金，并遭官方盘查。"
+facts = [{ "tags" = ["审判", "执行规则", "确认自我"], "cluster" = "chaos-mist-7-p2", "position" = "主导", "intensity" = "一般", "contexts" = ["公诉人：承担宣罪"] }]
+success = { "text" = "指控引来了突如其来的重罚，诈骗者倒在桌旁。你承担宾客的惊惧与追问，先替伤者让出通路；你用自己的名字回答，而非把一切归给那个替你判罚的声音。", "effects" = [{ "stats" = { "失控负荷" = 100 }, "heat" = 8, "pollution" = { "不定之雾" = 1 } }] }
+failure = { "text" = "惩罚比预想中猛烈，席间爆发踩踏。你在护送人群时受伤，被守卫扣留盘问；今后这起非凡事件会沿着宾客的口供追到你身上。", "effects" = [{ "stats" = { "生命" = -18, "现金" = -120, "失控负荷" = 450 }, "heat" = 18 }] }
+
+[[events.choices]]
+text = "保留罪名作筹码，逼宴会主人和诈骗者竞价求你沉默"
+cost = {  }
+risk = "用更高封口费换来长期勒索的诱惑与赐予者污染。"
+facts = [{ "tags" = ["威慑"], "cluster" = "chaos-mist-7-p2", "position" = "主导", "intensity" = "一般", "contexts" = ["公诉人：以宣罪经营恐惧"] }]
+success = { "text" = "竞价远高于原先的封口费，你一夜之间得了体面和钱。每张惊恐的脸都像一份可长期兑现的收入，赐予者的冷漠逐渐压过了你记得的愤怒。", "effects" = [{ "stats" = { "现金" = 240, "失控负荷" = 300, "沉溺" = 10, "人性" = -2 }, "pollution" = { "不定之雾" = 3 } }] }
+[[events]]
+id = "chaos-mist-7-p3"
+title = "祈祷室里的罪名"
+text = "一名邪教信徒试图灭口，受害者的家属已被逼到祈祷室墙边。你察觉出足以引来重罚的罪，宣罪也可能让对方当场失控，把所有人卷进去。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 7
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 7, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 6, "abilities_any" = ["混沌迷雾：抗拒沉眠"] }], "abilities_any" = ["混沌迷雾：宣罪"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "当众宣罪并守住撤离口，记住自己追索的是这次伤害"
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 51 }
+risk = "目标可能当场失控，造成重伤、灵性损耗和邪教残留污染。"
+facts = [{ "tags" = ["审判", "执行规则", "确认自我"], "cluster" = "chaos-mist-7-p3", "position" = "主导", "intensity" = "一般", "contexts" = ["公诉人：承担宣罪"] }]
+success = { "text" = "惩罚穿过信徒的身体，他当场死去。你付出灵性压住继续指控的冲动，把惊呆的家属推向门外；死亡真实发生了，你也记住了自己开口的那一刻。", "effects" = [{ "heat" = 10, "pollution" = { "不定之雾" = 1 } }] }
+failure = { "text" = "惩罚让信徒先失去控制，畸变的身体堵住出口。你拼命拖开家属，骨头被撞裂，教团的追踪与残留污染一起黏上了你。", "effects" = [{ "stats" = { "生命" = -32, "灵性" = -12, "失控负荷" = 650 }, "heat" = 15, "pollution" = { "邪教仪式残留" = 5 } }] }
+
+[[events.choices]]
+text = "把家属也圈进恐惧，向教团索取持续的沉默费用"
+cost = {  }
+risk = "钱与控制权同时到手，把家属纳入恐惧会损伤人性。"
+facts = [{ "tags" = ["威慑"], "cluster" = "chaos-mist-7-p3", "position" = "主导", "intensity" = "一般", "contexts" = ["公诉人：以宣罪经营恐惧"] }]
+success = { "text" = "教团接触者宁愿出钱拖延罪名落下，你由此得到一笔稳定筹码。你开始享受连受害者都仰赖你脸色的感觉，宣罪者的角色向你的全部人生蔓延。", "effects" = [{ "stats" = { "现金" = 240, "失控负荷" = 300, "沉溺" = 10, "人性" = -2 }, "pollution" = { "不定之雾" = 3 } }] }
+[[events]]
+id = "chaos-mist-6-p1"
+title = "梦意涌来的楼梯"
+text = "追索者的力量让楼梯上的人接连睡去，你护送的同伴已经撑不住。楼上还有一箱可卖大价钱的货，拿到它就足以结束数月拮据。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 6
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 6, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 5, "abilities_any" = ["混沌迷雾：暗箱"] }], "abilities_any" = ["混沌迷雾：抗拒沉眠"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "以带同伴活着出去的目标燃起野心，顶住梦意突围"
+cost = { "spirituality" = 5 }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 54 }
+risk = "抵抗梦意失手会跌伤，并让追索者追上撤离队伍。"
+facts = [{ "tags" = ["谋划", "承受痛苦", "确认自我"], "cluster" = "chaos-mist-6-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["野心家：自选目标"] }]
+success = { "text" = "你在膝盖触地前重新挺起，敏锐的感知找到敌人换气的空隙。你带人冲出楼梯，任贵重货物留在楼上；清醒的目的仍由自己说得出。", "effects" = [{ "stats" = { "生命" = -5, "人性" = 1 }, "pollution" = { "不定之雾" = 1 } }] }
+failure = { "text" = "梦意比预计更深，你醒来时已滚下半层楼。骨头受伤，同伴的求援声引来了追索者，你只能带着暴露的行踪继续撤离。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 330 }, "heat" = 6, "pollution" = { "不定之雾" = 2 } }] }
+
+[[events.choices]]
+text = "追着胜势夺走整箱货，把同伴留下拖住敌人"
+cost = {  }
+risk = "货物可换现钱，同行者被留下会使你的初衷失去分量。"
+facts = [{ "tags" = ["征服"], "cluster" = "chaos-mist-6-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["野心家：胜利吞没目的"] }]
+success = { "text" = "战斗本领和膨胀的野心把你推到了箱子旁，你抢走货物并迅速脱身。胜利确实丰厚，原本带同伴回家的目标却被解释成了软弱。", "effects" = [{ "stats" = { "现金" = 720, "失控负荷" = 450, "沉溺" = 12, "人性" = -4 }, "pollution" = { "不定之雾" = 4 } }] }
+[[events]]
+id = "chaos-mist-6-p2"
+title = "有赏金的伤口"
+text = "一场搏杀后，敌人带伤撤向有人接应的街口。你争来的证人已经安全，敌人的赏金却够你摆脱危险工作；身体里的野心催你继续追。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 6
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 6, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 5, "abilities_any" = ["混沌迷雾：暗箱"] }], "abilities_any" = ["混沌迷雾：抗拒沉眠"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "守住夺回证人的目标，在追兵前承担断后战"
+cost = { "life" = 4, "spirituality" = 5 }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 54 }
+risk = "断后判断失误会流血重伤，追兵也会记下你的非凡手段。"
+facts = [{ "tags" = ["谋划", "承受痛苦", "确认自我"], "cluster" = "chaos-mist-6-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["野心家：自选目标"] }]
+success = { "text" = "你忍着伤把狭窄通道变成自己的战场，体魄和感知撑住了后退的节奏。证人走远后你也撤出，接受没有拿到最大赏金的这场胜利。", "effects" = [{ "stats" = { "现金" = 120 }, "pollution" = { "不定之雾" = 1 } }] }
+failure = { "text" = "断后时的一次判断失误让刀锋穿过肋侧。你保住撤离方向，却付出大量鲜血和灵性，追兵也记下了你的非凡手段。", "effects" = [{ "stats" = { "生命" = -28, "灵性" = -10, "失控负荷" = 380 }, "heat" = 12 }] }
+
+[[events.choices]]
+text = "趁胜追击夺取敌人的赏金，把证人的退路交给运气"
+cost = {  }
+risk = "赏金高于护送酬劳，追逐胜利会侵蚀既有承诺。"
+facts = [{ "tags" = ["征服"], "cluster" = "chaos-mist-6-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["野心家：胜利吞没目的"] }]
+success = { "text" = "你以更猛烈的战斗压垮接应者，拿下了觊觎已久的赏金。有人在背后求援，你却只觉得那声音妨碍下一次胜利，赐予者的饥渴目标取代了自己的打算。", "effects" = [{ "stats" = { "现金" = 320, "失控负荷" = 350, "沉溺" = 10, "人性" = -2 }, "pollution" = { "不定之雾" = 3 } }] }
+[[events]]
+id = "chaos-mist-6-p3"
+title = "最容易的升迁"
+text = "雇主赏识你的勇悍，答应只要打服抗议欠薪的人便把护卫交给你指挥。你本来为家人谋一份安稳收入，现在却看到了掌控整间工厂的机会。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 6
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 6, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 5, "abilities_any" = ["混沌迷雾：暗箱"] }], "abilities_any" = ["混沌迷雾：抗拒沉眠"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "把改善收入化成谈判目标，承受雇主护卫的武力施压"
+cost = { "life" = 3, "spirituality" = 4 }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 54 }
+risk = "谈判可能被武力打断，付出伤势、薪水与暴露身份的代价。"
+facts = [{ "tags" = ["谋划", "承受痛苦", "确认自我"], "cluster" = "chaos-mist-6-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["野心家：自选目标"] }]
+success = { "text" = "你用增强的体魄挡住棍击，迫使雇主重新谈薪资和护送安排。位置来得慢一些，却仍通向你原先想要的生活，野心没有替你改写家人的意义。", "effects" = [{ "stats" = { "现金" = 240 }, "pollution" = { "不定之雾" = 1 } }] }
+failure = { "text" = "护卫的围攻打断了谈判。你拖着伤离开，失去当月薪水，又因公开暴露异常力量受到盘问，前途仍需亲自争取。", "effects" = [{ "stats" = { "生命" = -22, "现金" = -120, "失控负荷" = 300 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "顺着升迁的机会征服工人，把他们变成证明权威的台阶"
+cost = {  }
+risk = "立即拿到预支薪水和权威，也更容易把征服当成人生本身。"
+facts = [{ "tags" = ["征服"], "cluster" = "chaos-mist-6-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["野心家：胜利吞没目的"] }]
+success = { "text" = "工人屈服，雇主交出了预支薪水和指挥权。你很快嫌这间工厂太小；家人问起往后的日子，你只听见有人在阻碍更大的胜利。", "effects" = [{ "stats" = { "现金" = 320, "失控负荷" = 350, "沉溺" = 10, "人性" = -2 }, "pollution" = { "不定之雾" = 3 } }] }
+[[events]]
+id = "chaos-mist-5-p1"
+title = "枪响之前的报价"
+text = "仇家把你堵在后门，手指已压住扳机。你感到他熟悉灰色交易，口袋里那笔逃亡钱恰能成为桌下的价码。身后还有一位信任你的同行者。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 5
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 5, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 4, "abilities_any" = ["混沌迷雾：监督"] }], "abilities_any" = ["混沌迷雾：暗箱"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "以钱换收枪，在交易气氛中保持自然，带同行者离开"
+cost = { "cash" = 180, "spirituality" = 7 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 57 }
+risk = "旁人的提醒会令仇家醒悟；付钱后仍可能中枪并遭追索。"
+facts = [{ "tags" = ["协商", "利用漏洞", "确认自我"], "cluster" = "chaos-mist-5-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["暗箱：付价换结果"] }]
+success = { "text" = "你像谈一单寻常生意那样报价，对方竟垂下枪口接钱。两人走过后门，你记住被花掉的逃亡钱，也记住自己没有把同行者算进价码。", "effects" = [{ "heat" = 2, "pollution" = { "不定之雾" = 1 } }] }
+failure = { "text" = "街角有人高喊提醒，仇家猛然醒悟。枪弹擦过你的肩，已付的钱也落入阴沟；你在追击中暴露了暗箱手段。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 350 }, "heat" = 12 }] }
+
+[[events.choices]]
+text = "谎称同行者藏着更大的钱，让他成为转移枪口的筹码"
+cost = {  }
+risk = "省去逃亡费并迅速脱身，把同行者作筹码会加深沉溺与人性损失。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "chaos-mist-5-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["暗箱：以自我填价"] }]
+success = { "text" = "仇家被更大的价码吸引，你独自脱身并保住整笔逃亡费。同行者最后喊的是你的本名，你却开始觉得那不过是一项被用掉的信用。", "effects" = [{ "stats" = { "失控负荷" = 500, "沉溺" = 12, "人性" = -4 }, "pollution" = { "不定之雾" = 4 } }] }
+[[events]]
+id = "chaos-mist-5-p2"
+title = "空椅子要的价格"
+text = "你在关紧门窗的房间里提出救出一名被扣押者的需求。另一侧始终没有显出面孔，却把报价推回桌边：报酬远超你的积蓄，愿借钱的朋友正在楼下等。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 5
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 5, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 4, "abilities_any" = ["混沌迷雾：监督"] }], "abilities_any" = ["混沌迷雾：暗箱"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "明确付出自己的积蓄，缩小委托范围为打开逃生机会"
+cost = { "cash" = 240, "spirituality" = 8 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 57 }
+risk = "未知交易者可能骗走订金，留下精神低语并耽误救援。"
+facts = [{ "tags" = ["协商", "利用漏洞", "确认自我"], "cluster" = "chaos-mist-5-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["暗箱：付价换结果"] }]
+success = { "text" = "房门另一端传来细小响动，稍后被扣押者送来脱险的消息。你付清成交的价钱，也亲口向朋友解释这次缩小的委托，保留对自己选择的记忆。", "effects" = [{ "clues" = ["暗箱交易打开了被扣押者的逃生机会"], "pollution" = { "不定之雾" = 2 } }] }
+failure = { "text" = "对方收走订金便不再回应。你察觉自己找来的不是可靠交易者，精神里还残留陌生的低语；朋友催问进展时，钱与救援时机都已损失。", "effects" = [{ "stats" = { "失控负荷" = 500, "灵性" = -12 }, "pollution" = { "暗箱中的未知交易者" = 5 } }] }
+
+[[events.choices]]
+text = "骗朋友说救援已经成功，让他替你垫全款并独占感谢"
+cost = {  }
+risk = "省下自己的出资并独占感谢，朋友承担债务，自我边界继续受损。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "chaos-mist-5-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["暗箱：以自我填价"] }]
+success = { "text" = "大额付款促成了脱险，你同时保住积蓄和功劳。朋友为债务焦头烂额时，你发现自己越来越喜欢暗处替别人决定代价的便利。", "effects" = [{ "stats" = { "失控负荷" = 500, "沉溺" = 12, "人性" = -3 }, "pollution" = { "不定之雾" = 4 } }] }
+[[events]]
+id = "chaos-mist-5-p3"
+title = "最有价值的最后一件"
+text = "你听说过暗箱为完成仪式、取悦“真理”，要把交易得来的物品全部再交易出去。一位收藏者正对你最舍不得的交易所得出价；另一个中间人愿替你伪造已经出售的说辞，好让你同时保有东西与报酬。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 5
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 5, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 4, "abilities_any" = ["混沌迷雾：监督"] }], "abilities_any" = ["混沌迷雾：暗箱"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "按实际交换谈价，让收藏者取走这次交易所得"
+cost = { "spirituality" = 6 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 57 }
+risk = "僵持会招来跟踪者，亏损、伤势和身份暴露可能一起发生。"
+facts = [{ "tags" = ["协商", "利用漏洞", "确认自我"], "cluster" = "chaos-mist-5-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["暗箱：付价换结果"] }]
+success = { "text" = "物品被带出房间，你感到空落，却也第一次看清自己曾把占有误当成交易本身。你收下约定报酬，记住这份不舍；那条仪式要求第一次成了你亲身付过的代价。", "effects" = [{ "stats" = { "现金" = 180 }, "knowledge" = { "chaos-mist-5" = "已知" }, "pollution" = { "不定之雾" = 1 } }] }
+failure = { "text" = "收藏者识破你舍不得成交，临时压价；僵持引来了跟踪者。你为撤离付出伤势与路费，物品仍留在对方手中，这次交换以亏损结束。", "effects" = [{ "stats" = { "生命" = -16, "现金" = -120, "失控负荷" = 300 }, "heat" = 7 }] }
+
+[[events.choices]]
+text = "采用伪造的售出说辞，先取报酬，再把隐瞒说成自己的全部本领"
+cost = {  }
+risk = "多收报酬并保有物品，以隐瞒代替全部自我会加重污染。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "chaos-mist-5-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["暗箱：以自我填价"] }]
+success = { "text" = "你拿到了更高的钱，也享受着两头占有的痛快。随后每一段私人承诺都显得可以换个说法出售，扮演暗箱的工具正在吞掉原本的你。", "effects" = [{ "stats" = { "现金" = 600, "失控负荷" = 500, "沉溺" = 12 }, "pollution" = { "不定之雾" = 4 } }] }
+
+[[events]]
+id = "chaos-mist-4-p1"
+title = "七百米内的背约"
+text = "你监督的一场护送横跨数条街道。契约要求护卫把伤者送到门口，领队却收了另一方的钱准备中途交人；一名有神性的同谋正沿屋顶接近你。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 4
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 4, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 3, "abilities_any" = ["混沌迷雾：漩涡交易"] }], "abilities_any" = ["混沌迷雾：监督"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "让违约惩罚自行落下，撑起保护接住同谋的进攻"
+cost = { "spirituality" = 10 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+risk = "有神性的连续攻击会耗尽两到三击保护，造成重创。"
+facts = [{ "tags" = ["观察", "执行规则", "确认自我"], "cluster" = "chaos-mist-4-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["监督者：落实后果"] }]
+success = { "text" = "领队在背约瞬间遭到惩戒，屋顶袭来的神性攻击则被无形屏障截住并反还惩罚。你安排伤者离开，随后收回对私人谈话的注意，记得自己的职责已经完成。", "effects" = [{ "stats" = { "失控负荷" = 120 }, "pollution" = { "不定之雾" = 2 } }] }
+failure = { "text" = "你将注意力压在护送队上，对手接连击穿了保护所能承受的攻击次数。神性力量撕开身体，伤者虽仍在移动，你却不得不带着重伤撤离。", "effects" = [{ "stats" = { "生命" = -35, "灵性" = -15, "失控负荷" = 700 }, "pollution" = { "不定之雾" = 4 } }] }
+
+[[events.choices]]
+text = "以看穿秘密的威势收买领队，将伤者变成长期听命的筹码"
+cost = {  }
+risk = "取得赃款与控制权，监督的职责会逐渐变成占有冲动。"
+facts = [{ "tags" = ["威慑"], "cluster" = "chaos-mist-4-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["监督者：占有被监督者"] }]
+success = { "text" = "领队为保住自己交出赃款和人质去向，你立即掌握了一批可驱使的人。你把他们今后的生活也当作监督的延长，目光越牢，自我的边界越淡。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 450, "沉溺" = 10, "人性" = -2 }, "pollution" = { "不定之雾" = 3 } }] }
+[[events]]
+id = "chaos-mist-4-p2"
+title = "受害者再次站起"
+text = "一名杀人者靠多年恐吓让受害者家属沉默，如今带着枪手来买你的保护。你的监督看见了这桩尚未执行后果的罪，也看见街角藏着另一个窥探者的神性痕迹。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 4
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 4, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 3, "abilities_any" = ["混沌迷雾：漩涡交易"] }], "abilities_any" = ["混沌迷雾：监督"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "让受害方幻化追索罪人，护住在场家属并结束这次裁决"
+cost = { "spirituality" = 12 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+risk = "旁观者的神性窥探会伤及雾躯，并暴露秘密住处。"
+facts = [{ "tags" = ["观察", "执行规则", "确认自我"], "cluster" = "chaos-mist-4-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["监督者：落实后果"] }]
+success = { "text" = "幻化的受害者穿过人群扑向凶手，枪手的攻击被神圣监督反还。你让家属离开，仍以自己的身份听完他们的悲伤，把那悲伤留给他们自己。", "effects" = [{ "heat" = 12, "pollution" = { "不定之雾" = 2 } }] }
+failure = { "text" = "受害方显化时，旁观的高位窥探者借机刺入你的灵。惩戒已开始，你却在神性冲击下受伤，秘密住处也随这场冲突暴露。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 800 }, "heat" = 20, "pollution" = { "高位窥探者" = 5 } }] }
+
+[[events.choices]]
+text = "利用枪火反还的场面征收庇护费，让家属与凶手都受你控制"
+cost = {  }
+risk = "庇护费立刻兑现，将感激当隶属会加重沉溺和人格趋同。"
+facts = [{ "tags" = ["威慑"], "cluster" = "chaos-mist-4-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["监督者：占有被监督者"] }]
+success = { "text" = "无人能靠普通枪弹动摇你，双方为求生纷纷献上财物。你得到充足收入，也开始把每一次感激看作永久隶属，不定之雾的目光替代了自己的生活。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 450, "沉溺" = 10, "人性" = -2 }, "pollution" = { "不定之雾" = 3 } }] }
+[[events]]
+id = "chaos-mist-4-p3"
+title = "窗帘后的违约"
+text = "你替一群被追索的人监督停战契约。街区的秘密逐一落入感知：有人准备背约，有人只是藏了私房钱。匿名出价者愿高价买下全部秘密，并将以后搜出的财富分你一半。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 4
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 4, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 3, "abilities_any" = ["混沌迷雾：漩涡交易"] }], "abilities_any" = ["混沌迷雾：监督"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "追踪背约者并执行惩罚，把无关秘密留在原处"
+cost = { "spirituality" = 10 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+risk = "注意力失守会让有神性的背约者突破保护，损失报酬与信任。"
+facts = [{ "tags" = ["观察", "执行规则", "确认自我"], "cluster" = "chaos-mist-4-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["监督者：落实后果"] }]
+success = { "text" = "违约的准备变成行动时，惩罚准确落下。你用更快的暗箱安排撤离，放过那些与契约无关的私人生活；回到房间，你仍认得自己来此的理由。", "effects" = [{ "stats" = { "现金" = 240 }, "pollution" = { "不定之雾" = 2 } }] }
+failure = { "text" = "你在大量秘密里分配错了注意力，背约者用有神性的攻击撕开保护后逃走。余下的人撤离了，你却受伤并失去原先的报酬与信任。", "effects" = [{ "stats" = { "生命" = -24, "现金" = -240, "失控负荷" = 650 }, "faction_trust" = { "faction-truth-school" = -6 }, "heat" = 15 }] }
+
+[[events.choices]]
+text = "用所有秘密勒索街区，换取高额分成和无处不在的服从"
+cost = {  }
+risk = "勒索比监督更赚钱，也让窥视侵入自己的全部生活。"
+facts = [{ "tags" = ["威慑"], "cluster" = "chaos-mist-4-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["监督者：占有被监督者"] }]
+success = { "text" = "秘密比原来的监督酬金值钱得多。钱从窗帘后接连送来，你逐渐觉得每扇窗都该永远向自己敞开；监督者的角色再也没有结束的一刻。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 450, "沉溺" = 10, "人性" = -2 }, "pollution" = { "不定之雾" = 3 } }] }
+[[events]]
+id = "chaos-mist-3-p1"
+title = "海那边的交割"
+text = "两座相隔海洋的城市各有一位买家，第三方掌握他们急需的消息。彼此都怕先交货便失去主动，你可以让三份交付在同一漩涡中彼此承接。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 3
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 3, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 2, "abilities_any" = ["混沌迷雾：亵渎窃取"] }], "abilities_any" = ["混沌迷雾：漩涡交易"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "跨空间编织三方交换，逐一兑现后让各方退出"
+cost = { "spirituality" = 14 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 63 }
+risk = "受污染的交付会伤及漩涡核心，并带来赔付损失。"
+facts = [{ "tags" = ["协商", "指挥", "确认自我"], "cluster" = "chaos-mist-3-p1", "position" = "主导", "intensity" = "突破", "contexts" = ["漩涡编织者：多方兑现"] }]
+success = { "text" = "白雾中三处回应接连亮起，你用秩序之言宣告交割。物品与消息转到所需之处，各方完成自己的交易后离开，你也保留了最初替同行者解围的愿望。", "effects" = [{ "stats" = { "现金" = 480 }, "pollution" = { "不定之雾" = 2 } }] }
+failure = { "text" = "一方把被污染的消息放进交易，恶意沿联系逼近核心。你在白雾里承受撕扯，撤出时已受伤，三方原定给你的报酬也因交割失败被扣下。", "effects" = [{ "stats" = { "生命" = -28, "现金" = -180, "失控负荷" = 800 }, "pollution" = { "漩涡中的交易污染" = 5 } }] }
+
+[[events.choices]]
+text = "扣住最后一份交付，违背退出约定索取额外佣金"
+cost = {  }
+risk = "额外佣金到手，背约扣货将使你沉迷核心地位。"
+facts = [{ "tags" = ["违约"], "cluster" = "chaos-mist-3-p1", "position" = "主导", "intensity" = "突破", "contexts" = ["漩涡编织者：扣住所有出口"] }]
+success = { "text" = "你凭核心位置逼出了更高佣金，把离开的机会变成下一轮筹码。雾中每个声音都要求你继续，自己的愿望反而只剩维持所有人对你的依赖。", "effects" = [{ "stats" = { "现金" = 560, "失控负荷" = 500, "沉溺" = 10, "人性" = -2 }, "pollution" = { "不定之雾" = 3 } }] }
+[[events]]
+id = "chaos-mist-3-p2"
+title = "高处传来的报价"
+text = "庇护仪式已经展开，一位高于你的存在愿把力量送入交易，换取另一方提供的秘密。第三方的交付尚未准备好，所有人的视线都落向白雾中的你。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 3
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 3, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 2, "abilities_any" = ["混沌迷雾：亵渎窃取"] }], "abilities_any" = ["混沌迷雾：漩涡交易"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "借已有庇护协调三方价码，承担供力直到交换完成"
+cost = { "spirituality" = 18 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 63 }
+risk = "仪式庇护与供力衔接失误会引入高位影响，严重损伤身心。"
+facts = [{ "tags" = ["协商", "指挥", "确认自我"], "cluster" = "chaos-mist-3-p2", "position" = "主导", "intensity" = "突破", "contexts" = ["漩涡编织者：多方兑现"] }]
+success = { "text" = "高位的力量穿过交易而来，庇护隔开了最直接的压迫。你让秘密和报酬各归其主，在众多意志间记住自己的承诺，完成后任参与者离去。", "effects" = [{ "stats" = { "现金" = 600, "失控负荷" = 180 }, "pollution" = { "不定之雾" = 3 } }] }
+failure = { "text" = "供力衔接出现缺口，高位影响压进你的思考。你付出灵性与伤势勉强保住自我，交易报酬落空，对方也记住了这个失手的核心。", "effects" = [{ "stats" = { "生命" = -36, "灵性" = -18, "失控负荷" = 1200 }, "pollution" = { "高位交易者" = 8 } }] }
+
+[[events.choices]]
+text = "趁各方仍在供力，拖延约定交付以逼出更多让步"
+cost = {  }
+risk = "拖延能逼出更高报酬，参与者的敌意与自身沉溺一同积累。"
+facts = [{ "tags" = ["违约"], "cluster" = "chaos-mist-3-p2", "position" = "主导", "intensity" = "突破", "contexts" = ["漩涡编织者：扣住所有出口"] }]
+success = { "text" = "你夺得了额外报酬，高位交易者也暂时容忍了新的价码。漩涡越拖越大，你开始把任何完成都当作损失，只愿让所有人永远等在自己周围。", "effects" = [{ "stats" = { "现金" = 960, "失控负荷" = 500, "沉溺" = 10, "人性" = -2 }, "pollution" = { "不定之雾" = 3 } }] }
+[[events]]
+id = "chaos-mist-3-p3"
+title = "重伤的核心"
+text = "交易漩涡已经成形，敌人的神性攻击击伤了你。各方仍在供力，一位参与者愿增加报酬，换你扣住另一方已经完成交换后应当交出的东西。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 3
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 3, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 2, "abilities_any" = ["混沌迷雾：亵渎窃取"] }], "abilities_any" = ["混沌迷雾：漩涡交易"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "融入白雾隐现躲击，指挥各方完成自己的交割"
+cost = { "life" = 6, "spirituality" = 15 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 63 }
+risk = "神性攻击可能追上雾中的位置，造成重伤并暴露行踪。"
+facts = [{ "tags" = ["协商", "指挥", "确认自我"], "cluster" = "chaos-mist-3-p3", "position" = "主导", "intensity" = "突破", "contexts" = ["漩涡编织者：多方兑现"] }]
+success = { "text" = "你在雾里重新聚拢，秩序之言断续却清楚。交易者接连完成自己的部分，你让最后一人带走应得之物，再以自己的名字回应同伴的呼唤。", "effects" = [{ "stats" = { "现金" = 360 }, "pollution" = { "不定之雾" = 2 } }] }
+failure = { "text" = "神性攻击追上了隐现的位置，你的雾躯被撕开。漩涡虽还在运转，你却丢失了追索敌人的机会，只能拖着重伤和暴露的身份撤出。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 950 }, "heat" = 20, "pollution" = { "不定之雾" = 5 } }] }
+
+[[events.choices]]
+text = "收下额外报酬扣留交易物，让完成的人继续为你供力"
+cost = {  }
+risk = "扣留交付换取大笔报酬，违约会强化对控制所有人的依赖。"
+facts = [{ "tags" = ["违约"], "cluster" = "chaos-mist-3-p3", "position" = "主导", "intensity" = "突破", "contexts" = ["漩涡编织者：扣住所有出口"] }]
+success = { "text" = "你把濒临破裂的局面变成了更大的收入，短时内仍握着核心。每个被拖住的声音都在怨恨，你却越来越把这些声音当作自己存在的证明。", "effects" = [{ "stats" = { "现金" = 560, "失控负荷" = 500, "沉溺" = 10, "人性" = -2 }, "pollution" = { "不定之雾" = 3 } }] }
+[[events]]
+id = "chaos-mist-2-p1"
+title = "神圣力量的余隙"
+text = "一场涉及高位者的交易已经展开，神圣力量正沿约定转移。你察觉其中可供窃取的余隙，也听见那力量背后的意志；多拿一些，便可能轻易压过眼前敌人。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 2
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 2, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 1, "abilities_any" = ["混沌迷雾：定义灰色"] }], "abilities_any" = ["混沌迷雾：亵渎窃取"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "从交付中窃取力量并解构其神圣作用，记住来此的目的"
+cost = { "spirituality" = 18 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 66 }
+risk = "窃取被察觉会遭高位反噬，所得余力流失并留下异质污染。"
+facts = [{ "tags" = ["窃取", "扭曲规则", "确认自我"], "cluster" = "chaos-mist-2-p1", "position" = "主导", "intensity" = "突破", "contexts" = ["亵渎者：辨认所窃之力"] }]
+success = { "text" = "力量被你从交换中带走，神圣的攻击在解构中失去原来的作用。你用所得撑过危局，辨认出脑中另一个声音，仍以自己原来的承诺决定下一步。", "effects" = [{ "stats" = { "灵性" = 24, "失控负荷" = 220 }, "pollution" = { "不定之雾" = 3 } }] }
+failure = { "text" = "你拆开的神圣力量在雾中猛烈反噬，高位者察觉了窃取。你失去取得的余力，躯体受损，陌生意志仍留在意识边缘追问你的名字。", "effects" = [{ "stats" = { "生命" = -35, "灵性" = -16, "失控负荷" = 1200 }, "pollution" = { "高位交易者" = 10 } }] }
+
+[[events.choices]]
+text = "迎着更深的声音继续窥探，把所有渴望都交给强大本身"
+cost = {  }
+risk = "更多力量换来即时优势，却留下严重高位污染与人性损失。"
+facts = [{ "tags" = ["窥秘"], "cluster" = "chaos-mist-2-p1", "position" = "主导", "intensity" = "突破", "contexts" = ["亵渎者：以窃取吞没自我"] }]
+success = { "text" = "更多力量短时涌入，你迅速击溃敌人并取得其报酬。喜悦很快只剩还要更多的饥渴，自己为何战斗被压到极远处，不定之雾的意志正在替你作答。", "effects" = [{ "stats" = { "现金" = 960, "灵性" = 35, "失控负荷" = 1400, "沉溺" = 18, "人性" = -6 }, "pollution" = { "高位交易者" = 12, "不定之雾" = 4 } }] }
+[[events]]
+id = "chaos-mist-2-p2"
+title = "黑暗标出的价码"
+text = "桌下交易的另一端递来充满恶意的力量，价码低得令人心动。你可以窃走其中一部分，再以解构对抗它的邪恶与黑暗；同行者仍记得你曾答应带他们离开。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 2
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 2, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 1, "abilities_any" = ["混沌迷雾：定义灰色"] }], "abilities_any" = ["混沌迷雾：亵渎窃取"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "在交易中窃取并解构黑暗，留下足够清醒完成护送"
+cost = { "spirituality" = 17 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 66 }
+risk = "拆开恶意力量也可能使污染在自身展开，造成重创。"
+facts = [{ "tags" = ["窃取", "扭曲规则", "确认自我"], "cluster" = "chaos-mist-2-p2", "position" = "主导", "intensity" = "突破", "contexts" = ["亵渎者：辨认所窃之力"] }]
+success = { "text" = "黑暗在雾中分散，盗得的力量给了你突破包围的机会。你回应同行者的称呼，选择完成护送，让自己仍与那段约定相连。", "effects" = [{ "stats" = { "灵性" = 20 }, "pollution" = { "不定之雾" = 3 } }] }
+failure = { "text" = "邪恶影响早已缠在交付之中，你拆开它时也暴露了自己。雾躯受创，同行者不得不为你寻找撤路，异样的低语随之成为持续的负担。", "effects" = [{ "stats" = { "生命" = -32, "失控负荷" = 1100 }, "pollution" = { "邪恶交易力量" = 9 } }] }
+
+[[events.choices]]
+text = "追着低价背后的秘密深探，先拿力量去换更大的报酬"
+cost = {  }
+risk = "所得可用于夺取更大报酬，深入邪恶秘密会伤害自我连续性。"
+facts = [{ "tags" = ["窥秘"], "cluster" = "chaos-mist-2-p2", "position" = "主导", "intensity" = "突破", "contexts" = ["亵渎者：以窃取吞没自我"] }]
+success = { "text" = "你得到更强的短时优势，随即卖出敌人急需的让步。同行者等不到护送，你把他们的呼唤听成妨碍利益的噪声，意识里又多了一处赐予者的回声。", "effects" = [{ "stats" = { "现金" = 1080, "灵性" = 30, "失控负荷" = 1300, "沉溺" = 18, "人性" = -6 }, "pollution" = { "邪恶交易力量" = 12, "不定之雾" = 4 } }] }
+[[events]]
+id = "chaos-mist-2-p3"
+title = "敬畏开出的报酬"
+text = "一位自称替高位者传话的交易者要求你当众臣服。他手里的力量正在交换，你能从中窃取，也能继续追问那个声音的来源，以更深的接触换取更大的力量。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 2
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 2, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 1, "abilities_any" = ["混沌迷雾：定义灰色"] }], "abilities_any" = ["混沌迷雾：亵渎窃取"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "窃取交付中的力量，解构神圣压迫，并保留自己的名字"
+cost = { "spirituality" = 20 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 66 }
+risk = "神圣压迫会反扑窃取者，严重伤及雾躯并暴露自己。"
+facts = [{ "tags" = ["窃取", "扭曲规则", "确认自我"], "cluster" = "chaos-mist-2-p3", "position" = "主导", "intensity" = "突破", "contexts" = ["亵渎者：辨认所窃之力"] }]
+success = { "text" = "使人屈膝的作用被你拆开，交换中的力量转入白雾。你依旧记得自己选择过的名字，拿所得打开退路，付出了污染却保住了作出选择的人。", "effects" = [{ "stats" = { "灵性" = 26, "失控负荷" = 250 }, "pollution" = { "不定之雾" = 3 } }] }
+failure = { "text" = "对方的力量在被窃取时反扑，神圣压迫变成直接的伤害。你带着裂开的雾躯退走，报酬没拿到，自己的行踪却已交到高位者眼前。", "effects" = [{ "stats" = { "生命" = -42, "失控负荷" = 1500 }, "heat" = 24, "pollution" = { "高位交易者" = 10 } }] }
+
+[[events.choices]]
+text = "深入窥听力量源头，用新的强大取代过去的一切依恋"
+cost = {  }
+risk = "拿到更多力量和钱，往日依恋可能被敬畏与污染取代。"
+facts = [{ "tags" = ["窥秘"], "cluster" = "chaos-mist-2-p3", "position" = "主导", "intensity" = "突破", "contexts" = ["亵渎者：以窃取吞没自我"] }]
+success = { "text" = "你凭更深的接触换来足以压住现场的力量，交易者交出了更多报酬。被人敬畏的感觉非常安静，直到你发现自己已经想不起为何曾珍惜那些普通称呼。", "effects" = [{ "stats" = { "现金" = 1200, "灵性" = 40, "失控负荷" = 1600, "沉溺" = 20, "人性" = -8 }, "pollution" = { "不定之雾" = 10 } }] }
+[[events]]
+id = "chaos-mist-1-p1"
+title = "谁有资格宣布休战"
+text = "两方高位交易者各持一套停战解释，一边称撤走护卫就是投降，另一边称留下护卫就是开战。双方规则之间出现灰色，你可以决定这里究竟算什么。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 1
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 1, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 0, "abilities_any" = ["混沌迷雾：不确定"] }], "abilities_any" = ["混沌迷雾：定义灰色"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "将灰色中的武装停留定义为护送，亲自承担这份定义"
+cost = { "spirituality" = 22 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 69 }
+risk = "另一种高位权能可能反击定义，使你受伤、损失酬金并遭敌视。"
+facts = [{ "tags" = ["制定规则", "扭曲规则", "确认自我"], "cluster" = "chaos-mist-1-p1", "position" = "主导", "intensity" = "突破", "contexts" = ["真理：定义灰色"] }]
+success = { "text" = "冲突中的护卫获得了新的性质，双方据此让出通道。你记住自己为何愿意承担调停，也记住每一方的动机，让定义服务于真正的交往。", "effects" = [{ "stats" = { "现金" = 720 }, "pollution" = { "不定之雾" = 3 } }] }
+failure = { "text" = "对方以另一种权能逼迫你的定义，灰色中的交锋反冲入雾躯。你受伤并丢失这次调停酬金，双方此后都会把你当作危险的争端参与者。", "effects" = [{ "stats" = { "生命" = -40, "现金" = -360, "失控负荷" = 1500 }, "heat" = 25, "pollution" = { "不定之雾" = 7 } }] }
+
+[[events.choices]]
+text = "将过去的私交改释为从属，在灰色条款中征收永久服从"
+cost = {  }
+risk = "收益与地位扩张，否认旧日私交会使自我被新的解释磨平。"
+facts = [{ "tags" = ["扭曲规则"], "cluster" = "chaos-mist-1-p1", "position" = "主导", "intensity" = "突破", "contexts" = ["真理：抹去自己的过去"] }]
+success = { "text" = "你获得更大的收益与声望，曾经对等的人也被你的定义压低。每次回忆旧事，你都急于找出能证明自己一贯正确的说法，人的来历被真理的角色逐渐磨平。", "effects" = [{ "stats" = { "现金" = 1440, "失控负荷" = 600, "沉溺" = 10, "人性" = -2 }, "pollution" = { "不定之雾" = 3 } }] }
+[[events]]
+id = "chaos-mist-1-p2"
+title = "人情还是债务"
+text = "一位长期帮助过你的人被高位契约追索。旧日往来的性质处在约定灰区：馈赠、交易或债务，会导向完全不同的结果。追索方愿重金购买你的解释。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 1
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 1, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 0, "abilities_any" = ["混沌迷雾：不确定"] }], "abilities_any" = ["混沌迷雾：定义灰色"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "定义灰区中的往来为已完成的互助，承认自己曾受过帮助"
+cost = { "cash" = 240, "spirituality" = 24 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 69 }
+risk = "高位契约的追索会反冲雾躯，留下伤势与污染。"
+facts = [{ "tags" = ["制定规则", "扭曲规则", "确认自我"], "cluster" = "chaos-mist-1-p2", "position" = "主导", "intensity" = "突破", "contexts" = ["真理：定义灰色"] }]
+success = { "text" = "追索在新定义前失去原来的立足点，旧日帮助仍作为你的经历留存。你花费力量解决争端，也接受自己曾经需要他人这件事。", "effects" = [{ "stats" = { "人性" = 2 }, "pollution" = { "不定之雾" = 3 } }] }
+failure = { "text" = "追索方的高位影响撞入你刚定下的解释，冲突在雾中炸开。你承受重创，并耗掉用于安置对方的钱；关系仍在，危险却没有随一句话消失。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 1400 }, "pollution" = { "高位契约追索" = 8 } }] }
+
+[[events.choices]]
+text = "把所有旧恩情定义为自己预付的报酬，卖出有利追索的解释"
+cost = {  }
+risk = "拿走追索方的重金，同时抹淡自己曾受帮助的经历。"
+facts = [{ "tags" = ["扭曲规则"], "cluster" = "chaos-mist-1-p2", "position" = "主导", "intensity" = "突破", "contexts" = ["真理：抹去自己的过去"] }]
+success = { "text" = "追索方立即付钱，你也省去了偿还人情的重负。旧相识望向你的目光像陌生人，你开始相信自己从未得到过帮助，赐予者的镜像又覆盖了一层记忆。", "effects" = [{ "stats" = { "现金" = 1800, "失控负荷" = 1600, "沉溺" = 20, "人性" = -8 }, "pollution" = { "不定之雾" = 8 } }] }
+[[events]]
+id = "chaos-mist-1-p3"
+title = "同一句誓词的两种边界"
+text = "一场停战仪式里，参与者对“归还”各有解释。你的定义足以改变灰区中的实际规则，一位旧敌开出丰厚报酬，请你把曾经答应的保护也解释成可以出售的委托。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 1
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 1, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 0, "abilities_any" = ["混沌迷雾：不确定"] }], "abilities_any" = ["混沌迷雾：定义灰色"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "定义灰区的归还方式，并以自己的旧承诺决定处置"
+cost = { "spirituality" = 25 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 69 }
+risk = "高位规则的交锋会撕裂雾躯，赔付损失还会耗掉现金。"
+facts = [{ "tags" = ["制定规则", "扭曲规则", "确认自我"], "cluster" = "chaos-mist-1-p3", "position" = "主导", "intensity" = "突破", "contexts" = ["真理：定义灰色"] }]
+success = { "text" = "所有争论的对象按新定义完成交接，保护的承诺也有了确切落点。你理解旧敌为何买这句话，却仍以自己走过的人生决定答复。", "effects" = [{ "stats" = { "现金" = 840 }, "pollution" = { "不定之雾" = 3 } }] }
+failure = { "text" = "另一方高位力量使规则对抗加剧，你的定义未能在交锋中稳定。雾躯被压碎一部分，撤出时连最初的酬金也拿来补偿损失，冲突随行踪继续追来。", "effects" = [{ "stats" = { "生命" = -45, "现金" = -480, "失控负荷" = 1600 }, "heat" = 25, "pollution" = { "不定之雾" = 8 } }] }
+
+[[events.choices]]
+text = "把保护关系定义为可转售委托，收钱后否认往日选择的分量"
+cost = {  }
+risk = "出售保护责任会得到高额报酬，也会加深人性流失与镜像化。"
+facts = [{ "tags" = ["扭曲规则"], "cluster" = "chaos-mist-1-p3", "position" = "主导", "intensity" = "突破", "contexts" = ["真理：抹去自己的过去"] }]
+success = { "text" = "你用一句定义挣得极高报酬，也把原先沉重的责任甩开。越来越多旧事需要被重新解释才能与今天一致，直到那个曾作出承诺的人显得像个无关者。", "effects" = [{ "stats" = { "现金" = 1680, "失控负荷" = 600, "沉溺" = 10, "人性" = -2 }, "pollution" = { "不定之雾" = 3 } }] }
+[[events]]
+id = "chaos-mist-0-p1"
+title = "已经注定的告别"
+text = "短暂神性仍在持续。一名与你共同逃亡的人已被指向死亡的确定命运锁住，你能让这条轨迹重归不定；也可以把周围所有人的未来一起拖入混沌，换取更大的突围机会。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 0
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 0, "abilities_any" = ["混沌迷雾：不确定"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "使命运轨迹不再确定，亲自接应同伴走过新的险境"
+cost = { "spirituality" = 28 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 72 }
+risk = "动摇命运的机会仍需把握，追索者的神性攻击可能造成重伤。"
+facts = [{ "tags" = ["扭曲规则", "确认自我"], "cluster" = "chaos-mist-0-p1", "position" = "主导", "intensity" = "突破", "contexts" = ["混沌迷雾：承担不定"] }]
+success = { "text" = "原本只通向死亡的轨迹开始摇摆，同伴抓住你伸出的手冲出追索。你付出神性压力，也记住这次使用力量所指向的那个人。", "effects" = [{ "stats" = { "失控负荷" = 350, "人性" = 1 }, "pollution" = { "不定之雾" = 4 } }] }
+failure = { "text" = "命运松动的瞬间，追索者的神性攻击仍击中了你。你带着重创撤回，未能把握脱险的机会，混沌中的低语却一直留在心底。", "effects" = [{ "stats" = { "生命" = -45, "灵性" = -20, "失控负荷" = 1800 }, "pollution" = { "不定之雾" = 10 } }] }
+
+[[events.choices]]
+text = "令整片逃亡人群的确定命运一并散开，乘混乱独自脱身"
+cost = {  }
+risk = "无需再付灵性且能独自脱身，大片命运的不定会拖拽自身记忆。"
+facts = [{ "tags" = ["破坏秩序"], "cluster" = "chaos-mist-0-p1", "position" = "主导", "intensity" = "突破", "contexts" = ["混沌迷雾：沉入不定"] }]
+success = { "text" = "包围出现大片空隙，你从中取得了最宽的退路。身后的人命运失去原有方向，连你也开始怀疑哪一张脸曾与自己共同生活，雾中的意志愈发清晰。", "effects" = [{ "stats" = { "失控负荷" = 1800, "沉溺" = 20, "人性" = -8 }, "heat" = 30, "pollution" = { "不定之雾" = 12 } }] }
+[[events]]
+id = "chaos-mist-0-p2"
+title = "刚落下的那句话"
+text = "高位交易者刚当面说出的承诺把同伴卷入致命追索。所有人都听清了那句话，而你短暂持有的混沌权能，可以使这些刚说出的言语重新变得不确定。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 0
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 0, "abilities_any" = ["混沌迷雾：不确定"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "动摇刚说出的话，为同伴争取脱离追索的时机"
+cost = { "spirituality" = 30 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 72 }
+risk = "言语失去确定时仍会遭高位者直接攻击，付出重伤与透支。"
+facts = [{ "tags" = ["扭曲规则", "确认自我"], "cluster" = "chaos-mist-0-p2", "position" = "主导", "intensity" = "突破", "contexts" = ["混沌迷雾：承担不定"] }]
+success = { "text" = "确定的誓言在听者之间重新失去同一轮廓。你护住同伴撤出，自己记得为何动用力量；众人对方才所闻的争执仍在身后继续。", "effects" = [{ "stats" = { "失控负荷" = 400 }, "pollution" = { "不定之雾" = 4 } }] }
+failure = { "text" = "高位者趁言语动摇直接出手，神性压迫穿过白雾。你受伤并透支灵性，来不及把刚出现的机会转成安全，旧誓词仍在耳边反复响起。", "effects" = [{ "stats" = { "生命" = -48, "灵性" = -22, "失控负荷" = 1900 }, "pollution" = { "不定之雾" = 10 } }] }
+
+[[events.choices]]
+text = "使整个会场刚说出的条件都不确定，抢占争议中的财物"
+cost = {  }
+risk = "可以攫取大量财富，现场争端与自身侵蚀都会急剧加重。"
+facts = [{ "tags" = ["破坏秩序"], "cluster" = "chaos-mist-0-p2", "position" = "主导", "intensity" = "突破", "contexts" = ["混沌迷雾：沉入不定"] }]
+success = { "text" = "会场陷入冲突，原先无可争辩的交付都重新出现空隙，你顺势攫取大量财富。所有声音也开始侵入你对自己所说之话的记忆，姓名仿佛只是随时可改的条件。", "effects" = [{ "stats" = { "现金" = 2400, "失控负荷" = 2000, "沉溺" = 22, "人性" = -10 }, "heat" = 40, "pollution" = { "不定之雾" = 12 } }] }
+[[events]]
+id = "chaos-mist-0-p3"
+title = "刚刚发生的坠落"
+text = "一场高位冲突刚摧毁了逃生通道，同行者已从断口坠下。你仍有短暂的混沌力量，能令刚刚发生的事情失去确定性；敌人也在等你分神。"
+category = "实践"
+pathway = "chaos-mist"
+sequence = 0
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 0, "abilities_any" = ["混沌迷雾：不确定"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "将刚发生的坠落置于不定之中，冒险接回同行者"
+cost = { "spirituality" = 32 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 72 }
+risk = "对手会乘你接应同行者时进攻，失手可能留下致命伤势。"
+facts = [{ "tags" = ["扭曲规则", "确认自我"], "cluster" = "chaos-mist-0-p3", "position" = "主导", "intensity" = "突破", "contexts" = ["混沌迷雾：承担不定"] }]
+success = { "text" = "断口下的结果失去了确定，你在混沌间重新接住那只手。神性压力让雾躯发颤，你仍清楚记得救下的是谁，也记得这份力量来自何处。", "effects" = [{ "stats" = { "失控负荷" = 450, "人性" = 1 }, "pollution" = { "不定之雾" = 5 } }] }
+failure = { "text" = "事情虽被撼动，敌人的攻击却趁机贯穿你。你丢掉接回同行者的时机，带着惨重伤势退走，对刚才所见的记忆也开始互相冲突。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 2200, "人性" = -4 }, "pollution" = { "不定之雾" = 12 } }] }
+
+[[events.choices]]
+text = "使追击与坠落的整个局面重归不定，趁所有人迷失时拿走报酬"
+cost = {  }
+risk = "战利品到手，广泛混沌会带来极高失控负荷、污染与人性损失。"
+facts = [{ "tags" = ["破坏秩序"], "cluster" = "chaos-mist-0-p3", "position" = "主导", "intensity" = "突破", "contexts" = ["混沌迷雾：沉入不定"] }]
+success = { "text" = "你从混乱里脱身，攫得原本无望取得的战利品。眼前那些刚发生的事却再也拼不成稳定的叙述，自己的过去也在神性欲望中越来越轻。", "effects" = [{ "stats" = { "现金" = 3000, "失控负荷" = 2400, "沉溺" = 25, "人性" = -12 }, "heat" = 40, "pollution" = { "不定之雾" = 14 } }] }
+
+# 授权规程：祈祷直接取得力量；未公布的材料保持空表。
+
+[[formulas]]
+id = "chaos-mist-9"
+pathway = "chaos-mist"
+sequence = 9
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-truth-school" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "凭尊名与仪式魔法向不定之雾祈祷，按回应接受本层力量。专属祭品、用量和完整仪式原著未载；使用通用祈祷结算。依据：《宿命之环》第36—37、87、1037章及设计第十八篇。"
+
+[[formulas]]
+id = "chaos-mist-8"
+pathway = "chaos-mist"
+sequence = 8
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-truth-school" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "凭尊名与仪式魔法向不定之雾祈祷，按回应接受本层力量。专属祭品、用量和完整仪式原著未载；使用通用祈祷结算。依据：《宿命之环》第36—37、87、1037章及设计第十八篇。"
+
+[[formulas]]
+id = "chaos-mist-7"
+pathway = "chaos-mist"
+sequence = 7
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-truth-school" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "凭尊名与仪式魔法向不定之雾祈祷，按回应接受本层力量。专属祭品、用量和完整仪式原著未载；使用通用祈祷结算。依据：《宿命之环》第36—37、87、1037章及设计第十八篇。"
+
+[[formulas]]
+id = "chaos-mist-6"
+pathway = "chaos-mist"
+sequence = 6
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-truth-school" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "凭尊名与仪式魔法向不定之雾祈祷，按回应接受本层力量。专属祭品、用量和完整仪式原著未载；使用通用祈祷结算。依据：《宿命之环》第36—37、87、1037章及设计第十八篇。"
+
+[[formulas]]
+id = "chaos-mist-5"
+pathway = "chaos-mist"
+sequence = 5
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-truth-school" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "第716章记载杰布斯为完成暗箱仪式、取悦真理，将自己交易得来的物品全部再次交易出去。这项已知要求照录；其余仪式步骤、专属祭品及用量原著未载，完整仪式保持未知并使用通用祈祷结算。第61章材料属于宿命领域，未移用于本体系。"
+
+[[formulas]]
+id = "chaos-mist-4"
+pathway = "chaos-mist"
+sequence = 4
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-truth-school" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "凭尊名与仪式魔法向不定之雾祈祷，按回应接受本层力量。专属祭品、用量和完整仪式原著未载；使用通用祈祷结算。依据：《宿命之环》第36—37、87、1037章及设计第十八篇。"
+
+[[formulas]]
+id = "chaos-mist-3"
+pathway = "chaos-mist"
+sequence = 3
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-truth-school" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "凭尊名与仪式魔法向不定之雾祈祷，按回应接受本层力量。专属祭品、用量和完整仪式原著未载；使用通用祈祷结算。依据：《宿命之环》第36—37、87、1037章及设计第十八篇。"
+
+[[formulas]]
+id = "chaos-mist-2"
+pathway = "chaos-mist"
+sequence = 2
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-truth-school" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "凭尊名与仪式魔法向不定之雾祈祷，按回应接受本层力量。专属祭品、用量和完整仪式原著未载；使用通用祈祷结算。依据：《宿命之环》第36—37、87、1037章及设计第十八篇。"
+
+[[formulas]]
+id = "chaos-mist-1"
+pathway = "chaos-mist"
+sequence = 1
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-truth-school" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "凭尊名与仪式魔法向不定之雾祈祷，按回应接受本层力量。专属祭品、用量和完整仪式原著未载；使用通用祈祷结算。依据：《宿命之环》第36—37、87、1037章及设计第十八篇。 每条途径序列一恩赐最多授出两份，份数由引擎处理；依据作者窥秘人完整配方第16问、死神能力第13问。"
+
+[[formulas]]
+id = "chaos-mist-0"
+pathway = "chaos-mist"
+sequence = 0
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-truth-school" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "凭尊名与仪式魔法向不定之雾祈祷，按回应接受本层力量。专属祭品、用量和完整仪式原著未载；使用通用祈祷结算。依据：《宿命之环》第36—37、87、1037章及设计第十八篇。 序列零短暂授予，到期回落原层级；原著未载统一时长，按引擎的实际授予期限结算。依据作者衰败君王第12问。"
+
+[[compatibilities]]
+a = "chaos-mist"
+b = "black-emperor"
+relation = "资料支持相邻"
+note = "设计第十八篇兼容表；同属混沌之子分离出的组合，作者不定之雾帖问答第4问。"
+
+[[compatibilities]]
+a = "chaos-mist"
+b = "justiciar"
+relation = "资料支持相邻"
+note = "设计第十八篇兼容表；黑皇帝、审判者与混沌迷雾的同源关系。"
+
+[[compatibilities]]
+a = "chaos-mist"
+b = "sun"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表；作者月亮途径配方第38问。"
+
+# 设计第十八篇还明确：混沌迷雾与吞尾者（tail-devourer）兼容。
+# 当前内容库尚无 tail-devourer 途径，故此处保留事实说明；补齐该体系后登记对应兼容条目。
+# 依据：作者被缚者途径配方第34问、能力第27问；高阶转出吞尾者另有分离风险。
+
+[[events]]
+id = "chaos-mist-9-use"
+title = "围墙两侧的说客"
+text = "一名伤员被关在工棚，守门者怕担责，雇主怕有人追问欠薪。你能从他们的表情与话语中找出各自愿意退让的价格。"
+category = "行动"
+pathway = "chaos-mist"
+sequence = 9
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 9, "abilities_any" = ["混沌迷雾：交涉"] }
+cooldown_days = 5
+
+[[events.choices]]
+text = "以口才接通双方需求，把救人变成可以当场成交的安排"
+cost = {  }
+risk = "交涉破裂会被殴打，并留下官方可追查的行踪。"
+success = { "text" = "你点中守门者最害怕的追责，也给雇主留下补薪的台阶。门锁打开，伤员被送出，你收下这次交涉的报酬。 被救出的伤员曾替阴影商人送过货，临别时以这一层的祈祷线索答谢你。", "effects" = [{ "stats" = { "现金" = 96 }, "pollution" = { "不定之雾" = 1 }, "heat" = 4 }, { "knowledge" = { "chaos-mist-8" = "已知" }, "clues" = ["你得到了下一层阴影商人的祈祷线索"] }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 46 }
+failure = { "text" = "雇主识破你在牵动双方立场，叫人将你赶下台阶。伤员的机会被拖延，你也挨了打，留下被盘查的行踪。", "effects" = [{ "stats" = { "生命" = -14, "失控负荷" = 250 }, "pollution" = { "不定之雾" = 2 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "自付车钱请伤员家属接手，放弃佣金"
+cost = { "cash" = 60 }
+risk = "花掉车钱并失去佣金，放人的交涉交由家属继续承担。"
+success = { "text" = "家属接过交涉的位置，你付的钱换来一辆候在门外的车。是否放人仍需他们争取，你失去了这单生意，却避免进一步暴露非凡口才。", "effects" = [{ "heat" = 1, "stats" = { "失控负荷" = 40 } }] }
+
+[[events]]
+id = "chaos-mist-8-use"
+title = "被盗者脚下的证人"
+text = "你交出去的预付款被买家吞下，他愿签约退款，却暗中准备再拖延。墙上的两道影子让这次承诺可以直接触及灵体。"
+category = "行动"
+pathway = "chaos-mist"
+sequence = 8
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 8, "abilities_any" = ["混沌迷雾：影约"] }
+cooldown_days = 5
+
+[[events.choices]]
+text = "建立影子契约，让退款期限与违约惩罚相连"
+cost = {  }
+risk = "签约前被识破会招来武装同伙，造成伤势与更大追索。"
+success = { "text" = "签字时两道影子短暂交叠。对方再次拖延时灵体立刻受创，他终于把扣下的钱放回桌上，你听见影约完成的细微回响。 对方为彻底结清纠纷，另交出自己买来的公诉人层级祈祷线索。", "effects" = [{ "stats" = { "现金" = 144 }, "pollution" = { "不定之雾" = 1 }, "heat" = 4 }, { "knowledge" = { "chaos-mist-7" = "已知" }, "clues" = ["你得到了下一层公诉人的祈祷线索"] }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 49 }
+failure = { "text" = "对方察觉影子异常，先招来武装同伙。你以假影争取脱身，仍在乱枪里受伤，预付款也被带走。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 350 }, "pollution" = { "不定之雾" = 2 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "折价取回一部分钱，当场结束追索"
+cost = {  }
+risk = "少收一半退款，换取纠纷当场结清。"
+success = { "text" = "对方交出折价款，你主动结清这次纠纷。少收的那部分成为买断时间的代价，阴影里的见证者没有得到新的契约。", "effects" = [{ "heat" = 1, "stats" = { "失控负荷" = 40, "现金" = 72 } }] }
+
+[[events]]
+id = "chaos-mist-7-use"
+title = "运河边的灭口"
+text = "两名凶徒正将被绑者推入水中。你辨出正在进行的罪，秩序之言已经来到舌尖；宣告能直接限制他们的动作，也会把你暴露给岸上的同谋。"
+category = "行动"
+pathway = "chaos-mist"
+sequence = 7
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 7, "abilities_any" = ["混沌迷雾：宣罪"] }
+cooldown_days = 5
+
+[[events.choices]]
+text = "宣告现行罪并指控杀人，以惩罚截断灭口"
+cost = {  }
+risk = "岸上同谋会趁宣告时出手，伤势与身份暴露可能同时发生。"
+success = { "text" = "凶徒的手脚骤然迟滞，随后的罪名引来重罚，其中一人当场死亡。你割开被绑者的绳子，岸上的同谋也看清了谁发出了宣告。 被救者把藏起的野心家祈祷抄录交给你，那是凶徒想一并沉进水中的东西。", "effects" = [{ "pollution" = { "不定之雾" = 1 }, "heat" = 12 }, { "knowledge" = { "chaos-mist-6" = "已知" }, "clues" = ["你得到了下一层野心家的祈祷线索"] }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 52 }
+failure = { "text" = "指控尚未成形，同谋就击中了你的肩。你在水边付出伤势和灵性，暴露的身影成为今后追索的目标，落水者的生机也随耽搁流失。", "effects" = [{ "stats" = { "生命" = -22, "失控负荷" = 450 }, "pollution" = { "不定之雾" = 2 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "把随身钱袋掷向上游引开贪财者，趁隙拖人上岸"
+cost = { "cash" = 180 }
+risk = "失去整袋钱，也留下仍有行动能力的灭口者。"
+success = { "text" = "钱币散进水里，凶徒争抢的片刻足够你割开绳子。你救下被绑者，却失去钱财，还要面对仍活着的灭口者。", "effects" = [{ "heat" = 1, "stats" = { "失控负荷" = 40 } }] }
+
+[[events]]
+id = "chaos-mist-6-use"
+title = "昏迷之前的一口气"
+text = "敌人的打击使意识迅速下沉，你正倒向石阶。仍在燃烧的野心让你抗拒停歇，只要抢回一瞬清醒，就能衔接影子化脱离追击。"
+category = "行动"
+pathway = "chaos-mist"
+sequence = 6
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 6, "abilities_any" = ["混沌迷雾：抗拒沉眠"] }
+cooldown_days = 5
+
+[[events.choices]]
+text = "让活着走出去的野心撑住清醒，苏醒后化影反击"
+cost = {  }
+risk = "苏醒过迟会跌伤，仓促影遁也会留下追兵可辨认的行踪。"
+success = { "text" = "你在撞上石阶前睁开眼睛，身体随即化影。再现时已在敌人侧后，增强的战斗本领让这一击逼退追兵。 接应者随后带来暗箱层级的祈祷传闻，你用这次交手的情报换得了它。", "effects" = [{ "pollution" = { "不定之雾" = 1 }, "heat" = 4 }, { "knowledge" = { "chaos-mist-5" = "已知" }, "clues" = ["你得到了下一层暗箱的祈祷线索"] }] }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 55 }
+failure = { "text" = "你清醒得太迟，先在石阶上撞裂了骨头。影遁仍带你离开原地，却要以大量灵性和鲜血换回距离。", "effects" = [{ "stats" = { "生命" = -26, "失控负荷" = 550 }, "pollution" = { "不定之雾" = 2 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "把报酬抛给接应者，让他掩护你撤退"
+cost = { "cash" = 240 }
+risk = "付出整笔报酬，依靠接应者的掩护撤走。"
+success = { "text" = "接应者看见实付的钱，冒险挡住追兵。你带伤撤出并失去整笔报酬，这次活下来还欠着一个真实的人情。", "effects" = [{ "heat" = 1, "stats" = { "失控负荷" = 40 } }] }
+
+[[events]]
+id = "chaos-mist-5-use"
+title = "用钱买一次转身"
+text = "追捕者把你堵在巷尾，灰色感知告诉你，他已经多次收钱放人。你可以直接建立暗箱交易，诱使他把眼前搜捕当作另一笔生意。"
+category = "行动"
+pathway = "chaos-mist"
+sequence = 5
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 5, "abilities_any" = ["混沌迷雾：暗箱"] }
+cooldown_days = 5
+
+[[events.choices]]
+text = "以足够价值换他转身，神态自然地走出巷子"
+cost = { "cash" = 180 }
+risk = "旁人提醒会使追捕者醒悟，已付的钱与自身安全都可能失去。"
+success = { "text" = "你的报价使气氛诡异地安静下来。追捕者自然接过钱，转身检查另一处阴影，你在暗箱交易的掩护下走过他的背后。 你将脱身经过告诉一位同行，他以监督者层级的祈祷指向作交换。", "effects" = [{ "pollution" = { "不定之雾" = 1 }, "heat" = 4 }, { "knowledge" = { "chaos-mist-4" = "已知" }, "clues" = ["你得到了下一层监督者的祈祷线索"] }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 58 }
+failure = { "text" = "同僚喊出了你的去向，提醒使追捕者醒悟。暗箱随异常动作破裂，枪弹击中你，交出去的钱也落入对方手里。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 650 }, "pollution" = { "不定之雾" = 2 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "把全部现款作为公开赎买价，留下可被追查的身份"
+cost = { "cash" = 420 }
+risk = "支付更大赎买价并留下住处，通缉热度随之上升。"
+success = { "text" = "对方按寻常交易收下更大的钱袋，登记了你的住处。你得到脱身机会，今后却可能被这次记录持续勒索。", "effects" = [{ "heat" = 15, "stats" = { "失控负荷" = 40 } }] }
+
+[[events]]
+id = "chaos-mist-4-use"
+title = "无神性的枪口"
+text = "伏击者抬起枪，确信齐射足以杀死你。监督的神圣意义已经覆盖自身，这些没有神性的枪手正把攻击送向能够反还的目标。他们也惯于收钱替雇主办事，灰色倾向清晰可见。"
+category = "行动"
+pathway = "chaos-mist"
+sequence = 4
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 4, "abilities_any" = ["混沌迷雾：监督"] }
+cooldown_days = 5
+
+[[events.choices]]
+text = "承受齐射并让攻击化为惩戒返回"
+cost = { "spirituality" = 4 }
+risk = "攻击被反还会公开暴露非凡身份。"
+success = { "text" = "枪弹被神圣监督拒绝，惩戒反向落向开枪者。伏击在惨叫中瓦解，你的身体完好，但整条街都看见了这次非凡反还。", "effects" = [{ "heat" = 20, "pollution" = { "不定之雾" = 2 } }] }
+
+[[events.choices]]
+text = "以更快的暗箱付价停火，换取安静通过"
+cost = { "cash" = 360 }
+risk = "用现钱和灵性交换低调通行，放弃当场反还枪火的威慑。"
+success = { "text" = "你把钱送入迅速形成的暗箱，让枪手将放行当成更划算的生意。街面保持安静，你付出金钱与灵性保住了行踪。", "effects" = [{ "heat" = 1, "stats" = { "失控负荷" = 120 } }] }
+
+[[events]]
+id = "chaos-mist-3-use"
+title = "封锁之外的交付"
+text = "封锁线截断了一批救援钱款的运送。另一地的买家持有可交换的物品，城内第三方愿接手；三方已经谈妥各自所付，你可以跨越空间发起交易。"
+category = "行动"
+pathway = "chaos-mist"
+sequence = 3
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 3, "abilities_any" = ["混沌迷雾：漩涡交易"] }
+cooldown_days = 5
+
+[[events.choices]]
+text = "在白雾中连接三方，以秩序之言宣告交付"
+cost = {  }
+risk = "受污染的交付会直冲漩涡核心，造成重伤与救援延误。"
+success = { "text" = "三处相隔甚远的回应在漩涡里相接，钱款与物品按宣告转手。参与者各自供力直到交易完成，封锁线仍在，救援所需却已到达。 一方完成交割后交来亵渎天使层级的祈祷知识，作为主持报酬的一部分。", "effects" = [{ "stats" = { "现金" = 240 }, "pollution" = { "不定之雾" = 3 }, "heat" = 4 }, { "knowledge" = { "chaos-mist-2" = "已知" }, "clues" = ["你得到了下一层亵渎者的祈祷线索"] }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 64 }
+failure = { "text" = "其中一方临时加入受污染的交付，力量沿漩涡冲向你。你在雾中受到重创，报酬被扣，救援的时机也在这场争执中损失。", "effects" = [{ "stats" = { "生命" = -38, "失控负荷" = 850 }, "pollution" = { "不定之雾" = 6 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "放弃主持漩涡，出钱雇本地人照料受困者"
+cost = { "cash" = 480 }
+risk = "花钱购买本地照料，远方交易取消，主持酬金落空。"
+success = { "text" = "钱交给眼前可接触的人，受困者得到有限照料。远方的交换取消，你失去主持多方交易的酬金，也少了一次直面未知交付的机会。", "effects" = [{ "heat" = 1, "stats" = { "失控负荷" = 120 } }] }
+
+[[events]]
+id = "chaos-mist-2-use"
+title = "交易中露出的力量"
+text = "一笔交易正交付高位者的力量。转移中的空隙足够你窃取一部分，解构其神圣或邪恶作用；更深处还有危险得多的声音在诱惑你。"
+category = "行动"
+pathway = "chaos-mist"
+sequence = 2
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 2, "abilities_any" = ["混沌迷雾：亵渎窃取"] }
+cooldown_days = 5
+
+[[events.choices]]
+text = "从交换里窃取力量，以解构抵御眼前的神圣压迫"
+cost = {  }
+risk = "窃取会惊动力量主人，高位反噬可能撕裂雾躯并留下污染。"
+success = { "text" = "交付中的力量偏离了原先的去处，在你的雾中展开。你拆开它压迫自身的神圣作用，夺得可以支撑这场冲突的余力，也留下了真实污染。 余下的交易者为尽快结束争端，交出了通向真理层级的祈祷知识。", "effects" = [{ "stats" = { "灵性" = 30, "失控负荷" = 350 }, "pollution" = { "高位交易者" = 5, "不定之雾" = 3 } }, { "knowledge" = { "chaos-mist-1" = "已知" }, "clues" = ["你得到了下一层真理的祈祷线索"] }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 67 }
+failure = { "text" = "力量的主人察觉了窃取，直接的高位反噬撕开雾躯。所得尽失，陌生意识留在你的灵里，继续试图以另一个名字称呼你。", "effects" = [{ "stats" = { "生命" = -42, "失控负荷" = 950 }, "pollution" = { "不定之雾" = 6 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "付钱赎回自己的交易位置，放过这次力量流转"
+cost = { "cash" = 720 }
+risk = "花掉大笔现钱退出，错过这一次窃取高位力量的机会。"
+success = { "text" = "交易者收下实价，允许你退出当前争夺。你失去了一次窃取高位力量的机会与大笔现钱，雾中诱惑仍在，选择暂时留在自己手里。", "effects" = [{ "heat" = 1, "stats" = { "失控负荷" = 120 } }] }
+
+[[events]]
+id = "chaos-mist-1-use"
+title = "灰色里的安全地带"
+text = "双方高位力量在一条通道上互相抵牾，对其中的人究竟属于交战者还是过路者各执一词。灰色地带已经形成，定义足以决定通行的性质。"
+category = "行动"
+pathway = "chaos-mist"
+sequence = 1
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 1, "abilities_any" = ["混沌迷雾：定义灰色"] }
+cooldown_days = 5
+
+[[events.choices]]
+text = "把灰色中的穿行定义为撤离，建立实际通行规则"
+cost = {  }
+risk = "另一方的高位力量会反击定义，规则冲突可能使雾躯重创。"
+success = { "text" = "你让交锋间的通道具有撤离的性质，原先对过路者的追索随定义改变。撤离者得以通过，你也承受了作出这次定义的神性压力。 撤离者以随身保存的混沌迷雾层级祈祷线索回报你，提到了短暂神性授予。", "effects" = [{ "pollution" = { "不定之雾" = 3 }, "heat" = 4 }, { "knowledge" = { "chaos-mist-0" = "已知" }, "clues" = ["你得到了下一层混沌迷雾的祈祷线索"] }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 70 }
+failure = { "text" = "对方以高位力量反击这次定义，规则冲突击穿雾躯。你受伤并失去控制通道的机会，撤离者仍要寻找别的路径。", "effects" = [{ "stats" = { "生命" = -46, "失控负荷" = 1050 }, "pollution" = { "不定之雾" = 6 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "付出双方接受的价钱，购买一次明确的通行"
+cost = { "cash" = 960 }
+risk = "支付双方接受的高价，让通行依靠已经成交的安排。"
+success = { "text" = "双方在价码上达成一致，撤离者趁交割完成时通过。你花费远高于原先预计的钱，仍保有以后动用定义权的余地。", "effects" = [{ "heat" = 1, "stats" = { "失控负荷" = 120 } }] }
+
+[[events]]
+id = "chaos-mist-0-use"
+title = "必然命中的下一击"
+text = "对手的攻击已沿确定轨迹落向你和身旁的同行者。短暂授予的混沌力量仍在，你能撼动这个注定的结果，或将刚形成的整场追击置于不定。"
+category = "行动"
+pathway = "chaos-mist"
+sequence = 0
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 0, "abilities_any" = ["混沌迷雾：不确定"] }
+cooldown_days = 5
+
+[[events.choices]]
+text = "使必然命中的结局失去确定，抓住空隙移开同行者"
+cost = {  }
+risk = "动摇必然后仍须应对追击，另一记神性攻击可能造成重伤。"
+success = { "text" = "原本唯一的命中结果开始动摇，你带着同行者穿过新出现的空隙。短暂神性压在意识里，力量仍来自不定之雾，你也仍记得身旁之人的名字。", "effects" = [{ "pollution" = { "不定之雾" = 3 }, "heat" = 4 }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 73 }
+failure = { "text" = "确定性虽被撼动，敌人另一次神性攻击却抢在撤离前贯穿了你。你以重伤承受这次失手，雾中的回声继续侵蚀对方才行动的记忆。", "effects" = [{ "stats" = { "生命" = -50, "失控负荷" = 1150 }, "pollution" = { "不定之雾" = 6 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "动摇刚刚形成的整个追击局面，付出更重神性压力抢出退路"
+cost = { "spirituality" = 10 }
+risk = "更广的混沌消耗大量灵性，并加重污染和自我侵蚀。"
+success = { "text" = "追击者对刚发生之事失去确定把握，你带人乘隙离开。更广的混沌拖拽着自身记忆，你以严重的灵性透支换取了这一次撤退。", "effects" = [{ "stats" = { "失控负荷" = 1800, "人性" = -5 }, "pollution" = { "不定之雾" = 10 } }] }
+
+[[events]]
+id = "chaos-mist-old-one-theft"
+title = "旧日交付的一瞬"
+category = "危险"
+pathway = "chaos-mist"
+sequence = 2
+condition = { "boons" = ["chaos-mist"], "boon_level_at_most" = 2, "abilities_any" = ["混沌迷雾：亵渎窃取"] }
+cooldown_days = 60
+text = "一场受到仪式庇护的交易中，旧日层次的力量正在交付。亵渎能从这里窃取力量；所得足以改变眼前绝境，承受它的你却很可能当场崩溃。"
+
+[[events.choices]]
+text = "从交付中窃取旧日力量，赌一次活着离开"
+cost = { "spirituality" = 25 }
+check = { "main" = "意志", "difficulty" = 110 }
+risk = "极可能崩溃死亡；成功也会留下严重污染与自我侵蚀。"
+lethal = true
+success = { "text" = "旧日力量真的被你从交易中窃走，眼前的压迫被短暂撕开。你逃出绝境，却几乎无法把雾聚回人的轮廓，那个高处的声音仍在替你说话。", "effects" = [{ "stats" = { "灵性" = 40, "失控负荷" = 3500, "人性" = -15, "沉溺" = 20 }, "pollution" = { "窃取的旧日力量" = 25, "不定之雾" = 8 } }] }
+failure = { "text" = "窃取成功的刹那，你也失去了容纳所得的能力。雾躯从内部崩散，人的意识被过量力量吞没，这场人生止于交易的交付之中。", "effects" = [{ "death" = "窃取旧日力量后承受不住，崩溃死亡" }] }
+
+[[events.choices]]
+text = "舍弃窃取机会，用现钱结清退出的价码"
+cost = { "cash" = 1200 }
+risk = "损失大笔现金，并让交易者记住你曾接近这场交换。"
+success = { "text" = "交易继续，旧日力量从近旁流走。你交出退出的价钱，沿仪式留下的退路离开；能够改写困局的机会已经错过，低语也还需要时间平息。", "effects" = [{ "stats" = { "失控负荷" = 300 }, "pollution" = { "不定之雾" = 2 } }] }
+
+# 入口窗口：真理学派在1352年后成立（设计第九篇），1359年漩涡计划后不定之雾六十年无法授予恩赐（第884章，设计第十一篇），故取1353—1358年。
+# 漩涡计划在1359年内的具体日期未载，止于1358年末；停止授予本身由世界时间线与引擎处理。
+# 收回事件是赐予者可随时撤回的具体玩法情境；两次背离仅记录本段经历。
+
+[[events]]
+id = "chaos-mist-entry"
+title = "佣金之外的报酬"
+category = "机遇"
+locations = ["trier"]
+condition = { "date_from" = "1353-01-01", "date_to" = "1358-12-31", "heat_max" = 49, "flags_none" = ["chaos-mist-听过尊名"], "none_of" = [{ "boons" = ["chaos-mist"], "abilities_any" = ["混沌迷雾：交涉"] }] }
+cooldown_days = 21
+max_times = 3
+text = "你替一名中间人牵成了生意，对方提起真理学派，以及被称作“黑市”“调解会”的信奉者组织。他愿用一条祈祷门路抵付介绍费：无须魔药，向不定之雾请求力量。街边巡警正在盘查出入者。"
+
+[[events.choices]]
+text = "放弃佣金，听完尊名与向祂祈祷的门路"
+risk = "接触外神知识会留下污染，也可能让官方把你记作邪教接触者。"
+success = { "text" = "中间人说出尊名：“光与暗的桥梁，黑与白之间隙，永不确定的迷雾，监督万物的真理。”你得知向祂祈祷接受掮客力量的门路，他却没有说清专属祭品与完整仪式。听完时，你忽然觉得这条街上每个人都像一个等待成交的需求。", "effects" = [{ "knowledge" = { "chaos-mist-9" = "已知" }, "set_flags" = ["chaos-mist-听过尊名"], "clues" = ["不定之雾尊名：光与暗的桥梁，黑与白之间隙，永不确定的迷雾，监督万物的真理"], "pollution" = { "不定之雾" = 2 }, "heat" = 4, "stats" = { "失控负荷" = 100 } }] }
+
+[[events.choices]]
+text = "取走现钱，不接这次祈祷介绍"
+risk = "得到本次佣金，错过这次引荐；下一次门路要等新的生意才可能出现。"
+success = { "text" = "你把现钱收好，任对方带着未说完的尊名离开。今晚的房租有了着落，真理学派的门路暂时断了，要等下一桩灰色生意才可能再碰上。", "effects" = [{ "stats" = { "现金" = 96 }, "set_flags" = ["chaos-mist-放弃本次引荐"] }] }
+
+[[events]]
+id = "chaos-mist-next-prayer"
+title = "另一层灰色"
+category = "机遇"
+pathway = "chaos-mist"
+condition = { "date_to" = "1358-12-31", "boons" = ["chaos-mist"], "boon_level_at_most" = 4, "none_of" = [{ "boons" = ["chaos-mist"], "boon_level_at_most" = 3, "abilities_any" = ["混沌迷雾：漩涡交易"] }], "abilities_any" = ["混沌迷雾：监督"] }
+cooldown_days = 30
+max_times = 1
+text = "一名真理学派接触者看过你执行监督，提出交换漩涡编织者层级的祈祷线索。代价是承担接触更高知识的压力，或付出一笔用于引荐的费用。"
+
+[[events.choices]]
+text = "用这次监督所得交换层级线索"
+cost = { "cash" = 240 }
+risk = "祈祷知识仍带着赐予者污染。"
+success = { "text" = "你听清了漩涡编织者的名称与交易核心的含义，也学会向既有尊名提出这一层请求。力量仍须等待真正的回应，听完后的低语却已经进入睡前的思绪。", "effects" = [{ "knowledge" = { "chaos-mist-3" = "已知" }, "pollution" = { "不定之雾" = 2 }, "stats" = { "失控负荷" = 150 } }] }
+
+[[events.choices]]
+text = "亲自接触更深的祈祷回响，省下引荐费"
+cost = { "spirituality" = 12 }
+risk = "省钱，但精神接触更深，污染与失控负荷显著增加。"
+success = { "text" = "回响让你理解了下一层祈祷的指向，陌生意志也跟着触及你的判断。你保住现钱，却在听到自己的名字时迟疑了片刻。", "effects" = [{ "knowledge" = { "chaos-mist-3" = "已知" }, "pollution" = { "不定之雾" = 6 }, "stats" = { "失控负荷" = 550, "沉溺" = 5 } }] }
+
+[[events]]
+id = "chaos-mist-first-defiance"
+title = "把联络人交出去"
+category = "关系"
+pathway = "chaos-mist"
+condition = { "boons" = ["chaos-mist"], "flags_none" = ["chaos-mist-公开背离"], "abilities_any" = ["混沌迷雾：交涉"] }
+cooldown_days = 30
+max_times = 1
+text = "你认识的一名真理学派联络人正在诱使普通人接受危险恩赐。追捕者愿付钱换他的落脚处；交出去能阻止这次引诱，也会让你站到所信奉组织的对立面。"
+
+[[events.choices]]
+text = "给追捕者真实去向，领取酬金并承担背离的后果"
+risk = "损失真理学派信任；持续对抗赐予者的信奉者会招来收回力量的风险。"
+facts = [{ "tags" = ["揭露"], "cluster" = "chaos-mist-公开背离", "position" = "主导" }]
+success = { "text" = "追捕者据此赶往落脚处，你收下线报酬金，普通人被带离了那场诱引。联络人知道消息出自谁，学派的接触渠道随即转冷；力量仍在，但你已经作出一次公开的选择。", "effects" = [{ "stats" = { "现金" = 240 }, "set_flags" = ["chaos-mist-公开背离"], "faction_trust" = { "faction-truth-school" = -20 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "警告联络人改换落脚处，保留学派关系"
+risk = "换得信任与报酬，普通人将继续面对危险引诱。"
+facts = [{ "tags" = ["保守秘密"], "cluster" = "chaos-mist-掩护联络人", "position" = "参与" }]
+success = { "text" = "联络人转走了，被诱引的人也随他去了新的地方。学派给你酬劳，你保住渠道，却不得不与自己作出的选择共同生活。", "effects" = [{ "stats" = { "现金" = 180, "沉溺" = 5 }, "faction_trust" = { "faction-truth-school" = 8 }, "pollution" = { "不定之雾" = 2 } }] }
+
+[[events]]
+id = "chaos-mist-repeated-defiance"
+title = "再次拆散祈祷聚会"
+category = "关系"
+pathway = "chaos-mist"
+condition = { "boons" = ["chaos-mist"], "flags_all" = ["chaos-mist-公开背离"], "flags_none" = ["chaos-mist-持续背离"], "abilities_any" = ["混沌迷雾：交涉"] }
+cooldown_days = 30
+max_times = 1
+text = "你再次掌握真理学派召集祈祷的消息。上次的告发已经让组织敌视你，这次追捕者准备提前解散聚会。你可以继续帮他们，也可以用这条线索换回组织的接纳。"
+
+[[events.choices]]
+text = "继续引导追捕，拆散这场聚会"
+risk = "这次持续背离将触发赐予者收回恩赐；能保住的是自己选择的立场。"
+facts = [{ "tags" = ["揭露", "谋划", "确认自我"], "cluster" = "chaos-mist-持续背离", "position" = "主导" }]
+success = { "text" = "聚会在祈祷前被打断，你带人避开了追捕的交火。接连的背离终于得到来自力量深处的回应：那片伴随你许久的灰色正在离开。", "effects" = [{ "stats" = { "现金" = 360 }, "set_flags" = ["chaos-mist-持续背离"], "faction_trust" = { "faction-truth-school" = -30 }, "heat" = 10 }], "next_event" = "chaos-mist-revocation" }
+
+[[events.choices]]
+text = "交出追捕的消息，付价恢复联络"
+cost = { "cash" = 180 }
+risk = "失去追捕者信任并增加通缉热度；自己重新靠向赐予者。"
+success = { "text" = "祈祷者提前散去，学派接受了你的消息和赔付。追捕者很快查出走漏风声的人，你取回一部分渠道，也把自己的判断重新放到了不定之雾的阴影里。", "effects" = [{ "faction_trust" = { "faction-truth-school" = 12 }, "heat" = 18, "pollution" = { "不定之雾" = 4 }, "stats" = { "沉溺" = 6 } }] }
+
+[[events]]
+id = "chaos-mist-revocation"
+title = "赐予者收回目光"
+category = "强制"
+pathway = "chaos-mist"
+condition = { "boons" = ["chaos-mist"], "flags_all" = ["chaos-mist-公开背离", "chaos-mist-持续背离"], "abilities_any" = ["混沌迷雾：交涉"] }
+cooldown_days = 0
+max_times = 1
+text = "你接连协助追捕真理学派、拆散其祈祷聚会。此刻力量中的意志忽然抽离，不定之雾正在收回恩赐。曾经顺手的灰色感知已经沉寂，身边的追索者却还在靠近。"
+
+[[events.choices]]
+text = "接受力量离去，花钱由熟人安排撤离"
+cost = { "cash" = 120 }
+risk = "本体系恩赐全部被收回，既有污染与被追索的处境继续存在。"
+success = { "text" = "钱交到仍肯帮你的人手里，你从后门离开。混沌迷雾的力量彻底退去，留下曾受改造的身体与挥之不去的回声；这一次作出选择的，仍是你自己。", "effects" = [{ "revoke_boons" = ["chaos-mist"], "stats" = { "失控负荷" = 300, "人性" = 2 }, "set_flags" = ["chaos-mist-经历收回"] }] }
+
+[[events.choices]]
+text = "保住现金，忍着力量抽离的痛楚独自突围"
+risk = "恩赐照样被收回；仓促突围会受伤并暴露行踪。"
+success = { "text" = "你本能地去找影子与灰色回应，得到的只有寂静。你靠血肉冲出追索，现金还在，伤口与目击者也都真实留下；赐予者已取回祂的力量。", "effects" = [{ "revoke_boons" = ["chaos-mist"], "stats" = { "生命" = -24, "失控负荷" = 600 }, "heat" = 15, "set_flags" = ["chaos-mist-经历收回"] }] }
+
+
+
