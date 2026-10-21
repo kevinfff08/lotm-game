@@ -1,0 +1,4113 @@
+# 被缚者内容包；设计第三、四、六、七、十二、十三、十五篇为准。
+# 作者配方补充 https://mp.weixin.qq.com/s/y4OUzDTa0XItHY3yKhnXWw （本次原帖不可读）。
+# 配方转载 https://www.reddit.com/r/LordofTheMysteries/comments/1pb4286/lotm_v8_potion_formulas_of_the_prisoner_path/
+# 能力转载 https://www.reddit.com/r/LordofTheMysteries/comments/1ph4sgp/prisoner_pathway_abilities_lotm_general/
+# 中文交叉入口 https://lom.huijiwiki.com/wiki/囚犯途径 。资料支持指设计与可查转载，非逐章原文认证。
+# 守则、事件、数值、渠道、具名容器及让渡均为原创游戏化；原著人物的未来行动为架空历史。
+# 1349快照：神孽甲=苏阿；乙=托尔兹纳；丙=原创断枝圣龛；唯一性=托尔兹纳。后世提里尔不重复占份。
+# 高阶持有转移尚无专用schema字段；以具名说明、一次领取标记和非重复项目限定发放，不冒称完整世界守恒。
+# body_change按第三篇填无；狼化、活尸与怨魂态写入能力，不捏造性征变化。
+# 两守则各有独立有效选项；三簇均覆盖两条。每次仅当日片段，不支持把一次委托循环成七日。
+# 工程边界：分钟封锁、物化停动及服药后百年过程不能由现有字段原样强制。
+# 保留36525日封存，以先封存候选组成、结束后统一服药作原创结算改编；不以death字段误杀仪式主体。
+# 服药只检查项目成功，不能强制到期凭据复验；窗口与过期追踪照实记录，待引擎支持。
+
+[[pathways]]
+id = "chained"
+name = "被缚者"
+group = "desire"
+color = "#AFC6BE"
+glyph = "〔╳〕"
+theme = "心困于身，身困于世界；让诅咒有容器，让欲望有边界。"
+playstyle = "以克制管理周期诅咒，借附身与物化越过障碍，以地区后果换取解缚盟约。"
+throne_project = "chained-throne"
+entry_jobs = ["job-warehouse-hand", "job-guard"]
+kind = "标准途径"
+
+[[pathways.sequences]]
+number = 9
+name = "囚犯"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "chained-9"
+loss_of_control = "欲望突然支配身体，把所有人当作拦路的囚笼。"
+practices = ["chained-9-p1", "chained-9-p2", "chained-9-p3"]
+early_acting = ["克制欲望"]
+digestion_note = "守则与判定为原创游戏化；三个固定证据簇分别覆盖两守则。本阶不需要晋升仪式。"
+
+[[pathways.sequences.abilities]]
+id = "chained-9-a1"
+name = "囚犯脱困"
+description = "以增强的体魄、感官与开锁经验处理真实束缚；需要工具，不是穿墙。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["囚犯脱困"]
+use_event = "chained-9-a1-use"
+spirituality_cost = 0
+cooldown_days = 3
+limits = "消耗由选项支付一次；只作用于指定对象与位格，数值为原创游戏化。不能凭低位检定解除外神本体控制。"
+
+[[pathways.sequences.abilities]]
+id = "chained-9-a2"
+name = "囚犯体魄"
+description = "囚犯体魄的原著主题压缩为属性、承载或风险修正，数值为原创游戏化。"
+kinds = ["检定修正", "改写派生量"]
+check_bonus = { "体魄" = 6 }
+derived = { "生命上限" = 10 }
+protection = 0
+limits = "不刷新生命与灵性现值，不免疫高位干预。保护仅作用于引擎支持的风险。"
+
+[[pathways.sequences.rules]]
+id = "chained-9-r1"
+meaning = "在实际束缚与冲动中克制，承受不能立刻满足的代价；否认欲望不等于自由。（原创游戏化）"
+hint = "门开着，手却仍被牵住。"
+guess_options = ["囚犯必须主动犯罪", "没有感觉才算克制"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["克制欲望", "承受痛苦"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["欺骗"]
+contexts = ["被缚者9：主动越界"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "chained-9-r2"
+meaning = "辨认身体、规则与欲望的限制，保留自己的判断；不能借囚犯身份逃避已答应的责任。（原创游戏化）"
+hint = "铁栅之外还有另一道边。"
+guess_options = ["服从所有命令就是自由", "逃出房间便不再受限"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["观察", "确认自我"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["违约"]
+contexts = ["被缚者9：主动越界"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 8
+name = "疯子"
+rank = "低序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "chained-8"
+loss_of_control = "狂化无法收束，精神长期低迷并充满恶意。"
+practices = ["chained-8-p1", "chained-8-p2", "chained-8-p3"]
+early_acting = []
+digestion_note = "守则与判定为原创游戏化；三个固定证据簇分别覆盖两守则。本阶不需要晋升仪式。"
+
+[[pathways.sequences.abilities]]
+id = "chained-8-a1"
+name = "主动狂化"
+description = "主动牺牲部分理智换取短时力量和抗心智干扰，随后承受精神低谷。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["主动狂化"]
+use_event = "chained-8-a1-use"
+spirituality_cost = 0
+cooldown_days = 3
+limits = "消耗由选项支付一次；只作用于指定对象与位格，数值为原创游戏化。不能凭低位检定解除外神本体控制。"
+
+[[pathways.sequences.abilities]]
+id = "chained-8-a2"
+name = "狂化抗扰"
+description = "狂化抗扰的原著主题压缩为属性、承载或风险修正，数值为原创游戏化。"
+kinds = ["检定修正", "提供保护"]
+check_bonus = { "意志" = 6 }
+derived = {  }
+protection = 30
+limits = "不刷新生命与灵性现值，不免疫高位干预。保护仅作用于引擎支持的风险。"
+
+[[pathways.sequences.rules]]
+id = "chained-8-r1"
+meaning = "借疯狂释放力量时要保留停手的选择，并承受收束后的空虚；永久失序不是自由。（原创游戏化）"
+hint = "力量退去后，还有一道门。"
+guess_options = ["永远狂化就不会虚弱", "冲动不需要负责"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["克制欲望", "承受痛苦"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["挑衅"]
+contexts = ["被缚者8：主动越界"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "chained-8-r2"
+meaning = "记录狂化前后的自己，区分短时失序与日常身份；不能借失忆抹去承诺。（原创游戏化）"
+hint = "记录者记得谁开始了。"
+guess_options = ["每次狂化都是新人", "不记得等于没有发生"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["记录", "确认自我"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["违约"]
+contexts = ["被缚者8：主动越界"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 7
+name = "狼人"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "chained-7"
+loss_of_control = "月光点燃嗜血冲动，狼形不再服从停手信号。"
+practices = ["chained-7-p1", "chained-7-p2", "chained-7-p3"]
+early_acting = []
+digestion_note = "守则与判定为原创游戏化；三个固定证据簇分别覆盖两守则。本阶不需要晋升仪式。"
+
+[[pathways.sequences.abilities]]
+id = "chained-7-a1"
+name = "狼人化"
+description = "狼化增强速度、力量和自愈；毒爪能够破障，也会伤害接触者。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["狼人化"]
+use_event = "chained-7-a1-use"
+spirituality_cost = 0
+cooldown_days = 3
+limits = "消耗由选项支付一次；只作用于指定对象与位格，数值为原创游戏化。不能凭低位检定解除外神本体控制。"
+
+[[pathways.sequences.abilities]]
+id = "chained-7-a2"
+name = "狼性恢复"
+description = "狼性恢复的原著主题压缩为属性、承载或风险修正，数值为原创游戏化。"
+kinds = ["检定修正", "改写派生量"]
+check_bonus = { "身手" = 8 }
+derived = { "生命上限" = 15 }
+protection = 0
+limits = "不刷新生命与灵性现值，不免疫高位干预。保护仅作用于引擎支持的风险。"
+
+[[pathways.sequences.rules]]
+id = "chained-7-r1"
+meaning = "实际追猎时认出嗜血冲动，限定目标与停手点；追丢猎物不抵消真实克制。（原创游戏化）"
+hint = "爪痕在门槛前停了。"
+guess_options = ["一滴血都不能见", "追到的人都能捕食"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["狩猎", "克制欲望"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["挑衅"]
+contexts = ["被缚者7：主动越界"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "chained-7-r2"
+meaning = "用月夜记录区分狼性与个人选择，狼形不解除已承担的照护责任。（原创游戏化）"
+hint = "回家者还记得钥匙。"
+guess_options = ["变形后本能就是身份", "只有白天的承诺有效"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["记录", "确认自我"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["违约"]
+contexts = ["被缚者7：主动越界"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 6
+name = "活尸"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "chained-6"
+loss_of_control = "饥饿压倒记忆，把活人看作未冷却的血肉。"
+practices = ["chained-6-p1", "chained-6-p2", "chained-6-p3"]
+early_acting = []
+digestion_note = "守则与判定为原创游戏化；三个固定证据簇分别覆盖两守则。本阶不需要晋升仪式。"
+
+[[pathways.sequences.abilities]]
+id = "chained-6-a1"
+name = "活尸冰霜"
+description = "活尸的坚韧、冰霜与腐朽力量用于阻滞危险，灵体损伤仍能穿过肉身。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["活尸冰霜"]
+use_event = "chained-6-a1-use"
+spirituality_cost = 0
+cooldown_days = 3
+limits = "消耗由选项支付一次；只作用于指定对象与位格，数值为原创游戏化。不能凭低位检定解除外神本体控制。"
+
+[[pathways.sequences.abilities]]
+id = "chained-6-a2"
+name = "钢铁尸身"
+description = "钢铁尸身的原著主题压缩为属性、承载或风险修正，数值为原创游戏化。"
+kinds = ["改写派生量", "提供保护"]
+check_bonus = {  }
+derived = { "生命上限" = 25 }
+protection = 60
+limits = "不刷新生命与灵性现值，不免疫高位干预。保护仅作用于引擎支持的风险。"
+
+[[pathways.sequences.rules]]
+id = "chained-6-r1"
+meaning = "用冷硬身体守护真实对象，并克制对血肉的饥渴；保护不产生索取鲜血的权利。（原创游戏化）"
+hint = "寒意停在担架外。"
+guess_options = ["身体坚硬便不必克制", "被保护者都欠你鲜血"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["守护", "克制欲望"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["欺骗"]
+contexts = ["被缚者6：主动越界"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "chained-6-r2"
+meaning = "核对饥饿与生者生活的边界，活尸不等于自我已死；不能据此注销责任。（原创游戏化）"
+hint = "名字仍在值班簿上。"
+guess_options = ["没有体温就没有责任", "饥饿能取消所有约定"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["观察", "确认自我"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["违约"]
+contexts = ["被缚者6：主动越界"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 5
+name = "怨魂"
+rank = "中序列"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "chained-5"
+loss_of_control = "倒影替代自我，无法辨认谁的怨恨在索取灵魂。"
+practices = ["chained-5-p1", "chained-5-p2", "chained-5-p3"]
+early_acting = []
+digestion_note = "守则与判定为原创游戏化；三个固定证据簇分别覆盖两守则。"
+ritual = "chained-5-ritual"
+
+[[pathways.sequences.abilities]]
+id = "chained-5-a1"
+name = "怨魂附身"
+description = "化为怨魂，短距附身并退出载体，在镜面间闪现及出入灵界。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["怨魂附身", "灵界往返", "镜界往返"]
+use_event = "chained-5-a1-use"
+spirituality_cost = 0
+cooldown_days = 3
+limits = "消耗由选项支付一次；只作用于指定对象与位格，数值为原创游戏化。镜界须有真实镜面、返回端；灵界须辨明位置，不穿越神灵屏障。"
+
+[[pathways.sequences.abilities]]
+id = "chained-5-a2"
+name = "怨魂隐匿"
+description = "怨魂隐匿的原著主题压缩为属性、承载或风险修正，数值为原创游戏化。"
+kinds = ["检定修正", "改写派生量", "提供保护"]
+check_bonus = { "察觉" = 8 }
+derived = { "隐匿" = 10 }
+protection = 30
+limits = "不刷新生命与灵性现值，不免疫高位干预。保护仅作用于引擎支持的风险。"
+
+[[pathways.sequences.rules]]
+id = "chained-5-r1"
+meaning = "附身后真实尝试分离并克制侵占，不把宿主当作欲望的食物；退出失败不否定已经实施的克制。（原创游戏化）"
+hint = "玻璃里有两个退路。"
+guess_options = ["进得去就归你所有", "怨魂应吞噬所有宿主"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["分离意识", "克制欲望"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["欺骗"]
+contexts = ["被缚者5：主动越界"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "chained-5-r2"
+meaning = "保留跨越载体前的身份记录，区分自己的怨恨与宿主生活；透明不使承诺失效。（原创游戏化）"
+hint = "倒影不能代签名字。"
+guess_options = ["换镜子就换了一个人", "没有身体就没有旧债"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["记录", "确认自我"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["违约"]
+contexts = ["被缚者5：主动越界"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 4
+name = "木偶"
+rank = "圣者"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "chained-4"
+loss_of_control = "皮肉木化，触发诅咒接管了个人的决定。"
+practices = ["chained-4-p1", "chained-4-p2", "chained-4-p3"]
+early_acting = []
+digestion_note = "守则与判定为原创游戏化；三个固定证据簇分别覆盖两守则。"
+ritual = "chained-4-ritual"
+
+[[pathways.sequences.abilities]]
+id = "chained-4-a1"
+name = "木偶物化"
+description = "自我物化约束疯狂，或接触自愿者暂时物化；操纵无生命物件布置防线。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["木偶物化"]
+use_event = "chained-4-a1-use"
+spirituality_cost = 0
+cooldown_days = 3
+limits = "消耗由选项支付一次；只作用于指定对象与位格，数值为原创游戏化。不能凭低位检定解除外神本体控制。"
+
+[[pathways.sequences.abilities]]
+id = "chained-4-a2"
+name = "诅咒联结"
+description = "诅咒联结的原著主题压缩为属性、承载或风险修正，数值为原创游戏化。"
+kinds = ["检定修正", "改写派生量"]
+check_bonus = { "威慑" = 10 }
+derived = { "灵性上限" = 15 }
+protection = 0
+limits = "不刷新生命与灵性现值，不免疫高位干预。此阶诅咒联结仍会反馈伤害，主动试用另付生命。"
+
+[[pathways.sequences.rules]]
+id = "chained-4-r1"
+meaning = "容许容器限制行动，在痛苦中收束欲望；物化不能变成无限逃避后果的借口。（原创游戏化）"
+hint = "不动时，仍有人在选择。"
+guess_options = ["木偶越无意识越自由", "有人扯线就不必判断"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["承受痛苦", "克制欲望"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["欺骗"]
+contexts = ["被缚者4：主动越界"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "chained-4-r2"
+meaning = "为物化预先制定并执行可终止的触发边界，不能暗改已约定的停止条件。（原创游戏化）"
+hint = "最后一根线连着谁。"
+guess_options = ["操控不需要退出条件", "事后改规则就没有失约"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["制定规则", "执行规则"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["违约"]
+contexts = ["被缚者4：主动越界"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 3
+name = "沉默门徒"
+rank = "圣者"
+aliases = ["诅咒之物"]
+evidence = "资料支持"
+body_change = "无"
+formula = "chained-3"
+loss_of_control = "无声的话语互相吞噬，代言者开始共用一副喉咙。"
+practices = ["chained-3-p1", "chained-3-p2", "chained-3-p3"]
+early_acting = []
+digestion_note = "守则与判定为原创游戏化；三个固定证据簇分别覆盖两守则。"
+ritual = "chained-3-ritual"
+
+[[pathways.sequences.abilities]]
+id = "chained-3-a1"
+name = "沉默变形诅咒"
+description = "在沉默中积蓄诅咒，经媒介使目标暂时变形或受限，不再必然承受对称伤害。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["沉默变形诅咒"]
+use_event = "chained-3-a1-use"
+spirituality_cost = 0
+cooldown_days = 3
+limits = "消耗由选项支付一次；只作用于指定对象与位格，数值为原创游戏化。不能凭低位检定解除外神本体控制。"
+
+[[pathways.sequences.abilities]]
+id = "chained-3-a2"
+name = "无声积蓄"
+description = "无声积蓄的原著主题压缩为属性、承载或风险修正，数值为原创游戏化。"
+kinds = ["检定修正", "改写派生量", "提供保护"]
+check_bonus = { "意志" = 10 }
+derived = { "隐匿" = 8 }
+protection = 40
+limits = "不刷新生命与灵性现值，不免疫高位干预。保护仅作用于引擎支持的风险。"
+
+[[pathways.sequences.rules]]
+id = "chained-3-r1"
+meaning = "以沉默积蓄真实威慑并守住受托秘密，不为发泄焦躁主动泄密；沉默不是拒绝交流。（原创游戏化）"
+hint = "没说出口的仍在生效。"
+guess_options = ["绝不表达任何意思", "公布秘密才能增强诅咒"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["保守秘密", "威慑"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["揭露"]
+contexts = ["被缚者3：主动越界"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "chained-3-r2"
+meaning = "让他人代言时记录偏差、保持自我，不把误解奉为自己的意志；沉默不能撤销已认可的承诺。（原创游戏化）"
+hint = "代言者也需要被听见。"
+guess_options = ["别人说的都是我的意志", "不开口就不会背约"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["记录", "确认自我"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["违约"]
+contexts = ["被缚者3：主动越界"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 2
+name = "古代邪物"
+rank = "天使"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "chained-2"
+loss_of_control = "居所花纹长进意识，每个生灵都成为新的诅咒材料。"
+practices = ["chained-2-p1", "chained-2-p2", "chained-2-p3"]
+early_acting = []
+digestion_note = "守则与判定为原创游戏化；三个固定证据簇分别覆盖两守则。"
+ritual = "chained-2-ritual"
+
+[[pathways.sequences.abilities]]
+id = "chained-2-a1"
+name = "古代邪物诅咒"
+description = "以古代凭依物承载诅咒，凭核心信息影响目标灵体；居所与凭依仍是弱点。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["古代邪物诅咒"]
+use_event = "chained-2-a1-use"
+spirituality_cost = 0
+cooldown_days = 3
+limits = "消耗由选项支付一次；只作用于指定对象与位格，数值为原创游戏化。不能凭低位检定解除外神本体控制。"
+
+[[pathways.sequences.abilities]]
+id = "chained-2-a2"
+name = "古代凭依"
+description = "古代凭依的原著主题压缩为属性、承载或风险修正，数值为原创游戏化。"
+kinds = ["改写派生量", "提供保护"]
+check_bonus = {  }
+derived = { "灵性上限" = 25 }
+protection = 100
+limits = "不刷新生命与灵性现值，不免疫高位干预。保护仅作用于引擎支持的风险。"
+
+[[pathways.sequences.rules]]
+id = "chained-2-r1"
+meaning = "承认古代凭依与居所的束缚，承受压抑诅咒的代价，不把接近者全部当作泄欲载体。（原创游戏化）"
+hint = "居所也在保管住客。"
+guess_options = ["邪物必须伤害每名访客", "古老意味着不受约束"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["承受痛苦", "克制欲望"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["欺骗"]
+contexts = ["被缚者2：主动越界"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "chained-2-r2"
+meaning = "调查并记录凭依与诅咒的来源，使旧经历可被追索；不能因年代久远否认封存义务。（原创游戏化）"
+hint = "旧裂纹有自己的日期。"
+guess_options = ["传说久远便不用核对", "古物换手就洗净旧约"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["调查", "记录"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["违约"]
+contexts = ["被缚者2：主动越界"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 1
+name = "神孽"
+rank = "天使"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "chained-1"
+loss_of_control = "黑色黏液沿呼唤外溢，名字被母树低语替换。"
+practices = ["chained-1-p1", "chained-1-p2", "chained-1-p3"]
+early_acting = []
+digestion_note = "守则与判定为原创游戏化；三个固定证据簇分别覆盖两守则。"
+ritual = "chained-1-ritual"
+
+[[pathways.sequences.abilities]]
+id = "chained-1-a1"
+name = "神孽灵性囚笼"
+description = "使周围灵性变异成囚笼，令身与灵互相牵制；异种转化不创造永久特性。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["神孽灵性囚笼"]
+use_event = "chained-1-a1-use"
+spirituality_cost = 0
+cooldown_days = 3
+limits = "消耗由选项支付一次；只作用于指定对象与位格，数值为原创游戏化。不能凭低位检定解除外神本体控制。"
+
+[[pathways.sequences.abilities]]
+id = "chained-1-a2"
+name = "异种压制"
+description = "异种压制的原著主题压缩为属性、承载或风险修正，数值为原创游戏化。"
+kinds = ["检定修正", "改写派生量", "提供保护"]
+check_bonus = { "威慑" = 15 }
+derived = { "灵性上限" = 30 }
+protection = 120
+limits = "不刷新生命与灵性现值，不免疫高位干预。保护仅作用于引擎支持的风险。"
+
+[[pathways.sequences.rules]]
+id = "chained-1-r1"
+meaning = "以神孽之力承受自己的疯狂，在诱惑前克制扩散；痛苦不授予无限转嫁的权利。（原创游戏化）"
+hint = "黑潮也需要岸。"
+guess_options = ["把众人异化便不孤独", "承受污染就能转嫁它"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["承受痛苦", "克制欲望"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["欺骗"]
+contexts = ["被缚者1：主动越界"]
+positions = ["主导"]
+
+[[pathways.sequences.rules]]
+id = "chained-1-r2"
+meaning = "保留自己的名字并履行真实约定，区分神孽身份与外来意志；高位不能把旧承诺宣布为噪声。（原创游戏化）"
+hint = "呼唤里还有旧名字。"
+guess_options = ["祈求者必须接受任何新解释", "神孽不能有个人承诺"]
+
+[[pathways.sequences.rules.valid]]
+all_tags = ["确认自我", "履约"]
+positions = ["参与", "主导"]
+results = ["成功", "失败"]
+
+[[pathways.sequences.rules.violation]]
+all_tags = ["违约"]
+contexts = ["被缚者1：主动越界"]
+positions = ["主导"]
+
+[[pathways.sequences]]
+number = 0
+name = "被缚者"
+rank = "真神"
+aliases = []
+evidence = "资料支持"
+body_change = "无"
+formula = "chained-0"
+rules = []
+loss_of_control = "无数容器同时自称本体，祈求只剩松开束缚的催促。"
+practices = []
+early_acting = []
+digestion_note = "以神性职责与自我稳定替代刷取实践。"
+ritual = "chained-apotheosis"
+
+[[pathways.sequences.abilities]]
+id = "chained-0-a1"
+name = "被缚神权"
+description = "以束缚、诅咒、异类与物品神权回应祈求，限制疯狂传播并统摄具名容器。"
+kinds = ["解锁行动", "开放选项"]
+permissions = ["被缚神权"]
+use_event = "chained-0-a1-use"
+spirituality_cost = 0
+cooldown_days = 3
+limits = "消耗由选项支付一次；只作用于指定对象与位格，数值为原创游戏化。不能凭低位检定解除外神本体控制。"
+
+[[pathways.sequences.abilities]]
+id = "chained-0-a2"
+name = "荆棘乐园"
+description = "荆棘乐园的原著主题压缩为属性、承载或风险修正，数值为原创游戏化。"
+kinds = ["改写派生量", "提供保护"]
+check_bonus = {  }
+derived = { "灵性上限" = 50 }
+protection = 200
+limits = "不刷新生命与灵性现值，不免疫高位干预。保护仅作用于引擎支持的风险。"
+
+
+# 实践槽：日常应用；当日片段，四个选项共用题名对应的固定证据簇。
+[[events]]
+id = "chained-9-p1"
+title = "工棚的内锁"
+text = "夜班工棚从外面落了锁。窗旁有能藏起半日工资的铁盒，饥饿和报复的念头一齐涌来。你已经答应替病倒的同伴看守工具，工头却迟迟不来。守夜人隔窗递进一片面包，也愿意接手，只要求你把今晚的经过说清。"
+category = "实践"
+pathway = "chained"
+sequence = 9
+locations = []
+condition = { "pathways" = ["chained"], "sequence_at_most" = 9 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "忍住砸锁冲动并留下照看工具"
+cost = {  }
+facts = [{ "tags" = ["克制欲望", "承受痛苦"], "cluster" = "被缚者：工棚的内锁", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 40 }
+
+[events.choices.success]
+text = "你在饥饿中守住工具，工头终于回来开门。领到的工钱不多，手却没有擅自伸向铁盒。"
+effects = [{ "stats" = { "现金" = 24, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "你守到天亮，工头仍拒绝付清工钱。铁盒没有被打开，饥饿却没有因此减轻，只能另花钱请人继续交涉。"
+effects = [{ "stats" = { "生命" = -5, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "观察锁具和冲动，写下自己的判断"
+cost = { "cash" = 12 }
+check = { main = "察觉", sub = "意志", difficulty = 40 }
+facts = [{ "tags" = ["观察", "确认自我"], "cluster" = "被缚者：工棚的内锁", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你分清了外锁与报复心的来源，将决定记在名册上；守夜人据此安排另一名工人接班。"
+effects = [{ "stats" = { "现金" = -12, "疲劳" = 2 }, "faction_trust" = { "faction-rose-temperance" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "你分清了锁舌与自己的怒意，工头却不接受你的说明。判断已经写下，守夜人另请见证者，查核费用落到你的账上。"
+effects = [{ stats = { "现金" = -24, "疲劳" = 6 } }]
+facts = []
+
+[[events.choices]]
+text = "谎称工具失窃并背约拿走铁盒"
+risk = "已承诺的边界将被主动破坏，关系与失控风险分别结算。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "被缚者：工棚的内锁", "position" = "主导", "scale" = "小群体", "contexts" = ["被缚者9：主动越界"] }]
+
+[events.choices.success]
+text = "你把完好的工具说成被偷，拿走铁盒离开。病倒的同伴要承担亏空，守夜人不再替你说话。"
+effects = [{ "stats" = { "现金" = 48 }, "heat" = 5, "faction_trust" = { "faction-rose-temperance" = -4 } }]
+facts = []
+
+[[events.choices]]
+text = "请守夜人正式接班后离开工棚"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "已到场的接手者接受了完整交接，你支付必要费用后离开。此事没有提供新的扮演证据，也没有违背仍由你承担的约定。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+# 实践槽：角色边界；当日片段，四个选项共用题名对应的固定证据簇。
+[[events]]
+id = "chained-9-p2"
+title = "无锁的客房"
+text = "债主把你请进没有锁的客房，桌上放着欠条和昂贵酒杯。他说只要替他羞辱一名欠债女工，就能撕掉你的借据。你早先答应替女工保管证词，副管事已在楼下等候，也可以付钱请他将证词送去独立保管。"
+category = "实践"
+pathway = "chained"
+sequence = 9
+locations = []
+condition = { "pathways" = ["chained"], "sequence_at_most" = 9 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "承受债务压力，克制迁怒的念头"
+cost = {  }
+facts = [{ "tags" = ["克制欲望", "承受痛苦"], "cluster" = "被缚者：无锁的客房", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 40 }
+
+[events.choices.success]
+text = "你没有把债务转成伤害女工的借口。债主收回酒杯，却允许你按原定日期继续分期偿还。"
+effects = [{ "stats" = { "现金" = 0, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "债主拒绝继续协商，利息仍按旧日累积。你没有迁怒女工，归途中却不得不为证词另付保管费用。"
+effects = [{ "stats" = { "生命" = -5, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "观察债主的诱导并确认自己的界限"
+cost = { "cash" = 12 }
+check = { main = "察觉", sub = "意志", difficulty = 40 }
+facts = [{ "tags" = ["观察", "确认自我"], "cluster" = "被缚者：无锁的客房", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你看清没有门锁的房间如何困人，将证词放进封套；副管事承认你没有接受新的交易。"
+effects = [{ "stats" = { "现金" = -12, "疲劳" = 2 }, "faction_trust" = { "faction-rose-temperance" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "债主否认自己在诱导你，副管事暂不肯接收证词。你仍认出了那道没有锁的边界，只能另付钱请见证人核查。"
+effects = [{ stats = { "现金" = -24, "疲劳" = 6 } }]
+facts = []
+
+[[events.choices]]
+text = "谎称证词遗失并背约交给债主"
+risk = "已承诺的边界将被主动破坏，关系与失控风险分别结算。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "被缚者：无锁的客房", "position" = "主导", "scale" = "小群体", "contexts" = ["被缚者9：主动越界"] }]
+
+[events.choices.success]
+text = "你把证词塞到债主手里，转身向女工谎称遗失。减免兑现了，证人也失去了继续作证的掩护。"
+effects = [{ "stats" = { "现金" = 48 }, "heat" = 5, "faction_trust" = { "faction-rose-temperance" = -4 } }]
+facts = []
+
+[[events.choices]]
+text = "支付保管费用并正式移交证词"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "已到场的接手者接受了完整交接，你支付必要费用后离开。此事没有提供新的扮演证据，也没有违背仍由你承担的约定。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+# 实践槽：承担后果；当日片段，四个选项共用题名对应的固定证据簇。
+[[events]]
+id = "chained-9-p3"
+title = "门口的旧工友"
+text = "获准离开旧拘留所后，你在门口遇见曾经嘲弄你的工友。他已负伤，却还记得你答应替他带回家书。守卫愿意接收书信，交换条件是如实登记。你能轻易把他丢在雨里，但那种轻易让胸口的束缚更加清晰。"
+category = "实践"
+pathway = "chained"
+sequence = 9
+locations = []
+condition = { "pathways" = ["chained"], "sequence_at_most" = 9 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "忍住报复冲动，带着伤痛送家书"
+cost = {  }
+facts = [{ "tags" = ["克制欲望", "承受痛苦"], "cluster" = "被缚者：门口的旧工友", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 40 }
+
+[events.choices.success]
+text = "你把书交给收信的人，雨水让旧伤重新疼痛。对方没有道谢，你仍认得这项决定出自自己。"
+effects = [{ "stats" = { "现金" = -36, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "送信的门已经关上，你把家书交给登记处再约日期。雨水浸透旧伤，报复的念头仍被留在自己心里。"
+effects = [{ "stats" = { "生命" = -5, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "观察自己的怒意并承认旧日身份"
+cost = { "cash" = 12 }
+check = { main = "察觉", sub = "意志", difficulty = 40 }
+facts = [{ "tags" = ["观察", "确认自我"], "cluster" = "被缚者：门口的旧工友", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你把怒意与承诺分别说清，守卫收下了家书。工友仍然讨厌你，却不能把这次选择归给牢门。"
+effects = [{ "stats" = { "现金" = -12, "疲劳" = 2 }, "faction_trust" = { "faction-rose-temperance" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "守卫拒绝接受对怒意的说明，要求补齐书信登记。你知道自己仍是作出承诺的人，为这次交接另付了查验费用。"
+effects = [{ stats = { "现金" = -24, "疲劳" = 6 } }]
+facts = []
+
+[[events.choices]]
+text = "谎称已经送达并背约卖掉信物"
+risk = "已承诺的边界将被主动破坏，关系与失控风险分别结算。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "被缚者：门口的旧工友", "position" = "主导", "scale" = "小群体", "contexts" = ["被缚者9：主动越界"] }]
+
+[events.choices.success]
+text = "你卖掉随信的银扣，谎称家书已经送达。收信人空等一夜，守卫记下了你的虚假说明。"
+effects = [{ "stats" = { "现金" = 48 }, "heat" = 5, "faction_trust" = { "faction-rose-temperance" = -4 } }]
+facts = []
+
+[[events.choices]]
+text = "登记交接家书并请守卫代送"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "已到场的接手者接受了完整交接，你支付必要费用后离开。此事没有提供新的扮演证据，也没有违背仍由你承担的约定。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+# 实践槽：日常应用；当日片段，四个选项共用题名对应的固定证据簇。
+[[events]]
+id = "chained-8-p1"
+title = "落下的吊架"
+text = "搬货的吊架卡在半空，工人被困在下面。你答应按铃后立即停手，借短暂狂化顶住横梁。铁链摩擦声让力量和恶意一同上涌，旁边的围观者不停起哄。另一个班组已经备好支柱，愿意接走这项危险工作。"
+category = "实践"
+pathway = "chained"
+sequence = 8
+locations = []
+condition = { "pathways" = ["chained"], "sequence_at_most" = 8 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "狂化托住横梁，听铃收束冲动"
+cost = { "spirituality" = 2 }
+facts = [{ "tags" = ["克制欲望", "承受痛苦"], "cluster" = "被缚者：落下的吊架", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 40 }
+
+[events.choices.success]
+text = "横梁被支柱接住，你在铃声中收回力量。精神低谷让你站立不稳，但工人得以从下面爬出。"
+effects = [{ "stats" = { "现金" = 24, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "横梁再次下沉，支柱队赶来才保住出口。你已经按铃收束狂化，精神低谷中摔伤了手臂，还须承担额外搬运费。"
+effects = [{ "stats" = { "生命" = -5, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "写下狂化前后记忆并核认自己"
+cost = { "cash" = 12 }
+check = { main = "察觉", sub = "意志", difficulty = 40 }
+facts = [{ "tags" = ["记录", "确认自我"], "cluster" = "被缚者：落下的吊架", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你将混乱片段按顺序记下，指出哪些念头属于狂化；班组依照记录调整铃声，支付了值班酬劳。"
+effects = [{ "stats" = { "现金" = -12, "疲劳" = 2 }, "faction_trust" = { "faction-rose-temperance" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "狂化记录留下了空白，班组无法立即确认损伤时刻。你写下仍能确认的记忆，没有把空白当作另一个人，复核却要多花钱。"
+effects = [{ stats = { "现金" = -24, "疲劳" = 6 } }]
+facts = []
+
+[[events.choices]]
+text = "背约无视停铃并挑衅众人继续试力"
+risk = "已承诺的边界将被主动破坏，关系与失控风险分别结算。"
+facts = [{ "tags" = ["挑衅", "违约"], "cluster" = "被缚者：落下的吊架", "position" = "主导", "scale" = "小群体", "contexts" = ["被缚者8：主动越界"] }]
+
+[events.choices.success]
+text = "你故意嘲弄围观者，邀请他们继续激怒自己。横梁震落木屑，原先约定的停铃已成了笑话。"
+effects = [{ "stats" = { "现金" = 48 }, "heat" = 5, "faction_trust" = { "faction-rose-temperance" = -4 } }]
+facts = []
+
+[[events.choices]]
+text = "把横梁交给已就位的支撑班组"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "已到场的接手者接受了完整交接，你支付必要费用后离开。此事没有提供新的扮演证据，也没有违背仍由你承担的约定。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+# 实践槽：角色边界；当日片段，四个选项共用题名对应的固定证据簇。
+[[events]]
+id = "chained-8-p2"
+title = "礼貌的嘲笑"
+text = "一场私下的耐力演示结束前，主持人故意读出你旧时的绰号。你已答应不追击离开白线的人，狂化却让退场者的背影格外刺眼。助手把记事本放在你面前，等你选择是否结束；场地还有能代为散场的守卫。"
+category = "实践"
+pathway = "chained"
+sequence = 8
+locations = []
+condition = { "pathways" = ["chained"], "sequence_at_most" = 8 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "承受讥笑并按白线收束狂化"
+cost = { "spirituality" = 2 }
+facts = [{ "tags" = ["克制欲望", "承受痛苦"], "cluster" = "被缚者：礼貌的嘲笑", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 40 }
+
+[events.choices.success]
+text = "你留在白线内，让力量缓慢退去。观众觉得不够尽兴，主持人仍得按约支付这场演示的费用。"
+effects = [{ "stats" = { "现金" = 0, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "观众没有散开，主持人拒付演示费。你停在白线以内收回力量，随后的头痛让你无法继续争辩。"
+effects = [{ "stats" = { "生命" = -5, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "对照记事本确认狂化前的决定"
+cost = { "cash" = 12 }
+check = { main = "察觉", sub = "意志", difficulty = 40 }
+facts = [{ "tags" = ["记录", "确认自我"], "cluster" = "被缚者：礼貌的嘲笑", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你指出现在的怒意没有改写之前的决定，留下可供复查的记录。助手依约停止了下一轮演示。"
+effects = [{ "stats" = { "现金" = -12, "疲劳" = 2 }, "faction_trust" = { "faction-rose-temperance" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "助手无法把记事本与现场喊声逐项对应。你仍确认白线约定属于狂化前的自己，另请见证者核实的费用由你支付。"
+effects = [{ stats = { "现金" = -24, "疲劳" = 6 } }]
+facts = []
+
+[[events.choices]]
+text = "背约跨线追人并挑衅其再次羞辱你"
+risk = "已承诺的边界将被主动破坏，关系与失控风险分别结算。"
+facts = [{ "tags" = ["挑衅", "违约"], "cluster" = "被缚者：礼貌的嘲笑", "position" = "主导", "scale" = "小群体", "contexts" = ["被缚者8：主动越界"] }]
+
+[events.choices.success]
+text = "你用更难听的话逼退场者回头，跨过了白线。短暂掌声盖住争执，守卫随后记录了你的身份。"
+effects = [{ "stats" = { "现金" = 48 }, "heat" = 5, "faction_trust" = { "faction-rose-temperance" = -4 } }]
+facts = []
+
+[[events.choices]]
+text = "请守卫按约散场并结清场租"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "已到场的接手者接受了完整交接，你支付必要费用后离开。此事没有提供新的扮演证据，也没有违背仍由你承担的约定。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+# 实践槽：承担后果；当日片段，四个选项共用题名对应的固定证据簇。
+[[events]]
+id = "chained-8-p3"
+title = "损坏的门框"
+text = "昨天狂化留下的裂缝已爬满门框。屋主来索赔时，听见你体内又响起急促的心跳。你答应今天交付修理款，却发现再爆发一次就能把他赶走。木匠拿着估价单等在旁边，允许你将余款登记成分期欠账。"
+category = "实践"
+pathway = "chained"
+sequence = 8
+locations = []
+condition = { "pathways" = ["chained"], "sequence_at_most" = 8 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "忍住再次爆发，承受修理的损失"
+cost = { "spirituality" = 2 }
+facts = [{ "tags" = ["克制欲望", "承受痛苦"], "cluster" = "被缚者：损坏的门框", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 40 }
+
+[events.choices.success]
+text = "你没有用力量结束争执，按估价交付修理款。木匠拆下裂木时，你终于听清自己的心跳正在放缓。"
+effects = [{ "stats" = { "现金" = -36, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "修理费比估价更高，屋主拒绝当日结清。你忍住再次狂化，继续承担差额，却要多付一次木匠上门费。"
+effects = [{ "stats" = { "生命" = -5, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "记录损伤与记忆并确认签名归属"
+cost = { "cash" = 12 }
+check = { main = "察觉", sub = "意志", difficulty = 40 }
+facts = [{ "tags" = ["记录", "确认自我"], "cluster" = "被缚者：损坏的门框", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你在修理单旁写下狂化时仍记得的片段，承认签名属于自己；屋主接受这份记录作为分期依据。"
+effects = [{ "stats" = { "现金" = -12, "疲劳" = 2 }, "faction_trust" = { "faction-rose-temperance" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "修理单与记忆相差一处，屋主拒绝签署分期。你保留自己的签名并写下缺口，只能先支付额外勘验费用。"
+effects = [{ stats = { "现金" = -24, "疲劳" = 6 } }]
+facts = []
+
+[[events.choices]]
+text = "撕毁还款约定并挑衅屋主来动手"
+risk = "已承诺的边界将被主动破坏，关系与失控风险分别结算。"
+facts = [{ "tags" = ["挑衅", "违约"], "cluster" = "被缚者：损坏的门框", "position" = "主导", "scale" = "小群体", "contexts" = ["被缚者8：主动越界"] }]
+
+[events.choices.success]
+text = "你故意把屋主激怒，再用狂化逼他后退。修理款暂时留在口袋，欠账与冲突却一起传到了街口。"
+effects = [{ "stats" = { "现金" = 48 }, "heat" = 5, "faction_trust" = { "faction-rose-temperance" = -4 } }]
+facts = []
+
+[[events.choices]]
+text = "由木匠接管修理并登记分期"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "已到场的接手者接受了完整交接，你支付必要费用后离开。此事没有提供新的扮演证据，也没有违背仍由你承担的约定。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+# 实践槽：日常应用；当日片段，四个选项共用题名对应的固定证据簇。
+[[events]]
+id = "chained-7-p1"
+title = "沟渠里的血味"
+text = "货场沟渠中有一只染上异常毒素的野犬，已经咬伤搬运工。你受托追踪它，并答应不伤害沿路的住户。血味把街边伤者也变成诱人的方向，医助在出口准备了隔离围栏。她可以接替追踪，只是需要雇人搬开杂物。"
+category = "实践"
+pathway = "chained"
+sequence = 7
+locations = []
+condition = { "pathways" = ["chained"], "sequence_at_most" = 7 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "追踪受染野犬并克制偏离猎物"
+cost = { "spirituality" = 3 }
+facts = [{ "tags" = ["狩猎", "克制欲望"], "cluster" = "被缚者：沟渠里的血味", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 40 }
+
+[events.choices.success]
+text = "你沿真实爪印逼近野犬，没有追向伤者。围栏合上时，委托人付了报酬，你的指尖还在发抖。"
+effects = [{ "stats" = { "现金" = 24, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "野犬从沟口钻走，你没有追向旁边受伤的人。转弯时擦破的肩膀仍在流血，医助要求你支付新的隔离费用。"
+effects = [{ "stats" = { "生命" = -5, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "记录嗜血反应并确认停手信号"
+cost = { "cash" = 12 }
+check = { main = "察觉", sub = "意志", difficulty = 40 }
+facts = [{ "tags" = ["记录", "确认自我"], "cluster" = "被缚者：沟渠里的血味", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你将每次偏离气味的冲动记在纸上，重新确认自己同意的边界；医助照记录调整了隔离路线。"
+effects = [{ "stats" = { "现金" = -12, "疲劳" = 2 }, "faction_trust" = { "faction-rose-temperance" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "气味记录不足以分辨两只病兽，医助要求重新查找。你记下嗜血偏移并确认停手信号，下一轮隔离费仍由你支付。"
+effects = [{ stats = { "现金" = -24, "疲劳" = 6 } }]
+facts = []
+
+[[events.choices]]
+text = "违约追逐住户并挑衅他们流血反抗"
+risk = "已承诺的边界将被主动破坏，关系与失控风险分别结算。"
+facts = [{ "tags" = ["挑衅", "违约"], "cluster" = "被缚者：沟渠里的血味", "position" = "主导", "scale" = "小群体", "contexts" = ["被缚者7：主动越界"] }]
+
+[events.choices.success]
+text = "你放弃约定的猎物，逼住户反抗来满足嗜血冲动。货场一片混乱，雇主取消了剩余护送委托。"
+effects = [{ "stats" = { "现金" = 48 }, "heat" = 5, "faction_trust" = { "faction-rose-temperance" = -4 } }]
+facts = []
+
+[[events.choices]]
+text = "支付搬运费交给医助继续围堵"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "已到场的接手者接受了完整交接，你支付必要费用后离开。此事没有提供新的扮演证据，也没有违背仍由你承担的约定。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+# 实践槽：角色边界；当日片段，四个选项共用题名对应的固定证据簇。
+[[events]]
+id = "chained-7-p2"
+title = "圆月的围墙"
+text = "月色将围墙照得发白，一只受诅咒的兽影反复扑向避难者。你承诺只追它到旧井边，不能跨入住屋。变长的指甲不断刮擦砖缝，屋内孩子的哭声混在猎物气味里。替班的武装守卫已经到场，等待你交出路线图。"
+category = "实践"
+pathway = "chained"
+sequence = 7
+locations = []
+condition = { "pathways" = ["chained"], "sequence_at_most" = 7 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "追猎兽影至界线并压住嗜血"
+cost = { "spirituality" = 3 }
+facts = [{ "tags" = ["狩猎", "克制欲望"], "cluster" = "被缚者：圆月的围墙", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 40 }
+
+[events.choices.success]
+text = "你追着兽影离开住屋，在旧井边停住。月色仍让肌肉疼痛，但守卫终于能把避难者转移出去。"
+effects = [{ "stats" = { "现金" = 0, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "兽影跃过旧井逃走，屋内哭声仍牵扯你的嗅觉。你停在约定界线，守卫接走避难者，却没能替你追回猎物。"
+effects = [{ "stats" = { "生命" = -5, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "写下月夜反应并重新确认姓名"
+cost = { "cash" = 12 }
+check = { main = "察觉", sub = "意志", difficulty = 40 }
+facts = [{ "tags" = ["记录", "确认自我"], "cluster" = "被缚者：圆月的围墙", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你核对纸上姓名与原先的护送决定，没有让狼形替你作答；守卫按标注接管了外围的追索。"
+effects = [{ "stats" = { "现金" = -12, "疲劳" = 2 }, "faction_trust" = { "faction-rose-temperance" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "月夜记录有一段无法对应守卫的钟点。你仍认出纸上的姓名，没有让狼形替换自己，另付费用请人核对路线。"
+effects = [{ stats = { "现金" = -24, "疲劳" = 6 } }]
+facts = []
+
+[[events.choices]]
+text = "背约跨入住屋并挑衅居民抵抗"
+risk = "已承诺的边界将被主动破坏，关系与失控风险分别结算。"
+facts = [{ "tags" = ["挑衅", "违约"], "cluster" = "被缚者：圆月的围墙", "position" = "主导", "scale" = "小群体", "contexts" = ["被缚者7：主动越界"] }]
+
+[events.choices.success]
+text = "你越过约定界线，逼居民拿起家具反抗。嗜血一度得到满足，恐惧却开始替代他们对你的信任。"
+effects = [{ "stats" = { "现金" = 48 }, "heat" = 5, "faction_trust" = { "faction-rose-temperance" = -4 } }]
+facts = []
+
+[[events.choices]]
+text = "交出路线图让到场守卫接手"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "已到场的接手者接受了完整交接，你支付必要费用后离开。此事没有提供新的扮演证据，也没有违背仍由你承担的约定。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+# 实践槽：承担后果；当日片段，四个选项共用题名对应的固定证据簇。
+[[events]]
+id = "chained-7-p3"
+title = "归途的爪印"
+text = "追猎结束后，诊所外留下两道不属于野兽的爪痕。一只逃散的病兽仍在仓后，医助请你完成先前答应的收尾。受伤者看见你的手就后退，冲动却催你追逐他们。普通捕兽人愿意接手，只需你说明危险和药费。"
+category = "实践"
+pathway = "chained"
+sequence = 7
+locations = []
+condition = { "pathways" = ["chained"], "sequence_at_most" = 7 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "继续追猎病兽并克制迁怒"
+cost = { "spirituality" = 3 }
+facts = [{ "tags" = ["狩猎", "克制欲望"], "cluster" = "被缚者：归途的爪印", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 40 }
+
+[events.choices.success]
+text = "你把冲动留给自己，沿病兽的踪迹完成收尾。捕兽人取走笼子时，没有再把爪痕当成可以忽略的事。"
+effects = [{ "stats" = { "现金" = -36, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "病兽从仓后逃进暗沟，你仍压住了追逐伤者的冲动。捕兽人接下下一班追索，诊所向你收取了额外消毒费。"
+effects = [{ "stats" = { "生命" = -5, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "记录爪痕来源并确认赔偿责任"
+cost = { "cash" = 12 }
+check = { main = "察觉", sub = "意志", difficulty = 40 }
+facts = [{ "tags" = ["记录", "确认自我"], "cluster" = "被缚者：归途的爪印", "position" = "主导", "scale" = "个人", "intensity" = "一般", "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你承认爪痕出自自己的狼形，把可能伤人的路线补进记录；医助接受了赔偿并继续看护伤者。"
+effects = [{ "stats" = { "现金" = -12, "疲劳" = 2 }, "faction_trust" = { "faction-rose-temperance" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "爪痕记录未能确定所有受损物，医助暂不接受结清。你承认狼形留下的选择属于自己，并承担下一次查验费用。"
+effects = [{ stats = { "现金" = -24, "疲劳" = 6 } }]
+facts = []
+
+[[events.choices]]
+text = "背约弃兽并挑衅伤者接受追逐"
+risk = "已承诺的边界将被主动破坏，关系与失控风险分别结算。"
+facts = [{ "tags" = ["挑衅", "违约"], "cluster" = "被缚者：归途的爪印", "position" = "主导", "scale" = "小群体", "contexts" = ["被缚者7：主动越界"] }]
+
+[events.choices.success]
+text = "你撕下警示纸，嘲弄伤者直到他们逃开。病兽仍在附近，诊所开始将你的名字列进危险告示。"
+effects = [{ "stats" = { "现金" = 48 }, "heat" = 5, "faction_trust" = { "faction-rose-temperance" = -4 } }]
+facts = []
+
+[[events.choices]]
+text = "交付药费并请捕兽人完成收尾"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "已到场的接手者接受了完整交接，你支付必要费用后离开。此事没有提供新的扮演证据，也没有违背仍由你承担的约定。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+# 实践槽：日常应用；当日片段，四个选项共用题名对应的固定证据簇。
+[[events]]
+id = "chained-6-p1"
+title = "诊所的冷廊"
+text = "诊所临时把伤员安置在走廊，血腥气从每条绷带渗出。你答应守住不稳的隔离门，等待医助完成换药。活尸的身体不怕撞击，饥饿却不断把伤员的呼吸变成邀请。门外已有替班守卫，你也可以支付加班费请他立刻接手。"
+category = "实践"
+pathway = "chained"
+sequence = 6
+locations = []
+condition = { "pathways" = ["chained"], "sequence_at_most" = 6 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "守住隔离门并克制血肉饥渴"
+cost = { "spirituality" = 4 }
+facts = [{ "tags" = ["守护", "克制欲望"], "cluster" = "被缚者：诊所的冷廊", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 40 }
+
+[events.choices.success]
+text = "隔离门终于被重新固定，你没有靠近敞开的绷带。医助留下值班费，并把下一班交给了别人。"
+effects = [{ "stats" = { "现金" = 24, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "隔离门的一片木板断裂，替班者及时补上。你没有靠近流血的伤员，却在压住门框时受伤，并需支付维修费。"
+effects = [{ "stats" = { "生命" = -5, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "观察饥饿变化并确认仍在值班"
+cost = { "cash" = 12 }
+check = { main = "察觉", sub = "意志", difficulty = 40 }
+facts = [{ "tags" = ["观察", "确认自我"], "cluster" = "被缚者：诊所的冷廊", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你分清饥饿与伤员需求，把自己仍在负责的时间记在门旁；医助据此提前安排了交接。"
+effects = [{ "stats" = { "现金" = -12, "疲劳" = 2 }, "faction_trust" = { "faction-rose-temperance" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "饥饿变化比预料更快，医助无法按原表安排替班。你已辨认自己的状态并承认仍在值班，追加照护费用仍要支付。"
+effects = [{ stats = { "现金" = -24, "疲劳" = 6 } }]
+facts = []
+
+[[events.choices]]
+text = "谎称需用鲜血治疗并违约索取"
+risk = "已承诺的边界将被主动破坏，关系与失控风险分别结算。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "被缚者：诊所的冷廊", "position" = "主导", "scale" = "小群体", "contexts" = ["被缚者6：主动越界"] }]
+
+[events.choices.success]
+text = "你把饥饿说成治疗需要，骗伤员交出鲜血。医助发现门已无人守护，立即终止了你的工作。"
+effects = [{ "stats" = { "现金" = 48 }, "heat" = 5, "faction_trust" = { "faction-rose-temperance" = -4 } }]
+facts = []
+
+[[events.choices]]
+text = "付费让到场守卫接替隔离门"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "已到场的接手者接受了完整交接，你支付必要费用后离开。此事没有提供新的扮演证据，也没有违背仍由你承担的约定。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+# 实践槽：角色边界；当日片段，四个选项共用题名对应的固定证据簇。
+[[events]]
+id = "chained-6-p2"
+title = "温热的酒杯"
+text = "街坊为答谢你昨夜的守护送来一杯温热饮料，杯边沾着厨师割伤手指的血。你已承诺今晚照看门外的两名伤者，饥饿却把微小血迹放大得难以忽略。医师在隔壁值夜，可以接替照护，但希望你先把经过讲明。"
+category = "实践"
+pathway = "chained"
+sequence = 6
+locations = []
+condition = { "pathways" = ["chained"], "sequence_at_most" = 6 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "继续守护伤者并压住嗜血"
+cost = { "spirituality" = 4 }
+facts = [{ "tags" = ["守护", "克制欲望"], "cluster" = "被缚者：温热的酒杯", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 40 }
+
+[events.choices.success]
+text = "你把酒杯放远，留在伤者看得见的地方。门外异响没有再接近，微薄酬劳压在已经冰冷的杯底。"
+effects = [{ "stats" = { "现金" = 0, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "门外异响最终惊动了伤者，医师前来接管。你压住血味带来的冲动，仍要为被打翻的用品赔付费用。"
+effects = [{ "stats" = { "生命" = -5, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "观察血味反应并确认个人界限"
+cost = { "cash" = 12 }
+check = { main = "察觉", sub = "意志", difficulty = 40 }
+facts = [{ "tags" = ["观察", "确认自我"], "cluster" = "被缚者：温热的酒杯", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你说清自己对血味的反应，重新确认照护承诺出自谁；医师接受坦白，安排了可行的替班。"
+effects = [{ "stats" = { "现金" = -12, "疲劳" = 2 }, "faction_trust" = { "faction-rose-temperance" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "医师没有相信你能继续值守，要求另找见证。你清楚饥饿没有替代自己的身份，交接却因此多了一笔查核费用。"
+effects = [{ stats = { "现金" = -24, "疲劳" = 6 } }]
+facts = []
+
+[[events.choices]]
+text = "谎称杯中无血并背约引伤者放血"
+risk = "已承诺的边界将被主动破坏，关系与失控风险分别结算。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "被缚者：温热的酒杯", "position" = "主导", "scale" = "小群体", "contexts" = ["被缚者6：主动越界"] }]
+
+[events.choices.success]
+text = "你把索取说成无害帮助，离开约定位置去诱骗伤者。街坊发现了血迹，再也不把酒杯递到你面前。"
+effects = [{ "stats" = { "现金" = 48 }, "heat" = 5, "faction_trust" = { "faction-rose-temperance" = -4 } }]
+facts = []
+
+[[events.choices]]
+text = "说明饥饿后请隔壁医师接班"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "已到场的接手者接受了完整交接，你支付必要费用后离开。此事没有提供新的扮演证据，也没有违背仍由你承担的约定。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+# 实践槽：承担后果；当日片段，四个选项共用题名对应的固定证据簇。
+[[events]]
+id = "chained-6-p3"
+title = "冻坏的花圃"
+text = "你此前用寒气拦住追兵，却把避难所门口的花圃冻成了黑色。园丁请你守着受损水管，直到修理队到来，这是昨夜已经答应的补偿。受伤的修理工在漏水处工作，温热血味不断逼近。门卫可以接班，条件是由你结清维修费。"
+category = "实践"
+pathway = "chained"
+sequence = 6
+locations = []
+condition = { "pathways" = ["chained"], "sequence_at_most" = 6 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "守护修理现场并克制血肉欲望"
+cost = { "spirituality" = 4 }
+facts = [{ "tags" = ["守护", "克制欲望"], "cluster" = "被缚者：冻坏的花圃", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 40 }
+
+[events.choices.success]
+text = "水管在你的看守下接回，寒气没有继续扩散。园丁收下赔款，把冻坏的植物一株株搬走。"
+effects = [{ "stats" = { "现金" = -36, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "水管再次破裂，修理队要求停工。你没有向受伤工人索取鲜血，寒水却让旧损伤扩大，维修账单也多了一项。"
+effects = [{ "stats" = { "生命" = -5, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "观察冻伤后果并确认补偿由自己承担"
+cost = { "cash" = 12 }
+check = { main = "察觉", sub = "意志", difficulty = 40 }
+facts = [{ "tags" = ["观察", "确认自我"], "cluster" = "被缚者：冻坏的花圃", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你核对寒气留下的界线，承认活尸身份不能消去自己的选择；修理队按记录确定了受损范围。"
+effects = [{ "stats" = { "现金" = -12, "疲劳" = 2 }, "faction_trust" = { "faction-rose-temperance" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "修理队无法据冰痕判清全部损失，园丁要求再查。你承认寒气与自己的选择有关，为补查支付了必要费用。"
+effects = [{ stats = { "现金" = -24, "疲劳" = 6 } }]
+facts = []
+
+[[events.choices]]
+text = "谎称冻害无关并背约夺走伤者口粮"
+risk = "已承诺的边界将被主动破坏，关系与失控风险分别结算。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "被缚者：冻坏的花圃", "position" = "主导", "scale" = "小群体", "contexts" = ["被缚者6：主动越界"] }]
+
+[events.choices.success]
+text = "你否认昨夜的寒气，趁争执抢走伤者口粮。水管依旧漏着，园丁将证词交给了街区守卫。"
+effects = [{ "stats" = { "现金" = 48 }, "heat" = 5, "faction_trust" = { "faction-rose-temperance" = -4 } }]
+facts = []
+
+[[events.choices]]
+text = "结清维修费后正式移交门卫"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "已到场的接手者接受了完整交接，你支付必要费用后离开。此事没有提供新的扮演证据，也没有违背仍由你承担的约定。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+# 实践槽：日常应用；当日片段，四个选项共用题名对应的固定证据簇。
+[[events]]
+id = "chained-5-p1"
+title = "柜台后的倒影"
+text = "店员自愿让你短暂附身，寻找被异常倒影吞掉的账页。你答应听见三次敲桌就退出，店员却在心里反复想起一段诱人的复仇。账页已露出一角，饥渴也开始索取更多。见证人备好了能隔开反光的布，可以安排另外一次尝试。"
+category = "实践"
+pathway = "chained"
+sequence = 5
+locations = []
+condition = { "pathways" = ["chained"], "sequence_at_most" = 5 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "听见敲桌即分离并克制吞噬"
+cost = { "spirituality" = 5 }
+facts = [{ "tags" = ["分离意识", "克制欲望"], "cluster" = "被缚者：柜台后的倒影", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+
+[events.choices.success]
+text = "你从店员的意识边缘退开，将复仇留给原来的主人。找回的账页已经发潮，店主仍支付了约定报酬。"
+effects = [{ "stats" = { "现金" = 24, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "账页沉进更深的倒影，你尝试退出时受到回响冲击。见证人协助分开载体，店员的记忆没有被你拿来补偿损失。"
+effects = [{ "stats" = { "生命" = -5, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "核对附身前记录并确认双方身份"
+cost = { "cash" = 12 }
+check = { main = "察觉", sub = "意志", difficulty = 40 }
+facts = [{ "tags" = ["记录", "确认自我"], "cluster" = "被缚者：柜台后的倒影", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你按记录区分了两个人的记忆，让店员逐条确认；见证人保管了账页的位置，准备新的安全尝试。"
+effects = [{ "stats" = { "现金" = -12, "疲劳" = 2 }, "faction_trust" = { "faction-rose-temperance" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "店员无法完整复述两段相似记忆，见证者暂停接触。你仍保留双方身份记录，后续辨认须另付封存与查验费用。"
+effects = [{ stats = { "现金" = -24, "疲劳" = 6 } }]
+facts = []
+
+[[events.choices]]
+text = "谎称无法退出并背约窥取隐私"
+risk = "已承诺的边界将被主动破坏，关系与失控风险分别结算。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "被缚者：柜台后的倒影", "position" = "主导", "scale" = "小群体", "contexts" = ["被缚者5：主动越界"] }]
+
+[events.choices.success]
+text = "你隐瞒仍可退出的路径，违背约定继续停留。店员清楚感到自己的记忆被翻动，从此拒绝你的接近。"
+effects = [{ "stats" = { "现金" = 48 }, "heat" = 5, "faction_trust" = { "faction-rose-temperance" = -4 } }]
+facts = []
+
+[[events.choices]]
+text = "请见证人遮住镜面并结束委托"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "已到场的接手者接受了完整交接，你支付必要费用后离开。此事没有提供新的扮演证据，也没有违背仍由你承担的约定。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+# 实践槽：角色边界；当日片段，四个选项共用题名对应的固定证据簇。
+[[events]]
+id = "chained-5-p2"
+title = "镜子里的请愿"
+text = "一名自愿提供身体的送信者正在镜前等候，信件要穿过危险的街口。你曾保证只借手指写下收件人名字，敲铃后立刻归还控制。接触时，他对仇人的恨意与你的怨念缠在一起。同行的普通信差愿意收钱改走另一条路。"
+category = "实践"
+pathway = "chained"
+sequence = 5
+locations = []
+condition = { "pathways" = ["chained"], "sequence_at_most" = 5 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "写下名字后分离并压住侵占"
+cost = { "spirituality" = 5 }
+facts = [{ "tags" = ["分离意识", "克制欲望"], "cluster" = "被缚者：镜子里的请愿", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+
+[events.choices.success]
+text = "你退回镜旁，没有把送信者的手变成复仇工具。信差接走信封，镜中两道影子终于重新分开。"
+effects = [{ "stats" = { "现金" = 0, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "借手写下的字被镜面抹去，你仍按约开始分离。同行者接走信封，残留怨念却让你付出更多灵性与修理费用。"
+effects = [{ "stats" = { "生命" = -5, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "记录怨念差异并确认自己的名字"
+cost = { "cash" = 12 }
+check = { main = "察觉", sub = "意志", difficulty = 40 }
+facts = [{ "tags" = ["记录", "确认自我"], "cluster" = "被缚者：镜子里的请愿", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你在附身前后的记录中分出两份恨意，重新署上自己的姓名；送信者听完说明后仍保留退出权。"
+effects = [{ "stats" = { "现金" = -12, "疲劳" = 2 }, "faction_trust" = { "faction-rose-temperance" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "送信者不认同你对两份恨意的划分，信件只能改道。你写下自己的姓名与可核实记忆，为见证复核支付了费用。"
+effects = [{ stats = { "现金" = -24, "疲劳" = 6 } }]
+facts = []
+
+[[events.choices]]
+text = "谎称铃声无效并违约强留体内"
+risk = "已承诺的边界将被主动破坏，关系与失控风险分别结算。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "被缚者：镜子里的请愿", "position" = "主导", "scale" = "小群体", "contexts" = ["被缚者5：主动越界"] }]
+
+[events.choices.success]
+text = "你借口铃声失效，夺走比约定更多的控制。送信者无法收回手指，同行者立刻去寻求外部帮助。"
+effects = [{ "stats" = { "现金" = 48 }, "heat" = 5, "faction_trust" = { "faction-rose-temperance" = -4 } }]
+facts = []
+
+[[events.choices]]
+text = "支付改道费用请普通信差送达"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "已到场的接手者接受了完整交接，你支付必要费用后离开。此事没有提供新的扮演证据，也没有违背仍由你承担的约定。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+# 实践槽：承担后果；当日片段，四个选项共用题名对应的固定证据簇。
+[[events]]
+id = "chained-5-p3"
+title = "回响的空屋"
+text = "上次救援留下的附身回响仍困扰屋主，你今天依约回来清理。屋主同意短暂接触，却要求绝不触碰亡妻的记忆。你靠近时，空屋里响起陌生人的哭声，吞噬的冲动随之增强。受托见证者带着遮镜布等候，可以协助你停止接触。"
+category = "实践"
+pathway = "chained"
+sequence = 5
+locations = []
+condition = { "pathways" = ["chained"], "sequence_at_most" = 5 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "尝试分离残响并克制窥食记忆"
+cost = { "spirituality" = 5 }
+facts = [{ "tags" = ["分离意识", "克制欲望"], "cluster" = "被缚者：回响的空屋", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+
+[events.choices.success]
+text = "你把自己留下的回响一点点剥离，保住了约定的界限。屋主仍会做梦，却终于愿意睡在自己的房间。"
+effects = [{ "stats" = { "现金" = -36, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "旧回响尚未消散，见证者只得暂时遮住镜面。你已分离自己的接触，没有窥食亡妻记忆，但需要另付一次封存费。"
+effects = [{ "stats" = { "生命" = -5, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "记录回响来源并确认责任主体"
+cost = { "cash" = 12 }
+check = { main = "察觉", sub = "意志", difficulty = 40 }
+facts = [{ "tags" = ["记录", "确认自我"], "cluster" = "被缚者：回响的空屋", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你区分先前留下的痕迹与亡妻的记忆，将自己的责任写入记录；见证者据此安排后续检查。"
+effects = [{ "stats" = { "现金" = -12, "疲劳" = 2 }, "faction_trust" = { "faction-rose-temperance" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "回响记录不足以解释空屋里的哭声，屋主要求外人介入。你仍区分自己的责任与亡妻记忆，另付钱维持现场隔离。"
+effects = [{ stats = { "现金" = -24, "疲劳" = 6 } }]
+facts = []
+
+[[events.choices]]
+text = "谎称必须吞噬记忆并违约侵占"
+risk = "已承诺的边界将被主动破坏，关系与失控风险分别结算。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "被缚者：回响的空屋", "position" = "主导", "scale" = "小群体", "contexts" = ["被缚者5：主动越界"] }]
+
+[events.choices.success]
+text = "你把吞噬说成唯一疗法，越过约定的边界。屋主的痛苦没有消失，见证者终止了与你的合作。"
+effects = [{ "stats" = { "现金" = 48 }, "heat" = 5, "faction_trust" = { "faction-rose-temperance" = -4 } }]
+facts = []
+
+[[events.choices]]
+text = "交出回响位置请见证者隔离"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "已到场的接手者接受了完整交接，你支付必要费用后离开。此事没有提供新的扮演证据，也没有违背仍由你承担的约定。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+# 实践槽：日常应用；当日片段，四个选项共用题名对应的固定证据簇。
+[[events]]
+id = "chained-4-p1"
+title = "安静的货架"
+text = "封存库里的器具同时震动，一位保管员自愿接受暂时物化以免伤及同事。你已经答应按第三次钟声解除，先前联结的诅咒却使你也感到疼痛。库内有可设定的机械触发器，外面另有封存组待命，能接管这次收容。"
+category = "实践"
+pathway = "chained"
+sequence = 4
+locations = []
+condition = { "pathways" = ["chained"], "sequence_at_most" = 4 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "承受联结疼痛并克制外泄冲动"
+cost = { "spirituality" = 6 }
+facts = [{ "tags" = ["承受痛苦", "克制欲望"], "cluster" = "被缚者：安静的货架", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+
+[events.choices.success]
+text = "你把冲动留在自己的容器里，等保管员恢复稳定。器具不再震动，封存组按约支付了处理费用。"
+effects = [{ "stats" = { "现金" = 24, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "保管员的颤动仍未止住，外面的封存组接走展柜。你压住外泄冲动，联结的疼痛却留下伤势，隔离用品也必须补购。"
+effects = [{ "stats" = { "生命" = -5, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "制定停止触发并实际执行测试"
+cost = { "cash" = 12 }
+check = { main = "察觉", sub = "意志", difficulty = 40 }
+facts = [{ "tags" = ["制定规则", "执行规则"], "cluster" = "被缚者：安静的货架", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你设定第三次钟声触发解除，随即执行一次完整试验。保管员确认可以退出，才同意继续封存。"
+effects = [{ "stats" = { "现金" = -12, "疲劳" = 2 }, "faction_trust" = { "faction-rose-temperance" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "停止装置未能在第三次钟声完全松开，你立即依规则执行备用解除。保管员由封存组接走，损坏的器具仍需你赔付。"
+effects = [{ stats = { "现金" = -24, "疲劳" = 6 } }]
+facts = []
+
+[[events.choices]]
+text = "谎称不能解除并背约永久扣留"
+risk = "已承诺的边界将被主动破坏，关系与失控风险分别结算。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "被缚者：安静的货架", "position" = "主导", "scale" = "小群体", "contexts" = ["被缚者4：主动越界"] }]
+
+[events.choices.success]
+text = "你掩去解除装置，谎称物化已经无法逆转。保管员被违约扣留，同事开始寻求能拆开容器的援手。"
+effects = [{ "stats" = { "现金" = 48 }, "heat" = 5, "faction_trust" = { "faction-rose-temperance" = -4 } }]
+facts = []
+
+[[events.choices]]
+text = "把保管员与触发器交给封存组"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "已到场的接手者接受了完整交接，你支付必要费用后离开。此事没有提供新的扮演证据，也没有违背仍由你承担的约定。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+# 实践槽：角色边界；当日片段，四个选项共用题名对应的固定证据簇。
+[[events]]
+id = "chained-4-p2"
+title = "不动的访客"
+text = "你以木偶姿态出席一场调停，预设的护卫装置能替你回应危险。双方已约定只阻挡持械者，不能拦住离席的人。被质疑的怒意在木纹间不断积累，一个调停者正准备起身。桌旁的书记愿意代管装置，条件是你公开停止方式。"
+category = "实践"
+pathway = "chained"
+sequence = 4
+locations = []
+condition = { "pathways" = ["chained"], "sequence_at_most" = 4 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "承受停动压迫并收束报复欲望"
+cost = { "spirituality" = 6 }
+facts = [{ "tags" = ["承受痛苦", "克制欲望"], "cluster" = "被缚者：不动的访客", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+
+[events.choices.success]
+text = "你没有让怒意越出木偶的边界，起身者顺利离开。调停因此还能继续，书记留下了一份完整记录。"
+effects = [{ "stats" = { "现金" = 0, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "护卫装置仍发出误报，书记只得提前休会。你在停动中收住报复欲望，承受木纹里的裂痛，还须支付本次场地费用。"
+effects = [{ "stats" = { "生命" = -5, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "明确离席边界并执行停止装置"
+cost = { "cash" = 12 }
+check = { main = "察觉", sub = "意志", difficulty = 40 }
+facts = [{ "tags" = ["制定规则", "执行规则"], "cluster" = "被缚者：不动的访客", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你将停止条件交给书记，亲自按约执行测试。没有人被迫留席，下一轮谈判也有了可核对的边界。"
+effects = [{ "stats" = { "现金" = -12, "疲劳" = 2 }, "faction_trust" = { "faction-rose-temperance" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "书记发现停止装置仍会拦住衣角，你按刚订立的边界执行断开。调停暂停，重制器具和场地的费用落在你的账上。"
+effects = [{ stats = { "现金" = -24, "疲劳" = 6 } }]
+facts = []
+
+[[events.choices]]
+text = "谎称离席触发危险并背约关门"
+risk = "已承诺的边界将被主动破坏，关系与失控风险分别结算。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "被缚者：不动的访客", "position" = "主导", "scale" = "小群体", "contexts" = ["被缚者4：主动越界"] }]
+
+[events.choices.success]
+text = "你用虚假的危险解释封住出口，撤销允许离席的约定。屋里的人仍坐着，眼神却已转成了敌意。"
+effects = [{ "stats" = { "现金" = 48 }, "heat" = 5, "faction_trust" = { "faction-rose-temperance" = -4 } }]
+facts = []
+
+[[events.choices]]
+text = "公开停止方式让书记接管装置"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "已到场的接手者接受了完整交接，你支付必要费用后离开。此事没有提供新的扮演证据，也没有违背仍由你承担的约定。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+# 实践槽：承担后果；当日片段，四个选项共用题名对应的固定证据簇。
+[[events]]
+id = "chained-4-p3"
+title = "被扯断的线"
+text = "昨日的防护木偶误伤了送货人，今天他带着医药账单来找你。你已答应停止旧触发条件并承担检查，身体却想缩回没有声音的物态。桌上的警戒线仍可能再动，另一位封存员能接走它，但要求你先支付受伤者的费用。"
+category = "实践"
+pathway = "chained"
+sequence = 4
+locations = []
+condition = { "pathways" = ["chained"], "sequence_at_most" = 4 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "承受账单与疼痛，克制逃入物态"
+cost = { "spirituality" = 6 }
+facts = [{ "tags" = ["承受痛苦", "克制欲望"], "cluster" = "被缚者：被扯断的线", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+
+[events.choices.success]
+text = "你留在现场承担检查，没有把愤怒转到送货人身上。账单被结清，断线的诅咒也终于不再寻找出口。"
+effects = [{ "stats" = { "现金" = -36, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "检查没有找出全部断线，封存员带走了装置。你留在现场承担疼痛与索赔，没有再把自己缩进无人回应的物态。"
+effects = [{ "stats" = { "生命" = -5, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "制定新的停止边界并拆除旧触发"
+cost = { "cash" = 12 }
+check = { main = "察觉", sub = "意志", difficulty = 40 }
+facts = [{ "tags" = ["制定规则", "执行规则"], "cluster" = "被缚者：被扯断的线", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你按写下的规则关闭旧装置，再逐项验证停止条件。送货人看着断线被装箱，收下了赔偿凭单。"
+effects = [{ "stats" = { "现金" = -12, "疲劳" = 2 }, "faction_trust" = { "faction-rose-temperance" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "新停止规则未能覆盖另一处暗线，你依规则拆掉旧触发并停用装置。封存员接走残件，追加查验与运输费用仍须支付。"
+effects = [{ stats = { "现金" = -24, "疲劳" = 6 } }]
+facts = []
+
+[[events.choices]]
+text = "谎称木偶自行行动并背约拒绝停机"
+risk = "已承诺的边界将被主动破坏，关系与失控风险分别结算。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "被缚者：被扯断的线", "position" = "主导", "scale" = "小群体", "contexts" = ["被缚者4：主动越界"] }]
+
+[events.choices.success]
+text = "你将自己的设置说成木偶的意志，拒绝履行停机约定。警戒线又抬了一次头，封存员记下全部证词。"
+effects = [{ "stats" = { "现金" = 48 }, "heat" = 5, "faction_trust" = { "faction-rose-temperance" = -4 } }]
+facts = []
+
+[[events.choices]]
+text = "支付医药费并将装置交给封存员"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "已到场的接手者接受了完整交接，你支付必要费用后离开。此事没有提供新的扮演证据，也没有违背仍由你承担的约定。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+# 实践槽：日常应用；当日片段，四个选项共用题名对应的固定证据簇。
+[[events]]
+id = "chained-3-p1"
+title = "门外的敲击"
+text = "受你庇护的仓库里藏着一名证人，你已答应不公开他的身份。外面的追索者不断敲门，知道你习惯沉默，故意用家人的称呼激怒你。木匣中有经过核对的诅咒媒介，书记能理解你的手势，也愿意付出时间把证人转移出去。"
+category = "实践"
+pathway = "chained"
+sequence = 3
+locations = []
+condition = { "pathways" = ["chained"], "sequence_at_most" = 3 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "守住证人秘密并展示无声威慑"
+cost = { "spirituality" = 7 }
+facts = [{ "tags" = ["保守秘密", "威慑"], "cluster" = "被缚者：门外的敲击", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+
+[events.choices.success]
+text = "你让诅咒停在门外的媒介上，没有交出证人姓名。敲击终于停止，书记依约将证人送往安全的房间。"
+effects = [{ "stats" = { "现金" = 24, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "追索者没有被媒介的变化吓退，书记只得转移证人。你没有交出姓名，门外碎片却伤了自己，还需添付新的护送费。"
+effects = [{ "stats" = { "生命" = -5, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "记录手势含义并确认表达属于自己"
+cost = { "cash" = 12 }
+check = { main = "察觉", sub = "意志", difficulty = 40 }
+facts = [{ "tags" = ["记录", "确认自我"], "cluster" = "被缚者：门外的敲击", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你纠正书记对一个手势的误读，将真实意思写在纸上。证人看见完整记录后，选择继续接受这次庇护。"
+effects = [{ "stats" = { "现金" = -12, "疲劳" = 2 }, "faction_trust" = { "faction-rose-temperance" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "书记仍误读一个手势，你记录了差异并明确自己的意思。证人暂不愿继续留下，只能支付费用安排额外的独立见证。"
+effects = [{ stats = { "现金" = -24, "疲劳" = 6 } }]
+facts = []
+
+[[events.choices]]
+text = "背约揭露证人姓名来发泄愤怒"
+risk = "已承诺的边界将被主动破坏，关系与失控风险分别结算。"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "被缚者：门外的敲击", "position" = "主导", "scale" = "小群体", "contexts" = ["被缚者3：主动越界"] }]
+
+[events.choices.success]
+text = "你将证人的名字写给追索者，用泄密回答挑衅。门外安静了，仓库里的人却再也无法安心留下。"
+effects = [{ "stats" = { "现金" = 48 }, "heat" = 5, "faction_trust" = { "faction-rose-temperance" = -4 } }]
+facts = []
+
+[[events.choices]]
+text = "请书记按约转移证人并封闭仓门"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "已到场的接手者接受了完整交接，你支付必要费用后离开。此事没有提供新的扮演证据，也没有违背仍由你承担的约定。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+# 实践槽：角色边界；当日片段，四个选项共用题名对应的固定证据簇。
+[[events]]
+id = "chained-3-p2"
+title = "代言人的空白"
+text = "代言人把你的一个眼神解释成惩罚命令，厅里顿时安静下来。你此前答应保守一位求助者的隐情，来客却拿它逼你开口。无声诅咒已在媒介上蓄起，另一个见证者愿意主持休会，等所有人重新核对手势的意思。"
+category = "实践"
+pathway = "chained"
+sequence = 3
+locations = []
+condition = { "pathways" = ["chained"], "sequence_at_most" = 3 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "保守求助者隐情并作有限威慑"
+cost = { "spirituality" = 7 }
+facts = [{ "tags" = ["保守秘密", "威慑"], "cluster" = "被缚者：代言人的空白", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+
+[events.choices.success]
+text = "你只让来客看见媒介的变化，没有用秘密换取沉默。厅里的威胁暂时收敛，求助者仍能自行离开。"
+effects = [{ "stats" = { "现金" = 0, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "来客识破了媒介的边界，仍不肯退让。你守住求助者隐情并维持威慑，见证人最后决定休会，损耗由你承担。"
+effects = [{ "stats" = { "生命" = -5, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "记录代言偏差并确认原本意思"
+cost = { "cash" = 12 }
+check = { main = "察觉", sub = "意志", difficulty = 40 }
+facts = [{ "tags" = ["记录", "确认自我"], "cluster" = "被缚者：代言人的空白", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你写下自己原来的意思，让代言人当众订正。人们不再把每次停顿都当成惩罚命令，会议得以休止。"
+effects = [{ "stats" = { "现金" = -12, "疲劳" = 2 }, "faction_trust" = { "faction-rose-temperance" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "代言人不接受订正，会议只好暂停。你记录了原本意思并确认由自己负责，后续请另一位见证者需另付费用。"
+effects = [{ stats = { "现金" = -24, "疲劳" = 6 } }]
+facts = []
+
+[[events.choices]]
+text = "背约公开隐情并责怪代言人误读"
+risk = "已承诺的边界将被主动破坏，关系与失控风险分别结算。"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "被缚者：代言人的空白", "position" = "主导", "scale" = "小群体", "contexts" = ["被缚者3：主动越界"] }]
+
+[events.choices.success]
+text = "你主动写出受托保密的内容，再把后果推给代言人。求助者收起文件，厅里的信任随之断裂。"
+effects = [{ "stats" = { "现金" = 48 }, "heat" = 5, "faction_trust" = { "faction-rose-temperance" = -4 } }]
+facts = []
+
+[[events.choices]]
+text = "接受见证者休会并重新核对手势"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "已到场的接手者接受了完整交接，你支付必要费用后离开。此事没有提供新的扮演证据，也没有违背仍由你承担的约定。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+# 实践槽：承担后果；当日片段，四个选项共用题名对应的固定证据簇。
+[[events]]
+id = "chained-3-p3"
+title = "未落下的判词"
+text = "一个被你诅咒的追索者来求暂停，他愿意交出指使者，却要求保密。你已经接受条件，受害人的家属仍在门外索要公开说法。诅咒媒介不断发出细响，催促你直接让所有人闭嘴。独立书记愿意保管证词，继续处理这项承诺。"
+category = "实践"
+pathway = "chained"
+sequence = 3
+locations = []
+condition = { "pathways" = ["chained"], "sequence_at_most" = 3 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "保守已接纳的秘密并限定威慑"
+cost = { "spirituality" = 7 }
+facts = [{ "tags" = ["保守秘密", "威慑"], "cluster" = "被缚者：未落下的判词", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+
+[events.choices.success]
+text = "你没有把家属当成诅咒对象，只令追索者看清违背交换的后果。证词被封存，暂停条件也被如实记录。"
+effects = [{ "stats" = { "现金" = -36, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "追索者拒绝按时补交证词，家属继续敲门。你没有泄露受托信息，只能让书记接管交涉，并承担新的保管费用。"
+effects = [{ "stats" = { "生命" = -5, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "记录自己的承诺并纠正代言解释"
+cost = { "cash" = 12 }
+check = { main = "察觉", sub = "意志", difficulty = 40 }
+facts = [{ "tags" = ["记录", "确认自我"], "cluster" = "被缚者：未落下的判词", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你核对代言人替你说出的每句话，确认保密承诺仍属于自己；书记据此安排了下一次正式对证。"
+effects = [{ "stats" = { "现金" = -12, "疲劳" = 2 }, "faction_trust" = { "faction-rose-temperance" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "书记发现旧承诺与代言记录有冲突，暂不签字。你写清自己的真实意思并保留原约责任，为再次对证支付了查核费。"
+effects = [{ stats = { "现金" = -24, "疲劳" = 6 } }]
+facts = []
+
+[[events.choices]]
+text = "背约揭露供词让双方自行报复"
+risk = "已承诺的边界将被主动破坏，关系与失控风险分别结算。"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "被缚者：未落下的判词", "position" = "主导", "scale" = "小群体", "contexts" = ["被缚者3：主动越界"] }]
+
+[events.choices.success]
+text = "你把受托供词贴在门口，任由愤怒寻找目标。诅咒暂时安静，书记却拒绝继续认可你的任何口头安排。"
+effects = [{ "stats" = { "现金" = 48 }, "heat" = 5, "faction_trust" = { "faction-rose-temperance" = -4 } }]
+facts = []
+
+[[events.choices]]
+text = "将证词与条件正式移交书记"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "已到场的接手者接受了完整交接，你支付必要费用后离开。此事没有提供新的扮演证据，也没有违背仍由你承担的约定。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+# 实践槽：日常应用；当日片段，四个选项共用题名对应的固定证据簇。
+[[events]]
+id = "chained-2-p1"
+title = "古宅的来访者"
+text = "你寄居的古宅今天需要修补屋顶，工人已按约遮住可见的诅咒花纹。凭依物的裂纹却随着脚步变热，引诱你把不适推到访客身上。你承诺保持安全界限，管理员也备好了隔离帷幕，可以由你出资让工人暂时撤离。"
+category = "实践"
+pathway = "chained"
+sequence = 2
+locations = []
+condition = { "pathways" = ["chained"], "sequence_at_most" = 2 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "承受凭依刺痛并收束诅咒外溢"
+cost = { "spirituality" = 8 }
+facts = [{ "tags" = ["承受痛苦", "克制欲望"], "cluster" = "被缚者：古宅的来访者", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+
+[events.choices.success]
+text = "你把刺痛留在凭依物周围，工人完成了紧急支撑。管理员按约结清工费，宅内没有新增受诅咒的访客。"
+effects = [{ "stats" = { "现金" = 24, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "屋顶的支撑再次错位，工人被迫停工。你把诅咒留在凭依物附近，裂纹刺痛却进一步加重，停工损失仍需支付。"
+effects = [{ "stats" = { "生命" = -5, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "调查裂纹来源并记录居所变化"
+cost = { "cash" = 12 }
+check = { main = "察觉", sub = "意志", difficulty = 40 }
+facts = [{ "tags" = ["调查", "记录"], "cluster" = "被缚者：古宅的来访者", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你核查旧修缮记录与裂纹位置，留下可复查的来源说明。管理员据此调整路线，避免再次经过危险花纹。"
+effects = [{ "stats" = { "现金" = -12, "疲劳" = 2 }, "faction_trust" = { "faction-rose-temperance" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "旧修缮记录缺了一页，裂纹的年代仍无法确定。你记下已查明的来源与缺口，请档案员继续追索并支付费用。"
+effects = [{ stats = { "现金" = -24, "疲劳" = 6 } }]
+facts = []
+
+[[events.choices]]
+text = "谎称花纹无害并背约撤去遮挡"
+risk = "已承诺的边界将被主动破坏，关系与失控风险分别结算。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "被缚者：古宅的来访者", "position" = "主导", "scale" = "小群体", "contexts" = ["被缚者2：主动越界"] }]
+
+[events.choices.success]
+text = "你用安全承诺诱工人靠近，又撤去已经约定的遮挡。屋顶暂时修好，受害者却带走了无法忽视的诅咒。"
+effects = [{ "stats" = { "现金" = 48 }, "heat" = 5, "faction_trust" = { "faction-rose-temperance" = -4 } }]
+facts = []
+
+[[events.choices]]
+text = "支付停工费用并让管理员封场"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "已到场的接手者接受了完整交接，你支付必要费用后离开。此事没有提供新的扮演证据，也没有违背仍由你承担的约定。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+# 实践槽：角色边界；当日片段，四个选项共用题名对应的固定证据簇。
+[[events]]
+id = "chained-2-p2"
+title = "搬迁的箱子"
+text = "市政修路要求古宅腾出一间房，搬运者已经把你的凭依物装进箱中。你同意迁移，但要求全程保留屏障；如今狭窄箱体让欲望和恶意一同膨胀。档案员带来旧居所的登记册，另一支封存队愿意按原约接管运输。"
+category = "实践"
+pathway = "chained"
+sequence = 2
+locations = []
+condition = { "pathways" = ["chained"], "sequence_at_most" = 2 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "忍受箱体束缚并克制侵染搬运者"
+cost = { "spirituality" = 8 }
+facts = [{ "tags" = ["承受痛苦", "克制欲望"], "cluster" = "被缚者：搬迁的箱子", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+
+[events.choices.success]
+text = "你承受狭窄空间带来的恶意，没有把它交给搬运者。箱子平稳到达临时居所，屏障仍然保持完整。"
+effects = [{ "stats" = { "现金" = 0, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "运输箱在门槛上受损，封存队立刻接管。你没有侵染搬运者，但收束恶意带来的冲击留下裂伤，还须重制箱体。"
+effects = [{ "stats" = { "生命" = -5, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "调查迁移链并记录凭依的来处"
+cost = { "cash" = 12 }
+check = { main = "察觉", sub = "意志", difficulty = 40 }
+facts = [{ "tags" = ["调查", "记录"], "cluster" = "被缚者：搬迁的箱子", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你核对旧登记与箱号，记下每次换手的时间。档案员找到一处错漏，及时让运输队改走可用路线。"
+effects = [{ "stats" = { "现金" = -12, "疲劳" = 2 }, "faction_trust" = { "faction-rose-temperance" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "箱号与登记有一处无法对上，运输只能暂缓。你完成实际核查并记录每次换手，另付费用维持临时居所的隔离。"
+effects = [{ stats = { "现金" = -24, "疲劳" = 6 } }]
+facts = []
+
+[[events.choices]]
+text = "谎称屏障妨碍呼吸并背约诱其拆除"
+risk = "已承诺的边界将被主动破坏，关系与失控风险分别结算。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "被缚者：搬迁的箱子", "position" = "主导", "scale" = "小群体", "contexts" = ["被缚者2：主动越界"] }]
+
+[events.choices.success]
+text = "你骗搬运者打开屏障，把积累的恶意推向他们。运输费虽省了，临时居所却被列为需要隔离的污染点。"
+effects = [{ "stats" = { "现金" = 48 }, "heat" = 5, "faction_trust" = { "faction-rose-temperance" = -4 } }]
+facts = []
+
+[[events.choices]]
+text = "按原约付费委托封存队运输"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "已到场的接手者接受了完整交接，你支付必要费用后离开。此事没有提供新的扮演证据，也没有违背仍由你承担的约定。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+# 实践槽：承担后果；当日片段，四个选项共用题名对应的固定证据簇。
+[[events]]
+id = "chained-2-p3"
+title = "旧咒的索赔者"
+text = "一位居民带着祖辈留下的旧物来到居所门前，旧物的诅咒与你的凭依有同样花纹。你已同意核查并保持隔离，来人却要求立刻赔偿。恶意沿门缝寻找出口，档案员提供了封存柜，也能接手调查，只需你承担真实的查档费用。"
+category = "实践"
+pathway = "chained"
+sequence = 2
+locations = []
+condition = { "pathways" = ["chained"], "sequence_at_most" = 2 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "承受旧咒牵引并克制报复索赔者"
+cost = { "spirituality" = 8 }
+facts = [{ "tags" = ["承受痛苦", "克制欲望"], "cluster" = "被缚者：旧咒的索赔者", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+
+[events.choices.success]
+text = "你没有把争执变成另一道诅咒，支付了临时安置费用。居民留下一份证词，仍保有继续追究的权利。"
+effects = [{ "stats" = { "现金" = -36, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "旧咒没有因你的压制停止牵引，来人仍要继续索赔。你克制报复并承受反噬，另付费用请档案员安置旧物。"
+effects = [{ "stats" = { "生命" = -5, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "调查旧物来源并记录真实关联"
+cost = { "cash" = 12 }
+check = { main = "察觉", sub = "意志", difficulty = 40 }
+facts = [{ "tags" = ["调查", "记录"], "cluster" = "被缚者：旧咒的索赔者", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你循花纹与账册核查旧咒，标明已经证实和仍未证实的部分。档案员接过记录，开始追索原来的容器。"
+effects = [{ "stats" = { "现金" = -12, "疲劳" = 2 }, "faction_trust" = { "faction-rose-temperance" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "旧账没有交代关键一年的持有人，你无法给出完整结论。已经核对的关联仍被记下，居民要求的补查费用由你承担。"
+effects = [{ stats = { "现金" = -24, "疲劳" = 6 } }]
+facts = []
+
+[[events.choices]]
+text = "谎称旧物安全并背约让来人带回"
+risk = "已承诺的边界将被主动破坏，关系与失控风险分别结算。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "被缚者：旧咒的索赔者", "position" = "主导", "scale" = "小群体", "contexts" = ["被缚者2：主动越界"] }]
+
+[events.choices.success]
+text = "你明知旧咒还在，却用无害保证赶走来人。节省的费用很快变成新的隔离支出，邻里不再相信门前告示。"
+effects = [{ "stats" = { "现金" = 48 }, "heat" = 5, "faction_trust" = { "faction-rose-temperance" = -4 } }]
+facts = []
+
+[[events.choices]]
+text = "支付查档费并把旧物正式封存"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "已到场的接手者接受了完整交接，你支付必要费用后离开。此事没有提供新的扮演证据，也没有违背仍由你承担的约定。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+# 实践槽：日常应用；当日片段，四个选项共用题名对应的固定证据簇。
+[[events]]
+id = "chained-1-p1"
+title = "黑潮边的哨所"
+text = "边境哨所请求你压住不断变异的灵性，士兵已经按约退到石线之外。黑色潮水在你脚边凝结，顺着呼吸便能进入他们体内。你承诺留下返回通道，一位老联络员仍用旧名呼唤你。驻守的封存队可以接手，只需另付撤离费用。"
+category = "实践"
+pathway = "chained"
+sequence = 1
+locations = []
+condition = { "pathways" = ["chained"], "sequence_at_most" = 1 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "承受黑潮反噬并限制欲望扩散"
+cost = { "spirituality" = 9 }
+facts = [{ "tags" = ["承受痛苦", "克制欲望"], "cluster" = "被缚者：黑潮边的哨所", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+
+[events.choices.success]
+text = "你把变异限制在废弃壕沟，承受回冲的灵性。士兵沿保留的通道离开，哨所仍需要后续修复。"
+effects = [{ "stats" = { "现金" = 24, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "黑潮再次冲撞壕沟，封存队改走备用出口。你没有将疯狂推向士兵，回冲却伤及自身，哨所还需要额外撤离费用。"
+effects = [{ "stats" = { "生命" = -5, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "回应旧名并履行保留通道的约定"
+cost = { "cash" = 12 }
+check = { main = "察觉", sub = "意志", difficulty = 40 }
+facts = [{ "tags" = ["确认自我", "履约"], "cluster" = "被缚者：黑潮边的哨所", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你确认联络员叫的是自己，逐一履行先前答应的放行条件。最后一队士兵退过石线，留下可核实的交接单。"
+effects = [{ "stats" = { "现金" = -12, "疲劳" = 2 }, "faction_trust" = { "faction-rose-temperance" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "返回通道按约开放，部分士兵却仍不敢通行。你回应旧名并兑现了放行，联络员另请护送者，所需费用由你补足。"
+effects = [{ stats = { "现金" = -24, "疲劳" = 6 } }]
+facts = []
+
+[[events.choices]]
+text = "谎称转化能护命并背约封死出口"
+risk = "已承诺的边界将被主动破坏，关系与失控风险分别结算。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "被缚者：黑潮边的哨所", "position" = "主导", "scale" = "小群体", "contexts" = ["被缚者1：主动越界"] }]
+
+[events.choices.success]
+text = "你用保护的许诺诱士兵靠近，随后关闭出口。短时异种很快被疯狂吞没，驻军将你的呼唤列为危险信号。"
+effects = [{ "stats" = { "现金" = 48 }, "heat" = 5, "faction_trust" = { "faction-rose-temperance" = -4 } }]
+facts = []
+
+[[events.choices]]
+text = "支付撤离费用让封存队接管"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "已到场的接手者接受了完整交接，你支付必要费用后离开。此事没有提供新的扮演证据，也没有违背仍由你承担的约定。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+# 实践槽：角色边界；当日片段，四个选项共用题名对应的固定证据簇。
+[[events]]
+id = "chained-1-p2"
+title = "讨要神迹的村庄"
+text = "村中使者请求你把所有人变成不会害怕的异种。他们只见过你阻止灾祸，还不知道短暂转化的终点。你已答应保障拒绝者离开，广场却不断响起要求展示力量的喊声。旧识拿来最初的约定，地方守卫也能接管疏散。"
+category = "实践"
+pathway = "chained"
+sequence = 1
+locations = []
+condition = { "pathways" = ["chained"], "sequence_at_most" = 1 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "承受诱惑与反噬，克制群体转化"
+cost = { "spirituality" = 9 }
+facts = [{ "tags" = ["承受痛苦", "克制欲望"], "cluster" = "被缚者：讨要神迹的村庄", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+
+[events.choices.success]
+text = "你没有让呼声替自己决定异化的范围，黑色灵性被压回边界。人群失望地散开，却仍然能保留原来的生活。"
+effects = [{ "stats" = { "现金" = 0, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "广场上的呼声变成责骂，守卫提前结束集会。你没有顺从诱惑转化人群，压回的黑色灵性留下伤势与新的安置支出。"
+effects = [{ "stats" = { "生命" = -5, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "确认旧日签名并履行拒绝者的退路"
+cost = { "cash" = 12 }
+check = { main = "察觉", sub = "意志", difficulty = 40 }
+facts = [{ "tags" = ["确认自我", "履约"], "cluster" = "被缚者：讨要神迹的村庄", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你认出约定上的名字，依次放行拒绝参与的人。旧识把交接记清，留下的村民也终于听见了转化的代价。"
+effects = [{ "stats" = { "现金" = -12, "疲劳" = 2 }, "faction_trust" = { "faction-rose-temperance" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "拒绝者已依约放行，留下的村民仍怀疑你的身份。你承认签名仍属自己，只能另付费用让守卫继续处理广场上的争执。"
+effects = [{ stats = { "现金" = -24, "疲劳" = 6 } }]
+facts = []
+
+[[events.choices]]
+text = "谎称异化永久无害并背约阻人离开"
+risk = "已承诺的边界将被主动破坏，关系与失控风险分别结算。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "被缚者：讨要神迹的村庄", "position" = "主导", "scale" = "小群体", "contexts" = ["被缚者1：主动越界"] }]
+
+[events.choices.success]
+text = "你把短暂变异说成永恒庇护，撤去答应的退路。村庄一时服从，随后的疯狂却让承诺变成了追索你的证据。"
+effects = [{ "stats" = { "现金" = 48 }, "heat" = 5, "faction_trust" = { "faction-rose-temperance" = -4 } }]
+facts = []
+
+[[events.choices]]
+text = "把真实风险交给守卫并协助散场"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "已到场的接手者接受了完整交接，你支付必要费用后离开。此事没有提供新的扮演证据，也没有违背仍由你承担的约定。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+# 实践槽：承担后果；当日片段，四个选项共用题名对应的固定证据簇。
+[[events]]
+id = "chained-1-p3"
+title = "仍写着旧名的信"
+text = "灾后名单上有一封写着你旧名的信，寄信人要求你履行归还遗物的承诺。遗物正卡在一片被你冻结的灵性里，取出它会让诅咒再次回冲。外来低语劝你把写信者也变成无声的异种，独立保管员则愿意收取费用承担安全交付。"
+category = "实践"
+pathway = "chained"
+sequence = 1
+locations = []
+condition = { "pathways" = ["chained"], "sequence_at_most" = 1 }
+weight = 10
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "承受诅咒回冲并克制迁怒冲动"
+cost = { "spirituality" = 9 }
+facts = [{ "tags" = ["承受痛苦", "克制欲望"], "cluster" = "被缚者：仍写着旧名的信", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+
+[events.choices.success]
+text = "你把反噬限制在自己与遗物之间，没有追索写信者。遗物终于能够交付，身体里的低语却仍需继续压制。"
+effects = [{ "stats" = { "现金" = -36, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "遗物仍卡在变异灵性深处，保管员无法当日交付。你没有迁怒写信者，诅咒回冲的伤势与查核费用却要继续承担。"
+effects = [{ "stats" = { "生命" = -5, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "确认旧名仍属自己并履行归还"
+cost = { "cash" = 12 }
+check = { main = "察觉", sub = "意志", difficulty = 40 }
+facts = [{ "tags" = ["确认自我", "履约"], "cluster" = "被缚者：仍写着旧名的信", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "凡人" }]
+
+[events.choices.success]
+text = "你按原约把遗物交给寄信人，明确旧名与此刻主体相同。保管员记录了完整交付，没有索取额外的崇拜。"
+effects = [{ "stats" = { "现金" = -12, "疲劳" = 2 }, "faction_trust" = { "faction-rose-temperance" = 1 } }]
+facts = []
+
+[events.choices.failure]
+text = "你按约交出了遗物，寄信人却质疑保管记录不全。你确认旧名和当前主体相同，又支付费用请见证人复核交付过程。"
+effects = [{ stats = { "现金" = -24, "疲劳" = 6 } }]
+facts = []
+
+[[events.choices]]
+text = "谎称遗物已毁并背约将其据为己有"
+risk = "已承诺的边界将被主动破坏，关系与失控风险分别结算。"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "被缚者：仍写着旧名的信", "position" = "主导", "scale" = "小群体", "contexts" = ["被缚者1：主动越界"] }]
+
+[events.choices.success]
+text = "你把仍在手中的遗物说成灰烬，以神孽的称谓否认旧约。保管员留下反证，寄信者不再回应你的解释。"
+effects = [{ "stats" = { "现金" = 48 }, "heat" = 5, "faction_trust" = { "faction-rose-temperance" = -4 } }]
+facts = []
+
+[[events.choices]]
+text = "支付费用委托保管员完成交付"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "已到场的接手者接受了完整交接，你支付必要费用后离开。此事没有提供新的扮演证据，也没有违背仍由你承担的约定。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+
+
+[[materials]]
+id = "chained-9-main"
+name = "静默石与拟人血源合装"
+role = "主材料"
+description = "配方原料名据作者补充转载，中文译名待核。每件为一份对应序列组成；九八合装的两部分合成一份，不各计一份。包装、净化与具名保管为原创游戏化。"
+pathway = "chained"
+sequence = 9
+price_pence = 0
+shelf_life_days = 0
+tradable = true
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-rose-temperance" }]
+
+[[materials]]
+id = "chained-8-main"
+name = "变形怪脑与食人犬舌合装"
+role = "主材料"
+description = "配方原料名据作者补充转载，中文译名待核。每件为一份对应序列组成；九八合装的两部分合成一份，不各计一份。包装、净化与具名保管为原创游戏化。"
+pathway = "chained"
+sequence = 8
+price_pence = 0
+shelf_life_days = 0
+tradable = true
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-rose-temperance" }]
+
+[[materials]]
+id = "chained-7-main"
+name = "狼人的毒牙"
+role = "主材料"
+description = "配方原料名据作者补充转载，中文译名待核。每件为一份对应序列组成；九八合装的两部分合成一份，不各计一份。包装、净化与具名保管为原创游戏化。"
+pathway = "chained"
+sequence = 7
+price_pence = 0
+shelf_life_days = 0
+tradable = true
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-rose-temperance" }]
+
+[[materials]]
+id = "chained-6-main"
+name = "活尸的心脏"
+role = "主材料"
+description = "配方原料名据作者补充转载，中文译名待核。每件为一份对应序列组成；九八合装的两部分合成一份，不各计一份。包装、净化与具名保管为原创游戏化。"
+pathway = "chained"
+sequence = 6
+price_pence = 0
+shelf_life_days = 0
+tradable = true
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-rose-temperance" }]
+
+[[materials]]
+id = "chained-5-main"
+name = "怨魂的意识晶石"
+role = "主材料"
+description = "配方原料名据作者补充转载，中文译名待核。每件为一份对应序列组成；九八合装的两部分合成一份，不各计一份。包装、净化与具名保管为原创游戏化。"
+pathway = "chained"
+sequence = 5
+price_pence = 0
+shelf_life_days = 0
+tradable = true
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-rose-temperance" }]
+
+[[materials]]
+id = "chained-4-main"
+name = "木偶的眼睛"
+role = "主材料"
+description = "原创封存物「雨棺双眼」，原属已死亡的木偶伊蕾娜·沃斯；由南大陆雨棺陵寝保管。每件为一份对应序列组成；九八合装的两部分合成一份，不各计一份。包装、净化与具名保管为原创游戏化。"
+pathway = "chained"
+sequence = 4
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "chained-4-search" }, { "kind" = "死亡回收", "target" = "chained-4-recover" }]
+
+[[materials]]
+id = "chained-3-main"
+name = "诅咒之物的喉管"
+role = "主材料"
+description = "原创封存物「无声喉匣」，原属已死亡的沉默门徒厄文·默尔；由贝克兰德静院保管。每件为一份对应序列组成；九八合装的两部分合成一份，不各计一份。包装、净化与具名保管为原创游戏化。"
+pathway = "chained"
+sequence = 3
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "chained-3-search" }, { "kind" = "死亡回收", "target" = "chained-3-recover" }]
+
+[[materials]]
+id = "chained-2-main"
+name = "古代邪物的精神集合体"
+role = "主材料"
+description = "原创封存物「赤纹古镜」，其凭依者古代邪物奈瑟已经终结；由南大陆古镜库保管。每件为一份对应序列组成；九八合装的两部分合成一份，不各计一份。包装、净化与具名保管为原创游戏化。"
+pathway = "chained"
+sequence = 2
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "chained-2-search" }, { "kind" = "死亡回收", "target" = "chained-2-recover" }]
+
+[[materials]]
+id = "chained-1-main"
+name = "神孽非凡特性"
+role = "主材料"
+description = "三份独占编号：甲在苏阿，乙在托尔兹纳，丙在原创断枝圣龛。搜寻项目只交付丙；神位链只交付甲乙。每件为一份对应序列组成；九八合装的两部分合成一份，不各计一份。包装、净化与具名保管为原创游戏化。"
+pathway = "chained"
+sequence = 1
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "chained-1-search" }, { "kind" = "死亡回收", "target" = "chained-1-recover" }]
+
+[[materials]]
+id = "chained-uniqueness"
+name = "被缚者唯一性"
+role = "主材料"
+pathway = "chained"
+sequence = 0
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+description = "绷带、荆棘与玫瑰包裹的虚幻小人。开局由托尔兹纳占有；神位链交接同一实例。不是独立序列零特性，尚有母树污染；局部隔离不等于已抹除外神。"
+pollution = { "欲望母树" = 10 }
+channels = [{ "kind" = "遗迹项目", "target" = "chained-throne" }]
+
+[[materials]]
+id = "aux-chained-9-set"
+name = "囚犯辅材封包"
+role = "辅助材料"
+description = "污水80毫升、静默石副产物一份、拟人毛发10根、雪松精油10滴。副产物重量未见明确资料，按原料同批一份封装，待核。一件代表以上整套，液量和件数据转载，供应、封装与污染处理为原创游戏化。此包不提供另一份主材料组成。"
+price_pence = 240
+shelf_life_days = 30
+tradable = true
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-rose-temperance" }]
+
+[[materials]]
+id = "aux-chained-8-set"
+name = "疯子个人辅材封包"
+role = "辅助材料"
+description = "本人新鲜血液100毫升，变形怪面皮一张、食人犬唾液13滴、完整干橘皮一个。不能购买他人血包冒充；由囚犯脱困行动中的独立采集选项领取，序列九即可准备。一件代表以上整套，液量和件数据转载，供应、封装与污染处理为原创游戏化。此包不提供另一份主材料组成。"
+price_pence = 0
+shelf_life_days = 3
+tradable = false
+pollution = {  }
+channels = []
+
+[[materials]]
+id = "aux-chained-7-set"
+name = "狼人辅材封包"
+role = "辅助材料"
+description = "狼人血100毫升、黑毛10根、人体内脏一套、带诅咒物一件。组织保管合法收殓遗体的既存样本，非要求新杀一人；具体取得为原创游戏化。一件代表以上整套，液量和件数据转载，供应、封装与污染处理为原创游戏化。此包不提供另一份主材料组成。"
+price_pence = 960
+shelf_life_days = 30
+tradable = true
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-rose-temperance" }]
+
+[[materials]]
+id = "aux-chained-6-set"
+name = "活尸辅材封包"
+role = "辅助材料"
+description = "人类鲜血90毫升、活尸肉30克、眼球一枚；另配三份月见花瓣作三朵月花的游戏化替代，非原著精确植物鉴定。一件代表以上整套，液量和件数据转载，供应、封装与污染处理为原创游戏化。此包不提供另一份主材料组成。"
+price_pence = 1920
+shelf_life_days = 3
+tradable = true
+pollution = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-rose-temperance" }]
+
+[[materials]]
+id = "aux-chained-5-set"
+name = "怨魂辅材封包"
+role = "辅助材料"
+description = "被怨魂污染的阴冷之水100毫升、遗尘10克、镜子一面、人类或超凡生物灵魂九个。使用同意参与且已存在的超凡生物灵，不伪造无对象的九个灵魂；原文血液与阴冷水为择一。一件代表以上整套，液量和件数据转载，供应、封装与污染处理为原创游戏化。此包不提供另一份主材料组成。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "chained-5-ritual" }]
+
+[[materials]]
+id = "aux-chained-4-set"
+name = "木偶辅材封包"
+role = "辅助材料"
+description = "死于诅咒者的血90毫升、木偶毛发13根、常用旧衣一件、曾拘禁死者的镣铐一副。来自雨棺遗赠档案中的既存遗留；不把材料取得写成新杀人条件。一件代表以上整套，液量和件数据转载，供应、封装与污染处理为原创游戏化。此包不提供另一份主材料组成。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "chained-4-search" }, { "kind" = "死亡回收", "target" = "chained-4-recover" }]
+
+[[materials]]
+id = "aux-chained-3-set"
+name = "沉默门徒辅材封包"
+role = "辅助材料"
+description = "诅咒之物污染的疯狂之水100毫升、其诅咒物一件、完整羊皮一张、由实际追随者寄托认知的本人塑像一尊。由仪式核验后封装。一件代表以上整套，液量和件数据转载，供应、封装与污染处理为原创游戏化。此包不提供另一份主材料组成。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "chained-3-ritual" }]
+
+[[materials]]
+id = "aux-chained-2-set"
+name = "古代邪物辅材封包"
+role = "辅助材料"
+description = "原持有者常用物一件、古代尸骨九根、尚未消除的古老恶咒一处、象征束缚的建筑雕塑一个。均为古镜库已有遗留，不额外含可晋升特性。一件代表以上整套，液量和件数据转载，供应、封装与污染处理为原创游戏化。此包不提供另一份主材料组成。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "chained-2-search" }, { "kind" = "死亡回收", "target" = "chained-2-recover" }]
+
+[[materials]]
+id = "aux-chained-1-set"
+name = "神孽辅材封包"
+role = "辅助材料"
+description = "神孽造成的九种诅咒污染、真神子嗣的尸骸一具、夭亡超凡生物血液900毫升、破败神国遗物一件。原创「哀胎石棺」保管既存神子遗骸，真神亲缘由黑夜见证核实；不是原著具名神子。一件代表以上整套，液量和件数据转载，供应、封装与污染处理为原创游戏化。此包不提供另一份主材料组成。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+pollution = {  }
+channels = [{ "kind" = "遗迹项目", "target" = "chained-1-ritual" }]
+
+[[materials]]
+id = "aux-chained-god-cage"
+name = "曾囚真神的旧战役囚匣"
+role = "辅助材料"
+description = "原创具名遗物，由黑夜教会封存，曾在架空古战役中囚禁真神。原著只要求具此履历的牢笼，具体身份与让渡为原创游戏化；神位链五交付，不冒用被缚之神的天使称号来满足真神要求。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "chained-throne" }]
+
+[[materials]]
+id = "chained-mummy"
+name = "雨棺神性木乃伊"
+role = "普通物品"
+description = "伊蕾娜·沃斯死后已完成净脏、刻咒、缠裹、建陵和超过一年的安葬。特性已经析出为雨棺双眼，遗体只保留仪式所需神性，不再含第二份木偶特性。具体名称与归属为原创游戏化。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "chained-4-search" }]
+
+[[materials]]
+id = "chained-vessel"
+name = "赤纹古镜凭依物"
+role = "普通物品"
+description = "古代遗物，独立于精神集合体的实际承载器；原拥有者已终结，能承载天使力量。带入居所用于仪式，不增加古代邪物特性。具体名称与归属为原创游戏化。"
+price_pence = 0
+shelf_life_days = 0
+tradable = false
+channels = [{ "kind" = "遗迹项目", "target" = "chained-2-search" }]
+
+[[formulas]]
+id = "chained-9"
+pathway = "chained"
+sequence = 9
+main = { "chained-9-main" = 1 }
+auxiliary = { "aux-chained-9-set" = 1, "aux-beeswax" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-rose-temperance" }]
+note = "主材料及专属辅材据作者补充转载；所有封包单位、保存方法与渠道为原创游戏化配方。纯蜂蜡是一次性封口耗材，不混入药液。本阶不需要晋升仪式。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "chained-8"
+pathway = "chained"
+sequence = 8
+main = { "chained-8-main" = 1 }
+auxiliary = { "aux-chained-8-set" = 1, "aux-beeswax" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-rose-temperance" }]
+note = "主材料及专属辅材据作者补充转载；所有封包单位、保存方法与渠道为原创游戏化配方。纯蜂蜡是一次性封口耗材，不混入药液。本阶不需要晋升仪式。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "chained-7"
+pathway = "chained"
+sequence = 7
+main = { "chained-7-main" = 1 }
+auxiliary = { "aux-chained-7-set" = 1, "aux-beeswax" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-rose-temperance" }]
+note = "主材料及专属辅材据作者补充转载；所有封包单位、保存方法与渠道为原创游戏化配方。纯蜂蜡是一次性封口耗材，不混入药液。本阶不需要晋升仪式。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "chained-6"
+pathway = "chained"
+sequence = 6
+main = { "chained-6-main" = 1 }
+auxiliary = { "aux-chained-6-set" = 1, "aux-moonflower" = 3, "aux-beeswax" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-rose-temperance" }]
+note = "主材料及专属辅材据作者补充转载；所有封包单位、保存方法与渠道为原创游戏化配方。纯蜂蜡是一次性封口耗材，不混入药液。月见花瓣替代月花的植物对应待核。本阶不需要晋升仪式。"
+kind = "魔药配方"
+
+[[formulas]]
+id = "chained-5"
+pathway = "chained"
+sequence = 5
+main = { "chained-5-main" = 1 }
+auxiliary = { "aux-chained-5-set" = 1, "aux-beeswax" = 1 }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "组织兑换", "target" = "faction-rose-temperance" }]
+note = "主材料及专属辅材据作者补充转载；所有封包单位、保存方法与渠道为原创游戏化配方。纯蜂蜡是一次性封口耗材，不混入药液。"
+kind = "魔药配方"
+ritual = "chained-5-ritual"
+
+[[formulas]]
+id = "chained-4"
+pathway = "chained"
+sequence = 4
+main = { "chained-4-main" = 1 }
+auxiliary = { "aux-chained-4-set" = 1, "aux-beeswax" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "chained-4-search" }, { "kind" = "死亡回收", "target" = "chained-4-recover" }]
+note = "主材料及专属辅材据作者补充转载；所有封包单位、保存方法与渠道为原创游戏化配方。纯蜂蜡是一次性封口耗材，不混入药液。"
+kind = "魔药配方"
+ritual = "chained-4-ritual"
+
+[[formulas]]
+id = "chained-3"
+pathway = "chained"
+sequence = 3
+main = { "chained-3-main" = 1 }
+auxiliary = { "aux-chained-3-set" = 1, "aux-beeswax" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "chained-3-search" }, { "kind" = "死亡回收", "target" = "chained-3-recover" }]
+note = "主材料及专属辅材据作者补充转载；所有封包单位、保存方法与渠道为原创游戏化配方。纯蜂蜡是一次性封口耗材，不混入药液。"
+kind = "魔药配方"
+ritual = "chained-3-ritual"
+
+[[formulas]]
+id = "chained-2"
+pathway = "chained"
+sequence = 2
+main = { "chained-2-main" = 1 }
+auxiliary = { "aux-chained-2-set" = 1, "aux-beeswax" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "chained-2-search" }, { "kind" = "死亡回收", "target" = "chained-2-recover" }]
+note = "主材料及专属辅材据作者补充转载；所有封包单位、保存方法与渠道为原创游戏化配方。纯蜂蜡是一次性封口耗材，不混入药液。"
+kind = "魔药配方"
+ritual = "chained-2-ritual"
+
+[[formulas]]
+id = "chained-1"
+pathway = "chained"
+sequence = 1
+main = { "chained-1-main" = 1 }
+auxiliary = { "aux-chained-1-set" = 1, "aux-beeswax" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "chained-1-search" }, { "kind" = "死亡回收", "target" = "chained-1-recover" }]
+note = "主材料及专属辅材据作者补充转载；所有封包单位、保存方法与渠道为原创游戏化配方。纯蜂蜡是一次性封口耗材，不混入药液。"
+kind = "魔药配方"
+ritual = "chained-1-ritual"
+
+[[formulas]]
+id = "chained-0"
+pathway = "chained"
+sequence = 0
+main = { "chained-1-main" = 2, "chained-uniqueness" = 1 }
+auxiliary = { "aux-chained-god-cage" = 1, "aux-beeswax" = 1 }
+channels = [{ "kind" = "遗迹项目", "target" = "chained-throne" }]
+note = "主材料及专属辅材据作者补充转载；所有封包单位、保存方法与渠道为原创游戏化配方。纯蜂蜡是一次性封口耗材，不混入药液。三份神孽中已有一份在自身，main仅列另外两份与唯一性；不造chained-0-main。"
+kind = "魔药配方"
+ritual = "chained-apotheosis"
+
+
+
+[[events]]
+id = "chained-9-a1-use"
+title = "锁住的货栈"
+text = "一间货栈的侧门被人从外面锁死，里面的值班工正敲击门板。你带着铁丝和旧工具到场，门缝能看见真实锁舌，破门却会压伤旁边的人。雇主愿意付费，联络人记录受困者，随行医助也能为你采集配方所需的本人血液；锁匠正在街口等候。"
+category = "行动"
+pathway = "chained"
+sequence = 9
+action = "定向调查"
+condition = { "abilities_any" = ["囚犯脱困"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "用铁丝辨认锁舌并替工人开门"
+requires = { "abilities_any" = ["囚犯脱困"] }
+cost = { "spirituality" = 0 }
+check = { "main" = "体魄", "difficulty" = 40 }
+facts = []
+
+[events.choices.success]
+text = "你拨开卡住的锁舌，让值班工从侧门撤出。雇主付清酬劳，联络人留下了可继续接触的地址。"
+effects = [{ "stats" = { "现金" = 36, "疲劳" = 3 }, "unlock_projects" = ["chained-5-ritual"], "faction_trust" = { "faction-rose-temperance" = 5 } }]
+facts = []
+
+[events.choices.failure]
+text = "干预已经实施，却未能打开预期通道。到场人员接住余下工作，你保留现场记录，并承担真实的伤势与额外费用。"
+effects = [{ "stats" = { "生命" = -6, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "请医助采集本人血液并配齐辅材"
+cost = { "life" = 8, "cash" = 480 }
+requires = { "abilities_any" = ["囚犯脱困"] }
+facts = []
+
+[events.choices.success]
+text = "医助核对身份后采集本人血液，将其与事先购入的面皮、唾液和橘皮合装。封包标明三日保质，不能当成他人的血转售。"
+effects = [{ "add_items" = { "aux-chained-8-set" = 1 }, "stats" = { "疲劳" = 4 } }]
+facts = []
+
+[[events.choices]]
+text = "支付额外费用并交由到场人员接管"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "你说明能力边界并支付接手费用，现场人员按照原有方案继续处理。没有产生额外特性，也没有把未完成的干预记作成功。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+[[events]]
+id = "chained-8-a1-use"
+title = "被激怒的守门者"
+text = "货场看守受到了低位心智干扰，正挥舞铁棍阻止工人离开。你可以主动狂化，以短暂抵抗顶住他的冲撞，但精神低谷会在事后到来。医助已备好包扎用品，也接受你为下一阶配方采集自己的血液，另有守卫可接手现场。"
+category = "行动"
+pathway = "chained"
+sequence = 8
+action = "定向调查"
+condition = { "abilities_any" = ["主动狂化"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "主动狂化抵住冲撞并按信号停手"
+requires = { "abilities_any" = ["主动狂化"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "体魄", "difficulty" = 40 }
+facts = []
+
+[events.choices.success]
+text = "你顶住铁棍，为工人争取了出口。狂化退去后头脑一阵空白，医助扶你坐下，记录了本次损耗。"
+effects = [{ "stats" = { "现金" = 30, "疲劳" = 8, "失控负荷" = 40 } }]
+facts = []
+
+[events.choices.failure]
+text = "干预已经实施，却未能打开预期通道。到场人员接住余下工作，你保留现场记录，并承担真实的伤势与额外费用。"
+effects = [{ "stats" = { "生命" = -6, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "支付额外费用并交由到场人员接管"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "你说明能力边界并支付接手费用，现场人员按照原有方案继续处理。没有产生额外特性，也没有把未完成的干预记作成功。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+[[events]]
+id = "chained-7-a1-use"
+title = "窄巷的铁栅"
+text = "追索者把一辆载着伤员的车困在窄巷，薄铁栅挡住了另一端。车夫请求你拆开铰链，不要让毒爪触及车内的人。附近守卫已经赶来，可以改用工具，但伤员还需等待。雨水将血迹冲到你的脚边，狼化的冲动格外清晰。"
+category = "行动"
+pathway = "chained"
+sequence = 7
+action = "定向调查"
+condition = { "abilities_any" = ["狼人化"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "狼化切开铰链并把毒爪避开伤员"
+requires = { "abilities_any" = ["狼人化"] }
+cost = { "spirituality" = 5 }
+check = { "main" = "身手", "difficulty" = 40 }
+facts = []
+
+[events.choices.success]
+text = "你拆开铰链，让车夫把伤员推出窄巷。毒爪没有碰到车厢，收下报酬时狼形仍在手背缓慢退去。"
+effects = [{ "stats" = { "现金" = 42, "疲劳" = 5 } }]
+facts = []
+
+[events.choices.failure]
+text = "干预已经实施，却未能打开预期通道。到场人员接住余下工作，你保留现场记录，并承担真实的伤势与额外费用。"
+effects = [{ "stats" = { "生命" = -6, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "支付额外费用并交由到场人员接管"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "你说明能力边界并支付接手费用，现场人员按照原有方案继续处理。没有产生额外特性，也没有把未完成的干预记作成功。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+[[events]]
+id = "chained-6-a1-use"
+title = "蔓延的漏水"
+text = "仓库水管突然炸开，地面积水正流向裸露电线。工人无法安全靠近阀门，请你用寒气暂时固定水流。冰封并不能代替修理，还可能伤害附近货物。持证修理工已经到场，愿意在你腾出几步通道后立即接管。"
+category = "行动"
+pathway = "chained"
+sequence = 6
+action = "定向调查"
+condition = { "abilities_any" = ["活尸冰霜"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "凝结冰霜限制水流并护送修理工"
+requires = { "abilities_any" = ["活尸冰霜"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "体魄", "difficulty" = 40 }
+facts = []
+
+[events.choices.success]
+text = "冰层暂时挡住水流，修理工顺利关上阀门。你支付了少量货损费用，工头仍承认这次干预救下了线路。"
+effects = [{ "stats" = { "现金" = 24, "疲劳" = 4 } }]
+facts = []
+
+[events.choices.failure]
+text = "干预已经实施，却未能打开预期通道。到场人员接住余下工作，你保留现场记录，并承担真实的伤势与额外费用。"
+effects = [{ "stats" = { "生命" = -6, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "支付额外费用并交由到场人员接管"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "你说明能力边界并支付接手费用，现场人员按照原有方案继续处理。没有产生额外特性，也没有把未完成的干预记作成功。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+[[events]]
+id = "chained-5-a1-use"
+title = "镜中的求救"
+text = "邻室被倒塌横梁挡住，受困者把一面小镜子伸到门缝。你能借映像接近，但必须保留这边的返回镜面，不能把闪现当成无条件远行。受困者同意必要的短暂附身，救援队也能凿墙，只是需要多付工具费用。"
+category = "行动"
+pathway = "chained"
+sequence = 5
+action = "定向调查"
+condition = { "abilities_any" = ["怨魂附身"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "借映像附身移开门闩后立即退出"
+requires = { "abilities_any" = ["怨魂附身"] }
+cost = { "spirituality" = 10 }
+check = { "main" = "察觉", "difficulty" = 60 }
+facts = []
+
+[events.choices.success]
+text = "你借映像到达受困者身旁，短暂借手移开门闩后退出。救援队抬走横梁，两端的镜面都被妥善收起。"
+effects = [{ "stats" = { "现金" = 48, "疲劳" = 5 }, "unlock_projects" = ["chained-4-search", "chained-4-recover", "chained-4-ritual"] }]
+facts = []
+
+[events.choices.failure]
+text = "干预已经实施，却未能打开预期通道。到场人员接住余下工作，你保留现场记录，并承担真实的伤势与额外费用。"
+effects = [{ "stats" = { "生命" = -6, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "支付额外费用并交由到场人员接管"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "你说明能力边界并支付接手费用，现场人员按照原有方案继续处理。没有产生额外特性，也没有把未完成的干预记作成功。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+[[events]]
+id = "chained-4-a1-use"
+title = "突然活动的展柜"
+text = "封存展柜里的木饰自行敲打玻璃，值守者自愿请求短时物化来压住接触后涌起的疯狂。你能操控周围无生命器具建立隔离，却也会感到联结传回的疼痛。另一组封存人员已在门外等待，随时可以接走整只展柜。"
+category = "行动"
+pathway = "chained"
+sequence = 4
+action = "定向调查"
+condition = { "abilities_any" = ["木偶物化"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "接触自愿值守者并设定物化退出"
+requires = { "abilities_any" = ["木偶物化"] }
+cost = { "spirituality" = 12, "life" = 3 }
+check = { "main" = "意志", "difficulty" = 60 }
+facts = []
+
+[events.choices.success]
+text = "器具在你的控制下遮住展柜，值守者短时物化后恢复。反馈的疼痛没有消失，但隔离记录已能供下一班使用。"
+effects = [{ "stats" = { "现金" = 60, "疲劳" = 6 }, "unlock_projects" = ["chained-3-search", "chained-3-recover", "chained-3-ritual", "chained-community", "chained-liberation", "chained-takeover", "chained-throne"] }]
+facts = []
+
+[events.choices.failure]
+text = "干预已经实施，却未能打开预期通道。到场人员接住余下工作，你保留现场记录，并承担真实的伤势与额外费用。"
+effects = [{ "stats" = { "生命" = -6, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "支付额外费用并交由到场人员接管"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "你说明能力边界并支付接手费用，现场人员按照原有方案继续处理。没有产生额外特性，也没有把未完成的干预记作成功。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+[[events]]
+id = "chained-3-a1-use"
+title = "无声的追索"
+text = "一名中序列追索者循着被盗的旧扣进入院子，扣子与他确有联系。院内人请求你令他暂时失去行动能力，好把受伤者送走。你已在沉默中准备媒介，但不能保证咒术不会被识破；守卫也愿意带人从后门撤离。"
+category = "行动"
+pathway = "chained"
+sequence = 3
+action = "定向调查"
+condition = { "abilities_any" = ["沉默变形诅咒"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "以旧扣为媒介施加短时变形诅咒"
+requires = { "abilities_any" = ["沉默变形诅咒"] }
+cost = { "spirituality" = 15 }
+check = { "main" = "意志", "difficulty" = 60 }
+facts = []
+
+[events.choices.success]
+text = "追索者暂时失去原有形态，院内人趁机完成撤离。你没有把短时控制写成永久胜利，仍留下了追踪风险。"
+effects = [{ "stats" = { "现金" = 72, "疲劳" = 6 }, "unlock_projects" = ["chained-2-search", "chained-2-recover", "chained-2-ritual"] }]
+facts = []
+
+[events.choices.failure]
+text = "干预已经实施，却未能打开预期通道。到场人员接住余下工作，你保留现场记录，并承担真实的伤势与额外费用。"
+effects = [{ "stats" = { "生命" = -6, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "支付额外费用并交由到场人员接管"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "你说明能力边界并支付接手费用，现场人员按照原有方案继续处理。没有产生额外特性，也没有把未完成的干预记作成功。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+[[events]]
+id = "chained-2-a1-use"
+title = "凭依物的裂痕"
+text = "古镜库外有一团已核实来源的圣者级恶灵，正沿裂痕寻找新的寄居者。你掌握它的核心信息，可以借凭依物施咒将它压回隔离带。工作人员已退出视线，免受你本身诅咒影响，也能选择关闭整个库房等待高位封存队。"
+category = "行动"
+pathway = "chained"
+sequence = 2
+action = "定向调查"
+condition = { "abilities_any" = ["古代邪物诅咒"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "经核验媒介限制恶灵的灵体行动"
+requires = { "abilities_any" = ["古代邪物诅咒"] }
+cost = { "spirituality" = 20 }
+check = { "main" = "意志", "difficulty" = 80 }
+facts = []
+
+[events.choices.success]
+text = "你以实际媒介压住恶灵，让封存队完成隔离。凭依物上多出一道细裂，记录员据此安排了新的保管边界。"
+effects = [{ "stats" = { "现金" = 90, "疲劳" = 8 }, "unlock_projects" = ["chained-1-search", "chained-1-recover", "chained-1-ritual"] }]
+facts = []
+
+[events.choices.failure]
+text = "干预已经实施，却未能打开预期通道。到场人员接住余下工作，你保留现场记录，并承担真实的伤势与额外费用。"
+effects = [{ "stats" = { "生命" = -6, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "支付额外费用并交由到场人员接管"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "你说明能力边界并支付接手费用，现场人员按照原有方案继续处理。没有产生额外特性，也没有把未完成的干预记作成功。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+[[events]]
+id = "chained-1-a1-use"
+title = "灵性沸腾的出口"
+text = "废弃哨站的出口与灵界重叠，受污染的中序列追索者正借此接近撤离队。你能令当地灵性凝成短时囚笼，代价是残余疯狂可能沾到自己的意识。撤离通道已标明，不需要把整片地区异化；封存队也准备了普通阻截方案。"
+category = "行动"
+pathway = "chained"
+sequence = 1
+action = "定向调查"
+condition = { "abilities_any" = ["神孽灵性囚笼"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "限定灵性囚笼范围并放行撤离者"
+requires = { "abilities_any" = ["神孽灵性囚笼"] }
+cost = { "spirituality" = 25 }
+check = { "main" = "意志", "difficulty" = 80 }
+facts = []
+
+[events.choices.success]
+text = "追索者被短时束缚在标线内，撤离队从保留通道通过。沸腾灵性渐渐退去，你仍须承担回冲带来的疲惫。"
+effects = [{ "stats" = { "现金" = 120, "疲劳" = 10 }, "unlock_projects" = ["chained-apotheosis"] }]
+facts = []
+
+[events.choices.failure]
+text = "干预已经实施，却未能打开预期通道。到场人员接住余下工作，你保留现场记录，并承担真实的伤势与额外费用。"
+effects = [{ "stats" = { "生命" = -6, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "支付额外费用并交由到场人员接管"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "你说明能力边界并支付接手费用，现场人员按照原有方案继续处理。没有产生额外特性，也没有把未完成的干预记作成功。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+[[events]]
+id = "chained-0-a1-use"
+title = "荆棘园的祈求"
+text = "一群受诅咒的异类在你的神国边缘请求片刻安宁，外来疯狂正沿他们随身的旧物扩散。请求者仍保留自己的名字，愿意让旧物暂时受缚。你可以回应并划定容器，或让守界者接走人群；这里没有另一位真神的本体可供随意裁决。"
+category = "行动"
+pathway = "chained"
+sequence = 0
+action = "定向调查"
+condition = { "abilities_any" = ["被缚神权"] }
+locations = []
+weight = 10
+cooldown_days = 7
+
+[[events.choices]]
+text = "回应祈求并将疯狂束缚于旧物"
+requires = { "abilities_any" = ["被缚神权"] }
+cost = { "spirituality" = 35 }
+check = { "main" = "意志", "difficulty" = 80 }
+facts = []
+
+[events.choices.success]
+text = "你将本次外溢束缚在具名旧物中，回应者得以保留自己的名字。污染来源仍存在，后续隔离没有因此免除。"
+effects = [{ "stats" = { "人性" = 1, "疲劳" = 8 } }]
+facts = []
+
+[events.choices.failure]
+text = "干预已经实施，却未能打开预期通道。到场人员接住余下工作，你保留现场记录，并承担真实的伤势与额外费用。"
+effects = [{ "stats" = { "生命" = -6, "现金" = -24, "疲劳" = 8 } }]
+facts = []
+
+[[events.choices]]
+text = "支付额外费用并交由到场人员接管"
+cost = { "cash" = 24 }
+facts = []
+
+[events.choices.success]
+text = "你说明能力边界并支付接手费用，现场人员按照原有方案继续处理。没有产生额外特性，也没有把未完成的干预记作成功。"
+effects = [{ "stats" = { "疲劳" = -2 } }]
+facts = []
+
+
+
+[[projects]]
+id = "chained-4-search"
+name = "遗迹查封：雨棺双眼"
+category = "材料搜寻"
+description = "伊蕾娜·沃斯已死亡，特性在雨棺陵寝的雨棺双眼中；完整神性遗体另作凭依，不能重复计份。原创游戏化；遗迹授权与死亡保管契据两路接近同一资源，共用交付标记。"
+pathway = "chained"
+entry = { "sequence_at_most" = 5, "locations" = ["south-continent"], "flags_none" = ["被缚：雨棺双眼已交付"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "核对遗迹档案"
+days = 1
+text = "核实具名主体已终结、资源所在与保管义务；查到位置不发材料。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 6 } }]
+
+[[projects.stages]]
+name = "准备封存与撤离"
+days = 7
+text = "准备对应位格的隔离器具。失败不让死者复活，也不让资源刷新。"
+upfront = { "cash" = 120 }
+daily = { "spirituality" = 2 }
+
+[[projects.stages]]
+name = "履行遗迹保管条件"
+days = 1
+text = "以封存和后续维护交换持有权，不需要善意保管人无动机自杀。神孽丙由高位盟约的真神见证者隔离，骰子只检验执行。"
+check = { "main" = "意志", "difficulty" = 60 }
+start = {  }
+failure = [{ "stats" = { "疲劳" = 10 }, "faction_trust" = { "faction-rose-temperance" = -2 } }]
+
+[[projects.stages]]
+name = "同一实体的一次交付"
+days = 1
+text = "重新检查另一条路线尚未交付；特性与遗留只在此处转入玩家。阶段完成即闭合另一渠道。"
+start = { "flags_none" = ["被缚：雨棺双眼已交付"] }
+completion = [{ "add_items" = { "chained-4-main" = 1, "aux-chained-4-set" = 1, "chained-mummy" = 1 }, "set_flags" = ["被缚：雨棺双眼已交付"], "knowledge" = { "chained-4" = "已验证" }, "unlock_projects" = ["chained-4-ritual"] }]
+
+[[projects]]
+id = "chained-4-recover"
+name = "死亡保管追索：雨棺双眼"
+category = "材料搜寻"
+description = "伊蕾娜·沃斯已死亡，特性在雨棺陵寝的雨棺双眼中；完整神性遗体另作凭依，不能重复计份。原创游戏化；遗迹授权与死亡保管契据两路接近同一资源，共用交付标记。"
+pathway = "chained"
+entry = { "sequence_at_most" = 5, "locations" = ["south-continent"], "flags_none" = ["被缚：雨棺双眼已交付"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "核对死亡与托管证据"
+days = 1
+text = "核实具名主体已终结、资源所在与保管义务；查到位置不发材料。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 6 } }]
+
+[[projects.stages]]
+name = "准备封存与撤离"
+days = 7
+text = "准备对应位格的隔离器具。失败不让死者复活，也不让资源刷新。"
+upfront = { "cash" = 120 }
+daily = { "spirituality" = 2 }
+
+[[projects.stages]]
+name = "与现保管人完成合法交割"
+days = 1
+text = "以封存和后续维护交换持有权，不需要善意保管人无动机自杀。神孽丙由高位盟约的真神见证者隔离，骰子只检验执行。"
+check = { "main" = "交涉", "difficulty" = 60 }
+start = {  }
+failure = [{ "stats" = { "疲劳" = 10 }, "faction_trust" = { "faction-rose-temperance" = -2 } }]
+
+[[projects.stages]]
+name = "同一实体的一次交付"
+days = 1
+text = "重新检查另一条路线尚未交付；特性与遗留只在此处转入玩家。阶段完成即闭合另一渠道。"
+start = { "flags_none" = ["被缚：雨棺双眼已交付"] }
+completion = [{ "add_items" = { "chained-4-main" = 1, "aux-chained-4-set" = 1, "chained-mummy" = 1 }, "set_flags" = ["被缚：雨棺双眼已交付"], "knowledge" = { "chained-4" = "已验证" }, "unlock_projects" = ["chained-4-ritual"] }]
+
+[[projects]]
+id = "chained-3-search"
+name = "遗迹查封：无声喉匣"
+category = "材料搜寻"
+description = "厄文·默尔已终结，喉管特性在静院无声喉匣中；保管人安娜·塞尔不持有另一份。原创游戏化；遗迹授权与死亡保管契据两路接近同一资源，共用交付标记。"
+pathway = "chained"
+entry = { "sequence_at_most" = 4, "locations" = ["backlund"], "flags_none" = ["被缚：无声喉匣已交付"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "核对遗迹档案"
+days = 1
+text = "核实具名主体已终结、资源所在与保管义务；查到位置不发材料。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 6 } }]
+
+[[projects.stages]]
+name = "准备封存与撤离"
+days = 7
+text = "准备对应位格的隔离器具。失败不让死者复活，也不让资源刷新。"
+upfront = { "cash" = 120 }
+daily = { "spirituality" = 2 }
+
+[[projects.stages]]
+name = "履行遗迹保管条件"
+days = 1
+text = "以封存和后续维护交换持有权，不需要善意保管人无动机自杀。神孽丙由高位盟约的真神见证者隔离，骰子只检验执行。"
+check = { "main" = "意志", "difficulty" = 60 }
+start = {  }
+failure = [{ "stats" = { "疲劳" = 10 }, "faction_trust" = { "faction-rose-temperance" = -2 } }]
+
+[[projects.stages]]
+name = "同一实体的一次交付"
+days = 1
+text = "重新检查另一条路线尚未交付；特性与遗留只在此处转入玩家。阶段完成即闭合另一渠道。"
+start = { "flags_none" = ["被缚：无声喉匣已交付"] }
+completion = [{ "add_items" = { "chained-3-main" = 1 }, "set_flags" = ["被缚：无声喉匣已交付"], "knowledge" = { "chained-3" = "已验证" }, "unlock_projects" = ["chained-3-ritual"] }]
+
+[[projects]]
+id = "chained-3-recover"
+name = "死亡保管追索：无声喉匣"
+category = "材料搜寻"
+description = "厄文·默尔已终结，喉管特性在静院无声喉匣中；保管人安娜·塞尔不持有另一份。原创游戏化；遗迹授权与死亡保管契据两路接近同一资源，共用交付标记。"
+pathway = "chained"
+entry = { "sequence_at_most" = 4, "locations" = ["backlund"], "flags_none" = ["被缚：无声喉匣已交付"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "核对死亡与托管证据"
+days = 1
+text = "核实具名主体已终结、资源所在与保管义务；查到位置不发材料。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 6 } }]
+
+[[projects.stages]]
+name = "准备封存与撤离"
+days = 7
+text = "准备对应位格的隔离器具。失败不让死者复活，也不让资源刷新。"
+upfront = { "cash" = 120 }
+daily = { "spirituality" = 2 }
+
+[[projects.stages]]
+name = "与现保管人完成合法交割"
+days = 1
+text = "以封存和后续维护交换持有权，不需要善意保管人无动机自杀。神孽丙由高位盟约的真神见证者隔离，骰子只检验执行。"
+check = { "main" = "交涉", "difficulty" = 60 }
+start = {  }
+failure = [{ "stats" = { "疲劳" = 10 }, "faction_trust" = { "faction-rose-temperance" = -2 } }]
+
+[[projects.stages]]
+name = "同一实体的一次交付"
+days = 1
+text = "重新检查另一条路线尚未交付；特性与遗留只在此处转入玩家。阶段完成即闭合另一渠道。"
+start = { "flags_none" = ["被缚：无声喉匣已交付"] }
+completion = [{ "add_items" = { "chained-3-main" = 1 }, "set_flags" = ["被缚：无声喉匣已交付"], "knowledge" = { "chained-3" = "已验证" }, "unlock_projects" = ["chained-3-ritual"] }]
+
+[[projects]]
+id = "chained-2-search"
+name = "遗迹查封：赤纹古镜"
+category = "材料搜寻"
+description = "古代邪物奈瑟已经终结，精神集合体存于古镜库；赤纹古镜是原凭依器，只有这一份天使特性。原创游戏化；遗迹授权与死亡保管契据两路接近同一资源，共用交付标记。"
+pathway = "chained"
+entry = { "sequence_at_most" = 3, "locations" = ["south-continent"], "flags_none" = ["被缚：赤纹古镜已交付"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "核对遗迹档案"
+days = 1
+text = "核实具名主体已终结、资源所在与保管义务；查到位置不发材料。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 6 } }]
+
+[[projects.stages]]
+name = "准备封存与撤离"
+days = 7
+text = "准备对应位格的隔离器具。失败不让死者复活，也不让资源刷新。"
+upfront = { "cash" = 120 }
+daily = { "spirituality" = 2 }
+
+[[projects.stages]]
+name = "履行遗迹保管条件"
+days = 1
+text = "以封存和后续维护交换持有权，不需要善意保管人无动机自杀。神孽丙由高位盟约的真神见证者隔离，骰子只检验执行。"
+check = { "main" = "意志", "difficulty" = 80 }
+start = {  }
+failure = [{ "stats" = { "疲劳" = 10 }, "faction_trust" = { "faction-rose-temperance" = -2 } }]
+
+[[projects.stages]]
+name = "同一实体的一次交付"
+days = 1
+text = "重新检查另一条路线尚未交付；特性与遗留只在此处转入玩家。阶段完成即闭合另一渠道。"
+start = { "flags_none" = ["被缚：赤纹古镜已交付"] }
+completion = [{ "add_items" = { "chained-2-main" = 1, "aux-chained-2-set" = 1, "chained-vessel" = 1 }, "set_flags" = ["被缚：赤纹古镜已交付"], "knowledge" = { "chained-2" = "已验证" }, "unlock_projects" = ["chained-2-ritual"] }]
+
+[[projects]]
+id = "chained-2-recover"
+name = "死亡保管追索：赤纹古镜"
+category = "材料搜寻"
+description = "古代邪物奈瑟已经终结，精神集合体存于古镜库；赤纹古镜是原凭依器，只有这一份天使特性。原创游戏化；遗迹授权与死亡保管契据两路接近同一资源，共用交付标记。"
+pathway = "chained"
+entry = { "sequence_at_most" = 3, "locations" = ["south-continent"], "flags_none" = ["被缚：赤纹古镜已交付"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "核对死亡与托管证据"
+days = 1
+text = "核实具名主体已终结、资源所在与保管义务；查到位置不发材料。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 6 } }]
+
+[[projects.stages]]
+name = "准备封存与撤离"
+days = 7
+text = "准备对应位格的隔离器具。失败不让死者复活，也不让资源刷新。"
+upfront = { "cash" = 120 }
+daily = { "spirituality" = 2 }
+
+[[projects.stages]]
+name = "与现保管人完成合法交割"
+days = 1
+text = "以封存和后续维护交换持有权，不需要善意保管人无动机自杀。神孽丙由高位盟约的真神见证者隔离，骰子只检验执行。"
+check = { "main" = "交涉", "difficulty" = 80 }
+start = {  }
+failure = [{ "stats" = { "疲劳" = 10 }, "faction_trust" = { "faction-rose-temperance" = -2 } }]
+
+[[projects.stages]]
+name = "同一实体的一次交付"
+days = 1
+text = "重新检查另一条路线尚未交付；特性与遗留只在此处转入玩家。阶段完成即闭合另一渠道。"
+start = { "flags_none" = ["被缚：赤纹古镜已交付"] }
+completion = [{ "add_items" = { "chained-2-main" = 1, "aux-chained-2-set" = 1, "chained-vessel" = 1 }, "set_flags" = ["被缚：赤纹古镜已交付"], "knowledge" = { "chained-2" = "已验证" }, "unlock_projects" = ["chained-2-ritual"] }]
+
+[[projects]]
+id = "chained-1-search"
+name = "遗迹查封：断枝圣龛"
+category = "材料搜寻"
+description = "断枝圣龛持有神孽丙，守龛者奥伦早已死亡，特性不在其尸体里。此份为原创开局封存快照；苏阿的甲与托尔兹纳的乙仍各自占有。原创游戏化；遗迹授权与死亡保管契据两路接近同一资源，共用交付标记。"
+pathway = "chained"
+entry = { "sequence_at_most" = 2, "locations" = ["south-continent"], "flags_none" = ["被缚：断枝圣龛已交付"], "credentials_all" = ["被缚：高位隔离盟约"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "核对遗迹档案"
+days = 1
+text = "核实具名主体已终结、资源所在与保管义务；查到位置不发材料。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 6 } }]
+
+[[projects.stages]]
+name = "准备封存与撤离"
+days = 7
+text = "准备对应位格的隔离器具。失败不让死者复活，也不让资源刷新。"
+upfront = { "cash" = 120 }
+daily = { "spirituality" = 2 }
+
+[[projects.stages]]
+name = "履行遗迹保管条件"
+days = 1
+text = "以封存和后续维护交换持有权，不需要善意保管人无动机自杀。神孽丙由高位盟约的真神见证者隔离，骰子只检验执行。"
+check = { "main" = "意志", "difficulty" = 80 }
+start = { "credentials_all" = ["被缚：高位隔离盟约"] }
+failure = [{ "stats" = { "疲劳" = 10 }, "faction_trust" = { "faction-rose-temperance" = -2 } }]
+
+[[projects.stages]]
+name = "同一实体的一次交付"
+days = 1
+text = "重新检查另一条路线尚未交付；特性与遗留只在此处转入玩家。阶段完成即闭合另一渠道。"
+start = { "flags_none" = ["被缚：断枝圣龛已交付"] }
+completion = [{ "add_items" = { "chained-1-main" = 1 }, "set_flags" = ["被缚：断枝圣龛已交付"], "knowledge" = { "chained-1" = "已验证" }, "unlock_projects" = ["chained-1-ritual"], "credentials" = ["被缚：神孽丙归属已定"] }]
+
+[[projects]]
+id = "chained-1-recover"
+name = "死亡保管追索：断枝圣龛"
+category = "材料搜寻"
+description = "断枝圣龛持有神孽丙，守龛者奥伦早已死亡，特性不在其尸体里。此份为原创开局封存快照；苏阿的甲与托尔兹纳的乙仍各自占有。原创游戏化；遗迹授权与死亡保管契据两路接近同一资源，共用交付标记。"
+pathway = "chained"
+entry = { "sequence_at_most" = 2, "locations" = ["south-continent"], "flags_none" = ["被缚：断枝圣龛已交付"], "credentials_all" = ["被缚：高位隔离盟约"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "核对死亡与托管证据"
+days = 1
+text = "核实具名主体已终结、资源所在与保管义务；查到位置不发材料。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 6 } }]
+
+[[projects.stages]]
+name = "准备封存与撤离"
+days = 7
+text = "准备对应位格的隔离器具。失败不让死者复活，也不让资源刷新。"
+upfront = { "cash" = 120 }
+daily = { "spirituality" = 2 }
+
+[[projects.stages]]
+name = "与现保管人完成合法交割"
+days = 1
+text = "以封存和后续维护交换持有权，不需要善意保管人无动机自杀。神孽丙由高位盟约的真神见证者隔离，骰子只检验执行。"
+check = { "main" = "交涉", "difficulty" = 80 }
+start = { "credentials_all" = ["被缚：高位隔离盟约"] }
+failure = [{ "stats" = { "疲劳" = 10 }, "faction_trust" = { "faction-rose-temperance" = -2 } }]
+
+[[projects.stages]]
+name = "同一实体的一次交付"
+days = 1
+text = "重新检查另一条路线尚未交付；特性与遗留只在此处转入玩家。阶段完成即闭合另一渠道。"
+start = { "flags_none" = ["被缚：断枝圣龛已交付"] }
+completion = [{ "add_items" = { "chained-1-main" = 1 }, "set_flags" = ["被缚：断枝圣龛已交付"], "knowledge" = { "chained-1" = "已验证" }, "unlock_projects" = ["chained-1-ritual"], "credentials" = ["被缚：神孽丙归属已定"] }]
+
+[[projects]]
+id = "chained-community"
+name = "无声互助社"
+category = "锚群建立"
+description = "原创游戏化。贝克兰德旧码头互助社原有一千名自愿参与者，建立服务与共同理念，使他们理解玩家的眼神和意思。不是给陌生人施加心智控制。"
+pathway = "chained"
+entry = { "sequence_at_most" = 4, "locations" = ["backlund"], "flags_none" = ["被缚：互助社已登记"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "公开理念与退出条件"
+days = 7
+text = "与实际成员说明自己神秘学身份及服务责任，不以服从交换食宿。"
+upfront = { "cash" = 12000 }
+
+[[projects.stages]]
+name = "持续组织救济与训练"
+days = 30
+text = "完成既定共同服务并训练非口语沟通。重复同一组织不再新增人数。"
+upfront = { "cash" = 12000 }
+daily = { "spirituality" = 1 }
+
+[[projects.stages]]
+name = "独立见证与共同表达"
+days = 7
+text = "一千名原有成员能理解眼神、正确代行理念并保留异议；用交涉检验理解，不替代真实人数。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+completion = [{ "anchor_people" = 1000, "credentials" = ["被缚：千人共同表达"], "set_flags" = ["被缚：互助社已登记"] }]
+failure = [{ "stats" = { "疲劳" = 8 } }]
+
+[[projects]]
+id = "chained-liberation"
+name = "解放灰岸聚落"
+category = "事件链"
+description = "原创游戏化。南大陆灰岸聚落原受放纵派的诅咒税控制；两种治理方案争取同一地区成果，不重复发放。解放恢复居民自治，接管保留强制防务并承担污染和怨恨；后者不是自愿锚群。"
+pathway = "chained"
+entry = { "sequence_at_most" = 4, "locations" = ["south-continent"], "flags_none" = ["被缚：灰岸成果已定"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "核对居民与控制载体"
+days = 7
+text = "莎伦的联络名册与地方仓防记录给出两条真实入口，定位收税的骨铃和受害范围。"
+upfront = { "cash" = 1200 }
+
+[[projects.stages]]
+name = "疏散与解除地方控制"
+days = 30
+text = "只解除地区圣者以下代理施加的控制，不声称击败外神本体。以不同治理代价换取独占地区成果。"
+upfront = { "cash" = 2400 }
+check = { "main" = "意志", "difficulty" = 80 }
+failure = [{ "stats" = { "生命" = -8, "疲劳" = 10 }, "heat" = 5 }]
+
+[[projects.stages]]
+name = "记录人群与治理后果"
+days = 7
+text = "实际完成交接后，居民自由出入。强制征用与物资损失分别保留，成果凭据只可向盟友交付一次。"
+start = { "flags_none" = ["被缚：灰岸成果已定"] }
+completion = [{ "credentials" = ["被缚：灰岸解放成果"], "set_flags" = ["被缚：灰岸成果已定"], "region_state" = { "秩序" = 5, "污染" = -3 }, "faction_trust" = { "faction-rose-temperance" = 10 }, "unlock_projects" = ["chained-throne"] }]
+
+[[projects]]
+id = "chained-takeover"
+name = "接管灰岸仓防"
+category = "事件链"
+description = "原创游戏化。南大陆灰岸聚落原受放纵派的诅咒税控制；两种治理方案争取同一地区成果，不重复发放。解放恢复居民自治，接管保留强制防务并承担污染和怨恨；后者不是自愿锚群。"
+pathway = "chained"
+entry = { "sequence_at_most" = 4, "locations" = ["south-continent"], "flags_none" = ["被缚：灰岸成果已定"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "核对居民与控制载体"
+days = 7
+text = "莎伦的联络名册与地方仓防记录给出两条真实入口，定位收税的骨铃和受害范围。"
+upfront = { "cash" = 1200 }
+
+[[projects.stages]]
+name = "夺取骨铃与仓防钥匙"
+days = 30
+text = "只解除地区圣者以下代理施加的控制，不声称击败外神本体。以不同治理代价换取独占地区成果。"
+upfront = { "cash" = 2400 }
+check = { "main" = "体魄", "difficulty" = 80 }
+failure = [{ "stats" = { "生命" = -8, "疲劳" = 10 }, "heat" = 5 }]
+
+[[projects.stages]]
+name = "记录人群与治理后果"
+days = 7
+text = "实际完成交接后，居民自由出入。强制征用与物资损失分别保留，成果凭据只可向盟友交付一次。"
+start = { "flags_none" = ["被缚：灰岸成果已定"] }
+completion = [{ "credentials" = ["被缚：灰岸接管成果"], "set_flags" = ["被缚：灰岸成果已定"], "region_state" = { "秩序" = 2, "污染" = 4 }, "faction_trust" = { "faction-rose-temperance" = -5 }, "unlock_projects" = ["chained-throne"] }]
+
+[[projects]]
+id = "chained-5-ritual"
+name = "封住灵界中的自己"
+category = "晋升仪式"
+description = "资料主题：由外部帮助进入灵界，封锁对应自己的信息至少三分钟，并在解除前服药。此处以一日准备和短时凭据表达；分钟计时及服药前复验尚需引擎支持，不借尚未获得的怨魂能力自我带路。"
+pathway = "chained"
+entry = { "pathways" = ["chained"], "sequence_at_most" = 6, "locations" = ["backlund"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "与莎伦约定引路及返回"
+days = 1
+text = "莎伦以一次封存协助换取引路，马里奇照看现实身体；费用是封存用品而非购买其无条件效忠。"
+upfront = { "cash" = 1200 }
+completion = [{ "credentials" = ["被缚：灵界引路约定"] }]
+
+[[projects.stages]]
+name = "核对九羽匣与自身信息"
+days = 1
+text = "九羽匣中有九只已自然死去的超凡夜枭灵体，保管者同意它们用于本次仪式；取阴冷水、遗尘与镜面封包。灵体不从玩家点击中凭空生成。"
+start = { "credentials_all" = ["被缚：灵界引路约定"] }
+check = { "main" = "察觉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 8 } }]
+
+[[projects.stages]]
+name = "封锁三分钟并保持返回联系"
+days = 1
+text = "莎伦维持三分钟以上的信息封锁，玩家在解除前服药为原著要求。项目只记录准备完成，发一日窗口；当前日粒度不等价于能拖延一天。"
+completion = [{ "credentials" = ["被缚：信息封锁仍在"], "credential_days" = 1, "add_items" = { "aux-chained-5-set" = 1 } }]
+uninterruptible = true
+
+[[projects]]
+id = "chained-4-ritual"
+name = "寄居雨棺"
+category = "晋升仪式"
+description = "资料主题：附身同途径、特殊处理且有神性的木乃伊并服药。雨棺木乃伊已完成超过一年安葬，不用七日伪造一年。具体遗赠与保管合同为原创游戏化。"
+pathway = "chained"
+entry = { "pathways" = ["chained"], "sequence_at_most" = 5, "items_all" = ["chained-mummy"], "locations" = ["south-continent"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "核验死亡与安葬年限"
+days = 1
+text = "对照伊蕾娜的死亡与净脏、刻咒、缠裹、建陵记录；神性残存与已析出的特性分开登记。"
+check = { "main" = "学识", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 4 } }]
+
+[[projects.stages]]
+name = "建立附身与退出约束"
+days = 1
+text = "以怨魂附身雨棺遗体，在容器中准备服药；不再从遗体领取第二份木偶特性。"
+start = { "abilities_any" = ["怨魂附身"], "items_all" = ["chained-mummy"] }
+upfront = { "spirituality" = 20 }
+completion = [{ "credentials" = ["被缚：雨棺附身准备"] }]
+
+[[projects]]
+id = "chained-3-ritual"
+name = "让门徒替你说话"
+category = "晋升仪式"
+description = "资料主题：建立教团，使至少千名追随者能理解眼神、代行意志；高位追随者可减少人数，但本实现不采用未经核实的折算，固定一千名。"
+pathway = "chained"
+entry = { "pathways" = ["chained"], "sequence_at_most" = 4, "credentials_all" = ["被缚：千人共同表达"], "locations" = ["backlund"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "核对共同理念与真实人数"
+days = 1
+text = "检查互助社而非凭空招募；拒绝表达的人不计入一千名。已有锚项目费用不重复支付。"
+
+[[projects.stages]]
+name = "无声委托的实地验证"
+days = 7
+text = "在三个真实共同服务场合检验理解，容许成员纠正代言，不借心智操纵凑足人数。"
+check = { "main" = "交涉", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 6 } }]
+
+[[projects.stages]]
+name = "塑像寄托与候选配方封存"
+days = 1
+text = "将自愿成员的稳定认知寄托于本人塑像，配齐喉匣遗留辅材。物资来自静院保管，不新增主材料。"
+upfront = { "cash" = 240, "items" = { "aux-beeswax" = 1 } }
+completion = [{ "credentials" = ["被缚：沉默代言已核实"], "add_items" = { "aux-chained-3-set" = 1 } }]
+
+[[projects]]
+id = "chained-2-ritual"
+name = "古镜中的居所"
+category = "晋升仪式"
+description = "资料主题：取得来自古代且足以承载天使力量的邪异物品。使用真实赤纹古镜，不把普通新镜凭一句宣告升级；居所合同与验证步骤为原创游戏化。"
+pathway = "chained"
+entry = { "pathways" = ["chained"], "sequence_at_most" = 3, "items_all" = ["chained-vessel"], "locations" = ["south-continent"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "核对年代与承载经历"
+days = 1
+text = "查验奈瑟曾真实寄居的档案及古镜刻痕，确认物品与天使特性是不同对象。"
+check = { "main" = "学识", "difficulty" = 60 }
+failure = [{ "stats" = { "疲劳" = 6 } }]
+
+[[projects.stages]]
+name = "建立固定居所与凭依边界"
+days = 7
+text = "镜库东室成为实际居所；遮蔽花纹、限制访客视线，不把它描述成免疫所有追索。"
+upfront = { "cash" = 1200, "spirituality" = 20 }
+completion = [{ "credentials" = ["被缚：古代凭依已就位"] }]
+
+[[projects]]
+id = "chained-1-ritual"
+name = "请真神承担诅咒"
+category = "晋升仪式"
+description = "资料主题：真神、活化唯一性或容纳唯一性的天使之王给予有效祝福，施予者实际承受疯狂诅咒。选用盟约中的黑夜女神或蒸汽与机械之神，绝不以普通高位护持或口头祝福替代。"
+pathway = "chained"
+entry = { "pathways" = ["chained"], "sequence_at_most" = 2, "credentials_all" = ["被缚：高位隔离盟约", "被缚：神孽丙归属已定"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "以地区履约确认真神愿意承担"
+days = 7
+text = "地区独占成果已在盟约交付，真神为削弱母树控制与隔离扩散承担本次风险；不以玩家意志骰决定祂是否具备位格。"
+start = { "credentials_all" = ["被缚：高位隔离盟约"] }
+
+[[projects.stages]]
+name = "开启哀胎石棺并封存辅材"
+days = 1
+text = "由真神见证核实既存神子遗骸和破败神国遗物；没有新杀婴儿或制造神子。封包保留来历，神子亲缘及石棺均为原创架空材料渠道。"
+completion = [{ "add_items" = { "aux-chained-1-set" = 1 } }]
+
+[[projects.stages]]
+name = "在真神承咒中准备服药"
+days = 1
+text = "盟约真神真实承受本次神孽疯狂诅咒，玩家确认自我并准备服药。风险由服药引擎裁决，项目不自动晋升。"
+upfront = { "spirituality" = 30 }
+completion = [{ "credentials" = ["被缚：真神承咒祝福", "高位护持"], "credential_days" = 3 }]
+uninterruptible = true
+
+
+
+[[projects]]
+id = "chained-throne"
+name = "被缚者的六道锁"
+category = "神位争夺"
+description = "设计第七篇六步蓝图。原著神位空缺不代表资源无主。莎伦及蕾妮特的节制派线、南大陆放纵派仓防记录是两条接近渠道；黑夜女神或蒸汽与机械之神以地区履约换取对母树代理载体的真神级隔离。苏阿被联盟封存剥离甲，托尔兹纳残存意志以保存自身人格换取乙与唯一性让渡，均为原创架空历史。不是用一个检定杀死外神；母树本体仍在屏障外。丙仍由独立搜寻项目交付。"
+pathway = "chained"
+entry = { "sequence_at_most" = 4 }
+abandonable = true
+repeatable = false
+success = [{ "credentials" = ["神位空缺：chained"] }]
+
+[[projects.stages]]
+name = "一：清点诅咒容器与高阶占有"
+days = 7
+text = "分别核对苏阿的甲、托尔兹纳的乙、断枝圣龛的丙及托尔兹纳持有的唯一性。两套来源互相校验，不以材料传闻代替实体。"
+event = "chained-throne-s1"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+credential = "被缚：四项持有已定位"
+failure = [{ "stats" = { "疲劳" = 8 }, "clues" = ["被缚：先核对雨棺抄本与仓防库存的断枝圣龛编号"] }]
+
+[[projects.stages]]
+name = "二：识别外神控制的具体载体"
+days = 7
+text = "查出母树通过哭泣骨铃与黏液圣衣维持的代理联系，并验证托尔兹纳残存意志的让渡动机；不把控制源与唯一性混为一物。"
+start = { "credentials_all" = ["被缚：四项持有已定位"] }
+event = "chained-throne-s2"
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 80 }
+credential = "被缚：控制载体已核实"
+failure = [{ "stats" = { "疲劳" = 10 }, "clues" = ["被缚：改查骨铃维修记录，原样本不足以证明控制链"] }]
+
+[[projects.stages]]
+name = "三：用地区成果换取高位盟约"
+days = 7
+text = "交付灰岸解放或接管的独占成果；盟友须有真神位格，承担局部隔离和承咒祝福，列明甲乙归玩家、丙独立取得、唯一性保管与居民后果。"
+start = { "credentials_all" = ["被缚：控制载体已核实"], "any_of" = [{ "credentials_all" = ["被缚：灰岸解放成果"] }, { "credentials_all" = ["被缚：灰岸接管成果"] }] }
+event = "chained-throne-s3"
+
+[[projects.stages]]
+name = "四：选择节制或放纵解除指定束缚"
+days = 30
+text = "至少达到天使；真神盟友隔离母树联系，蕾妮特负责载体引导，玩家只执行对骨铃或圣衣的局部操作。放纵支路承担地区污染；不是永久摆脱母树。"
+start = { "sequence_at_most" = 2, "credentials_all" = ["被缚：高位隔离盟约", "被缚：控制载体已核实"] }
+event = "chained-throne-s4"
+credential = "被缚：指定束缚已解除"
+
+[[projects.stages]]
+name = "五：结算人群后果并交接组成"
+days = 1
+text = "同一因果链中封存苏阿并剥离甲、由托尔兹纳让渡乙与唯一性。第三份不在此发放。盟友兑现保管并保留托尔兹纳独立意识；污染隔离不被说成净化完毕。"
+start = { "credentials_all" = ["被缚：指定束缚已解除"], "flags_none" = ["被缚：甲乙与唯一性已交付"] }
+event = "chained-throne-s5"
+
+[[projects.stages]]
+name = "六：自我定位与隔离有效时施仪"
+days = 1
+text = "等待玩家取得并消化自身神孽、完成百年封存准备后才主动启用三十日窗口；最终服药独立一天，不能让百年在窗口里被跳过。"
+start = { "pathways" = ["chained"], "sequence_at_most" = 1, "sequence_at_least" = 1, "credentials_all" = ["被缚：组成交接完成", "被缚：百年封存完成"], "items_all" = ["chained-1-main", "chained-uniqueness", "aux-chained-god-cage"] }
+event = "chained-throne-s6"
+
+[[events]]
+id = "chained-throne-s1"
+title = "四份归属"
+text = "灰岸仓库的旧账与莎伦转交的抄本摆在同一张桌上。苏阿、托尔兹纳和断枝圣龛各占一份神孽，唯一性仍在托尔兹纳那里。抄本有缺页，仓库印记也被重描过。你必须选定先核验哪条来源，所有资源都还留在原持有处。"
+category = "链"
+pathway = "chained"
+locations = []
+max_times = 0
+cooldown_days = 0
+
+[[events.choices]]
+text = "先凭莎伦转交的抄本核验四项归属"
+requires = {  }
+
+[events.choices.success]
+text = "你提交了节制派保存的抄本与独立对照，待最终审校后确认归属。调查没有改变任何一份特性的持有人。"
+effects = [{ "stats" = { "疲劳" = 4 }, "npc" = "npc-sharron", "trust" = 2 }]
+facts = []
+
+[[events.choices]]
+text = "先检查放纵派仓防库存中的原始印记"
+requires = {  }
+
+[events.choices.success]
+text = "你承担暴露代价取得仓防原始记录，交给独立审校。对手知道有人正在查账，实体仍由原持有者保管。"
+effects = [{ "heat" = 5, "stats" = { "疲劳" = 3 } }]
+facts = []
+
+[[events]]
+id = "chained-throne-s2"
+title = "回响的落点"
+text = "两份记录都指向哭泣骨铃与黏液圣衣，却无法单凭名称证明它们承担外神控制。蕾妮特的联络者送来旧维修档，仓防书记则愿意展示实际回响。托尔兹纳残存意志请求保存自身，条件是联盟不能把解缚改成另一次吞并。"
+category = "链"
+pathway = "chained"
+locations = []
+max_times = 0
+cooldown_days = 0
+
+[[events.choices]]
+text = "追查骨铃维修史并核对意志回应"
+requires = {  }
+
+[events.choices.success]
+text = "你按维修记录隔离了样本，准备交叉验证控制联系。残存意志的请求被完整记下，不等于已经取得其组成。"
+effects = [{ "stats" = { "灵性" = -10 }, "clues" = ["被缚：骨铃回响与残存意志待交叉审校"] }]
+facts = []
+
+[[events.choices]]
+text = "对照圣衣回响查明代理联系的落点"
+requires = {  }
+
+[events.choices.success]
+text = "你在防护后方对照圣衣回响，将相互矛盾的部分圈出。真神见证者仍须完成审校，才能据此执行解除。"
+effects = [{ "stats" = { "灵性" = -15 }, "heat" = 3 }]
+facts = []
+
+[[events]]
+id = "chained-throne-s3"
+title = "有价的盟约"
+text = "灰岸的地区事务已实际完成，高位见证者才愿意讨论交换。黑夜女神可以隐秘隔离，蒸汽与机械之神可以借封存设施切断局部载体。两者都要求交付独占的地区成果，并明文保护撤离人群；盟约失效时，不再提供承咒与保管。"
+category = "链"
+pathway = "chained"
+locations = []
+max_times = 1
+cooldown_days = 0
+
+[[events.choices]]
+text = "交付地区成果，请黑夜女神隔离载体"
+requires = { "any_of" = [{ "credentials_all" = ["被缚：灰岸解放成果"] }, { "credentials_all" = ["被缚：灰岸接管成果"] }] }
+
+[events.choices.success]
+text = "你交出唯一的地区履约成果。黑夜女神同意在约定范围内隔离联系，并承担神孽祝福；资源分配与失效条件一并生效。"
+effects = [{ "credentials" = ["被缚：高位隔离盟约"], "set_flags" = ["被缚：黑夜盟约"], "revoke_credentials" = ["被缚：灰岸解放成果", "被缚：灰岸接管成果"], "unlock_projects" = ["chained-1-search", "chained-1-recover", "chained-1-ritual"] }]
+facts = []
+
+[[events.choices]]
+text = "交付地区成果，请蒸汽之神实施封存"
+requires = { "any_of" = [{ "credentials_all" = ["被缚：灰岸解放成果"] }, { "credentials_all" = ["被缚：灰岸接管成果"] }] }
+
+[events.choices.success]
+text = "你交出独占的治理成果，接受封存设施的维护责任。蒸汽与机械之神同意执行真神级隔离并承担祝福，甲乙仍按契约归你。"
+effects = [{ "credentials" = ["被缚：高位隔离盟约"], "set_flags" = ["被缚：蒸汽盟约"], "revoke_credentials" = ["被缚：灰岸解放成果", "被缚：灰岸接管成果"], "unlock_projects" = ["chained-1-search", "chained-1-recover", "chained-1-ritual"] }]
+facts = []
+
+[[events]]
+id = "chained-throne-s4"
+title = "解缚的代价"
+text = "三十日准备结束，母树的联系仍在骨铃和圣衣之间往返。真神盟友已经隔离当地载体，蕾妮特等候你选择方法。压住回响能逐层解开束缚，放大回响再截断则会让地区承受额外污染。苏阿与托尔兹纳的特性尚未转入你的保管。"
+category = "链"
+pathway = "chained"
+locations = []
+max_times = 1
+cooldown_days = 0
+
+[[events.choices]]
+text = "节制回响，逐层卸开骨铃的束缚"
+requires = { "credentials_all" = ["被缚：高位隔离盟约"], "sequence_at_most" = 2 }
+
+[events.choices.success]
+text = "你在真神隔离下压住骨铃回响，蕾妮特依次迁走关联媒介。指定联系终于断开，母树本体与其他载体仍然存在。"
+effects = [{ "stats" = { "灵性" = -30, "疲劳" = 12 }, "set_flags" = ["被缚：节制解缚"], "region_state" = { "污染" = -2 } }]
+facts = []
+
+[[events.choices]]
+text = "放大回响，再由盟友截断圣衣联系"
+requires = { "credentials_all" = ["被缚：高位隔离盟约"], "sequence_at_most" = 2 }
+
+[events.choices.success]
+text = "你把积压回响引向圣衣，再由真神盟友截断。当地污染上升，居民被迫延长撤离；释放的是指定束缚，不是外神的所有控制。"
+effects = [{ "stats" = { "灵性" = -20, "失控负荷" = 200 }, "set_flags" = ["被缚：放纵解缚"], "region_state" = { "污染" = 8, "秩序" = -3 } }]
+facts = []
+
+[[events]]
+id = "chained-throne-s5"
+title = "同一份交接"
+text = "被切开的联系不再召回这批组成，盟友按照契约封存苏阿，托尔兹纳的残存意识进入独立保护。甲乙两份神孽与唯一性在见证下交出，断枝圣龛的丙仍按原记录处理。地区居民等待善后；唯一性尚存母树污染，不能把交接写成洁净。"
+category = "链"
+pathway = "chained"
+locations = []
+max_times = 1
+cooldown_days = 0
+
+[[events.choices]]
+text = "承担居民善后后按契约接收真实组成"
+requires = { "flags_none" = ["被缚：甲乙与唯一性已交付"], "credentials_all" = ["被缚：指定束缚已解除"], "stats_min" = { "现金" = 1200 } }
+
+[events.choices.success]
+text = "你支付善后费用，在见证下接收甲乙与唯一性。真神盟友同时交出旧战役囚匣；三份神孽总数没有增加，丙仍由独立项目负责。"
+effects = [{ "stats" = { "现金" = -1200 }, "region_state" = { "供应" = 3 }, "add_items" = { "chained-1-main" = 2, "chained-uniqueness" = 1, "aux-chained-god-cage" = 1 }, "set_flags" = ["被缚：甲乙与唯一性已交付"], "credentials" = ["被缚：组成交接完成"], "knowledge" = { "chained-0" = "已验证" }, "unlock_projects" = ["chained-apotheosis"] }]
+facts = []
+
+[[events.choices]]
+text = "以长期维修责任换取同一批组成交付"
+requires = { "flags_none" = ["被缚：甲乙与唯一性已交付"], "credentials_all" = ["被缚：指定束缚已解除"], "stats_min" = { "现金" = 600 } }
+
+[events.choices.success]
+text = "你接受封存设施的维修责任，缴清本期材料费后完成交接。居民的撤离损失仍保留，盟约不允许你再次领取已经转移的组成。"
+effects = [{ "stats" = { "现金" = -600, "疲劳" = 12 }, "faction_trust" = { "faction-rose-temperance" = -2 }, "add_items" = { "chained-1-main" = 2, "chained-uniqueness" = 1, "aux-chained-god-cage" = 1 }, "set_flags" = ["被缚：甲乙与唯一性已交付"], "credentials" = ["被缚：组成交接完成"], "knowledge" = { "chained-0" = "已验证" }, "unlock_projects" = ["chained-apotheosis"] }]
+facts = []
+
+[[events]]
+id = "chained-throne-s6"
+title = "名字与最后窗口"
+text = "百年封存已留下真实日期记录，你也仍能确认自己的名字。另两份神孽、唯一性与曾囚真神的牢笼都在现场，隔离见证者等待最后决定。你此刻启用窗口，三十日从今天开始；拖延不会返还材料的旧归属，也不会再发一套组成。"
+category = "链"
+pathway = "chained"
+locations = []
+max_times = 1
+cooldown_days = 0
+
+[[events.choices]]
+text = "以旧名和归属清单启用本次服药窗口"
+requires = { "credentials_all" = ["被缚：百年封存完成", "被缚：组成交接完成"] }
+
+[events.choices.success]
+text = "见证者核对旧名与全部组成，启用三十日隔离窗口。百年记录不再重算，服药仍由你另行决定并承担风险。"
+effects = [{ "credentials" = ["被缚：最终隔离窗口"], "credential_days" = 30, "schedule_event" = "chained-window-expired", "schedule_delay" = 30 }]
+facts = []
+
+[[events.choices]]
+text = "以共同见证记录启用本次服药窗口"
+requires = { "credentials_all" = ["被缚：百年封存完成", "被缚：组成交接完成"] }
+
+[events.choices.success]
+text = "你让互助者留下独立见证，确认此刻主体没有被替代。三十日从今天起计，窗口到期后须重新核对原有资源。"
+effects = [{ "stats" = { "灵性" = -5 }, "credentials" = ["被缚：最终隔离窗口"], "credential_days" = 30, "schedule_event" = "chained-window-expired", "schedule_delay" = 30 }]
+facts = []
+
+[[materials]]
+id = "chained-sealed-composition"
+name = "百年候选组成封存体"
+role = "普通物品"
+description = "原创工程封包：里面仍是神位链交付的两份神孽、唯一性与旧战役囚匣，属于玩家；只改变保管形态，绝不是不含特性的普通货物。当前schema不能登记复合组成，故不得出售或作为另一份材料。百年结束仅转回同一批输入。"
+tradable = false
+price_pence = 0
+shelf_life_days = 0
+channels = []
+
+[[projects]]
+id = "chained-apotheosis"
+name = "身、棺与陵寝的百年"
+category = "晋升仪式"
+description = "原著资料主题：活制木乃伊，以魔药作内脏囚于体内，随后进入真正木乃伊状态，在棺与陵寝中保持精神意志至少百年。当前引擎只在项目完成后服药，故采用原创游戏化结算顺序：先封存同一候选组成并真实等待36525日，末尾还原同一投入，再统一调配服药。不伪称已实现服药后的生命形态与长眠系统；外界时间和灾变照常。"
+pathway = "chained"
+entry = { "pathways" = ["chained"], "sequence_at_most" = 1, "sequence_at_least" = 1, "credentials_all" = ["被缚：组成交接完成", "被缚：高位隔离盟约"], "flags_none" = ["被缚：百年封存完成"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "活制容器并封存候选组成"
+days = 7
+text = "以神性维持自身意识，制作活体木乃伊容器。候选组成转入同一封存体，保留外神污染；本阶段不结算服药成功，不调用普通死亡效果。"
+upfront = { "cash" = 2400, "spirituality" = 30, "items" = { "chained-1-main" = 2, "chained-uniqueness" = 1, "aux-chained-god-cage" = 1 } }
+completion = [{ "add_items" = { "chained-sealed-composition" = 1 }, "stats" = { "生命" = -15 }, "credentials" = ["被缚：百年看护约定"] }]
+
+[[projects.stages]]
+name = "封棺与陵寝隔离"
+days = 1
+text = "盟约真神隔离联系，保管人接受长期看护；不以生活补助冒充不老或免疫末日。原著杀死肉身但精神不灭的步骤只作仪式状态叙述。"
+start = { "items_all" = ["chained-sealed-composition"], "credentials_all" = ["被缚：百年看护约定"] }
+completion = [{ "set_flags" = ["被缚：陵寝已封"] }]
+
+[[projects.stages]]
+name = "精神意志实际维持百年"
+days = 36525
+text = "实际经过36525日，至少百年；中断归零，外界世界时钟继续。每日维持自我，封存体丢失即暂停，绝不能把等待按钮当成跳过百年的证明。"
+start = { "items_all" = ["chained-sealed-composition"], "credentials_all" = ["被缚：百年看护约定"], "stats_min" = { "人性" = 20 } }
+uninterruptible = true
+
+[[projects.stages]]
+name = "核对连续主体与同一组成"
+days = 1
+text = "解除工程封包的保管形态，只还原原先两份神孽、唯一性及牢笼，污染不清零。配方仍须独立调配和服药；回到神位链第六步才启动三十日窗口。"
+final = { "items" = { "chained-sealed-composition" = 1 } }
+completion = [{ "add_items" = { "chained-1-main" = 2, "chained-uniqueness" = 1, "aux-chained-god-cage" = 1 }, "credentials" = ["被缚：百年封存完成"], "set_flags" = ["被缚：百年封存完成"], "clear_flags" = ["被缚：陵寝已封"] }]
+
+[[events]]
+id = "chained-window-expired"
+title = "隔离的钟声已尽"
+text = "隔离见证者撤下临时标记，三十日窗口已经结束。尚未服药的组成仍归原来的持有人，没人会把它们退回旧主，也不会再送来第二套。你需要重新核对自我与载体，或选择暂时止步；已经完成的百年封存不会因为迟疑被抹去。"
+category = "链"
+pathway = "chained"
+condition = { "pathways" = ["chained"], "sequence_at_least" = 1 }
+cooldown_days = 0
+
+[[events.choices]]
+text = "登记窗口到期并请求追踪原有资源"
+
+[events.choices.success]
+text = "你确认临时隔离已结束，旧的服药许可被收回。原有组成仍需保管，新的追踪只恢复窗口，不产生任何材料奖励。"
+effects = [{ "revoke_credentials" = ["神位空缺：chained", "被缚：最终隔离窗口"], "set_flags" = ["被缚：窗口已到期"], "unlock_projects" = ["chained-window-recovery"] }]
+facts = []
+
+[[events.choices]]
+text = "保留组成所有权并暂停本次服药"
+
+[events.choices.success]
+text = "你确认临时隔离已结束，旧的服药许可被收回。原有组成仍需保管，新的追踪只恢复窗口，不产生任何材料奖励。"
+effects = [{ "revoke_credentials" = ["神位空缺：chained", "被缚：最终隔离窗口"], "set_flags" = ["被缚：窗口已到期"], "unlock_projects" = ["chained-window-recovery"] }]
+facts = []
+
+[[projects]]
+id = "chained-window-recovery"
+name = "重新核对同一扇门"
+category = "事件链"
+description = "原创游戏化；仅提供一次过期追踪，检查仍归玩家的同一组成与见证隔离。不能重领神孽或唯一性，第二次过期后可止步。"
+pathway = "chained"
+entry = { "pathways" = ["chained"], "sequence_at_most" = 1, "sequence_at_least" = 1, "flags_all" = ["被缚：窗口已到期"], "credentials_all" = ["被缚：百年封存完成", "被缚：组成交接完成"], "items_all" = ["chained-1-main", "chained-uniqueness", "aux-chained-god-cage"] }
+abandonable = true
+repeatable = false
+success = []
+
+[[projects.stages]]
+name = "追踪原组成与见证者"
+days = 7
+text = "核对原有保管记录，不重新占有已经在体内的神孽丙；真神见证者只对本次指定载体重新隔离。"
+upfront = { "cash" = 240 }
+
+[[projects.stages]]
+name = "再次启用三十日窗口"
+days = 1
+text = "恢复神位空缺确认及短时隔离许可，三十日后仍会到期；不给任何特性。"
+completion = [{ "credentials" = ["神位空缺：chained", "被缚：最终隔离窗口"], "credential_days" = 30, "clear_flags" = ["被缚：窗口已到期"], "schedule_event" = "chained-window-expired", "schedule_delay" = 30 }]
+
