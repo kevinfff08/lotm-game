@@ -1,7 +1,7 @@
-# 通用事件库：势力入会、职务与委托。情境与普通联系人通信均为原创游戏化。
+# 通用事件库：势力入会、职务与委托。情境与不具名联系人通信为玩法文本。
 # 23 个 1349 年 joinable 势力各有：引荐、核验、四项委托、三级履职、背叛、离职交接、追索。
 # 引荐权重 100、冷却七日，覆盖各势力全部现有城市；没有非凡能力或付费门槛。
-# 无本地具名联系人时，以既有原创人物的异地回信结识；不搬动 NPC、不新增身份或假定其入会。
+# 普通联系人以不具名职业角色出场；组织信任与委托结果沿用既有字段。
 # 新人只得到配方听闻和主材垫付申请线索，不发特性、不启动贷款、不假造储备。
 # 实际领料须核一次性新人资格和真实储备，签两年服务约；提前离职还原额，不计息、不跨局追债。
 # 重复委托按本次新批次记账；保留相同题材证据簇，旧回执不得重复兑现。
@@ -16,10 +16,10 @@
 [[events]]
 id = "evt-factions-evernight-intro"
 title = "黑夜教会的引荐信"
-text = "当地经手人递来一份夜间失踪者的补登记，纸背有被擦去的门牌。海伦·维尔从廷根回信，愿核对你的记录，却不替陌生人保证忠诚。黑夜教会正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
+text = "当地经手人递来一份夜间失踪者的补登记，纸背有被擦去的门牌。一位教师从廷根回信，愿核对你的记录，却不替陌生人保证忠诚。黑夜教会正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
 category = "机遇"
 locations = ["tingen", "backlund", "pritz-harbor"]
-condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：evernight：已引荐", "势务：evernight：已核验", "势务：evernight：敌对"], "npc" = "npc-helen-vale", "none_of" = [{ "faction" = "faction-evernight", "faction_rank_min" = 1 }], "heat_max" = 24 }
+condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：evernight：已引荐", "势务：evernight：已核验", "势务：evernight：敌对"], "none_of" = [{ "faction" = "faction-evernight", "faction_rank_min" = 1 }], "heat_max" = 24 }
 weight = 100
 cooldown_days = 7
 max_times = 0
@@ -27,12 +27,12 @@ max_times = 0
 [[events.choices]]
 text = "对照原件并接受这一次引荐"
 facts = [{ "tags" = ["验证", "立约"], "cluster" = "黑夜教会引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-evernight" = 20 }, "npc" = "npc-helen-vale", "closeness" = 3, "trust" = 5, "set_flags" = ["势务：evernight：已引荐"], "knowledge" = { "darkness-9" = "已知" } }], "next_event" = "evt-factions-evernight-verify" }
+success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-evernight" = 20 }, "set_flags" = ["势务：evernight：已引荐"], "knowledge" = { "darkness-9" = "已知" } }], "next_event" = "evt-factions-evernight-verify" }
 
 [[events.choices]]
 text = "谢绝担保但留下可通信地址"
 facts = [{ "tags" = ["协商"], "cluster" = "黑夜教会引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "npc" = "npc-helen-vale", "closeness" = 1, "clues" = ["黑夜教会：本地普通事务经手人接受原件核对后引荐。"] }] }
+success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "clues" = ["黑夜教会：本地普通事务经手人接受原件核对后引荐。"] }] }
 
 [[events]]
 id = "evt-factions-evernight-verify"
@@ -252,7 +252,7 @@ success = { "text" = "你没有交出名册，把买主已经知道的地址单�
 [[events.choices]]
 text = "收取一百二十便士交出真名单"
 facts = [{ "tags" = ["违约", "揭露"], "cluster" = "黑夜教会·外流的密册", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-evernight" = -40 }, "heat" = 30, "set_flags" = ["势务：evernight：敌对", "势务：evernight：密册已处置"], "npc" = "npc-helen-vale", "trust" = -20, "suspicion" = 20, "schedule_event" = "evt-factions-evernight-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-evernight" = -40 }, "heat" = 30, "set_flags" = ["势务：evernight：敌对", "势务：evernight：密册已处置"], "schedule_event" = "evt-factions-evernight-pursuit", "schedule_delay" = 7 }] }
 risk = "重大背叛：信任减四十、热度加三十，本势力委托停发，七日后发生追索。"
 
 [[events]]
@@ -269,12 +269,12 @@ max_times = 0
 [[events.choices]]
 text = "交回联络副本并注明未领垫付"
 facts = [{ "tags" = ["执行规则", "记录"], "cluster" = "黑夜教会·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：evernight：离职已交接"], "credentials" = ["交接：evernight：联络副本已归还"], "npc" = "npc-helen-vale", "trust" = 2, "clues" = ["黑夜教会：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
+success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：evernight：离职已交接"], "credentials" = ["交接：evernight：联络副本已归还"], "clues" = ["黑夜教会：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
 
 [[events.choices]]
 text = "拒绝交还副本并切断公开联络"
 facts = [{ "tags" = ["违约"], "cluster" = "黑夜教会·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：evernight：离职已交接", "势务：evernight：敌对"], "faction_trust" = { "faction-evernight" = -10 }, "heat" = 10, "npc" = "npc-helen-vale", "trust" = -10, "suspicion" = 10, "schedule_event" = "evt-factions-evernight-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：evernight：离职已交接", "势务：evernight：敌对"], "faction_trust" = { "faction-evernight" = -10 }, "heat" = 10, "schedule_event" = "evt-factions-evernight-pursuit", "schedule_delay" = 7 }] }
 risk = "拒绝交接另计信任减十、热度加十；七日后追索，不能凭离职抹去泄密。"
 
 [[events]]
@@ -296,7 +296,7 @@ success = { "text" = "查访者带走陈述，暂缓现场冲突。当地热度�
 [[events.choices]]
 text = "放弃藏身处并从后巷谨慎离开"
 facts = [{ "tags" = ["伪装"], "cluster" = "黑夜教会·追索旧案", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 }, "npc" = "npc-helen-vale", "suspicion" = 5 }] }
+success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 } }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
 risk = "失败会留下更多目击证据、热度加十五；会被迫停下接受盘问。"
 failure = { "text" = "后巷也有目击者，你被迫停下接受盘问。对方记下同行者与落脚点，原先的掩护已经不能继续使用。", "effects" = [{ "heat" = 15, "stats" = { "疲劳" = 15 }, "clues" = ["黑夜教会：后巷目击证据已入案，原落脚点暴露。"] }] }
@@ -313,10 +313,10 @@ failure = { "text" = "出口早已有人架起武器。你没有走出最后一�
 [[events]]
 id = "evt-factions-storms-intro"
 title = "风暴教会的引荐信"
-text = "当地经手人递来一张漂到码头的点名册，最后一行被盐粒磨穿。乔纳·佩恩从普利兹港回信，愿核对你的记录，却不替陌生人保证忠诚。风暴教会正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
+text = "当地经手人递来一张漂到码头的点名册，最后一行被盐粒磨穿。一位旧船友从普利兹港回信，愿核对你的记录，却不替陌生人保证忠诚。风暴教会正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
 category = "机遇"
 locations = ["tingen", "backlund", "pritz-harbor", "bayam", "damir"]
-condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：storms：已引荐", "势务：storms：已核验", "势务：storms：敌对"], "npc" = "npc-jonah-payne", "none_of" = [{ "faction" = "faction-storms", "faction_rank_min" = 1 }], "heat_max" = 24 }
+condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：storms：已引荐", "势务：storms：已核验", "势务：storms：敌对"], "none_of" = [{ "faction" = "faction-storms", "faction_rank_min" = 1 }], "heat_max" = 24 }
 weight = 100
 cooldown_days = 7
 max_times = 0
@@ -324,12 +324,12 @@ max_times = 0
 [[events.choices]]
 text = "对照原件并接受这一次引荐"
 facts = [{ "tags" = ["验证", "立约"], "cluster" = "风暴教会引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-storms" = 20 }, "npc" = "npc-jonah-payne", "closeness" = 3, "trust" = 5, "set_flags" = ["势务：storms：已引荐"], "knowledge" = { "tyrant-9" = "已知" } }], "next_event" = "evt-factions-storms-verify" }
+success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-storms" = 20 }, "set_flags" = ["势务：storms：已引荐"], "knowledge" = { "tyrant-9" = "已知" } }], "next_event" = "evt-factions-storms-verify" }
 
 [[events.choices]]
 text = "谢绝担保但留下可通信地址"
 facts = [{ "tags" = ["协商"], "cluster" = "风暴教会引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "npc" = "npc-jonah-payne", "closeness" = 1, "clues" = ["风暴教会：本地普通事务经手人接受原件核对后引荐。"] }] }
+success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "clues" = ["风暴教会：本地普通事务经手人接受原件核对后引荐。"] }] }
 
 [[events]]
 id = "evt-factions-storms-verify"
@@ -549,7 +549,7 @@ success = { "text" = "你没有交出名册，把买主已经知道的地址单�
 [[events.choices]]
 text = "收取一百二十便士交出真名单"
 facts = [{ "tags" = ["违约", "揭露"], "cluster" = "风暴教会·外流的密册", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-storms" = -40 }, "heat" = 30, "set_flags" = ["势务：storms：敌对", "势务：storms：密册已处置"], "npc" = "npc-jonah-payne", "trust" = -20, "suspicion" = 20, "schedule_event" = "evt-factions-storms-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-storms" = -40 }, "heat" = 30, "set_flags" = ["势务：storms：敌对", "势务：storms：密册已处置"], "schedule_event" = "evt-factions-storms-pursuit", "schedule_delay" = 7 }] }
 risk = "重大背叛：信任减四十、热度加三十，本势力委托停发，七日后发生追索。"
 
 [[events]]
@@ -566,12 +566,12 @@ max_times = 0
 [[events.choices]]
 text = "交回联络副本并注明未领垫付"
 facts = [{ "tags" = ["执行规则", "记录"], "cluster" = "风暴教会·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：storms：离职已交接"], "credentials" = ["交接：storms：联络副本已归还"], "npc" = "npc-jonah-payne", "trust" = 2, "clues" = ["风暴教会：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
+success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：storms：离职已交接"], "credentials" = ["交接：storms：联络副本已归还"], "clues" = ["风暴教会：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
 
 [[events.choices]]
 text = "拒绝交还副本并切断公开联络"
 facts = [{ "tags" = ["违约"], "cluster" = "风暴教会·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：storms：离职已交接", "势务：storms：敌对"], "faction_trust" = { "faction-storms" = -10 }, "heat" = 10, "npc" = "npc-jonah-payne", "trust" = -10, "suspicion" = 10, "schedule_event" = "evt-factions-storms-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：storms：离职已交接", "势务：storms：敌对"], "faction_trust" = { "faction-storms" = -10 }, "heat" = 10, "schedule_event" = "evt-factions-storms-pursuit", "schedule_delay" = 7 }] }
 risk = "拒绝交接另计信任减十、热度加十；七日后追索，不能凭离职抹去泄密。"
 
 [[events]]
@@ -593,7 +593,7 @@ success = { "text" = "查访者带走陈述，暂缓现场冲突。当地热度�
 [[events.choices]]
 text = "放弃藏身处并从后巷谨慎离开"
 facts = [{ "tags" = ["伪装"], "cluster" = "风暴教会·追索旧案", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 }, "npc" = "npc-jonah-payne", "suspicion" = 5 }] }
+success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 } }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
 risk = "失败会留下更多目击证据、热度加十五；会被迫停下接受盘问。"
 failure = { "text" = "后巷也有目击者，你被迫停下接受盘问。对方记下同行者与落脚点，原先的掩护已经不能继续使用。", "effects" = [{ "heat" = 15, "stats" = { "疲劳" = 15 }, "clues" = ["风暴教会：后巷目击证据已入案，原落脚点暴露。"] }] }
@@ -610,10 +610,10 @@ failure = { "text" = "出口早已有人架起武器。你没有走出最后一�
 [[events]]
 id = "evt-factions-sun-intro"
 title = "烈阳教会的引荐信"
-text = "当地经手人递来两份盖着同一枚印章的租约，承租人却互不相识。塞琳·马尔什从特里尔回信，愿核对你的记录，却不替陌生人保证忠诚。烈阳教会正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
+text = "当地经手人递来两份盖着同一枚印章的租约，承租人却互不相识。一位联络人从特里尔回信，愿核对你的记录，却不替陌生人保证忠诚。烈阳教会正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
 category = "机遇"
 locations = ["trier", "cordu"]
-condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：sun：已引荐", "势务：sun：已核验", "势务：sun：敌对"], "npc" = "npc-celine-march", "none_of" = [{ "faction" = "faction-sun", "faction_rank_min" = 1 }], "heat_max" = 24 }
+condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：sun：已引荐", "势务：sun：已核验", "势务：sun：敌对"], "none_of" = [{ "faction" = "faction-sun", "faction_rank_min" = 1 }], "heat_max" = 24 }
 weight = 100
 cooldown_days = 7
 max_times = 0
@@ -621,12 +621,12 @@ max_times = 0
 [[events.choices]]
 text = "对照原件并接受这一次引荐"
 facts = [{ "tags" = ["验证", "立约"], "cluster" = "烈阳教会引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-sun" = 20 }, "npc" = "npc-celine-march", "closeness" = 3, "trust" = 5, "set_flags" = ["势务：sun：已引荐"], "knowledge" = { "sun-9" = "已知" } }], "next_event" = "evt-factions-sun-verify" }
+success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-sun" = 20 }, "set_flags" = ["势务：sun：已引荐"], "knowledge" = { "sun-9" = "已知" } }], "next_event" = "evt-factions-sun-verify" }
 
 [[events.choices]]
 text = "谢绝担保但留下可通信地址"
 facts = [{ "tags" = ["协商"], "cluster" = "烈阳教会引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "npc" = "npc-celine-march", "closeness" = 1, "clues" = ["烈阳教会：本地普通事务经手人接受原件核对后引荐。"] }] }
+success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "clues" = ["烈阳教会：本地普通事务经手人接受原件核对后引荐。"] }] }
 
 [[events]]
 id = "evt-factions-sun-verify"
@@ -846,7 +846,7 @@ success = { "text" = "你没有交出名册，把买主已经知道的地址单�
 [[events.choices]]
 text = "收取一百二十便士交出真名单"
 facts = [{ "tags" = ["违约", "揭露"], "cluster" = "烈阳教会·外流的密册", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-sun" = -40 }, "heat" = 30, "set_flags" = ["势务：sun：敌对", "势务：sun：密册已处置"], "npc" = "npc-celine-march", "trust" = -20, "suspicion" = 20, "schedule_event" = "evt-factions-sun-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-sun" = -40 }, "heat" = 30, "set_flags" = ["势务：sun：敌对", "势务：sun：密册已处置"], "schedule_event" = "evt-factions-sun-pursuit", "schedule_delay" = 7 }] }
 risk = "重大背叛：信任减四十、热度加三十，本势力委托停发，七日后发生追索。"
 
 [[events]]
@@ -863,12 +863,12 @@ max_times = 0
 [[events.choices]]
 text = "交回联络副本并注明未领垫付"
 facts = [{ "tags" = ["执行规则", "记录"], "cluster" = "烈阳教会·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：sun：离职已交接"], "credentials" = ["交接：sun：联络副本已归还"], "npc" = "npc-celine-march", "trust" = 2, "clues" = ["烈阳教会：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
+success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：sun：离职已交接"], "credentials" = ["交接：sun：联络副本已归还"], "clues" = ["烈阳教会：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
 
 [[events.choices]]
 text = "拒绝交还副本并切断公开联络"
 facts = [{ "tags" = ["违约"], "cluster" = "烈阳教会·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：sun：离职已交接", "势务：sun：敌对"], "faction_trust" = { "faction-sun" = -10 }, "heat" = 10, "npc" = "npc-celine-march", "trust" = -10, "suspicion" = 10, "schedule_event" = "evt-factions-sun-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：sun：离职已交接", "势务：sun：敌对"], "faction_trust" = { "faction-sun" = -10 }, "heat" = 10, "schedule_event" = "evt-factions-sun-pursuit", "schedule_delay" = 7 }] }
 risk = "拒绝交接另计信任减十、热度加十；七日后追索，不能凭离职抹去泄密。"
 
 [[events]]
@@ -890,7 +890,7 @@ success = { "text" = "查访者带走陈述，暂缓现场冲突。当地热度�
 [[events.choices]]
 text = "放弃藏身处并从后巷谨慎离开"
 facts = [{ "tags" = ["伪装"], "cluster" = "烈阳教会·追索旧案", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 }, "npc" = "npc-celine-march", "suspicion" = 5 }] }
+success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 } }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
 risk = "失败会留下更多目击证据、热度加十五；会被迫停下接受盘问。"
 failure = { "text" = "后巷也有目击者，你被迫停下接受盘问。对方记下同行者与落脚点，原先的掩护已经不能继续使用。", "effects" = [{ "heat" = 15, "stats" = { "疲劳" = 15 }, "clues" = ["烈阳教会：后巷目击证据已入案，原落脚点暴露。"] }] }
@@ -907,10 +907,10 @@ failure = { "text" = "出口早已有人架起武器。你没有走出最后一�
 [[events]]
 id = "evt-factions-wisdom-intro"
 title = "知识教会的引荐信"
-text = "当地经手人递来一页跨馆借书回执，借阅日期比装订日期早了一周。海伦·维尔从廷根回信，愿核对你的记录，却不替陌生人保证忠诚。知识教会正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
+text = "当地经手人递来一页跨馆借书回执，借阅日期比装订日期早了一周。一位教师从廷根回信，愿核对你的记录，却不替陌生人保证忠诚。知识教会正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
 category = "机遇"
 locations = ["lenburg"]
-condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：wisdom：已引荐", "势务：wisdom：已核验", "势务：wisdom：敌对"], "npc" = "npc-helen-vale", "none_of" = [{ "faction" = "faction-wisdom", "faction_rank_min" = 1 }], "heat_max" = 24 }
+condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：wisdom：已引荐", "势务：wisdom：已核验", "势务：wisdom：敌对"], "none_of" = [{ "faction" = "faction-wisdom", "faction_rank_min" = 1 }], "heat_max" = 24 }
 weight = 100
 cooldown_days = 7
 max_times = 0
@@ -918,12 +918,12 @@ max_times = 0
 [[events.choices]]
 text = "对照原件并接受这一次引荐"
 facts = [{ "tags" = ["验证", "立约"], "cluster" = "知识教会引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-wisdom" = 20 }, "npc" = "npc-helen-vale", "closeness" = 3, "trust" = 5, "set_flags" = ["势务：wisdom：已引荐"], "knowledge" = { "white-tower-9" = "已知" } }], "next_event" = "evt-factions-wisdom-verify" }
+success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-wisdom" = 20 }, "set_flags" = ["势务：wisdom：已引荐"], "knowledge" = { "white-tower-9" = "已知" } }], "next_event" = "evt-factions-wisdom-verify" }
 
 [[events.choices]]
 text = "谢绝担保但留下可通信地址"
 facts = [{ "tags" = ["协商"], "cluster" = "知识教会引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "npc" = "npc-helen-vale", "closeness" = 1, "clues" = ["知识教会：本地普通事务经手人接受原件核对后引荐。"] }] }
+success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "clues" = ["知识教会：本地普通事务经手人接受原件核对后引荐。"] }] }
 
 [[events]]
 id = "evt-factions-wisdom-verify"
@@ -1143,7 +1143,7 @@ success = { "text" = "你没有交出名册，把买主已经知道的地址单�
 [[events.choices]]
 text = "收取一百二十便士交出真名单"
 facts = [{ "tags" = ["违约", "揭露"], "cluster" = "知识教会·外流的密册", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-wisdom" = -40 }, "heat" = 30, "set_flags" = ["势务：wisdom：敌对", "势务：wisdom：密册已处置"], "npc" = "npc-helen-vale", "trust" = -20, "suspicion" = 20, "schedule_event" = "evt-factions-wisdom-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-wisdom" = -40 }, "heat" = 30, "set_flags" = ["势务：wisdom：敌对", "势务：wisdom：密册已处置"], "schedule_event" = "evt-factions-wisdom-pursuit", "schedule_delay" = 7 }] }
 risk = "重大背叛：信任减四十、热度加三十，本势力委托停发，七日后发生追索。"
 
 [[events]]
@@ -1160,12 +1160,12 @@ max_times = 0
 [[events.choices]]
 text = "交回联络副本并注明未领垫付"
 facts = [{ "tags" = ["执行规则", "记录"], "cluster" = "知识教会·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：wisdom：离职已交接"], "credentials" = ["交接：wisdom：联络副本已归还"], "npc" = "npc-helen-vale", "trust" = 2, "clues" = ["知识教会：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
+success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：wisdom：离职已交接"], "credentials" = ["交接：wisdom：联络副本已归还"], "clues" = ["知识教会：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
 
 [[events.choices]]
 text = "拒绝交还副本并切断公开联络"
 facts = [{ "tags" = ["违约"], "cluster" = "知识教会·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：wisdom：离职已交接", "势务：wisdom：敌对"], "faction_trust" = { "faction-wisdom" = -10 }, "heat" = 10, "npc" = "npc-helen-vale", "trust" = -10, "suspicion" = 10, "schedule_event" = "evt-factions-wisdom-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：wisdom：离职已交接", "势务：wisdom：敌对"], "faction_trust" = { "faction-wisdom" = -10 }, "heat" = 10, "schedule_event" = "evt-factions-wisdom-pursuit", "schedule_delay" = 7 }] }
 risk = "拒绝交接另计信任减十、热度加十；七日后追索，不能凭离职抹去泄密。"
 
 [[events]]
@@ -1187,7 +1187,7 @@ success = { "text" = "查访者带走陈述，暂缓现场冲突。当地热度�
 [[events.choices]]
 text = "放弃藏身处并从后巷谨慎离开"
 facts = [{ "tags" = ["伪装"], "cluster" = "知识教会·追索旧案", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 }, "npc" = "npc-helen-vale", "suspicion" = 5 }] }
+success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 } }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
 risk = "失败会留下更多目击证据、热度加十五；会被迫停下接受盘问。"
 failure = { "text" = "后巷也有目击者，你被迫停下接受盘问。对方记下同行者与落脚点，原先的掩护已经不能继续使用。", "effects" = [{ "heat" = 15, "stats" = { "疲劳" = 15 }, "clues" = ["知识教会：后巷目击证据已入案，原落脚点暴露。"] }] }
@@ -1204,10 +1204,10 @@ failure = { "text" = "出口早已有人架起武器。你没有走出最后一�
 [[events]]
 id = "evt-factions-steam-intro"
 title = "蒸汽教会的引荐信"
-text = "当地经手人递来一段工厂事故口述，停机铃声在证词里多响了一次。马丁·里德从廷根回信，愿核对你的记录，却不替陌生人保证忠诚。蒸汽教会正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
+text = "当地经手人递来一段工厂事故口述，停机铃声在证词里多响了一次。一位老工友从廷根回信，愿核对你的记录，却不替陌生人保证忠诚。蒸汽教会正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
 category = "机遇"
 locations = ["tingen", "backlund", "pritz-harbor", "trier"]
-condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：steam：已引荐", "势务：steam：已核验", "势务：steam：敌对"], "npc" = "npc-martin-reed", "none_of" = [{ "faction" = "faction-steam", "faction_rank_min" = 1 }], "heat_max" = 24 }
+condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：steam：已引荐", "势务：steam：已核验", "势务：steam：敌对"], "none_of" = [{ "faction" = "faction-steam", "faction_rank_min" = 1 }], "heat_max" = 24 }
 weight = 100
 cooldown_days = 7
 max_times = 0
@@ -1215,12 +1215,12 @@ max_times = 0
 [[events.choices]]
 text = "对照原件并接受这一次引荐"
 facts = [{ "tags" = ["验证", "立约"], "cluster" = "蒸汽教会引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-steam" = 20 }, "npc" = "npc-martin-reed", "closeness" = 3, "trust" = 5, "set_flags" = ["势务：steam：已引荐"], "knowledge" = { "paragon-9" = "已知" } }], "next_event" = "evt-factions-steam-verify" }
+success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-steam" = 20 }, "set_flags" = ["势务：steam：已引荐"], "knowledge" = { "paragon-9" = "已知" } }], "next_event" = "evt-factions-steam-verify" }
 
 [[events.choices]]
 text = "谢绝担保但留下可通信地址"
 facts = [{ "tags" = ["协商"], "cluster" = "蒸汽教会引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "npc" = "npc-martin-reed", "closeness" = 1, "clues" = ["蒸汽教会：本地普通事务经手人接受原件核对后引荐。"] }] }
+success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "clues" = ["蒸汽教会：本地普通事务经手人接受原件核对后引荐。"] }] }
 
 [[events]]
 id = "evt-factions-steam-verify"
@@ -1440,7 +1440,7 @@ success = { "text" = "你没有交出名册，把买主已经知道的地址单�
 [[events.choices]]
 text = "收取一百二十便士交出真名单"
 facts = [{ "tags" = ["违约", "揭露"], "cluster" = "蒸汽教会·外流的密册", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-steam" = -40 }, "heat" = 30, "set_flags" = ["势务：steam：敌对", "势务：steam：密册已处置"], "npc" = "npc-martin-reed", "trust" = -20, "suspicion" = 20, "schedule_event" = "evt-factions-steam-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-steam" = -40 }, "heat" = 30, "set_flags" = ["势务：steam：敌对", "势务：steam：密册已处置"], "schedule_event" = "evt-factions-steam-pursuit", "schedule_delay" = 7 }] }
 risk = "重大背叛：信任减四十、热度加三十，本势力委托停发，七日后发生追索。"
 
 [[events]]
@@ -1457,12 +1457,12 @@ max_times = 0
 [[events.choices]]
 text = "交回联络副本并注明未领垫付"
 facts = [{ "tags" = ["执行规则", "记录"], "cluster" = "蒸汽教会·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：steam：离职已交接"], "credentials" = ["交接：steam：联络副本已归还"], "npc" = "npc-martin-reed", "trust" = 2, "clues" = ["蒸汽教会：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
+success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：steam：离职已交接"], "credentials" = ["交接：steam：联络副本已归还"], "clues" = ["蒸汽教会：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
 
 [[events.choices]]
 text = "拒绝交还副本并切断公开联络"
 facts = [{ "tags" = ["违约"], "cluster" = "蒸汽教会·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：steam：离职已交接", "势务：steam：敌对"], "faction_trust" = { "faction-steam" = -10 }, "heat" = 10, "npc" = "npc-martin-reed", "trust" = -10, "suspicion" = 10, "schedule_event" = "evt-factions-steam-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：steam：离职已交接", "势务：steam：敌对"], "faction_trust" = { "faction-steam" = -10 }, "heat" = 10, "schedule_event" = "evt-factions-steam-pursuit", "schedule_delay" = 7 }] }
 risk = "拒绝交接另计信任减十、热度加十；七日后追索，不能凭离职抹去泄密。"
 
 [[events]]
@@ -1484,7 +1484,7 @@ success = { "text" = "查访者带走陈述，暂缓现场冲突。当地热度�
 [[events.choices]]
 text = "放弃藏身处并从后巷谨慎离开"
 facts = [{ "tags" = ["伪装"], "cluster" = "蒸汽教会·追索旧案", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 }, "npc" = "npc-martin-reed", "suspicion" = 5 }] }
+success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 } }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
 risk = "失败会留下更多目击证据、热度加十五；会被迫停下接受盘问。"
 failure = { "text" = "后巷也有目击者，你被迫停下接受盘问。对方记下同行者与落脚点，原先的掩护已经不能继续使用。", "effects" = [{ "heat" = 15, "stats" = { "疲劳" = 15 }, "clues" = ["蒸汽教会：后巷目击证据已入案，原落脚点暴露。"] }] }
@@ -1501,10 +1501,10 @@ failure = { "text" = "出口早已有人架起武器。你没有走出最后一�
 [[events]]
 id = "evt-factions-earth-intro"
 title = "大地教会的引荐信"
-text = "当地经手人递来一份诊所转送单，送药人的笔迹在两座村庄同时出现。莉迪亚·沃德从费内波特地区回信，愿核对你的记录，却不替陌生人保证忠诚。大地教会正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
+text = "当地经手人递来一份诊所转送单，送药人的笔迹在两座村庄同时出现。一位医师从费内波特地区回信，愿核对你的记录，却不替陌生人保证忠诚。大地教会正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
 category = "机遇"
 locations = ["feynapotter", "backlund"]
-condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：earth：已引荐", "势务：earth：已核验", "势务：earth：敌对"], "npc" = "npc-lydia-ward", "none_of" = [{ "faction" = "faction-earth", "faction_rank_min" = 1 }], "heat_max" = 24 }
+condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：earth：已引荐", "势务：earth：已核验", "势务：earth：敌对"], "none_of" = [{ "faction" = "faction-earth", "faction_rank_min" = 1 }], "heat_max" = 24 }
 weight = 100
 cooldown_days = 7
 max_times = 0
@@ -1512,12 +1512,12 @@ max_times = 0
 [[events.choices]]
 text = "对照原件并接受这一次引荐"
 facts = [{ "tags" = ["验证", "立约"], "cluster" = "大地教会引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-earth" = 20 }, "npc" = "npc-lydia-ward", "closeness" = 3, "trust" = 5, "set_flags" = ["势务：earth：已引荐"] }], "next_event" = "evt-factions-earth-verify" }
+success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-earth" = 20 }, "set_flags" = ["势务：earth：已引荐"] }], "next_event" = "evt-factions-earth-verify" }
 
 [[events.choices]]
 text = "谢绝担保但留下可通信地址"
 facts = [{ "tags" = ["协商"], "cluster" = "大地教会引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "npc" = "npc-lydia-ward", "closeness" = 1, "clues" = ["大地教会：本地普通事务经手人接受原件核对后引荐。"] }] }
+success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "clues" = ["大地教会：本地普通事务经手人接受原件核对后引荐。"] }] }
 
 [[events]]
 id = "evt-factions-earth-verify"
@@ -1737,7 +1737,7 @@ success = { "text" = "你没有交出名册，把买主已经知道的地址单�
 [[events.choices]]
 text = "收取一百二十便士交出真名单"
 facts = [{ "tags" = ["违约", "揭露"], "cluster" = "大地教会·外流的密册", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-earth" = -40 }, "heat" = 30, "set_flags" = ["势务：earth：敌对", "势务：earth：密册已处置"], "npc" = "npc-lydia-ward", "trust" = -20, "suspicion" = 20, "schedule_event" = "evt-factions-earth-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-earth" = -40 }, "heat" = 30, "set_flags" = ["势务：earth：敌对", "势务：earth：密册已处置"], "schedule_event" = "evt-factions-earth-pursuit", "schedule_delay" = 7 }] }
 risk = "重大背叛：信任减四十、热度加三十，本势力委托停发，七日后发生追索。"
 
 [[events]]
@@ -1754,12 +1754,12 @@ max_times = 0
 [[events.choices]]
 text = "交回联络副本并注明未领垫付"
 facts = [{ "tags" = ["执行规则", "记录"], "cluster" = "大地教会·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：earth：离职已交接"], "credentials" = ["交接：earth：联络副本已归还"], "npc" = "npc-lydia-ward", "trust" = 2, "clues" = ["大地教会：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
+success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：earth：离职已交接"], "credentials" = ["交接：earth：联络副本已归还"], "clues" = ["大地教会：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
 
 [[events.choices]]
 text = "拒绝交还副本并切断公开联络"
 facts = [{ "tags" = ["违约"], "cluster" = "大地教会·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：earth：离职已交接", "势务：earth：敌对"], "faction_trust" = { "faction-earth" = -10 }, "heat" = 10, "npc" = "npc-lydia-ward", "trust" = -10, "suspicion" = 10, "schedule_event" = "evt-factions-earth-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：earth：离职已交接", "势务：earth：敌对"], "faction_trust" = { "faction-earth" = -10 }, "heat" = 10, "schedule_event" = "evt-factions-earth-pursuit", "schedule_delay" = 7 }] }
 risk = "拒绝交接另计信任减十、热度加十；七日后追索，不能凭离职抹去泄密。"
 
 [[events]]
@@ -1781,7 +1781,7 @@ success = { "text" = "查访者带走陈述，暂缓现场冲突。当地热度�
 [[events.choices]]
 text = "放弃藏身处并从后巷谨慎离开"
 facts = [{ "tags" = ["伪装"], "cluster" = "大地教会·追索旧案", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 }, "npc" = "npc-lydia-ward", "suspicion" = 5 }] }
+success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 } }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
 risk = "失败会留下更多目击证据、热度加十五；会被迫停下接受盘问。"
 failure = { "text" = "后巷也有目击者，你被迫停下接受盘问。对方记下同行者与落脚点，原先的掩护已经不能继续使用。", "effects" = [{ "heat" = 15, "stats" = { "疲劳" = 15 }, "clues" = ["大地教会：后巷目击证据已入案，原落脚点暴露。"] }] }
@@ -1798,10 +1798,10 @@ failure = { "text" = "出口早已有人架起武器。你没有走出最后一�
 [[events]]
 id = "evt-factions-combat-intro"
 title = "战神教会的引荐信"
-text = "当地经手人递来一封边地运输回函，护送名单上有个被反复划掉的名字。乔纳·佩恩从普利兹港回信，愿核对你的记录，却不替陌生人保证忠诚。战神教会正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
+text = "当地经手人递来一封边地运输回函，护送名单上有个被反复划掉的名字。一位旧船友从普利兹港回信，愿核对你的记录，却不替陌生人保证忠诚。战神教会正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
 category = "机遇"
-locations = ["feysac-border"]
-condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：combat：已引荐", "势务：combat：已核验", "势务：combat：敌对"], "npc" = "npc-jonah-payne", "none_of" = [{ "faction" = "faction-combat", "faction_rank_min" = 1 }], "heat_max" = 24 }
+locations = ["feysac"]
+condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：combat：已引荐", "势务：combat：已核验", "势务：combat：敌对"], "none_of" = [{ "faction" = "faction-combat", "faction_rank_min" = 1 }], "heat_max" = 24 }
 weight = 100
 cooldown_days = 7
 max_times = 0
@@ -1809,19 +1809,19 @@ max_times = 0
 [[events.choices]]
 text = "对照原件并接受这一次引荐"
 facts = [{ "tags" = ["验证", "立约"], "cluster" = "战神教会引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-combat" = 20 }, "npc" = "npc-jonah-payne", "closeness" = 3, "trust" = 5, "set_flags" = ["势务：combat：已引荐"], "knowledge" = { "twilight-giant-9" = "已知" } }], "next_event" = "evt-factions-combat-verify" }
+success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-combat" = 20 }, "set_flags" = ["势务：combat：已引荐"], "knowledge" = { "twilight-giant-9" = "已知" } }], "next_event" = "evt-factions-combat-verify" }
 
 [[events.choices]]
 text = "谢绝担保但留下可通信地址"
 facts = [{ "tags" = ["协商"], "cluster" = "战神教会引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "npc" = "npc-jonah-payne", "closeness" = 1, "clues" = ["战神教会：本地普通事务经手人接受原件核对后引荐。"] }] }
+success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "clues" = ["战神教会：本地普通事务经手人接受原件核对后引荐。"] }] }
 
 [[events]]
 id = "evt-factions-combat-verify"
 title = "战神教会的核验桌"
 text = "核验员请你核对边地货队的出发登记与到站回执。桌上只放普通资料，凡人也能完成。通过后先记文职身份；首份序列九主材须核库存再谈两年服务垫付，提前离职偿还原额。今天只是取得申请线索，不领料，也不记债。"
 category = "机遇"
-locations = ["feysac-border"]
+locations = ["feysac"]
 condition = { "faction" = "faction-combat", "flags_all" = ["势务：combat：已引荐"], "flags_none" = ["势务：combat：已核验", "势务：combat：敌对"], "none_of" = [{ "faction" = "faction-combat", "faction_rank_min" = 1 }], "heat_max" = 24 }
 weight = 70
 cooldown_days = 3
@@ -1852,7 +1852,7 @@ id = "evt-factions-combat-commission-1"
 title = "雪线旁的军毯"
 text = "本批军毯到了哨所，封箱数却与仓库账页不同。你受托核对沿途交接人，不许把损耗随便记到失踪士兵名下；空箱内侧留着一道向外的划痕。本次交付按新批次记账，旧回执不能再次领赏。"
 category = "机遇"
-locations = ["feysac-border"]
+locations = ["feysac"]
 condition = { "faction" = "faction-combat", "faction_rank_min" = 1, "flags_none" = ["势务：combat：敌对"] }
 weight = 24
 cooldown_days = 21
@@ -1876,7 +1876,7 @@ id = "evt-factions-combat-commission-2"
 title = "替班者的口令"
 text = "本轮哨所轮换有一处口令传抄错误。你须把更正送到实际值守者手中，并收回作废纸条；雪地里有人模仿夜鸟，声音始终来自背风的一侧。本次交付按新批次记账，旧回执不能再次领赏。"
 category = "机遇"
-locations = ["feysac-border"]
+locations = ["feysac"]
 condition = { "faction" = "faction-combat", "faction_rank_min" = 1, "flags_none" = ["势务：combat：敌对"] }
 weight = 24
 cooldown_days = 30
@@ -1900,7 +1900,7 @@ id = "evt-factions-combat-commission-3"
 title = "峡口护送队"
 text = "这次民用车队被落石困在峡口，山道上有劫匪活动的迹象。正规护卫负责迎敌，你负责组织伤员通过已经检查的侧路；天黑后不能继续分散行动。本次交付按新批次记账，旧回执不能再次领赏。"
 category = "机遇"
-locations = ["feysac-border"]
+locations = ["feysac"]
 condition = { "faction" = "faction-combat", "faction_rank_min" = 1, "flags_none" = ["势务：combat：敌对"] }
 weight = 24
 cooldown_days = 45
@@ -1924,7 +1924,7 @@ id = "evt-factions-combat-commission-4"
 title = "边地撤离名单"
 text = "数处边地哨所送来本轮家属转移请求，运输马车已经到齐。教会授权你协调路线与交接，让空车返回下一处村落；地图角上多了一条无人认领的炭线。本次交付按新批次记账，旧回执不能再次领赏。"
 category = "机遇"
-locations = ["feysac-border"]
+locations = ["feysac"]
 condition = { "faction" = "faction-combat", "faction_rank_min" = 2, "flags_none" = ["势务：combat：敌对"], "flags_all" = ["势务：combat：委托1已履行", "势务：combat：委托3已履行"] }
 weight = 24
 cooldown_days = 90
@@ -1948,7 +1948,7 @@ id = "evt-factions-combat-duty-2"
 title = "战神教会·试带交接班"
 text = "战神教会批准新设一处交接班，候选人要先带领在场的三名办事员完成旧卷与钥匙移交。有人把无主封袋混进私人行李，你得明确归属并安排复查。履职记录是申请骨干的依据，正式任命仍须累计贡献一百与信任四十。"
 category = "关系"
-locations = ["feysac-border"]
+locations = ["feysac"]
 condition = { "faction" = "faction-combat", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_all" = ["势务：combat：委托3已履行"], "flags_none" = ["势务：combat：骨干履职完成", "势务：combat：敌对"] }
 weight = 28
 cooldown_days = 30
@@ -1972,7 +1972,7 @@ id = "evt-factions-combat-duty-3"
 title = "战神教会·地区复核席"
 text = "战神教会批准设立地区复核席，几个实际办事点正在等候你统一交接与申诉程序。一份有权势者的回执缺了签名，不能因为催促就略过。履职者须有圣者位格；任命还要累计贡献四百与信任六十五，审议不会自动通过。"
 category = "关系"
-locations = ["feysac-border"]
+locations = ["feysac"]
 condition = { "faction" = "faction-combat", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_all" = ["势务：combat：委托4已履行"], "flags_none" = ["势务：combat：地区核心履职完成", "势务：combat：敌对"], "sequence_at_most" = 4, "credentials_all" = ["履职：combat：骨干"] }
 weight = 28
 cooldown_days = 30
@@ -1996,7 +1996,7 @@ id = "evt-factions-combat-duty-4"
 title = "战神教会·跨区监督席"
 text = "战神教会批准新设跨区监督席，现有两地代表带来各自损失清单。你必须让决策者承担复查与撤回命令的责任，不能把代价全部留给执行者。此席要求天使位格；任命仍需累计贡献一千与信任八十五，并保留真实履职记录。"
 category = "关系"
-locations = ["feysac-border"]
+locations = ["feysac"]
 condition = { "faction" = "faction-combat", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_all" = ["势务：combat：委托4已履行"], "flags_none" = ["势务：combat：决策层履职完成", "势务：combat：敌对"], "sequence_at_most" = 2, "credentials_all" = ["履职：combat：地区核心"] }
 weight = 28
 cooldown_days = 30
@@ -2020,7 +2020,7 @@ id = "evt-factions-combat-betrayal"
 title = "战神教会·密册的买主"
 text = "你替战神教会保管的一页真实联络记录还未归档。买主已经说出其中一处地址，愿付钱购买剩余名单。纸上涉及普通办事员与避难者，泄露后不能靠还钱让他们忘记。组织把此事列为重大背叛；四十点信任与三十点热度的代价写得明白。"
 category = "关系"
-locations = ["feysac-border"]
+locations = ["feysac"]
 condition = { "faction" = "faction-combat", "faction_rank_min" = 1, "flags_all" = ["势务：combat：已核验"], "flags_none" = ["势务：combat：敌对", "势务：combat：密册已处置"] }
 weight = 12
 cooldown_days = 30
@@ -2034,7 +2034,7 @@ success = { "text" = "你没有交出名册，把买主已经知道的地址单�
 [[events.choices]]
 text = "收取一百二十便士交出真名单"
 facts = [{ "tags" = ["违约", "揭露"], "cluster" = "战神教会·外流的密册", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-combat" = -40 }, "heat" = 30, "set_flags" = ["势务：combat：敌对", "势务：combat：密册已处置"], "npc" = "npc-jonah-payne", "trust" = -20, "suspicion" = 20, "schedule_event" = "evt-factions-combat-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-combat" = -40 }, "heat" = 30, "set_flags" = ["势务：combat：敌对", "势务：combat：密册已处置"], "schedule_event" = "evt-factions-combat-pursuit", "schedule_delay" = 7 }] }
 risk = "重大背叛：信任减四十、热度加三十，本势力委托停发，七日后发生追索。"
 
 [[events]]
@@ -2042,7 +2042,7 @@ id = "evt-factions-combat-departure"
 title = "战神教会·离职后的回执"
 text = "你已通过势力事务解除战神教会的成员身份，旧经手人送来交接回执。本批只给过首材申请线索，尚无垫付额可收。若另有已领取的资助，仍按原契约结算，不能用这张纸抵账。对方只要求退回联络副本，并说明接下来是否愿意接受查访。"
 category = "关系"
-locations = ["feysac-border"]
+locations = ["feysac"]
 condition = { "flags_all" = ["势务：combat：已核验"], "flags_none" = ["势务：combat：离职已交接"], "none_of" = [{ "faction" = "faction-combat", "faction_rank_min" = 1 }] }
 weight = 75
 cooldown_days = 7
@@ -2051,12 +2051,12 @@ max_times = 0
 [[events.choices]]
 text = "交回联络副本并注明未领垫付"
 facts = [{ "tags" = ["执行规则", "记录"], "cluster" = "战神教会·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：combat：离职已交接"], "credentials" = ["交接：combat：联络副本已归还"], "npc" = "npc-jonah-payne", "trust" = 2, "clues" = ["战神教会：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
+success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：combat：离职已交接"], "credentials" = ["交接：combat：联络副本已归还"], "clues" = ["战神教会：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
 
 [[events.choices]]
 text = "拒绝交还副本并切断公开联络"
 facts = [{ "tags" = ["违约"], "cluster" = "战神教会·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：combat：离职已交接", "势务：combat：敌对"], "faction_trust" = { "faction-combat" = -10 }, "heat" = 10, "npc" = "npc-jonah-payne", "trust" = -10, "suspicion" = 10, "schedule_event" = "evt-factions-combat-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：combat：离职已交接", "势务：combat：敌对"], "faction_trust" = { "faction-combat" = -10 }, "heat" = 10, "schedule_event" = "evt-factions-combat-pursuit", "schedule_delay" = 7 }] }
 risk = "拒绝交接另计信任减十、热度加十；七日后追索，不能凭离职抹去泄密。"
 
 [[events]]
@@ -2078,7 +2078,7 @@ success = { "text" = "查访者带走陈述，暂缓现场冲突。当地热度�
 [[events.choices]]
 text = "放弃藏身处并从后巷谨慎离开"
 facts = [{ "tags" = ["伪装"], "cluster" = "战神教会·追索旧案", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 }, "npc" = "npc-jonah-payne", "suspicion" = 5 }] }
+success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 } }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
 risk = "失败会留下更多目击证据、热度加十五；会被迫停下接受盘问。"
 failure = { "text" = "后巷也有目击者，你被迫停下接受盘问。对方记下同行者与落脚点，原先的掩护已经不能继续使用。", "effects" = [{ "heat" = 15, "stats" = { "疲劳" = 15 }, "clues" = ["战神教会：后巷目击证据已入案，原落脚点暴露。"] }] }
@@ -2095,10 +2095,10 @@ failure = { "text" = "出口早已有人架起武器。你没有走出最后一�
 [[events]]
 id = "evt-factions-secret-order-intro"
 title = "密修会的引荐信"
-text = "当地经手人递来一张旧书收购单，价目背后藏着被刮平的姓名。亨利·沃森从贝克兰德回信，愿核对你的记录，却不替陌生人保证忠诚。密修会正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
+text = "当地经手人递来一张旧书收购单，价目背后藏着被刮平的姓名。一位中间人从贝克兰德回信，愿核对你的记录，却不替陌生人保证忠诚。密修会正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
 category = "机遇"
 locations = ["backlund", "trier"]
-condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：secret-order：已引荐", "势务：secret-order：已核验", "势务：secret-order：敌对"], "npc" = "npc-henry-watson", "none_of" = [{ "faction" = "faction-secret-order", "faction_rank_min" = 1 }] }
+condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：secret-order：已引荐", "势务：secret-order：已核验", "势务：secret-order：敌对"], "none_of" = [{ "faction" = "faction-secret-order", "faction_rank_min" = 1 }] }
 weight = 100
 cooldown_days = 7
 max_times = 0
@@ -2106,12 +2106,12 @@ max_times = 0
 [[events.choices]]
 text = "对照原件并接受这一次引荐"
 facts = [{ "tags" = ["验证", "立约"], "cluster" = "密修会引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-secret-order" = 20 }, "npc" = "npc-henry-watson", "closeness" = 3, "trust" = 5, "set_flags" = ["势务：secret-order：已引荐"], "knowledge" = { "fool-9" = "已知" } }], "next_event" = "evt-factions-secret-order-verify" }
+success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-secret-order" = 20 }, "set_flags" = ["势务：secret-order：已引荐"], "knowledge" = { "fool-9" = "已知" } }], "next_event" = "evt-factions-secret-order-verify" }
 
 [[events.choices]]
 text = "谢绝担保但留下可通信地址"
 facts = [{ "tags" = ["协商"], "cluster" = "密修会引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "npc" = "npc-henry-watson", "closeness" = 1, "clues" = ["密修会：本地普通事务经手人接受原件核对后引荐。"] }] }
+success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "clues" = ["密修会：本地普通事务经手人接受原件核对后引荐。"] }] }
 
 [[events]]
 id = "evt-factions-secret-order-verify"
@@ -2331,7 +2331,7 @@ success = { "text" = "你没有交出名册，把买主已经知道的地址单�
 [[events.choices]]
 text = "收取一百二十便士交出真名单"
 facts = [{ "tags" = ["违约", "揭露"], "cluster" = "密修会·外流的密册", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-secret-order" = -40 }, "heat" = 30, "set_flags" = ["势务：secret-order：敌对", "势务：secret-order：密册已处置"], "npc" = "npc-henry-watson", "trust" = -20, "suspicion" = 20, "schedule_event" = "evt-factions-secret-order-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-secret-order" = -40 }, "heat" = 30, "set_flags" = ["势务：secret-order：敌对", "势务：secret-order：密册已处置"], "schedule_event" = "evt-factions-secret-order-pursuit", "schedule_delay" = 7 }] }
 risk = "重大背叛：信任减四十、热度加三十，本势力委托停发，七日后发生追索。"
 
 [[events]]
@@ -2348,12 +2348,12 @@ max_times = 0
 [[events.choices]]
 text = "交回联络副本并注明未领垫付"
 facts = [{ "tags" = ["执行规则", "记录"], "cluster" = "密修会·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：secret-order：离职已交接"], "credentials" = ["交接：secret-order：联络副本已归还"], "npc" = "npc-henry-watson", "trust" = 2, "clues" = ["密修会：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
+success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：secret-order：离职已交接"], "credentials" = ["交接：secret-order：联络副本已归还"], "clues" = ["密修会：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
 
 [[events.choices]]
 text = "拒绝交还副本并切断公开联络"
 facts = [{ "tags" = ["违约"], "cluster" = "密修会·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：secret-order：离职已交接", "势务：secret-order：敌对"], "faction_trust" = { "faction-secret-order" = -10 }, "heat" = 10, "npc" = "npc-henry-watson", "trust" = -10, "suspicion" = 10, "schedule_event" = "evt-factions-secret-order-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：secret-order：离职已交接", "势务：secret-order：敌对"], "faction_trust" = { "faction-secret-order" = -10 }, "heat" = 10, "schedule_event" = "evt-factions-secret-order-pursuit", "schedule_delay" = 7 }] }
 risk = "拒绝交接另计信任减十、热度加十；七日后追索，不能凭离职抹去泄密。"
 
 [[events]]
@@ -2375,7 +2375,7 @@ success = { "text" = "查访者带走陈述，暂缓现场冲突。当地热度�
 [[events.choices]]
 text = "放弃藏身处并从后巷谨慎离开"
 facts = [{ "tags" = ["伪装"], "cluster" = "密修会·追索旧案", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 }, "npc" = "npc-henry-watson", "suspicion" = 5 }] }
+success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 } }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
 risk = "失败会留下更多目击证据、热度加十五；会被迫停下接受盘问。"
 failure = { "text" = "后巷也有目击者，你被迫停下接受盘问。对方记下同行者与落脚点，原先的掩护已经不能继续使用。", "effects" = [{ "heat" = 15, "stats" = { "疲劳" = 15 }, "clues" = ["密修会：后巷目击证据已入案，原落脚点暴露。"] }] }
@@ -2392,10 +2392,10 @@ failure = { "text" = "出口早已有人架起武器。你没有走出最后一�
 [[events]]
 id = "evt-factions-abraham-intro"
 title = "亚伯拉罕家族的引荐信"
-text = "当地经手人递来一张旅店代存收据，寄件人只肯留下返程地址。埃德温·莫尔从贝克兰德回信，愿核对你的记录，却不替陌生人保证忠诚。亚伯拉罕家族正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
+text = "当地经手人递来一张旅店代存收据，寄件人只肯留下返程地址。一位店主从贝克兰德回信，愿核对你的记录，却不替陌生人保证忠诚。亚伯拉罕家族正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
 category = "机遇"
 locations = ["backlund", "pritz-harbor"]
-condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：abraham：已引荐", "势务：abraham：已核验", "势务：abraham：敌对"], "npc" = "npc-edwin-moore", "none_of" = [{ "faction" = "faction-abraham", "faction_rank_min" = 1 }] }
+condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：abraham：已引荐", "势务：abraham：已核验", "势务：abraham：敌对"], "none_of" = [{ "faction" = "faction-abraham", "faction_rank_min" = 1 }] }
 weight = 100
 cooldown_days = 7
 max_times = 0
@@ -2403,12 +2403,12 @@ max_times = 0
 [[events.choices]]
 text = "对照原件并接受这一次引荐"
 facts = [{ "tags" = ["验证", "立约"], "cluster" = "亚伯拉罕家族引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-abraham" = 20 }, "npc" = "npc-edwin-moore", "closeness" = 3, "trust" = 5, "set_flags" = ["势务：abraham：已引荐"], "knowledge" = { "door-9" = "已知" } }], "next_event" = "evt-factions-abraham-verify" }
+success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-abraham" = 20 }, "set_flags" = ["势务：abraham：已引荐"], "knowledge" = { "door-9" = "已知" } }], "next_event" = "evt-factions-abraham-verify" }
 
 [[events.choices]]
 text = "谢绝担保但留下可通信地址"
 facts = [{ "tags" = ["协商"], "cluster" = "亚伯拉罕家族引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "npc" = "npc-edwin-moore", "closeness" = 1, "clues" = ["亚伯拉罕家族：本地普通事务经手人接受原件核对后引荐。"] }] }
+success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "clues" = ["亚伯拉罕家族：本地普通事务经手人接受原件核对后引荐。"] }] }
 
 [[events]]
 id = "evt-factions-abraham-verify"
@@ -2628,7 +2628,7 @@ success = { "text" = "你没有交出名册，把买主已经知道的地址单�
 [[events.choices]]
 text = "收取一百二十便士交出真名单"
 facts = [{ "tags" = ["违约", "揭露"], "cluster" = "亚伯拉罕家族·外流的密册", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-abraham" = -40 }, "heat" = 30, "set_flags" = ["势务：abraham：敌对", "势务：abraham：密册已处置"], "npc" = "npc-edwin-moore", "trust" = -20, "suspicion" = 20, "schedule_event" = "evt-factions-abraham-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-abraham" = -40 }, "heat" = 30, "set_flags" = ["势务：abraham：敌对", "势务：abraham：密册已处置"], "schedule_event" = "evt-factions-abraham-pursuit", "schedule_delay" = 7 }] }
 risk = "重大背叛：信任减四十、热度加三十，本势力委托停发，七日后发生追索。"
 
 [[events]]
@@ -2645,12 +2645,12 @@ max_times = 0
 [[events.choices]]
 text = "交回联络副本并注明未领垫付"
 facts = [{ "tags" = ["执行规则", "记录"], "cluster" = "亚伯拉罕家族·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：abraham：离职已交接"], "credentials" = ["交接：abraham：联络副本已归还"], "npc" = "npc-edwin-moore", "trust" = 2, "clues" = ["亚伯拉罕家族：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
+success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：abraham：离职已交接"], "credentials" = ["交接：abraham：联络副本已归还"], "clues" = ["亚伯拉罕家族：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
 
 [[events.choices]]
 text = "拒绝交还副本并切断公开联络"
 facts = [{ "tags" = ["违约"], "cluster" = "亚伯拉罕家族·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：abraham：离职已交接", "势务：abraham：敌对"], "faction_trust" = { "faction-abraham" = -10 }, "heat" = 10, "npc" = "npc-edwin-moore", "trust" = -10, "suspicion" = 10, "schedule_event" = "evt-factions-abraham-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：abraham：离职已交接", "势务：abraham：敌对"], "faction_trust" = { "faction-abraham" = -10 }, "heat" = 10, "schedule_event" = "evt-factions-abraham-pursuit", "schedule_delay" = 7 }] }
 risk = "拒绝交接另计信任减十、热度加十；七日后追索，不能凭离职抹去泄密。"
 
 [[events]]
@@ -2672,7 +2672,7 @@ success = { "text" = "查访者带走陈述，暂缓现场冲突。当地热度�
 [[events.choices]]
 text = "放弃藏身处并从后巷谨慎离开"
 facts = [{ "tags" = ["伪装"], "cluster" = "亚伯拉罕家族·追索旧案", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 }, "npc" = "npc-edwin-moore", "suspicion" = 5 }] }
+success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 } }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
 risk = "失败会留下更多目击证据、热度加十五；会被迫停下接受盘问。"
 failure = { "text" = "后巷也有目击者，你被迫停下接受盘问。对方记下同行者与落脚点，原先的掩护已经不能继续使用。", "effects" = [{ "heat" = 15, "stats" = { "疲劳" = 15 }, "clues" = ["亚伯拉罕家族：后巷目击证据已入案，原落脚点暴露。"] }] }
@@ -2689,10 +2689,10 @@ failure = { "text" = "出口早已有人架起武器。你没有走出最后一�
 [[events]]
 id = "evt-factions-psychology-intro"
 title = "心理炼金会的引荐信"
-text = "当地经手人递来一份匿名访谈邀约，受访者要求先看记录方式。亨利·沃森从贝克兰德回信，愿核对你的记录，却不替陌生人保证忠诚。心理炼金会正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
+text = "当地经手人递来一份匿名访谈邀约，受访者要求先看记录方式。一位中间人从贝克兰德回信，愿核对你的记录，却不替陌生人保证忠诚。心理炼金会正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
 category = "机遇"
 locations = ["backlund"]
-condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：psychology：已引荐", "势务：psychology：已核验", "势务：psychology：敌对"], "npc" = "npc-henry-watson", "none_of" = [{ "faction" = "faction-psychology", "faction_rank_min" = 1 }] }
+condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：psychology：已引荐", "势务：psychology：已核验", "势务：psychology：敌对"], "none_of" = [{ "faction" = "faction-psychology", "faction_rank_min" = 1 }] }
 weight = 100
 cooldown_days = 7
 max_times = 0
@@ -2700,12 +2700,12 @@ max_times = 0
 [[events.choices]]
 text = "对照原件并接受这一次引荐"
 facts = [{ "tags" = ["验证", "立约"], "cluster" = "心理炼金会引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-psychology" = 20 }, "npc" = "npc-henry-watson", "closeness" = 3, "trust" = 5, "set_flags" = ["势务：psychology：已引荐"], "knowledge" = { "visionary-9" = "已知" } }], "next_event" = "evt-factions-psychology-verify" }
+success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-psychology" = 20 }, "set_flags" = ["势务：psychology：已引荐"], "knowledge" = { "visionary-9" = "已知" } }], "next_event" = "evt-factions-psychology-verify" }
 
 [[events.choices]]
 text = "谢绝担保但留下可通信地址"
 facts = [{ "tags" = ["协商"], "cluster" = "心理炼金会引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "npc" = "npc-henry-watson", "closeness" = 1, "clues" = ["心理炼金会：本地普通事务经手人接受原件核对后引荐。"] }] }
+success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "clues" = ["心理炼金会：本地普通事务经手人接受原件核对后引荐。"] }] }
 
 [[events]]
 id = "evt-factions-psychology-verify"
@@ -2925,7 +2925,7 @@ success = { "text" = "你没有交出名册，把买主已经知道的地址单�
 [[events.choices]]
 text = "收取一百二十便士交出真名单"
 facts = [{ "tags" = ["违约", "揭露"], "cluster" = "心理炼金会·外流的密册", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-psychology" = -40 }, "heat" = 30, "set_flags" = ["势务：psychology：敌对", "势务：psychology：密册已处置"], "npc" = "npc-henry-watson", "trust" = -20, "suspicion" = 20, "schedule_event" = "evt-factions-psychology-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-psychology" = -40 }, "heat" = 30, "set_flags" = ["势务：psychology：敌对", "势务：psychology：密册已处置"], "schedule_event" = "evt-factions-psychology-pursuit", "schedule_delay" = 7 }] }
 risk = "重大背叛：信任减四十、热度加三十，本势力委托停发，七日后发生追索。"
 
 [[events]]
@@ -2942,12 +2942,12 @@ max_times = 0
 [[events.choices]]
 text = "交回联络副本并注明未领垫付"
 facts = [{ "tags" = ["执行规则", "记录"], "cluster" = "心理炼金会·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：psychology：离职已交接"], "credentials" = ["交接：psychology：联络副本已归还"], "npc" = "npc-henry-watson", "trust" = 2, "clues" = ["心理炼金会：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
+success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：psychology：离职已交接"], "credentials" = ["交接：psychology：联络副本已归还"], "clues" = ["心理炼金会：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
 
 [[events.choices]]
 text = "拒绝交还副本并切断公开联络"
 facts = [{ "tags" = ["违约"], "cluster" = "心理炼金会·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：psychology：离职已交接", "势务：psychology：敌对"], "faction_trust" = { "faction-psychology" = -10 }, "heat" = 10, "npc" = "npc-henry-watson", "trust" = -10, "suspicion" = 10, "schedule_event" = "evt-factions-psychology-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：psychology：离职已交接", "势务：psychology：敌对"], "faction_trust" = { "faction-psychology" = -10 }, "heat" = 10, "schedule_event" = "evt-factions-psychology-pursuit", "schedule_delay" = 7 }] }
 risk = "拒绝交接另计信任减十、热度加十；七日后追索，不能凭离职抹去泄密。"
 
 [[events]]
@@ -2969,7 +2969,7 @@ success = { "text" = "查访者带走陈述，暂缓现场冲突。当地热度�
 [[events.choices]]
 text = "放弃藏身处并从后巷谨慎离开"
 facts = [{ "tags" = ["伪装"], "cluster" = "心理炼金会·追索旧案", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 }, "npc" = "npc-henry-watson", "suspicion" = 5 }] }
+success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 } }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
 risk = "失败会留下更多目击证据、热度加十五；会被迫停下接受盘问。"
 failure = { "text" = "后巷也有目击者，你被迫停下接受盘问。对方记下同行者与落脚点，原先的掩护已经不能继续使用。", "effects" = [{ "heat" = 15, "stats" = { "疲劳" = 15 }, "clues" = ["心理炼金会：后巷目击证据已入案，原落脚点暴露。"] }] }
@@ -2986,10 +2986,10 @@ failure = { "text" = "出口早已有人架起武器。你没有走出最后一�
 [[events]]
 id = "evt-factions-aurora-intro"
 title = "极光会的引荐信"
-text = "当地经手人递来一页救济名册，签收人称夜里有人替他祈祷。埃德温·莫尔从贝克兰德回信，愿核对你的记录，却不替陌生人保证忠诚。极光会正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
+text = "当地经手人递来一页救济名册，签收人称夜里有人替他祈祷。一位店主从贝克兰德回信，愿核对你的记录，却不替陌生人保证忠诚。极光会正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
 category = "机遇"
 locations = ["tingen", "backlund", "trier"]
-condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：aurora：已引荐", "势务：aurora：已核验", "势务：aurora：敌对"], "npc" = "npc-edwin-moore", "none_of" = [{ "faction" = "faction-aurora", "faction_rank_min" = 1 }] }
+condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：aurora：已引荐", "势务：aurora：已核验", "势务：aurora：敌对"], "none_of" = [{ "faction" = "faction-aurora", "faction_rank_min" = 1 }] }
 weight = 100
 cooldown_days = 7
 max_times = 0
@@ -2997,12 +2997,12 @@ max_times = 0
 [[events.choices]]
 text = "对照原件并接受这一次引荐"
 facts = [{ "tags" = ["验证", "立约"], "cluster" = "极光会引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-aurora" = 20 }, "npc" = "npc-edwin-moore", "closeness" = 3, "trust" = 5, "set_flags" = ["势务：aurora：已引荐"], "knowledge" = { "hanged-man-9" = "已知" } }], "next_event" = "evt-factions-aurora-verify" }
+success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-aurora" = 20 }, "set_flags" = ["势务：aurora：已引荐"], "knowledge" = { "hanged-man-9" = "已知" } }], "next_event" = "evt-factions-aurora-verify" }
 
 [[events.choices]]
 text = "谢绝担保但留下可通信地址"
 facts = [{ "tags" = ["协商"], "cluster" = "极光会引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "npc" = "npc-edwin-moore", "closeness" = 1, "clues" = ["极光会：本地普通事务经手人接受原件核对后引荐。"] }] }
+success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "clues" = ["极光会：本地普通事务经手人接受原件核对后引荐。"] }] }
 
 [[events]]
 id = "evt-factions-aurora-verify"
@@ -3222,7 +3222,7 @@ success = { "text" = "你没有交出名册，把买主已经知道的地址单�
 [[events.choices]]
 text = "收取一百二十便士交出真名单"
 facts = [{ "tags" = ["违约", "揭露"], "cluster" = "极光会·外流的密册", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-aurora" = -40 }, "heat" = 30, "set_flags" = ["势务：aurora：敌对", "势务：aurora：密册已处置"], "npc" = "npc-edwin-moore", "trust" = -20, "suspicion" = 20, "schedule_event" = "evt-factions-aurora-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-aurora" = -40 }, "heat" = 30, "set_flags" = ["势务：aurora：敌对", "势务：aurora：密册已处置"], "schedule_event" = "evt-factions-aurora-pursuit", "schedule_delay" = 7 }] }
 risk = "重大背叛：信任减四十、热度加三十，本势力委托停发，七日后发生追索。"
 
 [[events]]
@@ -3239,12 +3239,12 @@ max_times = 0
 [[events.choices]]
 text = "交回联络副本并注明未领垫付"
 facts = [{ "tags" = ["执行规则", "记录"], "cluster" = "极光会·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：aurora：离职已交接"], "credentials" = ["交接：aurora：联络副本已归还"], "npc" = "npc-edwin-moore", "trust" = 2, "clues" = ["极光会：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
+success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：aurora：离职已交接"], "credentials" = ["交接：aurora：联络副本已归还"], "clues" = ["极光会：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
 
 [[events.choices]]
 text = "拒绝交还副本并切断公开联络"
 facts = [{ "tags" = ["违约"], "cluster" = "极光会·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：aurora：离职已交接", "势务：aurora：敌对"], "faction_trust" = { "faction-aurora" = -10 }, "heat" = 10, "npc" = "npc-edwin-moore", "trust" = -10, "suspicion" = 10, "schedule_event" = "evt-factions-aurora-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：aurora：离职已交接", "势务：aurora：敌对"], "faction_trust" = { "faction-aurora" = -10 }, "heat" = 10, "schedule_event" = "evt-factions-aurora-pursuit", "schedule_delay" = 7 }] }
 risk = "拒绝交接另计信任减十、热度加十；七日后追索，不能凭离职抹去泄密。"
 
 [[events]]
@@ -3266,7 +3266,7 @@ success = { "text" = "查访者带走陈述，暂缓现场冲突。当地热度�
 [[events.choices]]
 text = "放弃藏身处并从后巷谨慎离开"
 facts = [{ "tags" = ["伪装"], "cluster" = "极光会·追索旧案", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 }, "npc" = "npc-edwin-moore", "suspicion" = 5 }] }
+success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 } }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
 risk = "失败会留下更多目击证据、热度加十五；会被迫停下接受盘问。"
 failure = { "text" = "后巷也有目击者，你被迫停下接受盘问。对方记下同行者与落脚点，原先的掩护已经不能继续使用。", "effects" = [{ "heat" = 15, "stats" = { "疲劳" = 15 }, "clues" = ["极光会：后巷目击证据已入案，原落脚点暴露。"] }] }
@@ -3283,10 +3283,10 @@ failure = { "text" = "出口早已有人架起武器。你没有走出最后一�
 [[events]]
 id = "evt-factions-numinous-intro"
 title = "灵教团的引荐信"
-text = "当地经手人递来一份旧墓搬迁公函，领款人与墓主人用了同一个签名。埃德温·莫尔从贝克兰德回信，愿核对你的记录，却不替陌生人保证忠诚。灵教团正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
+text = "当地经手人递来一份旧墓搬迁公函，领款人与墓主人用了同一个签名。一位店主从贝克兰德回信，愿核对你的记录，却不替陌生人保证忠诚。灵教团正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
 category = "机遇"
 locations = ["south-continent", "backlund"]
-condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：numinous：已引荐", "势务：numinous：已核验", "势务：numinous：敌对"], "npc" = "npc-edwin-moore", "none_of" = [{ "faction" = "faction-numinous", "faction_rank_min" = 1 }] }
+condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：numinous：已引荐", "势务：numinous：已核验", "势务：numinous：敌对"], "none_of" = [{ "faction" = "faction-numinous", "faction_rank_min" = 1 }] }
 weight = 100
 cooldown_days = 7
 max_times = 0
@@ -3294,12 +3294,12 @@ max_times = 0
 [[events.choices]]
 text = "对照原件并接受这一次引荐"
 facts = [{ "tags" = ["验证", "立约"], "cluster" = "灵教团引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-numinous" = 20 }, "npc" = "npc-edwin-moore", "closeness" = 3, "trust" = 5, "set_flags" = ["势务：numinous：已引荐"], "knowledge" = { "death-9" = "已知" } }], "next_event" = "evt-factions-numinous-verify" }
+success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-numinous" = 20 }, "set_flags" = ["势务：numinous：已引荐"], "knowledge" = { "death-9" = "已知" } }], "next_event" = "evt-factions-numinous-verify" }
 
 [[events.choices]]
 text = "谢绝担保但留下可通信地址"
 facts = [{ "tags" = ["协商"], "cluster" = "灵教团引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "npc" = "npc-edwin-moore", "closeness" = 1, "clues" = ["灵教团：本地普通事务经手人接受原件核对后引荐。"] }] }
+success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "clues" = ["灵教团：本地普通事务经手人接受原件核对后引荐。"] }] }
 
 [[events]]
 id = "evt-factions-numinous-verify"
@@ -3519,7 +3519,7 @@ success = { "text" = "你没有交出名册，把买主已经知道的地址单�
 [[events.choices]]
 text = "收取一百二十便士交出真名单"
 facts = [{ "tags" = ["违约", "揭露"], "cluster" = "灵教团·外流的密册", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-numinous" = -40 }, "heat" = 30, "set_flags" = ["势务：numinous：敌对", "势务：numinous：密册已处置"], "npc" = "npc-edwin-moore", "trust" = -20, "suspicion" = 20, "schedule_event" = "evt-factions-numinous-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-numinous" = -40 }, "heat" = 30, "set_flags" = ["势务：numinous：敌对", "势务：numinous：密册已处置"], "schedule_event" = "evt-factions-numinous-pursuit", "schedule_delay" = 7 }] }
 risk = "重大背叛：信任减四十、热度加三十，本势力委托停发，七日后发生追索。"
 
 [[events]]
@@ -3536,12 +3536,12 @@ max_times = 0
 [[events.choices]]
 text = "交回联络副本并注明未领垫付"
 facts = [{ "tags" = ["执行规则", "记录"], "cluster" = "灵教团·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：numinous：离职已交接"], "credentials" = ["交接：numinous：联络副本已归还"], "npc" = "npc-edwin-moore", "trust" = 2, "clues" = ["灵教团：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
+success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：numinous：离职已交接"], "credentials" = ["交接：numinous：联络副本已归还"], "clues" = ["灵教团：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
 
 [[events.choices]]
 text = "拒绝交还副本并切断公开联络"
 facts = [{ "tags" = ["违约"], "cluster" = "灵教团·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：numinous：离职已交接", "势务：numinous：敌对"], "faction_trust" = { "faction-numinous" = -10 }, "heat" = 10, "npc" = "npc-edwin-moore", "trust" = -10, "suspicion" = 10, "schedule_event" = "evt-factions-numinous-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：numinous：离职已交接", "势务：numinous：敌对"], "faction_trust" = { "faction-numinous" = -10 }, "heat" = 10, "schedule_event" = "evt-factions-numinous-pursuit", "schedule_delay" = 7 }] }
 risk = "拒绝交接另计信任减十、热度加十；七日后追索，不能凭离职抹去泄密。"
 
 [[events]]
@@ -3563,7 +3563,7 @@ success = { "text" = "查访者带走陈述，暂缓现场冲突。当地热度�
 [[events.choices]]
 text = "放弃藏身处并从后巷谨慎离开"
 facts = [{ "tags" = ["伪装"], "cluster" = "灵教团·追索旧案", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 }, "npc" = "npc-edwin-moore", "suspicion" = 5 }] }
+success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 } }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
 risk = "失败会留下更多目击证据、热度加十五；会被迫停下接受盘问。"
 failure = { "text" = "后巷也有目击者，你被迫停下接受盘问。对方记下同行者与落脚点，原先的掩护已经不能继续使用。", "effects" = [{ "heat" = 15, "stats" = { "疲劳" = 15 }, "clues" = ["灵教团：后巷目击证据已入案，原落脚点暴露。"] }] }
@@ -3580,10 +3580,10 @@ failure = { "text" = "出口早已有人架起武器。你没有走出最后一�
 [[events]]
 id = "evt-factions-demoness-intro"
 title = "魔女教派的引荐信"
-text = "当地经手人递来一张匿名服装收据，衣袋里缝着另一处住址。露西·韦恩从特里尔回信，愿核对你的记录，却不替陌生人保证忠诚。魔女教派正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
+text = "当地经手人递来一张匿名服装收据，衣袋里缝着另一处住址。一位艺人从特里尔回信，愿核对你的记录，却不替陌生人保证忠诚。魔女教派正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
 category = "机遇"
 locations = ["trier", "backlund"]
-condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：demoness：已引荐", "势务：demoness：已核验", "势务：demoness：敌对"], "npc" = "npc-lucy-wayne", "none_of" = [{ "faction" = "faction-demoness", "faction_rank_min" = 1 }] }
+condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：demoness：已引荐", "势务：demoness：已核验", "势务：demoness：敌对"], "none_of" = [{ "faction" = "faction-demoness", "faction_rank_min" = 1 }] }
 weight = 100
 cooldown_days = 7
 max_times = 0
@@ -3591,12 +3591,12 @@ max_times = 0
 [[events.choices]]
 text = "对照原件并接受这一次引荐"
 facts = [{ "tags" = ["验证", "立约"], "cluster" = "魔女教派引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-demoness" = 20 }, "npc" = "npc-lucy-wayne", "closeness" = 3, "trust" = 5, "set_flags" = ["势务：demoness：已引荐"], "knowledge" = { "demoness-9" = "已知" } }], "next_event" = "evt-factions-demoness-verify" }
+success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-demoness" = 20 }, "set_flags" = ["势务：demoness：已引荐"], "knowledge" = { "demoness-9" = "已知" } }], "next_event" = "evt-factions-demoness-verify" }
 
 [[events.choices]]
 text = "谢绝担保但留下可通信地址"
 facts = [{ "tags" = ["协商"], "cluster" = "魔女教派引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "npc" = "npc-lucy-wayne", "closeness" = 1, "clues" = ["魔女教派：本地普通事务经手人接受原件核对后引荐。"] }] }
+success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "clues" = ["魔女教派：本地普通事务经手人接受原件核对后引荐。"] }] }
 
 [[events]]
 id = "evt-factions-demoness-verify"
@@ -3816,7 +3816,7 @@ success = { "text" = "你没有交出名册，把买主已经知道的地址单�
 [[events.choices]]
 text = "收取一百二十便士交出真名单"
 facts = [{ "tags" = ["违约", "揭露"], "cluster" = "魔女教派·外流的密册", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-demoness" = -40 }, "heat" = 30, "set_flags" = ["势务：demoness：敌对", "势务：demoness：密册已处置"], "npc" = "npc-lucy-wayne", "trust" = -20, "suspicion" = 20, "schedule_event" = "evt-factions-demoness-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-demoness" = -40 }, "heat" = 30, "set_flags" = ["势务：demoness：敌对", "势务：demoness：密册已处置"], "schedule_event" = "evt-factions-demoness-pursuit", "schedule_delay" = 7 }] }
 risk = "重大背叛：信任减四十、热度加三十，本势力委托停发，七日后发生追索。"
 
 [[events]]
@@ -3833,12 +3833,12 @@ max_times = 0
 [[events.choices]]
 text = "交回联络副本并注明未领垫付"
 facts = [{ "tags" = ["执行规则", "记录"], "cluster" = "魔女教派·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：demoness：离职已交接"], "credentials" = ["交接：demoness：联络副本已归还"], "npc" = "npc-lucy-wayne", "trust" = 2, "clues" = ["魔女教派：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
+success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：demoness：离职已交接"], "credentials" = ["交接：demoness：联络副本已归还"], "clues" = ["魔女教派：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
 
 [[events.choices]]
 text = "拒绝交还副本并切断公开联络"
 facts = [{ "tags" = ["违约"], "cluster" = "魔女教派·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：demoness：离职已交接", "势务：demoness：敌对"], "faction_trust" = { "faction-demoness" = -10 }, "heat" = 10, "npc" = "npc-lucy-wayne", "trust" = -10, "suspicion" = 10, "schedule_event" = "evt-factions-demoness-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：demoness：离职已交接", "势务：demoness：敌对"], "faction_trust" = { "faction-demoness" = -10 }, "heat" = 10, "schedule_event" = "evt-factions-demoness-pursuit", "schedule_delay" = 7 }] }
 risk = "拒绝交接另计信任减十、热度加十；七日后追索，不能凭离职抹去泄密。"
 
 [[events]]
@@ -3860,7 +3860,7 @@ success = { "text" = "查访者带走陈述，暂缓现场冲突。当地热度�
 [[events.choices]]
 text = "放弃藏身处并从后巷谨慎离开"
 facts = [{ "tags" = ["伪装"], "cluster" = "魔女教派·追索旧案", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 }, "npc" = "npc-lucy-wayne", "suspicion" = 5 }] }
+success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 } }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
 risk = "失败会留下更多目击证据、热度加十五；会被迫停下接受盘问。"
 failure = { "text" = "后巷也有目击者，你被迫停下接受盘问。对方记下同行者与落脚点，原先的掩护已经不能继续使用。", "effects" = [{ "heat" = 15, "stats" = { "疲劳" = 15 }, "clues" = ["魔女教派：后巷目击证据已入案，原落脚点暴露。"] }] }
@@ -3877,10 +3877,10 @@ failure = { "text" = "出口早已有人架起武器。你没有走出最后一�
 [[events]]
 id = "evt-factions-iron-cross-intro"
 title = "铁血十字会的引荐信"
-text = "当地经手人递来一份退役军需账，枪油味从没有拆封的夹页里渗出。塞琳·马尔什从特里尔回信，愿核对你的记录，却不替陌生人保证忠诚。铁血十字会正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
+text = "当地经手人递来一份退役军需账，枪油味从没有拆封的夹页里渗出。一位联络人从特里尔回信，愿核对你的记录，却不替陌生人保证忠诚。铁血十字会正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
 category = "机遇"
-locations = ["trier", "feysac-border"]
-condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：iron-cross：已引荐", "势务：iron-cross：已核验", "势务：iron-cross：敌对"], "npc" = "npc-celine-march", "none_of" = [{ "faction" = "faction-iron-cross", "faction_rank_min" = 1 }] }
+locations = ["trier", "feysac"]
+condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：iron-cross：已引荐", "势务：iron-cross：已核验", "势务：iron-cross：敌对"], "none_of" = [{ "faction" = "faction-iron-cross", "faction_rank_min" = 1 }] }
 weight = 100
 cooldown_days = 7
 max_times = 0
@@ -3888,19 +3888,19 @@ max_times = 0
 [[events.choices]]
 text = "对照原件并接受这一次引荐"
 facts = [{ "tags" = ["验证", "立约"], "cluster" = "铁血十字会引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-iron-cross" = 20 }, "npc" = "npc-celine-march", "closeness" = 3, "trust" = 5, "set_flags" = ["势务：iron-cross：已引荐"], "knowledge" = { "red-priest-9" = "已知" } }], "next_event" = "evt-factions-iron-cross-verify" }
+success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-iron-cross" = 20 }, "set_flags" = ["势务：iron-cross：已引荐"], "knowledge" = { "red-priest-9" = "已知" } }], "next_event" = "evt-factions-iron-cross-verify" }
 
 [[events.choices]]
 text = "谢绝担保但留下可通信地址"
 facts = [{ "tags" = ["协商"], "cluster" = "铁血十字会引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "npc" = "npc-celine-march", "closeness" = 1, "clues" = ["铁血十字会：本地普通事务经手人接受原件核对后引荐。"] }] }
+success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "clues" = ["铁血十字会：本地普通事务经手人接受原件核对后引荐。"] }] }
 
 [[events]]
 id = "evt-factions-iron-cross-verify"
 title = "铁血十字会的核验桌"
 text = "核验员请你核对运输编号与实际领队的签收。桌上只放普通资料，凡人也能完成。通过后先记文职身份；首份序列九主材须核库存再谈两年服务垫付，提前离职偿还原额。今天只是取得申请线索，不领料，也不记债。"
 category = "机遇"
-locations = ["trier", "feysac-border"]
+locations = ["trier", "feysac"]
 condition = { "faction" = "faction-iron-cross", "flags_all" = ["势务：iron-cross：已引荐"], "flags_none" = ["势务：iron-cross：已核验", "势务：iron-cross：敌对"], "none_of" = [{ "faction" = "faction-iron-cross", "faction_rank_min" = 1 }] }
 weight = 70
 cooldown_days = 3
@@ -3931,7 +3931,7 @@ id = "evt-factions-iron-cross-commission-1"
 title = "缺页的行军账"
 text = "本批训练物资的运输账缺了一页，领队与仓库各执一词。组织要你沿真实签收顺序找出缺口，不能以拳头代替证词；纸边压着一枚温热的铜扣。本次交付按新批次记账，旧回执不能再次领赏。"
 category = "机遇"
-locations = ["trier", "feysac-border"]
+locations = ["trier", "feysac"]
 condition = { "faction" = "faction-iron-cross", "faction_rank_min" = 1, "flags_none" = ["势务：iron-cross：敌对"] }
 weight = 24
 cooldown_days = 21
@@ -3955,7 +3955,7 @@ id = "evt-factions-iron-cross-commission-2"
 title = "训练场的边线"
 text = "新一轮训练划出了相互重叠的区域。你受命协调两队的时段并重画普通安全边界，教官负责实战；无人使用的标靶在风停时仍缓缓转动。本次交付按新批次记账，旧回执不能再次领赏。"
 category = "机遇"
-locations = ["trier", "feysac-border"]
+locations = ["trier", "feysac"]
 condition = { "faction" = "faction-iron-cross", "faction_rank_min" = 1, "flags_none" = ["势务：iron-cross：敌对"] }
 weight = 24
 cooldown_days = 30
@@ -3979,7 +3979,7 @@ id = "evt-factions-iron-cross-commission-3"
 title = "撤回前的最后车厢"
 text = "这次物资车队遇到路障，一名司机留在断后的车厢。武装队员已经展开掩护，你负责拉起路边的警示并把人带回；别把货物看得比撤离信号更重。本次交付按新批次记账，旧回执不能再次领赏。"
 category = "机遇"
-locations = ["trier", "feysac-border"]
+locations = ["trier", "feysac"]
 condition = { "faction" = "faction-iron-cross", "faction_rank_min" = 1, "flags_none" = ["势务：iron-cross：敌对"] }
 weight = 24
 cooldown_days = 45
@@ -4003,7 +4003,7 @@ id = "evt-factions-iron-cross-commission-4"
 title = "多营地补给合议"
 text = "几个训练营交来本期补给请求，组织授权你指挥实际存在的车队分送物资。每条路线都要保留归程与交接记录；地图背面有一份没有署名的伤亡估算。本次交付按新批次记账，旧回执不能再次领赏。"
 category = "机遇"
-locations = ["trier", "feysac-border"]
+locations = ["trier", "feysac"]
 condition = { "faction" = "faction-iron-cross", "faction_rank_min" = 2, "flags_none" = ["势务：iron-cross：敌对"], "flags_all" = ["势务：iron-cross：委托1已履行", "势务：iron-cross：委托3已履行"] }
 weight = 24
 cooldown_days = 90
@@ -4027,7 +4027,7 @@ id = "evt-factions-iron-cross-duty-2"
 title = "铁血十字会·试带交接班"
 text = "铁血十字会批准新设一处交接班，候选人要先带领在场的三名办事员完成旧卷与钥匙移交。有人把无主封袋混进私人行李，你得明确归属并安排复查。履职记录是申请骨干的依据，正式任命仍须累计贡献一百与信任四十。"
 category = "关系"
-locations = ["trier", "feysac-border"]
+locations = ["trier", "feysac"]
 condition = { "faction" = "faction-iron-cross", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_all" = ["势务：iron-cross：委托3已履行"], "flags_none" = ["势务：iron-cross：骨干履职完成", "势务：iron-cross：敌对"] }
 weight = 28
 cooldown_days = 30
@@ -4051,7 +4051,7 @@ id = "evt-factions-iron-cross-duty-3"
 title = "铁血十字会·地区复核席"
 text = "铁血十字会批准设立地区复核席，几个实际办事点正在等候你统一交接与申诉程序。一份有权势者的回执缺了签名，不能因为催促就略过。履职者须有圣者位格；任命还要累计贡献四百与信任六十五，审议不会自动通过。"
 category = "关系"
-locations = ["trier", "feysac-border"]
+locations = ["trier", "feysac"]
 condition = { "faction" = "faction-iron-cross", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_all" = ["势务：iron-cross：委托4已履行"], "flags_none" = ["势务：iron-cross：地区核心履职完成", "势务：iron-cross：敌对"], "sequence_at_most" = 4, "credentials_all" = ["履职：iron-cross：骨干"] }
 weight = 28
 cooldown_days = 30
@@ -4075,7 +4075,7 @@ id = "evt-factions-iron-cross-duty-4"
 title = "铁血十字会·跨区监督席"
 text = "铁血十字会批准新设跨区监督席，现有两地代表带来各自损失清单。你必须让决策者承担复查与撤回命令的责任，不能把代价全部留给执行者。此席要求天使位格；任命仍需累计贡献一千与信任八十五，并保留真实履职记录。"
 category = "关系"
-locations = ["trier", "feysac-border"]
+locations = ["trier", "feysac"]
 condition = { "faction" = "faction-iron-cross", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_all" = ["势务：iron-cross：委托4已履行"], "flags_none" = ["势务：iron-cross：决策层履职完成", "势务：iron-cross：敌对"], "sequence_at_most" = 2, "credentials_all" = ["履职：iron-cross：地区核心"] }
 weight = 28
 cooldown_days = 30
@@ -4099,7 +4099,7 @@ id = "evt-factions-iron-cross-betrayal"
 title = "铁血十字会·密册的买主"
 text = "你替铁血十字会保管的一页真实联络记录还未归档。买主已经说出其中一处地址，愿付钱购买剩余名单。纸上涉及普通办事员与避难者，泄露后不能靠还钱让他们忘记。组织把此事列为重大背叛；四十点信任与三十点热度的代价写得明白。"
 category = "关系"
-locations = ["trier", "feysac-border"]
+locations = ["trier", "feysac"]
 condition = { "faction" = "faction-iron-cross", "faction_rank_min" = 1, "flags_all" = ["势务：iron-cross：已核验"], "flags_none" = ["势务：iron-cross：敌对", "势务：iron-cross：密册已处置"] }
 weight = 12
 cooldown_days = 30
@@ -4113,7 +4113,7 @@ success = { "text" = "你没有交出名册，把买主已经知道的地址单�
 [[events.choices]]
 text = "收取一百二十便士交出真名单"
 facts = [{ "tags" = ["违约", "揭露"], "cluster" = "铁血十字会·外流的密册", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-iron-cross" = -40 }, "heat" = 30, "set_flags" = ["势务：iron-cross：敌对", "势务：iron-cross：密册已处置"], "npc" = "npc-celine-march", "trust" = -20, "suspicion" = 20, "schedule_event" = "evt-factions-iron-cross-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-iron-cross" = -40 }, "heat" = 30, "set_flags" = ["势务：iron-cross：敌对", "势务：iron-cross：密册已处置"], "schedule_event" = "evt-factions-iron-cross-pursuit", "schedule_delay" = 7 }] }
 risk = "重大背叛：信任减四十、热度加三十，本势力委托停发，七日后发生追索。"
 
 [[events]]
@@ -4121,7 +4121,7 @@ id = "evt-factions-iron-cross-departure"
 title = "铁血十字会·离职后的回执"
 text = "你已通过势力事务解除铁血十字会的成员身份，旧经手人送来交接回执。本批只给过首材申请线索，尚无垫付额可收。若另有已领取的资助，仍按原契约结算，不能用这张纸抵账。对方只要求退回联络副本，并说明接下来是否愿意接受查访。"
 category = "关系"
-locations = ["trier", "feysac-border"]
+locations = ["trier", "feysac"]
 condition = { "flags_all" = ["势务：iron-cross：已核验"], "flags_none" = ["势务：iron-cross：离职已交接"], "none_of" = [{ "faction" = "faction-iron-cross", "faction_rank_min" = 1 }] }
 weight = 75
 cooldown_days = 7
@@ -4130,12 +4130,12 @@ max_times = 0
 [[events.choices]]
 text = "交回联络副本并注明未领垫付"
 facts = [{ "tags" = ["执行规则", "记录"], "cluster" = "铁血十字会·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：iron-cross：离职已交接"], "credentials" = ["交接：iron-cross：联络副本已归还"], "npc" = "npc-celine-march", "trust" = 2, "clues" = ["铁血十字会：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
+success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：iron-cross：离职已交接"], "credentials" = ["交接：iron-cross：联络副本已归还"], "clues" = ["铁血十字会：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
 
 [[events.choices]]
 text = "拒绝交还副本并切断公开联络"
 facts = [{ "tags" = ["违约"], "cluster" = "铁血十字会·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：iron-cross：离职已交接", "势务：iron-cross：敌对"], "faction_trust" = { "faction-iron-cross" = -10 }, "heat" = 10, "npc" = "npc-celine-march", "trust" = -10, "suspicion" = 10, "schedule_event" = "evt-factions-iron-cross-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：iron-cross：离职已交接", "势务：iron-cross：敌对"], "faction_trust" = { "faction-iron-cross" = -10 }, "heat" = 10, "schedule_event" = "evt-factions-iron-cross-pursuit", "schedule_delay" = 7 }] }
 risk = "拒绝交接另计信任减十、热度加十；七日后追索，不能凭离职抹去泄密。"
 
 [[events]]
@@ -4157,7 +4157,7 @@ success = { "text" = "查访者带走陈述，暂缓现场冲突。当地热度�
 [[events.choices]]
 text = "放弃藏身处并从后巷谨慎离开"
 facts = [{ "tags" = ["伪装"], "cluster" = "铁血十字会·追索旧案", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 }, "npc" = "npc-celine-march", "suspicion" = 5 }] }
+success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 } }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
 risk = "失败会留下更多目击证据、热度加十五；会被迫停下接受盘问。"
 failure = { "text" = "后巷也有目击者，你被迫停下接受盘问。对方记下同行者与落脚点，原先的掩护已经不能继续使用。", "effects" = [{ "heat" = 15, "stats" = { "疲劳" = 15 }, "clues" = ["铁血十字会：后巷目击证据已入案，原落脚点暴露。"] }] }
@@ -4174,10 +4174,10 @@ failure = { "text" = "出口早已有人架起武器。你没有走出最后一�
 [[events]]
 id = "evt-factions-sauron-intro"
 title = "索伦网络的引荐信"
-text = "当地经手人递来一页家产旧档，印章下露出另一户人的田界。塞琳·马尔什从特里尔回信，愿核对你的记录，却不替陌生人保证忠诚。索伦网络正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
+text = "当地经手人递来一页家产旧档，印章下露出另一户人的田界。一位联络人从特里尔回信，愿核对你的记录，却不替陌生人保证忠诚。索伦网络正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
 category = "机遇"
 locations = ["trier"]
-condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：sauron：已引荐", "势务：sauron：已核验", "势务：sauron：敌对"], "npc" = "npc-celine-march", "none_of" = [{ "faction" = "faction-sauron", "faction_rank_min" = 1 }] }
+condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：sauron：已引荐", "势务：sauron：已核验", "势务：sauron：敌对"], "none_of" = [{ "faction" = "faction-sauron", "faction_rank_min" = 1 }] }
 weight = 100
 cooldown_days = 7
 max_times = 0
@@ -4185,12 +4185,12 @@ max_times = 0
 [[events.choices]]
 text = "对照原件并接受这一次引荐"
 facts = [{ "tags" = ["验证", "立约"], "cluster" = "索伦网络引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-sauron" = 20 }, "npc" = "npc-celine-march", "closeness" = 3, "trust" = 5, "set_flags" = ["势务：sauron：已引荐"], "knowledge" = { "red-priest-9" = "已知" } }], "next_event" = "evt-factions-sauron-verify" }
+success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-sauron" = 20 }, "set_flags" = ["势务：sauron：已引荐"], "knowledge" = { "red-priest-9" = "已知" } }], "next_event" = "evt-factions-sauron-verify" }
 
 [[events.choices]]
 text = "谢绝担保但留下可通信地址"
 facts = [{ "tags" = ["协商"], "cluster" = "索伦网络引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "npc" = "npc-celine-march", "closeness" = 1, "clues" = ["索伦网络：本地普通事务经手人接受原件核对后引荐。"] }] }
+success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "clues" = ["索伦网络：本地普通事务经手人接受原件核对后引荐。"] }] }
 
 [[events]]
 id = "evt-factions-sauron-verify"
@@ -4410,7 +4410,7 @@ success = { "text" = "你没有交出名册，把买主已经知道的地址单�
 [[events.choices]]
 text = "收取一百二十便士交出真名单"
 facts = [{ "tags" = ["违约", "揭露"], "cluster" = "索伦网络·外流的密册", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-sauron" = -40 }, "heat" = 30, "set_flags" = ["势务：sauron：敌对", "势务：sauron：密册已处置"], "npc" = "npc-celine-march", "trust" = -20, "suspicion" = 20, "schedule_event" = "evt-factions-sauron-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-sauron" = -40 }, "heat" = 30, "set_flags" = ["势务：sauron：敌对", "势务：sauron：密册已处置"], "schedule_event" = "evt-factions-sauron-pursuit", "schedule_delay" = 7 }] }
 risk = "重大背叛：信任减四十、热度加三十，本势力委托停发，七日后发生追索。"
 
 [[events]]
@@ -4427,12 +4427,12 @@ max_times = 0
 [[events.choices]]
 text = "交回联络副本并注明未领垫付"
 facts = [{ "tags" = ["执行规则", "记录"], "cluster" = "索伦网络·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：sauron：离职已交接"], "credentials" = ["交接：sauron：联络副本已归还"], "npc" = "npc-celine-march", "trust" = 2, "clues" = ["索伦网络：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
+success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：sauron：离职已交接"], "credentials" = ["交接：sauron：联络副本已归还"], "clues" = ["索伦网络：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
 
 [[events.choices]]
 text = "拒绝交还副本并切断公开联络"
 facts = [{ "tags" = ["违约"], "cluster" = "索伦网络·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：sauron：离职已交接", "势务：sauron：敌对"], "faction_trust" = { "faction-sauron" = -10 }, "heat" = 10, "npc" = "npc-celine-march", "trust" = -10, "suspicion" = 10, "schedule_event" = "evt-factions-sauron-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：sauron：离职已交接", "势务：sauron：敌对"], "faction_trust" = { "faction-sauron" = -10 }, "heat" = 10, "schedule_event" = "evt-factions-sauron-pursuit", "schedule_delay" = 7 }] }
 risk = "拒绝交接另计信任减十、热度加十；七日后追索，不能凭离职抹去泄密。"
 
 [[events]]
@@ -4454,7 +4454,7 @@ success = { "text" = "查访者带走陈述，暂缓现场冲突。当地热度�
 [[events.choices]]
 text = "放弃藏身处并从后巷谨慎离开"
 facts = [{ "tags" = ["伪装"], "cluster" = "索伦网络·追索旧案", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 }, "npc" = "npc-celine-march", "suspicion" = 5 }] }
+success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 } }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
 risk = "失败会留下更多目击证据、热度加十五；会被迫停下接受盘问。"
 failure = { "text" = "后巷也有目击者，你被迫停下接受盘问。对方记下同行者与落脚点，原先的掩护已经不能继续使用。", "effects" = [{ "heat" = 15, "stats" = { "疲劳" = 15 }, "clues" = ["索伦网络：后巷目击证据已入案，原落脚点暴露。"] }] }
@@ -4471,10 +4471,10 @@ failure = { "text" = "出口早已有人架起武器。你没有走出最后一�
 [[events]]
 id = "evt-factions-einhorn-intro"
 title = "艾因霍恩网络的引荐信"
-text = "当地经手人递来一份边地货栈清单，收货章被冻裂的墨水遮住。乔纳·佩恩从普利兹港回信，愿核对你的记录，却不替陌生人保证忠诚。艾因霍恩网络正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
+text = "当地经手人递来一份边地货栈清单，收货章被冻裂的墨水遮住。一位旧船友从普利兹港回信，愿核对你的记录，却不替陌生人保证忠诚。艾因霍恩网络正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
 category = "机遇"
-locations = ["feysac-border"]
-condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：einhorn：已引荐", "势务：einhorn：已核验", "势务：einhorn：敌对"], "npc" = "npc-jonah-payne", "none_of" = [{ "faction" = "faction-einhorn", "faction_rank_min" = 1 }] }
+locations = ["feysac"]
+condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：einhorn：已引荐", "势务：einhorn：已核验", "势务：einhorn：敌对"], "none_of" = [{ "faction" = "faction-einhorn", "faction_rank_min" = 1 }] }
 weight = 100
 cooldown_days = 7
 max_times = 0
@@ -4482,19 +4482,19 @@ max_times = 0
 [[events.choices]]
 text = "对照原件并接受这一次引荐"
 facts = [{ "tags" = ["验证", "立约"], "cluster" = "艾因霍恩网络引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-einhorn" = 20 }, "npc" = "npc-jonah-payne", "closeness" = 3, "trust" = 5, "set_flags" = ["势务：einhorn：已引荐"], "knowledge" = { "red-priest-9" = "已知" } }], "next_event" = "evt-factions-einhorn-verify" }
+success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-einhorn" = 20 }, "set_flags" = ["势务：einhorn：已引荐"], "knowledge" = { "red-priest-9" = "已知" } }], "next_event" = "evt-factions-einhorn-verify" }
 
 [[events.choices]]
 text = "谢绝担保但留下可通信地址"
 facts = [{ "tags" = ["协商"], "cluster" = "艾因霍恩网络引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "npc" = "npc-jonah-payne", "closeness" = 1, "clues" = ["艾因霍恩网络：本地普通事务经手人接受原件核对后引荐。"] }] }
+success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "clues" = ["艾因霍恩网络：本地普通事务经手人接受原件核对后引荐。"] }] }
 
 [[events]]
 id = "evt-factions-einhorn-verify"
 title = "艾因霍恩网络的核验桌"
 text = "核验员请你逐项核对边地运输凭证与货栈底联。桌上只放普通资料，凡人也能完成。通过后先记文职身份；首份序列九主材须核库存再谈两年服务垫付，提前离职偿还原额。今天只是取得申请线索，不领料，也不记债。"
 category = "机遇"
-locations = ["feysac-border"]
+locations = ["feysac"]
 condition = { "faction" = "faction-einhorn", "flags_all" = ["势务：einhorn：已引荐"], "flags_none" = ["势务：einhorn：已核验", "势务：einhorn：敌对"], "none_of" = [{ "faction" = "faction-einhorn", "faction_rank_min" = 1 }] }
 weight = 70
 cooldown_days = 3
@@ -4525,7 +4525,7 @@ id = "evt-factions-einhorn-commission-1"
 title = "冻住的货栈锁"
 text = "本批货物抵达时，锁眼被冰堵住，箱号也有涂改。家族要你先查独立留存的出库联，交由仓管开锁；箱盖下积着一层来自室内的霜。本次交付按新批次记账，旧回执不能再次领赏。"
 category = "机遇"
-locations = ["feysac-border"]
+locations = ["feysac"]
 condition = { "faction" = "faction-einhorn", "faction_rank_min" = 1, "flags_none" = ["势务：einhorn：敌对"] }
 weight = 24
 cooldown_days = 21
@@ -4549,7 +4549,7 @@ id = "evt-factions-einhorn-commission-2"
 title = "旧营房的新住客"
 text = "这轮安置把两家退役军人分到同一间旧营房。你受托核实空房并协商轮换，不替任何人签忠诚誓言；房东的钥匙串上少了一个相应号码。本次交付按新批次记账，旧回执不能再次领赏。"
 category = "机遇"
-locations = ["feysac-border"]
+locations = ["feysac"]
 condition = { "faction" = "faction-einhorn", "faction_rank_min" = 1, "flags_none" = ["势务：einhorn：敌对"] }
 weight = 24
 cooldown_days = 30
@@ -4573,7 +4573,7 @@ id = "evt-factions-einhorn-commission-3"
 title = "雪沟里的车辙"
 text = "这次护送有辆粮车陷在雪沟，车夫已听不清后队的口令。护卫负责警戒，你组织拉索与人员撤回；沟底仍有车辙向更深的黑暗伸去。本次交付按新批次记账，旧回执不能再次领赏。"
 category = "机遇"
-locations = ["feysac-border"]
+locations = ["feysac"]
 condition = { "faction" = "faction-einhorn", "faction_rank_min" = 1, "flags_none" = ["势务：einhorn：敌对"] }
 weight = 24
 cooldown_days = 45
@@ -4597,7 +4597,7 @@ id = "evt-factions-einhorn-commission-4"
 title = "边地家产交接"
 text = "几处边地家产提出本期守备与运输轮换，家族批准实际车辆和人员调动。你负责统一交接标准与遗漏复查；旧地图上的红线在不同灯下呈现不同长度。本次交付按新批次记账，旧回执不能再次领赏。"
 category = "机遇"
-locations = ["feysac-border"]
+locations = ["feysac"]
 condition = { "faction" = "faction-einhorn", "faction_rank_min" = 2, "flags_none" = ["势务：einhorn：敌对"], "flags_all" = ["势务：einhorn：委托1已履行", "势务：einhorn：委托3已履行"] }
 weight = 24
 cooldown_days = 90
@@ -4621,7 +4621,7 @@ id = "evt-factions-einhorn-duty-2"
 title = "艾因霍恩网络·试带交接班"
 text = "艾因霍恩网络批准新设一处交接班，候选人要先带领在场的三名办事员完成旧卷与钥匙移交。有人把无主封袋混进私人行李，你得明确归属并安排复查。履职记录是申请骨干的依据，正式任命仍须累计贡献一百与信任四十。"
 category = "关系"
-locations = ["feysac-border"]
+locations = ["feysac"]
 condition = { "faction" = "faction-einhorn", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_all" = ["势务：einhorn：委托3已履行"], "flags_none" = ["势务：einhorn：骨干履职完成", "势务：einhorn：敌对"] }
 weight = 28
 cooldown_days = 30
@@ -4645,7 +4645,7 @@ id = "evt-factions-einhorn-duty-3"
 title = "艾因霍恩网络·地区复核席"
 text = "艾因霍恩网络批准设立地区复核席，几个实际办事点正在等候你统一交接与申诉程序。一份有权势者的回执缺了签名，不能因为催促就略过。履职者须有圣者位格；任命还要累计贡献四百与信任六十五，审议不会自动通过。"
 category = "关系"
-locations = ["feysac-border"]
+locations = ["feysac"]
 condition = { "faction" = "faction-einhorn", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_all" = ["势务：einhorn：委托4已履行"], "flags_none" = ["势务：einhorn：地区核心履职完成", "势务：einhorn：敌对"], "sequence_at_most" = 4, "credentials_all" = ["履职：einhorn：骨干"] }
 weight = 28
 cooldown_days = 30
@@ -4669,7 +4669,7 @@ id = "evt-factions-einhorn-duty-4"
 title = "艾因霍恩网络·跨区监督席"
 text = "艾因霍恩网络批准新设跨区监督席，现有两地代表带来各自损失清单。你必须让决策者承担复查与撤回命令的责任，不能把代价全部留给执行者。此席要求天使位格；任命仍需累计贡献一千与信任八十五，并保留真实履职记录。"
 category = "关系"
-locations = ["feysac-border"]
+locations = ["feysac"]
 condition = { "faction" = "faction-einhorn", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_all" = ["势务：einhorn：委托4已履行"], "flags_none" = ["势务：einhorn：决策层履职完成", "势务：einhorn：敌对"], "sequence_at_most" = 2, "credentials_all" = ["履职：einhorn：地区核心"] }
 weight = 28
 cooldown_days = 30
@@ -4693,7 +4693,7 @@ id = "evt-factions-einhorn-betrayal"
 title = "艾因霍恩网络·密册的买主"
 text = "你替艾因霍恩网络保管的一页真实联络记录还未归档。买主已经说出其中一处地址，愿付钱购买剩余名单。纸上涉及普通办事员与避难者，泄露后不能靠还钱让他们忘记。组织把此事列为重大背叛；四十点信任与三十点热度的代价写得明白。"
 category = "关系"
-locations = ["feysac-border"]
+locations = ["feysac"]
 condition = { "faction" = "faction-einhorn", "faction_rank_min" = 1, "flags_all" = ["势务：einhorn：已核验"], "flags_none" = ["势务：einhorn：敌对", "势务：einhorn：密册已处置"] }
 weight = 12
 cooldown_days = 30
@@ -4707,7 +4707,7 @@ success = { "text" = "你没有交出名册，把买主已经知道的地址单�
 [[events.choices]]
 text = "收取一百二十便士交出真名单"
 facts = [{ "tags" = ["违约", "揭露"], "cluster" = "艾因霍恩网络·外流的密册", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-einhorn" = -40 }, "heat" = 30, "set_flags" = ["势务：einhorn：敌对", "势务：einhorn：密册已处置"], "npc" = "npc-jonah-payne", "trust" = -20, "suspicion" = 20, "schedule_event" = "evt-factions-einhorn-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-einhorn" = -40 }, "heat" = 30, "set_flags" = ["势务：einhorn：敌对", "势务：einhorn：密册已处置"], "schedule_event" = "evt-factions-einhorn-pursuit", "schedule_delay" = 7 }] }
 risk = "重大背叛：信任减四十、热度加三十，本势力委托停发，七日后发生追索。"
 
 [[events]]
@@ -4715,7 +4715,7 @@ id = "evt-factions-einhorn-departure"
 title = "艾因霍恩网络·离职后的回执"
 text = "你已通过势力事务解除艾因霍恩网络的成员身份，旧经手人送来交接回执。本批只给过首材申请线索，尚无垫付额可收。若另有已领取的资助，仍按原契约结算，不能用这张纸抵账。对方只要求退回联络副本，并说明接下来是否愿意接受查访。"
 category = "关系"
-locations = ["feysac-border"]
+locations = ["feysac"]
 condition = { "flags_all" = ["势务：einhorn：已核验"], "flags_none" = ["势务：einhorn：离职已交接"], "none_of" = [{ "faction" = "faction-einhorn", "faction_rank_min" = 1 }] }
 weight = 75
 cooldown_days = 7
@@ -4724,12 +4724,12 @@ max_times = 0
 [[events.choices]]
 text = "交回联络副本并注明未领垫付"
 facts = [{ "tags" = ["执行规则", "记录"], "cluster" = "艾因霍恩网络·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：einhorn：离职已交接"], "credentials" = ["交接：einhorn：联络副本已归还"], "npc" = "npc-jonah-payne", "trust" = 2, "clues" = ["艾因霍恩网络：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
+success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：einhorn：离职已交接"], "credentials" = ["交接：einhorn：联络副本已归还"], "clues" = ["艾因霍恩网络：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
 
 [[events.choices]]
 text = "拒绝交还副本并切断公开联络"
 facts = [{ "tags" = ["违约"], "cluster" = "艾因霍恩网络·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：einhorn：离职已交接", "势务：einhorn：敌对"], "faction_trust" = { "faction-einhorn" = -10 }, "heat" = 10, "npc" = "npc-jonah-payne", "trust" = -10, "suspicion" = 10, "schedule_event" = "evt-factions-einhorn-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：einhorn：离职已交接", "势务：einhorn：敌对"], "faction_trust" = { "faction-einhorn" = -10 }, "heat" = 10, "schedule_event" = "evt-factions-einhorn-pursuit", "schedule_delay" = 7 }] }
 risk = "拒绝交接另计信任减十、热度加十；七日后追索，不能凭离职抹去泄密。"
 
 [[events]]
@@ -4751,7 +4751,7 @@ success = { "text" = "查访者带走陈述，暂缓现场冲突。当地热度�
 [[events.choices]]
 text = "放弃藏身处并从后巷谨慎离开"
 facts = [{ "tags" = ["伪装"], "cluster" = "艾因霍恩网络·追索旧案", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 }, "npc" = "npc-jonah-payne", "suspicion" = 5 }] }
+success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 } }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
 risk = "失败会留下更多目击证据、热度加十五；会被迫停下接受盘问。"
 failure = { "text" = "后巷也有目击者，你被迫停下接受盘问。对方记下同行者与落脚点，原先的掩护已经不能继续使用。", "effects" = [{ "heat" = 15, "stats" = { "疲劳" = 15 }, "clues" = ["艾因霍恩网络：后巷目击证据已入案，原落脚点暴露。"] }] }
@@ -4768,10 +4768,10 @@ failure = { "text" = "出口早已有人架起武器。你没有走出最后一�
 [[events]]
 id = "evt-factions-moses-intro"
 title = "摩斯苦修会的引荐信"
-text = "当地经手人递来一份抄书委托，题名在不同抄本中少了同一个字。海伦·维尔从廷根回信，愿核对你的记录，却不替陌生人保证忠诚。摩斯苦修会正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
+text = "当地经手人递来一份抄书委托，题名在不同抄本中少了同一个字。一位教师从廷根回信，愿核对你的记录，却不替陌生人保证忠诚。摩斯苦修会正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
 category = "机遇"
 locations = ["tingen", "backlund"]
-condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：moses：已引荐", "势务：moses：已核验", "势务：moses：敌对"], "npc" = "npc-helen-vale", "none_of" = [{ "faction" = "faction-moses", "faction_rank_min" = 1 }] }
+condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：moses：已引荐", "势务：moses：已核验", "势务：moses：敌对"], "none_of" = [{ "faction" = "faction-moses", "faction_rank_min" = 1 }] }
 weight = 100
 cooldown_days = 7
 max_times = 0
@@ -4779,12 +4779,12 @@ max_times = 0
 [[events.choices]]
 text = "对照原件并接受这一次引荐"
 facts = [{ "tags" = ["验证", "立约"], "cluster" = "摩斯苦修会引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-moses" = 20 }, "npc" = "npc-helen-vale", "closeness" = 3, "trust" = 5, "set_flags" = ["势务：moses：已引荐"], "knowledge" = { "hermit-9" = "已知" } }], "next_event" = "evt-factions-moses-verify" }
+success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-moses" = 20 }, "set_flags" = ["势务：moses：已引荐"], "knowledge" = { "hermit-9" = "已知" } }], "next_event" = "evt-factions-moses-verify" }
 
 [[events.choices]]
 text = "谢绝担保但留下可通信地址"
 facts = [{ "tags" = ["协商"], "cluster" = "摩斯苦修会引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "npc" = "npc-helen-vale", "closeness" = 1, "clues" = ["摩斯苦修会：本地普通事务经手人接受原件核对后引荐。"] }] }
+success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "clues" = ["摩斯苦修会：本地普通事务经手人接受原件核对后引荐。"] }] }
 
 [[events]]
 id = "evt-factions-moses-verify"
@@ -5004,7 +5004,7 @@ success = { "text" = "你没有交出名册，把买主已经知道的地址单�
 [[events.choices]]
 text = "收取一百二十便士交出真名单"
 facts = [{ "tags" = ["违约", "揭露"], "cluster" = "摩斯苦修会·外流的密册", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-moses" = -40 }, "heat" = 30, "set_flags" = ["势务：moses：敌对", "势务：moses：密册已处置"], "npc" = "npc-helen-vale", "trust" = -20, "suspicion" = 20, "schedule_event" = "evt-factions-moses-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-moses" = -40 }, "heat" = 30, "set_flags" = ["势务：moses：敌对", "势务：moses：密册已处置"], "schedule_event" = "evt-factions-moses-pursuit", "schedule_delay" = 7 }] }
 risk = "重大背叛：信任减四十、热度加三十，本势力委托停发，七日后发生追索。"
 
 [[events]]
@@ -5021,12 +5021,12 @@ max_times = 0
 [[events.choices]]
 text = "交回联络副本并注明未领垫付"
 facts = [{ "tags" = ["执行规则", "记录"], "cluster" = "摩斯苦修会·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：moses：离职已交接"], "credentials" = ["交接：moses：联络副本已归还"], "npc" = "npc-helen-vale", "trust" = 2, "clues" = ["摩斯苦修会：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
+success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：moses：离职已交接"], "credentials" = ["交接：moses：联络副本已归还"], "clues" = ["摩斯苦修会：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
 
 [[events.choices]]
 text = "拒绝交还副本并切断公开联络"
 facts = [{ "tags" = ["违约"], "cluster" = "摩斯苦修会·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：moses：离职已交接", "势务：moses：敌对"], "faction_trust" = { "faction-moses" = -10 }, "heat" = 10, "npc" = "npc-helen-vale", "trust" = -10, "suspicion" = 10, "schedule_event" = "evt-factions-moses-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：moses：离职已交接", "势务：moses：敌对"], "faction_trust" = { "faction-moses" = -10 }, "heat" = 10, "schedule_event" = "evt-factions-moses-pursuit", "schedule_delay" = 7 }] }
 risk = "拒绝交接另计信任减十、热度加十；七日后追索，不能凭离职抹去泄密。"
 
 [[events]]
@@ -5048,7 +5048,7 @@ success = { "text" = "查访者带走陈述，暂缓现场冲突。当地热度�
 [[events.choices]]
 text = "放弃藏身处并从后巷谨慎离开"
 facts = [{ "tags" = ["伪装"], "cluster" = "摩斯苦修会·追索旧案", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 }, "npc" = "npc-helen-vale", "suspicion" = 5 }] }
+success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 } }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
 risk = "失败会留下更多目击证据、热度加十五；会被迫停下接受盘问。"
 failure = { "text" = "后巷也有目击者，你被迫停下接受盘问。对方记下同行者与落脚点，原先的掩护已经不能继续使用。", "effects" = [{ "heat" = 15, "stats" = { "疲劳" = 15 }, "clues" = ["摩斯苦修会：后巷目击证据已入案，原落脚点暴露。"] }] }
@@ -5065,10 +5065,10 @@ failure = { "text" = "出口早已有人架起武器。你没有走出最后一�
 [[events]]
 id = "evt-factions-element-dawn-intro"
 title = "要素黎明的引荐信"
-text = "当地经手人递来一张实验旁听券，附页要求保留所有失败记录。塞琳·马尔什从特里尔回信，愿核对你的记录，却不替陌生人保证忠诚。要素黎明正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
+text = "当地经手人递来一张实验旁听券，附页要求保留所有失败记录。一位联络人从特里尔回信，愿核对你的记录，却不替陌生人保证忠诚。要素黎明正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
 category = "机遇"
 locations = ["trier"]
-condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：element-dawn：已引荐", "势务：element-dawn：已核验", "势务：element-dawn：敌对"], "npc" = "npc-celine-march", "none_of" = [{ "faction" = "faction-element-dawn", "faction_rank_min" = 1 }] }
+condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：element-dawn：已引荐", "势务：element-dawn：已核验", "势务：element-dawn：敌对"], "none_of" = [{ "faction" = "faction-element-dawn", "faction_rank_min" = 1 }] }
 weight = 100
 cooldown_days = 7
 max_times = 0
@@ -5076,12 +5076,12 @@ max_times = 0
 [[events.choices]]
 text = "对照原件并接受这一次引荐"
 facts = [{ "tags" = ["验证", "立约"], "cluster" = "要素黎明引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = 20 }, "npc" = "npc-celine-march", "closeness" = 3, "trust" = 5, "set_flags" = ["势务：element-dawn：已引荐"], "knowledge" = { "hermit-9" = "已知" } }], "next_event" = "evt-factions-element-dawn-verify" }
+success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = 20 }, "set_flags" = ["势务：element-dawn：已引荐"], "knowledge" = { "hermit-9" = "已知" } }], "next_event" = "evt-factions-element-dawn-verify" }
 
 [[events.choices]]
 text = "谢绝担保但留下可通信地址"
 facts = [{ "tags" = ["协商"], "cluster" = "要素黎明引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "npc" = "npc-celine-march", "closeness" = 1, "clues" = ["要素黎明：本地普通事务经手人接受原件核对后引荐。"] }] }
+success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "clues" = ["要素黎明：本地普通事务经手人接受原件核对后引荐。"] }] }
 
 [[events]]
 id = "evt-factions-element-dawn-verify"
@@ -5301,7 +5301,7 @@ success = { "text" = "你没有交出名册，把买主已经知道的地址单�
 [[events.choices]]
 text = "收取一百二十便士交出真名单"
 facts = [{ "tags" = ["违约", "揭露"], "cluster" = "要素黎明·外流的密册", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-element-dawn" = -40 }, "heat" = 30, "set_flags" = ["势务：element-dawn：敌对", "势务：element-dawn：密册已处置"], "npc" = "npc-celine-march", "trust" = -20, "suspicion" = 20, "schedule_event" = "evt-factions-element-dawn-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-element-dawn" = -40 }, "heat" = 30, "set_flags" = ["势务：element-dawn：敌对", "势务：element-dawn：密册已处置"], "schedule_event" = "evt-factions-element-dawn-pursuit", "schedule_delay" = 7 }] }
 risk = "重大背叛：信任减四十、热度加三十，本势力委托停发，七日后发生追索。"
 
 [[events]]
@@ -5318,12 +5318,12 @@ max_times = 0
 [[events.choices]]
 text = "交回联络副本并注明未领垫付"
 facts = [{ "tags" = ["执行规则", "记录"], "cluster" = "要素黎明·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：element-dawn：离职已交接"], "credentials" = ["交接：element-dawn：联络副本已归还"], "npc" = "npc-celine-march", "trust" = 2, "clues" = ["要素黎明：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
+success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：element-dawn：离职已交接"], "credentials" = ["交接：element-dawn：联络副本已归还"], "clues" = ["要素黎明：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
 
 [[events.choices]]
 text = "拒绝交还副本并切断公开联络"
 facts = [{ "tags" = ["违约"], "cluster" = "要素黎明·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：element-dawn：离职已交接", "势务：element-dawn：敌对"], "faction_trust" = { "faction-element-dawn" = -10 }, "heat" = 10, "npc" = "npc-celine-march", "trust" = -10, "suspicion" = 10, "schedule_event" = "evt-factions-element-dawn-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：element-dawn：离职已交接", "势务：element-dawn：敌对"], "faction_trust" = { "faction-element-dawn" = -10 }, "heat" = 10, "schedule_event" = "evt-factions-element-dawn-pursuit", "schedule_delay" = 7 }] }
 risk = "拒绝交接另计信任减十、热度加十；七日后追索，不能凭离职抹去泄密。"
 
 [[events]]
@@ -5345,7 +5345,7 @@ success = { "text" = "查访者带走陈述，暂缓现场冲突。当地热度�
 [[events.choices]]
 text = "放弃藏身处并从后巷谨慎离开"
 facts = [{ "tags" = ["伪装"], "cluster" = "要素黎明·追索旧案", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 }, "npc" = "npc-celine-march", "suspicion" = 5 }] }
+success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 } }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
 risk = "失败会留下更多目击证据、热度加十五；会被迫停下接受盘问。"
 failure = { "text" = "后巷也有目击者，你被迫停下接受盘问。对方记下同行者与落脚点，原先的掩护已经不能继续使用。", "effects" = [{ "heat" = 15, "stats" = { "疲劳" = 15 }, "clues" = ["要素黎明：后巷目击证据已入案，原落脚点暴露。"] }] }
@@ -5362,10 +5362,10 @@ failure = { "text" = "出口早已有人架起武器。你没有走出最后一�
 [[events]]
 id = "evt-factions-life-school-intro"
 title = "生命学派的引荐信"
-text = "当地经手人递来一本诊所送货账，偶然漏记的日子总恰逢停诊。埃德温·莫尔从贝克兰德回信，愿核对你的记录，却不替陌生人保证忠诚。生命学派正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
+text = "当地经手人递来一本诊所送货账，偶然漏记的日子总恰逢停诊。一位店主从贝克兰德回信，愿核对你的记录，却不替陌生人保证忠诚。生命学派正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
 category = "机遇"
 locations = ["backlund", "bayam"]
-condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：life-school：已引荐", "势务：life-school：已核验", "势务：life-school：敌对"], "npc" = "npc-edwin-moore", "none_of" = [{ "faction" = "faction-life-school", "faction_rank_min" = 1 }] }
+condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：life-school：已引荐", "势务：life-school：已核验", "势务：life-school：敌对"], "none_of" = [{ "faction" = "faction-life-school", "faction_rank_min" = 1 }] }
 weight = 100
 cooldown_days = 7
 max_times = 0
@@ -5373,12 +5373,12 @@ max_times = 0
 [[events.choices]]
 text = "对照原件并接受这一次引荐"
 facts = [{ "tags" = ["验证", "立约"], "cluster" = "生命学派引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-life-school" = 20 }, "npc" = "npc-edwin-moore", "closeness" = 3, "trust" = 5, "set_flags" = ["势务：life-school：已引荐"] }], "next_event" = "evt-factions-life-school-verify" }
+success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-life-school" = 20 }, "set_flags" = ["势务：life-school：已引荐"] }], "next_event" = "evt-factions-life-school-verify" }
 
 [[events.choices]]
 text = "谢绝担保但留下可通信地址"
 facts = [{ "tags" = ["协商"], "cluster" = "生命学派引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "npc" = "npc-edwin-moore", "closeness" = 1, "clues" = ["生命学派：本地普通事务经手人接受原件核对后引荐。"] }] }
+success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "clues" = ["生命学派：本地普通事务经手人接受原件核对后引荐。"] }] }
 
 [[events]]
 id = "evt-factions-life-school-verify"
@@ -5598,7 +5598,7 @@ success = { "text" = "你没有交出名册，把买主已经知道的地址单�
 [[events.choices]]
 text = "收取一百二十便士交出真名单"
 facts = [{ "tags" = ["违约", "揭露"], "cluster" = "生命学派·外流的密册", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-life-school" = -40 }, "heat" = 30, "set_flags" = ["势务：life-school：敌对", "势务：life-school：密册已处置"], "npc" = "npc-edwin-moore", "trust" = -20, "suspicion" = 20, "schedule_event" = "evt-factions-life-school-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-life-school" = -40 }, "heat" = 30, "set_flags" = ["势务：life-school：敌对", "势务：life-school：密册已处置"], "schedule_event" = "evt-factions-life-school-pursuit", "schedule_delay" = 7 }] }
 risk = "重大背叛：信任减四十、热度加三十，本势力委托停发，七日后发生追索。"
 
 [[events]]
@@ -5615,12 +5615,12 @@ max_times = 0
 [[events.choices]]
 text = "交回联络副本并注明未领垫付"
 facts = [{ "tags" = ["执行规则", "记录"], "cluster" = "生命学派·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：life-school：离职已交接"], "credentials" = ["交接：life-school：联络副本已归还"], "npc" = "npc-edwin-moore", "trust" = 2, "clues" = ["生命学派：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
+success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：life-school：离职已交接"], "credentials" = ["交接：life-school：联络副本已归还"], "clues" = ["生命学派：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
 
 [[events.choices]]
 text = "拒绝交还副本并切断公开联络"
 facts = [{ "tags" = ["违约"], "cluster" = "生命学派·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：life-school：离职已交接", "势务：life-school：敌对"], "faction_trust" = { "faction-life-school" = -10 }, "heat" = 10, "npc" = "npc-edwin-moore", "trust" = -10, "suspicion" = 10, "schedule_event" = "evt-factions-life-school-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：life-school：离职已交接", "势务：life-school：敌对"], "faction_trust" = { "faction-life-school" = -10 }, "heat" = 10, "schedule_event" = "evt-factions-life-school-pursuit", "schedule_delay" = 7 }] }
 risk = "拒绝交接另计信任减十、热度加十；七日后追索，不能凭离职抹去泄密。"
 
 [[events]]
@@ -5642,7 +5642,7 @@ success = { "text" = "查访者带走陈述，暂缓现场冲突。当地热度�
 [[events.choices]]
 text = "放弃藏身处并从后巷谨慎离开"
 facts = [{ "tags" = ["伪装"], "cluster" = "生命学派·追索旧案", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 }, "npc" = "npc-edwin-moore", "suspicion" = 5 }] }
+success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 } }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
 risk = "失败会留下更多目击证据、热度加十五；会被迫停下接受盘问。"
 failure = { "text" = "后巷也有目击者，你被迫停下接受盘问。对方记下同行者与落脚点，原先的掩护已经不能继续使用。", "effects" = [{ "heat" = 15, "stats" = { "疲劳" = 15 }, "clues" = ["生命学派：后巷目击证据已入案，原落脚点暴露。"] }] }
@@ -5659,10 +5659,10 @@ failure = { "text" = "出口早已有人架起武器。你没有走出最后一�
 [[events]]
 id = "evt-factions-blood-sanctify-intro"
 title = "拜血教的引荐信"
-text = "当地经手人递来一张地下账房的收条，付款项写着普通搬运。埃德温·莫尔从贝克兰德回信，愿核对你的记录，却不替陌生人保证忠诚。拜血教正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
+text = "当地经手人递来一张地下账房的收条，付款项写着普通搬运。一位店主从贝克兰德回信，愿核对你的记录，却不替陌生人保证忠诚。拜血教正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
 category = "机遇"
 locations = ["backlund", "south-continent"]
-condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：blood-sanctify：已引荐", "势务：blood-sanctify：已核验", "势务：blood-sanctify：敌对"], "npc" = "npc-edwin-moore", "none_of" = [{ "faction" = "faction-blood-sanctify", "faction_rank_min" = 1 }] }
+condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：blood-sanctify：已引荐", "势务：blood-sanctify：已核验", "势务：blood-sanctify：敌对"], "none_of" = [{ "faction" = "faction-blood-sanctify", "faction_rank_min" = 1 }] }
 weight = 100
 cooldown_days = 7
 max_times = 0
@@ -5670,12 +5670,12 @@ max_times = 0
 [[events.choices]]
 text = "对照原件并接受这一次引荐"
 facts = [{ "tags" = ["验证", "立约"], "cluster" = "拜血教引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-blood-sanctify" = 20 }, "npc" = "npc-edwin-moore", "closeness" = 3, "trust" = 5, "set_flags" = ["势务：blood-sanctify：已引荐"] }], "next_event" = "evt-factions-blood-sanctify-verify" }
+success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-blood-sanctify" = 20 }, "set_flags" = ["势务：blood-sanctify：已引荐"] }], "next_event" = "evt-factions-blood-sanctify-verify" }
 
 [[events.choices]]
 text = "谢绝担保但留下可通信地址"
 facts = [{ "tags" = ["协商"], "cluster" = "拜血教引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "npc" = "npc-edwin-moore", "closeness" = 1, "clues" = ["拜血教：本地普通事务经手人接受原件核对后引荐。"] }] }
+success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "clues" = ["拜血教：本地普通事务经手人接受原件核对后引荐。"] }] }
 
 [[events]]
 id = "evt-factions-blood-sanctify-verify"
@@ -5895,7 +5895,7 @@ success = { "text" = "你没有交出名册，把买主已经知道的地址单�
 [[events.choices]]
 text = "收取一百二十便士交出真名单"
 facts = [{ "tags" = ["违约", "揭露"], "cluster" = "拜血教·外流的密册", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-blood-sanctify" = -40 }, "heat" = 30, "set_flags" = ["势务：blood-sanctify：敌对", "势务：blood-sanctify：密册已处置"], "npc" = "npc-edwin-moore", "trust" = -20, "suspicion" = 20, "schedule_event" = "evt-factions-blood-sanctify-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-blood-sanctify" = -40 }, "heat" = 30, "set_flags" = ["势务：blood-sanctify：敌对", "势务：blood-sanctify：密册已处置"], "schedule_event" = "evt-factions-blood-sanctify-pursuit", "schedule_delay" = 7 }] }
 risk = "重大背叛：信任减四十、热度加三十，本势力委托停发，七日后发生追索。"
 
 [[events]]
@@ -5912,12 +5912,12 @@ max_times = 0
 [[events.choices]]
 text = "交回联络副本并注明未领垫付"
 facts = [{ "tags" = ["执行规则", "记录"], "cluster" = "拜血教·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：blood-sanctify：离职已交接"], "credentials" = ["交接：blood-sanctify：联络副本已归还"], "npc" = "npc-edwin-moore", "trust" = 2, "clues" = ["拜血教：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
+success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：blood-sanctify：离职已交接"], "credentials" = ["交接：blood-sanctify：联络副本已归还"], "clues" = ["拜血教：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
 
 [[events.choices]]
 text = "拒绝交还副本并切断公开联络"
 facts = [{ "tags" = ["违约"], "cluster" = "拜血教·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：blood-sanctify：离职已交接", "势务：blood-sanctify：敌对"], "faction_trust" = { "faction-blood-sanctify" = -10 }, "heat" = 10, "npc" = "npc-edwin-moore", "trust" = -10, "suspicion" = 10, "schedule_event" = "evt-factions-blood-sanctify-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：blood-sanctify：离职已交接", "势务：blood-sanctify：敌对"], "faction_trust" = { "faction-blood-sanctify" = -10 }, "heat" = 10, "schedule_event" = "evt-factions-blood-sanctify-pursuit", "schedule_delay" = 7 }] }
 risk = "拒绝交接另计信任减十、热度加十；七日后追索，不能凭离职抹去泄密。"
 
 [[events]]
@@ -5939,7 +5939,7 @@ success = { "text" = "查访者带走陈述，暂缓现场冲突。当地热度�
 [[events.choices]]
 text = "放弃藏身处并从后巷谨慎离开"
 facts = [{ "tags" = ["伪装"], "cluster" = "拜血教·追索旧案", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 }, "npc" = "npc-edwin-moore", "suspicion" = 5 }] }
+success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 } }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
 risk = "失败会留下更多目击证据、热度加十五；会被迫停下接受盘问。"
 failure = { "text" = "后巷也有目击者，你被迫停下接受盘问。对方记下同行者与落脚点，原先的掩护已经不能继续使用。", "effects" = [{ "heat" = 15, "stats" = { "疲劳" = 15 }, "clues" = ["拜血教：后巷目击证据已入案，原落脚点暴露。"] }] }
@@ -5956,10 +5956,10 @@ failure = { "text" = "出口早已有人架起武器。你没有走出最后一�
 [[events]]
 id = "evt-factions-rose-temperance-intro"
 title = "玫瑰节制派的引荐信"
-text = "当地经手人递来一张安置费回执，收款人特意划掉了报复的酬金。亨利·沃森从贝克兰德回信，愿核对你的记录，却不替陌生人保证忠诚。玫瑰节制派正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
+text = "当地经手人递来一张安置费回执，收款人特意划掉了报复的酬金。一位中间人从贝克兰德回信，愿核对你的记录，却不替陌生人保证忠诚。玫瑰节制派正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
 category = "机遇"
 locations = ["backlund", "south-continent"]
-condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：rose-temperance：已引荐", "势务：rose-temperance：已核验", "势务：rose-temperance：敌对"], "npc" = "npc-henry-watson", "none_of" = [{ "faction" = "faction-rose-temperance", "faction_rank_min" = 1 }] }
+condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：rose-temperance：已引荐", "势务：rose-temperance：已核验", "势务：rose-temperance：敌对"], "none_of" = [{ "faction" = "faction-rose-temperance", "faction_rank_min" = 1 }] }
 weight = 100
 cooldown_days = 7
 max_times = 0
@@ -5967,12 +5967,12 @@ max_times = 0
 [[events.choices]]
 text = "对照原件并接受这一次引荐"
 facts = [{ "tags" = ["验证", "立约"], "cluster" = "玫瑰节制派引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-rose-temperance" = 20 }, "npc" = "npc-henry-watson", "closeness" = 3, "trust" = 5, "set_flags" = ["势务：rose-temperance：已引荐"] }], "next_event" = "evt-factions-rose-temperance-verify" }
+success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-rose-temperance" = 20 }, "set_flags" = ["势务：rose-temperance：已引荐"] }], "next_event" = "evt-factions-rose-temperance-verify" }
 
 [[events.choices]]
 text = "谢绝担保但留下可通信地址"
 facts = [{ "tags" = ["协商"], "cluster" = "玫瑰节制派引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "npc" = "npc-henry-watson", "closeness" = 1, "clues" = ["玫瑰节制派：本地普通事务经手人接受原件核对后引荐。"] }] }
+success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "clues" = ["玫瑰节制派：本地普通事务经手人接受原件核对后引荐。"] }] }
 
 [[events]]
 id = "evt-factions-rose-temperance-verify"
@@ -6192,7 +6192,7 @@ success = { "text" = "你没有交出名册，把买主已经知道的地址单�
 [[events.choices]]
 text = "收取一百二十便士交出真名单"
 facts = [{ "tags" = ["违约", "揭露"], "cluster" = "玫瑰节制派·外流的密册", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-rose-temperance" = -40 }, "heat" = 30, "set_flags" = ["势务：rose-temperance：敌对", "势务：rose-temperance：密册已处置"], "npc" = "npc-henry-watson", "trust" = -20, "suspicion" = 20, "schedule_event" = "evt-factions-rose-temperance-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-rose-temperance" = -40 }, "heat" = 30, "set_flags" = ["势务：rose-temperance：敌对", "势务：rose-temperance：密册已处置"], "schedule_event" = "evt-factions-rose-temperance-pursuit", "schedule_delay" = 7 }] }
 risk = "重大背叛：信任减四十、热度加三十，本势力委托停发，七日后发生追索。"
 
 [[events]]
@@ -6209,12 +6209,12 @@ max_times = 0
 [[events.choices]]
 text = "交回联络副本并注明未领垫付"
 facts = [{ "tags" = ["执行规则", "记录"], "cluster" = "玫瑰节制派·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：rose-temperance：离职已交接"], "credentials" = ["交接：rose-temperance：联络副本已归还"], "npc" = "npc-henry-watson", "trust" = 2, "clues" = ["玫瑰节制派：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
+success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：rose-temperance：离职已交接"], "credentials" = ["交接：rose-temperance：联络副本已归还"], "clues" = ["玫瑰节制派：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
 
 [[events.choices]]
 text = "拒绝交还副本并切断公开联络"
 facts = [{ "tags" = ["违约"], "cluster" = "玫瑰节制派·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：rose-temperance：离职已交接", "势务：rose-temperance：敌对"], "faction_trust" = { "faction-rose-temperance" = -10 }, "heat" = 10, "npc" = "npc-henry-watson", "trust" = -10, "suspicion" = 10, "schedule_event" = "evt-factions-rose-temperance-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：rose-temperance：离职已交接", "势务：rose-temperance：敌对"], "faction_trust" = { "faction-rose-temperance" = -10 }, "heat" = 10, "schedule_event" = "evt-factions-rose-temperance-pursuit", "schedule_delay" = 7 }] }
 risk = "拒绝交接另计信任减十、热度加十；七日后追索，不能凭离职抹去泄密。"
 
 [[events]]
@@ -6236,7 +6236,7 @@ success = { "text" = "查访者带走陈述，暂缓现场冲突。当地热度�
 [[events.choices]]
 text = "放弃藏身处并从后巷谨慎离开"
 facts = [{ "tags" = ["伪装"], "cluster" = "玫瑰节制派·追索旧案", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 }, "npc" = "npc-henry-watson", "suspicion" = 5 }] }
+success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 } }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
 risk = "失败会留下更多目击证据、热度加十五；会被迫停下接受盘问。"
 failure = { "text" = "后巷也有目击者，你被迫停下接受盘问。对方记下同行者与落脚点，原先的掩护已经不能继续使用。", "effects" = [{ "heat" = 15, "stats" = { "疲劳" = 15 }, "clues" = ["玫瑰节制派：后巷目击证据已入案，原落脚点暴露。"] }] }
@@ -6253,10 +6253,10 @@ failure = { "text" = "出口早已有人架起武器。你没有走出最后一�
 [[events]]
 id = "evt-factions-rose-indulgence-intro"
 title = "玫瑰放纵派的引荐信"
-text = "当地经手人递来一封南大陆商路来函，封套上还留着割断的细绳。乔纳·佩恩从普利兹港回信，愿核对你的记录，却不替陌生人保证忠诚。玫瑰放纵派正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
+text = "当地经手人递来一封南大陆商路来函，封套上还留着割断的细绳。一位旧船友从普利兹港回信，愿核对你的记录，却不替陌生人保证忠诚。玫瑰放纵派正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
 category = "机遇"
 locations = ["south-continent"]
-condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：rose-indulgence：已引荐", "势务：rose-indulgence：已核验", "势务：rose-indulgence：敌对"], "npc" = "npc-jonah-payne", "none_of" = [{ "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }] }
+condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：rose-indulgence：已引荐", "势务：rose-indulgence：已核验", "势务：rose-indulgence：敌对"], "none_of" = [{ "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }] }
 weight = 100
 cooldown_days = 7
 max_times = 0
@@ -6264,12 +6264,12 @@ max_times = 0
 [[events.choices]]
 text = "对照原件并接受这一次引荐"
 facts = [{ "tags" = ["验证", "立约"], "cluster" = "玫瑰放纵派引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-rose-indulgence" = 20 }, "npc" = "npc-jonah-payne", "closeness" = 3, "trust" = 5, "set_flags" = ["势务：rose-indulgence：已引荐"] }], "next_event" = "evt-factions-rose-indulgence-verify" }
+success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-rose-indulgence" = 20 }, "set_flags" = ["势务：rose-indulgence：已引荐"] }], "next_event" = "evt-factions-rose-indulgence-verify" }
 
 [[events.choices]]
 text = "谢绝担保但留下可通信地址"
 facts = [{ "tags" = ["协商"], "cluster" = "玫瑰放纵派引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "npc" = "npc-jonah-payne", "closeness" = 1, "clues" = ["玫瑰放纵派：本地普通事务经手人接受原件核对后引荐。"] }] }
+success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "clues" = ["玫瑰放纵派：本地普通事务经手人接受原件核对后引荐。"] }] }
 
 [[events]]
 id = "evt-factions-rose-indulgence-verify"
@@ -6489,7 +6489,7 @@ success = { "text" = "你没有交出名册，把买主已经知道的地址单�
 [[events.choices]]
 text = "收取一百二十便士交出真名单"
 facts = [{ "tags" = ["违约", "揭露"], "cluster" = "玫瑰放纵派·外流的密册", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-rose-indulgence" = -40 }, "heat" = 30, "set_flags" = ["势务：rose-indulgence：敌对", "势务：rose-indulgence：密册已处置"], "npc" = "npc-jonah-payne", "trust" = -20, "suspicion" = 20, "schedule_event" = "evt-factions-rose-indulgence-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-rose-indulgence" = -40 }, "heat" = 30, "set_flags" = ["势务：rose-indulgence：敌对", "势务：rose-indulgence：密册已处置"], "schedule_event" = "evt-factions-rose-indulgence-pursuit", "schedule_delay" = 7 }] }
 risk = "重大背叛：信任减四十、热度加三十，本势力委托停发，七日后发生追索。"
 
 [[events]]
@@ -6506,12 +6506,12 @@ max_times = 0
 [[events.choices]]
 text = "交回联络副本并注明未领垫付"
 facts = [{ "tags" = ["执行规则", "记录"], "cluster" = "玫瑰放纵派·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：rose-indulgence：离职已交接"], "credentials" = ["交接：rose-indulgence：联络副本已归还"], "npc" = "npc-jonah-payne", "trust" = 2, "clues" = ["玫瑰放纵派：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
+success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：rose-indulgence：离职已交接"], "credentials" = ["交接：rose-indulgence：联络副本已归还"], "clues" = ["玫瑰放纵派：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
 
 [[events.choices]]
 text = "拒绝交还副本并切断公开联络"
 facts = [{ "tags" = ["违约"], "cluster" = "玫瑰放纵派·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：rose-indulgence：离职已交接", "势务：rose-indulgence：敌对"], "faction_trust" = { "faction-rose-indulgence" = -10 }, "heat" = 10, "npc" = "npc-jonah-payne", "trust" = -10, "suspicion" = 10, "schedule_event" = "evt-factions-rose-indulgence-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：rose-indulgence：离职已交接", "势务：rose-indulgence：敌对"], "faction_trust" = { "faction-rose-indulgence" = -10 }, "heat" = 10, "schedule_event" = "evt-factions-rose-indulgence-pursuit", "schedule_delay" = 7 }] }
 risk = "拒绝交接另计信任减十、热度加十；七日后追索，不能凭离职抹去泄密。"
 
 [[events]]
@@ -6533,7 +6533,7 @@ success = { "text" = "查访者带走陈述，暂缓现场冲突。当地热度�
 [[events.choices]]
 text = "放弃藏身处并从后巷谨慎离开"
 facts = [{ "tags" = ["伪装"], "cluster" = "玫瑰放纵派·追索旧案", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 }, "npc" = "npc-jonah-payne", "suspicion" = 5 }] }
+success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 } }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
 risk = "失败会留下更多目击证据、热度加十五；会被迫停下接受盘问。"
 failure = { "text" = "后巷也有目击者，你被迫停下接受盘问。对方记下同行者与落脚点，原先的掩护已经不能继续使用。", "effects" = [{ "heat" = 15, "stats" = { "疲劳" = 15 }, "clues" = ["玫瑰放纵派：后巷目击证据已入案，原落脚点暴露。"] }] }
@@ -6550,10 +6550,10 @@ failure = { "text" = "出口早已有人架起武器。你没有走出最后一�
 [[events]]
 id = "evt-factions-mi9-intro"
 title = "军情九处的引荐信"
-text = "当地经手人递来一张印刷订单，送货地址属于已经迁走的机关。亨利·沃森从贝克兰德回信，愿核对你的记录，却不替陌生人保证忠诚。军情九处正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
+text = "当地经手人递来一张印刷订单，送货地址属于已经迁走的机关。一位中间人从贝克兰德回信，愿核对你的记录，却不替陌生人保证忠诚。军情九处正在寻找能处理普通事务的人。先把一件小事说清，才会有人把内门打开。"
 category = "机遇"
 locations = ["backlund", "pritz-harbor"]
-condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：mi9：已引荐", "势务：mi9：已核验", "势务：mi9：敌对"], "npc" = "npc-henry-watson", "none_of" = [{ "faction" = "faction-mi9", "faction_rank_min" = 1 }], "heat_max" = 24 }
+condition = { "date_from" = "1349-06-01", "date_to" = "1358-06-01", "flags_none" = ["势务：mi9：已引荐", "势务：mi9：已核验", "势务：mi9：敌对"], "none_of" = [{ "faction" = "faction-mi9", "faction_rank_min" = 1 }], "heat_max" = 24 }
 weight = 100
 cooldown_days = 7
 max_times = 0
@@ -6561,12 +6561,12 @@ max_times = 0
 [[events.choices]]
 text = "对照原件并接受这一次引荐"
 facts = [{ "tags" = ["验证", "立约"], "cluster" = "军情九处引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-mi9" = 20 }, "npc" = "npc-henry-watson", "closeness" = 3, "trust" = 5, "set_flags" = ["势务：mi9：已引荐"] }], "next_event" = "evt-factions-mi9-verify" }
+success = { "text" = "对照原件之后，当地经手人签下引荐。你与回信者建立了通信关系，核验任务现在可以当面询问。", "effects" = [{ "faction_trust" = { "faction-mi9" = 20 }, "set_flags" = ["势务：mi9：已引荐"] }], "next_event" = "evt-factions-mi9-verify" }
 
 [[events.choices]]
 text = "谢绝担保但留下可通信地址"
 facts = [{ "tags" = ["协商"], "cluster" = "军情九处引荐核验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "npc" = "npc-henry-watson", "closeness" = 1, "clues" = ["军情九处：本地普通事务经手人接受原件核对后引荐。"] }] }
+success = { "text" = "你没有交出入会承诺。对方留下通信地址，愿意解释公开事务，内门仍旧保持关闭。", "effects" = [{ "clues" = ["军情九处：本地普通事务经手人接受原件核对后引荐。"] }] }
 
 [[events]]
 id = "evt-factions-mi9-verify"
@@ -6786,7 +6786,7 @@ success = { "text" = "你没有交出名册，把买主已经知道的地址单�
 [[events.choices]]
 text = "收取一百二十便士交出真名单"
 facts = [{ "tags" = ["违约", "揭露"], "cluster" = "军情九处·外流的密册", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-mi9" = -40 }, "heat" = 30, "set_flags" = ["势务：mi9：敌对", "势务：mi9：密册已处置"], "npc" = "npc-henry-watson", "trust" = -20, "suspicion" = 20, "schedule_event" = "evt-factions-mi9-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "钱款到手，名单也落入新的知情者手里。原组织确认泄密并列你为追索对象，七日后的查访已有明确前兆。", "effects" = [{ "stats" = { "现金" = 120 }, "faction_trust" = { "faction-mi9" = -40 }, "heat" = 30, "set_flags" = ["势务：mi9：敌对", "势务：mi9：密册已处置"], "schedule_event" = "evt-factions-mi9-pursuit", "schedule_delay" = 7 }] }
 risk = "重大背叛：信任减四十、热度加三十，本势力委托停发，七日后发生追索。"
 
 [[events]]
@@ -6803,12 +6803,12 @@ max_times = 0
 [[events.choices]]
 text = "交回联络副本并注明未领垫付"
 facts = [{ "tags" = ["执行规则", "记录"], "cluster" = "军情九处·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：mi9：离职已交接"], "credentials" = ["交接：mi9：联络副本已归还"], "npc" = "npc-henry-watson", "trust" = 2, "clues" = ["军情九处：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
+success = { "text" = "经手人记下交还的副本范围，没有销毁既有案件。公开离职或秘密叛逃时已经结算的信任，不在这里重复扣除。", "effects" = [{ "set_flags" = ["势务：mi9：离职已交接"], "credentials" = ["交接：mi9：联络副本已归还"], "clues" = ["军情九处：本包未交付垫付主材，交接回执不豁免其他契约。"] }] }
 
 [[events.choices]]
 text = "拒绝交还副本并切断公开联络"
 facts = [{ "tags" = ["违约"], "cluster" = "军情九处·离职交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：mi9：离职已交接", "势务：mi9：敌对"], "faction_trust" = { "faction-mi9" = -10 }, "heat" = 10, "npc" = "npc-henry-watson", "trust" = -10, "suspicion" = 10, "schedule_event" = "evt-factions-mi9-pursuit", "schedule_delay" = 7 }] }
+success = { "text" = "你离开了约定地点，副本仍由你控制。组织把拒交证据留在旧案里，七日后会按已经掌握的线索追查。", "effects" = [{ "set_flags" = ["势务：mi9：离职已交接", "势务：mi9：敌对"], "faction_trust" = { "faction-mi9" = -10 }, "heat" = 10, "schedule_event" = "evt-factions-mi9-pursuit", "schedule_delay" = 7 }] }
 risk = "拒绝交接另计信任减十、热度加十；七日后追索，不能凭离职抹去泄密。"
 
 [[events]]
@@ -6830,7 +6830,7 @@ success = { "text" = "查访者带走陈述，暂缓现场冲突。当地热度�
 [[events.choices]]
 text = "放弃藏身处并从后巷谨慎离开"
 facts = [{ "tags" = ["伪装"], "cluster" = "军情九处·追索旧案", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 }, "npc" = "npc-henry-watson", "suspicion" = 5 }] }
+success = { "text" = "你趁换岗离开，丢下已暴露的住址。查访没有得到新的供词，却留下了你逃避会面的记录。", "effects" = [{ "heat" = 5, "stats" = { "疲劳" = 12 } }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
 risk = "失败会留下更多目击证据、热度加十五；会被迫停下接受盘问。"
 failure = { "text" = "后巷也有目击者，你被迫停下接受盘问。对方记下同行者与落脚点，原先的掩护已经不能继续使用。", "effects" = [{ "heat" = 15, "stats" = { "疲劳" = 15 }, "clues" = ["军情九处：后巷目击证据已入案，原落脚点暴露。"] }] }

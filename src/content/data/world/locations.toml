@@ -1,12 +1,6 @@
-# 第十一篇地图，第二、八篇生活价格。所有边双向，特殊边往返使用同一许可；许可撤回或通路关闭后的滞留出口由后续项目批次提供。
-# 许可是具体通路的条件包：能力存在仍须核验入口、控制者授权、必要护送、有效返回端；不得仅凭序列自动开放屏障。
-# 跨批次许可语义：灵界往返含定向与脱离；镜界往返含两端真实镜面；星界往返含位格、防护与退出；源堡准入与返回含真实控制者授权。
-# 神弃之地屏障通行和西大陆屏障通行必须先有真实开放通路；神弃之地荒野护送只连接当地聚落，不提供穿越屏障的权限。
-# 神灵梦境准入与返回包含控制者许可、现实身体照护和唤醒；特里尔地下安全通行包含入口、照明与返回路径。
-# 第四纪遗迹往返包含高位遗留防护与护送；妇人泉安全取用包含用途、容器与撤离；源质代理辖域往返包含受箓授权与返回接触点。
-# 路线结构只能表达日数、现金与条件；镜界/遗迹的灵性十、梦境/代理辖域的灵性二十由后续进入事件扣付，不以现金替代。
-# 泉水条目的一日为调查节点预算；一次完整往返行动的合并结算由后续项目负责，路线仅登记真实连接。
-# 住房资历失效后的迁出、地点绑定由生活系统处理；本批不将宿舍身份伪装为永久免租。
+# 第十一篇地图与生活节点。路线默认双向，通行条件写在 requires；交通费用、日数和地区数值为游戏参数。
+# 依据：第一部第498、618、630、1213、1215、1388章；第二部第115、266、358、375、483章；design/11、16。
+# 年份门槛仅表达已知时间精度；漩涡缝隙与灾后开放采用真实通路状态，精确到日日期原著未载。
 
 [[locations]]
 id = "tingen"
@@ -27,7 +21,7 @@ starting = true
 id = "backlund"
 name = "贝克兰德"
 region = "鲁恩"
-description = "雾气落在贵族街区与工厂屋顶，黑市、政治和监视同时运转；开局不预置大雾霾灾难。"
+description = "鲁恩首都的雾气笼罩西区宅邸、桥区街巷与东区拥挤的住处。工厂提供生计，沙龙交换政治消息，非凡交易藏在普通买卖背后；贫困、监视与邪教阴谋也在同一座城中滋长。"
 jobs = ["job-factory-hand", "job-shop-clerk", "job-street-performer", "job-mechanic", "job-typesetter"]
 residences = ["res-inn", "res-outdoors", "res-evernight-dorm"]
 tags = ["首都", "工厂", "黑市"]
@@ -42,7 +36,7 @@ starting = true
 id = "pritz-harbor"
 name = "普利兹港"
 region = "鲁恩"
-description = "货栈与客轮之间是等待雇佣的水手，海关检查不会因买到船票而消失。"
+description = "铁路把旅客送到海边，货栈与客轮之间聚着等待雇佣的水手。海关与港口警察盘查来往旅客，走私和非凡物品交易在货箱间流动，一次远航可能换来财富，也可能把人留在海上。"
 jobs = ["job-deckhand", "job-warehouse-hand", "job-shop-clerk", "job-navigator", "job-mechanic"]
 residences = ["res-inn", "res-outdoors", "res-evernight-dorm"]
 tags = ["港口", "海关"]
@@ -55,9 +49,9 @@ starting = true
 
 [[locations]]
 id = "damir"
-name = "达米尔"
-region = "海上停靠地"
-description = "远洋船在这里补给；原创初值体现短暂停靠、供给不稳与有限庇护。"
+name = "达米尔港"
+region = "鲁恩"
+description = "鲁恩所属的海上港口，远洋客轮在这里停泊补给，白玛瑙号也曾经过此地。水手在卸货与招工之间交换海况和传闻，陌生乘客带来的秘密常比货舱里的东西更值钱。"
 jobs = ["job-deckhand", "job-warehouse-hand", "job-shop-clerk", "job-navigator"]
 residences = ["res-inn", "res-outdoors"]
 tags = ["港口", "补给"]
@@ -71,8 +65,8 @@ starting = false
 [[locations]]
 id = "bayam"
 name = "拜亚姆"
-region = "罗思德"
-description = "海运与殖民统治交织，地方信仰仍有声音；原创初值体现海盗威胁和殖民紧张。"
+region = "罗思德群岛"
+description = "罗思德群岛首府拜亚姆汇聚海运、海盗消息与非凡交易。1349年的殖民统治、风暴教会与地方信仰在这里碰撞；1352年后愚者教会兴起，走出神弃之地的人们在群岛开始新生活。"
 jobs = ["job-deckhand", "job-warehouse-hand", "job-shop-clerk", "job-navigator", "job-guard"]
 residences = ["res-inn", "res-outdoors"]
 tags = ["港口", "殖民地", "黑市"]
@@ -85,9 +79,9 @@ starting = false
 
 [[locations]]
 id = "south-continent"
-name = "南大陆／拜朗遗迹带"
+name = "南大陆（东拜朗、西拜朗）"
 region = "南大陆"
-description = "以港口为旅行落点，深入遗迹另需项目；原创初值体现殖民冲突、亡者遗留与供应压力。"
+description = "东拜朗与西拜朗保留拜朗古国的历史，也承受殖民战争与地方武装的争斗。港口可以谋生、寻找向导与交易线索；灵教团和玫瑰学派的活动深入内陆，亡者遗留使古老墓葬既诱人又危险。"
 jobs = ["job-warehouse-hand", "job-clinic-aide", "job-street-performer", "job-guard", "job-surveyor"]
 residences = ["res-inn", "res-outdoors"]
 tags = ["港口", "遗迹"]
@@ -102,7 +96,7 @@ starting = false
 id = "trier"
 name = "特里尔"
 region = "因蒂斯"
-description = "沙龙、剧场和街头争论遮住地下的回声，宿命时代的灾变与教团事件尚未发生。"
+description = "因蒂斯首都的沙龙、剧场和街头争论延续到深夜。艺术与社交给异乡人提供机会，地下墓穴却通向更古老的城市；隐秘教团、官方非凡者和追逐遗留的探索者在上下两座城间交锋。"
 jobs = ["job-shop-clerk", "job-street-performer", "job-clinic-aide", "job-translator", "job-typesetter"]
 residences = ["res-inn", "res-outdoors"]
 tags = ["首都", "艺术", "地下入口"]
@@ -115,9 +109,9 @@ starting = true
 
 [[locations]]
 id = "lenburg"
-name = "伦堡地区"
+name = "伦堡"
 region = "伦堡"
-description = "教会学校保存知识，也控制阅览与研究的边界，边境往来带来新的问题。"
+description = "知识与智慧之神的教会学校滋养着伦堡的学术传统。译稿、研究和教学提供谋生机会，神秘学书籍也引人走向禁忌知识；读懂一个符号，可能同时招来它背后的注视。"
 jobs = ["job-library-assistant", "job-shop-clerk", "job-translator", "job-physician"]
 residences = ["res-inn", "res-outdoors"]
 tags = ["学术", "教会"]
@@ -130,7 +124,7 @@ starting = false
 
 [[locations]]
 id = "feynapotter"
-name = "费内波特地区"
+name = "费内波特"
 region = "费内波特"
 description = "田地和诊所连接城镇，丰收祈祷旁也有人谨慎处理不明的生命异常。"
 jobs = ["job-farmhand", "job-clinic-aide", "job-shop-clerk", "job-physician"]
@@ -144,13 +138,13 @@ special = false
 starting = false
 
 [[locations]]
-id = "feysac-border"
-name = "费萨克边境"
-region = "费萨克边境"
-description = "寒地驿站承担护送和军需；原创初值体现军备压力，尚未把未来神战写成既成事实。"
+id = "feysac"
+name = "费萨克帝国"
+region = "费萨克"
+description = "北方帝国保留巨人传统，艾因霍恩皇室统治之下，军队与战神信仰深刻影响生活。1349年战神巴德海尔仍在神座上，军需、护送与医疗都能换取报酬；世界大战与神战随后改变帝国和教会的命运。"
 jobs = ["job-warehouse-hand", "job-watch-helper", "job-clinic-aide", "job-guard"]
 residences = ["res-inn", "res-outdoors"]
-tags = ["边境", "军旅"]
+tags = ["帝国", "军旅"]
 order = 65
 supply = 60
 pollution = 15
@@ -162,7 +156,7 @@ starting = false
 id = "forsaken-land"
 name = "神弃之地"
 region = "神弃之地"
-description = "隔绝大陆的荒野缺乏稳定食物，黑暗与污染威胁持续存在；原创地区初值不等同人物直接受染。"
+description = "永夜覆盖失去太阳的大陆，闪电短暂照出荒野中的怪物。粮食与火光维系幸存者，污染侵蚀身体和精神；切尔诺贝利地下还藏着混沌海的现实入口，越接近古老秘密，求生便越艰难。"
 jobs = []
 residences = []
 tags = ["隔绝", "荒野"]
@@ -177,7 +171,7 @@ starting = false
 id = "silver-city"
 name = "白银城"
 region = "神弃之地"
-description = "城墙、轮值与狩猎支撑聚落，尚无通往普通大陆的开放航线，荒野出行必须有返回通路。"
+description = "1349年的白银城靠城墙、六人议会与狩猎小队维持生存，在闪电间守望黑暗，渴望真正的太阳。后来居民走出神弃之地；至1358年，他们已在罗思德群岛定居并加入愚者教会，这里留下旧城。"
 jobs = ["job-watch-helper", "job-farmhand", "job-guard", "job-surveyor"]
 residences = ["res-inn", "res-outdoors"]
 tags = ["聚落", "隔绝"]
@@ -192,7 +186,7 @@ starting = false
 id = "moon-city"
 name = "月城"
 region = "神弃之地"
-description = "聚落在长期黑暗中保存自己的生活，粮食与外来消息都稀少；具体街区名称待核。"
+description = "月城在漫长黑暗中由大祭司带领，三位大祭司与居民世代守望西大陆边缘的灰白雾气。畸变、饥饿和怪物围困聚落，来自灰雾外的消息关乎生存；至1358年居民已迁出神弃之地，投入愚者信仰。"
 jobs = ["job-watch-helper", "job-farmhand", "job-clinic-aide", "job-guard"]
 residences = ["res-inn", "res-outdoors"]
 tags = ["聚落", "隔绝"]
@@ -207,7 +201,7 @@ starting = false
 id = "west-continent"
 name = "西大陆"
 region = "西大陆"
-description = "封锁仍在，七源质本体的存在不意味着可自由接近；原创初值仅表示内部秩序与封闭环境。"
+description = "天尊以灰白雾气屏障封锁西大陆，七个半活化源质在其中延续。蒿里一脉、道教天师、罗教与佛门等传承通过受箓借取力量，走到合道便会被源质吞噬。1359年漩涡计划曾使屏障短暂出现缝隙，灾变后两侧才可自由往来。"
 jobs = []
 residences = []
 tags = ["封锁", "受箓"]
@@ -222,7 +216,7 @@ starting = false
 id = "spirit-world"
 name = "灵界"
 region = "灵界"
-description = "与现实重叠的通路不服从普通地图；原创四状态描述接触环境，进入须能维持定向与原路返回。"
+description = "色彩与层次重叠的灵界连着现实的不同方位，灵界生物穿行于其中，信息与启示也在此汇集。懂得定位的人可以借道远行、寻找信使；迷失方向或引来危险存在，便可能把归途变成追猎。"
 jobs = []
 residences = []
 tags = ["特殊界域"]
@@ -237,7 +231,7 @@ starting = false
 id = "mirror-world"
 name = "镜中世界"
 region = "镜界"
-description = "每次穿行必须绑定真实镜面和可用返回端；原创初值体现镜像威胁，镜面不是任意目的地入口。"
+description = "镜面彼此连向隐秘空间，穿行者能借镜像接近目标，镜中人也可能从另一侧窥视现实。熟悉的脸会出现在陌生的反光里，追踪、伏击与替代的威胁伴着每次深入。"
 jobs = []
 residences = []
 tags = ["特殊界域"]
@@ -250,9 +244,9 @@ starting = false
 
 [[locations]]
 id = "astral"
-name = "星界与星空接触域"
+name = "星界与星空"
 region = "星界"
-description = "高位行动与星空污染的接触场域；原创抽象节点不把星界等同所有外神本体所在地，具体坐标待核。"
+description = "星界承载高位存在与象征，地球屏障之外的星空则环绕着窥伺的外神。向上探索可以接触广阔的力量与知识，也会承受星空污染；一次看清，足以使脆弱的精神崩溃。"
 jobs = []
 residences = []
 tags = ["特殊界域", "高位"]
@@ -267,7 +261,7 @@ starting = false
 id = "sefirah-castle"
 name = "灰雾之上／源堡"
 region = "源堡"
-description = "天尊遗留结构中的受限空间，开局不赠送克莱恩权限；原创初值表达高位隔断与潜在意志压力。"
+description = "灵界之上的灰雾托起源堡，深处留着福生玄黄天尊的意志。1349年6月28日克莱恩进入这里，灰雾上的聚会随后开始；1358年源堡属于沉睡的愚者，祂仍在与天尊争夺自身。"
 jobs = []
 residences = []
 tags = ["特殊界域", "高位"]
@@ -280,9 +274,9 @@ starting = false
 
 [[locations]]
 id = "dream-realm"
-name = "神灵梦境中的都市"
+name = "愚者之梦"
 region = "梦境"
-description = "有真实控制者的梦境场景，须有准入、现实身体照护和唤醒出口；原创初值，不能提前视作未来愚者梦境已开放。"
+description = "1352年克莱恩沉睡后，与天尊的争夺延伸为愚者之梦。都市生活的外表包裹着神灵的记忆和意志，进入者可以寻找唤醒愚者的机会，也可能被梦中的力量发现，卷进两位存在的对抗。"
 jobs = []
 residences = []
 tags = ["特殊界域", "梦境"]
@@ -295,9 +289,9 @@ starting = false
 
 [[locations]]
 id = "cordu"
-name = "科尔杜及周边"
+name = "科尔杜村"
 region = "因蒂斯"
-description = "村庄与田地仍有普通生活；灾变、循环和主角身份都不在一三四九年预置，具体地方细节待核。"
+description = "1349年的科尔杜是因蒂斯乡村，田地、教堂与村民的日常构成生活。1358年4月9日，大献祭失败摧毁村庄，仅六人生还，循环随之结束；此后抵达的人面对的是灾后遗址与幸存者留下的疑问。"
 jobs = ["job-farmhand", "job-clinic-aide", "job-street-performer"]
 residences = ["res-inn", "res-outdoors"]
 tags = ["乡村"]
@@ -310,9 +304,9 @@ starting = false
 
 [[locations]]
 id = "trier-underground"
-name = "特里尔地下公共通道／墓穴入口"
+name = "特里尔地下"
 region = "因蒂斯"
-description = "特里尔子场景，共用地区四状态；移动计入城内行动，须有有效入口、照明保护和已知返回路径。"
+description = "公共通道与墓穴在特里尔街道下延伸。墓穴共四层，向下时点燃白蜡烛求取庇护；上两层对应灰雾外的荒野，第三、四层通向第四纪元特里尔。探索者追逐古老遗物，也可能在烛光照不到的岔口失踪。"
 jobs = []
 residences = []
 tags = ["地下", "子场景"]
@@ -325,15 +319,15 @@ starting = false
 
 [[locations]]
 id = "trier-fourth-epoch"
-name = "第四纪元特里尔遗迹"
-region = "因蒂斯"
-description = "地下深层保留高位遗留，源质投影不是本体；层间确切对应待核，往返须核验真实路径与护送。"
+name = "第四纪元特里尔"
+region = "第四纪元特里尔"
+description = "墓穴第三、四层深处是沉入地下的第四纪元特里尔，雅各与索罗亚斯德家族的墓葬留在第四层。灾祸之城与知识荒野的外界投影交错于古城，血皇帝的遗留吸引探索者，也把他们暴露在高位污染与争夺之中。"
 jobs = []
 residences = []
 tags = ["遗迹", "子场景"]
-order = 70
-supply = 70
-pollution = 10
+order = 30
+supply = 20
+pollution = 70
 war = 0
 special = true
 starting = false
@@ -341,31 +335,91 @@ starting = false
 [[locations]]
 id = "samaritan-spring"
 name = "撒玛利亚妇人泉"
-region = "因蒂斯"
-description = "中文规范名与具体用途待核；记忆、灵体与仪式有关的特殊节点，取用须有合格容器、用途许可和返回护送。"
+region = "第四纪元特里尔"
+description = "第四层深处的撒玛利亚妇人泉是永暗之河支流，也是血皇帝陨落之地。泉水可暂时清除记忆、治疗灵性本质损伤、提升灵感并充当仪式材料；更深的洗涤会彻底抹去记忆与情感，让回来的人拥有一段全新人生。"
 jobs = []
 residences = []
 tags = ["泉水", "子场景"]
-order = 70
-supply = 70
-pollution = 10
+order = 30
+supply = 20
+pollution = 70
 war = 0
 special = true
 starting = false
 
 [[locations]]
-id = "west-sefirah-domain"
-name = "西大陆源质代理辖域"
-region = "西大陆"
-description = "七类代理履职项目的共用场景，不是第八个源质；代理只在授权边界活动，需保有返回西大陆接触点的安排。"
+id = "saint-millom"
+name = "圣密隆"
+region = "费萨克"
+description = "费萨克帝国首都，也是艾因霍恩皇室与战神信仰的重要所在。巨人传统投下长影，军人、商旅与寻求庇护者在城中往来；接近皇室能带来机会，也会把人卷入战争和权力斗争。"
+jobs = ["job-shop-clerk", "job-clinic-aide", "job-guard"]
+residences = ["res-inn", "res-outdoors"]
+tags = ["首都", "军旅"]
+order = 65
+supply = 70
+pollution = 15
+war = 0
+special = false
+starting = false
+
+[[locations]]
+id = "avalon"
+name = "阿瓦隆"
+region = "北海"
+description = "北海的阿瓦隆是摩斯苦修会总部。求知者沿海路寻找隐者与完美者的传承，古老知识亦联系知识荒野的外界遗留；隐匿贤者灌输的声音能把求学变成精神的灾难。"
 jobs = []
 residences = []
-tags = ["受箓", "子场景"]
-order = 70
-supply = 60
-pollution = 30
+tags = ["海岛", "隐秘组织"]
+order = 50
+supply = 40
+pollution = 55
 war = 0
 special = true
+starting = false
+
+[[locations]]
+id = "rasha-emerald-city"
+name = "拉夏岛翡翠城"
+region = "迷雾海"
+description = "迷雾海拉夏岛的翡翠城是伯纳黛特建立的要素黎明总部。航海者在迷雾与海上威胁中寻找这处神秘学据点，研究、交易与对抗摩斯苦修会的冲突把求知者聚集于此。"
+jobs = []
+residences = []
+tags = ["海岛", "隐秘组织"]
+order = 60
+supply = 50
+pollution = 35
+war = 0
+special = true
+starting = false
+
+[[locations]]
+id = "nation-of-evernight"
+name = "黑夜之国"
+region = "霍纳奇斯山脉"
+description = "霍纳奇斯主峰上留着黑夜之国的古老遗迹，安提哥努斯家族与天之母亲的历史藏在其中。1349年探索者面对的是失控天使与秘偶的危险；1352年后，这里逐渐成为卷毛狒狒研究会在黑夜女神庇护下的聚会之所。"
+jobs = []
+residences = []
+tags = ["遗迹", "高位"]
+order = 30
+supply = 10
+pollution = 80
+war = 0
+special = true
+starting = false
+
+[[locations]]
+id = "oravi-island"
+name = "奥拉维岛"
+region = "苏尼亚海"
+description = "奥拉维岛在罗思德群岛东北方，位于通往托斯卡特岛的航路上。鲁恩移民、果园与海产养活繁忙港口，冒险者在此交换委托；天体教派的隐秘信仰也把欲望母树的侵蚀带进寻常生活。"
+jobs = ["job-deckhand", "job-warehouse-hand", "job-shop-clerk", "job-clinic-aide"]
+residences = ["res-inn", "res-outdoors"]
+tags = ["港口"]
+order = 65
+supply = 70
+pollution = 20
+war = 0
+special = false
 starting = false
 
 [[jobs]]
@@ -400,14 +454,14 @@ facts_cluster = "职业：受雇水手"
 id = "job-clinic-aide"
 name = "诊所医助"
 daily_pay = 24
-requires = {  }
+requires = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }] }
 facts_cluster = "职业：诊所医助"
 
 [[jobs]]
 id = "job-street-performer"
 name = "流动演出艺人"
 daily_pay = 24
-requires = {  }
+requires = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }] }
 facts_cluster = "职业：流动演出艺人"
 
 [[jobs]]
@@ -421,7 +475,7 @@ facts_cluster = "职业：仓库搬运工"
 id = "job-farmhand"
 name = "农田雇工"
 daily_pay = 24
-requires = {  }
+requires = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }] }
 facts_cluster = "职业：农田雇工"
 
 [[jobs]]
@@ -486,6 +540,7 @@ name = "含餐旅店"
 move_in_cost = 0
 daily_cost = 12
 safe = true
+requires = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }] }
 
 [[residences]]
 id = "res-outdoors"
@@ -560,8 +615,8 @@ war_sensitive = true
 
 [[routes]]
 a = "backlund"
-b = "feysac-border"
-mode = "边境交通"
+b = "saint-millom"
+mode = "国际交通"
 days = 7
 cost_pence = 600
 war_sensitive = true
@@ -612,20 +667,20 @@ requires = { "abilities_any" = ["星界往返"], "flags_none" = ["通路关闭�
 [[routes]]
 a = "spirit-world"
 b = "sefirah-castle"
-mode = "灰雾授权通行"
+mode = "灰雾之上的召引"
 days = 1
 cost_pence = 0
 war_sensitive = false
-requires = { "abilities_any" = ["源堡准入与返回"], "flags_none" = ["通路关闭：spirit-world：sefirah-castle"] }
+requires = { "faction" = "faction-tarot", "flags_none" = ["通路关闭：spirit-world：sefirah-castle"] }
 
 [[routes]]
-a = "bayam"
+a = "sefirah-castle"
 b = "forsaken-land"
-mode = "隔绝屏障通路"
+mode = "源堡传送"
 days = 1
 cost_pence = 0
 war_sensitive = false
-requires = { "abilities_any" = ["神弃之地屏障通行"], "flags_none" = ["通路关闭：bayam：forsaken-land"] }
+requires = { "faction" = "faction-tarot", "flags_none" = ["通路关闭：sefirah-castle：forsaken-land"] }
 
 [[routes]]
 a = "forsaken-land"
@@ -646,22 +701,22 @@ war_sensitive = false
 requires = { "abilities_any" = ["神弃之地荒野护送"], "flags_none" = ["通路关闭：forsaken-land：moon-city"] }
 
 [[routes]]
-a = "spirit-world"
+a = "moon-city"
 b = "west-continent"
-mode = "封锁授权通路"
+mode = "灰白雾气边缘"
 days = 1
 cost_pence = 0
 war_sensitive = false
-requires = { "abilities_any" = ["西大陆屏障通行"], "flags_none" = ["通路关闭：spirit-world：west-continent"] }
+requires = { "date_from" = "1359-01-01", "flags_none" = ["通路关闭：moon-city：west-continent"] }
 
 [[routes]]
-a = "backlund"
+a = "sefirah-castle"
 b = "dream-realm"
-mode = "受许可入梦与唤醒"
+mode = "源堡光门入梦与唤醒"
 days = 1
 cost_pence = 0
 war_sensitive = false
-requires = { "abilities_any" = ["神灵梦境准入与返回"], "flags_none" = ["通路关闭：backlund：dream-realm"] }
+requires = { "date_from" = "1352-01-01", "abilities_any" = ["神灵梦境准入与返回"], "flags_none" = ["通路关闭：sefirah-castle：dream-realm"] }
 
 [[routes]]
 a = "trier"
@@ -688,13 +743,49 @@ mode = "泉水节点往返调查"
 days = 1
 cost_pence = 0
 war_sensitive = false
-requires = { "abilities_any" = ["妇人泉安全取用"], "flags_none" = ["通路关闭：trier-fourth-epoch：samaritan-spring"] }
+requires = { "flags_none" = ["通路关闭：trier-fourth-epoch：samaritan-spring"] }
+
 
 [[routes]]
-a = "west-continent"
-b = "west-sefirah-domain"
-mode = "代理授权与返回"
-days = 1
-cost_pence = 0
-war_sensitive = false
-requires = { "abilities_any" = ["源质代理辖域往返"], "flags_none" = ["通路关闭：west-continent：west-sefirah-domain"] }
+a = "saint-millom"
+b = "feysac"
+mode = "境内陆运"
+days = 2
+cost_pence = 120
+war_sensitive = true
+
+[[routes]]
+a = "saint-millom"
+b = "avalon"
+mode = "北海航行"
+days = 5
+cost_pence = 480
+war_sensitive = true
+
+[[routes]]
+a = "trier"
+b = "rasha-emerald-city"
+mode = "陆路接港与迷雾海航行"
+days = 10
+cost_pence = 960
+war_sensitive = true
+
+[[routes]]
+a = "backlund"
+b = "nation-of-evernight"
+mode = "陆路接驳与霍纳奇斯山路"
+days = 10
+cost_pence = 960
+war_sensitive = true
+
+[[routes]]
+a = "bayam"
+b = "oravi-island"
+mode = "苏尼亚海航船"
+days = 3
+cost_pence = 360
+war_sensitive = true
+
+# 时代接入：白银城、月城的 jobs/residences 为1349年聚落；居民迁出事件应停用旧城生活节点并迁往拜亚姆。
+# 时代接入：1359年漩涡缝隙出现后月城一侧通路开放，缝隙闭合时由时间线设置“通路关闭：moon-city：west-continent”；灾后自由通路由世界时间线另行开放。
+# 源堡与神弃之地通路依原著由灰雾主人召引与传送，按塔罗会成员身份开放。
