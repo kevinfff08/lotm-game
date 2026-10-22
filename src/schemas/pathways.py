@@ -33,11 +33,9 @@ class Aspect(enum.StrEnum):
 
 
 class Evidence(enum.StrEnum):
-    """原著依据层级。"""
+    """原著依据层级：内容只收录原著有据的事实，原著未载的方面记在 unknown 中。"""
 
     SUPPORTED = "资料支持"
-    PENDING = "待核"
-    ORIGINAL = "原创游戏化"
 
 
 @dataclass(frozen=True, slots=True)
@@ -75,7 +73,7 @@ class Sequence:
     formula: str
     loss_of_control: str
     aliases: tuple[str, ...] = ()
-    evidence: Evidence = Evidence.PENDING
+    evidence: Evidence = Evidence.SUPPORTED
     body_change: str = "无"
     ritual: str | None = None
     early_acting: tuple[str, ...] = ()
