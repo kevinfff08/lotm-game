@@ -2778,7 +2778,7 @@ text = "延缓众人的撤离，先逼他们交出全部财富"
 risk = "室内的力量已膨胀到临界，强敌还在外面准备再次施术；每多拖一刻，时间夹缝都可能被打穿，那是足以吞没你与所有人的冲击。可众人的钱袋就在眼前，你的贪念比石钟走得还快。"
 success = { "text" = "石钟拖慢室内的时序，恐惧让每个人都交出了藏钱。你取走最后的时限带人逃出，贪欲与神性同时加重。", "effects" = [{ "stats" = { "现金" = 57600, "失控负荷" = 2500, "人性" = -14, "沉溺" = 15 }, "heat" = 40 }], "facts" = [{ "tags" = ["窃取", "威慑"], "cluster" = "error-1-a1-use", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }] }
 failure = { "text" = "拖延给了强敌重新施术的机会，时间夹缝被打穿，你与室内众人一同覆灭。", "effects" = [{ "death" = "拖延撤离引来高位时间反制" }] }
-check = { "main" = "意志", "sub" = "交涉", "difficulty" = 98 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 90 }
 cost = { "spirituality" = 15 }
 requires = { "abilities_any" = ["时间窃取"] }
 lethal = true
@@ -3136,7 +3136,7 @@ text = "在新的仪式中重新争夺主体位置"
 risk = "新仪式的主体比上一次更警觉，护持者的力量在四周层层布下；神性的重量远在你之上，再次失手很可能被当场碾碎。"
 success = { "text" = "你重新占住了顶替的位置，服药窗口再次出现；这次依然要让魔药在仪式中生效。", "effects" = [{ "credentials" = ["错误：顶替正在进行", "神位空缺：error"], "credential_days" = 3, "stats" = { "失控负荷" = 1200 }, "heat" = 40 }] }
 failure = { "text" = "主体识破了替代，神性沿窃取的联系将你彻底碾碎。", "effects" = [{ "death" = "重新顶替成神仪式失败" }] }
-check = { "main" = "意志", "sub" = "学识", "difficulty" = 99 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
 cost = { "cash" = 48000, "spirituality" = 60 }
 requires = { "abilities_any" = ["时间窃取"], "flags_all" = ["错误：神位材料曾经汇集"] }
 lethal = true
@@ -3146,7 +3146,7 @@ text = "重新取得顶替机会，再汇集成神材料"
 risk = "仪式中心的神性正在合拢，护持者仿佛早在等待下一次入侵；这场争夺押上的是你的存在本身。"
 success = { "text" = "你重新进入顶替持续的状态，必须趁这次窗口汇集主材料，再完成调配与服药。", "effects" = [{ "credentials" = ["错误：顶替正在进行"], "credential_days" = 4, "stats" = { "失控负荷" = 1200 }, "heat" = 40 }] }
 failure = { "text" = "主体识破了替代，神性沿窃取的联系将你彻底碾碎。", "effects" = [{ "death" = "重新顶替成神仪式失败" }] }
-check = { "main" = "意志", "sub" = "学识", "difficulty" = 99 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
 cost = { "cash" = 48000, "spirituality" = 60 }
 requires = { "abilities_any" = ["时间窃取"], "flags_none" = ["错误：神位材料曾经汇集"] }
 lethal = true
@@ -3378,7 +3378,7 @@ text = "逐个定位并提取三个道标"
 risk = "命运长河的水声在耳边越来越响，每靠近一个道标，你对自己来路的记忆就淡去一分；这条长河足以把你整个吞没。"
 success = { "text" = "三个独立定位的道标都被实际取出，你守住自身命运的连续，将它们带回现实中的准备处。", "effects" = [{ "add_items" = { "aux-error-0-1" = 3 } }] }
 failure = { "text" = "第三次提取时自我被命运长河卷入，道标与提取者一同失去归途。", "effects" = [{ "death" = "提取命运长河道标时陨落" }] }
-check = { "main" = "意志", "sub" = "察觉", "difficulty" = 100 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 90 }
 cost = { "cash" = 144000, "spirituality" = 27 }
 lethal = true
 
@@ -3740,7 +3740,7 @@ text = "冒险截取多方回应，扩大这次胜利"
 risk = "多方回应中有一道格外清醒，像在专门搜寻窃取者；那种位格远在你之上，被它看穿很可能当场消散。"
 success = { "text" = "数道力量被你引向同一目标，敌人崩溃后留下了丰厚财货。相互冲突的残响在意识里久久不散。", "effects" = [{ "pollution" = { "多方回应残响" = 15 }, "stats" = { "现金" = 24000, "失控负荷" = 2000 }, "heat" = 38 }], "facts" = [{ "tags" = ["窃取", "窥秘"], "cluster" = "error-3-a3-use", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }] }
 failure = { "text" = "其中一道回应带着清醒的意志，神性穿透你的所有伪装，虫群在战场上消散。", "effects" = [{ "death" = "战场窃取神灵加持遭致命反制" }] }
-check = { "main" = "意志", "sub" = "学识", "difficulty" = 97 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
 cost = { "spirituality" = 22 }
 requires = { "abilities_any" = ["错误：窃取神灵加持"] }
 lethal = true
@@ -3767,7 +3767,7 @@ text = "在本体毁灭时，让序列二分身接续全部主体要素"
 risk = "伏击者的力量压得空气凝滞，远处分身的联系在这股压迫下时断时续；接替一旦被截断，你不会再有第二次机会。"
 success = { "text" = "本体被摧毁的那一刻，分身取得灵体、意识、精神、命运、锚与身份，成为新的本体。你在远处醒来，带着接替的消耗继续原来的行动。", "effects" = [{ "stats" = { "生命" = 45, "灵性" = -25, "失控负荷" = 1600 }, "heat" = -15 }], "facts" = [{ "tags" = ["寄生", "确认自我"], "cluster" = "error-1-a3-use", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }] }
 failure = { "text" = "高位敌人截断了接替，分身没能完整取得主体要素。意识在本体与分身之间断裂，死亡终于追上了你。", "effects" = [{ "death" = "分身由辅变主失败，主体意识消散" }] }
-check = { "main" = "意志", "sub" = "察觉", "difficulty" = 95 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 90 }
 cost = { "spirituality" = 20 }
 requires = { "abilities_any" = ["错误：分身由辅变主"] }
 lethal = true
@@ -3777,7 +3777,7 @@ text = "让本体先抢回财物，再赌最后一刻的接替"
 risk = "财物就在本体手边，致命攻击却已开始落下；接替所需的时间所剩无几，每多抢一件，你离死亡就近一分。"
 success = { "text" = "财物被你送向远处，本体随即毁灭。分身抢在最后接上身份与意识，你留下了财富，也留下严重的自我震荡。", "effects" = [{ "stats" = { "现金" = 28800, "生命" = 20, "失控负荷" = 2800, "沉溺" = 10 }, "heat" = 25 }], "facts" = [{ "tags" = ["窃取", "寄生"], "cluster" = "error-1-a3-use", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }] }
 failure = { "text" = "贪取财物耗尽了接替的时间，分身只收到破碎的回忆，最终也在反噬中毁灭。", "effects" = [{ "death" = "延误分身接替时机而陨落" }] }
-check = { "main" = "意志", "sub" = "身手", "difficulty" = 100 }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 90 }
 cost = { "spirituality" = 30 }
 requires = { "abilities_any" = ["错误：分身由辅变主"] }
 lethal = true
@@ -4002,7 +4002,7 @@ event = "error-1-ritual-stage-1"
 name = "让城市陷入时光混乱至少七日"
 days = 7
 text = "在一座城市维持至少七日的时光混乱：居民被错乱的先后卷入伤亡，官方教会组织撤离并寻找源头，天使级强者将循时间异常追杀。"
-check = { "main" = "意志", "sub" = "学识", "difficulty" = 96 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
 failure = [{ "death" = "维持城市时光混乱时遭天使级反制而陨落" }]
 upfront = { "spirituality" = 49 }
 completion = [{ "region_state" = { "秩序" = -25, "供应" = -20 }, "stats" = { "失控负荷" = 1500, "人性" = -18 }, "heat" = 55 }]
@@ -4032,7 +4032,7 @@ event = "error-apotheosis-stage-1"
 name = "侵入正在进行的成神仪式"
 days = 1
 text = "趁对方的成神仪式正在进行，以窃取与替代争夺主体位置，并准备在顶替持续的同时服下错误魔药。"
-check = { "main" = "意志", "sub" = "学识", "difficulty" = 99 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
 failure = [{ "death" = "顶替成神仪式失败，主体在神性冲突中被抹去" }]
 upfront = { "spirituality" = 40 }
 event = "error-apotheosis-stage-2"
@@ -4296,7 +4296,7 @@ name = "进入猎物的感知范围"
 days = 14
 text = "用实际接触确认目标，在灵魂被窥见之前布置撤离；高位猎物会反过来狩猎接近者。"
 upfront = { "cash" = 32000, "spirituality" = 14 }
-check = { "main" = "学识", "sub" = "察觉", "difficulty" = 93 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
 failure = [{ "death" = "狩猎夺魂怪之王失败，灵魂被吞没" }]
 
 [[projects.stages]]
@@ -4304,7 +4304,7 @@ name = "狩猎并取下竖眼"
 days = 7
 text = "在殊死争夺中击败目标，取下竖眼撤离。最后一次夺魂反击仍可能摧毁晋升者。"
 upfront = { "cash" = 32000, "spirituality" = 14 }
-check = { "main" = "意志", "sub" = "身手", "difficulty" = 97 }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 80 }
 failure = [{ "death" = "狩猎夺魂怪之王失败，灵魂被吞没" }]
 completion = [{ "add_items" = { "error-2-king-eye" = 1 }, "set_flags" = ["error-2-king-hunt：取得记录"] }]
 
@@ -4368,7 +4368,7 @@ name = "沿古代痕迹接近遗留物"
 days = 14
 text = "追踪记录直到实际保管处，面对古神遗留的精神烙印；每一次窥探都可能让神性压倒自身。"
 upfront = { "cash" = 60000, "spirituality" = 16 }
-check = { "main" = "学识", "sub" = "察觉", "difficulty" = 98 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
 failure = [{ "death" = "取得奥尔米尔右眼时被古神残留吞没" }]
 
 [[projects.stages]]
@@ -4376,7 +4376,7 @@ name = "取得并封存右眼"
 days = 7
 text = "实际取走奥尔米尔的右眼，承受古神残留与时间力量的冲击，保住自我后带材料离开。"
 upfront = { "cash" = 60000, "spirituality" = 16 }
-check = { "main" = "意志", "sub" = "身手", "difficulty" = 100 }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 80 }
 failure = [{ "death" = "取得奥尔米尔右眼时被古神残留吞没" }]
 completion = [{ "add_items" = { "error-1-aurmir-eye" = 1 }, "set_flags" = ["error-1-eye-search：取得记录"] }]
 
@@ -4404,7 +4404,7 @@ name = "进入唯一性的争夺"
 days = 14
 text = "循同一份唯一性的真实流转靠近保管处，承受聚合、欺诈与高位追踪带来的冲突。"
 upfront = { "cash" = 80000, "spirituality" = 18 }
-check = { "main" = "学识", "sub" = "察觉", "difficulty" = 99 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
 failure = [{ "death" = "争夺错误唯一性失败，被高位力量抹去" }]
 
 [[projects.stages]]
@@ -4412,7 +4412,7 @@ name = "取得错误唯一性"
 days = 7
 text = "在致命的高位争夺中取得错误唯一性，封存它所带来的神性与精神烙印，进入成神材料的汇集。"
 upfront = { "cash" = 80000, "spirituality" = 18 }
-check = { "main" = "意志", "sub" = "身手", "difficulty" = 100 }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 80 }
 failure = [{ "death" = "争夺错误唯一性失败，被高位力量抹去" }]
 completion = [{ "add_items" = { "error-uniqueness" = 1 }, "set_flags" = ["error-uniqueness-search：取得记录"] }]
 
@@ -4544,7 +4544,7 @@ name = "辨认三个道标"
 days = 14
 text = "在命运长河的接触中辨认三个实际道标，抵抗将自我卷入其中的高位影响；每一个都需独立定位。"
 upfront = { "cash" = 48000, "spirituality" = 18 }
-check = { "main" = "学识", "sub" = "察觉", "difficulty" = 97 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
 failure = [{ "death" = "提取命运长河道标时陨落" }]
 
 [[projects.stages]]
@@ -4552,7 +4552,7 @@ name = "提取并带回三个道标"
 days = 7
 text = "分别提取三个道标，保持自身命运的连续，带着它们离开这次接触。命运反噬可能使提取者陨落。"
 upfront = { "cash" = 48000, "spirituality" = 18 }
-check = { "main" = "意志", "sub" = "身手", "difficulty" = 100 }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 80 }
 failure = [{ "death" = "提取命运长河道标时陨落" }]
 completion = [{ "add_items" = { "aux-error-0-1" = 3 }, "set_flags" = ["error-0-beacons：取得记录"] }]
 
