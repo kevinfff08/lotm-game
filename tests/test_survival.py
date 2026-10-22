@@ -137,3 +137,15 @@ def test_history_revivals_reset_on_advancement() -> None:
             assert f"{REVIVAL_USED}历史复活" not in run.character.cooldowns
             return
     raise AssertionError("低序列服药应当有成功的种子")
+
+
+def test_saints_do_not_die_of_old_age() -> None:
+    engine = _engine()
+    run = _run(engine)
+    run.character.sequence = 4
+    run.world.day = engine.days.lifespan_day(run.character) + 1
+    engine.days.settle(run, DayContext())
+    assert run.death_cause is None
+    run.character.sequence = 9
+    engine.days.settle(run, DayContext())
+    assert "寿命衰竭" in run.character.cooldowns

@@ -11,6 +11,7 @@ from engine.control import WEAKNESS_FLAG, ControlSystem, Relief
 from engine.derived import DerivedStats
 from engine.effects import CREDENTIAL_EXPIRY, LIVING_COVERED, EffectApplier
 from schemas.character import CharacterState, LifeStatus
+from schemas.character_parts import BOON_ACTIVE
 from schemas.config import GameConfig
 from schemas.stats import Stat
 from schemas.world_state import RunState
@@ -159,12 +160,26 @@ class DaySettler:
                 )
                 character.life = min(character.life, self._derived.life_max(character))
                 summary.notes.append("你感到岁月压在了身上")
+        if self.ageless(character):
+            if character.cooldowns.pop(EXHAUSTION_KEY, None) is not None:
+                summary.notes.append("新的位格止住了身体的衰竭")
+            return
         if (
             run.world.day >= self.lifespan_day(character)
             and EXHAUSTION_KEY not in character.cooldowns
         ):
             character.cooldowns[EXHAUSTION_KEY] = run.world.day + living.exhaustion_days
             summary.notes.append("你的身体正走向最后的衰竭")
+
+    def ageless(self, character: CharacterState) -> bool:
+        """圣者及以上（实体序列或生效恩赐）不再按凡人寿命老死（设计第二篇）。"""
+        line = self._config.living.ageless_from_sequence
+        if character.sequence is not None and character.sequence <= line:
+            return True
+        return any(
+            c.status == BOON_ACTIVE and c.level <= line
+            for c in character.boons.values()
+        )
 
     def lifespan_day(self, character: CharacterState) -> int:
         """实际寿终日：出生时的寿命与能力赋予的寿命（至少达到的年岁）取较晚者，
