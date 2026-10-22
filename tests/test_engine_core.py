@@ -87,3 +87,14 @@ def test_spirit_max_grows_with_sequence() -> None:
     run.character.pathway, run.character.sequence = "seer", 9
     run.character.absorbed.append(Absorbed(pathway="seer", sequence=9))
     assert kit.derived.spirit_max(run.character) == mortal + 10
+
+
+def test_ability_combination_and_digestion_conditions() -> None:
+    kit = build_kit()
+    run = new_run(kit)
+    missing = kit.conditions.missing(Condition(abilities_all=("灵视", "占卜")), run)
+    assert missing == ["还需要能力：占卜、灵视"]
+    run.character.pathway, run.character.sequence = "seer", 9
+    run.character.absorbed.append(Absorbed("seer", 9, progress=4000))
+    assert kit.conditions.holds(Condition(digestion_min=4000), run)
+    assert not kit.conditions.holds(Condition(digestion_min=4001), run)

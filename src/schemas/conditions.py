@@ -10,7 +10,8 @@ class Condition:
     """一组必须全部满足的限制；any_of 至少一项成立，none_of 全部不成立。
 
     未填写的字段不构成限制。序列数越小位格越高：sequence_at_most 表示
-    "当前序列数不大于该值"，即至少达到这一高度。
+    "当前序列数不大于该值"，即至少达到这一高度。digestion_min 读取当前序列
+    特性的消化进度（零至一万）。
     """
 
     stats_min: dict[Stat, int] = field(default_factory=dict)
@@ -26,6 +27,8 @@ class Condition:
     flags_none: tuple[str, ...] = ()
     items_all: tuple[str, ...] = ()
     abilities_any: tuple[str, ...] = ()
+    abilities_all: tuple[str, ...] = ()
+    digestion_min: int | None = None
     credentials_all: tuple[str, ...] = ()
     faction: str | None = None
     faction_rank_min: int | None = None

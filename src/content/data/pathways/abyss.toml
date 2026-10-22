@@ -3307,7 +3307,7 @@ text = "辨明枪手后恶魔化，以硫磺火球公开烧毁其藏身处"
 success = { "text" = "羊角与蝠翼撑开衣物，十几枚淡蓝火球扑向枪手。爆炸带来中毒与死亡，交易者认出了你刻意展示的恶意，警方也得到了醒目的目标。", "effects" = [{ "stats" = { "沉溺" = 5 }, "heat" = 25 }] }
 failure = { "text" = "枪手背后的非凡者趁你变身发动袭击。甲胄般的皮肤承受了第一击，余波仍撕伤血肉，你在众目睽睽下退走。", "effects" = [{ "stats" = { "生命" = -32, "失控负荷" = 180 }, "heat" = 35 }] }
 check = { "main" = "察觉", "sub" = "意志", "difficulty" = 59 }
-requires = { "abilities_any" = [], "any_of" = [], "none_of" = [{ "none_of" = [{ "abilities_any" = ["恶意感知"] }] }, { "none_of" = [{ "abilities_any" = ["恶魔化"] }] }, { "none_of" = [{ "abilities_any" = ["硫磺火球"] }] }] }
+requires = { "abilities_any" = [], "any_of" = [], "abilities_all" = ["恶意感知", "恶魔化", "硫磺火球"] }
 cost = { "spirituality" = 20 }
 risk = "枪手身后的阴影里还藏着另一道更沉稳的恶意，正等你露出破绽。"
 lethal = false
@@ -3361,7 +3361,7 @@ text = "用火焰囚笼凝住子弹，再以岩浆之剑击溃发号施令者"
 success = { "text" = "淡蓝火焰接住铅弹，巨剑紧跟着斩开掩体。代罚者负伤撤退，你兑现了对指挥者的威胁，搜得对方遗弃的钱款。", "effects" = [{ "stats" = { "现金" = 900 }, "heat" = 22, "faction_trust" = { "faction-storms" = -15 } }] }
 failure = { "text" = "囚笼被密集攻击撕开，剑锋尚未落下，反击已击中胸口。旁观者认出你逃走的方向，援军正在赶来。", "effects" = [{ "stats" = { "生命" = -38, "灵性" = -15 }, "heat" = 35 }] }
 check = { "main" = "身手", "sub" = "意志", "difficulty" = 65 }
-requires = { "abilities_any" = [], "any_of" = [], "none_of" = [{ "none_of" = [{ "abilities_any" = ["火焰囚笼与毒焰"] }] }, { "none_of" = [{ "abilities_any" = ["岩浆之剑"] }] }] }
+requires = { "abilities_any" = [], "any_of" = [], "abilities_all" = ["火焰囚笼与毒焰", "岩浆之剑"] }
 cost = { "spirituality" = 24 }
 risk = "石柱后的枪口不止一两支，代罚者的同伴都已就位。"
 lethal = false
@@ -3619,7 +3619,7 @@ text = "以心智侵蚀制造失误，用污秽幻影引开圣者后取件"
 success = { "text" = "守卫误报了交班时间，幻影又把暗哨带向另一扇门。你取走记录；等他们发现，圣者已开始追溯那次非凡干预。", "effects" = [{ "stats" = {  }, "heat" = 28, "clues" = ["取回了仓库中的灵魂交易记录。"] }] }
 failure = { "text" = "圣者以净化识破幻影，粗心的守卫反成诱饵。你被困在交错的攻击中，付出重伤才逃出据点。", "effects" = [{ "stats" = { "生命" = -48, "灵性" = -20 }, "heat" = 50 }] }
 check = { "main" = "学识", "sub" = "意志", "difficulty" = 83 }
-requires = { "abilities_any" = [], "any_of" = [], "none_of" = [{ "none_of" = [{ "abilities_any" = ["心智侵蚀"] }] }, { "none_of" = [{ "abilities_any" = ["魔鬼法术"] }] }] }
+requires = { "abilities_any" = [], "any_of" = [], "abilities_all" = ["心智侵蚀", "魔鬼法术"] }
 cost = { "spirituality" = 32 }
 risk = "仓库角落飘着淡淡的圣香，隐藏的圣者就在附近。"
 lethal = false
@@ -3662,7 +3662,7 @@ text = "本体局部神话化突围，投影继续用退路诱导买家"
 success = { "text" = "神话化的肢体击穿封锁，投影则把外面的枪声解释成交易迫近的期限。买家终于交出灵魂；你逃出包围，也将异化的轮廓留给了目击者。", "effects" = [{ "stats" = { "失控负荷" = 180 }, "credentials" = ["深渊：投影灵魂交易"], "heat" = 30 }] }
 failure = { "text" = "两处施术的节奏被敌方打断，不完整神话特性在身体中扩散。投影消散，买家逃离，你拖着反噬伤势退入暗处。", "effects" = [{ "stats" = { "生命" = -50, "失控负荷" = 500 }, "pollution" = { "神话形态反噬" = 10 }, "heat" = 45 }] }
 check = { "main" = "意志", "sub" = "意志", "difficulty" = 86 }
-requires = { "abilities_any" = [], "any_of" = [], "none_of" = [{ "none_of" = [{ "abilities_any" = ["局部神话生物化"] }] }, { "none_of" = [{ "abilities_any" = ["魔鬼法术"] }] }] }
+requires = { "abilities_any" = [], "any_of" = [], "abilities_all" = ["局部神话生物化", "魔鬼法术"] }
 cost = { "spirituality" = 40 }
 risk = "封锁线上有人手中的器物正对准你的窗户，发出微弱的光。"
 lethal = false

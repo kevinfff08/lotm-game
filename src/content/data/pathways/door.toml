@@ -3,8 +3,7 @@
 # unknown 仅接受能力、配方、仪式三个枚举；未载外形写 body_change，未载用量逐项写 sources。
 # 配方的成组生物材料按一份完整组合计数；特性替代方案使用独立配方，避免重复计算同一份组成。
 # 能力记录用非实体物品与占用标记持久保存；它们不含非凡特性。
-# 当前 Condition 没有消化进度条件：神性记录分支实现序列六初始一份、序列五四份；
-# 序列六完全消化后增加至两份的自动触发尚需引擎支持，此处保留完整原著说明而不以伪造条件替代。
+# 神性记录分支：序列六初始一份，序列六完全消化后两份（digestion_min），序列五四份。
 # 记录与再现事件提供五类可操作示例，能力说明保留原著全部适用范围。
 # 同一记录事件的数量分支互斥；set_flags 中的新占用值须排除在 clear_flags 之外。
 # 高位资源按已知转移的月份设置开放日期，日期是玩法门控，不宣称原著事件发生在该月第一天。
@@ -5719,7 +5718,7 @@ text = "记录这次放逐（本层已有1份）"
 risk = "虚幻门户上的花纹正向你的瞳孔重叠。"
 cost = { "spirituality" = 18 }
 check = { "main" = "学识", "sub" = "意志", "difficulty" = 110 }
-requires = { "flags_all" = ["门记录：divine:1"], "pathways" = ["door"], "sequence_at_most" = 5 }
+requires = { "flags_all" = ["门记录：divine:1"], "pathways" = ["door"], "any_of" = [{ "sequence_at_most" = 5 }, { "sequence_at_most" = 6, "digestion_min" = 10000 }] }
 facts = [{ "tags" = ["观察", "记录"], "cluster" = "门施术见证：exile", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["记录能力施放"] }]
 
 [events.choices.success]
