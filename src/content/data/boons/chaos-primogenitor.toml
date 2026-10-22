@@ -1,0 +1,2023 @@
+# 作者依据：2025-02-17《堕落母神》及问答：https://mp.weixin.qq.com/s/-Y4iXu-swX_xwkgLX58p_A
+# 原帖存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22The_Mother_Goddess_of_Depravity_Pathway%22
+# 事实层采用设计第十八篇、作者帖与正文；守则推导、未具名遭遇及数值属于玩法层。
+# 第61章属宿命领域，第716章属暗箱；本体系十层的专属祭品、用量与授予仪式原著未载。
+# 女妖的重生、邪术师的新生是能力中的仪式，其具体步骤原著未载，分别与晋阶祈祷记录。
+# 各层综合运用事件可从相应主动能力进入，每次入口扣取本场灵性；实践费用单列，树神另有心智运用事件。成本与冷却为游戏数值。
+# 恩赐层级条件同时检查本层能力许可，以适配当前条件判定器；许可随恩赐收回而消失。
+# 零层实践从能力入口直接接续，使用同一场短暂授予；普通实践池不抽取零层。
+# 熟练度0—10000、越级能力折减、序列一两份上限及序列零到期回落均由引擎处理。
+
+[[pathways]]
+id = "chaos-primogenitor"
+name = "混沌原胎"
+kind = "外神恩赐"
+provider = "堕落母神"
+components = ["混沌原胎", "世界"]
+group = "life"
+color = "#F0ADBC"
+glyph = "〈◉〉"
+theme = "以生命施展邪术、孕育与繁衍，承接现实及原罪的力量；赐予者堕落母神的称号为恶之源、不灭者、现世主宰。"
+playstyle = "从恶意与制药开始，在生命代价、邪术和复活之间谋生；高层承载神灵、面对现实的反噬并赋万物以灵。祈祷带来恩赐，扮演提高运用熟练度，也使身体、精神或灵逐渐靠近堕落母神。"
+
+[[pathways.sequences]]
+number = 9
+name = "恶棍"
+aliases = []
+rank = "低序列"
+evidence = "资料支持"
+formula = "chaos-primogenitor-9"
+unknown = ["配方", "仪式"]
+practices = ["chaos-primogenitor-9-p1", "chaos-primogenitor-9-p2", "chaos-primogenitor-9-p3"]
+body_change = "强健的体魄与熟练格斗已经改变身体的力量和反应；本层专属异形外貌原著未载。恩赐持续将身体、精神或灵改造得接近堕落母神。"
+loss_of_control = "别人的畏缩令你兴奋，停手的念头却越来越微弱。你开始把一切目光当作挑衅，把母神力量中的邪意当作本心；反噬使肌肉不受意志支配，最终成为只知欺凌的疯狂怪物或听命的傀儡。"
+sources = ["作者《堕落母神》2025-02-17，序列9恶棍能力条目及篇首神话形态：https://mp.weixin.qq.com/s/-Y4iXu-swX_xwkgLX58p_A。", "设计第十八篇：原生组成、祈祷授予、熟练度、越级减弱与撤回；《宿命之环》第36—37、87、152、703、1037章：恩赐的意志、人格趋同、改造和承受风险。", "扮演守则依名称深意推导；具体失控征兆与事件处境依本层能力和恩赐通用规律编写。"]
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-9-a1"
+name = "欺凌邪意"
+description = "显露以欺凌他人为乐的邪意，用恶意压迫他人，使其畏惧。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "威慑" = 5 }
+permissions = ["混沌原胎：恶棍"]
+use_event = "chaos-primogenitor-9-use"
+spirituality_cost = 0
+cooldown_days = 3
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-9-a2"
+name = "强健体魄与格斗"
+description = "获得强健体魄和出色格斗本领，近身冲撞、拳脚与搏杀都更有力。"
+kinds = ["检定修正"]
+check_bonus = { "体魄" = 5 }
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "chaos-primogenitor-9-r1"
+meaning = "把恶意当作施压的手段，看清恐惧如何改变对方的行动，在达到自己选定的目的时收手。"
+hint = "他已经退开，你还想再打一下是为了什么？"
+guess_options = ["别人越痛苦，角色就扮演得越充分。", "始终保持凶狠，便能掌握恶意。"]
+valid = [{ "all_tags" = ["威慑"], "contexts" = ["恶棍：恶意施压"] }]
+violation = [{ "all_tags" = ["挑衅"], "contexts" = ["恶棍：沉迷欺凌"] }]
+
+[[pathways.sequences.rules]]
+id = "chaos-primogenitor-9-r2"
+meaning = "在扮演恶棍时记住施压的起因和结束的位置；认出力量带来的快意，保留卸下凶相后的自己。"
+hint = "离开巷子以后，你还能平静地与人说话吗？"
+guess_options = ["彻底习惯欺凌，就能免于受它影响。", "只要欺负的是坏人，快意便永远属于自己。"]
+valid = [{ "all_tags" = ["威慑", "确认自我"], "contexts" = ["恶棍：恶意施压"] }]
+violation = [{ "all_tags" = ["挑衅"], "contexts" = ["恶棍：沉迷欺凌"] }]
+
+[[pathways.sequences]]
+number = 8
+name = "园丁"
+aliases = []
+rank = "低序列"
+evidence = "资料支持"
+formula = "chaos-primogenitor-8"
+unknown = ["配方", "仪式"]
+practices = ["chaos-primogenitor-8-p1", "chaos-primogenitor-8-p2", "chaos-primogenitor-8-p3"]
+body_change = "体魄延续恶棍的强化，获得花草知识与园艺工具的熟练运用。本层新增的固定身体外形原著未载；身体与灵仍受母神意志改造。"
+loss_of_control = "你看见任何伤口都想把它培育成另一种生命，病人的呻吟渐渐与花草的摇曳混成一片。施药成为满足支配生命欲望的手段；力量失稳后，身体承受不住改造，异化、疯狂，或成为母神照料血肉的傀儡。"
+sources = ["作者《堕落母神》2025-02-17，序列8园丁能力条目及篇首神话形态：https://mp.weixin.qq.com/s/-Y4iXu-swX_xwkgLX58p_A。", "设计第十八篇：原生组成、祈祷授予、熟练度、越级减弱与撤回；《宿命之环》第36—37、87、152、703、1037章：恩赐的意志、人格趋同、改造和承受风险。", "扮演守则依名称深意推导；具体失控征兆与事件处境依本层能力和恩赐通用规律编写。", "作者帖列狂暴药剂、树皮药剂、蝎毒、治疗药剂；各自具体配制材料与用量原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-8-a1"
+name = "植物知识与工具"
+description = "熟知花草树木，熟练使用锄头、锤子、剪刀等工具。"
+kinds = ["检定修正"]
+check_bonus = { "制作" = 7 }
+permissions = ["混沌原胎：园丁"]
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-8-a2"
+name = "药剂与初步治疗"
+description = "利用植物知识制药并进行初步治疗，能够制作狂暴药剂、树皮药剂、蝎毒及治疗药剂。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "治疗" = 7 }
+use_event = "chaos-primogenitor-8-use"
+spirituality_cost = 4
+cooldown_days = 3
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-8-a3"
+name = "植物灵威慑"
+description = "天生具有威慑植物相关灵体的能力，能以这份威势面对它们。"
+kinds = ["检定修正"]
+check_bonus = { "威慑" = 6 }
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "chaos-primogenitor-8-r1"
+meaning = "辨认生命所处的状态，施以合适的药与修剪，让培育产生真正的结果。"
+hint = "同一把剪刀落在这里与那里，留下的会是什么？"
+guess_options = ["只要生长得快，就是好园丁。", "药越强，照料的价值就越高。"]
+valid = [{ "all_tags" = ["治疗"], "contexts" = ["园丁：依生长而照料"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["园丁：以照料谋控制"] }]
+
+[[pathways.sequences.rules]]
+id = "chaos-primogenitor-8-r2"
+meaning = "把每一次裁剪当成自己的选择，留意培育欲何时转为占有欲；扮演园丁，保留园圃之外的人生。"
+hint = "你想治好病人，还是想永远有人等着你施药？"
+guess_options = ["被照料者越依赖我，越能证明园丁的本领。", "将所有关系都当作栽培，便能始终温和。"]
+valid = [{ "all_tags" = ["治疗", "确认自我"], "contexts" = ["园丁：依生长而照料"] }]
+violation = [{ "all_tags" = ["欺骗"], "contexts" = ["园丁：以照料谋控制"] }]
+
+[[pathways.sequences]]
+number = 7
+name = "邪术师"
+aliases = []
+rank = "中序列"
+evidence = "资料支持"
+formula = "chaos-primogenitor-7"
+unknown = ["配方", "仪式"]
+practices = ["chaos-primogenitor-7-p1", "chaos-primogenitor-7-p2", "chaos-primogenitor-7-p3"]
+body_change = "可以呈现幽魂形态；本层日常固定外貌的改变原著未载。抽取生命施法时，躯体和灵都在承受母神力量的改造。"
+loss_of_control = "你听见心跳便计算还能抽取多少生命，连自己的衰弱也只是一笔可以挪用的施法代价。咒语在停口后继续回响，血与灵的边界变得模糊；生命被失控的邪术抽尽时，身体畸变成怪物，意志沦为母神的回声。"
+sources = ["作者《堕落母神》2025-02-17，序列7邪术师能力条目及篇首神话形态：https://mp.weixin.qq.com/s/-Y4iXu-swX_xwkgLX58p_A。", "设计第十八篇：原生组成、祈祷授予、熟练度、越级减弱与撤回；《宿命之环》第36—37、87、152、703、1037章：恩赐的意志、人格趋同、改造和承受风险。", "扮演守则依名称深意推导；具体失控征兆与事件处境依本层能力和恩赐通用规律编写。", "作者帖已公布新生仪式这一能力；其具体步骤、材料与用量原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-7-a1"
+name = "抽取生命与邪术"
+description = "抽取生命力施展邪言、血灵、虚弱诅咒与不死之地，运用幽魂形态。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "学识" = 8 }
+permissions = ["混沌原胎：邪术师"]
+use_event = "chaos-primogenitor-7-use"
+spirituality_cost = 8
+cooldown_days = 3
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-7-a2"
+name = "燃烧生命与黑焰"
+description = "燃烧自身生命，大幅增强各项能力；也能点燃目标生命，施展虚弱黑焰。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "身手" = 8 }
+use_event = "chaos-primogenitor-7-use"
+spirituality_cost = 8
+cooldown_days = 3
+limits = "对他人施展燃烧生命，目标须已有足够的伤口与血液；施术以生命力为代价。"
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-7-a3"
+name = "役使邪恶生物与新生"
+description = "役使邪恶生物，并掌握“新生”仪式。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "学识" = 6 }
+use_event = "chaos-primogenitor-7-use"
+spirituality_cost = 8
+cooldown_days = 3
+limits = "施法抽取生命力。"
+
+[[pathways.sequences.rules]]
+id = "chaos-primogenitor-7-r1"
+meaning = "亲手把生命转为邪术，清楚燃料来自何处、术式要达成什么；以目的驾驭禁忌的手段。"
+hint = "火光亮起时，你还记得它烧掉的是谁的生命吗？"
+guess_options = ["咒术越邪恶，越值得无条件施展。", "只要燃料充足，施术的目的可以随后再想。"]
+valid = [{ "all_tags" = ["谋划"], "contexts" = ["邪术师：驾驭生命代价"] }]
+violation = [{ "all_tags" = ["窃取"], "contexts" = ["邪术师：把他人当燃料"] }]
+
+[[pathways.sequences.rules]]
+id = "chaos-primogenitor-7-r2"
+meaning = "保留施法前的自我与施法后的记忆，在邪言、血灵和死亡的诱惑中辨认自己的意图。"
+hint = "现在催你继续念下去的，是你的计划还是咒语？"
+guess_options = ["把每个难题都交给抽取生命，可以免去犹豫。", "将身体也当作耗材，就再没有可受侵蚀的自我。"]
+valid = [{ "all_tags" = ["谋划", "确认自我"], "contexts" = ["邪术师：驾驭生命代价"] }]
+violation = [{ "all_tags" = ["窃取"], "contexts" = ["邪术师：把他人当燃料"] }]
+
+[[pathways.sequences]]
+number = 6
+name = "播种者"
+aliases = []
+rank = "中序列"
+evidence = "资料支持"
+formula = "chaos-primogenitor-6"
+unknown = ["配方", "仪式"]
+practices = ["chaos-primogenitor-6-p1", "chaos-primogenitor-6-p2", "chaos-primogenitor-6-p3"]
+body_change = "具有面向所有生命的强大繁衍能力，能制造与自身保持特殊联系的种子；具体新增外形原著未载。赐予者的意志随生命联系侵入身体与精神。"
+loss_of_control = "每一种生命在你眼里都变成了延续自身的机会，种子的联络盖过熟人的呼唤。你逐渐以繁衍的冲动解释所有关系；母神意志淹没个人愿望，身体在承受过量改造后变成怪物，或只剩播散力量的傀儡。"
+sources = ["作者《堕落母神》2025-02-17，序列6播种者能力条目及篇首神话形态：https://mp.weixin.qq.com/s/-Y4iXu-swX_xwkgLX58p_A。", "设计第十八篇：原生组成、祈祷授予、熟练度、越级减弱与撤回；《宿命之环》第36—37、87、152、703、1037章：恩赐的意志、人格趋同、改造和承受风险。", "扮演守则依名称深意推导；具体失控征兆与事件处境依本层能力和恩赐通用规律编写。"]
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-6-a1"
+name = "面向所有生命的繁衍"
+description = "成为针对所有生命的种马，具有跨越生命种类的强大繁衍能力。"
+kinds = ["检定修正"]
+check_bonus = { "生命培育" = 9 }
+permissions = ["混沌原胎：播种者"]
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-6-a2"
+name = "赐予生命与治疗"
+description = "赋予生命，以生命力量治疗伤病。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "治疗" = 9 }
+use_event = "chaos-primogenitor-6-use"
+spirituality_cost = 9
+cooldown_days = 3
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-6-a3"
+name = "联络种子"
+description = "创造与自身具有特殊联系的种子，用来联络；到更高序列还能感应种子周围的情况。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "察觉" = 7 }
+use_event = "chaos-primogenitor-6-use"
+spirituality_cost = 9
+cooldown_days = 3
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "chaos-primogenitor-6-r1"
+meaning = "播下能够延续的生命，也理解它将走向何处；让种子连起生长的起点和后续。"
+hint = "这一粒种子离开你的手后，会把什么带给别人？"
+guess_options = ["繁衍只需追求数量，结果属于后来的人。", "种子只要带有我的联系，就已完成生长。"]
+valid = [{ "all_tags" = ["生命培育"], "contexts" = ["播种者：播下延续"] }]
+violation = [{ "all_tags" = ["征服"], "contexts" = ["播种者：占有一切生命"] }]
+
+[[pathways.sequences.rules]]
+id = "chaos-primogenitor-6-r2"
+meaning = "用种子建立联系，同时认出播种者与所播生命各自的存在；扮演生命的起点，保留自己的来处。"
+hint = "你还记得收到第一声回应时，自己原本想说什么吗？"
+guess_options = ["把一切生命都看成自己的延伸，就能理解繁衍。", "让所有联系占满思绪，便能永远记住自己。"]
+valid = [{ "all_tags" = ["生命培育", "确认自我"], "contexts" = ["播种者：播下延续"] }]
+violation = [{ "all_tags" = ["征服"], "contexts" = ["播种者：占有一切生命"] }]
+
+[[pathways.sequences]]
+number = 5
+name = "女妖"
+aliases = []
+rank = "中序列"
+evidence = "资料支持"
+formula = "chaos-primogenitor-5"
+unknown = ["配方", "仪式"]
+practices = ["chaos-primogenitor-5-p1", "chaos-primogenitor-5-p2", "chaos-primogenitor-5-p3"]
+body_change = "身体变为雌性，容貌有少许美化，能以鸟类翅膀飞行，并具有极强自愈能力；身体继续向赐予者靠近。"
+loss_of_control = "你在每次痊愈后更加渴望伤害与重生，哭泣般的嚎叫开始混入正常说话。黑焰令别人的生命显得像唾手可得的燃料；当自我被母神意志覆盖，翅膀与再生的身体一同失去控制，化成追逐生命的怪物。"
+sources = ["作者《堕落母神》2025-02-17，序列5女妖能力条目及篇首神话形态：https://mp.weixin.qq.com/s/-Y4iXu-swX_xwkgLX58p_A。", "设计第十八篇：原生组成、祈祷授予、熟练度、越级减弱与撤回；《宿命之环》第36—37、87、152、703、1037章：恩赐的意志、人格趋同、改造和承受风险。", "扮演守则依名称深意推导；具体失控征兆与事件处境依本层能力和恩赐通用规律编写。", "作者帖已公布重生仪式这一能力；其具体步骤、材料与用量原著未载。", "作者帖问答第3问：变为雌性时稍有美化，与月亮相邻；第20问：弱小外星生物可以穿过屏障。"]
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-5-a1"
+name = "死亡嚎叫与鸟翼飞行"
+description = "发出死亡嚎叫，可令体质较弱者或已受虚弱诅咒者当场死亡；长出鸟类翅膀飞行。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "威慑" = 10 }
+permissions = ["混沌原胎：女妖"]
+use_event = "chaos-primogenitor-5-use"
+spirituality_cost = 12
+cooldown_days = 3
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-5-a2"
+name = "召唤邪恶生物"
+description = "召唤恶魔、怨魂、恶灵及外星生物。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "学识" = 9 }
+use_event = "chaos-primogenitor-5-use"
+spirituality_cost = 12
+cooldown_days = 3
+limits = "屏障仍在时，较弱的外星生物可以穿过屏障；见作者帖问答第20问。"
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-5-a3"
+name = "自愈与重生"
+description = "获得夸张的自愈能力，掌握“重生”仪式。"
+kinds = ["检定修正"]
+check_bonus = { "体魄" = 9 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-5-a4"
+name = "生命黑焰"
+description = "以他人的生命力为燃料施展黑焰。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "身手" = 9 }
+use_event = "chaos-primogenitor-5-use"
+spirituality_cost = 12
+cooldown_days = 3
+limits = "黑焰以他人的生命力为燃料。"
+
+[[pathways.sequences.rules]]
+id = "chaos-primogenitor-5-r1"
+meaning = "让死亡的声音与再生的力量服务于自己的行动，认识身体变化所带来的新处境。"
+hint = "翅膀张开以后，谁在决定落向哪里？"
+guess_options = ["经受的伤害越多，越能证明重生的价值。", "拥有致死的声音，就该让每个听众都畏惧。"]
+valid = [{ "all_tags" = ["克制欲望"], "contexts" = ["女妖：掌握死亡与再生"] }]
+violation = [{ "all_tags" = ["播撒灾祸"], "contexts" = ["女妖：沉醉杀戮"] }]
+
+[[pathways.sequences.rules]]
+id = "chaos-primogenitor-5-r2"
+meaning = "以变化后的身体继续生活，把旧记忆和新感受认作同一个自己的经历；扮演女妖，辨清母神回响与个人愿望。"
+hint = "伤口愈合后，你还在乎刚才为何受伤吗？"
+guess_options = ["抛弃以前的全部关系，才能适应新身体。", "自愈足够强，就可以让力量替自己决定一切。"]
+valid = [{ "all_tags" = ["克制欲望", "确认自我"], "contexts" = ["女妖：掌握死亡与再生"] }]
+violation = [{ "all_tags" = ["播撒灾祸"], "contexts" = ["女妖：沉醉杀戮"] }]
+
+[[pathways.sequences]]
+number = 4
+name = "夫人"
+aliases = ["夜夫人", "恶主", "仁主"]
+rank = "圣者"
+evidence = "资料支持"
+formula = "chaos-primogenitor-4"
+unknown = ["配方", "仪式"]
+practices = ["chaos-primogenitor-4-p1", "chaos-primogenitor-4-p2", "chaos-primogenitor-4-p3"]
+body_change = "进入圣者层次，可显露不完整神话生物形态。此体系神话形态是由层叠生殖器官构成的巨大有翼女性；圣者显露该形态会承受疯狂与失控风险。"
+loss_of_control = "你开始把所有生灵与死灵都当作家中仆役，施予治愈与命令复活时只听见自己的意愿。彼岸比真实生活更令你安心；不完整的有翼女性形态越发难以收束，层叠异化吞没躯体，母神的镜像取代了主人。"
+sources = ["作者《堕落母神》2025-02-17，序列4夫人能力条目及篇首神话形态：https://mp.weixin.qq.com/s/-Y4iXu-swX_xwkgLX58p_A。", "设计第十八篇：原生组成、祈祷授予、熟练度、越级减弱与撤回；《宿命之环》第36—37、87、152、703、1037章：恩赐的意志、人格趋同、改造和承受风险。", "扮演守则依名称深意推导；具体失控征兆与事件处境依本层能力和恩赐通用规律编写。"]
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-4-a1"
+name = "死灵驱使与复活"
+description = "驱使死灵，拥有使人“复活”的能力。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "安魂" = 11 }
+permissions = ["混沌原胎：夫人"]
+use_event = "chaos-primogenitor-4-use"
+spirituality_cost = 18
+cooldown_days = 7
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-4-a2"
+name = "彼岸世界"
+description = "创造适合自身的异界空间，在战斗中把他人拉入其中。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "探索" = 10 }
+use_event = "chaos-primogenitor-4-use"
+spirituality_cost = 18
+cooldown_days = 7
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-4-a3"
+name = "驱使魔鬼与邪术强化"
+description = "驱使魔鬼等高等邪恶生物，邪术师的各项能力获得全面增强。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "学识" = 11 }
+use_event = "chaos-primogenitor-4-use"
+spirituality_cost = 18
+cooldown_days = 7
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-4-a4"
+name = "杨枝甘露"
+description = "以杨枝甘露施展治愈。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "治疗" = 12 }
+use_event = "chaos-primogenitor-4-use"
+spirituality_cost = 18
+cooldown_days = 7
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "chaos-primogenitor-4-r1"
+meaning = "把庇护与支配握在同一只手里，接纳进入领域的存在，亲自承担施予和命令的后果。"
+hint = "来到彼岸的人，究竟在依靠哪一位主人？"
+guess_options = ["夫人的威严只来自绝对服从。", "施予过治愈，便已结清所有支配的代价。"]
+valid = [{ "all_tags" = ["指挥"], "contexts" = ["夫人：承担领域的主位"] }]
+violation = [{ "all_tags" = ["征服"], "contexts" = ["夫人：把众生当仆役"] }]
+
+[[pathways.sequences.rules]]
+id = "chaos-primogenitor-4-r2"
+meaning = "在仁主与恶主的角色之间认出作决定的人，让自己的领域容纳真实关系，保留走出彼岸的理由。"
+hint = "脱下主人的身份后，还有谁能叫出你的名字？"
+guess_options = ["让人人只记得我的称号，自我就更稳固。", "把死者与生者都变成仆役，便再没有失去。"]
+valid = [{ "all_tags" = ["指挥", "确认自我"], "contexts" = ["夫人：承担领域的主位"] }]
+violation = [{ "all_tags" = ["征服"], "contexts" = ["夫人：把众生当仆役"] }]
+
+[[pathways.sequences]]
+number = 3
+name = "孕神者"
+aliases = []
+rank = "圣者"
+evidence = "资料支持"
+formula = "chaos-primogenitor-3"
+unknown = ["配方", "仪式"]
+practices = ["chaos-primogenitor-3-p1", "chaos-primogenitor-3-p2", "chaos-primogenitor-3-p3"]
+body_change = "能够孕育神灵并存活。胎中存在赋予特殊性，能有限制地展现完整神话生物形态而保持清醒；形态为层叠生殖器官组成的巨大有翼女性。具体限制细节原著未载。"
+loss_of_control = "风暴的呼啸变成腹中的饥饿，你分不清自己的心跳与胎中神性的召唤。每次借来更高位格，都让自己的记忆更像母神为容器安排的梦；孕育的力量失去平衡时，躯体崩溃或化为受支配的怪物。"
+sources = ["作者《堕落母神》2025-02-17，序列3孕神者能力条目及篇首神话形态：https://mp.weixin.qq.com/s/-Y4iXu-swX_xwkgLX58p_A。", "设计第十八篇：原生组成、祈祷授予、熟练度、越级减弱与撤回；《宿命之环》第36—37、87、152、703、1037章：恩赐的意志、人格趋同、改造和承受风险。", "扮演守则依名称深意推导；具体失控征兆与事件处境依本层能力和恩赐通用规律编写。", "作者帖及问答第28问：反馈位格取决于胎中存在；有限展示完整神话形态的具体限制原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-3-a1"
+name = "孕育神灵"
+description = "作为序列零的弱化版本，孕育神灵而保持存活，作为未来神灵的母亲承载其力量。"
+kinds = ["检定修正"]
+check_bonus = { "生命培育" = 12 }
+permissions = ["混沌原胎：孕神者"]
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-3-a2"
+name = "镇压并吸收风暴"
+description = "直接镇压风暴，将风暴吸入体内，化作滋养胎儿的养料。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "意志" = 13 }
+use_event = "chaos-primogenitor-3-use"
+spirituality_cost = 24
+cooldown_days = 7
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-3-a3"
+name = "胎中神性反馈"
+description = "从胎中存在获得特殊性：有限制地展现完整神话生物形态而保持清醒，深度利用星界，并在极短时间内取得神灵位格。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "学识" = 13 }
+use_event = "chaos-primogenitor-3-use"
+spirituality_cost = 24
+cooldown_days = 7
+limits = "所得位格由所孕育的存在决定；神灵位格维持极短时间，完整神话形态的展现也有限制。"
+
+[[pathways.sequences.rules]]
+id = "chaos-primogenitor-3-r1"
+meaning = "承载尚未诞生的力量，把外来的风暴化作孕育所需，分清当下的承受与将来的诞生。"
+hint = "你是在孕育未来，还是催它替此刻的一切作主？"
+guess_options = ["越早把胎中力量全部释放，越接近孕神的完成。", "只要胎儿强大，承载者的状态便无关紧要。"]
+valid = [{ "all_tags" = ["承受痛苦"], "contexts" = ["孕神者：承载未来神性"] }]
+violation = [{ "all_tags" = ["借用权柄"], "contexts" = ["孕神者：交出母体意志"] }]
+
+[[pathways.sequences.rules]]
+id = "chaos-primogenitor-3-r2"
+meaning = "认出母体自身的声音，在借来神性时维持承载者的意志；扮演孕神者，记住自己曾为何迎接未来。"
+hint = "借来的位格退去以后，留下谁来继续承受？"
+guess_options = ["让胎中神性接管日常，可以永远保持高位。", "过去的人生只是孕育之前可以丢弃的外壳。"]
+valid = [{ "all_tags" = ["承受痛苦", "确认自我"], "contexts" = ["孕神者：承载未来神性"] }]
+violation = [{ "all_tags" = ["借用权柄"], "contexts" = ["孕神者：交出母体意志"] }]
+
+[[pathways.sequences]]
+number = 2
+name = "至高者"
+aliases = ["破损之柱"]
+rank = "天使"
+evidence = "资料支持"
+formula = "chaos-primogenitor-2"
+unknown = ["配方", "仪式"]
+practices = ["chaos-primogenitor-2-p1", "chaos-primogenitor-2-p2", "chaos-primogenitor-2-p3"]
+body_change = "天使层次具备完整神话生物形态：层叠生殖器官构成的巨大有翼女性。现实权柄使自身极难被杀死、封印或放逐，身体与灵更深地呈现赐予者的力量。"
+loss_of_control = "现实为你挡住一次次攻击，你便逐渐把每个愿望都当作世界的意志。身边事物显露灵性时，你只听见它们为自己辩护；母神的立场覆盖个人判断，完整神话形态也成为囚住自我的外壳，最终沦为祂在现实中的傀儡。"
+sources = ["作者《堕落母神》2025-02-17，序列2至高者能力条目及篇首神话形态：https://mp.weixin.qq.com/s/-Y4iXu-swX_xwkgLX58p_A。", "设计第十八篇：原生组成、祈祷授予、熟练度、越级减弱与撤回；《宿命之环》第36—37、87、152、703、1037章：恩赐的意志、人格趋同、改造和承受风险。", "扮演守则依名称深意推导；具体失控征兆与事件处境依本层能力和恩赐通用规律编写。"]
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-2-a1"
+name = "现实权柄"
+description = "代表现实的权柄，几乎无法被杀死，也极难被封印或放逐。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "意志" = 15 }
+permissions = ["混沌原胎：至高者"]
+use_event = "chaos-primogenitor-2-use"
+spirituality_cost = 28
+cooldown_days = 7
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-2-a2"
+name = "现实反噬"
+description = "对自身发起攻击者会遭到现实反噬，其行动受到各种限制。"
+kinds = ["检定修正"]
+check_bonus = { "威慑" = 14 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-2-a3"
+name = "初触万物有灵"
+description = "开始接触使万物具有灵的权柄。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "学识" = 12 }
+use_event = "chaos-primogenitor-2-use"
+spirituality_cost = 28
+cooldown_days = 7
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "chaos-primogenitor-2-r1"
+meaning = "在现实的支持中承担支柱的位置，使压向自身的力量得到承接，而非把一切意愿都认作现实。"
+hint = "现实回应了攻击，是否也替你选好了要守住什么？"
+guess_options = ["世界保护我，就表示我的每个判断都正确。", "至高者的尊严需要所有人持续屈服。"]
+valid = [{ "all_tags" = ["守护"], "contexts" = ["至高者：承接现实之重"] }]
+violation = [{ "all_tags" = ["征服"], "contexts" = ["至高者：自认一切皆应臣服"] }]
+
+[[pathways.sequences.rules]]
+id = "chaos-primogenitor-2-r2"
+meaning = "承认力量仍来自赐予者，以自己的记忆辨认现实中的位置；扮演至高，留下可以被亲人叫回的人。"
+hint = "你仍能接受一句来自旧友的反对吗？"
+guess_options = ["让现实替我反驳所有异议，就能保持意志纯粹。", "足够强大以后，自我与赐予者的声音自然一致。"]
+valid = [{ "all_tags" = ["守护", "确认自我"], "contexts" = ["至高者：承接现实之重"] }]
+violation = [{ "all_tags" = ["征服"], "contexts" = ["至高者：自认一切皆应臣服"] }]
+
+[[pathways.sequences]]
+number = 1
+name = "树神"
+aliases = ["谷神"]
+rank = "天使"
+evidence = "资料支持"
+formula = "chaos-primogenitor-1"
+unknown = ["配方", "仪式"]
+practices = ["chaos-primogenitor-1-p1", "chaos-primogenitor-1-p2", "chaos-primogenitor-1-p3"]
+body_change = "完整神话生物形态延续巨大有翼女性的形貌，躯体由层叠生殖器官构成。繁殖繁衍的权柄使生命的延续与收回成为切实力量，母神对身体、精神或灵的改造也深入至此。"
+loss_of_control = "你把每一个离去的人都看成可以重新长出的枝叶，开始替他们挑选更顺从的人格。复活者的陌生目光也被解释成成功；当生生不息的冲动覆盖记忆，你的完整形态成为增殖与支配的怪物，只余母神意志继续发号施令。"
+sources = ["作者《堕落母神》2025-02-17，序列1树神能力条目及篇首神话形态：https://mp.weixin.qq.com/s/-Y4iXu-swX_xwkgLX58p_A。", "设计第十八篇：原生组成、祈祷授予、熟练度、越级减弱与撤回；《宿命之环》第36—37、87、152、703、1037章：恩赐的意志、人格趋同、改造和承受风险。", "扮演守则依名称深意推导；具体失控征兆与事件处境依本层能力和恩赐通用规律编写。", "作者帖：树神为主名，谷神为别名；真正复活有前提和时间限制，具体条件、时限原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-1-a1"
+name = "繁殖繁衍与复活"
+description = "掌握繁殖繁衍权柄，赋予生命，使之重生或复活。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "生命培育" = 16 }
+permissions = ["混沌原胎：树神"]
+use_event = "chaos-primogenitor-1-use"
+spirituality_cost = 34
+cooldown_days = 7
+limits = "真正复活存在前提和时间限制；条件不足时，复活出来的是外貌相同的怪物。"
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-1-a2"
+name = "新人格与心智重塑"
+description = "创造新人格，潜移默化地重塑目标心智；生命生生不息，目标一旦被其力量侵蚀，除非施术者主动收回影响，否则无从摆脱。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "操纵心智" = 15 }
+use_event = "chaos-primogenitor-1-use-mind"
+spirituality_cost = 34
+cooldown_days = 7
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-1-a3"
+name = "给予或收回生命"
+description = "赋予生命，也可直接收回生命，造成类似即死的效果。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "威慑" = 16 }
+use_event = "chaos-primogenitor-1-use"
+spirituality_cost = 34
+cooldown_days = 7
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "chaos-primogenitor-1-r1"
+meaning = "把给予、延续与收回看作同一份生命权柄的不同选择，正视复活后真正回来的存在。"
+hint = "门后那张熟悉的脸，还是你想接回的人吗？"
+guess_options = ["外貌与记忆相似，就已完成生命的延续。", "繁衍的最高成就，是让每个生命都永远依赖我。"]
+valid = [{ "all_tags" = ["生命培育"], "contexts" = ["树神：认出生命的延续"] }]
+violation = [{ "all_tags" = ["操纵心智"], "contexts" = ["树神：以人格换取顺从"] }]
+
+[[pathways.sequences.rules]]
+id = "chaos-primogenitor-1-r2"
+meaning = "在创造人格和重塑心智时认出自己的意志及其代价，保留树荫之外的人际联系；扮演树神，也记得树下曾经的自己。"
+hint = "所有人都变得体贴以后，谁还知道你原来的模样？"
+guess_options = ["替别人安排最合适的人格，就能获得真正的理解。", "关系越顺从，作为树神的自我越稳定。"]
+valid = [{ "all_tags" = ["生命培育", "确认自我"], "contexts" = ["树神：认出生命的延续"] }]
+violation = [{ "all_tags" = ["操纵心智"], "contexts" = ["树神：以人格换取顺从"] }]
+
+[[pathways.sequences]]
+number = 0
+name = "混沌原胎"
+aliases = []
+rank = "真神"
+evidence = "资料支持"
+formula = "chaos-primogenitor-0"
+unknown = ["配方", "仪式"]
+practices = ["chaos-primogenitor-0-p1", "chaos-primogenitor-0-p2", "chaos-primogenitor-0-p3"]
+body_change = "承接原罪与孕育中的下一代最初造物主这一象征。体系完整神话形态为层叠生殖器官构成的巨大有翼女性；此层另有何种专属外形原著未载。恩赐短暂维持，其间身心承受更深的母神意志。"
+loss_of_control = "万物的灵一同回应，你逐渐分不清念头来自自己、受赋灵的事物，还是赐予者。原罪与孕育的冲动吞没原有的人生，躯体在神性中失去边界；承受不住时化为怪物，或只余让母神意志通过的空壳。"
+rules = []
+sources = ["作者《堕落母神》2025-02-17，序列0混沌原胎能力条目及篇首神话形态：https://mp.weixin.qq.com/s/-Y4iXu-swX_xwkgLX58p_A。", "设计第十八篇：原生组成、祈祷授予、熟练度、越级减弱与撤回；《宿命之环》第36—37、87、152、703、1037章：恩赐的意志、人格趋同、改造和承受风险。", "作者帖问答第24问：原胎是母神天生的象征；设计第十八篇、作者衰败君王帖第12问：零层恩赐为短暂授予，统一时长原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-0-a1"
+name = "原罪与原胎象征"
+description = "承接原罪，具有孕育中的下一代最初造物主这一至高而独特的象征。"
+kinds = ["检定修正"]
+check_bonus = { "意志" = 18 }
+permissions = ["混沌原胎：混沌原胎"]
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "chaos-primogenitor-0-a2"
+name = "万物有灵"
+description = "赋予万物以灵，连敌人发出的攻击也能成为有灵之物。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "学识" = 18 }
+use_event = "chaos-primogenitor-0-use"
+spirituality_cost = 40
+cooldown_days = 7
+limits = ""
+
+[[formulas]]
+id = "chaos-primogenitor-9"
+pathway = "chaos-primogenitor"
+sequence = 9
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-rose-primordial-moon" }, { "kind" = "组织兑换", "target" = "faction-divine-descent-school" }, { "kind" = "组织兑换", "target" = "faction-night-strolling-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "以指向堕落母神的尊名和仪式魔法祈祷，按赐予者回应承接力量。原著未载本层专属祭品、用量与完整授予仪式；通用祈祷按引擎结算。力量携带母神意志，压制不足或承受失败可导致畸变、疯狂乃至死亡。依据：《宿命之环》第36—37、87、1037章及设计第十八篇。"
+
+[[formulas]]
+id = "chaos-primogenitor-8"
+pathway = "chaos-primogenitor"
+sequence = 8
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-rose-primordial-moon" }, { "kind" = "组织兑换", "target" = "faction-divine-descent-school" }, { "kind" = "组织兑换", "target" = "faction-night-strolling-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "以指向堕落母神的尊名和仪式魔法祈祷，按赐予者回应承接力量。原著未载本层专属祭品、用量与完整授予仪式；通用祈祷按引擎结算。力量携带母神意志，压制不足或承受失败可导致畸变、疯狂乃至死亡。依据：《宿命之环》第36—37、87、1037章及设计第十八篇。"
+
+[[formulas]]
+id = "chaos-primogenitor-7"
+pathway = "chaos-primogenitor"
+sequence = 7
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-rose-primordial-moon" }, { "kind" = "组织兑换", "target" = "faction-divine-descent-school" }, { "kind" = "组织兑换", "target" = "faction-night-strolling-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "以指向堕落母神的尊名和仪式魔法祈祷，按赐予者回应承接力量。原著未载本层专属祭品、用量与完整授予仪式；通用祈祷按引擎结算。力量携带母神意志，压制不足或承受失败可导致畸变、疯狂乃至死亡。依据：《宿命之环》第36—37、87、1037章及设计第十八篇。"
+
+[[formulas]]
+id = "chaos-primogenitor-6"
+pathway = "chaos-primogenitor"
+sequence = 6
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-rose-primordial-moon" }, { "kind" = "组织兑换", "target" = "faction-divine-descent-school" }, { "kind" = "组织兑换", "target" = "faction-night-strolling-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "以指向堕落母神的尊名和仪式魔法祈祷，按赐予者回应承接力量。原著未载本层专属祭品、用量与完整授予仪式；通用祈祷按引擎结算。力量携带母神意志，压制不足或承受失败可导致畸变、疯狂乃至死亡。依据：《宿命之环》第36—37、87、1037章及设计第十八篇。"
+
+[[formulas]]
+id = "chaos-primogenitor-5"
+pathway = "chaos-primogenitor"
+sequence = 5
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-rose-primordial-moon" }, { "kind" = "组织兑换", "target" = "faction-divine-descent-school" }, { "kind" = "组织兑换", "target" = "faction-night-strolling-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "以指向堕落母神的尊名和仪式魔法祈祷，按赐予者回应承接力量。原著未载本层专属祭品、用量与完整授予仪式；通用祈祷按引擎结算。力量携带母神意志，压制不足或承受失败可导致畸变、疯狂乃至死亡。依据：《宿命之环》第36—37、87、1037章及设计第十八篇。"
+
+[[formulas]]
+id = "chaos-primogenitor-4"
+pathway = "chaos-primogenitor"
+sequence = 4
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-rose-primordial-moon" }, { "kind" = "组织兑换", "target" = "faction-divine-descent-school" }, { "kind" = "组织兑换", "target" = "faction-night-strolling-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "以指向堕落母神的尊名和仪式魔法祈祷，按赐予者回应承接力量。原著未载本层专属祭品、用量与完整授予仪式；通用祈祷按引擎结算。力量携带母神意志，压制不足或承受失败可导致畸变、疯狂乃至死亡。依据：《宿命之环》第36—37、87、1037章及设计第十八篇。"
+
+[[formulas]]
+id = "chaos-primogenitor-3"
+pathway = "chaos-primogenitor"
+sequence = 3
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-rose-primordial-moon" }, { "kind" = "组织兑换", "target" = "faction-divine-descent-school" }, { "kind" = "组织兑换", "target" = "faction-night-strolling-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "以指向堕落母神的尊名和仪式魔法祈祷，按赐予者回应承接力量。原著未载本层专属祭品、用量与完整授予仪式；通用祈祷按引擎结算。力量携带母神意志，压制不足或承受失败可导致畸变、疯狂乃至死亡。依据：《宿命之环》第36—37、87、1037章及设计第十八篇。"
+
+[[formulas]]
+id = "chaos-primogenitor-2"
+pathway = "chaos-primogenitor"
+sequence = 2
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-rose-primordial-moon" }, { "kind" = "组织兑换", "target" = "faction-divine-descent-school" }, { "kind" = "组织兑换", "target" = "faction-night-strolling-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "以指向堕落母神的尊名和仪式魔法祈祷，按赐予者回应承接力量。原著未载本层专属祭品、用量与完整授予仪式；通用祈祷按引擎结算。力量携带母神意志，压制不足或承受失败可导致畸变、疯狂乃至死亡。依据：《宿命之环》第36—37、87、1037章及设计第十八篇。"
+
+[[formulas]]
+id = "chaos-primogenitor-1"
+pathway = "chaos-primogenitor"
+sequence = 1
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-rose-primordial-moon" }, { "kind" = "组织兑换", "target" = "faction-divine-descent-school" }, { "kind" = "组织兑换", "target" = "faction-night-strolling-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "以指向堕落母神的尊名和仪式魔法祈祷，按赐予者回应承接力量。原著未载本层专属祭品、用量与完整授予仪式；通用祈祷按引擎结算。力量携带母神意志，压制不足或承受失败可导致畸变、疯狂乃至死亡。依据：《宿命之环》第36—37、87、1037章及设计第十八篇。 每条途径的序列一恩赐最多授出两份，份数由引擎核验。"
+
+[[formulas]]
+id = "chaos-primogenitor-0"
+pathway = "chaos-primogenitor"
+sequence = 0
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-rose-primordial-moon" }, { "kind" = "组织兑换", "target" = "faction-divine-descent-school" }, { "kind" = "组织兑换", "target" = "faction-night-strolling-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "以指向堕落母神的尊名和仪式魔法祈祷，按赐予者回应承接力量。原著未载本层专属祭品、用量与完整授予仪式；通用祈祷按引擎结算。力量携带母神意志，压制不足或承受失败可导致畸变、疯狂乃至死亡。依据：《宿命之环》第36—37、87、1037章及设计第十八篇。 本层短暂授予，到期回落原层级；统一时长原著未载，按实际授予期限结算。"
+
+[[compatibilities]]
+a = "chaos-primogenitor"
+b = "moon"
+relation = "资料支持相邻"
+note = "作者《堕落母神》问答第3问明确与月亮相邻；设计第十八篇兼容表。"
+
+[[compatibilities]]
+a = "chaos-primogenitor"
+b = "mother"
+relation = "资料支持相邻"
+note = "设计第十八篇兼容表：母亲同属母神相关组合；作者帖问答第1、2问说明完整母神拥有月亮、母亲、混沌原胎与世界四条途径。"
+
+[[events]]
+id = "chaos-primogenitor-9-p1"
+title = "窄巷里的路钱"
+text = "一名打手堵住你和送货人的去路，索要远高于工钱的路钱。他见你体格结实，转而扯住送货人的衣领，旁边已有围观者。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 9
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 9, "abilities_any" = ["混沌原胎：恶棍"], "none_of" = [{ "abilities_any" = ["混沌原胎：园丁"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "显露邪意逼他松手，压住继续殴打的快意后带人穿过巷口"
+cost = {  }
+check = { "main" = "身手", "sub" = "体魄", "difficulty" = 42 }
+risk = "打手袖口露出刀柄，围观者正向巡警招手。"
+facts = [{ "tags" = ["威慑", "确认自我"], "cluster" = "chaos-primogenitor-9-p1", "position" = "主导", "intensity" = "一般", "contexts" = ["恶棍：恶意施压"] }]
+success = { "text" = "你扣住他的手腕，以拳势和邪意逼他后退。送货人越过你逃走，你也在目的达到时停手；送货人付清了护送费，那阵想追着打的兴奋仍留在胸中。", "effects" = [{ "stats" = { "失控负荷" = 30, "现金" = 72 }, "pollution" = { "堕落母神" = 1 } }] }
+failure = { "text" = "打手借同伴的遮挡划伤你，路钱和随身零钱被抢走。你拖着伤臂离开，围观者记住了你的脸。", "effects" = [{ "stats" = { "生命" = -14, "灵性" = -4, "失控负荷" = 180, "现金" = -60 }, "pollution" = { "堕落母神" = 1 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "抓住他退缩的机会，挑衅到他交出整袋钱再放人"
+cost = { "spirituality" = 0 }
+check = { "main" = "身手", "sub" = "交涉", "difficulty" = 35 }
+risk = "他的同伴已经散向巷口，退路正在缩窄。"
+facts = [{ "tags" = ["挑衅"], "cluster" = "chaos-primogenitor-9-p1", "position" = "主导", "intensity" = "一般", "contexts" = ["恶棍：沉迷欺凌"] }]
+success = { "text" = "你一拳打掉他的牙，拿走钱袋；周围人也避着你走。钱比护送报酬多得多，你却开始盼望下一个能任你摆布的人。", "effects" = [{ "stats" = { "失控负荷" = 220, "沉溺" = 8, "人性" = -2, "现金" = 240 }, "pollution" = { "堕落母神" = 2 }, "heat" = 8 }] }
+failure = { "text" = "你的挑衅让他抢先拔刀。同伙封住巷口，你挨了一刀，连原来的零钱也被夺走。", "effects" = [{ "stats" = { "生命" = -20, "灵性" = -6, "失控负荷" = 300, "沉溺" = 5, "现金" = -96 }, "pollution" = { "堕落母神" = 2 }, "heat" = 10 }] }
+
+[[events]]
+id = "chaos-primogenitor-9-p2"
+title = "欠薪的门槛"
+text = "老板关着账房，声称你只要吓退来讨工钱的人，就能先拿到双倍报酬。几个饥饿的工人正推挤门板，老板的护卫在楼梯上握紧短棍。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 9
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 9, "abilities_any" = ["混沌原胎：恶棍"], "none_of" = [{ "abilities_any" = ["混沌原胎：园丁"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "先以恶意压住推挤，再转身逼老板开门付钱；领到自己的份额便离开"
+cost = {  }
+check = { "main" = "身手", "sub" = "体魄", "difficulty" = 43 }
+risk = "楼梯太窄，一旦动手，短棍会从背后落下。"
+facts = [{ "tags" = ["威慑", "确认自我"], "cluster" = "chaos-primogenitor-9-p2", "position" = "主导", "intensity" = "一般", "contexts" = ["恶棍：恶意施压"] }]
+success = { "text" = "你把最前面的人逼停，又贴近老板说出开门的后果。钱逐份发下；你收起凶相时，仍记得自己也曾在门外等过工资。", "effects" = [{ "stats" = { "失控负荷" = 30, "现金" = 72 }, "pollution" = { "堕落母神" = 1 } }] }
+failure = { "text" = "老板的护卫抢先出手，棍子砸中肋下。工人趁乱逃散，老板却以闹事为由扣掉了你的工资。", "effects" = [{ "stats" = { "生命" = -14, "灵性" = -4, "失控负荷" = 180, "现金" = -60 }, "pollution" = { "堕落母神" = 1 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "挑衅领头的工人，借他的退缩把众人赶散，拿走老板许诺的双倍钱"
+cost = { "spirituality" = 0 }
+check = { "main" = "身手", "sub" = "交涉", "difficulty" = 36 }
+risk = "老板对护卫使了眼色，出门后留下的是你的面孔。"
+facts = [{ "tags" = ["挑衅"], "cluster" = "chaos-primogenitor-9-p2", "position" = "主导", "intensity" = "一般", "contexts" = ["恶棍：沉迷欺凌"] }]
+success = { "text" = "工人们退到了雨里，双倍报酬沉在你手上。你把其中一人的怒视当作新的冒犯，越想越觉得每次退让都是受辱。", "effects" = [{ "stats" = { "失控负荷" = 220, "沉溺" = 8, "人性" = -2, "现金" = 144 }, "pollution" = { "堕落母神" = 2 }, "heat" = 8 }] }
+failure = { "text" = "工人认出你在替老板出头，冲突中你被推下台阶。老板拒绝付款，还把闹事的责任交给了你。", "effects" = [{ "stats" = { "生命" = -20, "灵性" = -6, "失控负荷" = 300, "沉溺" = 5, "现金" = -96 }, "pollution" = { "堕落母神" = 2 }, "heat" = 10 }] }
+
+[[events]]
+id = "chaos-primogenitor-9-p3"
+title = "地下拳台的最后一拳"
+text = "赌客押下现金，一名已经喘不过气的对手仍挡在你面前。主持者低声许诺：继续打出一次血腥的击倒，报酬翻倍。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 9
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 9, "abilities_any" = ["混沌原胎：恶棍"], "none_of" = [{ "abilities_any" = ["混沌原胎：园丁"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "以格斗逼出认输，辨认自己想追加拳头的冲动并收势"
+cost = {  }
+check = { "main" = "身手", "sub" = "体魄", "difficulty" = 44 }
+risk = "对手护住了肋部，却仍可能突然撞向你的膝盖。"
+facts = [{ "tags" = ["威慑", "确认自我"], "cluster" = "chaos-primogenitor-9-p3", "position" = "主导", "intensity" = "一般", "contexts" = ["恶棍：恶意施压"] }]
+success = { "text" = "你用肩撞破开防守，拳头停在他面前。认输声压过叫嚷，你拿到原定报酬；离开拳台后才松开一直攥着的手。", "effects" = [{ "stats" = { "失控负荷" = 30, "现金" = 72 }, "pollution" = { "堕落母神" = 1 } }] }
+failure = { "text" = "对手趁你换势撞倒了你，脚踝扭伤。赌客起哄，主持者扣下报酬，你还得支付包扎的费用。", "effects" = [{ "stats" = { "生命" = -14, "灵性" = -4, "失控负荷" = 180, "现金" = -60 }, "pollution" = { "堕落母神" = 1 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "用挑衅逼他再站起来，打到赌客满意为止"
+cost = { "spirituality" = 0 }
+check = { "main" = "身手", "sub" = "交涉", "difficulty" = 37 }
+risk = "对手已经站立不稳，围观的兴奋正越过止赛的声音。"
+facts = [{ "tags" = ["挑衅"], "cluster" = "chaos-primogenitor-9-p3", "position" = "主导", "intensity" = "一般", "contexts" = ["恶棍：沉迷欺凌"] }]
+success = { "text" = "翻倍的赏钱落进帽子，你在欢呼中又打了一拳。观众散去后，那种被恐惧簇拥的感觉仍催着你寻找下一场。", "effects" = [{ "stats" = { "失控负荷" = 220, "沉溺" = 8, "人性" = -2, "现金" = 144 }, "pollution" = { "堕落母神" = 2 }, "heat" = 8 }] }
+failure = { "text" = "对手用最后的力气撞向你的喉咙。你倒在拳台上，翻倍报酬落空，主持者让人把你抬了出去。", "effects" = [{ "stats" = { "生命" = -20, "灵性" = -6, "失控负荷" = 300, "沉溺" = 5, "现金" = -96 }, "pollution" = { "堕落母神" = 2 }, "heat" = 10 }] }
+
+[[events]]
+id = "chaos-primogenitor-8-p1"
+title = "药瓶与发热的伤口"
+text = "一名搬运工的伤口红肿，雇主付钱要他今晚继续干活。你认出了摊上可用的草药，旁边的中间人却建议把狂暴药剂说成治疗药。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 8
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 8, "abilities_any" = ["混沌原胎：园丁"], "none_of" = [{ "abilities_any" = ["混沌原胎：邪术师"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "按伤情配制治疗药剂，放弃催工的加价并说明休养需要"
+cost = { "spirituality" = 3 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 47 }
+risk = "伤口深处仍在渗血，误用药剂会掩盖恶化的征兆。"
+facts = [{ "tags" = ["治疗", "确认自我"], "cluster" = "chaos-primogenitor-8-p1", "position" = "主导", "intensity" = "一般", "contexts" = ["园丁：依生长而照料"] }]
+success = { "text" = "药液敷下，肿痛开始缓和。你收取诊治费用，把让人立刻起身的冲动留在一旁；病人被治好的样子比控制他的工作更值得你看。", "effects" = [{ "stats" = { "失控负荷" = 30, "现金" = 72 }, "pollution" = { "堕落母神" = 1 } }] }
+failure = { "text" = "你误判了感染的深度，搬运工在换药时倒下，同行者把你推倒打伤。赔偿吞掉药钱，施药时的错乱也留进你的精神。", "effects" = [{ "stats" = { "生命" = -17, "灵性" = -6, "失控负荷" = 250, "现金" = -60 }, "pollution" = { "堕落母神" = 1 }, "heat" = 7 }] }
+
+[[events.choices]]
+text = "把狂暴药剂当作速效治疗售卖，收下催工的加价"
+cost = { "spirituality" = 0 }
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 40 }
+risk = "病人已在高热中发抖，雇主只关心还能搬多少。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "chaos-primogenitor-8-p1", "position" = "主导", "intensity" = "一般", "contexts" = ["园丁：以照料谋控制"] }]
+success = { "text" = "药剂让他硬撑着重新负重，你拿到丰厚加价。听见他过后痛叫，你先想到的却是下一瓶还可卖多少钱。", "effects" = [{ "stats" = { "失控负荷" = 290, "沉溺" = 8, "人性" = -2, "现金" = 288 }, "pollution" = { "堕落母神" = 2 }, "heat" = 9 }] }
+failure = { "text" = "病人喝药后立刻失去控制，旁人发现了你的谎言。你被打伤并被迫赔钱，药瓶也被砸碎。", "effects" = [{ "stats" = { "生命" = -23, "灵性" = -8, "失控负荷" = 385, "沉溺" = 5, "现金" = -96 }, "pollution" = { "堕落母神" = 2 }, "heat" = 11 }] }
+
+[[events]]
+id = "chaos-primogenitor-8-p2"
+title = "树皮药剂的订单"
+text = "护院人要进入一处闹邪的花圃，愿意出钱买树皮药剂。植物相关灵体在枝叶间游走，采药的工人不敢靠近。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 8
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 8, "abilities_any" = ["混沌原胎：园丁"], "none_of" = [{ "abilities_any" = ["混沌原胎：邪术师"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "威慑植物灵后取药，以树皮药剂保护护院人并处理采药者擦伤"
+cost = { "spirituality" = 3 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 48 }
+risk = "枯枝在无人触碰时折断，灵体正贴近你的手。"
+facts = [{ "tags" = ["治疗", "确认自我"], "cluster" = "chaos-primogenitor-8-p2", "position" = "主导", "intensity" = "一般", "contexts" = ["园丁：依生长而照料"] }]
+success = { "text" = "灵体在你的威势下退开。你把采得的药材制成药剂，又包扎采药者的手；护院人的皮肤出现树皮般防护，护院人付清药钱，你收回工具离开花圃。", "effects" = [{ "stats" = { "失控负荷" = 30, "现金" = 72 }, "pollution" = { "堕落母神" = 1 } }] }
+failure = { "text" = "灵体冲破了你的威慑，枝条割伤手掌，药材也散进泥里。你赔付订金，带着不断重复的窸窣声离开。", "effects" = [{ "stats" = { "生命" = -17, "灵性" = -6, "失控负荷" = 250, "现金" = -60 }, "pollution" = { "堕落母神" = 1 }, "heat" = 7 }] }
+
+[[events.choices]]
+text = "用掺假的药剂交货，宣称同样能抵挡花圃里的袭击"
+cost = { "spirituality" = 0 }
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 41 }
+risk = "护院人已经拿着瓶子向花圃走去，药液的气味明显偏淡。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "chaos-primogenitor-8-p2", "position" = "主导", "intensity" = "一般", "contexts" = ["园丁：以照料谋控制"] }]
+success = { "text" = "你省下药材赚到整笔款项。护院人的惨叫随后从花圃里传来，你把它当成与药剂无关的运气，照料欲已让位于操弄生命的快意。", "effects" = [{ "stats" = { "现金" = 288, "失控负荷" = 290, "沉溺" = 8, "人性" = -2 }, "pollution" = { "堕落母神" = 2 }, "heat" = 9 }] }
+failure = { "text" = "护院人找来了另一位懂药的非凡者，当场揭穿掺假。订金被收回，你的身份也进入黑市的追索名单。", "effects" = [{ "stats" = { "灵性" = -8, "失控负荷" = 385, "沉溺" = 5, "现金" = -96 }, "pollution" = { "堕落母神" = 2 }, "heat" = 11 }] }
+
+[[events]]
+id = "chaos-primogenitor-8-p3"
+title = "剪刀下面的病枝"
+text = "一户人家靠花草生意还债，棚里却有病株蔓延。主人求你救回可售的植株，债主正守在门口估算还能逼出多少钱。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 8
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 8, "abilities_any" = ["混沌原胎：园丁"], "none_of" = [{ "abilities_any" = ["混沌原胎：邪术师"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "辨认病枝、施药修剪，明确留下能够恢复的植株"
+cost = { "spirituality" = 3 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 49 }
+risk = "相似的叶斑混在一起，一剪错便会失去整季收入。"
+facts = [{ "tags" = ["治疗", "确认自我"], "cluster" = "chaos-primogenitor-8-p3", "position" = "主导", "intensity" = "一般", "contexts" = ["园丁：依生长而照料"] }]
+success = { "text" = "你以剪刀分开病健枝叶，再用药剂处理病处。剩下的植株保住了生机；主人依约付钱时，你认出自己满足于培育的结果，而非对他家的控制。", "effects" = [{ "stats" = { "失控负荷" = 30, "现金" = 72 }, "pollution" = { "堕落母神" = 1 } }] }
+failure = { "text" = "药液与病害判断出了差错，一排植株枯萎。你退回工钱并补偿损失，债主把你的住处记在了欠条背面。", "effects" = [{ "stats" = { "灵性" = -6, "失控负荷" = 100, "现金" = -60 }, "pollution" = { "堕落母神" = 1 } }] }
+
+[[events.choices]]
+text = "把将死的植株暂时伪装成好货，帮主人骗过债主并分走现款"
+cost = { "spirituality" = 0 }
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 42 }
+risk = "债主正在折下一片叶子，打算交给别的园丁验看。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "chaos-primogenitor-8-p3", "position" = "主导", "intensity" = "一般", "contexts" = ["园丁：以照料谋控制"] }]
+success = { "text" = "你帮忙把病株包装出售，马上分到了现金。谎话留下追索，而你发现只要外表像活着，自己就越来越愿意忽略里面的腐败。", "effects" = [{ "stats" = { "现金" = 288, "失控负荷" = 290, "沉溺" = 8, "人性" = -2 }, "pollution" = { "堕落母神" = 2 }, "heat" = 9 }] }
+failure = { "text" = "债主识破伪装，带人追到棚里。你为逃跑摔断了手指，还赔出了自己的积蓄。", "effects" = [{ "stats" = { "生命" = -23, "灵性" = -8, "失控负荷" = 385, "沉溺" = 5, "现金" = -96 }, "pollution" = { "堕落母神" = 2 }, "heat" = 11 }] }
+
+[[events]]
+id = "chaos-primogenitor-7-p1"
+title = "血迹通向的门"
+text = "一名袭击者被铁片割伤后退入屋内，门后仍有喘息和拖动声。你能借已经流出的血与伤口燃烧他的生命，也能从身旁倚墙喘息的伤员身上抽取力量。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 7
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 7, "abilities_any" = ["混沌原胎：邪术师"], "none_of" = [{ "abilities_any" = ["混沌原胎：播种者"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "先判断门后位置，以自身生命准备邪术，再点燃受伤袭击者的生命"
+cost = { "spirituality" = 6, "life" = 5 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 52 }
+risk = "血量已足够施术，门缝下却多出第二道脚影。"
+facts = [{ "tags" = ["谋划", "确认自我"], "cluster" = "chaos-primogenitor-7-p1", "position" = "主导", "intensity" = "一般", "contexts" = ["邪术师：驾驭生命代价"] }]
+success = { "text" = "邪言伴着你的虚弱响起，门后敌人的生命被火焰吞噬。你穿过散开的烟，叫出自己的名字，提醒自己走进去是为结束袭击。", "effects" = [{ "stats" = { "失控负荷" = 80 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "另一名埋伏者在邪言成形前撞开门，你为施术流失的生命来不及补回，又被短刃刺中。黑焰的余响让你整夜发冷。", "effects" = [{ "stats" = { "生命" = -20, "灵性" = -8, "失控负荷" = 320 }, "pollution" = { "堕落母神" = 3 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "抽取身旁伤员的生命省下自身消耗，直接轰开房门"
+cost = { "spirituality" = 3 }
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 45 }
+risk = "伤员的手指已经发凉，体内剩余的生命很薄。"
+facts = [{ "tags" = ["窃取"], "cluster" = "chaos-primogenitor-7-p1", "position" = "主导", "intensity" = "一般", "contexts" = ["邪术师：把他人当燃料"] }]
+success = { "text" = "额外生命把咒术推得又快又狠，房门倒下，你夺走敌人的钱财。伤员却在你脚边失去呼吸，你开始把这称为一次便宜的胜利。", "effects" = [{ "stats" = { "失控负荷" = 360, "沉溺" = 9, "人性" = -2, "现金" = 336 }, "pollution" = { "堕落母神" = 4 }, "heat" = 10 }] }
+failure = { "text" = "被你抽取生命的伤员挣扎着碰翻了掩体，敌人趁机杀出。你被迫中断抽取，既没省下力量又遭到重击。", "effects" = [{ "stats" = { "生命" = -26, "灵性" = -10, "失控负荷" = 470, "沉溺" = 5, "现金" = 0 }, "pollution" = { "堕落母神" = 5 }, "heat" = 12 }] }
+
+[[events]]
+id = "chaos-primogenitor-7-p2"
+title = "墓地边的伏击"
+text = "一只邪恶生物追着你穿过墓地，同行者摔在墓碑之间。你能以不死之地和幽魂形态周旋，也能让同行者承担抽取生命的代价。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 7
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 7, "abilities_any" = ["混沌原胎：邪术师"], "none_of" = [{ "abilities_any" = ["混沌原胎：播种者"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "安排同行者撤离，以不死之地配合幽魂形态诱开追击"
+cost = { "spirituality" = 6, "life" = 5 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 53 }
+risk = "墓碑后的阴影正逆着灯光移动，邪恶生物在等你露出疲态。"
+facts = [{ "tags" = ["谋划", "确认自我"], "cluster" = "chaos-primogenitor-7-p2", "position" = "主导", "intensity" = "一般", "contexts" = ["邪术师：驾驭生命代价"] }]
+success = { "text" = "不死之地铺开，你在幽魂形态中换过位置，把追击引向空处。撤退路线终于畅通；你拖着施术后的虚弱走出去，仍记得是谁曾和你同行。", "effects" = [{ "stats" = { "失控负荷" = 80 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "对方抢在你改变形态前扑近，血灵的防御被撕开。你付出的生命和灵性一同见底，只能带着伤势翻出围栏。", "effects" = [{ "stats" = { "生命" = -20, "灵性" = -8, "失控负荷" = 320 }, "pollution" = { "堕落母神" = 3 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "偷偷抽取同行者的生命，连续施咒把邪恶生物压成可役使的助手"
+cost = { "spirituality" = 3 }
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 46 }
+risk = "同行者伸手扶你时，脉搏已急促得几乎连成一线。"
+facts = [{ "tags" = ["窃取"], "cluster" = "chaos-primogenitor-7-p2", "position" = "主导", "intensity" = "一般", "contexts" = ["邪术师：把他人当燃料"] }]
+success = { "text" = "你得到足够燃料迫使邪恶生物退伏，省下漫长周旋。同行者瘫倒在地，你却先为拥有一个更听话的助手而高兴。", "effects" = [{ "stats" = { "失控负荷" = 360, "沉溺" = 9, "人性" = -2, "疲劳" = -8 }, "pollution" = { "堕落母神" = 4 }, "heat" = 10 }] }
+failure = { "text" = "邪恶生物趁你伸手抽取同行者的生命猛扑过来。你失去了同行者的帮助，胸腹被撕开，咒语也反冲入灵体。", "effects" = [{ "stats" = { "生命" = -26, "灵性" = -10, "失控负荷" = 470, "沉溺" = 5, "现金" = 0 }, "pollution" = { "堕落母神" = 5 }, "heat" = 12 }] }
+
+[[events]]
+id = "chaos-primogenitor-7-p3"
+title = "咒语的付账人"
+text = "地下室里的血灵挡住出口，一个带着钱箱的雇主答应支付高价请你清场。雇来的搬运工在墙边瑟缩，雇主暗示他们的生命比钱便宜。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 7
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 7, "abilities_any" = ["混沌原胎：邪术师"], "none_of" = [{ "abilities_any" = ["混沌原胎：播种者"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "先布好撤离路线，以自身代价施展邪言与诅咒压住血灵"
+cost = { "spirituality" = 6, "life" = 5 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 54 }
+risk = "血灵已浸透门框，咒语稍有停顿就会贴上你的喉咙。"
+facts = [{ "tags" = ["谋划", "确认自我"], "cluster" = "chaos-primogenitor-7-p3", "position" = "主导", "intensity" = "一般", "contexts" = ["邪术师：驾驭生命代价"] }]
+success = { "text" = "你的咒语让血灵退缩，诅咒为搬运工争得开门的时间。工钱如约支付，你把抽取生命的渴望与自己的目的重新分开。", "effects" = [{ "stats" = { "失控负荷" = 80, "现金" = 120 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "血灵钻进未封住的缝隙，在你开口时反扑。你咳出血沫，雇主带着钱箱先逃了，余下人只能拖你上楼。", "effects" = [{ "stats" = { "生命" = -20, "灵性" = -8, "失控负荷" = 320 }, "pollution" = { "堕落母神" = 3 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "窃取搬运工的生命充作燃料，向雇主索取更高利润"
+cost = { "spirituality" = 3 }
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 47 }
+risk = "雇主望着你抽取生命的手势，似乎已想好下一单差事。"
+facts = [{ "tags" = ["窃取"], "cluster" = "chaos-primogenitor-7-p3", "position" = "主导", "intensity" = "一般", "contexts" = ["邪术师：把他人当燃料"] }]
+success = { "text" = "血灵被更强的邪术驱散，你留下的伤很轻，报酬却加了一倍。搬运工在墙边垂下头，你第一次觉得省下自身生命比记住同伴更重要。", "effects" = [{ "stats" = { "失控负荷" = 360, "沉溺" = 9, "人性" = -2, "现金" = 240 }, "pollution" = { "堕落母神" = 4 }, "heat" = 10 }] }
+failure = { "text" = "搬运工察觉生命被抽走，奋力撞开你的手。血灵乘隙卷住你的脖颈，钱箱随着雇主一起消失在楼梯尽头。", "effects" = [{ "stats" = { "生命" = -26, "灵性" = -10, "失控负荷" = 470, "沉溺" = 5, "现金" = 0 }, "pollution" = { "堕落母神" = 5 }, "heat" = 12 }] }
+
+[[events]]
+id = "chaos-primogenitor-6-p1"
+title = "隔着街垒的种子"
+text = "同伴被堵在街垒另一端，传话人提出高价带路。你能造出保持联系的种子送进去，街垒上的枪手却盯着每一次递物。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 6
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 6, "abilities_any" = ["混沌原胎：播种者"], "none_of" = [{ "abilities_any" = ["混沌原胎：女妖"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "培育联络种子，让熟悉路线的人带入，以约定的话确认双方身份"
+cost = { "spirituality" = 7 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 57 }
+risk = "枪口正追着送物人的手，种子里的呼唤混着街上的惨叫。"
+facts = [{ "tags" = ["生命培育", "确认自我"], "cluster" = "chaos-primogenitor-6-p1", "position" = "主导", "intensity" = "一般", "contexts" = ["播种者：播下延续"] }]
+success = { "text" = "种子传回同伴的声音，你报出自己原先约定的话，带队绕开枪口。联系成了求生的桥，声音散去后你仍知道自己站在哪一侧。", "effects" = [{ "stats" = { "失控负荷" = 90 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "传递种子的人被拦下，你为接应而暴露了藏身处。子弹划伤肩头，种子的呼唤在惊恐中变得混乱，追捕也随之而来。", "effects" = [{ "stats" = { "生命" = -23, "灵性" = -10, "失控负荷" = 390 }, "pollution" = { "堕落母神" = 3 }, "heat" = 9 }] }
+
+[[events.choices]]
+text = "逼传话人为你掌握所有出入口，独占路线后向每个逃亡者收费"
+cost = { "spirituality" = 4 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 50 }
+risk = "传话人在你面前退让，身后的人却已经记住了这场胁迫。"
+facts = [{ "tags" = ["征服"], "cluster" = "chaos-primogenitor-6-p1", "position" = "主导", "intensity" = "一般", "contexts" = ["播种者：占有一切生命"] }]
+success = { "text" = "你靠生命力量和威势迫使他交出路线，收取了比原价高得多的通行钱。你渐渐觉得所有通过这条路的人都该属于自己。", "effects" = [{ "stats" = { "失控负荷" = 430, "沉溺" = 9, "人性" = -3, "现金" = 384 }, "pollution" = { "堕落母神" = 4 }, "heat" = 11 }] }
+failure = { "text" = "传话人高喊出你的勒索，让枪手循声开火。你手里的种子散落，肩头中弹，路线和钱一起失去。", "effects" = [{ "stats" = { "生命" = -29, "灵性" = -12, "失控负荷" = 555, "沉溺" = 5, "现金" = 0 }, "pollution" = { "堕落母神" = 5 }, "heat" = 13 }] }
+
+[[events]]
+id = "chaos-primogenitor-6-p2"
+title = "死去一半的牲畜"
+text = "运输中的牲畜成批濒死，货主愿意支付大笔钱让它们活着走完最后一段。你感到赐予生命与跨越种类繁衍的力量在身体里涌动。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 6
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 6, "abilities_any" = ["混沌原胎：播种者"], "none_of" = [{ "abilities_any" = ["混沌原胎：女妖"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "以赐予生命救治濒死牲畜，留下恢复生机的个体继续繁衍"
+cost = { "spirituality" = 7 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 58 }
+risk = "牲畜已经无法站稳，货主在催你把全部力量压进去。"
+facts = [{ "tags" = ["生命培育", "确认自我"], "cluster" = "chaos-primogenitor-6-p2", "position" = "主导", "intensity" = "一般", "contexts" = ["播种者：播下延续"] }]
+success = { "text" = "喘息重新有了节奏，几头牲畜站了起来。你完成治疗并保住了种群的延续，收下报酬时也停住了继续播散自身的冲动。", "effects" = [{ "stats" = { "失控负荷" = 90, "现金" = 180 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "你没能控制同时涌出的生命力量，牲畜在惊恐中撞翻围栏。你受伤倒地，治疗费用赔了进去，身体也开始发出陌生的抽搐。", "effects" = [{ "stats" = { "现金" = -96, "生命" = -23, "灵性" = -10, "失控负荷" = 390 }, "pollution" = { "堕落母神" = 3 }, "heat" = 9 }] }
+
+[[events.choices]]
+text = "强迫货主交出整群牲畜，以生命力量把它们变成自己的繁衍资本"
+cost = { "spirituality" = 4 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 51 }
+risk = "货主按住了枪套，旁边已有搬运工悄悄离开。"
+facts = [{ "tags" = ["征服"], "cluster" = "chaos-primogenitor-6-p2", "position" = "主导", "intensity" = "一般", "contexts" = ["播种者：占有一切生命"] }]
+success = { "text" = "货主最终屈服，你拿到整群牲畜的处置权并卖出一部分。繁衍的满足压过交易，你开始把活物都看成可以占有的资源。", "effects" = [{ "stats" = { "现金" = 384, "失控负荷" = 430, "沉溺" = 9, "人性" = -3 }, "pollution" = { "堕落母神" = 4 }, "heat" = 11 }] }
+failure = { "text" = "货主先拔出了枪，搬运工也引来了巡查。你身中一枪逃走，生命力量失衡，想要控制的牲畜惊散。", "effects" = [{ "stats" = { "生命" = -29, "灵性" = -12, "失控负荷" = 555, "沉溺" = 5, "现金" = 0 }, "pollution" = { "堕落母神" = 5 }, "heat" = 13 }] }
+
+[[events]]
+id = "chaos-primogenitor-6-p3"
+title = "诊室里的延续"
+text = "一位伤者已经止住出血，衰竭却继续吞噬他的生命。家属愿意把积蓄交给你，旁边的信徒建议趁此把整家人纳入你的控制。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 6
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 6, "abilities_any" = ["混沌原胎：播种者"], "none_of" = [{ "abilities_any" = ["混沌原胎：女妖"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "赋予伤者生命，辨认自己为何要救这个人，再培育一枚种子保持联络"
+cost = { "spirituality" = 7 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 59 }
+risk = "伤者呼吸间隔越来越长，力量中的繁衍冲动正在催你继续灌注。"
+facts = [{ "tags" = ["生命培育", "确认自我"], "cluster" = "chaos-primogenitor-6-p3", "position" = "主导", "intensity" = "一般", "contexts" = ["播种者：播下延续"] }]
+success = { "text" = "胸口再次平稳起伏。你留下联络种子，让家属能告知恢复情况；听见感谢时，你仍以自己的身份回应，收下约定诊金。", "effects" = [{ "stats" = { "失控负荷" = 90, "现金" = 120 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "你在衰竭与力量涌入之间失去平衡，伤者再次昏厥。家属推搡着追问，你带着透支与伤势退出诊室，返还了收下的钱。", "effects" = [{ "stats" = { "现金" = -120, "生命" = -23, "灵性" = -10, "失控负荷" = 390 }, "pollution" = { "堕落母神" = 3 }, "heat" = 9 }] }
+
+[[events.choices]]
+text = "把救命作为胁迫，让全家交出积蓄并听从你安排今后的生活"
+cost = { "spirituality" = 4 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 52 }
+risk = "家属望向门口，求生的迫切正在变成压不住的恨意。"
+facts = [{ "tags" = ["征服"], "cluster" = "chaos-primogenitor-6-p3", "position" = "主导", "intensity" = "一般", "contexts" = ["播种者：占有一切生命"] }]
+success = { "text" = "命保住了，积蓄也全到了你的手里。你开始习惯替他们决定下一步，仿佛给予生命已经使你拥有了这家人的全部未来。", "effects" = [{ "stats" = { "失控负荷" = 430, "沉溺" = 9, "人性" = -3, "现金" = 384 }, "pollution" = { "堕落母神" = 4 }, "heat" = 11 }] }
+failure = { "text" = "一名家属当场反抗，推翻了你身边的器具。失衡的生命力量反冲，你受伤赔款，还留下被追查的口供。", "effects" = [{ "stats" = { "生命" = -29, "灵性" = -12, "失控负荷" = 555, "沉溺" = 5, "现金" = -144 }, "pollution" = { "堕落母神" = 5 }, "heat" = 13 }] }
+
+[[events]]
+id = "chaos-primogenitor-5-p1"
+title = "屋顶上的嚎叫"
+text = "你以鸟翼落在屋脊，追兵中有人已受虚弱诅咒。楼下的住户正往院里逃，死亡嚎叫能迅速结束追击，却也让你渴望听见更多回应。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 5
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 5, "abilities_any" = ["混沌原胎：女妖"], "none_of" = [{ "abilities_any" = ["混沌原胎：夫人"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "飞到追兵侧后方，对受诅咒者发出嚎叫，随即收声撤离"
+cost = { "spirituality" = 10 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 62 }
+risk = "下方有人抱着病弱亲属，追兵正在靠近他们。"
+facts = [{ "tags" = ["克制欲望", "确认自我"], "cluster" = "chaos-primogenitor-5-p1", "position" = "主导", "intensity" = "一般", "contexts" = ["女妖：掌握死亡与再生"] }]
+success = { "text" = "嚎叫击倒了追兵，你收住声音，从另一段屋檐飞离。胸口仍有继续尖叫的冲动，你用回家的方向把自己重新带回此刻。", "effects" = [{ "stats" = { "失控负荷" = 100 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "追兵抢先转入住户之间，你为避免卷入更多人而迟疑，封印物的寒意击中翅膀。你坠到屋顶，留下鲜血和可追查的行踪。", "effects" = [{ "stats" = { "生命" = -26, "灵性" = -12, "失控负荷" = 460 }, "pollution" = { "堕落母神" = 3 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "放任嚎叫扫过整个院落，趁所有人倒地取走追兵的钱袋"
+cost = { "spirituality" = 7 }
+check = { "main" = "身手", "sub" = "交涉", "difficulty" = 55 }
+risk = "病弱住户已经跌倒，声音将同时落到他们身上。"
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "chaos-primogenitor-5-p1", "position" = "主导", "intensity" = "一般", "contexts" = ["女妖：沉醉杀戮"] }]
+success = { "text" = "院落安静得异常，你从追兵身上取回钱和逃路。死亡带来的畅快令你迟迟不肯收声，居民的面孔逐渐变成了背景。", "effects" = [{ "stats" = { "失控负荷" = 500, "沉溺" = 10, "人性" = -3, "现金" = 432 }, "pollution" = { "堕落母神" = 4 }, "heat" = 12 }] }
+failure = { "text" = "非凡者趁你扩大嚎叫锁住了声音，另一击重创翅膀。你坠入院中，灵体和身体都受了伤，身份彻底暴露。", "effects" = [{ "stats" = { "生命" = -32, "灵性" = -14, "失控负荷" = 640, "沉溺" = 5, "现金" = 0 }, "pollution" = { "堕落母神" = 5 }, "heat" = 14 }] }
+
+[[events]]
+id = "chaos-primogenitor-5-p2"
+title = "自愈之后的枪口"
+text = "枪弹留下的伤正在迅速愈合，伏击者误以为你已倒下，走近搜身。黑焰与再生的快意同时涌来，远处还有他的同伙。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 5
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 5, "abilities_any" = ["混沌原胎：女妖"], "none_of" = [{ "abilities_any" = ["混沌原胎：夫人"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "借自愈起身，以黑焰击退近敌，收住追杀冲动飞离"
+cost = { "spirituality" = 10 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 63 }
+risk = "更远处的枪手始终没有靠近，显然在等待第二次机会。"
+facts = [{ "tags" = ["克制欲望", "确认自我"], "cluster" = "chaos-primogenitor-5-p2", "position" = "主导", "intensity" = "一般", "contexts" = ["女妖：掌握死亡与再生"] }]
+success = { "text" = "伤口合拢，你突然起身，黑焰以敌人的生命燃起，迫使枪手退散。你带着恢复中的痛感升空，把这具变化后的身体重新认作自己。", "effects" = [{ "stats" = { "生命" = 16, "失控负荷" = 100 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "第二名枪手的攻击带着非凡力量，在自愈完成前重创了你。你跌回地面，灵性大量流失，追捕者也看清了你的形貌。", "effects" = [{ "stats" = { "生命" = -26, "灵性" = -12, "失控负荷" = 460 }, "pollution" = { "堕落母神" = 3 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "放任黑焰吞吃周围人的生命，以混乱掩护搜刮伏击者"
+cost = { "spirituality" = 7 }
+check = { "main" = "身手", "sub" = "交涉", "difficulty" = 56 }
+risk = "街角还有被困的旁观者，黑焰正舔向他们。"
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "chaos-primogenitor-5-p2", "position" = "主导", "intensity" = "一般", "contexts" = ["女妖：沉醉杀戮"] }]
+success = { "text" = "生命被黑焰迅速消耗，你夺取了伏击者的现款，伤也愈合得令人兴奋。之后再看见活人，你先想到的便是能够烧多久。", "effects" = [{ "stats" = { "失控负荷" = 500, "沉溺" = 10, "人性" = -3, "现金" = 432 }, "pollution" = { "堕落母神" = 4 }, "heat" = 12 }] }
+failure = { "text" = "黑焰波及的非凡者还击，燃烧的生命失去控制。你被神秘攻击重创，自愈也在紊乱中消耗大量灵性。", "effects" = [{ "stats" = { "生命" = -32, "灵性" = -14, "失控负荷" = 640, "沉溺" = 5, "现金" = 0 }, "pollution" = { "堕落母神" = 5 }, "heat" = 14 }] }
+
+[[events]]
+id = "chaos-primogenitor-5-p3"
+title = "召来的恶客"
+text = "一名受雇追杀你的非凡者堵住出口，召来的怨魂已经现身。它等待命令，旁边关着几位被绑来的人，敌人愿出高价请你放过自己。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 5
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 5, "abilities_any" = ["混沌原胎：女妖"], "none_of" = [{ "abilities_any" = ["混沌原胎：夫人"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "驱使怨魂缠住追杀者，克制扩大杀戮的欲望，带被绑者从侧门走"
+cost = { "spirituality" = 10 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 64 }
+risk = "怨魂的目光在伤者身上停留，追杀者手里还有一枚符咒。"
+facts = [{ "tags" = ["克制欲望", "确认自我"], "cluster" = "chaos-primogenitor-5-p3", "position" = "主导", "intensity" = "一般", "contexts" = ["女妖：掌握死亡与再生"] }]
+success = { "text" = "怨魂扑向目标，你趁争斗掀开门闩。获救者扶着你跑过街口，你收回召唤，把那种支配邪恶的兴奋留在身后。", "effects" = [{ "stats" = { "失控负荷" = 100 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "符咒击穿了你的部署，怨魂的阴寒反卷过来。你带着灵体受创的刺痛逃出，追杀者却记下了你的召唤手段。", "effects" = [{ "stats" = { "生命" = -26, "灵性" = -12, "失控负荷" = 460 }, "pollution" = { "堕落母神" = 3 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "收下赎金，让邪恶生物转而袭击旁人，借惨叫引走追踪"
+cost = { "spirituality" = 7 }
+check = { "main" = "身手", "sub" = "交涉", "difficulty" = 57 }
+risk = "关押者已经放下武器，邪恶生物仍在等待你的命令。"
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "chaos-primogenitor-5-p3", "position" = "主导", "intensity" = "一般", "contexts" = ["女妖：沉醉杀戮"] }]
+success = { "text" = "你拿着赎金混进逃散的人群，追踪被混乱截断。借来的邪恶变得如此顺手，你渐渐把每一个旁观者都看成可替换的代价。", "effects" = [{ "stats" = { "失控负荷" = 500, "沉溺" = 10, "人性" = -3, "现金" = 432 }, "pollution" = { "堕落母神" = 4 }, "heat" = 12 }] }
+failure = { "text" = "召来的邪恶生物先撕开了追杀者的符咒，反击又卷向你。你没能拿到赎金，遭受灵体重创后被迫逃离。", "effects" = [{ "stats" = { "生命" = -32, "灵性" = -14, "失控负荷" = 640, "沉溺" = 5, "现金" = 0 }, "pollution" = { "堕落母神" = 5 }, "heat" = 14 }] }
+
+[[events]]
+id = "chaos-primogenitor-4-p1"
+title = "彼岸的主人"
+text = "两拨敌人在狭窄街道交战，一名伤者向你求助。你可以把追杀者拖入适合自己的彼岸，驱使死灵接应，也能逼所有人承认你是唯一主人。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 4
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 4, "abilities_any" = ["混沌原胎：夫人"], "none_of" = [{ "abilities_any" = ["混沌原胎：孕神者"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "将追杀者拉入彼岸，指挥死灵隔开战场，为伤者留出退路"
+cost = { "spirituality" = 16 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 67 }
+risk = "对方首领身上的神性正在扭动空间边缘。"
+facts = [{ "tags" = ["指挥", "确认自我"], "cluster" = "chaos-primogenitor-4-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["夫人：承担领域的主位"] }]
+success = { "text" = "彼岸展开，追杀者的脚步被陌生景象截住。你调动死灵完成包抄，再回到现实接走伤者；领域中的称号仍热烈，街上的人却叫出了你的名字。", "effects" = [{ "stats" = { "失控负荷" = 110 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "对手以神性打穿了你布下的封锁，死灵阵势散开。你被卷回现实，灵体剧痛，围观者把显露异状的过程传向了教会。", "effects" = [{ "stats" = { "生命" = -29, "灵性" = -14, "失控负荷" = 530 }, "pollution" = { "堕落母神" = 3 }, "heat" = 11 }] }
+
+[[events.choices]]
+text = "扩大彼岸，逼交战双方交出财物并俯首成为你的仆役"
+cost = { "spirituality" = 13 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60 }
+risk = "双方都已认出你的权柄，远处开始有人举行求援祈祷。"
+facts = [{ "tags" = ["征服"], "cluster" = "chaos-primogenitor-4-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["夫人：把众生当仆役"] }]
+success = { "text" = "敌人暂时低下头，把财物堆到你面前。支配的满足盖过受伤者的呻吟，你发现自己越来越喜欢只在彼岸里听人说话。", "effects" = [{ "stats" = { "失控负荷" = 570, "沉溺" = 10, "人性" = -3, "现金" = 480 }, "pollution" = { "堕落母神" = 4 }, "heat" = 13 }] }
+failure = { "text" = "被你逼迫的双方联手击穿彼岸边缘，神性力量沿空间反扑。你失去了战利品，体内的不完整形态也险些挣脱控制。", "effects" = [{ "stats" = { "生命" = -35, "灵性" = -16, "失控负荷" = 725, "沉溺" = 5, "现金" = 0 }, "pollution" = { "堕落母神" = 5 }, "heat" = 15 }] }
+
+[[events]]
+id = "chaos-primogenitor-4-p2"
+title = "归来的呼吸"
+text = "一位刚死去的人被抬到你面前，亲属献出全部积蓄求你复活他。随行的死灵在门边等待差遣，你也听见力量催促自己把哀求变成永久服从。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 4
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 4, "abilities_any" = ["混沌原胎：夫人"], "none_of" = [{ "abilities_any" = ["混沌原胎：孕神者"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "驱使死灵护住现场，尝试复活并以杨枝甘露救治仍活着的伤者"
+cost = { "spirituality" = 16 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 68 }
+risk = "尸体残留着神性攻击的痕迹，灵性接触时传来刺痛。"
+facts = [{ "tags" = ["指挥", "确认自我"], "cluster" = "chaos-primogenitor-4-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["夫人：承担领域的主位"] }]
+success = { "text" = "你调动生死力量，胸膛重新起伏；杨枝甘露也让旁边的伤者恢复呼吸。你安排亲属照看归来者，仍仔细感受施予背后日益强烈的占有欲。", "effects" = [{ "stats" = { "失控负荷" = 110 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "残留的神性干扰了你的施为，复活失败，反冲令你灵性震荡。家属拿回预付的钱，死灵的哭声却继续滞留在你耳边。", "effects" = [{ "stats" = { "现金" = -120, "生命" = -29, "灵性" = -14, "失控负荷" = 530 }, "pollution" = { "堕落母神" = 3 }, "heat" = 11 }] }
+
+[[events.choices]]
+text = "以复活为条件征服这家人，令他们的财产和生活都听你安排"
+cost = { "spirituality" = 13 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 61 }
+risk = "家属伏在地上不敢抬头，门口的人已经开始议论。"
+facts = [{ "tags" = ["征服"], "cluster" = "chaos-primogenitor-4-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["夫人：把众生当仆役"] }]
+success = { "text" = "对方交出积蓄并答应服从，死亡的哀痛被你变成了长久支配的理由。你越来越难把感谢与跪拜分开。", "effects" = [{ "stats" = { "失控负荷" = 570, "沉溺" = 10, "人性" = -3, "现金" = 480 }, "pollution" = { "堕落母神" = 4 }, "heat" = 13 }] }
+failure = { "text" = "死者残留的侵蚀在你分心索求时反扑。复活失败，亲属携钱逃离，你只能压住体内持续膨胀的异化。", "effects" = [{ "stats" = { "生命" = -35, "灵性" = -16, "失控负荷" = 725, "沉溺" = 5, "现金" = 0 }, "pollution" = { "堕落母神" = 5 }, "heat" = 15 }] }
+
+[[events]]
+id = "chaos-primogenitor-4-p3"
+title = "仁主的甘露"
+text = "一群逃亡者带着重伤穿过空屋，追踪他们的魔鬼也正接近。你可以驱使这类高等邪恶生物，同时以杨枝甘露治愈伤者。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 4
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 4, "abilities_any" = ["混沌原胎：夫人"], "none_of" = [{ "abilities_any" = ["混沌原胎：孕神者"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "指挥魔鬼迎向追兵，为伤者施甘露，再亲自护送众人离开"
+cost = { "spirituality" = 16 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 69 }
+risk = "魔鬼辨出了伤者的恐惧，正在试探命令的边缘。"
+facts = [{ "tags" = ["指挥", "确认自我"], "cluster" = "chaos-primogenitor-4-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["夫人：承担领域的主位"] }]
+success = { "text" = "魔鬼转身扑向追踪者，甘露沿伤口流过，众人重新站稳。你亲自走在队伍后面，让施予与命令都落在最初救人的选择上。", "effects" = [{ "stats" = { "失控负荷" = 110 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "魔鬼趁你分心挣动，冲击令治愈中断。你承受反扑，伤者四散，显露的邪恶气息为官方追查留下了痕迹。", "effects" = [{ "stats" = { "生命" = -29, "灵性" = -14, "失控负荷" = 530 }, "pollution" = { "堕落母神" = 3 }, "heat" = 11 }] }
+
+[[events.choices]]
+text = "收下逃亡者的钱，逼他们充当诱饵，把魔鬼留在身边作为威势"
+cost = { "spirituality" = 13 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 62 }
+risk = "逃亡者伤口尚未合拢，已经有人看懂你在为谁让路。"
+facts = [{ "tags" = ["征服"], "cluster" = "chaos-primogenitor-4-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["夫人：把众生当仆役"] }]
+success = { "text" = "你得到了钱和顺从的队列，追踪者也暂时被诱离。你开始用摆放家具般的心情安排活人，仁主的称号变成了占有的装饰。", "effects" = [{ "stats" = { "失控负荷" = 570, "沉溺" = 10, "人性" = -3, "现金" = 480 }, "pollution" = { "堕落母神" = 4 }, "heat" = 13 }] }
+failure = { "text" = "逃亡者四散，魔鬼趁命令失去落点挣开控制。神性反噬击伤了你，原本可保住的路线也告失守。", "effects" = [{ "stats" = { "生命" = -35, "灵性" = -16, "失控负荷" = 725, "沉溺" = 5, "现金" = 0 }, "pollution" = { "堕落母神" = 5 }, "heat" = 15 }] }
+
+[[events]]
+id = "chaos-primogenitor-3-p1"
+title = "腹中的风暴"
+text = "狂风把船上的木板掀进半空，你感到体内正在孕育的存在回应了暴烈气流。船长喊出整船余财作为救命报酬，风暴深处却夹杂陌生神性。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 3
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 3, "abilities_any" = ["混沌原胎：孕神者"], "none_of" = [{ "abilities_any" = ["混沌原胎：至高者"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "承受风压，镇压并吸收风暴，把它转为胎中养料，反复认出自己的声音"
+cost = { "spirituality" = 22 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 72 }
+risk = "雷鸣中有第二种意志，吞入它时腹中也在骤然收紧。"
+facts = [{ "tags" = ["承受痛苦", "确认自我"], "cluster" = "chaos-primogenitor-3-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["孕神者：承载未来神性"] }]
+success = { "text" = "风暴被你压低、吸入，船身从倾覆边缘回正。体内生命得到滋养，你在痛楚中仍辨认自己的呼吸，船长交出了约定报酬。", "effects" = [{ "stats" = { "失控负荷" = 120, "现金" = 528 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "陌生神性搅乱了吸收，反冲在体内炸开。你吐血跌在甲板上，船也损失了货物；胎中躁动和母神回声让你难以睡去。", "effects" = [{ "stats" = { "生命" = -32, "灵性" = -16, "失控负荷" = 600 }, "pollution" = { "堕落母神" = 3 } }] }
+
+[[events.choices]]
+text = "把所有应对都交给借来的位格，连自己的呼吸也随胎中意志摆布"
+cost = { "spirituality" = 19 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 65 }
+risk = "你已听不清船长的话，只听见体内催促吞下更多的声音。"
+lethal = true
+facts = [{ "tags" = ["借用权柄"], "cluster" = "chaos-primogenitor-3-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["孕神者：交出母体意志"] }]
+success = { "text" = "你在短暂神性中迅速压下风暴，省去了细致承受的挣扎。船得救了，报酬到手，醒来后却有一段经历只记得母神般的满足。", "effects" = [{ "stats" = { "失控负荷" = 640, "沉溺" = 11, "人性" = -4, "现金" = 528 }, "pollution" = { "堕落母神" = 4 } }] }
+failure = { "text" = "陌生神性随着风暴灌入体内，胎中力量与母神回声夺走了你的判断。躯体再也承受不住，你在甲板上崩溃死亡。", "effects" = [{ "stats" = { "生命" = -38, "灵性" = -18, "失控负荷" = 810, "沉溺" = 5, "现金" = 0 }, "pollution" = { "堕落母神" = 5 }, "death" = "孕育中的神性失衡，躯体崩溃" }] }
+
+[[events]]
+id = "chaos-primogenitor-3-p2"
+title = "完整形态的边缘"
+text = "一位带有神性的追杀者挡住出口，胎中存在反馈的特殊性正推动你的形态变化。巨大有翼女性的轮廓即将显出，同行者惊恐地避开目光。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 3
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 3, "abilities_any" = ["混沌原胎：孕神者"], "none_of" = [{ "abilities_any" = ["混沌原胎：至高者"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "承受形态变化，以有限展示的完整神话形态打开通路，再按自己的意志收束"
+cost = { "spirituality" = 22 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 73 }
+risk = "对方正凝视变化的边缘，准备在你失稳时追击。"
+facts = [{ "tags" = ["承受痛苦", "确认自我"], "cluster" = "chaos-primogenitor-3-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["孕神者：承载未来神性"] }]
+success = { "text" = "完整形态短暂显现，追杀者被迫退让。你在特殊性支持下保持清醒，收拢变化，把同行者熟悉的称呼重新说出口。", "effects" = [{ "stats" = { "失控负荷" = 120 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "追杀者的干扰撞上形态收束，母神回响挤满思绪。你跌出出口时仍难恢复稳定，同行者也因所见而惊惧离散。", "effects" = [{ "stats" = { "生命" = -32, "灵性" = -16, "失控负荷" = 600 }, "pollution" = { "堕落母神" = 3 } }] }
+
+[[events.choices]]
+text = "把形态和行动尽数交给胎中神性，借势搜取追杀者带来的财物"
+cost = { "spirituality" = 19 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 66 }
+risk = "你的手已经先于念头动作，旧记忆正在变远。"
+facts = [{ "tags" = ["借用权柄"], "cluster" = "chaos-primogenitor-3-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["孕神者：交出母体意志"] }]
+success = { "text" = "借来的神性让敌人溃退，战利品被你轻易收起。你却无法解释自己为何又向无人的角落行礼，容器般的顺从正在变得自然。", "effects" = [{ "stats" = { "现金" = 528, "失控负荷" = 640, "沉溺" = 11, "人性" = -4 }, "pollution" = { "堕落母神" = 4 } }] }
+failure = { "text" = "胎中神性主导的形态撞上敌人的干扰，变化失稳。你被迫收束力量，灵性与身体都遭重创，母神般的陌生意志久久不散。", "effects" = [{ "stats" = { "生命" = -38, "灵性" = -18, "失控负荷" = 810, "沉溺" = 5, "现金" = 0 }, "pollution" = { "堕落母神" = 5 } }] }
+
+[[events]]
+id = "chaos-primogenitor-3-p3"
+title = "星界的回响"
+text = "敌人的神性从星界投来，胎中存在的反馈让你看到了反击的切口。更深处的召唤许诺一次畅快的压倒，你却必须在极短的位格提升中完成应对。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 3
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 3, "abilities_any" = ["混沌原胎：孕神者"], "none_of" = [{ "abilities_any" = ["混沌原胎：至高者"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "承担反馈的冲击，深度利用星界迎击，在位格退落前记住自己的目的"
+cost = { "spirituality" = 22 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 74 }
+risk = "星界的回声正把你的祈求改成陌生的词句。"
+facts = [{ "tags" = ["承受痛苦", "确认自我"], "cluster" = "chaos-primogenitor-3-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["孕神者：承载未来神性"] }]
+success = { "text" = "你借得的神性与攻击在星界相撞，威胁被逼退。位格随后退去，你承受虚弱，却还记得这次出手要保护的面孔。", "effects" = [{ "stats" = { "失控负荷" = 120 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "你的判断慢了一瞬，神性退落时敌袭尚未结束。身体承受重创，星界中的回声继续侵入思想，你失去了这一轮反击机会。", "effects" = [{ "stats" = { "生命" = -32, "灵性" = -16, "失控负荷" = 600 }, "pollution" = { "堕落母神" = 3 } }] }
+
+[[events.choices]]
+text = "接受回声代替自己的判断，把每一次位格提升都交给它使用"
+cost = { "spirituality" = 19 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 67 }
+risk = "那声音开始用你的口吻回忆从未发生过的往事。"
+facts = [{ "tags" = ["借用权柄"], "cluster" = "chaos-primogenitor-3-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["孕神者：交出母体意志"] }]
+success = { "text" = "反击变得果断而凌厉，敌方留下的财物落到你手中。你节省了犹豫，却只能旁观一个越来越像母神的自己决定如何处置战利品。", "effects" = [{ "stats" = { "失控负荷" = 640, "沉溺" = 11, "人性" = -4, "现金" = 528 }, "pollution" = { "堕落母神" = 4 } }] }
+failure = { "text" = "回声把你带向了敌人等待的方向。借来的位格退去后，神性反击击穿防御，你重伤逃离，只记得自己曾欣然服从。", "effects" = [{ "stats" = { "生命" = -38, "灵性" = -18, "失控负荷" = 810, "沉溺" = 5, "现金" = 0 }, "pollution" = { "堕落母神" = 5 } }] }
+
+[[events]]
+id = "chaos-primogenitor-2-p1"
+title = "被现实挡下的攻击"
+text = "一位同层次敌人向你发起攻击，附近的人还没来得及逃。现实正围绕你限制他的行动，你能借机承担火力，也能让所有旁观者跪下求庇护。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 2
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 2, "abilities_any" = ["混沌原胎：至高者"], "none_of" = [{ "abilities_any" = ["混沌原胎：树神"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "站到撤退人群之前，让现实反噬攻击者，明确自己要守护的对象"
+cost = { "spirituality" = 26 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 77 }
+risk = "敌人也具有神性，第一次反噬后仍在寻找突破口。"
+facts = [{ "tags" = ["守护", "确认自我"], "cluster" = "chaos-primogenitor-2-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["至高者：承接现实之重"] }]
+success = { "text" = "攻击触及你便遭现实阻碍，反噬迫使对方变换位置。你守住撤路，记得身后每个逃跑的人都有自己的去处。", "effects" = [{ "stats" = { "失控负荷" = 130 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "对手换用神性持续纠缠，现实的防护仍在，你的部署却被打乱。灵性与判断被消耗，母神的回响借这次挫败更深地嵌入思绪。", "effects" = [{ "stats" = { "灵性" = -18, "失控负荷" = 670 }, "pollution" = { "堕落母神" = 3 } }] }
+
+[[events.choices]]
+text = "逼逃难者以财物和臣服换取站到你身后的资格"
+cost = { "spirituality" = 23 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 70 }
+risk = "人群中的惧怕开始转为绝望，敌人正利用拥堵逼近。"
+facts = [{ "tags" = ["征服"], "cluster" = "chaos-primogenitor-2-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["至高者：自认一切皆应臣服"] }]
+success = { "text" = "他们争相献钱求你庇护，你借现实反噬压住敌人。每一个跪下的身影都使你更相信，现实的支持证明自己值得支配一切。", "effects" = [{ "stats" = { "失控负荷" = 710, "沉溺" = 11, "人性" = -4, "现金" = 576 }, "pollution" = { "堕落母神" = 4 } }] }
+failure = { "text" = "敌人利用人群拥挤打乱了你的庇护。现实继续阻挡针对你的攻击，你却在权柄角力中耗损灵性，威势与供奉都告落空。", "effects" = [{ "stats" = { "灵性" = -20, "失控负荷" = 895, "沉溺" = 5, "现金" = 0 }, "pollution" = { "堕落母神" = 5 } }] }
+
+[[events]]
+id = "chaos-primogenitor-2-p2"
+title = "封印正在闭合"
+text = "敌对天使试图将你放逐，随行者正在坍缩的出口旁挣扎。你极难被封印或放逐的身体撑住了第一轮压力，出口却仍在收窄。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 2
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 2, "abilities_any" = ["混沌原胎：至高者"], "none_of" = [{ "abilities_any" = ["混沌原胎：树神"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "以现实权柄承受封锁，守住出口直到随行者撤出"
+cost = { "spirituality" = 26 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 78 }
+risk = "对方正在把封印转向你的同伴，以迫使你分心。"
+facts = [{ "tags" = ["守护", "确认自我"], "cluster" = "chaos-primogenitor-2-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["至高者：承接现实之重"] }]
+success = { "text" = "放逐的力量在你身周受阻，你稳住位置，直到最后一人穿过出口。你撤离时仍记得他们的名字，未把自己承受的压力说成所有人的债。", "effects" = [{ "stats" = { "失控负荷" = 130 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "你抵住了针对自身的放逐，却没能及时稳住同伴的路线。神性冲击耗空灵性，众人被迫分散，你失去联系并承受深重的挫败。", "effects" = [{ "stats" = { "灵性" = -18, "失控负荷" = 670 }, "pollution" = { "堕落母神" = 3 } }] }
+
+[[events.choices]]
+text = "要求同伴先承认永久服从，再以现实权柄带他们穿过出口"
+cost = { "spirituality" = 23 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 71 }
+risk = "出口已只剩容人侧身的宽度，他们的答复带着窒息声。"
+facts = [{ "tags" = ["征服"], "cluster" = "chaos-primogenitor-2-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["至高者：自认一切皆应臣服"] }]
+success = { "text" = "你轻易收到了服从与财物，随后撑开逃路。事后他们避免与你对视，你却渐渐觉得那正是至高者应得的敬畏。", "effects" = [{ "stats" = { "失控负荷" = 710, "沉溺" = 11, "人性" = -4, "现金" = 576 }, "pollution" = { "堕落母神" = 4 } }] }
+failure = { "text" = "封印绕过你困住了索求中的同伴。你仍保持自身存在，却失去援手，神性对抗留下巨大的精神负荷与污染。", "effects" = [{ "stats" = { "灵性" = -20, "失控负荷" = 895, "沉溺" = 5, "现金" = 0 }, "pollution" = { "堕落母神" = 5 } }] }
+
+[[events]]
+id = "chaos-primogenitor-2-p3"
+title = "开始回应的器物"
+text = "敌人以神性驱动的器物封住通道，一些原本沉默的物体在你的力量下显出灵性。同行者请求你打开路，力量却诱使你把所有回声都收作自己的赞歌。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 2
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 2, "abilities_any" = ["混沌原胎：至高者"], "none_of" = [{ "abilities_any" = ["混沌原胎：树神"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "运用初触万物有灵的权柄寻找通路，以现实庇护同伴通过"
+cost = { "spirituality" = 26 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 79 }
+risk = "器物里的敌对意志正在回应新生的灵性，像在和你争夺一句话。"
+facts = [{ "tags" = ["守护", "确认自我"], "cluster" = "chaos-primogenitor-2-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["至高者：承接现实之重"] }]
+success = { "text" = "事物的回应让你找到封锁的薄处，你靠现实权柄护住通过的人。它们安静下来后，你仍能听见同行者用平常口气道谢。", "effects" = [{ "stats" = { "失控负荷" = 130 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "敌对意志先占住了回应，通道仍旧闭合。你在角力中耗尽大量灵性，耳中充斥错误的召唤，必须放弃眼前机会改道。", "effects" = [{ "stats" = { "灵性" = -18, "失控负荷" = 670 }, "pollution" = { "堕落母神" = 3 } }] }
+
+[[events.choices]]
+text = "把通道和过路者都纳入威势，强收过路钱作为承认至高的证明"
+cost = { "spirituality" = 23 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 72 }
+risk = "物体的回声与人群的怨言正在重叠，追兵也已靠近。"
+facts = [{ "tags" = ["征服"], "cluster" = "chaos-primogenitor-2-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["至高者：自认一切皆应臣服"] }]
+success = { "text" = "道路打开后你收走过路者的积蓄，迫使他们赞颂你的力量。虚假的齐声回应令你陶醉，母神的意志与自己的判断越来越难以区分。", "effects" = [{ "stats" = { "失控负荷" = 710, "沉溺" = 11, "人性" = -4, "现金" = 576 }, "pollution" = { "堕落母神" = 4 } }] }
+failure = { "text" = "器物里的敌对意志抓住你征服人群时的分心占住通路。收费落空，回响持续干扰判断，迫使你在灵性透支中撤离。", "effects" = [{ "stats" = { "灵性" = -20, "失控负荷" = 895, "沉溺" = 5, "现金" = 0 }, "pollution" = { "堕落母神" = 5 } }] }
+
+[[events]]
+id = "chaos-primogenitor-1-p1"
+title = "复活的前提"
+text = "刚战死的同伴被送回，遗体还留有敌方天使的侵蚀。你知道真正复活存在前提与时间限制，眼前的哀求却催着你只求一个熟悉的面孔立刻睁眼。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 1
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 1, "abilities_any" = ["混沌原胎：树神"], "none_of" = [{ "abilities_any" = ["混沌原胎：混沌原胎"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "辨认残留与复活条件，尝试赋予生命，并保留同伴原有的心智"
+cost = { "spirituality" = 32 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 82 }
+risk = "遗体中的神性残留仍在活动，时间也正在流逝。"
+facts = [{ "tags" = ["生命培育", "确认自我"], "cluster" = "chaos-primogenitor-1-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["树神：认出生命的延续"] }]
+success = { "text" = "你克服干扰，让同伴的生命重新延续。听见他仍带着旧脾气的第一句话，你才放下手，接受一个会反对你的活人回来。", "effects" = [{ "stats" = { "失控负荷" = 140 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "敌对残留打乱了生命重建，你没能在这次尝试中完成复活。灵性耗损与母神侵蚀一同压来，你在亲属的哭声中承受失败。", "effects" = [{ "stats" = { "灵性" = -20, "失控负荷" = 740 }, "pollution" = { "堕落母神" = 3 } }] }
+
+[[events.choices]]
+text = "用新人格填补归来者的空缺，做出更顺从、更懂感恩的同伴"
+cost = { "spirituality" = 29 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 75 }
+risk = "那张脸已经熟悉，眼中的等待却像一张空白纸。"
+facts = [{ "tags" = ["操纵心智"], "cluster" = "chaos-primogenitor-1-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["树神：以人格换取顺从"] }]
+success = { "text" = "你获得了一个温顺的助手，家属也交出厚礼。它准确回应每一次命令，你逐渐愿意把这称为比过去更完美的重逢。", "effects" = [{ "stats" = { "失控负荷" = 780, "沉溺" = 12, "人性" = -4, "现金" = 624 }, "pollution" = { "堕落母神" = 4 } }] }
+failure = { "text" = "你塑造的人格与敌方残留发生冲突，归来的怪物扑向哀求的亲属。你耗去大量力量才收回侵蚀，名望与报酬一并失去。", "effects" = [{ "stats" = { "灵性" = -22, "失控负荷" = 980, "沉溺" = 5, "现金" = 0 }, "pollution" = { "堕落母神" = 5 } }] }
+
+[[events]]
+id = "chaos-primogenitor-1-p2"
+title = "种群的余烬"
+text = "灾祸后只剩零散生命，信徒请求你让繁衍重新开始。你的权柄能让生命继续延伸，也能借侵蚀把整个群体的心智塑成自己喜欢的模样。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 1
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 1, "abilities_any" = ["混沌原胎：树神"], "none_of" = [{ "abilities_any" = ["混沌原胎：混沌原胎"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "给予生命、推动繁衍，记住每个生命各自延续的意义"
+cost = { "spirituality" = 32 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 83 }
+risk = "残留神性仍在侵蚀生境，扩展力量时回响异常强烈。"
+facts = [{ "tags" = ["生命培育", "确认自我"], "cluster" = "chaos-primogenitor-1-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["树神：认出生命的延续"] }]
+success = { "text" = "新的生命在废墟间出现，幸存者得以继续生活。你把繁衍的满足与自己的日常记忆并置，仍愿听见对这次救援的不同评价。", "effects" = [{ "stats" = { "失控负荷" = 140 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "神性残留反扑，生命力量在扩展中失去协调。你及时收束施为，却耗掉大量灵性，部分恢复成果也付诸东流，污染反而深入。", "effects" = [{ "stats" = { "灵性" = -20, "失控负荷" = 740 }, "pollution" = { "堕落母神" = 3 } }] }
+
+[[events.choices]]
+text = "一边恢复繁衍一边创造顺从人格，换取整个群体的效忠与供奉"
+cost = { "spirituality" = 29 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 76 }
+risk = "信徒已经开始用同一种语气回答，连停顿都变得相似。"
+facts = [{ "tags" = ["操纵心智"], "cluster" = "chaos-primogenitor-1-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["树神：以人格换取顺从"] }]
+success = { "text" = "恢复迅速完成，供奉持续送到面前。你拥有一群永远附和的人，代价是再也听不见他们从前让你烦恼却真实的争论。", "effects" = [{ "stats" = { "失控负荷" = 780, "沉溺" = 12, "人性" = -4, "现金" = 624 }, "pollution" = { "堕落母神" = 4 } }] }
+failure = { "text" = "生境中的神性借集中的心智侵蚀反扑，效忠的声音变成彼此撕扯的呼喊。你收回力量时已经承受深重污染。", "effects" = [{ "stats" = { "灵性" = -22, "失控负荷" = 980, "沉溺" = 5, "现金" = 0 }, "pollution" = { "堕落母神" = 5 } }] }
+
+[[events]]
+id = "chaos-primogenitor-1-p3"
+title = "交还一段人生"
+text = "一名受你力量侵蚀的人请求你收回影响，让他带着自己的判断离开。眼前还有一位将死伤者需要生命，你能给予或收回生命，也能为留下者创造新的人格。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 1
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 1, "abilities_any" = ["混沌原胎：树神"], "none_of" = [{ "abilities_any" = ["混沌原胎：混沌原胎"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "主动收回前者的侵蚀，再赋予伤者生命；承受他们今后各自的选择"
+cost = { "spirituality" = 32 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 84 }
+risk = "前者说出离开的理由时，你体内的占有欲骤然增强。"
+facts = [{ "tags" = ["生命培育", "确认自我"], "cluster" = "chaos-primogenitor-1-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["树神：认出生命的延续"] }]
+success = { "text" = "你撤回持续的影响，让前者带着自己的判断离去，又救回伤者的生命。门口再无跪拜，你仍能认出自己做了什么。", "effects" = [{ "stats" = { "失控负荷" = 140 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "侵蚀回收与救治接连牵动力量，你在权柄转换中失衡。伤者未能获救，回流的污染让你的自我边界更加模糊。", "effects" = [{ "stats" = { "灵性" = -20, "失控负荷" = 740 }, "pollution" = { "堕落母神" = 3 } }] }
+
+[[events.choices]]
+text = "为请求离开的人塑造满足于留下的人格，保住所需助手与供奉"
+cost = { "spirituality" = 29 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 77 }
+risk = "对方还在重复自己的理由，你已能想象他忘记后的笑容。"
+facts = [{ "tags" = ["操纵心智"], "cluster" = "chaos-primogenitor-1-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["树神：以人格换取顺从"] }]
+success = { "text" = "一个温和的新声音取代了拒绝，他继续照料你的一切，把积存的钱也交到你手里。你享受这份方便，却越来越难理解别人的离去原本意味着什么。", "effects" = [{ "stats" = { "失控负荷" = 780, "沉溺" = 12, "人性" = -4, "现金" = 624 }, "pollution" = { "堕落母神" = 4 } }] }
+failure = { "text" = "旧人格的挣扎牵动了你自己的记忆，重塑未能按意愿完成。你不得不收回力量，既失去助手，也险些认不出自己的愿望。", "effects" = [{ "stats" = { "灵性" = -22, "失控负荷" = 980, "沉溺" = 5, "现金" = 0 }, "pollution" = { "堕落母神" = 5 } }] }
+
+[[events]]
+id = "chaos-primogenitor-0-p1"
+title = "有灵的袭击"
+text = "短暂的混沌原胎力量仍在体内，敌人的神性攻击已经压到面前。你能令这道攻击本身具有灵，周围人的呼吸也在这份权柄下变得清晰异常。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 0
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 0, "abilities_any" = ["混沌原胎：混沌原胎"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "给袭来的攻击赋灵，抓住它新生的变化打破围攻"
+cost = {  }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 87 }
+risk = "攻击中的敌对意志仍在，赋灵的瞬间可能与母神回响混在一起。"
+facts = [{ "tags" = ["借用权柄", "确认自我"], "cluster" = "chaos-primogenitor-0-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["原胎：赋灵中的自我"] }]
+success = { "text" = "攻击获得了灵，原本整齐压来的毁灭出现分歧，你由此打开脱身机会。你在万物回应中记住了自己的名字，并承受这次调用留下的污染。", "effects" = [{ "stats" = { "失控负荷" = 150 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "你没能及时把握新生之灵，敌对意志借它反冲。攻击仍被改写，身体与精神却遭重创，短暂神性中的自我更加摇摇欲坠。", "effects" = [{ "stats" = { "生命" = -55, "灵性" = -22, "失控负荷" = 810 }, "pollution" = { "堕落母神" = 3 } }] }
+
+[[events.choices]]
+text = "把攻击连同周围的一切尽数赋灵，放任混乱吞没追击者"
+cost = {  }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 80 }
+risk = "砖石、血液与咒术都开始向你索取回应。"
+lethal = true
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "chaos-primogenitor-0-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["原胎：沉没于众灵"] }]
+success = { "text" = "追击在万物喧嚣中瓦解，你夺得敌人丢下的财物。周围同样遭到灾祸，自我的声音也几乎被新生的呼唤淹没。", "effects" = [{ "stats" = { "失控负荷" = 850, "沉溺" = 12, "人性" = -5, "现金" = 672 }, "pollution" = { "堕落母神" = 4 } }] }
+failure = { "text" = "你把自己的回应也交给了失序的众灵，赐予者意志填满最后一丝空隙。身体承受不住神性反噬，崩溃成为无法挽回的死亡。", "effects" = [{ "stats" = { "灵性" = -24, "失控负荷" = 1065, "沉溺" = 5, "现金" = 0 }, "pollution" = { "堕落母神" = 5 }, "death" = "万物赋灵的反噬吞没自我" }] }
+
+[[events]]
+id = "chaos-primogenitor-0-p2"
+title = "原罪的回声"
+text = "被临时授予的力量让你触及原罪与原胎的象征，围困者正借神性压迫聚在你身边的人。任何一件事物都可能在你的触碰中获得灵。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 0
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 0, "abilities_any" = ["混沌原胎：混沌原胎"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "以原胎权柄给封锁赋灵，为受困者寻找离开的裂口"
+cost = {  }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 88 }
+risk = "母神的满足感正覆盖你的恐惧，封锁里有另一股神性。"
+facts = [{ "tags" = ["借用权柄", "确认自我"], "cluster" = "chaos-primogenitor-0-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["原胎：赋灵中的自我"] }]
+success = { "text" = "封锁在获得灵后不再只是敌人的延伸，受困者趁变化离开。你把自己的记忆压在众声之间，神性退落的预感让每一刻都格外清楚。", "effects" = [{ "stats" = { "失控负荷" = 150 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "敌方神性抢先干扰了回应，裂口未能稳定。你为此付出巨量灵性，原罪的回响仍不断把别人的苦难说成理所当然。", "effects" = [{ "stats" = { "灵性" = -22, "失控负荷" = 810 }, "pollution" = { "堕落母神" = 3 } }] }
+
+[[events.choices]]
+text = "任由原罪的冲动支配赋灵，把整片封锁与人群卷成灾祸后收取供奉"
+cost = {  }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 81 }
+risk = "求救声渐渐被你听成了赞颂，身边的人已在退后。"
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "chaos-primogenitor-0-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["原胎：沉没于众灵"] }]
+success = { "text" = "封锁崩散，恐惧驱使幸存者交出财物。你得到畅快的胜利，却开始以赐予者的目光看待他们，几乎忘记为何来到这里。", "effects" = [{ "stats" = { "失控负荷" = 850, "沉溺" = 12, "人性" = -5, "现金" = 672 }, "pollution" = { "堕落母神" = 4 } }] }
+failure = { "text" = "另一股神性插入万物的回应，原罪的冲动反卷入你的意识。你失去判断，身体和灵性遭到沉重伤害，幸存者逃散。", "effects" = [{ "stats" = { "生命" = -65, "灵性" = -24, "失控负荷" = 1065, "沉溺" = 5, "现金" = 0 }, "pollution" = { "堕落母神" = 5 } }] }
+
+[[events]]
+id = "chaos-primogenitor-0-p3"
+title = "万物开口的片刻"
+text = "一次高位冲突使街区陷入死寂，你仍处于短暂的零层授予中。石墙、散落的武器与敌方余留的攻击都在权柄下等待获得灵，幸存者等你开出归路。"
+category = "实践"
+pathway = "chaos-primogenitor"
+sequence = 0
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 0, "abilities_any" = ["混沌原胎：混沌原胎"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "给挡路的事物与余留攻击赋灵，集中处理归路并确认自己的来历"
+cost = {  }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 89 }
+risk = "外部神性还在干扰，万物的回应越来越像同一个母亲的声音。"
+facts = [{ "tags" = ["借用权柄", "确认自我"], "cluster" = "chaos-primogenitor-0-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["原胎：赋灵中的自我"] }]
+success = { "text" = "墙与武器获得了灵，余留攻击也改变了原先的趋向。你带幸存者穿过空隙，在众声中把人生的来历重复给自己听。", "effects" = [{ "stats" = { "失控负荷" = 150 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "新生之灵与外来神性互相撕扯，归路未能按预想打开。你承受冲击，记忆被陌生情感覆盖了一部分，幸存者被迫重新寻找躲藏处。", "effects" = [{ "stats" = { "灵性" = -22, "失控负荷" = 810 }, "pollution" = { "堕落母神" = 3 } }] }
+
+[[events.choices]]
+text = "让整个街区都开口回应自己，借灾祸驱散敌人并索取幸存者财物"
+cost = {  }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 82 }
+risk = "连脚下的碎石也开始呼唤，远处的神性正在关注这里。"
+lethal = true
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "chaos-primogenitor-0-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["原胎：沉没于众灵"] }]
+success = { "text" = "敌人被失序的回应逼退，财物很快堆在你面前。你享受万物同时呼唤的满足，原来那个会疲倦、会害怕的人却变得极其遥远。", "effects" = [{ "stats" = { "失控负荷" = 850, "沉溺" = 12, "人性" = -5, "现金" = 672 }, "pollution" = { "堕落母神" = 4 } }] }
+failure = { "text" = "街区内外的神性同时压向新生之灵，你在喧嚣中失去自己。赋灵仍然发生，控制却随精神崩裂而消失，你再也没能恢复清醒。", "effects" = [{ "stats" = { "灵性" = -24, "失控负荷" = 1065, "沉溺" = 5, "现金" = 0 }, "pollution" = { "堕落母神" = 5 }, "death" = "万物赋灵的反噬吞没自我" }] }
+
+[[events]]
+id = "chaos-primogenitor-9-use"
+title = "仓门前的拳头"
+text = "一名惯于打架的看守要把你锁进仓库搜身，货主正隔着门缝看戏。你的力量足以与他贴身搏斗，代价是让所有人看见这副强健体魄。"
+category = "行动"
+pathway = "chaos-primogenitor"
+sequence = 9
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 9, "abilities_any" = ["混沌原胎：恶棍"] }
+cooldown_days = 3
+
+[[events.choices]]
+text = "顶住撞击，以格斗压住看守的手臂，显露邪意逼货主开门"
+cost = {  }
+risk = "看守的靴尖包着铁，门后还有脚步声。"
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 44 }
+success = { "text" = "你接住撞来的肩膀，顺势扭开手臂。邪意让货主缩回门后，他用钱换你立即离开；你握拳的指节仍在发热。", "effects" = [{ "stats" = { "现金" = 120, "失控负荷" = 70 }, "pollution" = { "堕落母神" = 1 } }] }
+failure = { "text" = "看守踢中你的膝盖，把你压在门槛上搜走零钱。你挣脱时流着血，仓里的人也记住了你的凶相。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -6, "失控负荷" = 240, "现金" = -72 }, "pollution" = { "堕落母神" = 3 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "放下随身现金换取出门，记住看守的样貌"
+cost = { "cash" = 60 }
+risk = "看守正掂量你的钱袋，开门的机会稍纵即逝。"
+success = { "text" = "你把钱推到门下，换得一条能走出去的缝。门在身后关上，这次冲突的现款与追问机会都留在了里面。", "effects" = [{ "stats" = { "疲劳" = 4 } }] }
+
+[[events]]
+id = "chaos-primogenitor-8-use"
+title = "逼近伤员的枝影"
+text = "一个采药者被枝影追进棚内，腿上有毒刺伤。你认出了可用的草药，植物灵却正沿着棚架靠近，任何一次配药失误都可能让伤员失去行动力。"
+category = "行动"
+pathway = "chaos-primogenitor"
+sequence = 8
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 8, "abilities_any" = ["混沌原胎：园丁"] }
+cooldown_days = 3
+
+[[events.choices]]
+text = "威慑植物灵，以工具取药，配制治疗药并给自己使用树皮药剂"
+cost = {  }
+risk = "植物灵正贴着药篓盘旋，毒刺周围的皮肤已经发黑。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 49 }
+success = { "text" = "你的威势逼退枝影，锤与剪处理药材，治疗药止住恶化。树皮药剂在皮肤上形成防护，你挡着飞来的细刺带伤员出棚，领到诊治费用。", "effects" = [{ "stats" = { "现金" = 144, "失控负荷" = 85 }, "pollution" = { "堕落母神" = 1 } }] }
+failure = { "text" = "枝影冲断你的动作，药材散进尘土。毒伤继续恶化，你也被刺穿手臂，不得不赔钱请人接手。", "effects" = [{ "stats" = { "现金" = -96, "生命" = -21, "灵性" = -8, "失控负荷" = 305 }, "pollution" = { "堕落母神" = 3 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "花钱雇人抬走伤员，放弃这次采药与诊金"
+cost = { "cash" = 84 }
+risk = "伤者正望向门外，搬运者已开出加急的价钱。"
+success = { "text" = "担架带走了伤员，你付出搬运费，未能留下任何可用药材。植物灵重新占住棚内，今夜的买卖已经结束。", "effects" = [{ "stats" = { "疲劳" = 5 } }] }
+
+[[events]]
+id = "chaos-primogenitor-7-use"
+title = "车轮下的血灵"
+text = "护送的车辆被邪恶生物拦停，一名受伤袭击者藏在后面，血灵正渗向车厢。你需要抽取生命施法，赶车人紧握缰绳等你打开路。"
+category = "行动"
+pathway = "chaos-primogenitor"
+sequence = 7
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 7, "abilities_any" = ["混沌原胎：邪术师"] }
+cooldown_days = 3
+
+[[events.choices]]
+text = "燃烧自己的生命增强邪术，以邪言压住血灵，再借敌人的伤血点燃其生命"
+cost = { "life" = 8 }
+risk = "车厢下的血灵已经触及脚踝，袭击者仍举着枪。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 54 }
+success = { "text" = "生命燃烧带来的虚弱伴着咒语冲出，血灵被迫散开，伤者的生命也被点燃。你役使扑来的邪恶生物退开，车辆碾过散落武器，雇主补付护送费。", "effects" = [{ "stats" = { "现金" = 168, "失控负荷" = 100 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "枪声打断了邪言，血灵沿伤口反扑。你先付出的生命未换来通路，车厢被迫抛弃，护送费也泡了汤。", "effects" = [{ "stats" = { "生命" = -24, "灵性" = -10, "失控负荷" = 370 }, "pollution" = { "堕落母神" = 3 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "弃车付钱请赶车人带你从侧路逃走"
+cost = { "cash" = 108 }
+risk = "赶车人已准备扔下货物，敌人离车轮更近了。"
+success = { "text" = "缰绳一甩，车上的货留给了袭击者。你付出带路钱脱离阻拦，身后的血灵仍在车轮间游动。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+
+[[events]]
+id = "chaos-primogenitor-6-use"
+title = "断桥另一侧的求救"
+text = "一支队伍被断桥隔开，另一侧的人受伤失血。你带来的联络种子还能传回声音，山道上却有人正循声接近。"
+category = "行动"
+pathway = "chaos-primogenitor"
+sequence = 6
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 6, "abilities_any" = ["混沌原胎：播种者"] }
+cooldown_days = 3
+
+[[events.choices]]
+text = "以种子联络安排接应，越过可攀行的边缘后赋予伤者生命"
+cost = {  }
+risk = "种子传来的呼吸越来越轻，山道上多了石子滚落的声音。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 59 }
+success = { "text" = "你听着种子里的指引找到伤者，生命力量使他重新睁眼。接应者把你们拉过断口，护送报酬到手，联络里的每一声喘息仍显得格外亲近。", "effects" = [{ "stats" = { "现金" = 192, "失控负荷" = 115 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "你误判了接应时机，追踪者赶到断口。救治被打断，你在逃避中受伤，种子里的声音也被惊恐吞没。", "effects" = [{ "stats" = { "生命" = -27, "灵性" = -12, "失控负荷" = 435 }, "pollution" = { "堕落母神" = 3 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "雇当地搬运者另找路接应，自己先撤出追踪范围"
+cost = { "cash" = 132 }
+risk = "搬运者指向更远的山路，接应会花去更多时间。"
+success = { "text" = "你支付了额外工钱，把联络交代给接应者后退出山道。今夜的护送报酬归他们所有，伤者仍要等待绕路的人。", "effects" = [{ "stats" = { "疲劳" = 7 } }] }
+
+[[events]]
+id = "chaos-primogenitor-5-use"
+title = "黑焰越过河面"
+text = "敌人登船追来，其中一人已被虚弱诅咒影响。你的鸟翼足以掠过河面，自愈仍在修复肩伤，召来的恶灵等待一次反击的机会。"
+category = "行动"
+pathway = "chaos-primogenitor"
+sequence = 5
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 5, "abilities_any" = ["混沌原胎：女妖"] }
+cooldown_days = 3
+
+[[events.choices]]
+text = "以鸟翼转向，命令恶灵牵制，向虚弱者嚎叫并以生命黑焰截住船头"
+cost = {  }
+risk = "船舱里的封印物散出冷光，正对着你的飞行路线。"
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 64 }
+success = { "text" = "你掠过水面，死亡嚎叫令虚弱者倒下，恶灵迫使剩下的人聚拢。黑焰燃烧他们的生命，船头追击停顿；肩伤合拢时，你已经带着获救者离开河岸。", "effects" = [{ "stats" = { "生命" = 18, "现金" = 0, "失控负荷" = 130 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "冷光击中翅膀，召来的恶灵也遭驱散。你重伤跌进浅水，自愈在非凡伤害下继续消耗灵性，追兵则记住了你的飞行轮廓。", "effects" = [{ "stats" = { "生命" = -30, "灵性" = -14, "失控负荷" = 500 }, "pollution" = { "堕落母神" = 3 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "给摆渡人加钱，带获救者藏进另一条船"
+cost = { "cash" = 156 }
+risk = "摆渡人把船撑向暗处，另一条逃路即将错过。"
+success = { "text" = "摆渡人收下加价把你藏在货物后，追船驶过时你屏住呼吸。钱花出去了，发动反击与夺取对方财物的机会也随水流远去。", "effects" = [{ "stats" = { "疲劳" = 8 } }] }
+
+[[events]]
+id = "chaos-primogenitor-4-use"
+title = "客厅里的彼岸"
+text = "一个魔鬼随追兵闯进临时落脚处，地上还有一位濒死的护卫。你能把这间屋子的战斗拖入彼岸，以死灵和魔鬼改变双方力量的归属。"
+category = "行动"
+pathway = "chaos-primogenitor"
+sequence = 4
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 4, "abilities_any" = ["混沌原胎：夫人"] }
+cooldown_days = 3
+
+[[events.choices]]
+text = "展开彼岸，把魔鬼纳入驱使，以杨枝甘露稳住护卫伤势"
+cost = {  }
+risk = "魔鬼正以神性试探你的命令，窗外还有第二拨追兵。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 69 }
+success = { "text" = "屋内景象骤变，追兵陷入适合你的彼岸。魔鬼在命令下转身，死灵截住门口，甘露使护卫重新站起；他交出护送报酬时，手还在发抖。", "effects" = [{ "stats" = { "现金" = 240, "失控负荷" = 145 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "魔鬼挣开第一道命令，敌人的神性趁势打进彼岸。你被迫撤回领域，治愈中断，自己也承受灵体与肉身的重创。", "effects" = [{ "stats" = { "生命" = -33, "灵性" = -16, "失控负荷" = 565 }, "pollution" = { "堕落母神" = 3 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "付钱给护卫的同伴，借后门与拥挤街道转移"
+cost = { "cash" = 180 }
+risk = "后门正在被外面的脚步声接近。"
+success = { "text" = "护卫被人背起，你把现款交给熟悉街道的人。落脚处与留在屋里的行李都丢了，追兵则扑向空下来的客厅。", "effects" = [{ "stats" = { "疲劳" = 9 } }] }
+
+[[events]]
+id = "chaos-primogenitor-3-use"
+title = "从星界压来的雷暴"
+text = "胎中存在在一场带有神性的雷暴前躁动，你必须同时承受孕育与外界冲击。同行者等你决定是吸收这场风暴，还是立即放弃眼前路线。"
+category = "行动"
+pathway = "chaos-primogenitor"
+sequence = 3
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 3, "abilities_any" = ["混沌原胎：孕神者"] }
+cooldown_days = 3
+
+[[events.choices]]
+text = "镇压吸收风暴，以胎中反馈深度触及星界，在短暂神灵位格中压回敌袭"
+cost = {  }
+risk = "雷暴里有意志在抵抗，胎中反馈已经令完整形态的轮廓浮现。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 74 }
+success = { "text" = "风暴被吸入体内化为养料，星界中的攻击随你的短暂神性被压回。完整形态在特殊性支撑下受控展现，你收束变化，带同行者穿过余风。", "effects" = [{ "stats" = { "现金" = 0, "失控负荷" = 160 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "胎中反馈与外来神性互相牵扯，短暂位格退去时冲击仍在。你被重创，完整形态难以收束，众人只得弃路逃散。", "effects" = [{ "stats" = { "生命" = -36, "灵性" = -18, "失控负荷" = 630 }, "pollution" = { "堕落母神" = 3 } }] }
+
+[[events.choices]]
+text = "放弃这条路线，支付急行转运费，让同行者先走"
+cost = { "cash" = 204 }
+risk = "转运者已催促出发，雷暴仍在扩大。"
+success = { "text" = "转运者带走同行者，你留下现钱并承受体内躁动。雷暴仍封着前路，本来近在眼前的目的地被迫推迟。", "effects" = [{ "stats" = { "疲劳" = 10 }, "pollution" = { "堕落母神" = 1 } }] }
+
+[[events]]
+id = "chaos-primogenitor-2-use"
+title = "围攻支柱"
+text = "敌对天使试图以连续神性攻击封住你，想借此夺走被你护送的人。现实阻碍着每次攻击，附近器物又开始回应你初触万物有灵的权柄。"
+category = "行动"
+pathway = "chaos-primogenitor"
+sequence = 2
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 2, "abilities_any" = ["混沌原胎：至高者"] }
+cooldown_days = 3
+
+[[events.choices]]
+text = "以现实承受攻击并引发反噬，利用器物新生的回应带护送者脱围"
+cost = {  }
+risk = "对方已开始把攻击转向你身后的人，封印也在移动。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 79 }
+success = { "text" = "攻击者遭现实反噬，动作受到限制。器物的回应使封锁出现空隙，你带人脱离围攻，留下的敌袭也极难真正伤及你的存在。", "effects" = [{ "stats" = { "现金" = 0, "失控负荷" = 175 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "你依然抵住针对自身的攻击，护送路线却被对手打乱。神性对抗消耗灵性，回应的杂音深入思想，你必须放弃本次交付的报酬。", "effects" = [{ "stats" = { "灵性" = -20, "失控负荷" = 695 }, "pollution" = { "堕落母神" = 3 } }] }
+
+[[events.choices]]
+text = "以放弃护送报酬为代价，让同行的接应者分散撤离"
+cost = { "cash" = 228 }
+risk = "同伴望向分岔口，原定交付已经来不及。"
+success = { "text" = "接应者带人拆散队形离去，你舍下预付保证金牵住敌方视线。现实仍护着你的存在，原定的交付却已经失败。", "effects" = [{ "stats" = { "疲劳" = 11 }, "pollution" = { "堕落母神" = 1 } }] }
+
+[[events]]
+id = "chaos-primogenitor-1-use"
+title = "生命与人格之间"
+text = "一名刚死去的同伴被带回，追击他的敌人也已经逼近。你能给予同伴生命、收回敌人的生命，也能创造一个更服从的新人格填进熟悉的躯壳。"
+category = "行动"
+pathway = "chaos-primogenitor"
+sequence = 1
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 1, "abilities_any" = ["混沌原胎：树神"] }
+cooldown_days = 3
+
+[[events.choices]]
+text = "先收回逼近敌人的生命，再应对残留干扰，尝试让同伴真正复活"
+cost = {  }
+risk = "死亡的残留与敌方神性纠缠，真正复活的时间窗口正在缩短。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 84 }
+success = { "text" = "追击者在生命被收回的瞬间倒下，你将力量转向同伴。复活条件在这次施为中得以满足，熟悉的人重新呼吸；你扶他起身，听见他用原来的语气抱怨疼痛。", "effects" = [{ "stats" = { "现金" = 0, "失控负荷" = 190 }, "pollution" = { "堕落母神" = 2 } }] }
+failure = { "text" = "敌人以神性抵住生命收回，残留干扰也拖住了复活。你付出巨大灵性却未能带回同伴，力量中的母神回响仍催促你用一个替代人格填补失去。", "effects" = [{ "stats" = { "灵性" = -22, "失控负荷" = 760 }, "pollution" = { "堕落母神" = 3 } }] }
+
+[[events.choices]]
+text = "留下财物拖延追兵，护送遗体撤退，承担复活时机流逝"
+cost = { "cash" = 252 }
+risk = "复活的时间窗口正随着撤退继续缩短。"
+success = { "text" = "追兵停步搜取财物，你带着遗体撤离。每一步都离危险更远，也让真正复活的机会继续流失。", "effects" = [{ "stats" = { "疲劳" = 12 }, "pollution" = { "堕落母神" = 1 } }] }
+
+[[events]]
+id = "chaos-primogenitor-0-use"
+title = "赋灵的三条去路"
+text = "短暂授予仍在维持。你正面对一场神性冲突：敌人的攻击、困住幸存者的封锁和遍地危险余波，都可被万物有灵的权柄触及。母神的意志与新生之灵正在同时回应你。"
+category = "行动"
+pathway = "chaos-primogenitor"
+sequence = 0
+condition = { "boons" = ["chaos-primogenitor"], "boon_level_at_most" = 0, "abilities_any" = ["混沌原胎：混沌原胎"] }
+cooldown_days = 3
+
+[[events.choices]]
+text = "把权柄投向正在逼近的攻击"
+risk = "攻击将触及身体，赋灵后的敌意仍需应对。"
+success = { "text" = "你把注意集中在来袭神性上，攻击的内部开始出现一个新的声音。", "next_event" = "chaos-primogenitor-0-p1" }
+
+[[events.choices]]
+text = "将封锁赋灵，为受困者开路"
+risk = "封锁背后的神性仍在争夺主导。"
+success = { "text" = "你向封锁伸出手，冰冷的神性中开始有了自己的回应。", "next_event" = "chaos-primogenitor-0-p2" }
+
+[[events.choices]]
+text = "赋灵阻路之物，带幸存者穿过余波"
+risk = "万物的低语正在覆盖你的思绪。"
+success = { "text" = "碎石、墙壁和余留攻击一起微动，归路正在万物的呼声里显现。", "next_event" = "chaos-primogenitor-0-p3" }
+
+[[events]]
+id = "chaos-primogenitor-entry"
+title = "月光下的许诺"
+text = "南大陆的一处落脚点里，一名自称来自玫瑰学派原初之月派的人找到你。他知道你缺钱，也看过伤者如何向力量求救。他愿意传授指向堕落母神的尊名与祈祷方式，声称恶棍的体魄足以让你改掉受欺负的生活。"
+category = "机遇"
+locations = ["south-continent"]
+condition = { "heat_max" = 35, "flags_none" = ["chaos-primogenitor-听过尊名"], "none_of" = [{ "abilities_any" = ["混沌原胎：恶棍"] }] }
+cooldown_days = 21
+
+[[events.choices]]
+text = "付出介绍费，听完尊名与受赐风险，记下恶棍的祈祷规程"
+cost = { "cash" = 24 }
+risk = "他的祷词让伤口发痒，门外的人始终留意教会巡查的方向。"
+success = { "text" = "你记住了祈祷指向与所请求的力量。对方解释，恩赐来自母神，力量也携带祂的意志，回应失控可能使人畸变或死亡。恶棍规程进入你的笔记，而那段尊名已在脑中留下回声。", "effects" = [{ "knowledge" = { "chaos-primogenitor-9" = "完整未鉴定" }, "set_flags" = ["chaos-primogenitor-听过尊名"], "pollution" = { "堕落母神" = 1 }, "faction_trust" = { "faction-rose-primordial-moon" = 20 } }] }
+
+[[events.choices]]
+text = "离开落脚点，舍下今晚已经付过钱的床位"
+cost = { "cash" = 18 }
+risk = "门口那人一直盯着你的脸，介绍人的话还没有说完。"
+success = { "text" = "你避开盯着房门的人，重新花钱找了一处住处。原先的床位和介绍一并放弃，明天仍要用普通人的办法谋生。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+
+# 神降学派入口沿用世界势力的1352年后时代门控；具体接触属于未具名玩法遭遇。
+[[events]]
+id = "chaos-primogenitor-entry-descent"
+title = "诊所外的另一个答案"
+text = "一名病人被抬出诊所后，门外的陌生人递来另一种许诺：神降学派愿意介绍能够赐予生命与邪术的母神。他说求取恩赐从祈祷开始，向你展示了恶棍层级的名字。"
+category = "机遇"
+condition = { "date_from" = "1352-01-01", "locations" = ["trier"], "heat_max" = 30, "flags_none" = ["chaos-primogenitor-听过尊名"], "none_of" = [{ "abilities_any" = ["混沌原胎：恶棍"] }] }
+cooldown_days = 21
+
+[[events.choices]]
+text = "在巡查折返前听完介绍，辨认尊名的指向并抄下规程"
+risk = "陌生人忽然压低了声音，街角出现了正神教会的徽记。"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 42 }
+success = { "text" = "你把关于恶棍的祈祷规程记下，也听清了那位母神的指向。对方留下日后联系的说法便消失在人群里；知识带来的刺痛直到夜间仍未退去。", "effects" = [{ "knowledge" = { "chaos-primogenitor-9" = "完整未鉴定" }, "set_flags" = ["chaos-primogenitor-听过尊名"], "pollution" = { "堕落母神" = 2 }, "faction_trust" = { "faction-divine-descent-school" = 20 }, "heat" = 3 }] }
+failure = { "text" = "你还没记全祷词，巡查便已到来。介绍人扔下你离开，你在盘问中留下姓名，脑中只残存一段令人头痛的回声。", "effects" = [{ "stats" = { "灵性" = -5, "失控负荷" = 100 }, "pollution" = { "堕落母神" = 1 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "扶病人去另一家诊所，把那份介绍留在街角"
+cost = { "cash" = 12 }
+risk = "介绍人已收起纸张，巡查正向这边走来。"
+success = { "text" = "你付出车钱扶走病人，再回头时街角已空。新的力量线索就此错过，病人能否得救还要看下一位医生。", "effects" = [{ "stats" = { "疲劳" = 4 } }] }
+
+[[events]]
+id = "chaos-primogenitor-guidance"
+title = "向更深处祈求"
+text = "你通过黑市中间人或崇奉母神的组织的联系提出进一步祈祷的请求。递来的消息只讲清下一层名称、能力与母神的指向；专属祭品和仪式仍无记载。你可以取得请求这层力量的规程，是否得到回应将留待真正祈祷。"
+category = "机遇"
+condition = { "boons" = ["chaos-primogenitor"], "abilities_any" = ["混沌原胎：恶棍"], "any_of" = [{ "locations" = ["trier"] }, { "faction" = "faction-rose-primordial-moon", "faction_trust_min" = 20, "locations" = ["south-continent"] }, { "faction" = "faction-divine-descent-school", "faction_trust_min" = 20, "date_from" = "1352-01-01" }, { "faction" = "faction-night-strolling-society", "faction_trust_min" = 20, "date_from" = "1352-01-01" }] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "把体魄之外的路指向园丁，取得关于药剂与植物灵的祈祷线索"
+requires = { "abilities_any" = ["混沌原胎：恶棍"], "none_of" = [{ "abilities_any" = ["混沌原胎：园丁"] }] }
+cost = { "cash" = 120 }
+risk = "传话人收起钱之前，已把你的面貌细看了一遍。"
+success = { "text" = "消息介绍了以植物知识与药剂求生的下一层，你也看到治愈旁边并列着毒素的名字。", "effects" = [{ "knowledge" = { "chaos-primogenitor-8" = "完整未鉴定" }, "pollution" = { "堕落母神" = 1 }, "stats" = { "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "询问抽取生命施法的邪术师，接下这份危险规程"
+requires = { "abilities_any" = ["混沌原胎：园丁"], "none_of" = [{ "abilities_any" = ["混沌原胎：邪术师"] }] }
+cost = { "cash" = 240 }
+risk = "邪术的名字让掌心刺痛，传话人仍在继续低语。"
+success = { "text" = "邪言、血灵与生命燃烧被逐项说明，费用交清后，那些词已比想象更接近自己的身体。", "effects" = [{ "knowledge" = { "chaos-primogenitor-7" = "完整未鉴定" }, "pollution" = { "堕落母神" = 1 }, "stats" = { "失控负荷" = 75 } }] }
+
+[[events.choices]]
+text = "请求播种者的规程，了解赐予生命与联络种子"
+requires = { "abilities_any" = ["混沌原胎：邪术师"], "none_of" = [{ "abilities_any" = ["混沌原胎：播种者"] }] }
+cost = { "cash" = 360 }
+risk = "纸面上的祷告仿佛正等你给出回应。"
+success = { "text" = "你听完面向各种生命的繁衍和联络种子的介绍，开始明白每一次联系也会把母神的意志带得更近。", "effects" = [{ "knowledge" = { "chaos-primogenitor-6" = "完整未鉴定" }, "pollution" = { "堕落母神" = 1 }, "stats" = { "失控负荷" = 90 } }] }
+
+[[events.choices]]
+text = "接过女妖的规程，正视雌性变化、嚎叫与重生"
+requires = { "abilities_any" = ["混沌原胎：播种者"], "none_of" = [{ "abilities_any" = ["混沌原胎：女妖"] }] }
+cost = { "cash" = 480 }
+risk = "变化的描述令身体微微发热，街上恰有巡查经过。"
+success = { "text" = "消息明确写出了身体变为雌性和鸟翼飞行，你把对新身体的预期与更强力量的渴望一起带走。", "effects" = [{ "knowledge" = { "chaos-primogenitor-5" = "完整未鉴定" }, "pollution" = { "堕落母神" = 2 }, "stats" = { "失控负荷" = 105 } }] }
+
+[[events.choices]]
+text = "追问夫人的规程，了解彼岸、生死与杨枝甘露"
+requires = { "abilities_any" = ["混沌原胎：女妖"], "none_of" = [{ "abilities_any" = ["混沌原胎：夫人"] }] }
+cost = { "cash" = 600 }
+risk = "谈到彼岸时，房间里的影子短暂失了方向。"
+success = { "text" = "彼岸与复活的诱惑进入你的思考，传来的消息也列出了高等邪恶生物在这份力量中的位置。", "effects" = [{ "knowledge" = { "chaos-primogenitor-4" = "完整未鉴定" }, "pollution" = { "堕落母神" = 2 }, "stats" = { "失控负荷" = 120 } }] }
+
+[[events.choices]]
+text = "承接关于孕神者的消息，辨认孕育与短暂神性的关系"
+requires = { "abilities_any" = ["混沌原胎：夫人"], "none_of" = [{ "abilities_any" = ["混沌原胎：孕神者"] }] }
+cost = { "cash" = 720 }
+risk = "你自己的脉搏突然跟着低语加快。"
+success = { "text" = "你记住了孕育神灵而存活的层名，也听清胎中存在会决定反馈的位格。更高处的召唤使腹中生出一阵陌生感。", "effects" = [{ "knowledge" = { "chaos-primogenitor-3" = "完整未鉴定" }, "pollution" = { "堕落母神" = 2 }, "stats" = { "失控负荷" = 135 } }] }
+
+[[events.choices]]
+text = "取得至高者规程，了解现实庇护和攻击反噬"
+requires = { "abilities_any" = ["混沌原胎：孕神者"], "none_of" = [{ "abilities_any" = ["混沌原胎：至高者"] }] }
+cost = { "cash" = 840 }
+risk = "现实的称谓在耳中反复，近乎盖过眼前人声。"
+success = { "text" = "消息把破损之柱与现实权柄联系起来。你开始想象几乎无法被杀死的存在，也感到力量中的母神意志更加鲜明。", "effects" = [{ "knowledge" = { "chaos-primogenitor-2" = "完整未鉴定" }, "pollution" = { "堕落母神" = 3 }, "stats" = { "失控负荷" = 150 } }] }
+
+[[events.choices]]
+text = "询问树神的规程，把复活前提和人格创造一同记下"
+requires = { "abilities_any" = ["混沌原胎：至高者"], "none_of" = [{ "abilities_any" = ["混沌原胎：树神"] }] }
+cost = { "cash" = 960 }
+risk = "复活与人格的字句让你想起已经离去的人。"
+success = { "text" = "树神与谷神两个名字被说明，真正复活的条件和时间限制也被提醒；具体数值仍无记录，生命与人格的诱惑却已足够清晰。", "effects" = [{ "knowledge" = { "chaos-primogenitor-1" = "完整未鉴定" }, "pollution" = { "堕落母神" = 3 }, "stats" = { "失控负荷" = 165 } }] }
+
+[[events.choices]]
+text = "取得混沌原胎规程，准备向母神请求短暂的零层力量"
+requires = { "abilities_any" = ["混沌原胎：树神"], "none_of" = [{ "abilities_any" = ["混沌原胎：混沌原胎"] }] }
+cost = { "cash" = 1080 }
+risk = "那份指向令万物仿佛都在安静地等待。"
+success = { "text" = "你得知原罪、原胎象征与万物有灵。规程写明序列零短暂授予，届时按实际期限回落；真正的请求仍须面对母神的回应。", "effects" = [{ "knowledge" = { "chaos-primogenitor-0" = "完整未鉴定" }, "pollution" = { "堕落母神" = 3 }, "stats" = { "失控负荷" = 180 } }] }
+
+[[events.choices]]
+text = "留下消息，暂把钱用于安置当前生活"
+risk = "中间人准备离开，这次直接接触即将结束。"
+success = { "text" = "你没有接下更深的祈祷线索，现钱也仍留在手里。力量中的低语催促再考虑一次，你花了很久才重新听见窗外的车声。", "effects" = [{ "stats" = { "疲劳" = 5 } }] }
+
+# 背离事件依正文第36、37、87、875章设计；间隔只是本次追捕经过，未设置周期性服从任务。
+[[events]]
+id = "chaos-primogenitor-defiance"
+title = "祭台边仍活着的人"
+text = "一次与母神信徒的接触中，你发现他们准备将一名活人交上祭台。带头者愿意付你一笔钱，请你用现有力量看守出口。被捆的人认出你曾帮助过伤者，喊出了你的名字。"
+category = "危险"
+condition = { "boons" = ["chaos-primogenitor"], "abilities_any" = ["混沌原胎：恶棍"], "flags_none" = ["chaos-primogenitor-中断献祭", "chaos-primogenitor-持续背离"] }
+cooldown_days = 30
+
+[[events.choices]]
+text = "切断看守的配合，抢在仪式继续前带走被捆者"
+cost = { "spirituality" = 4 }
+risk = "信徒握紧武器，体内的恩赐也随那声求救而发冷。"
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 52 }
+success = { "text" = "你把人带离祭台，信徒在身后呼喊你背弃了母神。此次献祭被中断，获救者仍需要躲藏；力量中熟悉的亲近感却正在褪去。", "effects" = [{ "set_flags" = ["chaos-primogenitor-中断献祭"], "faction_trust" = { "faction-rose-primordial-moon" = -15 }, "stats" = { "人性" = 3, "失控负荷" = 160 }, "heat" = 8, "schedule_event" = "chaos-primogenitor-defiance-again", "schedule_delay" = 14 }] }
+failure = { "text" = "看守截住了你，被捆者没能穿过出口。你受伤逃出，信徒已将这次反抗传给同伙，胸中的恩赐回声也变得冰冷。", "effects" = [{ "stats" = { "生命" = -22, "灵性" = -8, "失控负荷" = 320 }, "faction_trust" = { "faction-rose-primordial-moon" = -20 }, "heat" = 12 }] }
+
+[[events.choices]]
+text = "收下报酬守住出口，把呼喊交给祭台上的祷词"
+risk = "被捆者正在挣扎，体内的力量却随着你的服从变得亲近。"
+success = { "text" = "仪式在你的看守下继续，报酬如约交到手里。那个人的声音消失后，你仍能想起他怎样喊你，却越来越愿意以母神的需要解释这一切。", "effects" = [{ "stats" = { "现金" = 480, "人性" = -7, "沉溺" = 10, "失控负荷" = 260 }, "pollution" = { "堕落母神" = 4 }, "faction_trust" = { "faction-rose-primordial-moon" = 10 } }] }
+
+[[events]]
+id = "chaos-primogenitor-defiance-again"
+title = "藏身处的新来客"
+text = "自从你破坏献祭，追索便一直没有停下。如今信徒找到了获救者的藏身线索，提出一笔更高的报酬：只要交出准确位置，先前的冲突可以就此结束。你体内的力量对这一要求显出迫切的回应。"
+category = "链"
+condition = { "boons" = ["chaos-primogenitor"], "abilities_any" = ["混沌原胎：恶棍"], "flags_all" = ["chaos-primogenitor-中断献祭"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "花钱安排转移，公开拒绝再把人交回祭台"
+cost = { "cash" = 120 }
+risk = "恩赐中的亲近正在消退，信徒声称母神会亲自取回祂的赐予。"
+success = { "text" = "获救者被送上离开的车，你向来人明确表示拒绝。持续的背离终于使体内回应骤然冷下去，母神正在收回自己的力量。", "effects" = [{ "set_flags" = ["chaos-primogenitor-持续背离"], "faction_trust" = { "faction-rose-primordial-moon" = -25 }, "stats" = { "人性" = 3 } }], "next_event" = "chaos-primogenitor-revoked" }
+
+[[events.choices]]
+text = "交出藏身位置，接受报酬与重新接纳"
+risk = "追索者已准备好出发，交出位置就会把获救者重新送入危险。"
+success = { "text" = "位置被记下，现金放到你掌心。体内的亲近感有所恢复，你却开始避开那个人曾躲藏的街道，母神的声音替你解释了这次反复。", "effects" = [{ "clear_flags" = ["chaos-primogenitor-中断献祭"], "stats" = { "现金" = 720, "人性" = -8, "沉溺" = 12 }, "pollution" = { "堕落母神" = 5 }, "faction_trust" = { "faction-rose-primordial-moon" = 10 } }] }
+
+[[events]]
+id = "chaos-primogenitor-revoked"
+title = "母神取回的力量"
+text = "在你持续毁弃献祭安排、拒绝交回获救者之后，堕落母神的意志抽回了恩赐。身体仍留着受改造的痛楚，熟悉的超凡回应却正在一层层消失。门外的追索者已经察觉变化。"
+category = "强制"
+condition = { "boons" = ["chaos-primogenitor"], "abilities_any" = ["混沌原胎：恶棍"], "flags_all" = ["chaos-primogenitor-持续背离"] }
+cooldown_days = 1
+
+[[events.choices]]
+text = "撑住自己的记忆，付钱请熟人带你避开追索"
+cost = { "cash" = 72 }
+risk = "力量正在退去，门外的脚步没有停止。"
+success = { "text" = "你靠记得为什么救人撑过眩晕，随后从后门转移。母神收回了混沌原胎恩赐，旧有污染和承受改造的痕迹仍跟着你；从此刻起，你必须重新安排生存的办法。", "effects" = [{ "revoke_boons" = ["chaos-primogenitor"], "stats" = { "生命" = -12, "灵性" = -10, "失控负荷" = 220, "人性" = 2 }, "clear_flags" = ["chaos-primogenitor-中断献祭", "chaos-primogenitor-持续背离"], "set_flags" = ["chaos-primogenitor-经历收回"] }] }
+
+[[events.choices]]
+text = "省下现钱，在力量抽离时独自冲出追索"
+risk = "你习惯倚仗的力量正在消失，街口的人已举起武器。"
+success = { "text" = "你按旧习惯发力，却只得到失去回应的痛。靠着血肉冲出街口后，钱还在身上，伤势和暴露的行踪也都留下；母神已经完整收回这份恩赐。", "effects" = [{ "revoke_boons" = ["chaos-primogenitor"], "stats" = { "生命" = -28, "灵性" = -12, "失控负荷" = 360 }, "heat" = 15, "clear_flags" = ["chaos-primogenitor-中断献祭", "chaos-primogenitor-持续背离"], "set_flags" = ["chaos-primogenitor-经历收回"] }] }
+
+[[events]]
+id = "chaos-primogenitor-1-use-mind"
+title = "另一种回答"
+text = "一名掌握敌人藏身处的俘虏坐在你面前，灵体里还残留着敌方天使的保护。他要求现金与自由才肯开口。你可以创造愿意交谈的新人格，让秘密从另一种声音里流出来。"
+category = "行动"
+pathway = "chaos-primogenitor"
+sequence = 1
+condition = { boons = ["chaos-primogenitor"], boon_level_at_most = 1, abilities_any = ["混沌原胎：树神"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "潜移默化重塑心智，创造愿意交谈的人格，再询问藏身处"
+cost = {}
+check = { main = "意志", sub = "察觉", difficulty = 86 }
+risk = "俘虏眼中偶尔闪过陌生神性，像有谁正在替他凝视你。"
+success = { text = "新的语气从同一张嘴里出现，敌人的藏身线索被逐一说出。你留下仍会延续的心智侵蚀，取得了秘密，也感到替别人决定人格的欲望正在改变自己。", effects = [{ clues = ["从俘虏的新生人格得到敌方藏身处线索"], stats = { "失控负荷" = 240, "沉溺" = 4 }, pollution = { "堕落母神" = 3 } }] }
+failure = { text = "敌方神性干扰了人格的形成，断裂的记忆与陌生意志沿接触反冲。你收回力量时已失去这次问话的机会，自己的思绪也不断重复俘虏的声线。", effects = [{ stats = { "灵性" = -24, "失控负荷" = 800 }, pollution = { "堕落母神" = 5 } }] }
+
+[[events.choices]]
+text = "支付他开出的价钱，换取口供后放人"
+cost = { cash = 480 }
+check = { main = "交涉", sub = "察觉", difficulty = 78 }
+risk = "他回答得很快，却总在关键方向上停顿。"
+success = { text = "俘虏拿走现款，说出一条可供追查的路线后离开。你得到的是一份需要实地追索的口供，原本可以留下的控制也随释放而放弃。", effects = [{ clues = ["付费换得俘虏提供的敌方活动路线"], stats = { "疲劳" = 5 } }] }
+failure = { text = "俘虏带着钱离开，你赶到所说地点时才发现只是空屋。敌人已从这次释放中得知你在追问，耗掉的钱与暴露的意图都收不回来。", effects = [{ heat = 12, stats = { "疲劳" = 10, "失控负荷" = 180 } }] }
