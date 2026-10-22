@@ -88,6 +88,7 @@ def build_kit() -> Kit:
             acting,
             control,
             AnchorCalculator(config),
+            abilities,
         ),
     )
 

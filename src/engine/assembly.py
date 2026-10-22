@@ -102,7 +102,15 @@ class Engine:
                 content, conditions, checks, effects, acting, control
             ),
             days=DaySettler(
-                content, config, calendar, derived, effects, acting, control, anchors
+                content,
+                config,
+                calendar,
+                derived,
+                effects,
+                acting,
+                control,
+                anchors,
+                abilities,
             ),
             projects=projects,
             market=market,

@@ -38,12 +38,17 @@ class Evidence(enum.StrEnum):
     SUPPORTED = "资料支持"
 
 
+UNLIMITED_REVIVALS = -1
+
+
 @dataclass(frozen=True, slots=True)
 class Ability:
     """一项具名能力。
 
     permissions 是开放选项与行动变体所引用的许可标签；check_bonus 的键为
-    行为标签或属性名；derived 的键为派生量名，值为加值。
+    行为标签或属性名；derived 的键为派生量名，值为加值（“寿命”表示寿命至少
+    达到的年岁）。revivals 为原著复活能力的可用次数，UNLIMITED_REVIVALS 表示
+    原著条件尚存时不限次数。
     """
 
     id: str
@@ -58,6 +63,7 @@ class Ability:
     spirituality_cost: int = 0
     cooldown_days: int = 0
     limits: str = ""
+    revivals: int = 0
 
 
 @dataclass(frozen=True, slots=True)

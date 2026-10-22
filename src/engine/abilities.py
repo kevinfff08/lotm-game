@@ -5,7 +5,7 @@ from schemas.behavior import Rank
 from schemas.character import CharacterState
 from schemas.character_parts import BOON_ACTIVE
 from schemas.config import GameConfig
-from schemas.pathways import Ability
+from schemas.pathways import UNLIMITED_REVIVALS, Ability
 
 
 class AbilityRegistry:
@@ -75,6 +75,24 @@ class AbilityRegistry:
         return sum(
             ability.derived.get(quantity, 0) for ability in self.owned(character)
         )
+
+    def highest(self, character: CharacterState, quantity: str) -> int:
+        """某派生量在已有能力中的最高值（用于“至少达到”的量，如寿命）。"""
+        return max(
+            (ability.derived.get(quantity, 0) for ability in self.owned(character)),
+            default=0,
+        )
+
+    def revival(
+        self, character: CharacterState, used: dict[str, int]
+    ) -> Ability | None:
+        """尚有可用次数的原著复活能力；used 记录各能力已用次数。"""
+        for ability in self.owned(character):
+            limit = ability.revivals
+            if limit == UNLIMITED_REVIVALS or used.get(ability.id, 0) < limit:
+                if limit != 0:
+                    return ability
+        return None
 
     def protection(self, character: CharacterState) -> int:
         """能力提供的最高晋升保护值（同类取最高）。"""
