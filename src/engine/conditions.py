@@ -111,6 +111,26 @@ class ConditionEvaluator:
             self._abilities.permissions(character) & set(condition.abilities_any)
         ):
             yield f"需要能力：{'、'.join(condition.abilities_any)}"
+        lacking = set(condition.abilities_all) - self._abilities.permissions(character)
+        if lacking:
+            yield f"还需要能力：{'、'.join(sorted(lacking))}"
+        if condition.digestion_min is not None and (
+            self._current_digestion(character) < condition.digestion_min
+        ):
+            yield "当前魔药尚未消化到所需程度"
+
+    @staticmethod
+    def _current_digestion(character: CharacterState) -> int:
+        """当前序列特性的消化进度；凡人或没有对应份额时为零。"""
+        return max(
+            (
+                portion.progress
+                for portion in character.absorbed
+                if portion.pathway == character.pathway
+                and portion.sequence == character.sequence
+            ),
+            default=0,
+        )
 
     def _possession_failures(
         self, condition: Condition, character: CharacterState

@@ -344,7 +344,7 @@ class ContentValidator:
         for flag in condition.flags_all:
             if flag not in self._produced_flags:
                 self._fail(f"{where} 要求的标记「{flag}」没有任何内容能设置")
-        for permission in condition.abilities_any:
+        for permission in (*condition.abilities_any, *condition.abilities_all):
             if permission not in self._permissions:
                 self._fail(f"{where} 要求的能力许可「{permission}」没有任何能力提供")
         for credential in condition.credentials_all:
