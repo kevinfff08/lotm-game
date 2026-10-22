@@ -4,12 +4,14 @@ from dataclasses import replace
 from pathlib import Path
 
 from content.library import ContentLibrary
+from engine.abilities import REVIVAL_USED
 from engine.assembly import Engine
-from engine.daycycle import DEATH_INJURY
+from engine.daycycle import DEATH_INJURY, DayContext
 from engine.genesis import LifeFactory, LifeSetup
 from foundation.typed_toml import TypedTomlReader
-from schemas.character_parts import Absorbed
+from schemas.character_parts import Absorbed, Potion
 from schemas.config import GameConfig
+from schemas.projects import ProjectCategory, ProjectTemplate, Stage
 from schemas.stats import Attribute
 from schemas.world_state import RunState
 from tests.fixtures import minimal_content
@@ -74,3 +76,64 @@ def test_loss_of_control_and_old_age_are_not_revived() -> None:
     for cause in ("彻底失控", "寿终"):
         run.death_cause = cause
         assert not engine.days.revive(run, DEATH_INJURY, [])
+
+
+def test_detached_stage_pauses_personal_days_and_lifespan() -> None:
+    bundle = minimal_content.build()
+    seal = ProjectTemplate(
+        id="seal",
+        name="封存",
+        category=ProjectCategory.RITUAL,
+        description="与现实隔绝",
+        stages=(Stage(name="隔绝", days=3, detached=True),),
+    )
+    bundle = replace(bundle, projects=(*bundle.projects, seal))
+    config = TypedTomlReader().load_file(CONFIG, GameConfig)
+    engine = Engine.build(ContentLibrary([bundle]), config)
+    run = _run(engine)
+    run.character.cash = 0
+    before = engine.days.lifespan_day(run.character)
+    engine.projects.discover(run, "seal")
+    assert not engine.projects.begin(run, "seal")
+    life = run.character.life
+    engine.days.settle(run, DayContext())
+    assert run.character.life == life
+    assert engine.days.lifespan_day(run.character) == before + 1
+
+
+def test_revivals_are_counted_per_pool() -> None:
+    engine = _engine()
+    run = _run(engine)
+    run.character.cooldowns[f"{REVIVAL_USED}a9"] = REVIVALS
+    run.character.life = 0
+    assert not engine.days.revive(run, DEATH_INJURY, [])
+
+
+def test_history_revivals_reset_on_advancement() -> None:
+    bundle = minimal_content.build()
+    seer = bundle.pathways[0]
+    eight = seer.sequence(8)
+    reset = replace(
+        eight.abilities[0],
+        revivals=REVIVALS,
+        revival_pool="历史复活",
+        revival_reset=True,
+    )
+    sequences = tuple(
+        replace(s, abilities=(reset,)) if s.number == 8 else s for s in seer.sequences
+    )
+    bundle = replace(bundle, pathways=(replace(seer, sequences=sequences),))
+    config = TypedTomlReader().load_file(CONFIG, GameConfig)
+    engine = Engine.build(ContentLibrary([bundle]), config)
+    for seed in range(50):
+        run = _run(engine)
+        run.seed = seed
+        run.character.cooldowns[f"{REVIVAL_USED}历史复活"] = REVIVALS
+        potion = Potion(
+            formula="f8", pathway="seer", sequence=8, brewed_day=run.world.day
+        )
+        run.character.potions.append(potion)
+        if engine.advancement.drink(run, potion).success:
+            assert f"{REVIVAL_USED}历史复活" not in run.character.cooldowns
+            return
+    raise AssertionError("低序列服药应当有成功的种子")

@@ -3,7 +3,7 @@
 from dataclasses import dataclass, field
 
 from content.library import ContentLibrary
-from engine.abilities import AbilityRegistry
+from engine.abilities import REVIVAL_USED, AbilityRegistry
 from engine.acting import ActingEvaluator
 from engine.anchors import AnchorCalculator
 from engine.calendar import Calendar
@@ -24,7 +24,7 @@ DEATH_INJURY = "伤病"
 DEATH_MADNESS = "彻底失控"
 APOTHEOSIS_KEY = "成神稳定"
 LIFESPAN_KEY = "寿命"
-REVIVAL_USED = "复生已用："
+DETACHED_KEY = "脱离现实日数"
 
 
 @dataclass(slots=True)
@@ -74,13 +74,18 @@ class DaySettler:
         """结算今天并推进到明天。"""
         summary = DaySummary()
         character = run.character
-        fed = self._living(run, summary)
-        self._recover(character, context, fed)
-        gained = self._acting.natural(run)
-        if gained:
-            summary.notes.append("魔药在体内缓慢沉淀")
-        self._pressure(run, context)
-        self._aging(run, summary)
+        if self.detached(character):
+            character.cooldowns[DETACHED_KEY] = (
+                character.cooldowns.get(DETACHED_KEY, 0) + 1
+            )
+        else:
+            fed = self._living(run, summary)
+            self._recover(character, context, fed)
+            gained = self._acting.natural(run)
+            if gained:
+                summary.notes.append("魔药在体内缓慢沉淀")
+            self._pressure(run, context)
+            self._aging(run, summary)
         self._periodic(run, summary)
         self._potions(run, summary)
         self._judge(run, context, summary)
@@ -162,10 +167,23 @@ class DaySettler:
             summary.notes.append("你的身体正走向最后的衰竭")
 
     def lifespan_day(self, character: CharacterState) -> int:
-        """实际寿终日：出生时的寿命与能力赋予的寿命（至少达到的年岁）取较晚者。"""
+        """实际寿终日：出生时的寿命与能力赋予的寿命（至少达到的年岁）取较晚者，
+        再顺延脱离现实的日数。"""
         years = self._abilities.highest(character, LIFESPAN_KEY)
         extended = self._calendar.add_years(character.birth_day, years) if years else 0
-        return max(character.lifespan_day, extended)
+        detached = character.cooldowns.get(DETACHED_KEY, 0)
+        return max(character.lifespan_day, extended) + detached
+
+    def detached(self, character: CharacterState) -> bool:
+        """角色今天是否处在脱离现实的项目阶段中。"""
+        project_id = character.active_project
+        if project_id is None:
+            return False
+        progress = character.projects.get(project_id)
+        if progress is None:
+            return False
+        stages = self._content.projects[project_id].stages
+        return progress.stage < len(stages) and stages[progress.stage].detached
 
     def _periodic(self, run: RunState, summary: DaySummary) -> None:
         character = run.character
@@ -230,10 +248,11 @@ class DaySettler:
             for key, count in character.cooldowns.items()
             if key.startswith(REVIVAL_USED)
         }
-        ability = self._abilities.revival(character, used)
-        if ability is None:
+        found = self._abilities.revival(character, used)
+        if found is None:
             return False
-        key = f"{REVIVAL_USED}{ability.id}"
+        ability, pool = found
+        key = f"{REVIVAL_USED}{pool}"
         character.cooldowns[key] = character.cooldowns.get(key, 0) + 1
         life_max = self._derived.life_max(character)
         character.life = max(life_max * living.revival_life_percent // PERCENT, 1)

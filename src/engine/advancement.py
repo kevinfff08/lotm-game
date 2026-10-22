@@ -3,7 +3,7 @@
 from dataclasses import dataclass, field
 
 from content.library import ContentLibrary
-from engine.abilities import AbilityRegistry
+from engine.abilities import REVIVAL_USED, AbilityRegistry, revival_pool
 from engine.acting import ActingEvaluator
 from engine.control import ControlSystem
 from engine.derived import DerivedStats
@@ -217,6 +217,11 @@ class AdvancementSystem:
         character.pathway = potion.pathway
         character.sequence = potion.sequence
         character.history.append(f"{potion.pathway}:{potion.sequence}")
+        for ability in self._content.sequence(
+            potion.pathway, potion.sequence
+        ).abilities:
+            if ability.revival_reset:
+                character.cooldowns.pop(f"{REVIVAL_USED}{revival_pool(ability)}", None)
         for source, value in potion.pollution.items():
             character.pollution[source] = character.pollution.get(source, 0) + value
         if report.pollution:

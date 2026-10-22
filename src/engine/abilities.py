@@ -7,6 +7,8 @@ from schemas.character_parts import BOON_ACTIVE
 from schemas.config import GameConfig
 from schemas.pathways import UNLIMITED_REVIVALS, Ability
 
+REVIVAL_USED = "复生已用："
+
 
 class AbilityRegistry:
     """查询角色拥有的能力、许可、检定修正、派生加值与保护值。"""
@@ -85,13 +87,16 @@ class AbilityRegistry:
 
     def revival(
         self, character: CharacterState, used: dict[str, int]
-    ) -> Ability | None:
-        """尚有可用次数的原著复活能力；used 记录各能力已用次数。"""
+    ) -> tuple[Ability, str] | None:
+        """尚有可用次数的原著复活能力及其复活池；used 记录各复活池已用次数。"""
+        pools: dict[str, list[Ability]] = {}
         for ability in self.owned(character):
-            limit = ability.revivals
-            if limit == UNLIMITED_REVIVALS or used.get(ability.id, 0) < limit:
-                if limit != 0:
-                    return ability
+            if ability.revivals != 0:
+                pools.setdefault(revival_pool(ability), []).append(ability)
+        for pool, members in pools.items():
+            limits = [a.revivals for a in members]
+            if UNLIMITED_REVIVALS in limits or used.get(pool, 0) < max(limits):
+                return members[0], pool
         return None
 
     def protection(self, character: CharacterState) -> int:
@@ -103,3 +108,8 @@ class AbilityRegistry:
         if character.pathway is None or character.sequence is None:
             return Rank.MORTAL
         return self._content.sequence(character.pathway, character.sequence).rank
+
+
+def revival_pool(ability: Ability) -> str:
+    """能力所属的复活池；未指定时各自独立。"""
+    return ability.revival_pool or ability.id
