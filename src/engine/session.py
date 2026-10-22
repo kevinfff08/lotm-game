@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from engine.assembly import Engine
 from engine.catalog import ActionCatalog, ActionId, ActionOption
 from engine.control import Relief
-from engine.daycycle import DayContext
+from engine.daycycle import DEATH_INJURY, DayContext
 from engine.market import Offer
 from engine.resolution import ChoiceOutcome, ChoiceView
 from schemas.character import LifeStatus
@@ -432,6 +432,10 @@ class GameSession:
     def _check_end(self, report: StepReport) -> bool:
         run = self._run
         if run.character.status is not LifeStatus.ENDED and run.death_cause is None:
+            return False
+        if run.character.status is not LifeStatus.ENDED and self._engine.days.revive(
+            run, DEATH_INJURY, report.notes
+        ):
             return False
         run.character.status = LifeStatus.ENDED
         ending = self._engine.endings.ending(run)

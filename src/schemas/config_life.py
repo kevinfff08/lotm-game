@@ -34,6 +34,9 @@ class LivingConfig:
     aging_life_max_loss: int
     aging_life_max_floor: int
     exhaustion_days: int
+    revival_life_percent: int
+    revival_load: int
+    revival_exempt_causes: tuple[str, ...]
     mortal_training_cap: int
     beyonder_training_cap: int
     training_days_per_point: int
