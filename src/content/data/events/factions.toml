@@ -10279,3 +10279,235 @@ success = { "text" = "你查明有人借骰子恐吓病人，将经过交给执�
 check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 60 }
 failure = { "text" = "你追问得太急，惊恐的人群将你推倒，异常又在耳边炸响；这次安置失败，报酬被转给了接手者。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-fool-church" = -5 }, "pollution" = { "异常窥视" = 3 } }] }
 risk = "同屋的人已经开始互相怀疑"
+
+[[events]]
+id = "evt-factions-evernight-infiltrate-aurora"
+title = "灯下递来的名片"
+text = "一名聚会主持者在教堂外拦住你。他说值夜者的封印物骗不了“真正的造物主”，只要你愿意，今晚的布道会给你留一个座位，也给你看值夜者档案里没有的东西。"
+category = "关系"
+locations = ["tingen", "backlund"]
+condition = { "faction" = "faction-evernight", "faction_rank_min" = 1, "none_of" = [{ "faction" = "faction-aurora", "faction_rank_min" = 1 }], "flags_none" = ["势务：evernight：敌对", "势务：aurora：敌对"] }
+weight = 12
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "接下邀请，以另一个名字坐进布道人群"
+facts = [{ "tags" = ["伪装", "欺骗"], "cluster" = "接下邀请，以另一个名字坐进布道人群", "scale" = "个人", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "你在人群里学会了他们的手势与祷词，极光会把你记作新入会的兄弟；口袋里的值夜者徽章始终没被翻出来。", "effects" = [{ "join_faction" = "faction-aurora", "faction_trust" = { "faction-aurora" = 20 }, "set_flags" = ["秘密成员：aurora"], "stats" = { "失控负荷" = 20 } }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 70 }
+failure = { "text" = "祷词念到一半，邻座的人盯住你袖口的银线。你被推出后门，一路有人尾随，回到教堂时队长已经听说你去过哪里。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 30 }, "faction_trust" = { "faction-evernight" = -15, "faction-aurora" = -20 }, "heat" = 20 }] }
+risk = "布道厅里低沉的赞美声让你的灵性一阵阵发紧"
+
+[[events.choices]]
+text = "把名片交给队长，说明对方的接头方式"
+facts = [{ "tags" = ["揭露"], "cluster" = "把名片交给队长，说明对方的接头方式", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "队长记下接头方式，派人去盯那间聚会所；对方很快知道是谁走漏了消息。", "effects" = [{ "faction_trust" = { "faction-evernight" = 8, "faction-aurora" = -20 } }] }
+
+[[events.choices]]
+text = "把名片扔进壁炉，装作从未见过"
+facts = []
+success = { "text" = "名片烧成了灰，主持者没有再出现；你也错过了看清那群人的机会。", "effects" = [] }
+
+[[events]]
+id = "evt-factions-aurora-infiltrate-evernight"
+title = "教堂里的空职位"
+text = "聚会主持者把一份招募启事推到你面前：值夜者正在招文职。主持者希望你进去，替“造物主”看清那些封印物锁在哪里。"
+category = "关系"
+locations = ["tingen", "backlund"]
+condition = { "faction" = "faction-aurora", "faction_rank_min" = 1, "none_of" = [{ "faction" = "faction-evernight", "faction_rank_min" = 1 }], "flags_none" = ["势务：aurora：敌对", "势务：evernight：敌对"] }
+weight = 12
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "应聘入职，以虔诚信徒的面目进入值夜者"
+facts = [{ "tags" = ["伪装", "欺骗"], "cluster" = "应聘入职，以虔诚信徒的面目进入值夜者", "scale" = "个人", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "你通过了核验，领到黑夜徽章和一份夜班排班表；没有人知道你在另一处还要背诵别的祷词。", "effects" = [{ "join_faction" = "faction-evernight", "faction_trust" = { "faction-evernight" = 20 }, "set_flags" = ["秘密成员：evernight"], "stats" = { "失控负荷" = 20 } }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 72 }
+failure = { "text" = "核验时一名队长要求你当场念诵黑夜祷文，你的停顿太长。你被扣下盘问一夜，极光会也断了与你的联络。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 30 }, "faction_trust" = { "faction-aurora" = -15, "faction-evernight" = -20 }, "heat" = 20 }] }
+risk = "面试的执事翻你履历时停顿了很久"
+
+[[events.choices]]
+text = "向主持者回报：教堂的核验太严，无法进入"
+facts = [{ "tags" = ["揭露"], "cluster" = "向主持者回报：教堂的核验太严，无法进入", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "主持者收回启事，赞许你的谨慎；值夜者那边的执事记住了你的面孔。", "effects" = [{ "faction_trust" = { "faction-aurora" = 8, "faction-evernight" = -20 } }] }
+
+[[events.choices]]
+text = "推说身体不适，拖到招募结束"
+facts = []
+success = { "text" = "招募名额被别人占去，主持者对你的冷淡多了几分怀疑。", "effects" = [] }
+
+[[events]]
+id = "evt-factions-element-dawn-infiltrate-moses"
+title = "北海来客"
+text = "一名自称来自阿瓦隆的学者在旧书店与你搭话。他知道你和要素黎明的关系，却说摩斯苦修会愿意给你一个位置：只要你把两边都看过的书目带过去。"
+category = "关系"
+locations = ["trier"]
+condition = { "faction" = "faction-element-dawn", "faction_rank_min" = 1, "none_of" = [{ "faction" = "faction-moses", "faction_rank_min" = 1 }], "flags_none" = ["势务：element-dawn：敌对", "势务：moses：敌对"] }
+weight = 12
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "以访客学者的身份进入摩斯苦修会"
+facts = [{ "tags" = ["伪装", "欺骗"], "cluster" = "以访客学者的身份进入摩斯苦修会", "scale" = "个人", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "苦修会接纳了你，给你一份进修书单和一个需要守住的誓言；你在两份书目之间来回誊抄。", "effects" = [{ "join_faction" = "faction-moses", "faction_trust" = { "faction-moses" = 20 }, "set_flags" = ["秘密成员：moses"], "stats" = { "失控负荷" = 20 } }] }
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 70 }
+failure = { "text" = "你的笔记里夹着要素黎明的标记，被学者一眼认出。他当场离开，第二天书店老板告诉你，有人打听过你的住处。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 30 }, "faction_trust" = { "faction-element-dawn" = -15, "faction-moses" = -20 }, "heat" = 20 }] }
+risk = "学者谈起要素黎明时，眼神比语气冷得多"
+
+[[events.choices]]
+text = "把学者的来意报告给要素黎明"
+facts = [{ "tags" = ["揭露"], "cluster" = "把学者的来意报告给要素黎明", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "要素黎明记下了这次试探，赞许你的忠诚；苦修会那边把你列入了需要提防的人。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = 8, "faction-moses" = -20 } }] }
+
+[[events.choices]]
+text = "婉拒对方，从此绕开那家书店"
+facts = []
+success = { "text" = "学者没有纠缠，书店里那批罕见抄本也再没机会翻到。", "effects" = [] }
+
+[[events]]
+id = "evt-factions-moses-infiltrate-element-dawn"
+title = "翡翠城的回信"
+text = "一封没有署名的信邀请你去特里尔见一位要素黎明的联络人。信里说，苦修会的誓言束缚不住真正追求知识的人，他们愿意与你交换。"
+category = "关系"
+locations = ["trier"]
+condition = { "faction" = "faction-moses", "faction_rank_min" = 1, "none_of" = [{ "faction" = "faction-element-dawn", "faction_rank_min" = 1 }], "flags_none" = ["势务：moses：敌对", "势务：element-dawn：敌对"] }
+weight = 12
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "赴约，以交换知识为名加入要素黎明"
+facts = [{ "tags" = ["伪装", "欺骗"], "cluster" = "赴约，以交换知识为名加入要素黎明", "scale" = "个人", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "联络人接受了你，你得到一份要素黎明的入会凭记；苦修会的誓言仍在你心里压着。", "effects" = [{ "join_faction" = "faction-element-dawn", "faction_trust" = { "faction-element-dawn" = 20 }, "set_flags" = ["秘密成员：element-dawn"], "stats" = { "失控负荷" = 20 } }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 72 }
+failure = { "text" = "联络人用一个只有苦修会成员才懂的暗语试探你，你下意识回应了。会面不欢而散，两边都开始留意你的去向。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 30 }, "faction_trust" = { "faction-moses" = -15, "faction-element-dawn" = -20 }, "heat" = 20 }] }
+risk = "信纸边缘有一道细小的仪式符号，正对着你的名字"
+
+[[events.choices]]
+text = "把信交给苦修会的上级"
+facts = [{ "tags" = ["揭露"], "cluster" = "把信交给苦修会的上级", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "上级称赞你的坦白，要素黎明那边很快知道是谁交出了信。", "effects" = [{ "faction_trust" = { "faction-moses" = 8, "faction-element-dawn" = -20 } }] }
+
+[[events.choices]]
+text = "烧掉信，不去赴约"
+facts = []
+success = { "text" = "信化成了灰，再没有第二封送来。", "effects" = [] }
+
+[[events]]
+id = "evt-factions-rose-temperance-infiltrate-rose-indulgence"
+title = "夜宴的第二张请柬"
+text = "节制派的晚课刚结束，有人往你口袋里塞了一张请柬：放纵派今晚开宴，酒、香料与毫无节制的欢愉都在等你，只要你愿意换一副面孔出席。"
+category = "关系"
+locations = ["south-continent", "backlund"]
+condition = { "faction" = "faction-rose-temperance", "faction_rank_min" = 1, "none_of" = [{ "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }], "flags_none" = ["势务：rose-temperance：敌对", "势务：rose-indulgence：敌对"] }
+weight = 12
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "戴上面具赴宴，以放纵派新客的身份入席"
+facts = [{ "tags" = ["伪装", "欺骗"], "cluster" = "戴上面具赴宴，以放纵派新客的身份入席", "scale" = "个人", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "你在宴席上被接纳为新客，学会了他们的暗号；回到节制派时，你用尽力气让呼吸重新平稳。", "effects" = [{ "join_faction" = "faction-rose-indulgence", "faction_trust" = { "faction-rose-indulgence" = 20 }, "set_flags" = ["秘密成员：rose-indulgence"], "stats" = { "失控负荷" = 20 } }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 72 }
+failure = { "text" = "酒过三巡，你还是没能放开，有人摘下了你的面具。宾客们的笑声变成了围堵，你翻窗而逃时摔伤了腿。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 30 }, "faction_trust" = { "faction-rose-temperance" = -15, "faction-rose-indulgence" = -20 }, "heat" = 20 }] }
+risk = "请柬上的香味让你的心跳快得不像自己"
+
+[[events.choices]]
+text = "把请柬交给节制派的长者"
+facts = [{ "tags" = ["揭露"], "cluster" = "把请柬交给节制派的长者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "长者烧掉请柬，记下你的克制；放纵派把你划进了需要报复的人。", "effects" = [{ "faction_trust" = { "faction-rose-temperance" = 8, "faction-rose-indulgence" = -20 } }] }
+
+[[events.choices]]
+text = "把请柬丢进水沟，照常回家"
+facts = []
+success = { "text" = "请柬被雨水泡烂，那场夜宴与你无关了。", "effects" = [] }
+
+[[events]]
+id = "evt-factions-rose-indulgence-infiltrate-rose-temperance"
+title = "晚课的空位"
+text = "放纵派的宴主想知道节制派在筹划什么。他递给你一身素色衣服：去晚课坐一个月，学会忍耐，把听到的都带回来。"
+category = "关系"
+locations = ["south-continent", "backlund"]
+condition = { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1, "none_of" = [{ "faction" = "faction-rose-temperance", "faction_rank_min" = 1 }], "flags_none" = ["势务：rose-indulgence：敌对", "势务：rose-temperance：敌对"] }
+weight = 12
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "换上素衣，以忏悔者的身份加入节制派"
+facts = [{ "tags" = ["伪装", "欺骗"], "cluster" = "换上素衣，以忏悔者的身份加入节制派", "scale" = "个人", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "节制派接纳了这名“回头的人”，你在晚课上学着克制；夜里，宴席的诱惑仍一阵阵涌上来。", "effects" = [{ "join_faction" = "faction-rose-temperance", "faction_trust" = { "faction-rose-temperance" = 20 }, "set_flags" = ["秘密成员：rose-temperance"], "stats" = { "失控负荷" = 20 } }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 72 }
+failure = { "text" = "晚课上有人提起宴会的细节，你脸上的笑意没藏住。长者当场把你请出门外，宴主听说后也嫌你无用。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 30 }, "faction_trust" = { "faction-rose-indulgence" = -15, "faction-rose-temperance" = -20 }, "heat" = 20 }] }
+risk = "宴主说“一个月”时笑得像在打赌"
+
+[[events.choices]]
+text = "推掉差事，向宴主表明你只想留在宴席上"
+facts = [{ "tags" = ["揭露"], "cluster" = "推掉差事，向宴主表明你只想留在宴席上", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "宴主收回素衣，没再勉强；节制派那边从此对你多一分防备。", "effects" = [{ "faction_trust" = { "faction-rose-indulgence" = 8, "faction-rose-temperance" = -20 } }] }
+
+[[events.choices]]
+text = "收下衣服，却一次也没去"
+facts = []
+success = { "text" = "衣服压在箱底，宴主渐渐不再找你办事。", "effects" = [] }
+
+[[events]]
+id = "evt-factions-mi9-infiltrate-demoness"
+title = "镜子里的招募"
+text = "上级把一份档案推到你面前：西区有一个魔女教派的据点，需要有人以信徒身份进去。档案最后一页写着，前一个去的人没有回来。"
+category = "关系"
+locations = ["backlund"]
+condition = { "faction" = "faction-mi9", "faction_rank_min" = 1, "none_of" = [{ "faction" = "faction-demoness", "faction_rank_min" = 1 }], "flags_none" = ["势务：mi9：敌对", "势务：demoness：敌对"] }
+weight = 12
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "以信徒的身份接近魔女教派，打入据点"
+facts = [{ "tags" = ["伪装", "欺骗"], "cluster" = "以信徒的身份接近魔女教派，打入据点", "scale" = "个人", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "魔女教派接纳了你，你在镜前立下誓约；军情九处的联络暗号只记在你自己的脑子里。", "effects" = [{ "join_faction" = "faction-demoness", "faction_trust" = { "faction-demoness" = 20 }, "set_flags" = ["秘密成员：demoness"], "stats" = { "失控负荷" = 20 } }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 75 }
+failure = { "text" = "入会仪式上，镜中的倒影比你先做出了动作。你在混乱中逃出据点，镜面碎片划开了手臂，对方已经记住了你的脸。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 30 }, "faction_trust" = { "faction-mi9" = -15, "faction-demoness" = -20 }, "heat" = 20 }] }
+risk = "档案照片上的镜子里，好像有人回头看了你一眼"
+
+[[events.choices]]
+text = "以缺乏经验为由，请求换人执行"
+facts = [{ "tags" = ["揭露"], "cluster" = "以缺乏经验为由，请求换人执行", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "上级把任务交给了别人，档案里多了一行对你的评价；教派那边从未知道你的名字。", "effects" = [{ "faction_trust" = { "faction-mi9" = 8, "faction-demoness" = -20 } }] }
+
+[[events.choices]]
+text = "拖延回复，让档案在桌上放凉"
+facts = []
+success = { "text" = "档案被收回，任务转给了更急于立功的人。", "effects" = [] }
+
+[[events]]
+id = "evt-factions-demoness-infiltrate-mi9"
+title = "西区的招聘告示"
+text = "教派的姐妹交给你一张政府部门的招聘告示：军情九处在招文书。她们想要一双能看见名单的眼睛。"
+category = "关系"
+locations = ["backlund"]
+condition = { "faction" = "faction-demoness", "faction_rank_min" = 1, "none_of" = [{ "faction" = "faction-mi9", "faction_rank_min" = 1 }], "flags_none" = ["势务：demoness：敌对", "势务：mi9：敌对"] }
+weight = 12
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "应聘入职，以文书身份进入军情九处"
+facts = [{ "tags" = ["伪装", "欺骗"], "cluster" = "应聘入职，以文书身份进入军情九处", "scale" = "个人", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "你通过了背景审查，坐进西区的档案室；每天下班前，你都要确认自己没在镜前停留太久。", "effects" = [{ "join_faction" = "faction-mi9", "faction_trust" = { "faction-mi9" = 20 }, "set_flags" = ["秘密成员：mi9"], "stats" = { "失控负荷" = 20 } }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 75 }
+failure = { "text" = "背景审查追到了你的旧住处，审查官在镜面上发现了不该有的痕迹。你被当场扣押又侥幸脱身，教派对你的失手相当不满。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 30 }, "faction_trust" = { "faction-demoness" = -15, "faction-mi9" = -20 }, "heat" = 20 }] }
+risk = "告示上的部门印章新得发亮，像刚刚刻好"
+
+[[events.choices]]
+text = "回绝姐妹，说你只愿在教派里侍奉"
+facts = [{ "tags" = ["揭露"], "cluster" = "回绝姐妹，说你只愿在教派里侍奉", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "姐妹收回告示，没再提起；军情九处的人从未注意到你。", "effects" = [{ "faction_trust" = { "faction-demoness" = 8, "faction-mi9" = -20 } }] }
+
+[[events.choices]]
+text = "收下告示，一直没有递交申请"
+facts = []
+success = { "text" = "招聘截止，姐妹们把这件事交给了更听话的人。", "effects" = [] }
