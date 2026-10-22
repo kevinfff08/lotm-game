@@ -326,7 +326,7 @@ class ActionCatalog:
             template = engine.content.projects[project_id]
             again = (
                 progress.status == SUCCEEDED
-                and engine.projects.repeats_after_success(project_id)
+                and engine.projects.repeats_after_success(run, project_id)
             )
             if progress.status not in (DISCOVERED, PAUSED, ACTIVE) and not again:
                 continue

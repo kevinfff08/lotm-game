@@ -9,6 +9,7 @@ from engine.genesis import LifeFactory, LifeSetup
 from engine.projects import ABANDONED, DISCOVERED, SUCCEEDED
 from foundation.typed_toml import TypedTomlReader
 from schemas.config import GameConfig
+from schemas.effects import Effect
 from schemas.projects import ProjectCategory, ProjectTemplate, Stage
 from schemas.stats import Attribute
 from schemas.world_state import RunState
@@ -18,11 +19,15 @@ CONFIG = Path(__file__).resolve().parent.parent / "configs" / "default.toml"
 HUNT = "hunt"
 RITE = "rite"
 REDO = "redo"
+LOOT = "main-ingredient"
 
 
 def _engine() -> Engine:
     bundle = minimal_content.build()
-    stages = (Stage(name="追踪", days=1), Stage(name="取得", days=1))
+    stages = (
+        Stage(name="追踪", days=1),
+        Stage(name="取得", days=1, completion=(Effect(add_items={LOOT: 1}),)),
+    )
     hunt = ProjectTemplate(
         id=HUNT,
         name="狩猎",
@@ -69,11 +74,13 @@ def test_abandoned_repeatable_project_restarts_from_first_stage() -> None:
     assert not engine.projects.blockers(run, HUNT)
 
 
-def test_succeeded_repeatable_project_can_begin_again() -> None:
+def test_material_search_repeats_only_after_the_material_is_gone() -> None:
     engine = _engine()
     run = _run(engine)
     _complete(engine, run, HUNT)
     assert run.character.projects[HUNT].status == SUCCEEDED
+    assert engine.projects.blockers(run, HUNT)
+    del run.character.items[LOOT]
     assert not engine.projects.begin(run, HUNT)
     assert run.character.projects[HUNT].stage == 0
 

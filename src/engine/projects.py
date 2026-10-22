@@ -68,7 +68,10 @@ class ProjectRunner:
             return ["尚未发现这个项目"]
         if progress.status in (SUCCEEDED, FAILED, ABANDONED) and not (
             self.can_repeat(project_id)
-            and (progress.status != SUCCEEDED or self.repeats_after_success(project_id))
+            and (
+                progress.status != SUCCEEDED
+                or self.repeats_after_success(run, project_id)
+            )
         ):
             return [f"项目已{progress.status}"]
         reasons = self._conditions.missing(template.entry, run)
@@ -173,10 +176,19 @@ class ProjectRunner:
         """项目在放弃或失败后能否重新开始。"""
         return self._content.projects[project_id].repeatable
 
-    def repeats_after_success(self, project_id: str) -> bool:
-        """项目成功后能否再次进行：只有材料搜寻会再次需要，仪式等成果不重复领取。"""
+    def repeats_after_success(self, run: RunState, project_id: str) -> bool:
+        """项目成功后能否再次进行：只有材料搜寻会再次需要，用于补回已经失去的材料。
+
+        手中仍持有该项目产出的任何物品时不能重做，避免反复刷取；仪式等成果不重复领取。
+        """
         template = self._content.projects[project_id]
-        return template.repeatable and template.category is ProjectCategory.MATERIAL
+        if not template.repeatable or template.category is not ProjectCategory.MATERIAL:
+            return False
+        effects = [*template.success]
+        for stage in template.stages:
+            effects += stage.completion
+        produced = {item for effect in effects for item in effect.add_items}
+        return not any(run.character.items.get(item, 0) for item in produced)
 
     def discover(self, run: RunState, project_id: str) -> None:
         """登记一个已发现的项目。"""
