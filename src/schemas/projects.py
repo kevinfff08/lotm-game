@@ -39,7 +39,11 @@ class ProjectCategory(enum.StrEnum):
 
 @dataclass(frozen=True, slots=True)
 class Stage:
-    """项目的一个阶段。"""
+    """项目的一个阶段。
+
+    detached 表示本阶段角色脱离现实（长眠、封存、与现实隔绝）：进行期间个人
+    食宿、疲劳、每日压力、衰老与寿命暂停，世界时间照常推进（设计第十五篇）。
+    """
 
     name: str
     days: int
@@ -57,6 +61,7 @@ class Stage:
     uninterruptible: bool = False
     risk: StageRisk | None = None
     risk_target: str | None = None
+    detached: bool = False
 
 
 @dataclass(frozen=True, slots=True)

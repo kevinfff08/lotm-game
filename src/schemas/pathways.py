@@ -48,7 +48,8 @@ class Ability:
     permissions 是开放选项与行动变体所引用的许可标签；check_bonus 的键为
     行为标签或属性名；derived 的键为派生量名，值为加值（“寿命”表示寿命至少
     达到的年岁）。revivals 为原著复活能力的可用次数，UNLIMITED_REVIVALS 表示
-    原著条件尚存时不限次数。
+    原著条件尚存时不限次数；revival_pool 相同的能力共用一份次数（默认各自
+    独立），revival_reset 为真时，晋升获得该能力会把这份次数重置。
     """
 
     id: str
@@ -64,6 +65,8 @@ class Ability:
     cooldown_days: int = 0
     limits: str = ""
     revivals: int = 0
+    revival_pool: str = ""
+    revival_reset: bool = False
 
 
 @dataclass(frozen=True, slots=True)
