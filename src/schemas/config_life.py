@@ -34,6 +34,7 @@ class LivingConfig:
     aging_life_max_loss: int
     aging_life_max_floor: int
     exhaustion_days: int
+    ageless_from_sequence: int
     revival_life_percent: int
     revival_load: int
     revival_exempt_causes: tuple[str, ...]
