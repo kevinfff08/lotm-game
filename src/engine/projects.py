@@ -7,6 +7,7 @@ from content.library import ContentLibrary
 from engine.checks import CheckResolver
 from engine.conditions import ConditionEvaluator
 from engine.effects import CREDENTIAL_EXPIRY, EffectApplier
+from schemas.character import CharacterState
 from schemas.character_parts import ProjectProgress
 from schemas.events import Cost
 from schemas.projects import ProjectCategory, ProjectTemplate, Stage
@@ -244,3 +245,26 @@ class ProjectRunner:
             character.items[item] -= count
             if character.items[item] <= 0:
                 del character.items[item]
+
+
+def timed_credentials(template: ProjectTemplate) -> set[str]:
+    """项目发放的带期限凭据：阶段凭据及阶段完成、项目成功效果中设了期限的凭据。"""
+    timed = {
+        s.credential for s in template.stages if s.credential and s.credential_days
+    }
+    effects = [*template.success, *(e for s in template.stages for e in s.completion)]
+    for effect in effects:
+        if effect.credential_days:
+            timed.update(effect.credentials)
+    return timed
+
+
+def ritual_complete(
+    template: ProjectTemplate,
+    progress: ProjectProgress | None,
+    character: CharacterState,
+) -> bool:
+    """仪式项目已经成功，且它发放的带期限凭据仍然有效（例如“契约期内服药”）。"""
+    if progress is None or progress.status != SUCCEEDED:
+        return False
+    return timed_credentials(template) <= character.credentials

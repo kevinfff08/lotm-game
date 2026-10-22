@@ -8,6 +8,7 @@ from engine.acting import ActingEvaluator
 from engine.control import ControlSystem
 from engine.derived import DerivedStats
 from engine.dice import Dice
+from engine.projects import ritual_complete
 from schemas.character import CharacterState, LifeStatus
 from schemas.character_parts import Absorbed, Potion
 from schemas.config import GameConfig
@@ -15,7 +16,6 @@ from schemas.world_state import RunState
 
 PERCENT = 100
 ROLL_SIDES = 10000
-PROJECT_SUCCESS = "成功"
 CONFLICT_SOURCE = "途径冲突"
 MORTAL_TARGET = 9
 DEATH_BY_POTION = "晋升陨落"
@@ -164,8 +164,8 @@ class AdvancementSystem:
         sequence = self._content.sequence(potion.pathway, potion.sequence)
         ritual = sequence.ritual
         if ritual is not None:
-            progress = character.projects.get(ritual)
-            if progress is None or progress.status != PROJECT_SUCCESS:
+            template = self._content.projects[ritual]
+            if not ritual_complete(template, character.projects.get(ritual), character):
                 report.lines.append(("仪式未完成", cfg.ritual_gap))
         if potion.sequence == 0:
             credential = f"{cfg.throne_credential_prefix}{potion.pathway}"
