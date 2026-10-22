@@ -7,6 +7,7 @@ from engine.advancement import RiskReport
 from engine.control import ControlSystem
 from engine.dice import Dice
 from engine.effects import EffectApplier
+from engine.projects import ritual_complete
 from schemas.beyond import Relation
 from schemas.character import CharacterState
 from schemas.character_parts import BOON_ACTIVE, BOON_REVOKED, BoonContract
@@ -20,7 +21,6 @@ ROLL_SIDES = 10000
 FIRST_LEVEL = 9
 ANGEL_LEVEL = 1
 DIVINE_LEVEL = 0
-PROJECT_SUCCESS = "成功"
 ANGEL_GRANTS_KEY = "序列一恩赐已授出："
 
 
@@ -101,8 +101,9 @@ class BoonSystem:
         if relation:
             report.lines.append(("力量冲突", relation))
         if formula.ritual is not None:
+            template = self._content.projects[formula.ritual]
             progress = character.projects.get(formula.ritual)
-            if progress is None or progress.status != PROJECT_SUCCESS:
+            if not ritual_complete(template, progress, character):
                 report.lines.append(("仪式未完成", adv.ritual_gap))
         for item, count in formula.main.items():
             if character.items.get(item, 0) < count:

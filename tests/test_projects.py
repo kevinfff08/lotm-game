@@ -6,9 +6,10 @@ from pathlib import Path
 from content.library import ContentLibrary
 from engine.assembly import Engine
 from engine.genesis import LifeFactory, LifeSetup
-from engine.projects import ABANDONED, DISCOVERED, SUCCEEDED
+from engine.projects import ABANDONED, DISCOVERED, SUCCEEDED, ritual_complete
 from foundation.typed_toml import TypedTomlReader
 from schemas.config import GameConfig
+from schemas.effects import Effect
 from schemas.projects import ProjectCategory, ProjectTemplate, Stage
 from schemas.stats import Attribute
 from schemas.world_state import RunState
@@ -93,3 +94,21 @@ def test_repeatable_ritual_is_not_redone_after_success() -> None:
     assert run.character.projects[REDO].status == SUCCEEDED
     assert engine.projects.blockers(run, REDO)
     engine.projects.abandon(run, RITE)
+
+
+def test_ritual_with_expired_window_is_incomplete() -> None:
+    engine = _engine()
+    run = _run(engine)
+    window = ProjectTemplate(
+        id="window",
+        name="时效仪式",
+        category=ProjectCategory.RITUAL,
+        description="契约期内服药",
+        stages=(Stage(name="订约", days=1),),
+        success=(Effect(credentials=("契约有效",), credential_days=3),),
+    )
+    progress = run.character.projects[HUNT]
+    progress.status = SUCCEEDED
+    assert not ritual_complete(window, progress, run.character)
+    run.character.credentials.add("契约有效")
+    assert ritual_complete(window, progress, run.character)
