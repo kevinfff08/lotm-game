@@ -1,0 +1,2207 @@
+# 依据：作者2025-02-24《欲望母树》、设计第十八篇、《宿命之环》第36—37、87、152、703、1037章。
+# 原帖：https://mp.weixin.qq.com/s/y-vxTSSGOU63uJHMle0QLw
+# 中文全文：https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22The_Mother_Tree_of_Desire_Pathway%22
+# 情境、守则推导与数值属于玩法文本。运用熟练度0—10000、越级折减、序列一份数和短暂零阶回落由引擎结算。
+# 能力发动费用用spirituality_cost，实践费用用cost；冷却是游戏节奏。能力许可补足当前条件判定器的恩赐层级判断。
+# 专属祭品与授予仪式原著未载，十层均用空材料通用祈祷。
+
+[[pathways]]
+id = "patriarch"
+name = "主父"
+kind = "外神恩赐"
+provider = "欲望母树"
+components = ["欲望／理由", "呓语（序列零：主父）"]
+group = "desire"
+color = "#C6D399"
+glyph = "ψ│ψ"
+theme = "贪欲与情爱沿根系蔓延，嫉妒、支配与理智深处回荡着母树的嘶吼。"
+playstyle = "从失物与食欲进入隐秘世界，以模仿、树精之力和欲望权柄改变局势。熟练运用与母树意志的侵入同时发生；在追求力量时保留自己的来历，面对放纵的诱惑、官方追索与赐予者的撤回。"
+
+[[pathways.sequences]]
+number = 9
+name = "吝啬鬼"
+rank = "低序列"
+evidence = "资料支持"
+formula = "patriarch-9"
+unknown = ["配方", "仪式"]
+practices = ["patriarch-9-p1", "patriarch-9-p2", "patriarch-9-p3"]
+body_change = "身体比外表更健壮有力，贪婪与吝啬倾向增强。专属异形外貌原著未载；恩赐已经开始将身体、精神或灵改造得接近欲望母树。"
+loss_of_control = "铜币离手像被割走皮肉，食物入口又让你想抢走别人的份额。贪欲替代了亲疏与记忆，母树的饥渴成为你的目光；力量失去压制时，肉体畸变为只会攫取与吞食的怪物。"
+digestion_note = "每层恩赐都带来对应的夸张欲望；掌握本层力量或接受新的恩赐后，欲望仍然强烈，却不再失控（《宿命之环》第212—213章）。实践提高运用熟练度，赐予者意志也借扮演侵入判断；熟练与人格趋同同时发生。"
+sources = ["作者2025-02-24《欲望母树》序列9及神话生物形态：https://mp.weixin.qq.com/s/y-vxTSSGOU63uJHMle0QLw。", "《宿命之环》第157—158、161章：吝啬鬼以钱币诱发贪欲、次日循失物找到收下钱币的乞丐。正文能力索引：https://lordofthemysteries.fandom.com/wiki/Patriarch_Pathway/Abilities", "设计第十八篇；《宿命之环》第36—37、87、152、703、1037章：祈祷、意志、人格趋同、承受失败、扮演与越级。", "本层专属祭品、用量与授予仪式原著未载。第61章宿命领域仪式、第716章暗箱个案另有归属。", "扮演守则依名称深意推导；失控征兆结合本层能力与恩赐通用规律作情境描写。"]
+
+[[pathways.sequences.abilities]]
+id = "patriarch-9-a1"
+name = "诱发贪欲与食欲"
+description = "诱起他人的贪欲或食欲，促使其追逐财物、食物；用具体物品作为媒介，效果更好。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["主父：9层"]
+check_bonus = { "操纵心智" = 6 }
+spirituality_cost = 3
+cooldown_days = 5
+limits = ""
+use_event = "patriarch-9-use"
+
+[[pathways.sequences.abilities]]
+id = "patriarch-9-a2"
+name = "失物感应"
+description = "感应曾属于自己、后来失去的物品所在的位置。"
+kinds = ["开放选项", "检定修正"]
+permissions = []
+check_bonus = { "追踪" = 6 }
+spirituality_cost = 2
+cooldown_days = 3
+limits = "感应有时间与距离范围；原帖未给出具体数值。"
+
+[[pathways.sequences.abilities]]
+id = "patriarch-9-a3"
+name = "强健身体"
+description = "不浪费食物的行为让身体比外表更健壮、有力。"
+kinds = ["开放选项", "检定修正"]
+permissions = []
+check_bonus = { "体魄" = 4 }
+spirituality_cost = 0
+cooldown_days = 0
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "patriarch-9-r1"
+meaning = "把占有看作守住价值：认清曾属于自己的东西，决定每次留存与付出的分量。"
+hint = "钱袋离手时，究竟哪一部分让你心痛？"
+guess_options = ["每次交易花钱最少就是吝啬的本质。", "财物越多就越接近吝啬鬼。"]
+valid = [{ "all_tags" = ["观察", "克制欲望"], "contexts" = ["主父9：驾驭角色"] }]
+violation = [{ "any_tags" = ["窃取", "操纵心智"], "contexts" = ["主父9：沉入角色"] }]
+
+[[pathways.sequences.rules]]
+id = "patriarch-9-r2"
+meaning = "扮演惜物之人，也留住愿为谁花钱的记忆；母树的贪婪进入心中时，仍由自己决定松手的时刻。"
+hint = "你愿为哪段自己的生活打开钱袋？"
+guess_options = ["把亲疏都折成钱就能避免损失。", "让失物感应决定追逐什么最稳妥。"]
+valid = [{ "all_tags" = ["确认自我"], "contexts" = ["主父9：驾驭角色"] }]
+violation = [{ "any_tags" = ["窃取", "操纵心智"], "contexts" = ["主父9：沉入角色"] }]
+
+[[pathways.sequences]]
+number = 8
+name = "性瘾病人"
+rank = "低序列"
+evidence = "资料支持"
+formula = "patriarch-8"
+unknown = ["配方", "仪式"]
+practices = ["patriarch-8-p1", "patriarch-8-p2", "patriarch-8-p3"]
+body_change = "力量、反应、速度、敏捷与抗击打能力明显提升；长期饥渴、精神亢奋，如同持续燃烧精力。固定异形外貌原著未载，身体继续向母树靠近。"
+loss_of_control = "所有气息都被辨成渴求，亢奋再也无法平息，危险也被错认成靠近目标的邀请。母树的情绪占据判断，身体在灼热的躁动中异化，最终沦为欲求驱使的傀儡。"
+digestion_note = "每层恩赐都带来对应的夸张欲望；掌握本层力量或接受新的恩赐后，欲望仍然强烈，却不再失控（《宿命之环》第212—213章）。实践提高运用熟练度，赐予者意志也借扮演侵入判断；熟练与人格趋同同时发生。"
+sources = ["作者2025-02-24《欲望母树》序列8及神话生物形态：https://mp.weixin.qq.com/s/y-vxTSSGOU63uJHMle0QLw。", "《宿命之环》第161、182、212章：持续饥渴的身体状态、情欲诱导、迷药与解药、吐真剂。正文能力索引：https://lordofthemysteries.fandom.com/wiki/Patriarch_Pathway/Abilities", "设计第十八篇；《宿命之环》第36—37、87、152、703、1037章：祈祷、意志、人格趋同、承受失败、扮演与越级。", "本层专属祭品、用量与授予仪式原著未载。第61章宿命领域仪式、第716章暗箱个案另有归属。", "扮演守则依名称深意推导；失控征兆结合本层能力与恩赐通用规律作情境描写。"]
+
+[[pathways.sequences.abilities]]
+id = "patriarch-8-a1"
+name = "亢奋与体能"
+description = "长期饥渴带来持续精神亢奋，对某些影响有抵御能力；力量、反应、速度、敏捷与耐击打程度均明显提升。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["主父：8层"]
+check_bonus = { "体魄" = 5, "身手" = 5 }
+spirituality_cost = 0
+cooldown_days = 0
+limits = "对自己渴望的目标，抵抗能力显著减弱。"
+
+[[pathways.sequences.abilities]]
+id = "patriarch-8-a2"
+name = "诱导情欲"
+description = "以眼神、语言和动作隐蔽诱起情欲、分散注意；直接触摸与类法术手段可引起更强情欲，最强时使人短暂失去理智。"
+kinds = ["开放选项", "检定修正"]
+permissions = []
+check_bonus = { "操纵心智" = 9 }
+spirituality_cost = 6
+cooldown_days = 5
+limits = ""
+use_event = "patriarch-8-use"
+
+[[pathways.sequences.abilities]]
+id = "patriarch-8-a3"
+name = "迷药与催情药水"
+description = "精通迷药、催情药水的配制。晋升时涌入相关配方知识：近距离一嗅便能让刺客也虚弱昏倒的无味催眠气体、使人打几个喷嚏便醒来并逐渐恢复力气的刺鼻解药，以及与审问配合、让人难以说谎的吐真剂。"
+kinds = ["开放选项", "检定修正"]
+permissions = []
+check_bonus = { "制作" = 8 }
+spirituality_cost = 0
+cooldown_days = 0
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "patriarch-8-a4"
+name = "荷尔蒙辨识"
+description = "分辨不同人的荷尔蒙气息，识别气息来自何人。"
+kinds = ["开放选项", "检定修正"]
+permissions = []
+check_bonus = { "察觉" = 6, "追踪" = 5 }
+spirituality_cost = 2
+cooldown_days = 3
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "patriarch-8-r1"
+meaning = "辨认渴求怎样牵动身体和判断，在真实诱惑中操持自己的节奏。"
+hint = "心跳加快之后，谁在决定下一步？"
+guess_options = ["更猛烈的冲动总能带来更精准的力量。", "目标先动情，自己就仍是旁观者。"]
+valid = [{ "all_tags" = ["观察", "克制欲望"], "contexts" = ["主父8：驾驭角色"] }]
+violation = [{ "any_tags" = ["操纵心智", "制作"], "contexts" = ["主父8：沉入角色"] }]
+
+[[pathways.sequences.rules]]
+id = "patriarch-8-r2"
+meaning = "把饥渴认作正在扮演的状态，承认自己也受影响；母树催促靠近时，保留原先作出选择的理由。"
+hint = "你还记得进入这间屋子的理由吗？"
+guess_options = ["完全迎合渴望对象才算理解情欲。", "把持续亢奋当成真正性格会更熟练。"]
+valid = [{ "all_tags" = ["确认自我"], "contexts" = ["主父8：驾驭角色"] }]
+violation = [{ "any_tags" = ["操纵心智", "制作"], "contexts" = ["主父8：沉入角色"] }]
+
+[[pathways.sequences]]
+number = 7
+name = "演员"
+rank = "中序列"
+evidence = "资料支持"
+formula = "patriarch-7"
+unknown = ["配方", "仪式"]
+practices = ["patriarch-7-p1", "patriarch-7-p2", "patriarch-7-p3"]
+body_change = "化妆、道具和表演改变外在呈现，扮演普通人时连星灵体也改变。永久外形变化原著未载；自身表现欲与表演欲强烈，母树的影响由此深入。"
+loss_of_control = "卸妆后仍说着别人的口头禅，独处时也感到观众催你继续。角色挤掉私人记忆，母树的意志填入空缺；星灵体与肉体的变化失控，留下不断换脸却再无自我的怪物。"
+digestion_note = "每层恩赐都带来对应的夸张欲望；掌握本层力量或接受新的恩赐后，欲望仍然强烈，却不再失控（《宿命之环》第212—213章）。实践提高运用熟练度，赐予者意志也借扮演侵入判断；熟练与人格趋同同时发生。"
+sources = ["作者2025-02-24《欲望母树》序列7及神话生物形态：https://mp.weixin.qq.com/s/y-vxTSSGOU63uJHMle0QLw。", "《宿命之环》第210、212、258—259章：诱发表现欲、需要舞台的表演欲、扮演军人与普通人、扮演异性需预备道具、扮演他人影子后脱离攻击、扮演蛇类生物时身体变得柔韧并分泌黏液。正文能力索引：https://lordofthemysteries.fandom.com/wiki/Patriarch_Pathway/Abilities", "设计第十八篇；《宿命之环》第36—37、87、152、703、1037章：祈祷、意志、人格趋同、承受失败、扮演与越级。", "本层专属祭品、用量与授予仪式原著未载。第61章宿命领域仪式、第716章暗箱个案另有归属。", "扮演守则依名称深意推导；失控征兆结合本层能力与恩赐通用规律作情境描写。"]
+
+[[pathways.sequences.abilities]]
+id = "patriarch-7-a1"
+name = "神秘学模仿"
+description = "出色的化妆、道具运用、演技和模仿深入神秘学领域。演普通人时星灵体也改变，非凡身份难以察觉；演军人便擅长格斗和射击；备好道具可扮演异性；扮演动物时显出相应特征，如演蛇类生物时身体变得柔韧并分泌黏液；还能扮演他人的影子，再脱离本体发起攻击。长久模仿、学习某位非凡者后，可表现出相似而弱化的能力。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["主父：7层"]
+check_bonus = { "表演" = 10, "伪装" = 10 }
+spirituality_cost = 8
+cooldown_days = 5
+limits = "涉及他人非凡能力的通常表演只有外在表现；相似的弱化能力来自长期模仿与学习。"
+use_event = "patriarch-7-use"
+
+[[pathways.sequences.abilities]]
+id = "patriarch-7-a2"
+name = "诱发表现欲"
+description = "使目标强烈渴望表现自己、获得关注，导致情绪不稳定、易怒和烦躁；自身的表现欲与表演欲也很强烈。"
+kinds = ["开放选项", "检定修正"]
+permissions = []
+check_bonus = { "操纵心智" = 10 }
+spirituality_cost = 6
+cooldown_days = 3
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "patriarch-7-r1"
+meaning = "进入角色的处境，使动作、习惯与所知吻合，让表演深入身份本身。"
+hint = "换一身衣服之后，这个人会怎样解决难题？"
+guess_options = ["最耀眼的表演就是最成功的身份。", "外貌越准确，角色经历便越次要。"]
+valid = [{ "all_tags" = ["表演", "伪装"], "contexts" = ["主父7：驾驭角色"] }]
+violation = [{ "any_tags" = ["操纵心智", "窃取", "欺骗"], "contexts" = ["主父7：沉入角色"] }]
+
+[[pathways.sequences.rules]]
+id = "patriarch-7-r2"
+meaning = "谢幕后认回自己的生活，让表现欲有收场之处；母树渴求永恒的观众，你仍记得谁在扮演。"
+hint = "观众散去，谁来卸下这张脸？"
+guess_options = ["角色比旧生活更好就值得永久留下。", "每次掌声都证明角色比本人更真实。"]
+valid = [{ "all_tags" = ["确认自我"], "contexts" = ["主父7：驾驭角色"] }]
+violation = [{ "any_tags" = ["操纵心智", "窃取", "欺骗"], "contexts" = ["主父7：沉入角色"] }]
+
+[[pathways.sequences]]
+number = 6
+name = "受勋者"
+rank = "中序列"
+evidence = "资料支持"
+formula = "patriarch-6"
+unknown = ["配方", "仪式"]
+practices = ["patriarch-6-p1", "patriarch-6-p2", "patriarch-6-p3"]
+body_change = "对成功和认可的渴望可使身体进入爆发状态。固定异形外貌原著未载，赐予者的意志继续改造身体、精神或灵。"
+loss_of_control = "掌声停止便像宣告失败，你反复催发身体追逐喝彩，伤口与疲惫也失去意义。认可的饥渴吞掉最初目标，直到身体崩溃，或只剩等待母树命令的狂热傀儡。"
+digestion_note = "每层恩赐都带来对应的夸张欲望；掌握本层力量或接受新的恩赐后，欲望仍然强烈，却不再失控（《宿命之环》第212—213章）。实践提高运用熟练度，赐予者意志也借扮演侵入判断；熟练与人格趋同同时发生。"
+sources = ["作者2025-02-24《欲望母树》序列6及神话生物形态：https://mp.weixin.qq.com/s/y-vxTSSGOU63uJHMle0QLw。", "《宿命之环》第212章：受勋者渴求上层社会或公众的成功与认可。正文能力索引：https://lordofthemysteries.fandom.com/wiki/Patriarch_Pathway/Abilities", "设计第十八篇；《宿命之环》第36—37、87、152、703、1037章：祈祷、意志、人格趋同、承受失败、扮演与越级。", "本层专属祭品、用量与授予仪式原著未载。第61章宿命领域仪式、第716章暗箱个案另有归属。", "扮演守则依名称深意推导；失控征兆结合本层能力与恩赐通用规律作情境描写。"]
+
+[[pathways.sequences.abilities]]
+id = "patriarch-6-a1"
+name = "成功与认可的爆发"
+description = "对成功与被认可的渴望驱动自身进入如肾上腺素骤然爆发的强力状态，将追逐功绩的激情化为身体的爆发。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["主父：6层"]
+check_bonus = { "体魄" = 12, "身手" = 10 }
+spirituality_cost = 10
+cooldown_days = 5
+limits = ""
+use_event = "patriarch-6-use"
+
+[[pathways.sequences.rules]]
+id = "patriarch-6-r1"
+meaning = "以对功绩和认可的渴望推动真实突破，把勋章系在自己承担过的事情上。"
+hint = "再没人鼓掌，这件功绩还属于你吗？"
+guess_options = ["受勋者的价值取决于关注者数量。", "结果受赞誉，功绩属于谁便无关紧要。"]
+valid = [{ "all_tags" = ["承受痛苦", "谋划"], "contexts" = ["主父6：驾驭角色"] }]
+violation = [{ "any_tags" = ["威慑", "欺骗"], "contexts" = ["主父6：沉入角色"] }]
+
+[[pathways.sequences.rules]]
+id = "patriarch-6-r2"
+meaning = "享受被认可的喜悦，再用自己的目标决定收手时刻；母树催生的虚荣是正在承受的角色压力。"
+hint = "你要的是完成目标，还是下一阵欢呼？"
+guess_options = ["把每次危险变成舞台才算勇敢。", "让认可替代私人目标便能永远有力。"]
+valid = [{ "all_tags" = ["确认自我"], "contexts" = ["主父6：驾驭角色"] }]
+violation = [{ "any_tags" = ["威慑", "欺骗"], "contexts" = ["主父6：沉入角色"] }]
+
+[[pathways.sequences]]
+number = 5
+name = "堕落树精"
+rank = "中序列"
+evidence = "资料支持"
+formula = "patriarch-5"
+unknown = ["配方", "仪式"]
+practices = ["patriarch-5-p1", "patriarch-5-p2", "patriarch-5-p3"]
+body_change = "取得树精能力并选择树木宿主，特殊性随宿主而变，可依宿主在限制下取得更高位格或变得难以被彻底杀死；入梦时能以任一性别出现。固定的人形外貌原著未载；恩赐继续将身体、精神或灵改造得接近欲望母树。"
+loss_of_control = "梦中的爱欲侵入清醒，枝叶摩擦也像索求拥抱。占有欲让你认定自己是目标的配偶，开始盘算除掉对方的爱人；宿主的生存成为唯一意志，藤蔓失去指向地缠住身边的人；母树侵蚀加深，肉体与灵一起异化，困于无法醒来的渴求。"
+digestion_note = "每层恩赐都带来对应的夸张欲望；掌握本层力量或接受新的恩赐后，欲望仍然强烈，却不再失控（《宿命之环》第212—213章）。实践提高运用熟练度，赐予者意志也借扮演侵入判断；熟练与人格趋同同时发生。"
+sources = ["作者2025-02-24《欲望母树》序列5及神话生物形态：https://mp.weixin.qq.com/s/y-vxTSSGOU63uJHMle0QLw。", "《宿命之环》第142、255、260章：以亲密行为吸取生机、以任一性别入梦、占有欲；可在目标身上种下求生欲等欲望并制造幻觉。正文能力索引：https://lordofthemysteries.fandom.com/wiki/Patriarch_Pathway/Abilities", "设计第十八篇；《宿命之环》第36—37、87、152、703、1037章：祈祷、意志、人格趋同、承受失败、扮演与越级。", "本层专属祭品、用量与授予仪式原著未载。第61章宿命领域仪式、第716章暗箱个案另有归属。", "扮演守则依名称深意推导；失控征兆结合本层能力与恩赐通用规律作情境描写。"]
+aliases = ["小爱神", "情欲之灵"]
+
+[[pathways.sequences.abilities]]
+id = "patriarch-5-a1"
+name = "幻觉与入梦"
+description = "围绕感情与色欲制造幻觉，以任一性别进入目标梦境施加影响；欲望诱导大为增强，能在目标的行动、情绪与思想中埋下暗示，例如种下求生欲阻止其自杀，或点燃欲望并以幻觉引其与花朵、缝隙“结合”。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["主父：5层"]
+check_bonus = { "引导梦境" = 12, "操纵心智" = 10 }
+spirituality_cost = 12
+cooldown_days = 5
+limits = ""
+use_event = "patriarch-5-use"
+
+[[pathways.sequences.abilities]]
+id = "patriarch-5-a2"
+name = "藤蔓与枝箭"
+description = "具有树精的多种能力，可以制造藤蔓缠绕目标，将树枝化为箭发动攻击。"
+kinds = ["开放选项", "检定修正"]
+permissions = []
+check_bonus = { "布置陷阱" = 12, "狩猎" = 10 }
+spirituality_cost = 10
+cooldown_days = 3
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "patriarch-5-a3"
+name = "树木宿主"
+description = "选择树木宿主并依它获得不同特殊性，包括在一定限制下拥有更高位格，或难以被彻底杀死。"
+kinds = ["开放选项", "检定修正"]
+permissions = []
+check_bonus = { "承受痛苦" = 12 }
+spirituality_cost = 14
+cooldown_days = 3
+limits = "特殊性取决于宿主，并有一定限制；具体宿主与各自条件原著未载。"
+
+[[pathways.sequences.abilities]]
+id = "patriarch-5-a4"
+name = "吸取生机"
+description = "以亲密行为为媒介吸取目标的生命活力。"
+kinds = ["开放选项", "检定修正"]
+permissions = []
+check_bonus = { "寄生" = 12 }
+spirituality_cost = 8
+cooldown_days = 5
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "patriarch-5-r1"
+meaning = "在梦与清醒、宿主与自身之间经营依托，让情欲有进入的通道，也保有醒来的位置。"
+hint = "梦散之后，承接你的树还在承受什么？"
+guess_options = ["宿主越强大就越可以忽略醒来的生活。", "把每个梦延长到极致才叫情欲之灵。"]
+valid = [{ "all_tags" = ["引导梦境", "谋划"], "contexts" = ["主父5：驾驭角色"] }, { "all_tags" = ["布置陷阱", "谋划"], "contexts" = ["主父5：驾驭角色"] }]
+violation = [{ "any_tags" = ["窃取", "操纵心智"], "contexts" = ["主父5：沉入角色"] }]
+
+[[pathways.sequences.rules]]
+id = "patriarch-5-r2"
+meaning = "以树精身份接近爱欲，记清自己选择的依托；母树让梦显得圆满，你仍认领梦外的姓名。"
+hint = "你想拥抱梦里的人，还是把自己永久交给梦？"
+guess_options = ["让宿主替自己承担全部决定最安全。", "幻觉带来快乐，现实身份便可舍去。"]
+valid = [{ "all_tags" = ["确认自我"], "contexts" = ["主父5：驾驭角色"] }]
+violation = [{ "any_tags" = ["窃取", "操纵心智"], "contexts" = ["主父5：沉入角色"] }]
+
+[[pathways.sequences]]
+number = 4
+name = "祈树人"
+rank = "圣者"
+evidence = "资料支持"
+formula = "patriarch-4"
+unknown = ["配方", "仪式"]
+practices = ["patriarch-4-p1", "patriarch-4-p2", "patriarch-4-p3"]
+body_change = "圣者获得部分神性，不顾后果时可显露不完整神话生物形态；祈树人这一层的具体外观原著未载。求知欲与求生欲成为本层被放大的欲望，身体、精神或灵继续向欲望母树靠近。"
+loss_of_control = "每片树叶都像握着最后一个答案，求生的冲动又逼你继续祈祷。嘶吼盖过自己的姓名，不完整神话形态失控显露；树木与人命都成为求知的工具，最终连自己的身体也变成母树驱使的怪物。"
+digestion_note = "每层恩赐都带来对应的夸张欲望；掌握本层力量或接受新的恩赐后，欲望仍然强烈，却不再失控（《宿命之环》第212—213章）。实践提高运用熟练度，赐予者意志也借扮演侵入判断；熟练与人格趋同同时发生。"
+sources = ["作者2025-02-24《欲望母树》序列4及神话生物形态：https://mp.weixin.qq.com/s/y-vxTSSGOU63uJHMle0QLw。", "作者《宿命之环》帖第56问：具有超凡力量的树，如树神、树人，都可作为祈祷对象；作者《超星主宰》帖第35问：祈树所得能力无法永久维持；《宿命之环》第1099章：祈树人以大量活人献祭筑成人皮城堡，短暂展现序列二级力量，仍敌不过真正的天使。正文能力索引：https://lordofthemysteries.fandom.com/wiki/Patriarch_Pathway/Abilities", "设计第十八篇；《宿命之环》第36—37、87、152、703、1037章：祈祷、意志、人格趋同、承受失败、扮演与越级。", "本层专属祭品、用量与授予仪式原著未载。第61章宿命领域仪式、第716章暗箱个案另有归属。", "扮演守则依名称深意推导；失控征兆结合本层能力与恩赐通用规律作情境描写。", "《宿命之环》第73章与神话生物通则：圣者不完整、天使完整；逐层显露部位原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "patriarch-4-a1"
+name = "求知与求生"
+description = "力量触及求知欲、求生欲，寻找答案和活下去的渴望进入祈树人的作用领域。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["主父：4层"]
+check_bonus = { "操纵心智" = 14 }
+spirituality_cost = 14
+cooldown_days = 5
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "patriarch-4-a2"
+name = "唤树为人"
+description = "唤醒树木使之成为树人，并驱使树人行动。"
+kinds = ["开放选项", "检定修正"]
+permissions = []
+check_bonus = { "指挥" = 16, "救援" = 12 }
+spirituality_cost = 26
+cooldown_days = 5
+limits = ""
+use_event = "patriarch-4-use"
+
+[[pathways.sequences.abilities]]
+id = "patriarch-4-a3"
+name = "向树祈祷"
+description = "向不同树木祈祷，取得不同反馈、展现不同能力；任何具有超凡力量的树都可作为对象，例如树神或树人。欲望母树也属于树，向祂祈祷可得到祂的嘶吼。以大量活人献祭布置仪式时，祈树人可短暂展现序列二级的力量，但仍敌不过真正的天使。"
+kinds = ["开放选项", "检定修正"]
+permissions = []
+check_bonus = { "借用权柄" = 16 }
+spirituality_cost = 22
+cooldown_days = 3
+limits = "祈树所得能力无法永久维持。"
+
+[[pathways.sequences.rules]]
+id = "patriarch-4-r1"
+meaning = "在求知与求生之间发问，将祈祷指向实际渴求，承担回应进入生活后的变化。"
+hint = "得到答案之后，你准备怎样活下去？"
+guess_options = ["回应越危险，问题便越有价值。", "祈树的终点是让树替自己作所有选择。"]
+valid = [{ "all_tags" = ["研究", "借用权柄"], "contexts" = ["主父4：驾驭角色"] }]
+violation = [{ "any_tags" = ["操纵心智"], "contexts" = ["主父4：沉入角色"] }]
+
+[[pathways.sequences.rules]]
+id = "patriarch-4-r2"
+meaning = "记住自己是祈求与驱使树木的人，将赐予者的嘶吼同自己的问题分辨开来。"
+hint = "哪句是你问的，哪句是回声教你说的？"
+guess_options = ["重复回应里的话就是最深的理解。", "求生欲足够强，一切祈祷都会安全。"]
+valid = [{ "all_tags" = ["确认自我"], "contexts" = ["主父4：驾驭角色"] }]
+violation = [{ "any_tags" = ["操纵心智"], "contexts" = ["主父4：沉入角色"] }]
+
+[[pathways.sequences]]
+number = 3
+name = "欲望祭祀"
+rank = "圣者"
+evidence = "资料支持"
+formula = "patriarch-3"
+unknown = ["配方", "仪式"]
+practices = ["patriarch-3-p1", "patriarch-3-p2", "patriarch-3-p3"]
+body_change = "圣者仍呈不完整神话生物形态，欲望祭祀这一层的具体外观原著未载。身体、精神或灵继续向欲望母树靠近，他人的欲望越来越像自己的感官。"
+loss_of_control = "他人的欲望像自己的念头汹涌而来，剥夺理智时你也越来越难辨认自己的意图。母树取代了代行者，周围的人在混乱中互相伤害，你则成为播散欲望的傀儡。"
+digestion_note = "每层恩赐都带来对应的夸张欲望；掌握本层力量或接受新的恩赐后，欲望仍然强烈，却不再失控（《宿命之环》第212—213章）。实践提高运用熟练度，赐予者意志也借扮演侵入判断；熟练与人格趋同同时发生。"
+sources = ["作者2025-02-24《欲望母树》序列3及神话生物形态：https://mp.weixin.qq.com/s/y-vxTSSGOU63uJHMle0QLw。", "设计第十八篇；《宿命之环》第36—37、87、152、703、1037章：祈祷、意志、人格趋同、承受失败、扮演与越级。", "本层专属祭品、用量与授予仪式原著未载。第61章宿命领域仪式、第716章暗箱个案另有归属。", "扮演守则依名称深意推导；失控征兆结合本层能力与恩赐通用规律作情境描写。", "《宿命之环》第73章与神话生物通则：圣者不完整、天使完整；逐层显露部位原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "patriarch-3-a1"
+name = "欲望的代行者"
+description = "代行欲望这一概念，只要目标自身仍有欲望，就会受到欲望祭祀的影响。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["主父：3层"]
+check_bonus = { "操纵心智" = 18, "征服" = 12 }
+spirituality_cost = 24
+cooldown_days = 5
+limits = ""
+use_event = "patriarch-3-use"
+
+[[pathways.sequences.abilities]]
+id = "patriarch-3-a2"
+name = "剥夺理智"
+description = "短时间内剥夺他人的理智，使目标仿佛失去了心灵。"
+kinds = ["开放选项", "检定修正"]
+permissions = []
+check_bonus = { "威慑" = 20 }
+spirituality_cost = 24
+cooldown_days = 3
+limits = "剥夺持续短暂时间。"
+
+[[pathways.sequences.rules]]
+id = "patriarch-3-r1"
+meaning = "让欲望概念落实为牵动众生的行动，认识欲望怎样进入不同的人。"
+hint = "同一句许诺为何使一人趋近、一人逃走？"
+guess_options = ["把众人推向同一种欲望才算代行。", "剥夺理智比理解欲求更接近欲望本质。"]
+valid = [{ "all_tags" = ["操纵心智", "观察"], "contexts" = ["主父3：驾驭角色"] }]
+violation = [{ "any_tags" = ["操纵心智", "征服"], "contexts" = ["主父3：沉入角色"] }]
+
+[[pathways.sequences.rules]]
+id = "patriarch-3-r2"
+meaning = "站在代行者的位置用力，保留自己的欲望与来历，辨认母树借自己发声的时刻。"
+hint = "众人安静后，剩下的念头属于谁？"
+guess_options = ["失去一切私人愿望就会更公正。", "把众人欲望都变成自己的目标最完整。"]
+valid = [{ "all_tags" = ["确认自我"], "contexts" = ["主父3：驾驭角色"] }]
+violation = [{ "any_tags" = ["操纵心智", "征服"], "contexts" = ["主父3：沉入角色"] }]
+
+[[pathways.sequences]]
+number = 2
+name = "爱神"
+rank = "天使"
+evidence = "资料支持"
+formula = "patriarch-2"
+unknown = ["配方", "仪式"]
+practices = ["patriarch-2-p1", "patriarch-2-p2", "patriarch-2-p3"]
+body_change = "天使具有完整神话生物形态：爱神头戴鲜花花环，容貌美丽，手持木弓与箭，宛如真正的神灵。人格与情感随恩赐继续趋向欲望母树。"
+loss_of_control = "所有爱意都变成献给自己的赞歌，亲近者与被权柄驱使的人混成一张脸。花环与木弓在狂喜中显现，箭矢不分敌友地偷走真心，母树的情爱替代私人感情，你只会索取爱，把众生卷进疯狂。"
+digestion_note = "每层恩赐都带来对应的夸张欲望；掌握本层力量或接受新的恩赐后，欲望仍然强烈，却不再失控（《宿命之环》第212—213章）。实践提高运用熟练度，赐予者意志也借扮演侵入判断；熟练与人格趋同同时发生。"
+sources = ["作者2025-02-24《欲望母树》序列2及神话生物形态：https://mp.weixin.qq.com/s/y-vxTSSGOU63uJHMle0QLw。", "《宿命之环》第1162、1170章：爱神的神话生物形态，偷取真心之箭使天使军团内讧；作者《超星主宰》帖第35问：爱可作用于抽象概念。正文能力索引：https://lordofthemysteries.fandom.com/wiki/Patriarch_Pathway/Abilities", "设计第十八篇；《宿命之环》第36—37、87、152、703、1037章：祈祷、意志、人格趋同、承受失败、扮演与越级。", "本层专属祭品、用量与授予仪式原著未载。第61章宿命领域仪式、第716章暗箱个案另有归属。", "扮演守则依名称深意推导；失控征兆结合本层能力与恩赐通用规律作情境描写。", "《宿命之环》第73章与神话生物通则：圣者不完整、天使完整；逐层显露部位原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "patriarch-2-a1"
+name = "使人爱上自己"
+description = "执掌情爱权柄，能够让任何人爱上自己，以神灵权柄直接作用于情爱。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["主父：2层"]
+check_bonus = { "操纵心智" = 24 }
+spirituality_cost = 28
+cooldown_days = 5
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "patriarch-2-a2"
+name = "媒介联结爱情"
+description = "通过媒介，使任意两者乃至多个对象之间产生爱情，重塑彼此的情爱关系。"
+kinds = ["开放选项", "检定修正"]
+permissions = []
+check_bonus = { "操纵心智" = 22, "谋划" = 16 }
+spirituality_cost = 30
+cooldown_days = 5
+limits = ""
+use_event = "patriarch-2-use"
+
+[[pathways.sequences.abilities]]
+id = "patriarch-2-a3"
+name = "偷取真心之箭"
+description = "爱是神灵的权柄而非人类独有：能让目标爱上某种观念或概念，例如爱上“杀戮”，也能借爱影响抽象概念、让抽象概念陷入爱恋；射出的箭可偷走目标的真心，足以在天使军团内部挑起内讧。"
+kinds = ["开放选项", "检定修正"]
+permissions = []
+check_bonus = { "操纵心智" = 26, "教唆" = 18 }
+spirituality_cost = 34
+cooldown_days = 7
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "patriarch-2-r1"
+meaning = "让情爱既能指向自己，也能联结他者；将权柄放入关系，辨认爱情怎样改变选择。"
+hint = "你改变的是爱的对象，还是关系的走向？"
+guess_options = ["所有爱情归向自己，权柄才算完整。", "依赖自己的人越多，越证明自己懂爱。"]
+valid = [{ "all_tags" = ["操纵心智", "谋划"], "contexts" = ["主父2：驾驭角色"] }]
+violation = [{ "any_tags" = ["操纵心智", "征服"], "contexts" = ["主父2：沉入角色"] }]
+
+[[pathways.sequences.rules]]
+id = "patriarch-2-r2"
+meaning = "行使爱神权柄时认清制造的爱意，记住未经施力也曾在意的人与事。"
+hint = "每个人都爱你时，用什么认出自己的感情？"
+guess_options = ["所有热烈回应都证明自己的私人魅力。", "过去的感情理应让位于神性的圆满。"]
+valid = [{ "all_tags" = ["确认自我"], "contexts" = ["主父2：驾驭角色"] }]
+violation = [{ "any_tags" = ["操纵心智", "征服"], "contexts" = ["主父2：沉入角色"] }]
+
+[[pathways.sequences]]
+number = 1
+name = "利维坦"
+rank = "天使"
+evidence = "资料支持"
+formula = "patriarch-1"
+unknown = ["配方", "仪式"]
+practices = ["patriarch-1-p1", "patriarch-1-p2", "patriarch-1-p3"]
+body_change = "完整神话生物形态发展为利维坦：树状的海怪，覆满黏滑的花朵与混沌而滑腻的鳞片，点缀着褐绿色瘤体。支配他人的欲望成为本层被放大的欲望，嫉妒与支配的权柄连同母树的意志一并进入身体、精神或灵。"
+loss_of_control = "友人的成功刺痛你的心，每个独立决定都像争夺你的主位。你越来越善于驾驭别人，却把自己的理智交给赐予者；黏滑花朵与瘤体从鳞片间失控涌出，只剩嫉妒与支配欲驱动的神性傀儡。"
+digestion_note = "每层恩赐都带来对应的夸张欲望；掌握本层力量或接受新的恩赐后，欲望仍然强烈，却不再失控（《宿命之环》第212—213章）。实践提高运用熟练度，赐予者意志也借扮演侵入判断；熟练与人格趋同同时发生。"
+sources = ["作者2025-02-24《欲望母树》序列1及神话生物形态：https://mp.weixin.qq.com/s/y-vxTSSGOU63uJHMle0QLw。", "《宿命之环》第1162、1170章：利维坦的神话生物形态，激起嫉妒与不满使天使军团几近解体；作者《超星主宰》帖第35问：嫉妒可作用于抽象概念。正文能力索引：https://lordofthemysteries.fandom.com/wiki/Patriarch_Pathway/Abilities", "设计第十八篇；《宿命之环》第36—37、87、152、703、1037章：祈祷、意志、人格趋同、承受失败、扮演与越级。", "本层专属祭品、用量与授予仪式原著未载。第61章宿命领域仪式、第716章暗箱个案另有归属。", "扮演守则依名称深意推导；失控征兆结合本层能力与恩赐通用规律作情境描写。", "《宿命之环》第73章与神话生物通则：圣者不完整、天使完整；逐层显露部位原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "patriarch-1-a1"
+name = "嫉妒权柄"
+description = "执掌嫉妒所对应的权柄：己之失败令人沮丧，友之成功更点燃愤恨。能在他人心中激起嫉妒与不满，足以让天使军团几近瓦解；这份权柄也可作用于抽象概念。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["主父：1层"]
+check_bonus = { "挑衅" = 26 }
+spirituality_cost = 32
+cooldown_days = 5
+limits = ""
+use_event = "patriarch-1-use"
+
+[[pathways.sequences.abilities]]
+id = "patriarch-1-a2"
+name = "支配欲权柄"
+description = "执掌支配他人的欲望所对应的权柄，驱动控制、占有和统御他者的欲求。"
+kinds = ["开放选项", "检定修正"]
+permissions = []
+check_bonus = { "征服" = 26, "指挥" = 20 }
+spirituality_cost = 34
+cooldown_days = 3
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "patriarch-1-a3"
+name = "初触理智"
+description = "初步接触理智权柄，对应欲望母树作为失心之神的一面。"
+kinds = ["开放选项", "检定修正"]
+permissions = []
+check_bonus = { "意志" = 20 }
+spirituality_cost = 32
+cooldown_days = 3
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "patriarch-1-r1"
+meaning = "将嫉妒与支配欲导向明确的统御目的，识别胜负怎样改写意图，抓住局势服从的关键。"
+hint = "别人赢了之后，你真正想夺回什么？"
+guess_options = ["压低所有成功者便能永远胜利。", "每次顺从都值得继续扩大支配。"]
+valid = [{ "all_tags" = ["征服", "谋划"], "contexts" = ["主父1：驾驭角色"] }]
+violation = [{ "any_tags" = ["征服"], "contexts" = ["主父1：沉入角色"] }]
+
+[[pathways.sequences.rules]]
+id = "patriarch-1-r2"
+meaning = "触及理智时也看清自己受嫉妒驱动的瞬间，以自己的来历决定统御目的，保持扮演者的位置。"
+hint = "谁能给你心中的下一道命令署名？"
+guess_options = ["掌握理智之力就意味着每个念头正确。", "成为母树最相似的镜像就能摆脱支配。"]
+valid = [{ "all_tags" = ["确认自我"], "contexts" = ["主父1：驾驭角色"] }]
+violation = [{ "any_tags" = ["征服"], "contexts" = ["主父1：沉入角色"] }]
+
+[[pathways.sequences]]
+number = 0
+name = "主父"
+rank = "真神"
+evidence = "资料支持"
+formula = "patriarch-0"
+unknown = ["配方", "仪式"]
+practices = ["patriarch-0-p1", "patriarch-0-p2", "patriarch-0-p3"]
+body_change = "承接神级力量时，身体与灵向途径的神话生物形态靠拢：作者帖所载为覆有混沌鳞片的类人巨树，树身有晶莹果实、湿润魅惑的花、各式金属徽章、黑色心脏、裸露瘤体及各文明钱币；高处两首上下排列，下首为闭目而充满奇特欲望的男性，上首为青绿发、极美且魅力直指情爱的女性。主父层级自身的神话形态细节原著未载。序列零的授予短暂维持，结束后依原有恩赐层级回落。"
+loss_of_control = "众生的欲望像自己的血液流动，责骂和呓语淹没曾经的姓名。母树的意志随短暂的神级力量涌入，自我承受不住便被吞没，成为使众生沉沦的怪物或赐予者的傀儡。"
+digestion_note = "每层恩赐都带来对应的夸张欲望；掌握本层力量或接受新的恩赐后，欲望仍然强烈，却不再失控（《宿命之环》第212—213章）。实践提高运用熟练度，赐予者意志也借扮演侵入判断；熟练与人格趋同同时发生。"
+sources = ["作者2025-02-24《欲望母树》序列0及神话生物形态：https://mp.weixin.qq.com/s/y-vxTSSGOU63uJHMle0QLw。", "作者欲望母树帖第9问：新诞生的主父并非死去的那位；作者红祭司帖第33问、完美者能力帖第32问、命运女神配方帖第52问：呓语成分的疯狂、传播与以声音建立神秘联系。正文能力索引：https://lordofthemysteries.fandom.com/wiki/Patriarch_Pathway/Abilities", "设计第十八篇；《宿命之环》第36—37、87、152、703、1037章：祈祷、意志、人格趋同、承受失败、扮演与越级。", "本层专属祭品、用量与授予仪式原著未载。第61章宿命领域仪式、第716章暗箱个案另有归属。", "《宿命之环》第73章与神话生物通则：圣者不完整、天使完整；逐层显露部位原著未载。", "作者《衰败君王》第12问：序列零短暂授予；主父帖写另一个主父于欲望中诞生，受赐者自身死亡后结局原著未载。"]
+rules = []
+
+[[pathways.sequences.abilities]]
+id = "patriarch-0-a1"
+name = "有情众生之主"
+description = "主宰有欲望与感情的众生，如同另一个父亲。责骂、呓语与嘶吼渗入欲望和感情，使众生沉沦堕落、追逐虚幻。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["主父：0层"]
+check_bonus = { "操纵心智" = 32, "征服" = 28 }
+spirituality_cost = 45
+cooldown_days = 5
+limits = ""
+use_event = "patriarch-0-use"
+
+[[pathways.sequences.abilities]]
+id = "patriarch-0-a2"
+name = "欲望中的再生"
+description = "欲望不熄，嘶吼不停，理智不存，主父永在：主父死亡后，欲望和感情之中会诞生另一个主父，但新的主父并非死去的那一位。"
+kinds = ["开放选项"]
+permissions = []
+check_bonus = {  }
+spirituality_cost = 0
+cooldown_days = 0
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "patriarch-0-a3"
+name = "呓语、疯狂与传播"
+description = "执掌呓语成分的权柄，着重于呓语的效果；能借声音的交互建立神秘学联系，影响生灵的思想、倾向与情绪，也掌握疯狂与传播。"
+kinds = ["开放选项", "检定修正"]
+permissions = []
+check_bonus = { "操纵心智" = 30, "教唆" = 24 }
+spirituality_cost = 40
+cooldown_days = 5
+limits = ""
+
+[[formulas]]
+id = "patriarch-9"
+pathway = "patriarch"
+sequence = 9
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-rose-indulgence" }, { "kind" = "组织兑换", "target" = "faction-celestial-sect" }, { "kind" = "组织兑换", "target" = "faction-bliss-society" }, { "kind" = "黑市交易", "target" = "south-continent" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向欲望母树祈求吝啬鬼层级。专属祭品、用量与授予仪式原著未载，采用通用祈祷；渠道提供尊名、层级与祈求线索，实际授予依赐予者回应。"
+lethal_failure = true
+
+[[formulas]]
+id = "patriarch-8"
+pathway = "patriarch"
+sequence = 8
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-rose-indulgence" }, { "kind" = "组织兑换", "target" = "faction-celestial-sect" }, { "kind" = "组织兑换", "target" = "faction-bliss-society" }, { "kind" = "黑市交易", "target" = "south-continent" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向欲望母树祈求性瘾病人层级。专属祭品、用量与授予仪式原著未载，采用通用祈祷；渠道提供尊名、层级与祈求线索，实际授予依赐予者回应。"
+lethal_failure = true
+
+[[formulas]]
+id = "patriarch-7"
+pathway = "patriarch"
+sequence = 7
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-rose-indulgence" }, { "kind" = "组织兑换", "target" = "faction-celestial-sect" }, { "kind" = "组织兑换", "target" = "faction-bliss-society" }, { "kind" = "黑市交易", "target" = "south-continent" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向欲望母树祈求演员层级。专属祭品、用量与授予仪式原著未载，采用通用祈祷；渠道提供尊名、层级与祈求线索，实际授予依赐予者回应。"
+lethal_failure = true
+
+[[formulas]]
+id = "patriarch-6"
+pathway = "patriarch"
+sequence = 6
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-rose-indulgence" }, { "kind" = "组织兑换", "target" = "faction-celestial-sect" }, { "kind" = "组织兑换", "target" = "faction-bliss-society" }, { "kind" = "黑市交易", "target" = "south-continent" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向欲望母树祈求受勋者层级。专属祭品、用量与授予仪式原著未载，采用通用祈祷；渠道提供尊名、层级与祈求线索，实际授予依赐予者回应。"
+lethal_failure = true
+
+[[formulas]]
+id = "patriarch-5"
+pathway = "patriarch"
+sequence = 5
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-rose-indulgence" }, { "kind" = "组织兑换", "target" = "faction-celestial-sect" }, { "kind" = "组织兑换", "target" = "faction-bliss-society" }, { "kind" = "黑市交易", "target" = "south-continent" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向欲望母树祈求堕落树精层级。专属祭品、用量与授予仪式原著未载，采用通用祈祷；渠道提供尊名、层级与祈求线索，实际授予依赐予者回应。"
+lethal_failure = true
+
+[[formulas]]
+id = "patriarch-4"
+pathway = "patriarch"
+sequence = 4
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-rose-indulgence" }, { "kind" = "组织兑换", "target" = "faction-celestial-sect" }, { "kind" = "组织兑换", "target" = "faction-bliss-society" }, { "kind" = "黑市交易", "target" = "south-continent" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向欲望母树祈求祈树人层级。专属祭品、用量与授予仪式原著未载，采用通用祈祷；渠道提供尊名、层级与祈求线索，实际授予依赐予者回应。"
+lethal_failure = true
+
+[[formulas]]
+id = "patriarch-3"
+pathway = "patriarch"
+sequence = 3
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-rose-indulgence" }, { "kind" = "组织兑换", "target" = "faction-celestial-sect" }, { "kind" = "组织兑换", "target" = "faction-bliss-society" }, { "kind" = "黑市交易", "target" = "south-continent" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向欲望母树祈求欲望祭祀层级。专属祭品、用量与授予仪式原著未载，采用通用祈祷；渠道提供尊名、层级与祈求线索，实际授予依赐予者回应。"
+lethal_failure = true
+
+[[formulas]]
+id = "patriarch-2"
+pathway = "patriarch"
+sequence = 2
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-rose-indulgence" }, { "kind" = "组织兑换", "target" = "faction-celestial-sect" }, { "kind" = "组织兑换", "target" = "faction-bliss-society" }, { "kind" = "黑市交易", "target" = "south-continent" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向欲望母树祈求爱神层级。专属祭品、用量与授予仪式原著未载，采用通用祈祷；渠道提供尊名、层级与祈求线索，实际授予依赐予者回应。"
+lethal_failure = true
+
+[[formulas]]
+id = "patriarch-1"
+pathway = "patriarch"
+sequence = 1
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-rose-indulgence" }, { "kind" = "组织兑换", "target" = "faction-celestial-sect" }, { "kind" = "组织兑换", "target" = "faction-bliss-society" }, { "kind" = "黑市交易", "target" = "south-continent" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向欲望母树祈求利维坦层级。专属祭品、用量与授予仪式原著未载，采用通用祈祷；渠道提供尊名、层级与祈求线索，实际授予依赐予者回应。"
+lethal_failure = true
+
+[[formulas]]
+id = "patriarch-0"
+pathway = "patriarch"
+sequence = 0
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-rose-indulgence" }, { "kind" = "组织兑换", "target" = "faction-celestial-sect" }, { "kind" = "组织兑换", "target" = "faction-bliss-society" }, { "kind" = "黑市交易", "target" = "south-continent" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向欲望母树祈求主父层级。专属祭品、用量与授予仪式原著未载，采用通用祈祷；渠道提供尊名、层级与祈求线索，实际授予依赐予者回应。序列零短暂授予，到期回落原层级。"
+lethal_failure = true
+
+[[compatibilities]]
+a = "patriarch"
+b = "abyss"
+relation = "资料支持相邻"
+note = "设计第十八篇兼容关系表；作者欲望母树帖尊名注：恶魔之父原为欲望母树失落的一部分，故恶魔之父组相邻。同途径、相邻途径恩赐相容，具体能力按实际作用判断。"
+
+[[compatibilities]]
+a = "patriarch"
+b = "chained"
+relation = "资料支持相邻"
+note = "设计第十八篇兼容关系表；作者欲望母树帖尊名注：恶魔之父原为欲望母树失落的一部分，故恶魔之父组相邻。同途径、相邻途径恩赐相容，具体能力按实际作用判断。"
+
+[[compatibilities]]
+a = "patriarch"
+b = "everlasting"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容关系表；作者欲望母树帖第20问：不熄的呓语与欲望母树可以相互吞噬。具体能力按实际作用判断。"
+
+[[events]]
+id = "patriarch-9-p1"
+title = "钱袋落进谁的口袋"
+text = "你丢失的钱袋正随一伙收保护费的人穿过集市。感应仍很清楚，摊贩愿出一顿饭换你引开他们；带头者腰间还有更鼓的钱袋。"
+category = "实践"
+pathway = "patriarch"
+sequence = 9
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 9, "abilities_any" = ["主父：9层"], "none_of" = [{ "abilities_any" = ["主父：8层"] }], "stats_min" = { "灵性" = 3 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "观察他们的分工，以食物诱起食欲，趁分散时取回自己的钱袋"
+cost = { "spirituality" = 3 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 45 }
+risk = "带头者走两步就回头，手一直搭在短棍上。"
+facts = [{ "tags" = ["观察", "克制欲望", "确认自我"], "cluster" = "patriarch-9-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["主父9：驾驭角色"] }]
+lethal = false
+success = { "text" = "热食的气味使两人停步争食。你沿感应找回钱袋，给摊贩留下饭钱，忍住顺走另一袋钱的冲动；那笔小小的支出仍让你心疼。", "effects" = [{ "stats" = { "现金" = 72, "人性" = 1 }, "pollution" = { "欲望母树" = 1 } }] }
+failure = { "text" = "对方察觉你的目光，一棍击中肋部。钱袋被带出了可感应的范围，你付了诊治钱，也记住了母树怎样把追索变成不肯松手的冲动。", "effects" = [{ "stats" = { "生命" = -10, "灵性" = -2, "失控负荷" = 180, "现金" = -24 }, "pollution" = { "欲望母树" = 2 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "诱他们为赃款争斗，趁乱把两个钱袋都拿走"
+cost = { "spirituality" = 1 }
+risk = "几个人已因分赃争吵，钱袋的重量让你几乎移不开眼。"
+facts = [{ "tags" = ["窃取"], "cluster" = "patriarch-9-p1", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["主父9：沉入角色"] }]
+success = { "text" = "争执让你轻易取得两袋钱。陌生人的财物也开始有了非拿不可的吸引力，离去时你仍在盘算摊贩藏在哪里的零钱。", "effects" = [{ "stats" = { "现金" = 360, "失控负荷" = 220, "沉溺" = 11, "人性" = -3 }, "pollution" = { "欲望母树" = 3 }, "heat" = 6 }] }
+
+[[events]]
+id = "patriarch-9-p2"
+title = "饥饿的开价"
+text = "仓库外排着等粮的人，仓管扣住你的预付款，提出加价才还给你。你能感到钱就在柜子里，也看见他紧盯着桌上的热饼。"
+category = "实践"
+pathway = "patriarch"
+sequence = 9
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 9, "abilities_any" = ["主父：9层"], "none_of" = [{ "abilities_any" = ["主父：8层"] }], "stats_min" = { "灵性" = 3 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "看清仓管想占便宜的时刻，以热饼加强食欲，趁他走开取回已付的钱"
+cost = { "spirituality" = 3 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 47 }
+risk = "柜台后露着枪托，饥饿的人群正挤向门口。"
+facts = [{ "tags" = ["观察", "克制欲望", "确认自我"], "cluster" = "patriarch-9-p2", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["主父9：驾驭角色"] }]
+lethal = false
+success = { "text" = "仓管离开柜台找吃的，你取回自己的付款，按原价买走一份粮。周围饥饿的目光仍牵动你的能力，你把多出的那份食物留给同行者。", "effects" = [{ "stats" = { "现金" = 96, "人性" = 1 }, "pollution" = { "欲望母树" = 1 } }] }
+failure = { "text" = "食欲催发得过于明显，仓管叫来打手。你被拖出门外，取回的钱又被抢走，手臂留下伤口，排队的人也记住了你的脸。", "effects" = [{ "stats" = { "生命" = -11, "灵性" = -2, "失控负荷" = 180, "现金" = -48 }, "pollution" = { "欲望母树" = 2 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "诱起整队人的贪欲，趁他们抢粮时卷走柜中现钱"
+cost = { "spirituality" = 1 }
+risk = "饥饿的人正在推挤柜台，仓管的枪已上膛。"
+facts = [{ "tags" = ["窃取"], "cluster" = "patriarch-9-p2", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["主父9：沉入角色"] }]
+success = { "text" = "争抢为你遮住身影，柜里的钱远多于你原先的预付款。你却开始把混乱看成收获，把每只空着的手都当成下一次可以拨动的饥饿。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 220, "沉溺" = 12, "人性" = -3 }, "pollution" = { "欲望母树" = 3 }, "heat" = 7 }] }
+
+[[events]]
+id = "patriarch-9-p3"
+title = "廉价的抵押"
+text = "一名熟人愿以几件家用品抵押借钱，急着付家人的药费。你担心财物从此不归自己，又知道只要催发他的贪欲，他会接受一笔利润极高的危险生意。"
+category = "实践"
+pathway = "patriarch"
+sequence = 9
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 9, "abilities_any" = ["主父：9层"], "none_of" = [{ "abilities_any" = ["主父：8层"] }], "stats_min" = { "灵性" = 3, "现金" = 96 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "看清自己的惜财冲动，押下约定的一件旧物，借出救急款"
+cost = { "spirituality" = 3, "cash" = 96 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 49 }
+risk = "窗外有人盯着借款人的动静，门锁刚被推了一下。"
+facts = [{ "tags" = ["观察", "克制欲望", "确认自我"], "cluster" = "patriarch-9-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["主父9：驾驭角色"] }]
+lethal = false
+success = { "text" = "你用具体抵押守住借款，也承受了钱离手的刺痛。熟人带走药费，你辨出自己愿意为谁承担这次风险，母树对占有的渴求却仍在催你追加条件。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "欲望母树" = 1 } }] }
+failure = { "text" = "临时赶来的债主打翻桌子，借款在争抢中被夺去。你护住熟人时挨了刀背，抵押物也摔坏了，这次放手确实使你付出了代价。", "effects" = [{ "stats" = { "生命" = -12, "灵性" = -2, "失控负荷" = 180, "现金" = -72 }, "pollution" = { "欲望母树" = 2 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "诱起他发财的渴望，让他拿家用品替你做危险生意"
+cost = { "spirituality" = 1 }
+risk = "熟人只盯着你说的收益，窗外的债主却还在等他。"
+facts = [{ "tags" = ["操纵心智"], "cluster" = "patriarch-9-p3", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["主父9：沉入角色"] }]
+success = { "text" = "你免了借款，还得到一笔抽成。熟人把希望押在你描绘的收入上，你听着他的感谢，只想继续扩大能归自己的份额。", "effects" = [{ "stats" = { "现金" = 600, "失控负荷" = 220, "沉溺" = 13, "人性" = -3 }, "pollution" = { "欲望母树" = 3 }, "heat" = 8 }] }
+
+[[events]]
+id = "patriarch-8-p1"
+title = "门口的香气"
+text = "一场成人聚会的看门人拦住你索要高额入场钱。你闻出他对屋内某人的气息格外关注，而他看向你时，也令你的渴求猛然升高。"
+category = "实践"
+pathway = "patriarch"
+sequence = 8
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 8, "abilities_any" = ["主父：8层"], "none_of" = [{ "abilities_any" = ["主父：7层"] }], "age_min" = 18, "stats_min" = { "灵性" = 6 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "观察彼此反应，用眼神与话语诱开注意，趁换岗穿门而过"
+cost = { "spirituality" = 6 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 50 }
+risk = "看门人袖口有刀柄，你自己的呼吸也正在变乱。"
+facts = [{ "tags" = ["观察", "克制欲望", "确认自我"], "cluster" = "patriarch-8-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["主父8：驾驭角色"] }]
+lethal = false
+success = { "text" = "看门人分神寻找屋里的人，你走过门槛，按原定目的找到接头者。那股气息仍令你想回头，你先说出自己的姓名和来意，守住这次行动的节奏。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "欲望母树" = 1 } }] }
+failure = { "text" = "你对气息的渴求先于判断发作，看门人发现异常，叫同伙把你拖进小巷。你挨了拳脚并被搜走零钱，过度亢奋让疼痛迟迟没有变得清楚。", "effects" = [{ "stats" = { "生命" = -13, "灵性" = -3, "失控负荷" = 260, "现金" = -24 }, "pollution" = { "欲望母树" = 2 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "让门口几人一起陷入情欲，直接收走他们放松看守的钱"
+cost = { "spirituality" = 2 }
+risk = "门口有人盯着同伴的失态，你自己的气息也急了。"
+facts = [{ "tags" = ["操纵心智"], "cluster" = "patriarch-8-p1", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["主父8：沉入角色"] }]
+success = { "text" = "你更快进了门，手里还多了一笔现钱。旁人的失态变成刺激，你发现自己已开始期待下一次把别人推到失去理智的边缘。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 290, "沉溺" = 11, "人性" = -3 }, "pollution" = { "欲望母树" = 3 }, "heat" = 7 }] }
+
+[[events]]
+id = "patriarch-8-p2"
+title = "错认的气息"
+text = "一位成年人约你交换情报，你渴望的人曾在附近出现。相似的香水让你心跳失序，巷口的脚步又像跟踪者；气息辨识能帮你区分两人。"
+category = "实践"
+pathway = "patriarch"
+sequence = 8
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 8, "abilities_any" = ["主父：8层"], "none_of" = [{ "abilities_any" = ["主父：7层"] }], "age_min" = 18, "stats_min" = { "灵性" = 6 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "按荷尔蒙气息辨清来者，克制追逐的冲动，完成情报交接"
+cost = { "spirituality" = 6 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 52 }
+risk = "香水遮住了熟悉气味，身后的脚步正越走越快。"
+facts = [{ "tags" = ["观察", "克制欲望", "确认自我"], "cluster" = "patriarch-8-p2", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["主父8：驾驭角色"] }]
+lethal = false
+success = { "text" = "你认出约见者与那人不同，按原安排接过消息。诱惑仍在催你离开，你却记得今天为何冒险到这里，带着情报先走。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "欲望母树" = 1 } }] }
+failure = { "text" = "你迟疑得太久，尾随者截住巷口。情报落入他们手中，你翻墙时被打伤，身上辨识气息的亢奋也变成难以摆脱的耳鸣。", "effects" = [{ "stats" = { "生命" = -14, "灵性" = -3, "失控负荷" = 260, "现金" = -48 }, "pollution" = { "欲望母树" = 2 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "用强烈情欲让约见者失去判断，把消息与他带来的现钱一并拿下"
+cost = { "spirituality" = 2 }
+risk = "接头者伸手时露出枪套，亲近的气息又让你想继续施力。"
+facts = [{ "tags" = ["操纵心智"], "cluster" = "patriarch-8-p2", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["主父8：沉入角色"] }]
+success = { "text" = "触碰后，对方短暂失去理智，你取得消息并拿走他带来的钱。顺利得手使你把自己的渴望当成理由，甚至开始怀念对方失去判断的目光。", "effects" = [{ "stats" = { "现金" = 600, "失控负荷" = 290, "沉溺" = 12, "人性" = -3 }, "pollution" = { "欲望母树" = 3 }, "heat" = 8 }] }
+
+[[events]]
+id = "patriarch-8-p3"
+title = "昂贵的安睡"
+text = "一名被追债的成年人请你配制迷药，想让守门人昏睡后逃走。他愿付钱，也暗示你可以顺便配催情药水卖给聚会主人，利润更高。"
+category = "实践"
+pathway = "patriarch"
+sequence = 8
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 8, "abilities_any" = ["主父：8层"], "none_of" = [{ "abilities_any" = ["主父：7层"] }], "age_min" = 18, "stats_min" = { "灵性" = 6 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "辨清药物用途，配好迷药并把自己的亢奋同用量判断分开"
+cost = { "spirituality" = 6 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 54 }
+risk = "守门人不停饮酒，药物反应更难判断。"
+facts = [{ "tags" = ["观察", "克制欲望", "确认自我"], "cluster" = "patriarch-8-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["主父8：驾驭角色"] }]
+lethal = false
+success = { "text" = "药效让守门人睡去，委托人离开后将报酬付清。调配时的兴奋仍在，你收好器具，承认这是一次谋生选择，拒绝把每个身体都看成欲望的材料。", "effects" = [{ "stats" = { "现金" = 120, "人性" = 1 }, "pollution" = { "欲望母树" = 1 } }] }
+failure = { "text" = "你在亢奋中误判配制状态，药效来得太迟。守门人抓住委托人并供出你的去向，追债者砸坏器具，打伤你的手，原本谈好的报酬也落空。", "effects" = [{ "stats" = { "生命" = -15, "灵性" = -3, "失控负荷" = 260, "现金" = -72 }, "pollution" = { "欲望母树" = 2 }, "heat" = 7 }] }
+
+[[events.choices]]
+text = "替聚会主人调配强烈药水，借众人失态收取高额酬劳"
+cost = { "spirituality" = 2 }
+risk = "聚会主人要求加重药效，房里已有压不住的躁动。"
+facts = [{ "tags" = ["制作", "教唆"], "cluster" = "patriarch-8-p3", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["主父8：沉入角色"] }]
+success = { "text" = "药水带来高额报酬，场内逐渐只剩追逐与躁动。你从他们的失控中得到满足，自己的亢奋也再没有清楚的终点。", "effects" = [{ "stats" = { "现金" = 720, "失控负荷" = 290, "沉溺" = 13, "人性" = -3 }, "pollution" = { "欲望母树" = 3 }, "heat" = 9 }] }
+
+[[events]]
+id = "patriarch-7-p1"
+title = "替班者的枪"
+text = "一名受伤的护卫请你替班，仓库里正押着一批被偷的货。你可以演成普通搬运工探路，也能演军人拿枪；雇主最喜欢能把功劳都揽走的人。"
+category = "实践"
+pathway = "patriarch"
+sequence = 7
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 7, "abilities_any" = ["主父：7层"], "none_of" = [{ "abilities_any" = ["主父：6层"] }], "stats_min" = { "灵性" = 8 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "摸清护卫习惯，以军人身份守住出口，事后卸下扮相领约定工钱"
+cost = { "spirituality" = 8 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 55 }
+risk = "对方反复核对口令，衣内传出金属碰撞声。"
+facts = [{ "tags" = ["表演", "伪装", "确认自我"], "cluster" = "patriarch-7-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["主父7：驾驭角色"] }]
+lethal = false
+success = { "text" = "格斗与射击的本领随表演变得顺手，你挡住闯入者，交班时把武器与制服归还。走出门，你重新用自己的步态行走。", "effects" = [{ "stats" = { "现金" = 72, "人性" = 1 }, "pollution" = { "欲望母树" = 1 } }] }
+failure = { "text" = "你记错了轮岗暗号，对方抢先开枪。神秘学模仿保住了最后的闪避，你仍被击伤，伪装身份也被写进追查记录。", "effects" = [{ "stats" = { "生命" = -17, "灵性" = -4, "失控负荷" = 340, "现金" = -24 }, "pollution" = { "欲望母树" = 3 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "诱发同伴的表现欲，让他们抢着迎敌，自己拿走整份护卫报酬"
+cost = { "spirituality" = 4 }
+risk = "同伴急于出头，雇主已经打开装有全额报酬的钱匣。"
+facts = [{ "tags" = ["操纵心智", "窃取"], "cluster" = "patriarch-7-p1", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["主父7：沉入角色"] }]
+success = { "text" = "同伴为出风头冲向枪口，你借混乱拿到全部工钱。众人只记得你的功劳，你也越来越舍不得走出这个受人仰望的角色。", "effects" = [{ "stats" = { "现金" = 600, "失控负荷" = 360, "沉溺" = 11, "人性" = -3 }, "pollution" = { "欲望母树" = 4 }, "heat" = 8 }] }
+
+[[events]]
+id = "patriarch-7-p2"
+title = "看不见的非凡者"
+text = "检查者走进旅馆，有人认定这里藏着外神信徒。楼上还有你的朋友，楼下老板愿付一笔钱让你演一场戏，把搜查引开。"
+category = "实践"
+pathway = "patriarch"
+sequence = 7
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 7, "abilities_any" = ["主父：7层"], "none_of" = [{ "abilities_any" = ["主父：6层"] }], "stats_min" = { "灵性" = 8 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "演成普通旅客，让星灵体也融入身份，以自然举止领朋友离开"
+cost = { "spirituality" = 8 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 57 }
+risk = "检查者每次抬眼都像在审视你身体之外的东西。"
+facts = [{ "tags" = ["表演", "伪装", "确认自我"], "cluster" = "patriarch-7-p2", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["主父7：驾驭角色"] }]
+lethal = false
+success = { "text" = "检查者的目光从你身上移开，朋友顺势跟了出来。你按旅客的语气结清房钱，到了街角才说回自己的声音，留下这段身份该有的收场。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "欲望母树" = 1 } }] }
+failure = { "text" = "你回答了普通旅客不该知道的问题。检查者封住门口，脱身时你被非凡攻击击伤，旅馆里也留下了你使用假身份的证词。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -4, "失控负荷" = 340, "现金" = -48 }, "pollution" = { "欲望母树" = 3 }, "heat" = 7 }] }
+
+[[events.choices]]
+text = "让老板急于表现消息灵通，诱他诬指另一间客房，拿钱先走"
+cost = { "spirituality" = 4 }
+risk = "被你暗示的房客正在开门，检查者已拔出武器。"
+facts = [{ "tags" = ["操纵心智", "欺骗"], "cluster" = "patriarch-7-p2", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["主父7：沉入角色"] }]
+success = { "text" = "搜查冲向另一间房，你带着额外酬金从后门离开。无辜房客的叫声成了布景，母树仿佛给这场好戏鼓掌，你越来越习惯把旁人当配角。", "effects" = [{ "stats" = { "现金" = 720, "失控负荷" = 360, "沉溺" = 12, "人性" = -3 }, "pollution" = { "欲望母树" = 4 }, "heat" = 9 }] }
+
+[[events]]
+id = "patriarch-7-p3"
+title = "长久模仿的回报"
+text = "你观察过许久的一位非凡者同意让你展示模仿所得。弱化的相似能力已露出端倪，旁观者却愿出更高价买你一次完整强度的演出。"
+category = "实践"
+pathway = "patriarch"
+sequence = 7
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 7, "abilities_any" = ["主父：7层"], "none_of" = [{ "abilities_any" = ["主父：6层"] }], "stats_min" = { "灵性" = 8 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "按学过的细节演出，使用已能表现的弱化能力，结束后恢复本来身份"
+cost = { "spirituality" = 8 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 59 }
+risk = "模仿对象提醒你手势偏了，观众却已经围得太近。"
+facts = [{ "tags" = ["表演", "伪装", "确认自我"], "cluster" = "patriarch-7-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["主父7：驾驭角色"] }]
+lethal = false
+success = { "text" = "长期学习在这次表演中凝成了确实的非凡效果。你收下约定报酬，向观众承认自己的名字；扮演的熟练与母树催你继续的欲望同时增长。", "effects" = [{ "stats" = { "现金" = 120, "人性" = 1 }, "pollution" = { "欲望母树" = 1 } }] }
+failure = { "text" = "你把某个动作理解错了，弱化的力量在手边炸开。表演场被迫清空，赔偿吃掉酬劳，观众也开始追问你的真实来历。", "effects" = [{ "stats" = { "生命" = -19, "灵性" = -4, "失控负荷" = 340, "现金" = -72 }, "pollution" = { "欲望母树" = 3 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "许诺完整强度，用外表逼真的效果骗走更高酬金"
+cost = { "spirituality" = 4 }
+risk = "观众当中有懂行的人，他正盯着你的每一个动作。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "patriarch-7-p3", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["主父7：沉入角色"] }]
+success = { "text" = "光影与姿态足够让外行付钱，你迅速拿到高价。为了守住喝彩，你开始在私下也沿用被模仿者的称谓，自己的生活显得越来越黯淡。", "effects" = [{ "stats" = { "现金" = 840, "失控负荷" = 360, "沉溺" = 13, "人性" = -3 }, "pollution" = { "欲望母树" = 4 }, "heat" = 10 }] }
+
+[[events]]
+id = "patriarch-6-p1"
+title = "看台下的裂缝"
+text = "你被雇来从坍塌的工场救出被困者，许多人正看着你。侧门的梁快断了，从那里绕行更安全，却几乎没人能看见你的功劳。"
+category = "实践"
+pathway = "patriarch"
+sequence = 6
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 6, "abilities_any" = ["主父：6层"], "none_of" = [{ "abilities_any" = ["主父：5层"] }], "stats_min" = { "灵性" = 10 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "谋定支撑顺序，承受碎木撞击，以完成救援的渴望催发身体"
+cost = { "spirituality" = 10 }
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 60 }
+risk = "梁上的裂纹不断扩展，出口每一刻都在变窄。"
+facts = [{ "tags" = ["承受痛苦", "谋划", "确认自我"], "cluster" = "patriarch-6-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["主父6：驾驭角色"] }]
+lethal = false
+success = { "text" = "成功的渴望在胸口烧起，你顶住横梁把人拖出。欢呼终于传来时，你认清让自己冲进去的是那个尚未救出的生命，收下报酬便去处理伤口。", "effects" = [{ "stats" = { "现金" = 72, "人性" = 1 }, "pollution" = { "欲望母树" = 1 } }] }
+failure = { "text" = "梁柱先于预估断裂，你在爆发中仍被重物压中。伤员被别人接走，你付出重伤与灵性，现场的混乱也暴露了异常力量。", "effects" = [{ "stats" = { "生命" = -21, "灵性" = -5, "失控负荷" = 420, "现金" = -24 }, "pollution" = { "欲望母树" = 3 }, "heat" = 7 }] }
+
+[[events.choices]]
+text = "逼旁人替你撑梁，把最显眼的一次冲锋留给自己"
+cost = { "spirituality" = 6 }
+risk = "撑梁的人手臂已经发抖，围观者却只在呼喊你的名字。"
+facts = [{ "tags" = ["威慑"], "cluster" = "patriarch-6-p1", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["主父6：沉入角色"] }]
+success = { "text" = "有人替你承担危险，你在众目睽睽下带人出来，拿到更多奖金。别人的伤势很快从心里退去，只剩掌声停下后的空虚。", "effects" = [{ "stats" = { "现金" = 720, "失控负荷" = 430, "沉溺" = 11, "人性" = -3 }, "pollution" = { "欲望母树" = 4 }, "heat" = 9 }] }
+
+[[events]]
+id = "patriarch-6-p2"
+title = "被夺走的功绩"
+text = "委托人把你的追踪成果算在另一名护卫头上。现在敌人真的追到了门前，你的身体因愤怒和渴望认可而颤动，对方愿高价让你处理。"
+category = "实践"
+pathway = "patriarch"
+sequence = 6
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 6, "abilities_any" = ["主父：6层"], "none_of" = [{ "abilities_any" = ["主父：5层"] }], "stats_min" = { "灵性" = 10 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "安排撤离路线，顶住第一轮攻击，靠真正守住出口赢回认可"
+cost = { "spirituality" = 10 }
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 62 }
+risk = "追兵已经瞄住正门，侧窗却还留着一线空隙。"
+facts = [{ "tags" = ["承受痛苦", "谋划", "确认自我"], "cluster" = "patriarch-6-p2", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["主父6：驾驭角色"] }]
+lethal = false
+success = { "text" = "你把不甘化成爆发，硬生生把袭击者逼离门口。雇主承认了功绩，你领走自己的那份钱，也记住自己并非靠他的赞语才存在。", "effects" = [{ "stats" = { "现金" = 96, "人性" = 1 }, "pollution" = { "欲望母树" = 1 } }] }
+failure = { "text" = "爆发来得太急，你越过掩体挨了枪击。撤离变成混战，雇主趁乱逃走，你失去了报酬，也带着被目击的异常力量离开。", "effects" = [{ "stats" = { "生命" = -22, "灵性" = -5, "失控负荷" = 420, "现金" = -48 }, "pollution" = { "欲望母树" = 3 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "逼那名护卫承认失职并独自挡枪，自己护送雇主取双份钱"
+cost = { "spirituality" = 6 }
+risk = "受逼迫的护卫握紧了枪，雇主还在向你加价。"
+facts = [{ "tags" = ["威慑"], "cluster" = "patriarch-6-p2", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["主父6：沉入角色"] }]
+success = { "text" = "护卫成了众人指责的对象，你带走雇主并取得双倍报酬。一次成功洗掉了委屈，也让你开始相信每个人都该替你的荣耀让路。", "effects" = [{ "stats" = { "现金" = 192, "失控负荷" = 430, "沉溺" = 12, "人性" = -3 }, "pollution" = { "欲望母树" = 4 }, "heat" = 10 }] }
+
+[[events]]
+id = "patriarch-6-p3"
+title = "最后一次欢呼"
+text = "地下比试的胜者可以拿走丰厚奖金。你已经受伤，观众还在叫你的假名；下一轮对手的身法明显受过训练，退场就只能领取基本酬劳。"
+category = "实践"
+pathway = "patriarch"
+sequence = 6
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 6, "abilities_any" = ["主父：6层"], "none_of" = [{ "abilities_any" = ["主父：5层"] }], "stats_min" = { "灵性" = 10 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "计划好这一轮的节奏，承受痛楚催发身体，完成约定便退场"
+cost = { "spirituality" = 10 }
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 64 }
+risk = "对手始终盯着你的旧伤，看台已有人叫出你的落脚处。"
+facts = [{ "tags" = ["承受痛苦", "谋划", "确认自我"], "cluster" = "patriarch-6-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["主父6：驾驭角色"] }]
+lethal = false
+success = { "text" = "你以爆发压过对手，赢下约定的轮次。观众要求加赛，你听清自己的本名，拿走该得的奖金，让这份认可停在今天。", "effects" = [{ "stats" = { "现金" = 120, "人性" = 1 }, "pollution" = { "欲望母树" = 1 } }] }
+failure = { "text" = "对手看准爆发间隙击中旧伤。你被抬下场，奖金被扣作医疗费，观众的嘘声仍在催你站起来继续，失控的压力随之加深。", "effects" = [{ "stats" = { "生命" = -23, "灵性" = -5, "失控负荷" = 420, "现金" = -72 }, "pollution" = { "欲望母树" = 3 }, "heat" = 9 }] }
+
+[[events.choices]]
+text = "诱使对手赌上全部奖金，再以假伤骗他贴近重击"
+cost = { "spirituality" = 6 }
+risk = "对手在贴近前忽然改换站姿，像是看出了假伤。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "patriarch-6-p3", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["主父6：沉入角色"] }]
+success = { "text" = "你轻易拿到整笔赌金，欢呼像药物一样灌入胸口。即使走出场地，你仍忍不住回想怎样制造下一场喝彩。", "effects" = [{ "stats" = { "现金" = 960, "失控负荷" = 430, "沉溺" = 13, "人性" = -3 }, "pollution" = { "欲望母树" = 4 }, "heat" = 11 }] }
+
+[[events]]
+id = "patriarch-5-p1"
+title = "梦里开着的门"
+text = "一名绑架者在林边睡下，俘虏被锁在近处。你已选好树木依托，能进入他的梦、制造幻觉掩护救人；他身上的钱也足够买下很长时间的安逸。"
+category = "实践"
+pathway = "patriarch"
+sequence = 5
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 5, "abilities_any" = ["主父：5层"], "none_of" = [{ "abilities_any" = ["主父：4层"] }], "stats_min" = { "灵性" = 12 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "安排醒来的接应，入梦诱他走向幻门，以藤蔓夺下钥匙"
+cost = { "spirituality" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 65 }
+risk = "睡着的人仍握着刀，口中反复念着陌生尊名。"
+facts = [{ "tags" = ["引导梦境", "谋划", "确认自我"], "cluster" = "patriarch-5-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["主父5：驾驭角色"] }]
+lethal = false
+success = { "text" = "梦里的门让他离开看守的位置，藤蔓将钥匙送到俘虏手中。你回到醒着的身体，认出接应者叫的是自己的名字，收下救人的酬劳。", "effects" = [{ "stats" = { "现金" = 72, "人性" = 1 }, "pollution" = { "欲望母树" = 1 } }] }
+failure = { "text" = "梦中出现了他供奉的恐怖形象，你撤出时遭到灵性冲击。藤蔓被他斩断，俘虏转移，你也在仓促逃离中流血受伤。", "effects" = [{ "stats" = { "生命" = -25, "灵性" = -6, "失控负荷" = 500, "现金" = -24 }, "pollution" = { "欲望母树" = 4 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "把他困进满足情欲的幻觉，拿走钱袋，让俘虏自己找路"
+cost = { "spirituality" = 8 }
+risk = "幻觉中的满足异常鲜明，连你也想跟着沉下去。"
+facts = [{ "tags" = ["窃取"], "cluster" = "patriarch-5-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["主父5：沉入角色"] }]
+success = { "text" = "饱满的幻觉使他彻底分神，你省掉救援的危险并取得钱财。梦里的安逸也缠上你，醒来后的寒冷和他人的求救都显得多余。", "effects" = [{ "stats" = { "现金" = 840, "失控负荷" = 500, "沉溺" = 11, "人性" = -3 }, "pollution" = { "欲望母树" = 5 }, "heat" = 10 }] }
+
+[[events]]
+id = "patriarch-5-p2"
+title = "宿主旁的火把"
+text = "追捕者沿林地搜来，有人准备点燃你选择的树木宿主。你还能借幻觉改变他们看见的路，树枝则已在手边绷紧如箭。"
+category = "实践"
+pathway = "patriarch"
+sequence = 5
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 5, "abilities_any" = ["主父：5层"], "none_of" = [{ "abilities_any" = ["主父：4层"] }], "stats_min" = { "灵性" = 12 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "按选好的退路布置幻觉与藤蔓，枝箭打落火把，保住宿主后撤离"
+cost = { "spirituality" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 67 }
+risk = "松脂味越来越重，火把离树皮只有几步。"
+facts = [{ "tags" = ["布置陷阱", "谋划", "确认自我"], "cluster" = "patriarch-5-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["主父5：驾驭角色"] }]
+lethal = false
+success = { "text" = "火把被射进泥水，搜捕者追着幻影去了另一片林地。你回到事先认定的落脚处，知道宿主是自己选择的依托，醒着的生活仍需自己继续。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "欲望母树" = 1 } }] }
+failure = { "text" = "火光照穿了幻觉中的破绽，枝箭也暴露了你的方位。你护住宿主时被射伤，只能耗尽准备仓促撤出，搜捕者记住了树的位置。", "effects" = [{ "stats" = { "生命" = -26, "灵性" = -6, "失控负荷" = 500, "现金" = -48 }, "pollution" = { "欲望母树" = 4 }, "heat" = 9 }] }
+
+[[events.choices]]
+text = "让搜捕者误认同伴为逃犯，借他们互相残杀夺取补给"
+cost = { "spirituality" = 8 }
+risk = "搜捕者正举枪确认彼此，宿主上的火星还未熄灭。"
+facts = [{ "tags" = ["操纵心智"], "cluster" = "patriarch-5-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["主父5：沉入角色"] }]
+success = { "text" = "林中交火替你清了追兵，散落的补给都归你所有。你看着地上的身体，只觉得它们使宿主多了一层保护，自己的判断正向母树靠近。", "effects" = [{ "stats" = { "失控负荷" = 500, "沉溺" = 12, "人性" = -3 }, "pollution" = { "欲望母树" = 5 }, "heat" = 11, "living_covered_days" = 7 }] }
+
+[[events]]
+id = "patriarch-5-p3"
+title = "许诺不醒的梦"
+text = "一位成年人出高价请你让他重温一段逝去的恋情。他愿意醒来后支付约定酬劳，旁边的同伴却提出更多钱，让你把他留在梦里便于夺走家产。"
+category = "实践"
+pathway = "patriarch"
+sequence = 5
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 5, "abilities_any" = ["主父：5层"], "none_of" = [{ "abilities_any" = ["主父：4层"] }], "stats_min" = { "灵性" = 12 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "预先安排唤醒接应，以幻觉承接他的思念，再带着自己的记忆出梦"
+cost = { "spirituality" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 69 }
+risk = "睡梦中的手正死死抓住你，旁边的人已经摸向钱匣。"
+facts = [{ "tags" = ["引导梦境", "谋划", "确认自我"], "cluster" = "patriarch-5-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["主父5：驾驭角色"] }]
+lethal = false
+success = { "text" = "他在梦中见到渴望的面容，醒来时流着泪付清报酬。你也曾想留下，最终认出那份温暖属于梦，回到自己仍要面对的生活。", "effects" = [{ "stats" = { "现金" = 120, "人性" = 1 }, "pollution" = { "欲望母树" = 1 } }] }
+failure = { "text" = "他的执念引来激烈梦境反扑，幻象缠住你自己的记忆。你惊醒时灵性剧烈震荡，同伴趁混乱抢走酬金，身体也因逃离而受伤。", "effects" = [{ "stats" = { "生命" = -27, "灵性" = -6, "失控负荷" = 500, "现金" = -72 }, "pollution" = { "欲望母树" = 4 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "接受同伴的高价，用更深的幻觉延长沉睡"
+cost = { "spirituality" = 8 }
+risk = "同伴把高额报酬推过来，梦中人却紧紧抓住醒来的出口。"
+facts = [{ "tags" = ["操纵心智"], "cluster" = "patriarch-5-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["主父5：沉入角色"] }]
+success = { "text" = "你拿到远超约定的报酬，看见同伴把钱匣带走。梦中那份圆满却留在你心里，母树的诱惑让醒来的生活越来越难以忍受。", "effects" = [{ "stats" = { "现金" = 1080, "失控负荷" = 500, "沉溺" = 13, "人性" = -3 }, "pollution" = { "欲望母树" = 5 }, "heat" = 12 }] }
+
+[[events]]
+id = "patriarch-4-p1"
+title = "树下最后的问题"
+text = "一名受污染的调查者逃进林地，追击者正砍开荆棘。他想活，也想知道脑中的声音来自哪里；你能向树祈求反馈，亦能唤醒树人挡住追兵。"
+category = "实践"
+pathway = "patriarch"
+sequence = 4
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 4, "abilities_any" = ["主父：4层"], "none_of" = [{ "abilities_any" = ["主父：3层"] }], "stats_min" = { "灵性" = 20 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "以调查者的求生与求知为问题向树祈祷，驱使树人掩护转移"
+cost = { "spirituality" = 20 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 70 }
+risk = "树叶发出近似人声的摩擦，斧头已砍到下一排树。"
+facts = [{ "tags" = ["研究", "借用权柄", "确认自我"], "cluster" = "patriarch-4-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["主父4：驾驭角色"] }]
+lethal = false
+success = { "text" = "树木回应了祈求，树人拔根而起堵住追兵。你从反馈中认识这次危险，带人离开，记清自己提出的问题和属于回应的异声。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "欲望母树" = 2 } }] }
+failure = { "text" = "反馈中的嘶吼与你的问句纠缠，树人转身迟了一拍。追击者伤到你，调查者也被迫抛下资料，污染顺着祈祷压进脑海。", "effects" = [{ "stats" = { "生命" = -31, "灵性" = -10, "失控负荷" = 580, "现金" = -24 }, "pollution" = { "欲望母树" = 4 }, "heat" = 9 }] }
+
+[[events.choices]]
+text = "放大调查者的求知欲，让他替你深入声音，再取走他的资料"
+cost = { "spirituality" = 16 }
+risk = "调查者开始用母树的语气复述问题，仍在索求下一句。"
+facts = [{ "tags" = ["操纵心智"], "cluster" = "patriarch-4-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["主父4：沉入角色"] }]
+success = { "text" = "你避开最直接的接触，得到大量现成记录。调查者一味追问直至崩溃，你发现自己竟把他的结局当成一次有用的反馈。记录中还出现了欲望祭祀的层级名称与祈求线索。", "effects" = [{ "stats" = { "失控负荷" = 570, "沉溺" = 11, "人性" = -3 }, "pollution" = { "欲望母树" = 5 }, "heat" = 11, "knowledge" = { "patriarch-3" = "已知" } }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 64 }
+failure = { "text" = "调查者的理智在第一声回应里崩溃，你伸手取资料时被暴起的追兵击中。记录散在泥里，渗入头脑的声音却留了下来。", "effects" = [{ "stats" = { "生命" = -39, "失控负荷" = 850, "沉溺" = 12, "人性" = -3 }, "pollution" = { "欲望母树" = 7 }, "heat" = 13 }] }
+
+[[events]]
+id = "patriarch-4-p2"
+title = "会行走的遮蔽"
+text = "一队平民被封在林间，追击他们的非凡者正在寻找你的祈祷踪迹。树人可以带走伤者，但向不同树木询问出路也会暴露更多灵性波动。"
+category = "实践"
+pathway = "patriarch"
+sequence = 4
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 4, "abilities_any" = ["主父：4层"], "none_of" = [{ "abilities_any" = ["主父：3层"] }], "stats_min" = { "灵性" = 20 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "比较树木回应，以实际求生问题祈求帮助，让树人掩护伤者撤离"
+cost = { "spirituality" = 20 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 72 }
+risk = "几棵树的回应彼此冲突，远处有非凡力量正在逼近。"
+facts = [{ "tags" = ["研究", "借用权柄", "确认自我"], "cluster" = "patriarch-4-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["主父4：驾驭角色"] }]
+lethal = false
+success = { "text" = "不同反馈给了你不同的应对，树人托着伤者走过封锁。你收束最后一句祈祷，分清为众人谋生路的念头与母树催你继续发问的冲动。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "欲望母树" = 2 } }] }
+failure = { "text" = "追击者循祈祷波动击中你的藏身处。树人挡住后续攻击，你仍遭重创，伤者遗下部分补给，母树的回声反复撞击心神。", "effects" = [{ "stats" = { "生命" = -32, "灵性" = -10, "失控负荷" = 580, "现金" = -48 }, "pollution" = { "欲望母树" = 4 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "让平民带着对生路的狂热冲向封锁，自己随树人穿过空隙"
+cost = { "spirituality" = 16 }
+risk = "封锁线已经瞄准逃亡者，树人留下的空隙只能容少数人穿过。"
+facts = [{ "tags" = ["操纵心智"], "cluster" = "patriarch-4-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["主父4：沉入角色"] }]
+success = { "text" = "封锁被奔逃的人群冲开，你取得空出的补给并迅速脱身。身后的惨叫慢慢被你解释成求生的代价，自己的问题只剩如何继续活得更强。", "effects" = [{ "stats" = { "失控负荷" = 570, "沉溺" = 12, "人性" = -3 }, "pollution" = { "欲望母树" = 5 }, "heat" = 12, "living_covered_days" = 7 }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 66 }
+failure = { "text" = "平民冲到封锁前便被截住，对方沿他们的狂热找到你的藏处。树人护住撤退方向，你仍受了重伤，未拿到的补给落在追兵脚下。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 850, "沉溺" = 12, "人性" = -3 }, "pollution" = { "欲望母树" = 7 }, "heat" = 14 }] }
+
+[[events]]
+id = "patriarch-4-p3"
+title = "母树的回答"
+text = "一次祈树得到的回响深入到欲望母树。你知道祂能给予嘶吼，一位追寻禁忌知识的成年人愿支付报酬，请你把这份回应引给他。"
+category = "实践"
+pathway = "patriarch"
+sequence = 4
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 4, "abilities_any" = ["主父：4层"], "none_of" = [{ "abilities_any" = ["主父：3层"] }], "stats_min" = { "灵性" = 20 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "研究回响的指向，承担祈求嘶吼的接触，辨清自己的声音后结束转述"
+cost = { "spirituality" = 20 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 74 }
+risk = "你自己的声音正从树冠传回来，语气却已经变了。"
+facts = [{ "tags" = ["研究", "借用权柄", "确认自我"], "cluster" = "patriarch-4-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["主父4：驾驭角色"] }]
+lethal = false
+success = { "text" = "嘶吼压过林间一切声响，你短暂取得回应并辨出其中的危险。你完成约定的一次接触，留下自己的问题，没有把回响当成自己的全部思想。", "effects" = [{ "stats" = { "人性" = 1, "现金" = 240 }, "pollution" = { "欲望母树" = 2 } }] }
+failure = { "text" = "嘶吼在意识里重复，连自己的问句都被改写。委托者惊恐逃走，你失去酬金并遭到重度污染，血从鼻口涌出，肉体开始承受异化压力。", "effects" = [{ "stats" = { "生命" = -33, "灵性" = -10, "失控负荷" = 580, "现金" = -72 }, "pollution" = { "欲望母树" = 4 }, "heat" = 11 }] }
+
+[[events.choices]]
+text = "诱使委托者反复祈祷，自己抄下反馈并收取全额费用"
+cost = { "spirituality" = 16 }
+risk = "委托者还在追加祈祷，你拿笔的手也不由自主地写下尊名。"
+facts = [{ "tags" = ["操纵心智"], "cluster" = "patriarch-4-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["主父4：沉入角色"] }]
+success = { "text" = "他替你承受接连的回应，你取得报酬与记录。每一页都像在邀请下一次询问，你开始把人的理智当成可以消耗的求知工具。", "effects" = [{ "stats" = { "现金" = 1200, "失控负荷" = 570, "沉溺" = 13, "人性" = -3 }, "pollution" = { "欲望母树" = 5 }, "heat" = 13 }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 68 }
+failure = { "text" = "委托者的连续祈祷招来强烈回响，你正在抄写的手忽然扭曲。酬金被惊恐的人带走，母树的嘶吼却开始替你补完问句。", "effects" = [{ "stats" = { "生命" = -41, "失控负荷" = 850, "沉溺" = 12, "人性" = -3 }, "pollution" = { "欲望母树" = 7 }, "heat" = 15 }] }
+
+[[events]]
+id = "patriarch-3-p1"
+title = "同一扇门的欲望"
+text = "两群武装者围住撤离口，一方想复仇，一方想带着赃物逃生。他们都受到另一个圣者的煽动，你能代行欲望影响他们，也能短时夺走理智。"
+category = "实践"
+pathway = "patriarch"
+sequence = 3
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 3, "abilities_any" = ["主父：3层"], "none_of" = [{ "abilities_any" = ["主父：2层"] }], "stats_min" = { "灵性" = 22 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "观察双方最迫切的欲望，以求生压过复仇，在短暂失理智的空隙夺下武器"
+cost = { "spirituality" = 22 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 75 }
+risk = "双方都在用相同的句式咒骂，背后像有另一道声音。"
+facts = [{ "tags" = ["操纵心智", "观察", "确认自我"], "cluster" = "patriarch-3-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["主父3：驾驭角色"] }]
+lethal = false
+success = { "text" = "你触及他们各自的欲求，头领短暂失去理智时，旁人已经为活命放下枪。你记清自己想打开的是出口，收回注意，带撤离者走出。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "欲望母树" = 2 } }] }
+failure = { "text" = "对方圣者的干预搅乱了欲望的方向。失去理智的人朝你开火，你重伤撤出，原本受你影响的人群也在混乱中暴露了你。", "effects" = [{ "stats" = { "生命" = -37, "灵性" = -11, "失控负荷" = 660, "现金" = -24 }, "pollution" = { "欲望母树" = 5 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "让复仇欲彻底压过理智，自己从互相残杀的人中夺走财物"
+cost = { "spirituality" = 18 }
+risk = "复仇者开始分不清人影，暗中的圣者仍在操纵战场。"
+facts = [{ "tags" = ["操纵心智"], "cluster" = "patriarch-3-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["主父3：沉入角色"] }]
+success = { "text" = "道路很快空出来，你从尸体旁取得赃款，省掉逐一分辨欲望的工夫。群体疯狂让你感到满足，自己的目标也开始随着母树的情绪漂移。", "effects" = [{ "stats" = { "现金" = 1080, "失控负荷" = 640, "沉溺" = 11, "人性" = -3 }, "pollution" = { "欲望母树" = 6 }, "heat" = 12 }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 69 }
+failure = { "text" = "复仇欲使枪口脱离了你的预想，暗中的圣者趁机攻击。你从混战里带伤退走，赃款落进别人手中，疯狂的余声充满心灵。", "effects" = [{ "stats" = { "生命" = -45, "失控负荷" = 940, "沉溺" = 12, "人性" = -3 }, "pollution" = { "欲望母树" = 8 }, "heat" = 13 }] }
+
+[[events]]
+id = "patriarch-3-p2"
+title = "讲坛下的沉默"
+text = "一名圣者控制着秘密聚会，许诺给众人力量。被你救过的人也在其中，他们希望你击败主持者，你却察觉到他们更想成为下一个被选中的人。"
+category = "实践"
+pathway = "patriarch"
+sequence = 3
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 3, "abilities_any" = ["主父：3层"], "none_of" = [{ "abilities_any" = ["主父：2层"] }], "stats_min" = { "灵性" = 22 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "看清求力与求生的差别，影响众人退开，短暂剥夺主持者理智后夺门"
+cost = { "spirituality" = 22 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 77 }
+risk = "讲坛上的人始终没有看你，手指却准确指向你的藏处。"
+facts = [{ "tags" = ["操纵心智", "观察", "确认自我"], "cluster" = "patriarch-3-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["主父3：驾驭角色"] }]
+lethal = false
+success = { "text" = "主持者的言语忽然断掉，人群在求生的驱使下散开。你护住被救者，承认自己也渴求力量，把这份私人欲望同代行的概念分开。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "欲望母树" = 2 } }] }
+failure = { "text" = "主持者撑住了你的第一轮干预，反击撞进灵体。你带伤退出，聚会者把你的外貌传给组织，母树借这次冲突更深地侵入判断。", "effects" = [{ "stats" = { "生命" = -38, "灵性" = -11, "失控负荷" = 660, "现金" = -48 }, "pollution" = { "欲望母树" = 5 }, "heat" = 11 }] }
+
+[[events.choices]]
+text = "让全场改为渴求你的认可，接管奉献的钱财与人手"
+cost = { "spirituality" = 18 }
+risk = "众人献上的钱袋已经堆起，讲坛上的圣者正注视你。"
+facts = [{ "tags" = ["征服"], "cluster" = "patriarch-3-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["主父3：沉入角色"] }]
+success = { "text" = "主持者被热切的人群挤开，你取得完整的钱财和服从。代行者的角色迅速变得像主人，你开始用众人的欲求填补自己空下来的生活。", "effects" = [{ "stats" = { "现金" = 1200, "失控负荷" = 640, "沉溺" = 12, "人性" = -3 }, "pollution" = { "欲望母树" = 6 }, "heat" = 13 }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 71 }
+failure = { "text" = "主持者在你接管人群时反击，求取认可的人一起涌向你。你重伤破开包围，钱财被踩散，自己的渴求也被裹进他们的喊声。", "effects" = [{ "stats" = { "生命" = -46, "失控负荷" = 940, "沉溺" = 12, "人性" = -3 }, "pollution" = { "欲望母树" = 8 }, "heat" = 14 }] }
+
+[[events]]
+id = "patriarch-3-p3"
+title = "借给谁的理智"
+text = "一位成年信徒愿付高价，请你让他短暂忘掉恐惧，好穿过正在交火的街道。另一边的人愿出双倍价钱，让你使护送队一起失去理智。"
+category = "实践"
+pathway = "patriarch"
+sequence = 3
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 3, "abilities_any" = ["主父：3层"], "none_of" = [{ "abilities_any" = ["主父：2层"] }], "stats_min" = { "灵性" = 22 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "观察他的求生意图，影响追击者的欲望并短时剥夺其理智，护送信徒过街"
+cost = { "spirituality" = 22 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 79 }
+risk = "追击者的动作异常一致，窗后还有未露面的施术者。"
+facts = [{ "tags" = ["操纵心智", "观察", "确认自我"], "cluster" = "patriarch-3-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["主父3：驾驭角色"] }]
+lethal = false
+success = { "text" = "追击者在关键一瞬失去判断，护送队按你观察出的空隙冲过去。你取得约定报酬，仍知道自己为何帮助这个人，没有把理智当成讨价还价的零钱。", "effects" = [{ "stats" = { "人性" = 1, "现金" = 480 }, "pollution" = { "欲望母树" = 2 } }] }
+failure = { "text" = "你错估了追击者背后的高位影响，理智剥夺引来反扑。子弹与非凡攻击压住街道，你被击伤，报酬也随失散的委托者落空。", "effects" = [{ "stats" = { "生命" = -39, "灵性" = -11, "失控负荷" = 660, "现金" = -72 }, "pollution" = { "欲望母树" = 5 }, "heat" = 12 }] }
+
+[[events.choices]]
+text = "收下双倍价钱，让整支护送队失去理智，替买家制造袭击机会"
+cost = { "spirituality" = 18 }
+risk = "买家给了双倍价钱，护送队却仍把你当作庇护者。"
+facts = [{ "tags" = ["操纵心智"], "cluster" = "patriarch-3-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["主父3：沉入角色"] }]
+success = { "text" = "护送者在混乱中倒下，你不必再承担过街的危险，收入却翻了一倍。别人空白的目光让你觉得轻松，你也逐渐忘了自己最初想要什么。", "effects" = [{ "stats" = { "现金" = 960, "失控负荷" = 640, "沉溺" = 13, "人性" = -3 }, "pollution" = { "欲望母树" = 6 }, "heat" = 14 }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 73 }
+failure = { "text" = "护送队失去判断的瞬间，买家背后的高位力量也向你动手。双倍酬金成了诱饵，你带着伤逃出街口，耳边仍是失去理智者的呻吟。", "effects" = [{ "stats" = { "生命" = -47, "失控负荷" = 940, "沉溺" = 12, "人性" = -3 }, "pollution" = { "欲望母树" = 8 }, "heat" = 15 }] }
+
+[[events]]
+id = "patriarch-2-p1"
+title = "把刀转向谁"
+text = "一位敌对天使的眷属带队封住退路，队伍里还有你熟悉的成年人。你能够让任何人爱上自己，对方高位的干预则让夺取行动先机变得凶险。"
+category = "实践"
+pathway = "patriarch"
+sequence = 2
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 2, "abilities_any" = ["主父：2层"], "none_of" = [{ "abilities_any" = ["主父：1层"] }], "stats_min" = { "灵性" = 26 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "安排好退路，以情爱权柄令领队爱上自己，再带同行者脱离封锁"
+cost = { "spirituality" = 26 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+risk = "领队背后的影子与本人动作不同，像在替另一个存在观察。"
+facts = [{ "tags" = ["操纵心智", "谋划", "确认自我"], "cluster" = "patriarch-2-p1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["主父2：驾驭角色"] }]
+lethal = false
+success = { "text" = "刀口偏离了你，领队的爱意让他为撤离留出空隙。你接受这份被制造的爱带来的行动结果，仍用旧日相处的记忆辨认自己的朋友。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "欲望母树" = 2 } }] }
+failure = { "text" = "你发动时遭到敌对天使的先手攻击，灵体受创。领队的迟疑只换来片刻，你带伤撤出，同行者散失，追索继续逼近。", "effects" = [{ "stats" = { "生命" = -43, "灵性" = -13, "失控负荷" = 740, "现金" = -24 }, "pollution" = { "欲望母树" = 5 }, "heat" = 11 }] }
+
+[[events.choices]]
+text = "让整支队伍围绕你争宠，收下他们的钱与效忠"
+cost = { "spirituality" = 22 }
+risk = "领队背后的高位影子正在移动，争宠者却越围越近。"
+facts = [{ "tags" = ["征服"], "cluster" = "patriarch-2-p1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["主父2：沉入角色"] }]
+success = { "text" = "他们为得到你的注视交出财物，封锁变成迎接。你省去撤离的辛苦，也开始把争宠误认为自己终于被所有人理解。", "effects" = [{ "stats" = { "现金" = 1200, "失控负荷" = 710, "沉溺" = 11, "人性" = -3 }, "pollution" = { "欲望母树" = 6 }, "heat" = 13 }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 74 }
+failure = { "text" = "你试图让整队人争宠，高位影子却在拥挤中击中你的神话形态。队伍分裂成惊恐与狂热两边，献纳被丢在原处，追索紧随伤口而来。", "effects" = [{ "stats" = { "生命" = -51, "失控负荷" = 1030, "沉溺" = 12, "人性" = -3 }, "pollution" = { "欲望母树" = 8 }, "heat" = 13 }] }
+
+[[events]]
+id = "patriarch-2-p2"
+title = "一枚共同的媒介"
+text = "数位成年非凡者正争夺一份共有财物，双方背后都有天使支持。那份物品可成为媒介，让任意两者或多者之间产生爱情；你可以借此改变眼前的敌意。"
+category = "实践"
+pathway = "patriarch"
+sequence = 2
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 2, "abilities_any" = ["主父：2层"], "none_of" = [{ "abilities_any" = ["主父：1层"] }], "stats_min" = { "灵性" = 26 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "谋定退出争夺的安排，以共有物为媒介使争执者彼此相爱"
+cost = { "spirituality" = 26 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 82 }
+risk = "媒介表面已有裂纹，两方都在低声向高位存在祈祷。"
+facts = [{ "tags" = ["操纵心智", "谋划", "确认自我"], "cluster" = "patriarch-2-p2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["主父2：驾驭角色"] }]
+lethal = false
+success = { "text" = "情爱改变了他们争夺的动作，枪口垂下，彼此成了值得珍惜的对象。你按计划退出，知道这些关系来自权柄，也记得自己未经施力的感情。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "欲望母树" = 2 } }] }
+failure = { "text" = "敌对高位力量抢先击碎媒介，反击波及你的神话形态。你付出重伤与灵性，争夺者的目光转向施术的你，局面更加危险。", "effects" = [{ "stats" = { "生命" = -44, "灵性" = -13, "失控负荷" = 740, "现金" = -48 }, "pollution" = { "欲望母树" = 5 }, "heat" = 12 }] }
+
+[[events.choices]]
+text = "把媒介的指向改向自己，让他们用整份财物争取你的爱"
+cost = { "spirituality" = 22 }
+risk = "对媒介的祈祷越发急促，双方背后的天使都在关注它。"
+facts = [{ "tags" = ["操纵心智"], "cluster" = "patriarch-2-p2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["主父2：沉入角色"] }]
+success = { "text" = "财物与退让都向你集中，你得到比解决争执更直接的回报。每个人的奉献却都显得理所当然，旧有亲疏逐渐被母树的爱欲覆盖。", "effects" = [{ "stats" = { "现金" = 1320, "失控负荷" = 710, "沉溺" = 12, "人性" = -3 }, "pollution" = { "欲望母树" = 6 }, "heat" = 14 }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 76 }
+failure = { "text" = "媒介在改换指向时被敌方力量击碎。双方的天使借着你的介入同时出手，你未拿到财物便遭重创，被制造的爱意化为纠缠心神的回声。", "effects" = [{ "stats" = { "生命" = -52, "失控负荷" = 1030, "沉溺" = 12, "人性" = -3 }, "pollution" = { "欲望母树" = 8 }, "heat" = 14 }] }
+
+[[events]]
+id = "patriarch-2-p3"
+title = "无人拒绝的赞美"
+text = "你所庇护的人想为你举行庆祝，附近却藏着一位敌对天使的眼线。你能让眼线爱上自己来换取撤离时间，也能让全场陷入对你的热爱，享受彻底的拥戴。"
+category = "实践"
+pathway = "patriarch"
+sequence = 2
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 2, "abilities_any" = ["主父：2层"], "none_of" = [{ "abilities_any" = ["主父：1层"] }], "stats_min" = { "灵性" = 26 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "先安排庇护者离开，再向眼线施加情爱，按旧日记忆辨认自己的留恋"
+cost = { "spirituality" = 26 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 84 }
+risk = "陌生客人的杯子始终未动，他的祈祷却与你的名字重合。"
+facts = [{ "tags" = ["操纵心智", "谋划", "确认自我"], "cluster" = "patriarch-2-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["主父2：驾驭角色"] }]
+lethal = false
+success = { "text" = "眼线因爱意迟疑，众人借这段空隙撤走。你留下一份私人告别，知道他人的退让来自权柄，而自己对这些人的留恋有另一段来历。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "欲望母树" = 2 } }] }
+failure = { "text" = "眼线背后的天使借接触发起反击，庆祝场陷入惊恐。你受伤压住神话形态，仍留下足以被继续追查的力量痕迹。", "effects" = [{ "stats" = { "生命" = -45, "灵性" = -13, "失控负荷" = 740, "现金" = -72 }, "pollution" = { "欲望母树" = 5 }, "heat" = 13 }] }
+
+[[events.choices]]
+text = "让全场爱上自己，取走他们主动奉上的钱财后离开"
+cost = { "spirituality" = 22 }
+risk = "眼线仍向高位存在低声汇报，奉献者已把去路堵满。"
+facts = [{ "tags" = ["操纵心智"], "cluster" = "patriarch-2-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["主父2：沉入角色"] }]
+success = { "text" = "欢呼使眼线也停下追索，你拿着奉献轻松离场。每份爱都那么顺从，你开始怀疑从前那些有争执、有距离的关系是否值得保留。", "effects" = [{ "stats" = { "现金" = 1440, "失控负荷" = 710, "沉溺" = 13, "人性" = -3 }, "pollution" = { "欲望母树" = 6 }, "heat" = 15 }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 78 }
+failure = { "text" = "全场热爱骤然升起时，眼线的祈祷也接通了敌对天使。攻击穿透狂热人群伤及你，奉献被遗在混乱中，母树的爱欲却更深地侵占了内心。", "effects" = [{ "stats" = { "生命" = -53, "失控负荷" = 1030, "沉溺" = 12, "人性" = -3 }, "pollution" = { "欲望母树" = 8 }, "heat" = 15 }] }
+
+[[events]]
+id = "patriarch-1-p1"
+title = "胜者的阴影"
+text = "与你争夺一批追随者的天使刚取得胜利，其部属正为荣誉相互比较。你能运用嫉妒与支配欲扭转这股力量，也能听见自己心里对胜者的怨恨。"
+category = "实践"
+pathway = "patriarch"
+sequence = 1
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 1, "abilities_any" = ["主父：1层"], "none_of" = [{ "abilities_any" = ["主父：0层"] }], "stats_min" = { "灵性" = 30 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "看准部属间的嫉妒，以支配欲夺取进退节奏，完成预定的撤离掩护"
+cost = { "spirituality" = 30 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 85 }
+risk = "敌对天使故意让胜利消息一次次传到你面前。"
+facts = [{ "tags" = ["征服", "谋划", "确认自我"], "cluster" = "patriarch-1-p1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["主父1：驾驭角色"] }]
+lethal = false
+success = { "text" = "嫉妒使对方阵线裂开，你以统御抓住空隙，带走所护的人。胜者仍令你不快，你却按原定目的停止追击，把那份愤恨认作自己正在承受的冲动。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "欲望母树" = 2 } }] }
+failure = { "text" = "对方天使反用你的嫉妒诱你入局，支配的争夺击穿灵体。你重伤带人退出，原先的追随者也开始害怕你失去理智的眼神。", "effects" = [{ "stats" = { "生命" = -51, "灵性" = -15, "失控负荷" = 820, "现金" = -24 }, "pollution" = { "欲望母树" = 6 }, "heat" = 12 }] }
+
+[[events.choices]]
+text = "让部属彼此仇恨，强迫所有人向你献出财物证明服从"
+cost = { "spirituality" = 26 }
+risk = "奖赏的分歧已经变成拔刀，敌方天使尚未出手。"
+facts = [{ "tags" = ["征服"], "cluster" = "patriarch-1-p1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["主父1：沉入角色"] }]
+success = { "text" = "竞争者的阵线在内斗中瓦解，你迅速得到奉献与支配地位。可每次服从都只让你想索取更多，母树的判断渐渐替代最初的目标。", "effects" = [{ "stats" = { "现金" = 1320, "失控负荷" = 780, "沉溺" = 11, "人性" = -3 }, "pollution" = { "欲望母树" = 7 }, "heat" = 14 }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 79 }
+failure = { "text" = "内斗刚起，敌方天使便顺着你争夺支配的力量反击。你未取得奉献就被重创，部属的嫉妒与自己的妒火一起失去方向。", "effects" = [{ "stats" = { "生命" = -59, "失控负荷" = 1120, "沉溺" = 12, "人性" = -3 }, "pollution" = { "欲望母树" = 9 }, "heat" = 13 }] }
+
+[[events]]
+id = "patriarch-1-p2"
+title = "安静的命令"
+text = "一名高位对手以求知与生存的许诺招走你的追随者。你已初触理智权柄，能看见嫉妒正在影响自己的选择；他们离开时还带着你急需的补给。"
+category = "实践"
+pathway = "patriarch"
+sequence = 1
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 1, "abilities_any" = ["主父：1层"], "none_of" = [{ "abilities_any" = ["主父：0层"] }], "stats_min" = { "灵性" = 30 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "拟定夺回补给的步骤，以支配欲逼退阻拦者，辨清理智与嫉妒后收手"
+cost = { "spirituality" = 30 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 87 }
+risk = "对手故意把补给摆在显眼处，周围却没有守卫。"
+facts = [{ "tags" = ["征服", "谋划", "确认自我"], "cluster" = "patriarch-1-p2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["主父1：驾驭角色"] }]
+lethal = false
+success = { "text" = "阻拦者在统御的争夺中让开，你取回补给，保留追随者离去的事实。触及理智使你更清楚自己为何愤怒，也更清楚这次命令由谁发出。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "欲望母树" = 2 } }] }
+failure = { "text" = "高位对手截断你的安排，把反击送入神话形态。补给散失，你的身体严重受创，心中的妒火与母树嘶吼一起压向理智。", "effects" = [{ "stats" = { "生命" = -52, "灵性" = -15, "失控负荷" = 820, "现金" = -48 }, "pollution" = { "欲望母树" = 6 }, "heat" = 13 }] }
+
+[[events.choices]]
+text = "把离去者全部变成争相献忠的下属，接管他们其余财富"
+cost = { "spirituality" = 26 }
+risk = "离去者的目光忽然一致，背后高位对手正在等待你的命令。"
+facts = [{ "tags" = ["征服"], "cluster" = "patriarch-1-p2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["主父1：沉入角色"] }]
+success = { "text" = "整批人重新服从，你连同补给之外的财富一并取得。离开的自由被你当成背叛，任何保有自我判断的人都开始令你不安。", "effects" = [{ "stats" = { "现金" = 1440, "失控负荷" = 780, "沉溺" = 12, "人性" = -3 }, "pollution" = { "欲望母树" = 7 }, "heat" = 15 }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 81 }
+failure = { "text" = "离去者背后的高位对手等的正是你扩大命令的一刻。统御的争夺撕开神话形态，你重伤退出，补给与财富都被带走，理智仍受母树的意志挤压。", "effects" = [{ "stats" = { "生命" = -60, "失控负荷" = 1120, "沉溺" = 12, "人性" = -3 }, "pollution" = { "欲望母树" = 9 }, "heat" = 14 }] }
+
+[[events]]
+id = "patriarch-1-p3"
+title = "比你更受敬重的人"
+text = "一位与你合作的天使受到幸存者真诚敬重。敌人尚在远处追来，你需要与他共同保住撤离线，嫉妒却催你把所有人的注视夺回来。"
+category = "实践"
+pathway = "patriarch"
+sequence = 1
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 1, "abilities_any" = ["主父：1层"], "none_of" = [{ "abilities_any" = ["主父：0层"] }], "stats_min" = { "灵性" = 30 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "安排两翼掩护，以支配欲压住敌方进攻，承认同伴的功绩仍完成自己的任务"
+cost = { "spirituality" = 30 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 89 }
+risk = "追来的天使一直避开同伴，专挑你负责的方向试探。"
+facts = [{ "tags" = ["征服", "谋划", "确认自我"], "cluster" = "patriarch-1-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["主父1：驾驭角色"] }]
+lethal = false
+success = { "text" = "你控制住敌方的进攻意图，撤离线保住了。敬重仍有人分走，你按自己承担的责任结束行动，感到理智与嫉妒在心中清楚地分开。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "欲望母树" = 2 } }] }
+failure = { "text" = "争夺支配的碰撞超出预估，对手天使击伤了你。撤离线缩短，部分人失散，你忍着重创退下，嫉妒趁痛苦愈加尖锐。", "effects" = [{ "stats" = { "生命" = -53, "灵性" = -15, "失控负荷" = 820, "现金" = -72 }, "pollution" = { "欲望母树" = 6 }, "heat" = 14 }] }
+
+[[events.choices]]
+text = "挑动幸存者嫉妒同伴所得，逼他让出全部奉献换取协作"
+cost = { "spirituality" = 26 }
+risk = "同伴压着愤怒继续掩护，敌人的试探却越来越近。"
+facts = [{ "tags" = ["征服"], "cluster" = "patriarch-1-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["主父1：沉入角色"] }]
+success = { "text" = "你得到整笔奉献，同伴也被迫退让。争夺关注比共同撤离更快带来满足，你却再也听不惯别人提起他的名字。", "effects" = [{ "stats" = { "现金" = 1560, "失控负荷" = 780, "沉溺" = 13, "人性" = -3 }, "pollution" = { "欲望母树" = 7 }, "heat" = 16 }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 83 }
+failure = { "text" = "同伴为保住撤离线先行退让，追来的天使却趁你索取奉献时突袭。你被重创，钱财毁于冲击，幸存者散去时的眼神又点燃更深的嫉妒。", "effects" = [{ "stats" = { "生命" = -61, "失控负荷" = 1120, "沉溺" = 12, "人性" = -3 }, "pollution" = { "欲望母树" = 9 }, "heat" = 15 }] }
+
+[[events]]
+id = "patriarch-0-p1"
+title = "众声里的出口"
+text = "短暂神级恩赐仍在维持，一股神级敌意正借众人的恐惧追来。你能主宰这些欲望与感情，嘶吼可以使人沉沦，也会把母树的意志更深带入自身。"
+category = "实践"
+pathway = "patriarch"
+sequence = 0
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 0, "abilities_any" = ["主父：0层"], "stats_min" = { "灵性" = 40 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "抓住众人的求生欲主导撤离，辨清自己的目的后收束嘶吼"
+cost = { "spirituality" = 40 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 90 }
+risk = "恐惧里混着另一位神灵的意志，你的声音正被它重复。"
+facts = [{ "tags" = ["操纵心智", "指挥", "确认自我"], "cluster" = "patriarch-0-p1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["主父0：驾驭角色"] }]
+lethal = false
+success = { "text" = "欲望与感情在你面前转向，原本互相践踏的人让出道路，撤离得以完成。嘶吼仍在深处延续，你以自己的姓名记住这次选择，等待短暂授予终止。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "欲望母树" = 2 } }] }
+failure = { "text" = "神级干预击中你的意志，众声一起反冲。你在肉体濒临崩溃前退出，留下重伤与深重污染；刚才指挥众生的声音已经开始借你的口说话。", "effects" = [{ "stats" = { "生命" = -66, "灵性" = -20, "失控负荷" = 900, "现金" = -24 }, "pollution" = { "欲望母树" = 6 }, "heat" = 13 }] }
+
+[[events.choices]]
+text = "让众人沉入你许诺的圆满，收取他们献上的全部财物"
+cost = { "spirituality" = 36 }
+risk = "众人的许诺正在变成同一种声音，神级敌意仍然存在。"
+facts = [{ "tags" = ["操纵心智"], "cluster" = "patriarch-0-p1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["主父0：沉入角色"] }]
+success = { "text" = "你直接主宰了众人的渴求，得到服从与奉献，冲突顷刻安静。那份安静让母树的嘶吼格外清楚，你开始把众生沉沦看成理所当然。", "effects" = [{ "stats" = { "现金" = 1440, "失控负荷" = 850, "沉溺" = 11, "人性" = -3 }, "pollution" = { "欲望母树" = 7 }, "heat" = 15 }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 84 }
+failure = { "text" = "你把众生压进虚幻圆满时，敌对神性顺着他们的渴求进入施力中心。身体遭受重创，财物仍散在原处，神级嘶吼带来的污染却吞掉了一部分私人记忆。", "effects" = [{ "stats" = { "生命" = -74, "失控负荷" = 1210, "沉溺" = 12, "人性" = -3 }, "pollution" = { "欲望母树" = 9 }, "heat" = 13 }] }
+
+[[events]]
+id = "patriarch-0-p2"
+title = "欲望熄灭之前"
+text = "另一股神级力量正尝试摧毁你所在的躯体。主父死后会有另一个主父从欲望与感情中诞生，然而这一瞬间你仍记得曾用过的名字，撤离者正在呼唤你。"
+category = "实践"
+pathway = "patriarch"
+sequence = 0
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 0, "abilities_any" = ["主父：0层"], "stats_min" = { "灵性" = 40 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "以众生尚存的求生欲组织掩护，保住这具身体及自己的连续记忆"
+cost = { "spirituality" = 40 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 92 }
+risk = "躯体正在一寸寸失去知觉，对方的攻击已经封住近处空间。"
+facts = [{ "tags" = ["操纵心智", "指挥", "确认自我"], "cluster" = "patriarch-0-p2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["主父0：驾驭角色"] }]
+lethal = true
+success = { "text" = "你把恐慌导向求生，争得退出毁灭范围的空隙。攻击掠过刚才站立的位置，你带着伤痕说出自己的名字，回应了撤离者的呼唤。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "欲望母树" = 2 } }] }
+failure = { "text" = "对方的神级攻击穿过掩护，肉体与承载自我的灵一同崩毁。众生的欲望仍会流动，而你这段人生在此终止。", "effects" = [{ "stats" = { "生命" = -67, "灵性" = -20, "失控负荷" = 900, "现金" = -48 }, "pollution" = { "欲望母树" = 6 }, "heat" = 14, "death" = "神级攻击摧毁肉体与承载自我的灵，受赐者的人生终止" }] }
+
+[[events.choices]]
+text = "把自己完全交给嘶吼，令周围众生为你争取脱离的机会"
+cost = { "spirituality" = 36 }
+risk = "冲向敌人的人已忘了恐惧，你的名字也混进了嘶吼。"
+facts = [{ "tags" = ["征服"], "cluster" = "patriarch-0-p2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["主父0：沉入角色"] }]
+success = { "text" = "你省下了组织撤离的挣扎，众人在你的主宰下扑向危险，替你换来生路。自己的名字随他们的呼喊越来越远，母树的意志成了最清楚的声音。", "effects" = [{ "stats" = { "失控负荷" = 850, "沉溺" = 12, "人性" = -3 }, "pollution" = { "欲望母树" = 7 }, "heat" = 16 }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 86 }
+failure = { "text" = "你交出自己的判断让嘶吼主导，敌对神级攻击却先把掩护撕开。肉体遭到重创，替你冲锋的人四散死亡，勉强退开的你已更难辨清母树与自己的声音。", "effects" = [{ "stats" = { "生命" = -75, "失控负荷" = 1210, "沉溺" = 12, "人性" = -3 }, "pollution" = { "欲望母树" = 9 }, "heat" = 14 }] }
+
+[[events]]
+id = "patriarch-0-p3"
+title = "回落之前的祈愿"
+text = "承接神级力量的联系正在变化，短暂授予将结束。几群受你影响的人争着许诺永久侍奉，一股高位干预又正推动他们的欲望互相冲突。"
+category = "实践"
+pathway = "patriarch"
+sequence = 0
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 0, "abilities_any" = ["主父：0层"], "stats_min" = { "灵性" = 40 } }
+cooldown_days = 14
+
+[[events.choices]]
+text = "在回落前主导冲突者各自退开，以自己的记忆承接这次离别"
+cost = { "spirituality" = 40 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 94 }
+risk = "赐予联系开始松动，远处的高位祈祷却越来越清晰。"
+facts = [{ "tags" = ["操纵心智", "指挥", "确认自我"], "cluster" = "patriarch-0-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["主父0：驾驭角色"] }]
+lethal = false
+success = { "text" = "你使相争的欲望暂时各得去处，最后的嘶吼掠过心神。你留下可供人认出的本来称谓，回落后的生活仍将由自己面对。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "欲望母树" = 2 } }] }
+failure = { "text" = "敌方干预撞上你正收束的权柄，欲望与感情一起撕扯心神。你被重创，庇护者四散，污染随神级体验留在身体与灵中。", "effects" = [{ "stats" = { "生命" = -68, "灵性" = -20, "失控负荷" = 900, "现金" = -72 }, "pollution" = { "欲望母树" = 6 }, "heat" = 15 }] }
+
+[[events.choices]]
+text = "把每份侍奉都变成迫切的献纳，趁力量尚在接管财富"
+cost = { "spirituality" = 36 }
+risk = "授予联系逐渐松动，众人却为献纳互相践踏。"
+facts = [{ "tags" = ["征服"], "cluster" = "patriarch-0-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["主父0：沉入角色"] }]
+success = { "text" = "人们争相交出财物，你迅速积起足以改变回落后生活的财富。对支配的留恋却比任何钱都沉重，母树的镜像在这次满足中变得清晰。", "effects" = [{ "stats" = { "现金" = 1680, "失控负荷" = 850, "沉溺" = 13, "人性" = -3 }, "pollution" = { "欲望母树" = 7 }, "heat" = 17 }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 88 }
+failure = { "text" = "献纳使人群聚拢，也让高位干预有了集中攻击的时机。授予正在回落，你遭到重创，财富在混乱中失散，想重新支配一切的冲动却留得更深。", "effects" = [{ "stats" = { "生命" = -76, "失控负荷" = 1210, "沉溺" = 12, "人性" = -3 }, "pollution" = { "欲望母树" = 9 }, "heat" = 15 }] }
+
+[[events]]
+id = "patriarch-9-use"
+title = "停下来的货车"
+text = "一个把你先前货款偷走的掮客登上货车，车夫正因误期而焦躁。你手里的热面包和掮客鼓起的钱袋都能成为欲望的媒介。"
+category = "行动"
+pathway = "patriarch"
+sequence = 9
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 9, "abilities_any" = ["主父：9层"] }
+cooldown_days = 5
+
+[[events.choices]]
+text = "以面包诱起车夫食欲，让他停车进食，再沿失物感应找到掮客"
+cost = {  }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 46 }
+risk = "掮客每次听见靠近的脚步都会抓紧车边。"
+success = { "text" = "面包让车夫忘了催马，你走到掮客身旁，说准货款藏的位置。他只得交还部分钱，货车继续上路，你也留下了被认出的面容。", "effects" = [{ "stats" = { "现金" = 60 }, "pollution" = { "欲望母树" = 1 }, "heat" = 2 }] }
+failure = { "text" = "欲望的扰动惊动掮客，他推你撞向车轮并驾车逃走。你伤了腿，货款仍未追回，争执又招来了盘查。", "effects" = [{ "stats" = { "生命" = -14, "失控负荷" = 240 }, "pollution" = { "欲望母树" = 3 }, "heat" = 7 }] }
+
+[[events.choices]]
+text = "接受车夫提供的小额赔付，放弃追车"
+cost = {  }
+risk = "车夫只肯赔出这点钱，货车已经准备继续前行。"
+success = { "text" = "车夫交出一点钱请你别再拦路，你收下赔付，任掮客带着余款远去。", "effects" = [{ "stats" = { "现金" = 24 }, "heat" = 2 }] }
+
+[[events]]
+id = "patriarch-8-use"
+title = "桌边的目光"
+text = "一名成年接头者被同行监视，想把追捕消息告诉你。监视者本就对你表现出兴趣，你可以让情欲分散他的注意，也会感到自己被那份兴趣牵动。"
+category = "行动"
+pathway = "patriarch"
+sequence = 8
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 8, "abilities_any" = ["主父：8层"], "age_min" = 18 }
+cooldown_days = 5
+
+[[events.choices]]
+text = "以目光和言语隐蔽诱起情欲，让接头者从桌下递出消息"
+cost = {  }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 51 }
+risk = "监视者的笑容越来越近，另一只手却压在枪上。"
+success = { "text" = "监视者的注意被情欲牵走，纸条落进你手里。你起身时仍感到想靠近他的冲动，硬是按纸条上的撤离时间离开。", "effects" = [{ "stats" = { "现金" = 0 }, "pollution" = { "欲望母树" = 1 }, "heat" = 3 }] }
+failure = { "text" = "你自己的饥渴使掩饰露出破绽。监视者揪住你搜身，接头者被带走，你在挣脱时受伤，也失去追捕的预警。", "effects" = [{ "stats" = { "生命" = -19, "失控负荷" = 320 }, "pollution" = { "欲望母树" = 3 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "付钱让接头者借结账离席，自己放弃这条消息"
+cost = { "cash" = 180 }
+risk = "接头者离席会引起怀疑，监视者的手仍压着枪。"
+success = { "text" = "账单付清后接头者先走，你保住他这次脱身的机会，自己仍要在缺少预警的情况下离开。", "effects" = [{ "stats" = {  }, "heat" = 2 }] }
+
+[[events]]
+id = "patriarch-7-use"
+title = "封锁口的搬运工"
+text = "临时封锁线正在检查每位出城者的非凡痕迹。你有一张普通搬运工的旧工作单，巡查者会同时查看身体与星灵体。"
+category = "行动"
+pathway = "patriarch"
+sequence = 7
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 7, "abilities_any" = ["主父：7层"] }
+cooldown_days = 5
+
+[[events.choices]]
+text = "把疲倦、习惯和工作经历一起演出来，让星灵体随身份改变"
+cost = {  }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 56 }
+risk = "检查者正在拿同一张工作单询问前一个搬运工。"
+success = { "text" = "你扛着货物走进队伍，星灵体也融进普通人的表象。巡查者只催你快走，你穿过封锁，将卸货工钱收进自己的口袋。", "effects" = [{ "stats" = { "现金" = 96 }, "pollution" = { "欲望母树" = 1 }, "heat" = 4 }] }
+failure = { "text" = "问到工作细节时你迟疑了，检查者抓住破绽发动攻击。你抛下货物逃出，身上留下伤口，工作单也成了追踪线索。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 400 }, "pollution" = { "欲望母树" = 4 }, "heat" = 9 }] }
+
+[[events.choices]]
+text = "交钱雇人代送货物，自己留在封锁线内"
+cost = { "cash" = 240 }
+risk = "代送者已经开价，巡查还在封锁线内逐间搜人。"
+success = { "text" = "货物被接走，你失去了工钱和代送费，自己仍被困在封锁线内，只能另找时机。", "effects" = [{ "stats" = {  }, "heat" = 2 }] }
+
+[[events]]
+id = "patriarch-6-use"
+title = "沉下去的绞盘"
+text = "一座码头的绞盘突然卡死，吊着的货箱正把工人拖向水面。你想把人救回来，也想在雇主面前赢下一次足以改变身价的功绩。"
+category = "行动"
+pathway = "patriarch"
+sequence = 6
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 6, "abilities_any" = ["主父：6层"] }
+cooldown_days = 5
+
+[[events.choices]]
+text = "以成功和认可的渴望催发爆发，拉住绞盘抢出工人"
+cost = {  }
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 61 }
+risk = "钢索正在连续崩丝，水面下还有被拖动的重物。"
+success = { "text" = "身体猛然爆发，你将卡住的机关扳开，把工人拉回岸上。雇主付出救援赏钱，强烈的被认可感随力量一起冲进胸口。", "effects" = [{ "stats" = { "现金" = 240 }, "pollution" = { "欲望母树" = 2 }, "heat" = 5 }] }
+failure = { "text" = "钢索先于你的动作断开，货箱擦过身体。工人被别人拖住，你则跌进水中受了伤，雇主的问询很快变成对非凡身份的追查。", "effects" = [{ "stats" = { "生命" = -29, "失控负荷" = 480 }, "pollution" = { "欲望母树" = 4 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "割断值钱的货索，牺牲货箱换取工人脱身"
+cost = { "cash" = 360 }
+risk = "货索一断，沉下去的货箱就得有人赔偿。"
+success = { "text" = "货箱沉入水中，工人抓住岸边绳索爬上来。雇主从你工钱里扣走赔偿，你错过了这次提高身价的机会。", "effects" = [{ "stats" = {  }, "heat" = 2 }] }
+
+[[events]]
+id = "patriarch-5-use"
+title = "枝叶后的证词"
+text = "一个受伤的证人躲在林间睡着，追捕者正沿血迹找来。证人在梦中反复见到追杀者，你能入梦寻找醒来的时机，树枝和藤蔓也能替他挡住追兵。"
+category = "行动"
+pathway = "patriarch"
+sequence = 5
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 5, "abilities_any" = ["主父：5层"] }
+cooldown_days = 5
+
+[[events.choices]]
+text = "入梦唤起逃离的意图，制造错路幻觉并以藤蔓挡住追击"
+cost = {  }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 66 }
+risk = "梦中的追捕者正在回头，仿佛能看见进入的你。"
+success = { "text" = "证人从梦里惊醒，沿你布置的幻景缺口走出去。藤蔓拽住追捕者脚踝，枝箭迫他退下，你带着证词离开，梦里的恐惧也沾在心头。", "effects" = [{ "stats" = { "现金" = 0 }, "pollution" = { "欲望母树" = 2 }, "heat" = 6 }] }
+failure = { "text" = "证人的梦被追捕者留下的力量侵扰，你遭到精神反击。幻景破裂，追兵射伤你，证人被带走，留下的血迹指向你的退路。", "effects" = [{ "stats" = { "生命" = -34, "失控负荷" = 560 }, "pollution" = { "欲望母树" = 5 }, "heat" = 11 }] }
+
+[[events.choices]]
+text = "花钱请林边路人引开追兵，放弃当面取得证词"
+cost = { "cash" = 480 }
+risk = "路人只肯引开一小段路，证人随时可能独自逃走。"
+success = { "text" = "路人带着钱跑开，追兵暂时转向，你护住了离去的空隙。证人独自逃走，这份证词的去向也从此失去把握。", "effects" = [{ "stats" = {  }, "heat" = 2 }] }
+
+[[events]]
+id = "patriarch-4-use"
+title = "拔根而起的守卫"
+text = "一名受高位力量驱使的追击者冲向人群，林边的树木在冲击里折断。你能唤树为人，让它们拔根而起、投入战斗。"
+category = "行动"
+pathway = "patriarch"
+sequence = 4
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 4, "abilities_any" = ["主父：4层"] }
+cooldown_days = 5
+
+[[events.choices]]
+text = "向树祈求援助，驱使拔根的树人拦住追击者"
+cost = {  }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 71 }
+risk = "追击者经过之处，树木都在向相反方向弯折。"
+success = { "text" = "树根从泥里抽出，树人成排挡住攻击。你从不同回应中选择可用的力量，为人群开出生路，自己的声音却在祈祷之后带上了异样回响。", "effects" = [{ "stats" = { "现金" = 0 }, "pollution" = { "欲望母树" = 2 }, "heat" = 7 }] }
+failure = { "text" = "追击者的高位力量打穿树人，碎木与灵性反噬一同击中你。人群四散，你重伤退开，嘶吼沿着刚建立的祈求侵入意识。", "effects" = [{ "stats" = { "生命" = -39, "失控负荷" = 640 }, "pollution" = { "欲望母树" = 5 }, "heat" = 12 }] }
+
+[[events.choices]]
+text = "放弃正面阻挡，付出补给让逃散者从林边分路走"
+cost = { "cash" = 720 }
+risk = "分路的人会带走补给，你身后的祈祷回声仍未消失。"
+success = { "text" = "补给被迅速分掉，众人各自逃生。你失去共同掩护的机会，仍有追索者循着祈祷残响跟来。", "effects" = [{ "stats" = {  }, "heat" = 2 }] }
+
+[[events]]
+id = "patriarch-3-use"
+title = "枪口后的愿望"
+text = "一位圣者的追随者们堵住退路，人人都想抢到击败你的功劳。你能影响仍有欲望的他们，背后的圣者却也在争夺这群人的意图。"
+category = "行动"
+pathway = "patriarch"
+sequence = 3
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 3, "abilities_any" = ["主父：3层"] }
+cooldown_days = 5
+
+[[events.choices]]
+text = "将求功的渴望引向抢先离开阵位，再短暂剥夺领头者理智"
+cost = {  }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 76 }
+risk = "堵路者的眼神同时转向同一处阴影。"
+success = { "text" = "阵位被急于立功的人冲散，领头者短暂失去判断，你穿过空隙夺回被扣的报酬。欲望的作用清楚可见，也让母树更熟悉你的思考。", "effects" = [{ "stats" = { "现金" = 360 }, "pollution" = { "欲望母树" = 3 }, "heat" = 8 }] }
+failure = { "text" = "敌方圣者先一步抓住你的施力空隙，反击穿过灵体。你带伤撤出，报酬被带走，周围的疯狂在自己意识里留下回音。", "effects" = [{ "stats" = { "生命" = -44, "失控负荷" = 720 }, "pollution" = { "欲望母树" = 6 }, "heat" = 13 }] }
+
+[[events.choices]]
+text = "抛出补给诱使普通追随者争抢，付钱买一道窄路"
+cost = { "cash" = 960 }
+risk = "能被钱财引开的只有前排几人，阴影中的圣者仍在等待。"
+success = { "text" = "几人离位抢夺补给，你挤过那道窄路，保住行动余地。高位的敌意仍在身后，你交出的财富换到了时间。", "effects" = [{ "stats" = {  }, "heat" = 2 }] }
+
+[[events]]
+id = "patriarch-2-use"
+title = "两份对立的誓言"
+text = "两名成年敌手拿着同一件信物，各自声称要杀死对方。背后的天使正准备借争斗逼你现身，你可以通过媒介让他们之间产生爱情。"
+category = "行动"
+pathway = "patriarch"
+sequence = 2
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 2, "abilities_any" = ["主父：2层"] }
+cooldown_days = 5
+
+[[events.choices]]
+text = "以信物联结两者的爱情，让爱意改变持刀的方向"
+cost = {  }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 81 }
+risk = "信物投出的影子正向不在场的方向伸长。"
+success = { "text" = "爱情直接在他们之间生起，两把刀同时迟疑。你趁这份关系变化离开，神灵的权柄留下真实结果，使用者也承受来自母树的渗入。", "effects" = [{ "stats" = { "现金" = 0 }, "pollution" = { "欲望母树" = 3 }, "heat" = 9 }] }
+failure = { "text" = "敌方天使在媒介被触及时发动攻击，你的神话形态遭到重创。信物掉落，双方在惊惧里喊出你的存在，敌人得到继续追索的方向。", "effects" = [{ "stats" = { "生命" = -49, "失控负荷" = 800 }, "pollution" = { "欲望母树" = 6 }, "heat" = 14 }] }
+
+[[events.choices]]
+text = "舍弃这条退路，支付高额费用雇人另开出口"
+cost = { "cash" = 1440 }
+risk = "开另一道出口的人索价极高，信物旁的冲突仍在继续。"
+success = { "text" = "另一道出口带走你，两个敌手的争斗仍由他们面对。你失去预备钱与影响这场争斗的时机。", "effects" = [{ "stats" = {  }, "heat" = 2 }] }
+
+[[events]]
+id = "patriarch-1-use"
+title = "王冠下的裂隙"
+text = "敌方天使的部属刚分到不均的奖赏，嫉妒与支配欲在同一支队伍里冲撞。你能执掌这两种权柄，使他们的成功反过来成为裂隙。"
+category = "行动"
+pathway = "patriarch"
+sequence = 1
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 1, "abilities_any" = ["主父：1层"] }
+cooldown_days = 5
+
+[[events.choices]]
+text = "催动嫉妒并争夺支配，让对方的命令被部属相互控制的欲望打断"
+cost = {  }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 86 }
+risk = "分到最多奖赏的人正故意展示战利品，敌方天使也在看你。"
+success = { "text" = "命令刚出口便被部属对权位的争夺截住。你沿裂隙带走被扣的人和财物，初触理智的力量让自己心中那份嫉妒也变得鲜明。", "effects" = [{ "stats" = { "现金" = 720 }, "pollution" = { "欲望母树" = 3 }, "heat" = 10 }] }
+failure = { "text" = "敌方天使把嫉妒指回你自身，随后击穿了退路。你重伤撤开，被扣财物留在原地，心中的支配冲动却不断催你回去。", "effects" = [{ "stats" = { "生命" = -54, "失控负荷" = 880 }, "pollution" = { "欲望母树" = 7 }, "heat" = 15 }] }
+
+[[events.choices]]
+text = "交出一笔赎金，先把被扣者接走"
+cost = { "cash" = 2400 }
+risk = "赎金已经开到极高，对方还握着被扣者之外的财物。"
+success = { "text" = "赎金换来了人，却留下了财物与对方继续经营支配的地位。你保存力量，承受这次退让带来的妒火。", "effects" = [{ "stats" = {  }, "heat" = 2 }] }
+
+[[events]]
+id = "patriarch-0-use"
+title = "喧嚣中的父亲"
+text = "短暂神级力量已经授予，另一股神级意志正把相争的人群推向疯狂。你能主宰他们的欲望与感情，使责骂、呓语与嘶吼进入每一份渴求。"
+category = "行动"
+pathway = "patriarch"
+sequence = 0
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 0, "abilities_any" = ["主父：0层"] }
+cooldown_days = 5
+
+[[events.choices]]
+text = "以有情众生之主的力量压过争执，将求生欲推向共同退路"
+cost = {  }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 91 }
+risk = "每次嘶吼都被另一道神级意志回击，身体已经开始震颤。"
+success = { "text" = "嘶吼回荡在欲望与感情里，人群的方向被你主宰，原本相争的目标让位于退路。神级意志的碰撞仍烙在身体与灵中，短暂授予的联系也在提醒你它将结束。", "effects" = [{ "stats" = { "现金" = 0 }, "pollution" = { "欲望母树" = 4 }, "heat" = 11 }] }
+failure = { "text" = "神级对手抓住你承接力量的间隙，把反击送进众生的欲望。你在重创中脱离，母树的责骂却像自己的思想一样留了下来。", "effects" = [{ "stats" = { "生命" = -59, "失控负荷" = 960 }, "pollution" = { "欲望母树" = 7 }, "heat" = 16 }] }
+
+[[events.choices]]
+text = "以自身伤势承担撤离的代价，带身边人退出冲突中心"
+cost = { "cash" = 0, "life" = 24 }
+risk = "神级碰撞的余波仍在撕扯身体，近处的人已无力自行离开。"
+success = { "text" = "你带近处的人退出，远处的冲突仍在延续。肉体付出伤势，灵体承受污染；你在残留的嘶吼中等待短暂授予结束。", "effects" = [{ "stats" = { "失控负荷" = 120 }, "heat" = 2, "pollution" = { "欲望母树" = 2 } }] }
+
+[[events]]
+id = "patriarch-9-crossroads"
+title = "吝啬鬼的抉择"
+text = "惜财的本能越来越强，钱袋、粮食和借款成了你每日都要作出的选择。你听到了几桩与失物和急用钱有关的消息。"
+category = "途径"
+pathway = "patriarch"
+sequence = 9
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 9, "abilities_any" = ["主父：9层"], "none_of" = [{ "abilities_any" = ["主父：8层"] }], "stats_min" = { "灵性" = 3 } }
+cooldown_days = 7
+weight = 8
+
+[[events.choices]]
+text = "钱袋落进谁的口袋"
+risk = "带头者走两步就回头，手一直搭在短棍上。"
+success = { "text" = "你循着失物感应挤进集市，卖热食的摊贩朝你使了眼色。", "next_event" = "patriarch-9-p1" }
+requires = { "stats_min" = { "灵性" = 3 } }
+
+[[events.choices]]
+text = "饥饿的开价"
+risk = "柜台后露着枪托，饥饿的人群正挤向门口。"
+success = { "text" = "仓库门口已经排起长队，你带着预付款的记忆走到柜台前。", "next_event" = "patriarch-9-p2" }
+requires = { "stats_min" = { "灵性" = 3 } }
+
+[[events.choices]]
+text = "廉价的抵押"
+risk = "窗外有人盯着借款人的动静，门锁刚被推了一下。"
+success = { "text" = "熟人把最后几件家用品搬上桌，你听见门外债主的脚步。", "next_event" = "patriarch-9-p3" }
+requires = { "stats_min" = { "灵性" = 3, "现金" = 96 } }
+
+[[events]]
+id = "patriarch-8-crossroads"
+title = "性瘾病人的抉择"
+text = "气息与目光使日常交往充满诱惑，你必须带着持续亢奋的身体谋生、接头。几位成年联系人正在等你的答复。"
+category = "途径"
+pathway = "patriarch"
+sequence = 8
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 8, "abilities_any" = ["主父：8层"], "none_of" = [{ "abilities_any" = ["主父：7层"] }], "age_min" = 18, "stats_min" = { "灵性" = 6 } }
+cooldown_days = 7
+weight = 8
+
+[[events.choices]]
+text = "门口的香气"
+risk = "看门人袖口有刀柄，你自己的呼吸也正在变乱。"
+success = { "text" = "你赴成年接头者的约，先被门口的人拦下了。", "next_event" = "patriarch-8-p1" }
+requires = { "stats_min" = { "灵性" = 6 } }
+
+[[events.choices]]
+text = "错认的气息"
+risk = "香水遮住了熟悉气味，身后的脚步正越走越快。"
+success = { "text" = "你走进约定的小巷，熟悉又陌生的香气已经绕了过来。", "next_event" = "patriarch-8-p2" }
+requires = { "stats_min" = { "灵性" = 6 } }
+
+[[events.choices]]
+text = "昂贵的安睡"
+risk = "守门人不停饮酒，药物反应更难判断。"
+success = { "text" = "委托者打开调配用的器具，聚会主人也派人送来了价钱。", "next_event" = "patriarch-8-p3" }
+requires = { "stats_min" = { "灵性" = 6 } }
+
+[[events]]
+id = "patriarch-7-crossroads"
+title = "演员的抉择"
+text = "可以扮演的身份越来越多，有人雇护卫，有人需要穿过盘查，也有人愿为模仿付钱。你还记得自己最初的姓名。"
+category = "途径"
+pathway = "patriarch"
+sequence = 7
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 7, "abilities_any" = ["主父：7层"], "none_of" = [{ "abilities_any" = ["主父：6层"] }], "stats_min" = { "灵性" = 8 } }
+cooldown_days = 7
+weight = 8
+
+[[events.choices]]
+text = "替班者的枪"
+risk = "对方反复核对口令，衣内传出金属碰撞声。"
+success = { "text" = "受伤护卫将替班的时刻告诉你，仓库里的武器还在原处。", "next_event" = "patriarch-7-p1" }
+requires = { "stats_min" = { "灵性" = 8 } }
+
+[[events.choices]]
+text = "看不见的非凡者"
+risk = "检查者每次抬眼都像在审视你身体之外的东西。"
+success = { "text" = "你回到朋友下榻的旅馆，检查者已经跨过门槛。", "next_event" = "patriarch-7-p2" }
+requires = { "stats_min" = { "灵性" = 8 } }
+
+[[events.choices]]
+text = "长久模仿的回报"
+risk = "模仿对象提醒你手势偏了，观众却已经围得太近。"
+success = { "text" = "你来到长期学习的那位非凡者身边，旁观者把钱摆在桌上。", "next_event" = "patriarch-7-p3" }
+requires = { "stats_min" = { "灵性" = 8 } }
+
+[[events]]
+id = "patriarch-6-crossroads"
+title = "受勋者的抉择"
+text = "认可会把激情化为爆发，眼前的委托都能换来名声，也都可能留下伤口。你准备选择一次值得承担的功绩。"
+category = "途径"
+pathway = "patriarch"
+sequence = 6
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 6, "abilities_any" = ["主父：6层"], "none_of" = [{ "abilities_any" = ["主父：5层"] }], "stats_min" = { "灵性" = 10 } }
+cooldown_days = 7
+weight = 8
+
+[[events.choices]]
+text = "看台下的裂缝"
+risk = "梁上的裂纹不断扩展，出口每一刻都在变窄。"
+success = { "text" = "工场传来坍塌声，雇主拉着你走向困住人的横梁。", "next_event" = "patriarch-6-p1" }
+requires = { "stats_min" = { "灵性" = 10 } }
+
+[[events.choices]]
+text = "被夺走的功绩"
+risk = "追兵已经瞄住正门，侧窗却还留着一线空隙。"
+success = { "text" = "你回到委托人的门前，追兵的影子已经出现在街口。", "next_event" = "patriarch-6-p2" }
+requires = { "stats_min" = { "灵性" = 10 } }
+
+[[events.choices]]
+text = "最后一次欢呼"
+risk = "对手始终盯着你的旧伤，看台已有人叫出你的落脚处。"
+success = { "text" = "你走进地下比试场，看台又开始呼喊你的假名。", "next_event" = "patriarch-6-p3" }
+requires = { "stats_min" = { "灵性" = 10 } }
+
+[[events]]
+id = "patriarch-5-crossroads"
+title = "堕落树精的抉择"
+text = "宿主承接着你的存在，梦与幻觉又为你打开别人的渴求。林地、睡眠与爱欲中的委托已经传到耳边。"
+category = "途径"
+pathway = "patriarch"
+sequence = 5
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 5, "abilities_any" = ["主父：5层"], "none_of" = [{ "abilities_any" = ["主父：4层"] }], "stats_min" = { "灵性" = 12 } }
+cooldown_days = 7
+weight = 8
+
+[[events.choices]]
+text = "梦里开着的门"
+risk = "睡着的人仍握着刀，口中反复念着陌生尊名。"
+success = { "text" = "你沿绑架者留下的痕迹进入林地，锁链声从树后传来。", "next_event" = "patriarch-5-p1" }
+requires = { "stats_min" = { "灵性" = 12 } }
+
+[[events.choices]]
+text = "宿主旁的火把"
+risk = "松脂味越来越重，火把离树皮只有几步。"
+success = { "text" = "火把照亮了宿主周围的树皮，你赶在追捕者点火前靠近。", "next_event" = "patriarch-5-p2" }
+requires = { "stats_min" = { "灵性" = 12 } }
+
+[[events.choices]]
+text = "许诺不醒的梦"
+risk = "睡梦中的手正死死抓住你，旁边的人已经摸向钱匣。"
+success = { "text" = "你在约定的房间坐下，委托者开始讲述那段失去的恋情。", "next_event" = "patriarch-5-p3" }
+requires = { "stats_min" = { "灵性" = 12 } }
+
+[[events]]
+id = "patriarch-4-crossroads"
+title = "祈树人的抉择"
+text = "树木会对祈求作出不同回应。求知与求生的人都想找你，嘶吼却让你更难分清自己真正的问题。"
+category = "途径"
+pathway = "patriarch"
+sequence = 4
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 4, "abilities_any" = ["主父：4层"], "none_of" = [{ "abilities_any" = ["主父：3层"] }], "stats_min" = { "灵性" = 20 } }
+cooldown_days = 7
+weight = 8
+
+[[events.choices]]
+text = "树下最后的问题"
+risk = "树叶发出近似人声的摩擦，斧头已砍到下一排树。"
+success = { "text" = "调查者跌到你面前，砍开荆棘的声音紧随而至。", "next_event" = "patriarch-4-p1" }
+requires = { "stats_min" = { "灵性" = 20 } }
+
+[[events.choices]]
+text = "会行走的遮蔽"
+risk = "几棵树的回应彼此冲突，远处有非凡力量正在逼近。"
+success = { "text" = "你抵达被封锁的林地，伤者正把求生的目光投向树木。", "next_event" = "patriarch-4-p2" }
+requires = { "stats_min" = { "灵性" = 20 } }
+
+[[events.choices]]
+text = "母树的回答"
+risk = "你自己的声音正从树冠传回来，语气却已经变了。"
+success = { "text" = "你再次辨认祈树的回响，委托者把记录纸摊在身旁。", "next_event" = "patriarch-4-p3" }
+requires = { "stats_min" = { "灵性" = 20 } }
+
+[[events]]
+id = "patriarch-3-crossroads"
+title = "欲望祭祀的抉择"
+text = "你能代行欲望，也能暂时剥夺理智。带着不同渴求的人正寻找出路，他们的意图将成为你施力的位置。"
+category = "途径"
+pathway = "patriarch"
+sequence = 3
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 3, "abilities_any" = ["主父：3层"], "none_of" = [{ "abilities_any" = ["主父：2层"] }], "stats_min" = { "灵性" = 22 } }
+cooldown_days = 7
+weight = 8
+
+[[events.choices]]
+text = "同一扇门的欲望"
+risk = "双方都在用相同的句式咒骂，背后像有另一道声音。"
+success = { "text" = "你走到撤离口，仇恨与求生欲正从门的两侧涌来。", "next_event" = "patriarch-3-p1" }
+requires = { "stats_min" = { "灵性" = 22 } }
+
+[[events.choices]]
+text = "讲坛下的沉默"
+risk = "讲坛上的人始终没有看你，手指却准确指向你的藏处。"
+success = { "text" = "聚会的讲坛亮起灯，你曾经救过的人正在台下等候。", "next_event" = "patriarch-3-p2" }
+requires = { "stats_min" = { "灵性" = 22 } }
+
+[[events.choices]]
+text = "借给谁的理智"
+risk = "追击者的动作异常一致，窗后还有未露面的施术者。"
+success = { "text" = "护送者在街角停下，那位愿付钱的信徒请你查看对面的枪口。", "next_event" = "patriarch-3-p3" }
+requires = { "stats_min" = { "灵性" = 22 } }
+
+[[events]]
+id = "patriarch-2-crossroads"
+title = "爱神的抉择"
+text = "情爱可以由你直接改变，人们争夺、依赖或追捕你。仍属于你自己的感情，藏在尚未施力的记忆中。"
+category = "途径"
+pathway = "patriarch"
+sequence = 2
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 2, "abilities_any" = ["主父：2层"], "none_of" = [{ "abilities_any" = ["主父：1层"] }], "stats_min" = { "灵性" = 26 } }
+cooldown_days = 7
+weight = 8
+
+[[events.choices]]
+text = "把刀转向谁"
+risk = "领队背后的影子与本人动作不同，像在替另一个存在观察。"
+success = { "text" = "你回到同行者身边，封锁的领队已经抽出刀。", "next_event" = "patriarch-2-p1" }
+requires = { "stats_min" = { "灵性" = 26 } }
+
+[[events.choices]]
+text = "一枚共同的媒介"
+risk = "媒介表面已有裂纹，两方都在低声向高位存在祈祷。"
+success = { "text" = "争执者将共有物举到眼前，你看见它能成为施力的媒介。", "next_event" = "patriarch-2-p2" }
+requires = { "stats_min" = { "灵性" = 26 } }
+
+[[events.choices]]
+text = "无人拒绝的赞美"
+risk = "陌生客人的杯子始终未动，他的祈祷却与你的名字重合。"
+success = { "text" = "庆祝者迎你入席，陌生客人的低声祈祷也随之传来。", "next_event" = "patriarch-2-p3" }
+requires = { "stats_min" = { "灵性" = 26 } }
+
+[[events]]
+id = "patriarch-1-crossroads"
+title = "利维坦的抉择"
+text = "嫉妒、支配与理智在每次决定中相互缠绕。天使间的冲突正把胜负与统御的难题送到你面前。"
+category = "途径"
+pathway = "patriarch"
+sequence = 1
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 1, "abilities_any" = ["主父：1层"], "none_of" = [{ "abilities_any" = ["主父：0层"] }], "stats_min" = { "灵性" = 30 } }
+cooldown_days = 7
+weight = 8
+
+[[events.choices]]
+text = "胜者的阴影"
+risk = "敌对天使故意让胜利消息一次次传到你面前。"
+success = { "text" = "胜利的消息又一次传到眼前，你决定亲自面对那支天使队伍。", "next_event" = "patriarch-1-p1" }
+requires = { "stats_min" = { "灵性" = 30 } }
+
+[[events.choices]]
+text = "安静的命令"
+risk = "对手故意把补给摆在显眼处，周围却没有守卫。"
+success = { "text" = "离去者带走补给的方向已经清楚，你跟进到高位对手留下的空地。", "next_event" = "patriarch-1-p2" }
+requires = { "stats_min" = { "灵性" = 30 } }
+
+[[events.choices]]
+text = "比你更受敬重的人"
+risk = "追来的天使一直避开同伴，专挑你负责的方向试探。"
+success = { "text" = "同伴正接受幸存者的致谢，你转身望向敌人将至的方向。", "next_event" = "patriarch-1-p3" }
+requires = { "stats_min" = { "灵性" = 30 } }
+
+[[events]]
+id = "patriarch-0-crossroads"
+title = "主父的抉择"
+text = "短暂承接的神级力量使众生欲望近在心头。敌对神性、肉体存续与授予结束之前的抉择都已逼近。"
+category = "途径"
+pathway = "patriarch"
+sequence = 0
+condition = { "boons" = ["patriarch"], "boon_level_at_most" = 0, "abilities_any" = ["主父：0层"], "stats_min" = { "灵性" = 40 } }
+cooldown_days = 7
+weight = 8
+
+[[events.choices]]
+text = "众声里的出口"
+risk = "恐惧里混着另一位神灵的意志，你的声音正被它重复。"
+success = { "text" = "你将注意投入众人的恐惧，神级敌意正在其中留下痕迹。", "next_event" = "patriarch-0-p1" }
+requires = { "stats_min" = { "灵性" = 40 } }
+
+[[events.choices]]
+text = "欲望熄灭之前"
+risk = "躯体正在一寸寸失去知觉，对方的攻击已经封住近处空间。"
+success = { "text" = "你感到躯体正在遭到摧毁，撤离者的呼唤穿过嘶吼抵达心头。", "next_event" = "patriarch-0-p2" }
+requires = { "stats_min" = { "灵性" = 40 } }
+
+[[events.choices]]
+text = "回落之前的祈愿"
+risk = "赐予联系开始松动，远处的高位祈祷却越来越清晰。"
+success = { "text" = "你察觉授予的联系开始变化，争相侍奉的人也围拢过来。", "next_event" = "patriarch-0-p3" }
+requires = { "stats_min" = { "灵性" = 40 } }
+
+[[events]]
+id = "patriarch-entry"
+title = "钱袋之外的许诺"
+category = "机遇"
+pathway = "patriarch"
+locations = ["south-continent"]
+condition = { "beyonder" = false, "age_min" = 18, "flags_none" = ["patriarch-已闻祈求"], "none_of" = [{ "abilities_any" = ["主父：9层"] }] }
+cooldown_days = 21
+weight = 14
+text = "一名玫瑰学派放纵派的接触者看见你为生计发愁，声称有力量可以诱动贪欲、找回失物。他说，这份力量来自欲望母树，靠祈祷授予，普通人也能请求。他愿教你尊名，但你已经注意到他谈论别人时毫无节制的目光。"
+
+[[events.choices]]
+text = "听清尊名与吝啬鬼层级的祈求，记下如何提出请求"
+risk = "接触者每念一个称谓，你都觉得自己的钱袋被碰了一下。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+facts = [{ "tags" = ["窥秘"], "cluster" = "patriarch-入口尊名", "position" = "参与" }]
+success = { "text" = "你听清了指向：欲望母树、永世的嘶吼者、失心之神。对方教你以仪式魔法向祂祈求吝啬鬼层级，力量要由祂回应后授予。你掌握了祈求线索，夜里却开始梦见永远填不满的钱袋。", "effects" = [{ "knowledge" = { "patriarch-9" = "已验证" }, "set_flags" = ["patriarch-已闻祈求"], "pollution" = { "欲望母树" = 2 }, "stats" = { "失控负荷" = 120 }, "faction_trust" = { "faction-rose-indulgence" = 3 } }] }
+failure = { "text" = "称谓带来的回响让你头痛欲裂，没能记清祈求步骤。接触者趁你恍惚拿走零钱，你挣脱后留下鼻血与不散的耳鸣；下次再碰到这条门路，还得重新辨明指向。", "effects" = [{ "stats" = { "生命" = -8, "现金" = -48, "失控负荷" = 260 }, "pollution" = { "欲望母树" = 4 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "收下短工介绍，离开这次祈祷邀请"
+risk = "接触者把能快速取得力量的门路留给了下一个人。"
+success = { "text" = "你接下一份搬运短工，忙到傍晚才赚到一点现钱。接触者已经走了，这次获取力量的机会也随他离去，下一次相逢要等新的消息。", "effects" = [{ "stats" = { "现金" = 72, "疲劳" = 12 } }] }
+
+[[events]]
+id = "patriarch-defiance"
+title = "散开那场祈祷"
+text = "你认识的放纵派接触者正在诱使成年人献出所有积蓄，接受一次危险祈祷。有人向你求助，愿付钱请你帮他们离开。你已经听见自己的恩赐回应着远处的尊名。"
+category = "关系"
+pathway = "patriarch"
+condition = { "boons" = ["patriarch"], "abilities_any" = ["主父：9层"], "flags_none" = ["patriarch-初次背离"] }
+cooldown_days = 21
+
+[[events.choices]]
+text = "带求助者离开，拒绝继续替放纵派招揽"
+risk = "接触者已经认出你，力量深处的嘶吼也变得清楚。"
+facts = [{ "tags" = ["救援", "确认自我"], "cluster" = "patriarch-初次背离", "position" = "主导" }]
+success = { "text" = "你带人从侧门离开，收下他们凑出的酬谢。接触者记住这次背离，放纵派的关系随之恶化；母树的力量仍在，你却已用行动表达了自己的立场。", "effects" = [{ "set_flags" = ["patriarch-初次背离"], "stats" = { "现金" = 180 }, "faction_trust" = { "faction-rose-indulgence" = -20 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "把求助者留下，以引荐换取更高报酬"
+risk = "钱就在接触者手里，屋内的祈祷却已有人因承受不住而尖叫。"
+facts = [{ "tags" = ["教唆"], "cluster" = "patriarch-招揽祈求者", "position" = "参与" }]
+success = { "text" = "你说服他们再等一次回应，接触者付给你更高的引荐费。门在身后关上，你发现自己竟在盘算下次怎样更快找到渴求力量的人。", "effects" = [{ "stats" = { "现金" = 360, "沉溺" = 8, "人性" = -2 }, "pollution" = { "欲望母树" = 3 }, "faction_trust" = { "faction-rose-indulgence" = 6 } }] }
+
+[[events]]
+id = "patriarch-defiance-again"
+title = "第二次违逆"
+text = "第一次带人离开后，你又发现了放纵派的危险聚会。求助者愿意为你安排去处，前提是你继续帮助他们拒绝母树的诱引；接触者则带来一笔足以改善生活的钱，请你重新招揽。"
+category = "关系"
+pathway = "patriarch"
+condition = { "boons" = ["patriarch"], "abilities_any" = ["主父：9层"], "flags_all" = ["patriarch-初次背离"], "flags_none" = ["patriarch-持续背离"] }
+cooldown_days = 21
+
+[[events.choices]]
+text = "继续帮助求助者拆散聚会，承担与赐予者意志相悖的后果"
+risk = "你调动力量时已感到回应转冷，这次背离可能失去全部恩赐。"
+facts = [{ "tags" = ["救援", "揭露", "确认自我"], "cluster" = "patriarch-持续背离", "position" = "主导" }]
+success = { "text" = "聚会在祈祷前散去，你把求助者送到接应处。连续违逆终于迎来明确回应：力量里属于母树的意志开始抽离。", "effects" = [{ "set_flags" = ["patriarch-持续背离"], "faction_trust" = { "faction-rose-indulgence" = -30 }, "heat" = 8, "stats" = { "人性" = 2 } }], "next_event" = "patriarch-revocation" }
+
+[[events.choices]]
+text = "接受接触者的钱，重新替放纵派寻找受赐者"
+risk = "那笔钱意味着继续把渴求力量的人带向母树。"
+success = { "text" = "你收下钱，重新说起接触者教过的许诺。放纵派接受了这次转向，母树的情绪也再次贴近你的判断，先前离开的人从此不再信任你的邀请。", "effects" = [{ "stats" = { "现金" = 720, "沉溺" = 12, "人性" = -4 }, "pollution" = { "欲望母树" = 5 }, "faction_trust" = { "faction-rose-indulgence" = 10 } }] }
+
+[[events]]
+id = "patriarch-revocation"
+title = "离去的根系"
+text = "你接连帮助祈求者拒绝母树的诱引，持续背离祂的意志。现在那股伴随欲望的力量正在被赐予者收回。昔日熟悉的能力沉寂下去，追索你的人却仍在附近；身体里留下的改造与污染也尚在。"
+category = "强制"
+pathway = "patriarch"
+condition = { "boons" = ["patriarch"], "abilities_any" = ["主父：9层"], "flags_all" = ["patriarch-初次背离", "patriarch-持续背离"] }
+cooldown_days = 0
+
+[[events.choices]]
+text = "付钱让接应者带你离开，接受恩赐被收回"
+cost = { "cash" = 180 }
+risk = "力量正在离去，接应者也只敢沿狭窄后巷撤走。"
+success = { "text" = "你把钱交出去，跟随接应者穿过后巷。欲望母树收回了全部主父恩赐，留下自己的身体与还要承受的污染；你已经用失去力量的代价保住了所作选择。", "effects" = [{ "revoke_boons" = ["patriarch"], "stats" = { "失控负荷" = 240, "人性" = 2 }, "clear_flags" = ["patriarch-初次背离", "patriarch-持续背离"], "set_flags" = ["patriarch-经历撤回"] }] }
+
+[[events.choices]]
+text = "保住现金，靠自己的身体冲过追索"
+risk = "恩赐的回应已彻底沉寂，巷口仍有持械的人。"
+check = { "main" = "身手", "sub" = "体魄", "difficulty" = 58 }
+success = { "text" = "你忍着力量抽离的不适，从墙头翻进相邻街道。钱还在，主父恩赐已全部离去；一个追索者看见了你的面容，这段旧关系仍将跟着你。", "effects" = [{ "revoke_boons" = ["patriarch"], "stats" = { "生命" = -10, "失控负荷" = 360 }, "heat" = 8, "clear_flags" = ["patriarch-初次背离", "patriarch-持续背离"], "set_flags" = ["patriarch-经历撤回"] }] }
+failure = { "text" = "你本能地想催动欲望，得到的只有寂静。追索者击倒了你，你带着重伤从排水沟逃走，恩赐仍被全部收回，失去的血与留下的目击都真实存在。", "effects" = [{ "revoke_boons" = ["patriarch"], "stats" = { "生命" = -38, "失控负荷" = 600 }, "heat" = 18, "clear_flags" = ["patriarch-初次背离", "patriarch-持续背离"], "set_flags" = ["patriarch-经历撤回"] }] }
