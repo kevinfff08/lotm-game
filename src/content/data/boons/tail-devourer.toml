@@ -1,0 +1,2073 @@
+# 事实依据：设计第十八篇；作者2025-03-10《原初饥饿》全文。
+# 原帖：https://mp.weixin.qq.com/s/gSpFlmPRqlt_tyMf4rttZg
+# 中文存档：https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22The_Primordial_Hunger_Pathway%22
+# 守则为名称深意推导；处境、一般人物、数值和结算凭据属于玩法表达。
+# group 按饥饿欲望选择最接近的界面归组；原生组成与兼容关系分别登记。
+# 实践费用由选项支付；能力运用先付 spirituality_cost，运用事件 cost 只计额外花费。
+# 用独有能力权限限定实际恩赐层级，收回后权限失效；运用事件不产出实践事实。
+# 混沌胃液原帖集中于一项广泛权能，完整登记其范围与保留对象。
+# 熟练度0—10000、越级折减、序列一最多两份、序列零短暂授予及回落由现有引擎处理。
+
+[[pathways]]
+id = "tail-devourer"
+name = "吞尾者"
+kind = "外神恩赐"
+provider = "原初饥饿"
+components = ["吞尾者"]
+group = "desire"
+color = "#E4B497"
+glyph = "↺◌"
+theme = "以食物求生，从吞食中夺得知识与力量，最终将世界与自身一并纳入饥饿。"
+playstyle = "适应流浪生活，辨味、烹制并夺取能力，以海怪与九头蛇的身躯吞噬攻击，进而消除规则、概念与广泛对象。每一次祈祷和熟练运用，都把原初饥饿的意志带得更近。"
+
+[[pathways.sequences]]
+number = 9
+name = "流浪汉"
+rank = "低序列"
+evidence = "资料支持"
+formula = "tail-devourer-9"
+unknown = ["配方", "仪式"]
+practices = ["tail-devourer-9-p1", "tail-devourer-9-p2", "tail-devourer-9-p3"]
+body_change = "环境适应和消化能力增强，饥饿成为主导欲望；本层专属异形外观原著未载。力量带着原初饥饿的意志，逐渐改造身体、精神或灵。"
+loss_of_control = "饥饿先盖过疲惫，随后盖过羞耻、亲近和恐惧，你开始用是否能吃衡量路遇的一切。原初饥饿的渴求逐渐替代自己的求生理由；力量失衡时，身体扭曲、意识疯狂，成为追逐食物的怪物或听命的傀儡。"
+digestion_note = "按名称深意扮演以提高运用熟练度，力量内的赐予者意志也会推动人格趋同；实践时维持对自己身份与目的的认识。"
+sources = ["作者《原初饥饿》2025-03-10：序列9流浪汉能力及途径神话形态。https://mp.weixin.qq.com/s/gSpFlmPRqlt_tyMf4rttZg", "《宿命之环》第36—37、87、152、703章及设计第十八篇：祈祷授予、改造、人格趋同、扮演和越级。", "两条守则依名称深意推导；失控情境依据恩赐通用规律结合本层能力描写。"]
+
+[[pathways.sequences.abilities]]
+id = "tail-devourer-9-a1"
+name = "适应与街头斗殴"
+description = "在露宿、迁徙和匮乏中更快适应环境，具备出色的街头斗殴本领，能在争夺食物与生存空间时作战。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["吞尾者：流浪求生"]
+check_bonus = { "体魄" = 5, "身手" = 4 }
+use_event = "tail-devourer-9-use"
+spirituality_cost = 2
+cooldown_days = 7
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "tail-devourer-9-a2"
+name = "饥饿主导"
+description = "食欲压过其余欲望，来自其他欲望的诱导影响显著减弱，形成很强的抵抗力。"
+kinds = ["检定修正"]
+check_bonus = { "克制欲望" = 6 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "tail-devourer-9-a3"
+name = "强化消化"
+description = "显著增强消化能力，从勉强维持生活的食物中取得身体所需。"
+kinds = ["检定修正"]
+check_bonus = { "承受痛苦" = 4 }
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "tail-devourer-9-r1"
+meaning = "在失去固定依靠时不断找到下一顿饭和栖身处，以适应维持自己的生活方向。"
+hint = "从这里离开后，你知道下一顿饭在哪里吗？"
+guess_options = ["流浪意味着拒绝一切安稳住处。", "只要每天挨饿，便更接近流浪汉的本质。"]
+valid = [{ "any_tags" = ["探索", "承受痛苦"], "contexts" = ["流浪汉：适应求生"] }]
+violation = [{ "any_tags" = ["威慑", "窃取"], "contexts" = ["流浪汉：把人当粮源"] }]
+
+[[pathways.sequences.rules]]
+id = "tail-devourer-9-r2"
+meaning = "承认饥饿正在重排欲望，仍记得自己为了什么活下去；扮演无依者，把曾有的关系带进下一段路。"
+hint = "饥饿替你省下的欲望里，有没有你想保留的东西？"
+guess_options = ["其他欲望消退就证明我已经完全自由。", "只需记住从前的姓名，今天怎样活都无关紧要。"]
+valid = [{ "any_tags" = ["确认自我"], "contexts" = ["流浪汉：适应求生"] }]
+violation = [{ "any_tags" = ["威慑", "窃取"], "contexts" = ["流浪汉：把人当粮源"] }]
+
+[[pathways.sequences]]
+number = 8
+name = "贪吃者"
+rank = "低序列"
+evidence = "资料支持"
+formula = "tail-devourer-8"
+unknown = ["配方", "仪式"]
+practices = ["tail-devourer-8-p1", "tail-devourer-8-p2", "tail-devourer-8-p3"]
+body_change = "内脏向高效消化、吸收能量演化，牙齿更坚硬有力，咬合力与食量远超常人。饥饿深植于身体，恩赐的改造已经体现在进食器官上。"
+loss_of_control = "牙齿在睡眠中仍反复咬合，饱胀再也不能打断进食。你把所有提醒理解为别人想夺走食物；超出承受范围的毒物与非凡力量一同反噬，内脏受损、肉体畸变，或者只剩一具按赐予者食欲活动的躯壳。"
+digestion_note = "按名称深意扮演以提高运用熟练度，力量内的赐予者意志也会推动人格趋同；实践时维持对自己身份与目的的认识。"
+sources = ["作者《原初饥饿》2025-03-10：序列8贪吃者能力及途径神话形态。https://mp.weixin.qq.com/s/gSpFlmPRqlt_tyMf4rttZg", "《宿命之环》第36—37、87、152、703章及设计第十八篇：祈祷授予、改造、人格趋同、扮演和越级。", "两条守则依名称深意推导；失控情境依据恩赐通用规律结合本层能力描写。"]
+
+[[pathways.sequences.abilities]]
+id = "tail-devourer-8-a1"
+name = "牙齿与食量进化"
+description = "牙齿更加坚固，咬合力量和食量远超正常人的极限，可以咬碎、摄入常人难以处理的食物。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["吞尾者：强力进食"]
+check_bonus = { "狩猎" = 7, "身手" = 4 }
+use_event = "tail-devourer-8-use"
+spirituality_cost = 3
+cooldown_days = 7
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "tail-devourer-8-a2"
+name = "高效摄取"
+description = "内脏随深植身体的饥饿演化，提高消化和能量吸收效率，更有效地从食物取得不同力量。"
+kinds = ["检定修正"]
+check_bonus = { "体魄" = 6 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "tail-devourer-8-a3"
+name = "食物毒害耐受"
+description = "抵御随食物摄入的毒素、病毒和细菌，使摄食范围大幅扩大。"
+kinds = ["检定修正"]
+check_bonus = { "承受痛苦" = 6 }
+limits = "毒素耐受有程度界限；乱吃超出承受力的东西会中毒，乃至死亡。"
+
+[[pathways.sequences.rules]]
+id = "tail-devourer-8-r1"
+meaning = "扩展能够摄取的食物，把更多食物转成可用力量，在进食中辨认身体实际承受的变化。"
+hint = "这一次吃下去的，是新的养分，还是下一口的催促？"
+guess_options = ["贪吃的深意是每一餐都刷新食量。", "只选择熟悉的食物就能完全掌握饥饿。"]
+valid = [{ "any_tags" = ["鉴定", "承受痛苦"], "contexts" = ["贪吃者：驾驭摄取"] }]
+violation = [{ "any_tags" = ["窥秘", "狩猎"], "contexts" = ["贪吃者：追逐下一口"] }]
+
+[[pathways.sequences.rules]]
+id = "tail-devourer-8-r2"
+meaning = "让进食服务自己的行动，认出赐予者推动继续吞食的意志；放下食物时仍能说出原本要去做的事。"
+hint = "盘子还满着，你原先要去见谁？"
+guess_options = ["更高的毒素耐受使每一种食物都值得立刻尝试。", "胃口越大，个人愿望便越真实。"]
+valid = [{ "any_tags" = ["确认自我"], "contexts" = ["贪吃者：驾驭摄取"] }]
+violation = [{ "any_tags" = ["窥秘", "狩猎"], "contexts" = ["贪吃者：追逐下一口"] }]
+
+[[pathways.sequences]]
+number = 7
+name = "美食家"
+rank = "中序列"
+evidence = "资料支持"
+formula = "tail-devourer-7"
+unknown = ["配方", "仪式"]
+practices = ["tail-devourer-7-p1", "tail-devourer-7-p2", "tail-devourer-7-p3"]
+body_change = "进食与消化进一步增强，味觉接触成为提取食物信息的途径。本层额外固定外形原著未载；身体、精神或灵仍逐渐接近赐予者。"
+loss_of_control = "从食物涌出的知识混进了私人记忆，你开始把别人的经历当作自己必须满足的口味。赐予者的渴求催你继续品尝，直到危险信息压垮心智；身体在失序的力量中异化，人格被永无休止的进食冲动占据。"
+digestion_note = "按名称深意扮演以提高运用熟练度，力量内的赐予者意志也会推动人格趋同；实践时维持对自己身份与目的的认识。"
+sources = ["作者《原初饥饿》2025-03-10：序列7美食家能力及途径神话形态。https://mp.weixin.qq.com/s/gSpFlmPRqlt_tyMf4rttZg", "《宿命之环》第36—37、87、152、703章及设计第十八篇：祈祷授予、改造、人格趋同、扮演和越级。", "两条守则依名称深意推导；失控情境依据恩赐通用规律结合本层能力描写。"]
+
+[[pathways.sequences.abilities]]
+id = "tail-devourer-7-a1"
+name = "食物中的信息"
+description = "消化食物时提取与它相关的信息和知识，让吃下去的东西成为认识世界的来源。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["吞尾者：食物知识"]
+check_bonus = { "调查" = 9, "学识" = 5 }
+use_event = "tail-devourer-7-use"
+spirituality_cost = 5
+cooldown_days = 7
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "tail-devourer-7-a2"
+name = "辨识与搭配"
+description = "辨认食材的可食性、可能带来的特殊改变以及需要的搭配，分清处理不同食物的方法。"
+kinds = ["检定修正"]
+check_bonus = { "鉴定" = 9 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "tail-devourer-7-a3"
+name = "进食精进"
+description = "进食与消化能力进一步提升，足以处理更加复杂的食物。"
+kinds = ["检定修正"]
+check_bonus = { "体魄" = 4 }
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "tail-devourer-7-r1"
+meaning = "品味差异并理解来历、变化与搭配，使入口的东西成为有辨别的认识。"
+hint = "同样的味道，为什么带来不同的消息？"
+guess_options = ["美食家以尝过的稀奇品种多少衡量自己。", "食物传来的信息总比亲眼所见更可信。"]
+valid = [{ "any_tags" = ["鉴定", "调查"], "contexts" = ["美食家：辨味知物"] }]
+violation = [{ "any_tags" = ["窥秘", "欺骗"], "contexts" = ["美食家：珍奇压过判断"] }]
+
+[[pathways.sequences.rules]]
+id = "tail-devourer-7-r2"
+meaning = "辨认食物给予的知识与自己的经历，带着个人选择品尝；把赐予者的求食冲动留在可辨认的位置。"
+hint = "吃到的一段经历，为什么让你想用自己的名字回答？"
+guess_options = ["了解一切味道就应该把所有经历都接纳成自己。", "稀有食材带来的震撼足以替我决定价值。"]
+valid = [{ "any_tags" = ["确认自我"], "contexts" = ["美食家：辨味知物"] }]
+violation = [{ "any_tags" = ["窥秘", "欺骗"], "contexts" = ["美食家：珍奇压过判断"] }]
+
+[[pathways.sequences]]
+number = 6
+name = "厨师"
+rank = "中序列"
+evidence = "资料支持"
+formula = "tail-devourer-6"
+unknown = ["配方", "仪式"]
+practices = ["tail-devourer-6-p1", "tail-devourer-6-p2", "tail-devourer-6-p3"]
+body_change = "食用自己制成的神奇食物可留下永久效果，身体特质随食材与菜品经历而异。恩赐改造持续，本层统一外貌原著未载。"
+loss_of_control = "切开食材时，你越来越难分辨眼前是客人还是一道尚未处理的菜。永久效果带来的满足迅速消失，只剩更多食谱和更大的贪婪；当自己的身体也被视为食材，饥饿吞没了厨师的判断，改造失衡，留下挥动刀具的怪物。"
+digestion_note = "按名称深意扮演以提高运用熟练度，力量内的赐予者意志也会推动人格趋同；实践时维持对自己身份与目的的认识。"
+sources = ["作者《原初饥饿》2025-03-10：序列6厨师能力及途径神话形态。https://mp.weixin.qq.com/s/gSpFlmPRqlt_tyMf4rttZg", "《宿命之环》第36—37、87、152、703章及设计第十八篇：祈祷授予、改造、人格趋同、扮演和越级。", "两条守则依名称深意推导；失控情境依据恩赐通用规律结合本层能力描写。"]
+
+[[pathways.sequences.abilities]]
+id = "tail-devourer-6-a1"
+name = "神奇烹饪"
+description = "以特殊食材制成有非凡效果的菜肴、糕点、饮料及调酒；所用食材与烹饪经历各异，厨师积累的特质与能力也各不相同。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["吞尾者：神奇烹饪"]
+check_bonus = { "制作" = 12 }
+use_event = "tail-devourer-6-use"
+spirituality_cost = 8
+cooldown_days = 7
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "tail-devourer-6-a2"
+name = "食材处理"
+description = "准确寻找食材的薄弱位置，熟练运用切、剁、割等技术，把这种处理能力用于备餐与战斗。"
+kinds = ["检定修正"]
+check_bonus = { "狩猎" = 9, "身手" = 6 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "tail-devourer-6-a3"
+name = "永久食效"
+description = "通过不同神奇食物获得永久性的效果；彻底接纳饥饿和贪婪后，可积累的效果数量没有上限。"
+kinds = ["检定修正"]
+check_bonus = { "研究" = 8 }
+limits = "这些永久效果的单项能力强度远低于放牧、记录等方式取得的能力；数量无上限的前提是彻底接纳饥饿与贪婪。"
+
+[[pathways.sequences.rules]]
+id = "tail-devourer-6-r1"
+meaning = "寻找薄弱处、处理、搭配并完成一道食物，让获得的食材经历自己的转化。"
+hint = "同样一块肉，经你的手之后改变了什么？"
+guess_options = ["厨师的成就只取决于原料的位格。", "只要能产生更多效果，烹制的过程便无足轻重。"]
+valid = [{ "any_tags" = ["制作"], "contexts" = ["厨师：转化食材"] }]
+violation = [{ "any_tags" = ["教唆", "狩猎"], "contexts" = ["厨师：以食谱吞没人"] }]
+
+[[pathways.sequences.rules]]
+id = "tail-devourer-6-r2"
+meaning = "认识每一种永久效果背后的食欲，把制作者与食客的身份分清；面对无限积累的诱惑，仍记得自己想成为什么样的人。"
+hint = "你正在安排菜肴，还是菜肴在安排你的人生？"
+guess_options = ["接纳力量就该把所有熟人都按食材价值衡量。", "只要菜做得好，新增的渴求便全是我的本意。"]
+valid = [{ "any_tags" = ["确认自我"], "contexts" = ["厨师：转化食材"] }]
+violation = [{ "any_tags" = ["教唆", "狩猎"], "contexts" = ["厨师：以食谱吞没人"] }]
+
+[[pathways.sequences]]
+number = 5
+name = "剥夺者"
+rank = "中序列"
+evidence = "资料支持"
+formula = "tail-devourer-5"
+unknown = ["配方", "仪式"]
+practices = ["tail-devourer-5-p1", "tail-devourer-5-p2", "tail-devourer-5-p3"]
+body_change = "进食范围扩展到部分污染和火球、闪电等能量，身体继续受原初饥饿改造。本层新增的固定外形原著未载。"
+loss_of_control = "你衡量人的方式只剩他身上哪种能力值得吃下去，获得一种便立即渴望下一种。被剥夺者的恐惧也成为刺激食欲的佐料；力量反噬时，血肉承受不住赐予者的改造而异化，你扑向每个经过的人，逐渐沦为祂的傀儡。"
+digestion_note = "按名称深意扮演以提高运用熟练度，力量内的赐予者意志也会推动人格趋同；实践时维持对自己身份与目的的认识。"
+sources = ["作者《原初饥饿》2025-03-10：序列5剥夺者能力及途径神话形态。https://mp.weixin.qq.com/s/gSpFlmPRqlt_tyMf4rttZg", "《宿命之环》第36—37、87、152、703章及设计第十八篇：祈祷授予、改造、人格趋同、扮演和越级。", "两条守则依名称深意推导；失控情境依据恩赐通用规律结合本层能力描写。", "原帖永久夺能段提及目标再次喝魔药或对应剥夺者；后一个分句未展开，具体恢复操作原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "tail-devourer-5-a1"
+name = "暂时剥夺"
+description = "在一段时间内夺去目标一至三种能力，直接改变目标的应战手段。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["吞尾者：剥夺能力"]
+check_bonus = { "窃取" = 12 }
+use_event = "tail-devourer-5-use"
+spirituality_cost = 10
+cooldown_days = 7
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "tail-devourer-5-a2"
+name = "食肉夺能"
+description = "暂时剥夺后继续吃下目标部分血肉，即可永久取得所剥夺能力中的一种，目标也永久失去该能力。原帖提及目标再次服药等恢复途径。"
+kinds = ["检定修正"]
+check_bonus = { "狩猎" = 10 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "tail-devourer-5-a3"
+name = "扩展食谱"
+description = "能处理、吞食更多原本无法入口的东西，包含一定程度的污染，以及火球、闪电等能量体。"
+kinds = ["检定修正"]
+check_bonus = { "承受痛苦" = 8 }
+limits = "可处理的污染存在程度界限。"
+
+[[pathways.sequences.rules]]
+id = "tail-devourer-5-r1"
+meaning = "剥夺改变的是力量归属与强弱关系，辨明要取走的能力，再承担由此改变的局面。"
+hint = "目标失去了那一种力量后，争斗还靠什么延续？"
+guess_options = ["剥夺的价值就是让每个目标都变得一无所有。", "永久取得的能力越多，自己的判断便越可靠。"]
+valid = [{ "any_tags" = ["窃取"], "contexts" = ["剥夺者：选定所夺"] }]
+violation = [{ "any_tags" = ["狩猎", "威慑"], "contexts" = ["剥夺者：以占有代目的"] }]
+
+[[pathways.sequences.rules]]
+id = "tail-devourer-5-r2"
+meaning = "分清借来的优势、永久夺得的能力与自己的身份；食欲催你继续索取时，重新认出最初的目标。"
+hint = "你已经取走了脱险所需，为什么还想追上去？"
+guess_options = ["只要力量留下来，原先的目的就可以随时更换。", "目标的恐惧可以替我证明这次剥夺很有价值。"]
+valid = [{ "any_tags" = ["确认自我"], "contexts" = ["剥夺者：选定所夺"] }]
+violation = [{ "any_tags" = ["狩猎", "威慑"], "contexts" = ["剥夺者：以占有代目的"] }]
+
+[[pathways.sequences]]
+number = 4
+name = "海怪"
+rank = "圣者"
+evidence = "资料支持"
+formula = "tail-devourer-4"
+unknown = ["配方", "仪式"]
+practices = ["tail-devourer-4-p1", "tail-devourer-4-p2", "tail-devourer-4-p3"]
+body_change = "身体成为真正的巨型海怪，一餐可吞十几至二十吨食物，力量与生命力同样跃升。圣者具有不完整神话形态；本途径完整形态是含牙齿与混沌液体的幽暗漩涡，海怪的固定物种外观原著未载。"
+loss_of_control = "腹内存储的力量尚未用尽，进食的冲动已催你追逐下一艘船。吞下特性积累的疯狂与食欲挤掉对人的辨认，船上呼救听起来像开饭的信号；巨大的生命力让灾难延续，自我最终陷入原初饥饿的镜像，肉身化为失控海怪。"
+digestion_note = "按名称深意扮演以提高运用熟练度，力量内的赐予者意志也会推动人格趋同；实践时维持对自己身份与目的的认识。"
+sources = ["作者《原初饥饿》2025-03-10：序列4海怪能力及途径神话形态。https://mp.weixin.qq.com/s/gSpFlmPRqlt_tyMf4rttZg", "《宿命之环》第36—37、87、152、703章及设计第十八篇：祈祷授予、改造、人格趋同、扮演和越级。", "两条守则依名称深意推导；失控情境依据恩赐通用规律结合本层能力描写。"]
+
+[[pathways.sequences.abilities]]
+id = "tail-devourer-4-a1"
+name = "吞噬与存储"
+description = "吞掉来袭攻击，并直接摄入非凡特性和神奇物品，借助消化、存储来运用其中的力量；直接摄入这些对象本身不会使海怪因此失控。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["吞尾者：海怪吞食"]
+check_bonus = { "承受痛苦" = 12, "狩猎" = 10 }
+use_event = "tail-devourer-4-use"
+spirituality_cost = 18
+cooldown_days = 7
+limits = "会积累疯狂和食欲。"
+
+[[pathways.sequences.abilities]]
+id = "tail-devourer-4-a2"
+name = "海怪力量"
+description = "成为巨大的海怪，具有相称的强悍力量，能够一次吃下十几至二十吨食物。"
+kinds = ["检定修正"]
+check_bonus = { "体魄" = 14 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "tail-devourer-4-a3"
+name = "巨大生命力"
+description = "拥有海怪层次的庞大生命力，以巨型身躯承受猛烈攻击。"
+kinds = ["改写派生量", "检定修正"]
+check_bonus = { "守护" = 8 }
+limits = ""
+derived = { "生命上限" = 100 }
+
+[[pathways.sequences.rules]]
+id = "tail-devourer-4-r1"
+meaning = "以海怪的身躯承受冲击，把吞下的力量消化、存储并实际用出来，让巨量摄取成为行动的力量。"
+hint = "肚里装着的力量，什么时候真正为你所用？"
+guess_options = ["海怪的本领在于把一切留在腹内。", "足够巨大的身躯就能代替对吞食的掌握。"]
+valid = [{ "any_tags" = ["承受痛苦"], "contexts" = ["海怪：承载并运用"] }]
+violation = [{ "any_tags" = ["狩猎", "窃取"], "contexts" = ["海怪：以满腹追逐饥饿"] }]
+
+[[pathways.sequences.rules]]
+id = "tail-devourer-4-r2"
+meaning = "在巨大的食量与生命力中保留个人尺度，认出腹内疯狂和赐予者食欲的累积；巨兽仍记得自己为何来到海面。"
+hint = "你的体型已超过船，船上哪个声音仍叫得回你？"
+guess_options = ["吃下特性当场稳定，就说明之后可以一直吞。", "海怪保留人性只需偶尔换回人的称呼。"]
+valid = [{ "any_tags" = ["确认自我"], "contexts" = ["海怪：承载并运用"] }]
+violation = [{ "any_tags" = ["狩猎", "窃取"], "contexts" = ["海怪：以满腹追逐饥饿"] }]
+
+[[pathways.sequences]]
+number = 3
+name = "九头蛇"
+rank = "圣者"
+evidence = "资料支持"
+formula = "tail-devourer-3"
+unknown = ["配方", "仪式"]
+practices = ["tail-devourer-3-p1", "tail-devourer-3-p2", "tail-devourer-3-p3"]
+body_change = "吞下的特性和神奇物品经消化吸收，长成海怪额外的身体与头部，构成九头蛇的多重攻击形态；圣者阶段呈现不完整神话形态，继续承受赐予者改造。"
+loss_of_control = "各个头部开始争抢不同猎物，新的身体彼此撕扯，任何一处满足都会激起其余部分更尖锐的饥饿。你逐渐用赐予者的食欲统合这些冲动；力量反噬时，多重攻击落到自己和同伴身上，九头蛇彻底成为疯狂的吞食者。"
+digestion_note = "按名称深意扮演以提高运用熟练度，力量内的赐予者意志也会推动人格趋同；实践时维持对自己身份与目的的认识。"
+sources = ["作者《原初饥饿》2025-03-10：序列3九头蛇能力及途径神话形态。https://mp.weixin.qq.com/s/gSpFlmPRqlt_tyMf4rttZg", "《宿命之环》第36—37、87、152、703章及设计第十八篇：祈祷授予、改造、人格趋同、扮演和越级。", "两条守则依名称深意推导；失控情境依据恩赐通用规律结合本层能力描写。"]
+
+[[pathways.sequences.abilities]]
+id = "tail-devourer-3-a1"
+name = "九重齐攻"
+description = "吞食的非凡特性与神奇物品经过消化吸收，化成额外身体和头部，能够同时发出九种攻击。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["吞尾者：九重攻击"]
+check_bonus = { "狩猎" = 16, "谋划" = 12 }
+use_event = "tail-devourer-3-use"
+spirituality_cost = 20
+cooldown_days = 7
+limits = "承接海怪吞食所积累的疯狂与食欲。"
+
+[[pathways.sequences.abilities]]
+id = "tail-devourer-3-a2"
+name = "吞噬化身"
+description = "把吸收的不同力量体现为海怪的多个身体与脑袋，形成由吞食所得构成的九头蛇。"
+kinds = ["检定修正"]
+check_bonus = { "体魄" = 10 }
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "tail-devourer-3-r1"
+meaning = "把多种吞食所得编成同一次行动，让各个身体和头部对准一个经过选择的目标。"
+hint = "九个攻击方向，是否还通向同一个打算？"
+guess_options = ["九头蛇就该让每个头自行追逐最可口的目标。", "把九种力量逐次使用，也已经体现了九重齐攻。"]
+valid = [{ "any_tags" = ["谋划"], "contexts" = ["九头蛇：统合多身"] }]
+violation = [{ "any_tags" = ["狩猎", "征服"], "contexts" = ["九头蛇：随各头追食"] }]
+
+[[pathways.sequences.rules]]
+id = "tail-devourer-3-r2"
+meaning = "给不同头部的渴求找到共同的自我，记住统合者的来历；驾驭多身的熟练也会让赐予者更容易借你行动。"
+hint = "哪一个声音能说明这次攻击为何开始？"
+guess_options = ["声音越多越能稀释赐予者的影响。", "只要九个头都满足，最初的自己自然会回来。"]
+valid = [{ "any_tags" = ["确认自我"], "contexts" = ["九头蛇：统合多身"] }]
+violation = [{ "any_tags" = ["狩猎", "征服"], "contexts" = ["九头蛇：随各头追食"] }]
+
+[[pathways.sequences]]
+number = 2
+name = "噬之天使"
+rank = "天使"
+evidence = "资料支持"
+formula = "tail-devourer-2"
+unknown = ["配方", "仪式"]
+practices = ["tail-devourer-2-p1", "tail-devourer-2-p2", "tail-devourer-2-p3"]
+body_change = "具有完整神话生物形态：幽暗的漩涡，内里布满森白发亮的牙齿，阴影般的触须向外延伸，顶端生着形态各异的头颅（第二部第1162章）。吞食区域与实体目标时，在口中形成把它们吸入的漩涡。"
+loss_of_control = "你习惯用一口吞噬消除阻碍，后来连别人说话的意义也令你饥饿。规则与概念的消失让周围世界变得陌生，而赐予者的意志成了唯一熟悉之物；失控的漩涡吞入身边的人与物，最终只留下饥饿驱动的怪物。"
+digestion_note = "按名称深意扮演以提高运用熟练度，力量内的赐予者意志也会推动人格趋同；实践时维持对自己身份与目的的认识。"
+sources = ["作者《原初饥饿》2025-03-10：序列2噬之天使能力及途径神话形态。https://mp.weixin.qq.com/s/gSpFlmPRqlt_tyMf4rttZg", "《宿命之环》第1162章：噬之天使的神话生物形态。", "《宿命之环》第36—37、87、152、703章及设计第十八篇：祈祷授予、改造、人格趋同、扮演和越级。", "两条守则依名称深意推导；失控情境依据恩赐通用规律结合本层能力描写。"]
+
+[[pathways.sequences.abilities]]
+id = "tail-devourer-2-a1"
+name = "吞食区域规则"
+description = "初步掌握吞噬、消除的权柄，吞掉区域中的规则，并把每条所吞规则使用一次；若吞掉产生规则的本源性力量，就能持续、反复运用它。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["吞尾者：吞噬规则"]
+check_bonus = { "扭曲规则" = 20 }
+use_event = "tail-devourer-2-use"
+spirituality_cost = 24
+cooldown_days = 3
+limits = "规则吞噬有数量、范围限制；被吞规则无法吐回，原区域的规则会在一至三分钟内自行修复。"
+
+[[pathways.sequences.abilities]]
+id = "tail-devourer-2-a2"
+name = "概念抹消"
+description = "吞噬浅层概念，可选择允许修复的抹消，或使相关概念在范围内永久消失的抹消。"
+kinds = ["检定修正"]
+check_bonus = { "破坏秩序" = 18 }
+limits = "作用于较浅层概念，受数量和范围限制；永久消失的概念需其他非凡力量帮助才可能恢复。"
+
+[[pathways.sequences.abilities]]
+id = "tail-devourer-2-a3"
+name = "口中漩涡"
+description = "在口内形成漩涡，将区域与实体目标吸入口中，再进行吞噬。"
+kinds = ["检定修正"]
+check_bonus = { "狩猎" = 18 }
+limits = "吞食区域和实体目标要经过漩涡吸入的过程。"
+
+[[pathways.sequences.rules]]
+id = "tail-devourer-2-r1"
+meaning = "理解被吞掉的规则如何维持局面，抓住规则消失与重新成立之间的机会，区分一次使用与本源供给。"
+hint = "规则重新长回去以前，你要改变哪一步？"
+guess_options = ["吃过一个规则就等于永久占有它。", "吞得越多，局面就越容易被自己理解。"]
+valid = [{ "any_tags" = ["扭曲规则", "破坏秩序"], "contexts" = ["噬之天使：辨认规则去留"] }]
+violation = [{ "any_tags" = ["征服", "窥秘", "狩猎"], "contexts" = ["噬之天使：吞掉一切阻碍"] }]
+
+[[pathways.sequences.rules]]
+id = "tail-devourer-2-r2"
+meaning = "以抹消改变世界，也承认永久消失留下的缺口；吞掉阻碍时保留自己与他人的联系，辨认是谁在渴望下一片空白。"
+hint = "那件事消失以后，你准备怎样称呼失去它的人？"
+guess_options = ["凡能吞掉的概念，都可以放心留到事后恢复。", "世界变得空旷，就说明我的意志变得纯粹。"]
+valid = [{ "any_tags" = ["确认自我"], "contexts" = ["噬之天使：辨认规则去留"] }]
+violation = [{ "any_tags" = ["征服", "窥秘", "狩猎"], "contexts" = ["噬之天使：吞掉一切阻碍"] }]
+
+[[pathways.sequences]]
+number = 1
+name = "混沌胃液"
+rank = "天使"
+evidence = "资料支持"
+formula = "tail-devourer-1"
+unknown = ["配方", "仪式"]
+practices = ["tail-devourer-1-p1", "tail-devourer-1-p2", "tail-devourer-1-p3"]
+body_change = "完整神话生物形态是一团包含所有颜色的液体（第二部第1162章），即混沌胃液本身；消化可作用于自己的大脑与智慧。身体、精神或灵继续趋向原初饥饿。"
+loss_of_control = "清扫变得越来越顺手，你开始嫌弃判断、迟疑和记忆妨碍消化。某一刻你真的把自己的智慧也抹去，连呼救该说什么都不再明白；混沌液体仍在吞食，人的意志已经被原初饥饿的冲动代替。"
+digestion_note = "按名称深意扮演以提高运用熟练度，力量内的赐予者意志也会推动人格趋同；实践时维持对自己身份与目的的认识。"
+sources = ["作者《原初饥饿》2025-03-10：序列1混沌胃液能力及途径神话形态。https://mp.weixin.qq.com/s/gSpFlmPRqlt_tyMf4rttZg", "《宿命之环》第1162章：混沌胃液的神话生物形态。", "《宿命之环》第36—37、87、152、703章及设计第十八篇：祈祷授予、改造、人格趋同、扮演和越级。", "两条守则依名称深意推导；失控情境依据恩赐通用规律结合本层能力描写。"]
+
+[[pathways.sequences.abilities]]
+id = "tail-devourer-1-a1"
+name = "广泛消化抹除"
+description = "以消化将对象彻底抹除，连自己的大脑、智慧也可成为被消化之物，体现宇宙清扫者的权柄。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["吞尾者：消化抹除"]
+check_bonus = { "净化" = 24, "破坏秩序" = 20 }
+use_event = "tail-devourer-1-use"
+spirituality_cost = 28
+cooldown_days = 3
+limits = "旧日精神印记、唯一性、源质和非凡特性本身在消化中保留。"
+
+[[pathways.sequences.rules]]
+id = "tail-devourer-1-r1"
+meaning = "清扫意味着实际结束对象的存在，选择消化的对象并辨认最后仍留下的东西。"
+hint = "已经被清扫的东西，还会在哪里等你找回？"
+guess_options = ["消化只是把东西收藏到别人看不见的地方。", "只要继续消化，所有残留终会一并消失。"]
+valid = [{ "any_tags" = ["净化", "狩猎"], "contexts" = ["混沌胃液：承担抹除"] }]
+violation = [{ "any_tags" = ["窥秘", "破坏秩序"], "contexts" = ["混沌胃液：消化自己的判断"] }]
+
+[[pathways.sequences.rules]]
+id = "tail-devourer-1-r2"
+meaning = "让清扫者仍保有判断与来历，直面连自己智慧也能消化的诱惑；扮演清扫者时，认出原初饥饿正在借谁的意志进食。"
+hint = "如果连做决定的能力也吃掉，下一次是谁来选择？"
+guess_options = ["清扫者最彻底的安宁是让自己的迟疑也消失。", "剩下的饥饿越纯粹，就越接近真正的我。"]
+valid = [{ "any_tags" = ["确认自我"], "contexts" = ["混沌胃液：承担抹除"] }]
+violation = [{ "any_tags" = ["窥秘", "破坏秩序"], "contexts" = ["混沌胃液：消化自己的判断"] }]
+
+[[pathways.sequences]]
+number = 0
+name = "吞尾者"
+aliases = ["饕餮", "吞己者"]
+rank = "真神"
+evidence = "资料支持"
+formula = "tail-devourer-0"
+unknown = ["配方", "仪式"]
+practices = ["tail-devourer-0-p1", "tail-devourer-0-p2", "tail-devourer-0-p3"]
+rules = []
+body_change = "幽暗漩涡中显露森白牙齿，混沌液体交汇所有颜色，构成抽象胃袋般的完整神话形态；聚合与饥饿使自身持续吞噬自己。短暂神性终止后回落原有恩赐层级。"
+loss_of_control = "吞噬自身带来的片刻满足让你继续追逐更彻底的聚合，连停止这一动作的念头也成了食物。你开始把所爱之人和自己的记忆一并理解成待聚合之物；承受崩溃时，自我随血肉消失，只剩循环自食的怪物或赐予者的傀儡。"
+digestion_note = "短暂神性期间实践权柄，期限结束回落原层级；原初饥饿始终可以收回恩赐。"
+sources = ["作者《原初饥饿》2025-03-10：序列0吞尾者能力及途径神话形态。https://mp.weixin.qq.com/s/gSpFlmPRqlt_tyMf4rttZg", "《宿命之环》第36—37、87、152、703章及设计第十八篇：祈祷授予、改造、人格趋同、扮演和越级。", "作者衰败君王帖问答第12问及设计第十八篇：序列零短暂授予；统一时长原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "tail-devourer-0-a1"
+name = "聚合与饥饿"
+description = "掌控聚合和饥饿权柄，对一切产生吞食的欲求，追逐更极致的聚合与饱腹。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["吞尾者：聚合饥饿"]
+check_bonus = { "征服" = 28, "意志" = 12 }
+use_event = "tail-devourer-0-use"
+spirituality_cost = 32
+cooldown_days = 3
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "tail-devourer-0-a2"
+name = "持续自食"
+description = "持续吞噬自己，把自身也纳入聚合与饥饿的循环。"
+kinds = ["检定修正"]
+check_bonus = { "承受痛苦" = 24 }
+limits = "对一切的食欲与不断自食相伴。"
+
+[[pathways.sequences.abilities]]
+id = "tail-devourer-0-a3"
+name = "聚合影响命运"
+description = "凭聚合权柄直接在一定程度上影响命运，即使此前没有吞噬、消化过对应的命运能力，也能施加这种影响。"
+kinds = ["检定修正"]
+check_bonus = { "谋划" = 22 }
+limits = ""
+
+# 本体系十层的专属祭品、用量和授予仪式原著未载。第61章宿命领域材料与第716章暗箱个案各有指向。
+# 黑市地点是规程交易的玩法渠道；美味学派驻地原著未载，组织接触事件沿用既有势力的开放日期。
+
+[[formulas]]
+id = "tail-devourer-9"
+pathway = "tail-devourer"
+sequence = 9
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-delicious-school" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向原初饥饿祈祷请求流浪汉层级的力量；专属祭品、用量与完整仪式原著未载，使用通用祈祷结算。恩赐直接授予，无须非凡特性。依据：设计第十八篇及《宿命之环》第36—37、87、1037章。"
+
+[[formulas]]
+id = "tail-devourer-8"
+pathway = "tail-devourer"
+sequence = 8
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-delicious-school" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向原初饥饿祈祷请求贪吃者层级的力量；专属祭品、用量与完整仪式原著未载，使用通用祈祷结算。恩赐直接授予，无须非凡特性。依据：设计第十八篇及《宿命之环》第36—37、87、1037章。"
+
+[[formulas]]
+id = "tail-devourer-7"
+pathway = "tail-devourer"
+sequence = 7
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-delicious-school" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向原初饥饿祈祷请求美食家层级的力量；专属祭品、用量与完整仪式原著未载，使用通用祈祷结算。恩赐直接授予，无须非凡特性。依据：设计第十八篇及《宿命之环》第36—37、87、1037章。"
+
+[[formulas]]
+id = "tail-devourer-6"
+pathway = "tail-devourer"
+sequence = 6
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-delicious-school" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向原初饥饿祈祷请求厨师层级的力量；专属祭品、用量与完整仪式原著未载，使用通用祈祷结算。恩赐直接授予，无须非凡特性。依据：设计第十八篇及《宿命之环》第36—37、87、1037章。"
+
+[[formulas]]
+id = "tail-devourer-5"
+pathway = "tail-devourer"
+sequence = 5
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-delicious-school" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向原初饥饿祈祷请求剥夺者层级的力量；专属祭品、用量与完整仪式原著未载，使用通用祈祷结算。恩赐直接授予，无须非凡特性。依据：设计第十八篇及《宿命之环》第36—37、87、1037章。"
+
+[[formulas]]
+id = "tail-devourer-4"
+pathway = "tail-devourer"
+sequence = 4
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-delicious-school" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向原初饥饿祈祷请求海怪层级的力量；专属祭品、用量与完整仪式原著未载，使用通用祈祷结算。恩赐直接授予，无须非凡特性。依据：设计第十八篇及《宿命之环》第36—37、87、1037章。"
+
+[[formulas]]
+id = "tail-devourer-3"
+pathway = "tail-devourer"
+sequence = 3
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-delicious-school" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向原初饥饿祈祷请求九头蛇层级的力量；专属祭品、用量与完整仪式原著未载，使用通用祈祷结算。恩赐直接授予，无须非凡特性。依据：设计第十八篇及《宿命之环》第36—37、87、1037章。"
+
+[[formulas]]
+id = "tail-devourer-2"
+pathway = "tail-devourer"
+sequence = 2
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-delicious-school" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向原初饥饿祈祷请求噬之天使层级的力量；专属祭品、用量与完整仪式原著未载，使用通用祈祷结算。恩赐直接授予，无须非凡特性。依据：设计第十八篇及《宿命之环》第36—37、87、1037章。"
+
+[[formulas]]
+id = "tail-devourer-1"
+pathway = "tail-devourer"
+sequence = 1
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-delicious-school" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向原初饥饿祈祷请求混沌胃液层级的力量；专属祭品、用量与完整仪式原著未载，使用通用祈祷结算。恩赐直接授予，无须非凡特性。每条途径序列一恩赐最多授出两份。依据：设计第十八篇及《宿命之环》第36—37、87、1037章。"
+
+[[formulas]]
+id = "tail-devourer-0"
+pathway = "tail-devourer"
+sequence = 0
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-delicious-school" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向原初饥饿祈祷请求吞尾者层级的力量；专属祭品、用量与完整仪式原著未载，使用通用祈祷结算。恩赐直接授予，无须非凡特性。序列零短暂授予，到期回落原层级。依据：设计第十八篇及《宿命之环》第36—37、87、1037章。"
+
+# 实践场景：每层三个；行为事实只使用共享词表，成功与失败均结算实际行动。
+
+[[events]]
+id = "tail-devourer-9-p1"
+title = "冷雨下的一碗热汤"
+text = "房租用尽后，你在货棚下躲雨。码头工人愿用热汤换你搬运浸水的货物，一名壮汉却守着锅向露宿者索钱；你的胃不断抽紧，刚得到的斗殴本领足以抢下整锅。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 9
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 9, "abilities_all" = ["吞尾者：流浪求生"], "none_of" = [{ "abilities_any" = ["吞尾者：强力进食"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "搬完约定的货，适应冷雨并记住明早找工的路线"
+cost = { "cash" = 0, "spirituality" = 2 }
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 40 }
+risk = "货堆已经歪斜，湿木板承不住一次失足。"
+facts = [{ "tags" = ["探索", "承受痛苦", "确认自我"], "cluster" = "tail-devourer-9-p1", "position" = "主导", "intensity" = "一般", "contexts" = ["流浪汉：适应求生"] }]
+success = { "text" = "你顺着货棚避开风口，把最后一袋货交到工人手里。汤落进腹中，明早的路线也清楚了；你仍想挣回一个能落脚的房间。", "effects" = [{ "stats" = { "现金" = 24 }, "pollution" = { "原初饥饿" = 1 } }] }
+failure = { "text" = "湿袋压翻了脚下木板，你扭伤腿，又因摔坏货物失去报酬。饥饿仍在，夜里的落脚处还要另找。", "effects" = [{ "stats" = { "生命" = -10, "现金" = -12, "失控负荷" = 120 }, "pollution" = { "原初饥饿" = 3 } }] }
+
+[[events.choices]]
+text = "打翻守锅的人，把整锅汤和收来的钱带走"
+cost = { "spirituality" = 2 }
+check = { "main" = "身手", "difficulty" = 37 }
+risk = "壮汉腰间露出刀柄，锅旁的人都看得见你的脸。"
+facts = [{ "tags" = ["威慑"], "cluster" = "tail-devourer-9-p1", "position" = "主导", "intensity" = "一般", "contexts" = ["流浪汉：把人当粮源"] }]
+success = { "text" = "热汤与零钱都归了你，今晚再也不用搬货。你却开始盘算明天还可以从谁那里抢饭，赐予者的饥饿比吃饱更有分量。", "effects" = [{ "stats" = { "现金" = 84, "沉溺" = 7, "失控负荷" = 240 }, "pollution" = { "原初饥饿" = 3 }, "heat" = 4 }] }
+failure = { "text" = "你夺锅时被刀划中，汤洒满地。露宿者记住了你的面孔，你带着伤和更尖锐的食欲离开。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 260 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 6 }] }
+
+[[events]]
+id = "tail-devourer-9-p2"
+title = "赌桌旁的剩饭"
+text = "一间酒馆用剩菜招揽替赌客跑腿的人。衣着体面的客人让你送一包来历不明的东西，酬金足够住上几夜；厨房也愿让你刷锅换饭，只是要在拥挤的后巷干到天黑。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 9
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 9, "abilities_all" = ["吞尾者：流浪求生"], "none_of" = [{ "abilities_any" = ["吞尾者：强力进食"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "放下赌桌前的许诺，找清后巷出口后刷锅换饭"
+cost = { "spirituality" = 2 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 42 }
+risk = "后巷正有人追打欠债者，锅灶旁没有第二条宽路。"
+facts = [{ "tags" = ["探索", "确认自我"], "cluster" = "tail-devourer-9-p2", "position" = "主导", "intensity" = "一般", "contexts" = ["流浪汉：适应求生"] }]
+success = { "text" = "你在追打冲到灶旁时从预先看好的缝隙绕开，回来完成杂工。其他欲望的诱惑显得遥远，你仍记得这顿饭是为了继续找一份稳定工作。", "effects" = [{ "stats" = { "现金" = 30 }, "pollution" = { "原初饥饿" = 1 } }] }
+failure = { "text" = "争斗堵死了出口，热水烫伤你的手。店主拒付这次杂工钱，你也因被误认作跑腿者挨了盘问。", "effects" = [{ "stats" = { "生命" = -9, "失控负荷" = 150 }, "pollution" = { "原初饥饿" = 3 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "趁赌客醉倒拿走钱袋，包下厨房剩菜"
+cost = { "spirituality" = 2 }
+check = { "main" = "身手", "difficulty" = 40 }
+risk = "一名打手始终盯着客人的外套。"
+facts = [{ "tags" = ["窃取"], "cluster" = "tail-devourer-9-p2", "position" = "主导", "intensity" = "一般", "contexts" = ["流浪汉：把人当粮源"] }]
+success = { "text" = "钱袋够买好几天的饭，你轻松避开了刷锅的苦差。饥饿替窃取找好了理由，下一次看见衣袋，你先想到的又是吃食。", "effects" = [{ "stats" = { "现金" = 120, "沉溺" = 8, "失控负荷" = 230 }, "pollution" = { "原初饥饿" = 3 }, "heat" = 4 }] }
+failure = { "text" = "打手按住你的手，把你拖到后巷殴打。钱袋被夺回，厨房也关上了门。", "effects" = [{ "stats" = { "生命" = -16, "现金" = -24, "失控负荷" = 280 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 6 }] }
+
+[[events]]
+id = "tail-devourer-9-p3"
+title = "被赶出的屋檐"
+text = "一场火灾让你和几名住客一起失去住处。空腹走到郊外时，你发现了一处可避风的旧棚；另一名露宿者背着干粮追上来，愿分享寻找水源的消息，条件是今晚分一块干燥地面。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 9
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 9, "abilities_all" = ["吞尾者：流浪求生"], "none_of" = [{ "abilities_any" = ["吞尾者：强力进食"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "让出一块干地，沿消息探路取水并寻找食物"
+cost = { "spirituality" = 2 }
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 44 }
+risk = "棚外的沟渠水流发黑，天色正在迅速变暗。"
+facts = [{ "tags" = ["探索", "承受痛苦", "确认自我"], "cluster" = "tail-devourer-9-p3", "position" = "主导", "intensity" = "一般", "contexts" = ["流浪汉：适应求生"] }]
+success = { "text" = "你找到能用的水和一份粗食，消化力帮身体撑过这一晚。两人交换明天的去向，你把旧生活里仍想见的人说了一遍。", "effects" = [{ "stats" = { "疲劳" = -4 }, "pollution" = { "原初饥饿" = 1 } }] }
+failure = { "text" = "你误入泥沟，寒水浸透衣服，还遗失了准备交换的零钱。返回棚子时发着抖，适应力保住行动，却没有抹去伤病。", "effects" = [{ "stats" = { "生命" = -12, "现金" = -18, "失控负荷" = 160 }, "pollution" = { "原初饥饿" = 3 } }] }
+
+[[events.choices]]
+text = "威逼对方交出干粮，独占棚子最干燥的角落"
+cost = { "spirituality" = 2 }
+check = { "main" = "体魄", "difficulty" = 39 }
+risk = "露宿者的手一直握着削尖的木棍。"
+facts = [{ "tags" = ["威慑"], "cluster" = "tail-devourer-9-p3", "position" = "主导", "intensity" = "一般", "contexts" = ["流浪汉：把人当粮源"] }]
+success = { "text" = "你免去夜间探路，吃下了对方带来的干粮。他离开时说出你的名字，你却觉得把人赶走才能让下一顿更有着落。", "effects" = [{ "stats" = { "疲劳" = -8, "沉溺" = 9, "失控负荷" = 260 }, "pollution" = { "原初饥饿" = 3 }, "heat" = 4 }] }
+failure = { "text" = "木棍刺中你的肩，争抢又招来巡夜人的呵斥。棚子两头都漏风，你拿着零碎干粮忍受流血与盘查。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 300 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 6 }] }
+
+[[events]]
+id = "tail-devourer-8-p1"
+title = "退货的肉箱"
+text = "屠铺老板愿付钱请你处理一箱发味的肉。增强的内脏能从常人丢弃的部分取出养分，箱底却混着一团颜色异常的肉；老板另开高价，只求整箱消失，免得巡查追问来源。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 8
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 8, "abilities_all" = ["吞尾者：强力进食"], "none_of" = [{ "abilities_any" = ["吞尾者：食物知识"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "分辨普通腐坏与异常部分，吃下可承受的肉并留下异常物"
+cost = { "spirituality" = 3 }
+check = { "main" = "察觉", "sub" = "体魄", "difficulty" = 47 }
+risk = "箱底的异色已经渗上木板，靠近时牙根发酸。"
+facts = [{ "tags" = ["鉴定", "确认自我"], "cluster" = "tail-devourer-8-p1", "position" = "主导", "intensity" = "一般", "contexts" = ["贪吃者：驾驭摄取"] }]
+success = { "text" = "你从选出的肉中迅速取得能量，牙齿咬开坚硬筋膜。异常部分被留给老板处理，你拿走约定的钱，仍按原计划离开这里。", "effects" = [{ "stats" = { "现金" = 72, "疲劳" = -8 }, "pollution" = { "原初饥饿" = 1 } }] }
+failure = { "text" = "你把一块受异常汁液浸染的肉算进普通腐坏，胃部绞痛迫使你吐血停工。老板扣下报酬，耐受的边界以伤势刻进身体。", "effects" = [{ "stats" = { "生命" = -22, "灵性" = -5, "失控负荷" = 280 }, "pollution" = { "原初饥饿" = 3 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "追着异常肉块的味道吃完整箱，收下加价"
+cost = { "spirituality" = 3 }
+check = { "main" = "体魄", "difficulty" = 55 }
+risk = "那团肉的颜色在没有光线变化时仍在加深。"
+facts = [{ "tags" = ["窥秘"], "cluster" = "tail-devourer-8-p1", "position" = "主导", "intensity" = "一般", "contexts" = ["贪吃者：追逐下一口"] }]
+success = { "text" = "整箱肉被吞下，老板急忙付了双倍钱。陌生滋味让你觉得余下食物索然无味，你开始渴望再次找到这种危险的饱足。", "effects" = [{ "stats" = { "现金" = 168, "沉溺" = 12, "失控负荷" = 480 }, "pollution" = { "原初饥饿" = 3 }, "heat" = 6 }] }
+failure = { "text" = "异常肉块超过了你的耐受，剧痛从胃部蔓延全身。你倒在屠铺门口，老板拿走酬金，污染却留在腹中。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 650 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 8 }] }
+
+[[events]]
+id = "tail-devourer-8-p2"
+title = "夜班的骨头"
+text = "停工的工棚里只剩一锅带骨的硬肉，几个工人拿它换你守住后门。强硬牙齿足以处理骨头，墙外还有一只带着非凡气息的受伤野兽，你的食欲被它的血腥味牵住。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 8
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 8, "abilities_all" = ["吞尾者：强力进食"], "none_of" = [{ "abilities_any" = ["吞尾者：食物知识"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "咬碎锅里的骨肉补足体力，守到工人撤出"
+cost = { "spirituality" = 3 }
+check = { "main" = "体魄", "sub" = "身手", "difficulty" = 48 }
+risk = "后门门闩正在松动，外面有爪子刮擦木板。"
+facts = [{ "tags" = ["承受痛苦", "确认自我"], "cluster" = "tail-devourer-8-p2", "position" = "主导", "intensity" = "一般", "contexts" = ["贪吃者：驾驭摄取"] }]
+success = { "text" = "骨肉化成能量，你用恢复的体力顶住后门。最后一个工人走过身边时，你仍记得答应守到何时，转身离开了那股更诱人的气味。", "effects" = [{ "stats" = { "现金" = 96 }, "pollution" = { "原初饥饿" = 1 } }] }
+failure = { "text" = "你补充体力的间隙门闩折断，野兽撞开木板。臂膀受伤，守夜酬劳被拿去补偿损失。", "effects" = [{ "stats" = { "生命" = -24, "现金" = -36, "失控负荷" = 300 }, "pollution" = { "原初饥饿" = 3 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "主动追猎野兽，用它代替锅里的旧肉"
+cost = { "spirituality" = 4 }
+check = { "main" = "身手", "difficulty" = 53 }
+risk = "血迹里夹着黑色细屑，野兽的喘息忽远忽近。"
+facts = [{ "tags" = ["狩猎"], "cluster" = "tail-devourer-8-p2", "position" = "主导", "intensity" = "一般", "contexts" = ["贪吃者：追逐下一口"] }]
+success = { "text" = "你用远超常人的咬合力制伏猎物，得到饱足和可售的皮毛。工人已自行逃走，你却只关心这种肉还能在哪里找到。", "effects" = [{ "stats" = { "现金" = 240, "沉溺" = 13, "失控负荷" = 450 }, "pollution" = { "原初饥饿" = 3 }, "heat" = 6 }] }
+failure = { "text" = "受伤只是诱饵，野兽回身撕开你的胸前衣物。你丢下后门苦守的人，空腹带伤退回暗巷。", "effects" = [{ "stats" = { "生命" = -38, "失控负荷" = 620 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 8 }] }
+
+[[events]]
+id = "tail-devourer-8-p3"
+title = "赌命的试吃"
+text = "黑市酒桌上有人拿来一碟掺毒食物，押你能否吃完。你已体验过身体对食物毒害的耐受；庄家又取出一小瓶来路隐秘的浓液，愿为这一滴把赌注翻上几倍。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 8
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 8, "abilities_all" = ["吞尾者：强力进食"], "none_of" = [{ "abilities_any" = ["吞尾者：食物知识"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "只承接已辨认的食物毒害，按身体反应结束这一轮"
+cost = { "cash" = 48, "spirituality" = 4 }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 52 }
+risk = "食物边缘沾着苦味粉末，庄家正催你加快吞咽。"
+facts = [{ "tags" = ["鉴定", "承受痛苦", "确认自我"], "cluster" = "tail-devourer-8-p3", "position" = "主导", "intensity" = "一般", "contexts" = ["贪吃者：驾驭摄取"] }]
+success = { "text" = "你咬开食物、吞下约定份量，增强的消化与耐受撑过考验。收钱时仍能感到手抖，你把回住处的路放在加注之前。", "effects" = [{ "stats" = { "现金" = 192 }, "pollution" = { "原初饥饿" = 1 } }] }
+failure = { "text" = "估计的毒量偏低，肢体开始麻木，最后几口卡在喉头。押金归了庄家，你扶墙离开，身体承受的是实实在在的毒伤。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 350 }, "pollution" = { "原初饥饿" = 3 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "喝下浓液，把更强的味道和翻倍赌注一起吞掉"
+cost = { "spirituality" = 5 }
+check = { "main" = "体魄", "difficulty" = 65 }
+risk = "瓶口的气味让附近的虫子接连跌落。"
+lethal = true
+facts = [{ "tags" = ["窥秘"], "cluster" = "tail-devourer-8-p3", "position" = "主导", "intensity" = "一般", "contexts" = ["贪吃者：追逐下一口"] }]
+success = { "text" = "你撑过了浓液的毒性，赢得满桌钱。濒死后的饥饿却比之前更剧烈，你反复回想那一口，想再试一种更强的东西。", "effects" = [{ "stats" = { "现金" = 720, "沉溺" = 18, "失控负荷" = 850 }, "pollution" = { "原初饥饿" = 3 }, "heat" = 6 }] }
+failure = { "text" = "毒性越过身体所能抵御的界限。牙齿依旧有力地咬合，内脏却停止工作，赌桌边的喧闹离你越来越远。", "effects" = [{ "death" = "吞食超出贪吃者耐受的毒物而死亡" }] }
+
+[[events]]
+id = "tail-devourer-7-p1"
+title = "同一篮菌子"
+text = "邻居吃过菌子后昏迷，卖货的人坚称只是搭配错了。你能辨认食材并从食物提取信息；篮底还有一株格外诱人的陌生菌，黑市买家愿高价听你说出尝过它的感受。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 7
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 7, "abilities_all" = ["吞尾者：食物知识"], "none_of" = [{ "abilities_any" = ["吞尾者：神奇烹饪"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "辨明搭配与可食部分，从安全取样中追索来历"
+cost = { "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 52 }
+risk = "篮底的孢子黏在指尖，昏迷者嘴角还留着同色痕迹。"
+facts = [{ "tags" = ["鉴定", "调查", "确认自我"], "cluster" = "tail-devourer-7-p1", "position" = "主导", "intensity" = "一般", "contexts" = ["美食家：辨味知物"] }]
+success = { "text" = "食物的信息显出采集与混装的痕迹，你辨出导致异常的搭配，把线索交给正在照看病人的人。陌生经历掠过脑海，你仍以邻居的处境决定该问什么。", "effects" = [{ "stats" = { "现金" = 96 }, "pollution" = { "原初饥饿" = 2 } }] }
+failure = { "text" = "取样沾到另一种菌的汁液，提取的信息混成杂乱片段。你头痛呕吐，病人的处置也因你的错误判断耽搁。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10, "失控负荷" = 400 }, "pollution" = { "原初饥饿" = 4 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "优先吃那株陌生菌，凭独有体验向黑市报价"
+cost = { "spirituality" = 4 }
+check = { "main" = "意志", "difficulty" = 57 }
+risk = "菌盖下的纹理像在随目光转动。"
+facts = [{ "tags" = ["窥秘"], "cluster" = "tail-devourer-7-p1", "position" = "主导", "intensity" = "一般", "contexts" = ["美食家：珍奇压过判断"] }]
+success = { "text" = "你得到了足够让买家掏钱的禁忌滋味，也取得他们求之不得的信息。邻居的事被挤到思绪边缘，稀奇本身开始替你安排每次品尝。", "effects" = [{ "stats" = { "现金" = 360, "沉溺" = 12, "失控负荷" = 550 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 8 }] }
+failure = { "text" = "陌生菌带来的信息冲垮了辨味的秩序，你把幻觉当成亲历，在街上失声喊出危险词句。买家趁乱离开，官方开始追问。", "effects" = [{ "stats" = { "生命" = -22, "失控负荷" = 750 }, "pollution" = { "原初饥饿" = 7 }, "heat" = 10 }] }
+
+[[events]]
+id = "tail-devourer-7-p2"
+title = "不属于宴席的味道"
+text = "一场小型宴席后有人失踪，厨房只剩半份甜点。家属请你追索，另一位客人则愿出重金，让你把食物里的线索解释成失踪者主动逃债，替自己免去盘问。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 7
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 7, "abilities_all" = ["吞尾者：食物知识"], "none_of" = [{ "abilities_any" = ["吞尾者：神奇烹饪"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "逐口辨认原料与残留信息，把来历和自己的猜想分开"
+cost = { "cash" = 24, "spirituality" = 6 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 54 }
+risk = "甜点上的酒香过分浓烈，像在盖住另一种气味。"
+facts = [{ "tags" = ["鉴定", "调查", "确认自我"], "cluster" = "tail-devourer-7-p2", "position" = "主导", "intensity" = "一般", "contexts" = ["美食家：辨味知物"] }]
+success = { "text" = "搭配的差异引出一次临时换料，你从吃下的部分提取到转手的信息。你把它作为寻找方向交给家属，仍记得那些画面来自食物而非自己的过去。", "effects" = [{ "stats" = { "现金" = 144 }, "pollution" = { "原初饥饿" = 2 } }] }
+failure = { "text" = "酒香遮住的成分让信息出现错位，你追错了转手的方向。追索者在巷口截住你，打伤你并拿走调查费。", "effects" = [{ "stats" = { "生命" = -20, "现金" = -72, "失控负荷" = 430 }, "pollution" = { "原初饥饿" = 4 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "收下重金，谎称珍贵食物已证明失踪者逃债"
+cost = { "spirituality" = 2 }
+check = { "main" = "交涉", "difficulty" = 48 }
+risk = "出钱者能准确说出甜点原先摆在哪个座位。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "tail-devourer-7-p2", "position" = "主导", "intensity" = "一般", "contexts" = ["美食家：珍奇压过判断"] }]
+success = { "text" = "你少走了一段危险追查便拿到重金，对方还答应继续供给罕见食材。你开始偏爱能为自己带来好处的解释，家属的追问只让你觉得扫兴。", "effects" = [{ "stats" = { "现金" = 600, "沉溺" = 10, "失控负荷" = 380 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 8 }] }
+failure = { "text" = "家属拿出与说辞冲突的当晚记录，出钱者立刻撇清关系。酬金未拿到，你还背上遮掩失踪案的嫌疑。", "effects" = [{ "stats" = { "现金" = -120, "失控负荷" = 500 }, "pollution" = { "原初饥饿" = 7 }, "heat" = 10 }] }
+
+[[events]]
+id = "tail-devourer-7-p3"
+title = "封住嘴的证人"
+text = "送货人遭灭口，他曾接触的一包食材落在你手里。你可以通过吞食取得与它相关的知识，查出货物的走向；包内一块受污染的部分也许留有更多信息，却让你想起夜里反复出现的饥饿。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 7
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 7, "abilities_all" = ["吞尾者：食物知识"], "none_of" = [{ "abilities_any" = ["吞尾者：神奇烹饪"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "按可食性拆分取样，追查货物经过的地方"
+cost = { "spirituality" = 7 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 56 }
+risk = "纸包上的污痕仍在缓慢扩散。"
+facts = [{ "tags" = ["鉴定", "调查", "确认自我"], "cluster" = "tail-devourer-7-p3", "position" = "主导", "intensity" = "一般", "contexts" = ["美食家：辨味知物"] }]
+success = { "text" = "你从相互搭配的样本里读出可比对的转运线索，找到下一处能询问的方向。脑海里多出的声音停留在食材知识的位置，你记住自己来此是为死者查清去向。", "effects" = [{ "stats" = { "现金" = 180 }, "pollution" = { "原初饥饿" = 2 } }] }
+failure = { "text" = "拆分时污染渗进样本，陌生场景刺入记忆。你误入盯梢者的藏身处，被迫丢钱逃出，暂时失去追踪路线。", "effects" = [{ "stats" = { "生命" = -24, "现金" = -96, "失控负荷" = 500 }, "pollution" = { "原初饥饿" = 4 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "吞下污染最重的一块，抢在所有调查者之前取得秘密"
+cost = { "spirituality" = 6 }
+check = { "main" = "意志", "difficulty" = 61 }
+risk = "靠近那块食材时，你已分不清心跳与咀嚼声。"
+facts = [{ "tags" = ["窥秘"], "cluster" = "tail-devourer-7-p3", "position" = "主导", "intensity" = "一般", "contexts" = ["美食家：珍奇压过判断"] }]
+success = { "text" = "秘密随食物涌来，你把其中可售的部分换成高价。每个画面都像值得重尝的滋味，死者的处境反而越来越模糊。", "effects" = [{ "stats" = { "现金" = 720, "沉溺" = 16, "失控负荷" = 750 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 8 }] }
+failure = { "text" = "污染携带的知识让你无法说清自己的姓名。你在恍惚间泄露了调查方向，追踪者烧掉其余食材，知识和危险都留在你的体内。", "effects" = [{ "stats" = { "生命" = -30, "灵性" = -18, "失控负荷" = 1000 }, "pollution" = { "原初饥饿" = 7 }, "heat" = 10 }] }
+
+[[events]]
+id = "tail-devourer-6-p1"
+title = "掌勺者的定价"
+text = "护送队带来一块难处理的非凡兽肉，请你做成能恢复体力的热食。另一名雇主答应出三倍价钱，只要你宣称吃得越多越安全，替他把整批肉卖给饥饿的工人。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 6
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 6, "abilities_all" = ["吞尾者：神奇烹饪"], "none_of" = [{ "abilities_any" = ["吞尾者：剥夺能力"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "找到筋膜薄弱处，分切搭配成护送队需要的菜"
+cost = { "cash" = 96, "spirituality" = 8 }
+check = { "main" = "身手", "sub" = "学识", "difficulty" = 58 }
+risk = "刀尖碰上筋膜时弹出火星，锅边已有异味。"
+facts = [{ "tags" = ["制作", "确认自我"], "cluster" = "tail-devourer-6-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["厨师：转化食材"] }]
+success = { "text" = "你沿薄弱处分肉，把特殊食材的效果融入菜肴。护送者恢复体力后上路，你尝了自己的那份，知道这道菜成就的是一次行程，而非下一场无尽的宴席。", "effects" = [{ "stats" = { "现金" = 360 }, "pollution" = { "原初饥饿" = 2 } }] }
+failure = { "text" = "你切错位置，食材中的力量提前逸出，灼伤手掌。菜肴报废，你赔了订金，护送队也失去及时出发的机会。", "effects" = [{ "stats" = { "生命" = -22, "现金" = -144, "失控负荷" = 480 }, "pollution" = { "原初饥饿" = 4 } }] }
+
+[[events.choices]]
+text = "教唆工人争相试吃，用新增食效的许诺卖完整批"
+cost = { "spirituality" = 6 }
+check = { "main" = "交涉", "difficulty" = 54 }
+risk = "雇主自己始终没有碰过一口肉。"
+facts = [{ "tags" = ["教唆"], "cluster" = "tail-devourer-6-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["厨师：以食谱吞没人"] }]
+success = { "text" = "整批肉迅速售出，你收了高额佣金，也留下最诱人的部分给自己。工人的不适被你当成下一道菜的线索，食谱开始吞掉对食客的辨认。", "effects" = [{ "stats" = { "现金" = 960, "沉溺" = 14, "失控负荷" = 650 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 10 }] }
+failure = { "text" = "几名工人同时出现异常，叫喊声惊动巡警。雇主卷走货款，你在围堵中受伤，还成了兜售危险食物的嫌疑人。", "effects" = [{ "stats" = { "生命" = -28, "现金" = -240, "失控负荷" = 850 }, "pollution" = { "原初饥饿" = 7 }, "heat" = 12 }] }
+
+[[events]]
+id = "tail-devourer-6-p2"
+title = "糕点里的火候"
+text = "你得到一小份能带来特殊变化的食材，足够烤出一盘糕点。朋友希望带走其中一份；旁边的买家却愿提供持续的食材，只要你诱使朋友先尝所有未经处理的部分，替你找出最佳配比。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 6
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 6, "abilities_all" = ["吞尾者：神奇烹饪"], "none_of" = [{ "abilities_any" = ["吞尾者：剥夺能力"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "亲自处理食材和火候，完成可以分享的一盘糕点"
+cost = { "cash" = 120, "spirituality" = 9 }
+check = { "main" = "学识", "sub" = "身手", "difficulty" = 60 }
+risk = "生料落进炉里时，火苗突然转向炉外。"
+facts = [{ "tags" = ["制作", "确认自我"], "cluster" = "tail-devourer-6-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["厨师：转化食材"] }]
+success = { "text" = "你将危险部分按性质处理后再加入面团，糕点的效果终于稳定。朋友带走一份，你也尝到自己劳动的结果，仍把那张脸看作朋友而非试菜的工具。", "effects" = [{ "stats" = { "现金" = 240 }, "pollution" = { "原初饥饿" = 2 } }] }
+failure = { "text" = "火候变化超出预料，炉门喷出的热流烧伤手臂。食材全毁，朋友替你包扎时，你不得不承认这次损失已无法从盘里挽回。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 520 }, "pollution" = { "原初饥饿" = 4 } }] }
+
+[[events.choices]]
+text = "以免费获得永久效果为诱饵，让朋友替你冒险试生料"
+cost = { "spirituality" = 5 }
+check = { "main" = "交涉", "difficulty" = 55 }
+risk = "朋友端起盘子时，你已经看见生料在轻微颤动。"
+facts = [{ "tags" = ["教唆"], "cluster" = "tail-devourer-6-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["厨师：以食谱吞没人"] }]
+success = { "text" = "你从朋友的反应中迅速找出了配比，买家交来研究酬劳。省下的尝试让你兴奋，朋友的痛苦却只在脑海中留下食材参数。", "effects" = [{ "stats" = { "现金" = 840, "沉溺" = 15, "失控负荷" = 700 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 10 }] }
+failure = { "text" = "试吃者出现严重反应，你被迫赔付并承受旁人的责难。混乱中一口未处理的汁液溅进嘴里，试图省下的代价反而深入身体。", "effects" = [{ "stats" = { "生命" = -24, "现金" = -360, "失控负荷" = 900 }, "pollution" = { "原初饥饿" = 7 }, "heat" = 12 }] }
+
+[[events]]
+id = "tail-devourer-6-p3"
+title = "追入灶间的猎物"
+text = "追杀者闯进厨房，增强的体魄和火焰能力逼得帮工四散。你能用处理食材的技术寻找他的薄弱处；他身上的非凡血肉也让你想到几道从未做过的菜，继续追猎或许能补全食谱。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 6
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 6, "abilities_all" = ["吞尾者：神奇烹饪"], "none_of" = [{ "abilities_any" = ["吞尾者：剥夺能力"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "切断对方的进攻节奏，把现场食材制成助人撤离的饮料"
+cost = { "cash" = 72, "spirituality" = 10 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 62 }
+risk = "灶边酒液已被热浪点燃，帮工挤在后门。"
+facts = [{ "tags" = ["制作", "确认自我"], "cluster" = "tail-devourer-6-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["厨师：转化食材"] }]
+success = { "text" = "刀锋找到动作的薄弱处，短暂逼退追杀者。你趁空把现成食材调成提振体力的饮料，让帮工撑过逃跑；灶间仍是工作的地方，离去的人仍各有名字。", "effects" = [{ "stats" = { "生命" = 6 }, "pollution" = { "原初饥饿" = 2 } }] }
+failure = { "text" = "火焰抢在调配完成前打翻容器，你的肩背被烧伤。帮工带着未能完成的饮料离开，厨房连同本月收入一起付之一炬。", "effects" = [{ "stats" = { "生命" = -34, "现金" = -240, "失控负荷" = 650 }, "pollution" = { "原初饥饿" = 4 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "把追杀者当成新食材追出去，留下厨房任火势蔓延"
+cost = { "spirituality" = 8 }
+check = { "main" = "身手", "difficulty" = 59 }
+risk = "对方撤退时仍紧握发热的武器，像在等你离开灶间。"
+facts = [{ "tags" = ["狩猎"], "cluster" = "tail-devourer-6-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["厨师：以食谱吞没人"] }]
+success = { "text" = "你利用切割本领击倒猎物，从所得制成新菜并卖出余下的处理服务。新滋味占据了思绪，烧毁的厨房和帮工的去向都退到次要位置。", "effects" = [{ "stats" = { "现金" = 1200, "沉溺" = 18, "失控负荷" = 850 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 10 }] }
+failure = { "text" = "对方在门外设下伏击，新的食材没能到手，自己的身体先被灼伤。帮工失散，厨房烧空，你只带回更难满足的胃口。", "effects" = [{ "stats" = { "生命" = -42, "失控负荷" = 1000 }, "pollution" = { "原初饥饿" = 7 }, "heat" = 12 }] }
+
+[[events]]
+id = "tail-devourer-5-p1"
+title = "枪口后的火球"
+text = "追捕证人的非凡者用火球封住街口，同时施展另一种干扰感知的能力。你能暂时剥夺他的手段，食用他的部分血肉还可永久取得其中一种；证人已经跑向转角，赏金却仍在那个人身上。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 5
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 5, "abilities_all" = ["吞尾者：剥夺能力"], "none_of" = [{ "abilities_any" = ["吞尾者：海怪吞食"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "剥夺火焰与干扰能力，吞掉拦路的火球后接应证人"
+cost = { "spirituality" = 12 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 64 }
+risk = "火球擦过墙面留下熔痕，对方另一只手仍在动作。"
+facts = [{ "tags" = ["窃取", "确认自我"], "cluster" = "tail-devourer-5-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["剥夺者：选定所夺"] }]
+success = { "text" = "两种能力同时从追捕者身上消失，你把仍在飞来的火球吞入腹中，接应证人离开。食欲催你返回取肉，你以这次护送的目的收住脚步。", "effects" = [{ "stats" = { "现金" = 480 }, "pollution" = { "原初饥饿" = 2 } }] }
+failure = { "text" = "你剥夺了干扰能力，却错过第二种力量的发动。火焰烧伤身体，证人被迫独自钻入人群，护送报酬和可控的退路一同失去。", "effects" = [{ "stats" = { "生命" = -32, "灵性" = -12, "失控负荷" = 700 }, "pollution" = { "原初饥饿" = 4 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "追着血肉与赏金进攻，把已经脱险的目的换成更多所得"
+cost = { "spirituality" = 10 }
+check = { "main" = "身手", "difficulty" = 60 }
+risk = "街角还有接应者的脚步，对手正刻意露出伤口。"
+facts = [{ "tags" = ["狩猎"], "cluster" = "tail-devourer-5-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["剥夺者：以占有代目的"] }]
+success = { "text" = "你击倒猎物，吃下部分血肉，将暂时夺走的火焰能力留为己用，并收走战利品。证人的身影已经消失，你却急着寻找下一名有用的对手。", "effects" = [{ "stats" = { "现金" = 1440, "沉溺" = 20, "失控负荷" = 1000 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 12, "set_flags" = ["tail-devourer-永久夺得火焰"], "clues" = ["食用被剥夺者血肉后永久夺得火焰能力；可在剥夺者运用事件中施展。"] }] }
+failure = { "text" = "接应者趁你靠近血肉时开枪，永久夺能没能完成。你带着弹伤失去证人，继续追逐力量的冲动却愈发响亮。", "effects" = [{ "stats" = { "生命" = -46, "失控负荷" = 1200 }, "pollution" = { "原初饥饿" = 7 }, "heat" = 14 }] }
+
+[[events]]
+id = "tail-devourer-5-p2"
+title = "病房门前的索价"
+text = "一名能自愈的非凡者受雇封锁病房，逼家属交钱。你能剥夺他的能力打破封锁；对方的雇主也提出高价，请你取得他的部分血肉，永久夺走自愈，再接替他向家属收钱。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 5
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 5, "abilities_all" = ["吞尾者：剥夺能力"], "none_of" = [{ "abilities_any" = ["吞尾者：海怪吞食"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "选定自愈与阻拦所用能力，剥夺后打开病房门"
+cost = { "spirituality" = 11 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 65 }
+risk = "守门人伤口正在闭合，衣袖下还露着带血的刀。"
+facts = [{ "tags" = ["窃取", "确认自我"], "cluster" = "tail-devourer-5-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["剥夺者：选定所夺"] }]
+success = { "text" = "能力被暂时夺去后，守门人终于不再以伤换伤。你借空隙把家属送入病房，拿到约定酬金，也清楚自己夺取优势是为了结束封锁。", "effects" = [{ "stats" = { "现金" = 600 }, "pollution" = { "原初饥饿" = 2 } }] }
+failure = { "text" = "剥夺时你被近身刀锋逼偏，来不及打开通道。失血迫使你后撤，家属被勒索了更多钱，对你的信任也受损。", "effects" = [{ "stats" = { "生命" = -35, "现金" = -120, "失控负荷" = 720 }, "pollution" = { "原初饥饿" = 4 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "夺走守门人的优势，再以同样的封锁向家属收取高价"
+cost = { "spirituality" = 9 }
+check = { "main" = "交涉", "difficulty" = 59 }
+risk = "雇主递来的钱袋后面，家属已在逐一报出住址。"
+facts = [{ "tags" = ["威慑"], "cluster" = "tail-devourer-5-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["剥夺者：以占有代目的"] }]
+success = { "text" = "你用剥夺迫使守门人退让，接手了门口的收费。新的收入比破局酬劳丰厚，受害者的急迫成了你随时加价的理由。", "effects" = [{ "stats" = { "现金" = 1800, "沉溺" = 16, "失控负荷" = 900 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 12 }] }
+failure = { "text" = "守门人与雇主临时联手，趁你收钱时反击。家属指认了你，你付出伤势和追捕风险，连承诺的酬金也没拿到。", "effects" = [{ "stats" = { "生命" = -38, "现金" = -180, "失控负荷" = 1050 }, "pollution" = { "原初饥饿" = 7 }, "heat" = 14 }] }
+
+[[events]]
+id = "tail-devourer-5-p3"
+title = "越过雷光的那一步"
+text = "一名敌人用闪电封住狭窄通道，受污染的积水正在漫过同行者脚踝。你能剥夺施术能力，也能处理一定程度的污染与能量；敌人背后的箱子里装着他刚收走的报酬，足够支付很长时间的食材开销。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 5
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 5, "abilities_all" = ["吞尾者：剥夺能力"], "none_of" = [{ "abilities_any" = ["吞尾者：海怪吞食"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "剥夺放电能力，处理挡路的雷光并带同行者通过"
+cost = { "spirituality" = 14 }
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 67 }
+risk = "积水里的雷光正在靠近金属门框。"
+facts = [{ "tags" = ["窃取", "确认自我"], "cluster" = "tail-devourer-5-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["剥夺者：选定所夺"] }]
+success = { "text" = "放电停下的一刻，你吞掉残余的雷光，让同行者越过积水。胃里灼热的满足催促你回头，你仍记得这次来路是为了把人送出去。", "effects" = [{ "stats" = { "现金" = 720 }, "pollution" = { "原初饥饿" = 2 } }] }
+failure = { "text" = "剥夺发动得太迟，电流先穿过积水。你被击倒，同行者只得拖着你爬出，护送的钱全部用来处理伤势。", "effects" = [{ "stats" = { "生命" = -40, "灵性" = -15, "失控负荷" = 850 }, "pollution" = { "原初饥饿" = 4 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "用剥夺后的空隙追猎敌人，抢走箱中食材钱"
+cost = { "spirituality" = 11 }
+check = { "main" = "体魄", "difficulty" = 64 }
+risk = "箱子就在一片颜色最深的积水后，敌人的退步刻意缓慢。"
+facts = [{ "tags" = ["狩猎"], "cluster" = "tail-devourer-5-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["剥夺者：以占有代目的"] }]
+success = { "text" = "你踏过积水扑倒敌人，夺得整笔款项。同行者受伤的呼喊被饱腹的想象压下，你开始把每次脱险都理解成继续抢夺的开端。", "effects" = [{ "stats" = { "现金" = 2160, "沉溺" = 22, "失控负荷" = 1200 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 12 }] }
+failure = { "text" = "积水的污染超出处理范围，你接近箱子时四肢痉挛。敌人带钱逃走，你带回的是深重污染和被抛下者的怨恨。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 1500 }, "pollution" = { "原初饥饿" = 7 }, "heat" = 14 }] }
+
+[[events]]
+id = "tail-devourer-4-p1"
+title = "冲向舷侧的攻击"
+text = "海上的护送遭到非凡袭击，数道攻击落向满载乘客的船。你能以巨型海怪身躯吞掉攻击；袭击者还带着一件不断放出危险力量的神奇物品，它像尚未上桌的佳肴一样吸引你。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 4
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 4, "abilities_all" = ["吞尾者：海怪吞食"], "none_of" = [{ "abilities_any" = ["吞尾者：九重攻击"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "用海怪身躯接住攻势，吞食后反用其力量逼退袭击者"
+cost = { "spirituality" = 18 }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 74 }
+risk = "甲板已被打出裂缝，第二波攻击正在聚集。"
+facts = [{ "tags" = ["承受痛苦", "确认自我"], "cluster" = "tail-devourer-4-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["海怪：承载并运用"] }]
+success = { "text" = "来袭力量被吞进巨躯，你将存储的攻击用于逼退敌人。船得以继续航行，乘客呼唤的称呼提醒你为何浮出水面；腹中的疯狂与食欲仍真实增加。", "effects" = [{ "stats" = { "现金" = 1200, "失控负荷" = 220 }, "pollution" = { "原初饥饿" = 3 } }] }
+failure = { "text" = "吞食与反击衔接失误，另一道攻击撕开巨躯。船被迫改道，你以伤势和失去护送报酬承担这次空隙。", "effects" = [{ "stats" = { "生命" = -55, "灵性" = -15, "失控负荷" = 1200 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 12 }] }
+
+[[events.choices]]
+text = "离开船侧追食那件神奇物品，把对手连同战利品一起吞下"
+cost = { "spirituality" = 16 }
+check = { "main" = "体魄", "difficulty" = 70 }
+risk = "船尾仍有未散的攻击，物品表面的光芒正对准你的喉部。"
+facts = [{ "tags" = ["狩猎"], "cluster" = "tail-devourer-4-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["海怪：以满腹追逐饥饿"] }]
+success = { "text" = "你吞下神奇物品并取得其中力量，敌人留下的财物也归了你。护送船趁乱远去，腹内狂热比刚才更响，你已经想着下一件东西。", "effects" = [{ "stats" = { "现金" = 3600, "沉溺" = 22, "失控负荷" = 1600 }, "pollution" = { "原初饥饿" = 8 }, "heat" = 14 }] }
+failure = { "text" = "追逐使你暴露腹侧，袭击者集中火力轰开伤口。猎物逃脱，船也被你抛在危险中，食欲与疯狂同时上升。", "effects" = [{ "stats" = { "生命" = -72, "失控负荷" = 1900 }, "pollution" = { "原初饥饿" = 10 }, "heat" = 16 }] }
+
+[[events]]
+id = "tail-devourer-4-p2"
+title = "腹中的兵器"
+text = "交战后，一件失控的神奇物品留在码头上，不断伤人。你可以直接吃下它，存储并运用力量来清开撤离通道；码头保管的其他物品也近在眼前，管理人急于逃命，已经顾不上阻拦。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 4
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 4, "abilities_all" = ["吞尾者：海怪吞食"], "none_of" = [{ "abilities_any" = ["吞尾者：九重攻击"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "吞下伤人物品，用它的力量开出撤离通道"
+cost = { "spirituality" = 20 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 76 }
+risk = "码头石面正在成片碎裂，物品的下一次放射已有征兆。"
+facts = [{ "tags" = ["承受痛苦", "确认自我"], "cluster" = "tail-devourer-4-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["海怪：承载并运用"] }]
+success = { "text" = "你把物品卷进腹内，转用其力量击开阻路残骸。管理人交付报酬后带人离去，你感到疯狂在增加，也仍知道哪条路是给他们留的。", "effects" = [{ "stats" = { "现金" = 1800, "失控负荷" = 280 }, "pollution" = { "原初饥饿" = 3 }, "set_flags" = ["tail-devourer-存储破坏力量"] }] }
+failure = { "text" = "尚未稳住腹内力量，你就急于把它释放。反冲震伤巨躯、砸坏余下货物，管理人从酬劳中扣去赔付，你也暴露在更多目击者眼前。", "effects" = [{ "stats" = { "生命" = -58, "现金" = -600, "失控负荷" = 1300 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 12 }] }
+
+[[events.choices]]
+text = "趁保管人逃走，把其余可携货物连同神奇物品一起吞走"
+cost = { "spirituality" = 17 }
+check = { "main" = "身手", "difficulty" = 71 }
+risk = "保管箱上的警示仍亮着，远处有人正折返回来。"
+facts = [{ "tags" = ["窃取"], "cluster" = "tail-devourer-4-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["海怪：以满腹追逐饥饿"] }]
+success = { "text" = "你带着整批货潜入水下，普通货物可以转卖，神奇物品则成为腹中储备。越发丰厚的所得只带来更深的空虚，所有港口都像等待开吃的仓库。", "effects" = [{ "stats" = { "现金" = 4800, "沉溺" = 25, "失控负荷" = 1800 }, "pollution" = { "原初饥饿" = 8 }, "heat" = 14, "set_flags" = ["tail-devourer-存储破坏力量"] }] }
+failure = { "text" = "箱内力量互相激荡，吞食时错过的攻击重创了你。保管人认出你的行踪，货物大半散失，腹中的疯狂却随残留力量继续累积。", "effects" = [{ "stats" = { "生命" = -68, "现金" = -960, "失控负荷" = 2100 }, "pollution" = { "原初饥饿" = 10 }, "heat" = 16 }] }
+
+[[events]]
+id = "tail-devourer-4-p3"
+title = "十几吨的邀约"
+text = "商人运来足以喂海怪一餐的鱼肉，换你替船队挡住追击。吞食所需的时间恰是敌人逼近的时间；海面还漂着一具非凡敌人的遗体，里面的特性远比鱼肉诱人。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 4
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 4, "abilities_all" = ["吞尾者：海怪吞食"], "none_of" = [{ "abilities_any" = ["吞尾者：九重攻击"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "补充食物后按约承受追击，把吞下的攻击还向敌阵"
+cost = { "spirituality" = 21 }
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 78 }
+risk = "鱼肉尚未吃尽，水面已经映出逼近的火光。"
+facts = [{ "tags" = ["承受痛苦", "确认自我"], "cluster" = "tail-devourer-4-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["海怪：承载并运用"] }]
+success = { "text" = "你带着一餐的养分挡在船后，吞掉攻势再向追兵释放。鱼肉、力量和疯狂都进入身体，船队远去的方向却仍由自己的选择确定。", "effects" = [{ "stats" = { "现金" = 2400, "失控负荷" = 320 }, "pollution" = { "原初饥饿" = 3 } }] }
+failure = { "text" = "补充与接敌的时机判断失误，追兵先打穿了侧腹。你未能完成护送，得赔付鱼肉钱，巨大的生命力让你带着伤继续承受食欲。", "effects" = [{ "stats" = { "生命" = -65, "现金" = -720, "失控负荷" = 1450 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 12 }] }
+
+[[events.choices]]
+text = "抛下护送直扑非凡遗体，把特性和身上财物先吞到手"
+cost = { "spirituality" = 18 }
+check = { "main" = "体魄", "difficulty" = 73 }
+risk = "遗体周围仍有盘旋的攻击痕迹，追兵正朝那里转向。"
+facts = [{ "tags" = ["狩猎"], "cluster" = "tail-devourer-4-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["海怪：以满腹追逐饥饿"] }]
+success = { "text" = "遗体中的特性经吞噬、消化与存储成为可用力量，财物也被你收走。船队的灯渐渐远去，吞食本身保持稳定，累积的疯狂却让你想把更多船拖进嘴里。", "effects" = [{ "stats" = { "现金" = 6000, "沉溺" = 28, "失控负荷" = 2100 }, "pollution" = { "原初饥饿" = 8 }, "heat" = 14 }] }
+failure = { "text" = "追兵以遗体牵住你的方向，在你吞食时合击。特性带来的食欲与新的重伤叠在一起，你既失去护送，也丢下了大半战利品。", "effects" = [{ "stats" = { "生命" = -80, "失控负荷" = 2400 }, "pollution" = { "原初饥饿" = 10 }, "heat" = 16 }] }
+
+[[events]]
+id = "tail-devourer-3-p1"
+title = "九处火线"
+text = "敌人把九种不同的非凡攻击交错布在海峡，护送的船正在其中穿行。你此前吞食所得已经形成额外身体与头部，能同时迎战；每个头都嗅到了不同的力量，争着偏离航道去追猎。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 3
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 3, "abilities_all" = ["吞尾者：九重攻击"], "none_of" = [{ "abilities_any" = ["吞尾者：吞噬规则"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "安排九种攻击同时击中封锁的交接处，保住船的航向"
+cost = { "spirituality" = 22 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 82 }
+risk = "九条火线的间隔正在缩小，船上的灯已落在射程内。"
+facts = [{ "tags" = ["谋划", "确认自我"], "cluster" = "tail-devourer-3-p1", "position" = "主导", "intensity" = "突破", "contexts" = ["九头蛇：统合多身"] }]
+success = { "text" = "多副身体同时转向，九种攻击在同一刻撕开封锁。船穿过空隙，你把各头的饥饿拉回此次行动的目的，仍付出腹内疯狂增长的代价。", "effects" = [{ "stats" = { "现金" = 3600, "失控负荷" = 400 }, "pollution" = { "原初饥饿" = 3 } }] }
+failure = { "text" = "一个头追着敌方力量偏离预定方向，齐攻出现空隙。封锁击穿两处身体，船只能受损折返，你在错乱的痛觉中重聚意识。", "effects" = [{ "stats" = { "生命" = -75, "灵性" = -18, "失控负荷" = 1800 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 14 }] }
+
+[[events.choices]]
+text = "让各头各取最近的猎物，把九处火线都变成进食机会"
+cost = { "spirituality" = 19 }
+check = { "main" = "体魄", "difficulty" = 77 }
+risk = "其中两处力量正在向相反方向退去。"
+facts = [{ "tags" = ["狩猎"], "cluster" = "tail-devourer-3-p1", "position" = "主导", "intensity" = "突破", "contexts" = ["九头蛇：随各头追食"] }]
+success = { "text" = "多重扑击迅速击溃局部敌人，战利品和新吞食的力量同时到手。护送已被甩开，各头的满足却互相刺激，最初的目的在吵闹的渴求中失声。", "effects" = [{ "stats" = { "现金" = 8400, "沉溺" = 28, "失控负荷" = 2300 }, "pollution" = { "原初饥饿" = 8 }, "heat" = 16 }] }
+failure = { "text" = "身体被相反方向牵开，敌人抓住裂隙集中攻击。你损失大片血肉和吞食所得，船只远去后，独自承受九处同时传来的饥饿。", "effects" = [{ "stats" = { "生命" = -95, "失控负荷" = 2800 }, "pollution" = { "原初饥饿" = 10 }, "heat" = 18 }] }
+
+[[events]]
+id = "tail-devourer-3-p2"
+title = "从腹内长出的争执"
+text = "新近吞入的一批神奇物品已化成额外身体和头部。一次受雇追击中，不同头部对猎物的气息各有反应：一处想截断退路，一处急着吞食，还有一处转向了雇主带来的报酬。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 3
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 3, "abilities_all" = ["吞尾者：九重攻击"], "none_of" = [{ "abilities_any" = ["吞尾者：吞噬规则"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "把九种攻击合成包围，按事先选择的目标结束追击"
+cost = { "spirituality" = 23 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 84 }
+risk = "猎物正把自己带血的衣物抛向各个方向。"
+facts = [{ "tags" = ["谋划", "确认自我"], "cluster" = "tail-devourer-3-p2", "position" = "主导", "intensity" = "突破", "contexts" = ["九头蛇：统合多身"] }]
+success = { "text" = "你让各头分工对准真正的退路，九重攻击同时落下，猎物的误导被击穿。报酬交到手里时，你仍记得自己接受的是一次委托。", "effects" = [{ "stats" = { "现金" = 4200, "失控负荷" = 450 }, "pollution" = { "原初饥饿" = 3 } }] }
+failure = { "text" = "误导使两处身体相撞，真正目标趁机反击。雇主撤回报酬，你带着撕裂伤收拢身体，每个头都在替失败寻找新的食物。", "effects" = [{ "stats" = { "生命" = -80, "现金" = -1200, "失控负荷" = 1900 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 14 }] }
+
+[[events.choices]]
+text = "以九重威胁迫使雇主也交出所有财物，喂饱偏转的头"
+cost = { "spirituality" = 20 }
+check = { "main" = "意志", "difficulty" = 79 }
+risk = "雇主身后的护卫已把手放到封存的器具上。"
+facts = [{ "tags" = ["征服"], "cluster" = "tail-devourer-3-p2", "position" = "主导", "intensity" = "突破", "contexts" = ["九头蛇：随各头追食"] }]
+success = { "text" = "猎物和雇主一并屈服，你把整场委托变成自己的收获。九个头都找到了满足的理由，那个最初谈价的人却渐渐像一段无用记忆。", "effects" = [{ "stats" = { "现金" = 9600, "沉溺" = 30, "失控负荷" = 2500 }, "pollution" = { "原初饥饿" = 8 }, "heat" = 16 }] }
+failure = { "text" = "护卫的神奇物品撞开一处头部，猎物同时发动反攻。九个方向各自应战，你失去统合，重伤和追索替代了唾手可得的报酬。", "effects" = [{ "stats" = { "生命" = -100, "失控负荷" = 3000 }, "pollution" = { "原初饥饿" = 10 }, "heat" = 18 }] }
+
+[[events]]
+id = "tail-devourer-3-p3"
+title = "被分开的出口"
+text = "高位敌人把逃生通道分成多处相互掩护的关口，同行者分散在其中。你的多副身体足以同时抵达，九种攻击也能同发；每个关口后都有危险物品，足以诱使一个头留在那里继续吞食。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 3
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 3, "abilities_all" = ["吞尾者：九重攻击"], "none_of" = [{ "abilities_any" = ["吞尾者：吞噬规则"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "同时压制关口，把各处同行者的撤离纳入同一次进攻"
+cost = { "spirituality" = 25 }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 86 }
+risk = "关口的反击正在同步，迟一步就会相互封死。"
+facts = [{ "tags" = ["谋划", "确认自我"], "cluster" = "tail-devourer-3-p3", "position" = "主导", "intensity" = "突破", "contexts" = ["九头蛇：统合多身"] }]
+success = { "text" = "九种力量同时砸开掩护，多副身体替同行者打开出口。各头在诱人的物品前回转，行动结束的尺度仍是人都走了，而不是腹中是否装满。", "effects" = [{ "stats" = { "生命" = 8, "失控负荷" = 500 }, "pollution" = { "原初饥饿" = 3 } }] }
+failure = { "text" = "两处关口提前合拢，你的攻击被夹在交叉火力里。同行者各自逃散，你重伤退回海面，未能兑现的保护成了清醒时反复回来的声音。", "effects" = [{ "stats" = { "生命" = -88, "灵性" = -24, "失控负荷" = 2100 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 14 }] }
+
+[[events.choices]]
+text = "顺着各头的食欲攻占关口，把撤离变成持续劫掠"
+cost = { "spirituality" = 22 }
+check = { "main" = "体魄", "difficulty" = 81 }
+risk = "其中一个关口已经有更高层次的注视落下。"
+facts = [{ "tags" = ["征服"], "cluster" = "tail-devourer-3-p3", "position" = "主导", "intensity" = "突破", "contexts" = ["九头蛇：随各头追食"] }]
+success = { "text" = "你占住关口，借九种攻击逼守卫弃械，收走大量财物。同行者只能自行冒险，你还想留得更久，让每副身体再吃一件。", "effects" = [{ "stats" = { "现金" = 12000, "沉溺" = 32, "失控负荷" = 2800 }, "pollution" = { "原初饥饿" = 8 }, "heat" = 16 }] }
+failure = { "text" = "高位注视引来针对性的反击，分散的身体来不及汇合。所得被打落，你带着几乎贯穿巨躯的伤撤退，饥饿仍要求再回去。", "effects" = [{ "stats" = { "生命" = -110, "失控负荷" = 3300 }, "pollution" = { "原初饥饿" = 10 }, "heat" = 18 }] }
+
+[[events]]
+id = "tail-devourer-2-p1"
+title = "恢复之前的通行"
+text = "一片被规则封锁的通道挡住逃亡者，敌人正在另一端维持阻拦。吞掉这条规则能打开一至三分钟的空隙，并给你一次使用它的机会；吞下其本源力量则可能让它长期为你所用。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 2
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 2, "abilities_all" = ["吞尾者：吞噬规则"], "none_of" = [{ "abilities_any" = ["吞尾者：消化抹除"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "吞掉阻拦规则，趁恢复前送人通过，再用一次所得挡住追兵"
+cost = { "spirituality" = 26 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
+risk = "通道两侧的符号正在明灭，维持者已经察觉你的接近。"
+facts = [{ "tags" = ["扭曲规则", "确认自我"], "cluster" = "tail-devourer-2-p1", "position" = "主导", "intensity" = "突破", "contexts" = ["噬之天使：辨认规则去留"] }]
+success = { "text" = "规则消失，逃亡者穿过开口；你把吞得的规则使用一次，反过来拦住追兵。原通道随后恢复了秩序，你记得这段空白为谁而留。", "effects" = [{ "stats" = { "失控负荷" = 600 }, "pollution" = { "原初饥饿" = 5 } }] }
+failure = { "text" = "规则刚被吞下，敌人便直接攻击撤离处。你用掉所得的一次规则阻拦追兵，却被对方的高位力量冲开；你为救人承受重创，恢复的通道又将众人分隔。", "effects" = [{ "stats" = { "生命" = -80, "灵性" = -25, "失控负荷" = 2300 }, "pollution" = { "原初饥饿" = 7 }, "heat" = 16 }] }
+
+[[events.choices]]
+text = "追索并吞下本源力量，用长期封锁控制所有通行者"
+cost = { "spirituality" = 28 }
+check = { "main" = "意志", "difficulty" = 98 }
+risk = "本源深处传来的意志比通道上的规则清晰得多。"
+facts = [{ "tags" = ["征服"], "cluster" = "tail-devourer-2-p1", "position" = "主导", "intensity" = "突破", "contexts" = ["噬之天使：吞掉一切阻碍"] }]
+success = { "text" = "本源被吞入，规则从一次所得变成可反复调用的力量。你封住退路收取高价，每个人的去留都成了下一口收益，赐予者的意志更贴近你的判断。", "effects" = [{ "stats" = { "现金" = 14400, "沉溺" = 30, "失控负荷" = 3000 }, "pollution" = { "原初饥饿" = 12 }, "heat" = 18, "set_flags" = ["tail-devourer-规则本源"] }] }
+failure = { "text" = "本源背后的力量沿吞食反击，漩涡被撕开。通行者四散，你丢掉控制局面的机会，在重创中承受高位污染。", "effects" = [{ "stats" = { "生命" = -105, "失控负荷" = 3800 }, "pollution" = { "原初饥饿" = 14 }, "heat" = 20 }] }
+
+[[events]]
+id = "tail-devourer-2-p2"
+title = "失去声音的房间"
+text = "敌人正在房间内用声音传递攻击指令，几名被困者已经听见了召集援军的暗号。你能吞噬范围内较浅层的声音概念，使其暂时消失；也能留下永久的缺口，让这里的呼救和追问一起沉默。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 2
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 2, "abilities_all" = ["吞尾者：吞噬规则"], "none_of" = [{ "abilities_any" = ["吞尾者：消化抹除"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "选择可修复的概念吞噬，用暂时的无声截断指令"
+cost = { "spirituality" = 27 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 92 }
+risk = "对方在屋内敲起节拍，屋外已经有人应和。"
+facts = [{ "tags" = ["破坏秩序", "确认自我"], "cluster" = "tail-devourer-2-p2", "position" = "主导", "intensity" = "突破", "contexts" = ["噬之天使：辨认规则去留"] }]
+success = { "text" = "声音在选定范围内消失，你循着被困者的手势把人带出。概念留下修复的余地，沉默只为这次脱险服务；你仍清楚听不到不意味着这些人不再重要。", "effects" = [{ "stats" = { "失控负荷" = 650 }, "pollution" = { "原初饥饿" = 5 } }] }
+failure = { "text" = "敌人改用可见信号调来援军，无声也妨碍了你的接应。你中途受创，被困者再次失散，必须带着灵性透支撤出房间。", "effects" = [{ "stats" = { "生命" = -85, "灵性" = -28, "失控负荷" = 2500 }, "pollution" = { "原初饥饿" = 7 }, "heat" = 16 }] }
+
+[[events.choices]]
+text = "永久吞掉这里的声音概念，夺下房间作为沉默的据点"
+cost = { "spirituality" = 24 }
+check = { "main" = "意志", "difficulty" = 89 }
+risk = "无声已经蔓向门边，门外仍有人张嘴呼唤亲人。"
+facts = [{ "tags" = ["征服"], "cluster" = "tail-devourer-2-p2", "position" = "主导", "intensity" = "突破", "contexts" = ["噬之天使：吞掉一切阻碍"] }]
+success = { "text" = "指令与呼救都在这里失去声音，你轻易控制了场所并拿走财物。缺口将持续存在，恢复需要别的非凡力量，你却开始渴望更多这样的寂静。", "effects" = [{ "stats" = { "现金" = 12000, "沉溺" = 34, "失控负荷" = 3100 }, "pollution" = { "原初饥饿" = 12 }, "heat" = 18 }] }
+failure = { "text" = "另一股高位力量撞入吞噬范围，破坏了你的控制。身体被撕裂，概念的缺口和暴露的行踪都留在原地，附近的人记住了这场灾难。", "effects" = [{ "stats" = { "生命" = -100, "失控负荷" = 3900 }, "pollution" = { "原初饥饿" = 14 }, "heat" = 20 }] }
+
+[[events]]
+id = "tail-devourer-2-p3"
+title = "吸入口中的街垒"
+text = "非凡战斗在撤离街道上留下不断扩大的实体障碍。你可以用口中漩涡吸入它，再吞掉阻碍通行的规则；障碍内部藏着能维持规则的力量源头，强烈的吸引让你想把整场冲突都带进腹中。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 2
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 2, "abilities_all" = ["吞尾者：吞噬规则"], "none_of" = [{ "abilities_any" = ["吞尾者：消化抹除"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "先吸入实体障碍，再吞通行规则，为撤离留下明确开口"
+cost = { "spirituality" = 29 }
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 94 }
+risk = "街垒后的力量不断补上缺口，漩涡边缘已开始震动。"
+facts = [{ "tags" = ["扭曲规则", "确认自我"], "cluster" = "tail-devourer-2-p3", "position" = "主导", "intensity" = "突破", "contexts" = ["噬之天使：辨认规则去留"] }]
+success = { "text" = "实体沿旋流进入口中，规则随下一次吞噬消失。撤离者在恢复之前通过，你把新取得的一次规则用于掩护尾部，随后收拢漩涡。", "effects" = [{ "stats" = { "现金" = 6000, "失控负荷" = 700 }, "pollution" = { "原初饥饿" = 5 } }] }
+failure = { "text" = "实体在吸入中撞上另一股力量，碎片与反冲一同撕伤你。通路没能完整打开，护送的人被迫弃下行李，你赔付损失并带伤后撤。", "effects" = [{ "stats" = { "生命" = -92, "现金" = -1800, "失控负荷" = 2700 }, "pollution" = { "原初饥饿" = 7 }, "heat" = 16 }] }
+
+[[events.choices]]
+text = "循着本源气息加深漩涡，把力量源头也当成猎物"
+cost = { "spirituality" = 31 }
+check = { "main" = "意志", "difficulty" = 101 }
+risk = "源头的波动已经开始与你的吸力相抗。"
+facts = [{ "tags" = ["狩猎"], "cluster" = "tail-devourer-2-p3", "position" = "主导", "intensity" = "突破", "contexts" = ["噬之天使：吞掉一切阻碍"] }]
+success = { "text" = "实体障碍和其中本源一起被吞下，维持规则的力量可以反复为你所用。你失去了按时护送的报酬，却取得更诱人的战果，饥饿催你向相邻障碍继续张口。", "effects" = [{ "stats" = { "沉溺" = 36, "失控负荷" = 3300 }, "pollution" = { "原初饥饿" = 12 }, "heat" = 18, "set_flags" = ["tail-devourer-规则本源"] }] }
+failure = { "text" = "源头在喉部爆发，吸入的对象堵住旋流。身体险些被从内撕开，旁人的撤离也因你的追食中断，你带着新污染退回残骸间。", "effects" = [{ "stats" = { "生命" = -112, "失控负荷" = 4200 }, "pollution" = { "原初饥饿" = 14 }, "heat" = 20 }] }
+
+[[events]]
+id = "tail-devourer-1-p1"
+title = "清扫后的残留"
+text = "一次高位战斗留下持续扩散的危险影响，周围的人无法靠近。你能用混沌胃液将可消化之物真正抹除；其中还裹着非凡特性与旧日精神印记，饥饿正催你把所有残留都继续处理下去。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 1
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 1, "abilities_all" = ["吞尾者：消化抹除"], "none_of" = [{ "abilities_any" = ["吞尾者：聚合饥饿"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "抹除危险影响，辨认保留下来的特性与旧日精神印记"
+cost = { "spirituality" = 30 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 98 }
+risk = "最深处的印记在其他残留消失后仍维持着同样的压迫。"
+facts = [{ "tags" = ["净化", "确认自我"], "cluster" = "tail-devourer-1-p1", "position" = "主导", "intensity" = "突破", "contexts" = ["混沌胃液：承担抹除"] }]
+success = { "text" = "可消化的危险被清扫干净，特性和旧日精神印记仍在。你围绕真实残留安排撤离，记得这次清扫已经做成什么，也记得是谁作出了选择。", "effects" = [{ "stats" = { "失控负荷" = 800 }, "pollution" = { "原初饥饿" = 5 } }] }
+failure = { "text" = "清扫时残留中的力量先行爆发，击穿混沌胃液的包围。你重伤中止，污染进入意识，周围的人也失去及时撤离的窗口。", "effects" = [{ "stats" = { "生命" = -100, "灵性" = -30, "失控负荷" = 3000 }, "pollution" = { "原初饥饿" = 7 }, "heat" = 18 }] }
+
+[[events.choices]]
+text = "贴近旧日印记继续窥探，把每一分不适都当作进食的催促"
+cost = { "spirituality" = 27 }
+check = { "main" = "意志", "difficulty" = 106 }
+risk = "印记的回应正越过知觉，直接触及你的判断。"
+facts = [{ "tags" = ["窥秘"], "cluster" = "tail-devourer-1-p1", "position" = "主导", "intensity" = "突破", "contexts" = ["混沌胃液：消化自己的判断"] }]
+success = { "text" = "你清扫掉更多外围残留，并取得可出售的危险线索，旧日印记仍然保留。为了继续接近它，你开始觉得恐惧和迟疑都值得先吃掉。", "effects" = [{ "stats" = { "现金" = 18000, "沉溺" = 35, "失控负荷" = 3600 }, "pollution" = { "原初饥饿" = 12 }, "heat" = 20 }] }
+failure = { "text" = "印记没有消失，接触却让旧日的意志压过了你的判断。你以险些崩解的身体退开，想继续清扫自己的念头仍在不断回响。", "effects" = [{ "stats" = { "生命" = -120, "失控负荷" = 4600 }, "pollution" = { "原初饥饿" = 14 }, "heat" = 22 }] }
+
+[[events]]
+id = "tail-devourer-1-p2"
+title = "藏身处的追索"
+text = "追索者在临时藏身处留下非凡陷阱，触发后会伤及尚未离开的普通人。你能够把陷阱消化抹除；来接应的中间人愿另付巨款，让你连追索的证据和见证者一起清扫。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 1
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 1, "abilities_all" = ["吞尾者：消化抹除"], "none_of" = [{ "abilities_any" = ["吞尾者：聚合饥饿"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "消化陷阱，让幸存者带着仍属于他们的经历离开"
+cost = { "spirituality" = 32 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 100 }
+risk = "陷阱的触发点正沿墙面向人群移动。"
+facts = [{ "tags" = ["净化", "确认自我"], "cluster" = "tail-devourer-1-p2", "position" = "主导", "intensity" = "突破", "contexts" = ["混沌胃液：承担抹除"] }]
+success = { "text" = "混沌胃液吞过触发点和延伸的力量，陷阱被真正抹除。幸存者可以离开，你留下对这次清扫的完整判断，仍承受靠近赐予者的神性压力。", "effects" = [{ "stats" = { "现金" = 7200, "失控负荷" = 900 }, "pollution" = { "原初饥饿" = 5 } }] }
+failure = { "text" = "陷阱在被完全吞没前爆发，藏身处的一面墙倒塌。你承担重创与赔付，幸存者仓促分散，追索者由此得知你的所在。", "effects" = [{ "stats" = { "生命" = -108, "现金" = -2400, "失控负荷" = 3300 }, "pollution" = { "原初饥饿" = 7 }, "heat" = 18 }] }
+
+[[events.choices]]
+text = "毁掉藏身处的全部线索，以无人能够追问换取巨款"
+cost = { "spirituality" = 28 }
+check = { "main" = "意志", "difficulty" = 96 }
+risk = "中间人所指的范围里还传来求救，门外已有新的脚步。"
+facts = [{ "tags" = ["破坏秩序"], "cluster" = "tail-devourer-1-p2", "position" = "主导", "intensity" = "突破", "contexts" = ["混沌胃液：消化自己的判断"] }]
+success = { "text" = "陷阱、证据和留在范围内的人一并被清扫，追索暂时断了，中间人付清了价款。你获得极大的便利，却开始想把对此事的迟疑也消化掉。", "effects" = [{ "stats" = { "现金" = 24000, "沉溺" = 40, "失控负荷" = 4000 }, "pollution" = { "原初饥饿" = 12 }, "heat" = 20 }] }
+failure = { "text" = "追索者在清扫扩展时发动高位反击，你被重创并暴露本体。价款落空，所造成的破坏仍在，更多目击者把你与灾难联系起来。", "effects" = [{ "stats" = { "生命" = -125, "失控负荷" = 4800 }, "pollution" = { "原初饥饿" = 14 }, "heat" = 22 }] }
+
+[[events]]
+id = "tail-devourer-1-p3"
+title = "智慧也在食谱上"
+text = "高位敌人在攻势中反复激起你对往日生活的回忆，迫使你分神。混沌胃液足以清扫眼前的攻击，也能消化自己的大脑和智慧；只要连判断都一并舍弃，反复思索的痛楚似乎就能停止。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 1
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 1, "abilities_all" = ["吞尾者：消化抹除"], "none_of" = [{ "abilities_any" = ["吞尾者：聚合饥饿"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "保留判断，追准攻势的来源并将其消化抹除"
+cost = { "spirituality" = 34 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 102 }
+risk = "对方每次停顿后，记忆与攻击就从不同方向同时涌来。"
+facts = [{ "tags" = ["狩猎", "确认自我"], "cluster" = "tail-devourer-1-p3", "position" = "主导", "intensity" = "突破", "contexts" = ["混沌胃液：承担抹除"] }]
+success = { "text" = "你承受旧事翻动，把清扫落到真正的攻击上。敌人的优势被抹去，回忆仍然属于你，疼痛也仍然说明活着作出选择的人是谁。", "effects" = [{ "stats" = { "失控负荷" = 1000 }, "pollution" = { "原初饥饿" = 5 } }] }
+failure = { "text" = "一次误判让攻击先贯穿身体，回忆在剧痛中变得破碎。你撤出交锋，带着灵性枯竭和未能结束的追击，艰难维持自己的判断。", "effects" = [{ "stats" = { "生命" = -115, "灵性" = -35, "失控负荷" = 3600 }, "pollution" = { "原初饥饿" = 7 }, "heat" = 18 }] }
+
+[[events.choices]]
+text = "放任清扫触及自己的思考，趁痛楚迟钝时摧毁敌人的阵地"
+cost = { "spirituality" = 26 }
+check = { "main" = "意志", "difficulty" = 110 }
+risk = "每当念头消失一段，你都需要更久才能想起自己的名字。"
+lethal = true
+facts = [{ "tags" = ["破坏秩序"], "cluster" = "tail-devourer-1-p3", "position" = "主导", "intensity" = "突破", "contexts" = ["混沌胃液：消化自己的判断"] }]
+success = { "text" = "阵地被迅速扫空，你带着掠得的财物离开，反复追问的痛楚也暂时远了。部分思考能力永久失去，你需要别人提醒才能完成从前熟悉的推理。", "effects" = [{ "stats" = { "现金" = 30000, "沉溺" = 45, "人性" = -15, "失控负荷" = 4500 }, "pollution" = { "原初饥饿" = 12 }, "heat" = 20, "attributes" = { "学识" = -8, "意志" = -4 } }] }
+failure = { "text" = "你真的把自己的智慧也纳入消化，随后失去了选择目标和终止行动的能力。敌人的反击击碎了只剩吞食冲动的躯体，这场人生随之结束。", "effects" = [{ "death" = "消化自身智慧后失去应战判断，被高位攻击摧毁" }] }
+
+[[events]]
+id = "tail-devourer-0-p1"
+title = "向自己合拢"
+text = "短暂授予的聚合与饥饿在你体内翻涌，你正持续吞噬自己。敌人的神性攻势又将同行者与退路隔开，聚合足以撼动局面；彻底顺从食欲则会把敌我与自身一并放上食谱。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 0
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 0, "abilities_all" = ["吞尾者：聚合饥饿"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "以聚合迫使敌方攻势靠拢，在持续自食中给同行者打开退路"
+cost = { "spirituality" = 36 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 108 }
+risk = "吞食自己的动作越来越顺畅，敌人的第二重攻势正在成形。"
+facts = [{ "tags" = ["借用权柄", "确认自我"], "cluster" = "tail-devourer-0-p1", "position" = "主导", "intensity" = "突破", "contexts" = ["吞尾者：自食中保持目的"] }]
+success = { "text" = "攻势被聚合牵引，同行者穿过出现的退路。你承受自食与饥饿交叠的压力，仍用他们的名字确认自己选择了什么；神性始终来自原初饥饿。", "effects" = [{ "stats" = { "失控负荷" = 1400 }, "pollution" = { "原初饥饿" = 8 } }] }
+failure = { "text" = "对手在聚合发生时改变攻势，神性冲突撕开你的身体。同行者失散，你在持续自食中重伤撤回，力量的期限仍在流逝。", "effects" = [{ "stats" = { "生命" = -125, "灵性" = -35, "失控负荷" = 4200 }, "pollution" = { "原初饥饿" = 10 }, "heat" = 20 }] }
+
+[[events.choices]]
+text = "以饥饿驱动更猛烈的聚合，吞掉眼前可及的一切以夺取胜势"
+cost = { "spirituality" = 32 }
+check = { "main" = "意志", "difficulty" = 116 }
+risk = "身边的人和敌人的力量已经带上相同的诱人气息。"
+lethal = true
+facts = [{ "tags" = ["征服"], "cluster" = "tail-devourer-0-p1", "position" = "主导", "intensity" = "突破", "contexts" = ["吞尾者：随饥饿聚合"] }]
+success = { "text" = "聚合把对手压进吞食，你赢下眼前战斗并攫得财物。同行者的生死被食欲掩去，连自己也只是下一口对象，祂的意志愈发像你的本能。", "effects" = [{ "stats" = { "现金" = 36000, "沉溺" = 48, "人性" = -16, "失控负荷" = 5000 }, "pollution" = { "原初饥饿" = 18 }, "heat" = 22 }] }
+failure = { "text" = "神性反击与失去分辨的聚合相撞，你的自食继续扩展到维持自我的根基。身体与意识一同崩溃，短暂力量的最后回声中只剩饥饿。", "effects" = [{ "death" = "聚合、自食与神性反击共同摧毁了受赐者" }] }
+
+[[events]]
+id = "tail-devourer-0-p2"
+title = "尚未吃过的命运"
+text = "同伴被一条通向死亡的命运逼到绝境，你此前并未吞得相应的命运能力。短暂的吞尾者力量仍能凭聚合影响命运，让眼前的发展出现偏转；敌人也正在准备下一次神性攻击。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 0
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 0, "abilities_all" = ["吞尾者：聚合饥饿"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "直接以聚合影响命运，争取同伴逃出的那次偏转"
+cost = { "spirituality" = 38 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 110 }
+risk = "命运中的压迫尚未松动，现实中的攻击已经逼近。"
+facts = [{ "tags" = ["借用权柄", "确认自我"], "cluster" = "tail-devourer-0-p2", "position" = "主导", "intensity" = "突破", "contexts" = ["吞尾者：自食中保持目的"] }]
+success = { "text" = "聚合的影响使局面偏转，同伴抓住新出现的机会脱离。你承受神性冲击，确认这次行动所需的命运影响确实出于聚合，也记得仍在吞食自己的身体。", "effects" = [{ "stats" = { "失控负荷" = 1600 }, "pollution" = { "原初饥饿" = 8 } }] }
+failure = { "text" = "影响命运的空隙被敌方攻击截断，你没能接住同伴。神性重创和饥饿压迫同时加身，失去的人留下了无法用胜利解释的空处。", "effects" = [{ "stats" = { "生命" = -130, "灵性" = -40, "失控负荷" = 4500 }, "pollution" = { "原初饥饿" = 10 }, "heat" = 20 }] }
+
+[[events.choices]]
+text = "把命运影响用于聚拢战利品的机会，趁同伴吸引攻击时脱身"
+cost = { "spirituality" = 33 }
+check = { "main" = "察觉", "difficulty" = 105 }
+risk = "同伴仍在向你伸手，敌人的目光已经转向他。"
+facts = [{ "tags" = ["窃取"], "cluster" = "tail-devourer-0-p2", "position" = "主导", "intensity" = "突破", "contexts" = ["吞尾者：随饥饿聚合"] }]
+success = { "text" = "你借发展的偏转接近战利品并逃离交锋，所得远超原本预期。那只没能握住的手在记忆里变得像一件错过的食物，自食带来的满足很快又把它盖住。", "effects" = [{ "stats" = { "现金" = 42000, "沉溺" = 44, "人性" = -14, "失控负荷" = 4800 }, "pollution" = { "原初饥饿" = 18 }, "heat" = 22 }] }
+failure = { "text" = "敌人识破了你借势夺物的打算，攻击沿退路追上。战利品散落，你带着濒临崩溃的身体离开，聚合的渴求仍不肯放过自己。", "effects" = [{ "stats" = { "生命" = -140, "失控负荷" = 5300 }, "pollution" = { "原初饥饿" = 20 }, "heat" = 24 }] }
+
+[[events]]
+id = "tail-devourer-0-p3"
+title = "即将回落的饥饿"
+text = "短暂神性已接近终止，最后一批逃亡者仍在一场高位交锋的边缘。你能趁力量还在以聚合撼动包围，也能用这段时间吞食更多；身体不断咬向自身，饱腹的期待从未真正兑现。"
+category = "实践"
+pathway = "tail-devourer"
+sequence = 0
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 0, "abilities_all" = ["吞尾者：聚合饥饿"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "在回落前聚拢敌方阻拦，给最后一批人争取离开的空隙"
+cost = { "spirituality" = 40 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 112 }
+risk = "力量的回响正在变浅，包围者却开始靠得更近。"
+facts = [{ "tags" = ["借用权柄", "确认自我"], "cluster" = "tail-devourer-0-p3", "position" = "主导", "intensity" = "突破", "contexts" = ["吞尾者：自食中保持目的"] }]
+success = { "text" = "阻拦被迫向一处聚拢，逃亡者沿空隙离开。你停止追索新的猎物，承受仍在发生的自食，等待恩赐按授予期限回落；身边有人仍能叫出你的名字。", "effects" = [{ "stats" = { "失控负荷" = 1800 }, "pollution" = { "原初饥饿" = 8 } }] }
+failure = { "text" = "包围者抓住回响减弱的时机反击，聚合没能及时打开道路。你重伤退走，最后一批人被留在交锋边缘，临近回落也没有减轻这次失手的代价。", "effects" = [{ "stats" = { "生命" = -138, "失控负荷" = 4800 }, "pollution" = { "原初饥饿" = 10 }, "heat" = 20 }] }
+
+[[events.choices]]
+text = "赶在神性终止前扑向最诱人的敌人，换取最后一场吞食"
+cost = { "spirituality" = 35 }
+check = { "main" = "意志", "difficulty" = 118 }
+risk = "被选中的敌人正收拢力量，等你主动靠近。"
+lethal = true
+facts = [{ "tags" = ["狩猎"], "cluster" = "tail-devourer-0-p3", "position" = "主导", "intensity" = "突破", "contexts" = ["吞尾者：随饥饿聚合"] }]
+success = { "text" = "你用最后的强势击溃猎物，吞食带来力量与高额战利品，也让自食更加急迫。被留下的人远远退去，回落的期限依旧迫近，你却只想再吃一口。", "effects" = [{ "stats" = { "现金" = 48000, "沉溺" = 50, "人性" = -18, "失控负荷" = 5400 }, "pollution" = { "原初饥饿" = 18 }, "heat" = 22 }] }
+failure = { "text" = "敌人反击穿过正在减弱的神性，失去节制的自食又扩大了伤口。你倒在力量回落之前，赐予者的饥饿并未随你的死亡得到满足。", "effects" = [{ "death" = "在短暂神性终止前追食高位敌人，自食与反击导致死亡" }] }
+
+# 能力运用独立于实践场景；不写实践事实及证据簇。
+# 永久食效：前两种各授一次；彻底接纳饥饿与贪婪（沉溺达到门槛）后可反复积累，单项强度低。永久夺能、本源规则及存储物品以可重复使用的条件选项呈现。
+
+[[events]]
+id = "tail-devourer-9-use"
+title = "被认错的夜路"
+text = "巡警把你认作刚抢过食铺的人，另一头的真正抢匪正挥棍逼近。你没有制服和担保人，只有适应街巷的经验与斗殴本领；熬过今晚，还得找地方吃饭。"
+category = "行动"
+pathway = "tail-devourer"
+sequence = 9
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 9, "abilities_all" = ["吞尾者：流浪求生"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "借窄巷的地形反制抢匪，脱身前向巡警指出真凶"
+risk = "抢匪的棍头缠着铁皮，巡警手里已有哨子。"
+cost = {  }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 43 }
+success = { "text" = "你贴着墙根躲过棍击，以街头斗殴的动作把抢匪撞倒，给巡警指出对方藏着的钱。误认暂时解开，你的胃仍催你去找下一顿。", "effects" = [{ "stats" = { "现金" = 36 }, "pollution" = { "原初饥饿" = 1 }, "heat" = 4 }] }
+failure = { "text" = "棍头击中了肋侧，你踉跄时被巡警一并按住。脱身前付了钱，伤口也将伴着今夜的饥饿。", "effects" = [{ "stats" = { "生命" = -14, "现金" = -48, "失控负荷" = 170 }, "pollution" = { "原初饥饿" = 3 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "顶开抢匪，钻过污水沟逃出两边的夹击"
+risk = "沟口的铁栅已折断，另一端却没有灯。"
+cost = { "life" = 3 }
+check = { "main" = "体魄", "sub" = "身手", "difficulty" = 39 }
+success = { "text" = "增强的适应力让你忍着污水和擦伤穿过沟口，留下争执的双方。你省下纠缠的时间，却把自己异常的行动留在巡警记忆里。", "effects" = [{ "stats" = { "失控负荷" = 80 }, "pollution" = { "原初饥饿" = 1 }, "heat" = 4 }] }
+failure = { "text" = "黑暗里的一次踏空扭伤脚踝，棍击又追上后背。你逃出后失去一日收入，衣服上的泥水洗不净今晚的狼狈。", "effects" = [{ "stats" = { "生命" = -20, "现金" = -24, "失控负荷" = 200 }, "pollution" = { "原初饥饿" = 3 }, "heat" = 8 }] }
+
+[[events]]
+id = "tail-devourer-8-use"
+title = "绳结已经收紧"
+text = "绑匪用粗绳捆住你，正商量把人连同重物扔进水中。进化的牙齿和咬合力可以迅速啃断纤维；一旁有他们留下的食物，足以补充挣脱所需的体力，却散着奇怪药味。"
+category = "行动"
+pathway = "tail-devourer"
+sequence = 8
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 8, "abilities_all" = ["吞尾者：强力进食"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "咬断绳结，趁绑匪转身时撞开窗户"
+risk = "窗外就是堆着碎木的窄院，绑匪的脚步还在门边。"
+cost = {  }
+check = { "main" = "身手", "sub" = "体魄", "difficulty" = 48 }
+success = { "text" = "牙齿把紧绷的纤维一束束咬断，你撞开窗户落进院子。挣脱用掉了储存的体力，胃比被捆前更空，却已经重新握住行动机会。", "effects" = [{ "stats" = { "疲劳" = 6 }, "pollution" = { "原初饥饿" = 1 }, "heat" = 4 }] }
+failure = { "text" = "纤维虽断，窗框却卡住肩膀，绑匪回身刺中你。你带着破绳逃进院子，鲜血留下了一段可追踪的路。", "effects" = [{ "stats" = { "生命" = -26, "失控负荷" = 320 }, "pollution" = { "原初饥饿" = 3 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "先吃留下的食物，再用补足的力量咬断绳索正面冲出"
+risk = "药味随热气黏在鼻腔，绑匪特意把盘子放到你够得着的位置。"
+cost = { "life" = 4 }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 56 }
+success = { "text" = "食物中的药物被身体耐受过去，充足摄取让你有力撞开门口的人。口袋里的现钱保住了，新的饥饿和药物带来的不适仍需承受。", "effects" = [{ "stats" = { "疲劳" = -12, "失控负荷" = 180 }, "pollution" = { "原初饥饿" = 1 }, "heat" = 4 }] }
+failure = { "text" = "食物里的毒害超出你对这盘菜的估计。你虽咬断绳索，腿却失去力气，最终受伤并被搜走财物后才找到逃跑空隙。", "effects" = [{ "stats" = { "生命" = -36, "现金" = -144, "失控负荷" = 550 }, "pollution" = { "原初饥饿" = 3 }, "heat" = 8 }] }
+
+[[events]]
+id = "tail-devourer-7-use"
+title = "迷雾中的果实"
+text = "山路被浓雾遮住，同行者已接近脱水。你在两侧发现外观相近的果实，可以通过食物提取生长环境的信息，找回通向水源的方向；树根附近另有带非凡气息的果实，或许藏着更直接的答案。"
+category = "行动"
+pathway = "tail-devourer"
+sequence = 7
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 7, "abilities_all" = ["吞尾者：食物知识"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "辨明可食果实，提取生长环境的信息来寻找水源"
+risk = "两种果实的断面不同，雾中传来动物突然停下的喘息。"
+cost = { "cash" = 36 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 56 }
+success = { "text" = "果肉带来与生长环境相连的信息，你把它和坡向对上，找到雾里的水源。同行者付清向导酬劳，身体得以继续前行，陌生的土壤与水流知识仍留在脑中。", "effects" = [{ "stats" = { "现金" = 300 }, "pollution" = { "原初饥饿" = 1 } }] }
+failure = { "text" = "另一种果实的汁液混入取样，环境信息被危险成分搅乱。你误把陡坡认成水路，跌伤后失去带人脱险的酬劳，头痛也让雾显得更浓。", "effects" = [{ "stats" = { "生命" = -16, "灵性" = -12, "失控负荷" = 500 }, "pollution" = { "原初饥饿" = 3 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "吃下树根附近的非凡果实，从更深的信息中找一条捷径"
+risk = "果皮上的纹路在雾里发亮，靠近它的虫子全都静止。"
+cost = { "spirituality" = 5 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 63 }
+success = { "text" = "更深的环境信息让你辨出通向山路另一侧的捷径，同行者愿意追加报酬。你带队穿出浓雾，梦里却开始重复植物扎根泥土的感受，食欲也越发挑剔。", "effects" = [{ "stats" = { "现金" = 660, "失控负荷" = 380 }, "pollution" = { "原初饥饿" = 1 }, "heat" = 4 }] }
+failure = { "text" = "非凡果实中的信息冲进脑海，你一时把根须的延伸当作自己的肢体。同行者拖着昏迷的你离开危险坡面，你失去财物，醒后仍有陌生知觉反复侵入。", "effects" = [{ "stats" = { "生命" = -28, "现金" = -180, "失控负荷" = 900 }, "pollution" = { "原初饥饿" = 3 }, "heat" = 8 }] }
+
+[[events]]
+id = "tail-devourer-6-use"
+title = "留在身体里的酒"
+text = "一份已经辨明性质的特殊食材摆在案上。你可以用它调酒、制作糕点，亲自摄取其中微弱而永久的效果；也有买家愿用现钱换走成品，火候与处理稍有差错就会毁掉食材。"
+category = "行动"
+pathway = "tail-devourer"
+sequence = 6
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 6, "abilities_all" = ["吞尾者：神奇烹饪"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "调成饮料，亲自获得这份食材带来的耐力改善"
+risk = "食材遇酒正在析出细小结晶，需要及时分离。"
+cost = { "cash" = 180 }
+check = { "main" = "学识", "sub" = "身手", "difficulty" = 61 }
+success = { "text" = "你完成分离与调配，饮下带着热意的酒。细微的耐力改善留在身体里，远非放牧或记录般强大，却成为自己饮食经历中永久的一部分。", "effects" = [{ "stats" = { "失控负荷" = 280 }, "pollution" = { "原初饥饿" = 3 }, "set_flags" = ["tail-devourer-饮料耐力"], "attributes" = { "体魄" = 1 } }] }
+failure = { "text" = "结晶混入成品，饮下后胃部剧痛。食材报废，身体只有伤害留下，这次尝试还要重新筹备。", "effects" = [{ "stats" = { "生命" = -26, "失控负荷" = 600 }, "pollution" = { "原初饥饿" = 5 } }] }
+requires = { "flags_none" = ["tail-devourer-饮料耐力"] }
+
+[[events.choices]]
+text = "做成糕点，留下另一种微弱的身体协调改善"
+risk = "面团中的非凡气息正在随温度忽强忽弱。"
+cost = { "cash" = 210 }
+check = { "main" = "身手", "sub" = "学识", "difficulty" = 63 }
+success = { "text" = "糕点烤熟后留下协调身体的微小变化，你感到手指更容易完成精细动作。它将随身体保留，下一种食物的诱惑也已经浮上来。", "effects" = [{ "stats" = { "失控负荷" = 300 }, "pollution" = { "原初饥饿" = 3 }, "set_flags" = ["tail-devourer-糕点协调"], "attributes" = { "身手" = 1 } }] }
+failure = { "text" = "气息在烘烤中失衡，成品引发筋肉痉挛。你摔伤并赔掉食材钱，预期的改善没有形成。", "effects" = [{ "stats" = { "生命" = -24, "现金" = -96, "失控负荷" = 650 }, "pollution" = { "原初饥饿" = 5 } }] }
+requires = { "flags_none" = ["tail-devourer-糕点协调"] }
+
+[[events.choices]]
+text = "彻底接纳饥饿与贪婪，把又一种食材的效果也收进身体"
+requires = { "flags_all" = ["tail-devourer-饮料耐力", "tail-devourer-糕点协调"], "stats_min" = { "沉溺" = 30 } }
+risk = "新食材的气味已经让你忘了先前那几份效果还没稳定。"
+cost = { "cash" = 240 }
+check = { "main" = "体魄", "sub" = "学识", "difficulty" = 66 }
+success = { "text" = "你不再挑拣，把这份食材做成一口热食吞下。又一种微弱的永久变化落进身体，和先前的效果叠在一起；每多一种，下一种的诱惑就更急，胃口和贪心都不再给你数数的余地。", "effects" = [{ "stats" = { "沉溺" = 6, "失控负荷" = 700 }, "pollution" = { "原初饥饿" = 6 }, "attributes" = { "体魄" = 1 } }] }
+failure = { "text" = "积累的效果与新食材在体内相冲，你呕出带着异色的胆汁，几处旧有的变化一同发烫。食材白费，身体只记住了这次反噬和更深的饥饿。", "effects" = [{ "stats" = { "生命" = -34, "沉溺" = 4, "失控负荷" = 1100 }, "pollution" = { "原初饥饿" = 8 } }] }
+
+[[events.choices]]
+text = "完成料理后售给买家，换取下一次采购的资金"
+risk = "买家要求当场试吃，旁边已经放好了应付意外的绷带。"
+cost = { "cash" = 120 }
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 59 }
+success = { "text" = "神奇食物发挥了约定效果，买家支付货款。你获得采购资金，也把这一份永久变化的机会让给了别人；转身时仍忍不住闻了闻空盘。", "effects" = [{ "stats" = { "现金" = 720, "失控负荷" = 180 }, "pollution" = { "原初饥饿" = 3 }, "heat" = 4 }] }
+failure = { "text" = "料理的效果在试吃时失衡，买家当场拒付，并要求赔偿损失。你付出钱和食材，才平息这次冲突。", "effects" = [{ "stats" = { "现金" = -240, "失控负荷" = 450 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 8 }] }
+
+[[events]]
+id = "tail-devourer-5-use"
+title = "黑暗中的视线"
+text = "一个具备夜视能力的非凡袭击者熄掉灯，正隔着黑暗瞄准你。他还有用于近身攻击的手段。剥夺可以先拿走这些优势，接近后吃下他的部分血肉则能把其中一种永远夺来。"
+category = "行动"
+pathway = "tail-devourer"
+sequence = 5
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 5, "abilities_all" = ["吞尾者：剥夺能力"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "暂时剥夺夜视与近身手段，夺走武器后离开"
+risk = "枪口轻响正在跟随你的脚步移动。"
+cost = {  }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 67 }
+success = { "text" = "夜视与另一种能力同时离开目标，他在黑暗中失了准头。你缴下武器，从空出的方向逃走，短暂剥夺已经完成这次突围。", "effects" = [{ "stats" = { "现金" = 240 }, "pollution" = { "原初饥饿" = 3 }, "heat" = 4 }] }
+failure = { "text" = "你辨错了第二种能力，目标凭近身手段撞开你的进攻。枪弹擦过腰侧，你未能解除威胁，只能带伤后退。", "effects" = [{ "stats" = { "生命" = -38, "灵性" = -12, "失控负荷" = 850 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "剥夺后逼近，食用目标部分血肉以永久取得夜视"
+risk = "对方失去视野后把枪横在胸前，仍在等你近身。"
+cost = { "spirituality" = 5 }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 72 }
+success = { "text" = "你制服袭击者，吃下血肉，夜视的能力真正留在身上；对方则失去它。黑暗里的轮廓变得清楚，看到更多猎物的冲动也一同留下。", "effects" = [{ "stats" = { "失控负荷" = 650, "沉溺" = 8 }, "pollution" = { "原初饥饿" = 3 }, "heat" = 4, "set_flags" = ["tail-devourer-永久夺得夜视"], "attributes" = { "察觉" = 1 }, "clues" = ["永久夺得夜视；剥夺者运用时可在黑暗中先行定位。"] }] }
+failure = { "text" = "近身时枪响，血肉未能入口，暂时剥夺也未转为永久所得。你跌回黑暗，重伤中仍在想那双能夜视的眼睛。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 1200 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 8 }] }
+requires = { "flags_none" = ["tail-devourer-永久夺得夜视"] }
+
+[[events.choices]]
+text = "施展先前食肉永久夺得的火焰，点燃对方的掩体"
+risk = "掩体后有装着烈酒的木箱，火势会暴露这一带。"
+cost = { "spirituality" = 7 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 65 }
+success = { "text" = "属于先前对手的火焰从你手中发出，掩体被点燃，袭击者被迫弃枪逃离。你亲自运用了永久夺来的能力，火光也让附近的人记住了你。", "effects" = [{ "stats" = { "失控负荷" = 350 }, "pollution" = { "原初饥饿" = 3 }, "heat" = 4 }] }
+failure = { "text" = "火焰点中烈酒箱，爆燃先撞向你自己。袭击者趁势脱离，你带着烧伤暴露在街口，永久所得并没有替你作出正确判断。", "effects" = [{ "stats" = { "生命" = -42, "失控负荷" = 1000 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 8 }] }
+requires = { "flags_all" = ["tail-devourer-永久夺得火焰"] }
+
+[[events.choices]]
+text = "用先前永久夺得的夜视找准枪口，再剥夺眼前敌人的攻击手段"
+requires = { "flags_all" = ["tail-devourer-永久夺得夜视"] }
+cost = { "spirituality" = 3 }
+risk = "你看清了枪口，目标也已察觉黑暗没能遮住自己。"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 62 }
+success = { "text" = "永久所得的夜视让你先看清对方的动作，剥夺紧接着夺去他的进攻优势。你缴走武器离开，力量并未随这次运用消失，继续索取的食欲仍在。", "effects" = [{ "stats" = { "现金" = 300, "失控负荷" = 300 }, "pollution" = { "原初饥饿" = 3 }, "heat" = 5 }] }
+failure = { "text" = "你看到了枪口，却低估了对方已经准备的另一手攻击。近身冲击让肋骨开裂，永久夜视仍然存在，这次判断失误的伤也同样真实。", "effects" = [{ "stats" = { "生命" = -34, "失控负荷" = 800 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 10 }] }
+
+[[events]]
+id = "tail-devourer-4-use"
+title = "海底落下的重击"
+text = "潜行经过海底残骸时，一名高位追踪者从上方发动袭击。巨型海怪身躯为你提供强大生命力，也使藏身变得困难。你可以吞食攻击反击，或动用腹内已经存储的破坏力量打散遮蔽物后抢先突围。"
+category = "行动"
+pathway = "tail-devourer"
+sequence = 4
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 4, "abilities_all" = ["吞尾者：海怪吞食"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "迎上重击并吞食，消化后从水下反用攻击"
+risk = "水压沿着一道看不见的线骤然变重。"
+cost = {  }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 79 }
+success = { "text" = "重击被巨口吞入，你的身体承住余势，将所得向上方释放。追踪者的进攻节奏被打断，你带着新增的食欲潜离残骸。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 450 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 10 }] }
+failure = { "text" = "重击后还藏着第二层攻击，吞食第一层时侧腹被撕开。你凭海怪生命力活着离开，腹内的疯狂与伤势却都更重。", "effects" = [{ "stats" = { "生命" = -80, "灵性" = -20, "失控负荷" = 1800 }, "pollution" = { "原初饥饿" = 9 }, "heat" = 18 }] }
+
+[[events.choices]]
+text = "运用先前吞下物品的破坏力量，把残骸打成遮蔽视线的碎屑"
+risk = "残骸内部仍有封存力量，受冲击便会一同散开。"
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 75 }
+success = { "text" = "腹内存储的力量真正被调用，残骸破碎遮断了追踪视线。你从碎屑中冲出去，代价是再次承受使用吞食所得带来的疯狂。", "effects" = [{ "stats" = { "失控负荷" = 700 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 10 }] }
+failure = { "text" = "破坏唤醒了残骸中的力量，反冲打进腹内。存储的力量仍在，但你被重创，追踪者也掌握了你的撤退方向。", "effects" = [{ "stats" = { "生命" = -90, "失控负荷" = 2100 }, "pollution" = { "原初饥饿" = 9 }, "heat" = 18 }] }
+requires = { "flags_all" = ["tail-devourer-存储破坏力量"] }
+
+[[events]]
+id = "tail-devourer-3-use"
+title = "逃散的危险物品"
+text = "敌人抛出多件神奇物品，试图让你对不同力量的食欲彼此牵扯，然后趁你分身追逐时逃走。额外身体与头部已经准备扑出，你能把九种攻击同时投向对手，也能用一部分攻击封住物品的去向。"
+category = "行动"
+pathway = "tail-devourer"
+sequence = 3
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 3, "abilities_all" = ["吞尾者：九重攻击"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "让九种攻击同时落向逃敌，直接击穿这次诱导"
+risk = "对手每抛出一件物品，逃跑速度就更快一分。"
+cost = {  }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 87 }
+success = { "text" = "九种攻击同时越过诱饵，迫使敌人停下并交出财物。各个头被同一目标牵回，吞食所得在这次齐攻中完整显出力量。", "effects" = [{ "stats" = { "现金" = 4800, "失控负荷" = 600 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 10 }] }
+failure = { "text" = "一件物品的气息牵偏了头部，攻击交错撞上空处。敌人的回击撕开身体，你失去追逐机会，九处食欲仍在争夺注意。", "effects" = [{ "stats" = { "生命" = -92, "失控负荷" = 2300 }, "pollution" = { "原初饥饿" = 9 }, "heat" = 18 }] }
+
+[[events.choices]]
+text = "分出攻击打散诱饵的危险效果，其余同时截断逃敌"
+risk = "诱饵的非凡光芒已经接近路旁躲藏的人。"
+cost = { "spirituality" = 8 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 91 }
+success = { "text" = "数种攻击压住危险物品，余下攻击同时堵住敌人的退路。你保住周围躲藏者并逼退对手，额外协调让灵性几乎见底。", "effects" = [{ "stats" = { "现金" = 2400, "失控负荷" = 650 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 10 }] }
+failure = { "text" = "分配的力量不足以压住其中一件物品，爆发将几个头部一同卷入。敌人逃脱，附近的人也被迫冒险离开，你承受严重伤势。", "effects" = [{ "stats" = { "生命" = -108, "灵性" = -28, "失控负荷" = 2700 }, "pollution" = { "原初饥饿" = 9 }, "heat" = 18 }] }
+
+[[events]]
+id = "tail-devourer-2-use"
+title = "倒向天花板的重量"
+text = "一座工坊被非凡力量改写了局部规则，重物向上坠落，工人和机械一同撞向天花板。你能吞掉这条异常规则，把一次所得用于救人；先前吞得的封锁规则本源，也能帮助你连续阻隔飞散的机械。"
+category = "行动"
+pathway = "tail-devourer"
+sequence = 2
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 2, "abilities_all" = ["吞尾者：吞噬规则"] }
+cooldown_days = 3
+
+[[events.choices]]
+text = "吞掉异常规则恢复坠落方向，再用一次所得托起砸向工人的横梁"
+risk = "横梁已经松动，几台机械仍在继续向上撞击。"
+cost = {  }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 95 }
+success = { "text" = "异常规则消失，物体重新向下落；你把吞得的规则使用一次，让危险横梁转向上方，为工人腾出逃路。众人离开后，现场被吞的规则在一至三分钟内自行恢复，横梁的动静重新传来。", "effects" = [{ "stats" = { "失控负荷" = 800 }, "pollution" = { "原初饥饿" = 7 }, "heat" = 10 }] }
+failure = { "text" = "你吞掉规则并将所得使用在横梁上，另一台机器却先撞断了横梁。碎块在方向改变的瞬间飞散，工人未能及时穿过，你也被重物击伤；这次所得已经用尽，救援的窗口也随规则恢复而合拢。", "effects" = [{ "stats" = { "生命" = -95, "灵性" = -28, "失控负荷" = 2800 }, "pollution" = { "原初饥饿" = 13 }, "heat" = 18 }] }
+
+[[events.choices]]
+text = "连续运用已吞本源的封锁力量，隔开飞散机械并护送工人出门"
+risk = "一台飞起的锅炉已压到通道上方，封锁会承受连续撞击。"
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 91 }
+success = { "text" = "封锁接连挡住飞散机械，你把工人护送到工坊之外。规则本源持续供给，使用一次后仍可再用，连续对抗留下的神性压力却让漩涡边缘不断震动。", "effects" = [{ "stats" = { "失控负荷" = 1200 }, "pollution" = { "原初饥饿" = 7 }, "heat" = 10 }] }
+failure = { "text" = "锅炉与其他机械同时撞上封锁，背后改写规则的力量趁势施压。连续封锁被冲开，你承受重击，没能按原路送走工人；本源仍在，眼前的救援却已失手。", "effects" = [{ "stats" = { "生命" = -110, "失控负荷" = 3300 }, "pollution" = { "原初饥饿" = 13 }, "heat" = 18 }] }
+requires = { "flags_all" = ["tail-devourer-规则本源"] }
+
+[[events]]
+id = "tail-devourer-1-use"
+title = "藏不回去的痕迹"
+text = "敌人把持续伤人的诅咒留在追踪物上，交给中间人当作赎金凭据。你已经辨出危险，可以用混沌胃液将对象消化抹除；另一个选择是连整个交割点一并清扫，以彻底打断对方的布置。"
+category = "行动"
+pathway = "tail-devourer"
+sequence = 1
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 1, "abilities_all" = ["吞尾者：消化抹除"] }
+cooldown_days = 3
+
+[[events.choices]]
+text = "将追踪物与附着诅咒消化，结束这条伤人联系"
+risk = "追踪物表面正在浮现与你伤口一致的裂纹。"
+cost = {  }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 103 }
+success = { "text" = "物体与其中可消化的诅咒被抹除，伤人的联系真正结束。留下的空处再没有可供取回的藏物，你带着支付的灵性和神性压力离开。", "effects" = [{ "stats" = { "生命" = 8, "失控负荷" = 1000 }, "pollution" = { "原初饥饿" = 7 }, "heat" = 10 }] }
+failure = { "text" = "对方在消化完成前引爆附着力量，裂纹落到你的身体上。追索仍在，你以重创承担清扫未成的后果，另寻脱离机会。", "effects" = [{ "stats" = { "生命" = -115, "灵性" = -32, "失控负荷" = 3600 }, "pollution" = { "原初饥饿" = 13 }, "heat" = 18 }] }
+
+[[events.choices]]
+text = "扩展清扫至整处已疏空的交割点，连对方布置一起抹除"
+risk = "外围的非凡痕迹仍在变化，敌人还有别的布置。"
+cost = { "spirituality" = 12 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 108 }
+success = { "text" = "交割点和敌人布下的可消化之物一同消失，追索被大幅打断。更广的清扫消耗大量灵性，现场也留下足以引来高位注意的空白。", "effects" = [{ "stats" = { "失控负荷" = 1700 }, "pollution" = { "原初饥饿" = 7 }, "heat" = 10 }] }
+failure = { "text" = "外围布置在清扫中联动，反击沿混沌液体撕开你。交割点被破坏，敌人的力量却追着你离开，身体与判断一起接近承受边缘。", "effects" = [{ "stats" = { "生命" = -130, "失控负荷" = 4300 }, "pollution" = { "原初饥饿" = 13 }, "heat" = 18 }] }
+
+[[events]]
+id = "tail-devourer-0-use"
+title = "神性争夺的落点"
+text = "两股高位力量正争夺一处退路，现实中的落点不断偏移。你短暂持有聚合与饥饿权柄，能直接影响它们汇聚的局面，也能通过聚合影响命运；自己的身体仍在持续自食。"
+category = "行动"
+pathway = "tail-devourer"
+sequence = 0
+condition = { "boons" = ["tail-devourer"], "boon_level_at_most" = 0, "abilities_all" = ["吞尾者：聚合饥饿"] }
+cooldown_days = 3
+
+[[events.choices]]
+text = "以聚合牵动争夺的落点，夺回可通过的方向"
+risk = "两股力量都开始向你的存在靠近，饥饿随之猛增。"
+cost = {  }
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 113 }
+success = { "text" = "聚合把两股力量牵向新的交汇处，你抓住原位置空出的瞬间通过。权柄真实撼动了交锋，自食和赐予者意志也更深地侵入身体。", "effects" = [{ "stats" = { "失控负荷" = 1800 }, "pollution" = { "原初饥饿" = 10 }, "heat" = 10 }] }
+failure = { "text" = "高位对手在聚合中直接攻击你，交汇处反而成为杀伤中心。你重伤脱离，未能取得退路，持续自食仍在扩大身体的压力。", "effects" = [{ "stats" = { "生命" = -135, "灵性" = -40, "失控负荷" = 4800 }, "pollution" = { "原初饥饿" = 18 }, "heat" = 18 }] }
+
+[[events.choices]]
+text = "以聚合影响命运，让可利用的机会向这次撤离靠拢"
+risk = "命运刚出现松动，敌人就开始收紧现实中的攻势。"
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 116 }
+success = { "text" = "即使没有吞过相应命运能力，聚合仍改变了机会的走向。你抓住一次偏转通过交锋，付出更深的神性负担，短暂授予的期限继续流逝。", "effects" = [{ "stats" = { "失控负荷" = 2200 }, "pollution" = { "原初饥饿" = 10 }, "heat" = 10 }] }
+failure = { "text" = "现实攻击先于命运偏转落下，你失去把握机会的余地。神性把身体撕开，饥饿又驱使自食，你靠极重的伤势换得苟延的撤离。", "effects" = [{ "stats" = { "生命" = -145, "失控负荷" = 5200 }, "pollution" = { "原初饥饿" = 18 }, "heat" = 18 }] }
+
+# 入口沿用既有美味学派1352-01-01开放条件；失败与离开均可再次遇见。
+# 持续背离是本段玩法经历；三十日调度用于叙事间隔，赐予者随时可撤回，原著没有统一撤回周期。
+
+[[events]]
+id = "tail-devourer-entry"
+title = "饭钱以外的报酬"
+category = "机遇"
+condition = { "date_from" = "1352-01-01", "heat_max" = 49, "flags_none" = ["tail-devourer-听过尊名"], "none_of" = [{ "abilities_any" = ["吞尾者：流浪求生"] }] }
+cooldown_days = 21
+text = "替人搬完食材后，一名自称与美味学派往来的人提出另一种报酬：一条无须魔药、通过祈祷取得力量的门路。他提到食物图鉴、吞噬漩涡这些信奉原初饥饿的名字。街角的盘查正在靠近，你也还没有解决今晚的饭钱。"
+
+[[events.choices]]
+text = "付钱请他换个地方，把尊名和请求流浪汉力量的门路说完"
+cost = { "cash" = 48 }
+risk = "接触者说到尊名时压低了声音，盘查者正朝这里看来。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 38 }
+success = { "text" = "他带你绕开盘查，传下尊名：“原初的饥饿，吞噬的象征，永不满足的聚合，万物的清扫者。”你学会向祂请求流浪汉层级的力量；对方只讲清了尊名与请求层级，具体材料和仪式细节并未交代。回到街上，饥饿第一次像别人的念头一样触及你。", "effects" = [{ "knowledge" = { "tail-devourer-9" = "已知" }, "set_flags" = ["tail-devourer-听过尊名"], "clues" = ["原初饥饿尊名：原初的饥饿，吞噬的象征，永不满足的聚合，万物的清扫者"], "faction_trust" = { "faction-delicious-school" = 20 }, "pollution" = { "原初饥饿" = 2 }, "heat" = 3, "stats" = { "失控负荷" = 120 } }] }
+failure = { "text" = "你付了钱，接触者却在盘查逼近时丢下你离开。尊名没有听全，巡警记下了你的长相；等风声过去，新的送货与黑市接触仍可能带来门路。", "effects" = [{ "heat" = 6, "stats" = { "失控负荷" = 80 }, "faction_trust" = { "faction-delicious-school" = -2 } }] }
+
+[[events.choices]]
+text = "放弃搬运报酬，留在原地听完，省下另付的钱"
+risk = "接触者准备就在盘查者经过的街边低声念诵。"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 46 }
+success = { "text" = "你在街角脚步接近时仍听全了四段尊名，明白祈祷能直接带来流浪汉的力量。搬运费换成了这份知识，美味学派的接触者认可了你的兴趣；耳边的饥饿却比今天任何时候都清晰。", "effects" = [{ "knowledge" = { "tail-devourer-9" = "已知" }, "set_flags" = ["tail-devourer-听过尊名"], "clues" = ["原初饥饿尊名：原初的饥饿，吞噬的象征，永不满足的聚合，万物的清扫者"], "faction_trust" = { "faction-delicious-school" = 20 }, "pollution" = { "原初饥饿" = 4 }, "heat" = 8, "stats" = { "失控负荷" = 220 } }] }
+failure = { "text" = "旁人的喝问打断了念诵，接触者抢先逃开，你因惊慌跌伤。知识尚未连成可用的祈祷门路，今天的工钱也丢了；这条送货生意并未从街上消失。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 170 }, "pollution" = { "原初饥饿" = 2 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "只领搬运费，先把今晚的食宿安顿下来"
+risk = "接触者已经要走，这次介绍会随他一起离开。"
+success = { "text" = "你拿到搬运费，换来今晚的饭与落脚钱。接触者没有把话说完，等下次再遇到这类生意，才可能重新接近那条门路。", "effects" = [{ "stats" = { "现金" = 60 } }] }
+
+[[events]]
+id = "tail-devourer-first-defiance"
+title = "被装进食谱的人"
+category = "关系"
+pathway = "tail-devourer"
+condition = { "date_from" = "1352-01-01", "abilities_all" = ["吞尾者：流浪求生"], "flags_none" = ["tail-devourer-首次背离"] }
+cooldown_days = 30
+text = "一名美味学派接触者正在诱骗普通人替他试吃危险食材。你掌握他换地方的安排，可以把线索交给追查者，阻止这场诱骗；也可以帮他转移，换取现钱和新的食材门路。"
+
+[[events.choices]]
+text = "交出真实行踪，协助受骗者脱离聚会"
+risk = "接触者认得你，力量深处的饥饿也在催你保住食材来源。"
+success = { "text" = "追查者找到聚会，受骗者在试吃之前被带走。你收下一笔线报酬金，学派知道消息从谁那里泄出。接下来的日子，你仍继续帮助那些试图退出的人，越来越清楚自己正与信奉者的活动对立。", "effects" = [{ "stats" = { "现金" = 240, "人性" = 1 }, "set_flags" = ["tail-devourer-首次背离"], "faction_trust" = { "faction-delicious-school" = -25 }, "heat" = 8, "schedule_event" = "tail-devourer-repeated-defiance", "schedule_delay" = 30 }] }
+
+[[events.choices]]
+text = "把盘查消息告诉接触者，收下掩护他的报酬"
+risk = "等待试吃的人已经被带进后屋，换地方只会让他们更难被找到。"
+success = { "text" = "聚会及时转移，接触者付清报酬并答应继续介绍门路。你保住关系，也亲眼见到那些普通人跟着他离开；身体里的饥饿对此感到满意。", "effects" = [{ "stats" = { "现金" = 360, "沉溺" = 8 }, "faction_trust" = { "faction-delicious-school" = 10 }, "pollution" = { "原初饥饿" = 3 } }] }
+
+[[events]]
+id = "tail-devourer-repeated-defiance"
+title = "一个月后的试吃邀请"
+category = "链"
+pathway = "tail-devourer"
+condition = { "date_from" = "1352-01-01", "abilities_all" = ["吞尾者：流浪求生"], "flags_all" = ["tail-devourer-首次背离"], "flags_none" = ["tail-devourer-持续背离"] }
+text = "一个月里，你不断帮人脱离美味学派的引诱。今天又一场危险试吃在筹备，组织给你最后一次修补关系的机会：交出退出者的去向，便可恢复供给；继续协助离开的人，则把背离延续到赐予者的目光之下。"
+
+[[events.choices]]
+text = "继续公开阻止试吃，把退出者送离接触者的追踪"
+risk = "胃里的熟悉回响正在退去，曾顺手的力量开始迟滞。"
+success = { "text" = "退出者避开了追踪，你收到了他们凑出的路费酬劳。持续的背离终于得到另一种回应：不是学派的口信，而是力量中的意志主动抽身，原初饥饿开始收回恩赐。", "effects" = [{ "stats" = { "现金" = 360, "人性" = 2 }, "set_flags" = ["tail-devourer-持续背离"], "faction_trust" = { "faction-delicious-school" = -35 }, "heat" = 12 }], "next_event" = "tail-devourer-revocation" }
+
+[[events.choices]]
+text = "交出退出者去向，赔付旧账以恢复接触"
+cost = { "cash" = 180 }
+risk = "你写下的去向足以让接触者重新找到那些信任过你的人。"
+success = { "text" = "组织接受了线索与赔付，新的食材门路又向你敞开。退出者将重新面对追踪，你也察觉每次替这笔交易辩解时，原初饥饿的欲求就更像自己的打算。", "effects" = [{ "clear_flags" = ["tail-devourer-首次背离"], "faction_trust" = { "faction-delicious-school" = 18 }, "stats" = { "沉溺" = 12, "人性" = -4 }, "pollution" = { "原初饥饿" = 5 }, "heat" = 16 }] }
+
+[[events]]
+id = "tail-devourer-revocation"
+title = "离开胃中的意志"
+category = "强制"
+pathway = "tail-devourer"
+condition = { "abilities_all" = ["吞尾者：流浪求生"], "flags_all" = ["tail-devourer-首次背离", "tail-devourer-持续背离"] }
+cooldown_days = 0
+max_times = 3
+text = "长期协助人们背离信奉者的活动之后，原初饥饿正在收回你的力量。顺手的吞食本领随着意志抽离而沉寂，既有的伤势和污染却还在。组织的追踪者正沿你刚刚走过的路靠近。"
+
+[[events.choices]]
+text = "支付车费，靠尚愿接应的人带你撤离"
+cost = { "cash" = 120 }
+risk = "追踪者仍在逼近，而熟悉的恩赐已无法回应。"
+success = { "text" = "你登上接应的车，吞尾者的恩赐全部被赐予者收回。车轮越过路口，曾经改造身体的经历和累积的污染仍属于你；此刻能够依靠的是现实中的同行者。", "effects" = [{ "revoke_boons" = ["tail-devourer"], "stats" = { "失控负荷" = 500, "人性" = 2 }, "set_flags" = ["tail-devourer-经历收回"], "clear_flags" = ["tail-devourer-首次背离", "tail-devourer-持续背离"] }] }
+
+[[events.choices]]
+text = "忍住抽离的痛楚，保住车费徒步冲出追踪"
+risk = "腿脚已失去原来的力量，追踪者的灯正在靠近出口。"
+success = { "text" = "你凭仍能行动的身体冲过出口，恩赐在途中彻底离去。现金留在口袋，追踪留下的伤口也留在身上；原初饥饿取回了力量，往后的路要以现有的自己继续走。", "effects" = [{ "revoke_boons" = ["tail-devourer"], "stats" = { "生命" = -28, "失控负荷" = 800 }, "heat" = 18, "set_flags" = ["tail-devourer-经历收回"], "clear_flags" = ["tail-devourer-首次背离", "tail-devourer-持续背离"] }] }
+
+# 已知的广泛兼容只对本库现存标准途径和外神恩赐登记；不把西大陆受箓资源等同为新途径。
+
+[[compatibilities]]
+a = "tail-devourer"
+b = "fool"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险；相容关系与实际转出条件分别看待。"
+
+[[compatibilities]]
+a = "tail-devourer"
+b = "error"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险；相容关系与实际转出条件分别看待。"
+
+[[compatibilities]]
+a = "tail-devourer"
+b = "door"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险；相容关系与实际转出条件分别看待。"
+
+[[compatibilities]]
+a = "tail-devourer"
+b = "visionary"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险；相容关系与实际转出条件分别看待。"
+
+[[compatibilities]]
+a = "tail-devourer"
+b = "sun"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险；相容关系与实际转出条件分别看待。"
+
+[[compatibilities]]
+a = "tail-devourer"
+b = "tyrant"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险；相容关系与实际转出条件分别看待。"
+
+[[compatibilities]]
+a = "tail-devourer"
+b = "white-tower"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险；相容关系与实际转出条件分别看待。"
+
+[[compatibilities]]
+a = "tail-devourer"
+b = "hanged-man"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险；相容关系与实际转出条件分别看待。"
+
+[[compatibilities]]
+a = "tail-devourer"
+b = "darkness"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险；相容关系与实际转出条件分别看待。"
+
+[[compatibilities]]
+a = "tail-devourer"
+b = "death"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险；相容关系与实际转出条件分别看待。"
+
+[[compatibilities]]
+a = "tail-devourer"
+b = "twilight-giant"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险；相容关系与实际转出条件分别看待。"
+
+[[compatibilities]]
+a = "tail-devourer"
+b = "demoness"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险；相容关系与实际转出条件分别看待。"
+
+[[compatibilities]]
+a = "tail-devourer"
+b = "red-priest"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险；相容关系与实际转出条件分别看待。"
+
+[[compatibilities]]
+a = "tail-devourer"
+b = "hermit"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险；相容关系与实际转出条件分别看待。"
+
+[[compatibilities]]
+a = "tail-devourer"
+b = "paragon"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险；相容关系与实际转出条件分别看待。"
+
+[[compatibilities]]
+a = "tail-devourer"
+b = "wheel-of-fortune"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险；相容关系与实际转出条件分别看待。"
+
+[[compatibilities]]
+a = "tail-devourer"
+b = "mother"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险；相容关系与实际转出条件分别看待。"
+
+[[compatibilities]]
+a = "tail-devourer"
+b = "moon"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险；相容关系与实际转出条件分别看待。"
+
+[[compatibilities]]
+a = "tail-devourer"
+b = "abyss"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险；相容关系与实际转出条件分别看待。"
+
+[[compatibilities]]
+a = "tail-devourer"
+b = "chained"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险；相容关系与实际转出条件分别看待。"
+
+[[compatibilities]]
+a = "tail-devourer"
+b = "black-emperor"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险；相容关系与实际转出条件分别看待。"
+
+[[compatibilities]]
+a = "tail-devourer"
+b = "justiciar"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险；相容关系与实际转出条件分别看待。"
+
+[[compatibilities]]
+a = "tail-devourer"
+b = "eternal-aeon"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险；相容关系与实际转出条件分别看待。"
+
+[[compatibilities]]
+a = "tail-devourer"
+b = "chaos-primogenitor"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险；相容关系与实际转出条件分别看待。"
+
+[[compatibilities]]
+a = "tail-devourer"
+b = "patriarch"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险；相容关系与实际转出条件分别看待。"
+
+[[compatibilities]]
+a = "tail-devourer"
+b = "chaos-mist"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险；相容关系与实际转出条件分别看待。"
+
+[[compatibilities]]
+a = "tail-devourer"
+b = "everlasting"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险；相容关系与实际转出条件分别看待。"
+
+
+
