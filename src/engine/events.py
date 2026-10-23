@@ -74,6 +74,10 @@ class EventDirector:
         run.world.scheduled = [s for s in run.world.scheduled if s.day > day]
         return [self._content.events[s.event] for s in due]
 
+    def due_forced(self, run: RunState) -> list[Event]:
+        """世界时钟：条件已成立且未用尽次数的强制事件（原著日期事件按条件窗口触发）。"""
+        return sorted(self._pool(run, EventCategory.FORCED), key=lambda e: e.id)
+
     def ambient(self, run: RunState) -> Event | None:
         """按概率抽取一个环境事件；无合法候选时返回空。"""
         if self._dice.roll(run, "环境事件", PERCENT) > self._cfg.ambient_chance_percent:

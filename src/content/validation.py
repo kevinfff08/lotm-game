@@ -175,6 +175,8 @@ class ContentValidator:
         where = f"事件 {event.id}"
         if not event.choices:
             self._fail(f"{where} 没有选项")
+        if event.category is EventCategory.FORCED and not event.max_times:
+            self._fail(f"{where} 是强制事件，需要以 max_times 限定次数")
         for location in event.locations:
             self._check_ref(location, self._lib.locations, f"{where} 的地点")
         if event.pathway is not None:

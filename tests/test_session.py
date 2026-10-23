@@ -1,5 +1,6 @@
 """游戏会话的端到端测试：行动、事件打断、日结、死亡结算与存读档。"""
 
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -12,7 +13,9 @@ from engine.session import GameSession, Phase
 from foundation.snapshot import SnapshotCodec
 from foundation.typed_toml import TypedTomlReader
 from schemas.character_parts import Potion
+from schemas.conditions import Condition
 from schemas.config import GameConfig
+from schemas.events import Choice, Event, EventCategory, Outcome
 from schemas.stats import Attribute
 from schemas.world_state import RunState
 from tests.fixtures import minimal_content
@@ -123,3 +126,32 @@ def test_save_and_resume_mid_event() -> None:
     assert resumed.phase is Phase.EVENT
     event = resumed.current_event()
     assert event is not None and event.id == "probe"
+
+
+def test_forced_event_fires_once_within_its_date_window() -> None:
+    forced = Event(
+        id="tingen-smog",
+        title="浓雾",
+        text="街上起了雾。",
+        category=EventCategory.FORCED,
+        locations=("tingen",),
+        condition=Condition(date_from="1349-06-03", date_to="1349-06-10"),
+        max_times=1,
+        choices=(Choice(text="关窗", success=Outcome(text="雾散了。")),),
+    )
+    bundle = minimal_content.build()
+    bundle = replace(bundle, events=(*bundle.events, forced))
+    config = TypedTomlReader().load_file(CONFIG, GameConfig)
+    engine = Engine.build(ContentLibrary([bundle]), config)
+    session = GameSession(engine, LifeFactory(engine).create(_setup()))
+    seen: list[int] = []
+    start = session.run.world.day
+    while session.run.world.day < start + 14:
+        if session.phase is Phase.EVENT:
+            if session.current_event() is forced:
+                seen.append(session.run.world.day)
+            session.choose(0)
+        elif session.phase is Phase.IDLE:
+            session.start(_option(session, ActionId.REST), days=7)
+    assert len(seen) == 1
+    assert start + 2 <= seen[0] < start + 9
