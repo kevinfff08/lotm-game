@@ -1,0 +1,687 @@
+# 逆序独立入口在对应争夺项目的接触阶段解锁；可整合一项或多项后再容纳本体。
+# 《诡秘之主》第1347章与设计第十六篇：这一顺序更危险。现有引擎没有顺序加成，本文件不写虚构数值。
+
+# 依据：《诡秘之主》第1—6、1369、1387章；设计第十一、十六篇的1349/1358快照。《诡秘之主》第1347章；设计第十六篇的顺序讨论。
+[[projects]]
+id = "beyond-castle-reverse-fusion"
+name = "源堡：先整合后的本体容纳"
+category = "源质争夺"
+description = "先承接相邻组成，再面对源堡的本体。原著认为这一顺序更危险，已整合的权柄会把聚合带进接触，原初意志与维持自身的冲突随之逼近。"
+repeatable = true
+entry = { "pathways" = ["fool", "error", "door"], "sequence_at_most" = 0, "date_from" = "1349-06-28", "flags_all" = ["源质已接触：sefirah-castle"], "flags_none" = ["源质已容纳：sefirah-castle"], "any_of" = [{ "flags_all" = ["相邻组成已容纳：fool"] }, { "flags_all" = ["相邻组成已容纳：error"] }, { "flags_all" = ["相邻组成已容纳：door"] }] }
+success = [{ "set_flags" = ["源质已容纳：sefirah-castle"], "unlock_projects" = ["beyond-castle-ascension"] }]
+
+[[projects.stages]]
+name = "逆序争夺：夺回自我所在的位置"
+days = 7
+text = "相邻权柄已经使你更容易感到灰雾的位置，天尊遗留的控制也借此更清晰地触到意识。你争夺源堡的回应时，已容纳的力量仿佛认出了旧主人，熟悉宫殿的冲动竟先于自己的记忆。"
+upfront = { "spirituality" = 40 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 118 }
+completion = [{ "set_flags" = ["源质已控制：sefirah-castle"] }]
+failure = [{ "death" = "争夺源堡控制时，天尊的意志覆盖了你的自我" }]
+
+[[projects.stages]]
+name = "逆序融合：让源堡容于自身"
+days = 1
+text = "灰雾终于涌进那些先行整合的权柄，聚合把分散的回应拉成一个声音。天尊的意志借这份完整感伸展，你从现实中仍指向自己的祈求里抓住原来的人生。"
+start = { "pathways" = ["fool", "error", "door"], "sequence_at_most" = 0, "date_from" = "1349-06-28" }
+final = { "spirituality" = 45 }
+risk = "源质融合"
+risk_target = "sefirah-castle"
+
+# 依据：《诡秘之主》第1347、1387章；design/16；fool.toml序列一、零的原著及作者能力依据。
+# https://lordofthemysteries.fandom.com/wiki/Fool_Pathway/Abilities#Sequence_1:_Attendant_of_Mysteries
+# https://lordofthemysteries.fandom.com/wiki/Fool_Pathway/Advancement#Sequence_1:_Attendant_of_Mysteries
+[[projects]]
+id = "beyond-fool-reverse-integrate"
+name = "逆序承接愚者唯一性与序列一"
+category = "旧日晋升"
+description = "在容纳源堡之前，将愚者的真实组成接入神性。原著认为先整合再容纳的顺序更危险；你可以从此转向本体，也可以继续整合其余相邻途径。"
+repeatable = true
+entry = { "pathways" = ["fool", "error", "door"], "sequence_at_most" = 0, "flags_all" = ["源质已接触：sefirah-castle"], "flags_none" = ["相邻组成已容纳：fool", "源质已容纳：sefirah-castle"], "none_of" = [{ "pathways" = ["fool"] }] }
+success = [{ "unlock_projects" = ["beyond-castle-reverse-fusion"] }]
+
+[[projects.stages]]
+name = "容纳愚者的相邻组成"
+days = 1
+text = "诡秘侍者的特性与愚者唯一性先于源堡进入身体，过去的面孔接连浮现，仿佛每一张都曾是你。灰雾仍在意识之外，朝它靠拢的冲动却已从神性深处发出。"
+start = { "items_all" = ["fool-uniqueness", "fool-1-main"], "flags_none" = ["相邻组成已容纳：fool"] }
+final = { "spirituality" = 40 }
+risk = "唯一性容纳"
+risk_target = "sefirah-castle"
+completion = [{ "remove_items" = { "fool-uniqueness" = 1, "fool-1-main" = 1 }, "set_flags" = ["相邻组成已容纳：fool"] }]
+
+# 依据：《诡秘之主》第1347、1387章；design/16；error.toml序列一、零的原著及作者能力依据。
+# 作者《偷盗者途径魔药配方》（2025-05-05）：https://mp.weixin.qq.com/s/dNqbNdUhaPXPue7HoFWjBw
+# 作者《偷盗者途径能力》（2025-05-12）：https://mp.weixin.qq.com/s/6KXSzyg4K7pzAwgUfsVLjQ
+[[projects]]
+id = "beyond-error-reverse-integrate"
+name = "逆序承接错误唯一性与序列一"
+category = "旧日晋升"
+description = "在容纳源堡之前，将错误的真实组成接入神性。原著认为先整合再容纳的顺序更危险；你可以从此转向本体，也可以继续整合其余相邻途径。"
+repeatable = true
+entry = { "pathways" = ["fool", "error", "door"], "sequence_at_most" = 0, "flags_all" = ["源质已接触：sefirah-castle"], "flags_none" = ["相邻组成已容纳：error", "源质已容纳：sefirah-castle"], "none_of" = [{ "pathways" = ["error"] }] }
+success = [{ "unlock_projects" = ["beyond-castle-reverse-fusion"] }]
+
+[[projects.stages]]
+name = "容纳错误的相邻组成"
+days = 1
+text = "时之虫与错误唯一性融入时，失去的一瞬在记忆里留下空白。你还没有容纳灰雾上的本体，体内新出现的寄生冲动已试图借走那个名为你的身份。"
+start = { "items_all" = ["error-uniqueness", "error-1-main"], "flags_none" = ["相邻组成已容纳：error"] }
+final = { "spirituality" = 40 }
+risk = "唯一性容纳"
+risk_target = "sefirah-castle"
+completion = [{ "remove_items" = { "error-uniqueness" = 1, "error-1-main" = 1 }, "set_flags" = ["相邻组成已容纳：error"] }]
+
+# 依据：《诡秘之主》第1347、1387章；design/16；door.toml序列一、零的原著及作者能力依据。
+# 作者公众号《学徒途径魔药全部配方》2025-04-21：https://mp.weixin.qq.com/s/zB3uh6qlAhCvyyV3o94bcg；中文转存：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Complete_Potion_Formulas_of_the_Apprentice_Pathway%22
+# 作者公众号《学徒途径能力》2025-04-28：https://mp.weixin.qq.com/s/jpukUAcF-qvyAvVnCpsUUw；转存：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Apprentice_Pathway_Abilities%22
+[[projects]]
+id = "beyond-door-reverse-integrate"
+name = "逆序承接门唯一性与序列一"
+category = "旧日晋升"
+description = "在容纳源堡之前，将门的真实组成接入神性。原著认为先整合再容纳的顺序更危险；你可以从此转向本体，也可以继续整合其余相邻途径。"
+repeatable = true
+entry = { "pathways" = ["fool", "error", "door"], "sequence_at_most" = 0, "flags_all" = ["源质已接触：sefirah-castle"], "flags_none" = ["相邻组成已容纳：door", "源质已容纳：sefirah-castle"], "none_of" = [{ "pathways" = ["door"] }] }
+success = [{ "unlock_projects" = ["beyond-castle-reverse-fusion"] }]
+
+[[projects.stages]]
+name = "容纳门的相邻组成"
+days = 1
+text = "星之匙与门唯一性先在神性中相接，意识忽然站在许多相互遥远的出口。源堡的联系牵动这些位置，你必须在真正接入本体之前维持唯一的自我。"
+start = { "items_all" = ["door-uniqueness", "door-1-main"], "flags_none" = ["相邻组成已容纳：door"] }
+final = { "spirituality" = 40 }
+risk = "唯一性容纳"
+risk_target = "sefirah-castle"
+completion = [{ "remove_items" = { "door-uniqueness" = 1, "door-1-main" = 1 }, "set_flags" = ["相邻组成已容纳：door"] }]
+
+# 依据：《诡秘之主》第1223、1271、1347、1370章；设计第十一、十六篇：切尔诺贝利入口、远古太阳神与亚当的掌控关系。《诡秘之主》第1347章；设计第十六篇的顺序讨论。
+[[projects]]
+id = "beyond-chaos-sea-reverse-fusion"
+name = "混沌海：先整合后的本体容纳"
+category = "源质争夺"
+description = "先承接相邻组成，再面对混沌海的本体。原著认为这一顺序更危险，已整合的权柄会把聚合带进接触，原初意志与维持自身的冲突随之逼近。"
+repeatable = true
+entry = { "pathways" = ["visionary", "sun", "tyrant", "white-tower", "hanged-man"], "sequence_at_most" = 0, "locations" = ["forsaken-land"], "flags_all" = ["源质已接触：sefirah-chaos-sea"], "flags_none" = ["源质已容纳：sefirah-chaos-sea"], "any_of" = [{ "flags_all" = ["相邻组成已容纳：visionary"] }, { "flags_all" = ["相邻组成已容纳：sun"] }, { "flags_all" = ["相邻组成已容纳：tyrant"] }, { "flags_all" = ["相邻组成已容纳：white-tower"] }, { "flags_all" = ["相邻组成已容纳：hanged-man"] }] }
+success = [{ "set_flags" = ["源质已容纳：sefirah-chaos-sea"], "unlock_projects" = ["beyond-chaos-sea-ascension"] }]
+
+[[projects.stages]]
+name = "逆序争夺：穿过海中的掌控联系"
+days = 7
+text = "体内新接入的权柄在切尔诺贝利地下同时回应海的波动。你争夺现有掌控之外属于自己的回应，远古太阳神的遗留与后来的融合联系交错，疯狂沿每一种已经接入的力量涌来。"
+upfront = { "spirituality" = 40 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 118 }
+completion = [{ "set_flags" = ["源质已控制：sefirah-chaos-sea"] }]
+failure = [{ "death" = "混沌海中的疯狂冲垮神性，你的意识被海吞没" }]
+
+[[projects.stages]]
+name = "逆序融合：承受虚实交汇的海"
+days = 1
+text = "混沌海触到先行整合的组成，虚实、认知与神性间的冲突一齐向内爆发。上帝的意志把这些声音解释成同一个古老自我，你用亲历的生活维持另一个回答。"
+start = { "pathways" = ["visionary", "sun", "tyrant", "white-tower", "hanged-man"], "sequence_at_most" = 0, "locations" = ["forsaken-land"] }
+final = { "spirituality" = 45 }
+risk = "源质融合"
+risk_target = "sefirah-chaos-sea"
+
+# 依据：《诡秘之主》第1347、1387章；design/16；visionary.toml序列一、零的原著及作者能力依据。
+# 作者《审判者途径能力》问答第6问：合理发展；作家能力见能力页逐条引文。作者留在书外的守则依名称深意推导。
+# 作者2025-08-11《“观众”途径魔药配方》中文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Complete_Formulas_of_the_Spectator_Pathway%22
+[[projects]]
+id = "beyond-visionary-reverse-integrate"
+name = "逆序承接空想家唯一性与序列一"
+category = "旧日晋升"
+description = "在容纳混沌海之前，将空想家的真实组成接入神性。原著认为先整合再容纳的顺序更危险；你可以从此转向本体，也可以继续整合其余相邻途径。"
+repeatable = true
+entry = { "pathways" = ["visionary", "sun", "tyrant", "white-tower", "hanged-man"], "sequence_at_most" = 0, "flags_all" = ["源质已接触：sefirah-chaos-sea"], "flags_none" = ["相邻组成已容纳：visionary", "源质已容纳：sefirah-chaos-sea"], "none_of" = [{ "pathways" = ["visionary"] }] }
+success = [{ "unlock_projects" = ["beyond-chaos-sea-reverse-fusion"] }]
+
+[[projects.stages]]
+name = "容纳空想家的相邻组成"
+days = 1
+text = "作家与空想家唯一性进入神性，你的过往顿时多出许多顺理成章的解释。混沌海仍在外部呼应，这些解释却已试图替你决定接下来怎样走向它。"
+start = { "items_all" = ["visionary-uniqueness", "visionary-1-main"], "flags_none" = ["相邻组成已容纳：visionary"] }
+final = { "spirituality" = 40 }
+risk = "唯一性容纳"
+risk_target = "sefirah-chaos-sea"
+completion = [{ "remove_items" = { "visionary-uniqueness" = 1, "visionary-1-main" = 1 }, "set_flags" = ["相邻组成已容纳：visionary"] }]
+
+# 依据：《诡秘之主》第1347、1387章；design/16；sun.toml序列一、零的原著及作者能力依据。
+# 作者公众号《“太阳”途径魔药配方》：https://mp.weixin.qq.com/s/ylbIs2vM1YubHsmYmjgkJw
+# 作者公众号《太阳途径能力》：https://mp.weixin.qq.com/s/iouwsfmm2qRtRT9X_Amzcw
+[[projects]]
+id = "beyond-sun-reverse-integrate"
+name = "逆序承接太阳唯一性与序列一"
+category = "旧日晋升"
+description = "在容纳混沌海之前，将太阳的真实组成接入神性。原著认为先整合再容纳的顺序更危险；你可以从此转向本体，也可以继续整合其余相邻途径。"
+repeatable = true
+entry = { "pathways" = ["visionary", "sun", "tyrant", "white-tower", "hanged-man"], "sequence_at_most" = 0, "flags_all" = ["源质已接触：sefirah-chaos-sea"], "flags_none" = ["相邻组成已容纳：sun", "源质已容纳：sefirah-chaos-sea"], "none_of" = [{ "pathways" = ["sun"] }] }
+success = [{ "unlock_projects" = ["beyond-chaos-sea-reverse-fusion"] }]
+
+[[projects.stages]]
+name = "容纳太阳的相邻组成"
+days = 1
+text = "纯白天使的特性与太阳唯一性燃起光辉，赞美之声压过原有的思绪。尚未容纳的混沌海在灵性里激起波澜，你必须带着这份新生的净化冲动守住自身。"
+start = { "items_all" = ["sun-uniqueness", "sun-1-main"], "flags_none" = ["相邻组成已容纳：sun"] }
+final = { "spirituality" = 40 }
+risk = "唯一性容纳"
+risk_target = "sefirah-chaos-sea"
+completion = [{ "remove_items" = { "sun-uniqueness" = 1, "sun-1-main" = 1 }, "set_flags" = ["相邻组成已容纳：sun"] }]
+
+# 依据：《诡秘之主》第1347、1387章；design/16；tyrant.toml序列一、零的原著及作者能力依据。
+# 作者公众号《暴君途径魔药配方》（2025-09-29）：https://mp.weixin.qq.com/s/NQEyQoVrIxcDfZAQbcFGaQ
+# 作者公众号《暴君途径能力》（2025-10-06）：https://mp.weixin.qq.com/s/g0_VL0IvPXptsFd-iLNqmg
+[[projects]]
+id = "beyond-tyrant-reverse-integrate"
+name = "逆序承接暴君唯一性与序列一"
+category = "旧日晋升"
+description = "在容纳混沌海之前，将暴君的真实组成接入神性。原著认为先整合再容纳的顺序更危险；你可以从此转向本体，也可以继续整合其余相邻途径。"
+repeatable = true
+entry = { "pathways" = ["visionary", "sun", "tyrant", "white-tower", "hanged-man"], "sequence_at_most" = 0, "flags_all" = ["源质已接触：sefirah-chaos-sea"], "flags_none" = ["相邻组成已容纳：tyrant", "源质已容纳：sefirah-chaos-sea"], "none_of" = [{ "pathways" = ["tyrant"] }] }
+success = [{ "unlock_projects" = ["beyond-chaos-sea-reverse-fusion"] }]
+
+[[projects.stages]]
+name = "容纳暴君的相邻组成"
+days = 1
+text = "雷神与暴君唯一性同时进入，怒意立刻把体内的不同力量视作需要征服的对象。海的牵引在远处增强，呼吸间的雷鸣催促你马上取得更多。"
+start = { "items_all" = ["tyrant-uniqueness", "tyrant-1-main"], "flags_none" = ["相邻组成已容纳：tyrant"] }
+final = { "spirituality" = 40 }
+risk = "唯一性容纳"
+risk_target = "sefirah-chaos-sea"
+completion = [{ "remove_items" = { "tyrant-uniqueness" = 1, "tyrant-1-main" = 1 }, "set_flags" = ["相邻组成已容纳：tyrant"] }]
+
+# 依据：《诡秘之主》第1347、1387章；design/16；white-tower.toml序列一、零的原著及作者能力依据。
+# 作者公众号《“阅读者”途径魔药配方》（2026-02-02），序列1配方与仪式；https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22Reader_Pathway_Potion_Formulas%22
+# 作者公众号《“阅读者”途径》（能力补充，2026-02-09），序列1能力；https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22Reader_Pathway_Abilities%22
+[[projects]]
+id = "beyond-white-tower-reverse-integrate"
+name = "逆序承接白塔唯一性与序列一"
+category = "旧日晋升"
+description = "在容纳混沌海之前，将白塔的真实组成接入神性。原著认为先整合再容纳的顺序更危险；你可以从此转向本体，也可以继续整合其余相邻途径。"
+repeatable = true
+entry = { "pathways" = ["visionary", "sun", "tyrant", "white-tower", "hanged-man"], "sequence_at_most" = 0, "flags_all" = ["源质已接触：sefirah-chaos-sea"], "flags_none" = ["相邻组成已容纳：white-tower", "源质已容纳：sefirah-chaos-sea"], "none_of" = [{ "pathways" = ["white-tower"] }] }
+success = [{ "unlock_projects" = ["beyond-chaos-sea-reverse-fusion"] }]
+
+[[projects.stages]]
+name = "容纳白塔的相邻组成"
+days = 1
+text = "全知之眼与白塔唯一性先于混沌海进入意识，对现有权柄的理解猛然加深。你同时觉察到一种更古老的认识正在利用这些理解，拼出与原来自我不同的解释。"
+start = { "items_all" = ["white-tower-uniqueness", "white-tower-1-main"], "flags_none" = ["相邻组成已容纳：white-tower"] }
+final = { "spirituality" = 40 }
+risk = "唯一性容纳"
+risk_target = "sefirah-chaos-sea"
+completion = [{ "remove_items" = { "white-tower-uniqueness" = 1, "white-tower-1-main" = 1 }, "set_flags" = ["相邻组成已容纳：white-tower"] }]
+
+# 依据：《诡秘之主》第1347、1387章；design/16；hanged-man.toml序列一、零的原著及作者能力依据。
+# 作者《秘祈人途径完整魔药配方》（2025-05-26），序列1；https://mp.weixin.qq.com/s/4_PQbn6cUOVIt3w36eSfFQ
+# 作者《秘祈人途径能力》（2025-06-02），序列1；https://mp.weixin.qq.com/s/ZrbnhnYu18HkBjIFIg-CCw
+[[projects]]
+id = "beyond-hanged-man-reverse-integrate"
+name = "逆序承接倒吊人唯一性与序列一"
+category = "旧日晋升"
+description = "在容纳混沌海之前，将倒吊人的真实组成接入神性。原著认为先整合再容纳的顺序更危险；你可以从此转向本体，也可以继续整合其余相邻途径。"
+repeatable = true
+entry = { "pathways" = ["visionary", "sun", "tyrant", "white-tower", "hanged-man"], "sequence_at_most" = 0, "flags_all" = ["源质已接触：sefirah-chaos-sea"], "flags_none" = ["相邻组成已容纳：hanged-man", "源质已容纳：sefirah-chaos-sea"], "none_of" = [{ "pathways" = ["hanged-man"] }] }
+success = [{ "unlock_projects" = ["beyond-chaos-sea-reverse-fusion"] }]
+
+[[projects.stages]]
+name = "容纳倒吊人的相邻组成"
+days = 1
+text = "暗天使与倒吊人唯一性融入，体内的血肉仿佛随祈祷另有了意愿。混沌海还在接触之外，呓语已沿它的方向催促你继续献出自己。"
+start = { "items_all" = ["hanged-man-uniqueness", "hanged-man-1-main"], "flags_none" = ["相邻组成已容纳：hanged-man"] }
+final = { "spirituality" = 40 }
+risk = "唯一性容纳"
+risk_target = "sefirah-chaos-sea"
+completion = [{ "remove_items" = { "hanged-man-uniqueness" = 1, "hanged-man-1-main" = 1 }, "set_flags" = ["相邻组成已容纳：hanged-man"] }]
+
+# 依据：《宿命之环》第358、374、1089、1090章及西大陆叙述；设计第十六篇：蒿里一脉历代合道者与本体。《诡秘之主》第1347章；设计第十六篇的顺序讨论。
+[[projects]]
+id = "beyond-eternal-darkness-reverse-fusion"
+name = "永暗之河：先整合后的本体容纳"
+category = "源质争夺"
+description = "先承接相邻组成，再面对永暗之河的本体。原著认为这一顺序更危险，已整合的权柄会把聚合带进接触，原初意志与维持自身的冲突随之逼近。"
+repeatable = true
+entry = { "pathways" = ["darkness", "death", "twilight-giant"], "sequence_at_most" = 0, "date_from" = "1359-01-01", "locations" = ["west-continent"], "flags_all" = ["源质已接触：sefirah-eternal-darkness"], "flags_none" = ["源质已容纳：sefirah-eternal-darkness"], "any_of" = [{ "flags_all" = ["相邻组成已容纳：darkness"] }, { "flags_all" = ["相邻组成已容纳：death"] }, { "flags_all" = ["相邻组成已容纳：twilight-giant"] }] }
+success = [{ "set_flags" = ["源质已容纳：sefirah-eternal-darkness"], "unlock_projects" = ["beyond-eternal-darkness-ascension"] }]
+
+[[projects.stages]]
+name = "逆序争夺：越过沉入河中的意志"
+days = 7
+text = "先行整合的黑暗、死亡或黄昏使河水在意识里更加亲近，蒿里一脉融入本体的意志也随之靠近。你夺取回应时，逐渐发现自己愿意把更多记忆交给这份安宁。"
+upfront = { "spirituality" = 40 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 118 }
+completion = [{ "set_flags" = ["源质已控制：sefirah-eternal-darkness"] }]
+failure = [{ "death" = "永暗之河洗去记忆与情感，你沉入死寂" }]
+
+[[projects.stages]]
+name = "逆序融合：容纳永暗的本体"
+days = 1
+text = "本体与已整合的相邻组成相接，死寂沿各项权柄一起深入。你一边承受遗忘一边辨认祈求里熟悉的名字，在不断加深的安宁中保留继续存在的理由。"
+start = { "pathways" = ["darkness", "death", "twilight-giant"], "sequence_at_most" = 0, "date_from" = "1359-01-01", "locations" = ["west-continent"] }
+final = { "spirituality" = 45 }
+risk = "源质融合"
+risk_target = "sefirah-eternal-darkness"
+
+# 依据：《诡秘之主》第1347、1387章；design/16；darkness.toml序列一、零的原著及作者能力依据。
+# 作者《不眠者途径能力》（2025-06-16）：https://mp.weixin.qq.com/s/_OUwZ4q7zzg5vXhLPLqfHA
+# 作者《黑暗途径完整魔药配方》（2025-06-09，含神话生物形态与序列五至零仪式）：https://mp.weixin.qq.com/s/LC5zp4s8M5bPyxva2L4VhA
+[[projects]]
+id = "beyond-darkness-reverse-integrate"
+name = "逆序承接黑暗唯一性与序列一"
+category = "旧日晋升"
+description = "在容纳永暗之河之前，将黑暗的真实组成接入神性。原著认为先整合再容纳的顺序更危险；你可以从此转向本体，也可以继续整合其余相邻途径。"
+repeatable = true
+entry = { "pathways" = ["darkness", "death", "twilight-giant"], "sequence_at_most" = 0, "flags_all" = ["源质已接触：sefirah-eternal-darkness"], "flags_none" = ["相邻组成已容纳：darkness", "源质已容纳：sefirah-eternal-darkness"], "none_of" = [{ "pathways" = ["darkness"] }] }
+success = [{ "unlock_projects" = ["beyond-eternal-darkness-reverse-fusion"] }]
+
+[[projects.stages]]
+name = "容纳黑暗的相邻组成"
+days = 1
+text = "厄难骑士与黑暗唯一性先被承接，意识在安眠的诱惑里变得沉静。永暗之河仍在身外，遗忘却已沿这份联系靠近，你靠具体的记忆确认还醒着的是谁。"
+start = { "items_all" = ["darkness-uniqueness", "darkness-1-main"], "flags_none" = ["相邻组成已容纳：darkness"] }
+final = { "spirituality" = 40 }
+risk = "唯一性容纳"
+risk_target = "sefirah-eternal-darkness"
+completion = [{ "remove_items" = { "darkness-uniqueness" = 1, "darkness-1-main" = 1 }, "set_flags" = ["相邻组成已容纳：darkness"] }]
+
+# 依据：《诡秘之主》第1347、1387章；design/16；death.toml序列一、零的原著及作者能力依据。
+# 作者《收尸人途径能力》（2025-07-14）：https://mp.weixin.qq.com/s/uK3yjAr2pXBGr-eqnOs1Tw；中文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Corpse_Collector_Pathway_Abilities%22
+# 作者《收尸人途径完整仪式》（2025-06-30）：https://mp.weixin.qq.com/s/yWVusJfqBQlmYu5RrWR3kQ；存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Complete_Rituals_of_the_Corpse_Collector_Pathway%22
+[[projects]]
+id = "beyond-death-reverse-integrate"
+name = "逆序承接死神唯一性与序列一"
+category = "旧日晋升"
+description = "在容纳永暗之河之前，将死神的真实组成接入神性。原著认为先整合再容纳的顺序更危险；你可以从此转向本体，也可以继续整合其余相邻途径。"
+repeatable = true
+entry = { "pathways" = ["darkness", "death", "twilight-giant"], "sequence_at_most" = 0, "flags_all" = ["源质已接触：sefirah-eternal-darkness"], "flags_none" = ["相邻组成已容纳：death", "源质已容纳：sefirah-eternal-darkness"], "none_of" = [{ "pathways" = ["death"] }] }
+success = [{ "unlock_projects" = ["beyond-eternal-darkness-reverse-fusion"] }]
+
+[[projects.stages]]
+name = "容纳死神的相邻组成"
+days = 1
+text = "苍白皇帝与死神唯一性接入神性，生者的声音像隔了一层河水。你尚未容纳永暗的本体，死亡权柄已经顺着聚合试图让你向它沉落。"
+start = { "items_all" = ["death-uniqueness", "death-1-main"], "flags_none" = ["相邻组成已容纳：death"] }
+final = { "spirituality" = 40 }
+risk = "唯一性容纳"
+risk_target = "sefirah-eternal-darkness"
+completion = [{ "remove_items" = { "death-uniqueness" = 1, "death-1-main" = 1 }, "set_flags" = ["相邻组成已容纳：death"] }]
+
+# 依据：《诡秘之主》第1347、1387章；design/16；twilight-giant.toml序列一、零的原著及作者能力依据。
+# 作者《“巨人”途径能力》（2025-11-23）：https://mp.weixin.qq.com/s/2Bekv8x_vO1Na7aGXOPX4g（所效忠的神明陨落，能发挥的实力会下降，见该篇问答第1问）
+# 作者《黄昏巨人途径魔药配方》（2025-11-17）：https://mp.weixin.qq.com/s/5RryAlfAfhjgYti1W_zoWA（冥河侍者成为永暗之河任一支流的侍者即可）
+[[projects]]
+id = "beyond-twilight-giant-reverse-integrate"
+name = "逆序承接黄昏巨人唯一性与序列一"
+category = "旧日晋升"
+description = "在容纳永暗之河之前，将黄昏巨人的真实组成接入神性。原著认为先整合再容纳的顺序更危险；你可以从此转向本体，也可以继续整合其余相邻途径。"
+repeatable = true
+entry = { "pathways" = ["darkness", "death", "twilight-giant"], "sequence_at_most" = 0, "flags_all" = ["源质已接触：sefirah-eternal-darkness"], "flags_none" = ["相邻组成已容纳：twilight-giant", "源质已容纳：sefirah-eternal-darkness"], "none_of" = [{ "pathways" = ["twilight-giant"] }] }
+success = [{ "unlock_projects" = ["beyond-eternal-darkness-reverse-fusion"] }]
+
+[[projects.stages]]
+name = "容纳黄昏巨人的相邻组成"
+days = 1
+text = "神明之手与黄昏巨人唯一性在体内汇合，衰败沿新增的力量抵达记忆。遥远河流的死寂让抵抗变得迟缓，你必须带着这份黄昏继续维持自己的意志。"
+start = { "items_all" = ["twilight-giant-uniqueness", "twilight-giant-1-main"], "flags_none" = ["相邻组成已容纳：twilight-giant"] }
+final = { "spirituality" = 40 }
+risk = "唯一性容纳"
+risk_target = "sefirah-eternal-darkness"
+completion = [{ "remove_items" = { "twilight-giant-uniqueness" = 1, "twilight-giant-1-main" = 1 }, "set_flags" = ["相邻组成已容纳：twilight-giant"] }]
+
+# 依据：《宿命之环》第1080、1089、1153章；设计第十六篇：恶龙意识、班西、第四纪元特里尔与莫罗拉的外界联系。《诡秘之主》第1347章；设计第十六篇的顺序讨论。
+[[projects]]
+id = "beyond-calamity-reverse-fusion"
+name = "灾祸之城：先整合后的本体容纳"
+category = "源质争夺"
+description = "先承接相邻组成，再面对灾祸之城的本体。原著认为这一顺序更危险，已整合的权柄会把聚合带进接触，原初意志与维持自身的冲突随之逼近。"
+repeatable = true
+entry = { "pathways" = ["demoness", "red-priest"], "sequence_at_most" = 0, "date_from" = "1359-01-01", "locations" = ["west-continent"], "flags_all" = ["源质已接触：sefirah-calamity"], "flags_none" = ["源质已容纳：sefirah-calamity"], "any_of" = [{ "flags_all" = ["相邻组成已容纳：demoness"] }, { "flags_all" = ["相邻组成已容纳：red-priest"] }] }
+success = [{ "set_flags" = ["源质已容纳：sefirah-calamity"], "unlock_projects" = ["beyond-calamity-ascension"] }]
+
+[[projects.stages]]
+name = "逆序争夺：面对恶龙的意识"
+days = 7
+text = "先行接入的战争或灾难权柄激起恶龙意识的回应，争夺尚未开始，血肉就已期待毁灭。你逼近灾祸之城的控制，试图让猛烈的情感仍由自己的意志支配。"
+upfront = { "spirituality" = 40 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 118 }
+completion = [{ "set_flags" = ["源质已控制：sefirah-calamity"] }]
+failure = [{ "death" = "恶龙意识吞没了你的念头，灾祸沿神性反噬本体" }]
+
+[[projects.stages]]
+name = "逆序融合：把城与灾难纳入自身"
+days = 1
+text = "本体与先行整合的组成汇合，恶龙的冲动被体内的多重回应放大。你在聚合中承住这座城，从那些曾被自己记住的人身上找回毁灭以外的选择。"
+start = { "pathways" = ["demoness", "red-priest"], "sequence_at_most" = 0, "date_from" = "1359-01-01", "locations" = ["west-continent"] }
+final = { "spirituality" = 45 }
+risk = "源质融合"
+risk_target = "sefirah-calamity"
+
+# 依据：《诡秘之主》第1347、1387章；design/16；demoness.toml序列一、零的原著及作者能力依据。
+# https://mp.weixin.qq.com/s/peH_AOU603zEn1-O6D1_dQ
+[[projects]]
+id = "beyond-demoness-reverse-integrate"
+name = "逆序承接魔女唯一性与序列一"
+category = "旧日晋升"
+description = "在容纳灾祸之城之前，将魔女的真实组成接入神性。原著认为先整合再容纳的顺序更危险；你可以从此转向本体，也可以继续整合其余相邻途径。"
+repeatable = true
+entry = { "pathways" = ["demoness", "red-priest"], "sequence_at_most" = 0, "flags_all" = ["源质已接触：sefirah-calamity"], "flags_none" = ["相邻组成已容纳：demoness", "源质已容纳：sefirah-calamity"], "none_of" = [{ "pathways" = ["demoness"] }] }
+success = [{ "unlock_projects" = ["beyond-calamity-reverse-fusion"] }]
+
+[[projects.stages]]
+name = "容纳魔女的相邻组成"
+days = 1
+text = "末日特性和魔女唯一性先融入，镜中的自我与身体同时泛起激烈情感。灾祸之城尚在身外，毁灭与魅惑却已将它变成最想接近的地方。"
+start = { "items_all" = ["demoness-uniqueness", "demoness-1-main"], "flags_none" = ["相邻组成已容纳：demoness"] }
+final = { "spirituality" = 40 }
+risk = "唯一性容纳"
+risk_target = "sefirah-calamity"
+completion = [{ "remove_items" = { "demoness-uniqueness" = 1, "demoness-1-main" = 1 }, "set_flags" = ["相邻组成已容纳：demoness"] }]
+
+# 依据：《诡秘之主》第1347、1387章；design/16；red-priest.toml序列一、零的原著及作者能力依据。
+# 作者《红祭司途径配方与能力》2025-08-18：https://mp.weixin.qq.com/s/4WkokmrtYOLEhtZv4N5juw
+[[projects]]
+id = "beyond-red-priest-reverse-integrate"
+name = "逆序承接红祭司唯一性与序列一"
+category = "旧日晋升"
+description = "在容纳灾祸之城之前，将红祭司的真实组成接入神性。原著认为先整合再容纳的顺序更危险；你可以从此转向本体，也可以继续整合其余相邻途径。"
+repeatable = true
+entry = { "pathways" = ["demoness", "red-priest"], "sequence_at_most" = 0, "flags_all" = ["源质已接触：sefirah-calamity"], "flags_none" = ["相邻组成已容纳：red-priest", "源质已容纳：sefirah-calamity"], "none_of" = [{ "pathways" = ["red-priest"] }] }
+success = [{ "unlock_projects" = ["beyond-calamity-reverse-fusion"] }]
+
+[[projects.stages]]
+name = "容纳红祭司的相邻组成"
+days = 1
+text = "征服者与红祭司唯一性接入，体内的冲突被感知成一场必须获胜的战争。还没有容纳灾祸之城，恶龙的毁灭诱惑就已沿新增权柄敲打意识。"
+start = { "items_all" = ["red-priest-uniqueness", "red-priest-1-main"], "flags_none" = ["相邻组成已容纳：red-priest"] }
+final = { "spirituality" = 40 }
+risk = "唯一性容纳"
+risk_target = "sefirah-calamity"
+completion = [{ "remove_items" = { "red-priest-uniqueness" = 1, "red-priest-1-main" = 1 }, "set_flags" = ["相邻组成已容纳：red-priest"] }]
+
+# 依据：《宿命之环》第1062—1071、1089章；设计第十六篇：道教天师一系、母巢影响及隐匿贤者的联系。《诡秘之主》第1347章；设计第十六篇的顺序讨论。
+[[projects]]
+id = "beyond-knowledge-reverse-fusion"
+name = "知识荒野：先整合后的本体容纳"
+category = "源质争夺"
+description = "先承接相邻组成，再面对知识荒野的本体。原著认为这一顺序更危险，已整合的权柄会把聚合带进接触，原初意志与维持自身的冲突随之逼近。"
+repeatable = true
+entry = { "pathways" = ["hermit", "paragon"], "sequence_at_most" = 0, "date_from" = "1359-01-01", "locations" = ["west-continent"], "flags_all" = ["源质已接触：sefirah-knowledge"], "flags_none" = ["源质已容纳：sefirah-knowledge"], "any_of" = [{ "flags_all" = ["相邻组成已容纳：hermit"] }, { "flags_all" = ["相邻组成已容纳：paragon"] }] }
+success = [{ "set_flags" = ["源质已容纳：sefirah-knowledge"], "unlock_projects" = ["beyond-knowledge-ascension"] }]
+
+[[projects.stages]]
+name = "逆序争夺：在灌输中争得回应"
+days = 7
+text = "两条途径中的相邻组成已经进入神性，知识荒野灌来的解释因此更容易变成自己的思考。你穿过天师一系的力量联系争夺本体，察觉其中仍有母巢影响留下的异样。"
+upfront = { "spirituality" = 40 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 118 }
+completion = [{ "set_flags" = ["源质已控制：sefirah-knowledge"] }]
+failure = [{ "death" = "知识灌输摧毁了你的自我，剩下的神性成为知识的载体" }]
+
+[[projects.stages]]
+name = "逆序融合：容纳活着的知识"
+days = 1
+text = "先行整合的知识与工艺开始共同回应荒野，理解的快意让自我的边界变得松动。你承住本体，把正在被无尽解释拆散的经历重新连成属于自己的一生。"
+start = { "pathways" = ["hermit", "paragon"], "sequence_at_most" = 0, "date_from" = "1359-01-01", "locations" = ["west-continent"] }
+final = { "spirituality" = 45 }
+risk = "源质融合"
+risk_target = "sefirah-knowledge"
+
+# 依据：《诡秘之主》第1347、1387章；design/16；hermit.toml序列一、零的原著及作者能力依据。
+# 作者《窥秘人途径完整魔药配方》补充：https://mp.weixin.qq.com/s/Cy_Q3k6mmJwAXA1OU5OarA
+[[projects]]
+id = "beyond-hermit-reverse-integrate"
+name = "逆序承接隐者唯一性与序列一"
+category = "旧日晋升"
+description = "在容纳知识荒野之前，将隐者的真实组成接入神性。原著认为先整合再容纳的顺序更危险；你可以从此转向本体，也可以继续整合其余相邻途径。"
+repeatable = true
+entry = { "pathways" = ["hermit", "paragon"], "sequence_at_most" = 0, "flags_all" = ["源质已接触：sefirah-knowledge"], "flags_none" = ["相邻组成已容纳：hermit", "源质已容纳：sefirah-knowledge"], "none_of" = [{ "pathways" = ["hermit"] }] }
+success = [{ "unlock_projects" = ["beyond-knowledge-reverse-fusion"] }]
+
+[[projects.stages]]
+name = "容纳隐者的相邻组成"
+days = 1
+text = "知识皇帝与隐者唯一性进入，你开始理解尚未来得及思考的事。知识荒野仍隔着接触的联系，那些灌入的内容却已推动你把全部自我交向源头。"
+start = { "items_all" = ["hermit-uniqueness", "hermit-1-main"], "flags_none" = ["相邻组成已容纳：hermit"] }
+final = { "spirituality" = 40 }
+risk = "唯一性容纳"
+risk_target = "sefirah-knowledge"
+completion = [{ "remove_items" = { "hermit-uniqueness" = 1, "hermit-1-main" = 1 }, "set_flags" = ["相邻组成已容纳：hermit"] }]
+
+# 依据：《诡秘之主》第1347、1387章；design/16；paragon.toml序列一、零的原著及作者能力依据。
+# 作者补充《完美者途径魔药配方》 https://mp.weixin.qq.com/s/9SU4Z1UxNgP6fCaRj_B6RQ
+# 作者补充《完美者途径能力》 https://mp.weixin.qq.com/s/3tD2TlreImU90312a1phog
+[[projects]]
+id = "beyond-paragon-reverse-integrate"
+name = "逆序承接完美者唯一性与序列一"
+category = "旧日晋升"
+description = "在容纳知识荒野之前，将完美者的真实组成接入神性。原著认为先整合再容纳的顺序更危险；你可以从此转向本体，也可以继续整合其余相邻途径。"
+repeatable = true
+entry = { "pathways" = ["hermit", "paragon"], "sequence_at_most" = 0, "flags_all" = ["源质已接触：sefirah-knowledge"], "flags_none" = ["相邻组成已容纳：paragon", "源质已容纳：sefirah-knowledge"], "none_of" = [{ "pathways" = ["paragon"] }] }
+success = [{ "unlock_projects" = ["beyond-knowledge-reverse-fusion"] }]
+
+[[projects.stages]]
+name = "容纳完美者的相邻组成"
+days = 1
+text = "启蒙者与完美者唯一性相接，你看见自己已有力量里许多能够调整的结构。知识荒野还未融入，追求完成的冲动已经催促你把最后的自我也拆开重组。"
+start = { "items_all" = ["paragon-uniqueness", "paragon-1-main"], "flags_none" = ["相邻组成已容纳：paragon"] }
+final = { "spirituality" = 40 }
+risk = "唯一性容纳"
+risk_target = "sefirah-knowledge"
+completion = [{ "remove_items" = { "paragon-uniqueness" = 1, "paragon-1-main" = 1 }, "set_flags" = ["相邻组成已容纳：paragon"] }]
+
+# 依据：《诡秘之主》第1271、1347章；《宿命之环》第1089、1090章；设计第十六篇：自我补全、第一纪元觉醒与罗教无生老母。《诡秘之主》第1347章；设计第十六篇的顺序讨论。
+[[projects]]
+id = "beyond-brood-reverse-fusion"
+name = "母巢：先整合后的本体容纳"
+category = "源质争夺"
+description = "先承接相邻组成，再面对母巢的本体。原著认为这一顺序更危险，已整合的权柄会把聚合带进接触，原初意志与维持自身的冲突随之逼近。"
+repeatable = true
+entry = { "pathways" = ["mother", "moon"], "sequence_at_most" = 0, "date_from" = "1359-01-01", "locations" = ["west-continent"], "flags_all" = ["源质已接触：sefirah-brood"], "flags_none" = ["源质已容纳：sefirah-brood"], "any_of" = [{ "flags_all" = ["相邻组成已容纳：mother"] }, { "flags_all" = ["相邻组成已容纳：moon"] }] }
+success = [{ "set_flags" = ["源质已容纳：sefirah-brood"], "unlock_projects" = ["beyond-brood-ascension"] }]
+
+[[projects.stages]]
+name = "逆序争夺：争夺无生老母的回应"
+days = 7
+text = "先行接入的生命或月亮权柄把母巢的滋养放大，无生老母的意识从每次生长里伸向你。你争夺具备自我补全能力的本体，异常旺盛的生机却不断让抵抗显得多余。"
+upfront = { "spirituality" = 40 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 118 }
+completion = [{ "set_flags" = ["源质已控制：sefirah-brood"] }]
+failure = [{ "death" = "母巢的污秽与繁衍吞噬神性，你的自我沦为滋生的养分" }]
+
+[[projects.stages]]
+name = "逆序融合：承住万物之母的本体"
+days = 1
+text = "母巢触到已接入的组成，孕育与滋长同时跨过身体和灵性的界线。你在无生老母的影响里容纳本体，以实际的情感辨认个体，承受成为万物养分的诱惑。"
+start = { "pathways" = ["mother", "moon"], "sequence_at_most" = 0, "date_from" = "1359-01-01", "locations" = ["west-continent"] }
+final = { "spirituality" = 45 }
+risk = "源质融合"
+risk_target = "sefirah-brood"
+
+# 依据：《诡秘之主》第1347、1387章；design/16；mother.toml序列一、零的原著及作者能力依据。
+# 作者2025-11-03《母亲途径魔药配方》：https://mp.weixin.qq.com/s/6MrrjJJA3nJuqMLeJw2FeA
+# 作者2025-11-10《母亲途径能力》：https://mp.weixin.qq.com/s/CyUKLH2ZgJhwpEcTQkoQ1w
+[[projects]]
+id = "beyond-mother-reverse-integrate"
+name = "逆序承接母亲唯一性与序列一"
+category = "旧日晋升"
+description = "在容纳母巢之前，将母亲的真实组成接入神性。原著认为先整合再容纳的顺序更危险；你可以从此转向本体，也可以继续整合其余相邻途径。"
+repeatable = true
+entry = { "pathways" = ["mother", "moon"], "sequence_at_most" = 0, "flags_all" = ["源质已接触：sefirah-brood"], "flags_none" = ["相邻组成已容纳：mother", "源质已容纳：sefirah-brood"], "none_of" = [{ "pathways" = ["mother"] }] }
+success = [{ "unlock_projects" = ["beyond-brood-reverse-fusion"] }]
+
+[[projects.stages]]
+name = "容纳母亲的相邻组成"
+days = 1
+text = "自然行者与母亲唯一性先融入神性，身体的生长仿佛另有了目的。母巢仍在身外，那份生机却已回应无生老母的方向，使接近它显得像一种归来。"
+start = { "items_all" = ["mother-uniqueness", "mother-1-main"], "flags_none" = ["相邻组成已容纳：mother"] }
+final = { "spirituality" = 40 }
+risk = "唯一性容纳"
+risk_target = "sefirah-brood"
+completion = [{ "remove_items" = { "mother-uniqueness" = 1, "mother-1-main" = 1 }, "set_flags" = ["相邻组成已容纳：mother"] }]
+
+# 依据：《诡秘之主》第1347、1387章；design/16；moon.toml序列一、零的原著及作者能力依据。
+# 作者2025-10-13配方与神话形态：https://mp.weixin.qq.com/s/nV_bVWDEW1rPLwLp-NCT_g
+# 作者2025-10-27能力：https://mp.weixin.qq.com/s/7bA6E9BGGjh27LuJ14a9WQ
+[[projects]]
+id = "beyond-moon-reverse-integrate"
+name = "逆序承接月亮唯一性与序列一"
+category = "旧日晋升"
+description = "在容纳母巢之前，将月亮的真实组成接入神性。原著认为先整合再容纳的顺序更危险；你可以从此转向本体，也可以继续整合其余相邻途径。"
+repeatable = true
+entry = { "pathways" = ["mother", "moon"], "sequence_at_most" = 0, "flags_all" = ["源质已接触：sefirah-brood"], "flags_none" = ["相邻组成已容纳：moon", "源质已容纳：sefirah-brood"], "none_of" = [{ "pathways" = ["moon"] }] }
+success = [{ "unlock_projects" = ["beyond-brood-reverse-fusion"] }]
+
+[[projects.stages]]
+name = "容纳月亮的相邻组成"
+days = 1
+text = "美神与月亮唯一性接入，感官中的生命与美都被突然放大。尚未容纳母巢的你已开始渴求它的滋养，强烈的吸引让维持个体变成一场持续的抗衡。"
+start = { "items_all" = ["moon-uniqueness", "moon-1-main"], "flags_none" = ["相邻组成已容纳：moon"] }
+final = { "spirituality" = 40 }
+risk = "唯一性容纳"
+risk_target = "sefirah-brood"
+completion = [{ "remove_items" = { "moon-uniqueness" = 1, "moon-1-main" = 1 }, "set_flags" = ["相邻组成已容纳：moon"] }]
+
+# 依据：《诡秘之主》第1271、1347章；《宿命之环》第1089、1090章及西大陆叙述；设计第十六篇：欲望母树的分裂部分与不具名合道者。《诡秘之主》第1347章；设计第十六篇的顺序讨论。
+[[projects]]
+id = "beyond-shadow-reverse-fusion"
+name = "暗影世界：先整合后的本体容纳"
+category = "源质争夺"
+description = "先承接相邻组成，再面对暗影世界的本体。原著认为这一顺序更危险，已整合的权柄会把聚合带进接触，原初意志与维持自身的冲突随之逼近。"
+repeatable = true
+entry = { "pathways" = ["abyss", "chained"], "sequence_at_most" = 0, "date_from" = "1359-01-01", "locations" = ["west-continent"], "flags_all" = ["源质已接触：sefirah-shadow"], "flags_none" = ["源质已容纳：sefirah-shadow"], "any_of" = [{ "flags_all" = ["相邻组成已容纳：abyss"] }, { "flags_all" = ["相邻组成已容纳：chained"] }] }
+success = [{ "set_flags" = ["源质已容纳：sefirah-shadow"], "unlock_projects" = ["beyond-shadow-ascension"] }]
+
+[[projects.stages]]
+name = "逆序争夺：面对融入暗影的意志"
+days = 7
+text = "先行整合的深渊或被缚者力量让欲望与束缚一齐回应暗影。你接近其中合道者融入的意志，争取本体的控制，来自欲望母树的联系也趁这份亲近压向意识。"
+upfront = { "spirituality" = 40 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 118 }
+completion = [{ "set_flags" = ["源质已控制：sefirah-shadow"] }]
+failure = [{ "death" = "暗影中的意志接管欲望，你的身体成为失控与诅咒的源头" }]
+
+[[projects.stages]]
+name = "逆序融合：把暗影纳入神性"
+days = 1
+text = "暗影世界沿已有的相邻组成进入神性，满足与痛苦同时获得陌生的解释。你承受本体，借自己的选择与记忆分辨那些仿佛一直属于你的命令。"
+start = { "pathways" = ["abyss", "chained"], "sequence_at_most" = 0, "date_from" = "1359-01-01", "locations" = ["west-continent"] }
+final = { "spirituality" = 45 }
+risk = "源质融合"
+risk_target = "sefirah-shadow"
+
+# 依据：《诡秘之主》第1347、1387章；design/16；abyss.toml序列一、零的原著及作者能力依据。
+# 作者《深渊途径魔药配方》中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Abyss_Pathway_Potion_Formulas%22 ；原帖：https://mp.weixin.qq.com/s/W-nE0TfbVHO1_gTme289Lw
+# 作者《深渊途径的能力》（2025-12-29）中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Abyss_Pathway_Abilities%22 ；原帖：https://mp.weixin.qq.com/s/c-NL8FIz6yLtC3qUkmcXcw
+[[projects]]
+id = "beyond-abyss-reverse-integrate"
+name = "逆序承接深渊唯一性与序列一"
+category = "旧日晋升"
+description = "在容纳暗影世界之前，将深渊的真实组成接入神性。原著认为先整合再容纳的顺序更危险；你可以从此转向本体，也可以继续整合其余相邻途径。"
+repeatable = true
+entry = { "pathways" = ["abyss", "chained"], "sequence_at_most" = 0, "flags_all" = ["源质已接触：sefirah-shadow"], "flags_none" = ["相邻组成已容纳：abyss", "源质已容纳：sefirah-shadow"], "none_of" = [{ "pathways" = ["abyss"] }] }
+success = [{ "unlock_projects" = ["beyond-shadow-reverse-fusion"] }]
+
+[[projects.stages]]
+name = "容纳深渊的相邻组成"
+days = 1
+text = "污秽君王与深渊唯一性在神性中汇合，新的恶意借你已有的欲望表达自己。暗影世界还未成为体内的本体，远处的呼应却已让这些冲动更像你的本性。"
+start = { "items_all" = ["abyss-uniqueness", "abyss-1-main"], "flags_none" = ["相邻组成已容纳：abyss"] }
+final = { "spirituality" = 40 }
+risk = "唯一性容纳"
+risk_target = "sefirah-shadow"
+completion = [{ "remove_items" = { "abyss-uniqueness" = 1, "abyss-1-main" = 1 }, "set_flags" = ["相邻组成已容纳：abyss"] }]
+
+# 依据：《诡秘之主》第1347、1387章；design/16；chained.toml序列一、零的原著及作者能力依据。
+# 作者公众号《被缚者途径魔药配方》，2025-12-01：https://mp.weixin.qq.com/s/y4OUzDTa0XItHY3yKhnXWw；中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Chained_Pathway_Potion_Formulas%22
+# 作者公众号《被缚者途径能力》，2025-12-08：https://mp.weixin.qq.com/s/AFjsZNGt7tm7kR2JfbD5xg；中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Chained_Pathway_Abilities%22
+[[projects]]
+id = "beyond-chained-reverse-integrate"
+name = "逆序承接被缚者唯一性与序列一"
+category = "旧日晋升"
+description = "在容纳暗影世界之前，将被缚者的真实组成接入神性。原著认为先整合再容纳的顺序更危险；你可以从此转向本体，也可以继续整合其余相邻途径。"
+repeatable = true
+entry = { "pathways" = ["abyss", "chained"], "sequence_at_most" = 0, "flags_all" = ["源质已接触：sefirah-shadow"], "flags_none" = ["相邻组成已容纳：chained", "源质已容纳：sefirah-shadow"], "none_of" = [{ "pathways" = ["chained"] }] }
+success = [{ "unlock_projects" = ["beyond-shadow-reverse-fusion"] }]
+
+[[projects.stages]]
+name = "容纳被缚者的相邻组成"
+days = 1
+text = "神孽与被缚者唯一性接入，束缚使刚出现的欲望变得越发尖锐。你还没有容纳暗影世界，就已感觉它的吸引穿过了身体的每一道约束。"
+start = { "items_all" = ["chained-uniqueness", "chained-1-main"], "flags_none" = ["相邻组成已容纳：chained"] }
+final = { "spirituality" = 40 }
+risk = "唯一性容纳"
+risk_target = "sefirah-shadow"
+completion = [{ "remove_items" = { "chained-uniqueness" = 1, "chained-1-main" = 1 }, "set_flags" = ["相邻组成已容纳：chained"] }]
+
+# 依据：《宿命之环》第883、1089、1090章；《诡秘之主》第1271、1347章；设计第十六篇：三十三天、天帝、黄铜书与分裂后的自我补全。《诡秘之主》第1347章；设计第十六篇的顺序讨论。
+[[projects]]
+id = "beyond-order-reverse-fusion"
+name = "失序之国：先整合后的本体容纳"
+category = "源质争夺"
+description = "先承接相邻组成，再面对失序之国的本体。原著认为这一顺序更危险，已整合的权柄会把聚合带进接触，原初意志与维持自身的冲突随之逼近。"
+repeatable = true
+entry = { "pathways" = ["black-emperor", "justiciar"], "sequence_at_most" = 0, "date_from" = "1359-01-01", "locations" = ["west-continent"], "flags_all" = ["源质已接触：sefirah-order"], "flags_none" = ["源质已容纳：sefirah-order"], "any_of" = [{ "flags_all" = ["相邻组成已容纳：black-emperor"] }, { "flags_all" = ["相邻组成已容纳：justiciar"] }] }
+success = [{ "set_flags" = ["源质已容纳：sefirah-order"], "unlock_projects" = ["beyond-order-ascension"] }]
+
+[[projects.stages]]
+name = "逆序争夺：与天帝争夺裁断"
+days = 7
+text = "先行整合的规则力量使三十三天更清楚地映入感知，天帝的裁断也已触及内心。你争夺失序之国的回应，每次扭曲或制定规则都让双方的联系更加紧密。"
+upfront = { "spirituality" = 40 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 118 }
+completion = [{ "set_flags" = ["源质已控制：sefirah-order"] }]
+failure = [{ "death" = "天帝的意识抹去了你的独立身份，神性被失序之国吞并" }]
+
+[[projects.stages]]
+name = "逆序融合：让失序之国与自身相接"
+days = 1
+text = "失序之国汇入已经相接的黑皇帝与审判者权柄，定义身份的规则也随之改变。天帝意识试图顺势取得裁断者的位置，你用真实经历维持那个仍须承担决定的人。"
+start = { "pathways" = ["black-emperor", "justiciar"], "sequence_at_most" = 0, "date_from" = "1359-01-01", "locations" = ["west-continent"] }
+final = { "spirituality" = 45 }
+risk = "源质融合"
+risk_target = "sefirah-order"
+
+# 依据：《诡秘之主》第1347、1387章；design/16；black-emperor.toml序列一、零的原著及作者能力依据。
+# 作者《黑皇帝途径魔药配方》（2026-03-02）：https://mp.weixin.qq.com/s/sb7Q2wm9tdN7r5Yg027sKg
+# 作者《黑皇帝途径能力》（2026-03-09）：https://mp.weixin.qq.com/s/fOUiM92xICHaJjMkKaOJgw
+[[projects]]
+id = "beyond-black-emperor-reverse-integrate"
+name = "逆序承接黑皇帝唯一性与序列一"
+category = "旧日晋升"
+description = "在容纳失序之国之前，将黑皇帝的真实组成接入神性。原著认为先整合再容纳的顺序更危险；你可以从此转向本体，也可以继续整合其余相邻途径。"
+repeatable = true
+entry = { "pathways" = ["black-emperor", "justiciar"], "sequence_at_most" = 0, "flags_all" = ["源质已接触：sefirah-order"], "flags_none" = ["相邻组成已容纳：black-emperor", "源质已容纳：sefirah-order"], "none_of" = [{ "pathways" = ["black-emperor"] }] }
+success = [{ "unlock_projects" = ["beyond-order-reverse-fusion"] }]
+
+[[projects.stages]]
+name = "容纳黑皇帝的相邻组成"
+days = 1
+text = "弑序亲王与黑皇帝唯一性先融入，维持自身的秩序也随之受到扭曲。失序之国尚在身外，天帝的联系却从这些变化中寻到能够进入的缝隙。"
+start = { "items_all" = ["black-emperor-uniqueness", "black-emperor-1-main"], "flags_none" = ["相邻组成已容纳：black-emperor"] }
+final = { "spirituality" = 40 }
+risk = "唯一性容纳"
+risk_target = "sefirah-order"
+completion = [{ "remove_items" = { "black-emperor-uniqueness" = 1, "black-emperor-1-main" = 1 }, "set_flags" = ["相邻组成已容纳：black-emperor"] }]
+
+# 依据：《诡秘之主》第1347、1387章；design/16；justiciar.toml序列一、零的原著及作者能力依据。
+# 能力：https://mp.weixin.qq.com/s/VYhO4YhKJo8pVREmJivrzQ（作者补充，中文存档见 fandom Archive:Cuttlefish's WeChat Post: Justiciar Pathway Abilities）
+# 配方、仪式、神话生物形态：https://mp.weixin.qq.com/s/bT2hmE-QjbnU4II-ZDhp8g（作者补充，中文存档见 fandom Archive:Cuttlefish's WeChat Post: Justiciar Pathway Potion Formulas）
+[[projects]]
+id = "beyond-justiciar-reverse-integrate"
+name = "逆序承接审判者唯一性与序列一"
+category = "旧日晋升"
+description = "在容纳失序之国之前，将审判者的真实组成接入神性。原著认为先整合再容纳的顺序更危险；你可以从此转向本体，也可以继续整合其余相邻途径。"
+repeatable = true
+entry = { "pathways" = ["black-emperor", "justiciar"], "sequence_at_most" = 0, "flags_all" = ["源质已接触：sefirah-order"], "flags_none" = ["相邻组成已容纳：justiciar", "源质已容纳：sefirah-order"], "none_of" = [{ "pathways" = ["justiciar"] }] }
+success = [{ "unlock_projects" = ["beyond-order-reverse-fusion"] }]
+
+[[projects.stages]]
+name = "容纳审判者的相邻组成"
+days = 1
+text = "秩序之手与审判者唯一性进入神性，内心忽然多出审视每个念头的律令。你尚未容纳三十三天的本体，黄铜书所承受的侵蚀联系却已将天帝拉得更近。"
+start = { "items_all" = ["justiciar-uniqueness", "justiciar-1-main"], "flags_none" = ["相邻组成已容纳：justiciar"] }
+final = { "spirituality" = 40 }
+risk = "唯一性容纳"
+risk_target = "sefirah-order"
+completion = [{ "remove_items" = { "justiciar-uniqueness" = 1, "justiciar-1-main" = 1 }, "set_flags" = ["相邻组成已容纳：justiciar"] }]
+
+
