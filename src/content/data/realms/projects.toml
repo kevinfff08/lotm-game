@@ -1,0 +1,356 @@
+# 隐秘界域：不具名委托、检定、时长与报酬为本次行动的玩法；章号说明背景事实。
+# ProjectTemplate 没有 sources 字段，逐项目依据保存在相邻注释。
+# entry 只在筹备时检查；各阶段 start 重复地点和日期，防止途中跨时代后继续旧剧情。
+# date_to 在当前引擎中含结束日。地下与泉水属于实际探索，不使用 detached。
+# 原著未载：统一界域时间倍率、通用镜界费用、通用体内封印修复和意识分离方案。
+
+# realm-cordu-livelihood：《宿命之环》第1章乡村生活背景；一般雇工与山路委托。
+[[projects]]
+id = "realm-cordu-livelihood"
+name = "山路与羊毛钱"
+category = "隐秘界域"
+description = "接下一户村民的运货活，沿山路把羊毛送到接货处。泥地里的车辙和拖欠的工钱，是这段乡村生活留给你的第一批线索。"
+entry = { locations = ["cordu"], date_to = "1358-04-08" }
+repeatable = true
+success = [{ stats = { "现金" = 240 }, clues = ["科尔杜：运货者熟悉的山路与村民日常"], unlock_projects = ["realm-cordu-horoscopes"] }]
+[[projects.stages]]
+name = "接货之前"
+days = 1
+text = "货主把报酬压在未称重的羊毛下面，要求你先搬上车。雨已经透进麻袋；当面称清重量，会得罪急着出手的人，却能让接货时的争执有个凭据。"
+start = { locations = ["cordu"], date_to = "1358-04-08" }
+check = { main = "交涉", sub = "察觉", difficulty = 32 }
+failure = [{ stats = { "现金" = -36, "疲劳" = 6 } }]
+[[projects.stages]]
+name = "雨后的坡道"
+days = 2
+text = "车轮陷入坡上的泥沟，你得扛着湿羊毛走过狭窄的一段。坡下是碎石，后面的人催你赶在天黑前交货。把货送到后，你才能结清工钱并记住这条路。"
+start = { locations = ["cordu"], date_to = "1358-04-08" }
+check = { main = "体魄", sub = "身手", difficulty = 38 }
+failure = [{ stats = { "生命" = -12, "现金" = -48 } }]
+
+# realm-cordu-horoscopes：第二部第205、219、278、331—334章；Timeline 的1357年条目。
+# https://lordofthemysteries.fandom.com/wiki/Timeline （原1358子页现可检索到合并年表）
+# 1357年7—8月已有占星与改命谈论，9月起供玩家调查；不虚构1349年的宿命信仰。
+[[projects]]
+id = "realm-cordu-horoscopes"
+name = "人人都在谈论的命运"
+category = "隐秘界域"
+description = "村民开始拿星象解释荣耀、贫困和将来的际遇。追查这些话如何进入饭桌，也要面对愿意用一笔钱换你沉默的人。"
+entry = { locations = ["cordu"], date_from = "1357-09-01", date_to = "1358-04-08" }
+repeatable = true
+success = [{ clues = ["科尔杜：占星与改命的谈论已经进入村民生活"], faction_trust = { "faction-sun" = 6 }, stats = { "现金" = 180 } }]
+[[projects.stages]]
+name = "听完一桌闲谈"
+days = 1
+text = "说话的人先谈收成，随后把每一场不幸都归到命运上。你请了酒，等他们说出这些许诺从何处听来。有人在你提问时把椅子挪到了门边。"
+start = { locations = ["cordu"], date_from = "1357-09-01", date_to = "1358-04-08" }
+upfront = { cash = 24 }
+check = { main = "交涉", sub = "察觉", difficulty = 45 }
+failure = [{ stats = { "生命" = -10 }, heat = 4 }]
+[[projects.stages]]
+name = "把证词带出谈话"
+days = 1
+text = "你把听到的许诺与实际生活逐一对照，再将亲耳听见的内容交给教会方面的接收者。路旁有人认出了你，伸手来抓那张写满话语的纸。"
+start = { locations = ["cordu"], date_from = "1357-09-01", date_to = "1358-04-08" }
+check = { main = "身手", sub = "意志", difficulty = 50 }
+failure = [{ stats = { "生命" = -18, "失控负荷" = 120 }, heat = 6 }]
+
+# realm-cordu-ruins：《宿命之环》第107—108章灾后真实废墟；仅六名村民生还。
+[[projects]]
+id = "realm-cordu-ruins"
+name = "灾后的来路"
+category = "隐秘界域"
+description = "灾后的科尔杜剩下断墙和失去主人的道路。沿遗址边缘寻找可辨认的生活痕迹，把它们与灾变前的记录相接。"
+entry = { locations = ["cordu"], date_from = "1358-04-09" }
+repeatable = true
+success = [{ clues = ["科尔杜：村庄毁于1358年4月9日大献祭失败，仅六名村民生还", "科尔杜：灾后实地痕迹已与旧记录对应，可以继续追查幸存者和调查记录中的疑问"], unlock_projects = ["realm-cordu-testimony"], stats = { "现金" = 360 } }]
+[[projects.stages]]
+name = "断墙外缘"
+days = 1
+text = "泥灰掩住旧路，墙体里的木梁还承着上方的碎石。你要从塌陷边缘走到另一端，核对遗址与旧记录的位置；每挪动一块石头，脚下便落下一阵细沙。"
+start = { locations = ["cordu"], date_from = "1358-04-09" }
+upfront = { cash = 48 }
+check = { main = "察觉", sub = "身手", difficulty = 52 }
+failure = [{ stats = { "生命" = -22, "疲劳" = 12 } }]
+[[projects.stages]]
+name = "为失去的人留下证据"
+days = 1
+text = "委托人需要知道旧屋是否还在。你在碎石下找到能与记录对应的门槛，得俯身探入裂隙才能看全。写下这些生活痕迹时，村庄尚有人烟的样子反而越来越清晰，眼前的废墟令人难以接受。"
+start = { locations = ["cordu"], date_from = "1358-04-09" }
+check = { main = "意志", sub = "学识", difficulty = 58 }
+failure = [{ stats = { "生命" = -14, "失控负荷" = 180 }, set_flags = ["realm-cordu-噩梦困扰"] }]
+
+# realm-cordu-testimony、evt-realm-cordu-report：第108、299—300章与卢米安之梦索引。
+# https://lordofthemysteries.fandom.com/wiki/Lumian%27s_Dream
+# 原著未载：调查者在现实中入梦和梦终止的精确日界；5月初卢米安已抵特里尔（第110章）。
+# 6月起读灾后调查，不将梦中3月29日当成现实日期，不给玩家补写参加联合调查的身份。
+[[projects]]
+id = "realm-cordu-testimony"
+name = "两份不相合的日期"
+category = "隐秘界域"
+description = "追查灾后调查中有关日期混乱、接连入睡的记录。梦中的完整村庄与脚下的废墟彼此冲突，你要弄清哪一种经历属于现实。"
+entry = { locations = ["cordu"], date_from = "1358-06-01" }
+repeatable = true
+success = [{ clues = ["科尔杜：调查者进入废墟后日期记忆紊乱，先后入睡并被卷入卢米安的梦", "科尔杜：梦混合经历、阅读与愿望；反复的村庄生活不是灾前事实的逐日重演"], stats = { "人性" = 2 }, clear_flags = ["realm-cordu-噩梦困扰"] }]
+[[projects.stages]]
+name = "取得调查摘记"
+days = 1
+text = "一名调查人员愿让你核对有关废墟的摘记，却要你当面说明每一条记录的来处。你若用猜测填满空白，他会把你当作隐瞒所见的人继续追问。"
+start = { locations = ["cordu"], date_from = "1358-06-01" }
+upfront = { cash = 60 }
+check = { main = "交涉", sub = "学识", difficulty = 48 }
+failure = [{ heat = 8, stats = { "现金" = -120 } }]
+[[projects.stages]]
+name = "分清梦与废墟"
+days = 1
+text = "记录里，调查者先忘了日期，随后一个接一个睡去；你手边的遗址记录却指向已经毁灭的村庄。阅读那段安稳生活时，你也开始盼望它是真的。你得承受那些再也回不来的细节，才能把两份经历接在正确的先后上。"
+start = { locations = ["cordu"], date_from = "1358-06-01" }
+check = { main = "意志", sub = "学识", difficulty = 62 }
+failure = [{ stats = { "失控负荷" = 240, "灵性" = -10 }, set_flags = ["realm-cordu-噩梦困扰"] }]
+
+# realm-cordu-dream、evt-realm-cordu-slumber：第二部第107—108章联合调查报告——进入科尔杜废墟后
+# 日期记忆紊乱、先后入睡，被卷入卢米安的梦；卢米安之梦索引——血色石柱周围一处异常区域令人沉睡入梦，
+# 废墟外圈村舍扭曲相连成带刺城墙，墙内有无皮怪物、三面怪物等游荡（第6、10、14、84、107章）；
+# 循环索引第43章：外来者可进入循环，循环首日可能从其进入之日算起。年表：1358-04-09大献祭失败，
+# 5月初卢米安已抵特里尔，梦在此前终止。原著未载梦终止的确切日子，窗口取4月9日至4月30日。
+# 玩家为不具名外来者，不顶替联合调查组三人，不改写梦中具名人物的行动。
+[[projects]]
+id = "realm-cordu-dream"
+name = "日期从笔下溜走"
+category = "隐秘界域"
+description = "灾后不久的科尔杜废墟里，血色石柱旁有一片让人昏沉的区域。走进去的人会忘记日期、接连睡去，醒在一个仍有人烟的科尔杜。穿过怪物游荡的残垣、在梦里认出重来的日子，再活着醒回废墟，把经历报给追查此案的官方调查者，换取报酬与信任。"
+entry = { locations = ["cordu"], date_from = "1358-04-09", date_to = "1358-04-30" }
+repeatable = true
+success = [{ clues = ["科尔杜：靠近血色石柱的人日期记忆紊乱并沉睡，梦中是仍有村民生活、日子会重来的科尔杜", "科尔杜：被当作现实的完整村庄在梦里，灾后废墟才是现实"], faction_trust = { "faction-sun" = 8 }, stats = { "现金" = 400 }, unlock_projects = ["realm-cordu-testimony"] }]
+[[projects.stages]]
+name = "穿过带刺的残垣"
+days = 1
+text = "村舍没有全部倒塌，而是扭曲着彼此连接，围成一道带刺的城墙，墙后是一座不到三十米、颜色像被血浸过的山丘。灰雾遮住了太阳，墙内碎石间有东西在走：一个没有皮肤的人形，一张脸转过去还有另一张。你要贴着墙根找到石柱旁让人昏沉的那片地方。"
+start = { locations = ["cordu"], date_from = "1358-04-09", date_to = "1358-04-30" }
+upfront = { cash = 60 }
+check = { main = "身手", sub = "察觉", difficulty = 64 }
+failure = [{ stats = { "生命" = -42, "失控负荷" = 260 }, pollution = { "科尔杜灾后污染" = 6 } }]
+[[projects.stages]]
+name = "写不出今天的日期"
+days = 1
+text = "你在石柱附近停下，想在本子上写下日期，笔尖却悬着落不下去：昨天是几号，今天又是几号，全都滑开了。困意一阵阵压上眼皮。你得在睡去之前给醒来的自己留下能认出的记号。"
+start = { locations = ["cordu"] }
+check = { main = "意志", sub = "察觉", difficulty = 66 }
+failure = [{ stats = { "失控负荷" = 300, "灵性" = -16 }, set_flags = ["realm-cordu-噩梦困扰"] }]
+[[projects.stages]]
+name = "还有人烟的科尔杜"
+days = 3
+detached = true
+text = "你在一个完整的村子里醒来：酒馆开着门，教堂的钟照常敲响，村民在准备四旬节，日子却回到了三月末。同样的招呼、同样的争吵会再来一遍，安稳得让人想就此住下。你得从重复里认出这是梦，又不能惊动那些察觉到陌生人的目光。"
+start = { locations = ["cordu"] }
+check = { main = "意志", sub = "学识", difficulty = 74 }
+failure = [{ stats = { "失控负荷" = 480, "人性" = -2 }, pollution = { "科尔杜梦境" = 8 }, set_flags = ["realm-cordu-噩梦困扰"] }]
+[[projects.stages]]
+name = "醒在碎石上"
+days = 1
+text = "梦散开时，你躺在血色石柱旁的碎石上，衣服被夜露浸透，记号还写在本子上，日期却又对上了。墙内的东西已经闻到了活人的气味，正从残垣的缺口里探出来。你得在它们围拢之前翻出那道带刺的墙。"
+start = { locations = ["cordu"] }
+check = { main = "身手", sub = "体魄", difficulty = 72 }
+failure = [{ stats = { "生命" = -55, "失控负荷" = 300 }, pollution = { "科尔杜灾后污染" = 8 } }]
+
+# realm-underground-route：第110、115、159、266章；地下索引。
+# https://lordofthemysteries.fandom.com/wiki/Underground_Trier
+[[projects]]
+id = "realm-underground-route"
+name = "地面街名之下"
+category = "隐秘界域"
+description = "从公共通道辨认街名，携白蜡烛穿过墓穴，再带回一条实际走过的路线。向导的工钱、地下河的异物和烛光外的黑暗一同等着你。"
+entry = { locations = ["trier-underground"] }
+repeatable = true
+success = [{ clues = ["特里尔地下：公共通道沿用地面街名；进入墓穴点燃白蜡烛求庇护"], stats = { "现金" = 300 }, unlock_projects = ["realm-fourth-descent"] }]
+[[projects.stages]]
+name = "沿街名辨路"
+days = 1
+text = "向导带你从公共通道辨认路牌，地上的街名在地下又出现一次。拐弯后，一名搬运工坚持另一条路更近，伸出的手却一直挡着墙上的名字。"
+start = { locations = ["trier-underground"] }
+upfront = { cash = 48 }
+check = { main = "察觉", sub = "交涉", difficulty = 40 }
+failure = [{ stats = { "现金" = -120, "生命" = -10 } }]
+[[projects.stages]]
+name = "带着白蜡烛下去"
+days = 1
+text = "你点起白蜡烛，随向导走入尸骨排列的墓道。火光是这次向隐秘存在求取庇护的仪式。低矮处得弯身通过，烛焰几乎贴住潮湿的石顶，另一只手还得扶住脚下滑动的碎骨。"
+start = { locations = ["trier-underground"] }
+upfront = { cash = 12 }
+check = { main = "身手", sub = "意志", difficulty = 48 }
+failure = [{ stats = { "生命" = -20, "失控负荷" = 160 }, pollution = { "地下墓穴侵蚀" = 3 } }]
+[[projects.stages]]
+name = "跨过地下河岸"
+days = 1
+text = "回程沿河岸经过。黑色发丝般的东西浮在水面，顺着你的脚步悄悄移动。出口已经能听见人声，你得把路线记清，同时把双脚留在干燥的高处。"
+start = { locations = ["trier-underground"] }
+check = { main = "察觉", sub = "身手", difficulty = 55 }
+failure = [{ stats = { "生命" = -28, "灵性" = -8 } }]
+
+# realm-fourth-descent：第349—350、483章，墓穴层级、古老墓葬及深层污染。
+# 通路保持开放：未将白蜡烛写成永久安全许可，庇护由每次阶段投入和情境表达。
+[[projects]]
+id = "realm-fourth-descent"
+name = "四层墓穴的深处"
+category = "隐秘界域"
+description = "沿第三、第四层墓穴寻找通往泉水的方向。古老墓葬和仍在影响来客的力量，把寻路变成一次对身体与心神的考验。"
+entry = { locations = ["trier-fourth-epoch"] }
+repeatable = true
+success = [{ clues = ["第四纪元特里尔：第三、第四层墓穴对应古城，泉水位于第四层深处"], unlock_projects = ["realm-spring-collect"], stats = { "现金" = 600 } }]
+[[projects.stages]]
+name = "第三层的祭祀广场"
+days = 1
+text = "你与带路者点着白蜡烛，穿过铺着斑驳石块的祭祀广场。石柱上的圣徽还认得出来，身后的来路却被柱影切成几段；你要在灯火照得到的范围内辨清下一段台阶。"
+start = { locations = ["trier-fourth-epoch"] }
+upfront = { cash = 120 }
+check = { main = "察觉", sub = "学识", difficulty = 64 }
+failure = [{ stats = { "生命" = -24, "失控负荷" = 280 }, pollution = { "第四纪元特里尔" = 5 } }]
+[[projects.stages]]
+name = "第四层的墓葬之间"
+days = 1
+text = "第四层比上方宽阔，古老家族的墓葬隔着黑暗相望。你沿通道继续前进，蜡油滴在指节上，前方的寒意却越来越深；某段刻痕让你的眼睛疼得流泪，仍诱使你停下来读完。"
+start = { locations = ["trier-fourth-epoch"] }
+upfront = { cash = 24 }
+check = { main = "意志", sub = "察觉", difficulty = 76 }
+failure = [{ stats = { "生命" = -32, "失控负荷" = 420 }, pollution = { "第四纪元特里尔" = 8 } }]
+[[projects.stages]]
+name = "记住泉畔的退路"
+days = 1
+text = "向导停在通往更深处的岔口。寒意从那里往外涌，呼吸也慢了下来。你要在思绪沉下去之前记牢回程，把这一段接到上方墓道的路线中。"
+start = { locations = ["trier-fourth-epoch"] }
+check = { main = "意志", sub = "学识", difficulty = 70 }
+failure = [{ stats = { "灵性" = -18, "失控负荷" = 320 }, pollution = { "泉畔灵性损伤" = 6 }, set_flags = ["realm-spring-寒意记忆"] }]
+
+# realm-spring-water、realm-spring-collect：第358章《真正的泉水》；第483章支流与血皇帝。
+# 第358章可取用的是苍白水流退去后边缘泥土沁出的深色水滴，以刻符黄金小瓶盛装。
+# 原著未载：通用使用剂量、容器完整符号、保存期限；一份为库存单位，价格为机制。
+[[materials]]
+id = "realm-spring-water"
+name = "撒玛利亚妇人泉泉水"
+role = "辅助材料"
+description = "盛在刻有神秘符号的黄金小瓶里的深色水滴，取自泉流退去后边缘的泥土。可用于记忆、灵性治疗与仪式；具体使用随方式及契合程度而异。"
+price_pence = 24000
+channels = [{ kind = "遗迹项目", target = "realm-spring-collect" }]
+# 项目成功一次；evt-realm-spring-droplets 是其完成后可反复取水的补给入口。
+
+[[projects]]
+id = "realm-spring-collect"
+name = "苍白水流退去之后"
+category = "隐秘界域"
+description = "准备刻符黄金容器，等泉流退去，接住边缘沁出的水滴，再带着泉水撤出。苍白水流和徘徊的身影让每次俯身都可能成为最后一次。"
+entry = { locations = ["samaritan-spring"] }
+repeatable = true
+success = [{ add_items = { "realm-spring-water" = 1 }, set_flags = ["realm-spring-取水经历"], unlock_projects = ["realm-spring-use"], clues = ["撒玛利亚妇人泉：永暗之河支流；深色水滴可取用，苍白水流带来死亡"] }]
+[[projects.stages]]
+name = "检查刻符的黄金小瓶"
+days = 1
+text = "你付钱请同行的非凡者准备并检查刻符黄金小瓶。普通金属难以承受泉水的侵蚀，瓶身每一处缺口都可能让这趟取水变成空手而归。检查时，你还得留神泉眼方向的动静。"
+start = { locations = ["samaritan-spring"] }
+upfront = { cash = 1200 }
+check = { main = "学识", sub = "察觉", difficulty = 58 }
+failure = [{ stats = { "现金" = -360, "灵性" = -8 } }]
+[[projects.stages]]
+name = "等水退到泉眼"
+days = 1
+text = "苍白水流之间有模糊身影。你停在边缘观察，等那些水流缩回深处，才沿坡接近湿润的泥土。越靠近，身体越冷，往事也像被压在很深的水底。"
+start = { locations = ["samaritan-spring"] }
+check = { main = "意志", sub = "察觉", difficulty = 78 }
+failure = [{ stats = { "生命" = -35, "灵性" = -20, "失控负荷" = 360 }, pollution = { "泉畔灵性损伤" = 8 }, set_flags = ["realm-spring-寒意记忆"] }]
+[[projects.stages]]
+name = "接住水滴，跑回坡上"
+days = 1
+text = "深色水滴从最边缘的泥土里沁出，落进瓶口的速度慢得令人焦躁。泉眼里又有了水声；你要在那股苍白涌出之前拧紧瓶盖，沿刚走过的坡道奔回去。"
+start = { locations = ["samaritan-spring"] }
+check = { main = "身手", sub = "察觉", difficulty = 82 }
+failure = [{ stats = { "生命" = -48, "失控负荷" = 480 }, pollution = { "泉畔灵性损伤" = 10 }, set_flags = ["realm-spring-寒意记忆"] }]
+
+# realm-spring-use：第358章用途及design/19；具体用法文本为一次不具名使用场景。
+# 灵性本质损伤没有独立字段，以本批泉畔灵性损伤污染和灵性数值表达。
+[[projects]]
+id = "realm-spring-use"
+name = "泉水与自己的名字"
+category = "隐秘界域"
+description = "从泉畔回来，你可以把取到的水用于缓解灵性伤害、短暂淡去恐惧、增强感知，或彻底洗去记忆与情感。最后一种选择使原主体消失，结束这段人生。"
+entry = { locations = ["samaritan-spring"], items_all = ["realm-spring-water"] }
+repeatable = true
+[[projects.stages]]
+name = "留下用水前的记录"
+days = 1
+text = "你写下自己的名字、来意与尚未兑现的约定，把它们放在封好的瓶子旁。开启瓶盖后，泉水反着深暗的光；这些字会留给稍后还能认出它们的人。"
+start = { locations = ["samaritan-spring"], items_all = ["realm-spring-water"] }
+upfront = { cash = 48 }
+[[projects.stages]]
+name = "选择水要带走什么"
+days = 1
+text = "瓶中的水仍在，准备也已完成。你伸手碰到自己写下的名字，决定这一份泉水的用途。"
+start = { locations = ["samaritan-spring"], items_all = ["realm-spring-water"] }
+event = "evt-realm-spring-use"
+
+# realm-mirror-trail：第一部第1133章；第二部第497、708、724、802、912章。
+# https://lordofthemysteries.fandom.com/wiki/Mirror_World
+# 只追踪一个从特里尔方向窥视的独立镜中人，不宣称每个凡人的倒影都是独立实体。
+[[projects]]
+id = "realm-mirror-trail"
+name = "反光后的追踪者"
+category = "隐秘界域"
+description = "一个陌生面孔反复出现在通向特里尔的镜面后。借已经掌握的镜界往返本领追踪它，查清它正在窥视谁，再把证据带回现实。"
+entry = { locations = ["mirror-world"], abilities_any = ["镜界往返"] }
+repeatable = true
+success = [{ clues = ["镜中世界：已查明一名窥视者所盯住的现实镜面", "镜中世界：特里尔的独立镜中人有窥视、杀害本体并取代其生活的危险"], stats = { "现金" = 720 }, travel_to = "trier" }]
+[[projects.stages]]
+name = "认住来时的镜面"
+days = 1
+text = "来时的反光还映着特里尔，幽暗通道却在前方彼此交错。你用已经掌握的穿行本领稳住方向，辨认那个面孔最后消失的岔路；它似乎也在留意你的脚步。"
+start = { locations = ["mirror-world"], abilities_any = ["镜界往返"] }
+check = { main = "察觉", sub = "意志", difficulty = 62 }
+failure = [{ stats = { "灵性" = -18, "失控负荷" = 220 }, pollution = { "镜界侵蚀" = 4 } }]
+[[projects.stages]]
+name = "伏在反光背后"
+days = 1
+text = "你找到那张脸：它贴着一块镜面的背侧，看着现实里的人走过房间。你挪近一点便能看清它模仿的动作，衣料擦过通道边缘的声音却让那双眼睛转了过来。"
+start = { locations = ["mirror-world"], abilities_any = ["镜界往返"] }
+check = { main = "身手", sub = "察觉", difficulty = 74 }
+failure = [{ stats = { "生命" = -32, "失控负荷" = 320 }, set_flags = ["realm-mirror-被窥视"] }]
+[[projects.stages]]
+name = "把证据带回另一侧"
+days = 1
+text = "你沿原路返回，那张脸从侧面的反光里追上来。来时的镜面就在前方，现实里的光照到了你的手指；你得抢在追踪者逼近之前越过它，把所见交给受威胁的人。"
+start = { locations = ["mirror-world"], abilities_any = ["镜界往返"] }
+check = { main = "身手", sub = "意志", difficulty = 78 }
+failure = [{ stats = { "生命" = -40, "灵性" = -20 }, pollution = { "镜界侵蚀" = 8 } }]
+
+# realm-dream-city：第一部结尾沉睡；第二部第901—904章与愚者之梦索引。
+# https://lordofthemysteries.fandom.com/wiki/The_Fool%27s_Dream
+# 入场沿用现有源堡通路，不复制五枚金币，不替代任何具名入梦者。
+# 原著未载：初次沉睡、各早期尝试、1359年春初步苏醒的精确月日。
+# 路线1352年起开放；本链以1352—1358为前期调查窗口，避开1359年春具名行动的先后冲突。
+# 意识投影时现实身体仍在：不以 detached 免除身体食宿和衰老。梦中所得仅为见闻与线索。
+[[projects]]
+id = "realm-dream-city"
+name = "都市灯光中的醒来线索"
+category = "隐秘界域"
+description = "通过源堡既有通路进入梦境后，沿都市的日常外表寻找与愚者记忆相接的机会。追得太急，会让梦中力量先认出你的来意。"
+entry = { locations = ["dream-realm"], faction = "faction-tarot", date_from = "1352-01-01", date_to = "1358-12-31" }
+repeatable = true
+success = [{ clues = ["愚者之梦：都市日常承载记忆与意志，可从普通生活的关联中寻找唤醒机会", "愚者之梦：直接暴露接近目标的意图会引来梦中力量的注意"], faction_trust = { "faction-tarot" = 8 }, contribution = { "faction-tarot" = 20 }, travel_to = "sefirah-castle" }]
+[[projects.stages]]
+name = "走进下班的人群"
+days = 1
+text = "电灯映着街道，匆忙的人群穿过路口。你跟着他们辨认车站、店铺和住宅之间的往返，把陌生事物的用途一点点拼出来。身后有人停了脚步，像在等你露出不属于这里的反应。"
+start = { locations = ["dream-realm"], date_from = "1352-01-01", date_to = "1358-12-31" }
+check = { main = "察觉", sub = "交涉", difficulty = 60 }
+failure = [{ stats = { "失控负荷" = 240, "灵性" = -16 }, pollution = { "愚者之梦侵蚀" = 4 }, travel_to = "sefirah-castle" }]
+[[projects.stages]]
+name = "听普通人说起往事"
+days = 2
+text = "饭食、工作和电影成了人们谈话的中心。你寻找能与已知经历相接的细节，尝试弄清怎样的日常能承载一次提醒。每次谈到太突兀的事，周围的注视都会停留得更久。"
+start = { locations = ["dream-realm"], date_from = "1352-01-01", date_to = "1358-12-31" }
+check = { main = "交涉", sub = "学识", difficulty = 70 }
+failure = [{ stats = { "失控负荷" = 380, "人性" = -3 }, pollution = { "愚者之梦侵蚀" = 7 }, travel_to = "sefirah-castle" }]
+[[projects.stages]]
+name = "在注视合拢前醒来"
+days = 1
+text = "几处生活细节终于接上了你的调查，值得带回去让同伴继续尝试。回头时，街对面的人一直看着你，仿佛早已知道你在找什么。你收束注意，沿入梦时建立的联系离开。"
+start = { locations = ["dream-realm"], date_from = "1352-01-01", date_to = "1358-12-31" }
+check = { main = "意志", sub = "察觉", difficulty = 80 }
+failure = [{ stats = { "生命" = -36, "失控负荷" = 500 }, pollution = { "愚者之梦侵蚀" = 10 }, travel_to = "sefirah-castle" }]

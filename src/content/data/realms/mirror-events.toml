@@ -1,0 +1,75 @@
+# 依据：第一部第1133章；第二部第497、708、802、912、980章。
+# https://lordofthemysteries.fandom.com/wiki/Mirror_World
+# https://lordofthemysteries.fandom.com/wiki/Mirror_People
+# 未设置镜界通用入场费或通用灵性税；费用对应具体交涉、搏斗和逃生。
+
+# evt-realm-mirror-entry：幽暗通道、镜面连接与窥视；独立镜中人限定于特里尔相关个案。
+[[events]]
+id = "evt-realm-mirror-entry"
+title = "同一张陌生面孔"
+text = "你穿过通往特里尔的几处反光，同一张陌生面孔始终贴在某块镜面后。镜外的人对此毫无察觉。查清它盯上了谁，或许能让现实中的一条性命免于被替换。"
+category = "机遇"
+locations = ["mirror-world"]
+condition = { abilities_any = ["镜界往返"], flags_none = ["realm-mirror-发现追踪"] }
+weight = 25
+cooldown_days = 3
+[[events.choices]]
+text = "留下观察，开始追查它所窥视的镜面"
+risk = "它刚才看的是镜外，现在却在看通道"
+cost = { spirituality = 8 }
+facts = [{ tags = ["追踪"], cluster = "realm-mirror-盯住窥视者" }]
+success = { text = "你从侧面记住它活动的通道，准备继续追踪。长时间集中精神已经让额角发痛。", effects = [{ unlock_projects = ["realm-mirror-trail"], set_flags = ["realm-mirror-发现追踪"], stats = { "疲劳" = 6 } }] }
+[[events.choices]]
+text = "直接对它招手，诱它暴露所藏的岔口"
+risk = "它的嘴角先动了，眼睛却还盯着你"
+facts = [{ tags = ["挑衅"], cluster = "realm-mirror-引出面孔" }]
+success = { text = "它在一处岔口停下，你因此有了追查方向。与此同时，它也记住了你的脸。", effects = [{ unlock_projects = ["realm-mirror-trail"], set_flags = ["realm-mirror-发现追踪", "realm-mirror-被窥视"], stats = { "失控负荷" = 160 } }] }
+
+# evt-realm-mirror-watcher：第二部镜中人窥视、替代个案；不复制具名角色的遭遇。
+[[events]]
+id = "evt-realm-mirror-watcher"
+title = "镜外有人正在回家"
+text = "镜外的人换下外衣，把钥匙放在桌上。另一侧，一个有着相同面容的身影逐个模仿他的动作。它注意到你，伸手示意：装作没看见，它便把藏在通道里的财物分给你。"
+category = "危险"
+locations = ["mirror-world"]
+condition = { abilities_any = ["镜界往返"] }
+cooldown_days = 15
+[[events.choices]]
+text = "沿已经掌握的镜面通路返回，提醒现实中的那个人"
+risk = "模仿者的手已经移到了你要经过的位置"
+check = { main = "身手", sub = "察觉", difficulty = 72 }
+facts = [{ tags = ["救援"], cluster = "realm-mirror-提醒本体" }]
+success = { text = "你抢先回到现实，指出他刚才每个被模仿的动作。他听完后脸色发白，付钱请你把窥视者继续查下去。", facts = [{ tags = ["穿越镜面"], cluster = "realm-mirror-提醒本体" }], effects = [{ travel_to = "trier", stats = { "现金" = 360 }, unlock_projects = ["realm-mirror-trail"] }] }
+failure = { text = "它截住你，指甲撕开肩头。你挣脱后还在幽暗通道里，现实中的人已经走出了镜面。", effects = [{ stats = { "生命" = -30, "失控负荷" = 280 }, pollution = { "镜界侵蚀" = 6 }, set_flags = ["realm-mirror-被窥视"] }] }
+[[events.choices]]
+text = "收下它递来的财物，把离开的方向指给它"
+risk = "它模仿了你的笑容，连你抬手的节奏也记了下来"
+facts = [{ tags = ["协商", "教唆"], cluster = "realm-mirror-替代交易" }]
+success = { text = "财物落进怀里，镜外的门随后关上。你得到了更丰厚的好处，也把自己的来路交给了那个急着占据他人生活的身影。", effects = [{ stats = { "现金" = 1080, "人性" = -5, "沉溺" = 7, "失控负荷" = 240 }, set_flags = ["realm-mirror-被窥视"] }] }
+
+# evt-realm-mirror-collapse：第912、980章镜面破损导致其对应区域坍塌、卷入深处的危险。
+# 致命分支为当次追击中的死亡，不把所有途径所有位格写成镜碎即死。
+[[events]]
+id = "evt-realm-mirror-collapse"
+title = "镜面裂开时"
+text = "现实一侧传来撞击，近处的镜面出现裂纹，它背后的空间也随之摇晃。幽暗通道在更远处仍然连着，脚下却开始向深处倾斜；一个追踪你的身影挡在出口旁。"
+category = "危险"
+locations = ["mirror-world"]
+condition = { abilities_any = ["镜界往返"] }
+cooldown_days = 16
+[[events.choices]]
+text = "丢出随身财物引开追踪者，抢进完整通道"
+cost = { cash = 240, spirituality = 12 }
+risk = "裂纹已从镜面蔓延到你身后的落脚处"
+check = { main = "身手", sub = "察觉", difficulty = 72 }
+facts = [{ tags = ["谋划"], cluster = "realm-mirror-坍塌脱身" }]
+success = { text = "追踪者的视线偏了一瞬，你翻进仍完整的通道。财物与碎裂的镜后区域一起落向黑暗。", effects = [{ stats = { "疲劳" = 12 }, clear_flags = ["realm-mirror-被窥视"] }] }
+failure = { text = "你跨到通道边缘才抓稳，腿被坠落物划开。追踪者仍跟在附近，那片坍塌已堵住了最短的回路。", effects = [{ stats = { "生命" = -38, "失控负荷" = 320 }, pollution = { "镜界侵蚀" = 8 } }] }
+[[events.choices]]
+text = "趁坍塌反击，夺走追踪者的财物"
+risk = "它已经站稳，你脚下的空间还在往下坠"
+lethal = true
+check = { main = "身手", sub = "意志", difficulty = 90 }
+facts = [{ tags = ["狩猎"], cluster = "realm-mirror-坍塌反击" }]
+success = { text = "你撞开它，扯走鼓胀的口袋后扑进通道。所得远抵过这一趟的开销，手臂却在搏斗中扭伤。", effects = [{ stats = { "现金" = 1440, "生命" = -18, "失控负荷" = 220 }, clear_flags = ["realm-mirror-被窥视"] }] }
+failure = { text = "它趁你失去立足处把利器扎进胸口。你连同碎裂的镜后空间沉了下去，最后一丝意识熄灭在幽暗通道之外。", effects = [{ death = "镜后空间坍塌时反击失手，被追踪者杀死" }] }
