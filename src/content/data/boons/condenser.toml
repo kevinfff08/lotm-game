@@ -1,0 +1,2066 @@
+# 作者原帖（中文全文）：https://mp.weixin.qq.com/s/mYsjLnnOTwS95Ii78NLdtg
+# 中文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22The_Supernova_Dominator_Pathway%22
+# 事实依据：设计第十八篇、作者2025-03-03超星主宰帖；恩赐通则见《宿命之环》第36—37、87、152、703、875、1037章。
+# 守则依名称深意推导；实践、冲突、失控征兆及数值属于玩法层，一般人物与遭遇不指代原著既定剧情。
+# 灵性费用、检定难度、冷却为游戏数值。能力运用从能力字段扣费，事件选项仅收额外费用；实践另按选项扣费。
+# 每层保留独立能力许可，条件用许可确认实际持有，撤回后随能力消失。
+# 序列零三项实践通过调查行动触发：引擎的专门实践池跳过零阶，调查入口使短暂受赐期间仍可遇见这些情境。
+# 原著未载本体系各层祭品与授予仪式；第61章宿命领域、第716章暗箱的个案不移用于本体系。
+# 七个崇拜组织的成立年代与驻地原著未载，且当前均不可加入；规程采用黑市，传闻入口不预设组织在某年某地成立。
+# group按星辰认知与自然力量的玩法主题采用知识组；实际兼容范围以文件下方逐对条目为准。
+
+[[pathways]]
+id = "condenser"
+name = "致密者"
+kind = "外神恩赐"
+provider = "超星主宰"
+components = ["致密者"]
+group = "knowledge"
+color = "#AACDF7"
+glyph = "·⊙·"
+theme = "由仰望群星走向引力、聚变与致密，以恒星般的力量塑造秩序。"
+playstyle = "从观星辨真与星语启示谋生，借射线、引力和外星协助渡过危局，进而牧放星体、掌握聚变和时空。力量由祈祷获得，熟练运用伴随人格向超星主宰趋同；保留自我的选择也可能招来赐予者撤回恩赐。"
+
+[[pathways.sequences]]
+number = 9
+name = "天文爱好者"
+aliases = []
+rank = "低序列"
+evidence = "资料支持"
+formula = "condenser-9"
+unknown = ["配方", "仪式"]
+practices = ["condenser-9-p1", "condenser-9-p2", "condenser-9-p3"]
+body_change = "体魄得到强化。恩赐中的意志持续改造身体、精神或灵，使之逐渐接近超星主宰；本层额外的固定外形原著未载。"
+loss_of_control = "你开始整夜盯着天空，现实的人声显得遥远，强健的身体被用来熬过一次又一次窥视。初步真实感知反而使每处细节都像在向你暴露秘密；当赐予者的冷漠吞没好奇与恐惧，精神崩裂，肉体畸变，熟人再也无法唤回原来的你。"
+digestion_note = "扮演提高已获力量的运用熟练度，进度为0—10000，同时加深赐予者污染与人格趋同；越级受赐时当前层能力打折。"
+sources = ["作者《超星主宰》2025-03-03，序列9及神话生物形态：https://mp.weixin.qq.com/s/mYsjLnnOTwS95Ii78NLdtg；中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22The_Supernova_Dominator_Pathway%22。", "设计第十八篇；《宿命之环》第36—37、87、152、703、875、1037章：直接授予、意志改造、镜像化、越级折减及撤回。失控征兆依通用规律结合本层能力作玩法描写。", "守则依名称深意推导：天文爱好者。", "本层专属祭品、用量与授予仪式原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "condenser-9-a1"
+name = "星空认知"
+description = "获得关于星空的知识与认知，辨认天象，并以星辰理解眼前的世界。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "研究" = 6 }
+permissions = ["致密者：星空认知", "致密者层级：9"]
+spirituality_cost = 4
+cooldown_days = 1
+limits = ""
+use_event = "condenser-9-use"
+
+[[pathways.sequences.abilities]]
+id = "condenser-9-a2"
+name = "强健体魄"
+description = "身体变得强健，体力与身体素质得到增强。"
+kinds = ["检定修正"]
+check_bonus = { "体魄" = 6 }
+permissions = ["致密者：强健体魄"]
+spirituality_cost = 0
+cooldown_days = 0
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "condenser-9-a3"
+name = "初步真实感知"
+description = "初步感知真实，在观察对象时触及其真实的一面。"
+kinds = ["检定修正"]
+check_bonus = { "察觉" = 6 }
+permissions = ["致密者：初步真实感知"]
+spirituality_cost = 0
+cooldown_days = 0
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "condenser-9-r1"
+meaning = "以好奇追问星空与真实，让认识接受眼前事物的检验；爱好者的热情应当使你看得更清楚。"
+hint = "望远镜外的那处细节，为什么让你迟疑？"
+guess_options = ["经验丰富后，直觉里的星象便足以替代观察。", "只要能引起惊叹，解释天象的目的就已达到。"]
+valid = [{ "any_tags" = ["观察", "研究", "验证"], "contexts" = ["condenser-9-践行"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["欺骗", "窥秘"], "contexts" = ["condenser-9-沉入"] }]
+
+[[pathways.sequences.rules]]
+id = "condenser-9-r2"
+meaning = "把观星作为自己选择的爱好，记得为何抬头，也记得何时回到人间；分辨好奇与赐予者催促窥视的冲动。"
+hint = "天亮以后，谁还在等你？"
+guess_options = ["爱好者就该尽量多看，观测得越久越勤，扮演便越到位。", "天文爱好者只是业余身份，力量既然来自赐予者，偶尔看看星空就够了。"]
+valid = [{ "all_tags" = ["确认自我"], "contexts" = ["condenser-9-践行"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["欺骗", "窥秘"], "contexts" = ["condenser-9-沉入"] }]
+
+[[pathways.sequences]]
+number = 8
+name = "拜星人"
+aliases = []
+rank = "低序列"
+evidence = "资料支持"
+formula = "condenser-8"
+unknown = ["配方", "仪式"]
+practices = ["condenser-8-p1", "condenser-8-p2", "condenser-8-p3"]
+body_change = "力量继续改造身体、精神或灵，人格随群星的启示逐渐向赐予者靠近；本层专属外形变化原著未载。"
+loss_of_control = "每一句寻常话都被你听成星语，沉默也被当作更高的命令。你为了等待启示停食失眠，把亲人的劝阻视为命运中的杂音；污染积累到无法承受时，原有性格被替换，身体异化，或成为替赐予者转述意志的傀儡。"
+digestion_note = "扮演提高已获力量的运用熟练度，进度为0—10000，同时加深赐予者污染与人格趋同；越级受赐时当前层能力打折。"
+sources = ["作者《超星主宰》2025-03-03，序列8及神话生物形态：https://mp.weixin.qq.com/s/mYsjLnnOTwS95Ii78NLdtg；中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22The_Supernova_Dominator_Pathway%22。", "设计第十八篇；《宿命之环》第36—37、87、152、703、875、1037章：直接授予、意志改造、镜像化、越级折减及撤回。失控征兆依通用规律结合本层能力作玩法描写。", "守则依名称深意推导：拜星人。", "本层专属祭品、用量与授予仪式原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "condenser-8-a1"
+name = "星语"
+description = "又称群星之语；由群星的言语取得命运方面的启示，以此认识处境和未来的征兆。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "解释预兆" = 8 }
+permissions = ["致密者：星语", "致密者层级：8"]
+spirituality_cost = 8
+cooldown_days = 1
+limits = ""
+use_event = "condenser-8-use"
+
+[[pathways.sequences.rules]]
+id = "condenser-8-r1"
+meaning = "聆听星语时辨认启示所指的处境，以敬畏承接未来的线索，并由自己作出选择。"
+hint = "星语指向一条路，替你迈步的又是谁？"
+guess_options = ["启示越模糊，越适合用最有利的解释来落实。", "敬拜的诚意可以保证每次听见的都是完整答案。"]
+valid = [{ "any_tags" = ["解释预兆"], "contexts" = ["condenser-8-践行"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["欺骗", "窥秘", "教唆"], "contexts" = ["condenser-8-沉入"] }]
+
+[[pathways.sequences.rules]]
+id = "condenser-8-r2"
+meaning = "在敬拜中保留作出决定的人，承担选择的得失；群星越像自己的心声，越要辨认祂与自己的愿望。"
+hint = "你是在听取指引，还是在寻找替自己免责的声音？"
+guess_options = ["拜星就是全心敬拜，越虔诚顺从，星语便越清晰。", "把每次启示原样转告他人、不掺入自己的判断，才算忠实的拜星人。"]
+valid = [{ "all_tags" = ["确认自我"], "contexts" = ["condenser-8-践行"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["欺骗", "窥秘", "教唆"], "contexts" = ["condenser-8-沉入"] }]
+
+[[pathways.sequences]]
+number = 7
+name = "祭星师"
+aliases = []
+rank = "中序列"
+evidence = "资料支持"
+formula = "condenser-7"
+unknown = ["配方", "仪式"]
+practices = ["condenser-7-p1", "condenser-7-p2", "condenser-7-p3"]
+body_change = "承接星辰的力量时，身体、精神或灵继续受超星主宰意志改造；本层固定外形与性别变化原著未载。"
+loss_of_control = "幻出的星空开始覆盖醒着的视野，愤怒伴着重力偏移，身边人一次次无故虚弱。你将他们的惊惧理解成对群星的敬拜，施力时越来越像在重复祂的动作；失控最终带来身体畸变与疯狂。"
+digestion_note = "扮演提高已获力量的运用熟练度，进度为0—10000，同时加深赐予者污染与人格趋同；越级受赐时当前层能力打折。"
+sources = ["作者《超星主宰》2025-03-03，序列7及神话生物形态：https://mp.weixin.qq.com/s/mYsjLnnOTwS95Ii78NLdtg；中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22The_Supernova_Dominator_Pathway%22。", "设计第十八篇；《宿命之环》第36—37、87、152、703、875、1037章：直接授予、意志改造、镜像化、越级折减及撤回。失控征兆依通用规律结合本层能力作玩法描写。", "守则依名称深意推导：祭星师。", "本层专属祭品、用量与授予仪式原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "condenser-7-a1"
+name = "重力失常"
+description = "通过祭祀星辰获得改变重力状态的力量，使目标所在之处出现重力异常。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "布置陷阱" = 10 }
+permissions = ["致密者：重力失常", "致密者层级：7"]
+spirituality_cost = 12
+cooldown_days = 1
+limits = ""
+use_event = "condenser-7-use"
+
+[[pathways.sequences.abilities]]
+id = "condenser-7-a2"
+name = "衰弱射线"
+description = "施放宇宙射线中的衰弱射线，使被照射的目标衰弱；与太阳途径力量结合时可形成太阳射线。"
+kinds = ["检定修正"]
+check_bonus = { "威慑" = 10 }
+permissions = ["致密者：衰弱射线"]
+spirituality_cost = 12
+cooldown_days = 1
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "condenser-7-a3"
+name = "虚无星空"
+description = "借引力透镜现象制造幻术，让虚无的星空成为感官所见。"
+kinds = ["检定修正"]
+check_bonus = { "伪装" = 10 }
+permissions = ["致密者：虚无星空"]
+spirituality_cost = 10
+cooldown_days = 1
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "condenser-7-a4"
+name = "电磁吸引与圣光组合"
+description = "以电磁吸引作用于对象；与太阳途径的神圣之光结合，可将它变成众星圣光。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "净化" = 10 }
+permissions = ["致密者：电磁吸引与圣光组合"]
+spirituality_cost = 14
+cooldown_days = 1
+limits = ""
+use_event = "condenser-7-solar"
+
+[[pathways.sequences.rules]]
+id = "condenser-7-r1"
+meaning = "使祭星所得力量落实为明确的作用，理解牵引、衰弱和幻象怎样改变对象；祭司要承担自己所引来的力量。"
+hint = "眼前的人倒下，是因为重力，还是因为你想看他跪下？"
+guess_options = ["祭星师的本分是供奉星辰，祭祀越隆重，得到的力量越强。", "只要力量应验，误伤也能当成神意的一部分。"]
+valid = [{ "any_tags" = ["布置陷阱", "伪装", "救援"], "contexts" = ["condenser-7-践行"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["威慑", "窃取", "欺骗"], "contexts" = ["condenser-7-沉入"] }]
+
+[[pathways.sequences.rules]]
+id = "condenser-7-r2"
+meaning = "把祭星师作为施力的身份，仍认领自己的动机；在祭祀的满足中识别赐予者的意志，留下结束施术的判断。"
+hint = "施术已经奏效，你为何仍想把星空铺满整条街？"
+guess_options = ["祭祀献给的是星辰，施力的后果自然由接受祭祀的群星承担。", "按时举行祭星的仪式，便已尽到祭星师的扮演。"]
+valid = [{ "all_tags" = ["确认自我"], "contexts" = ["condenser-7-践行"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["威慑", "窃取", "欺骗"], "contexts" = ["condenser-7-沉入"] }]
+
+[[pathways.sequences]]
+number = 6
+name = "领航员"
+aliases = []
+rank = "中序列"
+evidence = "资料支持"
+formula = "condenser-6"
+unknown = ["配方", "仪式"]
+practices = ["condenser-6-p1", "condenser-6-p2", "condenser-6-p3"]
+body_change = "对空间与维度的认知加深，恩赐对身体、精神或灵的改造继续累积；本层专属肢体变化原著未载。"
+loss_of_control = "门窗的位置渐渐比熟人的脸更有意义，远方的呼唤比自己的声音更熟悉。你不断把未知生物引近，直到忘记自己原先要去哪里；越过承受极限后，身体受力量扭曲，或沦为只为赐予者指路的傀儡。"
+digestion_note = "扮演提高已获力量的运用熟练度，进度为0—10000，同时加深赐予者污染与人格趋同；越级受赐时当前层能力打折。"
+sources = ["作者《超星主宰》2025-03-03，序列6及神话生物形态：https://mp.weixin.qq.com/s/mYsjLnnOTwS95Ii78NLdtg；中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22The_Supernova_Dominator_Pathway%22。", "设计第十八篇；《宿命之环》第36—37、87、152、703、875、1037章：直接授予、意志改造、镜像化、越级折减及撤回。失控征兆依通用规律结合本层能力作玩法描写。", "守则依名称深意推导：领航员。", "本层专属祭品、用量与授予仪式原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "condenser-6-a1"
+name = "空间与维度认知"
+description = "加深对空间和维度的认识，在复杂的空间关系中理解位置与方向。"
+kinds = ["检定修正"]
+check_bonus = { "探索" = 12 }
+permissions = ["致密者：空间与维度认知", "致密者层级：6"]
+spirituality_cost = 0
+cooldown_days = 0
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "condenser-6-a2"
+name = "引路"
+description = "又称指引；引导一些外星生物进入，并取得这些生物的帮助。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "协商" = 12 }
+permissions = ["致密者：引路"]
+spirituality_cost = 18
+cooldown_days = 1
+limits = ""
+use_event = "condenser-6-use"
+
+[[pathways.sequences.abilities]]
+id = "condenser-6-a3"
+name = "射线拓展"
+description = "掌握的宇宙射线可能在原有基础上增加一种。"
+kinds = ["检定修正"]
+check_bonus = { "研究" = 12 }
+permissions = ["致密者：射线拓展"]
+spirituality_cost = 14
+cooldown_days = 1
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "condenser-6-r1"
+meaning = "领航意味着理解彼此的位置并把同行者带到实际目的地；引来帮助时，也要看见来路另一端的生灵。"
+hint = "被引来的存在在找你，还是在找这里的人？"
+guess_options = ["最遥远的来客总能提供最好的帮助。", "打开通道就完成领航，抵达后的事情属于乘客。"]
+valid = [{ "any_tags" = ["探索", "协商", "指挥"], "contexts" = ["condenser-6-践行"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["欺骗", "教唆", "违约"], "contexts" = ["condenser-6-沉入"] }]
+
+[[pathways.sequences.rules]]
+id = "condenser-6-r2"
+meaning = "先确认自己要抵达何处，再借群星认识道路；保留返身的理由，辨认祂正在将什么方向变成你的本能。"
+hint = "熟悉的方向改变了，你还认得出发的理由吗？"
+guess_options = ["一名领航员应永远选择更陌生的方向。", "来客愿意带路时，个人的目的便可舍弃。"]
+valid = [{ "all_tags" = ["确认自我"], "contexts" = ["condenser-6-践行"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["欺骗", "教唆", "违约"], "contexts" = ["condenser-6-沉入"] }]
+
+[[pathways.sequences]]
+number = 5
+name = "潮汐学者"
+aliases = []
+rank = "中序列"
+evidence = "资料支持"
+formula = "condenser-5"
+unknown = ["配方", "仪式"]
+practices = ["condenser-5-p1", "condenser-5-p2", "condenser-5-p3"]
+body_change = "身体、精神或灵随更深的引力力量向赐予者靠近；本层专属固定外形原著未载。"
+loss_of_control = "你将人的离合听成涨落，把每一次阻拦都想象成必须冲垮的堤岸。引力随冲动反复偏移，救援时也开始享受巨浪的整齐吞没；无法承受的力量让身体异化，个人意愿被赐予者的节奏取代。"
+digestion_note = "扮演提高已获力量的运用熟练度，进度为0—10000，同时加深赐予者污染与人格趋同；越级受赐时当前层能力打折。"
+sources = ["作者《超星主宰》2025-03-03，序列5及神话生物形态：https://mp.weixin.qq.com/s/mYsjLnnOTwS95Ii78NLdtg；中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22The_Supernova_Dominator_Pathway%22。", "设计第十八篇；《宿命之环》第36—37、87、152、703、875、1037章：直接授予、意志改造、镜像化、越级折减及撤回。失控征兆依通用规律结合本层能力作玩法描写。", "守则依名称深意推导：潮汐学者。", "本层专属祭品、用量与授予仪式原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "condenser-5-a1"
+name = "潮汐与引力应用"
+description = "进一步掌控引力，能够制造潮汐，并把这种引力操控拓展运用到其他事物上。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "救援" = 14 }
+permissions = ["致密者：潮汐与引力应用", "致密者层级：5"]
+spirituality_cost = 22
+cooldown_days = 1
+limits = ""
+use_event = "condenser-5-use"
+
+[[pathways.sequences.rules]]
+id = "condenser-5-r1"
+meaning = "从涨落中理解力量的传递，在流动与回返之间安排引力；学者研究潮汐，也回应潮汐触及的实际对象。"
+hint = "这道浪退去以后，水将去向哪里？"
+guess_options = ["最高的浪峰最能说明引力研究的深度。", "一次成功控制足以保证下一次涨落相同。"]
+valid = [{ "any_tags" = ["研究", "救援", "谋划"], "contexts" = ["condenser-5-践行"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["播撒灾祸", "威慑", "窃取"], "contexts" = ["condenser-5-沉入"] }]
+
+[[pathways.sequences.rules]]
+id = "condenser-5-r2"
+meaning = "让研究者决定何时施力，保有潮汐之外的生活节奏；熟悉涨落之际，识别自己是否已随赐予者的冲动起伏。"
+hint = "是你等待涨潮，还是你已经只能随它行动？"
+guess_options = ["学者重在研究，多作测算、少介入现场才是潮汐学者的本分。", "潮汐有涨有落，情绪高涨之时正是顺势施力的好时机。"]
+valid = [{ "all_tags" = ["确认自我"], "contexts" = ["condenser-5-践行"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["播撒灾祸", "威慑", "窃取"], "contexts" = ["condenser-5-沉入"] }]
+
+[[pathways.sequences]]
+number = 4
+name = "沉重者"
+aliases = []
+rank = "圣者"
+evidence = "资料支持"
+formula = "condenser-4"
+unknown = ["配方", "仪式"]
+practices = ["condenser-4-p1", "condenser-4-p2", "condenser-4-p3"]
+body_change = "身体质变为高密度而极为坚固的躯体，进入圣者的不完整神话生物形态阶段；本体系神话形态的核心是大量聚变团，本层具体局部外观原著未载。"
+loss_of_control = "脚边细物不断滑来，杯中的水被拉成旋涡，你却越来越喜欢万物向自己聚集。焦虑化成四散的沉重，朋友靠近时也被当作需要压服的目标；失控的引力和射线撕毁周遭，坚固的躯体畸变成只知吸引与压迫的怪物。"
+digestion_note = "扮演提高已获力量的运用熟练度，进度为0—10000，同时加深赐予者污染与人格趋同；越级受赐时当前层能力打折。"
+sources = ["作者《超星主宰》2025-03-03，序列4及神话生物形态：https://mp.weixin.qq.com/s/mYsjLnnOTwS95Ii78NLdtg；中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22The_Supernova_Dominator_Pathway%22。", "设计第十八篇；《宿命之环》第36—37、87、152、703、875、1037章：直接授予、意志改造、镜像化、越级折减及撤回。失控征兆依通用规律结合本层能力作玩法描写。", "守则依名称深意推导：沉重者。", "本层专属祭品、用量与授予仪式原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "condenser-4-a1"
+name = "重力源"
+description = "自身成为引力的源头，把数百至上千米范围内的事物吸向自己，并以此干预它们的行动。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "指挥" = 16 }
+permissions = ["致密者：重力源", "致密者层级：4"]
+spirituality_cost = 28
+cooldown_days = 2
+limits = ""
+use_event = "condenser-4-use"
+
+[[pathways.sequences.abilities]]
+id = "condenser-4-a2"
+name = "沉重与内坍"
+description = "把沉重施加给目标；承受力不足的身体会当场向内部坍塌。"
+kinds = ["检定修正"]
+check_bonus = { "威慑" = 16 }
+permissions = ["致密者：沉重与内坍"]
+spirituality_cost = 28
+cooldown_days = 2
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "condenser-4-a3"
+name = "尘埃流星与巨浪"
+description = "赋予尘埃沉重，使其聚集成具有恐怖破坏力的流星；沉重也能造成漩涡和巨浪。"
+kinds = ["检定修正"]
+check_bonus = { "播撒灾祸" = 16 }
+permissions = ["致密者：尘埃流星与巨浪"]
+spirituality_cost = 30
+cooldown_days = 2
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "condenser-4-a4"
+name = "致密躯体与宇宙射线"
+description = "身体发生质变，密度增大，变得极为坚固；能够掌控众多宇宙射线。"
+kinds = ["检定修正"]
+check_bonus = { "体魄" = 16 }
+permissions = ["致密者：致密躯体与宇宙射线"]
+spirituality_cost = 24
+cooldown_days = 2
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "condenser-4-r1"
+meaning = "成为重心，就要理解自己的重量怎样改变周围；沉重者承担吸引的后果，并使施加的压力落到真实目标。"
+hint = "被吸来的碎石后面，还有什么正在移动？"
+guess_options = ["让周围一切围绕自己，便已完成沉重者的职责。", "只要自身足够坚固，就能承受所有施力后果。"]
+valid = [{ "any_tags" = ["守护", "威慑", "救援"], "contexts" = ["condenser-4-践行"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["征服", "窃取", "播撒灾祸"], "contexts" = ["condenser-4-沉入"] }]
+
+[[pathways.sequences.rules]]
+id = "condenser-4-r2"
+meaning = "以沉重承担而保持自我，让重量服务于所选择的目标；享受万物靠近时，辨认超星主宰正在替你决定什么值得留下。"
+hint = "当所有人都低头，你还能听见谁原先的名字？"
+guess_options = ["沉重者就该稳重寡言，喜怒不形于色便是沉重。", "沉重者以身体扛下一切，伤得越重、扛得越多，扮演越深。"]
+valid = [{ "all_tags" = ["确认自我"], "contexts" = ["condenser-4-践行"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["征服", "窃取", "播撒灾祸"], "contexts" = ["condenser-4-沉入"] }]
+
+[[pathways.sequences]]
+number = 3
+name = "牧星人"
+aliases = []
+rank = "圣者"
+evidence = "资料支持"
+formula = "condenser-3"
+unknown = ["配方", "仪式"]
+practices = ["condenser-3-p1", "condenser-3-p2", "condenser-3-p3"]
+body_change = "延续沉重者的高密度坚固躯体，处于圣者的不完整神话生物形态阶段；本层不完整形态的具体外观原著未载。力量中的意志继续重塑身体、精神或灵。"
+loss_of_control = "每一颗星辰都像等着你发令，所有迟疑都被解释为多余。你开始为了印证自己的感觉提前引动灾星，辐射波及亲近者也只觉得是轨迹中的损耗；最终力量反噬，留下疯狂的怪物或被赐予者驱动的牧星傀儡。"
+digestion_note = "扮演提高已获力量的运用熟练度，进度为0—10000，同时加深赐予者污染与人格趋同；越级受赐时当前层能力打折。"
+sources = ["作者《超星主宰》2025-03-03，序列3及神话生物形态：https://mp.weixin.qq.com/s/mYsjLnnOTwS95Ii78NLdtg；中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22The_Supernova_Dominator_Pathway%22。", "设计第十八篇；《宿命之环》第36—37、87、152、703、875、1037章：直接授予、意志改造、镜像化、越级折减及撤回。失控征兆依通用规律结合本层能力作玩法描写。", "守则依名称深意推导：牧星人。", "本层专属祭品、用量与授予仪式原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "condenser-3-a1"
+name = "放牧星辰"
+description = "放牧小行星，对行星也有程度较低的影响；从恒星和星团的运行规律中取得力量。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "谋划" = 18 }
+permissions = ["致密者：放牧星辰", "致密者层级：3"]
+spirituality_cost = 34
+cooldown_days = 2
+limits = ""
+use_event = "condenser-3-use"
+
+[[pathways.sequences.abilities]]
+id = "condenser-3-a2"
+name = "聚变、裂变与辐射"
+description = "在一定范围内制造聚变；对电磁力的掌握深入强力与弱力，能够直接改变物质、使元素裂变，并制造大范围的强辐射。"
+kinds = ["检定修正"]
+check_bonus = { "制作" = 18 }
+permissions = ["致密者：聚变、裂变与辐射"]
+spirituality_cost = 36
+cooldown_days = 2
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "condenser-3-a3"
+name = "神秘学星辰"
+description = "影响并利用神秘学意义上的星辰，包括猎人途径的灾星；能够引导灾星提前出现，带来灾祸。"
+kinds = ["检定修正"]
+check_bonus = { "播撒灾祸" = 18 }
+permissions = ["致密者：神秘学星辰"]
+spirituality_cost = 34
+cooldown_days = 2
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "condenser-3-r1"
+meaning = "放牧关注星群的轨迹、相互作用和去处，以持续引导建立秩序；牧者应理解自己催生的聚变与灾祸会抵达哪里。"
+hint = "下一颗星被你推动以后，哪一条轨迹会随之改变？"
+guess_options = ["牧星就是拥有星辰，越多归于自己便越成功。", "只要天体按命令移动，地面的后果可以交给旁人。"]
+valid = [{ "any_tags" = ["谋划", "研究", "守护"], "contexts" = ["condenser-3-践行"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["播撒灾祸", "征服", "欺骗"], "contexts" = ["condenser-3-沉入"] }]
+
+[[pathways.sequences.rules]]
+id = "condenser-3-r2"
+meaning = "站在牧者的位置上运用群星，仍保留观看星空的那个自己；宏观的秩序愈诱人，愈要辨认祂把个体当作尘埃的视角。"
+hint = "在你画出的轨迹里，自己也是可舍弃的碎屑吗？"
+guess_options = ["成为星群的一部分，才能理解每颗星的去处。", "用宇宙尺度衡量一切便能摆脱个人的偏见。"]
+valid = [{ "all_tags" = ["确认自我"], "contexts" = ["condenser-3-践行"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["播撒灾祸", "征服", "欺骗"], "contexts" = ["condenser-3-沉入"] }]
+
+[[pathways.sequences]]
+number = 2
+name = "璀璨天使"
+aliases = []
+rank = "天使"
+evidence = "资料支持"
+formula = "condenser-2"
+unknown = ["配方", "仪式"]
+practices = ["condenser-2-p1", "condenser-2-p2", "condenser-2-p3"]
+body_change = "成为多个磁约束小型聚变团组成的生物，具有完整神话生物形态。作者给出的外观可以是巨人、巨龙，也可以难以描述；共同核心是大量聚变团，身躯因此璀璨。"
+loss_of_control = "磁约束中的光团开始违背你的意图，最微小的情绪也伴随刺目的闪耀。你把恐惧当作杂质，把人类记忆逐一舍去；约束溃散时力量反噬身体，尚能保持形态的部分也可能只剩服从赐予者的本能。"
+digestion_note = "扮演提高已获力量的运用熟练度，进度为0—10000，同时加深赐予者污染与人格趋同；越级受赐时当前层能力打折。"
+sources = ["作者《超星主宰》2025-03-03，序列2及神话生物形态：https://mp.weixin.qq.com/s/mYsjLnnOTwS95Ii78NLdtg；中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22The_Supernova_Dominator_Pathway%22。", "设计第十八篇；《宿命之环》第36—37、87、152、703、875、1037章：直接授予、意志改造、镜像化、越级折减及撤回。失控征兆依通用规律结合本层能力作玩法描写。", "守则依名称深意推导：璀璨天使。", "本层专属祭品、用量与授予仪式原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "condenser-2-a1"
+name = "聚变权柄"
+description = "接触聚变权柄——基本之力权柄的下位，身躯成为多个磁约束小型聚变团构成的璀璨生物。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "借用权柄" = 20 }
+permissions = ["致密者：聚变权柄", "致密者层级：2"]
+spirituality_cost = 42
+cooldown_days = 2
+limits = ""
+use_event = "condenser-2-use"
+
+[[pathways.sequences.abilities]]
+id = "condenser-2-a2"
+name = "牧星进阶"
+description = "牧星人的各项力量得到进阶，进一步放牧星体、运用聚变与裂变、强辐射以及神秘学星辰。"
+kinds = ["检定修正"]
+check_bonus = { "谋划" = 20 }
+permissions = ["致密者：牧星进阶"]
+spirituality_cost = 40
+cooldown_days = 2
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "condenser-2-r1"
+meaning = "璀璨来自内部力量的聚合与维系，以掌握聚变支撑显现；让光辉照出实际成果，承担其热与辐射的去向。"
+hint = "众人看见光时，你看见的是什么约束？"
+guess_options = ["光芒越强烈，便越能证明掌握得稳固。", "让所有见证者敬畏自己就是璀璨的全部含义。"]
+valid = [{ "any_tags" = ["研究", "守护", "指挥"], "contexts" = ["condenser-2-践行"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["威慑", "征服", "播撒灾祸"], "contexts" = ["condenser-2-沉入"] }]
+
+[[pathways.sequences.rules]]
+id = "condenser-2-r2"
+meaning = "以天使之身行事，仍以个人记忆辨认自己；在多个聚变团的光辉之间保留一个选择者，察觉赐予者如何重塑你的喜悦。"
+hint = "亮起的每一团光，都还记得同一个你吗？"
+guess_options = ["璀璨在于光芒本身，维持聚变团稳定发光就是全部扮演。", "既已成为天使，就该尽早以天使的眼光看待一切，凡人的视角只会拖累判断。"]
+valid = [{ "all_tags" = ["确认自我"], "contexts" = ["condenser-2-践行"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["威慑", "征服", "播撒灾祸"], "contexts" = ["condenser-2-沉入"] }]
+
+[[pathways.sequences]]
+number = 1
+name = "星之巨龙"
+aliases = []
+rank = "天使"
+evidence = "资料支持"
+formula = "condenser-1"
+unknown = ["配方", "仪式"]
+practices = ["condenser-1-p1", "condenser-1-p2", "condenser-1-p3"]
+body_change = "延续由大量聚变团构成的完整神话生物形态，巨龙是作者列举的外观之一，巨人与难以描述的形态同样成立。人格和身体继续受赐予者意志影响。"
+loss_of_control = "你以轨道代替人与人的关系，以缓慢解释他人的痛苦。身周星光扭乱判断，寒冷和辐射越过原定战场；当你再也想不起曾为何留下一条生路，巨大的聚变团躯体仍在行动，意识却已成为超星主宰的回声。"
+digestion_note = "扮演提高已获力量的运用熟练度，进度为0—10000，同时加深赐予者污染与人格趋同；越级受赐时当前层能力打折。每条途径序列一恩赐最多授出两份，容量由引擎处理。"
+sources = ["作者《超星主宰》2025-03-03，序列1及神话生物形态：https://mp.weixin.qq.com/s/mYsjLnnOTwS95Ii78NLdtg；中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22The_Supernova_Dominator_Pathway%22。", "设计第十八篇；《宿命之环》第36—37、87、152、703、875、1037章：直接授予、意志改造、镜像化、越级折减及撤回。失控征兆依通用规律结合本层能力作玩法描写。", "守则依名称深意推导：星之巨龙。", "本层专属祭品、用量与授予仪式原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "condenser-1-a1"
+name = "时空与星相"
+description = "以空间和时间的联系施展力量，使沉重带来缓慢、星光带来混乱，并在一定程度上掌控神秘学星相。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "解释预兆" = 22 }
+permissions = ["致密者：时空与星相", "致密者层级：1"]
+spirituality_cost = 48
+cooldown_days = 3
+limits = ""
+use_event = "condenser-1-use"
+
+[[pathways.sequences.abilities]]
+id = "condenser-1-a2"
+name = "行星轨道与撞击"
+description = "改变行星层级的轨道；以小行星撞击制造足以毁灭一颗行星上绝大部分生物的灾难。"
+kinds = ["检定修正"]
+check_bonus = { "指挥" = 22 }
+permissions = ["致密者：行星轨道与撞击"]
+spirituality_cost = 52
+cooldown_days = 3
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "condenser-1-a3"
+name = "真实宇宙环境"
+description = "将虚无星空提升至最上位，创造真实的宇宙环境用于战斗，其中温度接近绝对零度，遍布各种辐射。"
+kinds = ["检定修正"]
+check_bonus = { "布置陷阱" = 22 }
+permissions = ["致密者：真实宇宙环境"]
+spirituality_cost = 50
+cooldown_days = 3
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "condenser-1-a4"
+name = "电磁风暴"
+description = "制造电磁风暴，以狂暴的电磁力量打击目标。"
+kinds = ["检定修正"]
+check_bonus = { "威慑" = 22 }
+permissions = ["致密者：电磁风暴"]
+spirituality_cost = 48
+cooldown_days = 3
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "condenser-1-r1"
+meaning = "像巨龙盘踞星空那样理解自己占据的空间，让时空、轨道和星相围绕明确的布局运转，承担行星尺度的后果。"
+hint = "改变轨道的那一下，谁的明天随之移动？"
+guess_options = ["巨龙守护自己的星域，就该像守护宝藏那样不许任何存在触碰。", "所有星相都服从时，已经无需再问自己的目的。"]
+valid = [{ "any_tags" = ["谋划", "守护", "指挥"], "contexts" = ["condenser-1-践行"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["征服", "播撒灾祸", "威慑"], "contexts" = ["condenser-1-沉入"] }]
+
+[[pathways.sequences.rules]]
+id = "condenser-1-r2"
+meaning = "以巨龙的力量表达自己的决定，保留从宇宙尺度返回个人记忆的道路；察觉威严何时变成赐予者的冷漠。"
+hint = "你记得这颗星球上的一个名字，还是只记得它的轨道？"
+guess_options = ["只要足够强大，人格就会自然保持完整。", "舍去渺小的情感，便能使巨龙的判断永远准确。"]
+valid = [{ "all_tags" = ["确认自我"], "contexts" = ["condenser-1-践行"], "results" = ["成功", "失败"] }]
+violation = [{ "any_tags" = ["征服", "播撒灾祸", "威慑"], "contexts" = ["condenser-1-沉入"] }]
+
+[[pathways.sequences]]
+number = 0
+name = "致密者"
+aliases = []
+rank = "真神"
+evidence = "资料支持"
+formula = "condenser-0"
+unknown = ["配方", "仪式"]
+practices = ["condenser-0-p1", "condenser-0-p2", "condenser-0-p3"]
+body_change = "作为恒星级生物存在，可短暂达到白矮星甚至中子星的密度，牺牲自身时能化为黑洞。神话形态以大量聚变团为核心；短暂零阶恩赐结束后，层级由引擎回落。"
+loss_of_control = "密度的冲动压过每一次呼吸，你把自身和身边万物都当作应继续收缩的物质。聚变团的联系开始紊乱，星系秩序的宏大感淹没个人记忆；承受不住这份力量时，躯体与意识一同崩溃，或仅余执行赐予者意志的恒星级傀儡。"
+digestion_note = "序列零是短暂授予，到期回落原层级；运用会承受赐予者意志，化黑洞需牺牲自身。"
+sources = ["作者《超星主宰》2025-03-03，序列0及神话生物形态：https://mp.weixin.qq.com/s/mYsjLnnOTwS95Ii78NLdtg；中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22The_Supernova_Dominator_Pathway%22。", "设计第十八篇；《宿命之环》第36—37、87、152、703、875、1037章：直接授予、意志改造、镜像化、越级折减及撤回。失控征兆依通用规律结合本层能力作玩法描写。", "本层专属祭品、用量与授予仪式原著未载。"]
+rules = []
+
+[[pathways.sequences.abilities]]
+id = "condenser-0-a1"
+name = "致密与沉重"
+description = "掌握致密和沉重的权柄，身为恒星级生物塑造星系的秩序。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "借用权柄" = 24 }
+permissions = ["致密者：致密与沉重", "致密者层级：0"]
+spirituality_cost = 60
+cooldown_days = 3
+limits = ""
+use_event = "condenser-0-use"
+
+[[pathways.sequences.abilities]]
+id = "condenser-0-a2"
+name = "致密星体与黑洞"
+description = "可短暂使自身达到白矮星乃至中子星的密度；以牺牲自身为代价，可以化为黑洞。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "承受痛苦" = 24 }
+permissions = ["致密者：致密星体与黑洞"]
+spirituality_cost = 65
+cooldown_days = 3
+limits = "白矮星或中子星密度只能短暂维持；化为黑洞需要牺牲自身。"
+use_event = "condenser-0-black-hole"
+
+[[pathways.sequences.abilities]]
+id = "condenser-0-a3"
+name = "基本之力"
+description = "掌控基本之力的权柄：引力、电磁力、强力与弱力皆在其支配之下，聚变、裂变、引力与射线的力量由此归于本源。"
+kinds = ["检定修正"]
+check_bonus = { "研究" = 24 }
+permissions = ["致密者：基本之力"]
+spirituality_cost = 60
+cooldown_days = 3
+limits = ""
+
+[[formulas]]
+id = "condenser-9"
+pathway = "condenser"
+sequence = 9
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向超星主宰祈求天文爱好者层级的力量。尊名：群星的主宰，沉重和致密的象征，基本之力的掌控者，无垠星空的律法。专属祭品、用量和授予仪式原著未载，按设计第十八篇使用通用祈祷结算；材料为空。"
+
+[[formulas]]
+id = "condenser-8"
+pathway = "condenser"
+sequence = 8
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向超星主宰祈求拜星人层级的力量。尊名：群星的主宰，沉重和致密的象征，基本之力的掌控者，无垠星空的律法。专属祭品、用量和授予仪式原著未载，按设计第十八篇使用通用祈祷结算；材料为空。"
+
+[[formulas]]
+id = "condenser-7"
+pathway = "condenser"
+sequence = 7
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向超星主宰祈求祭星师层级的力量。尊名：群星的主宰，沉重和致密的象征，基本之力的掌控者，无垠星空的律法。专属祭品、用量和授予仪式原著未载，按设计第十八篇使用通用祈祷结算；材料为空。"
+
+[[formulas]]
+id = "condenser-6"
+pathway = "condenser"
+sequence = 6
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向超星主宰祈求领航员层级的力量。尊名：群星的主宰，沉重和致密的象征，基本之力的掌控者，无垠星空的律法。专属祭品、用量和授予仪式原著未载，按设计第十八篇使用通用祈祷结算；材料为空。"
+
+[[formulas]]
+id = "condenser-5"
+pathway = "condenser"
+sequence = 5
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向超星主宰祈求潮汐学者层级的力量。尊名：群星的主宰，沉重和致密的象征，基本之力的掌控者，无垠星空的律法。专属祭品、用量和授予仪式原著未载，按设计第十八篇使用通用祈祷结算；材料为空。"
+
+[[formulas]]
+id = "condenser-4"
+pathway = "condenser"
+sequence = 4
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向超星主宰祈求沉重者层级的力量。尊名：群星的主宰，沉重和致密的象征，基本之力的掌控者，无垠星空的律法。专属祭品、用量和授予仪式原著未载，按设计第十八篇使用通用祈祷结算；材料为空。"
+
+[[formulas]]
+id = "condenser-3"
+pathway = "condenser"
+sequence = 3
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向超星主宰祈求牧星人层级的力量。尊名：群星的主宰，沉重和致密的象征，基本之力的掌控者，无垠星空的律法。专属祭品、用量和授予仪式原著未载，按设计第十八篇使用通用祈祷结算；材料为空。"
+
+[[formulas]]
+id = "condenser-2"
+pathway = "condenser"
+sequence = 2
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向超星主宰祈求璀璨天使层级的力量。尊名：群星的主宰，沉重和致密的象征，基本之力的掌控者，无垠星空的律法。专属祭品、用量和授予仪式原著未载，按设计第十八篇使用通用祈祷结算；材料为空。"
+
+[[formulas]]
+id = "condenser-1"
+pathway = "condenser"
+sequence = 1
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向超星主宰祈求星之巨龙层级的力量。尊名：群星的主宰，沉重和致密的象征，基本之力的掌控者，无垠星空的律法。专属祭品、用量和授予仪式原著未载，按设计第十八篇使用通用祈祷结算；材料为空。每条途径序列一恩赐最多两份。"
+
+[[formulas]]
+id = "condenser-0"
+pathway = "condenser"
+sequence = 0
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "黑市交易", "target" = "backlund" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "向超星主宰祈求致密者层级的力量。尊名：群星的主宰，沉重和致密的象征，基本之力的掌控者，无垠星空的律法。专属祭品、用量和授予仪式原著未载，按设计第十八篇使用通用祈祷结算；材料为空。本层短暂授予，结束后回落原层级。"
+
+[[compatibilities]]
+a = "condenser"
+b = "sun"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容关系表（作者超星主宰帖问答第29问；暴君另见《宿命之环》第1164章）：太阳、暴君、灾祸组、知识组、秩序组（失序者组）。此处按现存途径逐项展开。"
+
+[[compatibilities]]
+a = "condenser"
+b = "tyrant"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容关系表（作者超星主宰帖问答第29问；暴君另见《宿命之环》第1164章）：太阳、暴君、灾祸组、知识组、秩序组（失序者组）。此处按现存途径逐项展开。"
+
+[[compatibilities]]
+a = "condenser"
+b = "demoness"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容关系表（作者超星主宰帖问答第29问；暴君另见《宿命之环》第1164章）：太阳、暴君、灾祸组、知识组、秩序组（失序者组）。此处按现存途径逐项展开。"
+
+[[compatibilities]]
+a = "condenser"
+b = "red-priest"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容关系表（作者超星主宰帖问答第29问；暴君另见《宿命之环》第1164章）：太阳、暴君、灾祸组、知识组、秩序组（失序者组）。此处按现存途径逐项展开。"
+
+[[compatibilities]]
+a = "condenser"
+b = "hermit"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容关系表（作者超星主宰帖问答第29问；暴君另见《宿命之环》第1164章）：太阳、暴君、灾祸组、知识组、秩序组（失序者组）。此处按现存途径逐项展开。"
+
+[[compatibilities]]
+a = "condenser"
+b = "paragon"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容关系表（作者超星主宰帖问答第29问；暴君另见《宿命之环》第1164章）：太阳、暴君、灾祸组、知识组、秩序组（失序者组）。此处按现存途径逐项展开。"
+
+[[compatibilities]]
+a = "condenser"
+b = "black-emperor"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容关系表（作者超星主宰帖问答第29问；暴君另见《宿命之环》第1164章）：太阳、暴君、灾祸组、知识组、秩序组（失序者组）。此处按现存途径逐项展开。"
+
+[[compatibilities]]
+a = "condenser"
+b = "justiciar"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容关系表（作者超星主宰帖问答第29问；暴君另见《宿命之环》第1164章）：太阳、暴君、灾祸组、知识组、秩序组（失序者组）。此处按现存途径逐项展开。"
+
+[[compatibilities]]
+a = "condenser"
+b = "tail-devourer"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。吞尾者高序列向外转出另有分离风险。"
+
+# 设计第十八篇还确认致密者与尘世之眼兼容；当前仓库尚未登记 sublunary-eye。
+# 本次仅新建 condenser.toml，先保留完整条目供该体系登记时启用，避免悬空引用：
+# [[compatibilities]]
+# a = "condenser"
+# b = "sublunary-eye"
+# relation = "资料支持兼容"
+# note = "设计第十八篇兼容关系表：致密者与尘世之眼兼容。"
+# 月亮与黑暗的联系已知，兼容性原著未载，故不写兼容条目。
+
+
+[[events]]
+id = "condenser-9-p1"
+title = "屋顶上的错位星点"
+text = "一名船主花钱请你辨认航行前的天象。屋顶的望远镜被人动过，镜中一颗星的方位与肉眼所见不合；船主催你给出吉利结论，愿多付钱买一个立刻起航的理由。"
+category = "实践"
+pathway = "condenser"
+sequence = 9
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 9, "abilities_all" = ["致密者层级：9"], "none_of" = [{ "abilities_any" = ["致密者层级：8"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "换位置核对星点，辨认器械和实际天空的差异，给出自己的判断"
+cost = { "spirituality" = 3 }
+risk = "屋顶湿滑，镜筒接缝上留着刚擦过的指印。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 39 }
+facts = [{ "tags" = ["观察", "确认自我"], "cluster" = "condenser-9-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["condenser-9-践行"] }]
+success = { "text" = "你找出镜片偏移，以实际星位改正了判断。船主付清报酬；你记得这次抬头是为了回答一个具体问题，仍感到那片黑暗在诱你看得更久。", "effects" = [{ "stats" = { "现金" = 60 }, "pollution" = { "超星主宰" = 1 } }] }
+failure = { "text" = "你在湿瓦上失足，镜筒撞破额头。船主收回报酬，等候起航的人把耽搁怪到你身上。", "effects" = [{ "stats" = { "生命" = -8, "灵性" = -1, "失控负荷" = 130, "现金" = -12 }, "pollution" = { "超星主宰" = 2 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "顺着船主的心意解释星点，收取加倍的吉兆钱"
+cost = { "spirituality" = 2 }
+risk = "船主让水手当场复述你的保证。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 32 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "condenser-9-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["condenser-9-沉入"] }]
+success = { "text" = "你用确知的星象知识包装一个讨喜的结论，很快收到了双份报酬。被众人信任的轻松压过了疑虑，你越来越想让自己的话也像群星一样不可置疑。", "effects" = [{ "stats" = { "失控负荷" = 160, "沉溺" = 6, "人性" = -2, "现金" = 192 }, "pollution" = { "超星主宰" = 3 }, "heat" = 5 }] }
+failure = { "text" = "一名老水手指出了矛盾，船主夺回钱袋并把你推下梯子；谎话和你秘密观星的习惯一起传开。", "effects" = [{ "stats" = { "生命" = -14, "失控负荷" = 230, "沉溺" = 8, "现金" = -48 }, "pollution" = { "超星主宰" = 3 }, "heat" = 9 }] }
+
+[[events]]
+id = "condenser-9-p2"
+title = "被涂改的天象记录"
+text = "旧书摊夹着一页观星记录，几行墨迹让你初步的真实感知隐隐不适。摊主愿付鉴别费，另一名买家则出更高价要求你当众读出涂层下的全部内容。"
+category = "实践"
+pathway = "condenser"
+sequence = 9
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 9, "abilities_all" = ["致密者层级：9"], "none_of" = [{ "abilities_any" = ["致密者层级：8"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "围绕墨迹和天象的矛盾作鉴别，保留自己检查这页纸的理由"
+cost = { "spirituality" = 4 }
+risk = "涂层下的一处笔画让眼角不断抽动。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 41 }
+facts = [{ "tags" = ["验证", "确认自我"], "cluster" = "condenser-9-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["condenser-9-践行"] }]
+success = { "text" = "你辨清被改动的观测方向，让摊主停止按假记录收货，拿到了鉴别费。原纸中的隐秘仍令你心痒，你把想窥看的冲动与已经看见的事实分开。", "effects" = [{ "stats" = { "现金" = 72 }, "pollution" = { "超星主宰" = 1 } }] }
+failure = { "text" = "涂层中的异常攫住了注意力，你突然呕吐，几滴血污了书页。摊主扣下费用赔纸，买家记住了你的反应。", "effects" = [{ "stats" = { "生命" = -10, "灵性" = -1, "失控负荷" = 150, "现金" = -24 }, "pollution" = { "超星主宰" = 2 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "接受买家的高价，把感知全压向涂层后的隐秘"
+cost = { "spirituality" = 2 }
+risk = "买家自己戴着手套，却催你把纸贴近眼睛。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 34 }
+facts = [{ "tags" = ["窥秘"], "cluster" = "condenser-9-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["condenser-9-沉入"] }]
+success = { "text" = "你读出了足以让买家满意的线索，换来厚实的钱袋。夜里闭眼时那些笔画仍在闪烁，你开始觉得连自己的痛苦也只是值得继续观察的现象。", "effects" = [{ "stats" = { "失控负荷" = 160, "沉溺" = 6, "人性" = -2, "现金" = 216 }, "pollution" = { "超星主宰" = 3 }, "heat" = 6 }] }
+failure = { "text" = "最后一个笔画像从眼底刻入脑中，你痛得撕破纸页。买家拒付钱，摊主又索走赔偿，危险知识已留在你的记忆里。", "effects" = [{ "stats" = { "生命" = -17, "失控负荷" = 230, "沉溺" = 8, "现金" = -60 }, "pollution" = { "超星主宰" = 3 }, "heat" = 10 }] }
+
+[[events]]
+id = "condenser-9-p3"
+title = "晨钟以前"
+text = "一个观星者在郊外受伤，委托你把他和记录送回城，答应支付报酬。天边正出现少见的景象，你强化后的体力足以背人赶路，也足以支撑整夜追看。伤者说身后的树林里一直有脚步声；另有买家悬赏这次罕见天象的可靠见闻。"
+category = "实践"
+pathway = "condenser"
+sequence = 9
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 9, "abilities_all" = ["致密者层级：9"], "none_of" = [{ "abilities_any" = ["致密者层级：8"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "背起伤者，沿路以星位核对方向，在晨钟前返回有人烟的道路"
+cost = { "spirituality" = 5 }
+risk = "树林里的脚步停在你停下的同一刻。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 43 }
+facts = [{ "tags" = ["观察", "确认自我"], "cluster" = "condenser-9-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["condenser-9-践行"] }]
+success = { "text" = "你背着伤者穿过岔路，将星空认知落实到每次转向，赶上了早行的货车。报酬落袋时你仍想回头，却记得今晚首先是来接一个人的。", "effects" = [{ "stats" = { "现金" = 84 }, "pollution" = { "超星主宰" = 1 } }] }
+failure = { "text" = "你错估了脚步的方向，被尾随者截住打伤，伤者的钱也被抢走。你靠强健体魄拖着他脱身，天边的景象已经消退。", "effects" = [{ "stats" = { "生命" = -12, "灵性" = -1, "失控负荷" = 170, "现金" = -36 }, "pollution" = { "超星主宰" = 2 }, "heat" = 7 }] }
+
+[[events.choices]]
+text = "让伤者留在路旁，以窥看罕见星象换取买家的额外赏金"
+cost = { "spirituality" = 2 }
+risk = "伤者的呼吸渐弱，星光却让你忘记了饥饿。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 36 }
+facts = [{ "tags" = ["窥秘"], "cluster" = "condenser-9-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["condenser-9-沉入"] }]
+success = { "text" = "你捕捉到罕见变化，转卖见闻所得超过原定报酬。等你回去，伤者已被路人带走；你首先惋惜的竟是少看了一刻天空。", "effects" = [{ "stats" = { "失控负荷" = 160, "沉溺" = 6, "人性" = -2, "现金" = 240 }, "pollution" = { "超星主宰" = 3 }, "heat" = 7 }] }
+failure = { "text" = "窥视让你忘记了脚下沟壑，跌伤后记录散落泥中；伤者和赏金都失去踪影，只剩那种催你继续抬头的冷漠。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 230, "沉溺" = 8, "现金" = -72 }, "pollution" = { "超星主宰" = 3 }, "heat" = 11 }] }
+
+[[events]]
+id = "condenser-8-p1"
+title = "闭仓的预兆"
+text = "一名货主请你解读出货前得到的不祥感。群星之语隐约把危险指向仓门和人群，却没有替你安排怎样行动；货主愿为一句保证加价，好让已经交钱的买主安心。"
+category = "实践"
+pathway = "condenser"
+sequence = 8
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 8, "abilities_all" = ["致密者层级：8"], "none_of" = [{ "abilities_any" = ["致密者层级：7"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "解释星语所指的交汇处，陪货主调整交接并承担判断"
+cost = { "spirituality" = 7 }
+risk = "仓门外挤满了等候者，门梁正发出细微响声。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 45 }
+facts = [{ "tags" = ["解释预兆", "确认自我"], "cluster" = "condenser-8-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["condenser-8-践行"] }]
+success = { "text" = "你将启示落实到交接位置，货物转移时发现门梁开裂。货主付了酬劳，你却察觉自己解释人的安危时越来越像在转述一幅无关自身的星图。", "effects" = [{ "stats" = { "现金" = 96 }, "pollution" = { "超星主宰" = 1 } }] }
+failure = { "text" = "你把启示所指的方向看反，被倒下的货架擦伤。交接中断，货主收回报酬，现场的争吵引来了巡查。", "effects" = [{ "stats" = { "生命" = -11, "灵性" = -3, "失控负荷" = 175, "现金" = -12 }, "pollution" = { "超星主宰" = 2 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "把不完整的启示说成安全保证，先收加价的钱"
+cost = { "spirituality" = 4 }
+risk = "买主们正据你的话把更多人叫进仓房。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 38 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "condenser-8-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["condenser-8-沉入"] }]
+success = { "text" = "交接暂时顺利，你拿到额外酬劳，并把侥幸解释成群星对自己的偏爱。下次有人犹豫时，你已经想替星语说得更满。", "effects" = [{ "stats" = { "失控负荷" = 195, "沉溺" = 6, "人性" = -2, "现金" = 264 }, "pollution" = { "超星主宰" = 3 }, "heat" = 5 }] }
+failure = { "text" = "仓梁在你保证后断裂，人群踩翻你并夺走报酬；你的尊名祈祷习惯也成为盘问内容。", "effects" = [{ "stats" = { "生命" = -17, "失控负荷" = 280, "沉溺" = 8, "现金" = -48 }, "pollution" = { "超星主宰" = 3 }, "heat" = 10 }] }
+
+[[events]]
+id = "condenser-8-p2"
+title = "失踪者的两个方向"
+text = "一位家属请你从群星之语中找失踪者的去向。你听见相互缠绕的两处预兆，家属却只盼你说出他愿意相信的那条路，甚至拿出了最后一份积蓄。"
+category = "实践"
+pathway = "condenser"
+sequence = 8
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 8, "abilities_all" = ["致密者层级：8"], "none_of" = [{ "abilities_any" = ["致密者层级：7"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "把两处预兆与最后见闻对照，选定搜寻方向并亲自同行"
+cost = { "spirituality" = 8 }
+risk = "预兆里反复出现的流水声，巷尾也听得见。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 47 }
+facts = [{ "tags" = ["解释预兆", "确认自我"], "cluster" = "condenser-8-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["condenser-8-践行"] }]
+success = { "text" = "你解释出预兆与近处水道的联系，找到了被人扣住的失踪者。家属付清约定的酬劳，你仍保留最初听见两种可能时的犹疑，察觉祂正诱你忘掉它。", "effects" = [{ "stats" = { "现金" = 108 }, "pollution" = { "超星主宰" = 1 } }] }
+failure = { "text" = "你误读了星语，闯进看守者布置的死巷，被打伤搜身。家属的搜寻又耽搁了一夜，你的面容留在了巡查记录中。", "effects" = [{ "stats" = { "生命" = -13, "灵性" = -3, "失控负荷" = 195, "现金" = -24 }, "pollution" = { "超星主宰" = 2 }, "heat" = 7 }] }
+
+[[events.choices]]
+text = "以星语为名教唆家属自行闯入嫌疑人的住所，收下全部积蓄"
+cost = { "spirituality" = 4 }
+risk = "家属攥着短刀，正等待你说出肯定的答案。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["教唆"], "cluster" = "condenser-8-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["condenser-8-沉入"] }]
+success = { "text" = "家属依言冲去，迫使嫌疑人交代，你省掉了亲自涉险的工夫并收下钱。把选择推给启示之后，赐予者的口吻越来越容易从你嘴里出现。", "effects" = [{ "stats" = { "失控负荷" = 195, "沉溺" = 6, "人性" = -2, "现金" = 288 }, "pollution" = { "超星主宰" = 3 }, "heat" = 6 }] }
+failure = { "text" = "家属闯错了门，把你的指引供给官方；搜寻款被追回，你作为邪教占卜者受到追查。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 280, "沉溺" = 8, "现金" = -60 }, "pollution" = { "超星主宰" = 3 }, "heat" = 11 }] }
+
+[[events]]
+id = "condenser-8-p3"
+title = "星光里的答复"
+text = "一个黑市中间人请你解释交易前的星语，报酬够付数日房租。你刚得到与今晚交接有关的启示，心里却浮起继续追问自己一生命运的冲动，仿佛下一句话就能免除今后的犹豫。"
+category = "实践"
+pathway = "condenser"
+sequence = 8
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 8, "abilities_all" = ["致密者层级：8"], "none_of" = [{ "abilities_any" = ["致密者层级：7"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "只把已听见的启示落实到今晚交接，自己决定是否赴约"
+cost = { "spirituality" = 9 }
+risk = "星语再次响起时，连自己的名字也显得陌生。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 49 }
+facts = [{ "tags" = ["解释预兆", "确认自我"], "cluster" = "condenser-8-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["condenser-8-践行"] }]
+success = { "text" = "你认出交易中会突然更换的接头处，带中间人避开伏击，收下报酬。你仍记得改变赴约方式是自己的决定，即使祂的声音越来越像内心独白。", "effects" = [{ "stats" = { "现金" = 120 }, "pollution" = { "超星主宰" = 1 } }] }
+failure = { "text" = "交接处的第二层伏击藏在预兆之外，你被刀划伤才退出来。中间人扣住报酬，星语在疼痛中还不停回响。", "effects" = [{ "stats" = { "生命" = -15, "灵性" = -3, "失控负荷" = 215, "现金" = -36 }, "pollution" = { "超星主宰" = 2 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "顺着星语追问更远的命运，把额外启示高价卖给中间人"
+cost = { "spirituality" = 4 }
+risk = "每次想停下，脑中都会先出现更诱人的下一问。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 42 }
+facts = [{ "tags" = ["窥秘"], "cluster" = "condenser-8-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["condenser-8-沉入"] }]
+success = { "text" = "你带回更多能让交易获利的启示，中间人加付了钱。当天吃什么、见谁，你却已开始等待群星替你选择。", "effects" = [{ "stats" = { "失控负荷" = 195, "沉溺" = 6, "人性" = -2, "现金" = 312 }, "pollution" = { "超星主宰" = 3 }, "heat" = 7 }] }
+failure = { "text" = "密集的启示挤掉了原有记忆，你在交接现场失神，被抢去钱财；恢复意识后，连自己何时到场都难以回想。", "effects" = [{ "stats" = { "生命" = -23, "失控负荷" = 280, "沉溺" = 8, "现金" = -72 }, "pollution" = { "超星主宰" = 3 }, "heat" = 12 }] }
+
+[[events]]
+id = "condenser-7-p1"
+title = "铁门后的追击"
+text = "一名逃出囚禁的工人请你挡住追兵，酬劳藏在他贴身的钱袋里。狭窄通道尽头是一道铁门，追兵的靴底踩得地板震响；重力失常和电磁吸引都能改变这场追逐。"
+category = "实践"
+pathway = "condenser"
+sequence = 7
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 7, "abilities_all" = ["致密者层级：7"], "none_of" = [{ "abilities_any" = ["致密者层级：6"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "改变门前重力并吸合铁门，为工人留出逃生间隔"
+cost = { "spirituality" = 12 }
+risk = "铁门的铰链已经松动，墙后还有急促的脚步。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 51 }
+facts = [{ "tags" = ["布置陷阱", "确认自我"], "cluster" = "condenser-7-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["condenser-7-践行"] }]
+success = { "text" = "追兵的步伐被异常重力打乱，铁门在电磁吸引下猛然合拢。你收了救命钱，也记得自己留下的是一个逃跑间隔，克制住让所有人一直跪下的快意。", "effects" = [{ "stats" = { "现金" = 180 }, "pollution" = { "超星主宰" = 1 } }] }
+failure = { "text" = "铰链先于追兵倒下，飞出的铁片割伤你。工人趁乱逃走，钱袋被追兵夺去，你的异能暴露在整条通道里。", "effects" = [{ "stats" = { "生命" = -15, "灵性" = -4, "失控负荷" = 220, "现金" = -12 }, "pollution" = { "超星主宰" = 2 }, "heat" = 7 }] }
+
+[[events.choices]]
+text = "持续压住追兵，逼他们交出随身钱财再放行"
+cost = { "spirituality" = 8 }
+risk = "有人已经跪倒，另一人却把手伸向贴身口袋。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 44 }
+facts = [{ "tags" = ["威慑"], "cluster" = "condenser-7-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["condenser-7-沉入"] }]
+success = { "text" = "你迫使追兵把钱丢在地上，所得远超工人的报酬。所有头颅低垂的景象令你满足，力量中那份要求万物屈从的意志愈发亲切。", "effects" = [{ "stats" = { "失控负荷" = 230, "沉溺" = 7, "人性" = -2, "现金" = 432 }, "pollution" = { "超星主宰" = 3 }, "heat" = 5 }] }
+failure = { "text" = "对方藏着的枪在压迫中开火，你中弹跌退，铁门也失去控制；他们带着你的外貌和异常力量的消息离开。", "effects" = [{ "stats" = { "生命" = -21, "失控负荷" = 330, "沉溺" = 8, "现金" = -48 }, "pollution" = { "超星主宰" = 3 }, "heat" = 11 }] }
+
+[[events]]
+id = "condenser-7-p2"
+title = "没有出口的院子"
+text = "你受雇从被人监视的院中带出一名证人。守卫不断换岗，夜空却提供了引力透镜幻术可利用的场面。雇主催你快走，旁边的账房也放着一笔轻易可取的现款。"
+category = "实践"
+pathway = "condenser"
+sequence = 7
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 7, "abilities_all" = ["致密者层级：7"], "none_of" = [{ "abilities_any" = ["致密者层级：6"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "铺开虚无星空遮蔽错开的视线，按约把证人带出去"
+cost = { "spirituality" = 13 }
+risk = "守卫在每次星光变形时都转头望向同一处。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 53 }
+facts = [{ "tags" = ["伪装", "确认自我"], "cluster" = "condenser-7-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["condenser-7-践行"] }]
+success = { "text" = "幻出的星空让院落的远近错置，你沿守卫视线间的空当带出证人。拿到酬劳后你撤去幻象，记得自己是在借星空藏人，而非让整个院子永远归于祂。", "effects" = [{ "stats" = { "现金" = 192 }, "pollution" = { "超星主宰" = 1 } }] }
+failure = { "text" = "一名守卫识破近处星光的重影，枪声穿过幻象。你负伤越墙，证人被迫另找藏身处，雇主的款项也失了着落。", "effects" = [{ "stats" = { "生命" = -17, "灵性" = -4, "失控负荷" = 240, "现金" = -24 }, "pollution" = { "超星主宰" = 2 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "用幻术把所有人引向假出口，趁混乱窃取账房现款"
+cost = { "spirituality" = 8 }
+risk = "账房内的油灯旁搁着一支上膛的枪。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 46 }
+facts = [{ "tags" = ["窃取"], "cluster" = "condenser-7-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["condenser-7-沉入"] }]
+success = { "text" = "众人挤向幻出的道路，你带着现款翻墙离开。真正的证人仍在院里，而你开始把他也当成星空布景中可以挪动的一点。", "effects" = [{ "stats" = { "失控负荷" = 230, "沉溺" = 7, "人性" = -2, "现金" = 456 }, "pollution" = { "超星主宰" = 3 }, "heat" = 6 }] }
+failure = { "text" = "账房的人向星光最集中的位置连开几枪，你受伤落空，院中众人终于知道是你操纵了幻景。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 330, "沉溺" = 8, "现金" = -60 }, "pollution" = { "超星主宰" = 3 }, "heat" = 12 }] }
+
+[[events]]
+id = "condenser-7-p3"
+title = "病弱的持刀者"
+text = "一名被追债的人愿付钱请你救出被挟持的亲属。持刀者紧贴人质，衰弱射线能让他的手臂失去力量，旁观者则不断逼近，想看传闻中的祭星师显灵。"
+category = "实践"
+pathway = "condenser"
+sequence = 7
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 7, "abilities_all" = ["致密者层级：7"], "none_of" = [{ "abilities_any" = ["致密者层级：6"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "控制衰弱射线的落点，使持刀的手松开，再拉开人质"
+cost = { "spirituality" = 14 }
+risk = "刀尖抵着喉咙，持刀者的呼吸始终贴在人质耳后。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 55 }
+facts = [{ "tags" = ["救援", "确认自我"], "cluster" = "condenser-7-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["condenser-7-践行"] }]
+success = { "text" = "射线擦过持刀者的手臂，他骤然虚弱，刀落在地上。你抢出人质收下报酬，仍记得那双手原先属于一个人，辨认出自己享受衰弱景象的陌生冲动。", "effects" = [{ "stats" = { "现金" = 204 }, "pollution" = { "超星主宰" = 1 } }] }
+failure = { "text" = "人质突然挣扎，射线落点偏移，持刀者趁乱划伤你。救人失败，围观者向巡查报告了异常光线。", "effects" = [{ "stats" = { "生命" = -19, "灵性" = -4, "失控负荷" = 260, "现金" = -36 }, "pollution" = { "超星主宰" = 2 }, "heat" = 9 }] }
+
+[[events.choices]]
+text = "用虚无星空制造多路援兵，谎称所有人都已被射线锁定以逼索赎款"
+cost = { "spirituality" = 8 }
+risk = "人质正分辨哪些脚步是真的，持刀者的刀仍未放下。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 48 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "condenser-7-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["condenser-7-沉入"] }]
+success = { "text" = "幻影与衰弱的威胁一同压住现场，你拿到了比救人酬劳更高的赎款。你发现自己很享受让每个人把恐惧当成群星的回答。", "effects" = [{ "stats" = { "失控负荷" = 230, "沉溺" = 7, "人性" = -2, "现金" = 480 }, "pollution" = { "超星主宰" = 3 }, "heat" = 7 }] }
+failure = { "text" = "持刀者戳破最近的幻影并喊出破绽，混乱中你被刺伤；赎款被抢散，所有人都记住了你的欺诈。", "effects" = [{ "stats" = { "生命" = -27, "失控负荷" = 330, "沉溺" = 8, "现金" = -72 }, "pollution" = { "超星主宰" = 3 }, "heat" = 13 }] }
+
+[[events]]
+id = "condenser-6-p1"
+title = "折回原处的走廊"
+text = "一次搜查让你和受雇保护的人困在空间异常的屋内，越过楼梯却总回到原处。雇主愿付全额报酬，也肯另付钱让你留下别人作探路者。"
+category = "实践"
+pathway = "condenser"
+sequence = 6
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 6, "abilities_all" = ["致密者层级：6"], "none_of" = [{ "abilities_any" = ["致密者层级：5"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "理解走廊间的空间关系，带同行者循真实位置脱身"
+cost = { "spirituality" = 16 }
+risk = "同一扇门后的回声每次都来自不同高度。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 58 }
+facts = [{ "tags" = ["探索", "确认自我"], "cluster" = "condenser-6-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["condenser-6-践行"] }]
+success = { "text" = "你辨出折回中的位置差异，领着同行者离开屋子。酬劳到手，离开前你叫出他们的名字，抵住了把人看成路线标记的冷漠。", "effects" = [{ "stats" = { "现金" = 300 }, "pollution" = { "超星主宰" = 1 } }] }
+failure = { "text" = "你认错了维度交接处，被挤压的门框割伤，同行者被迫原路折返。搜查者追了上来，护送报酬也被扣下。", "effects" = [{ "stats" = { "生命" = -19, "灵性" = -6, "失控负荷" = 265, "现金" = -12 }, "pollution" = { "超星主宰" = 2 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "谎称出口已找到，让同行者先踩出异常边界，自己跟在后面"
+cost = { "spirituality" = 11 }
+risk = "最前面的人正回头等你确认。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 51 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "condenser-6-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["condenser-6-沉入"] }]
+success = { "text" = "他们的跌落替你标出了边界，你迅速找到通路并拿走雇主额外给的钱。你越来越喜欢只对方向负责的轻松。", "effects" = [{ "stats" = { "失控负荷" = 265, "沉溺" = 7, "人性" = -2, "现金" = 672 }, "pollution" = { "超星主宰" = 3 }, "heat" = 5 }] }
+failure = { "text" = "探路者察觉受骗，反将你推向异常楼梯；你负伤逃出，雇主也公开了你的做法。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 380, "沉溺" = 8, "现金" = -48 }, "pollution" = { "超星主宰" = 3 }, "heat" = 12 }] }
+
+[[events]]
+id = "condenser-6-p2"
+title = "敲在另一侧的声音"
+text = "一群人被困在坍塌的库房里，出口又被索要赎金的匪徒占住，他们愿意凑钱求救。你感知到一个外星生物能够协助搬开障碍，空间另一侧的回应却也显露饥饿和急切。"
+category = "实践"
+pathway = "condenser"
+sequence = 6
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 6, "abilities_all" = ["致密者层级：6"], "none_of" = [{ "abilities_any" = ["致密者层级：5"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "以引路建立接触，围绕搬开障碍与来客达成协助"
+cost = { "spirituality" = 17 }
+risk = "另一侧的敲击始终贴着有人呼吸的位置。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["协商", "确认自我"], "cluster" = "condenser-6-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["condenser-6-践行"] }]
+success = { "text" = "来客在指引下进入，协助移走了堵门的重物。你领众人离开，拿到凑出的报酬，仍记得自己要救谁，而非只想见更遥远的生物。", "effects" = [{ "stats" = { "现金" = 312 }, "pollution" = { "超星主宰" = 1 } }] }
+failure = { "text" = "来客把你的指引误作接近人群的邀请，挥动肢体击伤你。救援被迫中断，库房内的惊叫引来官方盘查。", "effects" = [{ "stats" = { "生命" = -21, "灵性" = -6, "失控负荷" = 285, "现金" = -24 }, "pollution" = { "超星主宰" = 2 }, "heat" = 9 }] }
+
+[[events.choices]]
+text = "教唆来客袭击占库的匪徒，让它自行取食，换取更快的援助"
+cost = { "spirituality" = 11 }
+risk = "回应中的饥饿正随着你提及的人数增强。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 53 }
+facts = [{ "tags" = ["教唆"], "cluster" = "condenser-6-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["condenser-6-沉入"] }]
+success = { "text" = "来客扑向匪徒，挡路者迅速溃逃，你取得库中的财物。那份借陌生生命替自己解决麻烦的快意，让祂的意志更像你自己的判断。", "effects" = [{ "stats" = { "失控负荷" = 265, "沉溺" = 7, "人性" = -2, "现金" = 696 }, "pollution" = { "超星主宰" = 3 }, "heat" = 6 }] }
+failure = { "text" = "来客追逐最近的生命，你也成了目标；重击之后只能带伤逃跑，异常生物的入侵被算到你的头上。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 380, "沉溺" = 8, "现金" = -60 }, "pollution" = { "超星主宰" = 3 }, "heat" = 13 }] }
+
+[[events]]
+id = "condenser-6-p3"
+title = "岔口的雇佣约定"
+text = "你答应带一队搬运者通过遭袭的巷区，报酬按抵达人数支付。伏击者占住正路，另一个雇主愿给更高价，只要你把原队伍留作吸引火力的目标。"
+category = "实践"
+pathway = "condenser"
+sequence = 6
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 6, "abilities_all" = ["致密者层级：6"], "none_of" = [{ "abilities_any" = ["致密者层级：5"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "用空间认知安排队伍转向，以射线压住伏击点"
+cost = { "spirituality" = 18 }
+risk = "巷角反光里出现两处枪口，队尾尚未走过门洞。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 62 }
+facts = [{ "tags" = ["指挥", "确认自我"], "cluster" = "condenser-6-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["condenser-6-践行"] }]
+success = { "text" = "射线逼退一处伏击者，你按空间位置把队伍分段领过岔口。结清报酬时，你记得这条路承载着出发时的约定。", "effects" = [{ "stats" = { "现金" = 324 }, "pollution" = { "超星主宰" = 1 } }] }
+failure = { "text" = "第二处枪口打断你的指挥，你被击伤，部分货物丢在巷里。队伍被迫解散，损失抵掉了护送费。", "effects" = [{ "stats" = { "生命" = -23, "灵性" = -6, "失控负荷" = 305, "现金" = -36 }, "pollution" = { "超星主宰" = 2 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "接受新雇主的价钱，抛下原队伍从较近的侧巷走"
+cost = { "spirituality" = 11 }
+risk = "旧队伍仍以为你停步是在等他们跟上。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 55 }
+facts = [{ "tags" = ["违约"], "cluster" = "condenser-6-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["condenser-6-沉入"] }]
+success = { "text" = "旧队伍吸引了伏击者，你迅速抵达新雇主身边并收下高价。领航在你心里逐渐只剩抵达，谁被留在来路已变得模糊。", "effects" = [{ "stats" = { "失控负荷" = 265, "沉溺" = 7, "人性" = -2, "现金" = 720 }, "pollution" = { "超星主宰" = 3 }, "heat" = 7 }] }
+failure = { "text" = "搬运者发现被弃后把伏击者引向侧巷，你在交火中负伤；新雇主拒付钱，旧约的背弃也传开了。", "effects" = [{ "stats" = { "生命" = -31, "失控负荷" = 380, "沉溺" = 8, "现金" = -72 }, "pollution" = { "超星主宰" = 3 }, "heat" = 14 }] }
+
+[[events]]
+id = "condenser-5-p1"
+title = "闸门前的涨落"
+text = "水闸损坏，一批装着生计货物的小船被涌流挤向石岸。船主们凑钱请你用引力造出可通行的潮差，岸上的买家却愿为一场使同行货物报废的浪头加价。"
+category = "实践"
+pathway = "condenser"
+sequence = 5
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 5, "abilities_all" = ["致密者层级：5"], "none_of" = [{ "abilities_any" = ["致密者层级：4"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "研究水流回返的位置，以引力分开浪峰和船队"
+cost = { "spirituality" = 20 }
+risk = "退水正把缆绳拉得笔直，下一股涌流已经抵达。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 66 }
+facts = [{ "tags" = ["研究", "确认自我"], "cluster" = "condenser-5-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["condenser-5-践行"] }]
+success = { "text" = "你改变涨落的时机，使船只逐一通过闸口。船主们交付酬劳，水流退去时，你仍记得每次施力对应哪艘船。", "effects" = [{ "stats" = { "现金" = 480 }, "pollution" = { "超星主宰" = 1 } }] }
+failure = { "text" = "引力作用的回流叠在一起，你被浪头打向石岸。货物漂散，船主们扣下报酬，目击者把异常潮汐报给巡查。", "effects" = [{ "stats" = { "生命" = -24, "灵性" = -7, "失控负荷" = 310, "现金" = -12 }, "pollution" = { "超星主宰" = 2 }, "heat" = 9 }] }
+
+[[events.choices]]
+text = "接受买家的加价，掀浪毁掉竞争者的货物"
+cost = { "spirituality" = 14 }
+risk = "几艘船的缆绳已经绷到极限。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 59 }
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "condenser-5-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["condenser-5-沉入"] }]
+success = { "text" = "浪头一举打碎了对方的货船，买家兑现价钱。你开始把人的叫喊听作浪花的一部分，享受万物被同一节奏带走。", "effects" = [{ "stats" = { "失控负荷" = 300, "沉溺" = 8, "人性" = -2, "现金" = 1032 }, "pollution" = { "超星主宰" = 3 }, "heat" = 5 }] }
+failure = { "text" = "反卷的巨浪把你也拍进碎木中，买家趁乱逃走；活下来的船工记住了谁抬手改变了水面。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 430, "沉溺" = 8, "现金" = -48 }, "pollution" = { "超星主宰" = 3 }, "heat" = 13 }] }
+
+[[events]]
+id = "condenser-5-p2"
+title = "半空中的吊箱"
+text = "一只装着货物的吊箱卡在半空，下面的工人被断绳困住。工头请你借引力把箱子移开，债主却要求你先让他签下高额欠据，钱可以分你一半。"
+category = "实践"
+pathway = "condenser"
+sequence = 5
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 5, "abilities_all" = ["致密者层级：5"], "none_of" = [{ "abilities_any" = ["致密者层级：4"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "将引力作用从伤者头顶移向空地，配合地面的拉拽救人"
+cost = { "spirituality" = 21 }
+risk = "吊箱的一侧倾斜，箱缝正在掉出铁件。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 68 }
+facts = [{ "tags" = ["救援", "确认自我"], "cluster" = "condenser-5-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["condenser-5-践行"] }]
+success = { "text" = "箱体改变下落方向，工人被同伴拖出。你收了救援酬劳，分辨出那种想把全场呼吸都纳入自己涨落的冲动。", "effects" = [{ "stats" = { "现金" = 492 }, "pollution" = { "超星主宰" = 1 } }] }
+failure = { "text" = "铁件先于箱体坠下，划破你的肩背。救援迟滞，工头将钱用于医治伤者，围观者开始追问你的身份。", "effects" = [{ "stats" = { "生命" = -26, "灵性" = -7, "失控负荷" = 330, "现金" = -24 }, "pollution" = { "超星主宰" = 2 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "让箱体悬在伤者上方，威逼工头签下欠据后分取佣金"
+cost = { "spirituality" = 14 }
+risk = "工头的手在发抖，断绳还在一根根滑脱。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 61 }
+facts = [{ "tags" = ["威慑"], "cluster" = "condenser-5-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["condenser-5-沉入"] }]
+success = { "text" = "工头签字，你立刻移开箱体并取得佣金。让他在你的引力中等待，比细致救人更让你满足。", "effects" = [{ "stats" = { "失控负荷" = 300, "沉溺" = 8, "人性" = -2, "现金" = 1056 }, "pollution" = { "超星主宰" = 3 }, "heat" = 6 }] }
+failure = { "text" = "一段断绳失去支点，箱体猛然下摆撞伤你；工头撕破欠据，把你与债主一同赶走。", "effects" = [{ "stats" = { "生命" = -33, "失控负荷" = 430, "沉溺" = 8, "现金" = -60 }, "pollution" = { "超星主宰" = 3 }, "heat" = 14 }] }
+
+[[events]]
+id = "condenser-5-p3"
+title = "退潮后的浅滩"
+text = "退潮留下了一只倾侧的商船，船员许诺报酬，请你造出足够浮力的水位。掠夺者已经在远处聚集，你也能先将失去守卫的货箱牵向自己。"
+category = "实践"
+pathway = "condenser"
+sequence = 5
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 5, "abilities_all" = ["致密者层级：5"], "none_of" = [{ "abilities_any" = ["致密者层级：4"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "安排船员随潮起锚，控制引力让船体越过浅滩"
+cost = { "spirituality" = 22 }
+risk = "船底传来木板摩擦声，远处的火把正在靠拢。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 70 }
+facts = [{ "tags" = ["谋划", "确认自我"], "cluster" = "condenser-5-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["condenser-5-践行"] }]
+success = { "text" = "你把引力变化与起锚时机接合，船体从泥沙中浮起并驶离。报酬随小艇送回，你记得自己只是借一次涨落完成了这次安排。", "effects" = [{ "stats" = { "现金" = 504 }, "pollution" = { "超星主宰" = 1 } }] }
+failure = { "text" = "水位抬起时船体失衡，桅杆倒下击伤你；掠夺者乘隙逼近，船员把报酬改作赎金。", "effects" = [{ "stats" = { "生命" = -28, "灵性" = -7, "失控负荷" = 350, "现金" = -36 }, "pollution" = { "超星主宰" = 2 }, "heat" = 11 }] }
+
+[[events.choices]]
+text = "先把贵重货箱牵上岸据为己有，让船员自行争取脱浅"
+cost = { "spirituality" = 14 }
+risk = "货箱后方的绳索连着仍有人值守的船舷。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 63 }
+facts = [{ "tags" = ["窃取"], "cluster" = "condenser-5-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["condenser-5-沉入"] }]
+success = { "text" = "你用引力夺走货物，转手所得比报酬丰厚。潮汐成了随时可替你收取东西的手，别人的返航渐渐无足轻重。", "effects" = [{ "stats" = { "失控负荷" = 300, "沉溺" = 8, "人性" = -2, "现金" = 1080 }, "pollution" = { "超星主宰" = 3 }, "heat" = 7 }] }
+failure = { "text" = "货箱牵动船索，沉重的木架反砸过来。你受伤丢货，船员和掠夺者都开始搜寻施力者。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 430, "沉溺" = 8, "现金" = -72 }, "pollution" = { "超星主宰" = 3 }, "heat" = 15 }] }
+
+[[events]]
+id = "condenser-4-p1"
+title = "倒塌街面的重心"
+text = "炮击使一片街面断裂，逃难者需要有人替他们挡住落石。你能成为重力源，把数百米内的碎物拉来；持械者趁机要求你让整个街区跪地换取粮食。"
+category = "实践"
+pathway = "condenser"
+sequence = 4
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 4, "abilities_all" = ["致密者层级：4"], "none_of" = [{ "abilities_any" = ["致密者层级：3"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "移到无人的断墙前，以自身为重力源牵来落石，为逃难者留下通路"
+cost = { "spirituality" = 26 }
+risk = "近处碎石开始移动，远处仍有载人的车没有停稳。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 74 }
+facts = [{ "tags" = ["守护", "确认自我"], "cluster" = "condenser-4-p1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["condenser-4-践行"] }]
+success = { "text" = "落石被你的引力牵离通路，高密度躯体承受残余撞击。人们得以穿过废墟，你收下他们凑出的报酬，记得自己选择承受这份重量的缘由。", "effects" = [{ "stats" = { "现金" = 960 }, "pollution" = { "超星主宰" = 2 } }] }
+failure = { "text" = "一辆马车也被牵入，迫使你骤然转移引力。失衡的引力将碎石加速撞向你的躯体，留下真实创伤；逃难者四散，街区把异常坍塌也记到你身上。", "effects" = [{ "stats" = { "生命" = -35, "灵性" = -9, "失控负荷" = 355 }, "pollution" = { "超星主宰" = 4 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "把沉重施加给整片街面，迫使持械者与难民一同服从你"
+cost = { "spirituality" = 18 }
+risk = "最靠近的人已经撑不住膝盖，粮车却还在后退。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 67 }
+facts = [{ "tags" = ["征服"], "cluster" = "condenser-4-p1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["condenser-4-沉入"] }]
+success = { "text" = "全场被压低，你夺得粮车并收走现款。把所有人纳入自己的重心如此快捷，个体的分量在你眼里越来越轻。", "effects" = [{ "stats" = { "失控负荷" = 335, "沉溺" = 8, "人性" = -2, "现金" = 1992 }, "pollution" = { "超星主宰" = 5 }, "heat" = 5 }] }
+failure = { "text" = "一名非凡者趁你分散施力反击，受创的引力把碎石拉向自身。你带伤离开，街上的幸存者联合追查你。", "effects" = [{ "stats" = { "生命" = -41, "失控负荷" = 480, "沉溺" = 8 }, "pollution" = { "超星主宰" = 6 }, "heat" = 14 }] }
+
+[[events]]
+id = "condenser-4-p2"
+title = "人质前的沉重"
+text = "一名强韧的非凡者绑住平民，仗着身体坚固等待交换赎金。你可以把沉重直接加在他身上，逼近内坍的威胁；赎金也足够让你动心。"
+category = "实践"
+pathway = "condenser"
+sequence = 4
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 4, "abilities_all" = ["致密者层级：4"], "none_of" = [{ "abilities_any" = ["致密者层级：3"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "使沉重集中落在绑匪身上，逼他松开人质后收束施力"
+cost = { "spirituality" = 27 }
+risk = "绑匪脚下的砖已下陷，他却仍抓紧绳子。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 76 }
+facts = [{ "tags" = ["威慑", "确认自我"], "cluster" = "condenser-4-p2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["condenser-4-践行"] }]
+success = { "text" = "沉重压垮了绑匪的抵抗，内坍的威胁使他松手。你救出人质拿到酬谢，辨认出自己曾想再施一分力的冲动。", "effects" = [{ "stats" = { "现金" = 972 }, "pollution" = { "超星主宰" = 2 } }] }
+failure = { "text" = "对方以人质挡在引力作用处，你转移力量时遭到反击。内伤迫使你退走，赎金交接也因此变成对你的追捕线索。", "effects" = [{ "stats" = { "生命" = -37, "灵性" = -9, "失控负荷" = 375 }, "pollution" = { "超星主宰" = 4 }, "heat" = 11 }] }
+
+[[events.choices]]
+text = "先取走赎金，再把绑匪压垮来抹去见证"
+cost = { "spirituality" = 18 }
+risk = "绑匪看向你的手，人质也看清了钱袋的去处。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 69 }
+facts = [{ "tags" = ["窃取"], "cluster" = "condenser-4-p2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["condenser-4-沉入"] }]
+success = { "text" = "你用沉重终结了抵抗，把赎金据为己有。那一瞬间的坍塌让你享受决定谁还配占据空间的权力。", "effects" = [{ "stats" = { "失控负荷" = 335, "沉溺" = 8, "人性" = -2, "现金" = 2016 }, "pollution" = { "超星主宰" = 5 }, "heat" = 6 }] }
+failure = { "text" = "绑匪拼死抛出人质扰乱你的判断，攻击击中胸腹。你丢掉赎金逃走，人质把整个经过交给官方。", "effects" = [{ "stats" = { "生命" = -44, "失控负荷" = 480, "沉溺" = 8 }, "pollution" = { "超星主宰" = 6 }, "heat" = 15 }] }
+
+[[events]]
+id = "condenser-4-p3"
+title = "涡流中的归船"
+text = "一艘归船被敌方非凡者逼进礁石间，船长愿付重金求援。你既能以沉重制造涡流和巨浪，也能将尘埃聚成流星轰击追兵，岸边还有未撤走的渔民。"
+category = "实践"
+pathway = "condenser"
+sequence = 4
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 4, "abilities_all" = ["致密者层级：4"], "none_of" = [{ "abilities_any" = ["致密者层级：3"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "把涡流与巨浪用于分隔船只，给归船争取脱困的方向"
+cost = { "spirituality" = 28 }
+risk = "追船与归船的桅杆几乎相碰，礁边还有小艇。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 78 }
+facts = [{ "tags" = ["救援", "确认自我"], "cluster" = "condenser-4-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["condenser-4-践行"] }]
+success = { "text" = "涡流改变了追船的角度，巨浪把归船送出夹击。船长兑现酬劳，你保留了渔民撤离的方向，而非让所有航迹止于自己。", "effects" = [{ "stats" = { "现金" = 984 }, "pollution" = { "超星主宰" = 2 } }] }
+failure = { "text" = "敌方以非凡力量扰动浪峰，裹着神性攻击的水墙把你压向礁石，击伤了坚固躯体；归船失去空隙，酬劳被拿去修补船底，追兵也认出了你的力量。", "effects" = [{ "stats" = { "生命" = -39, "灵性" = -9, "失控负荷" = 395 }, "pollution" = { "超星主宰" = 4 }, "heat" = 12 }] }
+
+[[events.choices]]
+text = "用尘埃流星连追船和礁岸一起轰平，趁恐惧夺取船上的财物"
+cost = { "spirituality" = 18 }
+risk = "礁岸的火光里还能看见奔跑的人影。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 71 }
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "condenser-4-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["condenser-4-沉入"] }]
+success = { "text" = "流星把追击阵势砸碎，你凭威势收走财物。短促的毁灭比安排潮流更省力，你越来越厌烦为渺小的人改变落点。", "effects" = [{ "stats" = { "失控负荷" = 335, "沉溺" = 8, "人性" = -2, "现金" = 2040 }, "pollution" = { "超星主宰" = 5 }, "heat" = 7 }] }
+failure = { "text" = "敌方把撞击偏向近处，碎石和浪墙反噬你的躯体；你负伤失去目标，惨状令沿岸的官方力量开始围查。", "effects" = [{ "stats" = { "生命" = -47, "失控负荷" = 480, "沉溺" = 8 }, "pollution" = { "超星主宰" = 6 }, "heat" = 16 }] }
+
+[[events]]
+id = "condenser-3-p1"
+title = "偏离的石群"
+text = "敌方扰乱了一群小行星的运行，部分碎块已坠入大气，拖着火光逼向一片有人居住的城镇。你可以逐一牧放它们恢复去向，也可以顺势将撞击推给对手所在的区域，立刻终止追击。"
+category = "实践"
+pathway = "condenser"
+sequence = 3
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 3, "abilities_all" = ["致密者层级：3"], "none_of" = [{ "abilities_any" = ["致密者层级：2"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "调整石群彼此的轨迹，把它们引离居住区并保留自己的撤路"
+cost = { "spirituality" = 32 }
+risk = "几颗碎块正在相互追近，后续轨迹会随撞击改变。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 82 }
+facts = [{ "tags" = ["谋划", "确认自我"], "cluster" = "condenser-3-p1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["condenser-3-践行"] }]
+success = { "text" = "石群在你的引导下分开，逼近居住区的轨迹被挪开。你仍认领自己选择保护的生命，也察觉赐予者的冷漠正让它们看起来像微尘。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "超星主宰" = 2 }, "heat" = -3 }] }
+failure = { "text" = "一轮碎块相撞破坏了安排，高速物质击穿你的防护。你受伤退回，救援失败的消息和异常天象一起引来追查。", "effects" = [{ "stats" = { "生命" = -48, "灵性" = -11, "失控负荷" = 400 }, "pollution" = { "超星主宰" = 4 }, "heat" = 11 }] }
+
+[[events.choices]]
+text = "把小行星群导向对手的驻地，连周围居民一并用作威慑"
+cost = { "spirituality" = 22 }
+risk = "目标周围的灯光远比敌方据点密集。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 75 }
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "condenser-3-p1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["condenser-3-沉入"] }]
+success = { "text" = "撞击切断了追击，剩余敌人被迫撤走。你用更少的施力换来安静，却开始觉得任何反对都该以同样方式压下。", "effects" = [{ "stats" = { "失控负荷" = 370, "沉溺" = 9, "人性" = -2 }, "pollution" = { "超星主宰" = 5 }, "heat" = 14, "region_state" = { "秩序" = -2 } }] }
+failure = { "text" = "对手扰乱前导碎块，石群彼此撞碎后反向扫来。你被击成重伤，大片破坏使更多势力把你列为威胁。", "effects" = [{ "stats" = { "生命" = -54, "失控负荷" = 530, "沉溺" = 8 }, "pollution" = { "超星主宰" = 6 }, "heat" = 15 }] }
+
+[[events]]
+id = "condenser-3-p2"
+title = "炉光之外"
+text = "一场非凡冲突留下大量危险物质，幸存者请求你把它们处理掉。聚变、裂变与直接改变物质都在你的力量范围内；追来的敌人却让一次大范围强辐射显得更迅速。"
+category = "实践"
+pathway = "condenser"
+sequence = 3
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 3, "abilities_all" = ["致密者层级：3"], "none_of" = [{ "abilities_any" = ["致密者层级：2"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "研究物质的反应，以聚变和物质改变处理危险残留"
+cost = { "spirituality" = 33 }
+risk = "地面仍在发热，周围人的皮肤已经出现灼痛。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 84 }
+facts = [{ "tags" = ["研究", "确认自我"], "cluster" = "condenser-3-p2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["condenser-3-践行"] }]
+success = { "text" = "危险物质在你的操控中改变，聚变的光与热被引向选定之处。你守住了最初的问题，没有让处理残留变成向所有人展示力量。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "超星主宰" = 2 }, "heat" = -3 }] }
+failure = { "text" = "敌方攻击打断了关键操控，强辐射从反应区逸出。你遭灼伤与灵性反噬，幸存者被迫再次逃离。", "effects" = [{ "stats" = { "生命" = -50, "灵性" = -11, "失控负荷" = 420 }, "pollution" = { "超星主宰" = 4 }, "heat" = 12 }] }
+
+[[events.choices]]
+text = "制造大范围强辐射驱散追兵，以全面封锁取得控制"
+cost = { "spirituality" = 22 }
+risk = "追兵的后方混着尚未走远的避难者。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 77 }
+facts = [{ "tags" = ["征服"], "cluster" = "condenser-3-p2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["condenser-3-沉入"] }]
+success = { "text" = "追击被辐射逼停，你迅速掌控这片地方。把所有生命一并排除比区分材料更简单，这种整齐的结果开始诱使你重复祂的视角。", "effects" = [{ "stats" = { "失控负荷" = 370, "沉溺" = 9, "人性" = -2 }, "pollution" = { "超星主宰" = 5 }, "heat" = 14, "region_state" = { "秩序" = -2 } }] }
+failure = { "text" = "追兵的防护撑过了第一轮辐射，反击击穿你的操控。你重伤退走，受害者留下的线索使追索升级。", "effects" = [{ "stats" = { "生命" = -57, "失控负荷" = 530, "沉溺" = 8 }, "pollution" = { "超星主宰" = 6 }, "heat" = 16 }] }
+
+[[events]]
+id = "condenser-3-p3"
+title = "过早的灾星"
+text = "一名敌对猎人正借灾祸推进布局，周围的人还未察觉星相变化。你能影响神秘学的星辰，抢先引出灾星，让灾祸在自己准备的地方发生；另一条捷径是谎称那里安全，把敌人和避难者一并引进去。"
+category = "实践"
+pathway = "condenser"
+sequence = 3
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 3, "abilities_all" = ["致密者层级：3"], "none_of" = [{ "abilities_any" = ["致密者层级：2"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "疏导人群后引动灾星，在准备好的区域承接提前到来的灾祸"
+cost = { "spirituality" = 34 }
+risk = "星相在你注视下改变，附近的争执也骤然尖锐。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 86 }
+facts = [{ "tags" = ["守护", "确认自我"], "cluster" = "condenser-3-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["condenser-3-践行"] }]
+success = { "text" = "灾星被提前引出，敌人的布局失去时机。你以自己选定的处境承担灾祸，仍记得被你疏导的人有各自的生活。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "超星主宰" = 2 }, "heat" = -3 }] }
+failure = { "text" = "敌人借星相反向锁定你，灾祸在准备完成前爆发。你被重创，原定撤离也遭到打断，污染随紊乱星相加深。", "effects" = [{ "stats" = { "生命" = -52, "灵性" = -11, "失控负荷" = 440 }, "pollution" = { "超星主宰" = 4 }, "heat" = 13 }] }
+
+[[events.choices]]
+text = "谎称一处通道安全，把追兵与避难者引到灾星将落的位置"
+cost = { "spirituality" = 22 }
+risk = "避难者正按你的指示搀扶着伤者前行。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 79 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "condenser-3-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["condenser-3-沉入"] }]
+success = { "text" = "灾祸替你截断了追击，你少费许多力量便脱身。回想那条路时，你开始只计算它成功吸引了多少人。", "effects" = [{ "stats" = { "失控负荷" = 370, "沉溺" = 9, "人性" = -2 }, "pollution" = { "超星主宰" = 5 }, "heat" = 14, "region_state" = { "秩序" = -2 } }] }
+failure = { "text" = "对手识破星相，抢先封住你的退路；灾祸反而压向你，重伤后留下了被多方追查的证据。", "effects" = [{ "stats" = { "生命" = -60, "失控负荷" = 530, "沉溺" = 8 }, "pollution" = { "超星主宰" = 6 }, "heat" = 17 }] }
+
+[[events]]
+id = "condenser-2-p1"
+title = "亮起之前"
+text = "你的聚变团躯体正在一片废墟旁维持显现，敌方天使的干扰让光团之间的约束剧烈波动。废墟中有人等待救援，全力爆发可以立刻迫退敌人，也会把他们所在之处化为火海。"
+category = "实践"
+pathway = "condenser"
+sequence = 2
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 2, "abilities_all" = ["致密者层级：2"], "none_of" = [{ "abilities_any" = ["致密者层级：1"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "理解每个聚变团的变化，稳住约束后为被困者腾出救援时间"
+cost = { "spirituality" = 40 }
+risk = "一团光正在偏离原有位置，热浪开始扫向废墟。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
+facts = [{ "tags" = ["研究", "确认自我"], "cluster" = "condenser-2-p1", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["condenser-2-践行"] }]
+success = { "text" = "聚变团重新配合，璀璨的身体稳住了敌方冲击。救援得以进行，你以被困者的呼喊提醒自己，发光的是一个仍在作选择的人。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "超星主宰" = 2 }, "heat" = -3 }] }
+failure = { "text" = "敌方趁约束调整时侵入，光团失稳灼伤你的形体。救援被迫中断，身上的剧痛伴着人格偏移一起加深。", "effects" = [{ "stats" = { "生命" = -65, "灵性" = -14, "失控负荷" = 445 }, "pollution" = { "超星主宰" = 4 }, "heat" = 12 }] }
+
+[[events.choices]]
+text = "用骤然爆发的光热威慑敌人，任由废墟一同燃烧"
+cost = { "spirituality" = 28 }
+risk = "废墟裂缝间还有遮眼的手在挥动。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 83 }
+facts = [{ "tags" = ["威慑"], "cluster" = "condenser-2-p1", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["condenser-2-沉入"] }]
+success = { "text" = "敌方退开，你以更少的调整赢得空隙。看见众人同时伏倒的满足感，盖过了他们在热浪中的呼喊。", "effects" = [{ "stats" = { "失控负荷" = 405, "沉溺" = 9, "人性" = -2 }, "pollution" = { "超星主宰" = 5 }, "heat" = 14, "region_state" = { "秩序" = -2 } }] }
+failure = { "text" = "对手挺过光热直击约束薄弱处，聚变团四散喷涌。你遭重创，余波暴露了你的所在与失控征兆。", "effects" = [{ "stats" = { "生命" = -71, "失控负荷" = 580, "沉溺" = 8 }, "pollution" = { "超星主宰" = 6 }, "heat" = 16 }] }
+
+[[events]]
+id = "condenser-2-p2"
+title = "牧场的边缘"
+text = "敌方将散乱天体作为屏障，借其后方的居住区阻止你追击。牧星能力的进阶足以改变局面；你也能把这整片区域宣布为自己的领地，让所有生命为敌方藏匿付代价。"
+category = "实践"
+pathway = "condenser"
+sequence = 2
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 2, "abilities_all" = ["致密者层级：2"], "none_of" = [{ "abilities_any" = ["致密者层级：1"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "调整天体分布，把敌方从居住区前分隔出来"
+cost = { "spirituality" = 41 }
+risk = "对方每次移动，都会把新的星体推向居民所在的一侧。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 92 }
+facts = [{ "tags" = ["守护", "确认自我"], "cluster" = "condenser-2-p2", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["condenser-2-践行"] }]
+success = { "text" = "天体在引导下让出追击方向，敌方失去掩护而居住区保有退路。你记住自己为何改变这片星空，而非只沉醉于它服从的样子。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "超星主宰" = 2 }, "heat" = -3 }] }
+failure = { "text" = "敌方反向借用了天体的运动，飞散物质撞裂你的聚变团躯体。你撤离时星群仍在震荡，更多敌意循此靠近。", "effects" = [{ "stats" = { "生命" = -67, "灵性" = -14, "失控负荷" = 465 }, "pollution" = { "超星主宰" = 4 }, "heat" = 13 }] }
+
+[[events.choices]]
+text = "以增强的牧星力量围住整个区域，逼所有人接受你的控制"
+cost = { "spirituality" = 28 }
+risk = "居住区传来的求救已经压过敌方的喊话。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 85 }
+facts = [{ "tags" = ["征服"], "cluster" = "condenser-2-p2", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["condenser-2-沉入"] }]
+success = { "text" = "你迅速迫使对手退让，也让居民承认你的支配。耀眼的形体被仰望时，你几乎愿意把所有旧日牵挂都换成这种服从。", "effects" = [{ "stats" = { "失控负荷" = 405, "沉溺" = 9, "人性" = -2 }, "pollution" = { "超星主宰" = 5 }, "heat" = 14, "region_state" = { "秩序" = -2 } }] }
+failure = { "text" = "区域中另一位高位者反击，你同时承受星体和权柄的冲撞。重伤迫使你放弃围困，结下的敌意却留下了。", "effects" = [{ "stats" = { "生命" = -74, "失控负荷" = 580, "沉溺" = 8 }, "pollution" = { "超星主宰" = 6 }, "heat" = 17 }] }
+
+[[events]]
+id = "condenser-2-p3"
+title = "辐射中的撤退队列"
+text = "一支撤离队伍被敌方天使截住。你可以协调进阶的聚变、辐射与神秘学星辰打破封锁；更快的办法是让灾祸直接笼罩整个拦截区域，撤离者也会在其中。"
+category = "实践"
+pathway = "condenser"
+sequence = 2
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 2, "abilities_all" = ["致密者层级：2"], "none_of" = [{ "abilities_any" = ["致密者层级：1"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "指挥撤离队伍分段通过，以进阶牧星力量对准拦截者"
+cost = { "spirituality" = 42 }
+risk = "队尾仍在暴露处，敌方正沿着他们的移动调整站位。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 94 }
+facts = [{ "tags" = ["指挥", "确认自我"], "cluster" = "condenser-2-p3", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["condenser-2-践行"] }]
+success = { "text" = "聚变与星辰的影响打乱封锁，你带队离开。光辉散去后你还记得队尾是谁，而那份把所有轨迹一同抹平的渴望依然在体内回荡。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "超星主宰" = 2 }, "heat" = -3 }] }
+failure = { "text" = "敌方星相干扰抢先一步，辐射在队伍之间折返。你的身体遭到重创，撤离者被冲散，追查又添了新的线索。", "effects" = [{ "stats" = { "生命" = -69, "灵性" = -14, "失控负荷" = 485 }, "pollution" = { "超星主宰" = 4 }, "heat" = 14 }] }
+
+[[events.choices]]
+text = "引发覆盖整个拦截区的灾祸，凭光辉与强辐射直接冲破封锁"
+cost = { "spirituality" = 28 }
+risk = "撤离者与拦截者的身影已在同一片光中交叠。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 87 }
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "condenser-2-p3", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["condenser-2-沉入"] }]
+success = { "text" = "封锁瞬间被灾祸冲开，你省下了协调队伍的力气。身后的呼喊越来越远，自己为何曾经回头也越来越难以理解。", "effects" = [{ "stats" = { "失控负荷" = 405, "沉溺" = 9, "人性" = -2 }, "pollution" = { "超星主宰" = 5 }, "heat" = 14, "region_state" = { "秩序" = -2 } }] }
+failure = { "text" = "对手把灾祸导向你自身，聚变团遭受反冲。你重伤坠离战场，追踪者顺着残余辐射继续逼近。", "effects" = [{ "stats" = { "生命" = -77, "失控负荷" = 580, "沉溺" = 8 }, "pollution" = { "超星主宰" = 6 }, "heat" = 18 }] }
+
+[[events]]
+id = "condenser-1-p1"
+title = "轨道上的追逐"
+text = "你与敌对高位者在一颗有生命的行星旁对峙，对方借行星运动遮挡追击。调整轨道可以破局，毁灭性撞击也能立刻使对方失去整个立足之地。"
+category = "实践"
+pathway = "condenser"
+sequence = 1
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 1, "abilities_all" = ["致密者层级：1"], "none_of" = [{ "abilities_any" = ["致密者层级：0"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "安排轨道变化与自己的时空行动，把敌方逼离行星"
+cost = { "spirituality" = 48 }
+risk = "敌方每次退却都贴近大气层，轨道变化已牵动云层。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 98 }
+facts = [{ "tags" = ["谋划", "确认自我"], "cluster" = "condenser-1-p1", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["condenser-1-践行"] }]
+success = { "text" = "行星轨道随你的力量转移，追击路线穿出遮挡。你取得主动并保留生命的去处，仍以一个具体的记忆区别自己与赐予者的冷漠。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "超星主宰" = 2 }, "heat" = -3 }] }
+failure = { "text" = "对方在关键时刻干涉时空，你遭到迎面冲击。轨道布局被打乱，你重伤撤离，留下被追索的宏大星相变化。", "effects" = [{ "stats" = { "生命" = -85, "灵性" = -16, "失控负荷" = 490 }, "pollution" = { "超星主宰" = 4 }, "heat" = 13 }] }
+
+[[events.choices]]
+text = "以小行星撞击逼迫整颗行星屈服，夺取对峙的主动"
+cost = { "spirituality" = 33 }
+risk = "大气层内仍可看见城市的夜灯。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 91 }
+facts = [{ "tags" = ["征服"], "cluster" = "condenser-1-p1", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["condenser-1-沉入"] }]
+success = { "text" = "撞击的威胁迫使敌方和居民一并退让，你迅速掌控局面。将一整个世界当作筹码的轻松，让超星主宰的视角愈发自然。", "effects" = [{ "stats" = { "失控负荷" = 440, "沉溺" = 10, "人性" = -2 }, "pollution" = { "超星主宰" = 5 }, "heat" = 14, "region_state" = { "秩序" = -2 } }] }
+failure = { "text" = "敌方转移了撞击的矛头，破碎天体与权柄冲击落向你。你在重伤中失去主动，周围的生命也将你视为灾难。", "effects" = [{ "stats" = { "生命" = -91, "失控负荷" = 630, "沉溺" = 8 }, "pollution" = { "超星主宰" = 6 }, "heat" = 17 }] }
+
+[[events]]
+id = "condenser-1-p2"
+title = "星空成为战场"
+text = "敌人穿过一片聚居地追来，你能把战场化为真实宇宙环境，让近乎绝对零度与辐射共同压迫对手。聚居地的撤离尚未完成，扩大环境可以省去引敌离开的时间。"
+category = "实践"
+pathway = "condenser"
+sequence = 1
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 1, "abilities_all" = ["致密者层级：1"], "none_of" = [{ "abilities_any" = ["致密者层级：0"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "把敌人引离聚居地，再展开宇宙环境截断追击"
+cost = { "spirituality" = 49 }
+risk = "敌人的每次攻击都在把人群推回你将展开力量的位置。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 100 }
+facts = [{ "tags" = ["守护", "确认自我"], "cluster" = "condenser-1-p2", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["condenser-1-践行"] }]
+success = { "text" = "真正的寒冷宇宙环境吞没了追兵的落脚处，辐射击破其防护。你保留了聚居地的撤离方向，也记得自己为何没有把所有光点都当成战场。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "超星主宰" = 2 }, "heat" = -3 }] }
+failure = { "text" = "引敌的动作被识破，攻击击中你的聚变团身体。宇宙环境的边缘撕裂，你带着严重损伤退出，撤离者也陷入混乱。", "effects" = [{ "stats" = { "生命" = -87, "灵性" = -16, "失控负荷" = 510 }, "pollution" = { "超星主宰" = 4 }, "heat" = 14 }] }
+
+[[events.choices]]
+text = "直接将整个聚居地转为宇宙战场，让严寒与辐射扫清阻力"
+cost = { "spirituality" = 33 }
+risk = "人群的呼吸在寒意抵达前已经变成急促的白雾。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 93 }
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "condenser-1-p2", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["condenser-1-沉入"] }]
+success = { "text" = "追兵的阵地被严寒与辐射摧毁，你用极短的部署结束追击。那片骤然寂静的居所让你觉得整齐，人的消失开始变得像理所当然。", "effects" = [{ "stats" = { "失控负荷" = 440, "沉溺" = 10, "人性" = -2 }, "pollution" = { "超星主宰" = 5 }, "heat" = 14, "region_state" = { "秩序" = -2 } }] }
+failure = { "text" = "敌方借高位力量穿过环境冲击你的核心，你重伤失去追击机会；造成的灾难引来新的围攻。", "effects" = [{ "stats" = { "生命" = -94, "失控负荷" = 630, "沉溺" = 8 }, "pollution" = { "超星主宰" = 6 }, "heat" = 18 }] }
+
+[[events]]
+id = "condenser-1-p3"
+title = "缓慢之中的呼喊"
+text = "敌方的攻势将一支逃生队伍压在狭窄空间里。沉重能使进程缓慢，星光能带来混乱，电磁风暴则可以夺取战场；队伍中有人拒绝把命运全交给你。"
+category = "实践"
+pathway = "condenser"
+sequence = 1
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 1, "abilities_all" = ["致密者层级：1"], "none_of" = [{ "abilities_any" = ["致密者层级：0"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "以时空与星相安排突围，用电磁风暴切开阻截"
+cost = { "spirituality" = 50 }
+risk = "队伍前后的呼喊已出现难以解释的时间差。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 102 }
+facts = [{ "tags" = ["指挥", "确认自我"], "cluster" = "condenser-1-p3", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["condenser-1-践行"] }]
+success = { "text" = "沉重拖慢阻截，星光扰乱敌方判断，电磁风暴撕出缺口。你指挥队伍撤出，记得那些拒绝顺从的人也有自己的去处。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "超星主宰" = 2 }, "heat" = -3 }] }
+failure = { "text" = "敌方在混乱中锁住你的时空位置，风暴反冲躯体。你被重创，逃生路线中断，残余星相使你更容易遭到追踪。", "effects" = [{ "stats" = { "生命" = -89, "灵性" = -16, "失控负荷" = 530 }, "pollution" = { "超星主宰" = 4 }, "heat" = 15 }] }
+
+[[events.choices]]
+text = "以电磁风暴压住双方，逼所有人先向你臣服再开放通路"
+cost = { "spirituality" = 33 }
+risk = "队伍里最虚弱的人已站不住，敌方却还在积蓄力量。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 95 }
+facts = [{ "tags" = ["威慑"], "cluster" = "condenser-1-p3", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["condenser-1-沉入"] }]
+success = { "text" = "众人停止争辩，你得以用单一命令安排局面。服从的寂静让你愈发相信，只要把个人意志全部吞进自己的光辉，星空便会更有秩序。", "effects" = [{ "stats" = { "失控负荷" = 440, "沉溺" = 10, "人性" = -2 }, "pollution" = { "超星主宰" = 5 }, "heat" = 14, "region_state" = { "秩序" = -2 } }] }
+failure = { "text" = "对手趁众人被压住时集中反击，你承受风暴与权柄的双重冲撞。重伤退去后，连被救者也把你当作敌人。", "effects" = [{ "stats" = { "生命" = -97, "失控负荷" = 630, "沉溺" = 8 }, "pollution" = { "超星主宰" = 6 }, "heat" = 19 }] }
+
+[[events]]
+id = "condenser-0-p1"
+title = "恒星旁的秩序"
+text = "短暂的零阶恩赐让你以恒星级力量面对星系中的冲突。敌方把星体推向错乱的运行状态，你可以以致密与沉重重塑秩序，也能把一切强拉向自己来终止纷争。"
+category = "实践"
+action = "定向调查"
+pathway = "condenser"
+sequence = 0
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 0, "abilities_all" = ["致密者层级：0"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "以沉重与致密重新安排星体的相互作用，维持既定的生存空间"
+cost = { "spirituality" = 60 }
+risk = "敌方的干扰正在让数条轨迹彼此逼近。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 105 }
+facts = [{ "tags" = ["借用权柄", "确认自我"], "cluster" = "condenser-0-p1", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["condenser-0-践行"] }]
+success = { "text" = "你重塑了受扰的星系秩序，星体重新获得分离的去处。这份决定仍由你认领，超星主宰的意志却随着每次施力更加贴近。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "超星主宰" = 2 }, "heat" = -3 }] }
+failure = { "text" = "对手在重塑过程中撼动了你的重心，恒星级力量反噬躯体。秩序尚未恢复，你已承受重伤与剧烈的人格侵蚀。", "effects" = [{ "stats" = { "生命" = -100, "灵性" = -20, "失控负荷" = 535 }, "pollution" = { "超星主宰" = 4 }, "heat" = 14 }] }
+
+[[events.choices]]
+text = "把争执中的星体全拉向自己的控制中心，以服从换取立即止战"
+cost = { "spirituality" = 42 }
+risk = "原有轨道正在被抹去，居住区也随之迁移。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 98 }
+facts = [{ "tags" = ["征服"], "cluster" = "condenser-0-p1", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["condenser-0-沉入"] }]
+success = { "text" = "纷争在压倒性的沉重下止息，你用更省力的控制获得寂静。此刻你几乎只会用祂的尺度判断哪些声音值得存在。", "effects" = [{ "stats" = { "失控负荷" = 475, "沉溺" = 10, "人性" = -2 }, "pollution" = { "超星主宰" = 5 }, "heat" = 14, "region_state" = { "秩序" = -2 } }] }
+failure = { "text" = "敌方顺着汇聚的力量击中你，紊乱的星体相互冲撞。你遭重创，控制欲却仍逼你继续压缩周围的一切。", "effects" = [{ "stats" = { "生命" = -106, "失控负荷" = 680, "沉溺" = 8 }, "pollution" = { "超星主宰" = 6 }, "heat" = 18 }] }
+
+[[events]]
+id = "condenser-0-p2"
+title = "短暂的致密"
+text = "高位对手的冲击正在穿透你的防护，身后还有尚未完成撤离的生命。你可短暂达到白矮星乃至中子星密度，以自身承受冲击；把重压倾向撤离者所在之处，则更容易为自己腾出空隙。"
+category = "实践"
+action = "定向调查"
+pathway = "condenser"
+sequence = 0
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 0, "abilities_all" = ["致密者层级：0"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "短暂转成致密星体的密度，以自身顶住冲击后退出碰撞"
+cost = { "spirituality" = 61 }
+risk = "对手的下一次攻击正沿着裂开的防护逼近。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 107 }
+facts = [{ "tags" = ["承受痛苦", "确认自我"], "cluster" = "condenser-0-p2", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["condenser-0-践行"] }]
+success = { "text" = "致密的身躯承受了冲击，撤离获得空隙。你在短暂变化后回到可维持的状态，仍记得自己为何曾选择站在这里。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "超星主宰" = 2 }, "heat" = -3 }] }
+failure = { "text" = "攻击与密度变化错开了关键一刻，你遭到贯穿形体的创伤。强大的痛苦和赐予者意志共同侵入思考，撤离也未能完成。", "effects" = [{ "stats" = { "生命" = -102, "灵性" = -20, "失控负荷" = 555 }, "pollution" = { "超星主宰" = 4 }, "heat" = 15 }] }
+
+[[events.choices]]
+text = "把沉重转向撤离者所在之处，以压垮通路换取自己脱离"
+cost = { "spirituality" = 42 }
+risk = "撤离者的队尾刚进入你准备压塌的位置。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 100 }
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "condenser-0-p2", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["condenser-0-沉入"] }]
+success = { "text" = "坍塌截住追击，你迅速离开。牺牲他人的分量比承担自身痛楚更轻，这个判断让你越来越像正在给予力量的存在。", "effects" = [{ "stats" = { "失控负荷" = 475, "沉溺" = 10, "人性" = -2 }, "pollution" = { "超星主宰" = 5 }, "heat" = 14, "region_state" = { "秩序" = -2 } }] }
+failure = { "text" = "对手穿过坍塌继续追击，沉重的回冲反而拖住你。你重伤受困，先前被舍弃者的呼喊在精神里反复回荡。", "effects" = [{ "stats" = { "生命" = -109, "失控负荷" = 680, "沉溺" = 8 }, "pollution" = { "超星主宰" = 6 }, "heat" = 19 }] }
+
+[[events]]
+id = "condenser-0-p3"
+title = "基本之力的交锋"
+text = "敌对神性正改变一片区域的物质状态，你掌握的基本之力足以与之交锋。这里仍有等待恢复通路的生命，把一切化成剧烈反应会更快取得压倒性的战果。"
+category = "实践"
+action = "定向调查"
+pathway = "condenser"
+sequence = 0
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 0, "abilities_all" = ["致密者层级：0"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "辨明物质变化，以基本之力拆解攻击并重建通路"
+cost = { "spirituality" = 62 }
+risk = "相邻物质开始出现截然不同的反应，敌方还在加深影响。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 109 }
+facts = [{ "tags" = ["研究", "确认自我"], "cluster" = "condenser-0-p3", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["condenser-0-践行"] }]
+success = { "text" = "你用基本之力改变反应的走向，瓦解攻击并留下通路。宏大的掌控带来快意，你以自己起初想完成的事保持判断的连续。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "超星主宰" = 2 }, "heat" = -3 }] }
+failure = { "text" = "敌方权柄与基本之力猛烈冲突，反应越过你的安排。恒星级形体受到严重损伤，你在持续灼痛中几乎认不清自己的意图。", "effects" = [{ "stats" = { "生命" = -104, "灵性" = -20, "失控负荷" = 575 }, "pollution" = { "超星主宰" = 4 }, "heat" = 16 }] }
+
+[[events.choices]]
+text = "以猛烈的基本之力压过全部反应，迫使敌人与求救者一并噤声"
+cost = { "spirituality" = 42 }
+risk = "人声正从反应区内传来，敌方却仍毫无退意。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 102 }
+facts = [{ "tags" = ["威慑"], "cluster" = "condenser-0-p3", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["condenser-0-沉入"] }]
+success = { "text" = "反应被你的力量全面压过，敌方退却。迅速得到的安静让你开始厌倦任何需要分辨的细节，个人判断朝祂的意志倾斜。", "effects" = [{ "stats" = { "失控负荷" = 475, "沉溺" = 10, "人性" = -2 }, "pollution" = { "超星主宰" = 5 }, "heat" = 14, "region_state" = { "秩序" = -2 } }] }
+failure = { "text" = "敌方抓住全面施力的薄弱处反击，剧烈反应反噬自身。你受重伤，失控的边缘随着力量一起逼近。", "effects" = [{ "stats" = { "生命" = -112, "失控负荷" = 680, "沉溺" = 8 }, "pollution" = { "超星主宰" = 6 }, "heat" = 20 }] }
+
+[[events]]
+id = "condenser-9-use"
+title = "幕布上的假夜空"
+text = "一场地下拍卖忽然熄灯，舞台顶端出现逼真的夜空，有人循着星光走向尚未合拢的地板。你以星空认知与初步真实感知察觉场面有异，台上的人正许诺给救他的人一笔报酬。"
+category = "行动"
+pathway = "condenser"
+sequence = 9
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 9, "abilities_all" = ["致密者层级：9"] }
+cooldown_days = 1
+
+[[events.choices]]
+text = "辨认假夜空与真实场地的差异，凭强化体力拉住坠台的人"
+risk = "星光在人的肩上没有留下反光，脚下却传来木板断裂声。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+facts = [{ "tags" = ["研究"], "cluster" = "condenser-9-use", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["condenser-9-use-施展"] }]
+success = { "text" = "你认出星光掩盖的台沿，及时抓住坠落者并将他拖回实地。他付了救命钱，虚假的夜空仍让你想起群星在意识里的吸引。", "effects" = [{ "stats" = { "现金" = 72 }, "pollution" = { "超星主宰" = 1 }, "heat" = 0 }] }
+failure = { "text" = "假夜空背后的异常扰乱了感知，你踩空后撞伤手臂。落下的人被同伴接住，报酬没有兑现，拍卖场的守卫注意到了你。", "effects" = [{ "stats" = { "生命" = -8, "灵性" = -6, "失控负荷" = 180 }, "pollution" = { "超星主宰" = 2 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "沿已经辨清的台沿退回观众席，放弃救人的赏钱"
+cost = {  }
+risk = "幕布后有人正在向你所在的位置移动。"
+success = { "text" = "你退到人群中，坠台者的同伴承担了救援。赏钱与继续追索异常的机会都失去了，眼里的假星光还让你整夜难眠。", "effects" = [{ "stats" = { "疲劳" = 8 }, "pollution" = { "超星主宰" = 1 }, "heat" = 0 }] }
+
+[[events]]
+id = "condenser-8-use"
+title = "来信中的星语"
+text = "一封催你立即赴约的信放在桌上，送信人已经离去。你请群星之语指引这次赴约，在启示中看见两次交错的关门声。"
+category = "行动"
+pathway = "condenser"
+sequence = 8
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 8, "abilities_all" = ["致密者层级：8"] }
+cooldown_days = 1
+
+[[events.choices]]
+text = "解读关门声的指向，改变赴约路线避开伏击"
+risk = "第一次回响伴着熟悉的脚步，第二次却像来自身后。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 46 }
+facts = [{ "tags" = ["解释预兆"], "cluster" = "condenser-8-use", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["condenser-8-use-施展"] }]
+success = { "text" = "星语使你察觉约见中的围堵，你从另一条路接近并带回交易款。启示的口吻在你心里停留了很久。", "effects" = [{ "stats" = { "现金" = 96 }, "pollution" = { "超星主宰" = 1 }, "heat" = 0 }] }
+failure = { "text" = "你把两次关门声的先后弄反，走进了围堵。负伤破窗后丢掉交易款，祈祷的痕迹也暴露了。", "effects" = [{ "stats" = { "生命" = -11, "灵性" = -8, "失控负荷" = 225 }, "pollution" = { "超星主宰" = 2 }, "heat" = 9 }] }
+
+[[events.choices]]
+text = "取消这次赴约，支付送信人的往返费用"
+cost = { "cash" = 24 }
+risk = "信中提到的地址，恰好位于你常走的街上。"
+success = { "text" = "你赔付了跑腿费用并错过交易。门响没有再出现，群星留下的回声却未随取消邀约而散去。", "effects" = [{ "stats" = {  }, "pollution" = { "超星主宰" = 1 }, "heat" = 0 }] }
+
+[[events]]
+id = "condenser-7-use"
+title = "锁住的货梯"
+text = "一次私下交接被持械者截断，你困在货梯底部，梯顶有人正放下带钩的铁索。你已经唤起祭星力量，四周的重力与光线随之变动。"
+category = "行动"
+pathway = "condenser"
+sequence = 7
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 7, "abilities_all" = ["致密者层级：7"] }
+cooldown_days = 1
+
+[[events.choices]]
+text = "以电磁吸引扯偏铁钩，改变重力，再以衰弱射线逼退近处持械者"
+risk = "铁钩绕过横梁时，持枪人的手始终没有离开扳机。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 52 }
+facts = [{ "tags" = ["布置陷阱"], "cluster" = "condenser-7-use", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["condenser-7-use-施展"] }]
+success = { "text" = "铁索被吸向侧墙，异常重力打乱了追兵的站位，射线使最靠近的人虚弱倒下。你带着交接款走出货梯。", "effects" = [{ "stats" = { "现金" = 120 }, "pollution" = { "超星主宰" = 1 }, "heat" = 0 }] }
+failure = { "text" = "对方在重力偏移前开枪，你中弹后勉强带伤爬出。铁索断裂的巨响让整座货仓都注意到了这里。", "effects" = [{ "stats" = { "生命" = -15, "灵性" = -10, "失控负荷" = 270 }, "pollution" = { "超星主宰" = 2 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "用虚无星空错置货梯的深浅，趁追兵试探时从侧面攀出"
+cost = { "spirituality" = 4 }
+risk = "星光覆盖了井壁，追兵正在用铁钩摸索真实距离。"
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 49 }
+facts = [{ "tags" = ["伪装"], "cluster" = "condenser-7-use", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["condenser-7-use-施展"] }]
+success = { "text" = "引力透镜织出的幻象骗过追兵，你沿侧壁脱出；交接款遗留在井底，找回它需要承担新的危险。", "effects" = [{ "stats" = { "现金" = -72 }, "pollution" = { "超星主宰" = 3 }, "heat" = 8 }] }
+failure = { "text" = "追兵用铁钩辨出了真实井壁，你攀爬时遭枪击跌落。交接款被取走，痛楚让星空幻象在眼中久久不散。", "effects" = [{ "stats" = { "生命" = -23, "失控负荷" = 350 }, "pollution" = { "超星主宰" = 3 }, "heat" = 14 }] }
+
+[[events]]
+id = "condenser-6-use"
+title = "屋檐上方的来客"
+text = "追兵截走交易款，用枪口封住广场出口，你察觉空间另一侧有一个善于攀爬的外星生物回应指引。屋檐可以让它绕到追兵上方；引来怎样的帮助、让它在哪里出现，将决定你能否穿过广场。"
+category = "行动"
+pathway = "condenser"
+sequence = 6
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 6, "abilities_all" = ["致密者层级：6"] }
+cooldown_days = 1
+
+[[events.choices]]
+text = "以引路把来客导向屋檐，争取它扑击持枪者的协助"
+risk = "来客的回应正追逐最快的心跳，追兵却格外镇定。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 59 }
+facts = [{ "tags" = ["协商"], "cluster" = "condenser-6-use", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["condenser-6-use-施展"] }]
+success = { "text" = "来客在屋檐显现，攀过横梁扑向枪口。你趁追兵转身穿过广场，夺回被截下的交易款，陌生的嘶鸣还在意识里催促你再次引路。", "effects" = [{ "stats" = { "现金" = 144 }, "pollution" = { "超星主宰" = 1 }, "heat" = 0 }] }
+failure = { "text" = "来客循着你的紧张扑错了位置，爪肢穿透肩部。追兵立即开火，你在血泊中翻滚躲开，留下更多引人追查的痕迹。", "effects" = [{ "stats" = { "生命" = -19, "灵性" = -12, "失控负荷" = 315 }, "pollution" = { "超星主宰" = 2 }, "heat" = 11 }] }
+
+[[events.choices]]
+text = "停止引来生物，向侧巷抛出钱袋引开追兵，再绕过广场"
+cost = { "cash" = 96 }
+risk = "来客已回应第二次，追兵也正逐个封住侧巷。"
+success = { "text" = "追兵被滚落的钱袋引向侧巷，你沿认出的空间关系绕过广场。现款换来了距离，长路和未散的追击仍让你疲惫不堪。", "effects" = [{ "stats" = { "疲劳" = 10 }, "pollution" = { "超星主宰" = 1 }, "heat" = 0 }] }
+
+[[events]]
+id = "condenser-5-use"
+title = "急转的渡船"
+text = "你所在的渡船被水下异动推向桥墩，舵已经失去作用。潮汐学者的引力力量能改变这片水域的涨落，也能直接改变船体与水流的相对运动。"
+category = "行动"
+pathway = "condenser"
+sequence = 5
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 5, "abilities_all" = ["致密者层级：5"] }
+cooldown_days = 1
+
+[[events.choices]]
+text = "造出横向潮流，将渡船推离桥墩"
+risk = "桥墩前的回流正在吞掉漂浮的木片。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 67 }
+facts = [{ "tags" = ["救援"], "cluster" = "condenser-5-use", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["condenser-5-use-施展"] }]
+success = { "text" = "引力改变水面的涨落，横向潮流把船送出撞击线。船客凑钱酬谢，你收束施力时仍能感到水体顺从的诱惑。", "effects" = [{ "stats" = { "现金" = 168 }, "pollution" = { "超星主宰" = 1 }, "heat" = 0 }] }
+failure = { "text" = "横流撞上桥下回涌，船体猛倾，你被甩向栏杆撞伤。船客跌落惊叫，官方随后追问异常水势的来由。", "effects" = [{ "stats" = { "生命" = -24, "灵性" = -14, "失控负荷" = 360 }, "pollution" = { "超星主宰" = 2 }, "heat" = 12 }] }
+
+[[events.choices]]
+text = "直接把引力作用在船体上，牵离水下异动后跳上岸"
+cost = { "spirituality" = 4 }
+risk = "船底传来裂响，牵引点一旦失衡就会倾覆。"
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 64 }
+facts = [{ "tags" = ["救援"], "cluster" = "condenser-5-use", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["condenser-5-use-施展"] }]
+success = { "text" = "船体被拉开，你借空隙上岸，留下尚未收取的船资与行李。渡船保住了，人群却记住你施力时的模样。", "effects" = [{ "stats" = { "现金" = -60 }, "pollution" = { "超星主宰" = 3 }, "heat" = 8 }] }
+failure = { "text" = "引力牵扯让船体侧倾，桥墩击碎了船沿。你被卷入水中受伤，异能的暴露又招来了追查。", "effects" = [{ "stats" = { "生命" = -32, "失控负荷" = 440 }, "pollution" = { "超星主宰" = 3 }, "heat" = 16 }] }
+
+[[events]]
+id = "condenser-4-use"
+title = "破窗而入的弹雨"
+text = "敌方非凡者以密集攻击封住一间屋子，你正站在窗前。沉重者的坚固身体能承受冲击，重力源能把来袭物体牵向自己，敌方后续力量却正藏在弹雨之中。"
+category = "行动"
+pathway = "condenser"
+sequence = 4
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 4, "abilities_all" = ["致密者层级：4"] }
+cooldown_days = 2
+
+[[events.choices]]
+text = "牵偏来袭物体，以坚固躯体承受残余冲击，再给敌方施加沉重"
+risk = "弹雨后方有一道不受碎物遮挡的光正在凝聚。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 75 }
+facts = [{ "tags" = ["守护"], "cluster" = "condenser-4-use", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["condenser-4-use-施展"] }]
+success = { "text" = "来袭物体偏离屋内人群，残余攻击击在致密躯体上。沉重使敌方当场内坍，屋内的人终于能够逃离。", "effects" = [{ "stats" = {  }, "pollution" = { "超星主宰" = 3 }, "heat" = 2 }] }
+failure = { "text" = "藏在弹雨后的神性攻击击穿身体，你在骤痛中失去牵引。碎物横扫屋内，撤离中断，血迹留下了追踪线索。", "effects" = [{ "stats" = { "生命" = -35, "灵性" = -16, "失控负荷" = 405 }, "pollution" = { "超星主宰" = 5 }, "heat" = 13 }] }
+
+[[events.choices]]
+text = "将院中的尘埃聚成流星轰击阵地，以射线掩护自己撤出"
+cost = { "spirituality" = 8 }
+risk = "院墙后有反复闪过的防护光，敌人尚未露出真身。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 72 }
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "condenser-4-use", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["condenser-4-use-施展"] }]
+success = { "text" = "流星与宇宙射线打穿了院外阵地，你从另一侧撤走。巨大破坏暴露了你的力量，现场的追查随之扩大。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 150 }, "pollution" = { "超星主宰" = 3 }, "heat" = 8 }] }
+failure = { "text" = "敌人以高位力量偏转了流星，撞击和射线反冲窗内。你遭重创，剧烈破坏使整条街开始围捕施力者。", "effects" = [{ "stats" = { "生命" = -43, "失控负荷" = 485 }, "pollution" = { "超星主宰" = 6 }, "heat" = 17 }] }
+
+[[events]]
+id = "condenser-3-use"
+title = "被截断的供水"
+text = "敌方把危险物质投入蓄水处，并以非凡力量持续维持其危害。你能以改变物质、裂变和聚变拆解污染载体，也可以从星辰运行中借力向敌方发起强辐射反击。"
+category = "行动"
+pathway = "condenser"
+sequence = 3
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 3, "abilities_all" = ["致密者层级：3"] }
+cooldown_days = 2
+
+[[events.choices]]
+text = "改变危险物质并引导反应，将攻击载体从水中拆解"
+risk = "水面下有一段反应反复恢复，像被另一端牵住。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 83 }
+facts = [{ "tags" = ["制作"], "cluster" = "condenser-3-use", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["condenser-3-use-施展"] }]
+success = { "text" = "物质在你的力量中改变，敌方维持的载体瓦解。恢复供水的报酬送来时，你仍感到聚变的光辉在催促下一次更大的反应。", "effects" = [{ "stats" = { "现金" = 960 }, "pollution" = { "超星主宰" = 3 }, "heat" = 2 }] }
+failure = { "text" = "对手把维持危害的力量反推回来，聚变反应击伤你的形体。供水继续中断，强辐射的痕迹又使周围开始疏散。", "effects" = [{ "stats" = { "生命" = -48, "灵性" = -18, "失控负荷" = 450 }, "pollution" = { "超星主宰" = 5 }, "heat" = 14 }] }
+
+[[events.choices]]
+text = "先以大范围强辐射击退施术者，舍去眼前整片蓄水区"
+cost = { "spirituality" = 8 }
+risk = "对方的投影与维护水池的工人交叠在同一处。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "condenser-3-use", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["condenser-3-use-施展"] }]
+success = { "text" = "强辐射逼退了施术者，供水区也被迫封闭。你省去了细致拆解的时间，但受波及者的呼救和调查一同追上了你。", "effects" = [{ "stats" = { "生命" = -16, "失控负荷" = 190 }, "pollution" = { "超星主宰" = 3 }, "heat" = 8 }] }
+failure = { "text" = "敌方以防护抵住强辐射并沿其来源反击。你遭到重创，工人的惨叫和变异迹象让调查转向你。", "effects" = [{ "stats" = { "生命" = -56, "失控负荷" = 530 }, "pollution" = { "超星主宰" = 6 }, "heat" = 18 }] }
+
+[[events]]
+id = "condenser-2-use"
+title = "被熔光照透的封门"
+text = "一扇厚重封门被敌对天使反复重塑，阻断了你追索目标的道路。你已在门前显现聚变团身躯，能够以聚变权柄烧穿物质，也能猛烈爆发将整座门廊掀开；敌人的后手藏在门内。"
+category = "行动"
+pathway = "condenser"
+sequence = 2
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 2, "abilities_all" = ["致密者层级：2"] }
+cooldown_days = 2
+
+[[events.choices]]
+text = "让磁约束聚变团的力量落向封门，烧穿反复重塑的物质"
+risk = "门上熔出的凹陷正在恢复，门后有比光辉更暗的轮廓。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 91 }
+facts = [{ "tags" = ["借用权柄"], "cluster" = "condenser-2-use", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["condenser-2-use-施展"] }]
+success = { "text" = "封门在聚变的光热中熔穿，对手来不及补回缺口，你继续追索目标。磁约束中的光团仍催你烧掉沿途每一道阻碍。", "effects" = [{ "stats" = {  }, "pollution" = { "超星主宰" = 3 }, "heat" = 2 }] }
+failure = { "text" = "门后的神性攻击沿熔洞反击，打散了正对封门的光团。你遭重创停下追索，目标趁机远去，敌人也察觉了你的虚弱。", "effects" = [{ "stats" = { "生命" = -65, "灵性" = -20, "失控负荷" = 495 }, "pollution" = { "超星主宰" = 5 }, "heat" = 15 }] }
+
+[[events.choices]]
+text = "以猛烈聚变掀开整座门廊，强行越过封门追击"
+cost = { "spirituality" = 8 }
+risk = "门廊深处传来连串回响，似乎有更多攻击在等待坍塌。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 88 }
+facts = [{ "tags" = ["借用权柄"], "cluster" = "condenser-2-use", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["condenser-2-use-施展"] }]
+success = { "text" = "爆发将门廊连同守卫阵势掀开，反冲也伤及自己的形体。你以伤势换来追击的距离，耀眼的动静却把行踪暴露得更远。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 230 }, "pollution" = { "超星主宰" = 3 }, "heat" = 8 }] }
+failure = { "text" = "门廊坍塌触发了敌人留下的后手，冲击夹着神性攻击撞入光团。你重伤受阻，疼痛中的意志越来越难以与赐予者区分。", "effects" = [{ "stats" = { "生命" = -73, "失控负荷" = 575 }, "pollution" = { "超星主宰" = 6 }, "heat" = 19 }] }
+
+[[events]]
+id = "condenser-1-use"
+title = "错开一瞬的围攻"
+text = "数名高位敌人沿预定时机合击，你从星相中察觉他们的交汇。沉重、星光、宇宙环境与电磁风暴都能打乱这一瞬间，但他们已把退路也纳入布局。"
+category = "行动"
+pathway = "condenser"
+sequence = 1
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 1, "abilities_all" = ["致密者层级：1"] }
+cooldown_days = 3
+
+[[events.choices]]
+text = "用沉重拖慢合击，以星光扰乱时机，展开电磁风暴切断追击"
+risk = "几道攻击的落点相同，抵达的时刻却在不断变化。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 99 }
+facts = [{ "tags" = ["解释预兆"], "cluster" = "condenser-1-use", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["condenser-1-use-施展"] }]
+success = { "text" = "时间与空间的联系被你的力量撼动，合击错开，电磁风暴击穿了追击的间隙。你重新取得主动，力量中的意志却让你想把一切永远拖慢。", "effects" = [{ "stats" = {  }, "pollution" = { "超星主宰" = 3 }, "heat" = 2 }] }
+failure = { "text" = "敌方识破时机变化，在你的施力间隙命中形体。聚变团受重创，星相的紊乱又使你难以摆脱追踪。", "effects" = [{ "stats" = { "生命" = -85, "灵性" = -22, "失控负荷" = 540 }, "pollution" = { "超星主宰" = 5 }, "heat" = 16 }] }
+
+[[events.choices]]
+text = "将合击处化为接近绝对零度、遍布辐射的真实宇宙环境，借此脱离"
+cost = { "spirituality" = 8 }
+risk = "对方正把封锁收向你，环境边缘还有未离开的生命。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 96 }
+facts = [{ "tags" = ["布置陷阱"], "cluster" = "condenser-1-use", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["condenser-1-use-施展"] }]
+success = { "text" = "宇宙环境吞没合击的位置，你从封锁间脱出。寒冷和辐射波及边缘生命，新的敌意在你身后形成。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 270 }, "pollution" = { "超星主宰" = 3 }, "heat" = 8 }] }
+failure = { "text" = "敌人穿过环境边缘，在你撤离前撕开封锁。躯体被击成重伤，辐射与神性残留使追踪更紧。", "effects" = [{ "stats" = { "生命" = -93, "失控负荷" = 620 }, "pollution" = { "超星主宰" = 6 }, "heat" = 20 }] }
+
+[[events]]
+id = "condenser-0-use"
+title = "收缩的物质牢笼"
+text = "敌对神性把巨量物质裹在你周围，组成不断收缩的牢笼。基本之力作用于这些物质，致密与沉重也能让你在挤压中反客为主；笼外的敌人正在准备下一轮打击。"
+category = "行动"
+pathway = "condenser"
+sequence = 0
+condition = { "boons" = ["condenser"], "boon_level_at_most" = 0, "abilities_all" = ["致密者层级：0"] }
+cooldown_days = 3
+
+[[events.choices]]
+text = "以基本之力改变牢笼物质的结构，再用沉重撕开缺口"
+risk = "牢笼内壁每次破裂，都会被新涌来的物质补上。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 106 }
+facts = [{ "tags" = ["借用权柄"], "cluster" = "condenser-0-use", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["condenser-0-use-施展"] }]
+success = { "text" = "牢笼物质在基本之力下改变，沉重撕出的缺口让你脱离挤压。你取得继续作战的空间，也感到超星主宰的意志更深地进入判断。", "effects" = [{ "stats" = {  }, "pollution" = { "超星主宰" = 3 }, "heat" = 2 }] }
+failure = { "text" = "对手在缺口处聚集了更多物质和神性，结构改变与挤压同时反噬。你遭受严重损伤，意识里开始只剩继续收缩的冲动。", "effects" = [{ "stats" = { "生命" = -100, "灵性" = -24, "失控负荷" = 585 }, "pollution" = { "超星主宰" = 5 }, "heat" = 17 }] }
+
+[[events.choices]]
+text = "短暂达到中子星密度，以自身冲破物质牢笼"
+cost = { "spirituality" = 8 }
+risk = "下一轮攻击已经开始聚集，短暂的密度变化即将抵达极限。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 103 }
+facts = [{ "tags" = ["承受痛苦"], "cluster" = "condenser-0-use", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["condenser-0-use-施展"] }]
+success = { "text" = "你以致密身躯贯穿牢笼，也承受了挤压与神性留下的真实创伤。趁短暂变化仍能维持，你离开了敌人准备的第二轮包围。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 310 }, "pollution" = { "超星主宰" = 3 }, "heat" = 8 }] }
+failure = { "text" = "密度变化的短暂间隙被对手抓住，后续攻击正中形体。你在恒星级的创痛中跌出战场，污染几乎吞没自己的思考。", "effects" = [{ "stats" = { "生命" = -108, "失控负荷" = 665 }, "pollution" = { "超星主宰" = 6 }, "heat" = 21 }] }
+
+[[events]]
+id = "condenser-7-solar"
+title = "两种光相遇"
+text = "一具被邪异力量驱动的尸体闯入房间，身上的金属扣件反射着灯光。你的祭星力量已经发动；若同时掌握太阳途径的对应力量，便能让两者在这次迎击中结合。"
+category = "行动"
+pathway = "condenser"
+sequence = 7
+condition = { "abilities_all" = ["致密者：电磁吸引与圣光组合"] }
+cooldown_days = 1
+
+[[events.choices]]
+text = "将衰弱射线与自己掌握的太阳力量结合，形成太阳射线攻击来敌"
+requires = { "abilities_all" = ["致密者：衰弱射线", "太阳能力：圣光与光明之火"] }
+cost = { "spirituality" = 10 }
+risk = "尸体身后还有一道更深的影子在移动。"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 62 }
+facts = [{ "tags" = ["净化"], "cluster" = "condenser-7-solar-ray", "contexts" = ["condenser-7-solar-组合"] }]
+success = { "text" = "两种力量汇成太阳射线，洞穿了来袭尸体，房内的人趁机脱出。你收回光线时，星辰的冷漠仍留在意识里。", "effects" = [{ "pollution" = { "超星主宰" = 2 }, "heat" = 4 }] }
+failure = { "text" = "尸体后的影子抢先扑来，攻击打断组合，灼痛顺着施力的手臂回冲。你负伤撤开，房内的惊叫传到街上。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 260 }, "pollution" = { "超星主宰" = 3 }, "heat" = 9 }] }
+
+[[events.choices]]
+text = "把自己的神圣之光变成众星圣光，正面照向邪异来敌"
+requires = { "abilities_all" = ["致密者：电磁吸引与圣光组合", "太阳能力：神圣之光"] }
+cost = { "spirituality" = 14 }
+risk = "尸体表面一层污秽的光正在吞没灯焰。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 66 }
+facts = [{ "tags" = ["净化"], "cluster" = "condenser-7-solar-holy", "contexts" = ["condenser-7-solar-组合"] }]
+success = { "text" = "神圣之光在祭星力量中成为众星圣光，邪异被光辉吞没，来敌倒在门槛外。你救下房里的人，也承受了组合施力的消耗。", "effects" = [{ "pollution" = { "超星主宰" = 2 }, "heat" = 5 }] }
+failure = { "text" = "污秽与星光相撞，来敌趁光辉未稳击伤你的身体。你灵性透支，自己的呼吸里竟夹进了陌生的祈祷语气。", "effects" = [{ "stats" = { "生命" = -24, "灵性" = -8, "失控负荷" = 300 }, "pollution" = { "超星主宰" = 4 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "以电磁吸引扯住金属扣件，把尸体撞向门框后夺路"
+risk = "扣件已锈蚀，尸体的手仍在向你伸来。"
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 55 }
+facts = [{ "tags" = ["布置陷阱"], "cluster" = "condenser-7-solar-metal", "contexts" = ["condenser-7-solar-牵引"] }]
+success = { "text" = "金属扣件被牵向门框，尸体失去平衡。你抓住空隙离开，把身后的交战留给后来者，自己的相貌却已暴露。", "effects" = [{ "heat" = 6, "pollution" = { "超星主宰" = 1 } }] }
+failure = { "text" = "扣件先一步脱落，尸体抓伤你并堵住门口。你破窗才逃出，血迹一路留到街边。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 180 }, "heat" = 10 }] }
+
+[[events]]
+id = "condenser-0-black-hole"
+title = "收缩到尽头"
+text = "敌对神性将你逼进致密与沉重的极端。你仍可短暂借白矮星或中子星的密度承受攻击；若选择把收缩推向黑洞，自身便是必须交出的牺牲。"
+category = "行动"
+pathway = "condenser"
+sequence = 0
+condition = { "abilities_all" = ["致密者层级：0"] }
+cooldown_days = 3
+
+[[events.choices]]
+text = "短暂达到白矮星密度，以致密躯体迎击后脱离"
+risk = "碰撞的余波仍在增强，对手正在等待你恢复密度的一刻。"
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 108 }
+facts = [{ "tags" = ["承受痛苦"], "cluster" = "condenser-0-density-use", "contexts" = ["condenser-0-density-施展"] }]
+success = { "text" = "致密形体承受正面冲击，你以真实伤势换得脱离机会，随后结束这次短暂变化。对手仍在，自己的选择也仍在。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 350 }, "pollution" = { "超星主宰" = 4 } }] }
+failure = { "text" = "对手在密度变化间隙击中形体，巨大的损伤撕裂了你的思考。你带着近乎崩溃的身体脱离，赐予者的意志还在催你继续收缩。", "effects" = [{ "stats" = { "生命" = -130, "灵性" = -25, "失控负荷" = 1100 }, "pollution" = { "超星主宰" = 9 } }] }
+
+[[events.choices]]
+text = "牺牲自身，化为黑洞"
+lethal = true
+risk = "收缩正在吞没维持自身的最后结构，这一步将以你的生命完成。"
+facts = [{ "tags" = ["献祭"], "cluster" = "condenser-0-black-hole-sacrifice", "contexts" = ["condenser-0-black-hole-终结"] }]
+success = { "text" = "你把自身交给不可逆的收缩，化作黑洞。曾经观星、祈祷、选择去处的这个人随牺牲终结，最后的力量仍在改变周围的时空。", "effects" = [{ "death" = "为化成黑洞牺牲自身。" }] }
+
+# 入口为可重复遭遇的黑市传闻。没有指定任何崇拜组织的成立时间、驻地或实际成员。
+
+[[events]]
+id = "condenser-entry"
+title = "旧星图旁的传闻"
+text = "在旧书和航海用品的私下交易里，一名中间人听见你问起星空。他提到潮汐学派、拜星教、宇宙研究会这些传闻中的名字，说祈祷也能使人获得认识群星的力量。巡查者刚经过街口，他愿收钱转述尊名与天文爱好者的祈求指向。"
+category = "机遇"
+condition = { "locations" = ["tingen", "backlund", "trier"], "attributes_min" = { "学识" = 20 }, "heat_max" = 45, "flags_none" = ["condenser-已识尊名"] }
+cooldown_days = 14
+weight = 14
+
+[[events.choices]]
+text = "付介绍费，留下听清尊名和祈祷指向"
+cost = { "cash" = 36 }
+risk = "中间人总在回答前看向街口，旁边有人正记下买家的面孔。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 36 }
+success = { "text" = "中间人低声说出：群星的主宰，沉重和致密的象征，基本之力的掌控者，无垠星空的律法。他说明向超星主宰祈求天文爱好者层级的方向，你记下规程，也知道力量将携带赐予者的意志。", "effects" = [{ "knowledge" = { "condenser-9" = "完整未鉴定" }, "set_flags" = ["condenser-已识尊名"], "pollution" = { "超星主宰" = 1 }, "heat" = 3 }] }
+failure = { "text" = "你的追问引来疑心，中间人收钱后只说了残缺称谓就赶你走。推搡让你撞伤手臂，巡查者又盘问了你；这次没听全的线索仍可能在以后的交易里出现。", "effects" = [{ "stats" = { "生命" = -5 }, "heat" = 7 }] }
+
+[[events.choices]]
+text = "付更高价，请旧书商在散场后私下转述"
+cost = { "cash" = 108 }
+risk = "书商索要了你常去的街区，说这是以后找你的凭据。"
+success = { "text" = "散场后你听全了四段尊名，并得知祈求天文爱好者恩赐的方向。规程记入笔记，书商也把你的兴趣记进了自己的账；群星第一次从爱好变成了回应的可能。", "effects" = [{ "knowledge" = { "condenser-9" = "完整未鉴定" }, "set_flags" = ["condenser-已识尊名"], "pollution" = { "超星主宰" = 1 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "替摊主搬走书箱，以劳作报酬结束今晚的接触"
+risk = "中间人正在收摊，余下的话会交给另一位买家。"
+success = { "text" = "你拿到几枚搬运费，手心磨出了水泡。旁边的买家继续听着低语，今晚的你仍只能凭已有知识辨认星空。", "effects" = [{ "stats" = { "现金" = 12, "疲劳" = 7 } }] }
+
+# 撤回通则：《宿命之环》第36—37、875章。以下为玩家持续拒绝传播的玩法情境，具体要求不作为超星主宰的固定教义。
+# 十四日凭据只控制两次遭遇的间隔，记录第一场冲突尚近；不构造定期履约、赎罪或赐予者宽限机制。
+
+
+[[events]]
+id = "condenser-defiance"
+title = "仰望者的邀请"
+text = "一名求知者因你的力量而追问尊名，中间人愿付介绍费，让你带他参加一次危险的星空祈祷。恩赐中的意志催促你把这双仰望的眼睛引得更近；你也可以说明污染风险，帮他离开这次接触。"
+category = "危险"
+condition = { "abilities_all" = ["致密者层级：9"], "flags_none" = ["condenser-首次背离"] }
+cooldown_days = 21
+
+[[events.choices]]
+text = "收下介绍费，带求知者接近祈祷"
+risk = "求知者把你的在场当成保证，尚未听懂力量中意志的代价。"
+facts = [{ "tags" = ["教唆"], "cluster" = "condenser-defiance-invite", "contexts" = ["condenser-传播冲突"] }]
+success = { "text" = "求知者跟随你走向祈祷，中间人兑现介绍费。你一边解释群星，一边发现自己已经用祂的冷漠看待那人的畏惧。", "effects" = [{ "stats" = { "现金" = 480, "沉溺" = 8, "人性" = -2, "失控负荷" = 180 }, "pollution" = { "超星主宰" = 3 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "放弃介绍费，说明污染并支付车费送走求知者"
+cost = { "cash" = 72 }
+risk = "中间人听见你改口，笑容消失了，恩赐里也泛起陌生的压迫感。"
+facts = [{ "tags" = ["揭露", "确认自我"], "cluster" = "condenser-defiance-refuse", "contexts" = ["condenser-传播冲突"] }]
+success = { "text" = "求知者随车离开，你向中间人明确拒绝再替这场祈祷招人。这份选择违背了力量里传来的催促，留下一个真实的人，也让追索落到自己身上。", "effects" = [{ "set_flags" = ["condenser-首次背离"], "credentials" = ["condenser-第一次冲突尚近"], "credential_days" = 14, "stats" = { "人性" = 1 }, "heat" = 10 }] }
+
+[[events]]
+id = "condenser-defiance-again"
+title = "一再背向群星"
+text = "距离你阻止那次招募已过去一段时日。中间人带着更多的钱回来，要求你重新招来求知者；你掌握了危险祈祷的线索，也清楚多次拒绝正在使力量里的意志与自己的判断正面相撞。"
+category = "危险"
+condition = { "abilities_all" = ["致密者层级：9"], "flags_all" = ["condenser-首次背离"], "flags_none" = ["condenser-持续背离"], "none_of" = [{ "credentials_all" = ["condenser-第一次冲突尚近"] }] }
+cooldown_days = 21
+
+[[events.choices]]
+text = "收下加倍报酬，重新带人接触祈祷"
+risk = "中间人递来的名单上，第一位还是上次离开的求知者。"
+facts = [{ "tags" = ["教唆"], "cluster" = "condenser-defiance-again-return", "contexts" = ["condenser-传播冲突"] }]
+success = { "text" = "你接受价钱，重新成为接触者的领路人。力量中的催促和自己的解释渐渐合拍，先前拒绝的理由开始显得遥远。", "effects" = [{ "clear_flags" = ["condenser-首次背离"], "stats" = { "现金" = 960, "沉溺" = 12, "人性" = -3 }, "pollution" = { "超星主宰" = 5 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "继续拒绝招募，花钱转移求知者并把危险祈祷的线索交给调查者"
+cost = { "cash" = 144 }
+risk = "熟悉的力量时近时远，中间人已经在打听你的住处。"
+facts = [{ "tags" = ["揭露", "确认自我"], "cluster" = "condenser-defiance-again-reveal", "contexts" = ["condenser-传播冲突"] }]
+success = { "text" = "危险接触因揭露而中断，你也留下了参与者的身份线索。持续背离的选择终于迎来回应：恩赐中的意志开始向赐予者一端收拢。", "effects" = [{ "set_flags" = ["condenser-持续背离"], "stats" = { "人性" = 1, "失控负荷" = 300 }, "heat" = 18, "schedule_event" = "condenser-revocation", "schedule_delay" = 1 }] }
+
+[[events]]
+id = "condenser-revocation"
+title = "群星收回目光"
+text = "一次次背离之后，超星主宰开始收回所授力量。星语远去，曾经熟悉的引力与光也失去依托。追踪者仍在附近，而身体和人格被改造过的痕迹不会替你决定接下来怎样生活。"
+category = "危险"
+condition = { "abilities_all" = ["致密者层级：9"], "flags_all" = ["condenser-持续背离"] }
+cooldown_days = 30
+
+[[events.choices]]
+text = "承受撤回，支付转移费用并请熟人接应"
+cost = { "cash" = 240 }
+risk = "你的手已无法唤起熟悉的回应，门外却还有徘徊的脚步。"
+success = { "text" = "恩赐被完整收回。你靠事先付出的车钱离开旧住处，熟人接住了虚弱的身体；群星的冷漠仍留在性格里，今后要用自己的决定面对它。", "effects" = [{ "revoke_boons" = ["condenser"], "clear_flags" = ["condenser-首次背离", "condenser-持续背离"], "revoke_credentials" = ["condenser-第一次冲突尚近"], "stats" = { "生命" = -12, "灵性" = -8, "失控负荷" = 320 }, "heat" = -5 }] }
+
+[[events.choices]]
+text = "带着现有财物穿过街巷，靠自己的脚步摆脱追踪"
+risk = "街口有人换了位置，原来可以借力量越过的墙此刻显得很高。"
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 58 }
+success = { "text" = "力量从体内退去时，你靠普通的脚步穿过人流，保住随身财物。追踪暂时被甩开，那个习惯俯视他人的自己却仍需面对。", "effects" = [{ "revoke_boons" = ["condenser"], "clear_flags" = ["condenser-首次背离", "condenser-持续背离"], "revoke_credentials" = ["condenser-第一次冲突尚近"], "stats" = { "生命" = -8, "失控负荷" = 400 }, "heat" = 7 }] }
+failure = { "text" = "你本能地调用已经消失的恩赐，停顿间被追踪者击倒。带伤滚入人群后才勉强脱身，钱财被抢走，超星主宰的力量已经全数撤回。", "effects" = [{ "revoke_boons" = ["condenser"], "clear_flags" = ["condenser-首次背离", "condenser-持续背离"], "revoke_credentials" = ["condenser-第一次冲突尚近"], "stats" = { "生命" = -36, "现金" = -120, "失控负荷" = 700 }, "heat" = 18 }] }
+
