@@ -1,0 +1,405 @@
+# 职业进修：design/15 的学习、实习、考核结构；检定采用 design/08。
+# 城市场景沿用 design/11 与 world/locations.toml，排字凭据沿用 core/perks.toml。
+# 原著未载：这些不具名招生、师徒与考核个案，以及各地统一职业学制、学费和资历名称。
+# 日数、费用、资历与考核均为游戏机制；医师采用多年学习与临床实习，避免三周取得完整执业资历。
+# 首阶段支付学费，失败不返还；考核失败增加疲劳，可补考，放弃后可重新进修并重新缴费。
+# 发现事件在成功接洽后关闭；失败仍可再遇。项目各阶段核验授课地点，不设属性入学门槛。
+
+[[projects]]
+id = "training-typesetter"
+name = "排字校样进修"
+category = "职业进修"
+description = "铅字柜前的手艺能换来比杂工稳定的报酬。支付240便士，经过学习、实习与考核各七日，取得排字校样专业资历。"
+repeatable = true
+entry = { "locations" = ["tingen", "backlund", "trier"] }
+success = [{ "credentials" = ["排字校样专业资历"] }]
+
+[[projects.stages]]
+name = "学习：反刻铅字与校样符号"
+days = 7
+text = "灯下的铅字左右颠倒，你把它们逐个放进排字盘，再用试印纸对照原稿。师傅用红笔圈出漏字，旁边等候开印的账单和广告已经堆成一摞。"
+start = { "locations" = ["tingen", "backlund", "trier"] }
+upfront = { "cash" = 240 }
+completion = [{ "stats" = { "疲劳" = 2 } }]
+
+[[projects.stages]]
+name = "实习：赶在开机前校清一版"
+days = 7
+text = "印刷机的震动沿地板传来，你端着沉重的字盘穿过狭窄过道。订户姓名、报价和日期全要在开机前校清，领班在门口催着交版。"
+start = { "locations" = ["tingen", "backlund", "trier"] }
+completion = [{ "stats" = { "疲劳" = 4 } }]
+
+[[projects.stages]]
+name = "考核：独立交付清样"
+days = 7
+text = "考官交来几份字迹潦草的稿件，把排字盘和一张空白校样纸推到你面前。你要排出整齐的版面，辨清相似字母，并在印出的第一张清样上逐项签认。"
+start = { "locations" = ["tingen", "backlund", "trier"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+failure = [{ "stats" = { "疲劳" = 10 }, "clues" = ["排字考核退卷：清样里的报价错了一位，整版拆回字柜；熬夜返工耗尽体力，本次学费已支出，资历尚未取得。"] }]
+
+[[projects]]
+id = "training-mechanic"
+name = "机械修理进修"
+category = "职业进修"
+description = "车间与船坞都在寻找能让机器重新运转的人。学费240便士，三个七日阶段从读图、拆装走到试车，完成取得机械修理师资历。"
+repeatable = true
+entry = { "locations" = ["backlund", "pritz-harbor"] }
+success = [{ "credentials" = ["机械修理师资历"] }]
+
+[[projects.stages]]
+name = "学习：图纸上的传动次序"
+days = 7
+text = "煤烟落在摊开的图纸上，旧齿轮被剖开摆在桌边。你沿轴线找出每一处受力的位置，再用锉刀把练习件修到标定尺寸，铁屑渐渐填满围裙的褶皱。"
+start = { "locations" = ["backlund", "pritz-harbor"] }
+upfront = { "cash" = 240 }
+completion = [{ "stats" = { "疲劳" = 3 } }]
+
+[[projects.stages]]
+name = "实习：油污中的拆装"
+days = 7
+text = "停机后的外壳仍然烫手，师傅把拆下的零件依次交给你。你清掉轴承里的积垢，测量磨损，装回传动件；工人等着开工，催促声隔着厂房一遍遍传来。"
+start = { "locations" = ["backlund", "pritz-harbor"] }
+completion = [{ "stats" = { "疲劳" = 5 } }]
+
+[[projects.stages]]
+name = "考核：听出试车的异响"
+days = 7
+text = "修好的机器将在考官面前逐步加速。你先找出故障所在，再完成拆换、校正和试车，手指贴着机座辨认震动，耳朵追着金属摩擦的节拍。"
+start = { "locations" = ["backlund", "pritz-harbor"] }
+check = { "main" = "学识", "sub" = "身手", "difficulty" = 40 }
+failure = [{ "stats" = { "疲劳" = 12 }, "clues" = ["机械考核停机：装配偏差使机座剧烈震动，你连夜拆回零件，考官收回了签字页；学费留在本轮账上。"] }]
+
+[[projects]]
+id = "training-navigator"
+name = "航海领航进修"
+category = "职业进修"
+description = "港口招工人看重能读海图、认航标并守住航向的领航员。缴纳240便士，在三个七日阶段中完成岸上学习与近岸值勤，取得航海领航员资历。"
+repeatable = true
+entry = { "locations" = ["pritz-harbor", "damir", "bayam"] }
+success = [{ "credentials" = ["航海领航员资历"] }]
+
+[[projects.stages]]
+name = "学习：海图与潮时"
+days = 7
+text = "潮湿的海图铺在码头小屋的桌上，窗外桅杆随着潮水起落。你把罗盘方位、航标与水深对应起来，用绳结和沙漏练习估算航速，直到算出的航程能落回图上。"
+start = { "locations" = ["pritz-harbor", "damir", "bayam"] }
+upfront = { "cash" = 240 }
+completion = [{ "stats" = { "疲劳" = 2 } }]
+
+[[projects.stages]]
+name = "实习：雾中的近岸值勤"
+days = 7
+text = "练习船每日沿近岸航道往返，老水手在你身旁掌舵。你轮流报出航向、记录潮流与辨认雾里的灯光；码头上的走私传闻让每一条突然靠近的小艇都显得可疑。"
+start = { "locations" = ["pritz-harbor", "damir", "bayam"] }
+completion = [{ "stats" = { "疲劳" = 5 } }]
+
+[[projects.stages]]
+name = "考核：把船带回泊位"
+days = 7
+text = "考官给出每日装卸时刻与吃水深度，由你安排离港和返航。浪头反复遮住航标，你得把眼前海面与纸上的航线接起来，向舵手报出每次转向。"
+start = { "locations" = ["pritz-harbor", "damir", "bayam"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+failure = [{ "stats" = { "疲劳" = 12 }, "clues" = ["领航考核中止：你错认航标，老水手接过航向才绕开浅滩。船在外港多等了一夜，你值守到天亮，学费与耗去的日子已经结清。"] }]
+
+[[projects]]
+id = "training-physician"
+name = "执业医师进修"
+category = "职业进修"
+description = "医案背后是一张张等候救治的脸。学习730日、临床实习730日、考核14日，学费2400便士；完成这段长期训练后取得执业医师资历，食宿另按日结支付。"
+repeatable = true
+entry = { "locations" = ["lenburg", "feynapotter"] }
+success = [{ "credentials" = ["执业医师资历"] }]
+
+[[projects.stages]]
+name = "学习：解剖图与药量"
+days = 730
+text = "两轮寒暑过去，医院讲室里的解剖图被翻得卷边。你学习身体构造、辨认常见病征与计算药量，反复把病例上的叙述还原为诊察步骤，窗外候诊的队伍每天都在延长。"
+start = { "locations" = ["lenburg", "feynapotter"] }
+upfront = { "cash" = 2400 }
+completion = [{ "stats" = { "疲劳" = 4 } }]
+
+[[projects.stages]]
+name = "实习：跟随医师轮诊"
+days = 730
+text = "你跟随医师走过病房，在监督下清理伤口、配药和记录病情变化。夜间送来的伤者有工人，也有拒绝说明来历的陌生人；偶尔病床边会站着教会的人，接走那些症状异常的患者。"
+start = { "locations" = ["lenburg", "feynapotter"] }
+completion = [{ "stats" = { "疲劳" = 6 } }]
+
+[[projects.stages]]
+name = "考核：诊察与处置"
+days = 14
+text = "医师们轮流给出病例，随后带你到病床前口述判断。你逐项完成问诊、检查与处置，在疼痛的呻吟和家属的追问中稳住双手，把每一笔药量写清。"
+start = { "locations" = ["lenburg", "feynapotter"] }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 40 }
+failure = [{ "stats" = { "疲劳" = 14 }, "clues" = ["医师考核未通过：考官在给药前指出你的剂量错误，接手了病人。你连着几个晚上重算处方，执业资历暂未签发，已缴学费留作本轮教学支出。"] }]
+
+[[projects]]
+id = "training-translator"
+name = "文献翻译进修"
+category = "职业进修"
+description = "异国订单、报刊和学术文章都需要译员。以240便士学费完成三个七日阶段，练习查词、核对语意与向委托人解释译文，考核通过取得文献译员资历。"
+repeatable = true
+entry = { "locations" = ["trier", "lenburg"] }
+success = [{ "credentials" = ["文献译员资历"] }]
+
+[[projects.stages]]
+name = "学习：同一句话的两种说法"
+days = 7
+text = "讲师把商函与报刊并排摊开，同一个词在两份文书里各有所指。你逐句比较语境，用铅笔记下词义，再把译文念给同桌听，听出那些字面通顺却意思错位的句子。"
+start = { "locations" = ["trier", "lenburg"] }
+upfront = { "cash" = 240 }
+completion = [{ "stats" = { "疲劳" = 2 } }]
+
+[[projects.stages]]
+name = "实习：委托人的退稿"
+days = 7
+text = "商人送来货单，学者催问文章的措辞，退回的译稿上写满不同颜色的批注。你逐份查对数字与人称，再当面解释有歧义的段落；楼下有人开高价收购无人愿译的旧抄本。"
+start = { "locations" = ["trier", "lenburg"] }
+completion = [{ "stats" = { "疲劳" = 4 } }]
+
+[[projects.stages]]
+name = "考核：交稿与答辩"
+days = 7
+text = "你拿到一份陌生的商贸文书和一段学术论述，桌上放着可供查阅的词典。译稿交出后，考官逐处追问用词，你要让对方听明白原句的意思与语气。"
+start = { "locations" = ["trier", "lenburg"] }
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 40 }
+failure = [{ "stats" = { "疲劳" = 10 }, "clues" = ["译员考核退稿：你把付款期限译成了交货期限，口头解释也没能对齐原意。整份译文被退回重译，资历未获签发，学费已经支付。"] }]
+
+[[projects]]
+id = "training-guard"
+name = "专业护送进修"
+category = "职业进修"
+description = "护送差事把报酬与一条完整的归路绑在一起。学费240便士，三个七日阶段练习路线安排、队列与接应，考核通过取得专业护送员资历。"
+repeatable = true
+entry = { "locations" = ["bayam", "south-continent", "feysac", "saint-millom"] }
+success = [{ "credentials" = ["专业护送员资历"] }]
+
+[[projects.stages]]
+name = "学习：街口与退路"
+days = 7
+text = "老护卫在桌上摆开石子，分别代表货车、旅客和狭窄的路口。你先用地图排出接应位置，再到院里练习持盾、搬运伤员和听口令换位，汗水把衣领浸得发硬。"
+start = { "locations" = ["bayam", "south-continent", "feysac", "saint-millom"] }
+upfront = { "cash" = 240 }
+completion = [{ "stats" = { "疲劳" = 3 } }]
+
+[[projects.stages]]
+name = "实习：随车走完一程"
+days = 7
+text = "你跟随护卫队押送普通货物，轮流走在车前与队尾。拥挤的市场、盘问货单的哨兵和迟迟跟在后面的脚步，把课堂上的石子换成了活人；同行者随时等着你的示警。"
+start = { "locations" = ["bayam", "south-continent", "feysac", "saint-millom"] }
+completion = [{ "stats" = { "疲劳" = 6 } }]
+
+[[projects.stages]]
+name = "考核：带队穿过阻塞"
+days = 7
+text = "考官安排车轮损坏、旅客掉队和路口阻塞的演练，由你分派位置并带人撤到集合处。搬起伤员的重量真实地压住肩膀，你得一面维持队形，一面喊出清楚的指令。"
+start = { "locations" = ["bayam", "south-continent", "feysac", "saint-millom"] }
+check = { "main" = "学识", "sub" = "体魄", "difficulty" = 40 }
+failure = [{ "stats" = { "疲劳" = 14 }, "clues" = ["护送考核失利：队尾脱离了接应位置，演练被叫停。你负重把整段路线重走一遍，腿脚酸痛，学费已支出，资历留待下一次考核。"] }]
+
+[[projects]]
+id = "training-surveyor"
+name = "遗迹测绘进修"
+category = "职业进修"
+description = "南大陆的调查队用可靠图纸寻找入口与归路。支付240便士，经过学习、实习与考核各七日，把尺寸、方位和地形转为可供同行使用的图纸，取得遗迹测绘员资历。"
+repeatable = true
+entry = { "locations" = ["south-continent"] }
+success = [{ "credentials" = ["遗迹测绘员资历"] }]
+
+[[projects.stages]]
+name = "学习：比例尺与基准线"
+days = 7
+text = "讲师把一张折皱的旧平面图钉在木板上，让你用量绳重测院墙。你练习角度、比例与高差，把歪斜墙脚一笔笔搬到纸上；一寸错位就能把通道画进实心墙里。"
+start = { "locations" = ["south-continent"] }
+upfront = { "cash" = 240 }
+completion = [{ "stats" = { "疲劳" = 2 } }]
+
+[[projects.stages]]
+name = "实习：断墙之间的量绳"
+days = 7
+text = "调查队带你测量一处旧建筑的地面残墙，护卫守着通向深处的入口。你和同伴拉直量绳，标出松动的石块与可通行的缺口，风从地下送来一阵阵腐冷的气味。"
+start = { "locations" = ["south-continent"] }
+completion = [{ "stats" = { "疲劳" = 5 } }]
+
+[[projects.stages]]
+name = "考核：让别人照图返回"
+days = 7
+text = "你独立绘制地面残墙与坡道的图纸，交给另一组人按图核对。考官把测量簿和现场标记一一比照，要求你的方向、尺度与撤离路线落在同一个基准上。"
+start = { "locations" = ["south-continent"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+failure = [{ "stats" = { "疲劳" = 12 }, "clues" = ["测绘考核退图：两段基准线接不上，同行按图走到了封死的墙前。你背着器具重新丈量到天黑，本轮学费已经耗用，资历尚未取得。"] }]
+
+[[events]]
+id = "evt-training-typesetter"
+title = "铅字柜旁的空位"
+text = "印刷作坊的门口贴着夜间授课的告示：学费240便士，三段各七日。师傅正在教人分拣铅字，一名揣着匿名传单的客人却拦住你，说替他送进后门便能拿到现钱。"
+category = "机遇"
+locations = ["tingen", "backlund", "trier"]
+condition = { "flags_none" = ["进修接洽：排字"], "none_of" = [{ "credentials_all" = ["排字校样专业资历"] }] }
+weight = 12
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "留下分拣练习字盘，听师傅讲开课安排"
+facts = [{ "tags" = ["制作", "记录"], "cluster" = "进修发现：排字练习盘", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+risk = "一柜混字要分到灯油见底，指腹已经沾满油墨"
+success = { "text" = "你拼出练习用的短句，师傅边拆版边讲清了缴费和考核的日程。离开时手指酸得发僵，你已能筹备排字校样进修。", "effects" = [{ "stats" = { "疲劳" = 3 }, "unlock_projects" = ["training-typesetter"], "set_flags" = ["进修接洽：排字"] }] }
+
+[[events.choices]]
+text = "替客人把匿名传单送进后门，赚取跑腿钱并结识师傅"
+facts = [{ "tags" = ["协商"], "cluster" = "进修发现：匿名传单交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+risk = "传单抨击当局，街对面的警员正在逐个打量进出的人"
+success = { "text" = "后门接下了传单，客人付出72便士。师傅把授课安排递给你，街对面的警员也在本子上记了一笔。", "effects" = [{ "stats" = { "现金" = 72 }, "heat" = 2, "unlock_projects" = ["training-typesetter"], "set_flags" = ["进修接洽：排字"] }] }
+failure = { "text" = "警员拦下你搜出了传单，盘问一直拖到作坊落锁。客人早已走远，报酬和接洽都落了空。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 6 }] }
+
+[[events]]
+id = "evt-training-mechanic"
+title = "停机时的招徒告示"
+text = "修理棚里传来锤声，招徒的黑板靠在拆开的机壳上：240便士，学习、实习、考核各七日。领班忙着找漏汽的位置，招呼你帮手；完成这趟急活便有额外工钱。"
+category = "机遇"
+locations = ["backlund", "pritz-harbor"]
+condition = { "flags_none" = ["进修接洽：机械"], "none_of" = [{ "credentials_all" = ["机械修理师资历"] }] }
+weight = 12
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "在工具台边清点零件，等领班讲授课安排"
+facts = [{ "tags" = ["记录"], "cluster" = "进修发现：修理棚零件清点", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+risk = "工具台上堆着几筐油腻零件，点清就要错过晚饭时刻"
+success = { "text" = "你把零件数目记得清楚，领班收工后留你谈了学徒课。肚子饿得发紧，机械修理进修的入口已经问明白。", "effects" = [{ "stats" = { "疲劳" = 3 }, "unlock_projects" = ["training-mechanic"], "set_flags" = ["进修接洽：机械"] }] }
+
+[[events.choices]]
+text = "接下急活，在领班指挥下拧紧泄汽接头"
+facts = [{ "tags" = ["制作"], "cluster" = "进修发现：泄汽接头急修", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
+risk = "接头还在嘶嘶冒汽，扳手柄烫得握不牢"
+success = { "text" = "你踩稳踏板拧紧接头，喷出的白汽渐渐散去。领班付了72便士急工钱，把进修课的开工时刻写给你。", "effects" = [{ "stats" = { "现金" = 72, "疲劳" = 2 }, "unlock_projects" = ["training-mechanic"], "set_flags" = ["进修接洽：机械"] }] }
+failure = { "text" = "扳手打滑，热汽烫红了手腕。领班换人接手，你捂着伤处去冲水，直到散工也没谈上授课的事。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 5 } }] }
+
+[[events]]
+id = "evt-training-navigator"
+title = "潮时表下的领航课"
+text = "码头的潮时表下压着一张招生纸，领航训练分三个七日阶段，学费240便士。老水手愿意带人看海图；另一条小艇的船主急着出港，开价请你替他盯住远处的航标。"
+category = "机遇"
+locations = ["pritz-harbor", "damir", "bayam"]
+condition = { "flags_none" = ["进修接洽：领航"], "none_of" = [{ "credentials_all" = ["航海领航员资历"] }] }
+weight = 12
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "陪老水手核对潮表，问明近岸练习的安排"
+facts = [{ "tags" = ["观察", "记录"], "cluster" = "进修发现：码头潮表", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+risk = "他要等这轮潮水涨足才收工，海风已经吹透了外衣"
+success = { "text" = "水位逐寸爬上码头石阶，你把潮表与实际时刻对齐。老水手交代了领航课的集合处，冻得发僵的双腿终于能挪回岸上。", "effects" = [{ "stats" = { "疲劳" = 3 }, "unlock_projects" = ["training-navigator"], "set_flags" = ["进修接洽：领航"] }] }
+
+[[events.choices]]
+text = "上小艇做一趟瞭望，回来请船主引见领航教员"
+facts = [{ "tags" = ["航行", "观察"], "cluster" = "进修发现：小艇瞭望", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 40 }
+risk = "雾正从防波堤外压进来，小艇的船舷低得贴近浪尖"
+success = { "text" = "你及时认出雾里的灯光，船主沿航道把货送到。回港后他付出96便士，又领你找到教授近岸领航的老水手。", "effects" = [{ "stats" = { "现金" = 96, "疲劳" = 3 }, "unlock_projects" = ["training-navigator"], "set_flags" = ["进修接洽：领航"] }] }
+failure = { "text" = "浪头涌进船里，你摔在舷边。船主掉头返港，货物没送成；你一身湿透，只能先去包扎磕破的小腿。", "effects" = [{ "stats" = { "生命" = -5, "疲劳" = 7 } }] }
+
+[[events]]
+id = "evt-training-physician"
+title = "病房外的进修名册"
+text = "医院门外排着等候诊察的人，医师把进修名册放在窗边：730日学习、730日临床实习、14日考核，学费2400便士。担架忽然送来一名挣扎的伤者，值班人员正找帮手。"
+category = "机遇"
+locations = ["lenburg", "feynapotter"]
+condition = { "flags_none" = ["进修接洽：医师"], "none_of" = [{ "credentials_all" = ["执业医师资历"] }] }
+weight = 12
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "留在候诊处分发清洁布，等医师讲解长期课程"
+facts = [{ "tags" = ["执行规则"], "cluster" = "进修发现：候诊处帮工", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+risk = "候诊长椅已经坐满，最后一个病人看完才轮得到谈课"
+success = { "text" = "你按值班人员的安排把清洁布送到各处，一直站到双脚发麻。医师收诊后逐项讲明学习与实习的安排，你记下了报名的办法。", "effects" = [{ "stats" = { "疲劳" = 4 }, "unlock_projects" = ["training-physician"], "set_flags" = ["进修接洽：医师"] }] }
+
+[[events.choices]]
+text = "接下有酬急差，协助医师把挣扎的伤者抬进病房"
+facts = [{ "tags" = ["救援"], "cluster" = "进修发现：急诊担架接应", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 40 }
+risk = "伤者掀翻了身上的布，染血的手指正抓向担架边沿"
+success = { "text" = "你配合医师托稳担架，把伤者送到床边。值班人员付出48便士临时工钱，医师在洗手后给你说明了进修名册上的各项条件。", "effects" = [{ "stats" = { "现金" = 48, "疲劳" = 3 }, "unlock_projects" = ["training-physician"], "set_flags" = ["进修接洽：医师"] }] }
+failure = { "text" = "伤者突然翻身，担架杆猛撞上你的肋侧。别人赶来接住病人，你被扶去处理擦伤，这一班结束时医师已经离开。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 6 } }] }
+
+[[events]]
+id = "evt-training-translator"
+title = "译稿与高价抄本"
+text = "一位讲师在阅览室门边招收译员进修学员，240便士换三个七日阶段的授课与实习。桌边的委托人另摊开一页旧抄本：他愿出高价请人念清页脚的读音，字缝里有一圈褐色的污痕。"
+category = "机遇"
+locations = ["trier", "lenburg"]
+condition = { "flags_none" = ["进修接洽：翻译"], "none_of" = [{ "credentials_all" = ["文献译员资历"] }] }
+weight = 12
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "借词典校对普通商函，再向讲师询问课程"
+facts = [{ "tags" = ["研究", "验证"], "cluster" = "进修发现：商函试译", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+risk = "商函的缩写密密麻麻，逐条查完要熬到阅览室关门"
+success = { "text" = "你查清几处货名缩写，讲师拿你的批注讲起译稿的做法。灯熄前，你带着满眼倦意记下了文献翻译进修的日程。", "effects" = [{ "stats" = { "疲劳" = 3 }, "unlock_projects" = ["training-translator"], "set_flags" = ["进修接洽：翻译"] }] }
+
+[[events.choices]]
+text = "接下高价读音委托，借讲师的词典辨认旧抄本"
+facts = [{ "tags" = ["窥秘", "研究"], "cluster" = "进修发现：污痕抄本读音", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 50 }
+risk = "看清页脚时耳边浮出重叠的低语，委托人却催你念出声"
+success = { "text" = "你辨出了读音，讲师随即把抄本合上；那几声低语仍在脑中回荡。委托人付出120便士，讲师留下你说明了正式译员课程的安排。", "effects" = [{ "stats" = { "现金" = 120, "失控负荷" = 40 }, "unlock_projects" = ["training-translator"], "set_flags" = ["进修接洽：翻译"] }] }
+failure = { "text" = "字句像从纸上钻进耳内，你捂着头跌下椅子。讲师夺走抄本，委托人趁乱消失；夜里那段陌生的诵念仍会自行响起。", "effects" = [{ "stats" = { "灵性" = -8, "失控负荷" = 80 }, "pollution" = { "旧抄本低语" = 1 } }] }
+
+[[events]]
+id = "evt-training-guard"
+title = "车队出发前的招募"
+text = "货车旁的老护卫正在招收进修学员：学费240便士，三个七日阶段，考核后可凭资历接护送差事。一名货主拉住你，愿付现钱让你帮忙守住车尾；两个陌生人已经跟着这辆车走了半条街。"
+category = "机遇"
+locations = ["bayam", "south-continent", "feysac", "saint-millom"]
+condition = { "flags_none" = ["进修接洽：护送"], "none_of" = [{ "credentials_all" = ["专业护送员资历"] }] }
+weight = 12
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "在出发处帮老护卫核对人数与接应位置"
+facts = [{ "tags" = ["记录", "谋划"], "cluster" = "进修发现：车队接应表", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+risk = "旅客来回换车，你得跑遍整排货车才能把人数核齐"
+success = { "text" = "你把落在队尾的一家人记回名单，又标清各车的接应位置。老护卫收下这张表，喘息间向你讲明了进修班的集合安排。", "effects" = [{ "stats" = { "疲劳" = 4 }, "unlock_projects" = ["training-guard"], "set_flags" = ["进修接洽：护送"] }] }
+
+[[events.choices]]
+text = "接受货主的临时雇佣，守住车尾走到交货处"
+facts = [{ "tags" = ["守护"], "cluster" = "进修发现：车尾临时护送", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 45 }
+risk = "跟车的人把手伸进外套，狭巷里刚好容得下一辆车"
+success = { "text" = "你认出逼近车尾的身影，呼叫同伴挡住窄口，把货送进院门。货主付出96便士，同行的老护卫邀你参加接下来的进修。", "effects" = [{ "stats" = { "现金" = 96, "疲劳" = 4 }, "unlock_projects" = ["training-guard"], "set_flags" = ["进修接洽：护送"] }] }
+failure = { "text" = "狭巷里的袭击者把你撞向车轴，扯走一包货便钻进人群。你负伤赶回，货主扣下报酬，车队忙着报案，接洽训练的机会也随之错过。", "effects" = [{ "stats" = { "生命" = -10, "疲劳" = 6 } }] }
+
+[[events]]
+id = "evt-training-surveyor"
+title = "测绘桌上的两份图"
+text = "南大陆一支调查队在收购量绳和纸张，随队测绘员招人进修：240便士，三个七日阶段。旁边的买主摊出一幅残图，许诺付现钱请人找到废弃入口；图上的标记被指甲反复刮过。"
+category = "机遇"
+locations = ["south-continent"]
+condition = { "flags_none" = ["进修接洽：测绘"], "none_of" = [{ "credentials_all" = ["遗迹测绘员资历"] }] }
+weight = 12
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "帮测绘员复量院墙，听他讲解进修安排"
+facts = [{ "tags" = ["观察", "验证"], "cluster" = "进修发现：院墙复量", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+risk = "院墙绕过大片碎石，量绳每挪一段都得重新找平"
+success = { "text" = "你和测绘员把量绳拉过最后一个转角，纸上的线终于合拢。他递来课程安排，你弯了一下午的腰这才得以伸直。", "effects" = [{ "stats" = { "疲劳" = 4 }, "unlock_projects" = ["training-surveyor"], "set_flags" = ["进修接洽：测绘"] }] }
+
+[[events.choices]]
+text = "接下残图委托，找到入口后用实测记录向测绘员求教"
+facts = [{ "tags" = ["探索", "记录"], "cluster" = "进修发现：残图入口实测", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 50 }
+risk = "残图指向墓墙后的裂口，靠近时能听见石下传来的抓挠"
+success = { "text" = "你在裂口外测出方位和距离，趁抓挠声逼近前带回记录。买主付了120便士，测绘员看过尺寸后告诉你在哪里参加正式进修。", "effects" = [{ "stats" = { "现金" = 120, "疲劳" = 5 }, "unlock_projects" = ["training-surveyor"], "set_flags" = ["进修接洽：测绘"] }] }
+failure = { "text" = "你俯身看向裂口，石下的刮擦忽然在自己颅内响起。逃回街上时记录纸已经遗失，墓中的阴冷仍缠着呼吸，买主也拒绝付款。", "effects" = [{ "stats" = { "生命" = -4, "失控负荷" = 60 }, "pollution" = { "墓隙阴冷" = 1 } }] }
