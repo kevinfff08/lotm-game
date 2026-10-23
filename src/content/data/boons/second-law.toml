@@ -1,0 +1,1905 @@
+# 事实依据：作者2025-03-31《衰败君王》中文全文、设计第十八篇及《宿命之环》恩赐规则。
+# 原帖：https://mp.weixin.qq.com/s/tLjvwxzbAJz5oJXjXffNIQ
+# 中文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22The_Monarch_of_Decay_Pathway%22
+# 守则的推导、无名人物的处境、检定、消耗与冷却属于玩法层。原著事实与推导在各层 sources 中分列。
+# 运用事件的基础消耗由能力支付，事件 cost 是额外支出；实践的消耗由选项支付。
+# 熟练度、越级、授予份数、短暂神性回落与收回由现有引擎处理。
+# 条件同时读取本层能力许可，使恩赐实践不依赖实体魔药序列；许可随收回消失。
+# 原帖的分裂存续不是死亡后复活，故不登记无条件 revivals；也没有可登记的定量寿命。
+
+[[pathways]]
+id = "second-law"
+name = "第二定律"
+kind = "外神恩赐"
+provider = "衰败君王"
+components = ["衰败", "时光", "疾病"]
+group = "eternal-darkness"
+color = "#CAB99C"
+glyph = "╲⋮╱"
+theme = "疾病侵入肉体，腐化掏空组织，时光使一切强盛走向衰朽。"
+playstyle = "从带病求生、操纵文书和腐化组织起步，以病原体分裂、必然的攻击与衰败左手面对追猎，最终触及时间和熵增。扮演提高运用熟练度，也让衰败君王的意志越来越像自己的念头。"
+
+[[pathways.sequences]]
+number = 9
+name = "病患"
+aliases = ["溃烂病患"]
+rank = "低序列"
+evidence = "资料支持"
+formula = "second-law-9"
+unknown = ["配方", "仪式"]
+practices = ["second-law-9-p1", "second-law-9-p2", "second-law-9-p3"]
+body_change = "体液携带病原体，能主动形成溃烂伤口；身体素质大幅增强，以承受疾病侵蚀。恩赐同时改造身体、精神或灵，使其逐渐靠近衰败君王。"
+loss_of_control = "伤口的痛楚渐渐像一种奖赏，你开始把旁人的咳嗽当成亲近的回应，刻意撕开刚包扎好的皮肉。体内的病原体与赐予者意志一起压过自我，肉体崩溃异化，只剩向活人靠近的疯狂怪物。"
+digestion_note = "体会带病生存及传播疾病的双重处境，辨认自己的痛苦与力量催促；熟练运用仍会伴随提供者污染。"
+sources = ["作者《衰败君王》2025-03-31序列9：https://mp.weixin.qq.com/s/tLjvwxzbAJz5oJXjXffNIQ。", "守则依名称深意推导：患者既受疾病侵蚀，也成为疾病的载体。失控征兆是依本层能力与《宿命之环》第37、87、152章通用规律写出的情境表现。", "本层祭品、用量与专属仪式原著未载；设计第十八篇通用祈祷。"]
+
+[[pathways.sequences.abilities]]
+id = "second-law-9-a1"
+name = "带病体液"
+description = "自身的体液携带病原体，通过直接接触使目标感染疾病。"
+kinds = ["开放选项"]
+permissions = ["第二定律：病患"]
+limits = "经体液直接接触传播。"
+
+[[pathways.sequences.abilities]]
+id = "second-law-9-a2"
+name = "溃烂传播"
+description = "主动使身体出现溃烂伤口，向周围挥发病原体，在小范围内隔空感染敌人。"
+kinds = ["开放选项"]
+permissions = ["第二定律：溃烂传播"]
+use_event = "second-law-9-use"
+spirituality_cost = 4
+cooldown_days = 3
+limits = "传播范围较小，施展时自身产生溃烂伤口。"
+
+[[pathways.sequences.abilities]]
+id = "second-law-9-a3"
+name = "抗病体格"
+description = "身体素质获得很大提升，以强健的体魄对抗疾病在体内造成的侵蚀。"
+kinds = ["检定修正"]
+check_bonus = { "体魄" = 8, "承受痛苦" = 5 }
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "second-law-9-r1"
+meaning = "从自己切实承受的病痛认识疾病，清醒选择传播的对象和时机；扮演病患，仍保留那个想活下去的人。"
+hint = "伤口替你打开了退路，离开以后，你还愿意包扎它吗？"
+guess_options = ["伤势越重，就越接近病患的本质。", "让所有人和自己患上同一种病，才能真正理解他们。"]
+valid = [{ results = ["成功"], all_tags = ["承受痛苦", "确认自我"], contexts = ["病患：带病求生"] }]
+violation = [{ any_tags = ["播撒灾祸", "欺骗"], contexts = ["病患：以病代我"] }]
+
+[[pathways.sequences.rules]]
+id = "second-law-9-r2"
+meaning = "把疼痛看作身体发出的真实消息，运用病患之力后仍照顾自己的生活；察觉把病痛当作亲密的冲动，那正是赐予者正在改变你的判断。"
+hint = "想再撕开伤口的，是求生需要，还是对它的依恋？"
+guess_options = ["适应疾病之后，照料身体就成了对角色的背弃。", "以疼痛换得力量越多，疼痛越值得追求。"]
+valid = [{ "all_tags" = ["确认自我", "克制欲望"], "contexts" = ["病患：带病求生"], "results" = ["成功"] }]
+violation = [{ "any_tags" = ["播撒灾祸", "欺骗"], "contexts" = ["病患：以病代我"] }]
+
+[[pathways.sequences]]
+number = 8
+name = "秘书"
+rank = "低序列"
+evidence = "资料支持"
+formula = "second-law-8"
+unknown = ["配方", "仪式"]
+practices = ["second-law-8-p1", "second-law-8-p2", "second-law-8-p3"]
+body_change = "本层新增的固定身体外形原著未载。原帖明确其同理心逐渐丧失，会厌恶提出合理需求却给自己添麻烦的人；身体、精神或灵继续受恩赐改造。"
+loss_of_control = "求救声在你耳中成了待退回的申请，疲惫与饥饿也被分成合乎流程和不合流程两种。你一遍遍揣摩并不存在的上级批示，最终把衰败君王的冷漠当作唯一命令；肉身畸变时仍机械重复拒绝的措辞，成为祂的傀儡。"
+sources = ["作者《衰败君王》2025-03-31序列8：https://mp.weixin.qq.com/s/tLjvwxzbAJz5oJXjXffNIQ；括注“代表官僚主义”解释名称含义，并非别名。", "守则依名称深意推导：组织权力通过程序和代言者落地；同理心衰退出自原帖，失控终局据《宿命之环》第37、87、152章。", "本层专属祭品、用量与仪式原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "second-law-8-a1"
+name = "文书与口才"
+description = "擅长处理文书，以出众口才组织言辞、解释流程和表达立场。"
+kinds = ["检定修正", "开放选项"]
+permissions = ["第二定律：秘书"]
+check_bonus = { "交涉" = 7, "记录" = 5 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "second-law-8-a2"
+name = "流程漏洞"
+description = "从固定流程中发现可供自己利用的漏洞，使组织的办事程序成为达成目的的工具。作为一个组织的代表行事时，秘书非常强大。"
+kinds = ["开放选项", "检定修正"]
+permissions = ["第二定律：流程漏洞"]
+check_bonus = { "利用漏洞" = 8 }
+use_event = "second-law-8-use"
+spirituality_cost = 3
+cooldown_days = 5
+limits = "力量依附组织发挥；脱离组织后，个人能力远逊于代表组织时。"
+
+[[pathways.sequences.abilities]]
+id = "second-law-8-a3"
+name = "洞察上意"
+description = "敏锐洞察上位者的心思，在组织内部把握真正决定命令与批复的意图。"
+kinds = ["检定修正"]
+check_bonus = { "观察" = 7 }
+limits = "同理心逐渐减退，对带来麻烦的合理需求生出厌恶。"
+
+[[pathways.sequences.rules]]
+id = "second-law-8-r1"
+meaning = "站在组织与个人之间，把上意变成实际运转的程序，借程序取得位置；认清借来的权力，留住自己对面孔与痛苦的认识。"
+hint = "那枚章有力量，是因为你是谁，还是因为它代表谁？"
+guess_options = ["秘书最好的本领，是抢在上级之前表达同样的厌恶。", "办完文件就算完成职责，门外的人只属于下一道程序。"]
+valid = [{ results = ["成功"], all_tags = ["利用漏洞", "确认自我"], contexts = ["秘书：借程序行权"] }]
+violation = [{ any_tags = ["欺骗", "贿赂", "违约"], contexts = ["秘书：权位吞人"] }]
+
+[[pathways.sequences.rules]]
+id = "second-law-8-r2"
+meaning = "让组织身份服务于自己选定的目的，听懂上意也听见门外的需求；在官僚角色中保留同理心，辨认赐予者带来的冷漠。"
+hint = "你记得门外那人的脸，还是只记得他的编号？"
+guess_options = ["最成熟的秘书应永远以方便自己作为办事尺度。", "上级的肯定足以说明一切代价都值得。"]
+valid = [{ "all_tags" = ["确认自我", "克制欲望"], "contexts" = ["秘书：借程序行权"], "results" = ["成功"] }]
+violation = [{ "any_tags" = ["欺骗", "贿赂", "违约"], "contexts" = ["秘书：权位吞人"] }]
+
+[[pathways.sequences]]
+number = 7
+name = "蛀虫"
+aliases = ["腐化者"]
+rank = "中序列"
+evidence = "资料支持"
+formula = "second-law-7"
+unknown = ["配方", "仪式"]
+practices = ["second-law-7-p1", "second-law-7-p2", "second-law-7-p3"]
+body_change = "本层专属身体形态原著未载。病患的力量得到强化，腐化光环使接近者滋生欲望；自身也在恩赐改造中逐渐向赐予者靠拢。"
+loss_of_control = "你能从每一次公款流失里尝到满足，逐渐想把朋友、家庭和自己的生活也掏成空壳。直到身边每个人都只剩可榨取的部分，你仍相信自己维持着一切；腐化欲与赐予者意志接管人格，身体承受不住力量而异化。"
+sources = ["作者《衰败君王》2025-03-31序列7：https://mp.weixin.qq.com/s/tLjvwxzbAJz5oJXjXffNIQ；组织崩解是取悦赐予者的礼物，原帖未将其规定为本层授予仪式。", "守则依名称深意推导：由内蛀空结构、扩散腐化并从中取养；《宿命之环》第37、87、152章：恩赐意志、异化与人格趋同。", "祭品、用量与本层仪式原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "second-law-7-a1"
+name = "组织取养"
+description = "从依附的组织中汲取力量和养分，以其内部资源滋养自己。对个人的直接杀伤主要来自增强后的病患能力。"
+kinds = ["开放选项"]
+permissions = ["第二定律：蛀虫"]
+limits = "对单个人类的杀伤有限，对组织的侵蚀则极其危险。"
+
+[[pathways.sequences.abilities]]
+id = "second-law-7-a2"
+name = "腐化光环"
+description = "自身携带腐化光环，使靠近者在不知不觉中滋生私欲，逐渐加入腐败团伙。"
+kinds = ["检定修正"]
+check_bonus = { "教唆" = 10 }
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "second-law-7-a3"
+name = "主动腐化与蛀空组织"
+description = "主动使特定目标舍弃原有坚持、转向极端利己。不断腐化成员，能够制造成千上万的蛀虫同类，令组织保有正常外观而实际运转彻底腐朽，最终轻推即倒。组织腐化崩解是献给衰败君王的礼物。"
+kinds = ["开放选项"]
+permissions = ["第二定律：腐化"]
+use_event = "second-law-7-use"
+spirituality_cost = 7
+cooldown_days = 7
+limits = "组织的掏空随成员腐化逐渐发生。"
+
+[[pathways.sequences.rules]]
+id = "second-law-7-r1"
+meaning = "寄身结构之内，让成员的私欲逐步吃掉结构的用途，从腐化中取养；认得自己在啃噬什么，也记得离开那副空壳的理由。"
+hint = "屋顶还立着的时候，里面的人已经在替谁搬走梁柱？"
+guess_options = ["抢到最多财物的人，就是最成功的蛀虫。", "组织仍有牌匾和职位，便值得永远依附下去。"]
+valid = [{ results = ["成功"], all_tags = ["操纵心智", "确认自我"], contexts = ["蛀虫：由内蛀空"] }]
+violation = [{ any_tags = ["窃取", "违约", "征服"], contexts = ["蛀虫：吞噬目的"] }]
+
+[[pathways.sequences.rules]]
+id = "second-law-7-r2"
+meaning = "为自己选择腐化的对象和结束的时刻，认清取养的欲望正在把你也变成蛀虫；让内心仍有一件值得完整保存的事。"
+hint = "当梁柱已经空了，你为什么还舍不得离开？"
+guess_options = ["永远维持腐败团伙才算没有浪费恩赐。", "组织之外的私人承诺也应当拿来榨取。"]
+valid = [{ "all_tags" = ["确认自我", "克制欲望"], "contexts" = ["蛀虫：由内蛀空"], "results" = ["成功"] }]
+violation = [{ "any_tags" = ["窃取", "违约", "征服"], "contexts" = ["蛀虫：吞噬目的"] }]
+
+[[pathways.sequences]]
+number = 6
+name = "疾病使者"
+rank = "中序列"
+evidence = "资料支持"
+formula = "second-law-6"
+unknown = ["配方", "仪式"]
+practices = ["second-law-6-p1", "second-law-6-p2", "second-law-6-p3"]
+body_change = "本层新增的固定外形原著未载。力量着重引发自身内生的各种疾病；恩赐持续改造接受者的身体、精神或灵。"
+loss_of_control = "你越来越难分清别人的懒散与自己想让他停下的念头，把每次疲惫都视作应当继续加深的病。衰败君王的意志借这种判断扩张，最终疾病反噬躯体，神志陷入疯狂，成为只会把衰弱带到人群中的傀儡。"
+sources = ["作者《衰败君王》2025-03-31序列6：https://mp.weixin.qq.com/s/tLjvwxzbAJz5oJXjXffNIQ；偏重自身内生疾病，另有堕落、肥胖、懒惰。", "守则依名称深意推导：使者把疾病带入目标生命内部，并区分自身与所传递之物；《宿命之环》第37、87、152章恩赐规则。", "专属祭品与仪式原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "second-law-6-a1"
+name = "内生疾病"
+description = "引发目标自身的各种疾病，使生命从内部发生病变；本层力量尤其侧重这类内生疾病。"
+kinds = ["开放选项"]
+permissions = ["第二定律：疾病使者"]
+use_event = "second-law-6-use"
+spirituality_cost = 9
+cooldown_days = 5
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "second-law-6-a2"
+name = "堕落、肥胖与懒惰"
+description = "将疾病的影响施加到身心，使目标变得肥胖、懒惰并走向堕落，让原本的行动与坚持从自身内部瓦解。"
+kinds = ["开放选项"]
+permissions = ["第二定律：病变身心"]
+spirituality_cost = 8
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "second-law-6-r1"
+meaning = "把疾病送进一个人赖以行动的内部，让他的身体和意愿成为衰弱的起点；清楚自己携来的是什么，给自己的生活保留继续行动的理由。"
+hint = "他停下了脚步，是路被堵住了，还是身体已经不肯向前？"
+guess_options = ["使者只需要把同一种病传给尽可能多的人。", "把自己也交给懒惰，才能与受病者完全一致。"]
+valid = [{ results = ["成功"], all_tags = ["播撒灾祸", "确认自我"], contexts = ["疾病使者：由内发病"] }]
+violation = [{ any_tags = ["操纵心智", "违约"], contexts = ["疾病使者：沉入病态"] }]
+
+[[pathways.sequences.rules]]
+id = "second-law-6-r2"
+meaning = "认识疾病如何侵入意愿，仍亲自承担自己的行动；借懒惰和堕落击败目标时，留心同样的满足正向自己渗透。"
+hint = "使者送走疾病以后，自己是否还愿意继续赶路？"
+guess_options = ["拒绝行动可以让使者更深入体验懒惰。", "让所有反对者失去意愿，便再无需要面对的分歧。"]
+valid = [{ "all_tags" = ["确认自我", "克制欲望"], "contexts" = ["疾病使者：由内发病"], "results" = ["成功"] }]
+violation = [{ "any_tags" = ["操纵心智", "违约"], "contexts" = ["疾病使者：沉入病态"] }]
+
+[[pathways.sequences]]
+number = 5
+name = "腐烂之子"
+rank = "中序列"
+evidence = "资料支持"
+formula = "second-law-5"
+unknown = ["配方", "仪式"]
+practices = ["second-law-5-p1", "second-law-5-p2", "second-law-5-p3"]
+body_change = "成为病原体的化身，能够自我分裂与复制，因此难以被彻底杀死。本层固定人形外观原著未载；这一能力形态伴随持续的恩赐改造。"
+loss_of_control = "每次分裂都像卸下一个人的责任，你开始觉得只要还有病原体，任何记忆都可以丢弃。腐烂蔓延时你听见无数个自己同声赞颂赐予者，最终复制留下的是相同的疯狂，自我消散为受驱使的病原体怪物。"
+sources = ["作者《衰败君王》2025-03-31序列5：https://mp.weixin.qq.com/s/tLjvwxzbAJz5oJXjXffNIQ；腐烂、病原体化身、分裂复制及更丰富猛烈的内生疾病。", "守则依名称深意推导：以腐烂为自身力量的来源，同时维持分裂中的主体认识；第37、87、152章恩赐通用规律。", "复活次数、定量寿命、祭品与本层仪式原著未载。分裂存续按原帖能力描述。"]
+
+[[pathways.sequences.abilities]]
+id = "second-law-5-a1"
+name = "腐烂"
+description = "直接使他人的身体腐烂，让活着的血肉走向败坏。"
+kinds = ["开放选项"]
+permissions = ["第二定律：腐烂之子"]
+use_event = "second-law-5-use"
+spirituality_cost = 12
+cooldown_days = 5
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "second-law-5-a2"
+name = "病原体化身与复制"
+description = "自身成为病原体的化身，擅长自我分裂与复制，借此顽强存续，极难被彻底杀死。"
+kinds = ["开放选项", "提供保护"]
+permissions = ["第二定律：病原体复制"]
+protection = 12
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "second-law-5-a3"
+name = "内生疾病深化"
+description = "带给目标的内生疾病比疾病使者阶段种类更多、程度更深，与腐烂力量共同摧毁生命。"
+kinds = ["开放选项"]
+permissions = ["第二定律：深重疾病"]
+spirituality_cost = 12
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "second-law-5-r1"
+meaning = "让腐烂从生命内部延展，理解病原体以分裂延续自身的方式；每次分裂都带着自己的目的，记得那些目的属于谁。"
+hint = "留下来的那部分你，还愿意回答昨天的承诺吗？"
+guess_options = ["复制得越多，曾经的选择就越不重要。", "腐烂之子的成熟，是把所有关系都看成可以分解的养分。"]
+valid = [{ results = ["成功"], all_tags = ["谋划", "确认自我"], contexts = ["腐烂之子：分裂中的自我"] }]
+violation = [{ any_tags = ["违约", "播撒灾祸", "窃取"], contexts = ["腐烂之子：舍弃主体"] }]
+
+[[pathways.sequences.rules]]
+id = "second-law-5-r2"
+meaning = "让每次聚散延续同一个人的记忆与承诺，在难以杀死的身体里保持对生命的分量感；复制增长时也察觉赐予者意志的回声。"
+hint = "哪个记忆使留下的你仍然是你？"
+guess_options = ["只要身体留下来了，失去承诺也不算损失。", "把每一份自己交给本能，便能得到最有效的存续。"]
+valid = [{ "all_tags" = ["确认自我", "克制欲望"], "contexts" = ["腐烂之子：分裂中的自我"], "results" = ["成功"] }]
+violation = [{ "any_tags" = ["违约", "播撒灾祸", "窃取"], "contexts" = ["腐烂之子：舍弃主体"] }]
+
+[[pathways.sequences]]
+number = 4
+name = "必死之人"
+rank = "圣者"
+evidence = "资料支持"
+formula = "second-law-4"
+unknown = ["配方", "仪式"]
+practices = ["second-law-4-p1", "second-law-4-p2", "second-law-4-p3"]
+body_change = "能以青绿带黄的脓液覆体，变形、分裂并散为病原体后重新聚合。圣者阶段开始显露不完整的神话生物形态；完整形态是无数病原体构成的高度腐烂巨大身躯，青黑肿胀，流淌青绿带黄的脓液。"
+loss_of_control = "你把每个分身都当成可以随手损失的消耗品，随之忘记疼痛曾属于自己。一次次死亡的念头在分身间回响，直到病原体聚合出的巨躯只剩杀戮冲动；赐予者的意志占据所有声音，把幸存变成受控的延续。"
+sources = ["作者《衰败君王》2025-03-31序列4及神话生物形态：https://mp.weixin.qq.com/s/tLjvwxzbAJz5oJXjXffNIQ；三公里、同强度分身、两种独立攻击与崩解范围攻击。", "守则依名称深意推导：死亡的必然与分裂求存并置，扮演必死者仍珍视自身选择；《宿命之环》第37、87、152章。", "分身数量的具体上限、专属祭品与仪式原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "second-law-4-a1"
+name = "三公里疾病与衰败"
+description = "在三公里范围内散播疾病和衰败，将大片区域卷入病变与败坏。"
+kinds = ["开放选项"]
+permissions = ["第二定律：必死之人", "第二定律：疾病衰败范围"]
+spirituality_cost = 18
+limits = "范围为三公里。本层整体略弱于通常序列四，多个同强度分身相互配合后展现半神级的恐怖。"
+
+[[pathways.sequences.abilities]]
+id = "second-law-4-a2"
+name = "病原体聚散与同强度分身"
+description = "脓液覆体后可任意变形分裂，散作无数病原体再聚合，免受常规物理伤害，并闪避其他攻击、转移位置。可制造分身或把残肢补成完整分身，每个都保持同等实力，一个死亡也不损伤其他分身；彻底消灭需要以诅咒等手段同时杀死全部分身。还可让身体崩解为成团光芒，配合一种必然攻击作范围打击，并借此逃遁。"
+kinds = ["开放选项", "提供保护"]
+permissions = ["第二定律：同强度分身"]
+protection = 22
+spirituality_cost = 18
+limits = "分身数量有上限；同时波及所有分身的诅咒等攻击可将其彻底消灭。"
+
+[[pathways.sequences.abilities]]
+id = "second-law-4-a3"
+name = "必定命中"
+description = "发出暗黄色光芒，命中出手瞬间瞄准的目标；当时瞄准本体便击中本体，随后使用的替身会失效。分身可崩解为大片这类光芒，以范围打击掩护转移。"
+kinds = ["开放选项"]
+permissions = ["第二定律：必定命中"]
+use_event = "second-law-4-use-hit"
+spirituality_cost = 18
+cooldown_days = 7
+limits = "攻击前已换为替身、以幻觉使攻击者未瞄准本体，或特殊规避能力可避开；与必然死亡分别使用，效果不可叠加。"
+
+[[pathways.sequences.abilities]]
+id = "second-law-4-a4"
+name = "必然死亡"
+description = "射出青绿带黑的光芒，击中本体便带来必然死亡，对位格高于自身的敌人也有很强效果。可配合分身崩解形成范围攻击。"
+kinds = ["开放选项"]
+permissions = ["第二定律：必然死亡"]
+use_event = "second-law-4-use-death"
+spirituality_cost = 22
+cooldown_days = 7
+limits = "需要命中本体；与必定命中是两种独立攻击，效果不可叠加。"
+
+[[pathways.sequences.rules]]
+id = "second-law-4-r1"
+meaning = "正视死亡的必然，以聚散和分身争取仍能行动的时刻；把每一具身体当成自己承担选择的所在，清醒决定何时给予终结。"
+hint = "活下来的分身继承的是你的目的，还是下一次抛弃身体的冲动？"
+guess_options = ["有另一个自己活着，就等于这次死亡从未发生。", "必死之人应以每次出手都杀死对方来证明身份。"]
+valid = [{ results = ["成功"], all_tags = ["谋划", "确认自我"], contexts = ["必死之人：知死求存"] }]
+violation = [{ any_tags = ["播撒灾祸", "征服", "违约"], contexts = ["必死之人：轻弃生死"] }]
+
+[[pathways.sequences.rules]]
+id = "second-law-4-r2"
+meaning = "区别命中与死亡，把必然的攻击用在自己选定的目的上；分身带来的勇气须与死亡的真实重量同在，抵住赐予者对终结的催促。"
+hint = "这道光要达到的，是击中他，还是结束他？"
+guess_options = ["必然的攻击应当省去对目标和时机的考虑。", "既有分身，所有人的生命都可以按次数计算。"]
+valid = [{ "all_tags" = ["确认自我", "克制欲望"], "contexts" = ["必死之人：知死求存"], "results" = ["成功"] }]
+violation = [{ "any_tags" = ["播撒灾祸", "征服", "违约"], "contexts" = ["必死之人：轻弃生死"] }]
+
+[[pathways.sequences]]
+number = 3
+name = "衰败左手"
+rank = "圣者"
+evidence = "资料支持"
+formula = "second-law-3"
+unknown = ["配方", "仪式"]
+practices = ["second-law-3-p1", "second-law-3-p2", "second-law-3-p3"]
+body_change = "左掌通体青色，肿胀而半透明，内部黄绿色脓液流动；清晰可见的毛细血管与掌纹交织成复杂符号和图案。仍是圣者的不完整神话生物形态，呈病原体组成的巨大腐烂身躯。"
+loss_of_control = "你越来越习惯让别人直视左掌，把停住的念头误认成赞同。掌上的纹路仿佛比自己的记忆更值得信赖；当衰败反噬思考，你连收手的意图也维持不住，躯体腐烂膨胀，成为赐予者伸向活人的一只手。"
+sources = ["作者《衰败君王》2025-03-31序列3：https://mp.weixin.qq.com/s/tLjvwxzbAJz5oJXjXffNIQ；左手天使级杀伤与更高位格、沿联系伤本体、衰败攻击、碎石投射和手掌外观。", "原帖仅以疑似降格恩赐、可能付出代价解释能力失衡；具体成因与代价原著未载。其余能力甚至不及序列四是原帖明确描述。", "守则依名称深意推导：在一只手集中的毁灭与其余部分的脆弱之间保持判断；第37、87、152章通用恩赐规律。祭品与仪式原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "second-law-3-a1"
+name = "衰败左手"
+description = "展露左掌，使看见者的整个视界被手掌充满，瞬间僵直、丧失施展非凡能力的能力，连念头也迅速衰败，短时间内全身腐烂死亡。威力已达天使层次，位格甚至更高；大多数序列三圣者直面这一击便会彻底死亡。经分身或投影看见左掌也会重创本体，使其僵直，继而连同所有分身与投影一起杀死。"
+kinds = ["开放选项"]
+permissions = ["第二定律：衰败左手"]
+use_event = "second-law-3-use"
+spirituality_cost = 26
+cooldown_days = 10
+limits = "提前切断本体与分身、投影的联系可阻断沿联系的杀伤。强大集中在左手，其余能力甚至不及序列四。"
+
+[[pathways.sequences.abilities]]
+id = "second-law-3-a2"
+name = "风化与凋零"
+description = "左手使周围物体飞快风化腐烂，也能让非凡能力本身衰败凋零，以此阻挡敌人的攻击。"
+kinds = ["开放选项"]
+permissions = ["第二定律：凋零攻击"]
+spirituality_cost = 20
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "second-law-3-a3"
+name = "左手投射"
+description = "以被强化的左手投射物体，连碎石泥土也能激射出蒸汽步枪子弹的威力。"
+kinds = ["检定修正"]
+check_bonus = { "狩猎" = 8 }
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "second-law-3-r1"
+meaning = "以一只手施行衰败，准确把握它将毁掉的身体、念头和联系；在毁灭之外保留作出决定的自己，认清这份集中的强大与自身其他部分的脆弱。"
+hint = "抬起左手之前，你还需要哪一部分自己作决定？"
+guess_options = ["左手既能压倒圣者，身体其余部分也自然同样强大。", "让所有目光停住，就能得到最可靠的服从。"]
+valid = [{ results = ["成功"], all_tags = ["谋划", "确认自我"], contexts = ["衰败左手：掌握毁灭"] }]
+violation = [{ any_tags = ["征服", "播撒灾祸", "威慑"], contexts = ["衰败左手：以掌代心"] }]
+
+[[pathways.sequences.rules]]
+id = "second-law-3-r2"
+meaning = "以自己的意志决定展掌与收掌，给毁灭之外的关系留下位置；当别人的僵直开始让你安心，辨认出赐予者正在替你理解服从。"
+hint = "收手以后，你还容得下一个不同的回答吗？"
+guess_options = ["失去反抗的人最能证明我的判断正确。", "毁掉对方的想法，比处理争执更加彻底可靠。"]
+valid = [{ "all_tags" = ["确认自我", "克制欲望"], "contexts" = ["衰败左手：掌握毁灭"], "results" = ["成功"] }]
+violation = [{ "any_tags" = ["征服", "播撒灾祸", "威慑"], "contexts" = ["衰败左手：以掌代心"] }]
+
+[[pathways.sequences]]
+number = 2
+name = "时光巨人"
+rank = "天使"
+evidence = "资料支持"
+formula = "second-law-2"
+unknown = ["配方", "仪式"]
+practices = ["second-law-2-p1", "second-law-2-p2", "second-law-2-p3"]
+body_change = "天使阶段具备完整神话生物形态：无数病原体组成高度腐烂的巨大身躯，青黑肿胀，流出青绿带黄的脓液。原帖未给本层另列一种巨人外形。"
+loss_of_control = "不同流速里的喊声混成同时发生的命令，你开始分不清一个人是在求救，还是早已死去。每次切开时间都像切走一部分自身经历，直到衰败君王的意志填满那些断处；完整的腐烂巨躯仍在行动，人格却只剩祂的镜像。"
+sources = ["作者《衰败君王》2025-03-31序列2及神话生物形态：https://mp.weixin.qq.com/s/tLjvwxzbAJz5oJXjXffNIQ；初步混乱、加速、减速、切割时间，尚无法停滞时间。", "守则依名称深意推导：跨越不同流速却仍身处时间，以自己的经历维持主体；《宿命之环》第37、87、152章通用规律。", "专属祭品、仪式及定量寿命原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "second-law-2-a1"
+name = "混乱时间"
+description = "初步接触时间权柄，在一定程度上扰乱时间，使对手赖以协调行动的时序陷入混乱。"
+kinds = ["开放选项"]
+permissions = ["第二定律：时光巨人"]
+spirituality_cost = 28
+limits = "本层对时间权柄仍是初步掌握，尚无法停滞时间。"
+
+[[pathways.sequences.abilities]]
+id = "second-law-2-a2"
+name = "加速与减速"
+description = "在一定程度上加快或放慢时间，让变化以不同速度推进，改变交锋与撤离的节奏。"
+kinds = ["开放选项"]
+permissions = ["第二定律：时间流速"]
+spirituality_cost = 28
+limits = "本层能够加减流速，尚无法让时间停滞。"
+
+[[pathways.sequences.abilities]]
+id = "second-law-2-a3"
+name = "切割时间"
+description = "运用初步掌握的时间权柄切割时间，从时间本身切开原有的连续过程。"
+kinds = ["开放选项"]
+permissions = ["第二定律：切割时间"]
+use_event = "second-law-2-use"
+spirituality_cost = 32
+cooldown_days = 10
+limits = "本层对时间的切割处于初步程度。"
+
+[[pathways.sequences.rules]]
+id = "second-law-2-r1"
+meaning = "以时间的尺度理解强弱与先后，改变流速和连续性来改变局面；站得高远仍记得自己经历过的每一刻，把巨人的视野落回具体选择。"
+hint = "当一秒足以决定许多人的生死，你凭什么决定把它交给谁？"
+guess_options = ["时光巨人的正确尺度，是让所有变化都服从最快的速度。", "只要能切割过程，就可以把所有未完成的承诺留在过去。"]
+valid = [{ results = ["成功"], all_tags = ["借用权柄", "确认自我"], contexts = ["时光巨人：身在时中"] }]
+violation = [{ any_tags = ["违约", "征服", "播撒灾祸"], contexts = ["时光巨人：抛弃经历"] }]
+
+[[pathways.sequences.rules]]
+id = "second-law-2-r2"
+meaning = "在改变他人流逝速度时守住自己的经历和牵挂，记得慢处也有完整的人生；赐予者催促终点时，以真实的等待辨认自己。"
+hint = "你愿意在哪一段慢下来的时间里留下？"
+guess_options = ["经历可以切开，责任也能一并留在切口外。", "只有快到终点的时间才有价值。"]
+valid = [{ "all_tags" = ["确认自我", "克制欲望"], "contexts" = ["时光巨人：身在时中"], "results" = ["成功"] }]
+violation = [{ "any_tags" = ["违约", "征服", "播撒灾祸"], "contexts" = ["时光巨人：抛弃经历"] }]
+
+[[pathways.sequences]]
+number = 1
+name = "衰老之神"
+rank = "天使"
+evidence = "资料支持"
+formula = "second-law-1"
+unknown = ["配方", "仪式"]
+practices = ["second-law-1-p1", "second-law-1-p2", "second-law-1-p3"]
+body_change = "完整神话生物形态仍为病原体构成的巨大腐烂身躯，青黑肿胀并流脓。本层另行改变人形外貌的描述原著未载；时光与衰败权柄结合，恩赐改造与人格趋同愈深。"
+loss_of_control = "你看见每个笑容都只想到它衰老后的样子，开始把人们尚未活过的岁月当成等待抹去的空白。加速衰老的冲动挤掉一切亲近与耐心，连自己的记忆都只剩终点；当承受力崩溃，巨大的腐烂躯体成为衰败君王意志的器具。"
+sources = ["作者《衰败君王》2025-03-31序列1：https://mp.weixin.qq.com/s/tLjvwxzbAJz5oJXjXffNIQ；衰败与时光结合，必然变老与必然衰败，时间加速该过程。", "守则依名称深意推导：掌握衰老的必然，仍辨认岁月中的具体生命；《宿命之环》第37、87、152章。", "本层原帖集中讲同一项权能，保留为一项；祭品、仪式与定量寿命原著未载。每条途径序列一恩赐最多两份见设计第十八篇。"]
+
+[[pathways.sequences.abilities]]
+id = "second-law-1-a1"
+name = "必然衰老"
+description = "将衰败与时光权柄结合，赋予目标必然变老、必然衰败的结果，并以时间加速这一过程。衰老本身成为侵蚀生命的可怖病原体。"
+kinds = ["开放选项"]
+permissions = ["第二定律：衰老之神"]
+use_event = "second-law-1-use"
+spirituality_cost = 38
+cooldown_days = 14
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "second-law-1-r1"
+meaning = "使强盛在时间中显露衰老的必然，把握从如今走向衰朽的过程；执掌衰老仍记得自己为何愿意让某个人拥有明天。"
+hint = "你带给他的终点，吞掉了多少仍未发生的生活？"
+guess_options = ["万物都将衰老，早晚便没有分别。", "让所有亲近者一同变老，就能永远保持彼此相同。"]
+valid = [{ results = ["成功"], all_tags = ["借用权柄", "确认自我"], contexts = ["衰老之神：辨认岁月"] }]
+violation = [{ any_tags = ["征服", "操纵心智", "播撒灾祸"], contexts = ["衰老之神：只余终点"] }]
+
+[[pathways.sequences.rules]]
+id = "second-law-1-r2"
+meaning = "把衰老当作掌握的过程，仍分清岁月中的爱憎与未竟之事；抵住把活人直接看成朽物的满足，那会使你变成赐予者的镜像。"
+hint = "还记得那个人年轻时想做什么吗？"
+guess_options = ["衰老必然到来，所以任何提前结束都没有分别。", "与其容忍离别，不如让所有人同步抵达暮年。"]
+valid = [{ "all_tags" = ["确认自我", "克制欲望"], "contexts" = ["衰老之神：辨认岁月"], "results" = ["成功"] }]
+violation = [{ "any_tags" = ["征服", "操纵心智", "播撒灾祸"], "contexts" = ["衰老之神：只余终点"] }]
+
+[[pathways.sequences]]
+number = 0
+name = "第二定律"
+aliases = ["热力学第二定律", "诸神黄昏"]
+rank = "真神"
+evidence = "资料支持"
+formula = "second-law-0"
+unknown = ["配方", "仪式"]
+practices = ["second-law-0-p1", "second-law-0-p2", "second-law-0-p3"]
+rules = []
+body_change = "原帖公布的完整神话生物形态是无数病原体构成的巨大腐烂身躯，青黑肿胀，流淌青绿带黄脓液。序列零另有形态的描述原著未载；短暂神性仍由衰败君王授予。"
+loss_of_control = "你开始以万物消亡的眼光审视每一次相聚，连自己的名字也像一件迟早腐烂的物品。神性中赐予者的意志席卷过来，人的尺度被宇宙终朽的冲动吞没；力量压垮载体时，留下疯狂的异化躯体，或只替祂宣告终结的傀儡。"
+digestion_note = "零层实践处理短暂神性的运用与自我维持；授予终止后回落原层级，持续时长按实际授予结算。"
+sources = ["作者《衰败君王》2025-03-31序列0：https://mp.weixin.qq.com/s/tLjvwxzbAJz5oJXjXffNIQ；熵增、万物终朽、时光之河终点。原帖以“也许”描述宇宙患病后腐烂死亡，保留其推想语气与宇宙尺度。", "作者衰败君王帖第12问与设计第十八篇：序列零只可短暂授予；《宿命之环》第37、87章：意志与身体改造。", "本层专属祭品、仪式、统一持续时长与另行形态原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "second-law-0-a1"
+name = "熵增与万物终朽"
+description = "执掌不可逆转的熵增与万物终朽，力量指向整个宇宙由盛转衰的终局，也指向时光之河的终点。"
+kinds = ["开放选项"]
+permissions = ["第二定律：第二定律"]
+use_event = "second-law-0-use"
+spirituality_cost = 45
+cooldown_days = 14
+limits = "序列零恩赐为短暂授予，持续维持会影响赐予者自身稳定。"
+
+[[pathways.sequences.abilities]]
+id = "second-law-0-a2"
+name = "宇宙的疾病与腐烂"
+description = "疾病与腐烂的象征延伸至宇宙尺度：宇宙也可能罹患疾病，最终腐烂死亡。"
+kinds = ["开放选项"]
+permissions = ["第二定律：宇宙终朽"]
+spirituality_cost = 45
+limits = ""
+
+[[formulas]]
+id = "second-law-9"
+pathway = "second-law"
+sequence = 9
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-sickness-church" }, { "kind" = "组织兑换", "target" = "faction-all-extinction-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "本层专属祭品、用量与授予仪式原著未载。向衰败君王的既有尊名指向请求相应层级，使用设计第十八篇通用祈祷。规程渠道提供祈祷知识；授予由赐予者回应。"
+lethal_failure = true
+
+[[formulas]]
+id = "second-law-8"
+pathway = "second-law"
+sequence = 8
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-sickness-church" }, { "kind" = "组织兑换", "target" = "faction-all-extinction-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "本层专属祭品、用量与授予仪式原著未载。向衰败君王的既有尊名指向请求相应层级，使用设计第十八篇通用祈祷。规程渠道提供祈祷知识；授予由赐予者回应。"
+lethal_failure = true
+
+[[formulas]]
+id = "second-law-7"
+pathway = "second-law"
+sequence = 7
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-sickness-church" }, { "kind" = "组织兑换", "target" = "faction-all-extinction-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "本层专属祭品、用量与授予仪式原著未载。向衰败君王的既有尊名指向请求相应层级，使用设计第十八篇通用祈祷。规程渠道提供祈祷知识；授予由赐予者回应。"
+lethal_failure = true
+
+[[formulas]]
+id = "second-law-6"
+pathway = "second-law"
+sequence = 6
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-sickness-church" }, { "kind" = "组织兑换", "target" = "faction-all-extinction-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "本层专属祭品、用量与授予仪式原著未载。向衰败君王的既有尊名指向请求相应层级，使用设计第十八篇通用祈祷。规程渠道提供祈祷知识；授予由赐予者回应。"
+lethal_failure = true
+
+[[formulas]]
+id = "second-law-5"
+pathway = "second-law"
+sequence = 5
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-sickness-church" }, { "kind" = "组织兑换", "target" = "faction-all-extinction-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "本层专属祭品、用量与授予仪式原著未载。向衰败君王的既有尊名指向请求相应层级，使用设计第十八篇通用祈祷。规程渠道提供祈祷知识；授予由赐予者回应。"
+lethal_failure = true
+
+[[formulas]]
+id = "second-law-4"
+pathway = "second-law"
+sequence = 4
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-sickness-church" }, { "kind" = "组织兑换", "target" = "faction-all-extinction-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "本层专属祭品、用量与授予仪式原著未载。向衰败君王的既有尊名指向请求相应层级，使用设计第十八篇通用祈祷。规程渠道提供祈祷知识；授予由赐予者回应。"
+lethal_failure = true
+
+[[formulas]]
+id = "second-law-3"
+pathway = "second-law"
+sequence = 3
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-sickness-church" }, { "kind" = "组织兑换", "target" = "faction-all-extinction-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "本层专属祭品、用量与授予仪式原著未载。向衰败君王的既有尊名指向请求相应层级，使用设计第十八篇通用祈祷。规程渠道提供祈祷知识；授予由赐予者回应。"
+lethal_failure = true
+
+[[formulas]]
+id = "second-law-2"
+pathway = "second-law"
+sequence = 2
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-sickness-church" }, { "kind" = "组织兑换", "target" = "faction-all-extinction-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "本层专属祭品、用量与授予仪式原著未载。向衰败君王的既有尊名指向请求相应层级，使用设计第十八篇通用祈祷。规程渠道提供祈祷知识；授予由赐予者回应。"
+lethal_failure = true
+
+[[formulas]]
+id = "second-law-1"
+pathway = "second-law"
+sequence = 1
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-sickness-church" }, { "kind" = "组织兑换", "target" = "faction-all-extinction-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "本层专属祭品、用量与授予仪式原著未载。向衰败君王的既有尊名指向请求相应层级，使用设计第十八篇通用祈祷。规程渠道提供祈祷知识；授予由赐予者回应。"
+lethal_failure = true
+
+[[formulas]]
+id = "second-law-0"
+pathway = "second-law"
+sequence = 0
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-sickness-church" }, { "kind" = "组织兑换", "target" = "faction-all-extinction-society" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "本层专属祭品、用量与授予仪式原著未载。向衰败君王的既有尊名指向请求相应层级，使用设计第十八篇通用祈祷。规程渠道提供祈祷知识；授予由赐予者回应。序列零为短暂授予，到期回落原层级；统一持续时长原著未载。"
+lethal_failure = true
+
+[[compatibilities]]
+a = "second-law"
+b = "darkness"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容关系表；《宿命之环》第1164、1175章及该篇列举的作者问答。永暗、灾祸按现有组成员展开。"
+
+[[compatibilities]]
+a = "second-law"
+b = "death"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容关系表；《宿命之环》第1164、1175章及该篇列举的作者问答。永暗、灾祸按现有组成员展开。"
+
+[[compatibilities]]
+a = "second-law"
+b = "twilight-giant"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容关系表；《宿命之环》第1164、1175章及该篇列举的作者问答。永暗、灾祸按现有组成员展开。"
+
+[[compatibilities]]
+a = "second-law"
+b = "demoness"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容关系表；《宿命之环》第1164、1175章及该篇列举的作者问答。永暗、灾祸按现有组成员展开。"
+
+[[compatibilities]]
+a = "second-law"
+b = "red-priest"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容关系表；《宿命之环》第1164、1175章及该篇列举的作者问答。永暗、灾祸按现有组成员展开。"
+
+[[compatibilities]]
+a = "second-law"
+b = "eternal-aeon"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容关系表；《宿命之环》第1164、1175章及该篇列举的作者问答。永劫者一侧的同一关系登记于本条。"
+
+[[compatibilities]]
+a = "second-law"
+b = "tail-devourer"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大风险。"
+
+[[compatibilities]]
+a = "second-law"
+b = "sublunary-eye"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容关系表：第二定律与尘世之眼兼容。"
+
+# 病教在特里尔的活动与1352年时代下界沿用设计第九篇和现有势力表；该日期并非组织成立日。
+# 收回链的三十日间隔是玩法中的持续调查时间，并非原著撤回期限。
+# 零层通过机遇事件接入独立实践，兼容现有常规实践抽取跳过序列零的行为。
+
+[[events]]
+id = "second-law-entry"
+title = "赞美病原体的人"
+text = "特里尔一条拥挤街巷里，有人把病痛称作接近衰败君王的机会。他自称来自病教，能教你向祂祈祷，得到病患的力量；旁边的黑市中间人也拿着同样的祈祷线索。巷口的巡查者已开始询问聚在这里的人。"
+category = "机遇"
+pathway = "second-law"
+locations = ["trier"]
+condition = { "date_from" = "1352-01-01", "flags_none" = ["second-law-已识祈祷"] }
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "冒着被盘问的风险听完尊名和祈祷指向"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 44 }
+risk = "念诵间有人紧握自己的伤处，巷口的巡查者正在靠近。"
+facts = [{ "tags" = ["窥秘"], "cluster" = "second-law-entry-听祈祷", "contexts" = ["病教接触"], "position" = "参与" }]
+success = { "text" = "你听清了尊名：万物终朽的象征，时光之河的终点，腐烂与衰败的主宰，不可逆转之熵。病教接触者教你以这一指向请求病患的力量，声音却在散场后仍留在心底。", "effects" = [{ "knowledge" = { "second-law-9" = "已验证" }, "set_flags" = ["second-law-已识祈祷"], "faction_trust" = { "faction-sickness-church" = 20 }, "pollution" = { "衰败君王" = 2 }, "stats" = { "失控负荷" = 120 } }] }
+failure = { "text" = "你尚未听清请求方式便被巡查打断，慌乱的奔逃让你跌伤，耳边只留下令人不安的残缺声音。接触者已散去，这条巷子的盘问却记下了你的外貌。", "effects" = [{ "stats" = { "生命" = -10, "失控负荷" = 200 }, "heat" = 8, "pollution" = { "衰败君王" = 1 } }] }
+
+[[events.choices]]
+text = "付钱向中间人取得完整线索，在远离聚会处听完"
+cost = { "cash" = 240 }
+risk = "中间人袖口沾着发黄的脓迹，念到尊名时嗓音忽然发涩。"
+success = { "text" = "你付出一笔可观费用，避开聚会取得完整的尊名指向和病患层级请求方式。中间人说这只是祈祷知识，真正的回应来自衰败君王；读完之后，你也开始感到伤口比往日更值得注意。", "effects" = [{ "knowledge" = { "second-law-9" = "已验证" }, "set_flags" = ["second-law-已识祈祷"], "pollution" = { "衰败君王" = 2 }, "stats" = { "失控负荷" = 100 } }] }
+
+[[events.choices]]
+text = "绕过盘查离开，把今天的临工收入花在远路车费上"
+cost = { "cash" = 24 }
+risk = "巡查者的哨声已在巷口响起，聚会的人正往不同方向散开。"
+success = { "text" = "你换了几条街才停下，车费吃掉了今天的临工收入。病教的传闻仍留在这座城里，今天通向力量的机会却已经随那些人散去。", "effects" = [{ "stats" = { "疲劳" = 5 } }] }
+
+[[events]]
+id = "second-law-defiance"
+title = "把腐化的账目交出去"
+text = "你查到一名病教接触者正在用腐化掏空雇用者的组织。向官方非凡者揭露他，可以救下仍蒙在鼓里的人，也会直接破坏衰败君王信徒的行动；接触者愿意付钱买你的沉默。"
+category = "关系"
+pathway = "second-law"
+condition = { "date_from" = "1352-01-01", "boons" = ["second-law"], "abilities_all" = ["第二定律：病患"], "flags_none" = ["second-law-首次背离"] }
+cooldown_days = 21
+
+[[events.choices]]
+text = "将证据交给官方，承担与病教决裂的后果"
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 54 }
+risk = "账目上也留着你的接触记录，递交时会被一同追问。"
+facts = [{ "tags" = ["揭露", "确认自我"], "cluster" = "second-law-defiance-账目", "position" = "主导" }]
+success = { "text" = "你交出账目和经手线索，腐化行动被截断，官方也记下了你与病教的往来。病教的敌意已经明确，你决定继续留意他们下一次把人拖向衰败的行动。", "effects" = [{ "set_flags" = ["second-law-首次背离"], "faction_trust" = { "faction-sickness-church" = -25 }, "heat" = 10, "stats" = { "现金" = 120, "人性" = 2 }, "schedule_event" = "second-law-repeated-defiance", "schedule_delay" = 30 }] }
+failure = { "text" = "交接时被盯梢者发现，账目被夺走，你挨了一刀才甩开追赶。官方只得到残缺消息，病教却已经知道你试图告发；你还可以重新寻找证据，代价是此后更危险的接触。", "effects" = [{ "stats" = { "生命" = -22, "失控负荷" = 320 }, "heat" = 15, "faction_trust" = { "faction-sickness-church" = -12 } }] }
+
+[[events.choices]]
+text = "把账目还给接触者，收下封口费"
+risk = "接触者已认出几个尚未被腐化的成员，正准备继续接近他们。"
+facts = [{ "tags" = ["保守秘密"], "cluster" = "second-law-defiance-封口", "position" = "参与" }]
+success = { "text" = "你拿到了足够应付一段生活的现金，病教也愿意继续接纳你。组织里的其他人还在照常工作，你知道那副看似正常的外壳正在被掏空，而这次自己选择了让它继续。", "effects" = [{ "stats" = { "现金" = 480, "沉溺" = 6 }, "faction_trust" = { "faction-sickness-church" = 8 }, "pollution" = { "衰败君王" = 3 } }] }
+
+[[events]]
+id = "second-law-repeated-defiance"
+title = "再次阻断病教"
+text = "自上次交出证据以来，你持续留意病教的活动。如今新的接触者试图把一群普通人引向危险祈祷，你已经掌握会面线索；病教也传来愿意重开渠道的消息，条件是交出调查者的动向。"
+category = "链"
+pathway = "second-law"
+condition = { "boons" = ["second-law"], "abilities_all" = ["第二定律：病患"], "flags_all" = ["second-law-首次背离"], "flags_none" = ["second-law-持续背离"] }
+cooldown_days = 0
+
+[[events.choices]]
+text = "继续告发并带走被诱引者，让这次祈祷也无法聚齐"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+risk = "每次想到阻断祈祷，体内熟悉的力量便显出冷漠的疏离。"
+facts = [{ "tags" = ["揭露", "救援", "确认自我"], "cluster" = "second-law-repeated-defiance-阻断", "position" = "主导" }]
+success = { "text" = "你把被诱引者带离约定的会面处，官方顺着线索阻断了联络。接连破坏衰败与腐化的行动终于招来回应：留在你力量里的意志骤然收紧，随即开始抽离。", "effects" = [{ "set_flags" = ["second-law-持续背离"], "faction_trust" = { "faction-sickness-church" = -35 }, "stats" = { "现金" = 180, "人性" = 2 }, "heat" = 12 }], "next_event" = "second-law-revocation" }
+failure = { "text" = "接触者提前察觉跟踪，反将你引进伏击。你带伤撤回，错过了救走那群人的机会；持续调查尚未结束，你必须等到下一次重新掌握他们的行踪。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 550 }, "faction_trust" = { "faction-sickness-church" = -15 }, "heat" = 20, "schedule_event" = "second-law-repeated-defiance", "schedule_delay" = 30 }] }
+
+[[events.choices]]
+text = "把调查者的动向卖给病教，换回接触和报酬"
+risk = "病教要求你说出接应地点，那里仍有人等候你的消息。"
+success = { "text" = "你交出动向，病教转移了会面，并付给你一笔报酬。等候消息的人暴露在追索中，重新打开的渠道又把你拉回了衰败君王身旁。", "effects" = [{ "clear_flags" = ["second-law-首次背离"], "faction_trust" = { "faction-sickness-church" = 20 }, "stats" = { "现金" = 600, "沉溺" = 12, "人性" = -4 }, "pollution" = { "衰败君王" = 5 }, "heat" = 18 }] }
+
+[[events]]
+id = "second-law-revocation"
+title = "被取回的衰败"
+text = "长期阻断信徒的行动，使你与赐予者的意志背道而驰。此刻衰败君王收回恩赐，体内曾熟悉的病原体、腐化和衰败的回应正在消散。病教的追索者却已逼近，你必须用仍属于自己的手段离开。"
+category = "强制"
+pathway = "second-law"
+condition = { "boons" = ["second-law"], "abilities_all" = ["第二定律：病患"], "flags_all" = ["second-law-持续背离"] }
+cooldown_days = 0
+max_times = 3
+
+[[events.choices]]
+text = "付钱请接应者安排撤离，承受恩赐抽离"
+cost = { "cash" = 120 }
+risk = "过去随手可用的力量已经沉寂，接应者还肯为现钱留下。"
+success = { "text" = "你交出车费，靠接应离开追索。第二定律的恩赐彻底被取回，旧有污染与受改造的经历仍留在身上；失去力量之后，这段人生的后果仍要由你自己承担。", "effects" = [{ "revoke_boons" = ["second-law"], "stats" = { "失控负荷" = 350, "人性" = 2 }, "set_flags" = ["second-law-经历收回"], "clear_flags" = ["second-law-首次背离", "second-law-持续背离"] }] }
+
+[[events.choices]]
+text = "保存现金，忍受抽离独自从追索间穿出去"
+risk = "出口有人持刀守着，身体却已经唤不起惯用的防护。"
+success = { "text" = "你徒手推开挡路的人，刀刃留下深深的口子。第二定律的所有恩赐被取回，病教仍记得你的背离；疼痛中留下的是保住的现金，以及这一次确实由自己选下的路。", "effects" = [{ "revoke_boons" = ["second-law"], "stats" = { "生命" = -28, "失控负荷" = 650 }, "heat" = 18, "set_flags" = ["second-law-经历收回"], "clear_flags" = ["second-law-首次背离", "second-law-持续背离"] }] }
+
+[[events]]
+id = "second-law-divine-opportunity"
+title = "神性尚在的时刻"
+text = "第二定律的神性尚在你身上，冲突中的人开始向你求援。有人困于更高力量的围困，有人要你终止对聚居地的攻击，还有人只请求再守完最后一段撤离路。每个请求都把短暂的力量拉向一次实际选择。"
+category = "机遇"
+pathway = "second-law"
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 0, "abilities_all" = ["第二定律：第二定律"] }
+cooldown_days = 0
+weight = 30
+
+[[events.choices]]
+text = "回应围困中撤离队伍的求援"
+risk = "围困背后仍有更高力量在活动。"
+success = { "text" = "你将注意投向围困中的队伍，熵增的力量随着选择涌起。", "next_event" = "second-law-0-p1" }
+
+[[events.choices]]
+text = "前往正遭神性攻击的聚居地"
+risk = "敌对神性正在扩张，载体将承受正面冲击。"
+success = { "text" = "你回应聚居地的声音，腐烂的迹象已在敌对神性的边缘出现。", "next_event" = "second-law-0-p2" }
+
+[[events.choices]]
+text = "为已经撤出的幸存者再守一程"
+risk = "追索的力量还在靠近，短暂授予将随时面临终止。"
+success = { "text" = "你跟上幸存者，把目光转向后方仍在逼近的冲突。", "next_event" = "second-law-0-p3" }
+
+[[events]]
+id = "second-law-9-p1"
+title = "隔间里的刀尖"
+text = "一伙讨债人把你堵在洗衣房隔间，刀尖已经划开袖口。伤口里涌起让人发冷的湿意，隔壁还躲着替你传话的学徒。对方肯花钱请你把这股病气带去另一名欠债者家里。"
+category = "实践"
+pathway = "second-law"
+sequence = 9
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 9, "abilities_all" = ["第二定律：病患"], "none_of" = [{ "abilities_all" = ["第二定律：秘书"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "忍住伤口疼痛，近距离感染持刀者，带学徒从后门脱身"
+cost = { "spirituality" = 4 }
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 44 }
+risk = "隔板缝隙透风，学徒的呼吸离你的伤口很近。"
+facts = [{ "tags" = ["承受痛苦", "确认自我", "克制欲望"], "cluster" = "second-law-9-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["病患：带病求生"] }]
+success = { "text" = "你把伤口对着逼近的刀手，病原体随湿气散开。对方弯腰咳嗽时，你忍痛推开后门，离远后包扎伤处；学徒交还了原本替你保管的工钱，你仍记得自己是来活着回去的。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "stats" = { "现金" = 60 } }] }
+failure = { "text" = "风忽然倒灌，持刀者先把你撞在水槽上。你拖着学徒逃出，肋侧被划出长口，讨债人也看清了你的溃烂。", "effects" = [{ "heat" = 6, "stats" = { "生命" = -17, "失控负荷" = 220 } }] }
+
+[[events.choices]]
+text = "接下传病的差事，收钱让另一家人替你承受追债"
+cost = { "spirituality" = 2 }
+risk = "讨债人递钱时，目光落在你仍未包扎的伤口上。"
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "second-law-9-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["病患：以病代我"] }]
+success = { "text" = "酬金抵掉了眼前的债，你开始觉得把疾病送到别人家是最省力的谋生方式。那户人家的哭声渐渐像隔着墙的雨声，你甚至舍不得让伤口愈合。", "effects" = [{ "pollution" = { "衰败君王" = 3 }, "heat" = 4, "stats" = { "现金" = 180, "失控负荷" = 230, "沉溺" = 8, "人性" = -2 } }] }
+
+[[events]]
+id = "second-law-9-p2"
+title = "雇主伸来的手"
+text = "有人雇你把一包普通账本带过巷口，却在交钱时突然扼住你的喉咙。他想夺回账本赖掉工钱；你的血已经沾在他手上，桌上还有一笔诱人的封口费。"
+category = "实践"
+pathway = "second-law"
+sequence = 9
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 9, "abilities_all" = ["第二定律：病患"], "none_of" = [{ "abilities_all" = ["第二定律：秘书"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "借带病体液逼他松手，取走约定工钱后照料自己的伤势"
+cost = { "spirituality" = 4 }
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 45 }
+risk = "他的拇指抵着气管，血迹正沿指缝往下淌。"
+facts = [{ "tags" = ["承受痛苦", "确认自我", "克制欲望"], "cluster" = "second-law-9-p2", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["病患：带病求生"] }]
+success = { "text" = "接触传来的病变迫使雇主松开手。你拎起账本和约定的钱，忍着颈部疼痛离开；包扎时你刻意记起自己最初只想挣到的那份生活费。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "stats" = { "现金" = 84 } }] }
+failure = { "text" = "你在窒息中失去控制，尚未逼他松手便被拖下楼梯。账本和工钱都被夺走，伤口暴露在街边围观者眼前。", "effects" = [{ "heat" = 8, "stats" = { "生命" = -22, "灵性" = -5 } }] }
+
+[[events.choices]]
+text = "谎称全街已经受感染，拿走封口费与全部现钱"
+cost = { "spirituality" = 2 }
+risk = "雇主看着掌上的血迹，惊恐已压过了怀疑。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "second-law-9-p2", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["病患：以病代我"] }]
+success = { "text" = "你用一次真实的感染撑起一个更大的谎言，拿到了整笔封口费。他求你饶过家人的神情让你兴奋，病患的身份开始成为你索取一切的理由。", "effects" = [{ "pollution" = { "衰败君王" = 3 }, "heat" = 4, "stats" = { "现金" = 252, "失控负荷" = 230, "沉溺" = 8, "人性" = -2 } }] }
+
+[[events]]
+id = "second-law-9-p3"
+title = "桥洞下的落脚处"
+text = "你和几个临时工躲进桥洞避雨，一名追索者循着血滴赶来。饥饿使你几乎站不稳，但增强的体格还能支撑搏斗；桥洞深处有众人凑出的住宿钱。"
+category = "实践"
+pathway = "second-law"
+sequence = 9
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 9, "abilities_all" = ["第二定律：病患"], "none_of" = [{ "abilities_all" = ["第二定律：秘书"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "以体格撑住追击，在狭口放出病原体，忍痛护着同行者撤开"
+cost = { "life" = 3, "spirituality" = 4 }
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 46 }
+risk = "狭口积水里倒映着枪口，退路只容一人侧身通过。"
+facts = [{ "tags" = ["承受痛苦", "确认自我", "克制欲望"], "cluster" = "second-law-9-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["病患：带病求生"] }]
+success = { "text" = "你硬撑着病痛挡住狭口，伤处散出的病原体逼退追索者。同行者得以退走，你也收住继续传病的冲动；他们付了断后的酬劳，你去找干净的布遮住伤口。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "stats" = { "现金" = 96 } }] }
+failure = { "text" = "枪声震碎水面，你在倒下前推开了同行者。子弹擦过腹侧，追索者循血找到了下一处藏身地，你还得继续搬动几乎脱力的身体。", "effects" = [{ "heat" = 10, "stats" = { "生命" = -26, "失控负荷" = 260 } }] }
+
+[[events.choices]]
+text = "向整个桥洞散病，趁众人逃散拿走住宿钱"
+cost = { "spirituality" = 2 }
+risk = "同行者把钱袋放在脚边，离你渗血的手只有半步。"
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "second-law-9-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["病患：以病代我"] }]
+success = { "text" = "病原体从伤口散入低矮桥洞，众人捂着嘴逃开。你揣着钱独占了干燥处，开始把他人的远离视作患病给予你的特权。", "effects" = [{ "pollution" = { "衰败君王" = 3 }, "heat" = 4, "stats" = { "现金" = 288, "失控负荷" = 230, "沉溺" = 8, "人性" = -2 } }] }
+
+[[events]]
+id = "second-law-8-p1"
+title = "盖章前的停顿"
+text = "你作为受托办理货运手续的秘书坐在窗口内。上级想把一批危险来路的货尽快转走，守卫则在门口核验提货凭证；雇用你的商行愿意为每张提前放行的单据加钱。"
+category = "实践"
+pathway = "second-law"
+sequence = 8
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 8, "abilities_all" = ["第二定律：秘书"], "none_of" = [{ "abilities_all" = ["第二定律：蛀虫"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "洞察上意，利用核验流程的空隙安排退货，把被牵连的伙计先带出去"
+cost = { "spirituality" = 4 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 48 }
+risk = "上级一直盯着签收栏，守卫已经在比较两份日期。"
+facts = [{ "tags" = ["利用漏洞", "确认自我", "克制欲望"], "cluster" = "second-law-8-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["秘书：借程序行权"] }]
+success = { "text" = "你把退货放进手续尚未闭合的空隙，让上级保住表面的交付记录，也让伙计带着凭证离开。你获得办事报酬，却记得柜台另一边的人会真实挨枪子。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "stats" = { "现金" = 120 } }] }
+failure = { "text" = "守卫追问日期时，你对上意判断失误。上级把责任全推给经办人，你被殴打审问，货运关系也变成追查你的线索。", "effects" = [{ "heat" = 14, "stats" = { "生命" = -16, "现金" = -80, "失控负荷" = 240 } }] }
+
+[[events.choices]]
+text = "替上级伪造日期，拿额外酬金让伙计承担货物来历"
+cost = { "spirituality" = 2 }
+risk = "上级已把赏钱压在空白签收单下。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "second-law-8-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["秘书：权位吞人"] }]
+success = { "text" = "你把日期和经办人改得天衣无缝，得到比正常酬劳多得多的钱。伙计被带走时求你说一句话，你却只觉得他在妨碍结案。", "effects" = [{ "pollution" = { "衰败君王" = 3 }, "heat" = 5, "stats" = { "现金" = 360, "失控负荷" = 310, "沉溺" = 9, "人性" = -2 } }] }
+
+[[events]]
+id = "second-law-8-p2"
+title = "紧急拨款"
+text = "雇用你的商行有一笔给伤工的赔付。主管想少付钱，又怕家属把非凡事故说出去；你能看穿他的顾虑，也发现两项审批之间存在可周旋的空隙。"
+category = "实践"
+pathway = "second-law"
+sequence = 8
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 8, "abilities_all" = ["第二定律：秘书"], "none_of" = [{ "abilities_all" = ["第二定律：蛀虫"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "借主管怕曝光的心思，通过流程漏洞促成赔付并收取办事费"
+cost = { "spirituality" = 4 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 49 }
+risk = "主管反复问谁看过事故现场，护卫挡住了家属的门。"
+facts = [{ "tags" = ["利用漏洞", "确认自我", "克制欲望"], "cluster" = "second-law-8-p2", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["秘书：借程序行权"] }]
+success = { "text" = "你让赔付成为最省麻烦的结案方式，利用审批交接把款项放出去。办事费进了口袋，你却仍能记起家属说话时颤抖的手，压住嫌他们拖延的厌烦。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "stats" = { "现金" = 150 } }] }
+failure = { "text" = "主管察觉你在逼他让步，叫护卫把你逐出房间。手指被门夹伤，随身现钱被扣作所谓的办事损失，商行还开始对外散播你勒索的消息。", "effects" = [{ "heat" = 7, "stats" = { "生命" = -12, "现金" = -96, "失控负荷" = 200 } }] }
+
+[[events.choices]]
+text = "与主管合谋吞下赔付，以假回执堵住后续追问"
+cost = { "spirituality" = 2 }
+risk = "赔付单有两处留白，主管正在等待你的眼色。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "second-law-8-p2", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["秘书：权位吞人"] }]
+success = { "text" = "假回执沿审批流程走完，分来的钱远超办事费。你很快学会把家属的每次求助说成重复申请；衰败君王的冷淡正借文书变成你的习惯。", "effects" = [{ "pollution" = { "衰败君王" = 3 }, "heat" = 5, "stats" = { "现金" = 450, "失控负荷" = 310, "沉溺" = 9, "人性" = -2 } }] }
+
+[[events]]
+id = "second-law-8-p3"
+title = "危险委托的尾款"
+text = "你代表一支临时调查队与雇主结算。雇主的护卫已关上院门，队员担心拿不到钱；你看出对方上位者急于结束交涉，可以用验收程序的遗漏争取先付。"
+category = "实践"
+pathway = "second-law"
+sequence = 8
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 8, "abilities_all" = ["第二定律：秘书"], "none_of" = [{ "abilities_all" = ["第二定律：蛀虫"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "以代表身份卡住验收漏洞，拿到团队尾款后结清自己的份额"
+cost = { "spirituality" = 4 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 50 }
+risk = "院门的锁扣已经落下，对方还在要求交出最后一份记录。"
+facts = [{ "tags" = ["利用漏洞", "确认自我", "克制欲望"], "cluster" = "second-law-8-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["秘书：借程序行权"] }]
+success = { "text" = "你用出众口才指出验收未闭合的环节，让付款成为雇主脱离麻烦的最快办法。队员分到了钱，你也收下经办费；借来的代表权在结算时归还给了实际的人。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "stats" = { "现金" = 180 } }] }
+failure = { "text" = "雇主识破了你的试探，护卫夺走记录并搜身。你被打伤，团队的尾款落空，离开时还带着一条被告发的威胁。", "effects" = [{ "heat" = 9, "stats" = { "生命" = -18, "失控负荷" = 280 } }] }
+
+[[events.choices]]
+text = "私下答应雇主折价结案，独吞给代表的好处"
+cost = { "spirituality" = 2 }
+risk = "雇主的秘书悄悄把一只钱袋推到你椅脚边。"
+facts = [{ "tags" = ["违约"], "cluster" = "second-law-8-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["秘书：权位吞人"] }]
+success = { "text" = "你签掉团队的请求，带着私下补偿走出院门。队员的失望被你解释成他们不懂流程，你开始相信代表组织便有资格替所有人放弃。", "effects" = [{ "pollution" = { "衰败君王" = 3 }, "heat" = 5, "stats" = { "现金" = 540, "失控负荷" = 310, "沉溺" = 9, "人性" = -2 } }] }
+
+[[events]]
+id = "second-law-7-p1"
+title = "假账后的粮仓"
+text = "你混入一个以克扣为生的商行，掌账者坚持分文不差地把利润送给上级，粮仓里却堆满挨饿工人的口粮。你既能使这份坚持腐化，也可以直接偷走眼前的现款。"
+category = "实践"
+pathway = "second-law"
+sequence = 7
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 7, "abilities_all" = ["第二定律：蛀虫"], "none_of" = [{ "abilities_all" = ["第二定律：疾病使者"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "腐化掌账者，引他和经手人私分存粮，从内部拆掉克扣的链条"
+cost = { "spirituality" = 7 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 52 }
+risk = "掌账者每天亲手清点实物，库房门口站着持枪护卫。"
+facts = [{ "tags" = ["操纵心智", "确认自我", "克制欲望"], "cluster" = "second-law-7-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["蛀虫：由内蛀空"] }]
+success = { "text" = "掌账者第一次藏起差额后，更多经手人也动了私欲。外表整齐的账册再也调不动粮仓，你从其中取得报酬后离开，保留了最初要让克扣停摆的目的；蛀空结构的满足仍悄悄留在心底。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "stats" = { "现金" = 240 } }] }
+failure = { "text" = "掌账者识破了你挑动私欲的意图，将你锁进库房。你带伤翻窗，丢下预付的钱，护卫随后追查所有与你接触的人。", "effects" = [{ "heat" = 14, "stats" = { "生命" = -21, "现金" = -120, "失控负荷" = 330 } }] }
+
+[[events.choices]]
+text = "直接偷走保险柜的现款，把组织和工人都留作下一次提款处"
+cost = { "spirituality" = 4 }
+risk = "柜门尚未关紧，掌账者已被另一张账单吸引。"
+facts = [{ "tags" = ["窃取"], "cluster" = "second-law-7-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["蛀虫：吞噬目的"] }]
+success = { "text" = "你趁他转身把现款塞进口袋，今夜便能过上舒适生活。眼前结构如何继续克扣已不重要，你开始盘算下一次榨取，原本选择的目的反而成了麻烦。", "effects" = [{ "pollution" = { "衰败君王" = 3 }, "heat" = 6, "stats" = { "现金" = 720, "失控负荷" = 390, "沉溺" = 10, "人性" = -2 } }] }
+
+[[events]]
+id = "second-law-7-p2"
+title = "守得最紧的那个人"
+text = "一个秘密团伙的管事始终忠于首领，任何利益都按规定上缴。你答应一名受害者从内部瓦解团伙，如今已依附其内部事务取养；若能腐化这个管事，整套分配便会从最牢的一环开始败坏。"
+category = "实践"
+pathway = "second-law"
+sequence = 7
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 7, "abilities_all" = ["第二定律：蛀虫"], "none_of" = [{ "abilities_all" = ["第二定律：疾病使者"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "使管事转向极端利己，让成员跟随侵吞，再带着自选的报酬抽身"
+cost = { "spirituality" = 7 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 53 }
+risk = "管事腰间的枪套一直开着，桌后还有两名听令的人。"
+facts = [{ "tags" = ["操纵心智", "确认自我", "克制欲望"], "cluster" = "second-law-7-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["蛀虫：由内蛀空"] }]
+success = { "text" = "管事把第一份公款写成了私人花费，旁人很快学会了同样的做法。你顺着腐化取养，眼看这套纪律变成空话；在离开时念起自己的旧生活，压住把一切都留下慢慢吸干的冲动。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "stats" = { "现金" = 280 } }] }
+failure = { "text" = "管事察觉判断正被侵蚀，抢先发出示警。你被拖到庭院审问，逃出时留下伤口和明确的身份，原本可供取养的位置也失去了。", "effects" = [{ "heat" = 12, "stats" = { "生命" = -24, "失控负荷" = 350 } }] }
+
+[[events.choices]]
+text = "向首领出卖管事的动摇，换取更高报酬并承诺永久替他维持统治"
+cost = { "spirituality" = 4 }
+risk = "首领的密信许诺了比管事更高的位置。"
+facts = [{ "tags" = ["违约"], "cluster" = "second-law-7-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["蛀虫：吞噬目的"] }]
+success = { "text" = "你把他动摇的证据卖给首领，立即得到大笔报酬，也让那套分配重新牢固。你舍不得离开舒适位置，从有意蛀空结构的人变成了替空壳遮风的看守。", "effects" = [{ "pollution" = { "衰败君王" = 3 }, "heat" = 6, "stats" = { "现金" = 840, "失控负荷" = 390, "沉溺" = 10, "人性" = -2 } }] }
+
+[[events]]
+id = "second-law-7-p3"
+title = "腐败者的邀请"
+text = "你促成的私分风气已让一处商行办事处名存实亡，成员只关心如何带走最后的钱。有人提议把你熟悉的救济账目也交给他们，分成足够让你停下危险工作。你曾答应替救济的经手人保守账目中的姓名。"
+category = "实践"
+pathway = "second-law"
+sequence = 7
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 7, "abilities_all" = ["第二定律：蛀虫"], "none_of" = [{ "abilities_all" = ["第二定律：疾病使者"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "再腐化坚持追账的主管，取走约定收益，带着旧日牵挂离开空壳"
+cost = { "spirituality" = 7 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 54 }
+risk = "主管在最后一轮核账中发现了你反复出现的签名。"
+facts = [{ "tags" = ["操纵心智", "确认自我", "克制欲望"], "cluster" = "second-law-7-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["蛀虫：由内蛀空"] }]
+success = { "text" = "主管也把应追回的差额据为己有，办事处终于无法再维持那张正常运转的脸。你收下早先说定的钱便离开，拒绝交出救济账目；对崩解的满足让你更懂力量，也更清楚是谁在心底赞许。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "stats" = { "现金" = 320 } }] }
+failure = { "text" = "主管把异常归到你身上，在成员四散前动手清算。你遭到围殴，藏身处被供出，刚得到的财物也被抢走一部分。", "effects" = [{ "heat" = 18, "stats" = { "生命" = -25, "现金" = -180, "失控负荷" = 400 } }] }
+
+[[events.choices]]
+text = "交出救济账目，指挥腐败团伙扩大侵吞"
+cost = { "spirituality" = 4 }
+risk = "那些人已经替你算出新账目每月能够吐出的利润。"
+facts = [{ "tags" = ["违约", "教唆"], "cluster" = "second-law-7-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["蛀虫：吞噬目的"] }]
+success = { "text" = "你把熟悉的名字逐个交出去，得到厚厚一叠现钞。腐化迅速找到了下一副骨架，你也开始把亲近者的信任叫作最容易汲取的养分。", "effects" = [{ "pollution" = { "衰败君王" = 3 }, "heat" = 6, "stats" = { "现金" = 960, "失控负荷" = 390, "沉溺" = 10, "人性" = -2 } }] }
+
+[[events]]
+id = "second-law-6-p1"
+title = "打手自己的喘息"
+text = "一名凶狠的打手守着被扣留的工钱，普通威吓只让他更加兴奋。你可以让疾病从他的身体内部发作，也可以让围着他的工人变得懒惰，独自取走整袋工钱。"
+category = "实践"
+pathway = "second-law"
+sequence = 6
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 6, "abilities_all" = ["第二定律：疾病使者"], "none_of" = [{ "abilities_all" = ["第二定律：腐烂之子"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "诱发打手的内生疾病，取回自己的钱，记清是谁需要停下"
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 56 }
+risk = "打手每次吸气都在数你的脚步，身后还有装了弹的枪。"
+facts = [{ "tags" = ["播撒灾祸", "确认自我", "克制欲望"], "cluster" = "second-law-6-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["疾病使者：由内发病"] }]
+success = { "text" = "病变从体内攫住了打手，强健的肌肉也撑不住骤发的痛楚。你取回自己那份钱后退出，留下其他人自行追索；看到他挣扎时，你提醒自己这份愉悦并非原来的愿望。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "stats" = { "现金" = 240 } }] }
+failure = { "text" = "病变发动时打手仍扣动了扳机。你肩头中弹，工钱没能拿回，屋内的人记住了你使他发病的经过。", "effects" = [{ "heat" = 16, "stats" = { "生命" = -28, "灵性" = -8, "失控负荷" = 420 } }] }
+
+[[events.choices]]
+text = "让工人陷入懒惰与堕落，承诺代领后独吞整袋钱"
+cost = { "spirituality" = 7 }
+risk = "疲惫的工人正等着有人替他们出头。"
+facts = [{ "tags" = ["操纵心智"], "cluster" = "second-law-6-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["疾病使者：沉入病态"] }]
+success = { "text" = "病态的倦怠让工人放下争取的念头，你拿走了他们托付的钱。省去争执的轻松很快变成享受，你愈发想让所有人安静地接受被你支配。", "effects" = [{ "pollution" = { "衰败君王" = 4 }, "heat" = 7, "stats" = { "现金" = 720, "失控负荷" = 470, "沉溺" = 11, "人性" = -2 } }] }
+
+[[events]]
+id = "second-law-6-p2"
+title = "病教接触者的差事"
+text = "一名病教接触者请你替他阻止追索者离开，并预付了一部分酬劳。对方正准备穿过人群发出警讯，你体内的力量催促你把整条街都变得懒散。"
+category = "实践"
+pathway = "second-law"
+sequence = 6
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 6, "abilities_all" = ["第二定律：疾病使者"], "none_of" = [{ "abilities_all" = ["第二定律：腐烂之子"] }], "date_from" = "1352-01-01" }
+cooldown_days = 14
+
+[[events.choices]]
+text = "使追索者内生疾病发作，完成阻截后离开这次委托"
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 57 }
+risk = "追索者的手一直按着衣袋，袋口露出带有神秘纹路的一角。"
+facts = [{ "tags" = ["播撒灾祸", "确认自我", "克制欲望"], "cluster" = "second-law-6-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["疾病使者：由内发病"] }]
+success = { "text" = "身体内部的病变使追索者跪倒，警讯没能及时发出。你交清差事，只取约定酬劳便离开；附近人的惊惶让你看清自己的行动，体内那份赞许却并未随收手消失。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "stats" = { "现金" = 300 } }] }
+failure = { "text" = "衣袋中的物品被触发，刺骨痛楚沿着你的灵性返来。追索者逃进人群，你负伤暴露，病教接触者也认定你把追查带到了他身边。", "effects" = [{ "heat" = 18, "faction_trust" = { "faction-sickness-church" = -10 }, "stats" = { "生命" = -24, "灵性" = -12, "失控负荷" = 500 } }] }
+
+[[events.choices]]
+text = "让接触者也陷入堕落，诱他把这次联络的经费全交给你"
+cost = { "spirituality" = 7 }
+risk = "他急着得到结果，对你言语中的许诺几乎来者不拒。"
+facts = [{ "tags" = ["违约"], "cluster" = "second-law-6-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["疾病使者：沉入病态"] }]
+success = { "text" = "堕落的欲望使他背弃了原先的保管职责，经费被你拿走。你省去了追击，也破坏了这次承诺；让同伴自己放弃一切的感觉，比病变更快侵入了你的判断。", "effects" = [{ "pollution" = { "衰败君王" = 4 }, "heat" = 7, "stats" = { "现金" = 900, "失控负荷" = 470, "沉溺" = 11, "人性" = -2 }, "faction_trust" = { "faction-sickness-church" = -15 } }] }
+
+[[events]]
+id = "second-law-6-p3"
+title = "不愿停手的追猎者"
+text = "一名追猎者伤后仍坚持战斗，堵住你领取委托报酬的路。雇主看见你掌握的力量，提出更高价码：让以后所有来讨价还价的人都安静下来。"
+category = "实践"
+pathway = "second-law"
+sequence = 6
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 6, "abilities_all" = ["第二定律：疾病使者"], "none_of" = [{ "abilities_all" = ["第二定律：腐烂之子"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "引发追猎者的内生病变，借他迟滞的片刻完成交付"
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 58 }
+risk = "他握刀的手没有颤抖，视线却始终避开你的脸。"
+facts = [{ "tags" = ["播撒灾祸", "确认自我", "克制欲望"], "cluster" = "second-law-6-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["疾病使者：由内发病"] }]
+success = { "text" = "疾病使他的四肢失去原来的协调，你绕过刀尖完成交付。你只取这次报酬，压住把每个反对者都变成病人的念头；力量中那份冷漠仍给这次成功留下阴影。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "stats" = { "现金" = 360 } }] }
+failure = { "text" = "对手预先避开了正面对峙，你刚近身就被刀锋划过腹侧。交付被打断，雇主弃你而去，病变和痛楚一同冲击你的意识。", "effects" = [{ "heat" = 15, "stats" = { "生命" = -32, "失控负荷" = 480 } }] }
+
+[[events.choices]]
+text = "接受高价，让雇主的讨价者都变得懒惰肥胖、只求苟安"
+cost = { "spirituality" = 7 }
+risk = "雇主指着门外排队的人，报出的价格还在往上加。"
+facts = [{ "tags" = ["操纵心智"], "cluster" = "second-law-6-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["疾病使者：沉入病态"] }]
+success = { "text" = "你让那些人自己的身体与意愿背叛了他们，雇主立即付清高价。此后每一句争辩都显得多余，你开始向往一个人人只会躺下的世界。", "effects" = [{ "pollution" = { "衰败君王" = 4 }, "heat" = 7, "stats" = { "现金" = 1080, "失控负荷" = 470, "沉溺" = 11, "人性" = -2 } }] }
+
+[[events]]
+id = "second-law-5-p1"
+title = "焚烧炉旁的断后"
+text = "你护送的证人被追兵逼到废弃焚烧炉旁。身体化为病原体后可以分裂求存，但证人只有一具身躯；追兵愿意让你独自离开，并付钱买走证人的性命。"
+category = "实践"
+pathway = "second-law"
+sequence = 5
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 5, "abilities_all" = ["第二定律：腐烂之子"], "none_of" = [{ "abilities_all" = ["第二定律：必死之人"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "分裂自身牵制追兵，以腐烂打开缺口，聚合时记住护送的承诺"
+cost = { "spirituality" = 13 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+risk = "炉膛中仍有余火，追兵的火把已经靠近唯一出口。"
+facts = [{ "tags" = ["谋划", "确认自我", "克制欲望"], "cluster" = "second-law-5-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["腐烂之子：分裂中的自我"] }]
+success = { "text" = "你分裂出的病原体迫使追兵分散注意，腐烂沿敌人的手臂蔓延。证人穿过缺口后，你把存续的自己重新带回撤离方向，交付所得的报酬终于落进仍属于你的手里。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "stats" = { "现金" = 480 } }] }
+failure = { "text" = "火舌烧毁了大片病原体，你带着重创聚拢残余。证人趁乱逃开，追兵却发现了你重新聚合的位置，诅咒般的刺痛缠住身体。", "effects" = [{ "heat" = 20, "pollution" = { "衰败君王" = 3 }, "stats" = { "生命" = -38, "灵性" = -15, "失控负荷" = 620 } }] }
+
+[[events.choices]]
+text = "抛下证人，以一部分自己引走目光，收下追兵的赎买钱"
+cost = { "spirituality" = 10 }
+risk = "追兵把钱放到炉边干燥的石阶上，特意给你留出退路。"
+facts = [{ "tags" = ["违约"], "cluster" = "second-law-5-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["腐烂之子：舍弃主体"] }]
+success = { "text" = "你用分裂制造出仍在断后的假象，自己先取钱脱身。证人的呼喊被你归给已经舍弃的部分，复制延续了身体，也让背弃承诺变得越来越轻。", "effects" = [{ "pollution" = { "衰败君王" = 4 }, "heat" = 8, "stats" = { "现金" = 1440, "失控负荷" = 550, "沉溺" = 12, "人性" = -2 } }] }
+
+[[events]]
+id = "second-law-5-p2"
+title = "腐烂的握持"
+text = "雇主让你从杀人者手里夺回一份普通账册，对方把账册夹在腋下，准备和你近身搏斗。用腐烂破坏他的身体便有机会夺取；围观的人群则挡住了你最快的退路。"
+category = "实践"
+pathway = "second-law"
+sequence = 5
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 5, "abilities_all" = ["第二定律：腐烂之子"], "none_of" = [{ "abilities_all" = ["第二定律：必死之人"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "使握持账册的血肉腐烂，利用分裂脱出包围，只拿说定的钱"
+cost = { "spirituality" = 13 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 61 }
+risk = "对方颈边的饰物散着冷意，他有意逼你靠近。"
+facts = [{ "tags" = ["谋划", "确认自我", "克制欲望"], "cluster" = "second-law-5-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["腐烂之子：分裂中的自我"] }]
+success = { "text" = "对方手臂腐烂，账册落地。你分裂避过后续扑击，将账册带出包围；得到报酬时你还认得约定的份额，压住了让周围所有人也倒下的冲动。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "stats" = { "现金" = 540 } }] }
+failure = { "text" = "冷意在你开始分裂时钻进身体，病原体成片失去活性。你勉强挣出包围，账册却被毁去，雇主追索失败的消息也开始传播。", "effects" = [{ "heat" = 22, "stats" = { "生命" = -34, "灵性" = -18, "失控负荷" = 700 } }] }
+
+[[events.choices]]
+text = "让周围人一起腐烂，趁混乱搜走他们的现钱"
+cost = { "spirituality" = 10 }
+risk = "人群挤得很紧，最先倒下的人会堵住所有退路。"
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "second-law-5-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["腐烂之子：舍弃主体"] }]
+success = { "text" = "腐烂的惨叫让包围溃散，你搜走钱袋时几乎没有遇到反抗。每张脸都变成正在坏掉的血肉，自己原本为何来到这里也越来越模糊。", "effects" = [{ "pollution" = { "衰败君王" = 4 }, "heat" = 8, "stats" = { "现金" = 1620, "失控负荷" = 550, "沉溺" = 12, "人性" = -2 } }] }
+
+[[events]]
+id = "second-law-5-p3"
+title = "三个出口"
+text = "一处秘密交易结束后，埋伏者同时封住三个出口。病原体的分裂和复制能让你从夹缝中寻找活路；同伴背着属于大家的货款，愿意付你一份酬劳替他断后。"
+category = "实践"
+pathway = "second-law"
+sequence = 5
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 5, "abilities_all" = ["第二定律：腐烂之子"], "none_of" = [{ "abilities_all" = ["第二定律：必死之人"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "分裂探出撤离方向，以更深的疾病压住追兵，再带同伴出去"
+cost = { "spirituality" = 13 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 62 }
+risk = "封门的人各持不同器物，门缝里的光在忽明忽暗。"
+facts = [{ "tags" = ["谋划", "确认自我", "克制欲望"], "cluster" = "second-law-5-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["腐烂之子：分裂中的自我"] }]
+success = { "text" = "分裂使敌人无法只守住一个方向，内生疾病又把追击拖慢。你带同伴退出夹击，取得说定的报酬；聚合后你核对自己的记忆，仍把这段经历认作一个人的承担。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "stats" = { "现金" = 600 } }] }
+failure = { "text" = "夹缝中升起的非凡火光毁去了你的试探，重聚时追兵已经赶上。同伴把货款留给追兵，你又付出自己的积蓄才换来撤离，重伤和失败一同留了下来。", "effects" = [{ "heat" = 24, "stats" = { "生命" = -42, "现金" = -240, "失控负荷" = 750 } }] }
+
+[[events.choices]]
+text = "复制出诱饵抢先穿过出口，窃走同伴携带的全部货款"
+cost = { "spirituality" = 10 }
+risk = "同伴正把后背交给你，货款的绳扣还未系紧。"
+facts = [{ "tags" = ["窃取"], "cluster" = "second-law-5-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["腐烂之子：舍弃主体"] }]
+success = { "text" = "你趁分裂的混乱扯走货款，在另一处聚合。同行者的信任留在包围里，厚重的钱袋却使你确信只要自己还在，舍弃哪部分过去都无关紧要。", "effects" = [{ "pollution" = { "衰败君王" = 4 }, "heat" = 8, "stats" = { "现金" = 1800, "失控负荷" = 550, "沉溺" = 12, "人性" = -2 } }] }
+
+[[events]]
+id = "second-law-4-p1"
+title = "三公里里的追兵"
+text = "你的撤离路线穿过一处有住户的郊外集散地，敌方半神正派人从外围合围。三公里疾病与衰败足以改变战局，雇主又要求你保住仍困在边缘的搬运者。"
+category = "实践"
+pathway = "second-law"
+sequence = 4
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 4, "abilities_all" = ["第二定律：必死之人"], "none_of" = [{ "abilities_all" = ["第二定律：衰败左手"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "选定拦截方向散播疾病衰败，以分身接应搬运者，按原计划撤离"
+cost = { "spirituality" = 20 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 64 }
+risk = "半神的气息从侧翼逼近，搬运者正在向同一处低地聚拢。"
+facts = [{ "tags" = ["谋划", "确认自我", "克制欲望"], "cluster" = "second-law-4-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["必死之人：知死求存"], "target_rank" = "圣者" }]
+success = { "text" = "疾病与衰败压垮了合围中的一侧，你用同强度分身接回搬运者。撤离完成后收住继续扩散的满足，按约取得酬劳；病原体深处却传来属于赐予者的欣悦。", "effects" = [{ "pollution" = { "衰败君王" = 2 }, "stats" = { "现金" = 840 } }] }
+failure = { "text" = "你在分身协调上慢了一瞬，侧翼的半神攻击穿过病原体化身。接应虽然送出了搬运者，残存的身体却遭到重创，集散地留下了指向你的证据。", "effects" = [{ "heat" = 28, "stats" = { "生命" = -46, "灵性" = -20, "失控负荷" = 900 } }] }
+
+[[events.choices]]
+text = "将整个三公里区域卷入衰败，独取雇主遗下的全部撤离经费"
+cost = { "spirituality" = 17 }
+risk = "外围火光和住户灯火混在一起，全面散播会省去辨别。"
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "second-law-4-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["必死之人：轻弃生死"], "target_rank" = "圣者" }]
+success = { "text" = "范围内的疾病与衰败让合围彻底溃散，搬运者和居民也一起倒下。你拿走整笔经费独自离开，开始把那些本可接走的人当成换取方便的消耗。", "effects" = [{ "pollution" = { "衰败君王" = 4 }, "heat" = 9, "stats" = { "现金" = 2520, "失控负荷" = 630, "沉溺" = 13, "人性" = -4 } }] }
+
+[[events]]
+id = "second-law-4-p2"
+title = "暗黄与青绿"
+text = "一名善于替身的圣者押着你的委托人，准备从廊道尽头逃走。此刻他露出了本体，暗黄色的命中攻击可击伤他，青绿带黑的死亡攻击则以击中本体为关键。"
+category = "实践"
+pathway = "second-law"
+sequence = 4
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 4, "abilities_all" = ["第二定律：必死之人"], "none_of" = [{ "abilities_all" = ["第二定律：衰败左手"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "辨明本体后用必定命中打断挟持，让分身接回委托人"
+cost = { "spirituality" = 20 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 65 }
+risk = "廊道的影子正变得错乱，对方可能在你抬手前完成替换。"
+facts = [{ "tags" = ["谋划", "确认自我", "克制欲望"], "cluster" = "second-law-4-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["必死之人：知死求存"], "target_rank" = "圣者" }]
+success = { "text" = "你认准出手瞬间的本体，暗黄光芒准确击中，后来出现的替身没有承受这次伤害。另一具分身接住委托人，你拿到护送费，也接受这次目的只需要救回一个人。", "effects" = [{ "pollution" = { "衰败君王" = 2 }, "stats" = { "现金" = 960 } }] }
+failure = { "text" = "你瞄准的已经是预先换上的替身，光芒击中了它。圣者的反击重创一具分身，诅咒的余波拖住你其余身体，委托人被带离，报酬随之落空。", "effects" = [{ "pollution" = { "衰败君王" = 4 }, "heat" = 30, "stats" = { "生命" = -40, "灵性" = -22, "失控负荷" = 1000 } }] }
+
+[[events.choices]]
+text = "舍弃委托人，分身崩解成必然死亡的光团，抢走对手携带的赃款"
+cost = { "spirituality" = 17 }
+risk = "委托人挡在对手身前，骤然崩解会把他也卷入射界。"
+facts = [{ "tags" = ["违约"], "cluster" = "second-law-4-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["必死之人：轻弃生死"], "target_rank" = "圣者" }]
+success = { "text" = "分身炸散的青绿黑光吞没廊道，押送者和委托人都遭到致命打击。你从残存分身走向遗下的钱，把违背护送的代价解释成一次漂亮的胜利。", "effects" = [{ "pollution" = { "衰败君王" = 4 }, "heat" = 9, "stats" = { "现金" = 2880, "失控负荷" = 630, "沉溺" = 13, "人性" = -4 } }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 57 }
+failure = { "text" = "青绿黑光穿过委托人的身体，对手却早已藏到预先放出的替身后。反击撞碎你的分身，遗下的赃款也被本体带走，你只留下了背弃护送和杀死委托人的痕迹。", "effects" = [{ "pollution" = { "衰败君王" = 6 }, "heat" = 35, "stats" = { "生命" = -54, "失控负荷" = 1200, "沉溺" = 12, "人性" = -4 } }] }
+
+[[events]]
+id = "second-law-4-p3"
+title = "残肢仍然活着"
+text = "战斗把你的一具身体撕碎，一截残肢仍留在火光外。敌人正在筹备能沿联系传播的诅咒，你必须利用残肢生成完整分身，争取摧毁施咒者的机会。"
+category = "实践"
+pathway = "second-law"
+sequence = 4
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 4, "abilities_all" = ["第二定律：必死之人"], "none_of" = [{ "abilities_all" = ["第二定律：衰败左手"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "补全残肢为同强度分身，协同突击施咒者，记住所有身体都是自己"
+cost = { "spirituality" = 24 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 66 }
+risk = "诅咒的低语已在每具身体里出现，留给协同的时间正在缩短。"
+facts = [{ "tags" = ["谋划", "确认自我", "克制欲望"], "cluster" = "second-law-4-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["必死之人：知死求存"], "target_rank" = "圣者" }]
+success = { "text" = "新的分身恢复完整实力，原处被杀死的一具也未拖弱其余。你从多个方向压倒施咒者，取回先前被夺的酬款；幸存使你更懂分裂的力量，也更清楚死亡不是一笔可以随意摊开的账。", "effects" = [{ "pollution" = { "衰败君王" = 2 }, "stats" = { "现金" = 1080, "沉溺" = -3 } }] }
+failure = { "text" = "所有分身的痛楚忽然同步，诅咒在你截断施法前闭合。病原体在每一处同时死去，这一次没有任何自己能够继续站起来。", "effects" = [{ "death" = "所有分身被同一诅咒同时杀死", "stats" = { "失控负荷" = 1300 } }] }
+lethal = true
+
+[[events.choices]]
+text = "以一具分身崩解成必定命中的光团，逼退旁观者并夺走现钱"
+cost = { "spirituality" = 17 }
+risk = "诅咒仍在成形，旁观者挤在你准备转移的位置上。"
+facts = [{ "tags" = ["征服"], "cluster" = "second-law-4-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["必死之人：轻弃生死"], "target_rank" = "圣者" }]
+success = { "text" = "暗黄光团击中了作为掩护的旁观者，分身的崩解为你争得转移位置的空隙。你拖着伤者挡在接下来的追击前，夺钱撤离；施咒者的声音暂时远去，你也更习惯把自己和他人的身体都当成随手抛弃的消耗。", "effects" = [{ "pollution" = { "衰败君王" = 4 }, "heat" = 9, "stats" = { "现金" = 3240, "失控负荷" = 630, "沉溺" = 13, "人性" = -4 } }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "你借光团散开时，诅咒已经抓住所有分身之间的联系。旁观者的伤亡没有替你切断它，残留在各处的身体同时死去。", "effects" = [{ "death" = "试图借伤者掩护转移时，全部分身被诅咒杀死", "stats" = { "失控负荷" = 1500 } }] }
+lethal = true
+
+[[events]]
+id = "second-law-3-p1"
+title = "借投影看来的眼睛"
+text = "敌方圣者只让投影进入谈判室，本体藏在远处，认为这样足够安全。你受托保护在场的证人；只要让投影看见左掌，衰败便能沿联系找到本体。"
+category = "实践"
+pathway = "second-law"
+sequence = 3
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 3, "abilities_all" = ["第二定律：衰败左手"], "none_of" = [{ "abilities_all" = ["第二定律：时光巨人"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "让证人背过身，针对投影展掌，确认完成目的便收手"
+cost = { "spirituality" = 24 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 68 }
+risk = "投影边缘不断变淡，对方似乎正在准备切断联系。"
+facts = [{ "tags" = ["谋划", "确认自我", "克制欲望"], "cluster" = "second-law-3-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["衰败左手：掌握毁灭"], "target_rank" = "圣者" }]
+success = { "text" = "左掌占据投影的全部视界，衰败沿尚存的联系侵入本体。敌人的念头和能力迅速凋零，远近两处一起腐烂；你收下保护证人的酬劳，也记住抬手前自己为什么要先让他转身。", "effects" = [{ "pollution" = { "衰败君王" = 2 }, "stats" = { "现金" = 1200 } }] }
+failure = { "text" = "投影在见掌前切断了联系，崩解的影像后却冲出预设攻击。左手之外的躯体未能承受，你负伤退开，藏在远处的本体开始追猎你。", "effects" = [{ "heat" = 35, "stats" = { "生命" = -52, "灵性" = -22, "失控负荷" = 1100 } }] }
+
+[[events.choices]]
+text = "把展掌的威胁转向证人，逼他预付今后的保护费"
+cost = { "spirituality" = 21 }
+risk = "投影还在观察你，证人却已被你膨胀的左掌吓得后退。"
+facts = [{ "tags" = ["威慑"], "cluster" = "second-law-3-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["衰败左手：以掌代心"], "target_rank" = "圣者" }]
+success = { "text" = "你先以左掌终结仍在观察的投影及其本体，随即逼证人付清今后的保护费。他低头交钱，甚至不敢看你的手；这份沉默比谈妥任何条件都容易，你开始把恐惧当作理所当然的服从。", "effects" = [{ "pollution" = { "衰败君王" = 5 }, "heat" = 10, "stats" = { "现金" = 3600, "失控负荷" = 710, "沉溺" = 14, "人性" = -4 } }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "你转向证人索款时，投影已切断联系，本体的伏击随即发动。证人惊逃，你左手之外的躯体被击穿，保护费与原有信任一起落空。", "effects" = [{ "pollution" = { "衰败君王" = 6 }, "heat" = 35, "stats" = { "生命" = -58, "失控负荷" = 1300, "沉溺" = 12, "人性" = -4 } }] }
+
+[[events]]
+id = "second-law-3-p2"
+title = "左掌之外的裂口"
+text = "来袭的非凡攻击正在撕开仓房，里面还存着你代管的一笔现金。左手能够令能力本身凋零，但你的其余身体远不如这只手强大；有人愿意付高价换你顶在最前。"
+category = "实践"
+pathway = "second-law"
+sequence = 3
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 3, "abilities_all" = ["第二定律：衰败左手"], "none_of" = [{ "abilities_all" = ["第二定律：时光巨人"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "以左手衰败来袭能力，安排撤身位置，保住代管物后结清酬劳"
+cost = { "spirituality" = 24 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 69 }
+risk = "每次轰击都从不同方向到来，右侧墙壁已经裂开。"
+facts = [{ "tags" = ["谋划", "确认自我", "克制欲望"], "cluster" = "second-law-3-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["衰败左手：掌握毁灭"], "target_rank" = "圣者" }]
+success = { "text" = "你让最先到来的非凡攻击在掌前凋零，又在第二次冲击前换到掩体后。代管现金得以交还，报酬也如约付清；左手的威势没有让你忘掉其余身体仍会受伤。", "effects" = [{ "pollution" = { "衰败君王" = 2 }, "stats" = { "现金" = 1320 } }] }
+failure = { "text" = "你挡住了正面的攻击，却没看见侧面裂墙后的敌人。薄弱的躯体被击穿，代管的钱在混乱中失散，雇主将这次损失追记到你身上。", "effects" = [{ "heat" = 32, "stats" = { "生命" = -58, "现金" = -360, "失控负荷" = 1200 } }] }
+
+[[events.choices]]
+text = "以左掌震慑雇主，强行收走全部现金作为继续抵挡的价码"
+cost = { "spirituality" = 21 }
+risk = "雇主刚见过攻击凋零，攥着钱箱的手已经松开。"
+facts = [{ "tags" = ["征服"], "cluster" = "second-law-3-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["衰败左手：以掌代心"], "target_rank" = "圣者" }]
+success = { "text" = "你逼他交出钱箱后独自撤入掩体，仓房任其继续崩塌。对方的恐惧如此有效，你逐渐把安排和协商都当成左掌之外多余的软弱。", "effects" = [{ "pollution" = { "衰败君王" = 5 }, "heat" = 10, "stats" = { "现金" = 3960, "失控负荷" = 710, "沉溺" = 14, "人性" = -4 } }] }
+
+[[events]]
+id = "second-law-3-p3"
+title = "碎石中的准星"
+text = "一名携带危险物品的逃亡者从人群后穿过，你被雇来阻止他。展露左掌会让更多目光卷进衰败，地上的碎石却能经你的手获得蒸汽步枪子弹般的威力。"
+category = "实践"
+pathway = "second-law"
+sequence = 3
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 3, "abilities_all" = ["第二定律：衰败左手"], "none_of" = [{ "abilities_all" = ["第二定律：时光巨人"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "判断射界，以左手投石破坏他的行动，保留与任务相称的手段"
+cost = { "spirituality" = 24 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 70 }
+risk = "逃亡者总在路人身后改变方向，石子也会像子弹一样穿过血肉。"
+facts = [{ "tags" = ["谋划", "确认自我", "克制欲望"], "cluster" = "second-law-3-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["衰败左手：掌握毁灭"], "target_rank" = "圣者" }]
+success = { "text" = "左手掷出的碎石击碎逃亡者脚边的支撑，他摔落到侧道，被接应者制服。你拿到委托费，收起左手时也收住了让所有人僵立的冲动。", "effects" = [{ "pollution" = { "衰败君王" = 2 }, "stats" = { "现金" = 1440 } }] }
+failure = { "text" = "逃亡者突然转向，碎石击穿了遮挡物，却暴露了你的站位。他持有的物品反击到来，你的胸腹遭重创，街面混乱又招来了官方非凡者。", "effects" = [{ "heat" = 40, "stats" = { "生命" = -55, "失控负荷" = 1150 } }] }
+
+[[events.choices]]
+text = "展掌压倒所有阻路者，抢在委托人前拿走逃亡者的钱"
+cost = { "spirituality" = 21 }
+risk = "逃亡者转头看你，附近的人也正顺着他的目光望来。"
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "second-law-3-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["衰败左手：以掌代心"], "target_rank" = "圣者" }]
+success = { "text" = "一片视界被左掌吞没，逃亡者与误看的路人僵硬腐烂。你拿到他的现钱，却开始把任何活着的阻碍都看成应由左掌清除的杂物。", "effects" = [{ "pollution" = { "衰败君王" = 5 }, "heat" = 10, "stats" = { "现金" = 4320, "失控负荷" = 710, "沉溺" = 14, "人性" = -4 } }] }
+
+[[events]]
+id = "second-law-2-p1"
+title = "追逐中的慢处"
+text = "一名天使正在追赶撤离队伍，你答应为他们争取登船的时间。敌人强大到足以察觉时间的变化，而雇主的现钱已经装上岸边马车，独自抢走它会容易得多。"
+category = "实践"
+pathway = "second-law"
+sequence = 2
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 2, "abilities_all" = ["第二定律：时光巨人"], "none_of" = [{ "abilities_all" = ["第二定律：衰老之神"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "减慢追击一侧的时间，加快队伍的行动，亲自等到最后一人上船"
+cost = { "spirituality" = 28 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 72 }
+risk = "追赶者的身影正抵住流速差向前，船缆已经绷紧。"
+facts = [{ "tags" = ["借用权柄", "确认自我", "克制欲望"], "cluster" = "second-law-2-p1", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["时光巨人：身在时中"], "target_rank" = "天使" }]
+success = { "text" = "你把不同流速摆进追逐，队伍在拉开的间隙登船。最后一人抓住舷梯时你才抽身，拿到约定的酬劳；短短的等待使你仍记得自己的承诺，哪怕赐予者在心底催你只看终点。", "effects" = [{ "pollution" = { "衰败君王" = 2 }, "stats" = { "现金" = 1800 } }] }
+failure = { "text" = "对方穿透了你初步掌握的时间变化，神性攻击在收拢流速前打中你。船带着部分人离岸，你却留下重伤和被追索的痕迹。", "effects" = [{ "heat" = 42, "stats" = { "生命" = -62, "灵性" = -28, "失控负荷" = 1450 } }] }
+
+[[events.choices]]
+text = "加快自己的离去，带走马车上的现金，把队伍留在追击中"
+cost = { "spirituality" = 25 }
+risk = "马车就在侧后方，车夫把你的靠近当成撤离命令。"
+facts = [{ "tags" = ["违约"], "cluster" = "second-law-2-p1", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["时光巨人：抛弃经历"], "target_rank" = "天使" }]
+success = { "text" = "你在旁人缓慢的惊呼里取走现金，从最近的路独自离开。那些没登船的人被你归到已经过去的时刻，往后每次等待都开始像可以剪掉的累赘。", "effects" = [{ "pollution" = { "衰败君王" = 5 }, "heat" = 11, "stats" = { "现金" = 5400, "失控负荷" = 790, "沉溺" = 15, "人性" = -4 } }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 64 }
+failure = { "text" = "你抢向马车时，追赶的天使仍然击穿了流速差。马车被打翻，现款散入水中，失去接应的队伍与你一起陷入追击。", "effects" = [{ "pollution" = { "衰败君王" = 6 }, "heat" = 35, "stats" = { "生命" = -65, "失控负荷" = 1600, "沉溺" = 12, "人性" = -4 } }] }
+
+[[events]]
+id = "second-law-2-p2"
+title = "错开的攻击"
+text = "两名敌人依靠精确配合守住出口，其中一位具有天使位格。你要护送一名交易者通过这里，能混乱他们攻击的时序，也能把交易者留下换取优厚的停战条件。"
+category = "实践"
+pathway = "second-law"
+sequence = 2
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 2, "abilities_all" = ["第二定律：时光巨人"], "none_of" = [{ "abilities_all" = ["第二定律：衰老之神"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "扰乱敌人攻击的时序，在错开的间隙带交易者突破"
+cost = { "spirituality" = 28 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 73 }
+risk = "两道攻击的间隔几乎完全一致，领头者正注视你的每次停顿。"
+facts = [{ "tags" = ["借用权柄", "确认自我", "克制欲望"], "cluster" = "second-law-2-p2", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["时光巨人：身在时中"], "target_rank" = "天使" }]
+success = { "text" = "时间的混乱使原本衔接的攻击彼此脱节，你抓住空隙带人穿过。交易者付清酬劳，你也记住这一程中他曾经害怕过，而非只记得自己改变了几次先后。", "effects" = [{ "pollution" = { "衰败君王" = 2 }, "stats" = { "现金" = 2040, "人性" = 1 } }] }
+failure = { "text" = "领头的天使抓住时序重组的薄弱处反击，你的灵性被压回身体。护送者被迫折返，你带着重伤退入巷道，停战条件已变成对你的围捕。", "effects" = [{ "heat" = 38, "stats" = { "生命" = -58, "灵性" = -35, "失控负荷" = 1500 } }] }
+
+[[events.choices]]
+text = "让交易者在慢下来的时间里等候，独自接受停战报酬"
+cost = { "spirituality" = 25 }
+risk = "敌人用手势示意把那个人留下，另一只手已经展示钱袋。"
+facts = [{ "tags" = ["违约"], "cluster" = "second-law-2-p2", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["时光巨人：抛弃经历"], "target_rank" = "天使" }]
+success = { "text" = "你把交易者的求救拖成缓慢的音节，自己迅速完成了收钱和离开。流速差变成拒绝回应的借口，你渐渐觉得别人的一生都可以在自己的赶路中略过。", "effects" = [{ "pollution" = { "衰败君王" = 5 }, "heat" = 11, "stats" = { "现金" = 6120, "失控负荷" = 790, "沉溺" = 15, "人性" = -4 } }] }
+
+[[events]]
+id = "second-law-2-p3"
+title = "切开的追击"
+text = "敌方天使的攻击接连逼近，把你和受托搬运货款的人压在狭长街道。你可以切割那一段持续逼近的时间，争取转移；也可以制造混乱把全部货款留给自己。"
+category = "实践"
+pathway = "second-law"
+sequence = 2
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 2, "abilities_all" = ["第二定律：时光巨人"], "none_of" = [{ "abilities_all" = ["第二定律：衰老之神"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "切割追击过程中的时间，等搬运者跟上后共同转移"
+cost = { "spirituality" = 28 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 74 }
+risk = "敌人的视线越过街道落在你身上，前一次攻击的余波仍未消散。"
+facts = [{ "tags" = ["借用权柄", "确认自我", "克制欲望"], "cluster" = "second-law-2-p3", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["时光巨人：身在时中"], "target_rank" = "天使" }]
+success = { "text" = "连续逼近的过程被你切开，出现足够转移的空隙。你在另一侧接回搬运者，收下那份属于自己的报酬；切断的只是交锋，你仍认得一路带来的牵挂。", "effects" = [{ "pollution" = { "衰败君王" = 2 }, "stats" = { "现金" = 2280 } }] }
+failure = { "text" = "切割受到敌方权柄干涉，前后两次攻击在你退开前合拢。完整神话生物躯体被撕裂，你靠残存力量撤走，货款则全部散失在街上。", "effects" = [{ "heat" = 45, "stats" = { "生命" = -68, "灵性" = -30, "失控负荷" = 1650 } }] }
+
+[[events.choices]]
+text = "把搬运者留在被扰乱的时序里，夺走货款独自退出"
+cost = { "spirituality" = 25 }
+risk = "他正按你的指示等候，货款就在你能够先一步抵达的地方。"
+facts = [{ "tags" = ["违约", "窃取"], "cluster" = "second-law-2-p3", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["时光巨人：抛弃经历"], "target_rank" = "天使" }]
+success = { "text" = "你先抵达钱袋旁，等候者的困惑还来不及成为完整的呼喊。货款全部归你，过去的嘱托却被你当成切割后不再相连的片段，赐予者的冷漠填入了空白。", "effects" = [{ "pollution" = { "衰败君王" = 5 }, "heat" = 11, "stats" = { "现金" = 6840, "失控负荷" = 790, "沉溺" = 15, "人性" = -4 } }] }
+
+[[events]]
+id = "second-law-1-p1"
+title = "强盛者的末年"
+text = "一位敌对天使正借强健躯体阻挡撤离。你受托为撤离者断后，衰败与时光可以把强盛迅速推向暮年；对方也愿意付出高额财物，请你把衰老施向雇主。"
+category = "实践"
+pathway = "second-law"
+sequence = 1
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 1, "abilities_all" = ["第二定律：衰老之神"], "none_of" = [{ "abilities_all" = ["第二定律：第二定律"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "让阻路天使承受必然衰老，抓住衰败展开的过程护住退路"
+cost = { "spirituality" = 34 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 76 }
+risk = "对方的神性仍在膨胀，周围房屋已承受不住战斗余波。"
+facts = [{ "tags" = ["借用权柄", "确认自我", "克制欲望"], "cluster" = "second-law-1-p1", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["衰老之神：辨认岁月"], "target_rank" = "天使" }]
+success = { "text" = "衰老侵入了强盛者的身体，时间把这份必然迅速兑现。撤离者穿过退路后，你收住继续夺走岁月的冲动，取回酬劳；你仍记得这份力量为谁争来了明天。", "effects" = [{ "pollution" = { "衰败君王" = 2 }, "stats" = { "现金" = 3000 } }] }
+failure = { "text" = "敌方天使在衰败完全展开前发起反击，神性冲击将你压入断墙。撤离在伤亡中结束，你丢失了灵性与血肉，也感到赐予者正借失败催促更彻底的终结。", "effects" = [{ "heat" = 48, "stats" = { "生命" = -72, "灵性" = -35, "失控负荷" = 1800 } }] }
+
+[[events.choices]]
+text = "接受高价，把雇主也变成急速衰老、只求保命的人"
+cost = { "spirituality" = 31 }
+risk = "敌人把财物推向你，并指明了雇主隐蔽的位置。"
+facts = [{ "tags" = ["征服"], "cluster" = "second-law-1-p1", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["衰老之神：只余终点"], "target_rank" = "天使" }]
+success = { "text" = "你同时把衰老带给自己的委托人，换取更多财物和一段停战。雇主未竟的计划迅速变成颤抖的求生，你却越来越难理解他为什么还要在终点前挣扎。", "effects" = [{ "pollution" = { "衰败君王" = 5 }, "heat" = 12, "stats" = { "现金" = 9000, "失控负荷" = 870, "沉溺" = 16, "人性" = -4 } }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 68 }
+failure = { "text" = "敌人借你转向雇主的瞬间发动攻击。你没拿到停战的财物，反而带着雇主一同衰老的惨状跌入断墙，神性伤口继续扩大。", "effects" = [{ "pollution" = { "衰败君王" = 6 }, "heat" = 35, "stats" = { "生命" = -76, "失控负荷" = 2100, "沉溺" = 12, "人性" = -4 } }] }
+
+[[events]]
+id = "second-law-1-p2"
+title = "以年轻为武器"
+text = "敌方天使以恢复活力的姿态一次次重返战斗，护送者已几乎耗尽撤退的机会。你能够让衰老成为比伤口更深的病原体，但同行者也惧怕你借机决定他们的余生。"
+category = "实践"
+pathway = "second-law"
+sequence = 1
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 1, "abilities_all" = ["第二定律：衰老之神"], "none_of" = [{ "abilities_all" = ["第二定律：第二定律"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "结合时光与衰败击穿敌人的强盛，仍把同行者当作有明天的人"
+cost = { "spirituality" = 34 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 77 }
+risk = "敌人的力量一次比一次靠近，同行者已下意识躲开你的手。"
+facts = [{ "tags" = ["借用权柄", "确认自我", "克制欲望"], "cluster" = "second-law-1-p2", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["衰老之神：辨认岁月"], "target_rank" = "天使" }]
+success = { "text" = "你将必然衰老压进对手的生命，时间迅速推进那份衰败。同行者得以离去，送来酬劳时仍显畏惧；你容下了这份畏惧，压住让他们也衰弱到只会服从的欲望。", "effects" = [{ "pollution" = { "衰败君王" = 2 }, "stats" = { "现金" = 3360 } }] }
+failure = { "text" = "对方借最后一段强盛发动致命反扑，神性穿透你的防御。腐烂的巨大身躯在冲击中崩溃，你没能等到那份衰老替自己赢下时间。", "effects" = [{ "death" = "在衰老完全压倒敌人前被天使的反扑杀死", "stats" = { "失控负荷" = 2200 } }] }
+lethal = true
+
+[[events.choices]]
+text = "让同行者也急速变老，以停止继续施力换取他们全部财物"
+cost = { "spirituality" = 31 }
+risk = "他们已把装钱的箱子移到你脚边，只求你先看向敌人。"
+facts = [{ "tags" = ["征服"], "cluster" = "second-law-1-p2", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["衰老之神：只余终点"], "target_rank" = "天使" }]
+success = { "text" = "你把衰老同时施向求援者，在颤抖的手中接过全部钱财。让人失去抵抗比解释自己的目的容易得多，你开始只辨认生命离终点还有多远。", "effects" = [{ "pollution" = { "衰败君王" = 5 }, "heat" = 12, "stats" = { "现金" = 10080, "失控负荷" = 870, "沉溺" = 16, "人性" = -4 } }] }
+
+[[events]]
+id = "second-law-1-p3"
+title = "尚未说完的告别"
+text = "你答应让一名证人完成最后一次证词，再带他离开。追捕天使已来到门前，屋里的人将一笔报酬放在你身旁；你可以赋予追兵必然衰老，也可以让所有争执和等待一起衰朽。"
+category = "实践"
+pathway = "second-law"
+sequence = 1
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 1, "abilities_all" = ["第二定律：衰老之神"], "none_of" = [{ "abilities_all" = ["第二定律：第二定律"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "以时间加速追兵的衰败，留在屋外等到证词说完"
+cost = { "spirituality" = 34 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 78 }
+risk = "门外的神性使字迹自行变淡，证人却仍有一句话没有说清。"
+facts = [{ "tags" = ["借用权柄", "确认自我", "克制欲望"], "cluster" = "second-law-1-p3", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["衰老之神：辨认岁月"], "target_rank" = "天使" }]
+success = { "text" = "衰老在门外的天使身上展开，祂的攻势随着岁月的侵蚀松动。你等到了屋里最后一句话，拿到报酬后护人离开；这次等待给你的名字留下了一个比终点更具体的含义。", "effects" = [{ "pollution" = { "衰败君王" = 2 }, "stats" = { "现金" = 3600 } }] }
+failure = { "text" = "你没能同时承受追兵的攻势与衰老权柄的施展，门板在掌后破碎。证词中断，屋里的人四散奔逃，你带着重伤承担了暴露的后果。", "effects" = [{ "heat" = 50, "stats" = { "生命" = -66, "灵性" = -40, "失控负荷" = 1900 } }] }
+
+[[events.choices]]
+text = "把屋内外一并拖入衰老，收走报酬和众人的现款"
+cost = { "spirituality" = 31 }
+risk = "门内的争执还在继续，所有人都指望你再争取一点时间。"
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "second-law-1-p3", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["衰老之神：只余终点"], "target_rank" = "天使" }]
+success = { "text" = "时光迅速碾过屋内外，年轻的声音变得虚弱，未说完的话也停止了。你收起所有钱财，觉得终于摆脱等待；那些人尚未度过的生活在你眼里只剩可以略过的空白。", "effects" = [{ "pollution" = { "衰败君王" = 5 }, "heat" = 12, "stats" = { "现金" = 10800, "失控负荷" = 870, "沉溺" = 16, "人性" = -4 } }] }
+
+[[events]]
+id = "second-law-0-p1"
+title = "短暂神性的围困"
+text = "短暂授予的神性正涌过你的躯体，远处更高力量的冲突把一支撤离队伍困住。你能以熵增推动拦阻走向衰朽，你还记得其中几个人向你求助时的声音；力量深处却催促你把所有活动都归于终点。"
+category = "实践"
+pathway = "second-law"
+sequence = 0
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 0, "abilities_all" = ["第二定律：第二定律"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "将熵增施向围困本身，直到队伍取得撤离空间便收手"
+cost = { "spirituality" = 42 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+risk = "更高力量仍在修补拦阻，你感到自己的念头也被终朽牵引。"
+facts = [{ "tags" = ["借用权柄", "确认自我", "克制欲望"], "cluster" = "second-law-0-p1", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["第二定律：短暂神性的抉择"], "target_rank" = "真神" }]
+success = { "text" = "拦阻在不可逆的败坏中崩解，撤离队伍穿过缺口。你一直辨认着那些向你求助的声音，直到最后一人离开才收手；神性尚在，这份具体的牵挂使你重新认出自己的选择。", "effects" = [{ "region_state" = { "秩序" = 2 }, "pollution" = { "衰败君王" = 2 }, "stats" = { "人性" = 3, "沉溺" = -2 } }] }
+failure = { "text" = "围困背后的力量迎面反扑，熵增的运用没能在冲击到来前完成。你的载体遭到重创，人群仍困在崩坏边缘，赐予者的意志趁混乱进一步挤压自我。", "effects" = [{ "pollution" = { "衰败君王" = 9 }, "heat" = 60, "stats" = { "生命" = -80, "灵性" = -45, "失控负荷" = 2400 } }] }
+
+[[events.choices]]
+text = "让围困与队伍一起走向衰朽，省去持续辨认与维持的消耗"
+cost = { "spirituality" = 18 }
+risk = "终朽的冲动正把人与拦阻变成同一种等待崩坏的对象。"
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "second-law-0-p1", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["第二定律：沉入终朽"], "target_rank" = "真神" }]
+success = { "text" = "衰朽吞没了围困，也吞没了那些需要你继续分辨的声音。你以远少的消耗离开冲突，灵性尚有余裕，心里却只剩世界终于安静的满足，仿佛那才是力量真正要你抵达的地方。", "effects" = [{ "region_state" = { "秩序" = -3 }, "pollution" = { "衰败君王" = 7 }, "stats" = { "失控负荷" = 1100, "沉溺" = 20, "人性" = -6 } }] }
+
+[[events]]
+id = "second-law-0-p2"
+title = "神性中的病兆"
+text = "在短暂神性下，敌对的神性力量正显露出可被疾病与腐烂侵蚀的迹象。你受托终止它对聚居地的攻击，周围生命却同时变得像随时会腐坏的脆弱组织。"
+category = "实践"
+pathway = "second-law"
+sequence = 0
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 0, "abilities_all" = ["第二定律：第二定律"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "以疾病和腐烂侵蚀敌对力量，依旧辨认被攻击的人群"
+cost = { "spirituality" = 42 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 81 }
+risk = "敌对神性仍在扩张，腐烂的迹象沿着交锋边缘蔓延。"
+facts = [{ "tags" = ["借用权柄", "确认自我", "克制欲望"], "cluster" = "second-law-0-p2", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["第二定律：短暂神性的抉择"], "target_rank" = "真神" }]
+success = { "text" = "你使敌对力量的病兆加深，腐烂终于吞没了它维持的攻击。聚居地重新传出呼唤与应答，你逐个听完这些声音；宇宙尺度的终朽没有夺走这次选择原本的对象。", "effects" = [{ "region_state" = { "秩序" = 3, "供应" = 1 }, "pollution" = { "衰败君王" = 2 }, "stats" = { "人性" = 2 } }] }
+failure = { "text" = "双方神性在病变处激烈冲突，受赐的载体承受不住涌入的力量。你的身体崩解为失去自我的病原体巨躯，最后一个属于自己的念头也被赐予者淹没。", "effects" = [{ "death" = "神性冲突中载体崩溃，自我被衰败君王的意志吞没", "stats" = { "失控负荷" = 3000 } }] }
+lethal = true
+
+[[events.choices]]
+text = "把腐烂扩向整个聚居地，迫使所有人交出财物换喘息"
+cost = { "spirituality" = 39 }
+risk = "惊惧的人群已经向你跪下，钱袋和首饰不断堆到近处。"
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "second-law-0-p2", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["第二定律：沉入终朽"], "target_rank" = "真神" }]
+success = { "text" = "你把每一次腐烂的推进换成一堆财物，众人的恐惧喂大了对终结的满足。财富仍握在手中，想过怎样的人生却再也说不清楚。", "effects" = [{ "pollution" = { "衰败君王" = 6 }, "heat" = 13, "stats" = { "现金" = 16200, "失控负荷" = 950, "沉溺" = 17, "人性" = -4 } }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 73 }
+failure = { "text" = "你把腐烂扩向人群时，敌对神性也找到了你的破绽。财物被冲击卷走，载体在灾祸中开裂，人群的惨叫与赐予者意志一起填满你的思考。", "effects" = [{ "pollution" = { "衰败君王" = 6 }, "heat" = 35, "stats" = { "生命" = -88, "失控负荷" = 2900, "沉溺" = 12, "人性" = -4 } }] }
+
+[[events]]
+id = "second-law-0-p3"
+title = "仍有明天的人"
+text = "短暂的第二定律神性使你体会到万物终朽的尺度。一场敌对神性引发的崩坏尚未结束，雇主要求你为撤出的幸存者再守一程，另有人出重金请你立刻终结所有追索。"
+category = "实践"
+pathway = "second-law"
+sequence = 0
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 0, "abilities_all" = ["第二定律：第二定律"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "以熵增使追索的力量走向败坏，为幸存者守完最后一段路"
+cost = { "spirituality" = 42 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 82 }
+risk = "神性的碰撞仍在向外扩展，幸存者的脚步在其中显得极慢。"
+facts = [{ "tags" = ["借用权柄", "确认自我", "克制欲望"], "cluster" = "second-law-0-p3", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["第二定律：短暂神性的抉择"], "target_rank" = "真神" }]
+success = { "text" = "追索力量在败坏中失去连续攻势，你一直守到幸存者走完那段路。约定的报酬送到手中，你也记住了等待的长度；即使授予将结束，这些人仍将继续他们的明天。", "effects" = [{ "pollution" = { "衰败君王" = 2 }, "stats" = { "现金" = 6000 } }] }
+failure = { "text" = "追索者以另一股神性压过来，你在完成败坏之前被击穿。伤痕连同终朽的念头一起留在载体上，撤出的幸存者失散，继续追踪你的目光也没有熄灭。", "effects" = [{ "heat" = 65, "pollution" = { "衰败君王" = 10 }, "stats" = { "生命" = -85, "灵性" = -42, "失控负荷" = 2600 } }] }
+
+[[events.choices]]
+text = "收下重金，将追索者与尚未撤离者一同送向终朽"
+cost = { "spirituality" = 39 }
+risk = "付钱的人已经退到远处，近处还剩几声急促的求援。"
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "second-law-0-p3", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["第二定律：沉入终朽"], "target_rank" = "真神" }]
+success = { "text" = "你让终朽迅速覆盖仍在冲突的区域，拿到了更高的报酬。求援停息带来的轻松压过了所有记忆，你越来越像借这具身体看待万物的衰败君王。", "effects" = [{ "pollution" = { "衰败君王" = 6 }, "heat" = 13, "stats" = { "现金" = 18000, "失控负荷" = 950, "沉溺" = 17, "人性" = -4 } }] }
+
+[[events]]
+id = "second-law-9-use"
+title = "追踪者的车厢"
+text = "一名追踪者登上停着的货车，试图搜出你受托携带的普通书信。你放开的溃烂伤口已经开始散出病原体，车夫发现异样，提出付钱便带你绕开搜查。"
+category = "行动"
+pathway = "second-law"
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 9, "abilities_all" = ["第二定律：溃烂传播"] }
+cooldown_days = 3
+
+[[events.choices]]
+text = "以小范围感染逼退追踪者，趁他发病把书信送到约定处"
+risk = "狭窄车厢的通风口正朝着你，追踪者手里握着短刀。"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 46 }
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "second-law-9-use-交锋", "position" = "主导", "intensity" = "复杂", "contexts" = ["第二定律能力运用：追踪者的车厢"] }]
+success = { "text" = "病原体在近处侵入追踪者，他弯腰时你跃下货车。信件送到后酬金如数付清，伤口却仍在疼，追踪者的咳嗽也会成为查找你的线索。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "heat" = 4, "stats" = { "现金" = 120 } }] }
+failure = { "text" = "追踪者在病变压倒身体前扑过来，刀锋划开你的手臂。你跌出车厢，信件遗失，沾血的衣料留在了他手中。", "effects" = [{ "heat" = 10, "pollution" = { "衰败君王" = 2 }, "stats" = { "生命" = -16, "灵性" = -4, "失控负荷" = 240 } }] }
+
+[[events.choices]]
+text = "付钱让车夫先把你带离车厢，放弃这次递送"
+cost = { "cash" = 60 }
+risk = "车夫已经伸手索钱，车轮随时可能驶入巡查视野。"
+facts = [{ "tags" = ["协商"], "cluster" = "second-law-9-use-买路", "contexts" = ["第二定律运用后的取舍"] }]
+success = { "text" = "你在病原体逼退车门边的追踪者时付了车费，随车绕进远路。书信未能按时送达，报酬落空，伤处也仍需照料。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "stats" = { "失控负荷" = 80 } }] }
+
+[[events]]
+id = "second-law-8-use"
+title = "聚会租约的空白"
+text = "你代表一个临时结成的雇工团体租用会面房间，房东却想把租金再翻一倍。他背后的管理者怕租约流向官方；你的洞察已抓住这份顾虑，而租约中两种用途的分类恰好互相冲突。"
+category = "行动"
+pathway = "second-law"
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 8, "abilities_all" = ["第二定律：流程漏洞"] }
+cooldown_days = 5
+
+[[events.choices]]
+text = "以团体代表的口才利用用途分类漏洞，要求房东按原价交房"
+risk = "房东把看守叫到门口，上层管理者却还没有签下涨价批示。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 50 }
+facts = [{ "tags" = ["利用漏洞", "说服"], "cluster" = "second-law-8-use-交锋", "position" = "主导", "intensity" = "复杂", "contexts" = ["第二定律能力运用：聚会租约的空白"] }]
+success = { "text" = "你让涨价变成一份可能被追究的违规批复，房东只好交出房间。团体付了经办费，你也看到那份畏惧来自背后的组织与程序，愈发想把所有交涉都放进自己掌握的分类。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "heat" = 5, "stats" = { "现金" = 192 } }] }
+failure = { "text" = "管理者当场改换了分类依据，房东让看守夺走租约，把你推出楼梯。团体失去会面场所，先付的租金也被吞下，你作为代表成了双方推责的目标。", "effects" = [{ "heat" = 12, "stats" = { "生命" = -18, "现金" = -96, "失控负荷" = 340 } }] }
+
+[[events.choices]]
+text = "用洞察逼出底价，再自付差额完成这次租用"
+cost = { "cash" = 96 }
+risk = "房东已经接受私下补价，团体却只认最初约定的租金。"
+facts = [{ "tags" = ["协商"], "cluster" = "second-law-8-use-买路", "contexts" = ["第二定律运用后的取舍"] }]
+success = { "text" = "你从管理者的顾虑里逼出一个可接受的差额，自己补足后让团体进了房间。办事费抵不过垫款，房东也记住了你擅长揣摩上意的面孔。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "stats" = { "失控负荷" = 110 } }] }
+
+[[events]]
+id = "second-law-7-use"
+title = "分赃前的守门人"
+text = "一伙盗贼让最忠诚的成员看守出口，你受雇取回失窃款。腐化开始在守门人的坚持中挖出裂缝，他既想保住规矩，也开始觊觎自己的那一份。"
+category = "行动"
+pathway = "second-law"
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 7, "abilities_all" = ["第二定律：腐化"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "主动腐化守门人，让私欲带他打开出口，再趁内讧取回款项"
+risk = "首领正在点名，守门人握着钥匙却迟迟没有移步。"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 54 }
+facts = [{ "tags" = ["操纵心智"], "cluster" = "second-law-7-use-交锋", "position" = "主导", "intensity" = "复杂", "contexts" = ["第二定律能力运用：分赃前的守门人"] }]
+success = { "text" = "忠诚被极端利己取代，守门人拉上同伴争夺分赃。外表严整的看守顷刻散掉，你取回失款并得到酬谢，赐予者的赞许也随着腐化的成功浮起。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "heat" = 6, "stats" = { "现金" = 360 } }] }
+failure = { "text" = "守门人察觉突然滋生的欲望来自外力，喊声惊动了首领。你在逃离时负伤，失窃款被转走，盗贼开始按你的外貌追查。", "effects" = [{ "heat" = 14, "pollution" = { "衰败君王" = 2 }, "stats" = { "生命" = -26, "灵性" = -6, "失控负荷" = 440 } }] }
+
+[[events.choices]]
+text = "给动摇的守门人一笔钱，换取独自脱身的门路"
+cost = { "cash" = 180 }
+risk = "他把钥匙藏进袖口，明显在等一份立即兑现的好处。"
+facts = [{ "tags" = ["贿赂"], "cluster" = "second-law-7-use-买路", "contexts" = ["第二定律运用后的取舍"] }]
+success = { "text" = "腐化使守门人接受了这次私下交易。你付钱穿过出口，受托追回的款项仍在里面，今夜的机会也就此失去。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "stats" = { "失控负荷" = 140 } }] }
+
+[[events]]
+id = "second-law-6-use"
+title = "宴席尽头的守卫"
+text = "你被雇来阻止一名灭口者进入后室。内生疾病正被你唤起，对方却依然稳步走过宴席；后室主人愿意收钱让你随他先撤离。"
+category = "行动"
+pathway = "second-law"
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 6, "abilities_all" = ["第二定律：疾病使者"] }
+cooldown_days = 5
+
+[[events.choices]]
+text = "加深灭口者体内的病变，趁他行动迟滞关闭后室通路"
+risk = "对方每次呼吸都变沉，却把持枪的手抬得越来越稳。"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 58 }
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "second-law-6-use-交锋", "position" = "主导", "intensity" = "复杂", "contexts" = ["第二定律能力运用：宴席尽头的守卫"] }]
+success = { "text" = "病变从内部夺走了他的协调，枪口垂落，你趁机封住通路。委托报酬到手，目击者却已把突发疾病与你站起的时刻联系起来。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "heat" = 7, "stats" = { "现金" = 480 } }] }
+failure = { "text" = "灭口者把最后的行动力用在开枪上，子弹击中了你。后室在尖叫中被闯开，你失去酬劳，追查者也从你的血迹找到了线索。", "effects" = [{ "heat" = 16, "pollution" = { "衰败君王" = 3 }, "stats" = { "生命" = -31, "灵性" = -7, "失控负荷" = 540 } }] }
+
+[[events.choices]]
+text = "支付撤离费用，趁对方病发随主人从小门逃出"
+cost = { "cash" = 240 }
+risk = "后室的灯开始熄灭，主人只肯给付钱的人开门。"
+facts = [{ "tags" = ["协商"], "cluster" = "second-law-6-use-买路", "contexts" = ["第二定律运用后的取舍"] }]
+success = { "text" = "你利用病变争取的短暂迟滞付钱离开。门后传来的枪声让失去的委托变得沉重，力量中的满足却仍在催你赞许这次发病。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "stats" = { "失控负荷" = 170 } }] }
+
+[[events]]
+id = "second-law-5-use"
+title = "夺刀者"
+text = "你受托护送一名携款人穿过仓库，一名凶手突然持刀扑来。腐烂已经攀上他握刀的手，旁边的守门人则提出收钱才放开另一条出口。"
+category = "行动"
+pathway = "second-law"
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 5, "abilities_all" = ["第二定律：腐烂之子"] }
+cooldown_days = 5
+
+[[events.choices]]
+text = "使凶手血肉继续腐烂，以病原体分裂避开刀锋，夺回通路"
+risk = "刀柄下露出异常纹路，凶手的目光始终追着你分裂的方向。"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 62 }
+facts = [{ "tags" = ["播撒灾祸", "救援"], "cluster" = "second-law-5-use-交锋", "position" = "主导", "intensity" = "复杂", "contexts" = ["第二定律能力运用：夺刀者"] }]
+success = { "text" = "凶手的握持随着血肉腐烂瓦解，刀锋穿过分裂留下的空隙。你聚合后带携款人冲出，护送费到手，仓库里却留下难以掩饰的腐烂痕迹。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "heat" = 8, "stats" = { "现金" = 600 } }] }
+failure = { "text" = "刀上的非凡作用追进了病原体，分裂没能避开全部杀伤。你重聚时伤势惨重，携款人逃散，受托交付也被迫中断。", "effects" = [{ "heat" = 18, "pollution" = { "衰败君王" = 3 }, "stats" = { "生命" = -36, "灵性" = -8, "失控负荷" = 640 } }] }
+
+[[events.choices]]
+text = "趁凶手腐烂迟滞，付钱打开另一出口护送携款人折返"
+cost = { "cash" = 300 }
+risk = "守门人已经举起钥匙，身后却传来增援的脚步。"
+facts = [{ "tags" = ["协商"], "cluster" = "second-law-5-use-买路", "contexts" = ["第二定律运用后的取舍"] }]
+success = { "text" = "你付清买路钱，在腐烂争取的片刻里护送携款人折返。原定交付没有完成，额外护送费也没有拿到，至少他没有倒在刀下。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "stats" = { "失控负荷" = 200 } }] }
+
+[[events]]
+id = "second-law-4-use-hit"
+title = "出手前的影像"
+text = "一名受雇拦截你的圣者正以假影扰乱视线，你手中的暗黄光芒已凝起。暗黄攻击会命中出手时认准的对象，路旁有人愿意收钱替你指出一条避开拦截的路。"
+category = "行动"
+pathway = "second-law"
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 4, "abilities_all" = ["第二定律：必定命中"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "在光芒射出前认准本体，击中后突破拦截并交付委托"
+risk = "假影和真人的步伐几乎一致，对方正在等你先瞄准。"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 66 }
+facts = [{ "tags" = ["狩猎"], "cluster" = "second-law-4-use-hit-交锋", "position" = "主导", "intensity" = "复杂", "contexts" = ["第二定律能力运用：出手前的影像"] }]
+success = { "text" = "你在出手前辨出了本体，暗黄光芒准确击中，对方随后唤出的替身没能替他受击。你趁伤势打断拦截，完成交付，拿到酬劳；这一击确实命中，却由你接下来的行动完成突破。", "effects" = [{ "pollution" = { "衰败君王" = 3 }, "heat" = 9, "stats" = { "现金" = 840 } }] }
+failure = { "text" = "你出手前认准的已经是替身，暗黄光芒仍准确击中了它。藏在另一侧的本体发动反击，你负伤丢失交付机会，留下了自己的非凡痕迹。", "effects" = [{ "heat" = 20, "pollution" = { "衰败君王" = 3 }, "stats" = { "生命" = -41, "灵性" = -9, "失控负荷" = 740 } }] }
+
+[[events.choices]]
+text = "用暗黄一击压住正面，付钱买路绕开后续搏杀"
+cost = { "cash" = 420 }
+risk = "引路人已经退向侧巷，拦截者暂时还盯着暗黄的光。"
+facts = [{ "tags" = ["协商"], "cluster" = "second-law-4-use-hit-买路", "contexts" = ["第二定律运用后的取舍"] }]
+success = { "text" = "暗黄光芒击中了正面的身影，你借对方处置伤势或替身的片刻付钱绕行。委托误了时限，酬金落空，换来的只是脱离这场纠缠。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "stats" = { "失控负荷" = 230 } }] }
+
+[[events]]
+id = "second-law-4-use-death"
+title = "青绿光芒前的掩体"
+text = "一名敌方圣者从掩体后发动袭击，你受托阻止他继续杀人。青绿带黑的光芒已在手中成形，对方却不断借遮挡改变位置；侧面的接应者要求出钱才安排撤离。"
+category = "行动"
+pathway = "second-law"
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 4, "abilities_all" = ["第二定律：必然死亡"] }
+cooldown_days = 7
+
+[[events.choices]]
+text = "判断本体越出掩体的时刻，以必然死亡射击"
+risk = "目标移动时总把半边身体留在墙后，显然懂得这道光的危险。"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 66 }
+facts = [{ "tags" = ["狩猎"], "cluster" = "second-law-4-use-death-交锋", "position" = "主导", "intensity" = "复杂", "contexts" = ["第二定律能力运用：青绿光芒前的掩体"] }]
+success = { "text" = "青绿带黑的光芒击中了本体，圣者当场死亡，袭击随之终止。你得到了约定的报酬，也留下足以招来高位调查的杀戮痕迹。", "effects" = [{ "pollution" = { "衰败君王" = 3 }, "heat" = 9, "stats" = { "现金" = 960 } }] }
+failure = { "text" = "你的光芒落在目标刚离开的墙面，本体没有被击中。反击压碎掩体，神性伤害灌进病原体化身，你重伤退走，阻截失败。", "effects" = [{ "heat" = 20, "pollution" = { "衰败君王" = 3 }, "stats" = { "生命" = -41, "灵性" = -9, "失控负荷" = 740 } }] }
+
+[[events.choices]]
+text = "发出死亡之光逼对方躲入掩体，再付钱撤出交火"
+cost = { "cash" = 480 }
+risk = "接应者已把车转向，只肯为付钱的人等候。"
+facts = [{ "tags" = ["协商"], "cluster" = "second-law-4-use-death-买路", "contexts" = ["第二定律运用后的取舍"] }]
+success = { "text" = "对方避让死亡之光，你借这个空隙付清撤离费。身体脱离了交火，阻止袭击的委托仍未完成，可能的报酬也没有兑现。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "stats" = { "失控负荷" = 230 } }] }
+
+[[events]]
+id = "second-law-3-use"
+title = "水闸前的疯狂圣者"
+text = "一名陷入疯狂的圣者占住水闸，任洪流冲向下游，还向靠近者投来非凡攻击。你抬起肿胀半透明的青色左掌，毛细血管间的黄绿脓液在翻动；守闸人喊着请你先救闸门。"
+category = "行动"
+pathway = "second-law"
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 3, "abilities_all" = ["第二定律：衰败左手"] }
+cooldown_days = 10
+
+[[events.choices]]
+text = "在圣者转头时展掌，使他的念头、能力和躯体一同衰败"
+risk = "对方每次攻击后都会背过身，水雾不断遮住双方的视线。"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 70 }
+facts = [{ "tags" = ["狩猎"], "cluster" = "second-law-3-use-交锋", "position" = "主导", "intensity" = "复杂", "contexts" = ["第二定律能力运用：水闸前的疯狂圣者"] }]
+success = { "text" = "水雾裂开的刹那，左掌填满了圣者的视界。念头停滞，攻击失去后续，腐烂迅速吞没了他的躯体；守闸人得以封回闸口，下游的人会记得这次止住洪水的出手。", "effects" = [{ "region_state" = { "秩序" = 2 }, "pollution" = { "衰败君王" = 3 }, "heat" = 10, "stats" = { "人性" = 1 } }] }
+failure = { "text" = "圣者在看到左掌之前转向水雾深处，一道已经放出的非凡攻击撞中了你的腹部。脆弱的躯体没能撑住正面冲击，你退到闸外，洪水仍在上涨。", "effects" = [{ "region_state" = { "供应" = -2 }, "heat" = 22, "pollution" = { "衰败君王" = 4 }, "stats" = { "生命" = -46, "灵性" = -10, "失控负荷" = 840 } }] }
+
+[[events.choices]]
+text = "用左手风化卡住闸门的残骸，付钱雇守闸人合力关闸"
+cost = { "cash" = 600, "spirituality" = 6 }
+risk = "闸门还承受着水压，疯狂圣者的攻击在水雾另一侧闪动。"
+facts = [{ "tags" = ["协商"], "cluster" = "second-law-3-use-买路", "contexts" = ["第二定律运用后的取舍"] }]
+success = { "text" = "残骸在左掌前迅速腐朽，守闸人趁你挡住一波来袭力量时关闭闸口。你付清额外酬劳，却留下那名疯狂圣者盘踞在闸后；下游获得了喘息，追查非凡事件的人也会来到这里。", "effects" = [{ "region_state" = { "供应" = 1 }, "pollution" = { "衰败君王" = 2 }, "heat" = 14, "stats" = { "失控负荷" = 300 } }] }
+
+[[events]]
+id = "second-law-2-use"
+title = "连续坠落的石块"
+text = "敌方天使让石块接连坠向一处撤离点，你受托带走困在其间的人。你已触及那些攻击经过的时间，附近的船主则要求提前支付离岸费用。"
+category = "行动"
+pathway = "second-law"
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 2, "abilities_all" = ["第二定律：切割时间"] }
+cooldown_days = 10
+
+[[events.choices]]
+text = "切割连续攻击所经过的时间，趁间断带人穿过落点"
+risk = "落石的节奏正在变化，敌方天使已察觉你接触时序。"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 74 }
+facts = [{ "tags" = ["救援"], "cluster" = "second-law-2-use-交锋", "position" = "主导", "intensity" = "复杂", "contexts" = ["第二定律能力运用：连续坠落的石块"] }]
+success = { "text" = "你切开了连续坠落的过程，让原本相接的打击出现间断。受困者沿间隙转移，交付后你收到酬劳，感知里却仍残留不同时间彼此磨擦的刺痛。", "effects" = [{ "pollution" = { "衰败君王" = 3 }, "heat" = 11, "stats" = { "现金" = 1680 } }] }
+failure = { "text" = "对方的权柄冲进切口，重组的攻击在你撤身前砸下。你在神性冲击中重伤，受困者失散，时间的混乱还继续冲击着你的意识。", "effects" = [{ "heat" = 24, "pollution" = { "衰败君王" = 4 }, "stats" = { "生命" = -51, "灵性" = -11, "失控负荷" = 940 } }] }
+
+[[events.choices]]
+text = "以切割争来的间隙登船，付费改从水路撤离"
+cost = { "cash" = 840 }
+risk = "船主已开始解缆，余下的石块还在上方下坠。"
+facts = [{ "tags" = ["协商"], "cluster" = "second-law-2-use-买路", "contexts" = ["第二定律运用后的取舍"] }]
+success = { "text" = "你把争取到的间隙用在登船，付钱让船主立刻离岸。原定的接应地点被毁，酬劳未能领取，水面也无法抹去敌方天使对你的注视。", "effects" = [{ "pollution" = { "衰败君王" = 1 }, "stats" = { "失控负荷" = 290 } }] }
+
+[[events]]
+id = "second-law-1-use"
+title = "决斗前的年轻面孔"
+text = "一名敌对天使以年轻的面貌来到约定的决斗场，要求你服从祂对周围人的支配。你已把时光与衰败投向祂；观战者许下赏金，另一方则愿意收钱促成停战。"
+category = "行动"
+pathway = "second-law"
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 1, "abilities_all" = ["第二定律：衰老之神"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "加速对手必然衰老的过程，在决斗中终止祂的支配"
+risk = "对手的神性正向你聚拢，那张年轻的脸仍带着笃定的笑容。"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 78 }
+facts = [{ "tags" = ["借用权柄"], "cluster" = "second-law-1-use-交锋", "position" = "主导", "intensity" = "复杂", "contexts" = ["第二定律能力运用：决斗前的年轻面孔"] }]
+success = { "text" = "衰老在对手的强盛中显现，时光迅速推进它，笑容终于被暮年的衰败取代。你赢得决斗和赏金，周围人重新取得离开的机会；看见强者老去的满足却在心里停得太久。", "effects" = [{ "region_state" = { "秩序" = 1 }, "pollution" = { "衰败君王" = 3 }, "heat" = 12, "stats" = { "现金" = 2160 } }] }
+failure = { "text" = "对手在衰败彻底压倒行动前击中了你，神性将身体撕开。你带伤退出决斗，赏金落空，祂对周围人的支配反而因你的失败更牢固。", "effects" = [{ "heat" = 26, "pollution" = { "衰败君王" = 4 }, "stats" = { "生命" = -56, "灵性" = -12, "失控负荷" = 1040 } }] }
+
+[[events.choices]]
+text = "以已经到来的衰老逼出停战，再付钱请双方见证撤场"
+cost = { "cash" = 1080 }
+risk = "对手答应停战，却要求你交出原本要用来安置被支配者的钱。"
+facts = [{ "tags" = ["协商"], "cluster" = "second-law-1-use-买路", "contexts" = ["第二定律运用后的取舍"] }]
+success = { "text" = "衰老让对方接受了停战，你付清见证撤场的费用。决斗暂时结束，周围人仍被祂控制；你保住了自己，却把本可用于安置他们的钱交给了维持现状的人。", "effects" = [{ "pollution" = { "衰败君王" = 2 }, "stats" = { "失控负荷" = 320, "人性" = -1 } }] }
+
+[[events]]
+id = "second-law-0-use"
+title = "吞没港口的风暴"
+text = "高位力量引起的风暴正在吞没港口，短暂神性让你感知到席卷海面的能量也在走向终朽。岸上的人已开始弃货，你能用熵增加速风暴的败坏，也能借这一击为自己打开离港的水路。"
+category = "行动"
+pathway = "second-law"
+condition = { "boons" = ["second-law"], "boon_level_at_most" = 0, "abilities_all" = ["第二定律：第二定律"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "推动风暴本身走向衰败，让港口获得重新撤船的机会"
+risk = "风暴中心的高位力量仍在涌动，港外海水已越过堤岸。"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 82 }
+facts = [{ "tags" = ["借用权柄"], "cluster" = "second-law-0-use-交锋", "position" = "主导", "intensity" = "复杂", "contexts" = ["第二定律能力运用：吞没港口的风暴"] }]
+success = { "text" = "不可逆的败坏侵入风暴，旋转的力量瓦解，浪墙失去连续推进的支撑。船只得以退出港口，你在熵增的尺度里看见这场灾祸的终点，也承受着赐予者越来越清晰的意志。", "effects" = [{ "region_state" = { "供应" = 3, "秩序" = 2 }, "pollution" = { "衰败君王" = 3 }, "heat" = 18, "stats" = { "失控负荷" = 240 } }] }
+failure = { "text" = "风暴中心的力量反击到神性载体，海水和衰朽的感知一同压下。你重伤坠向岸边，港口仍遭吞没，异化的冲动也随着灌入的意志加深。", "effects" = [{ "region_state" = { "供应" = -4 }, "pollution" = { "衰败君王" = 6 }, "heat" = 30, "stats" = { "生命" = -65, "灵性" = -20, "失控负荷" = 1500 } }] }
+
+[[events.choices]]
+text = "将熵增集中到离港航路，付钱让仍可出航的船先带你走"
+cost = { "cash" = 1440 }
+risk = "航路之外仍有船只被卷入浪墙，船主只肯再等这一刻。"
+facts = [{ "tags" = ["协商"], "cluster" = "second-law-0-use-买路", "contexts" = ["第二定律运用后的取舍"] }]
+success = { "text" = "你使航路上的风暴力量衰朽，付钱让船主立刻离岸。水路暂时敞开，身后港口却还在被浪墙吞噬；你争得了脱身，赐予者的冷淡也让那些越来越远的呼喊变得轻薄。", "effects" = [{ "region_state" = { "供应" = -2 }, "pollution" = { "衰败君王" = 3 }, "stats" = { "失控负荷" = 500, "人性" = -2 } }] }
