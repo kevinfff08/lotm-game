@@ -2,7 +2,7 @@
 
 from content.library import ContentLibrary
 from engine.derived import DerivedStats
-from schemas.character import CharacterState
+from schemas.character import CharacterState, LifeStatus
 from schemas.character_parts import (
     BOON_ACTIVE,
     BOON_REVOKED,
@@ -256,6 +256,7 @@ class EffectApplier:
             run.death_cause = effect.death
         if effect.ending is not None and run.ending is None:
             run.ending = effect.ending
+            run.character.status = LifeStatus.ENDED
         return notes
 
 

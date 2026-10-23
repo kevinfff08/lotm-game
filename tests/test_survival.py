@@ -6,11 +6,15 @@ from pathlib import Path
 from content.library import ContentLibrary
 from engine.abilities import REVIVAL_USED
 from engine.assembly import Engine
+from engine.catalog import ActionId
 from engine.daycycle import DEATH_INJURY, DayContext
 from engine.genesis import LifeFactory, LifeSetup
+from engine.session import GameSession, Phase
 from foundation.typed_toml import TypedTomlReader
+from schemas.character import LifeStatus
 from schemas.character_parts import Absorbed, Potion
 from schemas.config import GameConfig
+from schemas.effects import Effect
 from schemas.projects import ProjectCategory, ProjectTemplate, Stage
 from schemas.stats import Attribute
 from schemas.world_state import RunState
@@ -149,3 +153,17 @@ def test_saints_do_not_die_of_old_age() -> None:
     run.character.sequence = 9
     engine.days.settle(run, DayContext())
     assert "寿命衰竭" in run.character.cooldowns
+
+
+def test_ending_effect_ends_life_without_revival() -> None:
+    engine = _engine()
+    session = GameSession(engine, _run(engine))
+    run = session.run
+    engine.effects.apply(Effect(ending="replaced"), run)
+    assert run.character.status is LifeStatus.ENDED
+    option = next(o for o in session.actions() if o.action is ActionId.REST)
+    session.start(option)
+    while session.phase is Phase.EVENT:
+        session.choose(0)
+    assert session.phase is Phase.ENDED
+    assert run.ending == "replaced"
