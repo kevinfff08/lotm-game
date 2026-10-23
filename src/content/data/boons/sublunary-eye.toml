@@ -1,0 +1,2020 @@
+# 尘世之眼：设计第十八篇及作者《高维俯视者途径》（2025-01-20）。
+# 事实采用作者原帖及有章号的正文资料；守则、遭遇、失控征兆和数值属于玩法表达。
+# group按门、错误的维度联系选取mystery，作为界面归类；实际兼容关系以条目为准。
+# 第61章是宿命领域祈祷，第716章是暗箱仪式。本体系十层祭品和授予仪式原著未载。
+# 萨满的领地设置仪式是获赐后的能力运用，与授予恩赐的仪式分别处理。
+# 祈祷、越级折减、熟练度、两份序列一上限、序列零短暂授予与到期回落由引擎处理。
+# 能力消耗和冷却是游戏节奏；use事件与实践使用独立场景、标签组合、上下文和证据簇。
+# 条件同时检查能力许可，使受赐层级门控在现有条件求值器中实际生效。
+# 零层的三个实践情境接到定向调查、拜访交涉、普通旅行；常规实践抽取会跳过零层。
+
+[[pathways]]
+id = "sublunary-eye"
+name = "尘世之眼"
+kind = "外神恩赐"
+provider = "高维俯视者"
+components = ["维度", "幻想"]
+group = "mystery"
+color = "#A8DFDC"
+glyph = "〈◈〉"
+theme = "从领地灵性、真实与幻想，走向维度和改变结局的目光。"
+playstyle = "借环境之力求生，追逐真实，将画与幻想带进世界；越熟练越能听见祂的意志，扮演中的自我可能逐渐成为高维俯视者的镜像。"
+
+[[pathways.sequences]]
+number = 9
+name = "萨满"
+aliases = []
+rank = "低序列"
+evidence = "资料支持"
+formula = "sublunary-eye-9"
+unknown = ["配方", "仪式"]
+practices = ["sublunary-eye-9-p1", "sublunary-eye-9-p2", "sublunary-eye-9-p3"]
+body_change = "本层专属身体形态原著未载。恩赐会持续改变身体、精神或灵，使受赐者逐渐接近高维俯视者。"
+loss_of_control = "睡梦中的边界反复受到撞击，你醒来却开始替入侵者解释它为何有权进入。自身意志逐渐向赐予者靠拢，灵魂也因异界联系暴露；怪物突破防护时会控制甚至取代你，承受不住恩赐时身体畸变，家人只见到一个仍会应声的空壳。"
+digestion_note = "扮演提高0—10000的运用熟练度，力量中的赐予者意志也会使人格逐渐趋同；越级接受时当前层能力偏弱。"
+sources = ["作者《高维俯视者途径》2025-01-20：https://mp.weixin.qq.com/s/3SCyH4l-Fw5RtJQQatbX0g；逐层能力及评论区问答，存档：https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22The_High-Dimensional_Overseer_Pathway%22。", "《宿命之环》第36—37、87、152、703、1037章及设计第十八篇：祈祷、改造、人格趋同、怪物与傀儡风险、扮演和越级折减；失控征兆为结合本层能力的玩法描写。", "守则依名称深意推导：萨满；本层祭品、用量、授予仪式原著未载。", "作者原帖以正文已有展示说明萨满；补充《宿命之环》第944章的领地、灵性借力、星灵体守卫及灵魂侵袭。问答第4问确认被怪物盯上是普遍现象。正文索引：https://lordofthemysteries.fandom.com/wiki/Sublunary_Eye_Pathway/Abilities。"]
+
+[[pathways.sequences.abilities]]
+id = "sublunary-eye-9-a1"
+name = "领地与环境借力"
+description = "通过图腾与仪式把选定区域建立为领地，与其中的天空、土地、水流、树木和生物的灵性沟通，借取力量施展法术。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "探索" = 5 }
+permissions = ["尘世之眼：9层"]
+spirituality_cost = 4
+cooldown_days = 1
+limits = "离开领地后力量迅速衰减，距离越远越弱；变更领地的复杂流程约需三天。"
+use_event = "sublunary-eye-9-use"
+
+[[pathways.sequences.abilities]]
+id = "sublunary-eye-9-a2"
+name = "异空间感知"
+description = "察知不同空间及更高维世界；领地、自己的精神世界和相应灵界形成特殊空间，使灵体与异界发生联系。"
+kinds = ["检定修正"]
+check_bonus = { "察觉" = 5 }
+permissions = []
+spirituality_cost = 0
+cooldown_days = 0
+limits = "灵魂容易引来异界怪物的侵袭；侵入成功可使自身被控制或取代。"
+
+[[pathways.sequences.abilities]]
+id = "sublunary-eye-9-a3"
+name = "星灵体守卫"
+description = "星灵体能够出游，在自身心灵世界迎击借领地侵入的怪物；夜间的这类活动仍容许肉身休息。"
+kinds = ["检定修正"]
+check_bonus = { "守护" = 5 }
+permissions = []
+spirituality_cost = 4
+cooldown_days = 1
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "sublunary-eye-9-r1"
+meaning = "萨满使自己成为人与环境灵性之间的沟通者；听懂借来的力量，才知道此刻该向什么求助。"
+hint = "这一片土地回应的，究竟是谁的声音？"
+guess_options = ["让每个住户敬畏自己的图腾，就是与领地沟通。", "能借到足够强的力量，就说明已经理解了环境。"]
+valid = [{ "all_tags" = ["守护"], "contexts" = ["sublunary-eye-9-践行"] }]
+violation = [{ "any_tags" = ["欺骗", "威慑", "征服", "窃取"], "contexts" = ["sublunary-eye-9-沉溺"] }]
+
+[[pathways.sequences.rules]]
+id = "sublunary-eye-9-r2"
+meaning = "把领地当作需要亲自往返的关系，记得自己为何守在这里；扮演沟通者时，辨清祂与异界声音正怎样改写自己的意愿。"
+hint = "守到天亮之后，你还想见哪个具体的人？"
+guess_options = ["把全部生活交给领地，才是最忠实的萨满。", "只要声音来自恩赐，就值得代替自己的判断。"]
+valid = [{ "all_tags" = ["守护", "确认自我"], "contexts" = ["sublunary-eye-9-践行"] }]
+violation = [{ "any_tags" = ["欺骗", "威慑", "征服", "窃取"], "contexts" = ["sublunary-eye-9-沉溺"] }]
+
+[[pathways.sequences]]
+number = 8
+name = "记者"
+aliases = []
+rank = "低序列"
+evidence = "资料支持"
+formula = "sublunary-eye-8"
+unknown = ["配方", "仪式"]
+practices = ["sublunary-eye-8-p1", "sublunary-eye-8-p2", "sublunary-eye-8-p3"]
+body_change = "本层专属身体形态原著未载。恩赐会持续改变身体、精神或灵，使受赐者逐渐接近高维俯视者。"
+loss_of_control = "你对眼前的人和事越来越不耐，只有符合期待的现实才值得停步。祂的视角逐渐取代你的判断，追求看清变成无休止的窥探；失控时混乱的感知与迅疾动作同时脱缰，灵与身体受创，留下狂奔追逐景象的怪物。"
+digestion_note = "扮演提高0—10000的运用熟练度，力量中的赐予者意志也会使人格逐渐趋同；越级接受时当前层能力偏弱。"
+sources = ["作者《高维俯视者途径》2025-01-20：https://mp.weixin.qq.com/s/3SCyH4l-Fw5RtJQQatbX0g；逐层能力及评论区问答，存档：https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22The_High-Dimensional_Overseer_Pathway%22。", "《宿命之环》第36—37、87、152、703、1037章及设计第十八篇：祈祷、改造、人格趋同、怪物与傀儡风险、扮演和越级折减；失控征兆为结合本层能力的玩法描写。", "守则依名称深意推导：记者；本层祭品、用量、授予仪式原著未载。", "《宿命之环》第183、944、945、985、992章：主动看见真实及其时限、看穿同层次镜像替身与幻象、多角度视野；第944章记者的人格变化（厌恶不符合想象的事物，想按幻想改造世界）。正文索引：https://lordofthemysteries.fandom.com/wiki/Sublunary_Eye_Pathway/Abilities。"]
+
+[[pathways.sequences.abilities]]
+id = "sublunary-eye-8-a1"
+name = "真实感知与阐述"
+description = "接触真实、看见真实、阐述真实：观察与调查能力大幅增强，看见常人看不到的东西。主动开启时能看穿同层次的镜像替身、镜中迷宫、幻象与灵体之线，并从多个角度同时看到原本视线之外的景象。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "观察" = 7 }
+permissions = ["尘世之眼：8层"]
+spirituality_cost = 5
+cooldown_days = 1
+limits = "主动看见真实的状态有时限，多角度视野无法长时间维持；看穿的灵体之线只能感知，不能影响。"
+use_event = "sublunary-eye-8-use"
+
+[[pathways.sequences.abilities]]
+id = "sublunary-eye-8-a2"
+name = "迅疾行动"
+description = "拥有极快的速度，包括移动速度与手速等动作速度。"
+kinds = ["检定修正"]
+check_bonus = { "身手" = 7 }
+permissions = []
+spirituality_cost = 0
+cooldown_days = 0
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "sublunary-eye-8-r1"
+meaning = "记者抵达事实发生之处，让所见的真实决定阐述；速度让人赶到现场，也让人赶在成见之前重新看见。"
+hint = "如果现场和预想的标题不同，你会追哪一个？"
+guess_options = ["先抢到能轰动的解释，再让见闻填满它。", "掌握更多内幕的人，自然有权决定大众应该相信什么。"]
+valid = [{ "all_tags" = ["观察"], "contexts" = ["sublunary-eye-8-践行"] }]
+violation = [{ "any_tags" = ["欺骗", "威慑", "征服", "窃取"], "contexts" = ["sublunary-eye-8-沉溺"] }]
+
+[[pathways.sequences.rules]]
+id = "sublunary-eye-8-r2"
+meaning = "以自己的疑问接近真实，也承认自己仍生活在被报道的世界里；辨认祂的俯视何时开始取代个人的关切。"
+hint = "写完别人的伤口，你还认得自己的生活吗？"
+guess_options = ["始终占据旁观高处，便能免受个人立场影响。", "把所有亲密交往变成消息来源，才配得上记者身份。"]
+valid = [{ "all_tags" = ["观察", "确认自我"], "contexts" = ["sublunary-eye-8-践行"] }]
+violation = [{ "any_tags" = ["欺骗", "威慑", "征服", "窃取"], "contexts" = ["sublunary-eye-8-沉溺"] }]
+
+[[pathways.sequences]]
+number = 7
+name = "画家"
+aliases = []
+rank = "中序列"
+evidence = "资料支持"
+formula = "sublunary-eye-7"
+unknown = ["配方", "仪式"]
+practices = ["sublunary-eye-7-p1", "sublunary-eye-7-p2", "sublunary-eye-7-p3"]
+body_change = "本层专属身体形态原著未载。恩赐会持续改变身体、精神或灵，使受赐者逐渐接近高维俯视者。"
+loss_of_control = "精神异常从停不下来的创作和对画面的执迷开始，你反复看见自己没有落笔的景象。你逐渐以祂的眼光挑选真实，把活人当成尚可修改的笔触；最终画作带来的反馈压碎心智，身体在恩赐反噬中畸变，成为持续作画的傀儡。"
+digestion_note = "扮演提高0—10000的运用熟练度，力量中的赐予者意志也会使人格逐渐趋同；越级接受时当前层能力偏弱。"
+sources = ["作者《高维俯视者途径》2025-01-20：https://mp.weixin.qq.com/s/3SCyH4l-Fw5RtJQQatbX0g；逐层能力及评论区问答，存档：https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22The_High-Dimensional_Overseer_Pathway%22。", "《宿命之环》第36—37、87、152、703、1037章及设计第十八篇：祈祷、改造、人格趋同、怪物与傀儡风险、扮演和越级折减；失控征兆为结合本层能力的玩法描写。", "守则依名称深意推导：画家；本层祭品、用量、授予仪式原著未载。", "《宿命之环》第140、183、184、449、455、934、943、946、950、992章：画作效果实例、注视三秒触发、保存时限、元素被毁不复原、画中藏身、化妆伪装、标记驱使与灵性直觉；作者原帖：受污染颜料与精神问题的类比。正文索引：https://lordofthemysteries.fandom.com/wiki/Sublunary_Eye_Pathway/Abilities。"]
+
+[[pathways.sequences.abilities]]
+id = "sublunary-eye-7-a1"
+name = "非凡绘画"
+description = "以灵性描绘自己想要的真实，赋予画作各异的超凡表现，使画中的真实有限度地显现到现实：令人眩晕迷乱、久看致病的色彩，令人浑身发痒的雨中小屋，带来温暖与简单驱邪的金红太阳，化出虚幻浪涛灭火的风暴之船，可借以窥视的自画像，通往镜中世界的门。也能在生物身上画下标记，在一定距离内借画与标记的联系驱使它。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "制作" = 9 }
+permissions = ["尘世之眼：7层"]
+spirituality_cost = 8
+cooldown_days = 1
+limits = "从这一层开始，精神方面的问题逐渐显现，如同历史上因受污染的颜料而精神异常的画家。画作效果需目标注视约三秒才触发；画作属于非凡武器，力量会随时间流失，折起最多保存约两个月，展开最多约三天；显现出的元素被毁后不再复原。"
+use_event = "sublunary-eye-7-use"
+
+[[pathways.sequences.abilities]]
+id = "sublunary-eye-7-a2"
+name = "预言画作"
+description = "曾经触及和见过的真实会进入创作，使某些画作显露预言性质，呈现尚未来临的景象。"
+kinds = ["检定修正"]
+check_bonus = { "预言" = 9 }
+permissions = []
+spirituality_cost = 8
+cooldown_days = 1
+limits = "预言性质会在某些创作中出现。"
+
+[[pathways.sequences.abilities]]
+id = "sublunary-eye-7-a3"
+name = "画中藏身与妆容伪装"
+description = "能藏进自己的某些画作，常以画中人形出现；也能以化妆品在自己或他人脸上作画，做到出色的伪装。画家看见画作最真实的一面，察觉作者最深的创作意图，并拥有很强的灵性直觉。"
+kinds = ["检定修正"]
+check_bonus = { "伪装" = 9 }
+permissions = []
+spirituality_cost = 0
+cooldown_days = 0
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "sublunary-eye-7-r1"
+meaning = "画家把所见转成自己的表达，让画面承载选择与理解；现实是创作的起点，作品也会对现实作出回答。"
+hint = "这一笔来自所见，还是来自买家的要求？"
+guess_options = ["能令观众信服的画面，就值得成为唯一真实。", "把每个预兆都画成买家喜欢的结局，便是成熟的创作。"]
+valid = [{ "all_tags" = ["制作"], "contexts" = ["sublunary-eye-7-践行"] }]
+violation = [{ "any_tags" = ["欺骗", "威慑", "征服", "窃取"], "contexts" = ["sublunary-eye-7-沉溺"] }]
+
+[[pathways.sequences.rules]]
+id = "sublunary-eye-7-r2"
+meaning = "投入作品时仍认得持笔者，画成后带着自己的姓名走出画面；留意祂借创作带来的视角与精神偏移。"
+hint = "谁在决定落笔，谁还能放下画笔？"
+guess_options = ["将生活彻底改造成作品，是画家的最高完成。", "让启示替自己选题，可以免去个人感情的干扰。"]
+valid = [{ "all_tags" = ["制作", "确认自我"], "contexts" = ["sublunary-eye-7-践行"] }]
+violation = [{ "any_tags" = ["欺骗", "威慑", "征服", "窃取"], "contexts" = ["sublunary-eye-7-沉溺"] }]
+
+[[pathways.sequences]]
+number = 6
+name = "文学爱好者"
+aliases = []
+rank = "中序列"
+evidence = "资料支持"
+formula = "sublunary-eye-6"
+unknown = ["配方", "仪式"]
+practices = ["sublunary-eye-6-p1", "sublunary-eye-6-p2", "sublunary-eye-6-p3"]
+body_change = "本层专属身体形态原著未载。恩赐会持续改变身体、精神或灵，使受赐者逐渐接近高维俯视者。"
+loss_of_control = "幻想里的人物开始替你解释真实生活，最称心的故事占据记忆的位置。你越来越愿意听从祂的构想，把反驳视作需要抹去的杂音；力量反噬时，幻想与实际感受混淆到无法自持，躯体异化，留下追逐虚构生活的疯狂空壳。"
+digestion_note = "扮演提高0—10000的运用熟练度，力量中的赐予者意志也会使人格逐渐趋同；越级接受时当前层能力偏弱。"
+sources = ["作者《高维俯视者途径》2025-01-20：https://mp.weixin.qq.com/s/3SCyH4l-Fw5RtJQQatbX0g；逐层能力及评论区问答，存档：https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22The_High-Dimensional_Overseer_Pathway%22。", "《宿命之环》第36—37、87、152、703、1037章及设计第十八篇：祈祷、改造、人格趋同、怪物与傀儡风险、扮演和越级折减；失控征兆为结合本层能力的玩法描写。", "守则依名称深意推导：文学爱好者；本层祭品、用量、授予仪式原著未载。", "《宿命之环》第448、467章：具现之物只有原型粗略的外貌、性格与能力，双眼成为虚构与现实的边界；第946章画作完整显现。正文索引：https://lordofthemysteries.fandom.com/wiki/Sublunary_Eye_Pathway/Abilities。"]
+
+[[pathways.sequences.abilities]]
+id = "sublunary-eye-6-a1"
+name = "幻想成真"
+description = "热爱并擅长幻想，能在一定程度上把幻想带入现实：施展时双眼成为虚构与现实的边界，虚构的人物由此走进现实世界，可以借熟人的形貌劝阻、迷惑对手。画作中的真实此时能完整显现到现实，画与显现之物合为一体。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "表演" = 11 }
+permissions = ["尘世之眼：6层"]
+spirituality_cost = 10
+cooldown_days = 1
+limits = "具现之物只有原型粗略的外貌、性格与能力；完整显现的画作随显现之物被毁而一同毁坏。"
+use_event = "sublunary-eye-6-use"
+
+[[pathways.sequences.rules]]
+id = "sublunary-eye-6-r1"
+meaning = "文学爱好者借幻想体验生活的另一种可能，让想象回应眼前的处境；喜欢一个故事，也能看见故事之外的人。"
+hint = "这个结局使谁得到回应，又把谁改成了道具？"
+guess_options = ["最动人的故事值得替所有人决定生活。", "只要幻景比现实美好，便应一直续写下去。"]
+valid = [{ "all_tags" = ["表演"], "contexts" = ["sublunary-eye-6-践行"] }]
+violation = [{ "any_tags" = ["欺骗", "威慑", "征服", "窃取"], "contexts" = ["sublunary-eye-6-沉溺"] }]
+
+[[pathways.sequences.rules]]
+id = "sublunary-eye-6-r2"
+meaning = "让幻想进入现实后，以自己的身份承担它造成的结果；记住阅读与创作的喜爱来自何处，辨出祂写进想象的欲望。"
+hint = "故事结束以后，你准备以谁的名字生活？"
+guess_options = ["让最理想的角色接管自己，才能使幻想充分成真。", "抹去令人痛苦的旧记忆，会让创作更加自由。"]
+valid = [{ "all_tags" = ["表演", "确认自我"], "contexts" = ["sublunary-eye-6-践行"] }]
+violation = [{ "any_tags" = ["欺骗", "威慑", "征服", "窃取"], "contexts" = ["sublunary-eye-6-沉溺"] }]
+
+[[pathways.sequences]]
+number = 5
+name = "妖精"
+aliases = []
+rank = "中序列"
+evidence = "资料支持"
+formula = "sublunary-eye-5"
+unknown = ["配方", "仪式"]
+practices = ["sublunary-eye-5-p1", "sublunary-eye-5-p2", "sublunary-eye-5-p3"]
+body_change = "背后可见蜻蜓般半透明的翅翼，能够飞行；恩赐对身体、精神或灵的改造继续使自身接近赐予者。"
+loss_of_control = "画内居民的动作开始像你的念头，你越来越喜欢待在由自己安排的世界里。外面的朋友只剩可摆放的轮廓，赐予者的意志变得比生活更亲切；承受不住时，心灵被画与维度的力量撕扯，肉身畸变，独立意识沦为傀儡。"
+digestion_note = "扮演提高0—10000的运用熟练度，力量中的赐予者意志也会使人格逐渐趋同；越级接受时当前层能力偏弱。"
+sources = ["作者《高维俯视者途径》2025-01-20：https://mp.weixin.qq.com/s/3SCyH4l-Fw5RtJQQatbX0g；逐层能力及评论区问答，存档：https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22The_High-Dimensional_Overseer_Pathway%22。", "《宿命之环》第36—37、87、152、703、1037章及设计第十八篇：祈祷、改造、人格趋同、怪物与傀儡风险、扮演和越级折减；失控征兆为结合本层能力的玩法描写。", "守则依名称深意推导：妖精；本层祭品、用量、授予仪式原著未载。", "《宿命之环》第450、453、463章：稳定维度后处于灵界与现实之间、不可触碰与不可见、部分圣者无从攻击；第463、464、467章：不完整的画中世界、仿造灵界、飞行仆从与以衣物作画攻击；第466章：妖精的半透明蜻蜓状翅翼与飞行；正文索引：https://lordofthemysteries.fandom.com/wiki/Sublunary_Eye_Pathway/Abilities。"]
+
+[[pathways.sequences.abilities]]
+id = "sublunary-eye-5-a1"
+name = "画中世界"
+description = "真正创作出画内的世界：触碰画作即可进入，世界四周是深暗虚空与无形屏障，内部有不与真正灵界相连的仿造灵界，可在画中世界内传送。能创造发出微光的模糊飞行仆从守卫画中世界，也能以衣物为画布直接画出闪电等攻击。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "制作" = 13 }
+permissions = ["尘世之眼：5层"]
+spirituality_cost = 14
+cooldown_days = 1
+limits = "此层的画中世界并不完整，许多机制是假的；在其中只能传送，无法借仿造灵界离开。"
+use_event = "sublunary-eye-5-use"
+
+[[pathways.sequences.abilities]]
+id = "sublunary-eye-5-a2"
+name = "固定维度"
+description = "初步掌握维度的奥秘，稳定一个维度并自由进出，处于灵界与现实之间的特殊状态：无法被触碰、无法被看见，灵视也难以察觉，除非主动进入现实，部分圣者都无从攻击。"
+kinds = ["检定修正"]
+check_bonus = { "探索" = 13 }
+permissions = []
+spirituality_cost = 14
+cooldown_days = 1
+limits = "身在另一维度时影响现实的手段不多，要与周围互动或攻击他人必须先退出这一状态。"
+
+[[pathways.sequences.abilities]]
+id = "sublunary-eye-5-a3"
+name = "妖精之翼"
+description = "背后生出蜻蜓般的半透明翅翼，以此飞行，穿行于空中。"
+kinds = ["检定修正"]
+check_bonus = { "身手" = 13 }
+permissions = []
+spirituality_cost = 0
+cooldown_days = 0
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "sublunary-eye-5-r1"
+meaning = "妖精在寻常世界之外营造奇异，在出入之间掌握距离；画中世界是可亲自走入的创造，也有真实的人需要归来。"
+hint = "画外的敲门声，在你的世界里还有位置吗？"
+guess_options = ["让访客永远愿意留下，就证明画中世界足够完善。", "所有偶然都由自己安排，才称得上奇异的主人。"]
+valid = [{ "all_tags" = ["制作"], "contexts" = ["sublunary-eye-5-践行"] }]
+violation = [{ "any_tags" = ["欺骗", "威慑", "征服", "窃取"], "contexts" = ["sublunary-eye-5-沉溺"] }]
+
+[[pathways.sequences.rules]]
+id = "sublunary-eye-5-r2"
+meaning = "经营画内的自由，也认领画外的生活；每次穿过维度都记得是谁出发，察觉祂的造物视角如何挤压自己的关系。"
+hint = "离开自己安排的景象，你还愿意听见什么？"
+guess_options = ["把关系搬进自己绘制的世界，便能永远保全它们。", "只有另一个维度里的自己才是真正自由的自己。"]
+valid = [{ "all_tags" = ["制作", "确认自我"], "contexts" = ["sublunary-eye-5-践行"] }]
+violation = [{ "any_tags" = ["欺骗", "威慑", "征服", "窃取"], "contexts" = ["sublunary-eye-5-沉溺"] }]
+
+[[pathways.sequences]]
+number = 4
+name = "旅客"
+aliases = ["异度旅客"]
+rank = "圣者"
+evidence = "资料支持"
+formula = "sublunary-eye-4"
+unknown = ["配方", "仪式"]
+practices = ["sublunary-eye-4-p1", "sublunary-eye-4-p2", "sublunary-eye-4-p3"]
+body_change = "成为另一维度的生命，圣者阶段可显露不完整神话生物形态；本混合途径的形态是维度的影子，不完整形态的具体外观原著未载。"
+loss_of_control = "熟悉的门槛像陌生维度的边缘，亲人的呼唤被你理解成旅途里的环境噪声。每次回返都更接近祂俯看世界的姿态；维度力量失稳时，你的身体与精神失去协调，异化为无法认领任何来处的怪物或供祂驱使的空壳。"
+digestion_note = "扮演提高0—10000的运用熟练度，力量中的赐予者意志也会使人格逐渐趋同；越级接受时当前层能力偏弱。"
+sources = ["作者《高维俯视者途径》2025-01-20：https://mp.weixin.qq.com/s/3SCyH4l-Fw5RtJQQatbX0g；逐层能力及评论区问答，存档：https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22The_High-Dimensional_Overseer_Pathway%22。", "《宿命之环》第36—37、87、152、703、1037章及设计第十八篇：祈祷、改造、人格趋同、怪物与傀儡风险、扮演和越级折减；失控征兆为结合本层能力的玩法描写。", "守则依名称深意推导：旅客；本层祭品、用量、授予仪式原著未载。", "作者原帖：异度旅客来自另一幻想次元、时空或真实维度；《宿命之环》第1162章：以身体在另一维度安置并召唤“旅客”。正文索引：https://lordofthemysteries.fandom.com/wiki/Sublunary_Eye_Pathway/Abilities。"]
+
+[[pathways.sequences.abilities]]
+id = "sublunary-eye-4-a1"
+name = "异度旅客"
+description = "自身成为另一维度的生命，是来自另一个幻想次元、另一个时空或另一个真实维度的旅客，能前往其他维度与时空的位置。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "探索" = 15 }
+permissions = ["尘世之眼：4层"]
+spirituality_cost = 20
+cooldown_days = 1
+limits = ""
+use_event = "sublunary-eye-4-use"
+
+[[pathways.sequences.abilities]]
+id = "sublunary-eye-4-a2"
+name = "深入维度"
+description = "更深入地掌握维度，展现各种奇妙或恐怖的能力，改变自己与周围世界的接触方式。"
+kinds = ["检定修正"]
+check_bonus = { "窥秘" = 15 }
+permissions = []
+spirituality_cost = 20
+cooldown_days = 1
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "sublunary-eye-4-a3"
+name = "旅舍"
+description = "以自己的身体在另一个维度中安置不同的存在，带着它们一同旅行，随时把这些“旅客”召唤出来。"
+kinds = ["检定修正"]
+check_bonus = { "指挥" = 15 }
+permissions = []
+spirituality_cost = 20
+cooldown_days = 1
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "sublunary-eye-4-r1"
+meaning = "旅客带着来处进入异境，让不同世界的差异显出新的道路；到达的意义在于经历与相遇。"
+hint = "跨过这道边界，你要把什么经历带回来？"
+guess_options = ["从未停留才足以证明旅行的自由。", "把到过的每处地方收为领地，才算真正抵达。"]
+valid = [{ "all_tags" = ["探索"], "contexts" = ["sublunary-eye-4-践行"] }]
+violation = [{ "any_tags" = ["欺骗", "威慑", "征服", "窃取"], "contexts" = ["sublunary-eye-4-沉溺"] }]
+
+[[pathways.sequences.rules]]
+id = "sublunary-eye-4-r2"
+meaning = "认领旅途中作出的选择，让姓名与记忆随自己跨越维度；祂的俯视使一切像短暂停站，个人承诺仍是来路。"
+hint = "当每一处都像异乡，谁还会认出归来的你？"
+guess_options = ["舍弃过去的身份，才能融入每一个新维度。", "把所有牵挂都留在身后，才算成为异度旅客。"]
+valid = [{ "all_tags" = ["探索", "确认自我"], "contexts" = ["sublunary-eye-4-践行"] }]
+violation = [{ "any_tags" = ["欺骗", "威慑", "征服", "窃取"], "contexts" = ["sublunary-eye-4-沉溺"] }]
+
+[[pathways.sequences]]
+number = 3
+name = "弦之弹奏者"
+aliases = ["演奏者", "音乐家"]
+rank = "圣者"
+evidence = "资料支持"
+formula = "sublunary-eye-3"
+unknown = ["配方", "仪式"]
+practices = ["sublunary-eye-3-p1", "sublunary-eye-3-p2", "sublunary-eye-3-p3"]
+body_change = "仍处于圣者阶段，具有不完整的维度之影形态；具体局部外观原著未载。弦的力量伴随恩赐对身体、精神或灵的持续改造。"
+loss_of_control = "你听见每段争执都在催促自己拨弦，安静也变成需要改写的音符。最初为了什么演奏已被祂的偏好替代；失控时拨奏脱离意图，现实的震荡反噬身躯与灵，演奏者成为被力量牵动的怪物。"
+digestion_note = "扮演提高0—10000的运用熟练度，力量中的赐予者意志也会使人格逐渐趋同；越级接受时当前层能力偏弱。"
+sources = ["作者《高维俯视者途径》2025-01-20：https://mp.weixin.qq.com/s/3SCyH4l-Fw5RtJQQatbX0g；逐层能力及评论区问答，存档：https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22The_High-Dimensional_Overseer_Pathway%22。", "《宿命之环》第36—37、87、152、703、1037章及设计第十八篇：祈祷、改造、人格趋同、怪物与傀儡风险、扮演和越级折减；失控征兆为结合本层能力的玩法描写。", "守则依名称深意推导：弦之弹奏者；本层祭品、用量、授予仪式原著未载。"]
+
+[[pathways.sequences.abilities]]
+id = "sublunary-eye-3-a1"
+name = "弦之弹奏"
+description = "开始掌控弦，通过拨奏直接影响并改变现实，使演奏化为世界中发生的变化。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "表演" = 17 }
+permissions = ["尘世之眼：3层"]
+spirituality_cost = 25
+cooldown_days = 2
+limits = ""
+use_event = "sublunary-eye-3-use"
+
+[[pathways.sequences.rules]]
+id = "sublunary-eye-3-r1"
+meaning = "演奏者听见现实中的关系，以选择和节奏拨弦，使改变成为一段自己理解的演奏。"
+hint = "拨响这一处，其他声音将怎样回应？"
+guess_options = ["最响亮的变化最能证明掌控。", "让所有现实都服从同一旋律，就能消除失误。"]
+valid = [{ "all_tags" = ["表演"], "contexts" = ["sublunary-eye-3-践行"] }]
+violation = [{ "any_tags" = ["欺骗", "威慑", "征服", "窃取"], "contexts" = ["sublunary-eye-3-沉溺"] }]
+
+[[pathways.sequences.rules]]
+id = "sublunary-eye-3-r2"
+meaning = "演奏时决定自己要表达什么，终止时承担余音中的生活；辨出祂的节奏，保留亲自选择休止的意愿。"
+hint = "曲子结束后，谁来承担仍在震荡的现实？"
+guess_options = ["永远继续奏下去，便能保持世界稳定。", "跟随力量最顺畅的旋律，比个人选择更可靠。"]
+valid = [{ "all_tags" = ["表演", "确认自我"], "contexts" = ["sublunary-eye-3-践行"] }]
+violation = [{ "any_tags" = ["欺骗", "威慑", "征服", "窃取"], "contexts" = ["sublunary-eye-3-沉溺"] }]
+
+[[pathways.sequences]]
+number = 2
+name = "维度之影"
+aliases = []
+rank = "天使"
+evidence = "资料支持"
+formula = "sublunary-eye-2"
+unknown = ["配方", "仪式"]
+practices = ["sublunary-eye-2-p1", "sublunary-eye-2-p2", "sublunary-eye-2-p3"]
+body_change = "成为完整的高维生物，完整神话生物形态为维度的影子，能够升维、降维。"
+loss_of_control = "你从更高处看自己的生活，逐渐把身体、亲友与姓名都视作可舍弃的低维投影。升降维度时的自我认知开始断裂，返回的影子接不上离去者的记忆；赐予者意志趁隙占据主导，最终留下穿行维度的疯狂生命。"
+digestion_note = "扮演提高0—10000的运用熟练度，力量中的赐予者意志也会使人格逐渐趋同；越级接受时当前层能力偏弱。"
+sources = ["作者《高维俯视者途径》2025-01-20：https://mp.weixin.qq.com/s/3SCyH4l-Fw5RtJQQatbX0g；逐层能力及评论区问答，存档：https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22The_High-Dimensional_Overseer_Pathway%22。", "《宿命之环》第36—37、87、152、703、1037章及设计第十八篇：祈祷、改造、人格趋同、怪物与傀儡风险、扮演和越级折减；失控征兆为结合本层能力的玩法描写。", "守则依名称深意推导：维度之影；本层祭品、用量、授予仪式原著未载。", "《宿命之环》第464章完整画中世界、第1162章维度之影形态、第1168章断开灵界联系仍能升维；作者命运女神途径配方帖第16问：最高升至十一维空间。正文索引：https://lordofthemysteries.fandom.com/wiki/Sublunary_Eye_Pathway/Abilities。"]
+
+[[pathways.sequences.abilities]]
+id = "sublunary-eye-2-a1"
+name = "完整高维生命"
+description = "成为完整的高维生物，显露本混合途径的神话生物形态——维度的影子。"
+kinds = ["检定修正"]
+check_bonus = { "察觉" = 19 }
+permissions = []
+spirituality_cost = 0
+cooldown_days = 0
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "sublunary-eye-2-a2"
+name = "升维与降维"
+description = "自由升维、降维，随意利用维度展开行动；最高可升至十一维空间，即使与灵界的联系被切断仍能升维。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "探索" = 19 }
+permissions = ["尘世之眼：2层"]
+spirituality_cost = 32
+cooldown_days = 2
+limits = ""
+use_event = "sublunary-eye-2-use"
+
+[[pathways.sequences.abilities]]
+id = "sublunary-eye-2-a3"
+name = "完整画中世界"
+description = "在画中创造完整的世界，具有完整的规则，能让生命在其中生活。"
+kinds = ["检定修正"]
+check_bonus = { "制作" = 19 }
+permissions = []
+spirituality_cost = 32
+cooldown_days = 2
+limits = ""
+
+[[pathways.sequences.rules]]
+id = "sublunary-eye-2-r1"
+meaning = "高维之影以不同维度理解同一对象，在升降之间辨认所改变的联系；更多视角使行动更完整。"
+hint = "从高处折返时，你仍认得哪一段联系？"
+guess_options = ["更高的视角天然比所有低处经验真实。", "彻底舍弃低维生活，才能自由使用维度。"]
+valid = [{ "all_tags" = ["探索"], "contexts" = ["sublunary-eye-2-践行"] }]
+violation = [{ "any_tags" = ["欺骗", "威慑", "征服", "窃取"], "contexts" = ["sublunary-eye-2-沉溺"] }]
+
+[[pathways.sequences.rules]]
+id = "sublunary-eye-2-r2"
+meaning = "让跨越维度的诸种显现仍由同一个自我认领；看清祂赐来的视角，也记得影子曾经属于怎样的人。"
+hint = "所有显现都在改变，哪段记忆仍由你承认？"
+guess_options = ["将不同维度的自己交给力量自动协调，就足够完整。", "影子越没有个人形状，越能贴近高维生命的本质。"]
+valid = [{ "all_tags" = ["探索", "确认自我"], "contexts" = ["sublunary-eye-2-践行"] }]
+violation = [{ "any_tags" = ["欺骗", "威慑", "征服", "窃取"], "contexts" = ["sublunary-eye-2-沉溺"] }]
+
+[[pathways.sequences]]
+number = 1
+name = "观察者"
+aliases = []
+rank = "天使"
+evidence = "资料支持"
+formula = "sublunary-eye-1"
+unknown = ["配方", "仪式"]
+practices = ["sublunary-eye-1-p1", "sublunary-eye-1-p2", "sublunary-eye-1-p3"]
+body_change = "维度之影的完整神话生物形态延续，正文表现为处在难以触及之高处的薄薄人影；恩赐中的意志仍在改造自身。"
+loss_of_control = "你开始把每次注视都当作对他人一生的裁决，连挚友的悲痛也只是结局的一个摆放方式。祂的观看习惯取代你的好恶；失控时观察与结果交缠，目光不断制造自己无法承受的反馈，个人意识被碾碎，只剩替祂选择结局的影子。"
+digestion_note = "扮演提高0—10000的运用熟练度，力量中的赐予者意志也会使人格逐渐趋同；越级接受时当前层能力偏弱。"
+sources = ["作者《高维俯视者途径》2025-01-20：https://mp.weixin.qq.com/s/3SCyH4l-Fw5RtJQQatbX0g；逐层能力及评论区问答，存档：https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22The_High-Dimensional_Overseer_Pathway%22。", "《宿命之环》第36—37、87、152、703、1037章及设计第十八篇：祈祷、改造、人格趋同、怪物与傀儡风险、扮演和越级折减；失控征兆为结合本层能力的玩法描写。", "守则依名称深意推导：观察者；本层祭品、用量、授予仪式原著未载。", "《宿命之环》第1168章：幻想之我及其与真身的联系、以高维作为复活布置及其代价。", "《宿命之环》第1162章的维度之影、观察者外观；正文索引：https://lordofthemysteries.fandom.com/wiki/Sublunary_Eye_Pathway/Abilities。"]
+
+[[pathways.sequences.abilities]]
+id = "sublunary-eye-1-a1"
+name = "观察改变发展"
+description = "观察本身即为力量，选择怎样观察一个对象，会直接、关键地改变它此后的发展。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "观察" = 21 }
+permissions = ["尘世之眼：1层"]
+spirituality_cost = 40
+cooldown_days = 2
+limits = ""
+use_event = "sublunary-eye-1-use"
+
+[[pathways.sequences.abilities]]
+id = "sublunary-eye-1-a2"
+name = "观察决定结果"
+description = "让观察方式作用于被观察对象的最终结果，使观察成为现实结局的决定性因素。"
+kinds = ["检定修正"]
+check_bonus = { "谋划" = 21 }
+permissions = []
+spirituality_cost = 40
+cooldown_days = 2
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "sublunary-eye-1-a3"
+name = "幻想之我"
+description = "以幻想造出一个虚构的自己，用来欺骗敌人，使其误判真身所在。"
+kinds = ["检定修正"]
+check_bonus = { "伪装" = 21 }
+permissions = []
+spirituality_cost = 40
+cooldown_days = 2
+limits = "虚构的自我与真身之间仍有联系，可被某些非凡力量利用。"
+
+[[pathways.sequences.abilities]]
+id = "sublunary-eye-1-a4"
+name = "高维复活布置"
+description = "以更高的维度作为复活与恢复的布置，这类布置更难被破坏；另有更快的复活布置可用。"
+kinds = ["检定修正"]
+check_bonus = { "谋划" = 21 }
+permissions = []
+spirituality_cost = 0
+cooldown_days = 0
+limits = "高维布置需要更多时间以及更复杂、隐秘的过程；较快的布置更容易被破坏。复活依赖事前布置。"
+
+[[pathways.sequences.rules]]
+id = "sublunary-eye-1-r1"
+meaning = "观察者认识自己的观看也是介入，选择观察方式时一并面对对象的发展与结局。"
+hint = "你选择的角度，正在把谁推向怎样的以后？"
+guess_options = ["站在足够高的位置，观察便与责任分离。", "把最满意的结果固定下来，就已理解了对象。"]
+valid = [{ "all_tags" = ["观察"], "contexts" = ["sublunary-eye-1-践行"] }]
+violation = [{ "any_tags" = ["欺骗", "威慑", "征服", "窃取"], "contexts" = ["sublunary-eye-1-沉溺"] }]
+
+[[pathways.sequences.rules]]
+id = "sublunary-eye-1-r2"
+meaning = "保留观看的个人缘由，让一个具体的人决定怎样看；察觉祂的意志何时借你的目光替所有生命下结论。"
+hint = "决定结局的目光，还记得为何看向这里吗？"
+guess_options = ["以赐予者的视角替代私人愿望，便能得到纯粹观察。", "只要结果总是理想，自我便可以交给观看本身。"]
+valid = [{ "all_tags" = ["观察", "确认自我"], "contexts" = ["sublunary-eye-1-践行"] }]
+violation = [{ "any_tags" = ["欺骗", "威慑", "征服", "窃取"], "contexts" = ["sublunary-eye-1-沉溺"] }]
+
+[[pathways.sequences]]
+number = 0
+name = "尘世之眼"
+aliases = []
+rank = "真神"
+evidence = "资料支持"
+formula = "sublunary-eye-0"
+unknown = ["配方", "仪式"]
+practices = ["sublunary-eye-0-p1", "sublunary-eye-0-p2", "sublunary-eye-0-p3"]
+body_change = "承接尘世之眼层的短暂神性，维度之影为本混合途径的神话生物形态；序列零独有的外形细节原著未载。"
+loss_of_control = "眼前的众生逐渐只剩可见与寂灭两种状态，你忘记自己也曾站在其中等待回应。短暂神性中的俯视习惯吞没姓名与来处；承受失败时，观察失去个人意图，反噬撕裂存在，余下的是服从高维俯视者的怪物或傀儡。"
+digestion_note = "扮演提高0—10000的运用熟练度，力量中的赐予者意志也会使人格逐渐趋同；越级接受时当前层能力偏弱。"
+sources = ["作者《高维俯视者途径》2025-01-20：https://mp.weixin.qq.com/s/3SCyH4l-Fw5RtJQQatbX0g；逐层能力及评论区问答，存档：https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22The_High-Dimensional_Overseer_Pathway%22。", "《宿命之环》第36—37、87、152、703、1037章及设计第十八篇：祈祷、改造、人格趋同、怪物与傀儡风险、扮演和越级折减；失控征兆为结合本层能力的玩法描写。", "本层祭品、用量、授予仪式原著未载；短暂序列零的授予与回落采用设计第十八篇及现有引擎。", "作者愚者途径权柄问答第13问：“寂”指寂灭、消失、不存在；作者收尸人仪式问答第16问：凭观察与想象令真实事物消失、幻想成真，并借高维投影改动低维事物。正文索引：https://lordofthemysteries.fandom.com/wiki/Sublunary_Eye_Pathway/Abilities。"]
+rules = []
+
+[[pathways.sequences.abilities]]
+id = "sublunary-eye-0-a1"
+name = "世间与命运之眼"
+description = "看见世间一切和命运的变化，将世间景象及命运的发展纳入观察。"
+kinds = ["检定修正", "开放选项"]
+check_bonus = { "观察" = 23 }
+permissions = ["尘世之眼：0层"]
+spirituality_cost = 50
+cooldown_days = 2
+limits = ""
+use_event = "sublunary-eye-0-use"
+
+[[pathways.sequences.abilities]]
+id = "sublunary-eye-0-a2"
+name = "观看与寂灭"
+description = "我看时花开灿烂，我不看时花与心同寂：观察和未观察的状态直接改变现实的呈现，“寂”即寂灭、消失与不存在。凭观察与想象，能让真实的事物消失，也能让幻想成为现实。"
+kinds = ["检定修正"]
+check_bonus = { "借用权柄" = 23 }
+permissions = []
+spirituality_cost = 50
+cooldown_days = 2
+limits = ""
+
+[[pathways.sequences.abilities]]
+id = "sublunary-eye-0-a3"
+name = "高维投影改写"
+description = "通过事物在高维空间中的投影，自由改动或影响低维中的任何事物，如同三维的存在轻易修改、抹去二维画作的一部分。"
+kinds = ["检定修正"]
+check_bonus = { "探索" = 23 }
+permissions = []
+spirituality_cost = 50
+cooldown_days = 2
+limits = ""
+
+[[formulas]]
+id = "sublunary-eye-9"
+pathway = "sublunary-eye"
+sequence = 9
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-hostel" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "以已知尊名指向高维俯视者，祈求萨满层恩赐，由祂决定回应。本层祭品、用量与专属授予仪式原著未载，采用通用祈祷；规程承接力量，材料清单为空。旅舍渠道依势力的1358-09-01开放条件；黑市提供祈求层名的知识。依据：设计第十八篇、《宿命之环》第36—37、1037章与作者2025-01-20原帖。"
+
+[[formulas]]
+id = "sublunary-eye-8"
+pathway = "sublunary-eye"
+sequence = 8
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-hostel" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "以已知尊名指向高维俯视者，祈求记者层恩赐，由祂决定回应。本层祭品、用量与专属授予仪式原著未载，采用通用祈祷；规程承接力量，材料清单为空。旅舍渠道依势力的1358-09-01开放条件；黑市提供祈求层名的知识。依据：设计第十八篇、《宿命之环》第36—37、1037章与作者2025-01-20原帖。"
+
+[[formulas]]
+id = "sublunary-eye-7"
+pathway = "sublunary-eye"
+sequence = 7
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-hostel" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "以已知尊名指向高维俯视者，祈求画家层恩赐，由祂决定回应。本层祭品、用量与专属授予仪式原著未载，采用通用祈祷；规程承接力量，材料清单为空。旅舍渠道依势力的1358-09-01开放条件；黑市提供祈求层名的知识。依据：设计第十八篇、《宿命之环》第36—37、1037章与作者2025-01-20原帖。"
+
+[[formulas]]
+id = "sublunary-eye-6"
+pathway = "sublunary-eye"
+sequence = 6
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-hostel" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "以已知尊名指向高维俯视者，祈求文学爱好者层恩赐，由祂决定回应。本层祭品、用量与专属授予仪式原著未载，采用通用祈祷；规程承接力量，材料清单为空。旅舍渠道依势力的1358-09-01开放条件；黑市提供祈求层名的知识。依据：设计第十八篇、《宿命之环》第36—37、1037章与作者2025-01-20原帖。"
+
+[[formulas]]
+id = "sublunary-eye-5"
+pathway = "sublunary-eye"
+sequence = 5
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-hostel" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "以已知尊名指向高维俯视者，祈求妖精层恩赐，由祂决定回应。本层祭品、用量与专属授予仪式原著未载，采用通用祈祷；规程承接力量，材料清单为空。旅舍渠道依势力的1358-09-01开放条件；黑市提供祈求层名的知识。依据：设计第十八篇、《宿命之环》第36—37、1037章与作者2025-01-20原帖。"
+
+[[formulas]]
+id = "sublunary-eye-4"
+pathway = "sublunary-eye"
+sequence = 4
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-hostel" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "以已知尊名指向高维俯视者，祈求旅客层恩赐，由祂决定回应。本层祭品、用量与专属授予仪式原著未载，采用通用祈祷；规程承接力量，材料清单为空。旅舍渠道依势力的1358-09-01开放条件；黑市提供祈求层名的知识。依据：设计第十八篇、《宿命之环》第36—37、1037章与作者2025-01-20原帖。"
+
+[[formulas]]
+id = "sublunary-eye-3"
+pathway = "sublunary-eye"
+sequence = 3
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-hostel" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "以已知尊名指向高维俯视者，祈求弦之弹奏者层恩赐，由祂决定回应。本层祭品、用量与专属授予仪式原著未载，采用通用祈祷；规程承接力量，材料清单为空。旅舍渠道依势力的1358-09-01开放条件；黑市提供祈求层名的知识。依据：设计第十八篇、《宿命之环》第36—37、1037章与作者2025-01-20原帖。"
+
+[[formulas]]
+id = "sublunary-eye-2"
+pathway = "sublunary-eye"
+sequence = 2
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-hostel" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "以已知尊名指向高维俯视者，祈求维度之影层恩赐，由祂决定回应。本层祭品、用量与专属授予仪式原著未载，采用通用祈祷；规程承接力量，材料清单为空。旅舍渠道依势力的1358-09-01开放条件；黑市提供祈求层名的知识。依据：设计第十八篇、《宿命之环》第36—37、1037章与作者2025-01-20原帖。"
+
+[[formulas]]
+id = "sublunary-eye-1"
+pathway = "sublunary-eye"
+sequence = 1
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-hostel" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "以已知尊名指向高维俯视者，祈求观察者层恩赐，由祂决定回应。本层祭品、用量与专属授予仪式原著未载，采用通用祈祷；规程承接力量，材料清单为空。旅舍渠道依势力的1358-09-01开放条件；黑市提供祈求层名的知识。依据：设计第十八篇、《宿命之环》第36—37、1037章与作者2025-01-20原帖。"
+
+[[formulas]]
+id = "sublunary-eye-0"
+pathway = "sublunary-eye"
+sequence = 0
+kind = "授权规程"
+recorded = false
+main = {  }
+auxiliary = {  }
+channels = [{ "kind" = "组织兑换", "target" = "faction-hostel" }, { "kind" = "黑市交易", "target" = "trier" }]
+note = "以已知尊名指向高维俯视者，祈求尘世之眼层恩赐，由祂决定回应。本层祭品、用量与专属授予仪式原著未载，采用通用祈祷；规程承接力量，材料清单为空。旅舍渠道依势力的1358-09-01开放条件；黑市提供祈求层名的知识。依据：设计第十八篇、《宿命之环》第36—37、1037章与作者2025-01-20原帖。"
+
+[[compatibilities]]
+a = "sublunary-eye"
+b = "door"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容关系表；《宿命之环》第958、1164章，考据报告2.5节。本条为已知兼容关系。"
+
+[[compatibilities]]
+a = "sublunary-eye"
+b = "error"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容关系表；《宿命之环》第958、1164章，考据报告2.5节。本条为已知兼容关系。"
+
+[[compatibilities]]
+a = "sublunary-eye"
+b = "visionary"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容关系表；《宿命之环》第958、1164章，考据报告2.5节。本条为已知兼容关系。"
+
+[[compatibilities]]
+a = "sublunary-eye"
+b = "twilight-giant"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容关系表；《宿命之环》第958、1164章，考据报告2.5节。本条为已知兼容关系。"
+
+[[compatibilities]]
+a = "sublunary-eye"
+b = "black-emperor"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容关系表；《宿命之环》第958、1164章，考据报告2.5节。本条为已知兼容关系。"
+
+[[compatibilities]]
+a = "sublunary-eye"
+b = "justiciar"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容关系表；《宿命之环》第958、1164章，考据报告2.5节。本条为已知兼容关系。"
+
+[[compatibilities]]
+a = "sublunary-eye"
+b = "hermit"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容关系表；《宿命之环》第958、1164章，考据报告2.5节。本条为已知兼容关系。"
+
+[[compatibilities]]
+a = "sublunary-eye"
+b = "tail-devourer"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容表：吞尾者广泛兼容；作者被缚者配方第34问、能力第27问。吞尾者高序列尤其天使阶段向外转出困难，需涉及分离象征并承担重大死亡风险。"
+
+[[compatibilities]]
+a = "sublunary-eye"
+b = "paragon"
+relation = "资料支持兼容"
+note = "设计第十八篇兼容关系表；《宿命之环》第958、1164章，考据报告2.5节。本条为已知兼容关系。"
+
+
+[[events]]
+id = "sublunary-eye-9-p1"
+title = "院墙以内的雨"
+text = "你借住的院子已成为领地。夜雨中，一群持刀人堵住了追讨欠薪的工人，房东答应付钱请你只保住他的仓房。潮湿的泥土与檐下雨水都在灵性感知中回应你。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 9
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 9, "abilities_all" = ["尘世之眼：9层"], "none_of" = [{ "abilities_any" = ["尘世之眼：8层"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "向雨水与土地借力阻住刀手，沿工人的退路施法，记住自己答应带谁回家"
+cost = { "spirituality" = 4 }
+risk = "刀手已踩到图腾边上，雨水正把那里的泥冲松。"
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 40 }
+facts = [{ "tags" = ["守护", "确认自我"], "cluster" = "sublunary-eye-9-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-9-践行"] }]
+success = { "text" = "借来的水流扑灭灯火，泥地绊住追兵。你拉着工人走过熟悉的院门；环境的回应越来越像心声，你仍逐一叫出同行者的名字。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "高维俯视者" = 1 } }] }
+failure = { "text" = "泥水卷起时图腾被踢偏，刀手从侧面冲来。你挡下一刀才把工人推出门，掌心沾血，院里还留着寻你的脚印。", "effects" = [{ "stats" = { "生命" = -10, "灵性" = -3, "失控负荷" = 180 }, "pollution" = { "高维俯视者" = 2 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "收取房东的钱，借环境之力吓走所有追薪的人，让他们承认院里只有你的意志"
+cost = { "spirituality" = 1 }
+risk = "房东已经把钱摆出来，工人却认得你的脸。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 34 }
+facts = [{ "tags" = ["威慑"], "cluster" = "sublunary-eye-9-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-9-沉溺"] }]
+success = { "text" = "借来的力量让工人退散，房东当场付钱。你开始把每一次环境回应都听成对自己统治的赞许，祂的俯视混进了这份痛快。", "effects" = [{ "stats" = { "沉溺" = 7, "失控负荷" = 220, "人性" = -2, "现金" = 120 }, "pollution" = { "高维俯视者" = 3 } }] }
+failure = { "text" = "工人惊慌逃跑，刀手却趁你分神撞开图腾。钱被雨水打散，你带着伤守住仓门，恐惧反而加重了控制所有人的欲望。", "effects" = [{ "stats" = { "生命" = -14, "灵性" = -4, "失控负荷" = 300, "沉溺" = 5, "人性" = -2, "现金" = -120 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 9 }] }
+
+[[events]]
+id = "sublunary-eye-9-p2"
+title = "夜里的第二个声音"
+text = "你睡下后，领地与精神世界相接的地方出现一道陌生脚步声。有人借用熟人的语调许诺更容易借到的力量，只求你把边界让开一点；肉身旁，真实的熟人仍在守夜。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 9
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 9, "abilities_all" = ["尘世之眼：9层"], "none_of" = [{ "abilities_any" = ["尘世之眼：8层"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "让星灵体迎向侵入处，依领地的回应辨清声音，并用守夜者与你共有的记忆确认自我"
+cost = { "spirituality" = 5 }
+risk = "同一句问候重复了三次，语气却从未换气。"
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 42 }
+facts = [{ "tags" = ["守护", "确认自我"], "cluster" = "sublunary-eye-9-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-9-践行"] }]
+success = { "text" = "你循着环境灵性的反馈击退侵入者，天亮时仍记得守夜者替你添过灯油。肉身得到休息，心里却多了一种从更高处看人的陌生习惯。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "高维俯视者" = 1 } }] }
+failure = { "text" = "你把一段模仿声误当成回应，侵入者撞进精神防线。醒来时胸口剧痛，熟人的脸一度变成陌生轮廓，残留污染仍黏着你的灵。", "effects" = [{ "stats" = { "生命" = -13, "灵性" = -3, "失控负荷" = 220 }, "pollution" = { "高维俯视者" = 1, "异界侵入" = 3 } }] }
+
+[[events.choices]]
+text = "向守夜者谎称整夜平安，追随那个声音窥探边界外许诺的捷径"
+cost = { "spirituality" = 1 }
+risk = "门外的声音知道你的愿望，却避开了那段共同记忆。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 36 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "sublunary-eye-9-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-9-沉溺"] }]
+success = { "text" = "你窥见了更深的景象，也骗过了守夜者的追问。接下来的灵性回应异常顺滑，你开始依赖那个替你解释一切的声音。", "effects" = [{ "stats" = { "沉溺" = 7, "失控负荷" = 220, "人性" = -2, "灵性" = 6 }, "pollution" = { "高维俯视者" = 3 } }] }
+failure = { "text" = "你刚伸展星灵体就被陌生意念攥住。守夜者的喊声把你拉回身体，你吐出血来，还在本能地替侵入者辩解。", "effects" = [{ "stats" = { "生命" = -17, "灵性" = -4, "失控负荷" = 300, "沉溺" = 5, "人性" = -2 }, "pollution" = { "高维俯视者" = 1, "异界侵入" = 3 } }] }
+
+[[events]]
+id = "sublunary-eye-9-p3"
+title = "领地之外的价钱"
+text = "一名商人愿付高价雇你赶往远处的货栈。你知道离领地越远力量越弱，眼前几名尾随者却已盯上商人的钱袋；留在熟悉环境中周旋，会失去这笔急单。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 9
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 9, "abilities_all" = ["尘世之眼：9层"], "none_of" = [{ "abilities_any" = ["尘世之眼：8层"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "放弃远处急单，把商人引回领地借环境阻挡尾随者，再以自己的判断选择护送时机"
+cost = { "spirituality" = 6 }
+risk = "巷口离领地边界越来越远，你听见的灵性回应已变淡。"
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 44 }
+facts = [{ "tags" = ["守护", "确认自我"], "cluster" = "sublunary-eye-9-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-9-践行"] }]
+success = { "text" = "你在仍能沟通的土地上借到力量，逼退尾随者。商人另找了远行护卫，你只收取眼前救急的酬金，也更清楚自己为何守住这片地方。", "effects" = [{ "stats" = { "人性" = 1, "现金" = 36 }, "pollution" = { "高维俯视者" = 1 } }] }
+failure = { "text" = "尾随者看穿了折返，提前堵住院口。你在借力前被打伤，商人丢掉部分货款，事后又把你的相貌告诉了巡警。", "effects" = [{ "stats" = { "生命" = -16, "灵性" = -3, "失控负荷" = 260 }, "pollution" = { "高维俯视者" = 2 }, "heat" = 11 }] }
+
+[[events.choices]]
+text = "谎称自己在任何地方都同样强大，收下急单预付款抢先出发"
+cost = { "spirituality" = 1 }
+risk = "商人要求立刻动身，而领地的回应在身后逐渐变远。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 38 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "sublunary-eye-9-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-9-沉溺"] }]
+success = { "text" = "你凭脚程躲开尾随者，拿到了高额报酬。一路把虚弱装成高深的镇定，让你越来越把萨满的名声当成自己的全部身价。", "effects" = [{ "stats" = { "沉溺" = 7, "失控负荷" = 220, "人性" = -2, "现金" = 240 }, "pollution" = { "高维俯视者" = 3 } }] }
+failure = { "text" = "货栈附近的伏击逼你施法，遥远领地的回应已无力支撑夸口。刀口划开肩膀，预付款赔给商人，骗子的传言也跟着你回来。", "effects" = [{ "stats" = { "生命" = -20, "灵性" = -4, "失控负荷" = 300, "沉溺" = 5, "人性" = -2, "现金" = -120 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 17 }] }
+
+[[events]]
+id = "sublunary-eye-8-p1"
+title = "抢在封街以前"
+text = "一场爆炸后，报馆愿付钱给最早交稿的人。守卫正在封街，你看见一个被认定纵火的工人反复指向倒塌的侧墙，报馆预拟的标题却已写好他的罪。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 8
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 8, "abilities_all" = ["尘世之眼：8层"], "none_of" = [{ "abilities_any" = ["尘世之眼：7层"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "凭速度赶到侧墙，观察真实痕迹后按所见阐述经过，记住自己为求真而来"
+cost = { "spirituality" = 5 }
+risk = "焦黑的横梁还在下落，守卫的哨声正在逼近。"
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 45 }
+facts = [{ "tags" = ["观察", "确认自我", "揭露"], "cluster" = "sublunary-eye-8-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-8-践行"] }]
+success = { "text" = "你从烟尘里带回与预拟标题不同的经过。报道揭开了藏在爆炸后的转移货物行为，你收下稿费，仍记得那名工人第一次求助时的眼神。", "effects" = [{ "stats" = { "人性" = 1, "现金" = 48 }, "pollution" = { "高维俯视者" = 1 } }] }
+failure = { "text" = "落下的砖块砸中手臂，你带回的见闻又引来盘问。稿费被扣，伤势和可疑身份一起留下，报馆先刊出了别人的说法。", "effects" = [{ "stats" = { "生命" = -14, "灵性" = -4, "失控负荷" = 245 }, "pollution" = { "高维俯视者" = 2 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "把所见改写成预拟的纵火故事，抢在封街前交出能卖得更好的独家"
+cost = { "spirituality" = 2 }
+risk = "编辑愿意立刻付款，那个工人的家属却在报馆门外等消息。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 39 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "sublunary-eye-8-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-8-沉溺"] }]
+success = { "text" = "故事抢先刊出，奖金比普通稿费多得多。你开始享受用一句话分配谁值得被看见，真实感知成了替自己挑选世界的工具。", "effects" = [{ "stats" = { "沉溺" = 8, "失控负荷" = 280, "人性" = -2, "现金" = 192 }, "pollution" = { "高维俯视者" = 3 } }] }
+failure = { "text" = "其他目击者送来了相反证词，工人家属当街拦住你，争执中你被推倒擦伤。编辑追回报酬，官方也开始追问你的消息为何与现场不符。", "effects" = [{ "stats" = { "生命" = -19, "灵性" = -5, "失控负荷" = 375, "沉溺" = 5, "人性" = -2, "现金" = -180 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 9 }] }
+
+[[events]]
+id = "sublunary-eye-8-p2"
+title = "比追兵更快的证言"
+text = "证人藏在一辆将要出发的马车里，追兵从街角赶来。你可以凭速度追上车，也能用真实感知看清追兵的接应位置；另一份价钱更高的交易，是把车往哪里去卖给他们。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 8
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 8, "abilities_all" = ["尘世之眼：8层"], "none_of" = [{ "abilities_any" = ["尘世之眼：7层"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "赶上马车问清证言，观察接应者的真实位置，把事实交给愿意追查的人"
+cost = { "spirituality" = 6 }
+risk = "车轮已经转动，两侧橱窗里都有停住不动的倒影。"
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 47 }
+facts = [{ "tags" = ["观察", "确认自我"], "cluster" = "sublunary-eye-8-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-8-践行"] }]
+success = { "text" = "你在街口转弯前问出了关键事实，又发现追兵真正守候的入口。证人得以改道，你在付出灵性后仍以自己的名字确认这次转述。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "高维俯视者" = 1 } }] }
+failure = { "text" = "你错估了追兵的速度，车门将手指夹伤。证人惊慌离去，追兵记住你的相貌，你还要为暴露接触付出代价。", "effects" = [{ "stats" = { "生命" = -17, "灵性" = -4, "失控负荷" = 285 }, "pollution" = { "高维俯视者" = 2 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "向追兵高价出售车的去向，再对证人谎称自己只是来问路"
+cost = { "spirituality" = 2 }
+risk = "买消息的人已经掏出钱，却盯住了你的双手。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 41 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "sublunary-eye-8-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-8-沉溺"] }]
+success = { "text" = "追兵付清消息钱，你轻快地离开，甚至来得及在下一处街口看见拦截。别人的危险变成可售的独家，你对这种俯看的距离感越来越满意。", "effects" = [{ "stats" = { "沉溺" = 8, "失控负荷" = 280, "人性" = -2, "现金" = 300 }, "pollution" = { "高维俯视者" = 3 } }] }
+failure = { "text" = "双方都看穿了你的两面说辞，追兵抢走钱并殴打你。证人把你的描述一并交出，隐秘调查由此转向你本人。", "effects" = [{ "stats" = { "生命" = -22, "灵性" = -5, "失控负荷" = 375, "沉溺" = 5, "人性" = -2, "现金" = -180 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 13 }] }
+
+[[events]]
+id = "sublunary-eye-8-p3"
+title = "与你有关的报道"
+text = "一张照片拍下你与邪教接触者从同一扇门出来。报馆愿给你机会解释，前提是你亲自走回现场；接触者另许诺一笔钱，要你把来往全推给一名无辜的搬运工。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 8
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 8, "abilities_all" = ["尘世之眼：8层"], "none_of" = [{ "abilities_any" = ["尘世之眼：7层"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "重新观察现场，用真实经过阐明自己的来往，承认作报道的人也在故事里面"
+cost = { "spirituality" = 7 }
+risk = "编辑把照片翻到背面，那里已经写下你的住处。"
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 49 }
+facts = [{ "tags" = ["观察", "确认自我"], "cluster" = "sublunary-eye-8-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-8-践行"] }]
+success = { "text" = "你说清了那次交往，交出了确实属于自己的责任。报道使你的行踪受到注意，但搬运工摆脱指控，你也在揭露中认出自己的立场。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "高维俯视者" = 1 }, "heat" = 4 }] }
+failure = { "text" = "你对现场细节的解释被质疑，盘问一直持续到深夜。接触者趁机追索，伤口与灵性透支让你再难保持从容。", "effects" = [{ "stats" = { "生命" = -20, "灵性" = -4, "失控负荷" = 325 }, "pollution" = { "高维俯视者" = 2 }, "heat" = 11 }] }
+
+[[events.choices]]
+text = "收钱制造搬运工的嫌疑，把自己的接触经历删得干干净净"
+cost = { "spirituality" = 2 }
+risk = "那张照片有另一份底片，编辑没有说是谁保存的。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 43 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "sublunary-eye-8-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-8-沉溺"] }]
+success = { "text" = "报道让搬运工背上怀疑，接触者把报酬交到你手里。你尝到从外面修改自己人生的便利，开始相信被你删去的经历可以不再属于自己。", "effects" = [{ "stats" = { "沉溺" = 8, "失控负荷" = 280, "人性" = -2, "现金" = 360 }, "pollution" = { "高维俯视者" = 3 } }] }
+failure = { "text" = "底片和搬运工的证词一起出现，你的掩饰成为新的证据。接触者拒绝认账，你在追问和威胁中丢了钱，也失去安稳住处。", "effects" = [{ "stats" = { "生命" = -25, "灵性" = -5, "失控负荷" = 375, "沉溺" = 5, "人性" = -2, "现金" = -180 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 17 }] }
+
+[[events]]
+id = "sublunary-eye-7-p1"
+title = "火场尚未熄灭"
+text = "一位买家请你画出昨夜失火的屋子。他愿意为一幅让人感到温暖平静的作品付重金，可你见过窗后仍在挣扎的人影；落笔时，画里的热意已开始渗出。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 7
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 7, "abilities_all" = ["尘世之眼：7层"], "none_of" = [{ "abilities_any" = ["尘世之眼：6层"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "把亲见的火与逃生口一起画出，控制作品的非凡表现，以自己的经历决定落笔"
+cost = { "spirituality" = 8 }
+risk = "颜料尚未干，纸边已经传来灼热感。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 50 }
+facts = [{ "tags" = ["制作", "确认自我"], "cluster" = "sublunary-eye-7-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-7-践行"] }]
+success = { "text" = "画中的火光逼出买家想藏起的恐惧，逃生口也清楚可辨。你收下普通画资，放笔后仍记得自己亲见的是谁，祂对真实的取舍却离你更近了。", "effects" = [{ "stats" = { "人性" = 1, "现金" = 72 }, "pollution" = { "高维俯视者" = 1 } }] }
+failure = { "text" = "一团画出的热意突然扑向手腕，你本能挥开画纸。作品毁了一半，烧伤和精神震荡留在身上，买家趁机扣去订金。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -5, "失控负荷" = 310, "现金" = -72 }, "pollution" = { "高维俯视者" = 2 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "把死亡画成庆典，让买家用超凡画面说服家属灾难从未值得追究"
+cost = { "spirituality" = 5 }
+risk = "买家要求留下所有人的笑脸，唯独反复催你擦去窗后的手。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 44 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "sublunary-eye-7-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-7-沉溺"] }]
+success = { "text" = "画面令人沉入平静，买家付出高价。你渐渐把现实中还在哭的人当成破坏构图的杂色，改画的快意压过了自己的见闻。", "effects" = [{ "stats" = { "沉溺" = 9, "失控负荷" = 340, "人性" = -2, "现金" = 360 }, "pollution" = { "高维俯视者" = 3 } }] }
+failure = { "text" = "虚假的平静引起家属激烈反抗，画面的影响又使人群眩晕。你在推搡中受伤，画价被追回，非凡画家的传闻也传到官方耳中。", "effects" = [{ "stats" = { "生命" = -24, "灵性" = -6, "失控负荷" = 450, "沉溺" = 5, "人性" = -2, "现金" = -240 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 9 }] }
+
+[[events]]
+id = "sublunary-eye-7-p2"
+title = "提前画下的裂缝"
+text = "你的新画中出现了一段尚未倒塌的楼梯。委托人愿出钱让你把它改成喜庆的新居画，住户却准备今夜搬入；预兆与创作冲动一起挤压你的睡意。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 7
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 7, "abilities_all" = ["尘世之眼：7层"], "none_of" = [{ "abilities_any" = ["尘世之眼：6层"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "依据见过的真实补绘预兆中的细节，带着作品回到楼梯核对，并以自己的名义警示住户"
+cost = { "spirituality" = 9 }
+risk = "画上的裂缝比昨天更深，现实中的扶手也开始发出细响。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 52 }
+facts = [{ "tags" = ["制作", "确认自我", "预言"], "cluster" = "sublunary-eye-7-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-7-践行"] }]
+success = { "text" = "你补绘的细节与现场对应起来，住户撤出后楼梯果然坍下一角。你保留了作品中的危险，也在搁笔时叫回了被画面吞没的注意力。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "高维俯视者" = 1 } }] }
+failure = { "text" = "补绘预兆时你判断落点迟了一步，踩空的台阶让你跌伤。人群仓皇撤离，委托人扣留报酬，耳边仍回响着画中的断裂声。", "effects" = [{ "stats" = { "生命" = -21, "灵性" = -5, "失控负荷" = 350 }, "pollution" = { "高维俯视者" = 2 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "伪称画里只有吉兆，收下改画费让住户照常搬入"
+cost = { "spirituality" = 5 }
+risk = "搬运工正抬着重箱上楼，委托人的钱袋贴在画框背后。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 46 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "sublunary-eye-7-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-7-沉溺"] }]
+success = { "text" = "委托人满意地付款，画面的喜色压过了住户的不安。你把尚未消失的裂缝藏进构图，发现自己开始期待作品比人的经历更有权威。", "effects" = [{ "stats" = { "沉溺" = 9, "失控负荷" = 340, "人性" = -2, "现金" = 420 }, "pollution" = { "高维俯视者" = 3 } }] }
+failure = { "text" = "楼梯在庆贺声中折断，你也被拖入坍塌。画中的预兆成为早知危险的证据，伤者家属和巡查者同时追索这幅吉兆。", "effects" = [{ "stats" = { "生命" = -27, "灵性" = -6, "失控负荷" = 450, "沉溺" = 5, "人性" = -2, "现金" = -240 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 13 }] }
+
+[[events]]
+id = "sublunary-eye-7-p3"
+title = "肖像前的席位"
+text = "一次私人画展给你留了主位，买家竞相要求能产生非凡效果的肖像。旧友想请你结束展览后回家吃饭，主持人却提出高额加价，要你留到天亮，把整晚的来客都变成下一批作品。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 7
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 7, "abilities_all" = ["尘世之眼：7层"], "none_of" = [{ "abilities_any" = ["尘世之眼：6层"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "选定一幅真正想完成的肖像，作画后收笔赴约，把画家身份放回自己的生活"
+cost = { "spirituality" = 10 }
+risk = "客人不断凑近画布，你已分不清目光来自画内还是画外。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 54 }
+facts = [{ "tags" = ["制作", "确认自我"], "cluster" = "sublunary-eye-7-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-7-践行"] }]
+success = { "text" = "肖像显出鲜明的超凡气息，你完成约定的作品便离席。旧友桌上的饭菜已经凉了，那种熟悉的味道让你重新记起画布之外的姓名。", "effects" = [{ "stats" = { "人性" = 1, "现金" = 120 }, "pollution" = { "高维俯视者" = 1 } }] }
+failure = { "text" = "连续逼近的目光打断落笔，画面失衡使你头痛呕吐。作品损坏要赔钱，赴约也迟到，旧友扶住你时你还在叫模特的名字。", "effects" = [{ "stats" = { "生命" = -24, "灵性" = -5, "失控负荷" = 390, "现金" = -120 }, "pollution" = { "高维俯视者" = 2 }, "heat" = 11 }] }
+
+[[events.choices]]
+text = "接受加价，谎称旧友早已同意延期，通宵把每张脸都留作取悦自己的作品"
+cost = { "spirituality" = 5 }
+risk = "主持人开始替你回答私事，来客却把这当成大师的派头。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 48 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "sublunary-eye-7-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-7-沉溺"] }]
+success = { "text" = "一整夜的加价都归了你，宾客赞叹你像只为作画而生。你把失约解释成必要的献身，祂的视角顺着这份自得占去更多生活。", "effects" = [{ "stats" = { "沉溺" = 9, "失控负荷" = 340, "人性" = -2, "现金" = 600 }, "pollution" = { "高维俯视者" = 3 } }] }
+failure = { "text" = "精神震荡使你认错来客，一幅肖像的非凡效果在席间炸开。客人索赔，旧友离去，你负伤独坐画前，却仍想用下一幅挽回掌声。", "effects" = [{ "stats" = { "生命" = -30, "灵性" = -6, "失控负荷" = 450, "沉溺" = 5, "人性" = -2, "现金" = -240 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 17 }] }
+
+[[events]]
+id = "sublunary-eye-6-p1"
+title = "故事里的渡板"
+text = "追兵把几个逃亡者逼到断桥前。你记得一篇让主人公踏着想象中的路走出困境的故事，如今幻想能够部分进入现实；队伍里的商人承诺高价，要求先带走他的货。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 6
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 6, "abilities_all" = ["尘世之眼：6层"], "none_of" = [{ "abilities_any" = ["尘世之眼：5层"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "想象足以跨过缺口的渡板，让幻想回应眼前的人，并记住自己是来带人脱险"
+cost = { "spirituality" = 10 }
+risk = "桥缝下的水声很急，追兵已把枪口架上桥栏。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 55 }
+facts = [{ "tags" = ["表演", "确认自我"], "cluster" = "sublunary-eye-6-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-6-践行"] }]
+success = { "text" = "想象中的渡板落在缺口上，人们踩着它奔过河。你收束幻想时听见真正的脚步声，故事成了救急的方法，你仍是决定回来的人。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "高维俯视者" = 1 } }] }
+failure = { "text" = "追兵的枪声打断注意，脚下的渡板在混乱中偏离位置。你跌伤后被同伴拖上岸，灵性大耗，货物顺水流走。", "effects" = [{ "stats" = { "生命" = -22, "灵性" = -6, "失控负荷" = 375 }, "pollution" = { "高维俯视者" = 2 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "骗队伍说只有货箱能稳住幻景，先搬货换取商人的高额酬金"
+cost = { "spirituality" = 7 }
+risk = "商人的箱子很重，被挤到队尾的人已经抓住你的袖口。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 49 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "sublunary-eye-6-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-6-沉溺"] }]
+success = { "text" = "你让货箱先过桥，换来一袋现金。身后的求救声渐远，你开始把现实中的人编排成证明故事合理的配角。", "effects" = [{ "stats" = { "沉溺" = 10, "失控负荷" = 400, "人性" = -2, "现金" = 480 }, "pollution" = { "高维俯视者" = 3 } }] }
+failure = { "text" = "货箱堵住渡板，追兵在拥挤处开火。你负伤弃货，商人拒绝付钱，幻想里英雄般的自己却仍在责怪那些没有照做的人。", "effects" = [{ "stats" = { "生命" = -29, "灵性" = -7, "失控负荷" = 525, "沉溺" = 5, "人性" = -2, "现金" = -300 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 9 }] }
+
+[[events]]
+id = "sublunary-eye-6-p2"
+title = "失踪者的空椅"
+text = "一户人家愿出钱请你陪他们等待失踪的亲属。你听过足够多的往事，幻想已能让一个相似的身影在灯下出现；他们愿用积蓄换一句“人已经回来了”。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 6
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 6, "abilities_all" = ["尘世之眼：6层"], "none_of" = [{ "abilities_any" = ["尘世之眼：5层"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "以幻想重现共同记得的一段相处，说明它来自故事，然后回到当下陪他们作决定"
+cost = { "spirituality" = 11 }
+risk = "有人伸手摸向空椅，眼睛已经不肯离开那道身影。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 57 }
+facts = [{ "tags" = ["表演", "确认自我"], "cluster" = "sublunary-eye-6-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-6-践行"] }]
+success = { "text" = "短暂的相似身影陪他们说完未尽的话。你收起幻想，和家属一起记下仍要寻找的线索，也记住自己的生活并不由这段故事替代。", "effects" = [{ "stats" = { "人性" = 1, "现金" = 48 }, "pollution" = { "高维俯视者" = 1 } }] }
+failure = { "text" = "家属突然扑向幻景，你的注意被惊叫打散。跌倒和精神反冲使你受伤，对方认定你玩弄悲痛，补偿费与指责一并压来。", "effects" = [{ "stats" = { "生命" = -25, "灵性" = -6, "失控负荷" = 415, "现金" = -96 }, "pollution" = { "高维俯视者" = 2 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "谎称自己已经把失踪者带回，收取积蓄让这个相似身影继续占据椅子"
+cost = { "spirituality" = 7 }
+risk = "家属递钱时问起只有失踪者知道的一段旧事。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 51 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "sublunary-eye-6-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-6-沉溺"] }]
+success = { "text" = "你用新的故事补上空白，拿到了寻找多年留下的积蓄。被需要的满足催促你继续写下去，赐予者的幻想逐渐比现实关系更有分量。", "effects" = [{ "stats" = { "沉溺" = 10, "失控负荷" = 400, "人性" = -2, "现金" = 600 }, "pollution" = { "高维俯视者" = 3 } }] }
+failure = { "text" = "一处记忆矛盾揭破骗局，家属夺回钱袋并把你推倒。受惊的幻想扭曲成陌生脸孔，你在围堵中失血逃离。", "effects" = [{ "stats" = { "生命" = -32, "灵性" = -7, "失控负荷" = 525, "沉溺" = 5, "人性" = -2, "现金" = -300 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 13 }] }
+
+[[events]]
+id = "sublunary-eye-6-p3"
+title = "可以重写的结尾"
+text = "一名雇主让你在宴会上呈现一段英雄故事，为刚结束的械斗粉饰。他愿意多付钱，让虚构的胜利者拥有你的面孔；真正死者的同伴也在席间。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 6
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 6, "abilities_all" = ["尘世之眼：6层"], "none_of" = [{ "abilities_any" = ["尘世之眼：5层"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "让幻想呈现冲突中的犹疑与代价，以讲述者身份收束结尾，认领自己的选择"
+cost = { "spirituality" = 12 }
+risk = "死者同伴认出了故事里那件衣服，手已按住腰间。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 59 }
+facts = [{ "tags" = ["表演", "确认自我"], "cluster" = "sublunary-eye-6-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-6-践行"] }]
+success = { "text" = "幻想把争斗的代价送到桌前，席间的喧闹安静下来。你放弃加价，在散场后仍能以自己的经历回答质问，故事与人生重新有了距离。", "effects" = [{ "stats" = { "人性" = 1, "现金" = 96 }, "pollution" = { "高维俯视者" = 1 } }] }
+failure = { "text" = "席间拔刀打断了呈现，幻想中的厮打与现场混乱交叠。你被划伤，雇主扣款，离席的人向官方描述了你的力量。", "effects" = [{ "stats" = { "生命" = -28, "灵性" = -6, "失控负荷" = 455, "现金" = -96 }, "pollution" = { "高维俯视者" = 2 }, "heat" = 11 }] }
+
+[[events.choices]]
+text = "把自己写成唯一的英雄，接受高价并宣称那些虚构事迹就是亲历"
+cost = { "spirituality" = 7 }
+risk = "宾客的掌声已经响起，死者同伴却一声不发。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 53 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "sublunary-eye-6-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-6-沉溺"] }]
+success = { "text" = "幻景替你赢得掌声和钱，雇主乐于传播你的新履历。你越来越愿意住进这个角色，连旧有记忆都开始顺着祂的想象重排。", "effects" = [{ "stats" = { "沉溺" = 10, "失控负荷" = 400, "人性" = -2, "现金" = 720 }, "pollution" = { "高维俯视者" = 3 } }] }
+failure = { "text" = "知情者当席拆穿了你的英雄故事，围上来的人撞翻幻景。你带伤赔偿桌椅，名声变成嫌疑，仍难以放下那种被所有人仰望的感觉。", "effects" = [{ "stats" = { "生命" = -35, "灵性" = -7, "失控负荷" = 525, "沉溺" = 5, "人性" = -2, "现金" = -300 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 17 }] }
+
+[[events]]
+id = "sublunary-eye-5-p1"
+title = "纸上的避难处"
+text = "一场追杀逼近你正在作画的房间。几名来客求你把他们藏进画中世界，出钱最多的人则要求你把其他人留在外面，以免暴露他的行踪。画内已能看见你安排的院落。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 5
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 5, "abilities_all" = ["尘世之眼：5层"], "none_of" = [{ "abilities_any" = ["尘世之眼：4层"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "完成能够容身的画中世界，把来客引入后留下共同约定的归期，以真实姓名回应他们"
+cost = { "spirituality" = 14 }
+risk = "门外的撞击越来越重，画内远处仍是一片深暗。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+facts = [{ "tags" = ["制作", "确认自我"], "cluster" = "sublunary-eye-5-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-5-践行"] }]
+success = { "text" = "你笔下的院落真正容下了逃亡者。大家按约定轮流守望，暂时安顿下来；他们仍把你当作一起逃来的人，你也借此抵住把一切当布景的冲动。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "高维俯视者" = 1 } }] }
+failure = { "text" = "追兵踹开门时画内的接应乱了，你在出入之间被击伤。藏身处的线索落到对手手里，画中避难也带上了恐慌与污染。", "effects" = [{ "stats" = { "生命" = -26, "灵性" = -7, "失控负荷" = 440 }, "pollution" = { "高维俯视者" = 2 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "向最富的来客收取独占费，骗其他人说画里再也放不下谁"
+cost = { "spirituality" = 11 }
+risk = "富客已经把门锁拿走，其余人正等你落下最后一笔。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 54 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "sublunary-eye-5-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-5-沉溺"] }]
+success = { "text" = "独占费迅速到手，你把余下求救隔在画外。画里每一处位置都由你定价，祂的造物视角变得令人陶醉。", "effects" = [{ "stats" = { "沉溺" = 11, "失控负荷" = 460, "人性" = -2, "现金" = 960 }, "pollution" = { "高维俯视者" = 3 } }] }
+failure = { "text" = "被拒的人撞倒画架，追兵随即闯入。富客丢下你逃走，钱袋和画面一同受损，你在惊怒中把所有人都当成破坏作品的对象。", "effects" = [{ "stats" = { "生命" = -34, "灵性" = -8, "失控负荷" = 600, "沉溺" = 5, "人性" = -2, "现金" = -360 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 9 }] }
+
+[[events]]
+id = "sublunary-eye-5-p2"
+title = "有人在画外等你"
+text = "你刚把一幅风景扩展成可以游历的画中世界，买家就要求把里面的道路改成永远通回他身边。他愿出高价锁住一名想离开的同伴，那名来客已走进画中，此刻正在寻找出口。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 5
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 5, "abilities_all" = ["尘世之眼：5层"], "none_of" = [{ "abilities_any" = ["尘世之眼：4层"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "画出能被来客认出的离开方向，亲自往返确认，记住自己也是有来处的人"
+cost = { "spirituality" = 15 }
+risk = "买家把手按在画框上，画内呼唤你的声音已经变得急促。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 62 }
+facts = [{ "tags" = ["制作", "确认自我"], "cluster" = "sublunary-eye-5-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-5-践行"] }]
+success = { "text" = "你让道路保留了通向画外的方向，带人穿过景色回到真实门口。买家撤去高价订单，你却重新听见生活中未经自己安排的声音。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "高维俯视者" = 1 } }] }
+failure = { "text" = "买家在出入时动手夺画，你被撞伤，接应错位又耗尽大量灵性。人虽然离开，画架和居所都暴露给了心怀报复的买家。", "effects" = [{ "stats" = { "生命" = -29, "灵性" = -7, "失控负荷" = 480 }, "pollution" = { "高维俯视者" = 2 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "收下高价，用绕回原处的景色困住来客，再把挽留说成自愿"
+cost = { "spirituality" = 11 }
+risk = "画内的人已经第三次走过同一棵树，买家仍在加价。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 56 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "sublunary-eye-5-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-5-沉溺"] }]
+success = { "text" = "买家付清款项，来客被你的世界困住。你品味着安排相遇和离别的权力，画外那些难以掌控的关系越来越令你厌烦。", "effects" = [{ "stats" = { "沉溺" = 11, "失控负荷" = 460, "人性" = -2, "现金" = 1200 }, "pollution" = { "高维俯视者" = 3 } }] }
+failure = { "text" = "来客发现道路被改，与买家争夺画面出口。混乱波及你维持的景色，你负伤丢画，还被带着怨恨的目击者记住。", "effects" = [{ "stats" = { "生命" = -37, "灵性" = -8, "失控负荷" = 600, "沉溺" = 5, "人性" = -2, "现金" = -360 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 13 }] }
+
+[[events]]
+id = "sublunary-eye-5-p3"
+title = "隔着一重维度"
+text = "画室外有两拨非凡者交手。你可以躲进固定的维度避开现实攻击，但一名助手还在外面，紧抓他已付清画资、请你代作的画；另一位买家开出高价，只问这幅画能否到手。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 5
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 5, "abilities_all" = ["尘世之眼：5层"], "none_of" = [{ "abilities_any" = ["尘世之眼：4层"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "在固定维度内观察间隙，重新进入现实补画掩护助手，再一起撤离"
+cost = { "spirituality" = 16 }
+risk = "现实的枪火擦过助手脚边，另一维度里的你却难以直接拉住他。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 64 }
+facts = [{ "tags" = ["制作", "确认自我"], "cluster" = "sublunary-eye-5-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-5-践行"] }]
+success = { "text" = "你抓准空隙返回现实，补出的超凡画面挡乱追兵视线。助手被带出画室，你把他的呼吸当作归来的凭据，而非把安全的维度当成唯一生活。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "高维俯视者" = 1 } }] }
+failure = { "text" = "你回到现实的时机被敌人抓住，枪伤让作画的手发抖。助手拖你离开，留下画作和可供追查的血迹，退避的安稳被真实代价替代。", "effects" = [{ "stats" = { "生命" = -32, "灵性" = -7, "失控负荷" = 520 }, "pollution" = { "高维俯视者" = 2 }, "heat" = 11 }] }
+
+[[events.choices]]
+text = "藏在另一维度等争斗散去，窃取助手已经付款的画再转卖"
+cost = { "spirituality" = 11 }
+risk = "助手仍朝你消失的位置呼救，对手已开始搜查画架。"
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 58 }
+facts = [{ "tags" = ["窃取"], "cluster" = "sublunary-eye-5-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["sublunary-eye-5-沉溺"] }]
+success = { "text" = "你等到争斗散去再现身取画，转手赚了一笔。助手的求救被你当成画外噪声，退藏的便利逐渐变成隔绝一切关系的习惯。", "effects" = [{ "stats" = { "沉溺" = 11, "失控负荷" = 460, "人性" = -2, "现金" = 1440 }, "pollution" = { "高维俯视者" = 3 } }] }
+failure = { "text" = "敌人预料到你会回来取画，在画架旁守候。你出维度时遭重击，画也被抢走，心中却仍只想重新缩回谁也碰不到的地方。", "effects" = [{ "stats" = { "生命" = -40, "灵性" = -8, "失控负荷" = 600, "沉溺" = 5, "人性" = -2, "现金" = -360 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 17 }] }
+
+[[events]]
+id = "sublunary-eye-4-p1"
+title = "不同的门口"
+text = "被追索的信使困在一间封死门窗的屋内。你作为另一维度的旅客能够从异样的接触方向到达，他要求你带自己和信一同出去，把受伤的同伴留下。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 4
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 4, "abilities_all" = ["尘世之眼：4层"], "none_of" = [{ "abilities_any" = ["尘世之眼：3层"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "以异度来客的方式进入屋内，带着具体救人的目的找到接触与离开的方向"
+cost = { "spirituality" = 20 }
+risk = "追索者的神性气息沿门缝渗入，屋内的呼吸越来越短。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 65 }
+facts = [{ "tags" = ["探索", "确认自我"], "cluster" = "sublunary-eye-4-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["sublunary-eye-4-践行"] }]
+success = { "text" = "你从对手守备之外的方向出现，接住信使和伤者。回到他们能理解的道路时，你仍记得出发是为了两个人，而非一次漂亮的穿越。", "effects" = [{ "stats" = { "人性" = 1, "现金" = 240 }, "pollution" = { "高维俯视者" = 1 } }] }
+failure = { "text" = "对手察觉异度接触，攻击在你抵达时撞进来。你带伤退回，信件遗失，短暂交错的维度感还在撕扯意识。", "effects" = [{ "stats" = { "生命" = -30, "灵性" = -8, "失控负荷" = 505 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "拿走信件和酬金，谎称另一维度只容许自己通过，把伤者留下拖住追兵"
+cost = { "spirituality" = 17 }
+risk = "信使把钱递来时，伤者还扶着你的衣角。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 59 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "sublunary-eye-4-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["sublunary-eye-4-沉溺"] }]
+success = { "text" = "你独自从异度脱身，完成送信获得高价。留下的人被你解释为旅途的偶然风景，祂冷漠的视角正好替这种解释撑腰。", "effects" = [{ "stats" = { "沉溺" = 12, "失控负荷" = 520, "人性" = -2, "现金" = 1800 }, "pollution" = { "高维俯视者" = 5 } }] }
+failure = { "text" = "信使发现你要独走，抢信时把你暴露给追索者。你被神性攻击击伤，信与钱都失去，仍在把失败归咎于身边人的牵绊。", "effects" = [{ "stats" = { "生命" = -39, "灵性" = -9, "失控负荷" = 675, "沉溺" = 5, "人性" = -2, "现金" = -420 }, "pollution" = { "高维俯视者" = 6 }, "heat" = 9 }] }
+
+[[events]]
+id = "sublunary-eye-4-p2"
+title = "短暂停留的晚餐"
+text = "一位曾救过你的人仍把晚餐席位留给你，追踪者却正沿这段往来逼近。成为异度生命后，你很容易把熟悉的家看成途中的景色；黑市中间人愿付钱买下追踪者寻找的那个人。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 4
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 4, "abilities_all" = ["尘世之眼：4层"], "none_of" = [{ "abilities_any" = ["尘世之眼：3层"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "穿行维度核对追踪位置，再回来说明危险并亲自护送，承认这一站仍是自己的牵挂"
+cost = { "spirituality" = 21 }
+risk = "餐桌旁多摆了一套餐具，窗外的陌生人却没有随天黑离开。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 67 }
+facts = [{ "tags" = ["探索", "确认自我"], "cluster" = "sublunary-eye-4-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["sublunary-eye-4-践行"] }]
+success = { "text" = "你从另一维度识别逼近的方向，回到屋里与主人一起撤走。途中你讲起那次获救，经历重新属于同一个人，祂的疏离也因此有了可辨的轮廓。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "高维俯视者" = 1 } }] }
+failure = { "text" = "追踪者已把晚餐当成诱饵，你回来时陷入神性压迫。你伤重突围，主人失去住处，旧日关系也被卷进更深的追索。", "effects" = [{ "stats" = { "生命" = -33, "灵性" = -8, "失控负荷" = 545 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "卖出主人的去向，把救命往事谎称为别人的经历，然后独自去往另一个维度"
+cost = { "spirituality" = 17 }
+risk = "中间人知道你们桌上常摆什么菜，开出的价钱远高于一次带路。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 61 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "sublunary-eye-4-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["sublunary-eye-4-沉溺"] }]
+success = { "text" = "你拿钱离开，轻易舍去一个危险停站。旧事被你改写成别人的生活，异度的自由开始和赐予者的冷漠合为一体。", "effects" = [{ "stats" = { "沉溺" = 12, "失控负荷" = 520, "人性" = -2, "现金" = 2160 }, "pollution" = { "高维俯视者" = 5 } }] }
+failure = { "text" = "中间人把你也列进交易，追踪者在接触处等候。你带伤失去报酬，回望旧居时甚至一度想不起主人为何信任自己。", "effects" = [{ "stats" = { "生命" = -42, "灵性" = -9, "失控负荷" = 675, "沉溺" = 5, "人性" = -2, "现金" = -420 }, "pollution" = { "高维俯视者" = 6 }, "heat" = 13 }] }
+
+[[events]]
+id = "sublunary-eye-4-p3"
+title = "把异乡当作战利品"
+text = "你追着一名敌对圣者进入陌生的维度接触处，终于找到了受困者。对手提出交换：只要你协助他控制这处去路，就把一笔积蓄和俘虏交给你。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 4
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 4, "abilities_all" = ["尘世之眼：4层"], "none_of" = [{ "abilities_any" = ["尘世之眼：3层"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "先理解陌生维度的关系，带受困者寻找返途，以这次出发的目标选择落脚处"
+cost = { "spirituality" = 22 }
+risk = "敌对圣者的轮廓在接触边缘时隐时现，像已测过你的回路。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 69 }
+facts = [{ "tags" = ["探索", "确认自我"], "cluster" = "sublunary-eye-4-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["sublunary-eye-4-践行"] }]
+success = { "text" = "你抓住对手转移注意的空隙，把人从陌生边缘接回。返途留下的惊惧真实存在，你仍能说出为何进入这里，旅行没有吞掉那个决定。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "高维俯视者" = 1 } }] }
+failure = { "text" = "你把一处相似景象误认成回路，对手立刻压迫接触位置。你重伤才寻到退路，受困者再次被扣押，自身也留下难解的污染。", "effects" = [{ "stats" = { "生命" = -36, "灵性" = -8, "失控负荷" = 585 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 11 }] }
+
+[[events.choices]]
+text = "接受交换，以异度力量夺去他人出入的选择，把这处相遇经营成自己的地盘"
+cost = { "spirituality" = 17 }
+risk = "对手的让步来得很快，被扣押的人却在听见交换时后退。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 63 }
+facts = [{ "tags" = ["征服"], "cluster" = "sublunary-eye-4-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["sublunary-eye-4-沉溺"] }]
+success = { "text" = "你得到积蓄和新的控制力，来客从此需要看你的脸色。到访被你写成征服，每一处世界都像祂俯视下可随手占有的景片。", "effects" = [{ "stats" = { "沉溺" = 12, "失控负荷" = 520, "人性" = -2, "现金" = 2640 }, "pollution" = { "高维俯视者" = 5 } }] }
+failure = { "text" = "对手趁你接管时反击，原先的俘虏被用来堵住退路。你负重伤丢掉积蓄，在反复移换维度时开始遗失自己的记忆。", "effects" = [{ "stats" = { "生命" = -45, "灵性" = -9, "失控负荷" = 675, "沉溺" = 5, "人性" = -2, "现金" = -420 }, "pollution" = { "高维俯视者" = 6 }, "heat" = 17 }] }
+
+[[events]]
+id = "sublunary-eye-3-p1"
+title = "桥索以外的弦"
+text = "运送伤员的队伍走上桥面，敌对圣者正令桥体崩裂。你能够拨动弦来改变现实，桥旁的富商却要求你先替他的货车开路，并愿把整笔运费付给你。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 3
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 3, "abilities_all" = ["尘世之眼：3层"], "none_of" = [{ "abilities_any" = ["尘世之眼：2层"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "听清桥面与冲击相连的变化，拨弦改写崩裂的走势，按最初的护送目标安排节奏"
+cost = { "spirituality" = 25 }
+risk = "断裂声中混入另一段规律的震动，对手也在等你落指。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 70 }
+facts = [{ "tags" = ["表演", "确认自我"], "cluster" = "sublunary-eye-3-p1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-3-践行"] }]
+success = { "text" = "弦的变化让裂开的桥面重新承住队伍，伤员越过最危险的一段。你停奏时仍听见人的呼吸，自己的目的与祂催促继续改变的意志分开了。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "高维俯视者" = 2 } }] }
+failure = { "text" = "对手在你拨弦时再施压，现实震荡沿力量反冲。你骨骼剧痛，护送队伍被迫分散，伤员和货物都留下难以挽回的损失。", "effects" = [{ "stats" = { "生命" = -34, "灵性" = -9, "失控负荷" = 570 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "用拨弦威胁其他车辆退开，为付钱的货车夺取桥面"
+cost = { "spirituality" = 22 }
+risk = "担架挡在车轮前，富商的车夫却已扬起马鞭。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 64 }
+facts = [{ "tags" = ["威慑"], "cluster" = "sublunary-eye-3-p1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-3-沉溺"] }]
+success = { "text" = "你让现实偏向货车，拿到了整笔运费。惊恐和崇拜一起传来，演奏开始只服务于自己最想听的回应。", "effects" = [{ "stats" = { "沉溺" = 13, "失控负荷" = 580, "人性" = -2, "现金" = 3000 }, "pollution" = { "高维俯视者" = 5 } }] }
+failure = { "text" = "受迫退让的队伍堵在断裂处，对手趁机反击。你与货车一同遭受震荡，酬金赔掉，停不下的余音继续撕扯意识。", "effects" = [{ "stats" = { "生命" = -44, "灵性" = -10, "失控负荷" = 750, "沉溺" = 5, "人性" = -2, "现金" = -480 }, "pollution" = { "高维俯视者" = 6 }, "heat" = 9 }] }
+
+[[events]]
+id = "sublunary-eye-3-p2"
+title = "一枚尚未落地的弹丸"
+text = "狙击者向证人开了枪，远处还有一位圣者维持追索。你看见可拨动的弦与眼前变化相联，证人的雇主则提出重金，让你连他的证言也一并变成无人追问的结局。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 3
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 3, "abilities_all" = ["尘世之眼：3层"], "none_of" = [{ "abilities_any" = ["尘世之眼：2层"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "拨弦改变弹丸与周围现实的关系，保住证人后停奏，用自己的判断面对后续质问"
+cost = { "spirituality" = 26 }
+risk = "枪声还在回荡，追索者的目光已经转向你的手。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 72 }
+facts = [{ "tags" = ["表演", "确认自我"], "cluster" = "sublunary-eye-3-p2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-3-践行"] }]
+success = { "text" = "现实随拨奏改变，弹丸错过证人的要害。你收住手，让活下来的证人自己开口；余音中的俯视诱惑仍在，你却记得这一奏为何开始。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "高维俯视者" = 2 } }] }
+failure = { "text" = "追索者的力量撞进拨奏，弹丸虽偏移，你却承受重创。证人惊逃，位置暴露，更多敌人循着这次变化逼近。", "effects" = [{ "stats" = { "生命" = -37, "灵性" = -9, "失控负荷" = 610 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "以持续拨奏相威胁，逼雇主和证人都付钱听从你对结局的安排"
+cost = { "spirituality" = 22 }
+risk = "雇主已答应加价，证人却把唯一的书面证言攥得发白。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 66 }
+facts = [{ "tags" = ["威慑"], "cluster" = "sublunary-eye-3-p2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-3-沉溺"] }]
+success = { "text" = "两方都为你的手指付了钱。你享受决定谁能说话、谁应退场，现实像一首只需取悦自己的曲子，祂的节奏渐渐占据其中。", "effects" = [{ "stats" = { "沉溺" = 13, "失控负荷" = 580, "人性" = -2, "现金" = 3600 }, "pollution" = { "高维俯视者" = 5 } }] }
+failure = { "text" = "证人反抗时引来新的攻击，你未能同时压住两处变化。伤势与证言的泄露一起落在你身上，报酬也被雇主收回。", "effects" = [{ "stats" = { "生命" = -47, "灵性" = -10, "失控负荷" = 750, "沉溺" = 5, "人性" = -2, "现金" = -480 }, "pollution" = { "高维俯视者" = 6 }, "heat" = 13 }] }
+
+[[events]]
+id = "sublunary-eye-3-p3"
+title = "独奏后的街道"
+text = "一次拨弦已使暴乱暂时平息，但恐惧仍在街道上蔓延。当地富户要你持续改写现实，直至所有人都顺从他们安排；你记得自己最初只答应把被围困的人带出来。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 3
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 3, "abilities_all" = ["尘世之眼：3层"], "none_of" = [{ "abilities_any" = ["尘世之眼：2层"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "调整最后一段现实变化，打开撤离的间隙，带人出街后为自己的演奏落下休止"
+cost = { "spirituality" = 27 }
+risk = "压住街口的力量开始松动，人群里藏着对手的神性气息。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 74 }
+facts = [{ "tags" = ["表演", "确认自我"], "cluster" = "sublunary-eye-3-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-3-践行"] }]
+success = { "text" = "弦的最后几次震动把撤离路连起来，你跟着人群走出街道。仍有争吵和需要料理的伤者，你以个人身份留下来，而非继续用曲子替生活作答。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "高维俯视者" = 2 } }] }
+failure = { "text" = "藏在人群里的圣者破坏了节奏，反冲把你掀翻。撤离路重新混乱，你负伤救出几人，却留下许多等待与你无法摆脱的追索。", "effects" = [{ "stats" = { "生命" = -40, "灵性" = -9, "失控负荷" = 650 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 11 }] }
+
+[[events.choices]]
+text = "接受富户的高价，把平息变成持续的威压，要求整条街按自己的节奏生活"
+cost = { "spirituality" = 22 }
+risk = "富户列出了下一批必须安静的人，名单还在往下写。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 68 }
+facts = [{ "tags" = ["征服"], "cluster" = "sublunary-eye-3-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-3-沉溺"] }]
+success = { "text" = "钱和服从接连而来，街上的每个声响都被你当成可调的音符。继续演奏比停下承担残局容易得多，祂的意志也借此唱得更响。", "effects" = [{ "stats" = { "沉溺" = 13, "失控负荷" = 580, "人性" = -2, "现金" = 4200 }, "pollution" = { "高维俯视者" = 5 } }] }
+failure = { "text" = "对手借你长时间维持变化发动冲击，整段现实骤然反弹。你重伤倒下，富户带钱撤离，耳中却仍有要求你继续奏下去的声音。", "effects" = [{ "stats" = { "生命" = -50, "灵性" = -10, "失控负荷" = 750, "沉溺" = 5, "人性" = -2, "现金" = -480 }, "pollution" = { "高维俯视者" = 6 }, "heat" = 17 }] }
+
+[[events]]
+id = "sublunary-eye-2-p1"
+title = "平面上的围猎"
+text = "敌对天使把一支运送避难者的队伍逼进狭窄院落。完整高维生命的视角让你看见地面围堵之外的关系，队伍中的走私商却提出高价，要你先取走他藏在院底的钱。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 2
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 2, "abilities_all" = ["尘世之眼：2层"], "none_of" = [{ "abilities_any" = ["尘世之眼：1层"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "升维辨认包围的结构，再降回能接住人的位置，把每次显现连回最初的救援决定"
+cost = { "spirituality" = 32 }
+risk = "对手的注视随着你的影子移动，院落的出口正逐个失去回应。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 75 }
+facts = [{ "tags" = ["探索", "确认自我"], "cluster" = "sublunary-eye-2-p1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-2-践行"] }]
+success = { "text" = "从高处重见的联系让围堵露出空隙，你降维接人，避难者走出院落。落地的一刻，你仍能认领出发前的承诺，影子保留了人的来处。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "高维俯视者" = 2 } }] }
+failure = { "text" = "敌对天使追上了你的变化，跨维度攻击撕裂显现。你重伤降回街道，救援中断，几段刚刚经历过的记忆也混在了祂的冷漠里。", "effects" = [{ "stats" = { "生命" = -38, "灵性" = -10, "失控负荷" = 635 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "先窃取走私商未交付的整笔藏款，留在高处等待队伍自行冲散围堵"
+cost = { "spirituality" = 29 }
+risk = "走私商说出的藏钱处离避难者很近，他以为你只会拿约好的份额。"
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 69 }
+facts = [{ "tags" = ["窃取"], "cluster" = "sublunary-eye-2-p1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-2-沉溺"] }]
+success = { "text" = "你取走整笔钱，把拥挤的人群留在低处。高维的便利让占有来得轻易，先前的承诺渐渐像与自身无关的平面记录。", "effects" = [{ "stats" = { "沉溺" = 14, "失控负荷" = 640, "人性" = -2, "现金" = 4800 }, "pollution" = { "高维俯视者" = 5 } }] }
+failure = { "text" = "藏款附近被对手设了伏击，你降下显现时遭重创。钱散进废墟，仍困在院里的人又把你取钱的动作看得清清楚楚。", "effects" = [{ "stats" = { "生命" = -49, "灵性" = -11, "失控负荷" = 825, "沉溺" = 5, "人性" = -2, "现金" = -540 }, "pollution" = { "高维俯视者" = 6 }, "heat" = 9 }] }
+
+[[events]]
+id = "sublunary-eye-2-p2"
+title = "熟悉房间的各个方向"
+text = "旧居从高维看去显露了许多平日看不见的关系。有人正利用屋里的遗留物追索你，亲友仍想拿回一份普通的纪念；一名中间人愿为整屋的秘密付出高价。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 2
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 2, "abilities_all" = ["尘世之眼：2层"], "none_of" = [{ "abilities_any" = ["尘世之眼：1层"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "升降维度查清追索依托，带回纪念物时重述亲历往事，让完整高维生命仍认领同一段生活"
+cost = { "spirituality" = 33 }
+risk = "屋中的影子正朝相同方向倾斜，像另一双眼也在看这里。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 77 }
+facts = [{ "tags" = ["探索", "确认自我"], "cluster" = "sublunary-eye-2-p2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-2-践行"] }]
+success = { "text" = "你从不同维度辨清追索，带着纪念物回到亲友面前。那段往事仍由你亲口说出，祂把人生视作低维景象的习惯因此显得分外陌生。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "高维俯视者" = 2 } }] }
+failure = { "text" = "另一双眼的主人先锁定了显现，你在接触纪念物时被击中。身体与意识都受损，亲友的行踪暴露，屋里的普通物件也失去了安全。", "effects" = [{ "stats" = { "生命" = -41, "灵性" = -10, "失控负荷" = 675 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "窃取亲友托你带回的纪念物，连同窥见的私密高价出售，把过去当成低处的资料"
+cost = { "spirituality" = 29 }
+risk = "中间人索价的重点恰好是亲友从未公开的旧事。"
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 71 }
+facts = [{ "tags" = ["窃取"], "cluster" = "sublunary-eye-2-p2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-2-沉溺"] }]
+success = { "text" = "你卖掉物件和隐私，得到丰厚收入。过去被一件件拆成可售的平面，你愈发习惯从祂的距离看待曾经的自己。", "effects" = [{ "stats" = { "沉溺" = 14, "失控负荷" = 640, "人性" = -2, "现金" = 5400 }, "pollution" = { "高维俯视者" = 5 } }] }
+failure = { "text" = "交易者本就是追索的一环，纪念物把攻击重新引向你。你重伤失去货款，亲友也从对方口中得知了这次出卖。", "effects" = [{ "stats" = { "生命" = -52, "灵性" = -11, "失控负荷" = 825, "沉溺" = 5, "人性" = -2, "现金" = -540 }, "pollution" = { "高维俯视者" = 6 }, "heat" = 13 }] }
+
+[[events]]
+id = "sublunary-eye-2-p3"
+title = "影子越过海面"
+text = "一名天使隔海追捕与你同行的逃亡者，低处的航路已经被盯紧。你能自由利用维度寻找另一种相接方式，对方则愿付钱让你把同伴的落点告诉他。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 2
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 2, "abilities_all" = ["尘世之眼：2层"], "none_of" = [{ "abilities_any" = ["尘世之眼：1层"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "跨越维度探索可行的接触方向，再降回同伴身边解释路线，保留共同选择的来处"
+cost = { "spirituality" = 34 }
+risk = "海面上几乎没有风，船影却在朝相反方向延伸。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 79 }
+facts = [{ "tags" = ["探索", "确认自我"], "cluster" = "sublunary-eye-2-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-2-践行"] }]
+success = { "text" = "你找出避开常规封堵的接触方向，同行者终于离开对手守候的位置。你向他们讲清每一步变化，自己的经历没有在高处变成无人认领的影子。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "高维俯视者" = 2 } }] }
+failure = { "text" = "追捕者抓住你降回的瞬间，以神性力量重创你。同行者被迫分散，跨维度的反馈让你暂时认不清哪一道呼救属于眼前的人。", "effects" = [{ "stats" = { "生命" = -44, "灵性" = -10, "失控负荷" = 715 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 11 }] }
+
+[[events.choices]]
+text = "谎称已找到安全落点，把同行者引向买家，再收取出卖路线的价钱"
+cost = { "spirituality" = 29 }
+risk = "对手只问落点和时刻，对护送报酬答应得异常痛快。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 73 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "sublunary-eye-2-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-2-沉溺"] }]
+success = { "text" = "追捕者兑现了价钱，你从另一维度看完交接。共同经历被你轻易折起，祂的疏离正好让这种出卖显得毫不沉重。", "effects" = [{ "stats" = { "沉溺" = 14, "失控负荷" = 640, "人性" = -2, "现金" = 6000 }, "pollution" = { "高维俯视者" = 5 } }] }
+failure = { "text" = "买家在交接时连你一并攻击，所谓落点变成围猎。你重伤失财，逃亡者再也不愿听你的引导，只有赐予者的意志仍像熟悉的归处。", "effects" = [{ "stats" = { "生命" = -55, "灵性" = -11, "失控负荷" = 825, "沉溺" = 5, "人性" = -2, "现金" = -540 }, "pollution" = { "高维俯视者" = 6 }, "heat" = 17 }] }
+
+[[events]]
+id = "sublunary-eye-1-p1"
+title = "证人的下一句话"
+text = "一名证人即将在敌对天使面前开口，后续发展与最终结果都可因你的观察方式而改变。两方都在争取你的视线，其中一方愿付重金让你把他看成早已注定失败的人。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 1
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 1, "abilities_all" = ["尘世之眼：1层"], "none_of" = [{ "abilities_any" = ["尘世之眼：0层"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "围绕证人真正掌握的事实选择观察方式，让注视推动他完成陈述，同时承认自己正在介入"
+cost = { "spirituality" = 40 }
+risk = "敌对天使也已抬头，房内的人同时停住了呼吸。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+facts = [{ "tags" = ["观察", "确认自我"], "cluster" = "sublunary-eye-1-p1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-1-践行"] }]
+success = { "text" = "你的观察改变了证言的发展，原本即将被打断的话说到最后。你保持对所作选择的认识，祂那种替一切下结论的视角仍顺着力量靠近。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "高维俯视者" = 2 } }] }
+failure = { "text" = "另一位天使的干预先一步压下，证言转向了对手期待的结果。你受神性反噬而重创，被保护的人与自己的行踪一起暴露。", "effects" = [{ "stats" = { "生命" = -42, "灵性" = -11, "失控负荷" = 700 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "收钱后欺骗双方说自己只是旁观，用观察把证人的陈述推向崩溃"
+cost = { "spirituality" = 37 }
+risk = "付款者要求你始终盯住证人的犹疑，避开已经拿出的证据。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 74 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "sublunary-eye-1-p1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-1-沉溺"] }]
+success = { "text" = "观察使证言一步步瓦解，报酬随结果到手。你享受把介入藏成旁观，祂的目光越来越像你本人最自然的判断。", "effects" = [{ "stats" = { "沉溺" = 15, "失控负荷" = 700, "人性" = -2, "现金" = 7200 }, "pollution" = { "高维俯视者" = 5 } }] }
+failure = { "text" = "对手察觉你在改变结局，冲突直接转向你。付款者撤资，证人的失败也成了众人追责的依据，你在重创中仍想用下一次观看抹去这一刻。", "effects" = [{ "stats" = { "生命" = -54, "灵性" = -12, "失控负荷" = 900, "沉溺" = 5, "人性" = -2, "现金" = -600 }, "pollution" = { "高维俯视者" = 6 }, "heat" = 9 }] }
+
+[[events]]
+id = "sublunary-eye-1-p2"
+title = "病榻旁的看法"
+text = "你曾答应探望的普通人病情危急，另一股神性力量正在把这场探望变成捕猎。病人的家属愿交出所有积蓄，求你把这个人看成必将活下去的人；你也能把他们的全部未来握成交换条件。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 1
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 1, "abilities_all" = ["尘世之眼：1层"], "none_of" = [{ "abilities_any" = ["尘世之眼：0层"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "观察具体的人与正在发生的变化，选择推动脱离危境的方向，认领昔日探望的承诺"
+cost = { "spirituality" = 41 }
+risk = "病人的影子比身体先转过头，窗外的神性气息愈发清楚。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 82 }
+facts = [{ "tags" = ["观察", "确认自我"], "cluster" = "sublunary-eye-1-p2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-1-践行"] }]
+success = { "text" = "观察关键地改变了危局的走向，病人撑过最险的一刻。你坐回床边，听他讲自己认识的旧事，目光的力量仍有一个个人的缘由。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "高维俯视者" = 2 } }] }
+failure = { "text" = "对手沿你选定的观察方式压来，病榻上的危局未解，你先承受神性重创。家属带人仓皇转移，过去的承诺如今压着真实损失。", "effects" = [{ "stats" = { "生命" = -45, "灵性" = -11, "失控负荷" = 740 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "威胁家属，要求他们把此后每个重大决定交由自己，再以目光替他们挑选结局"
+cost = { "spirituality" = 37 }
+risk = "家属已跪在床边，连拿钱的手都在抖。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 76 }
+facts = [{ "tags" = ["威慑"], "cluster" = "sublunary-eye-1-p2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-1-沉溺"] }]
+success = { "text" = "家属交出积蓄并答应服从，你的观察扭转当下危局。决定别人人生的顺手感盖过了探望的本意，病床前只剩逐渐趋同的俯视者。", "effects" = [{ "stats" = { "沉溺" = 15, "失控负荷" = 700, "人性" = -2, "现金" = 8400 }, "pollution" = { "高维俯视者" = 5 } }] }
+failure = { "text" = "对手利用家属的惊恐搅乱发展，索求与神性冲击同时反噬。你重伤失去控制，家属收回钱逃离，你竟先感到的是他们脱离目光的愤怒。", "effects" = [{ "stats" = { "生命" = -57, "灵性" = -12, "失控负荷" = 900, "沉溺" = 5, "人性" = -2, "现金" = -600 }, "pollution" = { "高维俯视者" = 6 }, "heat" = 13 }] }
+
+[[events]]
+id = "sublunary-eye-1-p3"
+title = "胜负之外的人"
+text = "一场涉及数个隐秘团体的冲突逼近终局，双方天使都知道你的观察会关键地改变结果。最有胜算的一方愿出高价，只求你把被牺牲的人看成胜负之外可忽略的部分。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 1
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 1, "abilities_all" = ["尘世之眼：1层"], "none_of" = [{ "abilities_any" = ["尘世之眼：0层"] }] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "把撤离者也纳入观察对象，选择同时改变冲突走向和脱险结果的观看方式，承担自己的取舍"
+cost = { "spirituality" = 42 }
+risk = "另一位天使开始逐个抹去撤离路线上的掩护。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 84 }
+facts = [{ "tags" = ["观察", "确认自我"], "cluster" = "sublunary-eye-1-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-1-践行"] }]
+success = { "text" = "你的目光让撤离与战局产生新的发展，原本将被舍弃的人得以离开。你没有从选择中抽身，祂把一切压成结局的习惯仍清楚可辨。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "高维俯视者" = 2 } }] }
+failure = { "text" = "敌对观察压住了关键发展，你受到重创，撤离者在交锋中四散。失败留下伤亡与追索，单凭事后改口已无法抹平眼前的代价。", "effects" = [{ "stats" = { "生命" = -48, "灵性" = -11, "失控负荷" = 780 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 11 }] }
+
+[[events.choices]]
+text = "接受高价，欺骗撤离者承诺看顾他们，实际只观察付钱一方的胜利"
+cost = { "spirituality" = 37 }
+risk = "付钱的人催你移开视线，撤离队伍却刚刚抬头求援。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 78 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "sublunary-eye-1-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-1-沉溺"] }]
+success = { "text" = "你的观察为雇主争得胜利，大笔酬金到手。那些离开视野的人渐渐也离开你的关切，祂的意志正借这种便利整理你的整个人格。", "effects" = [{ "stats" = { "沉溺" = 15, "失控负荷" = 700, "人性" = -2, "现金" = 9600 }, "pollution" = { "高维俯视者" = 5 } }] }
+failure = { "text" = "撤离溃败牵动战局，对方天使抓住变化反击。雇主拒付并追责，你身受重创，仍忍不住想把所有失败者都删出自己的观看。", "effects" = [{ "stats" = { "生命" = -60, "灵性" = -12, "失控负荷" = 900, "沉溺" = 5, "人性" = -2, "现金" = -600 }, "pollution" = { "高维俯视者" = 6 }, "heat" = 17 }] }
+
+[[events]]
+id = "sublunary-eye-0-p1"
+action = "定向调查"
+title = "绽放之前的城市"
+text = "短暂的尘世之眼恩赐让世间与命运的变化同时进入视野。一场神性交锋正在逼近人群，你可以让观察改变现实呈现；俯视的畅快却使你想把所有惊慌都变成无声的景色。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 0
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 0, "abilities_all" = ["尘世之眼：0层"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "看见人群与命运的实际变化，以目光改变迫近的毁灭，让这次观看仍由自己的救人意愿决定"
+cost = { "spirituality" = 50 }
+risk = "另一股神性正沿人群的恐惧逼近你的观察。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 85 }
+facts = [{ "tags" = ["借用权柄", "确认自我"], "cluster" = "sublunary-eye-0-p1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-0-践行"] }]
+success = { "text" = "目光所及的现实改变，毁灭的势头在交锋中被扭转。你仍听见活人的喧嚣，把这份具体经历留给恩赐回落后的自己，提供者的意志也随之更深地印入意识。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "高维俯视者" = 2 } }] }
+failure = { "text" = "对手的神性抢先改写了变化，你在权柄交锋中重创，未能保全所有人。熟悉的姓名被俯视感吞没，短暂神性将留下难以消受的代价。", "effects" = [{ "stats" = { "生命" = -46, "灵性" = -12, "失控负荷" = 765 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "以目光威慑整个人群，要求他们用绝对服从换取自己继续注视"
+cost = { "spirituality" = 47 }
+risk = "跪下的人越来越多，抬头时都在等你决定该怎样呼吸。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 79 }
+facts = [{ "tags" = ["威慑"], "cluster" = "sublunary-eye-0-p1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-0-沉溺"] }]
+success = { "text" = "服从让你品味到掌握现实呈现的快意，原本要救的人逐渐成为自己观看的理由。力量中的祂越发鲜明，你的人生被俯视姿态迅速挤占。", "effects" = [{ "stats" = { "沉溺" = 16, "失控负荷" = 760, "人性" = -2 }, "pollution" = { "高维俯视者" = 5 } }] }
+failure = { "text" = "另一股神性利用人群的惊恐冲击你的观察，服从瞬间变成奔逃。你在剧烈反噬中重伤，寂灭的冲动却仍催你继续俯看。", "effects" = [{ "stats" = { "生命" = -59, "灵性" = -13, "失控负荷" = 975, "沉溺" = 5, "人性" = -2 }, "pollution" = { "高维俯视者" = 6 }, "heat" = 9 }] }
+
+[[events]]
+id = "sublunary-eye-0-p2"
+action = "拜访交涉"
+title = "世界安静下来的诱惑"
+text = "敌对神性正在一处人群密集的地方显现。你能够同时见到世间景象与命运的变化，观察与不见的状态都能影响现实；同伴希望你处理迫近的敌意，赐予者的视角却让整个地方都像可一并舍去的画面。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 0
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 0, "abilities_all" = ["尘世之眼：0层"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "把观察集中到正在交锋的目标，改变其现实呈现，并在事后辨认仍活着的同伴"
+cost = { "spirituality" = 51 }
+risk = "敌意与人群的身影相互交错，移开目光时心底浮起异样的安静。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 87 }
+facts = [{ "tags" = ["借用权柄", "确认自我"], "cluster" = "sublunary-eye-0-p2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-0-践行"] }]
+success = { "text" = "观看与寂灭的力量压住了敌意，现实中的人群重新成为可辨的个体。你叫出同伴的名字，确认还有一个人将记得这次短暂的神性。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "高维俯视者" = 2 } }] }
+failure = { "text" = "对手使交错更加剧烈，你的处置未能达成预期，神性反冲撕伤身与灵。人群仓皇失散，未获救者的声音仍留在意识里。", "effects" = [{ "stats" = { "生命" = -49, "灵性" = -12, "失控负荷" = 805 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "借威慑要求同伴服从所有后续安排，以彻底舍去这片景象的姿态逼退争论"
+cost = { "spirituality" = 47 }
+risk = "同伴已经停止反驳，眼里只剩对你移开视线的恐惧。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 81 }
+facts = [{ "tags" = ["威慑"], "cluster" = "sublunary-eye-0-p2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-0-沉溺"] }]
+success = { "text" = "争论被压成沉默，你得到立刻而彻底的顺从。繁盛与寂灭都成了宣示自身的手段，赐予者的冷漠迅速取代熟悉的感情。", "effects" = [{ "stats" = { "沉溺" = 16, "失控负荷" = 760, "人性" = -2 }, "pollution" = { "高维俯视者" = 5 } }] }
+failure = { "text" = "对手趁你的目光停在同伴身上时发动冲击，权柄反噬使你几乎崩溃。同伴撤离你的身边，祂的意志却仍在鼓励你用更大的威压找回控制。", "effects" = [{ "stats" = { "生命" = -62, "灵性" = -13, "失控负荷" = 975, "沉溺" = 5, "人性" = -2 }, "pollution" = { "高维俯视者" = 6 }, "heat" = 13 }] }
+
+[[events]]
+id = "sublunary-eye-0-p3"
+action = "普通旅行"
+title = "留给回落之后的眼睛"
+text = "你感到短暂授予的神性终将结束，远处仍有一股神性力量威胁正在撤离的人。对世间与命运的观看如此宏大，以至于曾经的住处和普通朋友几乎失去分量。"
+category = "实践"
+pathway = "sublunary-eye"
+sequence = 0
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 0, "abilities_all" = ["尘世之眼：0层"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "用仍在的权柄观察撤离走向并改变关键现实，把回落后仍要相见的人记在心中"
+cost = { "spirituality" = 52 }
+risk = "对手开始等待你的力量衰落，撤离的人还没有走出危险范围。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 89 }
+facts = [{ "tags" = ["借用权柄", "确认自我"], "cluster" = "sublunary-eye-0-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-0-践行"] }]
+success = { "text" = "观察改变了撤离最后一段的发展，你让他们跨过险处。你保留了那些将来还要见的面孔，神性中的体验也带着赐予者的污染留待自己承担。", "effects" = [{ "stats" = { "人性" = 1 }, "pollution" = { "高维俯视者" = 2 } }] }
+failure = { "text" = "对手抓住交锋中的空隙击中你，撤离受到阻滞。你重伤退开，知道神性回落后仍要面对伤亡，俯视过世界并未替人生结清后果。", "effects" = [{ "stats" = { "生命" = -52, "灵性" = -12, "失控负荷" = 845 }, "pollution" = { "高维俯视者" = 4 }, "heat" = 11 }] }
+
+[[events.choices]]
+text = "谎称神性将永远留在自己身上，换取追随者的全部供养和承诺"
+cost = { "spirituality" = 47 }
+risk = "有人已为你的许诺交出家底，力量深处却传来开始远离的感觉。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 83 }
+facts = [{ "tags" = ["欺骗"], "cluster" = "sublunary-eye-0-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-0-沉溺"] }]
+success = { "text" = "供养与赞颂迅速聚来，你把短暂的观看写成永恒身份。现实确实回应着目光，自己却越来越愿意成为祂在人间的一面镜子。", "effects" = [{ "stats" = { "沉溺" = 16, "失控负荷" = 760, "人性" = -2, "现金" = 12000 }, "pollution" = { "高维俯视者" = 5 } }] }
+failure = { "text" = "敌对神性冲击揭破你的许诺，追随者在惊恐中四散。你重伤失去供养，回落临近时最难舍弃的竟是已经许给他人的永恒自我。", "effects" = [{ "stats" = { "生命" = -65, "灵性" = -13, "失控负荷" = 975, "沉溺" = 5, "人性" = -2, "现金" = -660 }, "pollution" = { "高维俯视者" = 6 }, "heat" = 17 }] }
+
+# 独立能力运用：发动时引擎先扣能力spirituality_cost，选项内的代价为追加投入。
+
+[[events]]
+id = "sublunary-eye-9-use"
+title = "窖里的闷气"
+text = "领地内一间酒窖忽然封住通风口，搬运工倒在台阶下。你的灵性已接上窖外的空气和湿土，守门人怀疑这是非凡袭击，正提灯找来。"
+category = "行动"
+pathway = "sublunary-eye"
+sequence = 9
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 9, "abilities_all" = ["尘世之眼：9层"] }
+cooldown_days = 1
+
+[[events.choices]]
+text = "借空气与土地的灵性疏通气流，把窖中人拖向台阶"
+cost = {  }
+risk = "灯焰贴着地面忽明忽灭，最下面的人已经不再咳嗽。"
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 43 }
+facts = [{ "tags" = ["救援"], "cluster" = "sublunary-eye-9-use", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["sublunary-eye-9-use-施展"] }]
+success = { "text" = "借来的气流卷开闷滞，湿土松动处露出通风缝。你把人拖上台阶，守门人看见了违背常理的变化，也记住了施法者。", "effects" = [{ "stats" = { "疲劳" = 2 }, "pollution" = { "高维俯视者" = 1 }, "heat" = 3 }] }
+failure = { "text" = "你误判了窖内气流，俯身时吸入闷气，跌落台阶。搬运工被后来的人拖走，你的胸肺和灵性却都受了损伤。", "effects" = [{ "stats" = { "生命" = -12, "灵性" = -4, "失控负荷" = 250 }, "pollution" = { "高维俯视者" = 3 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "压低借力规模，只维持头边的空气，亲自爬下去逐人搬出"
+cost = { "life" = 4 }
+risk = "最下层的台阶湿滑，守门人的灯只能照到一半。"
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 36 }
+facts = [{ "tags" = ["救援"], "cluster" = "sublunary-eye-9-use", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["sublunary-eye-9-use-施展"] }]
+success = { "text" = "微弱的气流贴在你身边，你用肩膀把人逐个背出。额外的伤痛换来更隐蔽的施法，窖里那股阴冷仍在灵性感知中停留。", "effects" = [{ "stats" = { "疲劳" = 3 }, "pollution" = { "高维俯视者" = 1 }, "heat" = 1 }] }
+failure = { "text" = "你在搬第二个人时滑倒，气流随注意偏离。被拉回地面时已经遍体擦伤，守门人开始盘问你为何能在闷气中坚持。", "effects" = [{ "stats" = { "生命" = -16, "灵性" = -4, "失控负荷" = 250 }, "pollution" = { "高维俯视者" = 3 }, "heat" = 13 }] }
+
+[[events]]
+id = "sublunary-eye-8-use"
+title = "账页飞过柜台"
+text = "柜员把可疑账页迅速塞入碎纸堆，身旁的护卫则挪步挡住你的视线。真实感知已经展开，你有机会在纸张消失前看清交易去向，也可以冲过去夺下原件。"
+category = "行动"
+pathway = "sublunary-eye"
+sequence = 8
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 8, "abilities_all" = ["尘世之眼：8层"] }
+cooldown_days = 1
+
+[[events.choices]]
+text = "看清被遮挡的真实细节，再把交易事实当面对质"
+cost = {  }
+risk = "护卫的手停在外套内侧，柜员还在不断挪动纸页。"
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 48 }
+facts = [{ "tags" = ["揭露"], "cluster" = "sublunary-eye-8-use", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["sublunary-eye-8-use-施展"] }]
+success = { "text" = "真实感知捕住了关键细节，你的对质让柜员来不及改口。争议款项得到返还，护卫却把你列成了今后需要盯紧的人。", "effects" = [{ "stats" = { "现金" = 96, "疲劳" = 2 }, "pollution" = { "高维俯视者" = 1 }, "heat" = 3 }] }
+failure = { "text" = "柜员的动作与护卫的干扰打乱判断，你说出的细节没有压住对方。一次近身撞击让你受伤，原件被毁，可疑来访者的描述也已传开。", "effects" = [{ "stats" = { "生命" = -17, "灵性" = -5, "失控负荷" = 320 }, "pollution" = { "高维俯视者" = 3 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "凭增强的速度抢下账页后立刻脱身，付出皮肉代价撞开护卫"
+cost = { "life" = 6 }
+risk = "护卫的肩膀堵住出口，桌上还有一把裁纸刀。"
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 41 }
+facts = [{ "tags" = ["窃取"], "cluster" = "sublunary-eye-8-use", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["sublunary-eye-8-use-施展"] }]
+success = { "text" = "你抢在纸页撕碎前将它夺走，带着撞伤冲出门。账页帮助你追回争议款项，但一路追喊使更多人记住了你的模样。", "effects" = [{ "stats" = { "现金" = 96, "疲劳" = 3 }, "pollution" = { "高维俯视者" = 1 }, "heat" = 7 }] }
+failure = { "text" = "速度把你带到桌边，也把手臂送到刀口旁。账页被血浸坏，护卫夺回原件，你拖着伤口逃出店门。", "effects" = [{ "stats" = { "生命" = -21, "灵性" = -5, "失控负荷" = 320 }, "pollution" = { "高维俯视者" = 3 }, "heat" = 13 }] }
+
+[[events]]
+id = "sublunary-eye-7-use"
+title = "画布上的追犬"
+text = "有人把猎犬放进你藏身的小巷，巷尾只有墙。你铺开一幅尚可补笔的画布，能够让画中的真实产生非凡效果；犬吠已经逼近布料摩擦的声音。"
+category = "行动"
+pathway = "sublunary-eye"
+sequence = 7
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 7, "abilities_all" = ["尘世之眼：7层"] }
+cooldown_days = 1
+
+[[events.choices]]
+text = "画出令猎犬迷乱的色块，让非凡画面扰乱追踪"
+cost = {  }
+risk = "几只猎犬突然一起停鼻嗅闻，像已经找到你的气味。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 53 }
+facts = [{ "tags" = ["布置陷阱"], "cluster" = "sublunary-eye-7-use", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["sublunary-eye-7-use-施展"] }]
+success = { "text" = "色块在画面上流动般交错，猎犬迷乱地撞向两侧，你趁空隙脱身。脑海里仍残留与纸面不相称的鲜明颜色。", "effects" = [{ "stats" = { "疲劳" = 2 }, "pollution" = { "高维俯视者" = 1 }, "heat" = 3 }] }
+failure = { "text" = "犬群在画作发挥作用前扑来，你的手腕被咬伤。非凡色块反过来搅乱视野，逃离时也留下了可供追踪的血。", "effects" = [{ "stats" = { "生命" = -22, "灵性" = -6, "失控负荷" = 390 }, "pollution" = { "高维俯视者" = 3 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "贴近犬群展开画布，把它们引得更近以确保看见画面"
+cost = { "life" = 8 }
+risk = "最前面的犬已经绷紧后腿，扑来的距离只差一步。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 46 }
+facts = [{ "tags" = ["布置陷阱"], "cluster" = "sublunary-eye-7-use", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["sublunary-eye-7-use-施展"] }]
+success = { "text" = "你挨着利齿展开画布，非凡色彩吞没犬群的注意。多付出的血换来了脱身空隙，手上的颤抖却让你很久无法重新拿稳画笔。", "effects" = [{ "stats" = { "疲劳" = 3 }, "pollution" = { "高维俯视者" = 1 }, "heat" = 7 }] }
+failure = { "text" = "近距离的犬扑压倒画布，牙齿先咬住了你。画面的精神影响在惊慌中回涌，醒转时你已经被追踪者搜走身上零钱。", "effects" = [{ "stats" = { "生命" = -26, "灵性" = -6, "失控负荷" = 390, "现金" = -48 }, "pollution" = { "高维俯视者" = 3 }, "heat" = 13 }] }
+
+[[events]]
+id = "sublunary-eye-6-use"
+title = "栅栏后的切口"
+text = "一位被勒索的工人被锁进铁栅栏后，绳结勒得手指发紫。你已经让幻想中的薄刃开始进入现实，劫持者正走回来查看；薄刃可以割绳，也可以先用来威吓。"
+category = "行动"
+pathway = "sublunary-eye"
+sequence = 6
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 6, "abilities_all" = ["尘世之眼：6层"] }
+cooldown_days = 1
+
+[[events.choices]]
+text = "让幻想中的薄刃切开绳结，趁看守未到移走工人"
+cost = {  }
+risk = "绳下的手指已失去血色，门外钥匙正在碰撞。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 58 }
+facts = [{ "tags" = ["救援"], "cluster" = "sublunary-eye-6-use", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["sublunary-eye-6-use-施展"] }]
+success = { "text" = "幻想的刀锋割断绳索，工人沿栅栏旁的空隙逃开。手里的薄刃退回想象时，你仍能感到它与现实相接的陌生触感。", "effects" = [{ "stats" = { "疲劳" = 2 }, "pollution" = { "高维俯视者" = 1 }, "heat" = 3 }] }
+failure = { "text" = "看守回来得太快，你分心之际薄刃偏移，反而伤到自己。搏斗耗尽灵性，工人被拖回，你只能带着暴露的身份逃走。", "effects" = [{ "stats" = { "生命" = -27, "灵性" = -7, "失控负荷" = 460 }, "pollution" = { "高维俯视者" = 3 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "把幻想的刃送到看守眼前，近身迫使他打开栅栏"
+cost = { "life" = 10 }
+risk = "看守衣领里有一道暗光，他显然也携着非凡手段。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 51 }
+facts = [{ "tags" = ["救援", "威慑"], "cluster" = "sublunary-eye-6-use", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["sublunary-eye-6-use-施展"] }]
+success = { "text" = "利刃的显现令看守停顿，你挨过一次反击后逼他开锁。工人脱身，非凡冲突留下的响动也把追查者引来。", "effects" = [{ "stats" = { "疲劳" = 3 }, "pollution" = { "高维俯视者" = 1 }, "heat" = 7 }] }
+failure = { "text" = "看守没有被眼前的刀锋压住，非凡反击打穿了你的防备。幻想中的胜利与真实疼痛混杂，工人仍被扣着，你几乎无法站稳。", "effects" = [{ "stats" = { "生命" = -31, "灵性" = -7, "失控负荷" = 460 }, "pollution" = { "高维俯视者" = 3 }, "heat" = 13 }] }
+
+[[events]]
+id = "sublunary-eye-5-use"
+title = "画内转存"
+text = "一批付过订金的货物被人盯上，交货人请你把它们临时放进画中世界。空白画面上已经出现可存放东西的内景，围在仓外的人却开始查验每个离开者。"
+category = "行动"
+pathway = "sublunary-eye"
+sequence = 5
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 5, "abilities_all" = ["尘世之眼：5层"] }
+cooldown_days = 1
+
+[[events.choices]]
+text = "补完画中存放的空间，趁装卸掩护移入货物"
+cost = {  }
+risk = "门缝外的目光一直跟着画框，像有人知道这里将发生什么。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 63 }
+facts = [{ "tags" = ["谋划"], "cluster" = "sublunary-eye-5-use", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["sublunary-eye-5-use-施展"] }]
+success = { "text" = "货物进入真正的画中内景，仓里留下空出的地面。你完成转存拿到酬劳，带着画离开时仍感到自己的创造被另一种目光衡量。", "effects" = [{ "stats" = { "现金" = 480, "疲劳" = 2 }, "pollution" = { "高维俯视者" = 1 }, "heat" = 3 }] }
+failure = { "text" = "窥探者在转存时出手，货物散落在出入口附近。你被击伤，订金用于赔偿，画中空间的异样感又给心灵添了一层污染。", "effects" = [{ "stats" = { "生命" = -32, "灵性" = -8, "失控负荷" = 530, "现金" = -180 }, "pollution" = { "高维俯视者" = 3 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "让搬运者先行，自己带着画架从正门吸引搜查，为他们争取搬入的时间"
+cost = { "life" = 12 }
+risk = "仓门外的搜查者已准备扣押第一个走出去的人。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 56 }
+facts = [{ "tags" = ["谋划"], "cluster" = "sublunary-eye-5-use", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["sublunary-eye-5-use-施展"] }]
+success = { "text" = "你挨着搜查者的推搡撑住画架，搬运者完成转存。货物得以保全，酬劳到手，明面上的身份却从此与这幅画绑在一起。", "effects" = [{ "stats" = { "现金" = 480, "疲劳" = 3 }, "pollution" = { "高维俯视者" = 1 }, "heat" = 7 }] }
+failure = { "text" = "搜查者认出了转存的关键，夺画的冲击使你重伤。货物被扣，先前的订金赔了出去，画内的空景仍不断浮现在闭眼之后。", "effects" = [{ "stats" = { "生命" = -36, "灵性" = -8, "失控负荷" = 530, "现金" = -180 }, "pollution" = { "高维俯视者" = 3 }, "heat" = 13 }] }
+
+[[events]]
+id = "sublunary-eye-4-use"
+title = "封锁内的取证"
+text = "一名圣者把有污染的记录锁在彼此隔开的房间里，正在销毁证据。你的存在已从另一维度与屋内接触，能够沿不同关系抵达记录所在之处；对手也开始寻找这位异度来客。"
+category = "行动"
+pathway = "sublunary-eye"
+sequence = 4
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 4, "abilities_all" = ["尘世之眼：4层"] }
+cooldown_days = 1
+
+[[events.choices]]
+text = "深入维度接触，从封锁之外的方向接近并取出记录"
+cost = {  }
+risk = "被封住的房间同时传来翻页声，显然有人正在等待你。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 68 }
+facts = [{ "tags" = ["调查"], "cluster" = "sublunary-eye-4-use", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["sublunary-eye-4-use-施展"] }]
+success = { "text" = "你以异度来客的方式抵达记录旁，带走尚未被毁的部分。收件人支付酬劳，污染的字形却在自己的灵上留下沉重触感。", "effects" = [{ "stats" = { "现金" = 720, "疲劳" = 2 }, "pollution" = { "高维俯视者" = 1, "危险文字" = 1 }, "heat" = 3 }] }
+failure = { "text" = "敌对圣者找到了接触方向，攻击在你出现时落下。你重伤失去记录，文字污染又随着一瞬接触侵入意识。", "effects" = [{ "stats" = { "生命" = -37, "灵性" = -9, "失控负荷" = 600 }, "pollution" = { "高维俯视者" = 2, "危险文字" = 3 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "故意从对手看得见的位置显现，承受第一击后改变维度接触方向夺取记录"
+cost = { "life" = 16 }
+risk = "对手手边的神性力量已经凝聚，显现就会迎上它。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 61 }
+facts = [{ "tags" = ["调查"], "cluster" = "sublunary-eye-4-use", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["sublunary-eye-4-use-施展"] }]
+success = { "text" = "第一击带来真实伤口，你随即从另一种维度关系里接近目标。记录终于到手，交付的酬劳抵不过那种被追到异处的寒意。", "effects" = [{ "stats" = { "现金" = 720, "疲劳" = 3 }, "pollution" = { "高维俯视者" = 1, "危险文字" = 1 }, "heat" = 7 }] }
+failure = { "text" = "对手的攻击跟上变化，你在两次接触之间遭到夹击。记录在眼前毁去，身体与灵都受重创，污染仍循记忆咬住你。", "effects" = [{ "stats" = { "生命" = -41, "灵性" = -9, "失控负荷" = 600 }, "pollution" = { "高维俯视者" = 2, "危险文字" = 3 }, "heat" = 13 }] }
+
+[[events]]
+id = "sublunary-eye-3-use"
+title = "停转的螺旋桨"
+text = "一艘船的动力在险流中突然停下，暗处的敌对圣者正把事故推向沉没。你的手已触及能够改变现实的弦，轮机工恳求你争出维修时间，船长则急着让船立刻重新推进。"
+category = "行动"
+pathway = "sublunary-eye"
+sequence = 3
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 3, "abilities_all" = ["尘世之眼：3层"] }
+cooldown_days = 2
+
+[[events.choices]]
+text = "拨奏与停转相连的弦，让现实变化给轮机工留下修复间隙"
+cost = {  }
+risk = "停转的轴仍传来不合节奏的震动，对手的力量藏在其中。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 73 }
+facts = [{ "tags" = ["守护"], "cluster" = "sublunary-eye-3-use", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-3-use-施展"] }]
+success = { "text" = "拨弦令机械与水流之间的局面改变，轮机工终于赶在沉船前排除故障。船只脱险支付报酬，你的灵性却像刚承受过一段猛烈独奏。", "effects" = [{ "stats" = { "现金" = 960, "疲劳" = 2 }, "pollution" = { "高维俯视者" = 2 }, "heat" = 3 }] }
+failure = { "text" = "暗处的圣者扯动局势，现实反震把你击倒在甲板。维修被迫中断，酬劳变成损失，灵上还在重复那段失衡的节奏。", "effects" = [{ "stats" = { "生命" = -42, "灵性" = -10, "失控负荷" = 670, "现金" = -240 }, "pollution" = { "高维俯视者" = 5 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "贴近正在反震的轴系拨弦，用身躯承受冲击来争取直接改变停转状态"
+cost = { "life" = 20 }
+risk = "轴上的金属正在扭曲，靠近就会迎上碎片。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 66 }
+facts = [{ "tags" = ["守护"], "cluster" = "sublunary-eye-3-use", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-3-use-施展"] }]
+success = { "text" = "你带着穿刺伤拨下关键一弦，推进的局面被直接改变。船冲出险流，酬劳到手，持续疼痛提醒你这次变奏发生在真实身体旁。", "effects" = [{ "stats" = { "现金" = 960, "疲劳" = 3 }, "pollution" = { "高维俯视者" = 2 }, "heat" = 7 }] }
+failure = { "text" = "碎片和神性反击同时击中，未完成的拨奏把冲击送回自身。船只受损，赔付吞掉报酬，你耳中的余音像另一个人在继续演奏。", "effects" = [{ "stats" = { "生命" = -46, "灵性" = -10, "失控负荷" = 670, "现金" = -240 }, "pollution" = { "高维俯视者" = 5 }, "heat" = 13 }] }
+
+[[events]]
+id = "sublunary-eye-2-use"
+title = "盒中另一个方向"
+text = "一只普通外盒封着受污染的遗留物，打开它的人会暴露给追踪者。你已经升到能从另一维度接触盒内的状态，目标是替委托人取出与追索相关的那一部分，交锋的另一端是一位天使。"
+category = "行动"
+pathway = "sublunary-eye"
+sequence = 2
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 2, "abilities_all" = ["尘世之眼：2层"] }
+cooldown_days = 2
+
+[[events.choices]]
+text = "利用高维与低维的不同关系接触盒内，分出追索依托后降回现实"
+cost = {  }
+risk = "盒盖没有动，封蜡上的影子却已朝你转来。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 78 }
+facts = [{ "tags" = ["借用权柄"], "cluster" = "sublunary-eye-2-use", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-2-use-施展"] }]
+success = { "text" = "你从封闭之外的方向接触并分离了目标，降维后把处理结果交给委托人。报酬到账，高维观察中留下的冷漠也在意识里沉淀。", "effects" = [{ "stats" = { "现金" = 1440, "疲劳" = 2 }, "pollution" = { "高维俯视者" = 2 }, "heat" = 3 }] }
+failure = { "text" = "对手循接触反击，盒内污染与神性冲击同时攀上你。你重伤降回，委托失败，灵与记忆仍在错认自己所在的维度。", "effects" = [{ "stats" = { "生命" = -47, "灵性" = -11, "失控负荷" = 740 }, "pollution" = { "高维俯视者" = 2, "遗留物污染" = 4 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "用自己的显现引开追索，再从另一维度接触目标，付出直接承受攻击的代价"
+cost = { "life" = 24 }
+risk = "追索的影子正等着一个可以落下的实体。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 71 }
+facts = [{ "tags" = ["借用权柄"], "cluster" = "sublunary-eye-2-use", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-2-use-施展"] }]
+success = { "text" = "你以一处受创的显现吸引攻击，随即从另一维度完成分离。报酬换来了高昂的伤痛，返回时你必须重新认清身体的位置。", "effects" = [{ "stats" = { "现金" = 1440, "疲劳" = 3 }, "pollution" = { "高维俯视者" = 2 }, "heat" = 7 }] }
+failure = { "text" = "天使看穿了引诱，攻击随维度变化跟进。你几乎被打散，外盒也落到对方手中，失去报酬的同时留下了更深的污染联系。", "effects" = [{ "stats" = { "生命" = -51, "灵性" = -11, "失控负荷" = 740 }, "pollution" = { "高维俯视者" = 2, "遗留物污染" = 4 }, "heat" = 13 }] }
+
+[[events]]
+id = "sublunary-eye-1-use"
+title = "落槌的方向"
+text = "一场秘密拍卖即将决定一份真实记录落到谁手中。另一位天使正操纵竞价，你已经开始观察各方的发展与最终归属，委托人请你让记录留到能公开它的人手里。"
+category = "行动"
+pathway = "sublunary-eye"
+sequence = 1
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 1, "abilities_all" = ["尘世之眼：1层"] }
+cooldown_days = 2
+
+[[events.choices]]
+text = "选择使竞价走向公开者的观察方式，直接干预拍卖的发展"
+cost = {  }
+risk = "主持人的每次停顿都与暗处的目光同时发生。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 83 }
+facts = [{ "tags" = ["借用权柄"], "cluster" = "sublunary-eye-1-use", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-1-use-施展"] }]
+success = { "text" = "你的观察使数次关键选择接连改变，记录最终落到公开者手里。委托人兑现酬劳，暗处的天使也记住了这道决定归属的目光。", "effects" = [{ "stats" = { "现金" = 1920, "疲劳" = 2 }, "pollution" = { "高维俯视者" = 2 }, "heat" = 3 }] }
+failure = { "text" = "对手的干预抢占了关键结果，记录被敌方买走。你在神性交锋中受创，竞价人又把突然变化的责任推向你。", "effects" = [{ "stats" = { "生命" = -52, "灵性" = -12, "失控负荷" = 810 }, "pollution" = { "高维俯视者" = 5 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "现身成为对手的关注目标，承受冲击后把观察集中到最后落槌的结果"
+cost = { "life" = 28 }
+risk = "拍卖厅的几道出口已被封住，对手正等待你承认介入。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 76 }
+facts = [{ "tags" = ["借用权柄"], "cluster" = "sublunary-eye-1-use", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-1-use-施展"] }]
+success = { "text" = "你受创现身，却以观察关键地改变最后的归属。记录交到委托人手里，酬劳随之取得，身份也暴露在那些争夺者眼前。", "effects" = [{ "stats" = { "现金" = 1920, "疲劳" = 3 }, "pollution" = { "高维俯视者" = 2 }, "heat" = 7 }] }
+failure = { "text" = "对手的力量压住你的注视，落槌结果仍偏向敌方。你身受重创，又因公开介入遭到追索，未兑现的酬劳已无人愿谈。", "effects" = [{ "stats" = { "生命" = -56, "灵性" = -12, "失控负荷" = 810 }, "pollution" = { "高维俯视者" = 5 }, "heat" = 13 }] }
+
+[[events]]
+id = "sublunary-eye-0-use"
+title = "海面上将要成形的事物"
+text = "短暂神性让海面与其命运变化同时展现，一股敌对神性正将灾难推向航船。你已把这里纳入观看，能让观察与不见的状态改变现实呈现，船上的人尚不知道谁在注视。"
+category = "行动"
+pathway = "sublunary-eye"
+sequence = 0
+condition = { "boons" = ["sublunary-eye"], "boon_level_at_most" = 0, "abilities_all" = ["尘世之眼：0层"] }
+cooldown_days = 2
+
+[[events.choices]]
+text = "把目光指向正在成形的灾难，以现实呈现的改变截断威胁"
+cost = {  }
+risk = "海面上的形状还未固定，另一道神性意志已朝你的注视回应。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 88 }
+facts = [{ "tags" = ["守护"], "cluster" = "sublunary-eye-0-use", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-0-use-施展"] }]
+success = { "text" = "观看改变了海面的现实，那正在成形的威胁在交锋中消去。航船驶过重新展开的水面，你却清楚感到祂的意志也随这次观看深入。", "effects" = [{ "stats" = { "疲劳" = 2 }, "pollution" = { "高维俯视者" = 2 }, "heat" = 3 }] }
+failure = { "text" = "敌对神性抢先完成冲击，你的处置未能保全航船。权柄反噬撕裂身与灵，灾难和幸存者的恐惧一起留在短暂神性之中。", "effects" = [{ "stats" = { "生命" = -57, "灵性" = -13, "失控负荷" = 880 }, "pollution" = { "高维俯视者" = 5 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "将自身显现置于神性交锋前沿，承受冲击后再以目光处置海面的呈现"
+cost = { "life" = 32 }
+risk = "敌意已经聚成可以落向你的力量，前方海水正被它压低。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 81 }
+facts = [{ "tags" = ["守护"], "cluster" = "sublunary-eye-0-use", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["sublunary-eye-0-use-施展"] }]
+success = { "text" = "你以受创的显现承住冲击，目光改变了迫近航船的现实。船只离开险处，神性终将回落，疼痛与祂的污染却已成为自己的经历。", "effects" = [{ "stats" = { "疲劳" = 3 }, "pollution" = { "高维俯视者" = 2 }, "heat" = 7 }] }
+failure = { "text" = "对手沿显现击穿防备，目光中的现实在交锋里剧烈变化。你受到近乎崩溃的重创，海面的灾难继续，回落后的自己将面对全部余波。", "effects" = [{ "stats" = { "生命" = -61, "灵性" = -13, "失控负荷" = 880 }, "pollution" = { "高维俯视者" = 5 }, "heat" = 13 }] }
+
+# 入口依据：设计第九篇、faction-hostel及《宿命之环》第459章；1358年9月特里尔出现旅舍。
+# 尊名据作者高维俯视者帖及原著资料；具体接触遭遇为玩法事件。
+# 失败与放弃不设置完成标记，按冷却再次出现。
+
+[[events]]
+id = "sublunary-eye-entry"
+title = "旅舍来客留下的视框"
+text = "特里尔一场小型画作交易散场后，一名自称来自旅舍的人请你再看一眼画框。他说纸面以外还有别的世界，普通人也能通过祈祷获得力量，愿意以介绍费换取那份尊名与祈求方向。门外的巡查者正在询问谁组织了今夜的交易。"
+category = "机遇"
+condition = { "locations" = ["trier"], "date_from" = "1358-09-01", "heat_max" = 45, "flags_none" = ["sublunary-eye-已识尊名"] }
+weight = 14
+cooldown_days = 14
+
+[[events.choices]]
+text = "支付介绍费，在巡查靠近前问清尊名和萨满的祈求方向"
+cost = { "cash" = 48 }
+risk = "接触者的指甲沾着颜料，门外的人却正在记下每一张脸。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 38 }
+success = { "text" = "你听完整个指向：维度之主，俯视尘世的眼睛，一切幻想的源头，画中世界的造物主。接触者讲明萨满来自向高维俯视者祈求的恩赐，交给你继续了解祈祷的规程线索；你也意识到那些力量带着祂的意志。", "effects" = [{ "knowledge" = { "sublunary-eye-9" = "完整未鉴定" }, "set_flags" = ["sublunary-eye-已识尊名"], "faction_trust" = { "faction-hostel" = 5 }, "heat" = 3 }] }
+failure = { "text" = "对方把追问当成刺探，借人群推搡将你赶到街上。介绍费被扣下，你还没听全祈求指向就被巡查者盘问，手臂在争执中受了伤。", "effects" = [{ "stats" = { "生命" = -8 }, "heat" = 8, "faction_trust" = { "faction-hostel" = -3 } }] }
+
+[[events.choices]]
+text = "付更高的价钱，向同场中间人私下购买完整转述"
+cost = { "cash" = 120 }
+risk = "中间人要记下你的住址，称以后还有更深入的消息。"
+success = { "text" = "中间人完整转述了高维俯视者的四段尊名，并给出祈求萨满层力量的规程。你在私下得到接触方向，钱却买不回他已经记住的住址；更深层力量的许诺开始让你心动。", "effects" = [{ "knowledge" = { "sublunary-eye-9" = "完整未鉴定" }, "set_flags" = ["sublunary-eye-已识尊名"], "heat" = 2, "stats" = { "沉溺" = 1 } }] }
+
+[[events.choices]]
+text = "接下搬画的零工，跟货车离开这场交易"
+risk = "接触者已转向另一个询问者，今夜的谈话即将结束。"
+success = { "text" = "你把画装上车换到几枚钱，任那份祈求方向留在屋里。巡查者放行货车时仍多看了你一眼，今夜只能带着疑问和酸痛的肩膀回去。", "effects" = [{ "stats" = { "现金" = 16, "疲劳" = 5 } }] }
+
+# 第二入口：作者原帖列出的其余信奉组织（幻想协会等）成立年代与驻地原著未载，此处只在文本中出现名称；
+# 时间下界与吞尾者入口一致取1352年后，接触场景为玩法事件。
+
+[[events]]
+id = "sublunary-eye-entry-rumor"
+title = "画框背面的四句话"
+text = "黑市一角，一名旧画商低价兜售几幅来路不明的画。他压低声音说，自己曾替一个自称“幻想协会”的团体装裱，这些画框背面都用铅笔写着同样的四句话；据说念着它们祈祷的人，会被纸面以外的东西看见。翻过一幅画时，你确实觉得画中的街景比刚才多出了一条巷子。"
+category = "机遇"
+condition = { "date_from" = "1352-01-01", "heat_max" = 45, "flags_none" = ["sublunary-eye-已识尊名"], "none_of" = [{ "boons" = ["sublunary-eye"] }] }
+weight = 8
+cooldown_days = 30
+
+[[events.choices]]
+text = "买下一幅画，回去后拆开画框，抄下背面的四句话与旁注"
+cost = { "cash" = 36 }
+risk = "画中那条多出来的巷子，在你移开视线后仍留在余光里。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 40 }
+success = { "text" = "铅笔字迹完整：维度之主，俯视尘世的眼睛，一切幻想的源头，画中世界的造物主。旁注写着向祂祈求萨满之力的方向。抄完最后一个字时，你听见画里有人轻轻合上了一扇门。", "effects" = [{ "knowledge" = { "sublunary-eye-9" = "完整未鉴定" }, "set_flags" = ["sublunary-eye-已识尊名"], "pollution" = { "高维俯视者" = 2 }, "stats" = { "失控负荷" = 120 } }] }
+failure = { "text" = "你盯着那条巷子太久，画面在眼前一层层展开，等回过神时鼻血已经滴在画纸上。字迹被血晕开，只剩残缺的半句；之后几夜，你总梦见自己在那条巷子里找不到出口。", "effects" = [{ "stats" = { "生命" = -8, "灵性" = -6, "失控负荷" = 260 }, "pollution" = { "高维俯视者" = 3 } }] }
+
+[[events.choices]]
+text = "把画商和这批画的去向卖给追查非凡案件的巡查者"
+risk = "画商的目光停在你脸上，似乎已经记住了这个顾客。"
+success = { "text" = "巡查者付了一笔线报钱，带走了画商和画。你没有碰那四句话，这条门路也就此断在官方手里；几天后，有人在你门缝里塞进一张只画了一只眼睛的纸。", "effects" = [{ "stats" = { "现金" = 40 }, "heat" = -4, "pollution" = { "高维俯视者" = 1 } }] }
+
+[[events.choices]]
+text = "不碰来路不明的画，转身去做今天还没做完的活"
+risk = "画商已经开始收摊，下次未必还能在这里遇到他。"
+success = { "text" = "你离开黑市，把那条多出来的巷子留在身后。今天的工钱照常到手，那四句话却再没机会读到。", "effects" = [{ "stats" = { "现金" = 12, "疲劳" = 2 } }] }
+
+# 撤回据《宿命之环》第36—37、875章及设计第十八篇。
+# 以下两次背离发生在相隔十四日的遭遇中，记录玩家持续阻断组织行动的选择。
+# 组织要求、报酬与这次撤回的具体场景属于玩法；间隔为事件节奏。
+
+[[events]]
+id = "sublunary-eye-defiance"
+title = "献给画面的来客"
+text = "旅舍的接触者请你把几名毫不知情的普通人带去观看一幅有非凡效果的画，并答应丰厚介绍费。你听见受邀者还在讨论茶点，力量中的意志却让你越来越容易把他们看成将要进入画面的轮廓。你也掌握了足以让追查者找到聚会的具体线索。"
+category = "危险"
+condition = { "locations" = ["trier"], "date_from" = "1358-09-01", "boons" = ["sublunary-eye"], "abilities_all" = ["尘世之眼：9层"], "flags_none" = ["sublunary-eye-第一次背离", "sublunary-eye-持续背离"] }
+cooldown_days = 21
+
+[[events.choices]]
+text = "收取介绍费，把普通人带去观看而隐瞒非凡风险"
+risk = "接触者要求你关好门，其中一名受邀者还带着孩子。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "sublunary-eye-defiance", "contexts" = ["sublunary-eye-组织引介"] }]
+success = { "text" = "介绍费落袋，你替接触者关好门。画前的人渐渐安静下来，你把他们的信任当成事情进展顺利的证明，祂的视角又近了一分。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 220, "沉溺" = 8, "人性" = -2 }, "pollution" = { "高维俯视者" = 3 }, "faction_trust" = { "faction-hostel" = 6 } }] }
+
+[[events.choices]]
+text = "出钱送走受邀者，并向追查者交出聚会位置"
+cost = { "cash" = 96 }
+risk = "接触者在门边等你回报人数，街角的追查者也会盘问消息来源。"
+success = { "text" = "你把人送上车，将聚会的真实位置交给追查者。危险的观看被打断，旅舍记住了这次背离，自己的住处也进入盘问范围；你决定继续承担阻止它的后果。", "effects" = [{ "stats" = { "人性" = 1 }, "set_flags" = ["sublunary-eye-第一次背离"], "heat" = 12, "faction_trust" = { "faction-hostel" = -20 }, "schedule_event" = "sublunary-eye-defiance-again", "schedule_delay" = 14 }] }
+
+[[events]]
+id = "sublunary-eye-defiance-again"
+title = "十四日后的邀请"
+text = "十四日里，你继续帮助上次的受邀者避开接触。旅舍再次找到你，提出更高的报酬，要你把下一批人带进相同危险；力量中的意志越来越难与自己的想法分开。你已拿到下一场聚会的线索，可以恢复合作，也可以再次把它截断。"
+category = "链"
+condition = { "boons" = ["sublunary-eye"], "abilities_all" = ["尘世之眼：9层"], "flags_all" = ["sublunary-eye-第一次背离"], "flags_none" = ["sublunary-eye-持续背离"] }
+cooldown_days = 14
+
+[[events.choices]]
+text = "接受加价，重新带人去看画，换回组织的接纳"
+risk = "接触者已为新来者准备座位，承诺付钱的手始终压在门锁上。"
+success = { "text" = "你以更多来客换到更高报酬，旅舍暂时收起追责。先前的反抗逐渐被你解释成不懂力量的幼稚，赐予者的意志借这次自我说服深入。", "effects" = [{ "clear_flags" = ["sublunary-eye-第一次背离"], "stats" = { "现金" = 960, "沉溺" = 12, "人性" = -3, "失控负荷" = 300 }, "pollution" = { "高维俯视者" = 5 }, "faction_trust" = { "faction-hostel" = 10 } }] }
+
+[[events.choices]]
+text = "公开下一场聚会的线索，继续阻断这次安排"
+risk = "近来借用力量时，那种回应你的感觉正变得疏远。"
+success = { "text" = "第二次聚会也被你的揭露打断，你的行踪随线索一并暴露。持续的背离终于招来力量彼端的反应，熟悉的恩赐开始从感知中远去。", "effects" = [{ "set_flags" = ["sublunary-eye-持续背离"], "heat" = 18, "faction_trust" = { "faction-hostel" = -30 }, "stats" = { "失控负荷" = 300 }, "schedule_event" = "sublunary-eye-revocation", "schedule_delay" = 1 }] }
+
+[[events]]
+id = "sublunary-eye-revocation"
+title = "目光从你身上离开"
+text = "持续阻断安排之后，恩赐所携带的意志骤然收拢。你感觉到高维俯视者正在收回自己的力量，熟练的动作与过去的祈祷都失去了回应。旅舍的追索仍在，身体和精神里留下的趋同也仍由你承担。"
+category = "强制"
+condition = { "boons" = ["sublunary-eye"], "abilities_all" = ["尘世之眼：9层"], "flags_all" = ["sublunary-eye-持续背离"] }
+cooldown_days = 0
+max_times = 3
+
+[[events.choices]]
+text = "付钱转移住处，在尚可依靠的人身边承受撤回"
+cost = { "cash" = 240 }
+risk = "旧住处外已经出现熟悉的接触者，你却再借不到曾有的力量。"
+success = { "text" = "恩赐被收走，你靠预付的车费和住处避过追踪。熟人在门口叫出你的名字，你带着撤回时的疼痛应声，脑中仍残留那种从高处看他的习惯。", "effects" = [{ "revoke_boons" = ["sublunary-eye"], "clear_flags" = ["sublunary-eye-第一次背离", "sublunary-eye-持续背离"], "stats" = { "生命" = -12, "灵性" = -8, "失控负荷" = 300 }, "heat" = -6 }] }
+
+[[events.choices]]
+text = "带着随身财物立即逃离，靠原有身手闯过追踪"
+risk = "两名追踪者堵在巷口，常走的侧门今天也锁上了。"
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 56 }
+success = { "text" = "力量退去时你忍住本能的呼唤，翻过矮墙混入人群。财物保住了，恩赐已被完整收回，曾经的俯视感还要在此后每一天慢慢辨认。", "effects" = [{ "revoke_boons" = ["sublunary-eye"], "clear_flags" = ["sublunary-eye-第一次背离", "sublunary-eye-持续背离"], "stats" = { "生命" = -10, "失控负荷" = 380 }, "heat" = 8 }] }
+failure = { "text" = "你伸手借取已经离去的力量，片刻停顿给了追踪者机会。重击把你打倒，你留下钱袋才逃出巷子；恩赐被收回，伤口与人格偏移一并留下。", "effects" = [{ "revoke_boons" = ["sublunary-eye"], "clear_flags" = ["sublunary-eye-第一次背离", "sublunary-eye-持续背离"], "stats" = { "生命" = -38, "现金" = -120, "灵性" = -12, "失控负荷" = 650 }, "heat" = 16 }] }
+
+
