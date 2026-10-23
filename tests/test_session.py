@@ -16,6 +16,7 @@ from schemas.character_parts import Potion
 from schemas.conditions import Condition
 from schemas.config import GameConfig
 from schemas.events import Choice, Event, EventCategory, Outcome
+from schemas.materials import Material, MaterialRole
 from schemas.stats import Attribute
 from schemas.world_state import RunState
 from tests.fixtures import minimal_content
@@ -155,3 +156,23 @@ def test_forced_event_fires_once_within_its_date_window() -> None:
             session.start(_option(session, ActionId.REST), days=7)
     assert len(seen) == 1
     assert start + 2 <= seen[0] < start + 9
+
+
+def test_untradable_items_cannot_be_sold() -> None:
+    bundle = minimal_content.build()
+    unique = Material(
+        id="unique",
+        name="唯一性",
+        role=MaterialRole.MAIN,
+        description="不可交易",
+        tradable=False,
+    )
+    bundle = replace(bundle, materials=(*bundle.materials, unique))
+    config = TypedTomlReader().load_file(CONFIG, GameConfig)
+    engine = Engine.build(ContentLibrary([bundle]), config)
+    run = LifeFactory(engine).create(_setup())
+    run.character.items["unique"] = 1
+    cash = run.character.cash
+    engine.market.sell(run, "unique")
+    assert run.character.items["unique"] == 1
+    assert run.character.cash == cash

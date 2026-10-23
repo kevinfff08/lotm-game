@@ -266,8 +266,9 @@ class MarketScreen(ModalScreen[None]):
                 Option(f"买入 {offer.name}  {offer.price}便士", id=f"buy{i}")
             )
         for item in run.character.items:
-            name = engine.content.materials[item].name
-            menu.add_option(Option(f"卖出 {name}", id=f"sell:{item}"))
+            material = engine.content.materials[item]
+            if material.tradable:
+                menu.add_option(Option(f"卖出 {material.name}", id=f"sell:{item}"))
         if not menu.option_count:
             menu.add_option(Option("今天没有可做的交易", disabled=True))
 

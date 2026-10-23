@@ -112,6 +112,8 @@ class Market:
         if character.items.get(material_id, 0) <= 0:
             return ["你没有这件东西"]
         material = self._content.materials[material_id]
+        if not material.tradable:
+            return [f"{material.name}无法在黑市出手"]
         price = int(self.price(material) * self._config.economy.buyback_ratio)
         character.items[material_id] -= 1
         if character.items[material_id] == 0:
