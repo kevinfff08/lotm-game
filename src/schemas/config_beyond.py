@@ -30,6 +30,7 @@ class AscensionConfig:
     sefirah_anchor_line: int
     sefirah_anchor_factor: int
     sefirah_success_load: int
+    sefirah_contact_sequence: int
     inherit_extra: int
     rescue_life_divisor: int
     apotheosis_credential: str

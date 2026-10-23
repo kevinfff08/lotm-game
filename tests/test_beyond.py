@@ -12,12 +12,18 @@ from engine.session import GameSession, Phase
 from foundation.typed_toml import TypedTomlReader
 from schemas.behavior import BehaviorFact, FactResult
 from schemas.beyond import Sefirah
-from schemas.character_parts import BOON_REVOKED, BoonContract, FormulaStage
+from schemas.character_parts import (
+    BOON_REVOKED,
+    Absorbed,
+    BoonContract,
+    FormulaStage,
+    Potion,
+)
 from schemas.config import GameConfig
 from schemas.effects import Effect
 from schemas.materials import Formula, FormulaKind, Material, MaterialRole
 from schemas.pathways import PathwayKind
-from schemas.projects import Stage, StageRisk
+from schemas.projects import ProjectCategory, ProjectTemplate, Stage, StageRisk
 from schemas.stats import Attribute
 from schemas.world_state import RunState
 from tests.fixtures import minimal_content
@@ -25,6 +31,7 @@ from tests.fixtures import minimal_content
 CONFIG = Path(__file__).resolve().parent.parent / "configs" / "default.toml"
 BOON = "aeon"
 PROVIDER = "宿命之环"
+CONTEST = "contest-castle"
 
 
 def _engine() -> Engine:
@@ -77,6 +84,14 @@ def _engine() -> Engine:
         holder="天尊遗留",
         will=70,
         group="mystery",
+        contest_project=CONTEST,
+    )
+    contest = ProjectTemplate(
+        id=CONTEST,
+        name="登上灰雾",
+        category=ProjectCategory.SEFIRAH,
+        description="争夺源质",
+        stages=(Stage(name="接触", days=1),),
     )
     bundle = replace(
         bundle,
@@ -85,6 +100,7 @@ def _engine() -> Engine:
         materials=(*bundle.materials, offering),
         formulas=(*bundle.formulas, *grants),
         sefirot=(sefirah,),
+        projects=(*bundle.projects, contest),
     )
     config = TypedTomlReader().load_file(CONFIG, GameConfig)
     return Engine.build(ContentLibrary([bundle]), config)
@@ -220,3 +236,21 @@ def test_grant_action_offered_when_procedure_known() -> None:
     session.run.character.formulas[f"{BOON}-9"] = FormulaStage.VERIFIED
     grants = [o for o in session.actions() if o.action is ActionId.GRANT]
     assert grants and not grants[0].reasons
+
+
+def test_true_god_discovers_group_sefirah_contest() -> None:
+    engine = _engine()
+    prefix = engine.config.advancement.throne_credential_prefix
+    for seed in range(200):
+        run = _run(engine)
+        run.seed = seed
+        character = run.character
+        character.pathway, character.sequence = "seer", 1
+        character.absorbed.append(Absorbed("seer", 1))
+        character.credentials.add(f"{prefix}seer")
+        potion = Potion(formula="f0", pathway="seer", sequence=0, brewed_day=0)
+        character.potions.append(potion)
+        if engine.advancement.drink(run, potion).success:
+            assert CONTEST in character.projects
+            return
+    raise AssertionError("成神服药应当有成功的种子")
