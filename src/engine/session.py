@@ -241,6 +241,9 @@ class GameSession:
         plan.context = DayContext()
         for event in engine.director.due_scheduled(run):
             self._queue.append(event.id)
+        for event in engine.director.due_forced(run):
+            if event.id not in self._queue:
+                self._queue.append(event.id)
         notes, event_id = self._act(plan)
         report.notes += notes
         if event_id is not None:
