@@ -76,7 +76,7 @@ class BatchSimulator:
             stats.endings[run.ending or "未终结"] += 1
             stats.causes[run.death_cause or "无"] += 1
             stats.years += self._engine.calendar.full_years(
-                self._engine.calendar.start_day, run.world.day
+                run.world.origin_day, run.world.day
             )
             stats.steps += steps
         return stats

@@ -25,6 +25,11 @@ DEFAULT_AGE = 24
 SEED_BITS = 31
 
 
+def _date_label(iso: str) -> str:
+    year, month, day = (int(part) for part in iso.split("-"))
+    return f"开局：{year}年{month}月{day}日"
+
+
 class TitleScreen(Screen[None]):
     """标题屏幕。"""
 
@@ -82,6 +87,12 @@ class NewLifeScreen(Screen[None]):
         with VerticalScroll(classes="dialog"):
             yield Static("新人生", classes="title")
             yield Input(placeholder="姓名", id="name")
+            yield Select(
+                [(_date_label(d), d) for d in cfg.start_dates],
+                value=cfg.start_date,
+                allow_blank=False,
+                id="start",
+            )
             yield Input(value=str(DEFAULT_AGE), placeholder="年龄", id="age")
             yield Select(
                 [
@@ -151,6 +162,7 @@ class NewLifeScreen(Screen[None]):
         background = self.query_one("#background", Select).value
         city = self.query_one("#city", Select).value
         age_text = self.query_one("#age", Input).value
+        start = self.query_one("#start", Select).value
         setup = LifeSetup(
             name=self.query_one("#name", Input).value,
             background=background if isinstance(background, str) else "",
@@ -160,6 +172,7 @@ class NewLifeScreen(Screen[None]):
             intent=intent if isinstance(intent, str) else None,
             commitment=self.query_one("#commitment", Input).value,
             seed=secrets.randbits(SEED_BITS),
+            start_date=start if isinstance(start, str) else "",
         )
         factory = LifeFactory(self._ctx.engine)
         problems = factory.problems(setup)

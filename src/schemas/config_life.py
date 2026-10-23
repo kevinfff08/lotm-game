@@ -8,6 +8,7 @@ class StartConfig:
     """开局参数。"""
 
     start_date: str
+    start_dates: tuple[str, ...]
     age_min: int
     age_max: int
     attribute_base: int

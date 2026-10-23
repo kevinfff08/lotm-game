@@ -45,6 +45,7 @@ class WorldState:
     """世界状态。reserves 的键为"途径:序列"，holders 记录高阶具名持有。"""
 
     day: int
+    origin_day: int = 0
     reserves: dict[str, int] = field(default_factory=dict)
     holders: dict[str, list[str]] = field(default_factory=dict)
     regions: dict[str, RegionState] = field(default_factory=dict)

@@ -68,8 +68,21 @@ class Faction:
 
 
 @dataclass(frozen=True, slots=True)
+class NpcEra:
+    """人物自某日起的原著状态；留空的字段沿用此前状态。"""
+
+    date_from: str
+    location: str | None = None
+    description: str | None = None
+    pathway: str | None = None
+    sequence: int | None = None
+    faction: str | None = None
+    absent: bool = False
+
+
+@dataclass(frozen=True, slots=True)
 class Npc:
-    """一名具名人物；原著人物 canon 为真。"""
+    """一名具名人物；原著人物 canon 为真。eras 按日期升序记录其后的状态变化。"""
 
     id: str
     name: str
@@ -83,3 +96,5 @@ class Npc:
     trust: int = 20
     request: str | None = None
     on_death: tuple[Effect, ...] = ()
+    absent: bool = False
+    eras: tuple[NpcEra, ...] = ()

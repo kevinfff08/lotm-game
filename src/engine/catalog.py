@@ -4,6 +4,7 @@ import enum
 from dataclasses import dataclass
 
 from engine.assembly import Engine
+from engine.people import npc_at
 from engine.projects import ACTIVE, DISCOVERED, PAUSED, SUCCEEDED
 from schemas.character_parts import FormulaStage
 from schemas.materials import FormulaKind
@@ -188,8 +189,13 @@ class ActionCatalog:
         engine = self._engine
         character = run.character
         options = [self._option(ActionId.MARKET, "前往黑市", None, [])]
-        for npc in engine.content.npcs.values():
-            if npc.location == character.location and npc.id in character.relations:
+        for listed in engine.content.npcs.values():
+            npc = npc_at(listed, run.world.day, engine.calendar)
+            if (
+                not npc.absent
+                and npc.location == character.location
+                and npc.id in character.relations
+            ):
                 options.append(
                     self._option(ActionId.VISIT, f"拜访{npc.name}", npc.id, [])
                 )
@@ -335,7 +341,8 @@ class ActionCatalog:
             label = f"{template.name}：{stage.name}（{stage.days}日）"
             options.append(self._option(ActionId.PROJECT, label, project_id, reasons))
         world = engine.config.world
-        lived = engine.calendar.full_years(engine.calendar.start_day, run.world.day)
+        origin = run.world.origin_day or engine.calendar.start_day
+        lived = engine.calendar.full_years(origin, run.world.day)
         milestones = set(engine.config.ascension.milestones) & character.credentials
         high = bool(milestones) or (
             character.sequence is not None
