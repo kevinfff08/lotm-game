@@ -8,9 +8,9 @@ from engine.acting import ActingEvaluator
 from engine.control import ControlSystem
 from engine.derived import DerivedStats
 from engine.dice import Dice
-from engine.projects import ritual_complete
+from engine.projects import DISCOVERED, ritual_complete
 from schemas.character import CharacterState, LifeStatus
-from schemas.character_parts import Absorbed, Potion
+from schemas.character_parts import Absorbed, Potion, ProjectProgress
 from schemas.config import GameConfig
 from schemas.world_state import RunState
 
@@ -235,9 +235,27 @@ class AdvancementSystem:
         )
         name = self._content.sequence(potion.pathway, potion.sequence).name
         notes = [f"你成为了序列{potion.sequence}：{name}"]
+        if potion.sequence <= self._config.ascension.sefirah_contact_sequence:
+            notes += self._open_sefirot(character, potion.pathway)
         if bonus:
             notes.append("过去的经历让你更快理解了这份力量")
         return AdvanceOutcome(success=True, roll=roll, notes=notes)
+
+    def _open_sefirot(self, character: CharacterState, pathway: str) -> list[str]:
+        """真神得知本组源质的所在，登记其争夺项目（设计第十六篇）。"""
+        group = self._content.pathways[pathway].group
+        notes: list[str] = []
+        for sefirah in self._content.sefirot.values():
+            project = sefirah.contest_project
+            if (
+                sefirah.group != group
+                or project is None
+                or project in character.projects
+            ):
+                continue
+            character.projects[project] = ProjectProgress(status=DISCOVERED)
+            notes.append(f"发现项目：{self._content.projects[project].name}")
+        return notes
 
     def _fail(self, run: RunState, potion: Potion, roll: int) -> AdvanceOutcome:
         character = run.character
