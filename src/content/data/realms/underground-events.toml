@@ -1,0 +1,141 @@
+# 全部依据：https://lordofthemysteries.fandom.com/wiki/Underground_Trier
+# evt-realm-underground-entry：第二部第110、115章公共通道、游客与白蜡烛。
+[[events]]
+id = "evt-realm-underground-entry"
+title = "地下也有这条街"
+text = "地下路牌写着你在地面见过的街名。搬运工从你身旁挤过，一名向导在台阶上兜售带路的生意；他指向墓穴方向，让准备下去的人各自点起白蜡烛。"
+category = "机遇"
+locations = ["trier-underground"]
+condition = { flags_none = ["realm-underground-发现路线"] }
+weight = 25
+cooldown_days = 3
+[[events.choices]]
+text = "付定钱，请他带你认公共通道与墓穴入口"
+cost = { cash = 24 }
+risk = "墓穴方向的风吹得他的烛火直晃"
+facts = [{ tags = ["协商"], cluster = "realm-underground-请向导" }]
+success = { text = "他收钱讲明路牌的用法，等你备好东西再走。地下路线的调查有了起点。", effects = [{ unlock_projects = ["realm-underground-route"], set_flags = ["realm-underground-发现路线"] }] }
+[[events.choices]]
+text = "替搬运工扶稳一车货，换取入口方位"
+cost = { life = 2 }
+risk = "车上的铁件正顺着坡度往你这边滑"
+facts = [{ tags = ["协商"], cluster = "realm-underground-搬货认路" }]
+success = { text = "铁件擦破手背。搬运工指给你公共通道的转弯处，你可以从这里开始认路。", effects = [{ unlock_projects = ["realm-underground-route"], set_flags = ["realm-underground-发现路线"], stats = { "疲劳" = 5 } }] }
+
+# evt-realm-underground-candle：第115、266章；点燃白蜡烛求庇护，熄灭后失踪个案。
+[[events]]
+id = "evt-realm-underground-candle"
+title = "烛火缩成一点"
+text = "墓道两旁的尸骨被火光照得发白，你手里的白蜡烛快烧尽了。前面有人招手，说黑暗里还有一段路可走，回来后愿把找到的东西分你一份。"
+category = "危险"
+locations = ["trier-underground"]
+cooldown_days = 10
+[[events.choices]]
+text = "买下同行者的备用蜡烛，点燃后接着走"
+cost = { cash = 36 }
+risk = "换手时的气流贴着灯芯掠过"
+check = { main = "身手", difficulty = 42 }
+facts = [{ tags = ["谋划"], cluster = "realm-underground-续烛" }]
+success = { text = "两点火光接在一起，你随队穿过墓道，替人带回入口附近的路线说明，拿到酬金。", effects = [{ stats = { "现金" = 96 } }] }
+failure = { text = "火光剧烈摇晃，你在匆忙后退时跌下石阶。同行者把你拉回亮处，手臂已经痛得抬不起来。", effects = [{ stats = { "生命" = -18, "失控负荷" = 100 } }] }
+[[events.choices]]
+text = "趁残烛仍亮，转身赶回公共通道"
+risk = "蜡油已经烫到指尖"
+success = { text = "你用外衣挡着风跑回去，错过了这次分成，烛油烫出的水泡留在手上。", effects = [{ stats = { "生命" = -3, "疲劳" = 6 } }] }
+[[events.choices]]
+text = "把残烛吹灭，空出双手去搬黑暗里的财物"
+risk = "火光之外的人影只剩一截轮廓，脚步声忽然少了一双"
+lethal = true
+check = { main = "意志", sub = "身手", difficulty = 88 }
+facts = [{ tags = ["探索"], cluster = "realm-underground-弃烛取财" }]
+success = { text = "你抱起沉重的财物，借同行者仍亮着的烛光扑回台阶。换来的钱远超过带路报酬，身后那片黑暗却一直留在你的梦里。", effects = [{ stats = { "现金" = 720, "生命" = -20, "失控负荷" = 300, "沉溺" = 4 } }] }
+failure = { text = "最后一点火光消失了。你还在向前，后面的人却已走过你刚才站着的位置；这一次失踪带走了你的整段人生。", effects = [{ death = "在特里尔地下墓穴熄灭白蜡烛后消失于黑暗" }] }
+
+# evt-realm-underground-river：第159章地下河发丝状水怪。
+[[events]]
+id = "evt-realm-underground-river"
+title = "浮在水面的黑发"
+text = "一名搬运工滑到地下河边，水面上的黑发状东西缠上他的靴子。他抛开钱袋腾手抓住岸沿，向你喊救命。"
+category = "危险"
+locations = ["trier-underground"]
+cooldown_days = 12
+[[events.choices]]
+text = "伏在高处把他拉上来"
+risk = "那些黑丝已经顺着岸沿往上爬"
+check = { main = "体魄", sub = "身手", difficulty = 56 }
+facts = [{ tags = ["救援"], cluster = "realm-underground-河岸救援" }]
+success = { text = "他从靴子里挣脱，你们一同滚回高处。他把救回的钱分给你一部分，记下了你的脸。", effects = [{ stats = { "现金" = 180, "人性" = 1, "疲劳" = 8 } }] }
+failure = { text = "黑丝勒住你的手腕，拖行刮掉一大片皮肉。你们靠抓住岸边突石才挣开。", effects = [{ stats = { "生命" = -28, "灵性" = -8 } }] }
+[[events.choices]]
+text = "拿走高处的钱袋，从他头顶跑过去"
+risk = "钱袋离缠住他的黑丝只有一臂远"
+check = { main = "身手", difficulty = 43 }
+facts = [{ tags = ["窃取"], cluster = "realm-underground-河岸夺财" }]
+success = { text = "你带着比谢礼多得多的钱跑开，身后的呼救忽然断了。你一路数钱，借硬币的响声压住那个停顿。", effects = [{ stats = { "现金" = 480, "人性" = -4, "沉溺" = 5, "失控负荷" = 160 }, heat = 4 }] }
+failure = { text = "你的脚也被缠住，钱袋落进水里。挣脱后，裤腿下已满是勒伤。", effects = [{ stats = { "生命" = -34, "现金" = -96, "失控负荷" = 120 } }] }
+
+# evt-realm-fourth-entry：第349—350章第三层广场、第四层古墓与泉水方位。
+[[events]]
+id = "evt-realm-fourth-entry"
+title = "石阶尽头的圣徽"
+text = "白蜡烛照出石柱上的圣徽，下面的墓道比刚才更宽。带路者说第四层深处有泉水，也有人愿为一条能走回来的路线付钱；他的手一直护着火苗。"
+category = "机遇"
+locations = ["trier-fourth-epoch"]
+condition = { flags_none = ["realm-fourth-发现深层"] }
+weight = 26
+cooldown_days = 3
+[[events.choices]]
+text = "补足白蜡烛与带路钱，接着辨路"
+cost = { cash = 60 }
+risk = "台阶下的寒气已穿透衣袖"
+success = { text = "你点起自己的白蜡烛，约好沿墓道逐段核对回程。", effects = [{ unlock_projects = ["realm-fourth-descent"], set_flags = ["realm-fourth-发现深层"] }] }
+[[events.choices]]
+text = "先记住这处广场，独自核对回程"
+risk = "几根石柱的影子盖住了岔口"
+cost = { spirituality = 8 }
+success = { text = "你集中精神辨认来路，深层调查已经有了起点，接下来还得筹备实际的深入。", effects = [{ unlock_projects = ["realm-fourth-descent"], set_flags = ["realm-fourth-发现深层"], stats = { "疲劳" = 6 } }] }
+
+# evt-realm-fourth-inscription：第350、483章古墓、高位力量残留；具体阅读遭遇为玩法。
+[[events]]
+id = "evt-realm-fourth-inscription"
+title = "石面上未读完的笔画"
+text = "墓葬附近一段刻痕露在白蜡烛的光里。辨认它的人愿意付钱换你补足缺损处，目光停留稍久，你的牙齿就开始不受控制地打颤。"
+category = "危险"
+locations = ["trier-fourth-epoch"]
+cooldown_days = 14
+[[events.choices]]
+text = "描下可见的结构，带回去比对"
+cost = { cash = 24 }
+risk = "纸面上的笔画让你想再往黑暗里看一眼"
+check = { main = "学识", sub = "意志", difficulty = 70 }
+facts = [{ tags = ["研究"], cluster = "realm-fourth-石刻比对" }]
+success = { text = "你认出几处属于古老墓葬的结构，交付了可比对的记录。委托人付清款项，颤抖却过了很久才停。", effects = [{ stats = { "现金" = 360, "失控负荷" = 100 }, clues = ["第四纪元特里尔：古墓仍残留会影响读者的非凡力量"] }] }
+failure = { text = "笔画在你脑中继续延伸，你咬破了舌头才把视线挪开，回程一路都在听见石头摩擦般的低语。", effects = [{ stats = { "生命" = -18, "失控负荷" = 420 }, pollution = { "第四纪元特里尔" = 7 } }] }
+[[events.choices]]
+text = "贴近缺损处读全，索取三倍报酬"
+risk = "刻痕的暗处像有一只睁着的眼睛"
+check = { main = "意志", sub = "学识", difficulty = 88 }
+facts = [{ tags = ["窥秘"], cluster = "realm-fourth-补全刻痕" }]
+success = { text = "你记住了缺损处的形状，交付时拿到三倍钱。那部分形状也嵌进你的思绪，闭眼便会出现。", effects = [{ stats = { "现金" = 1080, "失控负荷" = 320 }, pollution = { "第四纪元特里尔" = 5 } }] }
+failure = { text = "你终于看清，喉咙却挤出全然陌生的声音。同行者把你拖走时，你的手指还在石地上划那些笔画。", effects = [{ stats = { "生命" = -42, "失控负荷" = 850 }, pollution = { "第四纪元特里尔" = 16 } }] }
+
+# evt-realm-fourth-crossing：第349—350章深层墓道背景；一般探索者间的冲突。
+[[events]]
+id = "evt-realm-fourth-crossing"
+title = "窄道里的另一队人"
+text = "另一队探索者堵在窄道中间，要求你为让路付钱。他们的白蜡烛也快烧尽了，后面却还拖着一个负伤的人。你知道另一处回头路，但那里碎石堆得很高。"
+category = "日常"
+locations = ["trier-fourth-epoch"]
+cooldown_days = 12
+[[events.choices]]
+text = "付钱借过，替他们把伤者扶到宽处"
+cost = { cash = 120 }
+risk = "伤者的血正滴进你要踩过的石缝"
+facts = [{ tags = ["协商", "救援"], cluster = "realm-fourth-借道" }]
+success = { text = "对方让开道路，把下一段岔口的位置告诉了你。扶人让肩膀酸得发僵，却省下了绕行。", effects = [{ stats = { "疲劳" = 6 }, unlock_projects = ["realm-fourth-descent"], clues = ["第四纪元特里尔：已从探索者处核对一段回程岔口"] }] }
+[[events.choices]]
+text = "翻过旁边的碎石，把让路钱留在自己口袋"
+risk = "碎石下露出一截正在松动的石梁"
+check = { main = "身手", sub = "体魄", difficulty = 65 }
+success = { text = "你从高处越过他们，钱保住了，掌心被棱角割出血，回程多走了一大段。", effects = [{ stats = { "生命" = -4, "疲劳" = 10 } }] }
+failure = { text = "石梁翻转，整片碎石压住你的小腿。对方收走了你身上的零钱，才把你拖出来。", effects = [{ stats = { "生命" = -32, "现金" = -240 } }] }

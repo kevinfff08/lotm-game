@@ -1,0 +1,187 @@
+# 事件类别沿用环境池，action 留空；所有发现选项均可从地点随机遇到。
+# evt-realm-cordu-arrival、evt-realm-cordu-wages：第二部第1章乡村生活背景；不具名日常委托。
+# 1349—1357早期的具体超凡异常原著未载，宿命信仰不提前发生。
+[[events]]
+id = "evt-realm-cordu-arrival"
+title = "雨前的最后一车"
+text = "一户村民在路旁堆着羊毛，请你帮忙运货。厚云已经压住山坡，若能赶在下雨前把货送到，工钱够你付几天食宿；他也愿意告诉你村里最近在谈些什么。"
+category = "机遇"
+locations = ["cordu"]
+condition = { date_to = "1358-04-08", flags_none = ["realm-cordu-已接触雇工"] }
+weight = 24
+cooldown_days = 3
+[[events.choices]]
+text = "约好运货报酬，留下来认路"
+risk = "山路的轮痕里已经积起水"
+cost = { cash = 12 }
+facts = [{ tags = ["协商"], cluster = "realm-cordu-运货约定" }]
+success = { text = "你买了赶路用的食物，和货主把交货地点说明白，开始筹备这趟活。", effects = [{ unlock_projects = ["realm-cordu-livelihood", "realm-cordu-horoscopes"], set_flags = ["realm-cordu-已接触雇工"] }] }
+[[events.choices]]
+text = "只帮他把货搬进屋檐"
+risk = "湿麻袋比看上去沉得多"
+facts = [{ tags = ["履约"], cluster = "realm-cordu-短工" }]
+success = { text = "你挣到一小笔零钱，肩膀被麻袋磨得火辣。运货的活留给了下一位过路人。", effects = [{ stats = { "现金" = 24, "疲劳" = 6 } }] }
+
+[[events]]
+id = "evt-realm-cordu-wages"
+title = "羊毛下面的钱袋"
+text = "货主说最近手头紧，要等下一笔货款到了才付工钱。你看见他把钱袋塞到羊毛下面；几个雇工也看见了，正在等谁先开口。"
+category = "日常"
+locations = ["cordu"]
+condition = { date_to = "1358-04-08" }
+cooldown_days = 12
+[[events.choices]]
+text = "把账当着雇工的面算清"
+risk = "货主的脸色已经沉下来，手里还拿着赶车鞭"
+check = { main = "交涉", difficulty = 38 }
+facts = [{ tags = ["协商"], cluster = "realm-cordu-工钱争执" }]
+success = { text = "大家报出的数额对得上，货主解开钱袋付清了你的那份。", effects = [{ stats = { "现金" = 60, "疲劳" = 3 } }] }
+failure = { text = "争执变成了推搡，鞭柄打伤你的手。工钱仍扣在货主那里。", effects = [{ stats = { "生命" = -8, "疲劳" = 7 } }] }
+[[events.choices]]
+text = "趁众人争吵，把整个钱袋揣走"
+risk = "院门狭窄，所有人都得从那里出去"
+check = { main = "身手", difficulty = 32 }
+facts = [{ tags = ["窃取"], cluster = "realm-cordu-窃取工钱" }]
+success = { text = "你拿走的远多于工钱。听见雇工们还在争执，你竟觉得这比讨账痛快。", effects = [{ stats = { "现金" = 180, "沉溺" = 4, "失控负荷" = 80 }, heat = 6 }] }
+failure = { text = "钱袋被人从你衣襟里扯出，众人把你按在门框上搜身。", effects = [{ stats = { "生命" = -16, "现金" = -60 }, heat = 12 }] }
+
+# evt-realm-cordu-stars：第二部第205、219、331章；1357年7—8月后的占星风气。
+# https://lordofthemysteries.fandom.com/wiki/Timeline
+[[events]]
+id = "evt-realm-cordu-stars"
+title = "改命的闲谈"
+text = "有人把欠收和贫困归在星象上，许诺换一种信仰便能迎来荣耀。旁边的村民听得入神，把孩子的生辰也说了出来；那人注意到你一直没开口。"
+category = "危险"
+locations = ["cordu"]
+condition = { date_from = "1357-09-01", date_to = "1358-04-08" }
+cooldown_days = 10
+[[events.choices]]
+text = "请他解释许诺的来处，追问每一次说法"
+risk = "他答话时，门边的人先看了你一眼"
+check = { main = "交涉", sub = "察觉", difficulty = 48 }
+facts = [{ tags = ["调查"], cluster = "realm-cordu-星象许诺" }]
+success = { text = "几句相互矛盾的解释暴露了许诺的传播方式。你记住该继续追问谁。", effects = [{ unlock_projects = ["realm-cordu-horoscopes"], clues = ["科尔杜：有人用星象与荣耀的许诺劝人改变信仰"] }] }
+failure = { text = "你被堵在门边，肩膀挨了一记重击。那些话在耳边打转，疼痛竟也被说成命运的一部分。", effects = [{ stats = { "生命" = -14, "失控负荷" = 120 }, heat = 4 }] }
+[[events.choices]]
+text = "收下封口钱，答应替他传几句好话"
+risk = "钱递过来时，他仍在反复念着改变命运的许诺"
+facts = [{ tags = ["欺骗", "教唆"], cluster = "realm-cordu-推销许诺" }]
+success = { text = "钱到手得很快，你还没弄清许诺是什么，就把它推荐给了别人。你发现自己越来越愿意相信这条捷径。", effects = [{ stats = { "现金" = 240, "沉溺" = 6, "失控负荷" = 160, "人性" = -2 }, faction_trust = { "faction-sun" = -4 } }] }
+
+# evt-realm-cordu-after：第107—108章灾变结果；梦与现实的真相见卢米安之梦索引。
+[[events]]
+id = "evt-realm-cordu-after"
+title = "废墟前的旧地址"
+text = "一名远道而来的人拿着旧地址，问你能否辨认曾经的房屋。纸上的村庄仍有街道与住户，眼前却只有灾后的断墙。他愿意为确实查到的下落付钱。"
+category = "机遇"
+locations = ["cordu"]
+condition = { date_from = "1358-04-09", flags_none = ["realm-cordu-遗址入口"] }
+weight = 26
+cooldown_days = 3
+[[events.choices]]
+text = "接过地址，从遗址边缘开始核对"
+risk = "墙体的裂缝一直延伸到脚下"
+cost = { cash = 36 }
+facts = [{ tags = ["调查"], cluster = "realm-cordu-遗址接单" }]
+success = { text = "你买好绳索和包扎用品，与委托人约定按找到的痕迹结账。", effects = [{ unlock_projects = ["realm-cordu-ruins"], set_flags = ["realm-cordu-遗址入口"] }] }
+[[events.choices]]
+text = "先陪他在路边辨认旧图"
+risk = "他反复指着同一栋已经消失的房子"
+facts = [{ tags = ["安抚"], cluster = "realm-cordu-路边旧图" }]
+success = { text = "你陪他坐到天色暗下，终于让他接受明天再找。原本可以用来谋生的时间就这样过去。", effects = [{ stats = { "人性" = 1, "疲劳" = 8 } }] }
+
+# evt-realm-cordu-rubble：第107—108章真实灾后废墟；坍塌是本次探索的环境事故。
+[[events]]
+id = "evt-realm-cordu-rubble"
+title = "门槛下的裂缝"
+text = "你认出一段埋在碎石下的门槛，另一侧的木梁却慢慢弯了下来。若能靠近看清残存的结构，就能向寻人的委托者交代；脚下的灰土正在向裂缝里漏。"
+category = "危险"
+locations = ["cordu"]
+condition = { date_from = "1358-04-09" }
+cooldown_days = 9
+[[events.choices]]
+text = "穿过松动的石块，确认门槛的位置"
+risk = "上方的木梁每隔几息就响一下"
+check = { main = "身手", sub = "察觉", difficulty = 57 }
+facts = [{ tags = ["探索"], cluster = "realm-cordu-断墙辨认" }]
+success = { text = "你在木梁坠下前退回路边，带回足以辨认旧屋的信息，领到这次查访的报酬。", effects = [{ stats = { "现金" = 180 }, clues = ["科尔杜：一段旧屋基址已在灾后碎石下得到辨认"] }] }
+failure = { text = "塌下的碎石砸中你的小腿。你爬出裂缝，直到夜里仍听见木梁折断的声音。", effects = [{ stats = { "生命" = -30, "失控负荷" = 180 }, set_flags = ["realm-cordu-噩梦困扰"] }] }
+[[events.choices]]
+text = "退到稳固路面，放弃这次查访报酬"
+risk = "那段门槛正在被新的碎石埋住"
+success = { text = "你绕了很远才走回旧路。木梁在身后折断，今天能辨认的最后一点结构也被压住了。", effects = [{ stats = { "疲劳" = 8, "现金" = -24 } }] }
+
+# evt-realm-cordu-slumber：依据见 projects.toml 中 realm-cordu-dream 注释；4月9日至30日的灾后废墟。
+[[events]]
+id = "evt-realm-cordu-slumber"
+title = "石柱旁睡着的人"
+text = "残垣围成的带刺墙后，血色山丘下立着一根石柱。你盯着柱旁的碎石看了一会儿，忽然想不起今天是几号，眼皮也沉了下来。墙边一间半塌的屋子里，柜门敞着，银器和钱匣还摆在原处；墙内远处有东西在碎石间拖行。"
+category = "危险"
+locations = ["cordu"]
+condition = { date_from = "1358-04-09", date_to = "1358-04-30", flags_none = ["realm-cordu-梦境入口"] }
+weight = 26
+cooldown_days = 3
+[[events.choices]]
+text = "掐着掌心记下石柱周围让人昏沉的范围"
+risk = "每看一眼那片碎石，眼皮就更沉一分"
+cost = { spirituality = 8 }
+check = { main = "意志", sub = "察觉", difficulty = 50 }
+facts = [{ tags = ["观察", "记录"], cluster = "realm-cordu-沉睡区域" }]
+success = { text = "你在困意漫上来之前退开，记下了那片区域的边界和自己开始忘记日期的位置。要进去，就得做好睡着的准备。", effects = [{ unlock_projects = ["realm-cordu-dream"], set_flags = ["realm-cordu-梦境入口"] }] }
+failure = { text = "你醒来时已躺在碎石边缘，怎么倒下的完全记不起来，袖口被什么东西撕开了一道，手臂上是三道新鲜的血痕。", effects = [{ stats = { "生命" = -20, "失控负荷" = 160 }, set_flags = ["realm-cordu-噩梦困扰"] }] }
+[[events.choices]]
+text = "钻进半塌的屋子，把没人认领的银器和钱匣带走"
+risk = "拖行声在你弯腰进门时停了"
+lethal = true
+check = { main = "身手", sub = "察觉", difficulty = 74 }
+facts = [{ tags = ["窃取"], cluster = "realm-cordu-搜刮废屋"}]
+success = { text = "你把钱匣塞进外衣，退到墙外才敢喘气。屋主已经不会回来，可你数钱时总觉得有人站在身后看。", effects = [{ stats = { "现金" = 420, "人性" = -3, "沉溺" = 4, "失控负荷" = 180 } }] }
+failure = { text = "你刚抱起钱匣，墙缺口里那张转过来还有另一张的脸就到了身后。屋里的银器又多了一个看守。", effects = [{ death = "在科尔杜灾后废墟中被游荡的怪物杀死" }] }
+[[events.choices]]
+text = "退出残垣，回到外面的路上"
+risk = "柱旁的困意还贴在后颈上"
+success = { text = "你沿来路退出，日期慢慢回到脑中。这片区域不会一直在这里，梦在什么时候结束，没人能告诉你。", effects = [{ stats = { "疲劳" = 6 } }] }
+
+# evt-realm-cordu-missing：第二部第108章调查报告——过去一年因蒂斯边境多起失踪，迁来的牧羊人被视为嫌疑人并受官方关注。
+# “过去一年”以1358年4月报告为准，窗口取1357年5月至大献祭前；失踪真相原著另有所指，此处只写可接触的表面。
+[[events]]
+id = "evt-realm-cordu-missing"
+title = "牧道上没回来的人"
+text = "又一个人在边境附近没了踪影。村里人把目光投向迁来放牧的牧羊人，官方也开始过问。失踪者的家人凑了一笔钱，想请人沿牧道查一查；几个村民则拿着棍子，打算今晚就去牧羊人的营地讨个说法。"
+category = "危险"
+locations = ["cordu"]
+condition = { date_from = "1357-05-01", date_to = "1358-04-08" }
+cooldown_days = 20
+[[events.choices]]
+text = "收下家属的钱，沿牧道查问失踪前的行踪"
+risk = "牧道尽头的营地里，狗一直对着你这边叫"
+check = { main = "察觉", sub = "交涉", difficulty = 52 }
+facts = [{ tags = ["调查"], cluster = "realm-cordu-牧道查问" }]
+success = { text = "你拼出失踪者最后被看见的位置，与牧羊人的营地对不上。家属付了钱，那个空缺仍然没有答案。", effects = [{ stats = { "现金" = 160 }, clues = ["科尔杜：边境附近接连有人失踪，迁来的牧羊人被当作嫌疑人，但行踪对不上"] }] }
+failure = { text = "牧羊人把你当成来找麻烦的人，石块和狗一起扑过来。你带着咬伤跑回村子，钱还得退一半。", effects = [{ stats = { "生命" = -16, "现金" = -60 } }] }
+[[events.choices]]
+text = "跟着村民去营地，帮他们把人揪出来"
+risk = "领头的人只想要一个能交差的名字"
+facts = [{ tags = ["教唆", "破坏秩序"], cluster = "realm-cordu-围堵营地" }]
+success = { text = "营地被掀翻，一个牧羊人被打得站不起来。村民塞给你一份酒钱，没人再问失踪的事。你回家时手还在发烫。", effects = [{ stats = { "现金" = 90, "人性" = -3, "沉溺" = 3, "失控负荷" = 120 }, heat = 8 }] }
+
+# evt-realm-cordu-report：第二部第108、299—300章；呈现调查者被卷入梦的已发生经历。
+[[events]]
+id = "evt-realm-cordu-report"
+title = "入睡的调查者"
+text = "灾后调查摘记里有一段奇怪经历：进入遗址的人先混淆了日期，再接连入睡。你正在看的明明是废墟，记录中的人却曾走进一个还有村民生活的科尔杜。"
+category = "机遇"
+locations = ["cordu"]
+condition = { date_from = "1358-06-01" }
+cooldown_days = 20
+[[events.choices]]
+text = "继续核对记录与灾变日期"
+risk = "安稳生活的细节让你越来越难面对眼前的断墙"
+cost = { spirituality = 6 }
+facts = [{ tags = ["研究", "回忆历史"], cluster = "realm-cordu-调查摘记" }]
+success = { text = "你找到需要进一步核对的两份日期。梦曾把调查者卷进去，留下的记录让你有机会追查它怎样掩住了灾后的现实。", effects = [{ unlock_projects = ["realm-cordu-testimony"], stats = { "失控负荷" = 80 } }] }
+[[events.choices]]
+text = "只核对废墟位置，交还涉及梦的部分"
+risk = "接收记录的人正等你解释那个日期矛盾"
+facts = [{ tags = ["记录"], cluster = "realm-cordu-地形核对" }]
+success = { text = "你拿到地形核对的报酬，把日期疑问留给了别人。那段梦里的日常仍让你一夜没睡好。", effects = [{ stats = { "现金" = 72, "疲劳" = 10 } }] }
