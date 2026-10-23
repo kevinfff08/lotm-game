@@ -1,5 +1,6 @@
 """内容校验：检查全部交叉引用、行为标签与规模约束，一次报告全部问题。"""
 
+import datetime
 from collections.abc import Iterator, Mapping
 
 from content.library import ContentError, ContentLibrary
@@ -7,6 +8,7 @@ from schemas.behavior import BehaviorFact, RuleBranch
 from schemas.conditions import Condition
 from schemas.effects import Effect
 from schemas.events import Event, EventCategory, Outcome
+from schemas.factions import Npc
 from schemas.materials import Channel, ChannelKind
 from schemas.pathways import Aspect, PathwayKind
 from schemas.projects import ProjectTemplate
@@ -290,6 +292,7 @@ class ContentValidator:
                 self._check_ref(npc.pathway, lib.pathways, f"{where} 的途径")
             if npc.faction is not None:
                 self._check_ref(npc.faction, lib.factions, f"{where} 的势力")
+            self._check_eras(npc, where)
         for background in lib.backgrounds.values():
             self._check_ref(background.job, lib.jobs, f"背景 {background.id} 的职业")
         for perk in lib.perks.values():
@@ -402,6 +405,25 @@ class ContentValidator:
             yield from perk.effects
         for npc in lib.npcs.values():
             yield from npc.on_death
+
+    def _check_eras(self, npc: Npc, where: str) -> None:
+        lib = self._lib
+        previous = ""
+        for era in npc.eras:
+            try:
+                datetime.date.fromisoformat(era.date_from)
+            except ValueError:
+                self._fail(f"{where} 的时期日期 {era.date_from} 不是有效日期")
+                continue
+            if era.date_from <= previous:
+                self._fail(f"{where} 的时期须按日期升序排列")
+            previous = era.date_from
+            if era.location is not None:
+                self._check_ref(era.location, lib.locations, f"{where} 的时期地点")
+            if era.pathway is not None:
+                self._check_ref(era.pathway, lib.pathways, f"{where} 的时期途径")
+            if era.faction is not None:
+                self._check_ref(era.faction, lib.factions, f"{where} 的时期势力")
 
     def _fail(self, message: str) -> None:
         self._out.append(message)

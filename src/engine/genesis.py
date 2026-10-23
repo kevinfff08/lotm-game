@@ -22,6 +22,7 @@ class LifeSetup:
     perks: tuple[str, ...] = ()
     seed: int = 0
     practice: bool = False
+    start_date: str = ""
 
 
 class LifeFactory:
@@ -43,6 +44,8 @@ class LifeFactory:
         location = content.locations.get(setup.location)
         if location is None or not location.starting:
             problems.append("这座城市不能作为起点")
+        if setup.start_date and setup.start_date not in start.start_dates:
+            problems.append("没有这个开局时间")
         if not start.age_min <= setup.age <= start.age_max:
             problems.append(f"年龄须在{start.age_min}至{start.age_max}岁之间")
         if sum(setup.allocation.values()) != start.attribute_points:
@@ -67,7 +70,7 @@ class LifeFactory:
             raise ValueError("；".join(problems))
         engine = self._engine
         content, config, calendar = engine.content, engine.config, engine.calendar
-        start = calendar.start_day
+        start = calendar.day_of(setup.start_date or config.start.start_date)
         background = content.backgrounds[setup.background]
         attributes = {
             a: config.start.attribute_base
@@ -78,7 +81,7 @@ class LifeFactory:
         location = content.locations[setup.location]
         residence = location.residences[0] if location.residences else ""
         birth = calendar.add_years(start, -setup.age)
-        world = WorldState(day=start)
+        world = WorldState(day=start, origin_day=start)
         run = RunState(
             seed=setup.seed,
             character=CharacterState(
