@@ -1,0 +1,1176 @@
+# 相邻组成的实物取得。自身途径在真神体内的组成排除，持有或已经整合的目标排除。
+# 每项只追索本局所需的一份；成功标记防止消耗后重复生成唯一性或无限复制序列一。
+# 原著未载：玩家取得这些实物的具体交易对手、场所、工期，以及全部份额逐日持有表。
+# 历史归属按设计第十一篇；具体争夺为不具名的玩家处境，成功不改写具名人物生死。
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/fool.toml序列一、零的sources。
+# https://lordofthemysteries.fandom.com/wiki/Fool_Pathway/Abilities#Sequence_1:_Attendant_of_Mysteries
+# https://lordofthemysteries.fandom.com/wiki/Fool_Pathway/Advancement#Sequence_1:_Attendant_of_Mysteries
+[[projects]]
+id = "beyond-fool-uniqueness-search"
+name = "取得相邻途径：愚者唯一性"
+category = "材料搜寻"
+description = "以本组真神位格追索愚者唯一性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["fool", "error", "door"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：fool", "相邻实物已取得：fool-uniqueness"], "none_of" = [{ "items_all" = ["fool-uniqueness"] }, { "pathways" = ["fool"] }] }
+success = [{ "add_items" = { "fool-uniqueness" = 1 }, "set_flags" = ["相邻实物已取得：fool-uniqueness"] }]
+
+[[projects.stages]]
+name = "追踪愚者唯一性的流转"
+days = 14
+text = "密修会的旧记录留下安提哥努斯与查拉图的线索；愚者唯一性的转移后来指向克莱恩。你追查眼前这份资源的去向，纸上刚写下的名字却像从来没有出现过。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "愚者高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走愚者唯一性"
+days = 7
+text = "唯一性的联系藏在诡秘与隐秘之中。你逼近实际承载者，层叠的历史景象将同一场接触改写成不同的经历，灵体之线在不知不觉间绷紧。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 120 }
+failure = [{ "death" = "唯一性的诡秘力量夺走了行动，你的自我随失控的灵体之线消散" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/fool.toml序列一、零的sources。
+# https://lordofthemysteries.fandom.com/wiki/Fool_Pathway/Abilities#Sequence_1:_Attendant_of_Mysteries
+# https://lordofthemysteries.fandom.com/wiki/Fool_Pathway/Advancement#Sequence_1:_Attendant_of_Mysteries
+[[projects]]
+id = "beyond-fool-1-search"
+name = "取得相邻途径：愚者序列一特性"
+category = "材料搜寻"
+description = "以本组真神位格追索愚者序列一特性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["fool", "error", "door"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：fool", "相邻实物已取得：fool-1-main"], "none_of" = [{ "items_all" = ["fool-1-main"] }, { "pathways" = ["fool"] }] }
+success = [{ "add_items" = { "fool-1-main" = 1 }, "set_flags" = ["相邻实物已取得：fool-1-main"] }]
+
+[[projects.stages]]
+name = "追踪愚者序列一特性的流转"
+days = 14
+text = "你沿诡秘侍者的历史痕迹追索一份实际特性。死亡回收与转手的记录时断时续，最后留下的身影仍像站在你身后。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "愚者高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走愚者序列一特性"
+days = 7
+text = "回收现场的历史投影与真正的凝聚物重叠，你必须在对方夺走行动之前抓住实物。灵体之线正变得迟滞，手指已开始服从陌生意志。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 114 }
+failure = [{ "death" = "取走凝聚物前已被控制，追索诡秘侍者的你成了没有自我的秘偶" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/error.toml序列一、零的sources。
+# 作者《偷盗者途径魔药配方》（2025-05-05）：https://mp.weixin.qq.com/s/dNqbNdUhaPXPue7HoFWjBw
+# 作者《偷盗者途径能力》（2025-05-12）：https://mp.weixin.qq.com/s/6KXSzyg4K7pzAwgUfsVLjQ
+[[projects]]
+id = "beyond-error-uniqueness-search"
+name = "取得相邻途径：错误唯一性"
+category = "材料搜寻"
+description = "以本组真神位格追索错误唯一性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["fool", "error", "door"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：error", "相邻实物已取得：error-uniqueness"], "none_of" = [{ "items_all" = ["error-uniqueness"] }, { "pathways" = ["error"] }] }
+success = [{ "add_items" = { "error-uniqueness" = 1 }, "set_flags" = ["相邻实物已取得：error-uniqueness"] }]
+
+[[projects.stages]]
+name = "追踪错误唯一性的流转"
+days = 14
+text = "时之虫与错误唯一性的线索牵涉阿蒙，帕列斯也曾持有序列一特性；阿蒙失去双途径神位后的高位组成转至克莱恩。你追踪当前实物，发现调查记录里的时间正在错位。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "错误高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走错误唯一性"
+days = 7
+text = "你面对实际承载的错误权柄，准备夺取唯一性。接触的念头才刚形成，自己为何来到此处的记忆就被悄悄改动，身边熟悉的细节都可能藏着寄生。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 120 }
+failure = [{ "death" = "唯一性争夺中的寄生覆盖了意识，身体继续行动，原来的你却已消失" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/error.toml序列一、零的sources。
+# 作者《偷盗者途径魔药配方》（2025-05-05）：https://mp.weixin.qq.com/s/dNqbNdUhaPXPue7HoFWjBw
+# 作者《偷盗者途径能力》（2025-05-12）：https://mp.weixin.qq.com/s/6KXSzyg4K7pzAwgUfsVLjQ
+[[projects]]
+id = "beyond-error-1-search"
+name = "取得相邻途径：错误序列一特性"
+category = "材料搜寻"
+description = "以本组真神位格追索错误序列一特性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["fool", "error", "door"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：error", "相邻实物已取得：error-1-main"], "none_of" = [{ "items_all" = ["error-1-main"] }, { "pathways" = ["error"] }] }
+success = [{ "add_items" = { "error-1-main" = 1 }, "set_flags" = ["相邻实物已取得：error-1-main"] }]
+
+[[projects.stages]]
+name = "追踪错误序列一特性的流转"
+days = 14
+text = "你沿时之虫特性的流转寻找死亡回收或转让机会。与天使之王相关的旧争夺留下多重分身痕迹，约定见面的时刻已在记录里被改了两次。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "错误高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走错误序列一特性"
+days = 7
+text = "晶柱内的时之虫与混入其中的分身气息彼此遮掩，你在寄生深入之前转移真实特性。胸腔里传来的心跳慢了一拍，失去的时间正在被对方利用。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 114 }
+failure = [{ "death" = "时之虫的反击窃走最后的反应时间，追击在静止般的一瞬杀死了你" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/door.toml序列一、零的sources。
+# 作者公众号《学徒途径魔药全部配方》2025-04-21：https://mp.weixin.qq.com/s/zB3uh6qlAhCvyyV3o94bcg；中文转存：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Complete_Potion_Formulas_of_the_Apprentice_Pathway%22
+# 作者公众号《学徒途径能力》2025-04-28：https://mp.weixin.qq.com/s/jpukUAcF-qvyAvVnCpsUUw；转存：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Apprentice_Pathway_Abilities%22
+[[projects]]
+id = "beyond-door-uniqueness-search"
+name = "取得相邻途径：门唯一性"
+category = "材料搜寻"
+description = "以本组真神位格追索门唯一性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["fool", "error", "door"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：door", "相邻实物已取得：door-uniqueness"], "none_of" = [{ "items_all" = ["door-uniqueness"] }, { "pathways" = ["door"] }] }
+success = [{ "add_items" = { "door-uniqueness" = 1 }, "set_flags" = ["相邻实物已取得：door-uniqueness"] }]
+
+[[projects.stages]]
+name = "追踪门唯一性的流转"
+days = 14
+text = "亚伯拉罕家族的记录指向受封印与污染的伯特利；祂陨落后，门的高位组成经历阿蒙与克莱恩的转移。你核对现时实物的联系，远处的门缝却透出猩红。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "门高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走门唯一性"
+days = 7
+text = "你接近唯一性的当前承载，空间中的退路不断被改写。与伯特利经历相关的污染线索仍在警示接触者，每一扇打开的门后都可能传来星空的注视。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 120 }
+failure = [{ "death" = "通往现实的出口在唯一性争夺中被改写，你被星空中的侵蚀吞没" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/door.toml序列一、零的sources。
+# 作者公众号《学徒途径魔药全部配方》2025-04-21：https://mp.weixin.qq.com/s/zB3uh6qlAhCvyyV3o94bcg；中文转存：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Complete_Potion_Formulas_of_the_Apprentice_Pathway%22
+# 作者公众号《学徒途径能力》2025-04-28：https://mp.weixin.qq.com/s/jpukUAcF-qvyAvVnCpsUUw；转存：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Apprentice_Pathway_Abilities%22
+[[projects]]
+id = "beyond-door-1-search"
+name = "取得相邻途径：门序列一特性"
+category = "材料搜寻"
+description = "以本组真神位格追索门序列一特性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["fool", "error", "door"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：door", "相邻实物已取得：door-1-main"], "none_of" = [{ "items_all" = ["door-1-main"] }, { "pathways" = ["door"] }] }
+success = [{ "add_items" = { "door-1-main" = 1 }, "set_flags" = ["相邻实物已取得：door-1-main"] }]
+
+[[projects.stages]]
+name = "追踪门序列一特性的流转"
+days = 14
+text = "你追索一份星之匙特性，从亚伯拉罕家族的旧线索走向其实际流转。天使之王层次的争夺使路线屡次中断，标定的出口正在一点点偏离原处。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "门高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走门序列一特性"
+days = 7
+text = "你在重叠的空间中转移星之匙实物，追击的力量沿尚未闭合的门扑来。手已触到特性，返回现实的距离却突然变得像整片星空那么遥远。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 114 }
+failure = [{ "death" = "星之匙尚未带离，追击已穿过重叠的门将本体撕裂" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/visionary.toml序列一、零的sources。
+# 作者《审判者途径能力》问答第6问：合理发展；作家能力见能力页逐条引文。作者留在书外的守则依名称深意推导。
+# 作者2025-08-11《“观众”途径魔药配方》中文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Complete_Formulas_of_the_Spectator_Pathway%22
+[[projects]]
+id = "beyond-visionary-uniqueness-search"
+name = "取得相邻途径：空想家唯一性"
+category = "材料搜寻"
+description = "以本组真神位格追索空想家唯一性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["visionary", "sun", "tyrant", "white-tower", "hanged-man"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：visionary", "相邻实物已取得：visionary-uniqueness"], "none_of" = [{ "items_all" = ["visionary-uniqueness"] }, { "pathways" = ["visionary"] }] }
+success = [{ "add_items" = { "visionary-uniqueness" = 1 }, "set_flags" = ["相邻实物已取得：visionary-uniqueness"] }]
+
+[[projects.stages]]
+name = "追踪空想家唯一性的流转"
+days = 14
+text = "空想家唯一性的历史线索指向亚当，作家特性的争夺还牵涉空想之龙的遗留。你核对现实中的承载，却察觉调查的一步步进展恰好符合最渴望的故事。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "空想家高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走空想家唯一性"
+days = 7
+text = "你逼近唯一性的持有状态，心灵深处却不断冒出代你解释一切的声音。对方的安排正在把你的胜利变成另一段情节，你必须亲自承受揭开它的反击。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 120 }
+failure = [{ "death" = "争夺唯一性的经历被另一个自我接管，你的意识在重写中崩溃" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/visionary.toml序列一、零的sources。
+# 作者《审判者途径能力》问答第6问：合理发展；作家能力见能力页逐条引文。作者留在书外的守则依名称深意推导。
+# 作者2025-08-11《“观众”途径魔药配方》中文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Complete_Formulas_of_the_Spectator_Pathway%22
+[[projects]]
+id = "beyond-visionary-1-search"
+name = "取得相邻途径：空想家序列一特性"
+category = "材料搜寻"
+description = "以本组真神位格追索空想家序列一特性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["visionary", "sun", "tyrant", "white-tower", "hanged-man"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：visionary", "相邻实物已取得：visionary-1-main"], "none_of" = [{ "items_all" = ["visionary-1-main"] }, { "pathways" = ["visionary"] }] }
+success = [{ "add_items" = { "visionary-1-main" = 1 }, "set_flags" = ["相邻实物已取得：visionary-1-main"] }]
+
+[[projects.stages]]
+name = "追踪空想家序列一特性的流转"
+days = 14
+text = "你从作家特性的旧记录追查实物，寻找天使之王争夺后真正凝聚或转出的份额。接触者说的话过于顺理成章，连你准备反驳的理由都像被预先写好。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "空想家高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走空想家序列一特性"
+days = 7
+text = "你把真实特性从虚构的安排中取出，意识深处的身份随即受到冲击。一个更合乎情节的你正试图代替原来的经历，带着实物离开意味着继续与它争夺身体。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 114 }
+failure = [{ "death" = "虚构的身份吞没了真实记忆，回收作家特性的身体失去原来的主人" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/sun.toml序列一、零的sources。
+# 作者公众号《“太阳”途径魔药配方》：https://mp.weixin.qq.com/s/ylbIs2vM1YubHsmYmjgkJw
+# 作者公众号《太阳途径能力》：https://mp.weixin.qq.com/s/iouwsfmm2qRtRT9X_Amzcw
+[[projects]]
+id = "beyond-sun-uniqueness-search"
+name = "取得相邻途径：太阳唯一性"
+category = "材料搜寻"
+description = "以本组真神位格追索太阳唯一性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["visionary", "sun", "tyrant", "white-tower", "hanged-man"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：sun", "相邻实物已取得：sun-uniqueness"], "none_of" = [{ "items_all" = ["sun-uniqueness"] }, { "pathways" = ["sun"] }] }
+success = [{ "add_items" = { "sun-uniqueness" = 1 }, "set_flags" = ["相邻实物已取得：sun-uniqueness"] }]
+
+[[projects.stages]]
+name = "追踪太阳唯一性的流转"
+days = 14
+text = "永恒烈阳在1349年掌握太阳神位，太阳唯一性的线索与这份神性相连。你追查它当前的承载，感知中越来越亮的光使关于自己的秘密也无处藏身。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "太阳高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走太阳唯一性"
+days = 7
+text = "唯一性的真实联系在炽烈光芒中显露，你要在神性冲突里夺取它。周围的污秽被焚去，自己的灵体也同时感到烧灼，接近的每一步都暴露在光下。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 120 }
+failure = [{ "death" = "太阳唯一性的神圣反击烧穿灵体，身体在炽光中瓦解" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/sun.toml序列一、零的sources。
+# 作者公众号《“太阳”途径魔药配方》：https://mp.weixin.qq.com/s/ylbIs2vM1YubHsmYmjgkJw
+# 作者公众号《太阳途径能力》：https://mp.weixin.qq.com/s/iouwsfmm2qRtRT9X_Amzcw
+[[projects]]
+id = "beyond-sun-1-search"
+name = "取得相邻途径：太阳序列一特性"
+category = "材料搜寻"
+description = "以本组真神位格追索太阳序列一特性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["visionary", "sun", "tyrant", "white-tower", "hanged-man"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：sun", "相邻实物已取得：sun-1-main"], "none_of" = [{ "items_all" = ["sun-1-main"] }, { "pathways" = ["sun"] }] }
+success = [{ "add_items" = { "sun-1-main" = 1 }, "set_flags" = ["相邻实物已取得：sun-1-main"] }]
+
+[[projects.stages]]
+name = "追踪太阳序列一特性的流转"
+days = 14
+text = "你沿纯白天使特性的实际持有记录寻找转让或死亡回收的机会。祈祷与赞美留下强烈痕迹，跟踪它们时，你也开始不由自主地重复同一句赞词。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "太阳高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走太阳序列一特性"
+days = 7
+text = "纯白的光围绕凝聚物升起，残留精神与神圣反击同时灼烧灵体。你在保护被烧穿之前带走实物，身体对赞美的冲动仍在不断增强。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 114 }
+failure = [{ "death" = "纯白天使特性周围的力量贯穿保护，你被耀眼的火焰焚尽" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/tyrant.toml序列一、零的sources。
+# 作者公众号《暴君途径魔药配方》（2025-09-29）：https://mp.weixin.qq.com/s/NQEyQoVrIxcDfZAQbcFGaQ
+# 作者公众号《暴君途径能力》（2025-10-06）：https://mp.weixin.qq.com/s/g0_VL0IvPXptsFd-iLNqmg
+[[projects]]
+id = "beyond-tyrant-uniqueness-search"
+name = "取得相邻途径：暴君唯一性"
+category = "材料搜寻"
+description = "以本组真神位格追索暴君唯一性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["visionary", "sun", "tyrant", "white-tower", "hanged-man"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：tyrant", "相邻实物已取得：tyrant-uniqueness"], "none_of" = [{ "items_all" = ["tyrant-uniqueness"] }, { "pathways" = ["tyrant"] }] }
+success = [{ "add_items" = { "tyrant-uniqueness" = 1 }, "set_flags" = ["相邻实物已取得：tyrant-uniqueness"] }]
+
+[[projects.stages]]
+name = "追踪暴君唯一性的流转"
+days = 14
+text = "风暴之主在1349年执掌暴君神位，雷霆与海洋中的神性痕迹指向唯一性。你追索当前承载，尚未出口的质问已被一声闷雷打断。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "暴君高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走暴君唯一性"
+days = 7
+text = "你进入暴君权柄的实际争夺，电光击穿遮蔽，暴怒沿灵性震荡。对方的威压使退路与进路都暴露在风暴里，你必须顶住它才能接近唯一性。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 120 }
+failure = [{ "death" = "暴君唯一性的雷霆击碎身体，意志随神性暴怒崩散" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/tyrant.toml序列一、零的sources。
+# 作者公众号《暴君途径魔药配方》（2025-09-29）：https://mp.weixin.qq.com/s/NQEyQoVrIxcDfZAQbcFGaQ
+# 作者公众号《暴君途径能力》（2025-10-06）：https://mp.weixin.qq.com/s/g0_VL0IvPXptsFd-iLNqmg
+[[projects]]
+id = "beyond-tyrant-1-search"
+name = "取得相邻途径：暴君序列一特性"
+category = "材料搜寻"
+description = "以本组真神位格追索暴君序列一特性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["visionary", "sun", "tyrant", "white-tower", "hanged-man"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：tyrant", "相邻实物已取得：tyrant-1-main"], "none_of" = [{ "items_all" = ["tyrant-1-main"] }, { "pathways" = ["tyrant"] }] }
+success = [{ "add_items" = { "tyrant-1-main" = 1 }, "set_flags" = ["相邻实物已取得：tyrant-1-main"] }]
+
+[[projects.stages]]
+name = "追踪暴君序列一特性的流转"
+days = 14
+text = "你从雷神特性的流转记录查找一份天使层次的实物。海上旧战场与回收消息把你引向当前持有者，追索的灵性每次触及目标都会引来雷鸣。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "暴君高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走暴君序列一特性"
+days = 7
+text = "雷光在凝聚物周围连成刺目的边界，你穿过正在爆发的反击带走特性。怒意逼迫你回头继续厮杀，而下一次落雷已照亮本体所在。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 114 }
+failure = [{ "death" = "撤离时落下的雷光击中本体，雷神特性留在焦黑的回收现场" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/white-tower.toml序列一、零的sources。
+# 作者公众号《“阅读者”途径魔药配方》（2026-02-02），序列1配方与仪式；https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22Reader_Pathway_Potion_Formulas%22
+# 作者公众号《“阅读者”途径》（能力补充，2026-02-09），序列1能力；https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22Reader_Pathway_Abilities%22
+[[projects]]
+id = "beyond-white-tower-uniqueness-search"
+name = "取得相邻途径：白塔唯一性"
+category = "材料搜寻"
+description = "以本组真神位格追索白塔唯一性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["visionary", "sun", "tyrant", "white-tower", "hanged-man"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：white-tower", "相邻实物已取得：white-tower-uniqueness"], "none_of" = [{ "items_all" = ["white-tower-uniqueness"] }, { "pathways" = ["white-tower"] }] }
+success = [{ "add_items" = { "white-tower-uniqueness" = 1 }, "set_flags" = ["相邻实物已取得：white-tower-uniqueness"] }]
+
+[[projects.stages]]
+name = "追踪白塔唯一性的流转"
+days = 14
+text = "知识与智慧之神在1349年掌握白塔神位。你沿知识教会的已知联系核对唯一性的实际承载，推演越深入，越感觉有人正利用你的结论推演你。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "白塔高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走白塔唯一性"
+days = 7
+text = "唯一性的争夺变成相互解析的对抗。你刚显露一种手段，对方的回应就已逼近它的弱点；夺取实物的机会和暴露自身的瞬间重叠。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 120 }
+failure = [{ "death" = "争夺者的弱点被完全看穿，白塔权柄的反击摧毁了本体" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/white-tower.toml序列一、零的sources。
+# 作者公众号《“阅读者”途径魔药配方》（2026-02-02），序列1配方与仪式；https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22Reader_Pathway_Potion_Formulas%22
+# 作者公众号《“阅读者”途径》（能力补充，2026-02-09），序列1能力；https://lordofthemysteries.fandom.com/wiki/Archive%3ACuttlefish%27s_WeChat_Post%3A_%22Reader_Pathway_Abilities%22
+[[projects]]
+id = "beyond-white-tower-1-search"
+name = "取得相邻途径：白塔序列一特性"
+category = "材料搜寻"
+description = "以本组真神位格追索白塔序列一特性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["visionary", "sun", "tyrant", "white-tower", "hanged-man"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：white-tower", "相邻实物已取得：white-tower-1-main"], "none_of" = [{ "items_all" = ["white-tower-1-main"] }, { "pathways" = ["white-tower"] }] }
+success = [{ "add_items" = { "white-tower-1-main" = 1 }, "set_flags" = ["相邻实物已取得：white-tower-1-main"] }]
+
+[[projects.stages]]
+name = "追踪白塔序列一特性的流转"
+days = 14
+text = "你查找全知之眼特性的保管与死亡回收记录，逐层比对其中被修改的解释。每份看似正确的推论都可能把追查者送进已被看穿的路线。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "白塔高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走白塔序列一特性"
+days = 7
+text = "特性周围残留的力量不断解析你的行动，你用实际对抗争得转移实物的片刻。熟悉的力量被反过来施加在身上，带走它时连下一步念头也暴露在审视下。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 114 }
+failure = [{ "death" = "取走全知之眼特性的动作已被解析，针对要害的反击结束了你的生命" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/hanged-man.toml序列一、零的sources。
+# 作者《秘祈人途径完整魔药配方》（2025-05-26），序列1；https://mp.weixin.qq.com/s/4_PQbn6cUOVIt3w36eSfFQ
+# 作者《秘祈人途径能力》（2025-06-02），序列1；https://mp.weixin.qq.com/s/ZrbnhnYu18HkBjIFIg-CCw
+[[projects]]
+id = "beyond-hanged-man-uniqueness-search"
+name = "取得相邻途径：倒吊人唯一性"
+category = "材料搜寻"
+description = "以本组真神位格追索倒吊人唯一性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["visionary", "sun", "tyrant", "white-tower", "hanged-man"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：hanged-man", "相邻实物已取得：hanged-man-uniqueness"], "none_of" = [{ "items_all" = ["hanged-man-uniqueness"] }, { "pathways" = ["hanged-man"] }] }
+success = [{ "add_items" = { "hanged-man-uniqueness" = 1 }, "set_flags" = ["相邻实物已取得：hanged-man-uniqueness"] }]
+
+[[projects.stages]]
+name = "追踪倒吊人唯一性的流转"
+days = 14
+text = "真实造物主在1349年执掌倒吊人，后来与亚当融合。你沿这段真实流转寻找唯一性当前的承载，耳边的呓语逐渐开始使用你的声音。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "倒吊人高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走倒吊人唯一性"
+days = 7
+text = "你接近暗影与血肉中的唯一性联系，堕落的引诱使屈服听起来像一种解脱。每次夺取都触动更深的精神反击，自己的祈求与对方的呓语混在一起。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 120 }
+failure = [{ "death" = "唯一性中的呓语替代了自我，血肉在疯狂中崩解" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/hanged-man.toml序列一、零的sources。
+# 作者《秘祈人途径完整魔药配方》（2025-05-26），序列1；https://mp.weixin.qq.com/s/4_PQbn6cUOVIt3w36eSfFQ
+# 作者《秘祈人途径能力》（2025-06-02），序列1；https://mp.weixin.qq.com/s/ZrbnhnYu18HkBjIFIg-CCw
+[[projects]]
+id = "beyond-hanged-man-1-search"
+name = "取得相邻途径：倒吊人序列一特性"
+category = "材料搜寻"
+description = "以本组真神位格追索倒吊人序列一特性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["visionary", "sun", "tyrant", "white-tower", "hanged-man"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：hanged-man", "相邻实物已取得：hanged-man-1-main"], "none_of" = [{ "items_all" = ["hanged-man-1-main"] }, { "pathways" = ["hanged-man"] }] }
+success = [{ "add_items" = { "hanged-man-1-main" = 1 }, "set_flags" = ["相邻实物已取得：hanged-man-1-main"] }]
+
+[[projects.stages]]
+name = "追踪倒吊人序列一特性的流转"
+days = 14
+text = "你追查暗天使特性的凝聚与转手，萨斯利尔的历史联系指向更深的危险。追索者留下的记录常常中途变成祷词，翻到最后一页时嘴唇也开始自行翕动。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "倒吊人高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走倒吊人序列一特性"
+days = 7
+text = "血肉与阴影包围真实特性，残留疯狂沿接触灌进意识。你在精神被拖向同一个源头之前带走凝聚物，胸口传来的呓语却已与心跳一致。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 114 }
+failure = [{ "death" = "回收暗天使特性时被阴影吞没，心跳变成残留意志的最后一声祷词" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/darkness.toml序列一、零的sources。
+# 作者《不眠者途径能力》（2025-06-16）：https://mp.weixin.qq.com/s/_OUwZ4q7zzg5vXhLPLqfHA
+# 作者《黑暗途径完整魔药配方》（2025-06-09，含神话生物形态与序列五至零仪式）：https://mp.weixin.qq.com/s/LC5zp4s8M5bPyxva2L4VhA
+[[projects]]
+id = "beyond-darkness-uniqueness-search"
+name = "取得相邻途径：黑暗唯一性"
+category = "材料搜寻"
+description = "以本组真神位格追索黑暗唯一性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["darkness", "death", "twilight-giant"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：darkness", "相邻实物已取得：darkness-uniqueness"], "none_of" = [{ "items_all" = ["darkness-uniqueness"] }, { "pathways" = ["darkness"] }] }
+success = [{ "add_items" = { "darkness-uniqueness" = 1 }, "set_flags" = ["相邻实物已取得：darkness-uniqueness"] }]
+
+[[projects.stages]]
+name = "追踪黑暗唯一性的流转"
+days = 14
+text = "黑夜女神在1349年持有黑暗神位，唯一性的线索隐于黑夜的庇护之中。你追查当前承载，熟悉的见证人却开始想不起曾见过你的事实。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "黑暗高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走黑暗唯一性"
+days = 7
+text = "你把自身暴露于隐秘与厄运的争夺，唯一性的联系才逐渐显现。退路在安静中消失，身旁的阴影越来越像能够让你永远睡去的怀抱。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 120 }
+failure = [{ "death" = "唯一性的隐秘抹去了退路，你在厄运与安眠中永远失去意识" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/darkness.toml序列一、零的sources。
+# 作者《不眠者途径能力》（2025-06-16）：https://mp.weixin.qq.com/s/_OUwZ4q7zzg5vXhLPLqfHA
+# 作者《黑暗途径完整魔药配方》（2025-06-09，含神话生物形态与序列五至零仪式）：https://mp.weixin.qq.com/s/LC5zp4s8M5bPyxva2L4VhA
+[[projects]]
+id = "beyond-darkness-1-search"
+name = "取得相邻途径：黑暗序列一特性"
+category = "材料搜寻"
+description = "以本组真神位格追索黑暗序列一特性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["darkness", "death", "twilight-giant"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：darkness", "相邻实物已取得：darkness-1-main"], "none_of" = [{ "items_all" = ["darkness-1-main"] }, { "pathways" = ["darkness"] }] }
+success = [{ "add_items" = { "darkness-1-main" = 1 }, "set_flags" = ["相邻实物已取得：darkness-1-main"] }]
+
+[[projects.stages]]
+name = "追踪黑暗序列一特性的流转"
+days = 14
+text = "你循厄难骑士特性的持有与回收消息接近目标。相关力量在记录里反复隐去，追查者遇到的灾厄看似偶然，却总发生在快要确认实物的时候。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "黑暗高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走黑暗序列一特性"
+days = 7
+text = "你在黑暗与众灵的环绕中带走实际特性，厄运同时截断撤离的路线。身体越发沉重，继续睡去的念头比任何逃生办法都更有吸引力。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 114 }
+failure = [{ "death" = "转移厄难骑士特性时灾厄同时降临，沉重的黑暗压碎了本体" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/death.toml序列一、零的sources。
+# 作者《收尸人途径能力》（2025-07-14）：https://mp.weixin.qq.com/s/uK3yjAr2pXBGr-eqnOs1Tw；中文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Corpse_Collector_Pathway_Abilities%22
+# 作者《收尸人途径完整仪式》（2025-06-30）：https://mp.weixin.qq.com/s/yWVusJfqBQlmYu5RrWR3kQ；存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Complete_Rituals_of_the_Corpse_Collector_Pathway%22
+[[projects]]
+id = "beyond-death-uniqueness-search"
+name = "取得相邻途径：死神唯一性"
+category = "材料搜寻"
+description = "以本组真神位格追索死神唯一性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["darkness", "death", "twilight-giant"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：death", "相邻实物已取得：death-uniqueness"], "none_of" = [{ "items_all" = ["death-uniqueness"] }, { "pathways" = ["death"] }] }
+success = [{ "add_items" = { "death-uniqueness" = 1 }, "set_flags" = ["相邻实物已取得：death-uniqueness"] }]
+
+[[projects.stages]]
+name = "追踪死神唯一性的流转"
+days = 14
+text = "死神的遗留与人工死神计划留下唯一性的线索，黑夜女神后来掌握相关权柄。你追查当前实物的归属，旧记录里死者的名字开始在耳边获得声音。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "死神高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走死神唯一性"
+days = 7
+text = "唯一性的承载附近涌出死亡的压迫，你与实际阻挡者争夺它。阴冷力量把每次呼吸拖慢，灵体似乎已经先于身体站到生死界线的另一边。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 120 }
+failure = [{ "death" = "死神唯一性的力量切断灵体与肉身，你越过生死界线再未回来" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/death.toml序列一、零的sources。
+# 作者《收尸人途径能力》（2025-07-14）：https://mp.weixin.qq.com/s/uK3yjAr2pXBGr-eqnOs1Tw；中文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Corpse_Collector_Pathway_Abilities%22
+# 作者《收尸人途径完整仪式》（2025-06-30）：https://mp.weixin.qq.com/s/yWVusJfqBQlmYu5RrWR3kQ；存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Complete_Rituals_of_the_Corpse_Collector_Pathway%22
+[[projects]]
+id = "beyond-death-1-search"
+name = "取得相邻途径：死神序列一特性"
+category = "材料搜寻"
+description = "以本组真神位格追索死神序列一特性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["darkness", "death", "twilight-giant"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：death", "相邻实物已取得：death-1-main"], "none_of" = [{ "items_all" = ["death-1-main"] }, { "pathways" = ["death"] }] }
+success = [{ "add_items" = { "death-1-main" = 1 }, "set_flags" = ["相邻实物已取得：death-1-main"] }]
+
+[[projects.stages]]
+name = "追踪死神序列一特性的流转"
+days = 14
+text = "你从灵教团相关记录追查苍白皇帝特性的回收与转移。亡者的残留意志不断借记忆指路，指向实物的线索也把你送到它们渴望回归的地方。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "死神高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走死神序列一特性"
+days = 7
+text = "你在冥界力量与残留精神的夹击中取走特性，苍白气息沿手臂进入身体。自身的灵性联系正在松动，继续停留就会让回收者成为新的死者。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 114 }
+failure = [{ "death" = "苍白皇帝特性引来的冥界力量撕走灵体，回收者成为新的亡者" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/twilight-giant.toml序列一、零的sources。
+# 作者《“巨人”途径能力》（2025-11-23）：https://mp.weixin.qq.com/s/2Bekv8x_vO1Na7aGXOPX4g（所效忠的神明陨落，能发挥的实力会下降，见该篇问答第1问）
+# 作者《黄昏巨人途径魔药配方》（2025-11-17）：https://mp.weixin.qq.com/s/5RryAlfAfhjgYti1W_zoWA（冥河侍者成为永暗之河任一支流的侍者即可）
+[[projects]]
+id = "beyond-twilight-giant-uniqueness-search"
+name = "取得相邻途径：黄昏巨人唯一性"
+category = "材料搜寻"
+description = "以本组真神位格追索黄昏巨人唯一性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["darkness", "death", "twilight-giant"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：twilight-giant", "相邻实物已取得：twilight-giant-uniqueness"], "none_of" = [{ "items_all" = ["twilight-giant-uniqueness"] }, { "pathways" = ["twilight-giant"] }] }
+success = [{ "add_items" = { "twilight-giant-uniqueness" = 1 }, "set_flags" = ["相邻实物已取得：twilight-giant-uniqueness"] }]
+
+[[projects.stages]]
+name = "追踪黄昏巨人唯一性的流转"
+days = 14
+text = "巴德海尔在1349年掌握黄昏巨人神位，战神陨落后相关唯一性由黑夜女神掌握。你追踪其当前流转，黄昏的光使记录与身体一起显得陈旧。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "黄昏巨人高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走黄昏巨人唯一性"
+days = 7
+text = "你在黄昏与衰败中逼近唯一性的实际承载，迎面而来的力量把防护一层层击碎。时间仿佛压在伤口上，夺取的机会随着身体的衰弱迅速缩短。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 120 }
+failure = [{ "death" = "黄昏唯一性的衰败穿透保护，你在迎面的神性打击中朽坏" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/twilight-giant.toml序列一、零的sources。
+# 作者《“巨人”途径能力》（2025-11-23）：https://mp.weixin.qq.com/s/2Bekv8x_vO1Na7aGXOPX4g（所效忠的神明陨落，能发挥的实力会下降，见该篇问答第1问）
+# 作者《黄昏巨人途径魔药配方》（2025-11-17）：https://mp.weixin.qq.com/s/5RryAlfAfhjgYti1W_zoWA（冥河侍者成为永暗之河任一支流的侍者即可）
+[[projects]]
+id = "beyond-twilight-giant-1-search"
+name = "取得相邻途径：黄昏巨人序列一特性"
+category = "材料搜寻"
+description = "以本组真神位格追索黄昏巨人序列一特性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["darkness", "death", "twilight-giant"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：twilight-giant", "相邻实物已取得：twilight-giant-1-main"], "none_of" = [{ "items_all" = ["twilight-giant-1-main"] }, { "pathways" = ["twilight-giant"] }] }
+success = [{ "add_items" = { "twilight-giant-1-main" = 1 }, "set_flags" = ["相邻实物已取得：twilight-giant-1-main"] }]
+
+[[projects.stages]]
+name = "追踪黄昏巨人序列一特性的流转"
+days = 14
+text = "你追查神明之手特性从天使或神性争夺中回收的记录。残存的战斗痕迹指向现时实物，每一道剑痕都像仍在等追索者靠近。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "黄昏巨人高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走黄昏巨人序列一特性"
+days = 7
+text = "你从黄昏力量的反击里转移凝聚物，防护被正面击穿，身体的恢复也在衰败中变慢。持有者的余威仍压在身后，实物的重量似乎越来越大。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 114 }
+failure = [{ "death" = "带走神明之手特性时被正面击穿，衰败使伤口与身体一同崩散" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/demoness.toml序列一、零的sources。
+# https://mp.weixin.qq.com/s/peH_AOU603zEn1-O6D1_dQ
+[[projects]]
+id = "beyond-demoness-uniqueness-search"
+name = "取得相邻途径：魔女唯一性"
+category = "材料搜寻"
+description = "以本组真神位格追索魔女唯一性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["demoness", "red-priest"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：demoness", "相邻实物已取得：demoness-uniqueness"], "none_of" = [{ "items_all" = ["demoness-uniqueness"] }, { "pathways" = ["demoness"] }] }
+success = [{ "add_items" = { "demoness-uniqueness" = 1 }, "set_flags" = ["相邻实物已取得：demoness-uniqueness"] }]
+
+[[projects.stages]]
+name = "追踪魔女唯一性的流转"
+days = 14
+text = "原初魔女奇克在1349年执掌魔女神位。你沿魔女教派的实际联系追索唯一性，镜中的身影比你先露出笑容，疾病与灾难的征兆已经贴近生活。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "魔女高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走魔女唯一性"
+days = 7
+text = "你与唯一性的当前承载发生冲突，镜面的退路和真实身体同时暴露。诅咒沿目光逼近，魅惑使你产生交出一切也值得的念头，灾难正在这一刻成形。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 120 }
+failure = [{ "death" = "魔女唯一性的诅咒同时击中镜像与本体，剧烈痛楚中自我溃散" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/demoness.toml序列一、零的sources。
+# https://mp.weixin.qq.com/s/peH_AOU603zEn1-O6D1_dQ
+[[projects]]
+id = "beyond-demoness-1-search"
+name = "取得相邻途径：魔女序列一特性"
+category = "材料搜寻"
+description = "以本组真神位格追索魔女序列一特性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["demoness", "red-priest"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：demoness", "相邻实物已取得：demoness-1-main"], "none_of" = [{ "items_all" = ["demoness-1-main"] }, { "pathways" = ["demoness"] }] }
+success = [{ "add_items" = { "demoness-1-main" = 1 }, "set_flags" = ["相邻实物已取得：demoness-1-main"] }]
+
+[[projects.stages]]
+name = "追踪魔女序列一特性的流转"
+days = 14
+text = "你追索末日特性的一份实际持有记录，寻找高位冲突后的回收或转让。灾难留下的踪迹仍能伤害追查者，镜面里的阴影逐渐接近现实。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "魔女高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走魔女序列一特性"
+days = 7
+text = "你穿过灾难与诅咒转移末日特性，身体在魅惑与痛楚中动摇。实物近在眼前，精神却不断催促你留在最危险的地方。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 114 }
+failure = [{ "death" = "末日特性周围的灾难吞没了退路，你的身体在诅咒中毁坏" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/red-priest.toml序列一、零的sources。
+# 作者《红祭司途径配方与能力》2025-08-18：https://mp.weixin.qq.com/s/4WkokmrtYOLEhtZv4N5juw
+[[projects]]
+id = "beyond-red-priest-uniqueness-search"
+name = "取得相邻途径：红祭司唯一性"
+category = "材料搜寻"
+description = "以本组真神位格追索红祭司唯一性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["demoness", "red-priest"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：red-priest", "相邻实物已取得：red-priest-uniqueness"], "none_of" = [{ "items_all" = ["red-priest-uniqueness"] }, { "pathways" = ["red-priest"] }] }
+success = [{ "add_items" = { "red-priest-uniqueness" = 1 }, "set_flags" = ["相邻实物已取得：red-priest-uniqueness"] }]
+
+[[projects.stages]]
+name = "追踪红祭司唯一性的流转"
+days = 14
+text = "红祭司的神位在1349年空缺，梅迪奇及血皇帝的历史遗留牵涉高位资源。你沿实际流转查找唯一性，战场旧痕中的征服欲已开始感染追查者。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "红祭司高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走红祭司唯一性"
+days = 7
+text = "你接近唯一性的现有承载，在战争的权柄里争取它。每一次进攻都逼你投入更多自身力量，连撤回的念头也像是正在承受一场失败。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 120 }
+failure = [{ "death" = "红祭司唯一性的战争力量压倒反抗，神性在无休止的厮杀中燃尽" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/red-priest.toml序列一、零的sources。
+# 作者《红祭司途径配方与能力》2025-08-18：https://mp.weixin.qq.com/s/4WkokmrtYOLEhtZv4N5juw
+[[projects]]
+id = "beyond-red-priest-1-search"
+name = "取得相邻途径：红祭司序列一特性"
+category = "材料搜寻"
+description = "以本组真神位格追索红祭司序列一特性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["demoness", "red-priest"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：red-priest", "相邻实物已取得：red-priest-1-main"], "none_of" = [{ "items_all" = ["red-priest-1-main"] }, { "pathways" = ["red-priest"] }] }
+success = [{ "add_items" = { "red-priest-1-main" = 1 }, "set_flags" = ["相邻实物已取得：red-priest-1-main"] }]
+
+[[projects.stages]]
+name = "追踪红祭司序列一特性的流转"
+days = 14
+text = "你从征服者特性的持有与死亡回收消息寻找实物，天使之王的争夺使线索屡次换手。接触者的服从与敌意交错，背后都可能连着更大的战斗。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "红祭司高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走红祭司序列一特性"
+days = 7
+text = "凝聚物周围的战斗尚未平息，你在力量共享与反击中争得转移的机会。胜利的快意催促你继续扩大战果，而实物已把聚合引来的敌意拉到身上。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 114 }
+failure = [{ "death" = "征服者特性到手的一瞬被追击贯穿，你倒在尚未平息的战场中" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/hermit.toml序列一、零的sources。
+# 作者《窥秘人途径完整魔药配方》补充：https://mp.weixin.qq.com/s/Cy_Q3k6mmJwAXA1OU5OarA
+[[projects]]
+id = "beyond-hermit-uniqueness-search"
+name = "取得相邻途径：隐者唯一性"
+category = "材料搜寻"
+description = "以本组真神位格追索隐者唯一性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["hermit", "paragon"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：hermit", "相邻实物已取得：hermit-uniqueness"], "none_of" = [{ "items_all" = ["hermit-uniqueness"] }, { "pathways" = ["hermit"] }] }
+success = [{ "add_items" = { "hermit-uniqueness" = 1 }, "set_flags" = ["相邻实物已取得：hermit-uniqueness"] }]
+
+[[projects.stages]]
+name = "追踪隐者唯一性的流转"
+days = 14
+text = "隐匿贤者与活化唯一性相关，知识荒野及母巢的影响留下了其形成的联系。你追踪现时承载，尚未读完的文字已经在脑中自行展开。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "隐者高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走隐者唯一性"
+days = 7
+text = "你面对唯一性中的精神影响，灌入的知识不断揭开更诱人的秘密。争夺实物的同时，你必须承受这些知识反过来拆解自身认知的压力。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 120 }
+failure = [{ "death" = "隐者唯一性的灌输摧毁了人格，你成为失控知识中的残片" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/hermit.toml序列一、零的sources。
+# 作者《窥秘人途径完整魔药配方》补充：https://mp.weixin.qq.com/s/Cy_Q3k6mmJwAXA1OU5OarA
+[[projects]]
+id = "beyond-hermit-1-search"
+name = "取得相邻途径：隐者序列一特性"
+category = "材料搜寻"
+description = "以本组真神位格追索隐者序列一特性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["hermit", "paragon"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：hermit", "相邻实物已取得：hermit-1-main"], "none_of" = [{ "items_all" = ["hermit-1-main"] }, { "pathways" = ["hermit"] }] }
+success = [{ "add_items" = { "hermit-1-main" = 1 }, "set_flags" = ["相邻实物已取得：hermit-1-main"] }]
+
+[[projects.stages]]
+name = "追踪隐者序列一特性的流转"
+days = 14
+text = "你循摩斯苦修会与要素黎明的已知活动追查一份知识皇帝特性。旧有回收记录被知识污染包围，理解其中一行就会引出更多无法止息的问题。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "隐者高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走隐者序列一特性"
+days = 7
+text = "你从不断灌入的知识中辨认凝聚物并完成转移，陌生内容同时改写对自身的理解。带走特性意味着将这份精神影响贴近身体承受。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 114 }
+failure = [{ "death" = "回收知识皇帝特性时思维被陌生知识拆散，异化的身体失去了意识" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/paragon.toml序列一、零的sources。
+# 作者补充《完美者途径魔药配方》 https://mp.weixin.qq.com/s/9SU4Z1UxNgP6fCaRj_B6RQ
+# 作者补充《完美者途径能力》 https://mp.weixin.qq.com/s/3tD2TlreImU90312a1phog
+[[projects]]
+id = "beyond-paragon-uniqueness-search"
+name = "取得相邻途径：完美者唯一性"
+category = "材料搜寻"
+description = "以本组真神位格追索完美者唯一性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["hermit", "paragon"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：paragon", "相邻实物已取得：paragon-uniqueness"], "none_of" = [{ "items_all" = ["paragon-uniqueness"] }, { "pathways" = ["paragon"] }] }
+success = [{ "add_items" = { "paragon-uniqueness" = 1 }, "set_flags" = ["相邻实物已取得：paragon-uniqueness"] }]
+
+[[projects.stages]]
+name = "追踪完美者唯一性的流转"
+days = 14
+text = "蒸汽与机械之神在1349年执掌完美者神位。你沿蒸汽教会的已知联系追索唯一性的真实承载，精密安排的防护让每一条路径都显出被算好的痕迹。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "完美者高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走完美者唯一性"
+days = 7
+text = "你投入与承载者的实际争夺，层层工艺与神性力量相互支撑。拆开眼前的防护立刻触动更深的反击，自己的动作正在成为对方完成布局的一部分。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 120 }
+failure = [{ "death" = "争夺完美者唯一性的路径成为封锁本体的布局，连续反击将你摧毁" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/paragon.toml序列一、零的sources。
+# 作者补充《完美者途径魔药配方》 https://mp.weixin.qq.com/s/9SU4Z1UxNgP6fCaRj_B6RQ
+# 作者补充《完美者途径能力》 https://mp.weixin.qq.com/s/3tD2TlreImU90312a1phog
+[[projects]]
+id = "beyond-paragon-1-search"
+name = "取得相邻途径：完美者序列一特性"
+category = "材料搜寻"
+description = "以本组真神位格追索完美者序列一特性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["hermit", "paragon"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：paragon", "相邻实物已取得：paragon-1-main"], "none_of" = [{ "items_all" = ["paragon-1-main"] }, { "pathways" = ["paragon"] }] }
+success = [{ "add_items" = { "paragon-1-main" = 1 }, "set_flags" = ["相邻实物已取得：paragon-1-main"] }]
+
+[[projects.stages]]
+name = "追踪完美者序列一特性的流转"
+days = 14
+text = "你追查启蒙者特性的实际存放与回收记录，沿高位工艺留下的痕迹接近当前持有者。每一处看似已失效的结构都可能藏着正在运行的力量。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "完美者高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走完美者序列一特性"
+days = 7
+text = "你在相互联结的防护间取出真实特性，残留神性使破坏过的阻挡重新发挥作用。手中的实物还在牵动周围力量，离开时必须承住随之而来的反冲。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 114 }
+failure = [{ "death" = "启蒙者凝聚物重新牵动的防护困住身体，神性反冲贯穿了自我" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/mother.toml序列一、零的sources。
+# 作者2025-11-03《母亲途径魔药配方》：https://mp.weixin.qq.com/s/6MrrjJJA3nJuqMLeJw2FeA
+# 作者2025-11-10《母亲途径能力》：https://mp.weixin.qq.com/s/CyUKLH2ZgJhwpEcTQkoQ1w
+[[projects]]
+id = "beyond-mother-uniqueness-search"
+name = "取得相邻途径：母亲唯一性"
+category = "材料搜寻"
+description = "以本组真神位格追索母亲唯一性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["mother", "moon"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：mother", "相邻实物已取得：mother-uniqueness"], "none_of" = [{ "items_all" = ["mother-uniqueness"] }, { "pathways" = ["mother"] }] }
+success = [{ "add_items" = { "mother-uniqueness" = 1 }, "set_flags" = ["相邻实物已取得：mother-uniqueness"] }]
+
+[[projects.stages]]
+name = "追踪母亲唯一性的流转"
+days = 14
+text = "莉莉丝以大地母神身份掌握母亲神位，生命领域的力量痕迹指向唯一性。你追查当前承载，接触过的灵性开始表现出异常旺盛的生长。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "母亲高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走母亲唯一性"
+days = 7
+text = "你在生命权柄的对抗里接近唯一性，受伤与愈合交替发生，新的血肉却渐渐失去熟悉的形状。每次夺取都可能使身体先成为对方力量的土壤。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 120 }
+failure = [{ "death" = "母亲唯一性的生命反击使血肉异常增殖，你的意识被新生组织淹没" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/mother.toml序列一、零的sources。
+# 作者2025-11-03《母亲途径魔药配方》：https://mp.weixin.qq.com/s/6MrrjJJA3nJuqMLeJw2FeA
+# 作者2025-11-10《母亲途径能力》：https://mp.weixin.qq.com/s/CyUKLH2ZgJhwpEcTQkoQ1w
+[[projects]]
+id = "beyond-mother-1-search"
+name = "取得相邻途径：母亲序列一特性"
+category = "材料搜寻"
+description = "以本组真神位格追索母亲序列一特性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["mother", "moon"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：mother", "相邻实物已取得：mother-1-main"], "none_of" = [{ "items_all" = ["mother-1-main"] }, { "pathways" = ["mother"] }] }
+success = [{ "add_items" = { "mother-1-main" = 1 }, "set_flags" = ["相邻实物已取得：mother-1-main"] }]
+
+[[projects.stages]]
+name = "追踪母亲序列一特性的流转"
+days = 14
+text = "你沿大地教会的已知联系追查自然行者特性的转移或死亡回收。残留生机覆盖了旧有痕迹，靠近的生命都在争取从中吸取力量。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "母亲高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走母亲序列一特性"
+days = 7
+text = "你从不断滋长的生机中取得凝聚物，残留意志沿身体的修复过程进入。伤口正在闭合，深处却有别的东西急于生长出来。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 114 }
+failure = [{ "death" = "自然行者的残留沿修复侵入身体，滋生的血肉吞噬了回收者" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/moon.toml序列一、零的sources。
+# 作者2025-10-13配方与神话形态：https://mp.weixin.qq.com/s/nV_bVWDEW1rPLwLp-NCT_g
+# 作者2025-10-27能力：https://mp.weixin.qq.com/s/7bA6E9BGGjh27LuJ14a9WQ
+[[projects]]
+id = "beyond-moon-uniqueness-search"
+name = "取得相邻途径：月亮唯一性"
+category = "材料搜寻"
+description = "以本组真神位格追索月亮唯一性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["mother", "moon"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：moon", "相邻实物已取得：moon-uniqueness"], "none_of" = [{ "items_all" = ["moon-uniqueness"] }, { "pathways" = ["moon"] }] }
+success = [{ "add_items" = { "moon-uniqueness" = 1 }, "set_flags" = ["相邻实物已取得：moon-uniqueness"] }]
+
+[[projects.stages]]
+name = "追踪月亮唯一性的流转"
+days = 14
+text = "月亮权柄与莉莉丝及血族相连，1349年没有独立的月亮真神。你沿这段联系追踪唯一性的当前承载，猩红月色使原本平静的渴求骤然鲜明。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "月亮高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走月亮唯一性"
+days = 7
+text = "你在月亮权柄与精神影响中接近唯一性，美与生命的吸引让放下抵抗显得轻而易举。你争取实物，自己的身体却已经开始回应另一端的召唤。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 120 }
+failure = [{ "death" = "月亮唯一性的吸引瓦解抵抗，你的神性在生命力量的侵蚀中崩毁" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/moon.toml序列一、零的sources。
+# 作者2025-10-13配方与神话形态：https://mp.weixin.qq.com/s/nV_bVWDEW1rPLwLp-NCT_g
+# 作者2025-10-27能力：https://mp.weixin.qq.com/s/7bA6E9BGGjh27LuJ14a9WQ
+[[projects]]
+id = "beyond-moon-1-search"
+name = "取得相邻途径：月亮序列一特性"
+category = "材料搜寻"
+description = "以本组真神位格追索月亮序列一特性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["mother", "moon"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：moon", "相邻实物已取得：moon-1-main"], "none_of" = [{ "items_all" = ["moon-1-main"] }, { "pathways" = ["moon"] }] }
+success = [{ "add_items" = { "moon-1-main" = 1 }, "set_flags" = ["相邻实物已取得：moon-1-main"] }]
+
+[[projects.stages]]
+name = "追踪月亮序列一特性的流转"
+days = 14
+text = "你从血族的已知线索追索一份美神特性，分辨真实转移与诱使追查者深入的消息。高位生命力留下的痕迹越来越浓，灵性正被吸向同一个方向。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "月亮高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走月亮序列一特性"
+days = 7
+text = "你顶住精神与生命力量的反击转移特性，感官被强烈的美与渴望淹没。带走凝聚物时，你已很难分清是自己伸手，还是身体主动靠了过去。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 114 }
+failure = [{ "death" = "美神特性的精神冲击抹去逃离的念头，你在凝聚物旁失控异化" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/abyss.toml序列一、零的sources。
+# 作者《深渊途径魔药配方》中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Abyss_Pathway_Potion_Formulas%22 ；原帖：https://mp.weixin.qq.com/s/W-nE0TfbVHO1_gTme289Lw
+# 作者《深渊途径的能力》（2025-12-29）中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Abyss_Pathway_Abilities%22 ；原帖：https://mp.weixin.qq.com/s/c-NL8FIz6yLtC3qUkmcXcw
+[[projects]]
+id = "beyond-abyss-uniqueness-search"
+name = "取得相邻途径：深渊唯一性"
+category = "材料搜寻"
+description = "以本组真神位格追索深渊唯一性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["abyss", "chained"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：abyss", "相邻实物已取得：abyss-uniqueness"], "none_of" = [{ "items_all" = ["abyss-uniqueness"] }, { "pathways" = ["abyss"] }] }
+success = [{ "add_items" = { "abyss-uniqueness" = 1 }, "set_flags" = ["相邻实物已取得：abyss-uniqueness"] }]
+
+[[projects.stages]]
+name = "追踪深渊唯一性的流转"
+days = 14
+text = "法布提在1349年仍然存活，并受欲望母树侵蚀；祂在第二部后期才遭诅咒而死。你沿实际时代的持有与回收线索追查唯一性，邪恶欲望从每一次感知里反向滋生。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "深渊高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走深渊唯一性"
+days = 7
+text = "你面对唯一性的真实承载，污秽与诅咒使力量暴露的代价越来越重。恶意抓住你最想得到的东西，催促你主动放开保护，好更快触及深渊。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 120 }
+failure = [{ "death" = "深渊唯一性的恶意越过保护，污秽与诅咒将神性腐蚀殆尽" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/abyss.toml序列一、零的sources。
+# 作者《深渊途径魔药配方》中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Abyss_Pathway_Potion_Formulas%22 ；原帖：https://mp.weixin.qq.com/s/W-nE0TfbVHO1_gTme289Lw
+# 作者《深渊途径的能力》（2025-12-29）中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Abyss_Pathway_Abilities%22 ；原帖：https://mp.weixin.qq.com/s/c-NL8FIz6yLtC3qUkmcXcw
+[[projects]]
+id = "beyond-abyss-1-search"
+name = "取得相邻途径：深渊序列一特性"
+category = "材料搜寻"
+description = "以本组真神位格追索深渊序列一特性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["abyss", "chained"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：abyss", "相邻实物已取得：abyss-1-main"], "none_of" = [{ "items_all" = ["abyss-1-main"] }, { "pathways" = ["abyss"] }] }
+success = [{ "add_items" = { "abyss-1-main" = 1 }, "set_flags" = ["相邻实物已取得：abyss-1-main"] }]
+
+[[projects.stages]]
+name = "追踪深渊序列一特性的流转"
+days = 14
+text = "你追查一份污秽君王特性从高位持有者到回收实物的联系。接触记录带着足以侵蚀天使的污染，追索越深入，伤害他人的冲动越像自己的愿望。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "深渊高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走深渊序列一特性"
+days = 7
+text = "你顶住污秽与诅咒的反击取得凝聚物，血肉中的恶意仍在扩散。撤离时每一次想要报复的念头，都让残留精神更容易抓住你。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 114 }
+failure = [{ "death" = "污秽君王的残留吞没报复的意志，身体在无法止息的污染中崩解" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/chained.toml序列一、零的sources。
+# 作者公众号《被缚者途径魔药配方》，2025-12-01：https://mp.weixin.qq.com/s/y4OUzDTa0XItHY3yKhnXWw；中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Chained_Pathway_Potion_Formulas%22
+# 作者公众号《被缚者途径能力》，2025-12-08：https://mp.weixin.qq.com/s/AFjsZNGt7tm7kR2JfbD5xg；中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Chained_Pathway_Abilities%22
+[[projects]]
+id = "beyond-chained-uniqueness-search"
+name = "取得相邻途径：被缚者唯一性"
+category = "材料搜寻"
+description = "以本组真神位格追索被缚者唯一性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["abyss", "chained"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：chained", "相邻实物已取得：chained-uniqueness"], "none_of" = [{ "items_all" = ["chained-uniqueness"] }, { "pathways" = ["chained"] }] }
+success = [{ "add_items" = { "chained-uniqueness" = 1 }, "set_flags" = ["相邻实物已取得：chained-uniqueness"] }]
+
+[[projects.stages]]
+name = "追踪被缚者唯一性的流转"
+days = 14
+text = "托尔兹纳在1349年仍是存活的天使之王，并受到外神控制；第二部后期才被子嗣献祭。你按实际时代追踪唯一性，玫瑰学派留下的线索带着束缚与欲望的双重压力。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "被缚者高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走被缚者唯一性"
+days = 7
+text = "你接近唯一性的实际承载，身体仿佛已被无形的力量拘住。被压抑的欲望突然变成强烈的命令，诅咒沿着挣脱它的动作深入灵体。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 120 }
+failure = [{ "death" = "争夺被缚者唯一性时本体被完全拘住，欲望与诅咒撕裂了意识" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/chained.toml序列一、零的sources。
+# 作者公众号《被缚者途径魔药配方》，2025-12-01：https://mp.weixin.qq.com/s/y4OUzDTa0XItHY3yKhnXWw；中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Chained_Pathway_Potion_Formulas%22
+# 作者公众号《被缚者途径能力》，2025-12-08：https://mp.weixin.qq.com/s/AFjsZNGt7tm7kR2JfbD5xg；中文全文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Chained_Pathway_Abilities%22
+[[projects]]
+id = "beyond-chained-1-search"
+name = "取得相邻途径：被缚者序列一特性"
+category = "材料搜寻"
+description = "以本组真神位格追索被缚者序列一特性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["abyss", "chained"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：chained", "相邻实物已取得：chained-1-main"], "none_of" = [{ "items_all" = ["chained-1-main"] }, { "pathways" = ["chained"] }] }
+success = [{ "add_items" = { "chained-1-main" = 1 }, "set_flags" = ["相邻实物已取得：chained-1-main"] }]
+
+[[projects.stages]]
+name = "追踪被缚者序列一特性的流转"
+days = 14
+text = "你循神孽特性的流转与死亡回收线索接近当前实物。天使之王层次的争夺留下精神残响，约束越紧，想立即取得力量的欲望越狂暴。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "被缚者高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走被缚者序列一特性"
+days = 7
+text = "你在灵性囚笼与诅咒中转移凝聚物，突然停止的心跳使眼前一黑。只要再被拘住片刻，实物就会和追索者一起留在原处。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 114 }
+failure = [{ "death" = "转移神孽特性时猝死诅咒落在本体，灵性囚笼收住最后的挣扎" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/black-emperor.toml序列一、零的sources。
+# 作者《黑皇帝途径魔药配方》（2026-03-02）：https://mp.weixin.qq.com/s/sb7Q2wm9tdN7r5Yg027sKg
+# 作者《黑皇帝途径能力》（2026-03-09）：https://mp.weixin.qq.com/s/fOUiM92xICHaJjMkKaOJgw
+[[projects]]
+id = "beyond-black-emperor-uniqueness-search"
+name = "取得相邻途径：黑皇帝唯一性"
+category = "材料搜寻"
+description = "以本组真神位格追索黑皇帝唯一性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["black-emperor", "justiciar"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：black-emperor", "相邻实物已取得：black-emperor-uniqueness"], "none_of" = [{ "items_all" = ["black-emperor-uniqueness"] }, { "pathways" = ["black-emperor"] }] }
+success = [{ "add_items" = { "black-emperor-uniqueness" = 1 }, "set_flags" = ["相邻实物已取得：black-emperor-uniqueness"] }]
+
+[[projects.stages]]
+name = "追踪黑皇帝唯一性的流转"
+days = 14
+text = "罗塞尔在1349年的状态与陵寝、死亡、污染和复生条件相连。你沿这些既有联系追索唯一性的实际承载，原本明确的入口在接近时不断被扭曲。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "黑皇帝高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走黑皇帝唯一性"
+days = 7
+text = "你面对唯一性所牵动的秩序，自己依赖的规则接连被曲解。争夺与复生联系纠缠，越急于取得实物，越容易使自己的行动变成维系对方的条件。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 120 }
+failure = [{ "death" = "黑皇帝唯一性将夺取的行动扭曲为陷阱，复生联系中的污染吞没了你" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/black-emperor.toml序列一、零的sources。
+# 作者《黑皇帝途径魔药配方》（2026-03-02）：https://mp.weixin.qq.com/s/sb7Q2wm9tdN7r5Yg027sKg
+# 作者《黑皇帝途径能力》（2026-03-09）：https://mp.weixin.qq.com/s/fOUiM92xICHaJjMkKaOJgw
+[[projects]]
+id = "beyond-black-emperor-1-search"
+name = "取得相邻途径：黑皇帝序列一特性"
+category = "材料搜寻"
+description = "以本组真神位格追索黑皇帝序列一特性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["black-emperor", "justiciar"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：black-emperor", "相邻实物已取得：black-emperor-1-main"], "none_of" = [{ "items_all" = ["black-emperor-1-main"] }, { "pathways" = ["black-emperor"] }] }
+success = [{ "add_items" = { "black-emperor-1-main" = 1 }, "set_flags" = ["相邻实物已取得：black-emperor-1-main"] }]
+
+[[projects.stages]]
+name = "追踪黑皇帝序列一特性的流转"
+days = 14
+text = "你沿弑序亲王特性的旧争夺与转移记录寻找一份实物。原有协议被反复解释，回收消息里看似有利的条件逐渐露出对追索者的束缚。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "黑皇帝高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走黑皇帝序列一特性"
+days = 7
+text = "你在被扭曲的规则间夺取凝聚物，预定的离开路线突然指向更深的封锁。特性已经到手，你仍要承担打破眼前安排所引来的神性反击。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 114 }
+failure = [{ "death" = "带走弑序亲王特性的退路被扭向封锁，神性反击击碎了身体" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/justiciar.toml序列一、零的sources。
+# 能力：https://mp.weixin.qq.com/s/VYhO4YhKJo8pVREmJivrzQ（作者补充，中文存档见 fandom Archive:Cuttlefish's WeChat Post: Justiciar Pathway Abilities）
+# 配方、仪式、神话生物形态：https://mp.weixin.qq.com/s/bT2hmE-QjbnU4II-ZDhp8g（作者补充，中文存档见 fandom Archive:Cuttlefish's WeChat Post: Justiciar Pathway Potion Formulas）
+[[projects]]
+id = "beyond-justiciar-uniqueness-search"
+name = "取得相邻途径：审判者唯一性"
+category = "材料搜寻"
+description = "以本组真神位格追索审判者唯一性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["black-emperor", "justiciar"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：justiciar", "相邻实物已取得：justiciar-uniqueness"], "none_of" = [{ "items_all" = ["justiciar-uniqueness"] }, { "pathways" = ["justiciar"] }] }
+success = [{ "add_items" = { "justiciar-uniqueness" = 1 }, "set_flags" = ["相邻实物已取得：justiciar-uniqueness"] }]
+
+[[projects.stages]]
+name = "追踪审判者唯一性的流转"
+days = 14
+text = "特伦索斯特黄铜书承载被失序之国侵蚀的审判者唯一性。你追索书的当前去向，刚刚读懂的律令立刻开始针对阅读者生效。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "审判者高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走审判者唯一性"
+days = 7
+text = "你与黄铜书及其实际保管力量争夺，书页持续增添约束，已有行为也被重新判定。接近唯一性需要顶住规则直接施加的惩罚，身体已出现宣判般的痛楚。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 120 }
+failure = [{ "death" = "黄铜书的律令完成对闯入者的宣判，争夺唯一性的身体被规则处决" }]
+
+# 依据：《诡秘之主》第1347、1387章：旧日组成与高位组成转移；design/11的神位与人物快照；pathways/justiciar.toml序列一、零的sources。
+# 能力：https://mp.weixin.qq.com/s/VYhO4YhKJo8pVREmJivrzQ（作者补充，中文存档见 fandom Archive:Cuttlefish's WeChat Post: Justiciar Pathway Abilities）
+# 配方、仪式、神话生物形态：https://mp.weixin.qq.com/s/bT2hmE-QjbnU4II-ZDhp8g（作者补充，中文存档见 fandom Archive:Cuttlefish's WeChat Post: Justiciar Pathway Potion Formulas）
+[[projects]]
+id = "beyond-justiciar-1-search"
+name = "取得相邻途径：审判者序列一特性"
+category = "材料搜寻"
+description = "以本组真神位格追索审判者序列一特性的实际归属，接近现时承载，在高位争夺中转移实物。"
+repeatable = true
+entry = { "pathways" = ["black-emperor", "justiciar"], "sequence_at_most" = 0, "flags_none" = ["相邻组成已容纳：justiciar", "相邻实物已取得：justiciar-1-main"], "none_of" = [{ "items_all" = ["justiciar-1-main"] }, { "pathways" = ["justiciar"] }] }
+success = [{ "add_items" = { "justiciar-1-main" = 1 }, "set_flags" = ["相邻实物已取得：justiciar-1-main"] }]
+
+[[projects.stages]]
+name = "追踪审判者序列一特性的流转"
+days = 14
+text = "你沿奥古斯都王室与特伦索斯特家族遗留的已知联系追索一份秩序之手特性。高位争夺后的封存记录层层相接，每一次越过边界都会触动新的约束。"
+upfront = { "cash" = 72000, "spirituality" = 30 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 104 }
+failure = [{ "stats" = { "生命" = -48, "失控负荷" = 650 }, "pollution" = { "审判者高位残留" = 10 }, "heat" = 15 }]
+
+[[projects.stages]]
+name = "在争夺中带走审判者序列一特性"
+days = 7
+text = "你在不断收紧的规则中带走凝聚物，反击将违规的代价直接压向身体。出口仍在视野中，跨出去的动作却已被另一道力量审视。"
+upfront = { "cash" = 120000, "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 114 }
+failure = [{ "death" = "携走秩序之手特性触发收紧的禁令，跨越出口的瞬间身体被撕裂" }]
+
+

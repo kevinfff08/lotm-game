@@ -1,0 +1,112 @@
+# 支柱级力量与支柱象征分别登记。地球非支柱组合只开放groups.toml的永暗/灾祸特殊联系。
+# 第四支柱的终结后果作为已知危险说明；本文件不提供形成第四支柱或经营宇宙终结的项目。
+# 完整支柱的越限尝试可开始，融合检定即使通过也会由聚合摧毁主体，不产生稳定的更高支柱。
+# 依据：《诡秘之主》第1369、1370章与《宿命之环》第1090章——支柱已是稳定存在的上限，再容纳一个源质，
+# 聚合本能便不可逆地失控，主动吞纳更多源质直至汇向造物主，只有彻底陨落与分裂才能中断；因此成功即进入“融合失控”结局。
+# 原著未载：这些玩家操作的具体工期、可控形成第四支柱的方法、命运执掌者的稳定方法。
+
+# 依据：《诡秘之主》第1347章；《宿命之环》第1090、1091、1164、1166、1174章；design/17及groups.toml特殊联系。
+[[projects]]
+id = "beyond-eternal-darkness-extra-calamity"
+name = "永恒之暗：额外容纳灾祸之城"
+category = "支柱"
+description = "以永恒之暗的完整组成接近灾祸之城。永暗之河与灾祸之城具有第四支柱的特殊联系，长期靠近会积累聚合危险；额外容纳的成果登记为支柱级力量，第四支柱的终结象征另属宇宙层面的后果。"
+repeatable = true
+entry = { "pathways" = ["darkness", "death", "twilight-giant"], "sequence_at_most" = 0, "date_from" = "1359-01-01", "locations" = ["west-continent"], "flags_all" = ["旧日已成：sefirah-eternal-darkness"], "flags_none" = ["额外源质已容纳", "源质已容纳：sefirah-calamity"], "credentials_all" = ["里程碑：旧日"], "none_of" = [{ "credentials_all" = ["里程碑：支柱"] }] }
+success = [{ "credentials" = ["里程碑：支柱级力量"], "set_flags" = ["额外源质已容纳", "源质已容纳：sefirah-calamity", "永暗与灾祸的聚合联系"], "stats" = { "失控负荷" = 1500 }, "pollution" = { "永暗与灾祸聚合" = 20 } }]
+
+[[projects.stages]]
+name = "由永暗之河逼近灾祸之城"
+days = 7
+text = "永暗的死寂正被灾祸之城中的恶龙意识牵动。你以完整旧日的力量接近本体，毁灭的欲望却从原本宁静的河水里涌出；两份源质开始彼此吸引，城中的反击也沿这份联系逼近。"
+upfront = { "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 125 }
+failure = [{ "death" = "恶龙意识沿两份源质的聚合撕裂了你的主体" }]
+
+[[projects.stages]]
+name = "承受第二份本体：灾祸之城"
+days = 1
+text = "灾祸之城的本体与你的存在相接，恶龙的毁灭冲动撞入永暗。两份源质时而排斥、时而急剧聚合，终结的牵引使每次维持意识都像从崩散边缘拉回自己。"
+final = { "spirituality" = 50 }
+risk = "源质融合"
+risk_target = "sefirah-calamity"
+
+# 依据：《诡秘之主》第1347章；《宿命之环》第1090、1091、1164、1166、1174章；design/17及groups.toml特殊联系。
+[[projects]]
+id = "beyond-calamity-extra-eternal-darkness"
+name = "毁灭天灾：额外容纳永暗之河"
+category = "支柱"
+description = "以毁灭天灾的完整组成接近永暗之河。永暗之河与灾祸之城具有第四支柱的特殊联系，长期靠近会积累聚合危险；额外容纳的成果登记为支柱级力量，第四支柱的终结象征另属宇宙层面的后果。"
+repeatable = true
+entry = { "pathways" = ["demoness", "red-priest"], "sequence_at_most" = 0, "date_from" = "1359-01-01", "locations" = ["west-continent"], "flags_all" = ["旧日已成：sefirah-calamity"], "flags_none" = ["额外源质已容纳", "源质已容纳：sefirah-eternal-darkness"], "credentials_all" = ["里程碑：旧日"], "none_of" = [{ "credentials_all" = ["里程碑：支柱"] }] }
+success = [{ "credentials" = ["里程碑：支柱级力量"], "set_flags" = ["额外源质已容纳", "源质已容纳：sefirah-eternal-darkness", "永暗与灾祸的聚合联系"], "stats" = { "失控负荷" = 1500 }, "pollution" = { "永暗与灾祸聚合" = 20 } }]
+
+[[projects.stages]]
+name = "由灾祸之城逼近永暗之河"
+days = 7
+text = "灾祸之城的喧嚣在永暗之河前低下去。蒿里一脉历代合道者沉入的意志仍在河中，你争夺本体的回应，死亡与遗忘顺着已有的灾难权柄向内延伸。"
+upfront = { "spirituality" = 45 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 125 }
+failure = [{ "death" = "永暗之河冲刷了灾祸中的自我，你沉入遗忘" }]
+
+[[projects.stages]]
+name = "承受第二份本体：永暗之河"
+days = 1
+text = "永暗之河进入已经容纳灾祸之城的神性。毁灭与死寂相接，过去还能支撑自我的激情也被遗忘冲刷；两份本体间的聚合把精神拉向更深的终结。"
+final = { "spirituality" = 50 }
+risk = "源质融合"
+risk_target = "sefirah-eternal-darkness"
+
+# 依据：《诡秘之主》第1369章、《宿命之环》第1090章的容纳上限；作者《阅读者途径魔药配方》问答：光之钥加源堡可成“命运的执掌者”但超出容纳上限、无法控制聚合；https://lordofthemysteries.fandom.com/wiki/Pillars#Fate 。
+[[projects]]
+id = "beyond-castle-overflow-light"
+name = "诡秘之主：越过上限容纳光之钥"
+category = "支柱"
+description = "完整诡秘之主再容纳光之钥：光之钥加源堡是作者所说“命运的执掌者”的组合之一，却越过了源质容纳上限。融合一旦完成，聚合本能便不再受主体约束，驱使你主动吞纳更多源质、向造物主汇聚，原著写明这一过程只有彻底陨落与分裂才能中断。"
+repeatable = true
+entry = { "pathways" = ["fool", "error", "door"], "sequence_at_most" = 0, "credentials_all" = ["里程碑：支柱"], "flags_all" = ["旧日已成：sefirah-castle"], "flags_none" = ["源质已容纳：sefirah-light"], "date_from" = "1359-01-01", "locations" = ["west-continent"] }
+success = [{ "death" = "融合失控" }]
+
+[[projects.stages]]
+name = "支柱接触光之钥"
+days = 7
+text = "灰雾中的诸多联系被光明佛国牵动，金佛与圣僧融入的意识正回应你的靠近。已有的支柱力量放大了接触，命运的变化让吸引越来越难停止，撤回的念头也开始变得微弱。"
+upfront = { "spirituality" = 50 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 130 }
+failure = [{ "death" = "争夺光之钥时，金佛意识与源堡的聚合撕裂了自我" }]
+
+[[projects.stages]]
+name = "越限融合光之钥"
+days = 1
+text = "光之钥与你完整的源堡组成相接，命运与灰雾的吸引一齐向内收紧。金佛的意志尚未平息，对更多源质的渴求已经压过所有记忆，你能感到支撑自我的联系正在崩断。"
+final = { "spirituality" = 55 }
+risk = "源质融合"
+risk_target = "sefirah-light"
+
+# 依据：《诡秘之主》第1347、1369、1370章；《宿命之环》第1090章；design/17：完整支柱再容纳源质的聚合与失控。
+[[projects]]
+id = "beyond-chaos-sea-overflow-castle"
+name = "上帝：越过上限容纳源堡"
+category = "支柱"
+description = "完整上帝再向源堡伸出意志。支柱已是稳定存在的上限，再容纳一个源质，聚合本能便不可逆地压倒独立主体，驱使你继续吞纳其余源质、向造物主汇聚，直至彻底陨落与分裂才会停止。"
+repeatable = true
+entry = { "pathways" = ["visionary", "sun", "tyrant", "white-tower", "hanged-man"], "sequence_at_most" = 0, "credentials_all" = ["里程碑：支柱"], "flags_all" = ["旧日已成：sefirah-chaos-sea"], "flags_none" = ["源质已容纳：sefirah-castle"], "date_from" = "1349-06-28" }
+success = [{ "death" = "融合失控" }]
+
+[[projects.stages]]
+name = "支柱接触源堡"
+days = 7
+text = "混沌海的虚实联系触到灰雾，天尊的遗留与源堡当前的掌控共同阻挡接近。两份本体在精神中相互牵引，尚未融合，你已经感觉到对其余一切力量的饥渴。"
+upfront = { "spirituality" = 50 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 130 }
+failure = [{ "death" = "争夺源堡时，支柱之间的意志冲突与聚合摧毁了自我" }]
+
+[[projects.stages]]
+name = "越限融合源堡"
+days = 1
+text = "源堡进入已经完整的上帝组成，灰雾与混沌海的聚合骤然加剧。原初的本能催促你继续吞纳一切，自己曾经是谁正变成越来越无关紧要的细节。"
+final = { "spirituality" = 55 }
+risk = "源质融合"
+risk_target = "sefirah-castle"
+
+
