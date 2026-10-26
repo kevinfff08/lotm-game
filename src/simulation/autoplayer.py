@@ -123,6 +123,8 @@ class AutoPlayer:
             return option, 1
         for option in by_action.get(ActionId.GRANT, []):
             formula = engine.content.formulas[option.target or ""]
+            if formula.pathway != self._policy.target:
+                continue
             if engine.boons.assess(session.run, formula).total <= cfg.max_risk:
                 return option, 1
         if (
@@ -131,7 +133,9 @@ class AutoPlayer:
         ):
             return by_action[ActionId.CLOSURE][0], 1
         for option in by_action.get(ActionId.PROJECT, []):
-            return option, 1
+            owner = engine.content.projects[option.target or ""].pathway
+            if owner is None or owner == self._policy.target:
+                return option, 1
         for option in by_action.get(ActionId.SERVICE, []):
             if self._wanted_service(option):
                 return option, 1
