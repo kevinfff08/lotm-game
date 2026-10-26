@@ -1808,19 +1808,19 @@ category = "强制"
 pathway = "chaos-mist"
 condition = { "boons" = ["chaos-mist"], "flags_all" = ["chaos-mist-公开背离", "chaos-mist-持续背离"], "abilities_any" = ["混沌迷雾：交涉"] }
 cooldown_days = 0
-max_times = 1
+max_times = 3
 text = "你接连协助追捕真理学派、拆散其祈祷聚会。此刻力量中的意志忽然抽离，不定之雾正在收回恩赐。曾经顺手的灰色感知已经沉寂，身边的追索者却还在靠近。"
 
 [[events.choices]]
 text = "接受力量离去，花钱由熟人安排撤离"
 cost = { "cash" = 120 }
 risk = "本体系恩赐全部被收回，既有污染与被追索的处境继续存在。"
-success = { "text" = "钱交到仍肯帮你的人手里，你从后门离开。混沌迷雾的力量彻底退去，留下曾受改造的身体与挥之不去的回声；这一次作出选择的，仍是你自己。", "effects" = [{ "revoke_boons" = ["chaos-mist"], "stats" = { "失控负荷" = 300, "人性" = 2 }, "set_flags" = ["chaos-mist-经历收回"] }] }
+success = { "text" = "钱交到仍肯帮你的人手里，你从后门离开。混沌迷雾的力量彻底退去，留下曾受改造的身体与挥之不去的回声；这一次作出选择的，仍是你自己。", "effects" = [{ "revoke_boons" = ["chaos-mist"], "clear_flags" = ["chaos-mist-公开背离", "chaos-mist-持续背离"], "stats" = { "失控负荷" = 300, "人性" = 2 }, "set_flags" = ["chaos-mist-经历收回"] }] }
 
 [[events.choices]]
 text = "保住现金，忍着力量抽离的痛楚独自突围"
 risk = "恩赐照样被收回；仓促突围会受伤并暴露行踪。"
-success = { "text" = "你本能地去找影子与灰色回应，得到的只有寂静。你靠血肉冲出追索，现金还在，伤口与目击者也都真实留下；赐予者已取回祂的力量。", "effects" = [{ "revoke_boons" = ["chaos-mist"], "stats" = { "生命" = -24, "失控负荷" = 600 }, "heat" = 15, "set_flags" = ["chaos-mist-经历收回"] }] }
+success = { "text" = "你本能地去找影子与灰色回应，得到的只有寂静。你靠血肉冲出追索，现金还在，伤口与目击者也都真实留下；赐予者已取回祂的力量。", "effects" = [{ "revoke_boons" = ["chaos-mist"], "clear_flags" = ["chaos-mist-公开背离", "chaos-mist-持续背离"], "stats" = { "生命" = -24, "失控负荷" = 600 }, "heat" = 15, "set_flags" = ["chaos-mist-经历收回"] }] }
 
 
 
