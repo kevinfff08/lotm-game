@@ -1,0 +1,2273 @@
+# 世界日常。现实地点与生活背景依据：design/11-world-and-setting.md、world/locations.toml。
+# 无名邻里、雇主、来客与个人经历是玩法情境；不新增具名人物、店铺、报刊或物品实体。
+# 现金单位为便士；主动购买使用cost，另有无需现金的选择。日常冷却30日、权重15或30。
+# 14条个人日常、18条聚居地通用日常；常规城市另有4条本地日常，可用候选至少36条。
+# 白银城/月城各另有12条共享生存日常及4条本地日常，迁移前各30条候选。
+# 白银城、月城居民于1352年2月分批迁出，2月18日完成主体迁移（world/locations.toml）：旧城居民日常止于1352-02-17，此后只有旧址停留。
+# 科尔杜居民日常止于1358-04-08；其后只允许个人在遗址附近的普通休息。
+# 西大陆的具体家居礼俗原著未载，采用不具名的普通饭食与借宿动作。
+# 黑夜之国聚会日常以研究会成员、1358年后为条件，避免把危险遗址写成普通城市。
+# 阿瓦隆依据第二部第1064—1068章及后续：隐秘总部内的搬送与停留，不写普通海船直接靠岸；1359年毁坏后，1360年起停用总部居民和交易日常。确切毁坏月日原著未载。
+
+[[events]]
+id = "evt-world-daily-mend"
+title = "磨开的袖口"
+text = "袖口磨出一道细口，针脚勾住了手指。你歇脚时摸到随身的针线，想起这件衣服已经陪你走过许多地方。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city", "silver-city", "moon-city", "forsaken-land", "west-continent", "nation-of-evernight"] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "停下来缝好袖口"
+success = { "text" = "你把松线藏进针脚，衣服又能穿一阵；细活让肩背有些发酸。", "effects" = [{ "stats" = { "疲劳" = 2, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "挽起袖口，松开紧绷的肩"
+success = { "text" = "凉意擦过手腕，你靠着行李歇了一会儿，破口留待下次处理。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "evt-world-daily-stretch"
+title = "僵硬的手指"
+text = "连续做事让手指有些僵。你摊开手掌，指腹那些细小的伤痕比任何履历都具体。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city", "silver-city", "moon-city", "forsaken-land", "west-continent", "nation-of-evernight"] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "活动关节，舒展肩背"
+success = { "text" = "动作从生硬变得顺畅，你重新找回了身体自己的节奏。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+
+[[events.choices]]
+text = "按住掌纹，回想一件亲手做成的事"
+success = { "text" = "那件小事的细节渐渐鲜明，你仍记得自己为什么开始这段生活。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-meal"
+title = "留到最后的一口"
+text = "你把吃的留了一小份，原想忙完再享用。等到空下来，饥饿反而让你想起曾经与人分食的日子。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city", "silver-city", "moon-city", "forsaken-land", "west-continent", "nation-of-evernight"] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "慢慢吃完，给身体片刻休息"
+success = { "text" = "腹中的空落感退去，你终于听得清自己的呼吸。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+
+[[events.choices]]
+text = "把这一刻与记得的人一起想完"
+success = { "text" = "食物的味道牵起一个普通名字，你在心里把久违的问候说完。", "effects" = [{ "stats" = { "疲劳" = -1, "人性" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-boots"
+title = "鞋底的细砂"
+text = "鞋里夹进了一粒砂，每走一步都摩擦脚掌。取下鞋时，你发现鞋带也快磨断了。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city", "silver-city", "moon-city", "forsaken-land", "west-continent", "nation-of-evernight"] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "清理鞋底，重新系紧鞋带"
+success = { "text" = "脚掌轻松许多；你蹲着忙活了一阵，才又收好东西。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events.choices]]
+text = "把鞋带分段重结，连磨脚处一起处理"
+success = { "text" = "鞋带缩短了一截，脚上的小口也被包住，接下来的路舒服一些。", "effects" = [{ "stats" = { "生命" = 1, "疲劳" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-breath"
+title = "数清自己的呼吸"
+text = "刚才的奔忙已经过去，你却还在不自觉地屏息。四周暂时安静，足够容你坐下来。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city", "silver-city", "moon-city", "forsaken-land", "west-continent", "nation-of-evernight"] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "闭眼数息，放松紧攥的手"
+success = { "text" = "呼吸慢下来后，肌肉里的酸痛也松动了。", "effects" = [{ "stats" = { "疲劳" = -4 } }] }
+
+[[events.choices]]
+text = "回忆今天的经过，认清慌张来自哪里"
+success = { "text" = "你把真实发生的事和心里的担忧分开，脑海少了一点喧杂。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = -1 } }] }
+
+[[events]]
+id = "evt-world-daily-button"
+title = "手里的旧纽扣"
+text = "衣袋里滚出一粒旧纽扣。这是旧衣拆下时被你随手留下的东西，表面还留着长期摩擦的光泽。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city", "silver-city", "moon-city", "forsaken-land", "west-continent", "nation-of-evernight"] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "把纽扣缝回松动的衣襟"
+success = { "text" = "衣襟重新合拢，你的手仍记得家常针线的走向。", "effects" = [{ "stats" = { "疲劳" = 1, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "收好纽扣，暂且靠着行李歇下"
+success = { "text" = "你把小东西放回原处，趁这点空隙恢复了精神。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "evt-world-daily-sleep"
+title = "短暂的困意"
+text = "困意在一件小事结束后涌上来。你能挤出片刻睡眠，也能趁头脑还清楚处理自己的心事。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city", "silver-city", "moon-city", "forsaken-land", "west-continent", "nation-of-evernight"] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "找好支撑，打个短盹"
+success = { "text" = "醒来时肩头不再那么沉，疲惫从眼皮后退开了一些。", "effects" = [{ "stats" = { "疲劳" = -5 } }] }
+
+[[events.choices]]
+text = "默想一个尚未兑现的普通约定"
+success = { "text" = "那个约定让漂浮的生活重新有了着落，你记下该去做的事。", "effects" = [{ "stats" = { "人性" = 2 } }] }
+
+[[events]]
+id = "evt-world-daily-bruise"
+title = "褪色的淤青"
+text = "旧淤青边缘正在变淡。你碰了碰它，身体还记着疼，心里却已经想往前走。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city", "silver-city", "moon-city", "forsaken-land", "west-continent", "nation-of-evernight"] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "整理绷带，给伤处留出休息"
+success = { "text" = "缠得过紧的布松开后，局部的胀痛缓了下来。", "effects" = [{ "stats" = { "生命" = 2, "疲劳" = 1 } }] }
+
+[[events.choices]]
+text = "带着淤青把眼前的小事做完"
+success = { "text" = "疼痛还在，做完一件事的踏实感也留了下来。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = 2 } }] }
+
+[[events]]
+id = "evt-world-daily-name"
+title = "久违的称呼"
+text = "你忽然想起有人曾怎样叫你。那个称呼与头衔、能力和价钱都无关。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city", "silver-city", "moon-city", "forsaken-land", "west-continent", "nation-of-evernight"] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "在心里回应那个名字"
+success = { "text" = "记忆里的人仍用熟悉的语气说话，你把那句话完整留了下来。", "effects" = [{ "stats" = { "人性" = 2 } }] }
+
+[[events.choices]]
+text = "暂时放下回忆，休息片刻"
+success = { "text" = "你靠稳身体，让纷乱的念头沉下去；下一次再想时，仍能接住那句话。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+
+[[events]]
+id = "evt-world-daily-water"
+title = "剩下的清水"
+text = "容器里还留着一点清水。忙碌时省下的这一口，如今有了格外清晰的味道。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city", "silver-city", "moon-city", "forsaken-land", "west-continent", "nation-of-evernight"] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "小口喝完，润开干涩的喉咙"
+success = { "text" = "你咽下最后一点水，紧绷的身体缓了口气。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events.choices]]
+text = "留下一口，擦净嘴角与手指"
+success = { "text" = "这点整洁让你重新像是在过自己的日子，而非一味赶路。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-hair"
+title = "乱发与衣领"
+text = "衣领挂住了一缕乱发。你花了好一会儿才把它解开，发现自己已经很久没有好好整理过仪容。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city", "silver-city", "moon-city", "forsaken-land", "west-continent", "nation-of-evernight"] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "慢慢整理衣领和头发"
+success = { "text" = "动作虽琐碎，收拾停当后，你认得眼前这副熟悉模样。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = 1 } }] }
+
+[[events.choices]]
+text = "只解开缠结，把时间留给休息"
+success = { "text" = "衣领还皱着，你已经能轻松地靠下来。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+
+[[events]]
+id = "evt-world-daily-hands"
+title = "掌心的温度"
+text = "你搓了搓手，指尖的冷意渐渐退去。今日接触过的东西太多，掌心的温度反倒成了最踏实的感觉。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city", "silver-city", "moon-city", "forsaken-land", "west-continent", "nation-of-evernight"] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "揉开僵冷的手腕"
+success = { "text" = "血流重新温热起来，你的动作恢复了一些利落。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events.choices]]
+text = "用手指敲一段记得的旧节拍"
+success = { "text" = "一段平凡旋律从记忆里回来，你轻轻跟着打完最后一拍。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-repair"
+title = "裂开的行李系带"
+text = "行李系带只剩几股线相连。包里都是你一路留下的日常用品，散落了还得一样样捡回来。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city", "silver-city", "moon-city", "forsaken-land", "west-continent", "nation-of-evernight"] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "拆开重结，重新分配重量"
+success = { "text" = "绳结结实了，肩膀却因为搬动行李有些酸。", "effects" = [{ "stats" = { "疲劳" = 2, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "先取出眼下要用的东西，停下来歇脚"
+success = { "text" = "你把重物放低，趁整理的空当恢复了几分力气。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+
+[[events]]
+id = "evt-world-daily-choice"
+title = "无人催促的一刻"
+text = "眼下没有人催你作答，也没有伸到面前的账单。难得空出的片刻，让你想起生活原本也可以有自己的步调。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city", "silver-city", "moon-city", "forsaken-land", "west-continent", "nation-of-evernight"] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "安静坐一会儿"
+success = { "text" = "你让紧绷的肩慢慢落下，重新积蓄下一步的力气。", "effects" = [{ "stats" = { "疲劳" = -4 } }] }
+
+[[events.choices]]
+text = "想一想今后想过的日子"
+success = { "text" = "一顿饭、一间屋和愿意见的人，渐渐在心里有了清楚的模样。你记住了自己想去的方向。", "effects" = [{ "stats" = { "人性" = 2 } }] }
+
+[[events]]
+id = "evt-world-daily-bread"
+title = "面包出炉的时刻"
+text = "你经过卖食物的摊边，热气刚从布下冒出来。卖主愿把边角便宜卖掉，整块的却让人更有胃口。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"], "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "买下边角，慢慢吃完"
+success = { "text" = "食物带着刚离火的暖意，省下的钱还够应付一件小事。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+cost = { "cash" = 2 }
+
+[[events.choices]]
+text = "帮卖主摆好东西，换一份食物"
+success = { "text" = "你忙到热气淡下来才吃上，手里却还留着今日的零钱。", "effects" = [{ "stats" = { "疲劳" = 2, "生命" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-letter"
+title = "代读的一封家信"
+text = "邻近住处的人递来一封信。他认字不多，又怕旁人听见信里谈到的窘迫，指尖把信封捏得发软。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"], "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "陪他走到安静处，把信读完"
+success = { "text" = "他把家人的近况重复了一遍，给你一点谢钱，又把信贴身收好。", "effects" = [{ "stats" = { "现金" = 3, "人性" = 1, "疲劳" = 1 } }] }
+
+[[events.choices]]
+text = "教他认出信里最要紧的几个字"
+success = { "text" = "你们在纸边比划了许久，他终于亲口读出了家人的名字。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 2 } }] }
+
+[[events]]
+id = "evt-world-daily-stairs"
+title = "楼梯上的重篮"
+text = "邻人提着重篮停在台阶上，给你让路时险些碰翻东西。楼上飘来饭菜气味，楼下还等着一趟差事。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"], "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "帮他把篮子送到门边"
+success = { "text" = "肩上多了一段重量，换来的是下回见面时一个真正认得你的招呼。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "让出靠墙的一侧，陪他走稳这一段"
+success = { "text" = "你在台阶间慢了片刻，两个人都带着完整的东西到了平地。", "effects" = [{ "stats" = { "疲劳" = 1, "人性" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-wash"
+title = "晾晒的空位"
+text = "公共晾绳上刚腾出一段空位。你身上的衣物积了灰，洗净它们要多花水钱，也要等到晾好。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"], "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "付水钱洗净衣物"
+success = { "text" = "水盆渐渐变浑，晒过的布有了清爽气息，皮肤也舒服一些。", "effects" = [{ "stats" = { "生命" = 1 } }] }
+cost = { "cash" = 3 }
+
+[[events.choices]]
+text = "与邻人轮流提水，合用水盆"
+success = { "text" = "你省下了水钱，手臂却忙得发酸；闲聊让陌生的院子亲近起来。", "effects" = [{ "stats" = { "疲劳" = 4, "人性" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-lamp"
+title = "灯油将尽"
+text = "灯火在杯底缩成一点，屋里还有没做完的活。再买一点油能把事情做完，早点收手则能睡个整觉。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"], "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "添一点灯油，完成手边的活"
+success = { "text" = "你在熄灯前收齐成果，雇主付的尾款抵过这点油钱。", "effects" = [{ "stats" = { "现金" = 5, "疲劳" = 4 } }] }
+
+[[events.choices]]
+text = "收好工具，趁天还早睡下"
+success = { "text" = "剩下的活留在原处，你醒来时肩颈少了昨日的紧绷。", "effects" = [{ "stats" = { "疲劳" = -5 } }] }
+
+[[events]]
+id = "evt-world-daily-market"
+title = "散场前的摊位"
+text = "集市快散了，卖主还剩一小篮卖相不齐的食物。他想早点收摊，你也不想空着肚子走回去。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"], "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "出零钱买够眼前这一餐"
+success = { "text" = "你拣出还能吃的部分，热食让疲惫的胃安稳下来。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+cost = { "cash" = 3 }
+
+[[events.choices]]
+text = "帮他收摊，拿食物抵这段工钱"
+success = { "text" = "你把摊架叠好才坐下，今天又认识了一张谋生人的脸。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-account"
+title = "零钱里的误差"
+text = "算完今天的开支，你发现一笔找零对不上。差额不大，却够买一顿便宜饭，摊主还没走远。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"], "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "带着收据回去核算"
+success = { "text" = "你们在灯下重数零钱，摊主补上少找的部分。", "effects" = [{ "stats" = { "现金" = 4, "疲劳" = 2 } }] }
+
+[[events.choices]]
+text = "把账目留到明早，先让头脑休息"
+success = { "text" = "你合上账本，错账暂时压在纸下，眼睛终于不再发酸。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+
+[[events]]
+id = "evt-world-daily-shoes"
+title = "修鞋摊的木凳"
+text = "鞋匠把木凳推向你，指出鞋底快磨穿的地方。补好这一块可以再撑很久，自己缝则得花一阵工夫。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"], "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "付钱补好鞋底"
+success = { "text" = "鞋匠用老练的手法压紧补片，你在木凳上歇足了一阵。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+cost = { "cash" = 6 }
+
+[[events.choices]]
+text = "借工具，自己把裂口缝牢"
+success = { "text" = "针穿过硬皮，手掌磨得发热，你省下工钱也记住了修补的方法。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+
+[[events]]
+id = "evt-world-daily-song"
+title = "隔墙的歌"
+text = "隔壁有人边干活边唱歌，声音不算好听，却把重复的劳作唱出了起落。你已经很久没听完一首普通的歌。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"], "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "轻声跟着唱到最后"
+success = { "text" = "墙那头的人笑了笑，下一遍唱得比刚才慢，让你能跟上。", "effects" = [{ "stats" = { "人性" = 2 } }] }
+
+[[events.choices]]
+text = "趁歌声盖过杂响，放松休息"
+success = { "text" = "声音渐远时，你才发现自己已经打了一个短盹。", "effects" = [{ "stats" = { "疲劳" = -4 } }] }
+
+[[events]]
+id = "evt-world-daily-child"
+title = "够不到的门闩"
+text = "一个孩子踮脚够门闩，怀里的东西摇摇欲坠。屋里有人正在忙，隔着门叫他等一会儿。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"], "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "替他托住东西，等家人来开门"
+success = { "text" = "孩子报出你的帮助，屋里的人谢过你，门在热气里敞开。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = 1 } }] }
+
+[[events.choices]]
+text = "敲门叫来大人，再继续自己的路"
+success = { "text" = "你少等了一阵，仍听见身后传来孩子高兴的声音。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-blanket"
+title = "晒过的薄毯"
+text = "同住的人刚收回晾好的薄毯，愿意与你换用一会儿。粗糙的布料带着干燥的温度。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"], "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "用自己的干净铺布交换，休息片刻"
+success = { "text" = "你把身体缩进暖意里，醒来时疲惫轻了许多。", "effects" = [{ "stats" = { "疲劳" = -5 } }] }
+
+[[events.choices]]
+text = "帮他把其他铺盖收好"
+success = { "text" = "你们把院里的布叠得整整齐齐，闲话里多了一点日子的滋味。", "effects" = [{ "stats" = { "疲劳" = 2, "人性" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-queue"
+title = "排队的人"
+text = "取水处排起长队，有人抱怨耽误了工时，也有人借机聊起附近的生计。轮到你还要一阵。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"], "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "留在队里听完招工的消息"
+success = { "text" = "你记住了哪种活缺人，等到自己时水也终于装满。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events.choices]]
+text = "花一点钱请熟人带水，回去歇脚"
+success = { "text" = "熟人送来水时，你已经缓过了腰背的酸痛。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+cost = { "cash" = 3 }
+
+[[events]]
+id = "evt-world-daily-borrow"
+title = "借出去的小工具"
+text = "有人来归还你借出的小工具，顺便带来一点零食。工具上还有使用留下的灰，他却记得你什么时候要用。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"], "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "收下心意，一起吃完零食"
+success = { "text" = "你们聊了几句各自的难处，一次借还变成了往后可以打招呼的关系。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = -1 } }] }
+
+[[events.choices]]
+text = "请他帮忙做完眼前的小修补"
+success = { "text" = "两个人很快把松动处修好，省下了原本要花的手工钱。", "effects" = [{ "stats" = { "现金" = 3, "疲劳" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-oddjob"
+title = "半截绳与空箱"
+text = "一个临时雇主只缺人把空箱重新捆好，报酬不多，事情也明白。他指着旁边的空位让你决定。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"], "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "做完捆箱的零活"
+success = { "text" = "绳结逐个拉紧，零钱在验收后落进掌心。", "effects" = [{ "stats" = { "现金" = 8, "疲劳" = 4 } }] }
+
+[[events.choices]]
+text = "用这点空当休息，放过零活"
+success = { "text" = "另一个候工的人接过绳头，你靠在一旁等酸痛散开。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+
+[[events]]
+id = "evt-world-daily-mealshare"
+title = "锅里多的一份"
+text = "合住的人把煮多的一份食物端来，问你愿不愿分担一点开销。锅边的味道让人想起围桌吃饭的日子。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"], "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "付出自己的份额，一起吃饭"
+success = { "text" = "热食下肚，你也听完了一段与自己无关却很亲切的家常。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = -2 } }] }
+cost = { "cash" = 4 }
+
+[[events.choices]]
+text = "帮忙洗净锅碗，以劳动换这一份"
+success = { "text" = "最后一个碗放好时，你们已经约好下次轮到谁收拾。", "effects" = [{ "stats" = { "疲劳" = 2, "人性" = 2 } }] }
+
+[[events]]
+id = "evt-world-daily-lost"
+title = "掉在地上的零钱"
+text = "一枚零钱从前面人的口袋里滚出，停在你鞋边。他抱着东西走得很急，还没发现损失。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"], "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "叫住他，把零钱交还"
+success = { "text" = "他腾出手认真道谢，你们在拥挤的路口互相让了一步。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+
+[[events.choices]]
+text = "把零钱收进口袋，继续走"
+success = { "text" = "这点钱足够填补一笔小开销；再看见那个背影时，你移开了目光。", "effects" = [{ "stats" = { "现金" = 1, "人性" = -1 } }] }
+facts = [{ "tags" = ["窃取"], "cluster" = "world-daily-lost", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+
+[[events]]
+id = "evt-world-daily-story"
+title = "饭后的旧事"
+text = "有人在饭后讲起自己第一次谋生的窘况，听众笑着又想起各自的日子。你的那一段经历也到了嘴边。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"], "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "讲一个自己真的出过的糗"
+success = { "text" = "笑声把陌生人拉近，你意外地觉得那些旧窘迫已经轻了一些。", "effects" = [{ "stats" = { "人性" = 2 } }] }
+
+[[events.choices]]
+text = "只听他们说，慢慢喝完热水"
+success = { "text" = "故事一个接一个，你不用接话也能放下今日的疲惫。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+
+[[events]]
+id = "evt-world-daily-errand"
+title = "顺路的托付"
+text = "邻人请你把一件普通包裹带到街另一端，给出的跑腿钱恰好够买些晚餐。他愿等你忙完再走。"
+category = "日常"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"], "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 15
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "绕一小段路送达包裹"
+success = { "text" = "收件人验过东西便付了跑腿钱，你比原来晚回一阵。", "effects" = [{ "stats" = { "现金" = 6, "疲劳" = 3 } }] }
+
+[[events.choices]]
+text = "把包裹交还，留时间处理自己的生活"
+success = { "text" = "邻人另找了帮手，你把攒下的零碎家务做完，终于有片刻空闲。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "evt-world-daily-tingen-university"
+title = "大学之城的旧讲义"
+text = "霍伊河穿过东区的大学街区，廷根因两所大学被称作“大学之城”。一名霍伊大学的毕业生在街边摊开整箱旧讲义与笔记，急着凑出下周的房租；几个廷根大学的学生蹲着翻找，嫌他要价太高。"
+category = "日常"
+locations = ["tingen"]
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "帮他按科目分捆，替他吆喝到傍晚"
+success = { "text" = "历史、法律和算学各成一捆，散场前卖掉了大半。他把说好的分成数给你，又抱怨廷根的房东一年比一年精明。", "effects" = [{ "stats" = { "现金" = 8, "疲劳" = 3 } }] }
+
+[[events.choices]]
+text = "花三便士买一册历史系的旧讲义"
+success = { "text" = "页边写满前主人的批注，几处提到第四纪元的帝国与失落的古代文字。你读到深夜，脑中多了一张粗糙却有用的历史地图。", "effects" = [{ "stats" = { "疲劳" = 2 }, "clues" = ["廷根：大学旧讲义里的第四纪元史料摘录"] }] }
+cost = { "cash" = 3 }
+
+[[events]]
+id = "evt-world-daily-tingen-bell"
+title = "红月亮街的晚钟"
+text = "红月亮街上，圣赛琳娜教堂的晚钟响过，黑夜女神的信徒低着头进门。门边一位执事在登记周末愿意帮忙分发救济面包的人，台阶下有老人坐着等人搀扶。"
+category = "日常"
+locations = ["tingen"]
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "进教堂坐到最后一排，听完晚祷"
+success = { "text" = "烛光昏暗，祷词说的是安宁与安眠。你在长椅上坐到腿脚发麻，紧绷了一天的肩膀终于松开。", "effects" = [{ "stats" = { "疲劳" = -4 } }] }
+
+[[events.choices]]
+text = "在登记簿上写下名字，周末去侧门帮忙"
+success = { "text" = "周末你在侧门搬了一上午面包筐，领面包的有工人、寡妇和刚丢了差事的职员。执事记住了你的名字，下次见面会先向你点头。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 }, "faction_trust" = { "faction-evernight" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-tingen-paper"
+title = "一便士的《廷根诚实报》"
+text = "铁十字街口的报童挥着当天的《廷根诚实报》，一份只要一便士。几个工人围着别人买下的那份，议论招工启事、面包价钱，还有一桩发生在夜里、报上只写了几行的怪事。"
+category = "日常"
+locations = ["tingen"]
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "买一份，连招工栏和社会版一起读完"
+success = { "text" = "油墨蹭黑了手指。招工栏里有几份按日结算的活；社会版那桩怪事写得格外简短，像被人刻意压短了篇幅。", "effects" = [{ "stats" = { "疲劳" = -1 }, "clues" = ["廷根：报纸招工栏里的日结短工", "廷根：报上被压短的夜间怪事"] }] }
+cost = { "cash" = 1 }
+
+[[events.choices]]
+text = "挤在工人中间，听识字的人念一句议一句"
+success = { "text" = "念报的人读一句，旁人插三句。消息东拼西凑，你倒是听明白了哪家工厂正在压工钱、哪条街的房租又涨了。", "effects" = [{ "stats" = { "疲劳" = 1, "人性" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-tingen-steam"
+title = "东郊工厂的换班口"
+text = "廷根东郊的工厂放出一批换班工人，烟囱落下的煤灰积在帽檐上。管事在门口喊人，愿给肯多扛一个钟头空筐的人一点现钱；远处蒸汽与机械之神教会的教堂正敲着整点的钟。"
+category = "日常"
+locations = ["tingen"]
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "扛完空筐再走"
+success = { "text" = "工人帮你搭了一把手，零钱与肩头的酸痛一道留了下来。", "effects" = [{ "stats" = { "现金" = 10, "疲劳" = 5 } }] }
+
+[[events.choices]]
+text = "跟换班工人去街角小酒馆喝一杯淡麦酒"
+success = { "text" = "麦酒又淡又苦，工人们却说得起劲：哪台机器卷过人的袖子，哪个工头克扣工钱。散场时有人说，你若想进厂，可以报他的名字。", "effects" = [{ "stats" = { "疲劳" = -2, "人性" = 1 }, "clues" = ["廷根：东郊工厂的工价与引荐人"] }] }
+cost = { "cash" = 2 }
+
+[[events]]
+id = "evt-world-daily-backlund-east"
+title = "东区的热汤"
+text = "贝克兰德东区越往东烟囱越密。下工的人挤在食物摊前，汤很稀，热气却能把脸上的煤灰和寒意一起化开。排在你前面的人咳个不停，说这个月又有工友被肺病拖垮了。"
+category = "日常"
+locations = ["backlund"]
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "花两便士喝一碗热汤"
+success = { "text" = "你捧着碗等手指暖回来，晚上回住处的路似乎没那么长了。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+cost = { "cash" = 2 }
+
+[[events.choices]]
+text = "替摊主送回空碗，换一碗汤和几句闲话"
+success = { "text" = "碗在手臂上叠起一摞。你坐下时，身旁的工人挪出位置，告诉你哪几条巷子入夜后最好绕开，哪家当铺还肯收旧外套。", "effects" = [{ "stats" = { "疲劳" = 2, "人性" = 1 }, "clues" = ["贝克兰德东区：入夜后要绕开的巷子"] }] }
+
+[[events]]
+id = "evt-world-daily-backlund-bridge"
+title = "贝克兰德桥边的车流"
+text = "贝克兰德桥两头挤满马车与行人，塔索克河上的渡船汽笛一声接一声。一个小贩要找人把货筐从桥区扛到对岸；也可以花三便士挤进地铁三等车厢，从河底过去。"
+category = "日常"
+locations = ["backlund"]
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "抱起货筐，从马车缝里步行过桥"
+success = { "text" = "你在马匹之间一点点挪过桥，鞋面溅满泥水，送到后领到一点脚力钱。", "effects" = [{ "stats" = { "现金" = 9, "疲劳" = 4 } }] }
+
+[[events.choices]]
+text = "花三便士搭地铁回去"
+success = { "text" = "蒸汽机车把隧道熏得发烫，三等车厢没有座号，你被人挤着站了一路，好歹省下了腿脚。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+cost = { "cash" = 3 }
+
+[[events]]
+id = "evt-world-daily-backlund-coat"
+title = "雨城的旧外套"
+text = "贝克兰德几乎天天下雨，绅士淑女不总带伞，靠帽子挡雨。旧衣摊上一件外套的里衬还很结实，旁边挂着一排帽檐磨毛的旧礼帽。卖主翻给你看针脚，问你要穿暖还是要体面。"
+category = "日常"
+locations = ["backlund"]
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "补一点钱，换上耐穿的旧外套"
+success = { "text" = "衣料有别人穿过的痕迹，厚实的里衬却挡住了河上吹来的湿冷。", "effects" = [{ "stats" = { "疲劳" = -4 } }] }
+cost = { "cash" = 12 }
+
+[[events.choices]]
+text = "请卖主教你加固自己衣服的里衬"
+success = { "text" = "你忙了半天才穿好针线，衣服的旧样子里多了一点自己的手艺。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-backlund-charity"
+title = "开到凌晨的教堂"
+text = "穷人白天得做工，贝克兰德各教会的教堂便一直开到凌晨，好让信徒下工后还能祈祷忏悔。深夜的圣赛缪尔教堂里坐着一排排疲惫的人，救济者正在收拾空篮。"
+category = "日常"
+locations = ["backlund"]
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "放下几便士奉献，坐到长椅上听完祷告"
+success = { "text" = "长椅上有人睡着了，执事没有叫醒他。你听着低低的祷词，把这一天的疲惫放在烛光里。", "effects" = [{ "stats" = { "疲劳" = -3, "人性" = 1 } }] }
+cost = { "cash" = 4 }
+
+[[events.choices]]
+text = "帮救济者收拢篮子和长凳"
+success = { "text" = "最后一条长凳搬进侧门，你分到一份留给帮工的面包。救济者记下你的住处，说下次缺人时会托人找你。", "effects" = [{ "stats" = { "疲劳" = 4, "生命" = 1 }, "faction_trust" = { "faction-evernight" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-pritz-harbor-rail"
+title = "铁路尽头的行李"
+text = "普利兹港的旅客把行李从车厢拖到站台，海风把系牌吹得啪啪作响。搬运者还缺一双手。"
+category = "日常"
+locations = ["pritz-harbor"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "帮忙把行李送上接驳车"
+success = { "text" = "你对好系牌，客人的小费和雇主的零钱一起进了口袋。", "effects" = [{ "stats" = { "现金" = 12, "疲劳" = 5 } }] }
+
+[[events.choices]]
+text = "坐在站台边听汽笛"
+success = { "text" = "火车远去后，耳朵里的轰鸣终于停了，你也歇够了这一阵。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+
+[[events]]
+id = "evt-world-daily-pritz-harbor-rope"
+title = "缆绳上的盐"
+text = "普利兹港码头的水手在清理带盐的缆绳。旧绳还有用途，急着上岸的人愿把这点收尾活交给你。"
+category = "日常"
+locations = ["pritz-harbor"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "收拢旧绳，领走收尾钱"
+success = { "text" = "粗麻绳磨得手掌发热，整齐的绳圈换来一把零钱。", "effects" = [{ "stats" = { "现金" = 9, "疲劳" = 4 } }] }
+
+[[events.choices]]
+text = "向水手请教怎样打牢绳结"
+success = { "text" = "他让你拆开重打一遍，直到结实的绳结贴住掌心。", "effects" = [{ "stats" = { "疲劳" = 2, "人性" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-pritz-harbor-tide"
+title = "军港边等潮的人"
+text = "普利兹港远处的泊位停着鲁恩海军的军舰，商船只能挤在另一侧等潮。船员拿出干粮，岸上的工人算着这一趟等待会少挣多少钱。"
+category = "日常"
+locations = ["pritz-harbor"]
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "买一份便宜食物，坐下等风"
+success = { "text" = "海风吹干衣上的潮意，一顿缓慢的饭让你回过精神。", "effects" = [{ "stats" = { "疲劳" = -4 } }] }
+cost = { "cash" = 3 }
+
+[[events.choices]]
+text = "替工人看一阵货，听船员聊航线"
+success = { "text" = "他回来接过担子。等潮的船员说起哪条航线最近查得紧、哪家船行肯雇生手，你都记了下来。", "effects" = [{ "stats" = { "疲劳" = 2, "人性" = 1 }, "clues" = ["普利兹港：招生手的船行与查得紧的航线"] }] }
+
+[[events]]
+id = "evt-world-daily-pritz-harbor-customs"
+title = "摊开的货单"
+text = "普利兹港的海关稽查正一箱箱开验。货主把货单摊在空箱上，请你帮忙按单清点；趁稽查走远，他又压低声音：把一箱的品名改写一行，另外给你一笔。"
+category = "日常"
+locations = ["pritz-harbor"]
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "逐项点数，只收计数的报酬"
+success = { "text" = "货单上的勾一行行补齐，货主给钱时终于不再皱眉，只是再没提那一箱。", "effects" = [{ "stats" = { "现金" = 10, "疲劳" = 3 } }] }
+
+[[events.choices]]
+text = "照他说的改写那一行品名"
+success = { "text" = "稽查员翻过那一页，只看了一眼数目。货主把一小卷钞票塞进你的口袋，拍了拍你的肩。", "effects" = [{ "stats" = { "现金" = 40, "疲劳" = 2 } }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 40 }
+failure = { "text" = "稽查员把那一箱撬开，里面的东西与货单对不上。货主一口咬定是你写错的，你被扣在海关屋里盘问到天黑，口袋里的钱也被当作罚款收走。", "effects" = [{ "stats" = { "现金" = -30, "疲劳" = 6 }, "heat" = 6 }] }
+risk = "那个稽查员每开一箱，都会回头比对一次货单。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "world-pritz-customs", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+
+[[events]]
+id = "evt-world-daily-damir-supply"
+title = "补给船旁的清水桶"
+text = "达米尔港的船正在补水，木桶排到了岸上。船员只缺帮手把空桶推回，免得挡住下一批货。"
+category = "日常"
+locations = ["damir"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "帮忙滚回空桶"
+success = { "text" = "桶沿硌着掌心，最后一只靠墙站稳时，你收到了报酬。", "effects" = [{ "stats" = { "现金" = 8, "疲劳" = 4 } }] }
+
+[[events.choices]]
+text = "用零钱买些清水，坐在阴处"
+success = { "text" = "你把热气从脸上擦去，潮声盖住了忙碌的码头。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+cost = { "cash" = 2 }
+
+[[events]]
+id = "evt-world-daily-damir-delay"
+title = "停航时的闲谈"
+text = "达米尔港的客船还在等补给，行李边聚起临时相识的人。每个人都在盘算下一站能赚到什么。"
+category = "日常"
+locations = ["damir"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "与候船者交换一路的见闻"
+success = { "text" = "你听见一段远行中的小窘况，自己的旅程也有了可以讲给别人听的部分。", "effects" = [{ "stats" = { "人性" = 2 } }] }
+
+[[events.choices]]
+text = "替候船者看守行李一阵"
+success = { "text" = "报酬只有几枚零钱，却是清楚明白的劳务所得。", "effects" = [{ "stats" = { "现金" = 5, "疲劳" = 2 } }] }
+
+[[events]]
+id = "evt-world-daily-damir-fish"
+title = "卸下来的渔获"
+text = "达米尔港有人刚把渔获从船上卸下，卖相较差的留在一旁。卖主正忙着收拾网具。"
+category = "日常"
+locations = ["damir"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "买下便宜的一份，请人做熟"
+success = { "text" = "热食让一天的劳顿缓和了一些，你在岸边慢慢吃完。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+cost = { "cash" = 4 }
+
+[[events.choices]]
+text = "帮忙收网，换一点渔获作晚饭"
+success = { "text" = "你把网里的杂物逐一取掉，指尖的腥味洗了许久才淡。", "effects" = [{ "stats" = { "疲劳" = 3, "生命" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-damir-departure"
+title = "启航前的空箱"
+text = "达米尔港的货主发现多租了几只木箱，想赶在船走前退回。你可以挣一点跑腿钱，也可以留在岸边休息。"
+category = "日常"
+locations = ["damir"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "把空箱送回货栈"
+success = { "text" = "货栈的人核过数目，退租的收据和跑腿费一起交给你。", "effects" = [{ "stats" = { "现金" = 8, "疲劳" = 3 } }] }
+
+[[events.choices]]
+text = "靠在行李旁，看船员收起跳板"
+success = { "text" = "跳板离岸后，人声少了许多，你短暂地松了口气。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+
+[[events]]
+id = "evt-world-daily-bayam-market"
+title = "慷慨之城的早市"
+text = "早年的殖民者把拜亚姆叫作“慷慨之城”：蓝山岛的土地肥沃，早市上堆满叫不出名字的水果，香料气味混着海风。不少街道仍沿用鲁恩城市的名字，卖主请你帮忙把空袋抖净。"
+category = "日常"
+locations = ["bayam"]
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "做完抖袋与堆袋的零活"
+success = { "text" = "袖口沾了一层细粉，报酬却足够填补今日的一笔开支。", "effects" = [{ "stats" = { "现金" = 10, "疲劳" = 4 } }] }
+
+[[events.choices]]
+text = "买一小份切好的水果，与摊边的人闲聊"
+success = { "text" = "果汁沾在指头上。卖主说起哪座山上的果园在招短工，哪条街的房子租给外乡人最便宜。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = -2 }, "clues" = ["拜亚姆：果园短工与外乡人的便宜住处"] }] }
+cost = { "cash" = 3 }
+
+[[events]]
+id = "evt-world-daily-bayam-rain"
+title = "港口骤雨"
+text = "拜亚姆的雨来得很急，棚下很快挤满行人。一个老人抱着货筐站在雨边，空位正好在你身旁。"
+category = "日常"
+locations = ["bayam"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "挪开自己的行李，让老人进棚"
+success = { "text" = "水从老人的帽沿滴下来，他终于腾出一只手擦脸。", "effects" = [{ "stats" = { "人性" = 2 } }] }
+
+[[events.choices]]
+text = "帮商贩把货拖进棚里，收一点辛苦钱"
+success = { "text" = "你湿了半边肩膀，卖主把装零钱的手伸进棚内递给你。", "effects" = [{ "stats" = { "现金" = 7, "疲劳" = 3 } }] }
+
+[[events]]
+id = "evt-world-daily-bayam-dock"
+title = "宵禁前的饭桌"
+text = "拜亚姆入夜后实行宵禁。港口饭桌上不同口音的人赶着在钟点前吃完，有人谈薪水和归期，也有人压低声音，说起山里那些仍然供奉海神的原住民。"
+category = "日常"
+locations = ["bayam"]
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "付出饭钱，听他们把话说完"
+success = { "text" = "饭菜的热气中，你听懂了另一个人为什么要来到海边，也听见几句关于海神信徒和反抗者的传言。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = -2 }, "clues" = ["拜亚姆：原住民的海神信仰与反抗者传闻"] }] }
+cost = { "cash" = 4 }
+
+[[events.choices]]
+text = "饭后帮忙搬凳，用劳动抵饭钱"
+success = { "text" = "你帮老板收拾到宵禁前最后一刻。回去的路上，巡逻队的提灯已经照到街口，你贴着墙根快步走完了最后一段。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-bayam-wind"
+title = "风暴教会的钟声"
+text = "拜亚姆港边，风暴之主教会大教堂的钟声压过了浪声。出海前的水手在台阶上低声祈求平安归航，旁边一名老水手正把被雨淋透的外衣拧干。"
+category = "日常"
+locations = ["bayam"]
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "留在岸边，陪老水手等衣服干透"
+success = { "text" = "他讲起在苏尼亚海上见过的风暴，又讲家里的晚餐。你也想起一张值得回去的桌子。", "effects" = [{ "stats" = { "人性" = 2 } }] }
+
+[[events.choices]]
+text = "帮他拧干衣物，拿一点谢钱"
+success = { "text" = "水从衣角流到地面，你把湿衣递回，手里多了一点零钱。", "effects" = [{ "stats" = { "现金" = 4, "疲劳" = 2 } }] }
+
+[[events]]
+id = "evt-world-daily-south-continent-cargo"
+title = "殖民港口的货栈"
+text = "拜朗港口的货栈正在卸货，殖民者的监工拿着账本，本地搬运者与远航来的船员只能用手势对数。工头把最后几件小包交到你面前，压低声音说今天少一个人，工钱可以多给一点。"
+category = "日常"
+locations = ["south-continent"]
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "跟着搬运者做完尾工"
+success = { "text" = "汗把衣背浸透，收工的钱却一枚不少地到了手里。监工看你的眼神和看本地人的不一样，你没有说破。", "effects" = [{ "stats" = { "现金" = 12, "疲劳" = 5 } }] }
+
+[[events.choices]]
+text = "在阴处听搬运者谈各自的家"
+success = { "text" = "你听懂的词不多，提到家人和被占去的土地时，他们的神情却足够清楚。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = -2 } }] }
+
+[[events]]
+id = "evt-world-daily-south-continent-cloth"
+title = "诊所外的布条"
+text = "南大陆一间普通诊所需要把洗净的布裁成合用的大小。病人家属正在旁边等，双手闲不下来。"
+category = "日常"
+locations = ["south-continent"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "帮忙裁布，领取一点工钱"
+success = { "text" = "布条码得整齐，你把小额报酬收好，衣上留下细细的线头。", "effects" = [{ "stats" = { "现金" = 7, "疲劳" = 3 } }] }
+
+[[events.choices]]
+text = "陪家属坐一会儿，分担等待的焦虑"
+success = { "text" = "家属终于肯喝一点水，谈起病人平日的脾气，脸上有了别的表情。", "effects" = [{ "stats" = { "人性" = 2 } }] }
+
+[[events]]
+id = "evt-world-daily-south-continent-story"
+title = "老人记得的拜朗"
+text = "一位老人提起拜朗往昔，话里夹着如今港口上的生活。旁边孩子忙着给他的碗里添水。"
+category = "日常"
+locations = ["south-continent"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "听完老人的家族往事"
+success = { "text" = "你记住的是一户人怎样活下来，而非账本里的货物与劳力。", "effects" = [{ "stats" = { "人性" = 2 } }] }
+
+[[events.choices]]
+text = "帮孩子送回空碗，再做自己的事"
+success = { "text" = "孩子认真模仿大人的样子道谢，你也忍不住笑了笑。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-south-continent-shade"
+title = "日头下的等候"
+text = "南大陆港口的日头把路面晒得发热，货主迟迟不来。候工的人把位置让到阴影里，给你留出一小块地方。"
+category = "日常"
+locations = ["south-continent"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "坐下歇脚，等这阵热过去"
+success = { "text" = "背后的墙还有些凉意，你终于把急促的呼吸放慢。", "effects" = [{ "stats" = { "疲劳" = -4 } }] }
+
+[[events.choices]]
+text = "替候工者买水，分给等候的人"
+success = { "text" = "你付出一点零钱，几个陌生人也开始把你当作坐在一起的人。", "effects" = [{ "stats" = { "人性" = 2 } }] }
+cost = { "cash" = 4 }
+
+[[events]]
+id = "evt-world-daily-trier-cafe"
+title = "咖啡馆外的争论"
+text = "特里尔的咖啡馆外，两位客人为一出戏争得面红耳赤。侍者端着托盘穿过人群，差一点就要洒出杯中的饮料。"
+category = "日常"
+locations = ["trier"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "花一点钱坐下，听完争论"
+success = { "text" = "争论从戏剧扯到人生，你喝完时已经忘了刚才的烦躁。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+cost = { "cash" = 4 }
+
+[[events.choices]]
+text = "帮侍者腾出通道，顺手收几只空杯"
+success = { "text" = "客人们终于挪开椅子，侍者递给你一点帮忙的小费。", "effects" = [{ "stats" = { "现金" = 4, "疲劳" = 2 } }] }
+
+[[events]]
+id = "evt-world-daily-trier-theatre"
+title = "散场后的剧院"
+text = "特里尔剧院散场后，门口留着丢弃的节目单。清扫者招呼你帮忙收拢，走远的观众还在哼唱。"
+category = "日常"
+locations = ["trier"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "帮着收拾，领取收尾工钱"
+success = { "text" = "最后一摞纸送入筐里，你从剧院后门带走一笔小收入。", "effects" = [{ "stats" = { "现金" = 9, "疲劳" = 4 } }] }
+
+[[events.choices]]
+text = "跟着观众哼完那段曲调"
+success = { "text" = "你只记住了几句，却足够让回程带上一点轻快。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = -2 } }] }
+
+[[events]]
+id = "evt-world-daily-trier-bread"
+title = "牵着乌龟散步的人"
+text = "特里尔人讲究慢悠悠地散步，有人干脆牵着乌龟上街，让它来定步子。一位牵乌龟的老先生被急着赶路的人撞翻了面包篮，长面包滚了一地。"
+category = "日常"
+locations = ["trier"]
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "帮他捡回面包，陪他按乌龟的步子走完一条街"
+success = { "text" = "他说在特里尔，走得太快是对生活的失礼。一条街走了很久，你的呼吸也跟着慢了下来。", "effects" = [{ "stats" = { "疲劳" = -3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "替他把面包送回住处，收一点谢钱"
+success = { "text" = "你抱着面包先走一步，在门口等了好一阵，乌龟才领着主人慢慢拐进巷子。", "effects" = [{ "stats" = { "现金" = 5, "疲劳" = 2 } }] }
+
+[[events]]
+id = "evt-world-daily-trier-print"
+title = "墓穴里的派对"
+text = "几个特里尔的大学生在咖啡馆里商量，今晚编个借口溜进地下墓穴，在骨堆旁唱歌跳舞。他们缺一个提灯的人，邀你同去，说只在浅处，天亮前就回来。"
+category = "日常"
+locations = ["trier"]
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "提着灯跟他们下去"
+success = { "text" = "歌声在石壁间来回撞，有人拿无名的旧骨头生火取暖。天快亮时你们钻回地面，你记住了那条采石场旧道的入口。", "effects" = [{ "stats" = { "疲劳" = 5, "人性" = 1 }, "clues" = ["特里尔：学生偷入墓穴的采石场旧道"] }] }
+check = { "main" = "察觉", "difficulty" = 40 }
+failure = { "text" = "回程时灯油见底，你们在相似的岔口绕了很久，有人扭了脚，你的手掌在石棱上划开一道口子。爬回地面时，天已大亮，采石场的巡警正盯着你们的鞋泥。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 8 }, "heat" = 2 }] }
+risk = "带路的学生说起岔口时，前后两次指的方向不一样。"
+
+[[events.choices]]
+text = "婉拒他们，留在咖啡馆听完争论"
+success = { "text" = "他们笑你胆小，又为一首诗吵了起来。你喝完杯里的东西，早早回去睡了个整觉。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+cost = { "cash" = 3 }
+
+[[events]]
+id = "evt-world-daily-lenburg-library"
+title = "书页里的纸条"
+text = "伦堡的阅览室里，一张写着借阅次序的纸条夹错了书。管理员正挨个问读者，生怕耽误别人的研究。"
+category = "日常"
+locations = ["lenburg"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "按借阅次序帮忙找回书"
+success = { "text" = "你在架间走了许久，管理员用一点零工钱谢过你的脚力。", "effects" = [{ "stats" = { "现金" = 8, "疲劳" = 3 } }] }
+
+[[events.choices]]
+text = "把自己记得的书名告诉他，继续阅读"
+success = { "text" = "书名省去了他的一次折返，你也在安静里歇了一会儿。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "evt-world-daily-lenburg-school"
+title = "教会学校的抄写课"
+text = "知识与智慧之神教会学校外，学生带着练习页互相对照。有人的字被墨团糊住，正愁明日拿什么交差。"
+category = "日常"
+locations = ["lenburg"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "陪他把看不清的几行重新抄好"
+success = { "text" = "学生一字一字念着，你想起自己最初学会写字的耐心。", "effects" = [{ "stats" = { "疲劳" = 2, "人性" = 2 } }] }
+
+[[events.choices]]
+text = "借一份练习页看看，再归还"
+success = { "text" = "纸上的笔画带着笨拙的认真，你把它放回学生手里。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = -1 } }] }
+
+[[events]]
+id = "evt-world-daily-lenburg-translation"
+title = "译稿旁的茶杯"
+text = "伦堡的译员还在核对一份普通货物说明，桌上的茶早凉了。他请你帮忙对齐页码和原稿。"
+category = "日常"
+locations = ["lenburg"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "帮他整理页次，领取辅助工钱"
+success = { "text" = "你把错位的页次一一校好，译员顺利接着核稿，手边的零活也换到了现钱。", "effects" = [{ "stats" = { "现金" = 9, "疲劳" = 3 } }] }
+
+[[events.choices]]
+text = "替他换一杯热水，听他谈译书生计"
+success = { "text" = "热气重新升起，你听见的全是赶工、房租和偶尔的好稿酬。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-lenburg-binding"
+title = "脱线的书脊"
+text = "伦堡旧书摊的一册普通教材脱了线，卖主正在重新装订。能补好它，便能把它卖给下一位学生。"
+category = "日常"
+locations = ["lenburg"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "帮忙压平书页，以手工换零钱"
+success = { "text" = "书页重新夹紧，卖主数出的零钱还带着纸屑。", "effects" = [{ "stats" = { "现金" = 6, "疲劳" = 2 } }] }
+
+[[events.choices]]
+text = "花一点钱买下旧书，当场翻看"
+success = { "text" = "熟悉的普通知识让头脑从紧张中抽身，你坐着读完了几页。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+cost = { "cash" = 5 }
+
+[[events]]
+id = "evt-world-daily-feynapotter-seed"
+title = "一篮待选的种子"
+text = "费内波特集市边的农人正在挑种子。泥土还留在指缝里，他愿雇人把干瘪的和饱满的分开。"
+category = "日常"
+locations = ["feynapotter"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "做完挑种的细活"
+success = { "text" = "两只篮子终于分清，农人把约定的工钱放到你掌中。", "effects" = [{ "stats" = { "现金" = 10, "疲劳" = 3 } }] }
+
+[[events.choices]]
+text = "蹲下来听他讲这一季的田地"
+success = { "text" = "你听见雨水、出苗和家人的名字，日子像种子一样有了具体重量。", "effects" = [{ "stats" = { "人性" = 2 } }] }
+
+[[events]]
+id = "evt-world-daily-feynapotter-clinic"
+title = "母神教堂旁的等候"
+text = "大地母神教堂旁，候诊的人把长椅让给抱孩子的来客。医助请人帮忙把空水壶送回去。"
+category = "日常"
+locations = ["feynapotter"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "替医助来回搬水壶"
+success = { "text" = "你忙到候诊者换了一批，医助送来一点辛苦钱。", "effects" = [{ "stats" = { "现金" = 8, "疲劳" = 4 } }] }
+
+[[events.choices]]
+text = "给抱孩子的人让出座位，陪着说话"
+success = { "text" = "孩子终于在怀里睡着，大人也能完整地吐出一口气。", "effects" = [{ "stats" = { "人性" = 2, "疲劳" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-feynapotter-produce"
+title = "沾泥的蔬菜"
+text = "费内波特的菜筐旁还带着田间湿土，卖主想在天暗前清掉余货。你蹲下看了看新鲜的断口。"
+category = "日常"
+locations = ["feynapotter"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "买一份做成热食"
+success = { "text" = "洗下来的土留在盆底，这一餐让身体恢复了一点力气。", "effects" = [{ "stats" = { "生命" = 2 } }] }
+cost = { "cash" = 4 }
+
+[[events.choices]]
+text = "帮他归筐，以食物抵工钱"
+success = { "text" = "你搬完才擦掉手上的泥，晚饭已经有了着落。", "effects" = [{ "stats" = { "疲劳" = 3, "生命" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-feynapotter-prayer"
+title = "田边的祝祷"
+text = "费内波特田边有人作完丰收祈祷，随后便弯腰继续干活。一个漏了口的筐还等人修补。"
+category = "日常"
+locations = ["feynapotter"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "坐下补筐，领一份手工钱"
+success = { "text" = "藤条重新收紧，农人提起筐试了试，满意地付了钱。", "effects" = [{ "stats" = { "现金" = 7, "疲劳" = 2 } }] }
+
+[[events.choices]]
+text = "跟农人走一段田埂，散去烦闷"
+success = { "text" = "泥土气味里没有宏大的道理，却让你重新想吃一顿踏实的饭。", "effects" = [{ "stats" = { "疲劳" = -2, "人性" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-feysac-cold"
+title = "北风里的摊子"
+text = "费萨克的北风把摊布掀起，卖主一边压住货物一边招呼客人。你手指冻得发僵，旁边有热食的蒸气。"
+category = "日常"
+locations = ["feysac"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "买一份热食暖暖手"
+success = { "text" = "热气扑在脸上，你把空碗交回时已经不再发抖。", "effects" = [{ "stats" = { "疲劳" = -4 } }] }
+cost = { "cash" = 4 }
+
+[[events.choices]]
+text = "替卖主重新绑紧摊布"
+success = { "text" = "绳结收紧后货物稳住了，卖主付给你一点感谢的零钱。", "effects" = [{ "stats" = { "现金" = 6, "疲劳" = 3 } }] }
+
+[[events]]
+id = "evt-world-daily-feysac-uniform"
+title = "待补的军衣"
+text = "费萨克的裁缝收到一摞待补的军衣，先要把破口逐件找出来。衣服的主人在门外等，谈着家里寄来的消息。"
+category = "日常"
+locations = ["feysac"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "替裁缝挑出要补的部分"
+success = { "text" = "你把破口翻到上面，裁缝得以尽快下针，给了你辅助工钱。", "effects" = [{ "stats" = { "现金" = 9, "疲劳" = 3 } }] }
+
+[[events.choices]]
+text = "陪等候者聊聊家常"
+success = { "text" = "他们谈到军旅之外的日子，你也把自己的烦心事说出了几句。", "effects" = [{ "stats" = { "人性" = 2 } }] }
+
+[[events]]
+id = "evt-world-daily-feysac-warehouse"
+title = "仓门口的木屑"
+text = "费萨克仓房换了几块门板，木屑铺满门口。管事请人清出推车的路，工钱当天结。"
+category = "日常"
+locations = ["feysac"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "清扫木屑，把碎木移到墙边"
+success = { "text" = "门前重新能推车通过，零钱的重量比木屑轻得多。", "effects" = [{ "stats" = { "现金" = 10, "疲劳" = 4 } }] }
+
+[[events.choices]]
+text = "拿一块垫脚木，坐到风小的地方"
+success = { "text" = "你避开穿堂风，短暂歇过之后，腿脚又有了力气。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+
+[[events]]
+id = "evt-world-daily-feysac-giant"
+title = "关于巨人的旧话"
+text = "费萨克的闲谈里又提起巨人的传统。说话的人把气势讲得很足，转头却还得为家里的煤钱发愁。"
+category = "日常"
+locations = ["feysac"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "听完旧话，再与他谈日常生计"
+success = { "text" = "宏大的往昔落回一个普通人的账单，你们反而聊得亲近起来。", "effects" = [{ "stats" = { "人性" = 2 } }] }
+
+[[events.choices]]
+text = "帮他搬完买来的燃料"
+success = { "text" = "短短一程让手臂发酸，他递来的几枚零钱仍很实在。", "effects" = [{ "stats" = { "现金" = 5, "疲劳" = 3 } }] }
+
+[[events]]
+id = "evt-world-daily-saint-millom-capital"
+title = "圣密隆的早班"
+text = "圣密隆街头的商店刚开门，军人与商旅的靴子带来一地灰。城外黄昏巨殿的方向传来早祷的钟声，店主缺人把门前收拾好，好迎接早上的客人。"
+category = "日常"
+locations = ["saint-millom"]
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "清理门前，再领零工钱"
+success = { "text" = "扫帚拢起细灰，店主付过钱，你才让开客人进门的路。", "effects" = [{ "stats" = { "现金" = 8, "疲劳" = 3 } }] }
+
+[[events.choices]]
+text = "等人流过去，沿街慢慢走"
+success = { "text" = "你看见的都是赶路与开张的人，走了一阵反而松快下来。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "evt-world-daily-saint-millom-tailor"
+title = "首都的衣扣"
+text = "圣密隆裁缝铺外有人催着取衣，一排衣扣却还没分好。学徒忙得手指打结，抬头请你搭把手。"
+category = "日常"
+locations = ["saint-millom"]
+condition = {  }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "把衣扣按大小分开"
+success = { "text" = "学徒顺利补完最后一件，给你留下约定的零钱。", "effects" = [{ "stats" = { "现金" = 7, "疲劳" = 2 } }] }
+
+[[events.choices]]
+text = "替他叫等候者再等一会儿"
+success = { "text" = "急躁的客人坐下喘气，你帮两边省去了一场无谓争吵。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-saint-millom-fuel"
+title = "街角的燃料车"
+text = "圣密隆的燃料车停在街角，一户住客还差人把自己的份额搬进去。冬日之外，做饭也总要生火。"
+category = "日常"
+locations = ["saint-millom"]
+condition = {  }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "抬完这一户的燃料"
+success = { "text" = "肩上沾了黑灰，屋主递钱时又给你端来一杯水。", "effects" = [{ "stats" = { "现金" = 10, "疲劳" = 4 } }] }
+
+[[events.choices]]
+text = "买一点热水与食物，留在街边歇脚"
+success = { "text" = "你在车走后坐了一阵，手脚慢慢暖了过来。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+cost = { "cash" = 3 }
+
+[[events]]
+id = "evt-world-daily-saint-millom-letters"
+title = "寄往家里的信"
+text = "圣密隆的住客拿着尚未封口的家信，删改了好几遍。他想告诉家里自己过得不错，又舍不得藏住全部难处。"
+category = "日常"
+locations = ["saint-millom"]
+condition = {  }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "帮他把信誊清楚"
+success = { "text" = "纸上的话终于能一口气读完，他把一点谢钱推到你面前。", "effects" = [{ "stats" = { "现金" = 4, "人性" = 1, "疲劳" = 2 } }] }
+
+[[events.choices]]
+text = "陪他谈到愿意自己下笔"
+success = { "text" = "你们把难处慢慢说清，离开时，他终于肯写下一句实话。", "effects" = [{ "stats" = { "人性" = 2 } }] }
+
+[[events]]
+id = "evt-world-daily-oravi-island-orchard"
+title = "果园送来的筐"
+text = "奥拉维岛港边新送来一批果筐，果皮上还挂着水珠。雇主需要人把压伤的果子分出来。"
+category = "日常"
+locations = ["oravi-island"]
+condition = {  }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "挑拣果子，领到当场结算的工钱"
+success = { "text" = "手指黏着果汁，完好的果筐也终于可以装船。", "effects" = [{ "stats" = { "现金" = 10, "疲劳" = 3 } }] }
+
+[[events.choices]]
+text = "买一点压伤的熟果，慢慢吃完"
+success = { "text" = "削掉坏处后，剩下的甜味让你忘了一阵劳累。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+cost = { "cash" = 2 }
+
+[[events]]
+id = "evt-world-daily-oravi-island-seafood"
+title = "潮边的小买卖"
+text = "奥拉维岛的海产摊正在换水，旧桶摆在客人脚边。你若肯帮忙，卖主愿给一点辛苦钱。"
+category = "日常"
+locations = ["oravi-island"]
+condition = {  }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "把旧桶搬到不挡路的地方"
+success = { "text" = "潮水气味留在衣上，卖主把零钱装进你摊开的掌心。", "effects" = [{ "stats" = { "现金" = 7, "疲劳" = 3 } }] }
+
+[[events.choices]]
+text = "坐在岸边，看海鸟追逐船尾"
+success = { "text" = "你什么也没买，却得到一段安静的海风。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+
+[[events]]
+id = "evt-world-daily-oravi-island-migrants"
+title = "移民的饭话"
+text = "奥拉维岛的鲁恩移民在饭桌上争论家乡口味。盘里的食物早就换了模样，乡音却还在。"
+category = "日常"
+locations = ["oravi-island"]
+condition = {  }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "买一小份饭，加入谈话"
+success = { "text" = "你听完他们如何在岛上谋生，也讲出了自己的来意。", "effects" = [{ "stats" = { "人性" = 2 } }] }
+cost = { "cash" = 4 }
+
+[[events.choices]]
+text = "饭后帮店家清理长桌"
+success = { "text" = "油渍被擦净，你领到一笔够抵小餐的工钱。", "effects" = [{ "stats" = { "现金" = 5, "疲劳" = 2 } }] }
+
+[[events]]
+id = "evt-world-daily-oravi-island-route"
+title = "候船人的绳结"
+text = "奥拉维岛候船的人谈起海上往来的航路，手里一边打着绳结。你能帮他赶工，也能留下学一手。"
+category = "日常"
+locations = ["oravi-island"]
+condition = {  }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "帮他整理好散绳"
+success = { "text" = "航行前的杂务少了一桩，他付出的报酬虽然小，却很干脆。", "effects" = [{ "stats" = { "现金" = 6, "疲劳" = 3 } }] }
+
+[[events.choices]]
+text = "请他演示常用的绳结"
+success = { "text" = "你试了好几遍才让绳头服帖，手里多了一点普通谋生的经验。", "effects" = [{ "stats" = { "疲劳" = 2, "人性" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-avalon-binding"
+title = "阿瓦隆的空书箱"
+text = "阿瓦隆内，搬运书箱的人正在等下一批交接。箱里只剩包装用的布与木屑，回廊里的脚步声催着他们尽快收拾。"
+category = "日常"
+locations = ["avalon"]
+condition = { "date_to" = "1359-12-31" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "替搬运者收好包装物"
+success = { "text" = "布叠成一摞，木屑扫进角落，你领走这份普通杂务的钱。", "effects" = [{ "stats" = { "现金" = 8, "疲劳" = 3 } }] }
+
+[[events.choices]]
+text = "在书箱旁坐下，让酸痛的肩背歇一阵"
+success = { "text" = "肩上的酸痛渐渐松开，走动的人也把声音放轻了。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+
+[[events]]
+id = "evt-world-daily-avalon-salt"
+title = "潮湿的衣物"
+text = "进入阿瓦隆之前赶路弄湿的衣物还没有干透。与你一同停留的人把靠近暖处的位置让出一半，示意你把湿衣摊开。"
+category = "日常"
+locations = ["avalon"]
+condition = { "date_to" = "1359-12-31" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "与他交换晾衣的位置"
+success = { "text" = "你们轮流把湿衣挪近，谈着上次赶路中遇到的小麻烦。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = -1 } }] }
+
+[[events.choices]]
+text = "帮他整理晾绳，让两边都能挂稳"
+success = { "text" = "你抬着手忙了一阵，衣物终于不用再堆在行李上。", "effects" = [{ "stats" = { "疲劳" = 2, "人性" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-avalon-ink"
+title = "尚未装墨的瓶"
+text = "阿瓦隆有人在给空墨瓶装箱，指尖染得很黑。这批日用品的搬运，与那些令人头痛的书页一样需要人手。"
+category = "日常"
+locations = ["avalon"]
+condition = { "date_to" = "1359-12-31" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "帮忙垫好瓶间的软布"
+success = { "text" = "瓶子安稳地排进箱中，交接者把工钱给了你。", "effects" = [{ "stats" = { "现金" = 7, "疲劳" = 3 } }] }
+
+[[events.choices]]
+text = "停下擦净自己的双手，休息片刻"
+success = { "text" = "洗掉灰与墨后，你的指尖终于只留下自己的温度。", "effects" = [{ "stats" = { "疲劳" = -2, "人性" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-avalon-boat"
+title = "停留时的一餐"
+text = "阿瓦隆内，一个刚被带进来的访客捧着热食慢慢吃。他给你让出一点位置，问起你到来之前的旅程。"
+category = "日常"
+locations = ["avalon"]
+condition = { "date_to" = "1359-12-31" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "买一份热食，坐下聊聊赶路的经历"
+success = { "text" = "你们谈的是风、饭和睡不稳的床，一顿饭吃得格外踏实。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+cost = { "cash" = 4 }
+
+[[events.choices]]
+text = "替他送回空碗，听完最后一段见闻"
+success = { "text" = "他说完便去收拾行李，陌生人之间留下了一点善意。", "effects" = [{ "stats" = { "人性" = 2 } }] }
+
+[[events]]
+id = "evt-world-daily-rasha-emerald-city-packing"
+title = "翡翠城的包裹"
+text = "拉夏岛翡翠城的来客正在重新包扎日用品。湿透的外包装不能再用，里面的衣物还好好的。"
+category = "日常"
+locations = ["rasha-emerald-city"]
+condition = {  }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "帮忙换布打结"
+success = { "text" = "你把包裹扎牢，来客给出一笔小额酬谢后才去办自己的事。", "effects" = [{ "stats" = { "现金" = 7, "疲劳" = 2 } }] }
+
+[[events.choices]]
+text = "借空下来的位置，整理自己的行李"
+success = { "text" = "你的东西重新归整，找物件时终于不用翻遍全部衣袋。", "effects" = [{ "stats" = { "疲劳" = -2, "人性" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-rasha-emerald-city-meal"
+title = "研究间隙的饭"
+text = "翡翠城有人放下研究，端着饭坐到通风处。谈到家常时，他的神情比谈学问时轻松得多。"
+category = "日常"
+locations = ["rasha-emerald-city"]
+condition = {  }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "付自己的饭钱，陪他吃完"
+success = { "text" = "你听完他为一道普通菜惦记了多久，也想起自己喜欢的味道。", "effects" = [{ "stats" = { "人性" = 2 } }] }
+cost = { "cash" = 4 }
+
+[[events.choices]]
+text = "替他搬回空餐具，再去忙自己的事"
+success = { "text" = "碗碟轻轻碰响，你把这点无关秘密的互助留在今天。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-rasha-emerald-city-mist"
+title = "迷雾里的等候"
+text = "拉夏岛外的海雾压低了能见度，候船者暂时放下行李。有人把衣服垫在身下，终于肯休息一阵。"
+category = "日常"
+locations = ["rasha-emerald-city"]
+condition = {  }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "跟着候船者歇脚"
+success = { "text" = "雾没有立刻散，你倒是从困倦中缓过了力气。", "effects" = [{ "stats" = { "疲劳" = -4 } }] }
+
+[[events.choices]]
+text = "替候船者搬拢行李，挣一点脚力钱"
+success = { "text" = "行李集中到干燥处，你收好报酬，袖上留着潮气。", "effects" = [{ "stats" = { "现金" = 6, "疲劳" = 3 } }] }
+
+[[events]]
+id = "evt-world-daily-rasha-emerald-city-paper"
+title = "裁坏的普通纸"
+text = "翡翠城一名抄写者裁坏了几张普通纸，正在挑能继续用的边角。他愿以零钱雇人代劳。"
+category = "日常"
+locations = ["rasha-emerald-city"]
+condition = {  }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "把纸边裁成合用的小片"
+success = { "text" = "零碎纸张叠成一小摞，细活换来的钱刚够一笔日用。", "effects" = [{ "stats" = { "现金" = 5, "疲劳" = 2 } }] }
+
+[[events.choices]]
+text = "向他讨一片废纸，写下今天想记的家常"
+success = { "text" = "几行短短的字没有秘密，却让你记起自己在这里生活过。", "effects" = [{ "stats" = { "人性" = 2 } }] }
+
+[[events]]
+id = "evt-world-daily-cordu-field"
+title = "科尔杜的田边"
+text = "科尔杜村的田边有人在修整农具。一天的劳作还没开始，掉下的木柄先要重新楔紧。"
+category = "日常"
+locations = ["cordu"]
+condition = { "date_to" = "1358-04-08" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "帮忙扶稳农具，领一点劳务钱"
+success = { "text" = "木楔敲紧后，农人试了试手感，把说好的钱给你。", "effects" = [{ "stats" = { "现金" = 6, "疲劳" = 3 } }] }
+
+[[events.choices]]
+text = "沿田边走一阵，听村人谈收成"
+success = { "text" = "你从他们的喜忧里听见一户人怎样安排下一顿饭。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = -2 } }] }
+
+[[events]]
+id = "evt-world-daily-cordu-church"
+title = "村教堂外"
+text = "科尔杜的永恒烈阳教堂外，村民聚在一起谈家里的事。一个带孩子的人腾不出手收好落下的衣物。"
+category = "日常"
+locations = ["cordu"]
+condition = { "date_to" = "1358-04-08" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "帮忙拾起衣物递回去"
+success = { "text" = "孩子终于停止扯大人的袖子，你也得到一句乡间的问候。", "effects" = [{ "stats" = { "人性" = 2 } }] }
+
+[[events.choices]]
+text = "在台阶边休息，等人群散去"
+success = { "text" = "喧闹慢慢远了，腿脚终于从先前的忙碌里缓过来。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+
+[[events]]
+id = "evt-world-daily-cordu-sheep"
+title = "牧人的绳子"
+text = "科尔杜村一名牧人要把几段旧绳重新接好。他坐在屋外，一边做活一边望着牲畜。"
+category = "日常"
+locations = ["cordu"]
+condition = { "date_to" = "1358-04-08" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "替他接好几段绳"
+success = { "text" = "绳结落得结实，牧人把一点报酬交给你，又转身去赶牲畜。", "effects" = [{ "stats" = { "现金" = 5, "疲劳" = 2 } }] }
+
+[[events.choices]]
+text = "坐下来听他讲外出谋生的日子"
+success = { "text" = "你听见乡村之外的辛苦，也看见他望向屋门时的牵挂。", "effects" = [{ "stats" = { "人性" = 2 } }] }
+
+[[events]]
+id = "evt-world-daily-cordu-hearth"
+title = "炉边的饭"
+text = "科尔杜村有人端来一份家常食物，问你要付钱，还是帮着收拾炉边堆积的柴。屋里还有别的客人等着吃。"
+category = "日常"
+locations = ["cordu"]
+condition = { "date_to" = "1358-04-08" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "付钱坐下吃完"
+success = { "text" = "热食让腹中安稳，你听完了邻座关于一件小事的抱怨。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+cost = { "cash" = 3 }
+
+[[events.choices]]
+text = "整理柴堆，以劳动换饭"
+success = { "text" = "柴靠墙码好，屋主给你盛的一份还冒着热气。", "effects" = [{ "stats" = { "疲劳" = 3, "生命" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-dark-watch"
+title = "雷光后的交班"
+text = "上一班守夜人揉着发红的眼睛，把外面最近几次闪电的间隔告诉你。黑暗里的脚步声已经远去，换班的人还没有吃东西。"
+category = "日常"
+locations = ["silver-city", "moon-city"]
+condition = { "date_to" = "1352-02-17" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "接过这一轮守望"
+success = { "text" = "你盯着闪电照亮的边缘，等到下一班来才坐下。困倦压着眼皮，接班的人却终于有时间吞下食物。", "effects" = [{ "stats" = { "疲劳" = 4, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "把自己的食物分给他，先休息"
+success = { "text" = "你们靠着墙分食，谈起昨天还在做的活计。睡意很快盖过了远处的声音。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "evt-world-daily-dark-ration"
+title = "一份口粮的分法"
+text = "领到的食物摆在面前。有人吃得很快，有人把每一口都留到最后；轮到你时，旁边的人把空碗放下了。"
+category = "日常"
+locations = ["silver-city", "moon-city"]
+condition = { "date_to" = "1352-02-17" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "慢慢吃完，保存体力"
+success = { "text" = "食物没有改变味道，却实实在在填满了胃。你把碗擦净，留给下一顿。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+
+[[events.choices]]
+text = "留出一口给旁人"
+success = { "text" = "对方接过去，等你吃完才起身。短短一顿饭，你们都没有独自面对黑暗。", "effects" = [{ "stats" = { "人性" = 2, "疲劳" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-dark-sole"
+title = "磨薄的鞋底"
+text = "鞋底又透了水。下一次走出遮蔽处之前，你得在补鞋与补觉之间腾出一点时间。"
+category = "日常"
+locations = ["silver-city", "moon-city"]
+condition = { "date_to" = "1352-02-17" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "拆下旧料垫牢鞋底"
+success = { "text" = "针尖几次顶疼手指，你终于把裂缝缝紧。踩在地上时，脚底有了扎实的支撑。", "effects" = [{ "stats" = { "疲劳" = 2 } }] }
+
+[[events.choices]]
+text = "晾干鞋袜，睡一小会儿"
+success = { "text" = "鞋子仍旧破着，双脚却暖了起来。短睡让你醒来时不再不停打哈欠。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+
+[[events]]
+id = "evt-world-daily-dark-wall"
+title = "墙边的孩子"
+text = "孩子们在墙上比画白天的模样，有人把闪电画成横贯整面墙的线。一个孩子等你替他补上最后一笔。"
+category = "日常"
+locations = ["silver-city", "moon-city"]
+condition = { "date_to" = "1352-02-17" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "坐下来陪他们画完"
+success = { "text" = "你画了一扇开着的窗。他们争论窗外会有什么，笑声让这段等待短了许多。", "effects" = [{ "stats" = { "人性" = 2, "疲劳" = 1 } }] }
+
+[[events.choices]]
+text = "在旁边坐一会儿，听他们争论"
+success = { "text" = "你合上眼睛，还能分清每个孩子的声音。起身时，他们的画已经延伸到了墙角。", "effects" = [{ "stats" = { "疲劳" = -2, "人性" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-dark-stitch"
+title = "清洗伤口"
+text = "同伴掀起包扎处，布料黏着干涸的血。伤口不深，但他腾不出手清洗，朝你投来求助的目光。"
+category = "日常"
+locations = ["silver-city", "moon-city"]
+condition = { "date_to" = "1352-02-17" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "帮忙换一层干净的布"
+success = { "text" = "你用剩下的清水冲去污物，又替他系好布结。他试着活动手指，认真记住了你的帮忙。", "effects" = [{ "stats" = { "疲劳" = 2, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "也检查自己的擦伤"
+success = { "text" = "你洗净了自己忽略的小伤口，坐着等水晾干。疼痛渐渐缓下来。", "effects" = [{ "stats" = { "生命" = 1, "疲劳" = -1 } }] }
+
+[[events]]
+id = "evt-world-daily-dark-count"
+title = "归来的人数"
+text = "出去的人回来后挤在入口，身上的污泥还没有干。负责照料的人一遍遍清点人数，怕漏掉被人扶着进来的伤者。"
+category = "日常"
+locations = ["silver-city", "moon-city"]
+condition = { "date_to" = "1352-02-17" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "帮忙清点并挪出坐处"
+success = { "text" = "最后一个伤者也有了落脚的地方。你把腾出来的木板靠好，这才发觉自己的腿已经发酸。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 2 } }] }
+
+[[events.choices]]
+text = "给刚回来的人让出休息处"
+success = { "text" = "你移到狭窄的墙边，把位置留给比自己更累的人。这一觉睡得短，却听见身边的呼吸平稳下来。", "effects" = [{ "stats" = { "疲劳" = -1, "人性" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-dark-memory"
+title = "记得的人"
+text = "有人想起一位已经死去的亲人，说着说着停住了。四周没有安慰的套话，只剩食物被掰开的轻响。"
+category = "日常"
+locations = ["silver-city", "moon-city"]
+condition = { "date_to" = "1352-02-17" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "说一件自己记得的小事"
+success = { "text" = "记忆里的声音重新变得清晰。你们讲了很久，连疲倦也带上了一点温度。", "effects" = [{ "stats" = { "人性" = 3, "疲劳" = 1 } }] }
+
+[[events.choices]]
+text = "默默坐到他身边"
+success = { "text" = "你们分完了手里的食物。起身时，他轻轻拍了拍你的肩。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = -1 } }] }
+
+[[events]]
+id = "evt-world-daily-dark-rope"
+title = "打结的绳索"
+text = "一捆备用绳索缠在一起，有的地方被磨得发白。要用它的人还在忙别的活，你有时间替他们处理几段。"
+category = "日常"
+locations = ["silver-city", "moon-city"]
+condition = { "date_to" = "1352-02-17" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "逐段解开并挑出磨损处"
+success = { "text" = "你把能用的绳索重新绕好，破损的几段摆在最上面。手心被磨得发热。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "只理出自己要用的一段"
+success = { "text" = "你很快把绳索收妥，余下的时间用来恢复体力。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "evt-world-daily-dark-warmth"
+title = "背风的一角"
+text = "这里暂时没有渗水，几个人靠着彼此睡着了。你带着一身湿冷坐下，听见有人往里挪了挪。"
+category = "日常"
+locations = ["silver-city", "moon-city"]
+condition = { "date_to" = "1352-02-17" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "挤进去睡一轮"
+success = { "text" = "衣服仍有潮气，身体却渐渐暖和起来。醒来后，你把位置让给下一个人。", "effects" = [{ "stats" = { "疲劳" = -4 } }] }
+
+[[events.choices]]
+text = "守着入口，让他们睡得踏实"
+success = { "text" = "你熬过了这轮休息，等熟悉的脚步声走近才叫醒他们。", "effects" = [{ "stats" = { "疲劳" = 4, "人性" = 2 } }] }
+
+[[events]]
+id = "evt-world-daily-dark-utensil"
+title = "裂口的碗"
+text = "手里的碗磕掉一角，喝水时会碰到嘴唇。旁边堆着几件待修的用具，你可以顺手做一点活。"
+category = "日常"
+locations = ["silver-city", "moon-city"]
+condition = { "date_to" = "1352-02-17" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "磨平裂口，再修一件别人的用具"
+success = { "text" = "细碎的粉末落在膝头。试着喝水时，碗口终于没有刮破嘴唇。", "effects" = [{ "stats" = { "疲劳" = 2, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "把裂口转向外侧，先喝水休息"
+success = { "text" = "你捧着碗坐了一阵，干涩的喉咙舒展开来。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "evt-world-daily-dark-return"
+title = "带回来的消息"
+text = "回来的人讲起远处所见的残墙与道路，听众不断追问哪些地方还能走。你也有一段路上的记忆可以拿来对照。"
+category = "日常"
+locations = ["silver-city", "moon-city"]
+condition = { "date_to" = "1352-02-17" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "留下来对照走过的路"
+success = { "text" = "你们把几处容易认错的转角重新说清。等谈话结束时，下一轮活计已经快开始了。", "effects" = [{ "stats" = { "疲劳" = 2, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "听完最近一段路便休息"
+success = { "text" = "你记住眼下用得上的消息，靠着墙闭上眼。后来的人压低了谈话声。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "evt-world-daily-dark-quiet"
+title = "不用外出的时段"
+text = "这一轮没有外出的安排。手里的活已经做完，你终于可以决定把一点空闲留给自己，还是替别人分担。"
+category = "日常"
+locations = ["silver-city", "moon-city"]
+condition = { "date_to" = "1352-02-17" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "躺下来，什么也不做"
+success = { "text" = "身体一点点松开，醒来时连手指都不再僵硬。", "effects" = [{ "stats" = { "疲劳" = -5 } }] }
+
+[[events.choices]]
+text = "替正在忙的人做完收尾"
+success = { "text" = "活计不难，只是费时间。对方终于坐下吃东西，你也得到一句简短而郑重的道谢。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 2 } }] }
+
+[[events]]
+id = "evt-world-daily-silver-blackgrass"
+title = "黑面草收成"
+text = "田里的黑面草到了收拾的时候。城里的食物中有它们磨成的黑色粉末，搬运与清理都需要人手。"
+category = "日常"
+locations = ["silver-city"]
+condition = { "date_to" = "1352-02-17" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "参加这一轮搬运"
+success = { "text" = "你把装好的食物送进存放处，胳膊酸得抬不起来。当天分到的口粮足以填饱肚子。", "effects" = [{ "stats" = { "疲劳" = 4, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "帮忙拣净杂物"
+success = { "text" = "你坐着拣完分到的一小堆，又把落在衣服上的碎屑拍净。", "effects" = [{ "stats" = { "疲劳" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-silver-training"
+title = "训练场的木杆"
+text = "训练场传来一下一下的击打声。年纪更小的孩子还握不稳手中的练习用具，负责看着他们的人缺一个帮手。"
+category = "日常"
+locations = ["silver-city"]
+condition = { "date_to" = "1352-02-17" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "陪孩子练到收场"
+success = { "text" = "你纠正他们的站姿，自己也出了一身汗。散场时，他们争着模仿你刚才的动作。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 2 } }] }
+
+[[events.choices]]
+text = "在边上活动筋骨"
+success = { "text" = "你伸展僵硬的肩背，等呼吸平稳才离开。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "evt-world-daily-silver-temple"
+title = "集体祈祷"
+text = "人们在祈祷时念出造物主的称呼。你站在人群里，听见身旁的人为今天外出的队伍祈求归来。"
+category = "日常"
+locations = ["silver-city"]
+condition = { "date_to" = "1352-02-17" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "留下完成祈祷"
+success = { "text" = "你和人群一起静下来。走出去时，仍有人握着亲人的手不肯松开。", "effects" = [{ "stats" = { "人性" = 2, "疲劳" = -1 } }] }
+
+[[events.choices]]
+text = "把位置让给赶来的家属"
+success = { "text" = "你走到外面接着做手里的活，替晚到的人腾出了位置。", "effects" = [{ "stats" = { "疲劳" = 1, "人性" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-silver-lightning"
+title = "闪电照亮的城墙"
+text = "城墙在闪电中显出潮湿的裂纹。轮到修补的人正在搬运碎石，另一边已经有人靠墙睡着。"
+category = "日常"
+locations = ["silver-city"]
+condition = { "date_to" = "1352-02-17" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "搬一趟修补材料"
+success = { "text" = "你跟着人群把材料搬到缺口边，重新感到这座城由许多双手撑着。", "effects" = [{ "stats" = { "疲劳" = 4, "人性" = 2 } }] }
+
+[[events.choices]]
+text = "找一个干燥的位置休息"
+success = { "text" = "你把外衣垫在身下，在下一次闪电到来前闭上了眼。", "effects" = [{ "stats" = { "疲劳" = -4 } }] }
+
+[[events]]
+id = "evt-world-daily-moon-candle"
+title = "烛火旁的修整"
+text = "月城的人把照明留给需要干活的地方。你坐到烛火边，和旁人轮流检查缝补处有没有脱线。"
+category = "日常"
+locations = ["moon-city"]
+condition = { "date_to" = "1352-02-17" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "趁光亮把衣物缝好"
+success = { "text" = "细线穿过布料，你把剩下的一段线留给后来的人。", "effects" = [{ "stats" = { "疲劳" = 2, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "让出光亮处，先闭目养神"
+success = { "text" = "你靠着墙听针线摩擦的声音，休息得很安稳。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+
+[[events]]
+id = "evt-world-daily-moon-fog"
+title = "灰雾前的轮值"
+text = "前往灰雾附近的人准备出发，熟悉的路线已走过许多次。留在城里的人替他们检查口粮与照明。"
+category = "日常"
+locations = ["moon-city"]
+condition = { "date_to" = "1352-02-17" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "帮他们核对出发所需"
+success = { "text" = "你把遗漏的一份口粮送到队伍手里，看着人影进入黑暗。", "effects" = [{ "stats" = { "疲劳" = 2, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "接手他们留下的一项活计"
+success = { "text" = "你把没做完的修补继续下去，等放下工具时，双手都已经酸了。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 2 } }] }
+
+[[events]]
+id = "evt-world-daily-moon-faces"
+title = "熟悉的面容"
+text = "一个孩子看你盯着自己的脸，立刻垂下头。旁边的大人把孩子拉近，低声问你是不是还不习惯月城的生活。"
+category = "日常"
+locations = ["moon-city"]
+condition = { "date_to" = "1352-02-17" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "蹲下来，问孩子今天做了什么"
+success = { "text" = "他慢慢抬头，开始讲一件很小的事。谈话结束时，你们都不再盯着彼此的外貌。", "effects" = [{ "stats" = { "人性" = 2, "疲劳" = 1 } }] }
+
+[[events.choices]]
+text = "把手里的活分给他们一起做"
+success = { "text" = "一开始你们只说必要的话，后来终于能聊起收工后的休息。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = 2 } }] }
+
+[[events]]
+id = "evt-world-daily-moon-stores"
+title = "存放口粮的角落"
+text = "存放处又有一角受潮。几个人正在挪动食物，想在更多口粮损坏之前把它们移开。"
+category = "日常"
+locations = ["moon-city"]
+condition = { "date_to" = "1352-02-17" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "一起搬到干燥处"
+success = { "text" = "你搬得手臂发抖，剩下的口粮终于摆放妥当。", "effects" = [{ "stats" = { "疲劳" = 4, "人性" = 2 } }] }
+
+[[events.choices]]
+text = "清理新位置，替搬运者省力"
+success = { "text" = "你扫净地上的污物，让后来的人能直接把东西放下。", "effects" = [{ "stats" = { "疲劳" = 2, "人性" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-forsaken-shelter"
+title = "雷光下的暂歇"
+text = "闪电掠过倒塌的墙壁。你找到一段能挡住风的残墙，行囊贴着潮湿的地面，身体已经催促你停下来。"
+category = "日常"
+locations = ["forsaken-land"]
+condition = {  }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "清出一小块干地再睡"
+success = { "text" = "你挪开碎石，把湿衣服垫在外侧。这一轮短睡恢复了一些力气。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+
+[[events.choices]]
+text = "趁雷光检查鞋带与行囊"
+success = { "text" = "你扎紧松开的结，把最容易碰响的东西裹好。做好这些，腿脚也歇过一阵。", "effects" = [{ "stats" = { "疲劳" = -1 } }] }
+
+[[events]]
+id = "evt-world-daily-forsaken-food"
+title = "黑暗里的干粮"
+text = "你背对空旷处坐下，掰开留存的干粮。咀嚼声在耳边异常清楚，下一段路仍藏在黑暗里。"
+category = "日常"
+locations = ["forsaken-land"]
+condition = {  }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "吃完再耐心休息"
+success = { "text" = "你把碎屑也收进嘴里，等呼吸完全平稳才重新站起来。", "effects" = [{ "stats" = { "疲劳" = -4 } }] }
+
+[[events.choices]]
+text = "留下一半，回想走过的路径"
+success = { "text" = "你用手指在地上划出几个转折，避免醒来后弄错方向。", "effects" = [{ "stats" = { "疲劳" = -1 } }] }
+
+[[events]]
+id = "evt-world-daily-remains-ruins"
+title = "空屋里的停留"
+text = "屋内留着人们离去后的痕迹，风从缝隙里吹入。你找了一处没有积水的角落，放下背包。"
+category = "日常"
+locations = ["silver-city", "moon-city"]
+condition = { "date_from" = "1352-02-18" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "整理自己的东西，休息一轮"
+success = { "text" = "你把带来的食物与水放在手边，在空屋里睡了一个短觉。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+
+[[events.choices]]
+text = "看看旧日生活留下的痕迹"
+success = { "text" = "磨损的门槛与墙边的刻痕让你想起仍有人居住的地方。你在屋里站了很久。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = 1 } }] }
+
+[[events]]
+id = "evt-world-daily-west-rain"
+title = "雨后的借宿处"
+text = "雨滴从屋檐落下。这里的说话声与衣食习惯都与你过去熟悉的地方不同，你正试着从主人家的动作里学会怎样帮忙。"
+category = "日常"
+locations = ["west-continent"]
+condition = { "date_from" = "1359-01-01" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "跟着收拾门前的积水"
+success = { "text" = "你递对了工具，也渐渐听懂几句日常用语。收工时，彼此的拘束少了一点。", "effects" = [{ "stats" = { "疲劳" = 2, "人性" = 1 } }] }
+
+[[events.choices]]
+text = "在屋檐下安静休息"
+success = { "text" = "你听着雨声，等湿透的衣服慢慢晾干。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }
+
+[[events]]
+id = "evt-world-daily-west-meal"
+title = "一顿陌生的饭"
+text = "饭已经摆好，你却拿不准主人家用餐的顺序。热气升起来，对方挪出一个位置，示意你坐下。"
+category = "日常"
+locations = ["west-continent"]
+condition = { "date_from" = "1359-01-01" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "照着其他人的动作吃饭"
+success = { "text" = "你放慢速度，终于跟上这顿饭的节奏。几次笨拙的动作换来了善意的笑声。", "effects" = [{ "stats" = { "人性" = 2, "疲劳" = -1 } }] }
+
+[[events.choices]]
+text = "先帮忙端送，再坐下吃"
+success = { "text" = "你往返几趟，把饭送到每个人手里。坐下后，旁边的人给你腾出了更宽的位置。", "effects" = [{ "stats" = { "疲劳" = 2, "人性" = 2 } }] }
+
+[[events]]
+id = "evt-world-daily-evernight-meeting"
+title = "聚会散场后"
+text = "黑夜之国的聚会渐渐散去，来客带着不同的消息离开。你还坐在原处，回想刚才那些既熟悉又遥远的话题。"
+category = "日常"
+locations = ["nation-of-evernight"]
+condition = { "date_from" = "1358-01-01", "faction" = "faction-baboons" }
+weight = 30
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "多留一会儿，聊一件生活中的小事"
+success = { "text" = "谈话终于从宏大的秘密落到一顿饭、一个人和一段回忆上。你找回了一点属于自己的日常。", "effects" = [{ "stats" = { "人性" = 2, "疲劳" = 1 } }] }
+
+[[events.choices]]
+text = "结束交谈，靠着行囊休息"
+success = { "text" = "你让纷乱的消息暂时沉下去，再起身时思绪清楚了许多。", "effects" = [{ "stats" = { "疲劳" = -3 } }] }

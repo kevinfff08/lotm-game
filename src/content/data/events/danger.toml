@@ -1,0 +1,457 @@
+# 世界危险：工业伤病、港口犯罪、殖民地盘查、地下与神弃之地异常。
+# 原著背景依据：design/11-world-and-setting.md及world/locations.toml；具体匿名事故为玩法情境。
+# 灾变危险依据第二部第1117、1119、1124、1126、1129章的异变、灰雾边界与持续侵蚀。
+# 战时盘查限1350年10月至1351年末（特里尔自1350年12月起）；灾变危险限进入庇护后、渡过最终灾变前，最多持续至1360年7月。
+# risk为行动前可感知迹象；检定难度采用设计第八篇20/40/60/80/100档。
+# 污染来源名称是角色状态记录，不是新造的组织、物品或力量体系。
+
+[[events]]
+id = "evt-world-danger-purse"
+title = "拥挤处伸来的手"
+text = "人群在狭窄处停住，你的衣袋突然轻了一点。一个人侧身挤向出口，另一人的肩膀恰好挡住了你的视线。"
+category = "危险"
+locations = []
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }], "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"] }
+weight = 12
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "抓住伸手的人，抢回钱袋"
+success = { "text" = "你钳住对方的手腕，把钱袋夺了回来。人群散开时，你才发现袖口已经被扯破。", "effects" = [{ "stats" = { "疲劳" = 4 } }] }
+check = { "main" = "身手", "difficulty" = 40 }
+failure = { "text" = "对方亮出藏在袖里的刀，另一人把你推向墙角。你捂着伤口退开，钱袋也被带走。", "effects" = [{ "stats" = { "现金" = -60, "生命" = -12, "疲劳" = 5 } }] }
+risk = "挡路的人一直用手压着袖口。"
+
+[[events.choices]]
+text = "护住剩下的财物，让开出口"
+success = { "text" = "你放弃追赶，等人群散开才清点损失。少了一部分零钱，身上的其余东西还在。", "effects" = [{ "stats" = { "现金" = -18 } }] }
+
+[[events]]
+id = "evt-world-danger-fever"
+title = "拖着不退的热"
+text = "你起身时一阵眩晕，喉咙干得发痛。原本答应今天完成的工作还在等你，床边的水已经凉了。"
+category = "危险"
+locations = []
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }], "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"] }
+weight = 12
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "硬撑着完成约定的活"
+success = { "text" = "你勉强熬到结账，拿到这一天的工钱。回去时，身上的热意让脚步发飘。", "effects" = [{ "stats" = { "现金" = 20, "生命" = -4, "疲劳" = 8 } }] }
+check = { "main" = "体魄", "difficulty" = 40 }
+failure = { "text" = "你在工作中倒下，醒来后仍咳得胸口疼。报酬没有拿到，接下来的休息也都赔给了病痛。", "effects" = [{ "stats" = { "生命" = -18, "疲劳" = 12 } }] }
+risk = "你站起来时，视野四周会发黑。"
+
+[[events.choices]]
+text = "推掉工作，留在住处休养"
+success = { "text" = "你喝完水重新躺下，错过了当天的工钱。睡醒后，身体仍然虚弱，烧却退了一些。", "effects" = [{ "stats" = { "生命" = 2, "疲劳" = -4 } }] }
+
+[[events]]
+id = "evt-world-danger-fight"
+title = "桌椅翻倒的声音"
+text = "一场口角突然变成斗殴。碎玻璃滚到你脚边，一个倒地的人挡住了离开的路，打斗者正在向这边挤。"
+category = "危险"
+locations = []
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }], "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"] }
+weight = 12
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "拉起倒地者一起退到外面"
+success = { "text" = "你趁两人撞在一起时把伤者拖出门外，手臂被桌角碰得生疼。他靠着墙终于喘过气。", "effects" = [{ "stats" = { "生命" = -3, "疲劳" = 5, "人性" = 3 } }] }
+check = { "main" = "身手", "difficulty" = 40 }
+failure = { "text" = "你被挥来的重物砸中，跌倒后又挨了几脚。有人终于拉开人群，你带着伤者爬到了门口。", "effects" = [{ "stats" = { "生命" = -20, "疲劳" = 8, "人性" = 1 } }] }
+risk = "打斗者手里抓着折断的椅腿。"
+
+[[events.choices]]
+text = "绕开打斗，舍下座位旁的包裹"
+success = { "text" = "你翻过挡路的椅子离开，里面的争吵还没结束。回去取东西的机会已经失去。", "effects" = [{ "stats" = { "现金" = -12, "疲劳" = 2 } }] }
+
+[[events]]
+id = "evt-world-danger-stove"
+title = "炉火里的呛烟"
+text = "炉子突然往屋里倒烟，墙角的布料开始冒出焦味。屋里还有人睡着，火光在堵住的通道旁越跳越高。"
+category = "危险"
+locations = []
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }], "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"] }
+weight = 12
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "叫醒睡着的人，搬开挡路的东西"
+success = { "text" = "你们推开杂物，从还没被火堵死的门口出去。咳嗽持续了很久，人都醒了过来。", "effects" = [{ "stats" = { "生命" = -5, "疲劳" = 7, "人性" = 3 } }] }
+check = { "main" = "体魄", "difficulty" = 40 }
+failure = { "text" = "浓烟灌进肺里，你在拖动杂物时失去了方向。别人把你拉出去后，你咳出了带血的痰。", "effects" = [{ "stats" = { "生命" = -28, "疲劳" = 12 } }] }
+risk = "烟已经压到床沿，出口旁的木头发出爆裂声。"
+
+[[events.choices]]
+text = "立刻从近处出口逃出并呼喊"
+success = { "text" = "你冲到能呼吸的地方大声叫人，留在屋里的随身物品被烟火吞掉了一部分。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 4 } }] }
+
+[[events]]
+id = "evt-world-danger-factory"
+title = "机器没有停下"
+text = "传动装置突然卷住了一片衣角。旁边的人正往后挣扎，机械转动的声音盖过了呼喊，停机处在另一侧。"
+category = "危险"
+locations = ["tingen", "backlund", "pritz-harbor", "trier"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 12
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "穿过堆料去停机"
+success = { "text" = "你赶到停机处，终于让装置慢下来。受困的人被同伴解救，你扶着机器大口喘气。", "effects" = [{ "stats" = { "疲劳" = 8, "人性" = 3 } }] }
+check = { "main" = "身手", "difficulty" = 60 }
+failure = { "text" = "你滑倒在传动部件旁，胳膊被猛地带了进去。机器停下时，你已经无法用那条手臂撑起身体。", "effects" = [{ "stats" = { "生命" = -38, "疲劳" = 15 } }] }
+risk = "地面沾着油，正在转动的部件就在脚边。"
+
+[[events.choices]]
+text = "大声提醒停机，退到外侧接应"
+success = { "text" = "另一边的人听见呼喊赶来停机。你协助抬开杂物，手上仍被碎片划出伤口。", "effects" = [{ "stats" = { "生命" = -5, "疲劳" = 5, "人性" = 1 } }] }
+
+[[events]]
+id = "evt-world-danger-smoke"
+title = "煤尘下的胸痛"
+text = "一阵呛人的烟尘扫过街道，你每次吸气都觉得胸口发紧。今天还有一段室外的活，做完便能拿到额外工钱。"
+category = "危险"
+locations = ["backlund", "tingen", "pritz-harbor"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 12
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "撑过烟尘，做完外面的活"
+success = { "text" = "你用衣领挡着口鼻做完工作，拿了工钱。到晚上，喉咙里仍是苦涩的味道。", "effects" = [{ "stats" = { "现金" = 36, "生命" = -6, "疲劳" = 7 } }] }
+check = { "main" = "体魄", "difficulty" = 40 }
+failure = { "text" = "咳嗽让你无法继续搬动东西。你跪在路旁喘气，胸口的疼痛一直延续到夜里。", "effects" = [{ "stats" = { "生命" = -22, "疲劳" = 10 } }] }
+risk = "近处的人用手帕擦嘴，布上沾着灰黑的痕迹。"
+
+[[events.choices]]
+text = "舍下额外工钱，离开烟尘聚集处"
+success = { "text" = "你绕远路找到空气稍好的地方，坐了很久才缓过来。", "effects" = [{ "stats" = { "疲劳" = 4 } }] }
+
+[[events]]
+id = "evt-world-danger-dock"
+title = "断开的缆绳"
+text = "码头边突然响起一声脆响，绷紧的缆绳甩向人群。有人失去平衡落入水中，水面被船身压得乱作一团。"
+category = "危险"
+locations = ["pritz-harbor", "damir", "bayam", "oravi-island"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 12
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "抓住岸上的绳索，把人拉向踏步"
+success = { "text" = "你把绳端抛到落水者手边，和赶来的人一起往回拉。对方爬上岸时，你的手掌已经被磨破。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 8, "人性" = 3 } }] }
+check = { "main" = "体魄", "difficulty" = 60 }
+failure = { "text" = "湿滑的地面让你跟着跌入水里。你拼命抓住踏步边缘，被人拖上来时几乎已经喘不过气。", "effects" = [{ "stats" = { "生命" = -32, "疲劳" = 14 } }] }
+risk = "船身正往岸边挤，水里的空隙越来越窄。"
+
+[[events.choices]]
+text = "退离绷紧的缆绳，呼喊岸上的工人"
+success = { "text" = "工人赶来用长杆接应，你让开他们的落脚处。码头的活停了，你失去了当班的工钱。", "effects" = [{ "stats" = { "现金" = -12, "疲劳" = 3 } }] }
+
+[[events]]
+id = "evt-world-danger-pirate"
+title = "岸边的勒索"
+text = "你在偏僻的停泊处被几名带武器的人拦住。他们熟悉船上的规矩，开口就要你交出身上的钱，手指一直搭在武器上。"
+category = "危险"
+locations = ["damir", "bayam", "oravi-island"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 12
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "趁人群从岸边经过，冲向有守卫的地方"
+success = { "text" = "你撞开拦路的肩膀，跑到守卫能看见的位置。追赶的人停住了，你的外衣却被划开一道口子。", "effects" = [{ "stats" = { "生命" = -5, "疲劳" = 8 } }] }
+check = { "main" = "身手", "difficulty" = 60 }
+failure = { "text" = "对方比你更熟悉这段岸线，在拐角截住了你。挨过殴打后，你连藏在内袋的钱也被搜走。", "effects" = [{ "stats" = { "生命" = -30, "现金" = -120, "疲劳" = 10 } }] }
+risk = "他们把退路堵得很死，岸边没有巡逻的脚步声。"
+
+[[events.choices]]
+text = "交出一笔钱，换他们让路"
+success = { "text" = "你忍着愤怒付了钱，一步步走回人多的地方。他们记住了你的脸，下次在岸边碰见时笑得格外熟络。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+cost = { "cash" = 36 }
+
+[[events]]
+id = "evt-world-danger-south"
+title = "路口的搜查"
+text = "南大陆的路口挤着被拦下的旅人，武装人员一件件翻看行李。轮到你时，他们对你携带的普通物件也问了好几遍。"
+category = "危险"
+locations = ["south-continent"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 12
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "把来历和去向说清，要求当面点清财物"
+success = { "text" = "你按次序回答问题，看着对方检查完每一件东西。等获准离开，已经错过了最早的一班车。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+check = { "main" = "交涉", "difficulty" = 60 }
+failure = { "text" = "你的回答被反复曲解，争执后钱被扣下一部分。直到人群散去，你才带着伤从路口离开。", "effects" = [{ "stats" = { "现金" = -72, "生命" = -10, "疲劳" = 8 } }] }
+risk = "盘查的人正在把旅人的钱与行李分开放。"
+
+[[events.choices]]
+text = "接受漫长的排查，等他们自行放行"
+success = { "text" = "你坐在路边等完一轮又一轮检查，错过了当天原本能接的活。", "effects" = [{ "stats" = { "疲劳" = 8 } }] }
+
+[[events]]
+id = "evt-world-danger-underground"
+title = "地面下传来的回声"
+text = "特里尔地下的通道里有人失足，呼救声从转角后传来。潮湿的台阶向更暗处延伸，墙上划过一道不自然的阴影。"
+category = "危险"
+locations = ["trier", "trier-underground"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 12
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "留在浅层通道，用绳索接应"
+success = { "text" = "你找到了跌在台阶下的人，从有支撑的位置把他拉回来。阴影仍留在远处。", "effects" = [{ "stats" = { "疲劳" = 8, "人性" = 3 } }] }
+check = { "main" = "察觉", "difficulty" = 60 }
+failure = { "text" = "你的脚踩空，连同绳索一起滑下台阶。你拖着伤腿爬回原处，呼救声已经听不清了。", "effects" = [{ "stats" = { "生命" = -28, "疲劳" = 12 } }] }
+risk = "台阶上有水，呼声似乎从两个方向同时传来。"
+
+[[events.choices]]
+text = "退出通道，到地面呼叫援手"
+success = { "text" = "你沿着来路一步步退到街面，把入口指给能接手的人。等待耗去了很长时间。", "effects" = [{ "stats" = { "疲劳" = 5 } }] }
+
+[[events]]
+id = "evt-world-danger-frost"
+title = "冻僵的手指"
+text = "寒风从领口钻进去，你已感觉不到几根手指。回住处要绕一段路，眼前的露天工作还剩最后一批。"
+category = "危险"
+locations = ["feysac", "saint-millom"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 12
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "做完最后一批再找地方取暖"
+success = { "text" = "你用僵硬的手指完成工作，领钱时几乎捏不住硬币。", "effects" = [{ "stats" = { "现金" = 24, "生命" = -5, "疲劳" = 7 } }] }
+check = { "main" = "体魄", "difficulty" = 40 }
+failure = { "text" = "你在风里站得太久，手指和脚趾开始剧痛。别人扶你进屋时，你连鞋带也解不开。", "effects" = [{ "stats" = { "生命" = -22, "疲劳" = 12 } }] }
+risk = "手套里的手指失去触感，皮肤发白。"
+
+[[events.choices]]
+text = "立即放下工作，回去慢慢复温"
+success = { "text" = "你放弃剩余的工钱，花了很久才让手脚重新暖起来。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
+
+[[events]]
+id = "evt-world-danger-feyna"
+title = "伤口里的泥"
+text = "劳动时划破的伤口进了泥，到了休息时仍在渗血。附近有人可以替你清洗包扎，但今天剩余的工作得有人接手。"
+category = "危险"
+locations = ["feynapotter", "cordu"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 12
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "简单冲洗后继续做工"
+success = { "text" = "你把余下的活做完，拿到工钱，伤口却又磨开了。", "effects" = [{ "stats" = { "现金" = 18, "生命" = -4, "疲劳" = 5 } }] }
+check = { "main" = "体魄", "difficulty" = 40 }
+failure = { "text" = "伤处肿胀得越来越厉害，剧痛逼得你停下。你撑回住处时，已经开始发热。", "effects" = [{ "stats" = { "生命" = -18, "疲劳" = 9 } }] }
+risk = "伤口边缘发红，动一下就有浑浊的血水渗出。"
+
+[[events.choices]]
+text = "放下工作，找人清洗包扎"
+success = { "text" = "清水冲掉泥污，干净的布盖住了伤处。你坐了一阵，今天的工钱也随之少了一截。", "effects" = [{ "stats" = { "生命" = 1, "疲劳" = 2 } }] }
+
+[[events]]
+id = "evt-world-danger-paper"
+title = "夹在书里的短句"
+text = "一张手写纸夹在旧书里，字迹越看越像自己认识的人写下的。读到半句，耳边忽然响起低低的应答。"
+category = "危险"
+locations = ["lenburg", "avalon", "rasha-emerald-city", "trier"]
+condition = { "none_of" = [{ "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 8
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "继续辨认剩下的字，追查来源"
+success = { "text" = "你忍住耳边的声音，发现纸页来自一份被分拆的抄本。你记下流转的线索，脑中却留下持续的刺痛。", "effects" = [{ "stats" = { "灵性" = -8, "失控负荷" = 5, "疲劳" = 6 }, "clues" = ["危险抄本：分拆流转的纸页"] }] }
+check = { "main" = "意志", "difficulty" = 80 }
+failure = { "text" = "字句钻进脑中，你开始把周围的谈话听成同一句召唤。撕碎纸页后，声音仍在重复。", "effects" = [{ "stats" = { "生命" = -15, "灵性" = -25, "失控负荷" = 20 }, "pollution" = { "知识污染" = 15 } }] }
+facts = [{ "tags" = ["窥秘"], "cluster" = "world-paper", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+risk = "你尚未读完的几个字，已经在耳边被低声念出。"
+
+[[events.choices]]
+text = "合上旧书，带着位置线索去报告"
+success = { "text" = "你把书留在原处，离开那阵声音。报告花去很久，头痛也陪了你一整天。", "effects" = [{ "stats" = { "疲劳" = 6, "灵性" = -3 } }] }
+
+[[events]]
+id = "evt-world-danger-falsejob"
+title = "报酬太高的夜工"
+text = "一名中间人愿意提前付钱，雇你守着一扇门。门内传来的呼吸声不像只有一个人，他让你听见任何动静都不要离开。"
+category = "危险"
+locations = []
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }], "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"] }
+weight = 12
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "留下，拿完约定的报酬"
+success = { "text" = "你熬到换班，把那笔厚实的报酬收进口袋。门后的呼吸声却在入睡时重新响起。", "effects" = [{ "stats" = { "现金" = 120, "失控负荷" = 6, "疲劳" = 10 } }] }
+check = { "main" = "意志", "difficulty" = 60 }
+failure = { "text" = "门缝里伸出的影子缠住你的手腕。你挣脱时皮肤已经裂开，中间人与报酬都消失了。", "effects" = [{ "stats" = { "生命" = -30, "灵性" = -18, "失控负荷" = 15 }, "pollution" = { "仪式残留" = 10 } }] }
+risk = "门内每一次呼吸，都让门外的灯火压低一截。"
+
+[[events.choices]]
+text = "放弃报酬，从仍开着的出口离开"
+success = { "text" = "你沿着来路走回灯下，花掉的这段夜晚再也挣不回工钱。", "effects" = [{ "stats" = { "疲劳" = 4 } }] }
+
+[[events]]
+id = "evt-world-danger-night"
+title = "闪电之外的脚步"
+text = "闪电熄灭后，黑暗里的脚步声仍在靠近。你闻到腐败的气味，最近的遮蔽处隔着一片看不清落差的地面。"
+category = "危险"
+locations = ["forsaken-land", "silver-city", "moon-city"]
+condition = {  }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "借下一次闪电跑向遮蔽处"
+success = { "text" = "雷光照出裂开的地面，你跳过落差，在气味追来之前挤进狭窄的缝隙。", "effects" = [{ "stats" = { "疲劳" = 12, "生命" = -6 } }] }
+check = { "main" = "察觉", "difficulty" = 60 }
+failure = { "text" = "你把腐败的气味误认成身后的风，奔跑时正撞进黑暗里的利爪。声音从你的喉咙里断开了。", "effects" = [{ "death" = "在神弃之地的黑暗中被怪物杀死" }] }
+risk = "脚步声每次都在闪电熄灭后突然拉近。"
+lethal = true
+
+[[events.choices]]
+text = "舍弃能拖慢脚步的行囊，贴着来路撤回"
+success = { "text" = "你抛下裹着零钱与杂物的外包，沿着刚走过的落脚处退回。怪物撕扯包裹的声音一路跟着你。", "effects" = [{ "stats" = { "现金" = -60, "生命" = -10, "疲劳" = 10 } }] }
+
+[[events]]
+id = "evt-world-danger-west"
+title = "陌生的禁入处"
+text = "西大陆的一处门前有人拦路，几名围观者都退到了远处。你刚想解释来意，门内的人便要求你放下行囊接受查看。"
+category = "危险"
+locations = ["west-continent"]
+condition = { "date_from" = "1359-01-01" }
+weight = 12
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "听清对方要求，逐件说明随身物件"
+success = { "text" = "你把含混的词反复确认，终于让对方明白自己只是误入。放行时，你的衣服已经被汗浸透。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+check = { "main" = "交涉", "difficulty" = 60 }
+failure = { "text" = "一句误解激起对方的怒火，你被击倒后搜走了身上的一部分钱。直到天暗下来才被赶离。", "effects" = [{ "stats" = { "生命" = -18, "现金" = -72, "疲劳" = 8 } }] }
+risk = "围观者已经散开，拦路者的手始终没有离开武器。"
+
+[[events.choices]]
+text = "放下外包，退回有人活动的道路"
+success = { "text" = "你舍下外包里的零钱和杂物，一步步回到来时的路上。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 4 } }] }
+
+[[events]]
+id = "evt-world-danger-apocalypse-mutation"
+title = "熟人突然变了模样"
+text = "谈话中的人忽然停住，皮肤下浮起陌生的轮廓。身边的人还在呼唤他的名字，你却已看见那双眼睛朝不自然的方向转动。"
+category = "危险"
+locations = []
+condition = { "date_from" = "1360-01-01", "date_to" = "1360-07-31", "flags_all" = ["世界：灾变中进入庇护"], "flags_none" = ["世界：已渡过灾变"], "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city", "silver-city", "moon-city", "forsaken-land", "west-continent", "nation-of-evernight"], "none_of" = [{ "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 24
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "推开身旁的人，沿空出来的路撤离"
+success = { "text" = "你把旁人推向出口，自己撞破一道拦路的杂物。逃到远处时，胳膊还在流血。", "effects" = [{ "stats" = { "生命" = -12, "疲劳" = 12, "人性" = 2 } }] }
+check = { "main" = "身手", "difficulty" = 60 }
+failure = { "text" = "异变者伸出的肢体抓住了你。陌生的冲动沿伤口灌入，意识与身体一同被改写。", "effects" = [{ "death" = "灾变期间被异变者杀死", "ending" = "ending-apocalypse" }] }
+risk = "对方的手指已经拉长，正伸向你身边的人。"
+lethal = true
+
+[[events.choices]]
+text = "退到近处阻隔后，叫来正在处理异变的人"
+success = { "text" = "你关上挡路的门，呼喊到声音嘶哑。接应者抵达前，尖锐的东西仍擦伤了你的肩膀，你只得舍下随身零钱与杂物继续后退。", "effects" = [{ "stats" = { "生命" = -18, "现金" = -36, "疲劳" = 10 } }] }
+risk = "门板正在被从另一面顶弯。"
+
+[[events]]
+id = "evt-world-danger-apocalypse-fog"
+title = "路尽头的灰雾"
+text = "熟悉的道路尽头多了一片灰雾。你往前走时，身后的声音渐渐远去，雾里却露出与记忆完全不同的破败轮廓。"
+category = "危险"
+locations = []
+condition = { "date_from" = "1360-01-01", "date_to" = "1360-07-31", "flags_all" = ["世界：灾变中进入庇护"], "flags_none" = ["世界：已渡过灾变"], "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city", "silver-city", "moon-city", "forsaken-land", "west-continent", "nation-of-evernight"], "none_of" = [{ "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 16
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "停下辨认方向，沿自己的足迹返回"
+success = { "text" = "你忍住继续张望的冲动，把来路一步步接回熟悉的人声。回到街上时，灵性像被抽空了一截。", "effects" = [{ "stats" = { "灵性" = -10, "疲劳" = 10 } }] }
+check = { "main" = "察觉", "difficulty" = 40 }
+failure = { "text" = "你回转时走错了方向，雾里的残骸已经近到脚边。挣扎着回到人声里后，皮肤上留下不断刺痛的伤。", "effects" = [{ "stats" = { "生命" = -25, "灵性" = -18, "失控负荷" = 10 }, "pollution" = { "灾变侵蚀" = 12 } }] }
+risk = "身后本来清楚的人声正在变远。"
+
+[[events.choices]]
+text = "放弃近路，立刻折回仍有人活动的地方"
+success = { "text" = "你背对雾中的景物走回去，原来计划的那趟短差彻底耽搁。熟悉的声音直到后来才重新靠近。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = 7 } }] }
+
+[[events]]
+id = "evt-world-danger-apocalypse-temptation"
+title = "救命办法的叫卖"
+text = "有人把一种来历含糊的说法当成救命办法出售，保证照做就能安稳熬过灾难。周围的人争着付钱，你听着那些词，心里竟也升起短暂的轻松。"
+category = "危险"
+locations = []
+condition = { "date_from" = "1360-01-01", "date_to" = "1360-07-31", "flags_all" = ["世界：灾变中进入庇护"], "flags_none" = ["世界：已渡过灾变"], "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city", "silver-city", "moon-city", "forsaken-land", "west-continent", "nation-of-evernight"], "none_of" = [{ "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 12
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "继续听完，试着从承诺中找出真正有用的部分"
+success = { "text" = "你察觉那些说法正在诱导自己接受陌生的意志，及时中断了听闻。脑中留下刺痛，你带走了足以告知处理者的线索。", "effects" = [{ "stats" = { "灵性" = -8, "失控负荷" = 5, "疲劳" = 6 }, "clues" = ["灾变期间：借救命承诺传播的污染"] }] }
+check = { "main" = "意志", "difficulty" = 80 }
+failure = { "text" = "你照着听来的话重复，越说越觉得幸福。等旁人发现你不再用自己的声音说话，你的意识已经彻底沉入那份虚假的安稳。", "effects" = [{ "death" = "灾变期间接受污染言辞，失去自我", "ending" = "ending-apocalypse" }] }
+risk = "每听完一句，你都更愿意交出原本珍惜的东西。"
+lethal = true
+facts = [{ "tags" = ["窥秘"], "cluster" = "world-apocalypse-promise", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+
+[[events.choices]]
+text = "拉着同伴离开，把承诺留在身后"
+success = { "text" = "你们走得足够远，才敢重新谈起真实的食物与住处。那阵轻松消散后，疲惫和恐惧仍在，却属于你自己。", "effects" = [{ "stats" = { "疲劳" = 7, "人性" = 2 }, "pollution" = { "灾变侵蚀" = 2 } }] }
+
+[[events]]
+id = "evt-world-danger-war-checkpoint"
+title = "战时盘查的队尾"
+text = "盘查者把你的行李翻到第二遍，又追问你最近替谁做过工。后面的人不断催促，一名看守却把你的回答重新写了一遍。"
+category = "危险"
+locations = ["tingen", "backlund", "pritz-harbor", "trier", "lenburg", "feynapotter", "feysac", "saint-millom"]
+condition = { "date_from" = "1350-10-01", "date_to" = "1351-12-31", "none_of" = [{ "locations" = ["trier"], "date_to" = "1350-11-30" }] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "逐项说明来往与工作，等他们核实"
+success = { "text" = "你用能核对的细节说清了来历，直到天色暗下才获准离开。这一天的工钱全错过了。", "effects" = [{ "stats" = { "疲劳" = 8 } }] }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 40 }
+failure = { "text" = "你的回答里有一处时间说错，对方将你扣下反复盘问。等放行时，你已挨过殴打，钱也被扣去一部分。", "effects" = [{ "stats" = { "生命" = -12, "现金" = -36, "疲劳" = 12 }, "heat" = 5 }] }
+risk = "看守正在把你两次回答中的差别圈出来。"
+
+[[events.choices]]
+text = "编一个简单的身份，争取马上通过"
+success = { "text" = "对方终于相信了那套说辞，让你赶上原本能接的短工。你挣到钱，那个编出来的名字却留在了盘查记录上，往后得一直对得上。", "effects" = [{ "stats" = { "现金" = 36, "疲劳" = 4 }, "heat" = 2 }] }
+check = { "main" = "交涉", "difficulty" = 60 }
+failure = { "text" = "看守追问了一个你答不出的问题，当场拆穿了说辞。你被搜走钱款，名字也被列入进一步追查的记录。", "effects" = [{ "stats" = { "现金" = -96, "生命" = -18, "疲劳" = 12 }, "heat" = 15 }] }
+risk = "旁边的人正被要求重复说出同一个地址。"
+facts = [{ "tags" = ["欺骗"], "cluster" = "world-war-checkpoint", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
