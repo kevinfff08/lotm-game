@@ -9,6 +9,7 @@ from engine.conditions import ConditionEvaluator
 from engine.control import ControlSystem
 from engine.effects import EffectApplier
 from schemas.behavior import FactResult
+from schemas.config import GameConfig
 from schemas.events import Choice, Cost, Event, Outcome
 from schemas.stats import Stat
 from schemas.world_state import RunState
@@ -53,6 +54,7 @@ class ChoiceResolver:
         effects: EffectApplier,
         acting: ActingEvaluator,
         control: ControlSystem,
+        config: GameConfig,
     ) -> None:
         self._content = content
         self._conditions = conditions
@@ -60,6 +62,7 @@ class ChoiceResolver:
         self._effects = effects
         self._acting = acting
         self._control = control
+        self._events = config.events
 
     def views(self, event: Event, run: RunState) -> list[ChoiceView]:
         """全部选项及其可选性、花费与成功率。"""
@@ -82,10 +85,27 @@ class ChoiceResolver:
                     lethal=choice.lethal,
                 )
             )
+        if not any(view.available for view in result):
+            result.append(
+                ChoiceView(
+                    index=len(event.choices),
+                    text=self._events.fallback_choice,
+                    available=True,
+                    reasons=(),
+                    cost="",
+                    percent=None,
+                    risk="",
+                    lethal=False,
+                )
+            )
         return result
 
     def resolve(self, event: Event, index: int, run: RunState) -> ChoiceOutcome:
         """结算一个选项；不可选时抛出 ValueError。"""
+        if index == len(event.choices):
+            if any(not self._blockers(c, run) for c in event.choices):
+                raise ValueError("仍有可选的选项")
+            return ChoiceOutcome(text=self._events.fallback_outcome, success=None)
         choice = event.choices[index]
         blockers = self._blockers(choice, run)
         if blockers:

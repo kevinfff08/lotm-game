@@ -16,7 +16,7 @@ from foundation.typed_toml import TypedTomlReader
 from schemas.character_parts import Potion
 from schemas.conditions import Condition
 from schemas.config import GameConfig
-from schemas.events import Choice, Event, EventCategory, Outcome
+from schemas.events import Choice, Cost, Event, EventCategory, Outcome
 from schemas.materials import Material, MaterialRole
 from schemas.stats import Attribute
 from schemas.world_state import RunState
@@ -198,3 +198,24 @@ def test_work_counts_days_toward_legacy() -> None:
     while session.phase is Phase.EVENT:
         session.choose(0)
     assert session.run.character.training.get(WORK_DAYS_KEY, 0) >= 1
+
+
+def test_event_without_affordable_choice_offers_fallback() -> None:
+    engine = _engine()
+    run = LifeFactory(engine).create(_setup())
+    run.character.cash = 0
+    event = Event(
+        id="toll",
+        title="收费",
+        text="要过去得先付钱。",
+        category=EventCategory.DAILY,
+        choices=(
+            Choice(text="付钱", cost=Cost(cash=100), success=Outcome(text="过去了。")),
+        ),
+    )
+    views = engine.resolver.views(event, run)
+    assert not views[0].available
+    fallback = views[-1]
+    assert fallback.available and fallback.index == len(event.choices)
+    outcome = engine.resolver.resolve(event, fallback.index, run)
+    assert outcome.text == engine.config.events.fallback_outcome
