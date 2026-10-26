@@ -7,6 +7,7 @@ from content.library import ContentLibrary
 from engine.acting import SettledFact
 from engine.assembly import Engine
 from engine.catalog import ActionId
+from engine.daycycle import DayContext
 from engine.genesis import LifeFactory, LifeSetup
 from engine.session import GameSession, Phase
 from foundation.typed_toml import TypedTomlReader
@@ -254,3 +255,30 @@ def test_true_god_discovers_group_sefirah_contest() -> None:
             assert CONTEST in character.projects
             return
     raise AssertionError("成神服药应当有成功的种子")
+
+
+def test_integrating_before_containment_adds_order_risk() -> None:
+    engine = _engine()
+    run = _run(engine)
+    asc = engine.config.ascension
+    stage = Stage(
+        name="本体融合", days=1, risk=StageRisk.SEFIRAH, risk_target="sefirah-castle"
+    )
+    before = engine.ascension.risk(run, stage)
+    run.character.flags.add(f"{asc.component_flag_prefix}seer")
+    expected = min(
+        before + asc.order_risk_by_count[1], engine.config.advancement.risk_max
+    )
+    assert engine.ascension.risk(run, stage) == expected
+
+
+def test_fused_sefirah_adds_daily_load() -> None:
+    engine = _engine()
+    asc = engine.config.ascension
+    plain, fused = _run(engine), _run(engine)
+    fused.character.flags.add(f"{asc.sefirah_flag_prefix}sefirah-castle")
+    for run in (plain, fused):
+        run.character.load = 3000
+        engine.days.settle(run, DayContext())
+    extra = -(-70 // asc.fused_will_divisor)
+    assert fused.character.load - plain.character.load == extra

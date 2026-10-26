@@ -8,7 +8,8 @@ from engine.boons import BoonSystem
 from engine.control import ControlSystem
 from engine.derived import DerivedStats
 from engine.dice import Dice
-from schemas.character import LifeStatus
+from schemas.beyond import Sefirah
+from schemas.character import CharacterState, LifeStatus
 from schemas.config import GameConfig
 from schemas.projects import Stage, StageRisk
 from schemas.world_state import RunState
@@ -57,6 +58,7 @@ class AscensionJudge:
         if stage.risk is StageRisk.SEFIRAH:
             sefirah = self._content.sefirot.get(stage.risk_target or "")
             will = sefirah.will if sefirah is not None else 0
+            order = self._order_risk(character, sefirah)
             anchor = self._anchors.strength(character)
             raw = (
                 asc.sefirah_base
@@ -66,6 +68,7 @@ class AscensionJudge:
                 + max(0, asc.sefirah_humanity_line - character.humanity)
                 * asc.sefirah_humanity_factor
                 + max(0, asc.sefirah_anchor_line - anchor) * asc.sefirah_anchor_factor
+                + order
             )
         elif stage.risk is StageRisk.INHERIT:
             raw = (
@@ -107,6 +110,20 @@ class AscensionJudge:
         character.status = LifeStatus.ENDED
         run.death_cause = DEATH_BY_FUSION
         return RiskVerdict(False, risk, ("你没能保住自己",))
+
+    def _order_risk(self, character: CharacterState, sefirah: Sefirah | None) -> int:
+        """先整合组内相邻途径、后容纳源质本体的顺序风险（设计第十六篇）。"""
+        asc = self._config.ascension
+        if sefirah is None or sefirah.group is None:
+            return 0
+        if f"{asc.sefirah_flag_prefix}{sefirah.id}" in character.flags:
+            return 0
+        members = self._content.groups[sefirah.group].members
+        done = sum(
+            1 for m in members if f"{asc.component_flag_prefix}{m}" in character.flags
+        )
+        table = asc.order_risk_by_count
+        return table[min(done, len(table) - 1)]
 
     def _protection(self, run: RunState) -> int:
         adv = self._config.advancement

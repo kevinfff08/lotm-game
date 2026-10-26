@@ -31,6 +31,10 @@ class AscensionConfig:
     sefirah_anchor_factor: int
     sefirah_success_load: int
     sefirah_contact_sequence: int
+    sefirah_flag_prefix: str
+    component_flag_prefix: str
+    order_risk_by_count: tuple[int, ...]
+    fused_will_divisor: int
     inherit_extra: int
     rescue_life_divisor: int
     apotheosis_credential: str
