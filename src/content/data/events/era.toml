@@ -1,0 +1,1324 @@
+# 世界时间线。每条事件紧前的“依据”列明章节、历史年表条目及精度处理。
+# 原著事实与匿名玩法分层：角色只亲历普通人的处境，不接替原著人物的行动。
+# 日期边界：engine/conditions.py实际使用包含端点的date_to；单日写相同起止日，月份写首日至末日。
+# 强制事件均max_times=1。只有年/月/季节依据的窗口按原有精度展开，不把窗口首日称为原著发生日。
+# 所有地区数值、现金、伤害、难度均属游戏参数；region_state只影响玩家此刻所在地区。
+# 地区条目按真实地区分组：廷根/贝克兰德/普利兹/达米尔同属鲁恩，费萨克/圣密隆同属费萨克。
+# 史实节点处理：
+# - 1349-06-28塔罗会成立：正文中的秘密聚会，无据公开后果原著未载；不编市民报道或额外创始成员。
+# - 1349年8、9月廷根；1349-12-28大雾霾及其后数周；1350-10-13费萨克飞艇空袭贝克兰德、海军袭击普利兹港，10-16费内波特入侵伦堡，12月3日乔治三世仪式后因蒂斯参战（第一部第1080—1099、1154章；分卷索引第五卷逐日表）。
+# - 神战与战神陨落：分卷索引第六卷逐日表把第1249—1266章列在1352年1月，1350 World War条目记战争为1350年10月至1352年1月；总年表“1351年秋”与之冲突，采用1352年1月（1月28日塔罗会前，第1269章）。战后条目自1352年2月起。
+# - 1352-02-18白银城、月城余众迁入拜亚姆，02-24真实造物主封闭神弃之地（第一部第1298、1316章；分卷索引第七卷）。
+# - 战神之死未向公众公开：第一部第1274章由黑夜女神顶替，第二部第500章战神教会对外照常运作；费萨克条目只写战败与停战。
+# - 1352年克莱恩沉睡和释放穿越者：普通人直接感知原著未载；只呈现9月起拜亚姆公开的愚者信仰。
+# - 1357-04-01愚人节已有交易记录：仅研究会实际成员在聚会地点可接触，不写组织成立。
+# - 1358-04-09科尔杜毁村、六人生还：在场访客的唯一活路是献祭完成前已离开毁坏范围。
+# - 1358年5月初卢米安抵达特里尔：普通市民可感知的时代后果原著未载；不编人物欢迎会或公开报道。
+# - 1358年9月旅舍仪式及两途径共同荒野梦；1359年漩涡异象、消息、月城灰雾短暂缝隙。漩涡计划在卢米安1月中旬赴伦堡之后、3月猎杀隐匿贤者之前（总年表1359年条目；第二部第886章早春），现场异象窗口取1月15日至3月末。
+# - 第二部第358章地下与泉水只作为地点依据；本批不新增该泉水的事件日期、效果或探索项目。
+# - 1360年提前破裂与庇护；最终灾变在“1360年7月末”（The Apocalypse条目；《末日后经文》“七月将尽”），最终阶段窗口取7月25—31日；庇护、转移、防卫、返回的先后不是新增逐日年表。
+# - 庇护区内普通人与中低序列多不知北、南大陆已毁，生活照常而随时可能异变（Protected Zones条目）：最终转移与围攻阶段的常规应对失败是重伤与侵蚀，主动接触异变者或维系他人的选项才直接致死。
+# - 第二部第1157、1169章托尔兹纳和法布提结局：普通居民获知的途径原著未载，不制造新闻或提前杀死人物。
+# - 灾变后西大陆自由往来：8—12月为最终危机之后的生活取样，不宣称8月1日是精确开放日。
+# 灾变链：进入庇护 -> 按日期分流 -> 7月转移 -> 围攻 -> 返回；只有完整经历者获得“里程碑：渡过灾变”。
+# ending-apocalypse用于明确灾变死亡；幸存时保留人生，ending-survived由既有收束机制处理。
+# 原著未载的具名战役、灾变各地具体战况、报道标题、无名居民身份不作补写。
+# 核对入口：
+# https://lordofthemysteries.fandom.com/wiki/Timeline
+# https://lordofthemysteries.fandom.com/wiki/Timeline/1358
+# https://lordofthemysteries.fandom.com/wiki/Great_Smog_of_Backlund
+# https://lordofthemysteries.fandom.com/wiki/Project_Vortex
+# https://lordofthemysteries.fandom.com/wiki/Protected_Zones
+# https://lordofthemysteries.fandom.com/wiki/The_Apocalypse
+
+# 依据：设计第十一篇时间线；历史年表 https://lordofthemysteries.fandom.com/wiki/Timeline，1349年8月条目；具体住客与报案经过是匿名生活遭遇。
+[[events]]
+id = "evt-world-era-tingen-aug"
+title = "失踪者留下的空位"
+text = "廷根西区的死亡消息接连传来，邻居谈起最近没再露面的住客。黑荆棘安保公司的人正在调查；夜里，楼梯上每一次脚步声都让人停下谈话。"
+category = "时代"
+locations = ["tingen"]
+condition = { "date_from" = "1349-08-01", "date_to" = "1349-08-31" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "把自己见过的异常告诉调查者"
+success = { "text" = "你花了半天核对时间与住处，让调查者记下能对上的部分。回去时，邻居终于有人愿意陪你走完那段楼梯。", "effects" = [{ "stats" = { "疲劳" = 4, "人性" = 2 }, "faction_trust" = { "faction-evernight" = 1 }, "clues" = ["廷根八月：西区异常死亡调查"] }] }
+facts = [{ "tags" = ["记录", "调查"], "cluster" = "world-tingen-aug", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+
+[[events.choices]]
+text = "停掉夜间零工，陪邻居等消息"
+success = { "text" = "你失去了这几次夜工的收入，晚上却能和仍在的人坐在一起。那扇始终没打开的门，谁也没有再去敲。", "effects" = [{ "stats" = { "现金" = -24, "人性" = 2 } }] }
+
+# 依据：设计第十一篇时间线；历史年表 https://lordofthemysteries.fandom.com/wiki/Timeline，1349年9月条目；第一部廷根篇结尾；玩家只接触骚动与伤者，不参与值夜者小队的原著行动。
+[[events]]
+id = "evt-world-era-tingen-sep"
+title = "夜里的骚动"
+text = "廷根一段街道在夜里被封住，教会人员匆忙进出。你看见有人被扶向远离骚动的地方，第二天仍有住户在打听失踪亲人的下落。"
+category = "时代"
+locations = ["tingen"]
+condition = { "date_from" = "1349-09-01", "date_to" = "1349-09-30" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "帮忙扶伤者离开街口"
+success = { "text" = "你与旁人把伤者移到能接受照料的地方，双手沾满尘土和血。封锁处仍由教会人员守着。", "effects" = [{ "stats" = { "疲劳" = 8, "人性" = 3 }, "faction_trust" = { "faction-evernight" = 2 } }, { "region_state" = { "秩序" = -5 } }] }
+check = { "main" = "体魄", "difficulty" = 40 }
+failure = { "text" = "人群在转角挤成一团，你跌倒时被踩伤。伤者由后来的人接走，你只能扶墙慢慢离开。", "effects" = [{ "stats" = { "生命" = -14, "疲劳" = 10 } }, { "region_state" = { "秩序" = -5 } }] }
+risk = "街口的人正在逆着方向涌来，担架几次被挤停。"
+facts = [{ "tags" = ["救援"], "cluster" = "world-tingen-sep", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+
+[[events.choices]]
+text = "留下来照看同住的人"
+success = { "text" = "你陪着他们守到天亮，错过了次日清早的工作。屋外的脚步声终于稀少下来。", "effects" = [{ "stats" = { "疲劳" = 5, "现金" = -12, "人性" = 1 } }, { "region_state" = { "秩序" = -5 } }] }
+
+# 依据：第一部第475—478章；历史年表1349-12-28；https://lordofthemysteries.fandom.com/wiki/Great_Smog_of_Backlund 。日期为单日，date_to按引擎的包含端点语义填写。
+[[events]]
+id = "evt-world-era-smog"
+title = "贝克兰德大雾霾"
+text = "黄黑色的雾吞没了贝克兰德。刚才还在说话的人开始剧烈咳嗽，东区、码头与工厂方向接连传来倒地的声音。你吸进的每一口空气都在灼烧胸腔。"
+category = "强制"
+locations = ["backlund"]
+condition = { "date_from" = "1349-12-28", "date_to" = "1349-12-28" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "舍下财物，沿人群退向雾较薄的地方"
+success = { "text" = "你贴着墙摸索，终于被人拉进暂时能喘息的地方。等风驱散浓雾时，你还活着，肺里却像压着烧红的煤。", "effects" = [{ "stats" = { "生命" = -22, "疲劳" = 20, "现金" = -48 } }, { "region_state" = { "秩序" = -15, "供应" = -15, "污染" = 20 }, "set_flags" = ["世界：经历大雾霾"] }] }
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "你越来越吸不进气，脚下的街道在眼前倾斜，摔倒后被陌生人拖到墙根。醒来时雾已散去，每一次呼吸都像在吞砂，往后的几周你咳出的痰里带着血丝。", "effects" = [{ "stats" = { "生命" = -50, "疲劳" = 30, "现金" = -48 } }, { "region_state" = { "秩序" = -15, "供应" = -15, "污染" = 20 }, "set_flags" = ["世界：经历大雾霾"] }] }
+risk = "雾里已有倒地的人，自己的呼吸也开始发出尖响。"
+lethal = true
+
+[[events.choices]]
+text = "拖着身边倒下的人一起逃"
+success = { "text" = "你把人拖出最浓的雾，倒在救助者脚边。醒来后，每次呼吸仍牵动胸口，旁边的幸存者紧紧握着你的衣袖。", "effects" = [{ "stats" = { "生命" = -36, "疲劳" = 25, "人性" = 5 }, "faction_trust" = { "faction-evernight" = 2 } }, { "region_state" = { "秩序" = -15, "供应" = -15, "污染" = 20 }, "set_flags" = ["世界：经历大雾霾"] }] }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 80 }
+failure = { "text" = "你拖着那个人走了几步便跪下，再也撑不起两个人的重量。雾涌进张开的嘴，呼喊停在了喉咙里。", "effects" = [{ "death" = "在贝克兰德大雾霾中救人时窒息身亡" }, { "region_state" = { "秩序" = -15, "供应" = -15, "污染" = 20 }, "set_flags" = ["世界：经历大雾霾"] }] }
+risk = "伤者已经站不起来，周围连墙的位置也看不清。"
+lethal = true
+facts = [{ "tags" = ["救援"], "cluster" = "world-smog", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+
+[[events.choices]]
+text = "进入近处能关闭门窗的房间，等待雾被驱散"
+success = { "text" = "你堵住门窗缝隙，蜷在低处忍着咳嗽。风终于把雾卷走，你挣扎着走出房间，身上的钱与余力都得花在接下来的病痛上。", "effects" = [{ "stats" = { "生命" = -30, "疲劳" = 18, "现金" = -24 } }, { "region_state" = { "秩序" = -15, "供应" = -15, "污染" = 20 }, "set_flags" = ["世界：经历大雾霾"] }] }
+check = { "main" = "察觉", "difficulty" = 60 }
+failure = { "text" = "你进去的房间已经灌满毒雾。关门后才发现呼吸仍在变弱，你爬到门边时失去了知觉，直到风把雾卷走才被人发现。肺里的灼痛与高热拖了你很多天，看病的钱也一并搭了进去。", "effects" = [{ "stats" = { "生命" = -45, "疲劳" = 28, "现金" = -36 } }, { "region_state" = { "秩序" = -15, "供应" = -15, "污染" = 20 }, "set_flags" = ["世界：经历大雾霾"] }] }
+risk = "房间里也浮着黄黑色雾气，门缝仍在漏风。"
+lethal = true
+
+# 依据：第一部第478章及其后灾害、瘟疫和救济叙述；后续窗口为灾后数周的玩法取样，不另定具名救济活动日期。
+[[events]]
+id = "evt-world-era-smog-relief"
+title = "救济队伍里的空碗"
+text = "雾散后，贝克兰德的救济队伍仍排得很长。有人咳着咳着站不稳，有人举着碗，另一只手牵着再也不肯松开的孩子。"
+category = "时代"
+locations = ["backlund"]
+condition = { "date_from" = "1349-12-29", "date_to" = "1350-01-28" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "捐出二十四便士，帮忙分发食物"
+success = { "text" = "你把钱交到救济者手里，又站了一轮分发的班。最后几碗食物送出去时，你已经记住那些来回道谢的面孔。", "effects" = [{ "stats" = { "疲劳" = 5, "人性" = 3 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+cost = { "cash" = 24 }
+facts = [{ "tags" = ["守护"], "cluster" = "world-smog-relief", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+
+[[events.choices]]
+text = "排队领取一份救济"
+success = { "text" = "你排了很久，终于接过一份能吃的东西。端着碗走开时，身后的队伍还没有尽头。", "effects" = [{ "stats" = { "疲劳" = 3 }, "living_covered_days" = 1 }] }
+
+# 依据：第一部大雾霾后瘟疫与幸存者病痛；匿名照料遭遇，具体个案原著未载。
+[[events]]
+id = "evt-world-era-smog-patients"
+title = "夜里不停的咳嗽"
+text = "邻近的屋里夜夜传出咳嗽。大雾霾过去了，病患却还需要照料；有人愿意付钱请你替家属守一夜，也有人正筹钱买药。"
+category = "时代"
+locations = ["backlund"]
+condition = { "date_from" = "1349-12-29", "date_to" = "1350-01-28" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "接下整夜照料的工作"
+success = { "text" = "你按医护的交代递水、换布，熬到家属来接班。工钱到手，自己的嗓子也哑得厉害。", "effects" = [{ "stats" = { "现金" = 36, "疲劳" = 10, "人性" = 2 } }] }
+check = { "main" = "体魄", "difficulty" = 40 }
+failure = { "text" = "忙到后半夜，你也发起热来。报酬抵了照料自己的花费，咳嗽与虚弱持续到天亮。", "effects" = [{ "stats" = { "生命" = -16, "疲劳" = 12 } }] }
+risk = "病人的热一直没退，狭小房间里几乎没有空处。"
+
+[[events.choices]]
+text = "付钱帮他们凑药费，再回去休息"
+success = { "text" = "你交出能承担的那一份，让家属留在病床旁。回到自己的床上时，隔壁的咳嗽仍听得见。", "effects" = [{ "stats" = { "人性" = 2, "疲劳" = -2 } }] }
+cost = { "cash" = 12 }
+
+[[events.choices]]
+text = "找人替他们传话求援"
+success = { "text" = "你跑到能接受求助的地方，说明屋里还有病人。回来时已经错过了自己的半天工作。", "effects" = [{ "stats" = { "疲劳" = 4, "人性" = 1 } }] }
+
+# 依据：第一部大雾霾后的报道与贫民生活；价格和救济窗口为机制数值，报纸文章标题原著未载，不另拟标题。
+[[events]]
+id = "evt-world-era-smog-market"
+title = "涨价的食物与迟来的报道"
+text = "大雾霾后的报纸已经摆上街头，食物的价签却比灾前更刺眼。排队的人互相传看消息，又盯着不断减少的货物。"
+category = "时代"
+locations = ["backlund"]
+condition = { "date_from" = "1349-12-29", "date_to" = "1350-01-28" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "花钱买足今天的食物，读完报道"
+success = { "text" = "你把灾害的报道看完，带着昂贵的食物回去。纸上的字终于和身边空出的住处联系起来。", "effects" = [{ "stats" = { "疲劳" = 1, "人性" = 1 }, "clues" = ["贝克兰德大雾霾：灾后报道"], "living_covered_days" = 1 }] }
+cost = { "cash" = 24 }
+
+[[events.choices]]
+text = "帮摊主搬货，换一份食物"
+success = { "text" = "你搬到肩膀发酸，换来一份简单的食物。报纸在别人手里传了一圈，你只听到断续的消息。", "effects" = [{ "stats" = { "疲劳" = 6 }, "living_covered_days" = 1 }] }
+
+# 依据：第一部第1080—1084章，分卷索引第五卷：1350年10月13日费萨克飞艇空袭贝克兰德，次日鲁恩宣战。单日窗口；空袭只写贝克兰德。
+[[events]]
+id = "evt-world-era-war-airraid"
+title = "贝克兰德上空的飞艇"
+text = "贝克兰德的街头突然响起惊叫。空中的飞艇投下炸弹，爆响沿街道滚来，窗户在头顶碎裂。人们直到这一刻才明白战争已经抵达首都。"
+category = "强制"
+locations = ["backlund"]
+condition = { "date_from" = "1350-10-13", "date_to" = "1350-10-13" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "立即离开窗边，躲入近处坚固的遮蔽"
+success = { "text" = "你贴着内墙熬过爆响，碎片擦伤了肩膀。走出来时，街道上已经全是灰尘。", "effects" = [{ "stats" = { "生命" = -8, "疲劳" = 12 } }, { "region_state" = { "秩序" = -10, "供应" = -10, "污染" = 5 } }] }
+check = { "main" = "察觉", "difficulty" = 40 }
+failure = { "text" = "你找到遮蔽处前被冲击掀翻，头顶的碎物砸在背上。被人挖出后，连吸气都让伤处剧痛。", "effects" = [{ "stats" = { "生命" = -38, "疲劳" = 20 } }, { "region_state" = { "秩序" = -10, "供应" = -10, "污染" = 5 } }] }
+risk = "玻璃正在整片掉落，街边的屋檐也开始松动。"
+
+[[events.choices]]
+text = "穿过暴露的街面，去接被隔在另一边的人"
+success = { "text" = "你趁爆响的间隙冲过去，拉着对方躲进背街。弹片在腿上留下深伤，人却终于都到了遮蔽处。", "effects" = [{ "stats" = { "生命" = -20, "疲劳" = 20, "人性" = 4 } }, { "region_state" = { "秩序" = -10, "供应" = -10, "污染" = 5 } }] }
+check = { "main" = "身手", "difficulty" = 80 }
+failure = { "text" = "你刚跑到街心，爆炸就吞没了退路。散落的碎片和坍下的砖石将你压在地上。", "effects" = [{ "death" = "死于费萨克袭击贝克兰德的空袭" }, { "region_state" = { "秩序" = -10, "供应" = -10, "污染" = 5 } }] }
+risk = "下一枚炸弹的呼啸声正朝街面落下。"
+lethal = true
+facts = [{ "tags" = ["救援"], "cluster" = "world-airraid", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+
+# 依据：历史年表1350年10月、12月及1351年战争条目；第一部战争篇。https://lordofthemysteries.fandom.com/wiki/Timeline；征召、劳务、配给和物价为当地普通人的通用遭遇；不指定原著未载的战役。 此条呈现进入战时地区后的首次处境，窗口自该地区卷入战争之日起延续至1352年1月战争结束；迟到者仍受战争状态影响。
+[[events]]
+id = "evt-world-era-war-loen"
+title = "战争进入日程"
+text = "鲁恩与费萨克的战争已经改变了街头的生活。街上有人赶着登记，有人把远行的行李重新搬回屋内；你接到的活计也被征用与运输需求挤到后面。"
+category = "强制"
+locations = ["tingen", "backlund", "pritz-harbor", "damir"]
+condition = { "date_from" = "1350-10-13", "date_to" = "1352-01-31" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "接下临时的物资搬运"
+success = { "text" = "你忙到手臂发抖，终于从临时差事里挣到钱。原本稳定的工作却已经失去位置。", "effects" = [{ "stats" = { "现金" = 36, "疲劳" = 8 } }, { "region_state" = { "战争" = 65, "供应" = -25, "秩序" = -15 }, "set_flags" = ["世界：战时地区：loen"] }] }
+
+[[events.choices]]
+text = "缩减开销，留时间安排家中生活"
+success = { "text" = "你退掉一项原定的安排，把食物与住处重新算了一遍。日常开支从此少了余地。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 3 } }, { "region_state" = { "战争" = 65, "供应" = -25, "秩序" = -15 }, "set_flags" = ["世界：战时地区：loen"] }] }
+
+# 依据：历史年表1350年10月、12月及1351年战争条目；第一部战争篇。https://lordofthemysteries.fandom.com/wiki/Timeline；征召、劳务、配给和物价为当地普通人的通用遭遇；不指定原著未载的战役。 此条呈现进入战时地区后的首次处境，窗口自该地区卷入战争之日起延续至1352年1月战争结束；迟到者仍受战争状态影响。
+[[events]]
+id = "evt-world-era-war-feysac"
+title = "征召中的帝国"
+text = "费萨克的征召与军需让街头忙碌起来。准备离家的人挤在办事处，家属打听下一次寄钱与通信的机会。你的一位普通邻居也在收拾行李。"
+category = "强制"
+locations = ["feysac", "saint-millom"]
+condition = { "date_from" = "1350-10-13", "date_to" = "1352-01-31" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "帮邻居处理离家前的杂事"
+success = { "text" = "你陪他跑完几个地方，又把留在家里的重活做完。告别时，他把家人的近况托给街坊互相照应。", "effects" = [{ "stats" = { "疲劳" = 7, "人性" = 3 } }, { "region_state" = { "战争" = 65, "供应" = -25, "秩序" = -15 }, "set_flags" = ["世界：战时地区：feysac"] }] }
+
+[[events.choices]]
+text = "接下军需仓库的临时工作"
+success = { "text" = "你领到一份忙碌的差事，钱来得及时，收工却比过去晚了许多。", "effects" = [{ "stats" = { "现金" = 40, "疲劳" = 9 } }, { "region_state" = { "战争" = 65, "供应" = -25, "秩序" = -15 }, "set_flags" = ["世界：战时地区：feysac"] }] }
+
+# 依据：历史年表1350年10月、12月及1351年战争条目；第一部战争篇。https://lordofthemysteries.fandom.com/wiki/Timeline；征召、劳务、配给和物价为当地普通人的通用遭遇；不指定原著未载的战役。 此条呈现进入战时地区后的首次处境，窗口自该地区卷入战争之日起延续至1352年1月战争结束；迟到者仍受战争状态影响。
+[[events]]
+id = "evt-world-era-war-lenburg"
+title = "边境战事传来的消息"
+text = "费内波特的进攻让伦堡持续承受战时压力。原定运来的书籍与粮食先后延迟，知识与智慧之神教会周围聚起打听家人消息的人。"
+category = "强制"
+locations = ["lenburg"]
+condition = { "date_from" = "1350-10-16", "date_to" = "1352-01-31" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "协助安顿赶来的人"
+success = { "text" = "你腾出时间分送饮水、指明能求助的地方。人们说起路上的遭遇，你听得整夜没有睡好。", "effects" = [{ "stats" = { "疲劳" = 8, "人性" = 3 } }, { "region_state" = { "战争" = 65, "供应" = -25, "秩序" = -15 }, "set_flags" = ["世界：战时地区：lenburg"] }] }
+
+[[events.choices]]
+text = "提前置办必要食物"
+success = { "text" = "你花掉积蓄的一部分，把能保存的食物带回住处。看着空下去的货架，你知道接下来的日子要重新打算。", "effects" = [{ "stats" = { "疲劳" = 3 }, "living_covered_days" = 1 }, { "region_state" = { "战争" = 65, "供应" = -25, "秩序" = -15 }, "set_flags" = ["世界：战时地区：lenburg"] }] }
+cost = { "cash" = 36 }
+
+# 依据：历史年表1350年10月、12月及1351年战争条目；第一部战争篇。https://lordofthemysteries.fandom.com/wiki/Timeline；征召、劳务、配给和物价为当地普通人的通用遭遇；不指定原著未载的战役。 此条呈现进入战时地区后的首次处境，窗口自该地区卷入战争之日起延续至1352年1月战争结束；迟到者仍受战争状态影响。
+[[events]]
+id = "evt-world-era-war-feyna"
+title = "运向前线的物资"
+text = "费内波特与伦堡的战争正在消耗物资。车队优先运送军需，来求助的家属与征用的消息让诊所和市场都忙乱起来。"
+category = "强制"
+locations = ["feynapotter"]
+condition = { "date_from" = "1350-10-16", "date_to" = "1352-01-31" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "去诊所承担杂务"
+success = { "text" = "你把床铺清理好，又替家属往返传话。疲惫让你站不直，等待的人却终于有地方坐下。", "effects" = [{ "stats" = { "疲劳" = 8, "人性" = 3 } }, { "region_state" = { "战争" = 65, "供应" = -25, "秩序" = -15 }, "set_flags" = ["世界：战时地区：feyna"] }] }
+
+[[events.choices]]
+text = "接下运输前的装卸工作"
+success = { "text" = "你替车队装好物资，拿到临时工钱。原来的零工已经被军需占去，未来的收入仍悬着。", "effects" = [{ "stats" = { "现金" = 36, "疲劳" = 8 } }, { "region_state" = { "战争" = 65, "供应" = -25, "秩序" = -15 }, "set_flags" = ["世界：战时地区：feyna"] }] }
+
+# 依据：历史年表1350年10月、12月及1351年战争条目；第一部战争篇。https://lordofthemysteries.fandom.com/wiki/Timeline；征召、劳务、配给和物价为当地普通人的通用遭遇；不指定原著未载的战役。 此条呈现进入战时地区后的首次处境，窗口自该地区卷入战争之日起延续至1352年1月战争结束；迟到者仍受战争状态影响。
+[[events]]
+id = "evt-world-era-war-intis"
+title = "因蒂斯加入战争"
+text = "因蒂斯参战后，征召与运输持续挤占着日常生活。有人把参军说得慷慨激昂，有人只关心家里少了劳力之后还能不能吃饱。你熟悉的日程被一封封通知打断。"
+category = "强制"
+locations = ["trier", "cordu"]
+condition = { "date_from" = "1350-12-04", "date_to" = "1352-01-31" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "替被征召者的家里做一天重活"
+success = { "text" = "你做完了原本由离家者承担的活，晚饭时只剩沉默的咀嚼声。", "effects" = [{ "stats" = { "疲劳" = 8, "人性" = 3 } }, { "region_state" = { "战争" = 65, "供应" = -25, "秩序" = -15 }, "set_flags" = ["世界：战时地区：intis"] }] }
+
+[[events.choices]]
+text = "去找战争带来的临时差事"
+success = { "text" = "你在候工的人群里站了半天，终于分到一份急工。报酬到手，稳定的生活却变得更远。", "effects" = [{ "stats" = { "现金" = 32, "疲劳" = 8 } }, { "region_state" = { "战争" = 65, "供应" = -25, "秩序" = -15 }, "set_flags" = ["世界：战时地区：intis"] }] }
+
+# 依据：历史年表1350年10月、12月及1351年战争条目；第一部战争篇。https://lordofthemysteries.fandom.com/wiki/Timeline；征召、劳务、配给和物价为当地普通人的通用遭遇；不指定原著未载的战役。 此条呈现进入战时地区后的首次处境，窗口自该地区卷入战争之日起延续至1352年1月战争结束；迟到者仍受战争状态影响。
+[[events]]
+id = "evt-world-era-war-bayam"
+title = "海上的战争传到拜亚姆"
+text = "海上的战争改变了拜亚姆的船期与生计。货物开始为军需让路，码头有人等不到亲人的船，有人急着把手里的食物卖出高价。"
+category = "强制"
+locations = ["bayam"]
+condition = { "date_from" = "1350-10-13", "date_to" = "1352-01-31" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "为滞留的船员跑腿传信"
+success = { "text" = "你帮他们找到能寄出消息的地方，又把回信带回停泊处。", "effects" = [{ "stats" = { "现金" = 12, "疲劳" = 6, "人性" = 1 } }, { "region_state" = { "战争" = 65, "供应" = -25, "秩序" = -15 }, "set_flags" = ["世界：战时地区：bayam"] }] }
+
+[[events.choices]]
+text = "减少外出，维持住处的口粮"
+success = { "text" = "你把原本留作别用的钱拿出来购买食物。灯下的账目从此多了一行没有把握的数字。", "effects" = [{ "stats" = { "疲劳" = 2 }, "living_covered_days" = 1 }, { "region_state" = { "战争" = 65, "供应" = -25, "秩序" = -15 }, "set_flags" = ["世界：战时地区：bayam"] }] }
+cost = { "cash" = 30 }
+
+# 依据：历史年表1350年10月、12月及1351年战争条目；第一部战争篇。https://lordofthemysteries.fandom.com/wiki/Timeline；征召、劳务、配给和物价为当地普通人的通用遭遇；不指定原著未载的战役。 此条呈现进入战时地区后的首次处境，窗口自该地区卷入战争之日起延续至1352年1月战争结束；迟到者仍受战争状态影响。
+[[events]]
+id = "evt-world-era-war-oravi"
+title = "船班缩减的岛屿"
+text = "苏尼亚海上的战事改变了奥拉维岛的船期。人们在码头等待新的安排，果物卖不出去，运来的生活用品却越来越贵。"
+category = "强制"
+locations = ["oravi-island"]
+condition = { "date_from" = "1350-10-13", "date_to" = "1352-01-31" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "帮忙处理积压的货物"
+success = { "text" = "你把容易坏的东西先搬出来，换到一点工钱和当天的食物。", "effects" = [{ "stats" = { "现金" = 12, "疲劳" = 6 } }, { "region_state" = { "战争" = 55, "供应" = -25, "秩序" = -15 }, "set_flags" = ["世界：战时地区：oravi"] }] }
+
+[[events.choices]]
+text = "放弃原定船票，把钱留给生活"
+success = { "text" = "你退掉了原来的安排，退回的钱还要扣一笔费用。出发的机会随那张票一起搁下。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 2 } }, { "region_state" = { "战争" = 55, "供应" = -25, "秩序" = -15 }, "set_flags" = ["世界：战时地区：oravi"] }] }
+
+# 依据：历史年表1350年10月、12月及1351年战争条目；第一部战争篇。https://lordofthemysteries.fandom.com/wiki/Timeline；征召、劳务、配给和物价为当地普通人的通用遭遇；不指定原著未载的战役。 此条呈现进入战时地区后的首次处境，窗口自该地区卷入战争之日起延续至1352年1月战争结束；迟到者仍受战争状态影响。
+[[events]]
+id = "evt-world-era-war-south"
+title = "殖民港口的战时账单"
+text = "北大陆战争牵动南大陆的殖民贸易，货商变更交付与付款的安排。码头搬运者争抢剩下的活，等工资的人在门口越聚越多。"
+category = "强制"
+locations = ["south-continent"]
+condition = { "date_from" = "1350-10-13", "date_to" = "1352-01-31" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "和工友一起追讨已经做完的工钱"
+success = { "text" = "你们花了很久才拿回一部分欠款，原定的下一份差事已经错过。", "effects" = [{ "stats" = { "现金" = 18, "疲劳" = 7 } }, { "region_state" = { "战争" = 35, "供应" = -25, "秩序" = -15 }, "set_flags" = ["世界：战时地区：south"] }] }
+
+[[events.choices]]
+text = "接受眼前的低价短工"
+success = { "text" = "你做完一整天的搬运，只挣到平时一部分收入。好歹今晚还能有饭吃。", "effects" = [{ "stats" = { "现金" = 12, "疲劳" = 8 } }, { "region_state" = { "战争" = 35, "供应" = -25, "秩序" = -15 }, "set_flags" = ["世界：战时地区：south"] }] }
+
+# 依据：历史年表1350年10月、12月及1351年战争条目；第一部战争篇。https://lordofthemysteries.fandom.com/wiki/Timeline；第一部战争期间贝克兰德粮荒，其他交战地区使用不具名的战时供应遭遇。
+[[events]]
+id = "evt-world-era-war-rations"
+title = "战时的食物份额"
+text = "战时粮食紧张，供应处前排起长队。有人拿出高价兜售刚买到的食物，后面的人已经急得与他争吵起来。"
+category = "时代"
+locations = ["tingen", "backlund", "pritz-harbor", "trier", "lenburg", "feynapotter", "feysac", "saint-millom"]
+condition = { "date_from" = "1351-01-01", "date_to" = "1352-01-31" }
+weight = 16
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "付出高价买下今天的份额"
+success = { "text" = "你带着食物离开，口袋里的钱少了一大截。身后仍有人在为最后几份争执。", "effects" = [{ "stats" = { "疲劳" = 2 }, "living_covered_days" = 1 }] }
+cost = { "cash" = 36 }
+
+[[events.choices]]
+text = "排完队，再帮忙卸下新到的货"
+success = { "text" = "你从清早等到后来的一批货物，卸货换来的食物只够今天。", "effects" = [{ "stats" = { "疲劳" = 9 }, "living_covered_days" = 1 }] }
+
+[[events.choices]]
+text = "抢走眼前的一份食物"
+success = { "text" = "你趁争执时夺走食物，饥饿终于缓解，身后却有人记住了你的脸。", "effects" = [{ "stats" = { "人性" = -3, "沉溺" = 2 }, "living_covered_days" = 2, "heat" = 8 }] }
+check = { "main" = "身手", "difficulty" = 60 }
+failure = { "text" = "你被排队的人当场抓住，挨打后又被送去接受盘问。", "effects" = [{ "stats" = { "生命" = -18, "疲劳" = 8 }, "heat" = 12 }] }
+risk = "队伍里的人一直紧盯着余下的食物。"
+facts = [{ "tags" = ["窃取"], "cluster" = "world-war-rations", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+
+# 依据：历史年表1350年10月、12月及1351年战争条目；第一部战争篇。https://lordofthemysteries.fandom.com/wiki/Timeline；苏尼亚海交战、航运受阻，不虚构某条航线的具名海战。
+[[events]]
+id = "evt-world-era-war-shipping"
+title = "封锁中的船期"
+text = "战争让航线上的检查和封锁接连增加。停航消息传来时，你已经把这几天的生计押在一趟临时运输上。码头的中间人提议加钱走一条仍有人冒险使用的航段。"
+category = "时代"
+locations = ["pritz-harbor", "damir", "bayam", "oravi-island"]
+condition = { "date_from" = "1351-01-01", "date_to" = "1352-01-31" }
+weight = 14
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "接下冒险运货的差事"
+success = { "text" = "你随船熬过盘查与漫长等待，终于把货送到接收者手里。回岸后拿到重酬，身体却累得几乎站不住。", "effects" = [{ "stats" = { "现金" = 96, "疲劳" = 16 } }] }
+check = { "main" = "察觉", "difficulty" = 60 }
+failure = { "text" = "船被拦下搜查，货物遭到扣留。你被打伤后赶回岸上，预支的钱也被收走。", "effects" = [{ "stats" = { "现金" = -48, "生命" = -24, "疲劳" = 15 } }] }
+risk = "船员把灯压暗，催你在巡查者回来前登船。"
+
+[[events.choices]]
+text = "取消运输，留在岸上找零工"
+success = { "text" = "你赔掉已付出的筹备费用，在码头做起零散搬运。原定的大笔报酬成了旁人口中的冒险故事。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = 6 } }] }
+
+# 依据：第一部第1258章神战：贝克兰德（黑夜、战神、大地母神）、伦堡（知识与智慧、永恒烈阳）、拜亚姆（风暴、蒸汽）；分卷索引第六卷与1350 World War条目记为1352年1月，具体到日原著未载，窗口取1月1—27日（1月28日塔罗会之前）。现场普通人的感知不泄露神战秘密。
+[[events]]
+id = "evt-world-era-godbattle-backlund"
+title = "神战中的贝克兰德"
+text = "战线已经逼近贝克兰德。天空里令人战栗的异象让交谈骤然停住，教会周围挤满了人；你脚下熟悉的街道此刻显得格外脆弱。"
+category = "强制"
+locations = ["backlund"]
+condition = { "date_from" = "1352-01-01", "date_to" = "1352-01-27" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "挤入教会周围仍能容人的遮蔽处"
+success = { "text" = "你跟着人群转入教会组织照应的地方，坐在拥挤的角落里等到那阵恐惧缓下来。", "effects" = [{ "stats" = { "生命" = -10, "疲劳" = 15, "失控负荷" = 4 } }, { "region_state" = { "秩序" = -20, "供应" = -15, "污染" = 15, "战争" = 20 } }] }
+check = { "main" = "意志", "difficulty" = 40 }
+failure = { "text" = "恐惧让你僵在原处，直到拥挤的人群把你撞倒。有人把你拖到墙边时，你身上已经添了几处深伤。", "effects" = [{ "stats" = { "生命" = -35, "疲劳" = 20, "失控负荷" = 10 } }, { "region_state" = { "秩序" = -20, "供应" = -15, "污染" = 15, "战争" = 20 } }] }
+risk = "身边的人已经站立不稳，搬运物正接连落地。"
+
+[[events.choices]]
+text = "接住摔倒的人，沿街边退向接应处"
+success = { "text" = "你把他从混乱的脚步里扶起，沿街边一步步撤走。到接应者面前，你的肩膀已经肿起一片。", "effects" = [{ "stats" = { "生命" = -20, "疲劳" = 20, "人性" = 4 }, "faction_trust" = { "faction-evernight" = 2 } }, { "region_state" = { "秩序" = -20, "供应" = -15, "污染" = 15, "战争" = 20 } }] }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 80 }
+failure = { "text" = "你在街口被冲散，坠落的砖石砸断了支撑身体的最后一点力气。", "effects" = [{ "death" = "死于神战波及的撤离灾难" }, { "region_state" = { "秩序" = -20, "供应" = -15, "污染" = 15, "战争" = 20 } }] }
+risk = "被扶着的人已经走不动，通道却越来越拥挤。"
+lethal = true
+facts = [{ "tags" = ["救援"], "cluster" = "world-godbattle-backlund", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+
+# 依据：第一部第1258章神战：贝克兰德（黑夜、战神、大地母神）、伦堡（知识与智慧、永恒烈阳）、拜亚姆（风暴、蒸汽）；分卷索引第六卷与1350 World War条目记为1352年1月，具体到日原著未载，窗口取1月1—27日（1月28日塔罗会之前）。现场普通人的感知不泄露神战秘密。
+[[events]]
+id = "evt-world-era-godbattle-lenburg"
+title = "伦堡上空的压迫"
+text = "伦堡的战争已经伴随神灵层面的交锋。你正走在街上，忽然觉得头脑像被什么压住；身旁的人跪下祈祷，街角传来东西坠落的声音。"
+category = "强制"
+locations = ["lenburg"]
+condition = { "date_from" = "1352-01-01", "date_to" = "1352-01-27" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "让思绪停在熟悉的人名上，随人群退离街面"
+success = { "text" = "你沿人群让出的通道退到有人照应的地方，靠墙坐下，等自己的名字重新在脑中变得清楚。", "effects" = [{ "stats" = { "生命" = -10, "疲劳" = 15, "失控负荷" = 4 } }, { "region_state" = { "秩序" = -20, "供应" = -15, "污染" = 15, "战争" = 20 } }] }
+check = { "main" = "意志", "difficulty" = 40 }
+failure = { "text" = "你的思绪断成一片片空白，踉跄时又撞倒在门边。被扶进遮蔽处后，你花了很久才重新认出自己的双手。", "effects" = [{ "stats" = { "生命" = -35, "疲劳" = 20, "失控负荷" = 10 } }, { "region_state" = { "秩序" = -20, "供应" = -15, "污染" = 15, "战争" = 20 } }] }
+risk = "身旁的祈祷者忽然说不完整自己的名字。"
+
+[[events.choices]]
+text = "扶着头脑混乱的人寻找接应者"
+success = { "text" = "你不断呼唤对方，让他跟着你的脚步移动。到有人接手时，你的双腿已经抖得站不稳。", "effects" = [{ "stats" = { "生命" = -20, "疲劳" = 20, "人性" = 4 }, "faction_trust" = { "faction-wisdom" = 2 } }, { "region_state" = { "秩序" = -20, "供应" = -15, "污染" = 15, "战争" = 20 } }] }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 80 }
+failure = { "text" = "你扶着对方跌倒在阻塞的通道里，神战的余波让最后一点清醒也溃散了。", "effects" = [{ "death" = "死于神战波及的撤离灾难" }, { "region_state" = { "秩序" = -20, "供应" = -15, "污染" = 15, "战争" = 20 } }] }
+risk = "被扶的人反复往回走，门口的人流已经堵住。"
+lethal = true
+facts = [{ "tags" = ["救援"], "cluster" = "world-godbattle-lenburg", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+
+# 依据：第一部第1258章神战：贝克兰德（黑夜、战神、大地母神）、伦堡（知识与智慧、永恒烈阳）、拜亚姆（风暴、蒸汽）；分卷索引第六卷与1350 World War条目记为1352年1月，具体到日原著未载，窗口取1月1—27日（1月28日塔罗会之前）。现场普通人的感知不泄露神战秘密。
+[[events]]
+id = "evt-world-era-godbattle-bayam"
+title = "拜亚姆的神战余波"
+text = "拜亚姆的海风里带着沉重的压迫。战事与天空中的异象使码头乱成一团，已经到手的货物被扔回地上，人们只顾寻找能容身的地方。"
+category = "强制"
+locations = ["bayam"]
+condition = { "date_from" = "1352-01-01", "date_to" = "1352-01-27" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "离开码头，跟随居民退入街内"
+success = { "text" = "你离开暴露的码头，跟着奔走的居民退到街内。恐惧让牙齿打战，至少脚下重新有了坚实的墙根。", "effects" = [{ "stats" = { "生命" = -10, "疲劳" = 15, "失控负荷" = 4 } }, { "region_state" = { "秩序" = -20, "供应" = -15, "污染" = 15, "战争" = 20 } }] }
+check = { "main" = "意志", "difficulty" = 40 }
+failure = { "text" = "压迫让你伏倒在码头，移动的货物在背上划开伤口。有人抓住你衣领拖到街边，你的耳朵仍听不清呼喊。", "effects" = [{ "stats" = { "生命" = -35, "疲劳" = 20, "失控负荷" = 10 } }, { "region_state" = { "秩序" = -20, "供应" = -15, "污染" = 15, "战争" = 20 } }] }
+risk = "码头上的货物开始倾倒，装卸者纷纷松开手。"
+
+[[events.choices]]
+text = "拖着跌在货堆旁的人一起后撤"
+success = { "text" = "你把他从倾倒的货物旁拖开，踩着散落的包装退回街道。到接应处时，衣服已经被血浸湿。", "effects" = [{ "stats" = { "生命" = -20, "疲劳" = 20, "人性" = 4 }, "faction_trust" = { "faction-storms" = 2 } }, { "region_state" = { "秩序" = -20, "供应" = -15, "污染" = 15, "战争" = 20 } }] }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 80 }
+failure = { "text" = "倾倒的重物封住了你们的退路。那股压迫逼近时，你再也抬不起胸口的重量。", "effects" = [{ "death" = "死于神战波及的撤离灾难" }, { "region_state" = { "秩序" = -20, "供应" = -15, "污染" = 15, "战争" = 20 } }] }
+risk = "伤者的衣角被货物压住，旁边的堆垛仍在摇晃。"
+lethal = true
+facts = [{ "tags" = ["救援"], "cluster" = "world-godbattle-bayam", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+
+# 依据：第一部第1266章战神陨落、战争结束（分卷索引第六卷：1352年1月）；第1274章黑夜女神顶替战神、第二部第500章战神教会对外照常运作、第二部第427章1352年战败条约引发不满。普通人只知战败与停战，战神之死不对公众公开。窗口自1352年2月起。
+[[events]]
+id = "evt-world-era-combat-fallen"
+title = "战败后的费萨克"
+text = "停战的消息传遍费萨克，帝国输掉了这场战争。教堂里的祈祷照旧进行，归来的军人却说不清前线最后那些天在天空里看见了什么；街上有人为阵亡者痛哭，也有人低声咒骂那份屈辱的条约。"
+category = "强制"
+locations = ["feysac", "saint-millom"]
+condition = { "date_from" = "1352-02-01", "date_to" = "1352-12-31" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "陪失去亲人的人等到情绪平复"
+success = { "text" = "你听完他们反复讲起的名字，帮他们把带回来的遗物收好。那位军人始终不肯多讲天上的事，只是一遍遍问你教堂今天是否还开着门。", "effects" = [{ "stats" = { "疲劳" = 7, "人性" = 3 } }, { "region_state" = { "战争" = -80, "秩序" = 5, "供应" = 15 } }] }
+
+[[events.choices]]
+text = "接下恢复日常供应的搬运差事"
+success = { "text" = "你把货物搬进重新开门的屋内，挣到一笔不多的收入。街上的人开始试着讨论明天吃什么。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 6 } }, { "region_state" = { "战争" = -80, "秩序" = 5, "供应" = 15 } }] }
+
+# 依据：第一部第1266章战争结束及其后战后生活；1350 World War条目（1350年10月—1352年1月）。窗口自1352年2月起，局部复工、寻亲为匿名生活场景；各地区单独结算，鲁恩多个地点共用一个条目。
+[[events]]
+id = "evt-world-era-peace-loen"
+title = "鲁恩战后的空位"
+text = "战事结束的消息抵达鲁恩，车站与街口开始等来归乡的人。屋里仍留着没回来的人的位置，重新开工的招牌也还带着战争留下的破损。"
+category = "强制"
+locations = ["tingen", "backlund", "pritz-harbor", "damir"]
+condition = { "date_from" = "1352-02-01", "date_to" = "1352-12-31" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "帮忙修整重新开门的住处"
+success = { "text" = "你用一天的活换到工钱，看着住户把桌椅搬回原处。晚饭时，有几把椅子始终空着。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 6 } }, { "region_state" = { "战争" = -85, "供应" = 25, "秩序" = 20, "污染" = -5 } }] }
+
+[[events.choices]]
+text = "陪邻居整理阵亡亲人的东西"
+success = { "text" = "你们把能保存的物件一件件放好。邻居终于说出那个一直不敢再提的名字。", "effects" = [{ "stats" = { "疲劳" = 4, "人性" = 3 } }, { "region_state" = { "战争" = -85, "供应" = 25, "秩序" = 20, "污染" = -5 } }] }
+
+# 依据：第一部第1266章战争结束及其后战后生活；1350 World War条目（1350年10月—1352年1月）。窗口自1352年2月起，局部复工、寻亲为匿名生活场景；各地区单独结算，鲁恩多个地点共用一个条目。
+[[events]]
+id = "evt-world-era-peace-intis"
+title = "战后回到家的人"
+text = "因蒂斯的战争结束了，返乡者带回的疲惫却留在门槛上。寻找工作的人排成队，家属正在重新分配一家人的食物与活计。"
+category = "强制"
+locations = ["trier", "cordu"]
+condition = { "date_from" = "1352-02-01", "date_to" = "1352-12-31" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "帮返乡者找一份短工"
+success = { "text" = "你陪着他问了好几个地方，终于有雇主留下了名字。你自己的半天收入也因此耽搁。", "effects" = [{ "stats" = { "疲劳" = 5, "人性" = 2 } }, { "region_state" = { "战争" = -85, "供应" = 25, "秩序" = 20, "污染" = -5 } }] }
+
+[[events.choices]]
+text = "加入恢复生产的临时工作"
+success = { "text" = "你把荒置的东西重新清理出来，靠这份活挣到了今天的钱。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 6 } }, { "region_state" = { "战争" = -85, "供应" = 25, "秩序" = 20, "污染" = -5 } }] }
+
+# 依据：第一部第1266章战争结束及其后战后生活；1350 World War条目（1350年10月—1352年1月）。窗口自1352年2月起，局部复工、寻亲为匿名生活场景；各地区单独结算，鲁恩多个地点共用一个条目。
+[[events]]
+id = "evt-world-era-peace-lenburg"
+title = "重新打开的课堂"
+text = "伦堡的战争终于结束。课堂开始恢复，归还的书与留下的空座混在一起；人们打听失散者的同时，也在安排下一学期的生活。"
+category = "强制"
+locations = ["lenburg"]
+condition = { "date_from" = "1352-02-01", "date_to" = "1352-12-31" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "帮忙清理课堂与书架"
+success = { "text" = "你把落灰的书摆回原处，领到一小笔工钱。第一批学生进来时，屋里终于有了读书声。", "effects" = [{ "stats" = { "现金" = 18, "疲劳" = 5 } }, { "region_state" = { "战争" = -85, "供应" = 25, "秩序" = 20, "污染" = -5 } }] }
+
+[[events.choices]]
+text = "替等待消息的家属抄写询问信"
+success = { "text" = "你把姓名和去向抄得清清楚楚，让他们可以把信送出去。", "effects" = [{ "stats" = { "疲劳" = 4, "人性" = 3 } }, { "region_state" = { "战争" = -85, "供应" = 25, "秩序" = 20, "污染" = -5 } }] }
+
+# 依据：第一部第1266章战争结束及其后战后生活；1350 World War条目（1350年10月—1352年1月）。窗口自1352年2月起，局部复工、寻亲为匿名生活场景；各地区单独结算，鲁恩多个地点共用一个条目。
+[[events]]
+id = "evt-world-era-peace-feyna"
+title = "回到田地与病床前"
+text = "费内波特的战时安排开始松动，劳力回到田地，伤者留在诊所。收获和康复都需要时间，街边仍有人等着领取迟到的消息。"
+category = "强制"
+locations = ["feynapotter"]
+condition = { "date_from" = "1352-02-01", "date_to" = "1352-12-31" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "去诊所帮家属换一轮班"
+success = { "text" = "你守到替班的人回来，给疲惫的家属腾出了一段睡眠。", "effects" = [{ "stats" = { "疲劳" = 6, "人性" = 3 } }, { "region_state" = { "战争" = -85, "供应" = 25, "秩序" = 20, "污染" = -5 } }] }
+
+[[events.choices]]
+text = "接下恢复耕作的零工"
+success = { "text" = "你清理完分给自己的活，带着泥和一小笔工钱回家。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 6 } }, { "region_state" = { "战争" = -85, "供应" = 25, "秩序" = 20, "污染" = -5 } }] }
+
+# 依据：第一部第1266章战争结束及其后战后生活；1350 World War条目（1350年10月—1352年1月）。窗口自1352年2月起，局部复工、寻亲为匿名生活场景；各地区单独结算，鲁恩多个地点共用一个条目。
+[[events]]
+id = "evt-world-era-peace-bayam"
+title = "船期重新写上告示"
+text = "拜亚姆的船期开始恢复，人们一遍遍确认哪些船会回来。码头的生意重新有了声音，战争中改变的生活却还要慢慢接续。"
+category = "强制"
+locations = ["bayam"]
+condition = { "date_from" = "1352-02-01", "date_to" = "1352-12-31" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "帮助滞留的船员核对去向"
+success = { "text" = "你跑完几处办事的地方，替他们省掉了一趟空等。", "effects" = [{ "stats" = { "疲劳" = 4, "人性" = 2 } }, { "region_state" = { "战争" = -85, "供应" = 25, "秩序" = 20, "污染" = -5 } }] }
+
+[[events.choices]]
+text = "接下首批恢复的装卸工作"
+success = { "text" = "你在重新忙碌的码头挣到工钱，收工时终于听见有人谈论下一趟生意。", "effects" = [{ "stats" = { "现金" = 30, "疲劳" = 7 } }, { "region_state" = { "战争" = -85, "供应" = 25, "秩序" = 20, "污染" = -5 } }] }
+
+# 依据：第一部第1266章战争结束及其后战后生活；1350 World War条目（1350年10月—1352年1月）。窗口自1352年2月起，局部复工、寻亲为匿名生活场景；各地区单独结算，鲁恩多个地点共用一个条目。
+[[events]]
+id = "evt-world-era-peace-oravi"
+title = "奥拉维岛等待的来船"
+text = "停摆的往来终于开始恢复，奥拉维岛的居民把准备出售的东西重新搬到码头。等消息的人仍占着最先看见来船的位置。"
+category = "强制"
+locations = ["oravi-island"]
+condition = { "date_from" = "1352-02-01", "date_to" = "1352-12-31" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "替等亲人的人看住摊位"
+success = { "text" = "你守了很久，等他失望地回来后陪他说了几句话。", "effects" = [{ "stats" = { "疲劳" = 4, "人性" = 2 } }, { "region_state" = { "战争" = -85, "供应" = 25, "秩序" = 20, "污染" = -5 } }] }
+
+[[events.choices]]
+text = "加入清理货场的短工"
+success = { "text" = "你把积压的包装搬开，换到重新开工后的第一笔钱。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 6 } }, { "region_state" = { "战争" = -85, "供应" = 25, "秩序" = 20, "污染" = -5 } }] }
+
+# 依据：第一部第1266章战争结束及其后战后生活；1350 World War条目（1350年10月—1352年1月）。窗口自1352年2月起，局部复工、寻亲为匿名生活场景；各地区单独结算，鲁恩多个地点共用一个条目。
+[[events]]
+id = "evt-world-era-peace-south"
+title = "恢复交付的货栈"
+text = "南大陆的货栈开始重排战争打断的交付。欠款、失散的工友与变动的雇主挤在同一张清单上，你也得重新寻找自己的位置。"
+category = "强制"
+locations = ["south-continent"]
+condition = { "date_from" = "1352-02-01", "date_to" = "1352-12-31" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "核对旧账，帮工友确认未付的工钱"
+success = { "text" = "你和他们把做过的活重新说清，终于有人愿意接收这份追款记录。", "effects" = [{ "stats" = { "疲劳" = 5, "人性" = 2 } }, { "region_state" = { "战争" = -85, "供应" = 25, "秩序" = 20, "污染" = -5 } }] }
+
+[[events.choices]]
+text = "直接接下新到货物的搬运"
+success = { "text" = "你把过去没拿到的钱暂时搁下，先挣到了今天这份工钱。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 6 } }, { "region_state" = { "战争" = -85, "供应" = 25, "秩序" = 20, "污染" = -5 } }] }
+
+# 依据：历史年表1352年9月愚者教会成立、第一部第1298章神弃之地居民迁移；1352年克莱恩沉睡本身没有向普通人广播。窗口从教会公开存在的月份起。
+[[events]]
+id = "evt-world-era-fool-faith"
+title = "拜亚姆的新祈祷声"
+text = "拜亚姆有人公开以愚者之名称颂救赎，也有人讲起从长期黑暗里来到海边的人。你在街头遇到搬运物资的信众，他们正需要多一双手。"
+category = "时代"
+locations = ["bayam"]
+condition = { "date_from" = "1352-09-01", "date_to" = "1352-12-31" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "帮忙分送物资，听他们谈自己的经历"
+success = { "text" = "你听他们说起终于看见光的生活，把物资送到等着的人手里。对方记住了你的帮忙。", "effects" = [{ "stats" = { "疲劳" = 5, "人性" = 3 }, "faction_trust" = { "faction-fool-church" = 3 }, "clues" = ["拜亚姆：愚者信仰与来自神弃之地的居民"] }] }
+
+[[events.choices]]
+text = "花一点钱换下当日所需，继续自己的生活"
+success = { "text" = "你带着食物离开，沿街仍听得见新的祈祷声。这座港口正在接纳另一批人的日常。", "effects" = [{ "stats" = { "疲劳" = -2 }, "living_covered_days" = 1 }] }
+cost = { "cash" = 12 }
+
+# 依据：第一部第1298章，分卷索引第七卷：1352年2月18日白银城与月城余众迁入拜亚姆；第1316章2月24日真实造物主封闭神弃之地，窗口止于2月23日。travel_to压缩本事件的迁移经过；留下者此后困于封闭的神弃之地。
+[[events]]
+id = "evt-world-era-migration"
+title = "走出黑暗的队伍"
+text = "离开神弃之地的机会终于来到白银城与月城的人面前。有人背着全部家当，有人不断回头望向住过的地方；等待已久的外界如今成了真正要迈进去的路。"
+category = "强制"
+locations = ["silver-city", "moon-city"]
+condition = { "date_from" = "1352-02-18", "date_to" = "1352-02-23" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "加入迁移的人群，分担行李"
+success = { "text" = "你随人群离开了长期笼罩生活的黑暗，在海边重新学着适应光与日常的声音。到拜亚姆一带安顿下来时，疲惫中终于有了盼头。", "effects" = [{ "stats" = { "疲劳" = 15, "人性" = 5 }, "travel_to" = "bayam", "set_flags" = ["世界：随神弃之地居民迁移"] }] }
+facts = [{ "tags" = ["守护"], "cluster" = "world-migration", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+
+[[events.choices]]
+text = "留下来照看旧居，放弃这次同行"
+success = { "text" = "你看着队伍走远，重新把门关上。原来有人做饭和说话的位置空了，往后每一份食物与照明都得自己筹措。", "effects" = [{ "stats" = { "人性" = -4, "疲劳" = 6 }, "set_flags" = ["世界：神弃之地旧城已空"] }] }
+
+# 依据：历史年表1357-04-01及第二部第334章回溯的交易记录；第二部第48章研究会背景。该日是已有聚会记录，并非组织成立日；匿名旁听不代替奥萝尔的购买。
+[[events]]
+id = "evt-world-era-april-record"
+title = "愚人节聚会的交易"
+text = "研究会的聚会中，有人把话题引向招魂法术与私人交易。你听见的报价很诱人，卖方却把法术的来源含糊带过，急着让谈话转到别处。"
+category = "时代"
+locations = ["nation-of-evernight"]
+condition = { "date_from" = "1357-04-01", "date_to" = "1357-04-01", "faction" = "faction-baboons" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "追问法术来源与已经试过的人"
+success = { "text" = "你问得足够具体，对方终于停止兜售，转身去找别的听众。你记住这笔交易暴露出的疑点。", "effects" = [{ "stats" = { "疲劳" = 3 }, "clues" = ["研究会：愚人节聚会的招魂法术交易疑点"] }] }
+check = { "main" = "交涉", "difficulty" = 60 }
+failure = { "text" = "对方把你的问题说成恶意搅扰，围拢的人很快散去。你耗尽了一轮聚会的时间，也失去继续打听的机会。", "effects" = [{ "stats" = { "疲劳" = 6 }, "faction_trust" = { "faction-baboons" = -2 } }] }
+risk = "卖方始终回避谈到法术的出处。"
+
+[[events.choices]]
+text = "把注意力转向同伴的近况"
+success = { "text" = "你让那笔交易从眼前过去，听同伴讲起一段普通生活。聚会结束时，你带走的是能互相记住的几件小事。", "effects" = [{ "stats" = { "人性" = 2 } }] }
+
+# 依据：设计第十一篇、历史年表1358-04-09；第二部第108章及科尔杜真相回溯。原著村庄被毁、六人生还；唯一活路表现为访客在献祭完成前已经逃出毁坏范围，不新增灾后从村内获救者或具名幸存者。地区字段作用于整个因蒂斯，故局部毁村不把全国供应清零；留在cordu地图节点表示村外/遗址附近，不瞬移到四日路程外的特里尔。
+[[events]]
+id = "evt-world-era-cordu"
+title = "科尔杜的最后一天"
+text = "科尔杜的异常已经逼到眼前。人们的神情与举动变得陌生，村里的气息让你本能地想逃；从此刻到整座村庄被献祭吞没，留给你的时间正在消失。"
+category = "强制"
+locations = ["cordu"]
+condition = { "date_from" = "1358-04-09", "date_to" = "1358-04-09" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "立刻抛下行李，在仪式完成前奔离村庄"
+success = { "text" = "你在异常彻底笼罩村落之前越过了村外的道路，仍不停地往远处跑。回头时，自己刚刚离开的地方已经毁去；你倒在毁坏范围之外，浑身是伤。", "effects" = [{ "stats" = { "生命" = -45, "疲劳" = 30, "现金" = -120 }, "set_flags" = ["世界：科尔杜灾前离村"] }, { "region_state" = { "秩序" = -5, "供应" = -5, "污染" = 12 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 100 }
+failure = { "text" = "你跑到路口才发现已经太迟。身躯被不可抵挡的力量扯入献祭，村庄的轮廓与你最后的意识一同崩塌。", "effects" = [{ "death" = "未能在科尔杜大献祭完成前逃离，随村庄毁灭" }, { "region_state" = { "秩序" = -5, "供应" = -5, "污染" = 12 } }] }
+risk = "原本熟悉的路口已经变了样，远处的呼喊正一齐断掉。"
+lethal = true
+
+[[events.choices]]
+text = "折回住处抓上钱袋与值钱的随身物，再往村外跑"
+success = { "text" = "你攥着钱袋冲出门时，街上已经有人的面孔变得认不出。你在异常合拢前最后一刻滚过村外的沟渠，回头只看见村庄的轮廓正在崩塌。钱还在怀里，身上却到处是撕裂的伤口。", "effects" = [{ "stats" = { "生命" = -55, "疲劳" = 35, "失控负荷" = 6 }, "set_flags" = ["世界：科尔杜灾前离村"] }, { "region_state" = { "秩序" = -5, "供应" = -5, "污染" = 12 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 120 }
+failure = { "text" = "多耽搁的那一点时间就是全部。你刚踏出门槛，脚下的土地与身边的房屋一同被献祭吞没，怀里的钱袋和你一起消失。", "effects" = [{ "death" = "折返取物耽误了逃离，随科尔杜村一同毁于大献祭" }, { "region_state" = { "秩序" = -5, "供应" = -5, "污染" = 12 } }] }
+risk = "住处在村子深处，来时的巷口已经传来不像人声的回应。"
+lethal = true
+
+# 依据：第二部第108章、历史年表1358-04-09；传播耗时与私人问讯是玩法取样，原著未载具名报刊报道与全国公开幸存者名单，故正文不替报纸宣布六人名单。
+[[events]]
+id = "evt-world-era-cordu-news"
+title = "科尔杜被毁的消息"
+text = "科尔杜被毁的消息终于传到了你能接触的人群里。有人翻找旧信确认亲人的去向，有人追问灾前离开的旅人最后看见了什么，答案却越来越少。"
+category = "时代"
+locations = ["trier", "cordu"]
+condition = { "date_from" = "1358-04-10", "date_to" = "1358-05-31" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "帮助有亲友在村里的人核对消息"
+success = { "text" = "你陪着他们核对来信与离村时间，把能确认的事分清。那片已经毁去的村庄，仍牵着活着的人的生活。", "effects" = [{ "stats" = { "疲劳" = 5, "人性" = 2 }, "clues" = ["科尔杜：1358年4月9日村庄被毁"] }] }
+facts = [{ "tags" = ["调查", "记录"], "cluster" = "world-cordu-news", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+
+[[events.choices]]
+text = "听完已知消息，把时间留给眼前生活"
+success = { "text" = "你记住了村庄的名字与被毁的日期，离开了不断追问的人群。当天的工作不会因这场远近不同的灾难停下。", "effects" = [{ "stats" = { "疲劳" = 1 }, "clues" = ["科尔杜：1358年4月9日村庄被毁"] }] }
+
+# 依据：第二部第459章旅舍及仪式展开、历史年表1358年9月条目（第四纪元特里尔封印短暂开启）；地面匿名遭遇不追加具名战斗或全城市民知晓的内幕。
+[[events]]
+id = "evt-world-era-hostel"
+title = "特里尔地下的异动"
+text = "特里尔地下传来的异常打乱了附近街区的夜晚。你看见有人从通道入口退出来，衣服上沾着灰，脸色却比受伤还难看；路过的人开始互相催促着远离入口。"
+category = "时代"
+locations = ["trier"]
+condition = { "date_from" = "1358-09-01", "date_to" = "1358-09-30" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "帮从入口退出来的人走到地面开阔处"
+success = { "text" = "你扶着对方走远，直到地下的回声再也听不见。对方喘匀了气，你也错过了今晚原本要做的活。", "effects" = [{ "stats" = { "疲劳" = 7, "人性" = 3 } }, { "region_state" = { "秩序" = -5, "污染" = 8 } }] }
+check = { "main" = "意志", "difficulty" = 40 }
+failure = { "text" = "那阵回声让你一时分不清出口，退出来时手掌已经磨破。脑中像有一扇关不严的门，整夜都在响。", "effects" = [{ "stats" = { "生命" = -10, "灵性" = -12, "失控负荷" = 6, "疲劳" = 10 } }, { "region_state" = { "秩序" = -5, "污染" = 8 } }] }
+risk = "入口的回声比里面的人走出来得更快。"
+facts = [{ "tags" = ["救援"], "cluster" = "world-hostel", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+
+[[events.choices]]
+text = "舍下地下的差事，走地面道路回去"
+success = { "text" = "你绕开通道，多走了很长一段路。今晚的报酬已经落空，街面熟悉的声音让你渐渐放松。", "effects" = [{ "stats" = { "现金" = -18, "疲劳" = 5 } }, { "region_state" = { "秩序" = -5, "污染" = 8 } }] }
+
+# 依据：历史年表1358年9月旅舍条目；第二部第543章回溯共同荒野梦。此项只向隐者、完美者途径开放，不把共同梦强加给普通市民。
+[[events]]
+id = "evt-world-era-hostel-dream"
+title = "同一片荒野"
+text = "睡梦把你带到一片陌生的荒野。醒来以后，画面仍鲜明得像刚刚走过的地方；随后接触到的同途径非凡者，也提起了相近的梦。"
+category = "时代"
+locations = []
+condition = { "date_from" = "1358-09-01", "date_to" = "1358-09-30", "beyonder" = true, "pathways" = ["hermit", "paragon"] }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "把梦中景物与对方的叙述逐项核对"
+success = { "text" = "相同的部分远超偶然。你记下这些对应，也感到继续回想时灵性在被牵动。", "effects" = [{ "stats" = { "灵性" = -6, "疲劳" = 4 }, "clues" = ["旅舍仪式：隐者与完美者途径的共同荒野梦"] }] }
+facts = [{ "tags" = ["记录", "验证"], "cluster" = "world-hostel-dream", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+
+[[events.choices]]
+text = "中断追问，用熟悉的生活稳定精神"
+success = { "text" = "你花掉一段时间专注在触手可及的事上。梦里的荒野没有消失，却不再占满你清醒时的念头。", "effects" = [{ "stats" = { "疲劳" = -3, "人性" = 1 } }] }
+
+# 依据：第二部第864—884章漩涡计划、罗塞尔短暂归来引发扭曲；https://lordofthemysteries.fandom.com/wiki/Project_Vortex 。确切月日原著未载：总年表列于1月中旬之后、3月猎杀隐匿贤者之前，窗口取1月15日至3月末；只写匿名现场，不指定具名街道。
+[[events]]
+id = "evt-world-era-vortex-trier"
+title = "特里尔的失序片刻"
+text = "特里尔的一次异常使街上的步伐乱了节奏。有人明明想退开，却撞向原来避让的方向；混乱很快散去，留下的人反复确认刚才是否只是自己的错觉。"
+category = "时代"
+locations = ["trier"]
+condition = { "date_from" = "1359-01-15", "date_to" = "1359-03-31" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "把身旁摔倒的人拖离车轮与人流"
+success = { "text" = "你抓住对方的衣领，靠着实物一点点挪回路边。恢复正常的街声里，多了一句带着哭腔的感谢。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 7, "人性" = 3 } }, { "region_state" = { "秩序" = -5, "污染" = 5 } }] }
+check = { "main" = "身手", "difficulty" = 60 }
+failure = { "text" = "你向侧面闪避，却正好撞上坚硬的车沿。爬起来时，肋下的痛让你几乎说不出话。", "effects" = [{ "stats" = { "生命" = -24, "疲劳" = 10 } }, { "region_state" = { "秩序" = -5, "污染" = 5 } }] }
+risk = "周围人的动作和原本的意图突然错开了。"
+
+[[events.choices]]
+text = "抓牢近处的固定物，等混乱过去"
+success = { "text" = "你抓到指节发白，终于等到眼前的动作恢复自然。留在街边的货物损失了一部分。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 5 } }, { "region_state" = { "秩序" = -5, "污染" = 5 } }] }
+
+# 依据：第一部第1213、1215章月城与灰雾位置；第二部漩涡计划及第884章后果；设计第十一篇1359年条目。缝隙是短暂的，窗口与漩涡计划同取1月15日至3月末，不新增永久通路；已有路线自1359-01-01开放由现有地图处理。
+[[events]]
+id = "evt-world-era-vortex-fog"
+title = "灰雾曾经裂开的地方"
+text = "月城附近的灰白雾气曾把视野彻底封住。此刻，你看见屏障间出现了短暂的变化，雾的另一侧像有景物浮现，又很快被遮住。"
+category = "时代"
+locations = ["moon-city"]
+condition = { "date_from" = "1359-01-15", "date_to" = "1359-03-31" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "停在原处，记下雾隙出现的位置"
+success = { "text" = "你在雾合拢前记住了相对位置，心脏还在剧烈跳动。那片长期封闭的地方，确实曾短暂露出另一侧。", "effects" = [{ "stats" = { "灵性" = -5, "疲劳" = 4 }, "clues" = ["西大陆：1359年灰雾屏障的短暂缝隙"] }] }
+facts = [{ "tags" = ["观察", "记录"], "cluster" = "world-vortex-fog", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+
+[[events.choices]]
+text = "撤回来路，把消息留给能理解它的人"
+success = { "text" = "你退回自己认得的路径，等呼吸平稳才回想那一眼。再次回头时，雾已经连成一片。", "effects" = [{ "stats" = { "疲劳" = 5 }, "clues" = ["西大陆：1359年灰雾屏障的短暂缝隙"] }] }
+
+# 依据：第二部第864—884章漩涡涉及迷雾海、特里尔、圣安地区；这里只写港口流转的匿名转述，不宣称列出港口均为原著战场。不定之雾六十年停供由现有恩赐体系处理。
+[[events]]
+id = "evt-world-era-vortex-news"
+title = "港口带来的异象消息"
+text = "海上来客的谈话里，多了让人不安的异象。你听到有人描述一段突然失去常态的经历，又有人为这些片段开出价钱，想把它们凑成完整的消息。"
+category = "时代"
+locations = ["pritz-harbor", "damir", "bayam", "oravi-island", "south-continent", "rasha-emerald-city"]
+condition = { "date_from" = "1359-01-15", "date_to" = "1359-12-31" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "核对目击者的出发地与亲历部分"
+success = { "text" = "你分清了谁亲眼看见、谁只是转述，把余下的疑问留在纸上。这些消息已经足够让你重新衡量下一次远行。", "effects" = [{ "stats" = { "疲劳" = 5 }, "clues" = ["1359年：海上异象的转述与目击消息"] }] }
+facts = [{ "tags" = ["调查", "验证"], "cluster" = "world-vortex-news", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+
+[[events.choices]]
+text = "接下运送普通来信的短差"
+success = { "text" = "你替旅人把家书送出，挣到一点实在的钱。海上的大事仍在人们嘴里越说越远。", "effects" = [{ "stats" = { "现金" = 12, "疲劳" = 3 } }] }
+
+# 依据：第二部第1090章预期末日期限；第1115、1117、1120章屏障提前破裂、异变与庇护建立。设计只确认1360年，早期破裂确切月日原著未载；窗口从1360年起，至7月最终灾变阶段结束前提供迟到的进入机会，不宣称破裂发生在元旦。https://lordofthemysteries.fandom.com/wiki/Protected_Zones
+[[events]]
+id = "evt-world-era-apocalypse-00-breach"
+title = "提前到来的灾变"
+text = "绯红的光压过了熟悉的天色。有人在呼喊中突然失去人的轮廓，惊慌的人群朝还能维持秩序的地方退去。曾被当作遥远未来的灾难，已经到了你身边。"
+category = "强制"
+locations = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city", "silver-city", "moon-city", "forsaken-land", "nation-of-evernight", "trier-underground", "trier-fourth-epoch", "samaritan-spring"]
+condition = { "date_from" = "1360-01-01", "date_to" = "1360-07-31", "flags_none" = ["世界：灾变中进入庇护", "世界：已渡过灾变"] }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "舍弃财物，跟随人群撤向仍有人照应的地方"
+success = { "text" = "你避开异变者，跌撞着穿过人群。仿佛一次长梦之后，熟悉的建筑又出现在眼前；你还能认出身旁的人，也能再次叫出自己的名字。", "effects" = [{ "stats" = { "生命" = -18, "疲劳" = 20, "现金" = -72 }, "set_flags" = ["世界：灾变中进入庇护"], "clues" = ["1360年：亲历提前到来的灾变"] }], "next_event" = "evt-world-era-apocalypse-05-resume" }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+failure = { "text" = "红光中的变化追上了你。皮肤下有什么挣脱而出，意识在一阵不属于自己的欢欣里彻底消失。", "effects" = [{ "death" = "在屏障提前破裂的灾变中异化死亡", "ending" = "ending-apocalypse" }] }
+risk = "撤离的人里有人已经抽搐，身后的声音越来越像陌生生物。"
+lethal = true
+
+[[events.choices]]
+text = "带着行动不便的人一起挤出异变处"
+success = { "text" = "你把人拖到仍在接应的人群中，手臂像要从肩上裂开。恍惚过去后，你们还在一片能生活的地方，彼此的呼吸都真实可闻。", "effects" = [{ "stats" = { "生命" = -28, "疲劳" = 25, "人性" = 5 }, "set_flags" = ["世界：灾变中进入庇护"], "clues" = ["1360年：亲历提前到来的灾变"] }], "next_event" = "evt-world-era-apocalypse-05-resume" }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 80 }
+failure = { "text" = "你撑着另一个人的重量，被身后涌来的异变吞没。最后一声呼喊在变形的喉咙里折断。", "effects" = [{ "death" = "灾变初临时救人未及撤离，遭污染异化死亡", "ending" = "ending-apocalypse" }] }
+risk = "需要搀扶的人开始痉挛，来路也已经被堵住。"
+lethal = true
+facts = [{ "tags" = ["救援"], "cluster" = "world-apocalypse-breach", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+
+[[events.choices]]
+text = "躲在近处遮蔽后，死死记住自己的身份与生活"
+success = { "text" = "你一遍遍回想熟悉的人，撑过身体里突然升起的陌生冲动。再抬头时，身边还留着可以辨认的日常，你已被纳入继续容纳生命的庇护。", "effects" = [{ "stats" = { "生命" = -24, "灵性" = -15, "失控负荷" = 12, "疲劳" = 18 }, "set_flags" = ["世界：灾变中进入庇护"], "pollution" = { "灾变侵蚀" = 8 } }], "next_event" = "evt-world-era-apocalypse-05-resume" }
+check = { "main" = "意志", "difficulty" = 80 }
+failure = { "text" = "你越来越想拥抱那阵从血肉深处升起的冲动。姓名和记忆散开，活下来的躯体已经再也不是你。", "effects" = [{ "death" = "在灾变红光中失去自我并异化", "ending" = "ending-apocalypse" }] }
+risk = "遮蔽物挡住了目光，身体里的异动却还在继续。"
+lethal = true
+facts = [{ "tags" = ["确认自我"], "cluster" = "world-apocalypse-self", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+
+# 依据：第二部第1115—1129章灾变初期、庇护内继续生活与持续异变。地区影响数值为机制；各地无名居民的生活片段原著未载，不另编具体战役。区域单独条目，每局一次，同一区域的城市不重复叠加。 地区影响先于同日个人逃生结算，保证7月末初次入场者也承受当地灾变冲击。
+[[events]]
+id = "evt-world-era-apocalypse-00-area-loen"
+title = "鲁恩仍在开门的街道"
+text = "鲁恩熟悉的街道仍有人买食物、等工作，偶尔出现的异变却打断了这种平静。刚刚空出来的住处旁，又有人努力把一天的生活接续下去。"
+category = "强制"
+locations = ["tingen", "backlund", "pritz-harbor", "damir"]
+condition = { "date_from" = "1360-01-01", "date_to" = "1360-07-31", "flags_none" = ["世界：已渡过灾变"] }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "替住处里的人分装口粮"
+success = { "text" = "你把食物分到各人手里，记清谁还没有回来。饭终于能吃上，搬动与等候也耗光了余力。", "effects" = [{ "stats" = { "疲劳" = 8, "人性" = 2 }, "living_covered_days" = 1 }, { "region_state" = { "秩序" = -20, "供应" = -25, "污染" = 35, "战争" = 25 }, "set_flags" = ["世界：灾变地区：loen"] }] }
+
+[[events.choices]]
+text = "减少出门，把歇息放在工作之前"
+success = { "text" = "你推掉了往街另一头的短差，关起门睡了一轮。少挣的收入得从往后的伙食里补。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = -4, "人性" = -1 } }, { "region_state" = { "秩序" = -20, "供应" = -25, "污染" = 35, "战争" = 25 }, "set_flags" = ["世界：灾变地区：loen"] }] }
+
+# 依据：第二部第1115—1129章灾变初期、庇护内继续生活与持续异变。地区影响数值为机制；各地无名居民的生活片段原著未载，不另编具体战役。区域单独条目，每局一次，同一区域的城市不重复叠加。 地区影响先于同日个人逃生结算，保证7月末初次入场者也承受当地灾变冲击。
+[[events]]
+id = "evt-world-era-apocalypse-00-area-intis"
+title = "因蒂斯改变了的日常"
+text = "来自因蒂斯各处的消息变得零散。仍在生活的人们把精力放在食物、住处与彼此的近况上，偶尔有一个熟悉的面孔突然从消息中消失。"
+category = "强制"
+locations = ["trier", "cordu", "trier-underground", "trier-fourth-epoch", "samaritan-spring"]
+condition = { "date_from" = "1360-01-01", "date_to" = "1360-07-31", "flags_none" = ["世界：已渡过灾变"] }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "将能找到的亲友近况互相传达"
+success = { "text" = "你跑到能接上消息的地方，把活着的人的去向说清。对方分给你食物，让你坐下才继续追问。", "effects" = [{ "stats" = { "疲劳" = 8, "人性" = 2 }, "living_covered_days" = 1 }, { "region_state" = { "秩序" = -20, "供应" = -25, "污染" = 35, "战争" = 25 }, "set_flags" = ["世界：灾变地区：intis"] }] }
+
+[[events.choices]]
+text = "暂缓问讯，整理自己的容身处"
+success = { "text" = "你把等候的消息暂时搁下，在能容身的角落恢复力气。误掉的差事留下了一笔损失。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = -4, "人性" = -1 } }, { "region_state" = { "秩序" = -20, "供应" = -25, "污染" = 35, "战争" = 25 }, "set_flags" = ["世界：灾变地区：intis"] }] }
+
+# 依据：第二部第1115—1129章灾变初期、庇护内继续生活与持续异变。地区影响数值为机制；各地无名居民的生活片段原著未载，不另编具体战役。区域单独条目，每局一次，同一区域的城市不重复叠加。 地区影响先于同日个人逃生结算，保证7月末初次入场者也承受当地灾变冲击。
+[[events]]
+id = "evt-world-era-apocalypse-00-area-seas"
+title = "海风里的停顿"
+text = "拜亚姆仍有海风与人声，生活却处处留下停顿。搬运者忽然丢下货物避开一处异变，等混乱结束，又回来清点自己还能带走的东西。"
+category = "强制"
+locations = ["bayam"]
+condition = { "date_from" = "1360-01-01", "date_to" = "1360-07-31", "flags_none" = ["世界：已渡过灾变"] }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "分送给搬运者准备的食物"
+success = { "text" = "你提着食物走过停摆的货堆，让疲惫的搬运者先吃上饭。轮到自己时，手臂已经酸得抬不动。", "effects" = [{ "stats" = { "疲劳" = 8, "人性" = 2 }, "living_covered_days" = 1 }, { "region_state" = { "秩序" = -20, "供应" = -25, "污染" = 35, "战争" = 25 }, "set_flags" = ["世界：灾变地区：seas"] }] }
+
+[[events.choices]]
+text = "缩短在码头停留的时间"
+success = { "text" = "你放下了尚未结清的一部分差事，回到住处休息。重来一趟的费用只能自己承担。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = -4, "人性" = -1 } }, { "region_state" = { "秩序" = -20, "供应" = -25, "污染" = 35, "战争" = 25 }, "set_flags" = ["世界：灾变地区：seas"] }] }
+
+# 依据：第二部第1115—1129章灾变初期、庇护内继续生活与持续异变。地区影响数值为机制；各地无名居民的生活片段原著未载，不另编具体战役。区域单独条目，每局一次，同一区域的城市不重复叠加。 地区影响先于同日个人逃生结算，保证7月末初次入场者也承受当地灾变冲击。
+[[events]]
+id = "evt-world-era-apocalypse-00-area-oravi"
+title = "岛上缩短的行程"
+text = "奥拉维岛上的人开始缩短每天出门的路程。许多原本自然的安排被搁下，大家先确认熟悉的人是否还在，再商量今天的食物。"
+category = "强制"
+locations = ["oravi-island"]
+condition = { "date_from" = "1360-01-01", "date_to" = "1360-07-31", "flags_none" = ["世界：已渡过灾变"] }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "帮熟人把食物搬到住处"
+success = { "text" = "你顺着最熟悉的路搬完几趟，换来今天的一餐。岛上往来的路短了，人们倒认得彼此更多了一点。", "effects" = [{ "stats" = { "疲劳" = 8, "人性" = 2 }, "living_covered_days" = 1 }, { "region_state" = { "秩序" = -20, "供应" = -25, "污染" = 35, "战争" = 25 }, "set_flags" = ["世界：灾变地区：oravi"] }] }
+
+[[events.choices]]
+text = "取消一趟远处的买卖"
+success = { "text" = "你收起原定的货单，付掉已经产生的费用，终于能在近处安稳休息。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = -4, "人性" = -1 } }, { "region_state" = { "秩序" = -20, "供应" = -25, "污染" = 35, "战争" = 25 }, "set_flags" = ["世界：灾变地区：oravi"] }] }
+
+# 依据：第二部第1115—1129章灾变初期、庇护内继续生活与持续异变。地区影响数值为机制；各地无名居民的生活片段原著未载，不另编具体战役。区域单独条目，每局一次，同一区域的城市不重复叠加。 地区影响先于同日个人逃生结算，保证7月末初次入场者也承受当地灾变冲击。
+[[events]]
+id = "evt-world-era-apocalypse-00-area-south"
+title = "南大陆未停的生活"
+text = "南大陆仍有人准备饭食、做工和等待亲人，但突发的异变让每一条消息都带着沉重的分量。你接触的人把能够保住的生活挪到彼此更近的地方。"
+category = "强制"
+locations = ["south-continent"]
+condition = { "date_from" = "1360-01-01", "date_to" = "1360-07-31", "flags_none" = ["世界：已渡过灾变"] }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "与相熟的人合力准备今天的饭"
+success = { "text" = "你们把手边的东西凑到一起，轮着做完取水、搬运与分食。吃到自己那份时，你累得几乎忘了味道。", "effects" = [{ "stats" = { "疲劳" = 8, "人性" = 2 }, "living_covered_days" = 1 }, { "region_state" = { "秩序" = -20, "供应" = -25, "污染" = 35, "战争" = 25 }, "set_flags" = ["世界：灾变地区：south"] }] }
+
+[[events.choices]]
+text = "暂停奔走，只照看自己的住处"
+success = { "text" = "你放弃追逐几条缺人的消息，回到原处睡下。收入的空缺已经留下，身体终于得到一点缓和。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = -4, "人性" = -1 } }, { "region_state" = { "秩序" = -20, "供应" = -25, "污染" = 35, "战争" = 25 }, "set_flags" = ["世界：灾变地区：south"] }] }
+
+# 依据：第二部第1115—1129章灾变初期、庇护内继续生活与持续异变。地区影响数值为机制；各地无名居民的生活片段原著未载，不另编具体战役。区域单独条目，每局一次，同一区域的城市不重复叠加。 地区影响先于同日个人逃生结算，保证7月末初次入场者也承受当地灾变冲击。
+[[events]]
+id = "evt-world-era-apocalypse-00-area-lenburg"
+title = "伦堡的灯下"
+text = "伦堡的灯下仍有人读书，谈话却越来越容易被外面的动静打断。寻常的名字与日程成了人们反复确认的东西，学校与住处都在艰难维持。"
+category = "强制"
+locations = ["lenburg"]
+condition = { "date_from" = "1360-01-01", "date_to" = "1360-07-31", "flags_none" = ["世界：已渡过灾变"] }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "帮还在等候的人整理饭食"
+success = { "text" = "你把食物送到灯下，听他们逐个确认还在的人。收拾完盛放的器具后，你才捧起自己的那一份。", "effects" = [{ "stats" = { "疲劳" = 8, "人性" = 2 }, "living_covered_days" = 1 }, { "region_state" = { "秩序" = -20, "供应" = -25, "污染" = 35, "战争" = 25 }, "set_flags" = ["世界：灾变地区：lenburg"] }] }
+
+[[events.choices]]
+text = "放下外面的差事，回到安静处"
+success = { "text" = "你把当天能挣的钱让给其他候工者，独自靠着墙休息。清醒时仍记得有人在等你的消息。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = -4, "人性" = -1 } }, { "region_state" = { "秩序" = -20, "供应" = -25, "污染" = 35, "战争" = 25 }, "set_flags" = ["世界：灾变地区：lenburg"] }] }
+
+# 依据：第二部第1115—1129章灾变初期、庇护内继续生活与持续异变。地区影响数值为机制；各地无名居民的生活片段原著未载，不另编具体战役。区域单独条目，每局一次，同一区域的城市不重复叠加。 地区影响先于同日个人逃生结算，保证7月末初次入场者也承受当地灾变冲击。
+[[events]]
+id = "evt-world-era-apocalypse-00-area-feyna"
+title = "费内波特的照料"
+text = "费内波特的照料工作变得更沉重。普通伤病与令人恐惧的异变同时出现，家属在等候时不住确认病床上的人是否还能认出自己。"
+category = "强制"
+locations = ["feynapotter"]
+condition = { "date_from" = "1360-01-01", "date_to" = "1360-07-31", "flags_none" = ["世界：已渡过灾变"] }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "轮班照看等候的家属"
+success = { "text" = "你在走动中提醒大家喝水进食，把一份食物留给自己。散班时双腿已经沉得发木。", "effects" = [{ "stats" = { "疲劳" = 8, "人性" = 2 }, "living_covered_days" = 1 }, { "region_state" = { "秩序" = -20, "供应" = -25, "污染" = 35, "战争" = 25 }, "set_flags" = ["世界：灾变地区：feyna"] }] }
+
+[[events.choices]]
+text = "把当天的活交给别人，休息一轮"
+success = { "text" = "你让出了一份即将结算的差事，裹着外衣睡下。醒来时身体缓过来，积蓄却更薄了一层。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = -4, "人性" = -1 } }, { "region_state" = { "秩序" = -20, "供应" = -25, "污染" = 35, "战争" = 25 }, "set_flags" = ["世界：灾变地区：feyna"] }] }
+
+# 依据：第二部第1115—1129章灾变初期、庇护内继续生活与持续异变。地区影响数值为机制；各地无名居民的生活片段原著未载，不另编具体战役。区域单独条目，每局一次，同一区域的城市不重复叠加。 地区影响先于同日个人逃生结算，保证7月末初次入场者也承受当地灾变冲击。
+[[events]]
+id = "evt-world-era-apocalypse-00-area-feysac"
+title = "费萨克的门灯"
+text = "费萨克的人们点起门灯，等外出的人回来。熟悉的祈祷与叙旧常被骤然响起的惊叫打断，守住一个还能吃饭睡觉的角落成了眼前的事。"
+category = "强制"
+locations = ["feysac", "saint-millom"]
+condition = { "date_from" = "1360-01-01", "date_to" = "1360-07-31", "flags_none" = ["世界：已渡过灾变"] }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "帮门边守候的人送一顿热食"
+success = { "text" = "你把盛着食物的容器来回搬运，等候者一遍遍向你道谢。最后你也吃到一份，手上却已经没有多少力气。", "effects" = [{ "stats" = { "疲劳" = 8, "人性" = 2 }, "living_covered_days" = 1 }, { "region_state" = { "秩序" = -20, "供应" = -25, "污染" = 35, "战争" = 25 }, "set_flags" = ["世界：灾变地区：feysac"] }] }
+
+[[events.choices]]
+text = "回到自己的门灯下，暂停奔波"
+success = { "text" = "你放弃当日剩余的工作，把一笔已付费用留在外面。门合上后，疲倦终于能落到床上。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = -4, "人性" = -1 } }, { "region_state" = { "秩序" = -20, "供应" = -25, "污染" = 35, "战争" = 25 }, "set_flags" = ["世界：灾变地区：feysac"] }] }
+
+# 依据：第二部第1115—1129章灾变初期、庇护内继续生活与持续异变。地区影响数值为机制；各地无名居民的生活片段原著未载，不另编具体战役。区域单独条目，每局一次，同一区域的城市不重复叠加。 第二部第1064—1068章及后续：阿瓦隆是隐秘总部，1359年毁坏；本条按该地图节点所属北海地区处理灾变，只写临时停留，灾后总部遗迹形制原著未载。 地区影响先于同日个人逃生结算，保证7月末初次入场者也承受当地灾变冲击。
+[[events]]
+id = "evt-world-era-apocalypse-00-area-avalon"
+title = "北海的临时歇脚处"
+text = "阿瓦隆已在先前的变故中毁去。你在北海这一带暂时歇脚，重新清点食物与水，把眼前还能维持的生活安排好，远处传来的消息仍然断断续续。"
+category = "强制"
+locations = ["avalon"]
+condition = { "date_from" = "1360-01-01", "date_to" = "1360-07-31", "flags_none" = ["世界：已渡过灾变"] }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "把带来的食物与需要的人分着整理"
+success = { "text" = "你花了很久清点、分装，又挪出能坐下吃东西的位置。自己也分到一餐，抬头时只想立刻睡去。", "effects" = [{ "stats" = { "疲劳" = 8, "人性" = 2 }, "living_covered_days" = 1 }, { "region_state" = { "秩序" = -20, "供应" = -25, "污染" = 35, "战争" = 25 }, "set_flags" = ["世界：灾变地区：avalon"] }] }
+
+[[events.choices]]
+text = "省下外出的一段路，留在容身处"
+success = { "text" = "你舍下原本用于办事的开销，把需要搬的东西留待以后。背靠遮蔽处坐下，身上的酸痛渐渐散去。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = -4, "人性" = -1 } }, { "region_state" = { "秩序" = -20, "供应" = -25, "污染" = 35, "战争" = 25 }, "set_flags" = ["世界：灾变地区：avalon"] }] }
+
+# 依据：第二部第1115—1129章灾变初期、庇护内继续生活与持续异变。地区影响数值为机制；各地无名居民的生活片段原著未载，不另编具体战役。区域单独条目，每局一次，同一区域的城市不重复叠加。 地区影响先于同日个人逃生结算，保证7月末初次入场者也承受当地灾变冲击。
+[[events]]
+id = "evt-world-era-apocalypse-00-area-rasha"
+title = "翡翠城里的余力"
+text = "拉夏岛翡翠城仍有生活的声音。人们把剩余的力量投向眼前的照料与供给，谈起远处的变故时，很快又转回谁需要食物与休息。"
+category = "强制"
+locations = ["rasha-emerald-city"]
+condition = { "date_from" = "1360-01-01", "date_to" = "1360-07-31", "flags_none" = ["世界：已渡过灾变"] }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "接手一轮搬送与照料"
+success = { "text" = "你把需要送出的食物挨次送达，回来的路上才吃自己的那一份。比起远方的消息，眼前能完成的事更让人疲惫。", "effects" = [{ "stats" = { "疲劳" = 8, "人性" = 2 }, "living_covered_days" = 1 }, { "region_state" = { "秩序" = -20, "供应" = -25, "污染" = 35, "战争" = 25 }, "set_flags" = ["世界：灾变地区：rasha"] }] }
+
+[[events.choices]]
+text = "放下往外跑的短工，等体力恢复"
+success = { "text" = "你退掉了付过部分费用的安排，在翡翠城的一角睡下。错过的收入已成定局，呼吸总算平稳了。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = -4, "人性" = -1 } }, { "region_state" = { "秩序" = -20, "供应" = -25, "污染" = 35, "战争" = 25 }, "set_flags" = ["世界：灾变地区：rasha"] }] }
+
+# 依据：第二部第1115—1129章灾变初期、庇护内继续生活与持续异变。地区影响数值为机制；各地无名居民的生活片段原著未载，不另编具体战役。区域单独条目，每局一次，同一区域的城市不重复叠加。 地区影响先于同日个人逃生结算，保证7月末初次入场者也承受当地灾变冲击。
+[[events]]
+id = "evt-world-era-apocalypse-00-area-forsaken"
+title = "黑暗中更近的危险"
+text = "这片土地原本就与灾难相伴，如今连短暂容身的地方也多了新的威胁。你重新整理食物与照明，试着让剩下的生活仍有可以辨认的次序。"
+category = "强制"
+locations = ["silver-city", "moon-city", "forsaken-land"]
+condition = { "date_from" = "1360-01-01", "date_to" = "1360-07-31", "flags_none" = ["世界：已渡过灾变"] }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "重新整理口粮和照明，协助近处的人"
+success = { "text" = "你把能用的东西放到伸手可及处，和同在遮蔽处的人吃完一餐。短暂的次序得以保住，身体却更加疲惫。", "effects" = [{ "stats" = { "疲劳" = 8, "人性" = 2 }, "living_covered_days" = 1 }, { "region_state" = { "秩序" = -20, "供应" = -25, "污染" = 35, "战争" = 25 }, "set_flags" = ["世界：灾变地区：forsaken"] }] }
+
+[[events.choices]]
+text = "放弃原定的外出，守着眼前的歇脚处"
+success = { "text" = "你舍下为外出筹备的一部分花费，把身体缩回遮蔽里。等再次睁眼时，腿脚恢复了些力气。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = -4, "人性" = -1 } }, { "region_state" = { "秩序" = -20, "供应" = -25, "污染" = 35, "战争" = 25 }, "set_flags" = ["世界：灾变地区：forsaken"] }] }
+
+# 依据：第二部第1115—1129章灾变初期、庇护内继续生活与持续异变。地区影响数值为机制；各地无名居民的生活片段原著未载，不另编具体战役。区域单独条目，每局一次，同一区域的城市不重复叠加。 地区影响先于同日个人逃生结算，保证7月末初次入场者也承受当地灾变冲击。
+[[events]]
+id = "evt-world-era-apocalypse-00-area-hornacis"
+title = "山中的片刻安稳"
+text = "山中的遮蔽只能容下眼前这一点休息。远处的变故让熟悉的消息断续起来，你得重新安排食物、休息与下一段路。"
+category = "强制"
+locations = ["nation-of-evernight"]
+condition = { "date_from" = "1360-01-01", "date_to" = "1360-07-31", "flags_none" = ["世界：已渡过灾变"] }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "分担眼前食物与用水的搬送"
+success = { "text" = "你把食物和水送到能容人的位置，换来今天的一餐。山里短暂的安稳得靠一趟趟奔走撑住。", "effects" = [{ "stats" = { "疲劳" = 8, "人性" = 2 }, "living_covered_days" = 1 }, { "region_state" = { "秩序" = -20, "供应" = -25, "污染" = 35, "战争" = 25 }, "set_flags" = ["世界：灾变地区：hornacis"] }] }
+
+[[events.choices]]
+text = "留在近处休息，取消原有安排"
+success = { "text" = "你把已经付出的筹备费用算作损失，暂时停下脚步。身边少了交谈，恢复体力却更加容易。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = -4, "人性" = -1 } }, { "region_state" = { "秩序" = -20, "供应" = -25, "污染" = 35, "战争" = 25 }, "set_flags" = ["世界：灾变地区：hornacis"] }] }
+
+# 依据：第二部第1157章：西大陆居民与环境纳入庇护；最终灾变为1360年7月末（The Apocalypse条目），窗口取7月25—31日。匿名角色并非留守源质的高位存在。
+[[events]]
+id = "evt-world-era-apocalypse-00-west"
+title = "西大陆的去处也在改变"
+text = "西大陆原本笼罩在自身屏障后的生活，如今也被灾变推向未知。你感到周围的景物与立足之处一同变化，身旁的人紧紧抓住彼此，等待这段变化结束。"
+category = "强制"
+locations = ["west-continent"]
+condition = { "date_from" = "1360-07-25", "date_to" = "1360-07-31", "flags_none" = ["世界：灾变中进入庇护", "世界：已渡过灾变"] }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "抓牢身边的人，守住可以辨认的日常"
+success = { "text" = "你们在恍惚中仍能互相回应，原本要失去的生活被一同带入庇护。你累得说不出话，手里却还握着另一个人的手。", "effects" = [{ "stats" = { "生命" = -12, "疲劳" = 18, "人性" = 3 }, "set_flags" = ["世界：灾变中进入庇护"], "region_state" = { "供应" = -20, "秩序" = -15, "战争" = 30, "污染" = 25 } }], "next_event" = "evt-world-era-apocalypse-05-resume" }
+check = { "main" = "意志", "difficulty" = 40 }
+failure = { "text" = "你在变化中失去对自身的把握，惊恐与陌生的冲动碾碎了剩余意识。被带入庇护的生活里，再也没有醒来的你。", "effects" = [{ "death" = "西大陆纳入庇护的灾变阶段中死亡", "ending" = "ending-apocalypse" }] }
+risk = "你几次听不懂自己的呼喊，脚下的触感也在改变。"
+lethal = true
+
+[[events.choices]]
+text = "先扶稳自己，跟着周围人的动向寻找安定处"
+success = { "text" = "你从跌倒的人群里爬起来，在重新稳定的景物中找到能坐下的位置。别人的呼喊还在，至少你仍能分辨自己的名字。", "effects" = [{ "stats" = { "生命" = -18, "疲劳" = 20 }, "set_flags" = ["世界：灾变中进入庇护"], "region_state" = { "供应" = -20, "秩序" = -15, "战争" = 30, "污染" = 25 } }], "next_event" = "evt-world-era-apocalypse-05-resume" }
+check = { "main" = "察觉", "difficulty" = 60 }
+failure = { "text" = "你追着错乱的感知跑向人群之外，随后再也辨不清身体和周围的边界。", "effects" = [{ "death" = "灾变中失散并遭不可逆侵蚀", "ending" = "ending-apocalypse" }] }
+risk = "周围的人影一度重叠，远近变得难以判断。"
+lethal = true
+
+# 依据：第二部第1148—1177章最终灾变，第1162章地球毁坏、庇护转移至宇宙边缘行星；https://lordofthemysteries.fandom.com/wiki/The_Apocalypse 记1360年7月底，窗口取7月25—31日。庇护区居民多不知大陆已毁（Protected Zones条目）：随人群留下的常规应对失败为重伤与侵蚀，维系他人的选项失败才致死；凡人只感知转移中的变化，不向其讲解宇宙战况。
+[[events]]
+id = "evt-world-era-apocalypse-20-final"
+title = "熟悉的世界再次摇动"
+text = "你以为已经能够维持的生活，又一次被无法理解的变化打断。景物仿佛隔着梦在摇动，人们本能地抓住能认出的彼此；维系生命的庇护正在经历更大的危机。"
+category = "强制"
+locations = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city", "silver-city", "moon-city", "forsaken-land", "west-continent", "nation-of-evernight", "trier-underground", "trier-fourth-epoch", "samaritan-spring"]
+condition = { "date_from" = "1360-07-25", "date_to" = "1360-07-31", "flags_all" = ["世界：灾变中进入庇护"], "flags_none" = ["世界：已渡过灾变", "世界：灾变中随庇护转移"] }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "放弃散落的物资，跟着仍有回应的人留在一起"
+success = { "text" = "你把行囊留在脚边，不再追逐不断变化的远处。震荡过去后，你还在熟悉的人群中；外面的天地已经离曾经生活的地方无比遥远。", "effects" = [{ "stats" = { "生命" = -12, "疲劳" = 18, "现金" = -72 }, "set_flags" = ["世界：灾变中随庇护转移"] }], "next_event" = "evt-world-era-apocalypse-30-siege" }
+check = { "main" = "意志", "difficulty" = 60 }
+failure = { "text" = "震荡打乱了方向，紧跟的人影在眼前消失。你摸索着撞上看不见的边界，皮肤下有东西随那阵摇动一起翻涌；等有人把你拖回人群，你的手臂上留下了怎么也褪不掉的异样纹路。", "effects" = [{ "stats" = { "生命" = -40, "疲劳" = 25, "现金" = -72, "失控负荷" = 14 }, "pollution" = { "灾变侵蚀" = 10 }, "set_flags" = ["世界：灾变中随庇护转移"] }], "next_event" = "evt-world-era-apocalypse-30-siege" }
+risk = "远处的路一会儿清楚，一会儿像被整个抹去。"
+lethal = true
+
+[[events.choices]]
+text = "帮身旁的人维持联系，逐一呼唤他们的名字"
+success = { "text" = "你喊到喉咙发痛，终于听见一个个回应。庇护经历了难以理解的转移，你们仍能抓住共同活过的痕迹。", "effects" = [{ "stats" = { "生命" = -18, "疲劳" = 20, "人性" = 4 }, "set_flags" = ["世界：灾变中随庇护转移"] }], "next_event" = "evt-world-era-apocalypse-30-siege" }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 80 }
+failure = { "text" = "你的呼喊被更大的震动撕散，自己的名字也从脑中脱落。最后还试图伸出的手停在了半空。", "effects" = [{ "death" = "最终灾变中维系同伴时遭致命侵蚀", "ending" = "ending-apocalypse" }] }
+risk = "回应正在断开，近处的人也开始听不懂你的声音。"
+lethal = true
+facts = [{ "tags" = ["安抚", "确认自我"], "cluster" = "world-apocalypse-transfer", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+
+# 依据：第二部第1163、1168章转移后的庇护防卫，魔术师与达博麦奇在庇护外加设双重屏障；庇护内居民仍可能突然异变（Protected Zones条目）。守住容身处失败为重伤与侵蚀，贴身照料异变者失败才致死。玩家只承担匿名生存与照料，不顶替天使或西大陆修行者的原著战斗。由上一阶段success.next_event直接衔接。
+[[events]]
+id = "evt-world-era-apocalypse-30-siege"
+title = "庇护外的动静"
+text = "外面的动静一阵比一阵沉重。有人离开去面对那场战斗，留下的人挤在仍能维持生活的地方，等下一次震动到来。你能做的事仍然具体：支撑自己，或替身边的人分担。"
+category = "链"
+locations = []
+condition = { "date_from" = "1360-07-25", "date_to" = "1360-07-31", "flags_all" = ["世界：灾变中随庇护转移"], "flags_none" = ["世界：已渡过灾变"] }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "守住容身处，分配体力熬过这一轮"
+success = { "text" = "你把每一次惊慌压回能够做的事上，撑过了最难熬的一段。外面的动静终于稀疏下来，你仍能站起来辨认周围的人。", "effects" = [{ "stats" = { "生命" = -10, "疲劳" = 15 }, "set_flags" = ["世界：灾变中熬过围攻"] }], "next_event" = "evt-world-era-apocalypse-40-return" }
+check = { "main" = "意志", "difficulty" = 40 }
+failure = { "text" = "等待中袭来的变化侵入了你的身体。你握紧的手渐渐变得陌生，指甲一片片发黑；你咬着牙把那股冲动按回去，直到外面终于安静，整个人已经虚脱在地上。", "effects" = [{ "stats" = { "生命" = -35, "疲劳" = 22, "失控负荷" = 14 }, "pollution" = { "灾变侵蚀" = 10 }, "set_flags" = ["世界：灾变中熬过围攻"] }], "next_event" = "evt-world-era-apocalypse-40-return" }
+risk = "近处有人突然开始变形，接应的人手已经忙不过来。"
+lethal = true
+
+[[events.choices]]
+text = "在拥挤处照料已经撑不住的人"
+success = { "text" = "你把水递到他们嘴边，一次次叫醒意识模糊的人。等外面的动静缓下来，你累得跪倒在地，却仍听见他们回应你。", "effects" = [{ "stats" = { "生命" = -15, "疲劳" = 20, "人性" = 5 }, "set_flags" = ["世界：灾变中熬过围攻"] }], "next_event" = "evt-world-era-apocalypse-40-return" }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 60 }
+failure = { "text" = "你照料的人突然在怀里异化。那股侵蚀顺着接触灌入身体，你没能再从人群中退开。", "effects" = [{ "death" = "庇护围攻阶段照料他人时遭致命污染", "ending" = "ending-apocalypse" }] }
+risk = "伤者皮肤下有不正常的起伏，声音也在不断改变。"
+lethal = true
+facts = [{ "tags" = ["守护"], "cluster" = "world-apocalypse-siege", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+
+# 依据：第二部第1176章地球复原、居民返回；第1177章后续。只发放里程碑，不立即ending-survived，留待人生收束时结算。next_event连续呈现原著有序阶段，不为每一阶段杜撰具体日期。
+[[events]]
+id = "evt-world-era-apocalypse-40-return"
+title = "还能够继续的人生"
+text = "剧烈的变故终于过去，熟悉的天地重新安稳下来。你能再次走进有人准备食物的地方，听见人们叫出活下来者的名字。这场灾难没有抹去你的往后。"
+category = "链"
+locations = []
+condition = { "date_from" = "1360-07-25", "date_to" = "1360-07-31", "flags_all" = ["世界：灾变中进入庇护", "世界：灾变中随庇护转移", "世界：灾变中熬过围攻"], "flags_none" = ["世界：已渡过灾变"] }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "和活下来的人一起收拾住处"
+success = { "text" = "你把桌椅扶正，给每一个还在的人腾出位置。等第一顿饭重新摆好，你终于明白：自己确实走过了那场灾变。", "effects" = [{ "stats" = { "疲劳" = 5, "人性" = 5 }, "credentials" = ["里程碑：渡过灾变"], "set_flags" = ["世界：已渡过灾变"] }, { "region_state" = { "战争" = -25, "污染" = -20, "秩序" = 20, "供应" = 20 } }] }
+requires = { "flags_all" = ["世界：灾变中进入庇护", "世界：灾变中随庇护转移", "世界：灾变中熬过围攻"] }
+facts = [{ "tags" = ["确认自我"], "cluster" = "world-apocalypse-survived", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+
+[[events.choices]]
+text = "先睡一觉，把以后留给醒来的自己"
+success = { "text" = "你靠在能容身的地方睡去，再醒来时，日常的声音仍在。你已经渡过灾变，接下来还有一生没有走完。", "effects" = [{ "stats" = { "疲劳" = -12, "人性" = 2 }, "credentials" = ["里程碑：渡过灾变"], "set_flags" = ["世界：已渡过灾变"] }, { "region_state" = { "战争" = -25, "污染" = -20, "秩序" = 20, "供应" = 20 } }] }
+requires = { "flags_all" = ["世界：灾变中进入庇护", "世界：灾变中随庇护转移", "世界：灾变中熬过围攻"] }
+
+# 依据：设计第十一篇灾变后西大陆自由往来；第二部第1176—1177章后续。最终灾变月级窗口结束后的生活取样，不宣称通路具体在8月1日开放。
+[[events]]
+id = "evt-world-era-after-west"
+title = "屏障之后的往来"
+text = "灾变后，西大陆与外界的往来终于有了新的可能。旅人带来关于另一侧生活的消息，你既可以花时间核对道路，也可以先把眼前的家安顿好。"
+category = "时代"
+locations = ["moon-city", "west-continent", "bayam", "trier"]
+condition = { "date_from" = "1360-08-01", "date_to" = "1360-12-31" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "向来往的人核对去向与沿途补给"
+success = { "text" = "你花了很久才分清一段能说得清楚的路线。曾经被屏障隔断的世界，开始变成需要亲自走过的道路。", "effects" = [{ "stats" = { "疲劳" = 5 }, "clues" = ["灾变后：西大陆可自由往来"] }] }
+
+[[events.choices]]
+text = "先帮熟悉的人安顿灾后的日常"
+success = { "text" = "你把空出的时间花在修补、搬运和照料上。远方的路已经在那里，眼前的人也值得你留下这一阵。", "effects" = [{ "stats" = { "疲劳" = 6, "人性" = 3 } }] }
+
+# 依据：第二部第1115—1177章灾变顺序；此条是时间分流，前期进入庇护后继续过日子，7月25日起进入者立刻衔接最终阶段，避免月末触发留下断链。
+[[events]]
+id = "evt-world-era-apocalypse-05-resume"
+title = "变化之后的脚下"
+text = "你仍能听见自己的呼吸，身边也还留着可以认出的事物。接下来的动向将决定你是暂时恢复生活，还是继续面对尚未停下的剧变。"
+category = "链"
+locations = []
+condition = { "date_from" = "1360-01-01", "date_to" = "1360-07-31" }
+weight = 30
+cooldown_days = 30
+max_times = 1
+
+[[events.choices]]
+text = "先在能够维持生活的地方安顿"
+success = { "text" = "你把食物、水与休息重新排进一天之中。平静来得艰难，身边活着的人让你愿意继续过下去。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+requires = { "date_to" = "1360-07-24" }
+
+[[events.choices]]
+text = "跟上仍在发生的变化，守着身旁的人"
+success = { "text" = "你还来不及休息，更剧烈的动摇就已经传来。你抓住能认出的身影，准备熬过下一段。", "effects" = [{  }], "next_event" = "evt-world-era-apocalypse-20-final" }
+requires = { "date_from" = "1360-07-25" }

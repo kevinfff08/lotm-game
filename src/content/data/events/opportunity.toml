@@ -1,0 +1,464 @@
+# 通用与地方机遇：以world/locations.toml中的职业、港口、学术及城乡生活为背景。
+# 受雇、交易、委托和失败后果为无名角色的玩法情境，不冒充原著具名剧情。
+# 主要选项向凡人开放；夜间异常委托另有非凡者的经验选项，不凭序列直接授予未知能力。
+# 白银城同行发生在1352年2月18日迁移完成前；科尔杜工作发生在毁村前；现金单位为便士。
+
+[[events]]
+id = "evt-world-opportunity-copy"
+title = "临时抄写的空缺"
+text = "一份急着誊清的账目摊在桌上，报酬按完成的份数算。雇主把小数点和人名圈了出来，错一处便得整页重抄。"
+category = "机遇"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"], "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 16
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "花半天接下整份抄写"
+success = { "text" = "你核对完最后一行，拿到了说好的工钱。墨水沾到袖口，半天的专注让眼睛发酸。", "effects" = [{ "stats" = { "现金" = 32, "疲劳" = 5 } }] }
+check = { "main" = "学识", "difficulty" = 40 }
+failure = { "text" = "你抄错了一栏，只能用剩余时间重写。雇主收下能用的部分，支付了零散工钱。", "effects" = [{ "stats" = { "现金" = 6, "疲劳" = 8 } }] }
+risk = "账页上几处小数点与墨渍挤在一起，雇主反复指着它们。"
+
+[[events.choices]]
+text = "只接不急的零散抄件"
+success = { "text" = "你抄了几张短笺，收入较少，下午还留有余力。", "effects" = [{ "stats" = { "现金" = 10, "疲劳" = 2 } }] }
+
+[[events]]
+id = "evt-world-opportunity-repair"
+title = "修理活的分成"
+text = "一名修理工忙不过来，愿意把简单的清洁和装配交给你。碰坏顾客的东西要赔钱，拆下的零件已经摆满桌面。"
+category = "机遇"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"], "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 16
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "接下需要重新装配的部分"
+success = { "text" = "你试了几次，把卡住的部件装回原位。修理工验过后分给你工钱。", "effects" = [{ "stats" = { "现金" = 48, "疲劳" = 5 } }] }
+check = { "main" = "身手", "difficulty" = 40 }
+failure = { "text" = "一枚小零件从手中弹飞，装配又得从头开始。你的工钱抵了赔偿，还要补上一笔。", "effects" = [{ "stats" = { "现金" = -24, "疲劳" = 6 } }] }
+risk = "桌边的零件一碰就滚，顾客已经催过两次。"
+
+[[events.choices]]
+text = "替他清洁外壳与工具"
+success = { "text" = "你做完无需拆卸的杂活，带着一点油污和小额工钱离开。", "effects" = [{ "stats" = { "现金" = 12, "疲劳" = 2 } }] }
+
+[[events]]
+id = "evt-world-opportunity-lesson"
+title = "一次旁听的机会"
+text = "授课者肯让你旁听一节基础算术课，也愿意付钱请人维持教室整洁。课本上的题目恰好能用来核对自己的日常开销。"
+category = "机遇"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"], "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 16
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "认真听课，做完课后的练习"
+success = { "text" = "你把错算的几笔开销找了出来，对账时终于知道问题出在哪一行。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 1 }, "clues" = ["生活：用算术核对日常账目"] }] }
+check = { "main" = "学识", "difficulty" = 20 }
+failure = { "text" = "你跟不上后半堂，只好留下重做题目。天色暗了，原本能做的零工也错过了。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+risk = "后半张练习页已经列出一串你还不熟悉的算式。"
+
+[[events.choices]]
+text = "打扫教室换取工钱"
+success = { "text" = "你把座位与地板收拾干净，课堂里讲什么只听了零星几句。", "effects" = [{ "stats" = { "现金" = 10, "疲劳" = 2 } }] }
+
+[[events]]
+id = "evt-world-opportunity-bargain"
+title = "一批急售的旧衣"
+text = "摊主急着脱手旧衣，几件外套的衬里看起来还结实。你可以付钱挑一包再转卖，也可以替他搬运。"
+category = "机遇"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"], "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 16
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "付二十四便士，挑选一包转卖"
+success = { "text" = "你挑出了还能穿的衣服，花一下午找到买主。扣除本钱，这趟买卖确实有赚头。", "effects" = [{ "stats" = { "现金" = 60, "疲劳" = 5 } }] }
+check = { "main" = "察觉", "difficulty" = 40 }
+failure = { "text" = "你看漏了内侧的霉斑，买主只肯按废布付钱。那包衣服最后几乎连路费都没挣回来。", "effects" = [{ "stats" = { "现金" = 6, "疲劳" = 5 } }] }
+risk = "外套折起的内侧透着潮味。"
+cost = { "cash" = 24 }
+
+[[events.choices]]
+text = "只搬运，不垫本钱"
+success = { "text" = "你把包袱送到指定的位置，收了当场结清的搬运费。", "effects" = [{ "stats" = { "现金" = 8, "疲劳" = 3 } }] }
+
+[[events]]
+id = "evt-world-opportunity-witness"
+title = "付钱寻找的目击者"
+text = "一名普通商人丢了货，拿出一小笔钱请人回忆交货当天的情况。你恰好路过，记得一辆车停留的位置。"
+category = "机遇"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"], "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 16
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "花时间核对自己的记忆"
+success = { "text" = "你找到另一名在场者，确认了车辆离开的方向。商人按约付了报酬，继续寻找货物。", "effects" = [{ "stats" = { "现金" = 30, "疲劳" = 3 } }] }
+check = { "main" = "察觉", "difficulty" = 40 }
+failure = { "text" = "你把相邻两天的经历混在了一起。商人白跑一趟，你也赔进去一下午，没拿到报酬。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+risk = "商人追问是哪一天时，你脑中浮起了两段相似的记忆。"
+
+[[events.choices]]
+text = "只说自己确定看见的一点"
+success = { "text" = "你把车辆原来停在哪里说清，得到一声道谢，余下的事留给当事人继续追问。", "effects" = [{ "stats" = { "人性" = 1 } }] }
+
+[[events]]
+id = "evt-world-opportunity-neighbor"
+title = "邻居的介绍"
+text = "邻居问你愿不愿意接手一份临时活。他愿意介绍，但对方习惯把价钱压到最后才说。"
+category = "机遇"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"], "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 16
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "陪邻居见雇主，把价钱谈定"
+success = { "text" = "你提出具体的工时与报酬，对方最终接受。干完这一趟，你拿到工钱，也保住了邻居的面子。", "effects" = [{ "stats" = { "现金" = 42, "疲劳" = 5, "人性" = 1 } }] }
+check = { "main" = "交涉", "difficulty" = 40 }
+failure = { "text" = "对方临时缩减报酬，你争了半天也没拿回差额。邻居夹在中间，送你出来时两人都很尴尬。", "effects" = [{ "stats" = { "现金" = 8, "疲劳" = 5, "人性" = -1 } }] }
+risk = "雇主始终把写着工价的纸压在手边。"
+
+[[events.choices]]
+text = "谢过介绍，替邻居办一件短差"
+success = { "text" = "你没有接那份费口舌的活，帮邻居跑了个来回。关系更熟了，口袋里却没多出钱。", "effects" = [{ "stats" = { "疲劳" = 2, "人性" = 2 } }] }
+
+[[events]]
+id = "evt-world-opportunity-tingen"
+title = "大学里的临时目录"
+text = "廷根的一间大学藏书室需要核对旧目录。管理人员把一叠借阅记录交给你，提醒你结算前还要抽查。"
+category = "机遇"
+locations = ["tingen"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 16
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "核对整批书目"
+success = { "text" = "你从几处相似书名里找出错位，交回一份清楚的目录。报酬足够抵掉几顿饭钱。", "effects" = [{ "stats" = { "现金" = 36, "疲劳" = 4 } }] }
+check = { "main" = "学识", "difficulty" = 40 }
+failure = { "text" = "借阅记录里的缩写让你看错了书名。目录被退回重做，你只赶上结算一小部分。", "effects" = [{ "stats" = { "现金" = 6, "疲劳" = 7 } }] }
+risk = "借阅记录上几种相似的缩写混用在一起。"
+
+[[events.choices]]
+text = "替他们整理归还的普通书籍"
+success = { "text" = "你搬完几摞书，拿了较少的工钱。", "effects" = [{ "stats" = { "现金" = 12, "疲劳" = 3 } }] }
+
+[[events]]
+id = "evt-world-opportunity-backlund"
+title = "东区的搬家生意"
+text = "东区的一户人家搬离拥挤的房间，楼梯上堆着旧家具。整件搬下去值一笔钱，拆开则只能按搬运次数算。"
+category = "机遇"
+locations = ["backlund"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 16
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "与人合力搬下整件家具"
+success = { "text" = "你们在每处转角停稳换手，最终把家具送到车旁。胳膊酸痛，报酬也确实更多。", "effects" = [{ "stats" = { "现金" = 44, "疲劳" = 6 } }] }
+check = { "main" = "体魄", "difficulty" = 40 }
+failure = { "text" = "转角处有人先松了手，家具撞上你的肩膀。赔偿从工钱中扣去，你带着淤青收场。", "effects" = [{ "stats" = { "生命" = -8, "疲劳" = 7, "现金" = 4 } }] }
+risk = "楼梯转角狭窄，前面那人的手臂已经发抖。"
+
+[[events.choices]]
+text = "接拆开的轻件，来回多走几趟"
+success = { "text" = "你一趟趟搬完轻件，时间花得久，挣得也少。", "effects" = [{ "stats" = { "现金" = 16, "疲劳" = 5 } }] }
+
+[[events]]
+id = "evt-world-opportunity-cargo"
+title = "船期前的急工"
+text = "离船期只剩一段时间，码头还缺人核对货号。有人愿意多付工钱，让你一边搬运一边把货物按舱位分开。"
+category = "机遇"
+locations = ["pritz-harbor", "damir"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 16
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "接下核对与搬运两份活"
+success = { "text" = "你按货号排好次序，在最后一声催促前清空了堆放处。", "effects" = [{ "stats" = { "现金" = 54, "疲劳" = 7 } }] }
+check = { "main" = "察觉", "difficulty" = 40 }
+failure = { "text" = "你把两件货物送错位置，被叫回来重新搬。额外报酬泡了汤，身体也被拖得更疲惫。", "effects" = [{ "stats" = { "现金" = 12, "疲劳" = 10 } }] }
+risk = "两批货的标记颜色很接近，船员又在不停催促。"
+
+[[events.choices]]
+text = "只搬已经核对过的货"
+success = { "text" = "你跟着指定的顺序搬运，拿到普通工钱。", "effects" = [{ "stats" = { "现金" = 20, "疲劳" = 5 } }] }
+
+[[events]]
+id = "evt-world-opportunity-island"
+title = "赶集的语言差异"
+text = "岛上的集市里，外来的买主与本地卖主说不到一起。两边都急着成交，愿意给能把数量和价钱说清的人一点酬劳。"
+category = "机遇"
+locations = ["bayam", "oravi-island"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 16
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "替双方逐项核对货物与价钱"
+success = { "text" = "你用能听懂的词和手势说清了每一项。货物成交，两边把酬劳交到你手里。", "effects" = [{ "stats" = { "现金" = 30, "疲劳" = 3, "人性" = 1 } }] }
+check = { "main" = "交涉", "difficulty" = 40 }
+failure = { "text" = "你误会了计数方式，两边争吵起来。交易告吹，你被夹在中间解释了很久。", "effects" = [{ "stats" = { "疲劳" = 6, "人性" = -1 } }] }
+risk = "双方比出的数量手势相同，说出的单位却各不一样。"
+
+[[events.choices]]
+text = "帮忙摆好货物后离开"
+success = { "text" = "你挣了一点摆摊的工钱，没赶上随后成交的分成。", "effects" = [{ "stats" = { "现金" = 8, "疲劳" = 2 } }] }
+
+[[events]]
+id = "evt-world-opportunity-south"
+title = "货物上的两套标记"
+text = "南大陆的货栈收到一批混着两套计量标记的货物。雇主愿意付钱请你厘清数量，仓库外已经有人等着提货。"
+category = "机遇"
+locations = ["south-continent"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 16
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "对照实物重新清点"
+success = { "text" = "你把每种计量都换算清楚，指出账面少算的一部分。雇主付钱让你把结果留在账本上。", "effects" = [{ "stats" = { "现金" = 40, "疲劳" = 5 } }] }
+check = { "main" = "学识", "difficulty" = 40 }
+failure = { "text" = "你套错了换算方式，差额在复查时才被发现。雇主拒付酬劳，你白忙了一场。", "effects" = [{ "stats" = { "疲劳" = 7 } }] }
+risk = "货箱上的计量符号被涂改过，账页却仍用旧记号。"
+
+[[events.choices]]
+text = "搬运已经点清的一批"
+success = { "text" = "你避开账目的争执，挣到搬运的工钱。", "effects" = [{ "stats" = { "现金" = 18, "疲劳" = 4 } }] }
+
+[[events]]
+id = "evt-world-opportunity-trier"
+title = "临时缺人的后台"
+text = "特里尔一场演出的后台急缺帮手。服装、道具与出场顺序混在一起，负责人指着空位问你能否顶上一晚。"
+category = "机遇"
+locations = ["trier"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 16
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "承担换场时的传递与调度"
+success = { "text" = "你记住每个出场顺序，把所需的东西送到正确的人手里。散场后领到了一晚的报酬。", "effects" = [{ "stats" = { "现金" = 40, "疲劳" = 5 } }] }
+check = { "main" = "察觉", "difficulty" = 40 }
+failure = { "text" = "你在最忙的时候送错了服装，演员只得临时换装。报酬被扣去大半，你忙到观众散尽才收工。", "effects" = [{ "stats" = { "现金" = 8, "疲劳" = 8 } }] }
+risk = "上一场还没结束，下一场的人已经拿着服装挤到你身边。"
+
+[[events.choices]]
+text = "只帮演出结束后的清扫"
+success = { "text" = "你等到散场才开始干活，工钱少些，事情也简单得多。", "effects" = [{ "stats" = { "现金" = 12, "疲劳" = 3 } }] }
+
+[[events]]
+id = "evt-world-opportunity-lenburg"
+title = "外地来信"
+text = "伦堡的一名学者收到外地来信，请人核对译文中的日常词义。你读过类似文字，可以试着挣这份钱。"
+category = "机遇"
+locations = ["lenburg"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 16
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "接下译文的核对"
+success = { "text" = "你把几个生硬的句子改得准确清楚。学者付清报酬，还认真听取了你的解释。", "effects" = [{ "stats" = { "现金" = 42, "疲劳" = 4 } }] }
+check = { "main" = "学识", "difficulty" = 60 }
+failure = { "text" = "你把一个近似的词当成了同义词，整段意思因此变了。复查后，报酬与这次合作一起落空。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+risk = "来信折痕正好压住几个相似的字母。"
+
+[[events.choices]]
+text = "替他把信件与资料按顺序装订"
+success = { "text" = "你做完装订，把文字留给他自己斟酌。", "effects" = [{ "stats" = { "现金" = 10, "疲劳" = 2 } }] }
+
+[[events]]
+id = "evt-world-opportunity-feyna"
+title = "诊所忙碌的一天"
+text = "费内波特的诊所需要人准备清水、清理床铺，也有人愿意额外付钱请你守着行动不便的家属。"
+category = "机遇"
+locations = ["feynapotter"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 16
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "照看病人直到换班"
+success = { "text" = "你按医护交代的时间递水、扶人，把变化及时告知。家属接班时付了约定的照料费。", "effects" = [{ "stats" = { "现金" = 34, "疲劳" = 6, "人性" = 2 } }] }
+check = { "main" = "意志", "difficulty" = 40 }
+failure = { "text" = "连续的忙碌让你漏掉了病人的呼叫。医护赶来接手，你的报酬被扣掉，疲惫和愧疚一起涌来。", "effects" = [{ "stats" = { "疲劳" = 9, "人性" = -1 } }] }
+risk = "病人需要反复起身，轮班的人已经困得睁不开眼。"
+
+[[events.choices]]
+text = "做清洗与搬送的杂活"
+success = { "text" = "你把干净的东西送进来，再把脏物带出去。工钱不高，每一趟都有明确的用处。", "effects" = [{ "stats" = { "现金" = 14, "疲劳" = 3 } }] }
+
+[[events]]
+id = "evt-world-opportunity-feysac"
+title = "寒天里的一批货"
+text = "费萨克的货商要在天气更坏前整理一批厚衣与燃料。临时领工缺人，肯把一份更高的报酬交给能组织卸货的人。"
+category = "机遇"
+locations = ["feysac", "saint-millom"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }] }
+weight = 16
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "协调卸货顺序，自己也搭把手"
+success = { "text" = "你把最怕受潮的货先送入屋内，人手没有堵在入口。货商当场付清工钱。", "effects" = [{ "stats" = { "现金" = 44, "疲劳" = 6 } }] }
+check = { "main" = "交涉", "difficulty" = 40 }
+failure = { "text" = "人们都挤着搬轻货，重物堵在入口。你忙到天黑才理顺，额外的工钱也被扣了。", "effects" = [{ "stats" = { "现金" = 10, "疲劳" = 9 } }] }
+risk = "屋檐下的空位只够一排货，风里已经带上湿冷。"
+
+[[events.choices]]
+text = "只接自己搬得动的一份"
+success = { "text" = "你做完分到的活，拿着普通工钱去找暖和的地方。", "effects" = [{ "stats" = { "现金" = 18, "疲劳" = 4 } }] }
+
+[[events]]
+id = "evt-world-opportunity-isles"
+title = "岛上急需的补给"
+text = "转交来的补给比约定少了一批，收货的人急着核对清单。对方愿意付钱请你检查包装和缺项，也肯雇你搬运现有的货。"
+category = "机遇"
+locations = ["avalon", "rasha-emerald-city"]
+condition = { "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 16
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "逐件核查清单"
+success = { "text" = "你找出几处装在别箱里的货物，免掉了一场错误追责。酬劳在交货时结清。", "effects" = [{ "stats" = { "现金" = 36, "疲劳" = 4 } }] }
+check = { "main" = "察觉", "difficulty" = 40 }
+failure = { "text" = "你把一箱重复计入，缺货反而在最后才暴露。清单被退回，你忙到收工也没拿到钱。", "effects" = [{ "stats" = { "疲劳" = 7 } }] }
+risk = "箱上的标记与清单次序对不上，收货的人正催着签字。"
+
+[[events.choices]]
+text = "搬运已经点过的箱子"
+success = { "text" = "你挣下搬运费，把清单上的疑问留给交货双方。", "effects" = [{ "stats" = { "现金" = 14, "疲劳" = 4 } }] }
+
+[[events]]
+id = "evt-world-opportunity-cordu"
+title = "赶场前的帮手"
+text = "科尔杜有人准备带牲畜去交易，临走才发现少了一个帮手。对方愿意给你一笔钱，请你把牲畜赶到约好的集合处。"
+category = "机遇"
+locations = ["cordu"]
+condition = { "date_to" = "1358-04-08" }
+weight = 16
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "帮忙看住整群牲畜"
+success = { "text" = "你把想跑散的几只赶回队伍，赶在出发前交给了主人。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 5 } }] }
+check = { "main" = "察觉", "difficulty" = 40 }
+failure = { "text" = "牲畜在岔路口散开，你跑了好久才追回。约定的报酬被扣去大半。", "effects" = [{ "stats" = { "现金" = 4, "疲劳" = 8 } }] }
+risk = "几只牲畜一直往岔路口挤，牵引的绳子绷得很紧。"
+
+[[events.choices]]
+text = "只替他们装好路上所需"
+success = { "text" = "你把绳索与食物送上车，收下一点辛苦钱。", "effects" = [{ "stats" = { "现金" = 8, "疲劳" = 2 } }] }
+
+[[events]]
+id = "evt-world-opportunity-darkwork"
+title = "归队前的空位"
+text = "一队人即将回到有人照应的地方，愿意接纳你同行，条件是分担负重和看守。你身后的黑暗里，已经听不清来时的动静。"
+category = "机遇"
+locations = ["forsaken-land"]
+condition = { "date_to" = "1352-02-17" }
+weight = 12
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "承担负重，争取跟上队伍"
+success = { "text" = "你咬牙跟上了每一次换向，终于在有人守望的入口放下负重。", "effects" = [{ "stats" = { "疲劳" = 12 }, "travel_to" = "silver-city" }] }
+check = { "main" = "体魄", "difficulty" = 60 }
+failure = { "text" = "你的脚步慢下来，队伍的照明逐渐消失。一次跌落扭伤了脚踝，你拖着负重回到残墙边。", "effects" = [{ "stats" = { "生命" = -18, "疲劳" = 15 } }] }
+risk = "负重压得肩膀发麻，队伍不会在黑暗里久停。"
+
+[[events.choices]]
+text = "留下，给下一段路保存力气"
+success = { "text" = "你让他们带走全部货物，自己退回遮蔽处。有人同行的机会消失了，至少这次没有耗尽体力。", "effects" = [{ "stats" = { "疲劳" = -2 } }] }
+
+[[events]]
+id = "evt-world-opportunity-beyonder"
+title = "受伤者口中的异常"
+text = "一个被吓坏的人说，昨夜追逐他的影子与脚步不一致。他愿意出钱请你陪着重走那段路，天色正一点点暗下来。"
+category = "机遇"
+locations = []
+condition = { "locations" = ["tingen", "backlund", "pritz-harbor", "damir", "bayam", "south-continent", "trier", "lenburg", "feynapotter", "feysac", "saint-millom", "oravi-island", "cordu", "avalon", "rasha-emerald-city"], "none_of" = [{ "locations" = ["cordu"], "date_from" = "1358-04-09" }, { "locations" = ["silver-city", "moon-city"], "date_from" = "1352-02-18" }, { "locations" = ["avalon"], "date_from" = "1360-01-01" }] }
+weight = 12
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "白天核实足迹与出入口"
+success = { "text" = "你找出一段被人反复使用的逃走路线，把情况交给了求助者。报酬不多，却是实在的线索。", "effects" = [{ "stats" = { "现金" = 24, "疲劳" = 4 }, "clues" = ["街巷异常：被反复使用的逃离路线"] }] }
+check = { "main" = "察觉", "difficulty" = 40 }
+failure = { "text" = "翻墙时你被碎片划伤，旧足迹也被往来的人踩乱了。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 5 } }] }
+risk = "出口堆着碎片，留下的脚印已经被踩过。"
+
+[[events.choices]]
+text = "以非凡者的经验守候到夜里"
+success = { "text" = "你认出了异常出现前的征兆，在追逐开始前把求助者带离巷道。他付清重酬，你记住了异常活动的时段。", "effects" = [{ "stats" = { "现金" = 96, "疲劳" = 8 }, "clues" = ["街巷异常：夜间活动的时段"] }] }
+requires = { "beyonder" = true }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "脚步声从背后追进耳内。你带人跌撞着冲出巷子，眼前的影子仍迟了半拍才跟上身体。", "effects" = [{ "stats" = { "生命" = -20, "灵性" = -12, "失控负荷" = 10 }, "pollution" = { "异常残留" = 6 } }] }
+risk = "求助者说起那段路时，身旁的影子轻轻颤了一下。"
+
+[[events.choices]]
+text = "把求助者带到能接待报案的地方"
+success = { "text" = "你陪他把话说清，再独自离开。委托的报酬留给了接手调查的人。", "effects" = [{ "stats" = { "疲劳" = 2, "人性" = 1 } }] }
+
+[[events]]
+id = "evt-world-opportunity-request-board"
+title = "酒吧墙边的委托黑板"
+text = "冒险家聚集的港口酒吧墙边立着几块委托黑板，粉笔字写着护送、打听海盗下落、收购古怪物件。酒保擦着杯子说，揭下哪张纸条，就得自己担那张纸条的后果。"
+category = "机遇"
+locations = ["bayam", "oravi-island"]
+weight = 14
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "揭下护送商人去近岛的委托"
+success = { "text" = "两天的航程里你一直守在货舱口，夜里有小船靠近过一次，见甲板上有人持枪守着又调头离开。靠岸后商人数足了报酬。", "effects" = [{ "stats" = { "现金" = 90, "疲劳" = 10 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "第二夜小船贴了上来，几个带刀的人跳上甲板。你挨了一刀才把他们逼回海里，货被抢走一箱，商人只肯付一半报酬。", "effects" = [{ "stats" = { "现金" = 30, "生命" = -22, "疲劳" = 12 } }] }
+risk = "这张委托的报酬比同类高出一截，纸角还写着“近来航线不太平”。"
+
+[[events.choices]]
+text = "接打听消息的小委托，在码头问一圈"
+success = { "text" = "你请几个水手喝了酒，拼出一条海盗船近来出没的航段，委托人照价付钱。", "effects" = [{ "stats" = { "现金" = 30, "疲劳" = 4 }, "clues" = ["苏尼亚海：码头流传的海盗船出没航段"] }] }
+check = { "main" = "交涉", "difficulty" = 40 }
+failure = { "text" = "你问得太直，被一伙水手堵在巷口“劝告”了一番，请酒的钱也白花了。", "effects" = [{ "stats" = { "现金" = -10, "生命" = -6, "疲劳" = 5 } }] }
+risk = "被问到的人眼神总往门口那桌瞟。"
+
+[[events.choices]]
+text = "接下收购古怪物件的委托，替人验货转手"
+requires = { "beyonder" = true }
+success = { "text" = "卖主拿来的东西确实残留着灵性，你看准成色压了价，转手给委托人，中间人也记住了你懂行。", "effects" = [{ "stats" = { "现金" = 150, "灵性" = -6, "疲劳" = 5 }, "clues" = ["苏尼亚海：收购非凡材料的港口中间人"] }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "你没看出那块东西里藏着污染，拿在手里不久耳边就开始嗡鸣。委托人拒收，垫付的钱也要不回来。", "effects" = [{ "stats" = { "现金" = -40, "灵性" = -10, "失控负荷" = 8 }, "pollution" = { "异常残留" = 5 } }] }
+risk = "卖主用好几层油布裹着那件东西，始终不肯直接用手碰。"
+facts = [{ "tags" = ["鉴定"], "cluster" = "world-request-board", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
