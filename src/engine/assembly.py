@@ -12,6 +12,7 @@ from engine.ascension import AscensionJudge
 from engine.boons import BoonSystem
 from engine.calendar import Calendar
 from engine.checks import CheckResolver
+from engine.codex import CodexCollector
 from engine.conditions import ConditionEvaluator
 from engine.control import ControlSystem
 from engine.daycycle import DaySettler
@@ -58,6 +59,7 @@ class Engine:
     factions: FactionDesk
     travel: TravelPlanner
     endings: EndingJudge
+    codex: CodexCollector
     boons: BoonSystem
     ascension: AscensionJudge
 
@@ -117,6 +119,7 @@ class Engine:
             factions=FactionDesk(content, config, conditions, effects, control, market),
             travel=TravelPlanner(content, config, conditions),
             endings=EndingJudge(content, calendar, config),
+            codex=CodexCollector(content, config),
             boons=boons,
             ascension=ascension,
         )

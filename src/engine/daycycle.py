@@ -76,6 +76,7 @@ class DaySettler:
         """结算今天并推进到明天。"""
         summary = DaySummary()
         character = run.character
+        character.visited.add(character.location)
         if self.detached(character):
             character.cooldowns[DETACHED_KEY] = (
                 character.cooldowns.get(DETACHED_KEY, 0) + 1

@@ -53,7 +53,11 @@ class GameStore:
         )
 
     def record_life(
-        self, run: RunState, record: LifeRecord, perks: set[str]
+        self,
+        run: RunState,
+        record: LifeRecord,
+        perks: set[str],
+        codex: dict[str, dict[str, int]] | None = None,
     ) -> ArchiveState:
         """把结束的人生并入卷宗；练习人生不解锁新的传承资格。"""
         archive = self.archive()
@@ -65,6 +69,10 @@ class GameStore:
         )
         if not run.practice_run:
             archive.perks.update(perks)
+        for category, entries in (codex or {}).items():
+            known = archive.codex.setdefault(category, {})
+            for key, level in entries.items():
+                known[key] = max(known.get(key, 0), level)
         self._write(ARCHIVE_FILE, self._codec.dumps(archive))
         return archive
 
