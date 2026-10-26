@@ -12,13 +12,15 @@ from engine.genesis import LifeFactory, LifeSetup
 from engine.session import GameSession, Phase
 from foundation.typed_toml import TypedTomlReader
 from persistence.stores import GameStore
+from schemas.character_parts import Absorbed, FormulaStage
 from schemas.config import GameConfig
 from schemas.stats import Attribute
 from tests.fixtures import minimal_content
 from ui.app import LotmApp
 from ui.context import UiContext
 from ui.screens_detail import EndingScreen
-from ui.screens_main import MainScreen
+from ui.screens_ledger import LedgerScreen
+from ui.screens_main import LEDGERS, MainScreen
 from ui.screens_start import NewLifeScreen, TitleScreen
 
 CONFIG = Path(__file__).resolve().parent.parent / "configs" / "default.toml"
@@ -97,5 +99,34 @@ def test_death_shows_ending_and_archives_life(tmp_path: Path) -> None:
             assert isinstance(app.screen, EndingScreen)
             assert len(ctx.store.archive().lives) == 1
             assert not ctx.store.has_save()
+
+    asyncio.run(scenario())
+
+
+def test_ledger_screens_render(tmp_path: Path) -> None:
+    async def scenario() -> None:
+        app, ctx = _app(tmp_path)
+        async with app.run_test(size=SIZE) as pilot:
+            setup = LifeSetup(
+                name="艾琳",
+                background="clerk",
+                location="tingen",
+                age=24,
+                allocation={a: POINTS_EACH for a in Attribute},
+            )
+            run = LifeFactory(ctx.engine).create(setup)
+            run.character.pathway, run.character.sequence = "seer", 9
+            run.character.absorbed.append(Absorbed("seer", 9))
+            run.character.formulas["f8"] = FormulaStage.UNVERIFIED
+            app.push_screen(MainScreen(ctx, GameSession(ctx.engine, run)))
+            await pilot.pause()
+            main = _main(app)
+            for name in LEDGERS:
+                main.open_entry(name)
+                await pilot.pause()
+                assert isinstance(app.screen, LedgerScreen)
+                await pilot.press("escape")
+                await pilot.pause()
+                assert app.screen is main
 
     asyncio.run(scenario())
