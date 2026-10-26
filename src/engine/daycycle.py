@@ -1,5 +1,6 @@
 """日结：每天的生活、恢复、消化、失控、衰老与期限结算，并推进一天（设计第八篇）。"""
 
+import math
 from dataclasses import dataclass, field
 
 from content.library import ContentLibrary
@@ -140,10 +141,20 @@ class DaySettler:
                 load += cfg.zero_spirit_load
         if character.fatigue >= cfg.fatigue_load_threshold:
             load += cfg.fatigue_load
+        load += self._fused_load(character)
         self._effects.change_stat(character, Stat.LOAD, load)
         if context.relief is not None:
             self._control.relieve(run, context.relief)
         self._control.settle_floor(character)
+
+    def _fused_load(self, character: CharacterState) -> int:
+        """已融合源质每日附加负荷：每个本体的残留意志÷配置数，向上取整。"""
+        asc = self._config.ascension
+        return sum(
+            math.ceil(sefirah.will / asc.fused_will_divisor)
+            for sefirah in self._content.sefirot.values()
+            if f"{asc.sefirah_flag_prefix}{sefirah.id}" in character.flags
+        )
 
     def _aging(self, run: RunState, summary: DaySummary) -> None:
         character = run.character
