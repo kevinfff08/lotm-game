@@ -7,7 +7,15 @@ from textual.app import ComposeResult
 from textual.binding import BindingType
 from textual.containers import Horizontal, Vertical, VerticalScroll
 from textual.screen import Screen
-from textual.widgets import Button, Input, Label, OptionList, Select, Static
+from textual.widgets import (
+    Button,
+    Input,
+    Label,
+    OptionList,
+    Select,
+    SelectionList,
+    Static,
+)
 from textual.widgets.option_list import Option
 
 from engine.genesis import LifeFactory, LifeSetup
@@ -116,6 +124,24 @@ class NewLifeScreen(Screen[None]):
                 id="intent",
             )
             yield Input(placeholder="生活承诺，例如：照顾家人", id="commitment")
+            unlocked = [
+                content.perks[p]
+                for p in sorted(self._ctx.store.archive().perks)
+                if p in content.perks
+            ]
+            if unlocked:
+                world = self._ctx.engine.config.world
+                yield Static(
+                    f"传承优势：预算{world.legacy_budget}点，"
+                    f"最多{world.legacy_max_perks}项"
+                )
+                yield SelectionList[str](
+                    *[
+                        (f"{perk.name}（{perk.cost}点）：{perk.description}", perk.id)
+                        for perk in unlocked
+                    ],
+                    id="perks",
+                )
             yield Static(
                 f"六项属性：基础{cfg.attribute_base}，可追加{cfg.attribute_points}点"
             )
@@ -163,6 +189,8 @@ class NewLifeScreen(Screen[None]):
         city = self.query_one("#city", Select).value
         age_text = self.query_one("#age", Input).value
         start = self.query_one("#start", Select).value
+        chosen = self.query(SelectionList)
+        perks = tuple(chosen.first().selected) if chosen else ()
         setup = LifeSetup(
             name=self.query_one("#name", Input).value,
             background=background if isinstance(background, str) else "",
@@ -173,6 +201,7 @@ class NewLifeScreen(Screen[None]):
             commitment=self.query_one("#commitment", Input).value,
             seed=secrets.randbits(SEED_BITS),
             start_date=start if isinstance(start, str) else "",
+            perks=perks,
         )
         factory = LifeFactory(self._ctx.engine)
         problems = factory.problems(setup)

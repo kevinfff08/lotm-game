@@ -93,6 +93,13 @@ class WorldConfig:
     reserves_by_sequence: tuple[int, ...]
     legacy_budget: int
     legacy_max_perks: int
+    legacy_work_days: int
+    legacy_work_flag: str
+    legacy_estate_cash: int
+    legacy_estate_flag: str
+    legacy_rest_categories: tuple[str, ...]
+    legacy_rest_flag: str
+    legacy_faction_flags: dict[str, str]
     stop_min_sequence: int
     stop_min_years: int
     apotheosis_days: int

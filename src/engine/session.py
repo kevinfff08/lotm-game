@@ -7,6 +7,7 @@ from engine.assembly import Engine
 from engine.catalog import ActionCatalog, ActionId, ActionOption
 from engine.control import Relief
 from engine.daycycle import DEATH_INJURY, DayContext
+from engine.endings import WORK_DAYS_KEY
 from engine.market import Offer
 from engine.resolution import ChoiceOutcome, ChoiceView
 from schemas.character import LifeStatus
@@ -289,6 +290,9 @@ class GameSession:
         if action is ActionId.WORK and character.job is not None:
             pay = engine.content.jobs[character.job].daily_pay
             engine.effects.change_stat(character, Stat.CASH, pay)
+            character.training[WORK_DAYS_KEY] = (
+                character.training.get(WORK_DAYS_KEY, 0) + 1
+            )
             notes.append(f"工钱{pay}便士")
             event = engine.director.for_action(run, action.value)
             return notes, event.id if event else None
