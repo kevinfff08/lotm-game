@@ -1,3 +1,5 @@
+# 特殊因果依据：《诡秘之主》第921、933章；体内冥界可收纳和释放亡灵，恶灵可长期寄居。
+# 每日负荷12/40、人性0/1与污染1/2为本批遭遇的结算参数；受控囚徒与侵占身体的恶灵分别记录，压服可让恶灵退回囚笼，放出可一并解除。
 # 死神途径：原著事实依据为作者能力、配方、仪式三篇补充（各序列 sources）。
 # 实践、事件、检定、价格与项目耗时为玩法层；六十日真葬为原著时长。
 # 高阶材料旧持有者、具体交接地点及流程原著未载；搜寻情境采用不具名对象。
@@ -1995,7 +1997,7 @@ facts = [{ "tags" = ["播撒灾祸"], "cluster" = "死神·实践·5·1", "posit
 text = "囚住扑近的亡灵，守着体内冥界让众人先走"
 cost = { "spirituality" = 12 }
 risk = "放弃借门结束战斗，要承受正面攻击。"
-success = { "text" = "你把追击者唤来的亡灵收进眉心，承受囚徒撞击也维持着自己的意志。众人逃走后你带伤撤退，敌人仍在追索。", "effects" = [{ "stats" = { "生命" = -22, "疲劳" = 12 }, "heat" = 8 }] }
+success = { "text" = "你把追击者唤来的亡灵收进眉心，承受囚徒撞击也维持着自己的意志。众人逃走后你带伤撤退，敌人仍在追索。", "effects" = [{ "stats" = { "生命" = -22, "疲劳" = 12 }, "heat" = 8 }, { "add_seal" = { "id" = "death-inner-prison", "name" = "体内冥界的躁动亡灵", "leak_load" = 12, "leak_humanity" = 0, "pollution" = { "体内囚徒反噬" = 1 } }, "causality_note" = "将此次遇到的亡灵收进体内冥界，持续承担囚徒反噬，直至主动放出并完成转交。" }] }
 facts = [{ "tags" = ["放牧灵魂", "克制欲望"], "cluster" = "死神·实践·5·1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-5-心得2"] }]
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
 failure = { "text" = "囚徒在追击中撞开眉心缺口，你的手臂先向避难者挥去。你夺回身体时，追击者已经堵住另一条出口。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 280 }, "heat" = 12, "pollution" = { "体内囚徒反噬" = 10 } }] }
@@ -2007,23 +2009,23 @@ text = "体内冥界的囚徒同时敲击眉心，其中一只恶灵提出交易
 category = "实践"
 pathway = "death"
 sequence = 5
-condition = { "pathways" = ["death"], "sequence_at_most" = 5, "sequence_at_least" = 5 }
+condition = { "pathways" = ["death"], "sequence_at_most" = 5, "sequence_at_least" = 5, "seals_any" = ["death-inner-prison", "death-possessing-spirit"] }
 cooldown_days = 7
 
 [[events.choices]]
 text = "逐一压服躁动的亡灵，亲自守住体内囚笼"
 cost = { "spirituality" = 24 }
 risk = "囚徒可能在角力中夺取身体，精神反噬直达自我。"
-success = { "text" = "敲击声在命令中逐个止息，你感到每一个囚徒回到控制之下。眉心渗出冷汗，掌心仍能按自己的意志开合。", "effects" = [{ "stats" = { "失控负荷" = -80, "疲劳" = 10 } }] }
+success = { "text" = "敲击声在命令中逐个止息，你感到每一个囚徒回到控制之下。眉心渗出冷汗，掌心仍能按自己的意志开合。", "effects" = [{ "stats" = { "失控负荷" = -80, "疲劳" = 10 } }, { "add_seal" = { "id" = "death-inner-prison", "name" = "体内冥界的躁动亡灵", "leak_load" = 12, "leak_humanity" = 0, "pollution" = { "体内囚徒反噬" = 1 } }, "break_seals" = ["death-possessing-spirit"], "causality_note" = "压服侵占身体的恶灵，使其退回体内冥界，重新作为受控囚徒。" }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 70 }
-failure = { "text" = "恶灵借其他囚徒的躁动撕开缺口。你恢复意识时站在陌生街口，手上有血，附近已响起追捕的哨声。", "effects" = [{ "stats" = { "失控负荷" = 550, "灵性" = -25 }, "heat" = 30, "pollution" = { "恶灵侵占" = 15 } }] }
+failure = { "text" = "恶灵借其他囚徒的躁动撕开缺口。你恢复意识时站在陌生街口，手上有血，附近已响起追捕的哨声。", "effects" = [{ "stats" = { "失控负荷" = 550, "灵性" = -25 }, "heat" = 30, "pollution" = { "恶灵侵占" = 15 } }, { "add_seal" = { "id" = "death-possessing-spirit", "name" = "侵占身体的恶灵", "leak_load" = 40, "leak_humanity" = 1, "pollution" = { "恶灵侵占" = 2 } }, "causality_note" = "体内恶灵取得侵占身体的机会，留下持续的异质意识与侵蚀。" }] }
 facts = [{ "tags" = ["放牧灵魂", "克制欲望"], "cluster" = "死神·实践·5·2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-5-心得2"] }]
 
 [[events.choices]]
 text = "让恶灵借身体一夜，换取压服囚徒与高额收入"
 cost = {  }
 risk = "省下压服的灵性，身体会成为恶灵实施暴行的工具。"
-success = { "text" = "囚笼安静得异常，你醒来时身边堆着钱。被借走的一夜留下许多空白，身体开始期待下一次让出主导。", "effects" = [{ "stats" = { "现金" = 12000, "失控负荷" = 600, "沉溺" = 10, "人性" = -6 }, "heat" = 35, "pollution" = { "恶灵侵占" = 12 } }] }
+success = { "text" = "囚笼安静得异常，你醒来时身边堆着钱。被借走的一夜留下许多空白，身体开始期待下一次让出主导。", "effects" = [{ "stats" = { "现金" = 12000, "失控负荷" = 600, "沉溺" = 10, "人性" = -6 }, "heat" = 35, "pollution" = { "恶灵侵占" = 12 } }, { "add_seal" = { "id" = "death-possessing-spirit", "name" = "侵占身体的恶灵", "leak_load" = 40, "leak_humanity" = 1, "pollution" = { "恶灵侵占" = 2 } }, "causality_note" = "体内恶灵取得侵占身体的机会，留下持续的异质意识与侵蚀。" }] }
 facts = [{ "tags" = ["操纵心智", "破坏秩序"], "cluster" = "死神·实践·5·2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-5-违背2"] }]
 
 [[events.choices]]
@@ -2049,7 +2051,7 @@ cooldown_days = 7
 text = "将恶灵从宿主剥离，囚入眉心后的冥界"
 cost = { "spirituality" = 28 }
 risk = "剥离时可能反噬；失守会让宿主和你同时受害。"
-success = { "text" = "恶灵从病患口鼻涌出，在眉心处缩成挣扎的阴影。你稳住囚笼接下报酬，宿主终于恢复了自己的呼吸。", "effects" = [{ "stats" = { "现金" = 9600 }, "faction_trust" = { "faction-numinous" = 3 } }] }
+success = { "text" = "恶灵从病患口鼻涌出，在眉心处缩成挣扎的阴影。你稳住囚笼接下报酬，宿主终于恢复了自己的呼吸。", "effects" = [{ "stats" = { "现金" = 9600 }, "faction_trust" = { "faction-numinous" = 3 } }, { "add_seal" = { "id" = "death-inner-prison", "name" = "体内冥界的躁动亡灵", "leak_load" = 12, "leak_humanity" = 0, "pollution" = { "体内囚徒反噬" = 1 } }, "causality_note" = "将此次遇到的亡灵收进体内冥界，持续承担囚徒反噬，直至主动放出并完成转交。" }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 74 }
 failure = { "text" = "恶灵扯住宿主的灵向你猛撞。你被迫中断收容，病患再次昏迷，体内旧囚也趁机撞击囚笼。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 500 }, "pollution" = { "恶灵反噬" = 18 }, "faction_trust" = { "faction-numinous" = -8 } }] }
 facts = [{ "tags" = ["守护", "放牧灵魂"], "cluster" = "死神·实践·5·3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-5-心得1"] }]
@@ -2065,7 +2067,7 @@ facts = [{ "tags" = ["播撒灾祸", "操纵心智", "破坏秩序"], "cluster" 
 text = "出资请同道牵制宿主，收容恶灵并加固体内囚笼"
 cost = { "cash" = 9600, "spirituality" = 12 }
 risk = "花去全部佣金换取同道牵制，仍须亲自承受囚笼里的反噬。"
-success = { "text" = "同道替你挡住第一轮反扑，你将恶灵囚入体内，再逐道压住旧囚的骚动。佣金用于支付协助，囚笼的重量仍由自己承担。", "effects" = [{ "stats" = { "疲劳" = 12, "失控负荷" = 80 } }] }
+success = { "text" = "同道替你挡住第一轮反扑，你将恶灵囚入体内，再逐道压住旧囚的骚动。佣金用于支付协助，囚笼的重量仍由自己承担。", "effects" = [{ "stats" = { "疲劳" = 12, "失控负荷" = 80 } }, { "add_seal" = { "id" = "death-inner-prison", "name" = "体内冥界的躁动亡灵", "leak_load" = 12, "leak_humanity" = 0, "pollution" = { "体内囚徒反噬" = 1 } }, "causality_note" = "将此次遇到的亡灵收进体内冥界，持续承担囚徒反噬，直至主动放出并完成转交。" }] }
 facts = [{ "tags" = ["放牧灵魂", "克制欲望"], "cluster" = "死神·实践·5·3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-5-心得2"] }]
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 66 }
 failure = { "text" = "同道的牵制被恶灵冲散，你在强行收容时短暂失去意识。宿主倒地，体内旧囚同时冲向眉心。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 320 }, "pollution" = { "恶灵反噬" = 10 }, "faction_trust" = { "faction-numinous" = -5 } }] }
@@ -2812,12 +2814,22 @@ text = "以身体为囚笼收纳恶灵，再放出受控亡灵守住病床"
 risk = "囚徒会趁收容时反噬，身体可能短暂易主。"
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 72 }
 facts = [{ "tags" = ["放牧灵魂", "指挥"], "cluster" = "死神·能力施展·5·2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
-success = { "text" = "恶灵被压进眉心后的黑暗，受控亡灵随命令回到床边。你亲自感受囚笼里多出的一份重压。", "effects" = [{ "region_state" = { "秩序" = 4 }, "stats" = { "疲劳" = 14 } }] }
-failure = { "text" = "新囚撞散了旧囚的约束，你的手臂短暂地由另一个意志抬起。病床旁响起尖叫，身体重新回到掌握时已遍布伤口。", "effects" = [{ "stats" = { "生命" = -32, "失控负荷" = 500 }, "pollution" = { "支配反噬" = 15 }, "heat" = 25 }] }
+success = { "text" = "恶灵被压进眉心后的黑暗，受控亡灵随命令回到床边。你亲自感受囚笼里多出的一份重压。", "effects" = [{ "region_state" = { "秩序" = 4 }, "stats" = { "疲劳" = 14 } }, { "add_seal" = { "id" = "death-inner-prison", "name" = "体内冥界的躁动亡灵", "leak_load" = 12, "leak_humanity" = 0, "pollution" = { "体内囚徒反噬" = 1 } } }] }
+failure = { "text" = "新囚撞散了旧囚的约束，你的手臂短暂地由另一个意志抬起。病床旁响起尖叫，身体重新回到掌握时已遍布伤口。", "effects" = [{ "stats" = { "生命" = -32, "失控负荷" = 500 }, "pollution" = { "支配反噬" = 15 }, "heat" = 25 }, { "add_seal" = { "id" = "death-possessing-spirit", "name" = "侵占身体的恶灵", "leak_load" = 40, "leak_humanity" = 1, "pollution" = { "恶灵侵占" = 2 } } }] }
 
 [[events.choices]]
 text = "带病患离开房间，留下恶灵盘踞的住所"
 success = { "text" = "病患活着到了街上，恶灵占据的房间被封锁，你承担了临时安置费。", "effects" = [{ "stats" = { "现金" = -2400, "疲劳" = 12 }, "region_state" = { "秩序" = -3 } }] }
+
+# 第921、933章：看门人释放体内亡灵；由同道接收为本次不具名处置情境。
+[[events.choices]]
+text = "打开体内冥界，将躁动囚徒逐一放出，交给受雇同道接收"
+requires = { "abilities_any" = ["魂体容纳"], "seals_any" = ["death-inner-prison", "death-possessing-spirit"] }
+cost = { "spirituality" = 24, "cash" = 2400 }
+risk = "眉心里的敲击忽然安静下来，囚徒正等着牢门打开。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 74 }
+success = { "text" = "你守住眉心的出口，同道依次接走涌出的阴影。最后一只恶灵离体时，四肢重新只回应你的意志；失去的亡灵部众与接收费用，都成了这次解脱的代价。", "effects" = [{ "break_seals" = ["death-inner-prison", "death-possessing-spirit"], "causality_note" = "看门人主动放出此次收容或侵占身体的亡灵，交由同道接收；体内寄居结束，已经造成的污染仍留下痕迹。" }] }
+failure = { "text" = "恶灵贴着眉心折回，趁你分神抢动了手臂。同道被迫中断接收，你压回出口时已咬破舌尖，囚徒仍在体内。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 380 }, "pollution" = { "恶灵侵占" = 8 } }] }
 
 [[events]]
 id = "death-3-a2-use"

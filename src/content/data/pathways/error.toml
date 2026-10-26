@@ -550,6 +550,7 @@ limits = "衰老作用于存活时间，年龄增长的外观是寿命被窃取�
 spirituality_cost = 30
 cooldown_days = 2
 
+# 分身由辅变主接入替身：本体致死时消耗一具待命的序列二分身接替（作者2025-05-12能力帖；《诡秘之主》第1205章）。
 [[pathways.sequences.abilities]]
 id = "error-1-a3"
 name = "分身由辅变主"
@@ -2273,7 +2274,7 @@ sequence = 2
 [[events.choices]]
 text = "从关系内部接管身份，连同追债与旧怨一并接住"
 risk = "目标的眼神沉稳得不像常人，他的自我像一堵厚墙；门外还停着收债人的马车。"
-success = { "text" = "亲友叫出了你的新名字，财产开始流向你，债主也紧随其后。原主在人群中失去回应，你付清眼前的债，留下财富与一段沉重的死亡。", "effects" = [{ "clues" = ["错误：被窃身份尚未了结的仇怨"], "stats" = { "现金" = 9600, "失控负荷" = 450, "人性" = -12 } }], "facts" = [{ "tags" = ["窃取", "伪装"], "cluster" = "error-2-p1", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["深入身份关系"] }] }
+success = { "text" = "亲友叫出了你的新名字，财产开始流向你，债主也紧随其后。原主在人群中失去回应，你付清眼前的债，留下财富与一段沉重的死亡。", "effects" = [{ "clues" = ["错误：被窃身份尚未了结的仇怨"], "stats" = { "现金" = 9600, "失控负荷" = 450, "人性" = -12 } }, { "causality_note" = "窃取对象：富有的目标；接管亲友、财产、债务与仇怨，原主成为无运者。未约定返还。" }], "facts" = [{ "tags" = ["窃取", "伪装"], "cluster" = "error-2-p1", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["深入身份关系"] }] }
 failure = { "text" = "目标的高位自我认知顶了回来，两个名字同时在意识中发号施令。你失去财产并暴露在原主仇敌的视线里。", "effects" = [{ "pollution" = { "命运身份冲突" = 18 }, "stats" = { "生命" = -60, "失控负荷" = 2300 }, "heat" = 35 }] }
 check = { "main" = "意志", "sub" = "交涉", "difficulty" = 85 }
 cost = { "spirituality" = 24 }
@@ -2316,7 +2317,7 @@ requires = { "abilities_any" = ["命运窃换"] }
 [[events.choices]]
 text = "把灾祸嫁接给陌生人，只留下财富"
 risk = "路人的命运薄得像一层纸，追索者的力量却沉重无比；只拿福运的念头让你轻松得发冷。"
-success = { "text" = "你的短促未来换到路人身上，追击在街口爆发。你轻松拿到了全部收益，对那个倒下的人却越来越难生出感觉。", "effects" = [{ "stats" = { "现金" = 16800, "失控负荷" = 2100, "人性" = -16, "沉溺" = 13 }, "heat" = 25 }], "facts" = [{ "tags" = ["交换命运"], "cluster" = "error-2-p2", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["只取福运"] }] }
+success = { "text" = "你的短促未来换到路人身上，追击在街口爆发。你轻松拿到了全部收益，对那个倒下的人却越来越难生出感觉。", "effects" = [{ "stats" = { "现金" = 16800, "失控负荷" = 2100, "人性" = -16, "沉溺" = 13 }, "heat" = 25 }, { "causality_note" = "命运嫁接对象：街上的陌生人；将自身短促的危险未来交给对方，留下财富。未约定返还，追击已经落到对方身上。" }], "facts" = [{ "tags" = ["交换命运"], "cluster" = "error-2-p2", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["只取福运"] }] }
 failure = { "text" = "追索穿透薄弱的替身重新落到你身上，路人与虫体一同被卷入袭击。", "effects" = [{ "stats" = { "生命" = -82, "失控负荷" = 2900, "人性" = -10 }, "heat" = 45 }] }
 check = { "main" = "意志", "sub" = "察觉", "difficulty" = 74 }
 cost = { "spirituality" = 24 }
@@ -2325,7 +2326,7 @@ requires = { "abilities_any" = ["命运窃换"] }
 [[events.choices]]
 text = "把危险未来交给尾随的敌人，承担反向的命运争夺"
 risk = "尾随的敌人也在留意命运的牵连，他的目光正落在你的影子上；把灾祸推开的念头让你心安，却也让你离这份命运更远一层。"
-success = { "text" = "双方的命运短暂纠缠，敌人接走了追击。你保留收益，也付出抵抗身份反冲的灵性。", "effects" = [{ "stats" = { "现金" = 14400, "失控负荷" = 1200 }, "heat" = 18 }], "facts" = [{ "tags" = ["交换命运"], "cluster" = "error-2-p2", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["只取福运"] }] }
+success = { "text" = "双方的命运短暂纠缠，敌人接走了追击。你保留收益，也付出抵抗身份反冲的灵性。", "effects" = [{ "stats" = { "现金" = 14400, "失控负荷" = 1200 }, "heat" = 18 }, { "causality_note" = "命运交换对象：尾随的敌人；交换短促未来，让敌人承接追击。未约定返还，身份反冲由自身承担。" }], "facts" = [{ "tags" = ["交换命运"], "cluster" = "error-2-p2", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["只取福运"] }] }
 failure = { "text" = "敌人反向利用命运联系，高位攻击直接命中本体；你重伤逃出，原先的财富全部丢失。", "effects" = [{ "stats" = { "生命" = -70, "失控负荷" = 2100 }, "heat" = 38 }] }
 check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
 cost = { "spirituality" = 38 }
@@ -2334,7 +2335,7 @@ requires = { "abilities_any" = ["命运窃换"] }
 [[events.choices]]
 text = "利用亲近者的信任，把灾祸交给开门的人"
 risk = "开门的人笑着叫出你如今的名字，毫无防备；你握着的那份灾祸沉甸甸的，推给他的念头却轻得可怕。"
-success = { "text" = "信任让接近变得容易，灾祸也沿门后的生活落下。你带走了全部财富，却毁掉了还能把你当成原本那个人的一段关系。", "effects" = [{ "stats" = { "现金" = 16800, "失控负荷" = 2000, "人性" = -22, "沉溺" = 15 }, "heat" = 12 }], "facts" = [{ "tags" = ["交换命运"], "cluster" = "error-2-p2", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["只取福运"] }] }
+success = { "text" = "信任让接近变得容易，灾祸也沿门后的生活落下。你带走了全部财富，却毁掉了还能把你当成原本那个人的一段关系。", "effects" = [{ "stats" = { "现金" = 16800, "失控负荷" = 2000, "人性" = -22, "沉溺" = 15 }, "heat" = 12 }, { "causality_note" = "命运嫁接对象：为自己开门的亲近者；交出遭追击的短促未来。未约定返还，对方已经承受灾祸。" }], "facts" = [{ "tags" = ["交换命运"], "cluster" = "error-2-p2", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["只取福运"] }] }
 failure = { "text" = "你在最后一瞬迟疑，纠缠的命运将双方一并拖进追击。", "effects" = [{ "stats" = { "生命" = -70, "失控负荷" = 2400, "人性" = -15 } }] }
 check = { "main" = "意志", "sub" = "交涉", "difficulty" = 67 }
 cost = { "spirituality" = 24 }
@@ -2734,7 +2735,7 @@ sequence = 2
 [[events.choices]]
 text = "窃取身份并领取货物，承接随货而来的追索"
 risk = "“主人”这个身份里沉着一道不属于原主的冷意，像有更高的存在曾在上面落过印。"
-success = { "text" = "领取人、货物和收据都围绕你接续起来。原主站在门外无人理会，你带走财富，也接过了等在街口的仇敌。", "effects" = [{ "stats" = { "现金" = 19200, "失控负荷" = 650, "人性" = -12 }, "heat" = 28 }], "facts" = [{ "tags" = ["窃取", "交换命运"], "cluster" = "error-2-a1-use", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }] }
+success = { "text" = "领取人、货物和收据都围绕你接续起来。原主站在门外无人理会，你带走财富，也接过了等在街口的仇敌。", "effects" = [{ "stats" = { "现金" = 19200, "失控负荷" = 650, "人性" = -12 }, "heat" = 28 }, { "causality_note" = "窃取对象：被扣货物的原主；长期取代其主人身份与后续命运，连同财货追索一并承接。未约定返还；原主失去现实关联。" }], "facts" = [{ "tags" = ["窃取", "交换命运"], "cluster" = "error-2-a1-use", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }] }
 failure = { "text" = "身份里藏着高位者的影响，窃取时它反向侵入你的自我。你跌出命运联系，重伤暴露。", "effects" = [{ "pollution" = { "身份中的高位影响" = 18 }, "stats" = { "生命" = -72, "失控负荷" = 2600 }, "heat" = 40 }] }
 check = { "main" = "意志", "sub" = "交涉", "difficulty" = 88 }
 requires = { "abilities_any" = ["命运窃换"] }
@@ -2742,7 +2743,7 @@ requires = { "abilities_any" = ["命运窃换"] }
 [[events.choices]]
 text = "连领取者的自我认知一起取走，索取全部赔偿"
 risk = "领取者的自我认知坚硬而清醒，远处还有强者守着这批货的交接；你刚伸手，意识深处就传来陌生的回声。"
-success = { "text" = "对方连自己为何而来都开始遗忘，你领走货物和额外赔款。陌生的自我认知却在意识深处争夺说话的位置。", "effects" = [{ "stats" = { "现金" = 43200, "失控负荷" = 2200, "人性" = -18, "沉溺" = 12 }, "heat" = 35 }], "facts" = [{ "tags" = ["窃取", "操纵心智"], "cluster" = "error-2-a1-use", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }] }
+success = { "text" = "对方连自己为何而来都开始遗忘，你领走货物和额外赔款。陌生的自我认知却在意识深处争夺说话的位置。", "effects" = [{ "stats" = { "现金" = 43200, "失控负荷" = 2200, "人性" = -18, "沉溺" = 12 }, "heat" = 35 }, { "causality_note" = "窃取对象：货物领取者；取走身份、自我认知与赔偿，原主与现实的关联衰退。未约定返还，异质自我认知由自身承担。" }], "facts" = [{ "tags" = ["窃取", "操纵心智"], "cluster" = "error-2-a1-use", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }] }
 failure = { "text" = "对方的认知与你激烈冲突，身份替代露出破绽，守候的强者沿联系重创本体。", "effects" = [{ "stats" = { "生命" = -88, "失控负荷" = 3300 }, "heat" = 50 }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 95 }
 cost = { "spirituality" = 12 }
@@ -3765,7 +3766,7 @@ sequence = 1
 [[events.choices]]
 text = "在本体毁灭时，让序列二分身接续全部主体要素"
 risk = "伏击者的力量压得空气凝滞，远处分身的联系在这股压迫下时断时续；接替一旦被截断，你不会再有第二次机会。"
-success = { "text" = "本体被摧毁的那一刻，分身取得灵体、意识、精神、命运、锚与身份，成为新的本体。你在远处醒来，带着接替的消耗继续原来的行动。", "effects" = [{ "stats" = { "生命" = 45, "灵性" = -25, "失控负荷" = 1600 }, "heat" = -15 }], "facts" = [{ "tags" = ["寄生", "确认自我"], "cluster" = "error-1-a3-use", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }] }
+success = { "text" = "本体被摧毁的那一刻，分身取得灵体、意识、精神、命运、锚与身份，成为新的本体。你在远处醒来，带着接替的消耗继续原来的行动。", "effects" = [{ "stats" = { "生命" = 45, "灵性" = -25, "失控负荷" = 1600 }, "heat" = -15, "doubles" = -1, "causality_note" = "预先分出的序列二分身接替为本体；这具待命分身已经用去。" }], "facts" = [{ "tags" = ["寄生", "确认自我"], "cluster" = "error-1-a3-use", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }] }
 failure = { "text" = "高位敌人截断了接替，分身没能完整取得主体要素。意识在本体与分身之间断裂，死亡终于追上了你。", "effects" = [{ "death" = "分身由辅变主失败，主体意识消散" }] }
 check = { "main" = "意志", "sub" = "察觉", "difficulty" = 95 }
 cost = { "spirituality" = 20 }
@@ -3775,7 +3776,7 @@ lethal = true
 [[events.choices]]
 text = "让本体先抢回财物，再赌最后一刻的接替"
 risk = "财物就在本体手边，致命攻击却已开始落下；接替所需的时间所剩无几，每多抢一件，你离死亡就近一分。"
-success = { "text" = "财物被你送向远处，本体随即毁灭。分身抢在最后接上身份与意识，你留下了财富，也留下严重的自我震荡。", "effects" = [{ "stats" = { "现金" = 28800, "生命" = 20, "失控负荷" = 2800, "沉溺" = 10 }, "heat" = 25 }], "facts" = [{ "tags" = ["窃取", "寄生"], "cluster" = "error-1-a3-use", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }] }
+success = { "text" = "财物被你送向远处，本体随即毁灭。分身抢在最后接上身份与意识，你留下了财富，也留下严重的自我震荡。", "effects" = [{ "stats" = { "现金" = 28800, "生命" = 20, "失控负荷" = 2800, "沉溺" = 10 }, "heat" = 25, "doubles" = -1, "causality_note" = "抢运财物后由序列二分身接替为本体；这具待命分身已经用去。" }], "facts" = [{ "tags" = ["窃取", "寄生"], "cluster" = "error-1-a3-use", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }] }
 failure = { "text" = "贪取财物耗尽了接替的时间，分身只收到破碎的回忆，最终也在反噬中毁灭。", "effects" = [{ "death" = "延误分身接替时机而陨落" }] }
 check = { "main" = "意志", "sub" = "身手", "difficulty" = 100 }
 cost = { "spirituality" = 30 }
@@ -3785,7 +3786,7 @@ lethal = true
 [[events.choices]]
 text = "牺牲本体大片虫群，保住当前主体撤离"
 risk = "伏击的火力封住了大半去路，冲出去就得舍弃大片虫群和眼前的财物。"
-success = { "text" = "你付出严重伤势冲出伏击，序列二分身保持待命，眼前的财物全部丢失。", "effects" = [{ "stats" = { "生命" = -45, "失控负荷" = 1000 }, "heat" = 30 }], "facts" = [{ "tags" = ["克制欲望"], "cluster" = "error-1-a3-use", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }] }
+success = { "text" = "你付出严重伤势冲出伏击，序列二分身保持待命，眼前的财物全部丢失。", "effects" = [{ "stats" = { "生命" = -45, "失控负荷" = 1000 }, "heat" = 30, "doubles" = 1, "causality_note" = "序列二分身未被动用，继续在远处待命；本体日后致死时由它窃取主体要素接替。" }], "facts" = [{ "tags" = ["克制欲望"], "cluster" = "error-1-a3-use", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }] }
 cost = { "spirituality" = 40 }
 requires = { "abilities_any" = ["错误：分身由辅变主"] }
 

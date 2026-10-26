@@ -468,7 +468,7 @@ final = { "spirituality" = 45 }
 risk = "源质融合"
 risk_target = "sefirah-calamity"
 
-# 依据：《宿命之环》第1080、1089、1153章；设计第十六篇：恶龙意识、班西、第四纪元特里尔与莫罗拉的外界联系。《诡秘之主》第1347章：组成、顺序与支柱；设计第十六篇：稳定观察。《宿命之环》第877、1091章：毁灭天灾需阴阳相合（男女双重自我），本引擎未建模双重自我，只在文本中体现。
+# 依据：《宿命之环》第1080、1089、1153章；设计第十六篇：恶龙意识、班西、第四纪元特里尔与莫罗拉的外界联系。《诡秘之主》第1347章：组成、顺序与支柱；设计第十六篇：稳定观察。《宿命之环》第877、1091章：毁灭天灾需阴阳相合（男女双重自我），以形成双重自我的阶段及后续条件核验。
 [[projects]]
 id = "beyond-calamity-ascension"
 name = "毁灭天灾：组成整合与主体稳定"
@@ -478,8 +478,21 @@ repeatable = true
 entry = { "pathways" = ["demoness", "red-priest"], "sequence_at_most" = 0, "flags_all" = ["源质已容纳：sefirah-calamity"] }
 success = [{ "credentials" = ["里程碑：旧日"], "set_flags" = ["旧日已成：sefirah-calamity"], "unlock_projects" = ["beyond-calamity-extra-eternal-darkness"] }]
 
+# 《宿命之环》第877章：男女双重自我与阴阳相合；第1091章：灾祸组旧日组成与容纳顺序。
+# https://novelfull.com/lord-of-mysteries-2-circle-of-inevitability/chapter-1091-chapter-1091-chaoss-future.html
+# 原著未载：适用于所有晋升者的双重自我形成术式；以下七日、检定与损伤为通用项目过程，不另立旧日仪式。
+[[projects.stages]]
+name = "形成阴阳相合的双重自我"
+days = 7
+text = "你在灾祸之城的聚合中形成男性与女性的双重自我，让灾祸的阳面与阴面各有承载，又同属这个持续存在的主体。两面的欲望与毁灭冲动争夺判断，你必须在这种冲突中保持共同的记忆与选择，才能继续接入相邻组成。"
+upfront = { "spirituality" = 40 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 118 }
+completion = [{ "set_flags" = ["毁灭天灾：阴阳相合"], "causality_note" = "男性与女性双重自我同时成立，分别承载灾祸阳面与阴面；同一主体继续整合毁灭天灾的组成。" }]
+failure = [{ "stats" = { "生命" = -60, "人性" = -8, "失控负荷" = 1600 }, "pollution" = { "灾祸之城恶龙意识" = 12 }, "clear_flags" = ["毁灭天灾：阴阳相合"] }]
+
 [[projects.stages]]
 name = "展开毁灭天灾的相邻组成整合"
+start = { "flags_all" = ["毁灭天灾：阴阳相合"] }
 days = 0
 text = "灾祸之城的本体已与你相接。你以已成神的自身途径为起点，逐项接入魔女、红祭司中尚缺的唯一性与一份序列一特性。每一项都有独立的容纳阶段，聚合正沿缺口拉扯意识。"
 completion = [{ "unlock_projects" = ["beyond-demoness-integrate", "beyond-red-priest-integrate"] }]
@@ -490,7 +503,7 @@ days = 30
 check = { "main" = "意志", "sub" = "察觉", "difficulty" = 112 }
 failure = [{ "stats" = { "失控负荷" = 1200, "生命" = -40 }, "pollution" = { "灾祸之城恶龙意识" = 8 } }]
 text = "魔女与红祭司的组成已经汇合，灾祸的阳面与阴面在你体内此消彼长——孤阴不生，孤阳不长，偏向任何一面都会让聚合失衡。破坏之后继续破坏的冲动仍在增长；你在战场之外回应真实的人，记住曾经选择承受代价的理由，让灾祸之城中的意识无法替你解释这一生。"
-start = { "any_of" = [{ "pathways" = ["demoness"], "flags_all" = ["相邻组成已容纳：red-priest"] }, { "pathways" = ["red-priest"], "flags_all" = ["相邻组成已容纳：demoness"] }] }
+start = { "flags_all" = ["毁灭天灾：阴阳相合"], "any_of" = [{ "pathways" = ["demoness"], "flags_all" = ["相邻组成已容纳：red-priest"] }, { "pathways" = ["red-priest"], "flags_all" = ["相邻组成已容纳：demoness"] }] }
 
 # 依据：《诡秘之主》第1347、1387章；design/16；demoness.toml序列一、零的原著及作者能力依据。
 # https://mp.weixin.qq.com/s/peH_AOU603zEn1-O6D1_dQ

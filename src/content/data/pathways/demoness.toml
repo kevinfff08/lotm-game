@@ -151,9 +151,10 @@ description = "借魔镜占卜、传讯，通过镜子替身转移伤害和诅�
 kinds = ["检定修正", "开放选项"]
 permissions = ["镜替身", "魔镜传讯"]
 check_bonus = { "察觉" = 6, "交涉" = 4 }
-spirituality_cost = 0
+spirituality_cost = 10
 cooldown_days = 0
 limits = ""
+use_event = "demoness-7-a1-use"
 
 [[pathways.sequences.rules]]
 id = "demoness-7-r1"
@@ -1741,6 +1742,17 @@ check = { "main" = "意志", "sub" = "察觉", "difficulty" = 59 }
 success = { "text" = "厚霜压住搏动，买家接手了仍有研究价值的镜物。你得到较低的酬金，搬运时持续的寒意已透入骨髓。", "effects" = [{ "stats" = { "现金" = 95, "疲劳" = 9 } }] }
 failure = { "text" = "冰壳在转角碎开，污迹借你的倒影伸出。你烧掉外衣才挣开，丢失货物，也失去买家的信任。", "effects" = [{ "stats" = { "生命" = -17, "失控负荷" = 210 }, "pollution" = { "镜物诅咒" = 6 }, "faction_trust" = { "faction-demoness" = -6 } }] }
 cost = { "spirituality" = 4 }
+
+# 《宿命之环》第193章（镜面替身的象征）、第五卷第122章《“爱情”》（女巫制作镜子替身）。
+# https://www.biquge543.com/chapter/488741/24461938.html
+[[events.choices]]
+text = "另取一面干净小镜，以自身的联系备好一个镜子替身再收存"
+requires = { "abilities_any" = ["镜替身"] }
+cost = { "spirituality" = 10, "cash" = 120 }
+risk = "诅咒镜中的污迹随你的倒影移动，买家已开始拍门。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 58 }
+success = { "text" = "小镜里的倒影承住了你的联系。你将它随身收好，留待下一次伤害来临；耽搁的工夫让买家扣去了这次清理的酬金。", "effects" = [{ "doubles" = 1, "stats" = { "疲劳" = 5 }, "causality_note" = "准备一个随身镜子替身，替代对象为自身；镜面将代承后续致命伤害。" }] }
+failure = { "text" = "污迹沿倒影爬上新镜，镜面在成形前炸裂。你以黑焰烧掉残片，手腕仍留下针刺般的诅咒。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 220 }, "pollution" = { "镜物诅咒" = 6 } }] }
 
 [[events]]
 id = "demoness-6-a1-use"
