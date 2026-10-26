@@ -15,6 +15,7 @@ from schemas.pathways import Aspect
 from ui.context import UiContext
 
 UNKNOWN = "原著未载"
+RECENT_RECORDS = 30
 
 
 class LedgerScreen(Screen[None]):
@@ -170,6 +171,34 @@ class ProjectsScreen(LedgerScreen):
             blockers = engine.projects.blockers(run, project_id)
             if blockers:
                 result.append(theme.paint("  阻碍：" + "；".join(blockers), "muted"))
+        return result
+
+
+class CausalityScreen(LedgerScreen):
+    """特殊因果：命运片段、替身、环、体内封印与记录。"""
+
+    TITLE_TEXT = "特殊因果"
+
+    def lines(self) -> list[str]:
+        engine = self._ctx.engine
+        theme = self._ctx.theme
+        character = self._session.run.character
+        state = character.causality
+        keeper = engine.causality
+        result = [
+            f"命运片段：{state.fragments}/{keeper.fragment_cap(character)}",
+            f"可用替身：{state.doubles}",
+        ]
+        loop = state.loop
+        if loop is not None:
+            result.append(escape(f"环：「{loop.name}」，余{loop.cycles_left}次"))
+        for seal in state.seals.values():
+            result.append(escape(f"封印：「{seal.name}」"))
+        if state.records:
+            result += ["", theme.paint("记录", "focus")]
+            for record in state.records[-RECENT_RECORDS:]:
+                date = engine.calendar.text(record.day)
+                result.append(escape(f"  {date}［{record.kind}］{record.text}"))
         return result
 
 

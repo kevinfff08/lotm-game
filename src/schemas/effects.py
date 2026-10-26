@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass, field
 
+from schemas.causality import LoopSpec, SealSpec
 from schemas.stats import Attribute, RegionKey, Stat
 
 
@@ -43,3 +44,11 @@ class Effect:
     living_covered_days: int = 0
     death: str | None = None
     ending: str | None = None
+    fate_fragments: int = 0
+    doubles: int = 0
+    loop: LoopSpec | None = None
+    loop_reset: bool = False
+    end_loop: bool = False
+    add_seal: SealSpec | None = None
+    break_seals: tuple[str, ...] = ()
+    causality_note: str = ""

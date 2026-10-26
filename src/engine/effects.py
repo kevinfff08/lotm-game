@@ -1,6 +1,7 @@
 """效果结算：把内容声明的效果应用到一局人生，并返回可读的变化说明。"""
 
 from content.library import ContentLibrary
+from engine.causality import CausalityKeeper
 from engine.derived import DerivedStats
 from schemas.character import CharacterState, LifeStatus
 from schemas.character_parts import (
@@ -46,6 +47,7 @@ class EffectApplier:
         self._content = content
         self._config = config
         self._derived = derived
+        self._causality = CausalityKeeper(config)
 
     def apply(self, effect: Effect, run: RunState) -> list[str]:
         """应用一组效果，返回变化说明。"""
@@ -67,6 +69,7 @@ class EffectApplier:
         notes.extend(self._society(effect, run))
         notes.extend(self._knowledge(effect, run))
         notes.extend(self._world(effect, run))
+        notes.extend(self._causality.apply(effect, run))
         return notes
 
     def change_stat(self, character: CharacterState, stat: Stat, delta: int) -> None:

@@ -78,6 +78,8 @@ class CodexCollector:
             note(PLACES, place, Awareness.WITNESSED)
             if location.special:
                 note(REALMS, place, Awareness.WITNESSED)
+        for record in character.causality.records:
+            note(REALMS, record.kind, Awareness.WITNESSED)
         for boon in character.boons:
             note(BOONS, boon, Awareness.UNDERSTOOD)
         for sefirah in content.sefirot.values():

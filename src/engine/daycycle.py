@@ -8,6 +8,7 @@ from engine.abilities import REVIVAL_USED, AbilityRegistry
 from engine.acting import ActingEvaluator
 from engine.anchors import AnchorCalculator
 from engine.calendar import Calendar
+from engine.causality import CausalityKeeper
 from engine.control import WEAKNESS_FLAG, ControlSystem, Relief
 from engine.derived import DerivedStats
 from engine.effects import CREDENTIAL_EXPIRY, LIVING_COVERED, EffectApplier
@@ -71,6 +72,7 @@ class DaySettler:
         self._acting = acting
         self._control = control
         self._anchors = anchors
+        self._causality = CausalityKeeper(config)
 
     def settle(self, run: RunState, context: DayContext) -> DaySummary:
         """结算今天并推进到明天。"""
@@ -143,6 +145,7 @@ class DaySettler:
         if character.fatigue >= cfg.fatigue_load_threshold:
             load += cfg.fatigue_load
         load += self._fused_load(character)
+        load += self._causality.daily(run)
         self._effects.change_stat(character, Stat.LOAD, load)
         if context.relief is not None:
             self._control.relieve(run, context.relief)
@@ -270,6 +273,10 @@ class DaySettler:
         cause = run.death_cause or injury_cause
         if cause in living.revival_exempt_causes:
             return False
+        if self._causality.intercept_death(run, notes):
+            character.status = LifeStatus.ALIVE
+            run.death_cause = None
+            return True
         used = {
             key.removeprefix(REVIVAL_USED): count
             for key, count in character.cooldowns.items()

@@ -19,6 +19,17 @@ class BoonConfig:
 
 
 @dataclass(frozen=True, slots=True)
+class CausalityConfig:
+    """特殊因果：命运片段上限、命运重掷与环的终点标记（设计第十九篇）。"""
+
+    fragment_cap: int
+    fragment_cap_skipped: int
+    reroll_permission: str
+    reroll_spirit: int
+    loop_end_flag: str
+
+
+@dataclass(frozen=True, slots=True)
 class AscensionConfig:
     """源质融合、实体承接与里程碑。"""
 

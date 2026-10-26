@@ -42,5 +42,10 @@ class Condition:
     boons: tuple[str, ...] = ()
     boon_level_at_most: int | None = None
     age_min: int | None = None
+    fate_fragments_min: int | None = None
+    doubles_min: int | None = None
+    seals_any: tuple[str, ...] = ()
+    seals_none: tuple[str, ...] = ()
+    loop_active: bool | None = None
     any_of: tuple[Condition, ...] = ()
     none_of: tuple[Condition, ...] = ()
