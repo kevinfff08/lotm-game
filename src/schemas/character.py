@@ -3,6 +3,7 @@
 import enum
 from dataclasses import dataclass, field
 
+from schemas.causality import CausalityState
 from schemas.character_parts import (
     Absorbed,
     AnchorGroup,
@@ -79,3 +80,4 @@ class CharacterState:
     commitment: str = ""
     relation_npc: str | None = None
     visited: set[str] = field(default_factory=set)
+    causality: CausalityState = field(default_factory=CausalityState)

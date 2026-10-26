@@ -118,6 +118,22 @@ class ConditionEvaluator:
             self._current_digestion(character) < condition.digestion_min
         ):
             yield "当前魔药尚未消化到所需程度"
+        state = character.causality
+        if (
+            condition.fate_fragments_min is not None
+            and state.fragments < condition.fate_fragments_min
+        ):
+            yield f"需要积压{condition.fate_fragments_min}个命运片段"
+        if condition.doubles_min is not None and state.doubles < condition.doubles_min:
+            yield f"需要{condition.doubles_min}个可用替身"
+        if condition.seals_any and not set(condition.seals_any) & set(state.seals):
+            yield "体内没有相应的封印"
+        if set(condition.seals_none) & set(state.seals):
+            yield "体内的封印不允许这样做"
+        if condition.loop_active is not None and (
+            (state.loop is not None) != condition.loop_active
+        ):
+            yield "需要正在维持一个环" if condition.loop_active else "已经在维持一个环"
 
     @staticmethod
     def _current_digestion(character: CharacterState) -> int:

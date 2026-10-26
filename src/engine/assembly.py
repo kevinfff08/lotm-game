@@ -11,6 +11,7 @@ from engine.anchors import AnchorCalculator
 from engine.ascension import AscensionJudge
 from engine.boons import BoonSystem
 from engine.calendar import Calendar
+from engine.causality import CausalityKeeper
 from engine.checks import CheckResolver
 from engine.codex import CodexCollector
 from engine.conditions import ConditionEvaluator
@@ -60,6 +61,7 @@ class Engine:
     travel: TravelPlanner
     endings: EndingJudge
     codex: CodexCollector
+    causality: CausalityKeeper
     boons: BoonSystem
     ascension: AscensionJudge
 
@@ -120,6 +122,7 @@ class Engine:
             travel=TravelPlanner(content, config, conditions),
             endings=EndingJudge(content, calendar, config),
             codex=CodexCollector(content, config),
+            causality=CausalityKeeper(config),
             boons=boons,
             ascension=ascension,
         )

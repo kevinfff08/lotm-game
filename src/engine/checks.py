@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 
 from engine.abilities import AbilityRegistry
+from engine.causality import CausalityKeeper
 from engine.derived import DerivedStats
 from engine.dice import Dice
 from schemas.character import CharacterState
@@ -37,6 +38,7 @@ class CheckResolver:
         dice: Dice,
     ) -> None:
         self._config = config.checks
+        self._causality = CausalityKeeper(config)
         self._abilities = abilities
         self._derived = derived
         self._dice = dice
@@ -87,6 +89,13 @@ class CheckResolver:
         threshold = percent * PERCENT
         value = self._dice.roll(run, "检定", ROLL_SIDES)
         success = value <= threshold
+        if not success:
+            permissions = self._abilities.permissions(run.character)
+            cost = self._causality.reroll_cost(run.character, permissions)
+            if cost is not None:
+                run.character.spirituality -= cost
+                value = self._dice.roll(run, "命运重掷", ROLL_SIDES)
+                success = value <= threshold
         critical = success and value <= threshold // self._config.critical_divisor
         disaster_line = (
             threshold

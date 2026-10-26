@@ -24,6 +24,7 @@ from ui.screens_detail import (
 from ui.screens_ledger import (
     AbilitiesScreen,
     AdvancementScreen,
+    CausalityScreen,
     FormulasScreen,
     LedgerScreen,
     MapScreen,
@@ -37,6 +38,7 @@ LEDGERS: dict[str, type[LedgerScreen]] = {
     "晋升条件": AdvancementScreen,
     "项目": ProjectsScreen,
     "地图": MapScreen,
+    "特殊因果": CausalityScreen,
 }
 VIEW_NOTES = "笔记"
 VIEW_LOG = "人生记录"

@@ -380,6 +380,10 @@ class ContentValidator:
         for ref, table, label in refs:
             if ref is not None:
                 self._check_ref(ref, table, f"{where} 效果的{label}")
+        if effect.loop is not None and effect.loop.cycles <= 0:
+            self._fail(f"{where} 的环需要至少循环一次")
+        if effect.add_seal is not None and not effect.add_seal.id:
+            self._fail(f"{where} 的封印缺少编号")
 
     def _check_bonus_keys(self, bonus: dict[str, int], where: str) -> None:
         for key in bonus:
