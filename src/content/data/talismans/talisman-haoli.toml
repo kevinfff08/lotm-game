@@ -1,3 +1,5 @@
+# 特殊因果依据：《诡秘之主》第921、933章；体内冥界可收纳和释放亡灵，恶灵可长期寄居。
+# 每日负荷12/40、人性0/1与污染1/2为本批遭遇的结算参数；受控囚徒与侵占身体的恶灵分别记录，压服可让恶灵退回囚笼，放出可一并解除。
 # 受箓分级原著未载，按对应标准途径的序列编号组织借用力量，名称为界面对应说明。
 # 九至一层复用已有实践、能力运用与守则；原著能力正文保留，受箓叙述与事件为具体玩法处境。
 # FormulaKind.GRANT 的实际序列化值为“授权规程”；阶段风险为“恩赐授予”。
@@ -1051,7 +1053,7 @@ facts = [{ "tags" = ["播撒灾祸"], "cluster" = "死神·实践·5·1", "posit
 text = "囚住扑近的亡灵，守着体内冥界让众人先走"
 cost = { "spirituality" = 12 }
 risk = "放弃借门结束战斗，要承受正面攻击。"
-success = { "text" = "你把追击者唤来的亡灵收进眉心，承受囚徒撞击也维持着自己的意志。众人逃走后你带伤撤退，敌人仍在追索。", "effects" = [{ "stats" = { "生命" = -22, "疲劳" = 12 }, "heat" = 8 }] }
+success = { "text" = "你把追击者唤来的亡灵收进眉心，承受囚徒撞击也维持着自己的意志。众人逃走后你带伤撤退，敌人仍在追索。", "effects" = [{ "stats" = { "生命" = -22, "疲劳" = 12 }, "heat" = 8 }, { "add_seal" = { "id" = "death-inner-prison", "name" = "体内冥界的躁动亡灵", "leak_load" = 12, "leak_humanity" = 0, "pollution" = { "体内囚徒反噬" = 1 } }, "causality_note" = "将此次遇到的亡灵收进体内冥界，持续承担囚徒反噬，直至主动放出并完成转交。" }] }
 facts = [{ "tags" = ["放牧灵魂", "克制欲望"], "cluster" = "死神·实践·5·1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-5-心得2"] }]
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
 failure = { "text" = "囚徒在追击中撞开眉心缺口，你的手臂先向避难者挥去。你夺回身体时，追击者已经堵住另一条出口。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 280 }, "heat" = 12, "pollution" = { "体内囚徒反噬" = 10 } }] }
@@ -1063,23 +1065,23 @@ text = "体内冥界的囚徒同时敲击眉心，其中一只恶灵提出交易
 category = "实践"
 pathway = "death"
 sequence = 5
-condition = { "abilities_all" = ["talisman-haoli：5层授予"], "none_of" = [{ "abilities_any" = ["talisman-haoli：4层授予"] }] }
+condition = { "abilities_all" = ["talisman-haoli：5层授予"], "none_of" = [{ "abilities_any" = ["talisman-haoli：4层授予"] }], "seals_any" = ["death-inner-prison", "death-possessing-spirit"] }
 cooldown_days = 7
 
 [[events.choices]]
 text = "逐一压服躁动的亡灵，亲自守住体内囚笼"
 cost = { "spirituality" = 24 }
 risk = "囚徒可能在角力中夺取身体，精神反噬直达自我。"
-success = { "text" = "敲击声在命令中逐个止息，你感到每一个囚徒回到控制之下。眉心渗出冷汗，掌心仍能按自己的意志开合。", "effects" = [{ "stats" = { "失控负荷" = -80, "疲劳" = 10 } }] }
+success = { "text" = "敲击声在命令中逐个止息，你感到每一个囚徒回到控制之下。眉心渗出冷汗，掌心仍能按自己的意志开合。", "effects" = [{ "stats" = { "失控负荷" = -80, "疲劳" = 10 } }, { "add_seal" = { "id" = "death-inner-prison", "name" = "体内冥界的躁动亡灵", "leak_load" = 12, "leak_humanity" = 0, "pollution" = { "体内囚徒反噬" = 1 } }, "break_seals" = ["death-possessing-spirit"], "causality_note" = "压服侵占身体的恶灵，使其退回体内冥界，重新作为受控囚徒。" }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 70 }
-failure = { "text" = "恶灵借其他囚徒的躁动撕开缺口。你恢复意识时站在陌生街口，手上有血，附近已响起追捕的哨声。", "effects" = [{ "stats" = { "失控负荷" = 550, "灵性" = -25 }, "heat" = 30, "pollution" = { "恶灵侵占" = 15 } }] }
+failure = { "text" = "恶灵借其他囚徒的躁动撕开缺口。你恢复意识时站在陌生街口，手上有血，附近已响起追捕的哨声。", "effects" = [{ "stats" = { "失控负荷" = 550, "灵性" = -25 }, "heat" = 30, "pollution" = { "恶灵侵占" = 15 } }, { "add_seal" = { "id" = "death-possessing-spirit", "name" = "侵占身体的恶灵", "leak_load" = 40, "leak_humanity" = 1, "pollution" = { "恶灵侵占" = 2 } }, "causality_note" = "体内恶灵取得侵占身体的机会，留下持续的异质意识与侵蚀。" }] }
 facts = [{ "tags" = ["放牧灵魂", "克制欲望"], "cluster" = "死神·实践·5·2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-5-心得2"] }]
 
 [[events.choices]]
 text = "让恶灵借身体一夜，换取压服囚徒与高额收入"
 cost = {  }
 risk = "省下压服的灵性，身体会成为恶灵实施暴行的工具。"
-success = { "text" = "囚笼安静得异常，你醒来时身边堆着钱。被借走的一夜留下许多空白，身体开始期待下一次让出主导。", "effects" = [{ "stats" = { "现金" = 12000, "失控负荷" = 600, "沉溺" = 10, "人性" = -6 }, "heat" = 35, "pollution" = { "恶灵侵占" = 12 } }] }
+success = { "text" = "囚笼安静得异常，你醒来时身边堆着钱。被借走的一夜留下许多空白，身体开始期待下一次让出主导。", "effects" = [{ "stats" = { "现金" = 12000, "失控负荷" = 600, "沉溺" = 10, "人性" = -6 }, "heat" = 35, "pollution" = { "恶灵侵占" = 12 } }, { "add_seal" = { "id" = "death-possessing-spirit", "name" = "侵占身体的恶灵", "leak_load" = 40, "leak_humanity" = 1, "pollution" = { "恶灵侵占" = 2 } }, "causality_note" = "体内恶灵取得侵占身体的机会，留下持续的异质意识与侵蚀。" }] }
 facts = [{ "tags" = ["操纵心智", "破坏秩序"], "cluster" = "死神·实践·5·2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-5-违背2"] }]
 
 [[events.choices]]
@@ -1105,7 +1107,7 @@ cooldown_days = 7
 text = "将恶灵从宿主剥离，囚入眉心后的冥界"
 cost = { "spirituality" = 28 }
 risk = "剥离时可能反噬；失守会让宿主和你同时受害。"
-success = { "text" = "恶灵从病患口鼻涌出，在眉心处缩成挣扎的阴影。你稳住囚笼接下报酬，宿主终于恢复了自己的呼吸。", "effects" = [{ "stats" = { "现金" = 9600 }, "faction_trust" = { "faction-numinous" = 3 } }] }
+success = { "text" = "恶灵从病患口鼻涌出，在眉心处缩成挣扎的阴影。你稳住囚笼接下报酬，宿主终于恢复了自己的呼吸。", "effects" = [{ "stats" = { "现金" = 9600 }, "faction_trust" = { "faction-numinous" = 3 } }, { "add_seal" = { "id" = "death-inner-prison", "name" = "体内冥界的躁动亡灵", "leak_load" = 12, "leak_humanity" = 0, "pollution" = { "体内囚徒反噬" = 1 } }, "causality_note" = "将此次遇到的亡灵收进体内冥界，持续承担囚徒反噬，直至主动放出并完成转交。" }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 74 }
 failure = { "text" = "恶灵扯住宿主的灵向你猛撞。你被迫中断收容，病患再次昏迷，体内旧囚也趁机撞击囚笼。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 500 }, "pollution" = { "恶灵反噬" = 18 }, "faction_trust" = { "faction-numinous" = -8 } }] }
 facts = [{ "tags" = ["守护", "放牧灵魂"], "cluster" = "死神·实践·5·3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-5-心得1"] }]
@@ -1121,7 +1123,7 @@ facts = [{ "tags" = ["播撒灾祸", "操纵心智", "破坏秩序"], "cluster" 
 text = "出资请同道牵制宿主，收容恶灵并加固体内囚笼"
 cost = { "cash" = 9600, "spirituality" = 12 }
 risk = "花去全部佣金换取同道牵制，仍须亲自承受囚笼里的反噬。"
-success = { "text" = "同道替你挡住第一轮反扑，你将恶灵囚入体内，再逐道压住旧囚的骚动。佣金用于支付协助，囚笼的重量仍由自己承担。", "effects" = [{ "stats" = { "疲劳" = 12, "失控负荷" = 80 } }] }
+success = { "text" = "同道替你挡住第一轮反扑，你将恶灵囚入体内，再逐道压住旧囚的骚动。佣金用于支付协助，囚笼的重量仍由自己承担。", "effects" = [{ "stats" = { "疲劳" = 12, "失控负荷" = 80 } }, { "add_seal" = { "id" = "death-inner-prison", "name" = "体内冥界的躁动亡灵", "leak_load" = 12, "leak_humanity" = 0, "pollution" = { "体内囚徒反噬" = 1 } }, "causality_note" = "将此次遇到的亡灵收进体内冥界，持续承担囚徒反噬，直至主动放出并完成转交。" }] }
 facts = [{ "tags" = ["放牧灵魂", "克制欲望"], "cluster" = "死神·实践·5·3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-5-心得2"] }]
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 66 }
 failure = { "text" = "同道的牵制被恶灵冲散，你在强行收容时短暂失去意识。宿主倒地，体内旧囚同时冲向眉心。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 320 }, "pollution" = { "恶灵反噬" = 10 }, "faction_trust" = { "faction-numinous" = -5 } }] }

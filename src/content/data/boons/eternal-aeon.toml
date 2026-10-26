@@ -1,3 +1,4 @@
+# 原著未载：更高层级统一的循环次数表；高阶受赐者继续拥有环中人的既有用法。
 # 永劫者／宿命之环。能力、层名与神话形态据作者2025-03-17帖；正文与设计第十八篇补充细节。
 # 无别名的层级保留空 aliases。失控具体场面、实践与事件为依据已知能力设计的游戏处境。
 # 守则除托钵僧侣原著心得外依名称深意推导；事件分支的金额、检定、时长与损伤均为游戏数值。
@@ -400,7 +401,7 @@ check_bonus = { "维持循环" = 18 }
 limits = "同时只能维持一个环，同类环再次制造需间隔三分钟（第886章）。"
 use_event = "eternal-aeon-4-use"
 spirituality_cost = 15
-cooldown_days = 7
+cooldown_days = 0
 
 [[pathways.sequences.rules]]
 id = "eternal-aeon-4-r1"
@@ -1197,7 +1198,7 @@ risk = "枪手的命运深处有一片看不透的暗影，凝视越久额角越
 lethal = false
 check = { "main" = "察觉", "difficulty" = 62 }
 facts = [{ "tags" = ["观察", "狩猎", "确认自我"], "cluster" = "eternal-aeon-5-p1", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["eternal-aeon-5-清醒实践"] }]
-success = { "text" = "你抓住那段际遇，枪手的退路在下一刻闭合。你拿到追捕报酬，积压下可用的命运，也记住自己曾想对旁人下手。", "effects" = [{ "stats" = { "现金" = 420 } }] }
+success = { "text" = "你抓住那段际遇，枪手的退路在下一刻闭合。你拿到追捕报酬，积压下可用的命运，也记住自己曾想对旁人下手。", "effects" = [{ "stats" = { "现金" = 420 } }, { "fate_fragments" = 1, "causality_note" = "猎取对象：受雇追击的枪手；积压其脱身际遇一段。猎取所得，未约定返还。" }] }
 failure = { "text" = "命运深处的一幅危险景象迎面展开，你在眩晕中错失出手时机。枪手打伤你后逃脱，窥见的内容仍在脑内反复闪回。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 320 }, "pollution" = { "宿命之环" = 1 } }] }
 
 [[events.choices]]
@@ -1211,7 +1212,7 @@ success = { "text" = "目标带着那段幸运消失，你失去酬金并赔付�
 text = "窃取逃命者的有利际遇，用最容易得到的好运保全自己并反击枪手。"
 risk = "逃命者的好运近得伸手可得，你察觉自己已不再把他当作一个人。"
 facts = [{ "tags" = ["狩猎", "窃取"], "cluster" = "eternal-aeon-5-p1", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["eternal-aeon-5-沉入角色"] }]
-success = { "text" = "你凭借夺来的好运赢得追击，收下全部赏金。逃命者倒在坏运里，你越来越习惯把这种交换视为高效的取舍。", "effects" = [{ "stats" = { "现金" = 900, "失控负荷" = 320, "沉溺" = 8, "人性" = -3 }, "pollution" = { "宿命之环" = 3 } }] }
+success = { "text" = "你凭借夺来的好运赢得追击，收下全部赏金。逃命者倒在坏运里，你越来越习惯把这种交换视为高效的取舍。", "effects" = [{ "stats" = { "现金" = 900, "失控负荷" = 320, "沉溺" = 8, "人性" = -3 }, "pollution" = { "宿命之环" = 3 } }, { "causality_note" = "猎取逃命者的有利际遇并当场用于追击；片段已兑现，未约定返还。" }] }
 
 [[events]]
 id = "eternal-aeon-5-p2"
@@ -1224,27 +1225,28 @@ condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 5, "abilities_a
 cooldown_days = 7
 
 [[events.choices]]
-text = "挑出伏击真正需要的命运片段，观察它们的关联后交换、积压，并亲自承担余下危险。"
+text = "挑出一个积压的命运片段，观察关联后用它交换目标的行进际遇，亲自承担余下危险。"
 cost = { "spirituality" = 18 }
 risk = "几段际遇在视野里彼此缠绕，牵动一段便扯动另一段；目标身边的护卫比情报里多了一个。"
 lethal = false
 check = { "main" = "察觉", "difficulty" = 64 }
 facts = [{ "tags" = ["观察", "确认自我"], "cluster" = "eternal-aeon-5-p2", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["eternal-aeon-5-清醒实践"] }]
-success = { "text" = "片段在你手中各有去处，目标按被推动的命运走进伏击。你收回约定报酬，仍能说清每次选择是为谁、为何而做。", "effects" = [{ "stats" = { "现金" = 480 } }] }
-failure = { "text" = "你误判了两段际遇的交错，伏击提前暴露。目标的反击伤及你，准备付诸东流，雇主也索回了预付金。", "effects" = [{ "stats" = { "生命" = -22, "现金" = -180, "失控负荷" = 280 }, "pollution" = { "宿命之环" = 1 } }] }
+success = { "text" = "片段在你手中各有去处，目标按被推动的命运走进伏击。你收回约定报酬，仍能说清每次选择是为谁、为何而做。", "effects" = [{ "stats" = { "现金" = 480 } }, { "fate_fragments" = -1, "causality_note" = "伏击中以积压片段交换目标的行进际遇；片段已经投入并兑现，未约定返还。" }] }
+failure = { "text" = "你误判了两段际遇的交错，伏击提前暴露。目标的反击伤及你，准备付诸东流，雇主也索回了预付金。", "effects" = [{ "stats" = { "生命" = -22, "现金" = -180, "失控负荷" = 280 }, "pollution" = { "宿命之环" = 1 } }, { "fate_fragments" = -1, "causality_note" = "伏击的命运交换失手，投入的积压片段散失。" }] }
+requires = { "fate_fragments_min" = 1 }
 
 [[events.choices]]
 text = "用自己的有利际遇交换一名行人的受伤命运，趁街面混乱掩护众人离开。"
 cost = { "spirituality" = 22, "life" = 12 }
 risk = "承接受伤的际遇，放弃这次伏击的报酬。"
 facts = [{ "tags" = ["观察", "确认自我"], "cluster" = "eternal-aeon-5-p2", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["eternal-aeon-5-清醒实践"] }]
-success = { "text" = "伤痛沿交换的命运落到你身上，原本将受伤的人得以奔出街口。目标乘乱离开，你带着真实伤势记住自己取舍过的两段命运。", "effects" = [{ "stats" = { "人性" = 2, "疲劳" = 8 } }] }
+success = { "text" = "伤痛沿交换的命运落到你身上，原本将受伤的人得以奔出街口。目标乘乱离开，你带着真实伤势记住自己取舍过的两段命运。", "effects" = [{ "stats" = { "人性" = 2, "疲劳" = 8 } }, { "causality_note" = "与街上即将受伤的行人交换自身有利际遇，伤痛由自己承接；交换已兑现，未约定返还。" }] }
 
 [[events.choices]]
 text = "从行人身上窃取最顺手的命运，省去危险的接近与观察。"
 risk = "行人的命运像摊上的货物一样摆开，你挑拣时竟感觉不到半分迟疑。"
 facts = [{ "tags" = ["狩猎", "窃取"], "cluster" = "eternal-aeon-5-p2", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["eternal-aeon-5-沉入角色"] }]
-success = { "text" = "行动变得异常顺利，省下的支出和雇主的奖金都进了口袋。你开始嫌弃普通人的命运太琐碎，却又忍不住再伸手。", "effects" = [{ "stats" = { "现金" = 1080, "失控负荷" = 320, "沉溺" = 8, "人性" = -3 }, "pollution" = { "宿命之环" = 3 } }] }
+success = { "text" = "行动变得异常顺利，省下的支出和雇主的奖金都进了口袋。你开始嫌弃普通人的命运太琐碎，却又忍不住再伸手。", "effects" = [{ "stats" = { "现金" = 1080, "失控负荷" = 320, "沉溺" = 8, "人性" = -3 }, "pollution" = { "宿命之环" = 3 } }, { "causality_note" = "猎取无关行人的便利命运并当场用于伏击；所得已兑现，未约定返还。" }] }
 
 [[events]]
 id = "eternal-aeon-5-p3"
@@ -1277,7 +1279,7 @@ success = { "text" = "你花钱稳住了卖方，最后以更低利润完成交�
 text = "窃取同业的翻身命运，把本来分散的利益全部集中到自己身上。"
 risk = "同业脸上的期盼让你心里一阵发痒，那种想把它攥进手心的饥渴不像是你自己的。"
 facts = [{ "tags" = ["狩猎", "窃取"], "cluster" = "eternal-aeon-5-p3", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["eternal-aeon-5-沉入角色"] }]
-success = { "text" = "买家接连来到你面前，收益远超原先预期。对方的落败令你生出一丝快意，你很快就能用命运的安排替自己解释它。", "effects" = [{ "stats" = { "现金" = 1320, "失控负荷" = 320, "沉溺" = 8, "人性" = -3 }, "pollution" = { "宿命之环" = 3 } }] }
+success = { "text" = "买家接连来到你面前，收益远超原先预期。对方的落败令你生出一丝快意，你很快就能用命运的安排替自己解释它。", "effects" = [{ "stats" = { "现金" = 1320, "失控负荷" = 320, "沉溺" = 8, "人性" = -3 }, "pollution" = { "宿命之环" = 3 } }, { "causality_note" = "猎取同业翻身的命运并当场接走买卖；所得已兑现，未约定返还。" }] }
 
 [[events]]
 id = "eternal-aeon-4-p1"
@@ -1304,7 +1306,7 @@ text = "解除困住追杀者的环，转为给自己设下濒死回返的环，
 cost = { "spirituality" = 30, "life" = 15 }
 risk = "改换环时会受伤，接下来的交锋由你承受。"
 facts = [{ "tags" = ["维持循环", "确认自我"], "cluster" = "eternal-aeon-4-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["eternal-aeon-4-清醒实践"] }]
-success = { "text" = "你让撤离者先走，独自接下追杀。一次濒死回返让身体恢复到设定的起点，记忆里的痛苦却仍清晰；你抓住间隙脱身，错过了领取酬金的约定。", "effects" = [{ "stats" = { "疲劳" = 15, "人性" = 1 } }] }
+success = { "text" = "你让撤离者先走，独自接下追杀。一次濒死回返让身体恢复到设定的起点，记忆里的痛苦却仍清晰；你抓住间隙脱身，错过了领取酬金的约定。", "effects" = [{ "loop" = { "name" = "断后的自身环", "cycles" = 3, "resets" = ["生命", "灵性"] }, "set_flags" = ["环维持者：永劫者"], "clear_flags" = ["环：走向注定命运"] }, { "stats" = { "生命" = -20 } }, { "loop_reset" = true, "causality_note" = "断后时自身环设三次濒死回返；本次已用一次，余下两次维持至耗尽或主动解除，终点为撤离。" }, { "stats" = { "疲劳" = 15, "人性" = 1 } }] }
 
 [[events.choices]]
 text = "一轮轮维持环，让追杀者和被护送者都学会依赖你的决定，索取更高报酬。"
@@ -1870,12 +1872,12 @@ category = "途径"
 condition = { "boons" = ["eternal-aeon"], "boon_level_at_most" = 5, "abilities_any" = ["永劫者·猎命师"] }
 
 [[events.choices]]
-text = "观察并猎取那段脱身际遇，用它穿过封锁。"
+text = "观察并猎取那段脱身际遇，积压备用，趁对手失去接应穿过封锁。"
 cost = { "spirituality" = 18 }
 risk = "那段命运深处有令灵性刺痛的景象在翻动，交火的枪声就在耳侧。"
 check = { "main" = "察觉", "difficulty" = 65 }
 facts = [{ "tags" = ["狩猎"], "cluster" = "eternal-aeon-5-use", "position" = "主导", "intensity" = "复杂" }]
-success = { "text" = "命运的片段被你握住，对手错过了接应，你在下一次枪声前越过路口。完成委托后，报酬与那份经历一同留下。", "effects" = [{ "stats" = { "现金" = 420 } }] }
+success = { "text" = "你抽出对手脱身的命运片段，将它积压在体内。对手错过了接应，你趁围堵松动越过路口；报酬到手，那段尚未释放的际遇仍握在你手中。", "effects" = [{ "stats" = { "现金" = 420 }, "fate_fragments" = 1, "causality_note" = "猎取对象：交火中等待接应的对手；保存其脱身际遇。未约定返还，片段留待交换。" }] }
 failure = { "text" = "危险景象先刺入意识，你没能握住所需片段。枪声在耳畔炸响，伤口和幻觉一起妨碍逃脱。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 340 }, "pollution" = { "宿命之环" = 1 }, "heat" = 4 }] }
 
 [[events.choices]]
@@ -1883,6 +1885,17 @@ text = "赔付委托定金，沿一条更远的道路徒步撤离。"
 cost = { "cash" = 240 }
 risk = "赔付定金并徒步绕远，对手带着那段脱身的际遇离开。"
 success = { "text" = "你耗去路费和时机，对手乘机离开。未取得的那段命运仍在记忆里闪动。", "effects" = [{ "stats" = { "疲劳" = 5 } }] }
+
+# 《宿命之环》第703章《融合的能力》：积压片段与命运交换；数值为本次遭遇结算。
+[[events.choices]]
+text = "释放一个积压片段，换走堵路枪手即将击中你的命运"
+requires = { "fate_fragments_min" = 1 }
+cost = { "spirituality" = 16 }
+risk = "枪手扣住扳机，命运的两端在指间越绞越紧。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 61 }
+facts = [{ "tags" = ["交换命运"], "cluster" = "eternal-aeon-5-use-exchange", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "积压的片段流向枪手，他原本即将命中的一枪被交换出去。你带着委托物穿过火线，掌中的那份命运随即耗尽。", "effects" = [{ "fate_fragments" = -1, "stats" = { "现金" = 720 }, "heat" = -3, "causality_note" = "交换对象：堵路枪手；以一个积压片段换走本次命中的未来，双方际遇就此改变，未约定返还。" }] }
+failure = { "text" = "片段已经放出，交换却被枪手命运中的阴影撕断。枪弹划破肋下，委托物和这份积蓄一起丢在交火中。", "effects" = [{ "fate_fragments" = -1, "stats" = { "生命" = -24, "失控负荷" = 280 }, "pollution" = { "宿命之环" = 2 }, "causality_note" = "向堵路枪手交换命运失败；已释放的片段耗尽，未取得所求未来。" }] }
 
 [[events]]
 id = "eternal-aeon-4-use"
@@ -1897,13 +1910,50 @@ cost = { "spirituality" = 24 }
 risk = "仪式者的目光在阵缘与你之间游移，那只生物已有半截肢体越过阵线，离你最近。"
 check = { "main" = "学识", "difficulty" = 70 }
 facts = [{ "tags" = ["维持循环", "布置陷阱"], "cluster" = "eternal-aeon-4-use", "position" = "主导", "intensity" = "突破" }]
-success = { "text" = "生物第三次探出肢体时，仓库连同阵图一起退回仪式之前。你趁每轮回返刮去一处关键符号，第七轮后环收束，召唤落空的结局如期降临。悬赏这名仪式者的人把酬金交到你手里。", "effects" = [{ "stats" = { "现金" = 780 } }] }
+success = { "text" = "生物第三次探出肢体时，仓库连同阵图一起退回仪式之前。你趁每轮回返刮去一处关键符号，第七轮后环收束，召唤落空的结局如期降临。悬赏这名仪式者的人把酬金交到你手里。", "effects" = [{ "stats" = { "现金" = 780 } }, { "causality_note" = "环的对象为码头仓库，越过阵缘触发回返；第七轮后收束于召唤落空，场地环已结束。" }] }
 failure = { "text" = "仪式者察觉了回返，改用自己的血重绘阵图，绕开了触发条件。环在第四轮崩散，半截出阵的生物扑到你身上，撕开肩背。", "effects" = [{ "stats" = { "生命" = -34, "失控负荷" = 400 }, "pollution" = { "宿命之环" = 3 }, "heat" = 2 }] }
+requires = { "loop_active" = false }
 
 [[events.choices]]
 text = "放弃设环，点燃仓库后撤到码头外。"
 risk = "纵火会引来官方调查，召唤是否完成、仪式者逃往何处都无从得知。"
 success = { "text" = "火光吞没仓库，你退到码头外。召唤究竟有没有完成，无人知晓；第二天的报纸刊出纵火案，巡查者开始挨家询问码头工人。", "effects" = [{ "stats" = { "疲劳" = 5 }, "heat" = 6 }] }
+
+# 第870、881、886章；按日行动已跨过同类环三分钟间隔；灵性投入为玩法参数。
+[[events.choices]]
+text = "为自身设下濒死回返的环，投入18灵性维持3次，复位身体"
+requires = { "loop_active" = false }
+cost = { "spirituality" = 18 }
+risk = "阵缘的爪影已贴到你的肩侧。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 70 }
+success = { "text" = "你将身体留在付出力量后的起点，银黑的圆弧随呼吸闭合。退出阵缘时，你记住这一刻的伤势，准备以三次回返承受追击。", "effects" = [{ "loop" = { "name" = "自身的过去与现在之环", "cycles" = 3, "resets" = ["生命"] }, "set_flags" = ["环维持者：永劫者"], "clear_flags" = ["环：走向注定命运"], "causality_note" = "施术者与对象均为自身；濒死触发，复位身体，用尽后走向选定的脱离仓库追击之命运。" }] }
+failure = { "text" = "阵缘的爪影先于圆弧合拢。你被掀翻在地，肩背的伤势与耗去的力量一起留下。", "effects" = [{ "stats" = { "生命" = -34, "失控负荷" = 400 }, "pollution" = { "宿命之环" = 3 } }] }
+
+# 第870、881、886章；按日行动已跨过同类环三分钟间隔；灵性投入为玩法参数。
+[[events.choices]]
+text = "为自身设下濒死回返的环，投入30灵性维持6次，复位身体与灵性"
+requires = { "loop_active" = false }
+cost = { "spirituality" = 30 }
+risk = "仪式者正在念出与你呼吸同节拍的咒文。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 70 }
+success = { "text" = "你把身体与灵性一同留在起点，六次回返的力量在圆弧中稳定下来。仓库里的低语仍在继续，你带着这个环退向下一处掩体。", "effects" = [{ "loop" = { "name" = "自身的过去与现在之环", "cycles" = 6, "resets" = ["生命", "灵性"] }, "set_flags" = ["环维持者：永劫者"], "clear_flags" = ["环：走向注定命运"], "causality_note" = "施术者与对象均为自身；濒死触发，复位身体与灵性，用尽后走向选定的脱离仓库追击之命运。" }] }
+failure = { "text" = "仪式者打断了你对灵性起点的固定。银黑光弧骤然断裂，外溢的力量令你踉跄着撞上燃烧的门框。", "effects" = [{ "stats" = { "生命" = -34, "失控负荷" = 400 }, "pollution" = { "宿命之环" = 3 } }] }
+
+# 第870、881、886章；按日行动已跨过同类环三分钟间隔；灵性投入为玩法参数。
+[[events.choices]]
+text = "为自身设下濒死回返的环，投入45灵性维持9次，复位身体与灵性"
+requires = { "loop_active" = false }
+cost = { "spirituality" = 45 }
+risk = "怪物的肢体开始追逐你注入环中的力量。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 70 }
+success = { "text" = "更多宿命力量投入身体与灵性的起点，环终于能维持九次回返。你收拢银黑的光，从阵缘退出，耗去的灵性让握拳的手仍微微发颤。", "effects" = [{ "loop" = { "name" = "自身的过去与现在之环", "cycles" = 9, "resets" = ["生命", "灵性"] }, "set_flags" = ["环维持者：永劫者"], "clear_flags" = ["环：走向注定命运"], "causality_note" = "施术者与对象均为自身；濒死触发，复位身体与灵性，用尽后走向选定的脱离仓库追击之命运。" }] }
+failure = { "text" = "你向环注入更多力量，阵内的怪物却循波动扑来。尚未闭合的循环被它撕开，血从衣领一直流到腰间。", "effects" = [{ "stats" = { "生命" = -34, "失控负荷" = 400 }, "pollution" = { "宿命之环" = 3 } }] }
+
+[[events.choices]]
+text = "主动解除自己维持的环，承接已经选定的命运"
+requires = { "loop_active" = true, "flags_all" = ["环维持者：永劫者"] }
+risk = "银黑的圆弧正在张开，下一次致命袭击将越过这道回返。"
+success = { "text" = "你让环在此刻终止，身体保留着此刻的伤痕。未用的回返随圆弧散去，你迎向自己为它选定的结局。", "effects" = [{ "end_loop" = true, "clear_flags" = ["环维持者：永劫者"], "causality_note" = "施术者主动解除自身环，保留当前身体与记忆，进入选定命运。" }] }
 
 [[events]]
 id = "eternal-aeon-3-use"

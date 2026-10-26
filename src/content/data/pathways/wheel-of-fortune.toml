@@ -227,12 +227,14 @@ unknown = []
 sources = ["作者2025-09-22命运途径能力：https://mp.weixin.qq.com/s/8Ju4F_B3cBLm5brbnu5cjA", "作者2025-09-15命运途径配方：https://mp.weixin.qq.com/s/tY-MBeFv_skFWRMVXPe2Xw", "能力中文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Fate_Pathway_Abilities%22", "配方与仪式中文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Fate_Pathway_Rituals%22", "身体专门变化原著未载。", "扮演守则依名称深意推导：忍受眼前的不利，把积攒的幸运留给决定胜负的关键节点；看清真正要赢得什么，在关键一局敢于投入筹码，让胜利落实为行动。", "源自他人的幸运的具体承载形式原著未载。"]
 ritual = "wheel-of-fortune-5-ritual"
 
+# 作者《命运途径能力》2025-09-22：赢家积攒并释放幸运扭转危局。命运重掷为设计第十九篇对此的普通检定结算，每次失败至多一次、消耗10灵性。
+# https://mp.weixin.qq.com/s/8Ju4F_B3cBLm5brbnu5cjA
 [[pathways.sequences.abilities]]
 id = "wheel-of-fortune-5-a1"
 name = "运势蓄放"
 description = "通过节制积攒幸运，在决定胜负时释放；关键时刻的巧合能够接连化解致命危机，平日也更常遇到罕见好事。"
 kinds = ["检定修正", "解锁行动"]
-permissions = ["运势蓄放"]
+permissions = ["运势蓄放", "命运重掷"]
 check_bonus = { "谋划" = 12, "探索" = 10 }
 spirituality_cost = 12
 cooldown_days = 3
@@ -487,6 +489,7 @@ unknown = []
 sources = ["作者2025-09-22命运途径能力：https://mp.weixin.qq.com/s/8Ju4F_B3cBLm5brbnu5cjA", "作者2025-09-15命运途径配方：https://mp.weixin.qq.com/s/tY-MBeFv_skFWRMVXPe2Xw", "能力中文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Fate_Pathway_Abilities%22", "配方与仪式中文存档：https://lordofthemysteries.fandom.com/wiki/Archive:Cuttlefish%27s_WeChat_Post:_%22Fate_Pathway_Rituals%22", "扮演守则依名称深意推导：理解循环的起点、维持与终止，让每一次返回服务于自己真正选择的命运；每次返回都确认自我的连续性，也容许新的人生与经历改变自己的反应。", "《诡秘之主》第388、1197章：水银巨蛇形态；第460章：命运循环；作者能力补充：重启、返回胚胎、洗去疯狂与信仰定位。", "独立的命运交换或偷换命运能力：本次未取得正文依据，原著未载；不据记忆增列。", "抽离并回注全部记忆的具体术式原著未载；作者列有空想家唤醒全部认知及同效方法。", "序列一三份特性的具体初始分配、九滴命运水液的提取术式原著未载。"]
 ritual = "wheel-of-fortune-1-ritual"
 
+# 作者《命运途径能力》2025-09-22：水银之蛇遇到难以摆脱的危险时可以重启循环、逆转为胚胎，每次重启洗掉疯狂；原帖未写次数上限或预设依托，revivals=-1。
 [[pathways.sequences.abilities]]
 id = "wheel-of-fortune-1-a1"
 name = "重启"
@@ -498,6 +501,7 @@ spirituality_cost = 50
 cooldown_days = 21
 limits = "重启期间消耗或获得的幸运不随之复原；回归后仍需信仰定位维持水银之蛇的状态；在不同人生阶段作出相应改变，有助于保持心理健康。"
 use_event = "wheel-of-fortune-1-a1-use"
+revivals = -1
 
 [[pathways.sequences.abilities]]
 id = "wheel-of-fortune-1-a2"
@@ -2271,17 +2275,17 @@ title = "被保存的交接现场"
 text = "敌人即将在一处材料交接现场发动袭击。你能保存交接开始前的状态，再把这一范围内的伤势、敌人抢走的实物与交易关系一并重启。你随身携带的一千二百便士交易款也会被卷入争夺。"
 category = "行动"
 pathway = "wheel-of-fortune"
-condition = { "pathways" = ["wheel-of-fortune"], "sequence_at_most" = 1 }
+condition = { "abilities_any" = ["重启"] }
 weight = 10
 cooldown_days = 0
 
 [[events.choices]]
 text = "保存现场，再承受袭击以确认敌人的出手位置"
-success = { "text" = "枪火撕开你的肩背，交易款落入袭击者手里。你记住这次袭击的变化，随即准备以保存的现场覆盖它。", "effects" = [{ "stats" = {  }, "set_flags" = ["命轮：交接现场受袭"] }], "next_event" = "wheel-of-fortune-1-reboot-resolution" }
+success = { "text" = "枪火撕开你的肩背，交易款落入袭击者手里。你记住这次袭击的变化，随即准备以保存的现场覆盖它。", "effects" = [{ "loop" = { "name" = "交接前保存的自身状态", "cycles" = 1, "resets" = ["生命", "灵性"] }, "clear_flags" = ["环维持者：永劫者", "环：走向注定命运"], "causality_note" = "重启所保存的交接起点；此处登记一次待用复位，不是水银之蛇的循环次数上限。实物交易款另按同一事件归还。" }, { "stats" = { "生命" = -30 }, "set_flags" = ["命轮：交接现场受袭"] }], "next_event" = "wheel-of-fortune-1-reboot-resolution" }
 risk = "敌人已埋伏在交接现场四周，保存之后的第一轮袭击只能硬接。"
 facts = []
-cost = { "life" = 30, "cash" = 1200 }
-requires = { "flags_none" = ["命轮：交接现场受袭"] }
+cost = { "cash" = 1200 }
+requires = { "flags_none" = ["命轮：交接现场受袭"], "loop_active" = false, "stats_min" = { "生命" = 31 } }
 
 [[events.choices]]
 text = "现在退出交接，带着自己的材料撤离"
@@ -2296,23 +2300,23 @@ title = "枪声退回发动之前"
 text = "袭击已经发生，你肩上的创口仍在流血；袭击者拿着刚抢走的交易款。保存的范围覆盖你、交接处与袭击者，现在重启将使这段事件和范围内的实物归属一起恢复。"
 category = "链"
 pathway = "wheel-of-fortune"
-condition = { "pathways" = ["wheel-of-fortune"], "sequence_at_most" = 1, "flags_all" = ["命轮：交接现场受袭"] }
+condition = { "abilities_any" = ["重启"], "flags_all" = ["命轮：交接现场受袭"] }
 weight = 10
 cooldown_days = 14
 
 [[events.choices]]
 text = "重启交接范围，将受袭后的状态覆盖为保存时的现场"
-success = { "text" = "创口闭合，枪火消散，交易款从袭击者手中回到你的保管下。对手退回发动袭击的位置，你以记住的出手方式带人抢先撤离；记忆的重叠仍让你一阵恍惚。", "effects" = [{ "stats" = { "生命" = 30, "现金" = 1200, "失控负荷" = 350 }, "clear_flags" = ["命轮：交接现场受袭"] }] }
+success = { "text" = "创口闭合，枪火消散，交易款从袭击者手中回到你的保管下。对手退回发动袭击的位置，你以记住的出手方式带人抢先撤离；记忆的重叠仍让你一阵恍惚。", "effects" = [{ "loop_reset" = true }, { "stats" = { "现金" = 1200, "失控负荷" = 350 }, "clear_flags" = ["命轮：交接现场受袭", "环：走向注定命运"], "causality_note" = "重启交接现场：自身生命与灵性复位到受袭前，交易款返还原持有人；两轮记忆与已耗幸运继续保留。" }] }
 risk = "对手身上有高位存在的庇护气息，可能截住覆盖。"
 facts = []
-failure = { "text" = "对手的高位干涉截住了覆盖过程。伤势与失物仍在，你带着额外的精神冲击仓促逃离。", "effects" = [{ "stats" = { "灵性" = -35, "失控负荷" = 1500 }, "clear_flags" = ["命轮：交接现场受袭"], "pollution" = { "重启遭遇高位干涉" = 22 } }] }
+failure = { "text" = "对手的高位干涉截住了覆盖过程。伤势与失物仍在，你带着额外的精神冲击仓促逃离。", "effects" = [{ "stats" = { "灵性" = -35, "失控负荷" = 1500 }, "clear_flags" = ["命轮：交接现场受袭"], "pollution" = { "重启遭遇高位干涉" = 22 } }, { "end_loop" = true, "causality_note" = "交接现场的重启遭高位干涉，保存结束，伤势与失物留在现实。" }] }
 check = { "main" = "意志", "sub" = "察觉", "difficulty" = 96 }
 cost = { "spirituality" = 30 }
-requires = { "flags_all" = ["命轮：交接现场受袭"] }
+requires = { "flags_all" = ["命轮：交接现场受袭"], "loop_active" = true }
 
 [[events.choices]]
 text = "放弃这次重启，以伤势和失物换取立即离场"
-success = { "text" = "你带着仍在流血的肩膀离开，交易款留在袭击者手中。这一轮的经历成为需要继续承担的现实。", "effects" = [{ "stats" = { "疲劳" = 16 }, "clear_flags" = ["命轮：交接现场受袭"] }] }
+success = { "text" = "你带着仍在流血的肩膀离开，交易款留在袭击者手中。这一轮的经历成为需要继续承担的现实。", "effects" = [{ "stats" = { "疲劳" = 16 }, "clear_flags" = ["命轮：交接现场受袭"] }, { "end_loop" = true, "causality_note" = "主动放弃此次保存的重启起点，以伤势与失物离场。" }] }
 risk = ""
 facts = []
 
@@ -2322,13 +2326,13 @@ title = "一再走入的会场"
 text = "敌对天使的使者即将开启一场灾难仪式。你把会场与入口纳入命运循环，让他们反复经历走入、落座、举手的过程；对手也可能察觉媒介并发动反击。"
 category = "行动"
 pathway = "wheel-of-fortune"
-condition = { "pathways" = ["wheel-of-fortune"], "sequence_at_most" = 1 }
+condition = { "abilities_any" = ["命运循环"] }
 weight = 10
 cooldown_days = 0
 
 [[events.choices]]
 text = "维持循环，辨认仪式媒介后使它失去作用"
-success = { "text" = "使者再次抬手时，你已经沿反复出现的动作找到了媒介。循环结束，仪式也随着媒介的破坏停下。", "effects" = [{ "stats" = { "灵性" = -18, "人性" = 2 }, "revoke_credentials" = ["命轮：待用幸运"] }] }
+success = { "text" = "使者再次抬手时，你已经沿反复出现的动作找到了媒介。循环结束，仪式也随着媒介的破坏停下。", "effects" = [{ "stats" = { "灵性" = -18, "人性" = 2 }, "revoke_credentials" = ["命轮：待用幸运"] }, { "causality_note" = "命运循环的对象为会场中的敌方使者；通过破坏仪式媒介终止其重复行动，场地循环已结束。" }] }
 risk = "使者的视线在反复中开始停留在会场本身。"
 facts = []
 failure = { "text" = "对手先察觉了循环，攻击顺着会场的联系击中你；反复回返的动作留在记忆里久久不散。", "effects" = [{ "stats" = { "生命" = -45, "失控负荷" = 1300 }, "pollution" = { "循环媒介反击" = 22 } }] }
@@ -2337,7 +2341,7 @@ cost = { "spirituality" = 32 }
 
 [[events.choices]]
 text = "趁循环尚在，带受困者离开并终止它"
-success = { "text" = "你把人群从会场引出，在最后一人脱身时结束循环。敌人恢复行动，而你已经带走这一次真正要保护的人。", "effects" = [{ "stats" = { "人性" = 3, "灵性" = -10 } }] }
+success = { "text" = "你把人群从会场引出，在最后一人脱身时结束循环。敌人恢复行动，而你已经带走这一次真正要保护的人。", "effects" = [{ "stats" = { "人性" = 3, "灵性" = -10 } }, { "causality_note" = "会场命运循环为撤离争取时间；最后一人脱身时施术者主动终止，敌人恢复行动。" }] }
 risk = "撤离者的脚步正被循环一点点拖回门内。"
 facts = []
 failure = { "text" = "撤离者被循环拖回门内，你为接应他们暴露了媒介；敌人当即用攻击撕开联系。", "effects" = [{ "stats" = { "生命" = -38, "灵性" = -30, "失控负荷" = 1100 } }] }
