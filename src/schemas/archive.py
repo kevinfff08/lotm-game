@@ -23,3 +23,4 @@ class ArchiveState:
     sequences: set[str] = field(default_factory=set)
     pathways_heard: set[str] = field(default_factory=set)
     perks: set[str] = field(default_factory=set)
+    codex: dict[str, dict[str, int]] = field(default_factory=dict)

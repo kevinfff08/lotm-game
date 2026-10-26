@@ -78,3 +78,4 @@ class CharacterState:
     focus: str | None = None
     commitment: str = ""
     relation_npc: str | None = None
+    visited: set[str] = field(default_factory=set)

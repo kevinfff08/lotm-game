@@ -2,6 +2,7 @@
 
 from typing import ClassVar
 
+from rich.markup import escape
 from textual.app import ComposeResult
 from textual.binding import BindingType
 from textual.containers import Horizontal, Vertical, VerticalScroll
@@ -10,6 +11,7 @@ from textual.widgets import Button, OptionList, Static
 from textual.widgets.option_list import Option
 
 from engine.advancement import RiskReport
+from engine.codex import AWARENESS_NAMES, CATEGORIES, Awareness
 from engine.session import GameSession
 from foundation.random_source import RandomSource
 from schemas.archive import LifeRecord
@@ -58,6 +60,15 @@ class ArchiveScreen(Screen[None]):
             count = archive.endings.get(ending.id, 0)
             label = ending.name if count else "？？？"
             lines.append(f"  {label} ×{count}" if count else f"  {label}")
+        codex = self._ctx.engine.codex
+        for category in CATEGORIES:
+            entries = archive.codex.get(category, {})
+            lines += ["", theme.paint(f"{category}（{len(entries)}）", "focus")]
+            if not entries:
+                lines.append(theme.paint("  尚无记录", "muted"))
+            for key, level in sorted(entries.items()):
+                name = escape(codex.name(category, key))
+                lines.append(f"  {name}：{AWARENESS_NAMES[Awareness(level)]}")
         yield VerticalScroll(Static("\n".join(lines)), classes="panel")
 
 
@@ -374,7 +385,7 @@ class EndingScreen(Screen[None]):
         record = LifeRecord(
             run.character.name, ending.name, epitaph, peak, run.practice_run
         )
-        self._ctx.store.record_life(run, record, unlocked)
+        self._ctx.store.record_life(run, record, unlocked, engine.codex.collect(run))
         self._ctx.store.clear_save()
         theme = self._ctx.theme
         lines = [

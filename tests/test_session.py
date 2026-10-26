@@ -8,12 +8,16 @@ import pytest
 from content.library import ContentLibrary
 from engine.assembly import Engine
 from engine.catalog import ActionId, ActionOption
+from engine.codex import FORMULAS, PATHWAYS, PLACES, Awareness
+from engine.daycycle import DayContext
 from engine.endings import WORK_DAYS_KEY
 from engine.genesis import LifeFactory, LifeSetup
 from engine.session import GameSession, Phase
 from foundation.snapshot import SnapshotCodec
 from foundation.typed_toml import TypedTomlReader
-from schemas.character_parts import Potion
+from persistence.stores import GameStore
+from schemas.archive import LifeRecord
+from schemas.character_parts import FormulaStage, Potion
 from schemas.conditions import Condition
 from schemas.config import GameConfig
 from schemas.events import Choice, Cost, Event, EventCategory, Outcome
@@ -219,3 +223,23 @@ def test_event_without_affordable_choice_offers_fallback() -> None:
     assert fallback.available and fallback.index == len(event.choices)
     outcome = engine.resolver.resolve(event, fallback.index, run)
     assert outcome.text == engine.config.events.fallback_outcome
+
+
+def test_codex_collects_and_archive_keeps_highest_awareness(tmp_path: Path) -> None:
+    engine = _engine()
+    run = LifeFactory(engine).create(_setup())
+    run.character.formulas["f9"] = FormulaStage.HEARD
+    run.character.history.append("seer:9")
+    engine.days.settle(run, DayContext())
+    codex = engine.codex.collect(run)
+    assert codex[PLACES]["tingen"] == Awareness.WITNESSED
+    assert codex[PATHWAYS]["seer:9"] == Awareness.UNDERSTOOD
+    assert codex[FORMULAS]["f9"] == Awareness.HEARD
+    store = GameStore(tmp_path)
+    record = LifeRecord("艾琳", "灯下的余生", "一生", "凡人")
+    store.record_life(run, record, set(), codex)
+    run.character.formulas["f9"] = FormulaStage.VERIFIED
+    store.record_life(run, record, set(), {FORMULAS: {"f9": Awareness.HEARD}})
+    assert store.archive().codex[FORMULAS]["f9"] == Awareness.HEARD
+    store.record_life(run, record, set(), engine.codex.collect(run))
+    assert store.archive().codex[FORMULAS]["f9"] == Awareness.UNDERSTOOD
