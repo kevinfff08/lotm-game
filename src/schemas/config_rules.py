@@ -80,3 +80,5 @@ class EventConfig:
     category_modifier_cap: float
     ambient_chance_percent: int
     stalled_investigations: int
+    fallback_choice: str
+    fallback_outcome: str

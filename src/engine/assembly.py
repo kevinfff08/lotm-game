@@ -99,7 +99,7 @@ class Engine:
             anchors=anchors,
             director=EventDirector(content, config, conditions, abilities, dice),
             resolver=ChoiceResolver(
-                content, conditions, checks, effects, acting, control
+                content, conditions, checks, effects, acting, control, config
             ),
             days=DaySettler(
                 content,

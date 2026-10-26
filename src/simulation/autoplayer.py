@@ -76,7 +76,7 @@ class AutoPlayer:
 
         def score(view: ChoiceView) -> int:
             percent = view.percent if view.percent is not None else PERCENT
-            if event is None:
+            if event is None or view.index >= len(event.choices):
                 return percent
             choice = event.choices[view.index]
             loss = sum(

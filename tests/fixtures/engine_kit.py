@@ -78,7 +78,9 @@ def build_kit() -> Kit:
             content, config, abilities, derived, acting, control, dice
         ),
         director=EventDirector(content, config, conditions, abilities, dice),
-        resolver=ChoiceResolver(content, conditions, checks, effects, acting, control),
+        resolver=ChoiceResolver(
+            content, conditions, checks, effects, acting, control, config
+        ),
         days=DaySettler(
             content,
             config,
