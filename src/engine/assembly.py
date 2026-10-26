@@ -116,7 +116,7 @@ class Engine:
             market=market,
             factions=FactionDesk(content, config, conditions, effects, control, market),
             travel=TravelPlanner(content, config, conditions),
-            endings=EndingJudge(content, calendar),
+            endings=EndingJudge(content, calendar, config),
             boons=boons,
             ascension=ascension,
         )
