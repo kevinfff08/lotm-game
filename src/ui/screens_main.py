@@ -21,13 +21,28 @@ from ui.screens_detail import (
     MarketScreen,
     NotesScreen,
 )
+from ui.screens_ledger import (
+    AbilitiesScreen,
+    AdvancementScreen,
+    FormulasScreen,
+    LedgerScreen,
+    MapScreen,
+    ProjectsScreen,
+)
 
 VIEW_CHARACTER = "人物"
+LEDGERS: dict[str, type[LedgerScreen]] = {
+    "能力": AbilitiesScreen,
+    "配方": FormulasScreen,
+    "晋升条件": AdvancementScreen,
+    "项目": ProjectsScreen,
+    "地图": MapScreen,
+}
 VIEW_NOTES = "笔记"
 VIEW_LOG = "人生记录"
 VIEW_ARCHIVE = "卷宗馆"
 VIEW_QUIT = "保存并返回"
-PAGES = (VIEW_CHARACTER, VIEW_NOTES, VIEW_LOG, VIEW_ARCHIVE, VIEW_QUIT)
+PAGES = (VIEW_CHARACTER, *LEDGERS, VIEW_NOTES, VIEW_LOG, VIEW_ARCHIVE, VIEW_QUIT)
 PENCE_PER_SHILLING = 12
 
 
@@ -86,7 +101,7 @@ class MainScreen(Screen[None]):
         self, message: OptionList.OptionSelected
     ) -> None:
         if message.option_list.id == "entries":
-            self._open_entry(message.option.id or "")
+            self.open_entry(message.option.id or "")
         elif message.option_list.id == "choices":
             self._pick(message.option_index)
 
@@ -117,9 +132,12 @@ class MainScreen(Screen[None]):
         self._ctx.store.save(self._session.run)
         self.app.pop_screen()
 
-    def _open_entry(self, entry: str) -> None:
+    def open_entry(self, entry: str) -> None:
+        """打开左侧入口（行动类别或查阅页面）。"""
         if entry == VIEW_CHARACTER:
             self.app.push_screen(CharacterScreen(self._ctx, self._session))
+        elif entry in LEDGERS:
+            self.app.push_screen(LEDGERS[entry](self._ctx, self._session))
         elif entry == VIEW_NOTES:
             self.app.push_screen(NotesScreen(self._ctx, self._session), self._review)
         elif entry == VIEW_LOG:
