@@ -75,6 +75,8 @@ class EventConfig:
     freshness_window_days: int
     freshness_factors: tuple[float, ...]
     goal_factor: float
+    location_factor: float
+    era_factor: float
     aggregation_same_divisor: int
     aggregation_adjacent_divisor: int
     category_modifier_cap: float

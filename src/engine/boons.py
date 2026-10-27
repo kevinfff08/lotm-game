@@ -135,6 +135,7 @@ class BoonSystem:
         )
         if formula.sequence == DIVINE_LEVEL:
             contract.expires_day = run.world.day + self._cfg.divine_grant_days
+            character.credentials.add(self._config.ascension.divine_credential)
             contract.previous_level = previous.level if previous is not None else None
         if formula.sequence == ANGEL_LEVEL:
             key = f"{ANGEL_GRANTS_KEY}{formula.pathway}"

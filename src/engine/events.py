@@ -169,6 +169,10 @@ class EventDirector:
             and run.character.goal in event.condition.flags_all
         ):
             weight *= cfg.goal_factor
+        if event.locations and run.character.location in event.locations:
+            weight *= cfg.location_factor
+        if event.condition.date_from or event.condition.date_to:
+            weight *= cfg.era_factor
         return weight * self._aggregation(run, event)
 
     def _aggregation(self, run: RunState, event: Event) -> float:

@@ -19,6 +19,8 @@ from schemas.character_parts import RuleStage
 from schemas.pathways import Aspect, PathwayKind
 from ui.context import UiContext
 
+NO_CHANGE = "无"
+
 RISK_BAND = 500
 PERCENT_POINT = 100
 
@@ -107,6 +109,13 @@ class CharacterScreen(Screen[None]):
             )
         )
         lines.append(f"人性 {c.humanity}   沉溺 {c.indulgence}   疲劳 {c.fatigue}")
+        changes = []
+        for portion in c.absorbed:
+            held = engine.content.sequence(portion.pathway, portion.sequence)
+            if held.body_change and held.body_change != NO_CHANGE:
+                changes.append(f"  {held.name}：{held.body_change}")
+        if changes:
+            lines += ["", theme.heading("身体变化"), *(escape(x) for x in changes)]
         if c.history:
             names = []
             for entry in c.history:

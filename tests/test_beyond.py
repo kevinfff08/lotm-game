@@ -11,7 +11,7 @@ from engine.daycycle import DayContext
 from engine.genesis import LifeFactory, LifeSetup
 from engine.session import GameSession, Phase
 from foundation.typed_toml import TypedTomlReader
-from schemas.behavior import BehaviorFact, FactResult
+from schemas.behavior import BehaviorFact, FactResult, Rank
 from schemas.beyond import Sefirah
 from schemas.character_parts import (
     BOON_REVOKED,
@@ -282,3 +282,26 @@ def test_fused_sefirah_adds_daily_load() -> None:
         engine.days.settle(run, DayContext())
     extra = -(-70 // asc.fused_will_divisor)
     assert fused.character.load - plain.character.load == extra
+
+
+def test_divine_grant_records_the_divinity_milestone() -> None:
+    engine = _engine()
+    run = _granted(engine)
+    run.character.boons[BOON].level = 1
+    run.character.items["offering"] = 3
+    formula = engine.content.formulas[f"{BOON}-0"]
+    for seed in range(200):
+        run.seed = seed
+        if engine.boons.grant(run, formula).success:
+            break
+    assert engine.config.ascension.divine_credential in run.character.credentials
+
+
+def test_high_milestones_raise_rank() -> None:
+    engine = _engine()
+    run = _run(engine)
+    assert engine.abilities.rank(run.character) is Rank.MORTAL
+    run.character.credentials.add("里程碑：旧日")
+    assert engine.abilities.rank(run.character) is Rank.OLD_ONE
+    run.character.credentials.add("里程碑：支柱")
+    assert engine.abilities.rank(run.character) is Rank.PILLAR

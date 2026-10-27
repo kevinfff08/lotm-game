@@ -16,6 +16,7 @@ class AbilityRegistry:
     def __init__(self, content: ContentLibrary, config: GameConfig) -> None:
         self._content = content
         self._boons = config.boons
+        self._rank_credentials = config.ascension.rank_credentials
 
     def owned(self, character: CharacterState) -> list[Ability]:
         """按实际吸收的特性列出能力；同一能力只计一次。"""
@@ -104,10 +105,20 @@ class AbilityRegistry:
         return max((ability.protection for ability in self.owned(character)), default=0)
 
     def rank(self, character: CharacterState) -> Rank:
-        """角色当前位格。"""
-        if character.pathway is None or character.sequence is None:
-            return Rank.MORTAL
-        return self._content.sequence(character.pathway, character.sequence).rank
+        """角色当前位格：实体序列、生效恩赐与高位里程碑中最高者（第七篇）。"""
+        ranks = [Rank.MORTAL]
+        if character.pathway is not None and character.sequence is not None:
+            ranks.append(
+                self._content.sequence(character.pathway, character.sequence).rank
+            )
+        for pathway_id, contract in character.boons.items():
+            if contract.status == BOON_ACTIVE and pathway_id in self._content.pathways:
+                ranks.append(self._content.sequence(pathway_id, contract.level).rank)
+        for credential, rank in self._rank_credentials.items():
+            if credential in character.credentials:
+                ranks.append(Rank(rank))
+        order = list(Rank)
+        return max(ranks, key=order.index)
 
 
 def revival_pool(ability: Ability) -> str:

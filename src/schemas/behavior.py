@@ -48,6 +48,7 @@ class Rank(enum.StrEnum):
     ANGEL = "天使"
     GOD = "真神"
     OLD_ONE = "旧日"
+    PILLAR = "支柱"
 
 
 @dataclass(frozen=True, slots=True)
