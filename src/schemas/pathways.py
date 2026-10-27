@@ -21,7 +21,6 @@ class PathwayKind(enum.StrEnum):
 
     STANDARD = "标准途径"
     BOON = "外神恩赐"
-    TALISMAN = "西大陆受箓"
 
 
 class Aspect(enum.StrEnum):
@@ -106,10 +105,9 @@ class PathwayGroup:
 
 @dataclass(frozen=True, slots=True)
 class Pathway:
-    """一条成长路线（标准途径、外神恩赐或受箓传承）。sequences 按九到零排列。
+    """一条成长路线（标准途径或外神恩赐）。sequences 按九到零排列。
 
-    恩赐与受箓的"序列"即对应层级；practice_source 不为空时，实践情境
-    引用该标准途径的同序列情境（受箓复用标准内容）。
+    恩赐的"序列"即对应层级。
     """
 
     id: str
@@ -125,7 +123,6 @@ class Pathway:
     kind: PathwayKind = PathwayKind.STANDARD
     provider: str = ""
     components: tuple[str, ...] = ()
-    practice_source: str | None = None
 
     def sequence(self, number: int) -> Sequence:
         """按序列数取序列条目。"""

@@ -127,7 +127,7 @@ class ContentValidator:
         for rule in seq.rules:
             for branch in (*rule.valid, *rule.violation):
                 self._check_branch(branch, f"{where} 守则 {rule.id}")
-        owner = lib.pathways[pathway_id].practice_source or pathway_id
+        owner = pathway_id
         for practice in seq.practices:
             event = lib.events.get(practice)
             if event is None:
@@ -314,13 +314,6 @@ class ContentValidator:
         for pair in lib.compatibilities:
             for side in (pair.a, pair.b):
                 self._check_ref(side, lib.pathways, "兼容关系的成长路线")
-        for pathway in lib.pathways.values():
-            if pathway.practice_source is not None:
-                self._check_ref(
-                    pathway.practice_source,
-                    lib.pathways,
-                    f"途径 {pathway.id} 的情境来源",
-                )
         for template in lib.projects.values():
             for stage in template.stages:
                 target = stage.risk_target
