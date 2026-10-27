@@ -11,11 +11,13 @@ from engine.endings import WORK_DAYS_KEY
 from engine.market import Offer
 from engine.resolution import ChoiceOutcome, ChoiceView
 from schemas.character import LifeStatus
+from schemas.character_parts import FormulaStage
 from schemas.endings import EndingCategory
-from schemas.events import Event
+from schemas.events import Check, Event
 from schemas.stats import Attribute, Stat
 from schemas.world_state import LogEntry, RunState
 
+PERCENT = 100
 AMBIENT_ALLOWED = frozenset(
     {
         ActionId.WORK,
@@ -205,6 +207,12 @@ class GameSession:
             self._plan = Plan(action, option.target, max(stage.days, 1))
             self._advance(report)
             return True
+        if action is ActionId.CHANGE_JOB and option.target is not None:
+            job = engine.content.jobs[option.target]
+            run.character.job = job.id
+            report.notes.append(f"你开始以{job.name}为业")
+            self._log(f"改做{job.name}")
+            return True
         if action is ActionId.FOCUS:
             run.character.focus = option.target
             report.notes.append("你调整了修习的重心")
@@ -265,10 +273,18 @@ class GameSession:
         plan = self._plan
         assert plan is not None
         report.notes += engine.boons.daily(run)
+        alarms = self._alarms()
+        tainted = sum(run.character.pollution.values())
         summary = engine.days.settle(run, plan.context)
         report.notes += summary.notes
         self._day_open = False
         plan.days_left -= 1
+        fresh = self._alarms() - alarms
+        if sum(run.character.pollution.values()) > tainted:
+            fresh.add("污染加深")
+        if fresh and plan.days_left > 0:
+            plan.days_left = 0
+            report.notes.append("计划暂停：" + "、".join(sorted(fresh)))
         if plan.action is ActionId.TRAVEL and plan.days_left <= 0 and plan.target:
             run.character.location = plan.target
             name = engine.content.locations[plan.target].name
@@ -279,6 +295,24 @@ class GameSession:
         if plan.days_left <= 0:
             self._plan = None
         self._check_end(report)
+
+    def _alarms(self) -> set[str]:
+        """需要玩家亲自决定的状况（第八篇自动暂停条件）。"""
+        engine = self._engine
+        character = self._run.character
+        events = engine.config.events
+        alarms: set[str] = set()
+        life_max = engine.derived.life_max(character)
+        if character.life * PERCENT < life_max * events.pause_life_percent:
+            alarms.add("生命不足一半")
+        if character.load >= events.pause_load:
+            alarms.add("失控负荷升高")
+        if character.fatigue >= events.pause_fatigue:
+            alarms.add("过度疲劳")
+        if character.cash < engine.config.living.daily_living_cost:
+            alarms.add("现金不足以维持生活")
+        alarms.update(f"新的污染：{source}" for source in character.pollution)
+        return alarms
 
     def _act(self, plan: Plan) -> tuple[list[str], str | None]:
         """执行行动当天的专属内容，返回说明与需要呈现的事件。"""
@@ -329,7 +363,27 @@ class GameSession:
         if action is ActionId.PROJECT:
             day = engine.projects.work_day(run)
             return day.notes, day.event
+        if action is ActionId.APPRAISE and plan.target is not None:
+            return self._appraise(plan.target), None
         return self._single(plan)
+
+    def _appraise(self, formula_id: str) -> list[str]:
+        """鉴定一份完整未鉴定的配方：付费并进行学识检定（第六篇）。"""
+        engine = self._engine
+        run = self._run
+        character = run.character
+        cost = engine.market.appraisal_cost(formula_id)
+        engine.effects.change_stat(character, Stat.CASH, -cost)
+        difficulty = engine.config.economy.appraisal_difficulty
+        result = engine.checks.roll(
+            Check(main=Attribute.LEARNING, difficulty=difficulty), run
+        )
+        formula = engine.content.formulas[formula_id]
+        name = engine.content.sequence(formula.pathway, formula.sequence).name
+        if result.success:
+            character.formulas[formula_id] = FormulaStage.VERIFIED
+            return [f"{name}配方经核对无误，可以据此调配"]
+        return [f"{name}配方仍缺可靠的佐证，鉴定没有结论"]
 
     def _single(self, plan: Plan) -> tuple[list[str], str | None]:
         engine = self._engine

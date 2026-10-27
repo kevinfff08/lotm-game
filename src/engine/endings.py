@@ -2,6 +2,7 @@
 
 from content.library import ContentLibrary
 from engine.calendar import Calendar
+from schemas.character_parts import FormulaStage
 from schemas.config import GameConfig
 from schemas.endings import Ending, EndingCategory
 from schemas.world_state import RunState
@@ -67,6 +68,9 @@ class EndingJudge:
             character.flags.add(world.legacy_estate_flag)
         if ending.category.value in world.legacy_rest_categories:
             character.flags.add(world.legacy_rest_flag)
+        for formula, flag in world.legacy_formula_flags.items():
+            if character.formulas.get(formula) is FormulaStage.VERIFIED:
+                character.flags.add(flag)
         for faction, flag in world.legacy_faction_flags.items():
             membership = character.factions.get(faction)
             if membership is not None and membership.member:

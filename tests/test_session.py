@@ -23,6 +23,7 @@ from schemas.config import GameConfig
 from schemas.events import Choice, Cost, Event, EventCategory, Outcome
 from schemas.materials import Material, MaterialRole
 from schemas.stats import Attribute
+from schemas.world import Job
 from schemas.world_state import RunState
 from tests.fixtures import minimal_content
 
@@ -243,3 +244,38 @@ def test_codex_collects_and_archive_keeps_highest_awareness(tmp_path: Path) -> N
     assert store.archive().codex[FORMULAS]["f9"] == Awareness.HEARD
     store.record_life(run, record, set(), engine.codex.collect(run))
     assert store.archive().codex[FORMULAS]["f9"] == Awareness.UNDERSTOOD
+
+
+def test_long_plan_pauses_when_life_falls_below_half() -> None:
+    session = _session()
+    run = session.run
+    run.character.life = run.character.life_max // 2 + 1
+    run.character.cash = 0
+    day = run.world.day
+    session.start(_option(session, ActionId.REST), days=30)
+    while session.phase is Phase.EVENT:
+        session.choose(0)
+    assert session.phase is Phase.IDLE
+    assert run.world.day - day < 30
+    assert any("计划暂停" in entry.text for entry in run.log) or (
+        run.character.life * 2 < run.character.life_max
+    )
+
+
+def test_changing_job_takes_effect_immediately() -> None:
+    bundle = minimal_content.build()
+    porter = Job(id="porter", name="搬运工", daily_pay=20)
+    town = replace(bundle.locations[0], jobs=(*bundle.locations[0].jobs, "porter"))
+    bundle = replace(
+        bundle, jobs=(*bundle.jobs, porter), locations=(town, *bundle.locations[1:])
+    )
+    config = TypedTomlReader().load_file(CONFIG, GameConfig)
+    engine = Engine.build(ContentLibrary([bundle]), config)
+    session = GameSession(engine, LifeFactory(engine).create(_setup()))
+    option = next(
+        o
+        for o in session.actions()
+        if o.action is ActionId.CHANGE_JOB and o.target == "porter"
+    )
+    session.start(option)
+    assert session.run.character.job == "porter"
