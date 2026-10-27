@@ -16,7 +16,7 @@ from engine.session import GameSession
 from foundation.random_source import RandomSource
 from schemas.archive import LifeRecord
 from schemas.character_parts import RuleStage
-from schemas.pathways import Aspect
+from schemas.pathways import Aspect, PathwayKind
 from ui.context import UiContext
 
 RISK_BAND = 500
@@ -42,7 +42,9 @@ class ArchiveScreen(Screen[None]):
             tag = "（练习）" if record.practice else ""
             lines.append(f"  · {record.epitaph} {record.ending}{tag}")
         lines += ["", theme.heading("途径")]
-        for pathway in content.pathways.values():
+        order = {kind: index for index, kind in enumerate(PathwayKind)}
+        listed = sorted(content.pathways.values(), key=lambda p: order[p.kind])
+        for pathway in listed:
             reached = [
                 s
                 for s in pathway.sequences
@@ -324,8 +326,8 @@ class DrinkConfirmScreen(ModalScreen[bool]):
         for blocker in report.blockers:
             lines.append(theme.paint(f"[无法服用] {blocker}", "danger"))
         for label, value in report.lines:
-            role = "safe" if value < 0 else "warn"
-            lines.append(theme.paint(f"[{label}]", role))
+            role, effect = ("safe", "减轻风险") if value < 0 else ("warn", "加重风险")
+            lines.append(theme.paint(f"· {label}（{effect}）", role))
         low = max(report.total - RISK_BAND, 0) // PERCENT_POINT
         high = (report.total + RISK_BAND) // PERCENT_POINT
         lines += [
