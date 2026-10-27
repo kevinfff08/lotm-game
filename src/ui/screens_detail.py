@@ -195,7 +195,8 @@ class NotesScreen(ModalScreen[str | None]):
 
     def compose(self) -> ComposeResult:
         with Vertical(classes="dialog"):
-            yield Static("私人笔记：选择一条猜想复盘（耗时一日）", classes="title")
+            yield Static(self._ctx.theme.heading("私人笔记"))
+            yield Static("选择一条猜想复盘（耗时一日）", classes="muted")
             yield OptionList(*self._rule_options(), id="notes")
 
     def _rule_options(self) -> list[Option]:
@@ -362,8 +363,12 @@ class LogScreen(Screen[None]):
 
     def compose(self) -> ComposeResult:
         calendar = self._ctx.engine.calendar
-        lines = [f"{calendar.text(e.day)}  {e.text}" for e in self._session.run.log]
-        yield VerticalScroll(Static("\n".join(lines) or "尚无记录"), classes="panel")
+        theme = self._ctx.theme
+        lines = [theme.heading("人生记录"), theme.rule(), ""]
+        lines += [
+            f"{calendar.text(e.day)}  {escape(e.text)}" for e in self._session.run.log
+        ]
+        yield VerticalScroll(Static("\n".join(lines)), classes="panel")
 
 
 class EndingScreen(Screen[None]):
