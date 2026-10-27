@@ -49,4 +49,6 @@ class AscensionConfig:
     inherit_extra: int
     rescue_life_divisor: int
     apotheosis_credential: str
+    divine_credential: str
+    rank_credentials: dict[str, str]
     milestones: dict[str, str]

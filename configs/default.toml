@@ -94,7 +94,7 @@ floor_cap = 8000
 floor_pollution_factor = 20
 floor_humanity_factor = 10
 floor_extra_portion = 300
-daily_by_rank = { "凡人" = 0, "低序列" = 0, "中序列" = 0, "圣者" = 2, "天使" = 6, "真神" = 10, "旧日" = 15 }
+daily_by_rank = { "凡人" = 0, "低序列" = 0, "中序列" = 0, "圣者" = 2, "天使" = 6, "真神" = 10, "旧日" = 20, "支柱" = 30 }
 anchor_divisor = 5
 pollution_divisor = 20
 fright = 100
@@ -189,6 +189,9 @@ default_cooldown_days = 14
 freshness_window_days = 30
 freshness_factors = [1.0, 0.25, 0.0]
 goal_factor = 2.0
+# 第八篇：本地专属事件与有时代窗口的事件在抽取时的系数
+location_factor = 2.0
+era_factor = 2.0
 aggregation_same_divisor = 25
 aggregation_adjacent_divisor = 50
 category_modifier_cap = 4.0
@@ -269,7 +272,7 @@ regions_bonus_count = 3
 regions_bonus = 10
 required_by_sequence = [80, 60, 40, 0, 0, 0, 0, 0, 0, 0]
 stability_decay_days = 30
-rank_exposure = { "凡人" = 0, "低序列" = 5, "中序列" = 15, "圣者" = 35, "天使" = 60, "真神" = 80, "旧日" = 100 }
+rank_exposure = { "凡人" = 0, "低序列" = 5, "中序列" = 15, "圣者" = 35, "天使" = 60, "真神" = 80, "旧日" = 100, "支柱" = 100 }
 
 [world]
 reserves_by_sequence = [0, 0, 0, 0, 0, 800, 2400, 7000, 20000, 60000]
@@ -322,6 +325,10 @@ fused_will_divisor = 10
 inherit_extra = 3000
 rescue_life_divisor = 4
 apotheosis_credential = "里程碑：成神"
+# 第十篇：短暂接受序列零级恩赐即记录受赐神性里程碑
+divine_credential = "里程碑：受赐神性"
+# 第七、十六、十七篇：由里程碑凭据确定的高位位格
+rank_credentials = { "里程碑：支柱" = "支柱", "里程碑：旧日" = "旧日" }
 milestones = { "里程碑：成神" = "成神", "里程碑：旧日" = "旧日", "里程碑：支柱" = "支柱", "里程碑：受赐神性" = "受赐神性", "里程碑：解除恩赐控制" = "解除恩赐控制", "里程碑：合道吞噬" = "合道吞噬", "里程碑：渡过灾变" = "渡过灾变", "里程碑：长久封印" = "长久封印" }
 
 [causality]
