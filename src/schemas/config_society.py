@@ -21,6 +21,7 @@ class EconomyConfig:
     anonymity_heat: int
     appraisal_formula_ratio: float
     appraisal_material_ratio: float
+    appraisal_difficulty: int
     restock_days: int
     hunt_preparation_cost: int
     hunt_difficulty: int
@@ -100,6 +101,7 @@ class WorldConfig:
     legacy_rest_categories: tuple[str, ...]
     legacy_rest_flag: str
     legacy_faction_flags: dict[str, str]
+    legacy_formula_flags: dict[str, str]
     stop_min_sequence: int
     stop_min_years: int
     apotheosis_days: int

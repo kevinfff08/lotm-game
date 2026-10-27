@@ -91,6 +91,12 @@ class Market:
         )
         return int(base * eco.black_market_factor)
 
+    def appraisal_cost(self, formula_id: str) -> int:
+        """配方鉴定费：参考价的配置比例（第六篇）。"""
+        formula = self._content.formulas[formula_id]
+        ratio = self._config.economy.appraisal_formula_ratio
+        return int(self.formula_price(formula.sequence) * ratio)
+
     def buy(self, run: RunState, offer: Offer) -> list[str]:
         """购买一条报价；现金不足时不成交。"""
         character = run.character

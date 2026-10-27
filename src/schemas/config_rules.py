@@ -82,3 +82,6 @@ class EventConfig:
     stalled_investigations: int
     fallback_choice: str
     fallback_outcome: str
+    pause_life_percent: int
+    pause_load: int
+    pause_fatigue: int

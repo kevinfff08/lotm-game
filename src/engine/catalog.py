@@ -34,6 +34,7 @@ class ActionId(enum.StrEnum):
     RESEARCH = "阅读研究"
     REVIEW = "复盘"
     APPRAISE = "鉴定"
+    CHANGE_JOB = "更换工作"
     VISIT = "拜访交涉"
     MARKET = "买卖交换"
     JOIN = "加入组织"
@@ -56,6 +57,7 @@ ENTRY_OF = {
     ActionId.REST: Entry.LIFE,
     ActionId.SELF_LIFE: Entry.LIFE,
     ActionId.TRAIN: Entry.LIFE,
+    ActionId.CHANGE_JOB: Entry.LIFE,
     ActionId.INVESTIGATE: Entry.INVESTIGATE,
     ActionId.RESEARCH: Entry.INVESTIGATE,
     ActionId.REVIEW: Entry.INVESTIGATE,
@@ -159,6 +161,18 @@ class ActionCatalog:
             if character.sequence is None
             else engine.config.living.beyonder_training_cap
         )
+        for job_id in location.jobs:
+            other = engine.content.jobs[job_id]
+            if other.id == character.job:
+                continue
+            options.append(
+                self._option(
+                    ActionId.CHANGE_JOB,
+                    f"另谋职业：{other.name}（日薪{other.daily_pay}便士）",
+                    other.id,
+                    engine.conditions.missing(other.requires, run),
+                )
+            )
         for attribute in Attribute:
             reasons = [] if character.attributes[attribute] < cap else ["已达训练上限"]
             options.append(
@@ -174,6 +188,22 @@ class ActionCatalog:
             self._option(ActionId.INVESTIGATE, "定向调查", None, []),
             self._option(ActionId.RESEARCH, "阅读研究", None, []),
         ]
+        engine = self._engine
+        for formula_id, stage in character.formulas.items():
+            if stage is not FormulaStage.UNVERIFIED:
+                continue
+            formula = engine.content.formulas[formula_id]
+            name = engine.content.sequence(formula.pathway, formula.sequence).name
+            cost = engine.market.appraisal_cost(formula_id)
+            reasons = [] if character.cash >= cost else [f"需要{cost}便士"]
+            options.append(
+                self._option(
+                    ActionId.APPRAISE,
+                    f"鉴定配方：{name}（{cost}便士，一日）",
+                    formula_id,
+                    reasons,
+                )
+            )
         guesses = [rule for rule, k in character.rules.items() if k.clusters]
         options.append(
             self._option(
