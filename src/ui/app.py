@@ -12,6 +12,7 @@ class LotmApp(App[None]):
     """诡秘人生。"""
 
     TITLE = "诡秘人生"
+    ENABLE_COMMAND_PALETTE = False
 
     def __init__(self, ctx: UiContext) -> None:
         super().__init__()

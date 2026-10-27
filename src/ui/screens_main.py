@@ -13,6 +13,7 @@ from textual.widgets.option_list import Option
 from engine.catalog import ActionId, ActionOption, Entry
 from engine.session import GameSession, Phase, StepReport
 from ui.context import UiContext
+from ui.emblems import emblem
 from ui.screens_detail import (
     ArchiveScreen,
     CharacterScreen,
@@ -324,7 +325,7 @@ class MainScreen(Screen[None]):
         recent = self._ctx.distorter.apply(
             "\n".join(self._last), stage, seed, self._ctx.stable_text
         )
-        heading = theme.paint(self._entry.value, "focus")
+        heading = theme.heading(self._entry.value)
         if self._entry is Entry.PATHWAY and session.run.character.sequence is None:
             hint = escape(self._ctx.config.guide.mortal_hint.strip())
             recent = f"{theme.paint(hint, 'muted')}\n\n{recent}" if recent else hint
@@ -355,20 +356,27 @@ class MainScreen(Screen[None]):
         c = run.character
         pounds, rest = divmod(c.cash, engine.config.economy.pence_per_pound)
         shillings, pence = divmod(rest, PENCE_PER_SHILLING)
-        lines = [theme.paint("现金", "focus"), f"£{pounds} {shillings}s {pence}d", ""]
+        lines = []
+        if c.pathway is not None:
+            pathway = engine.content.pathways[c.pathway]
+            lines += [
+                theme.hue(row, pathway.color) for row in emblem(pathway.id, 16, 8)
+            ]
+            lines.append("")
+        lines += [theme.heading("现金"), f"£{pounds} {shillings}s {pence}d", ""]
         if c.goal:
             goal = (
                 engine.content.pathways[c.goal].name
                 if c.goal in engine.content.pathways
                 else c.goal
             )
-            lines += [theme.paint("近期目标", "focus"), goal, ""]
+            lines += [theme.heading("近期目标"), goal, ""]
         if c.potions:
             lines.append(theme.paint("未服用的魔药", "warn"))
             lines += [
                 engine.content.sequence(p.pathway, p.sequence).name for p in c.potions
             ]
             lines.append("")
-        lines.append(theme.paint("最近", "focus"))
+        lines.append(theme.heading("最近"))
         lines += [f"· {entry.text}" for entry in run.log[-self._ctx.config.log_lines :]]
         self.query_one("#sidebar", Static).update("\n".join(lines))

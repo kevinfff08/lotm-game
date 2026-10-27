@@ -36,12 +36,12 @@ class ArchiveScreen(Screen[None]):
         archive = self._ctx.store.archive()
         content = self._ctx.engine.content
         theme = self._ctx.theme
-        lines = [theme.paint("卷宗馆", "focus"), ""]
+        lines = [theme.heading("卷宗馆"), ""]
         lines.append(f"已结束的人生：{len(archive.lives)}")
         for record in archive.lives[-10:]:
             tag = "（练习）" if record.practice else ""
             lines.append(f"  · {record.epitaph} {record.ending}{tag}")
-        lines += ["", theme.paint("途径", "focus")]
+        lines += ["", theme.heading("途径")]
         for pathway in content.pathways.values():
             reached = [
                 s
@@ -55,7 +55,7 @@ class ArchiveScreen(Screen[None]):
                 theme.hue(f"{pathway.glyph} {pathway.name}", pathway.color)
                 + f"  {names}"
             )
-        lines += ["", theme.paint("结局", "focus")]
+        lines += ["", theme.heading("结局")]
         for ending in content.endings.values():
             count = archive.endings.get(ending.id, 0)
             label = ending.name if count else "？？？"
@@ -63,7 +63,7 @@ class ArchiveScreen(Screen[None]):
         codex = self._ctx.engine.codex
         for category in CATEGORIES:
             entries = archive.codex.get(category, {})
-            lines += ["", theme.paint(f"{category}（{len(entries)}）", "focus")]
+            lines += ["", theme.heading(f"{category}（{len(entries)}）")]
             if not entries:
                 lines.append(theme.paint("  尚无记录", "muted"))
             for key, level in sorted(entries.items()):
@@ -91,7 +91,13 @@ class CharacterScreen(Screen[None]):
         run = self._session.run
         c = run.character
         age = engine.calendar.full_years(c.birth_day, run.world.day)
-        lines = [theme.paint(f"{c.name}，{age}岁", "focus")]
+        lines = []
+        if c.pathway is not None and c.sequence is not None:
+            pathway = engine.content.pathways[c.pathway]
+            sequence = engine.content.sequence(c.pathway, c.sequence).name
+            caption = [theme.hue(f"{pathway.name}·{sequence}", pathway.color, True)]
+            lines += [theme.card(pathway.id, pathway.color, caption), ""]
+        lines += [theme.paint(f"{c.name}，{age}岁", "focus")]
         lines.append(
             "属性："
             + "  ".join(
@@ -102,14 +108,14 @@ class CharacterScreen(Screen[None]):
         if c.history:
             names = []
             for entry in c.history:
-                pathway, number = entry.split(":")
+                owner, number = entry.split(":")
                 names.append(
-                    engine.content.pathways[pathway].name
+                    engine.content.pathways[owner].name
                     + "·"
-                    + engine.content.sequence(pathway, int(number)).name
+                    + engine.content.sequence(owner, int(number)).name
                 )
             lines.append("途径履历：" + " → ".join(names))
-        lines += ["", theme.paint("能力", "focus")]
+        lines += ["", theme.heading("能力")]
         for ability in engine.abilities.owned(c) or []:
             lines.append(f"  {ability.name}：{ability.description}")
         for portion in c.absorbed:
@@ -119,7 +125,7 @@ class CharacterScreen(Screen[None]):
                 lines.append(theme.paint(note, "unknown"))
         if not c.absorbed:
             lines.append(theme.paint("  尚无非凡能力", "muted"))
-        lines += ["", theme.paint("恩赐", "focus")]
+        lines += ["", theme.heading("恩赐")]
         for pathway_id, contract in c.boons.items():
             system = engine.content.pathways[pathway_id]
             level = engine.content.sequence(pathway_id, contract.level).name
@@ -136,20 +142,20 @@ class CharacterScreen(Screen[None]):
             )
         if not c.boons:
             lines.append(theme.paint("  没有任何外神的授予", "muted"))
-        lines += ["", theme.paint("势力", "focus")]
+        lines += ["", theme.heading("势力")]
         for faction_id, m in c.factions.items():
             faction = engine.content.factions[faction_id]
             role = faction.rank_titles[m.rank] if m.member else "非成员"
             lines.append(
                 f"  {faction.name}：{role}，信任{m.trust}，可用贡献{m.available}"
             )
-        lines += ["", theme.paint("人物", "focus")]
+        lines += ["", theme.heading("人物")]
         for npc_id, r in c.relations.items():
             lines.append(
                 f"  {engine.content.npcs[npc_id].name}："
                 f"亲近{r.closeness} 信任{r.trust} 戒心{r.suspicion}"
             )
-        lines += ["", theme.paint("随身物品", "focus")]
+        lines += ["", theme.heading("随身物品")]
         for item, count in c.items.items():
             lines.append(f"  {engine.content.materials[item].name} ×{count}")
         for potion in c.potions:
@@ -157,7 +163,7 @@ class CharacterScreen(Screen[None]):
                 "  魔药："
                 + engine.content.sequence(potion.pathway, potion.sequence).name
             )
-        lines += ["", theme.paint("配方", "focus")]
+        lines += ["", theme.heading("配方")]
         for formula_id, stage in c.formulas.items():
             formula = engine.content.formulas[formula_id]
             lines.append(
@@ -168,7 +174,7 @@ class CharacterScreen(Screen[None]):
         if c.clues:
             lines += [
                 "",
-                theme.paint("线索", "focus"),
+                theme.heading("线索"),
                 *(f"  {clue}" for clue in c.clues),
             ]
         return "\n".join(lines)
@@ -314,7 +320,7 @@ class DrinkConfirmScreen(ModalScreen[bool]):
     def compose(self) -> ComposeResult:
         theme = self._ctx.theme
         report = self._report
-        lines = [theme.paint(self._title, "focus"), ""]
+        lines = [theme.heading(self._title), ""]
         for blocker in report.blockers:
             lines.append(theme.paint(f"[无法服用] {blocker}", "danger"))
         for label, value in report.lines:
@@ -388,12 +394,18 @@ class EndingScreen(Screen[None]):
         self._ctx.store.record_life(run, record, unlocked, engine.codex.collect(run))
         self._ctx.store.clear_save()
         theme = self._ctx.theme
-        lines = [
+        lines = []
+        character = run.character
+        if character.pathway is not None:
+            pathway = engine.content.pathways[character.pathway]
+            lines += [theme.card(pathway.id, pathway.color, []), ""]
+        lines += [
             theme.paint(f"人生终章：{ending.name}", "focus"),
+            theme.rule(40),
             "",
-            ending.text,
+            escape(ending.text),
             "",
-            epitaph,
+            escape(epitaph),
         ]
         lines += ["", *self._notes[-5:]]
         if unlocked:

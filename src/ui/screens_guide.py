@@ -26,9 +26,9 @@ class GuideScreen(Screen[None]):
 
     def compose(self) -> ComposeResult:
         theme = self._ctx.theme
-        lines = [theme.paint("说明", "focus"), ""]
+        lines = [theme.heading("说明"), ""]
         for section in self._ctx.config.guide.sections:
-            lines.append(theme.paint(section.title, "focus"))
+            lines.append(theme.heading(section.title))
             lines.append(escape(section.body.strip()))
             lines.append("")
         yield VerticalScroll(Static("\n".join(lines)), classes="panel")
@@ -46,7 +46,7 @@ class IntroScreen(ModalScreen[None]):
     def compose(self) -> ComposeResult:
         theme = self._ctx.theme
         with Vertical(classes="dialog"):
-            yield Static(theme.paint("开篇", "focus"))
+            yield Static(theme.heading("开篇"))
             yield VerticalScroll(
                 Static(escape(self._ctx.config.guide.intro.strip())),
                 classes="intro",
