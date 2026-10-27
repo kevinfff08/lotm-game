@@ -20,6 +20,7 @@ from simulation.autoplayer import AutoPlayer, Policy
 from ui.app import LotmApp
 from ui.context import UiContext
 from ui.screens_detail import EndingScreen
+from ui.screens_guide import IntroScreen
 from ui.screens_main import MainScreen
 from ui.screens_start import NewLifeScreen
 
@@ -55,6 +56,9 @@ async def _play(app: LotmApp, ctx: UiContext, pilot: object, index: int) -> bool
         for _ in range(POINTS_EACH):
             screen.adjust(attribute, 1)
     screen.submit()
+    await pilot.pause()  # type: ignore[attr-defined]
+    assert isinstance(app.screen, IntroScreen)
+    await pilot.press("escape")  # type: ignore[attr-defined]
     await pilot.pause()  # type: ignore[attr-defined]
     main = app.screen
     assert isinstance(main, MainScreen)

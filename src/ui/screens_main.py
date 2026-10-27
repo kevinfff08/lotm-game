@@ -2,6 +2,7 @@
 
 from typing import ClassVar
 
+from rich.markup import escape
 from textual.app import ComposeResult
 from textual.binding import Binding, BindingType
 from textual.containers import Horizontal, Vertical
@@ -21,6 +22,7 @@ from ui.screens_detail import (
     MarketScreen,
     NotesScreen,
 )
+from ui.screens_guide import GuideScreen
 from ui.screens_ledger import (
     AbilitiesScreen,
     AdvancementScreen,
@@ -41,10 +43,19 @@ LEDGERS: dict[str, type[LedgerScreen]] = {
     "特殊因果": CausalityScreen,
 }
 VIEW_NOTES = "笔记"
+VIEW_GUIDE = "说明"
 VIEW_LOG = "人生记录"
 VIEW_ARCHIVE = "卷宗馆"
 VIEW_QUIT = "保存并返回"
-PAGES = (VIEW_CHARACTER, *LEDGERS, VIEW_NOTES, VIEW_LOG, VIEW_ARCHIVE, VIEW_QUIT)
+PAGES = (
+    VIEW_CHARACTER,
+    *LEDGERS,
+    VIEW_NOTES,
+    VIEW_LOG,
+    VIEW_ARCHIVE,
+    VIEW_GUIDE,
+    VIEW_QUIT,
+)
 PENCE_PER_SHILLING = 12
 
 
@@ -57,6 +68,7 @@ class MainScreen(Screen[None]):
         Binding("3", "pick(2)", "选项三", show=False),
         Binding("4", "pick(3)", "选项四", show=False),
         Binding("s", "toggle_stable", "稳定文本"),
+        Binding("question_mark", "guide", "说明"),
         Binding("escape", "save_quit", "保存并返回"),
     ]
 
@@ -126,6 +138,9 @@ class MainScreen(Screen[None]):
         if self._session.phase is Phase.EVENT:
             self._pick(index)
 
+    def action_guide(self) -> None:
+        self.app.push_screen(GuideScreen(self._ctx))
+
     def action_toggle_stable(self) -> None:
         self._ctx.stable_text = not self._ctx.stable_text
         self._refresh()
@@ -146,6 +161,8 @@ class MainScreen(Screen[None]):
             self.app.push_screen(LogScreen(self._ctx, self._session))
         elif entry == VIEW_ARCHIVE:
             self.app.push_screen(ArchiveScreen(self._ctx))
+        elif entry == VIEW_GUIDE:
+            self.action_guide()
         elif entry == VIEW_QUIT:
             self.action_save_quit()
         else:
@@ -307,7 +324,11 @@ class MainScreen(Screen[None]):
         recent = self._ctx.distorter.apply(
             "\n".join(self._last), stage, seed, self._ctx.stable_text
         )
-        narrative.update(f"{theme.paint(self._entry.value, 'focus')}\n{recent}")
+        heading = theme.paint(self._entry.value, "focus")
+        if self._entry is Entry.PATHWAY and session.run.character.sequence is None:
+            hint = escape(self._ctx.config.guide.mortal_hint.strip())
+            recent = f"{theme.paint(hint, 'muted')}\n\n{recent}" if recent else hint
+        narrative.update(f"{heading}\n{recent}")
         self._options = [o for o in session.actions() if o.entry is self._entry]
         for option in self._options:
             label = option.label

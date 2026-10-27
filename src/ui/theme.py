@@ -40,6 +40,7 @@ Input:focus, Select:focus {{ border: tall {p.focus}; }}
 .dialog {{ width: 80%; max-width: 100; height: auto; max-height: 90%;
            background: {p.panel}; border: thick {p.focus}; padding: 1 2; }}
 ModalScreen {{ align: center middle; background: {p.background} 70%; }}
+.intro {{ height: auto; max-height: 24; margin: 1 0; }}
 """
 
     def paint(self, text: str, role: str) -> str:

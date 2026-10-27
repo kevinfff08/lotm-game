@@ -39,12 +39,30 @@ class DistortionConfig:
 
 
 @dataclass(frozen=True, slots=True)
+class GuideSection:
+    """说明的一节。"""
+
+    title: str
+    body: str
+
+
+@dataclass(frozen=True, slots=True)
+class GuideConfig:
+    """新手说明：开篇、凡人提示与分节帮助。"""
+
+    intro: str
+    mortal_hint: str
+    sections: tuple[GuideSection, ...]
+
+
+@dataclass(frozen=True, slots=True)
 class UiConfig:
     """全部界面配置。"""
 
     palette: PaletteConfig
     motion: MotionConfig
     distortion: DistortionConfig
+    guide: GuideConfig
     title: str
     subtitle: str
     tagline: str
