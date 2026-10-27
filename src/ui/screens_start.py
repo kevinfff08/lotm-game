@@ -23,6 +23,7 @@ from engine.session import GameSession
 from schemas.stats import Attribute
 from ui.context import UiContext
 from ui.screens_detail import ArchiveScreen
+from ui.screens_guide import IntroScreen
 from ui.screens_main import MainScreen
 
 TITLE_NEW = "new"
@@ -117,7 +118,7 @@ class NewLifeScreen(Screen[None]):
             )
             yield Select(
                 [
-                    (f"{p.name}（{p.sequence(9).name}）", p.id)
+                    (f"{p.name}（{p.sequence(9).name}）：{p.theme}", p.id)
                     for p in content.pathways.values()
                 ],
                 prompt="意向途径（可不选）",
@@ -143,8 +144,13 @@ class NewLifeScreen(Screen[None]):
                     id="perks",
                 )
             yield Static(
-                f"六项属性：基础{cfg.attribute_base}，可追加{cfg.attribute_points}点"
+                f"六项属性：各自从{cfg.attribute_base}起，共有{cfg.attribute_points}点"
+                f"可以追加，单项最多{cfg.attribute_bonus_max}点；须全部分完才能开始。"
+                "体魄关乎伤病，身手关乎动作，学识关乎知识与鉴定，察觉关乎发现，"
+                "交涉关乎与人打交道，意志关乎抵御侵蚀。",
+                classes="muted",
             )
+            yield Button("平均分配", id="spread")
             for attribute in Attribute:
                 with Horizontal(classes="attr-row"):
                     yield Button("－", id=f"minus-{attribute.name}")
@@ -159,6 +165,9 @@ class NewLifeScreen(Screen[None]):
         button = message.button.id or ""
         if button == "begin":
             self.submit()
+            return
+        if button == "spread":
+            self.spread()
             return
         sign, name = button.split("-", 1)
         self.adjust(Attribute[name], 1 if sign == "plus" else -1)
@@ -175,6 +184,15 @@ class NewLifeScreen(Screen[None]):
             self._points[attribute] = max(self._points[attribute] - 1, 0)
         label = self.query_one(f"#label-{attribute.name}", Label)
         label.update(self._attr_text(attribute))
+
+    def spread(self) -> None:
+        """把追加点数平均分到六项属性。"""
+        cfg = self._ctx.engine.config.start
+        share, extra = divmod(cfg.attribute_points, len(Attribute))
+        for index, attribute in enumerate(Attribute):
+            self._points[attribute] = share + (1 if index < extra else 0)
+            label = self.query_one(f"#label-{attribute.name}", Label)
+            label.update(self._attr_text(attribute))
 
     def _attr_text(self, attribute: Attribute) -> str:
         cfg = self._ctx.engine.config.start
@@ -211,3 +229,4 @@ class NewLifeScreen(Screen[None]):
         session = GameSession(self._ctx.engine, factory.create(setup))
         self._ctx.store.save(session.run)
         self.app.switch_screen(MainScreen(self._ctx, session))
+        self.app.push_screen(IntroScreen(self._ctx))

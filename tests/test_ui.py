@@ -19,6 +19,7 @@ from tests.fixtures import minimal_content
 from ui.app import LotmApp
 from ui.context import UiContext
 from ui.screens_detail import EndingScreen
+from ui.screens_guide import GuideScreen, IntroScreen
 from ui.screens_ledger import LedgerScreen
 from ui.screens_main import LEDGERS, MainScreen
 from ui.screens_start import NewLifeScreen, TitleScreen
@@ -62,6 +63,9 @@ def test_new_life_to_main_screen_and_actions(tmp_path: Path) -> None:
                 for _ in range(POINTS_EACH):
                     screen.adjust(attribute, 1)
             screen.submit()
+            await pilot.pause()
+            assert isinstance(app.screen, IntroScreen)
+            await pilot.press("escape")
             await pilot.pause()
             main = _main(app)
             assert ctx.store.has_save()
@@ -128,5 +132,32 @@ def test_ledger_screens_render(tmp_path: Path) -> None:
                 await pilot.press("escape")
                 await pilot.pause()
                 assert app.screen is main
+
+    asyncio.run(scenario())
+
+
+def test_guide_opens_with_question_mark_and_mortal_hint_shows(tmp_path: Path) -> None:
+    async def scenario() -> None:
+        app, ctx = _app(tmp_path)
+        async with app.run_test(size=SIZE) as pilot:
+            setup = LifeSetup(
+                name="艾琳",
+                background="clerk",
+                location="tingen",
+                age=24,
+                allocation={a: POINTS_EACH for a in Attribute},
+            )
+            run = LifeFactory(ctx.engine).create(setup)
+            app.push_screen(MainScreen(ctx, GameSession(ctx.engine, run)))
+            await pilot.pause()
+            main = _main(app)
+            main.open_entry("途径与非凡")
+            await pilot.pause()
+            await pilot.press("question_mark")
+            await pilot.pause()
+            assert isinstance(app.screen, GuideScreen)
+            await pilot.press("escape")
+            await pilot.pause()
+            assert app.screen is main
 
     asyncio.run(scenario())

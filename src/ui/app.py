@@ -9,9 +9,9 @@ from ui.screens_start import TitleScreen
 
 
 class LotmApp(App[None]):
-    """诡秘之主小游戏。"""
+    """诡秘人生。"""
 
-    TITLE = "诡秘之主"
+    TITLE = "诡秘人生"
 
     def __init__(self, ctx: UiContext) -> None:
         super().__init__()
