@@ -4,7 +4,12 @@
 
 ## 安装与启动
 
-需要 Python 3.14。
+需要 Python 3.14（https://www.python.org/downloads/ ）。
+
+- **Windows**：双击 `play.bat`。
+- **macOS / Linux**：在终端运行 `./play.sh`。
+
+首次启动会在游戏目录里创建独立的运行环境并安装依赖，之后每次都直接进入游戏。也可以手动安装：
 
 ```bash
 pip install -e .
@@ -14,7 +19,7 @@ pip install -e .
 lotm-game
 ```
 
-存档与跨局卷宗默认保存在用户目录的 `.lotm_game` 下，可用环境变量 `LOTM_GAME_HOME` 指定其他位置。
+推荐使用 Windows Terminal、iTerm2 等现代终端，窗口至少 120 列、36 行，字体需要支持中文与盲文点字符（途径徽记由点字绘成）。存档与跨局卷宗默认保存在用户目录的 `.lotm_game` 下，可用环境变量 `LOTM_GAME_HOME` 指定其他位置。
 
 ## 游戏内容
 
