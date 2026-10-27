@@ -223,7 +223,7 @@ async function renderNewLife() {
     const p = form.pathways.find((x) => x.id === intent);
     if (!p) {
       card.innerHTML = `<h3 class="heading">意向途径</h3><p class="muted">尚未选定。</p>
-        <p class="muted">左侧的徽记是二十二条标准途径、外神的恩赐与西大陆的受箓。点选一项，查看它的序列九与主题。</p>`;
+        <p class="muted">左侧的徽记是二十二条标准途径与十个外神恩赐体系。点选一项，查看它的序列九与主题。</p>`;
       return;
     }
     card.innerHTML = `<img class="emblem" src="${esc(p.image)}" alt="">

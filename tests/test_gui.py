@@ -15,7 +15,6 @@ from persistence.stores import GameStore
 from schemas.character_parts import Absorbed, FormulaStage
 from schemas.config import GameConfig
 from schemas.config_ui import UiConfig
-from schemas.pathways import PathwayKind
 from schemas.stats import Attribute
 from tests.fixtures import minimal_content
 
@@ -153,7 +152,5 @@ def test_every_official_pathway_has_its_image() -> None:
     engine = Engine.load()
     images = WEB_ROOT / PATHWAY_IMAGES
     for pathway in engine.content.pathways.values():
-        if pathway.kind is PathwayKind.TALISMAN:
-            continue
         assert (images / f"{pathway.id}.png").is_file(), pathway.id
     assert (WEB_ROOT / "index.html").is_file()

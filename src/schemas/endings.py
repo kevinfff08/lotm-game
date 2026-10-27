@@ -25,7 +25,6 @@ class EndingCategory(enum.StrEnum):
     APOTHEOSIS = "成神"
     BOON_DIVINITY = "受赐神性"
     BOON_RELEASED = "解除恩赐控制"
-    DEVOURED = "合道吞噬"
     OLD_ONE = "旧日"
     PILLAR = "支柱"
     COSMIC_END = "万物终结"

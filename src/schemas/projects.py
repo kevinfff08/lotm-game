@@ -33,7 +33,6 @@ class ProjectCategory(enum.StrEnum):
     PILLAR = "支柱"
     BOON = "恩赐终局"
     BRIDGE = "实体桥接"
-    TALISMAN = "受箓"
     REALM = "隐秘界域"
 
 

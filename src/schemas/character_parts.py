@@ -27,7 +27,7 @@ class FormulaStage(enum.StrEnum):
 
 @dataclass(slots=True)
 class BoonContract:
-    """从一个外神恩赐体系（或受箓传承）得到的恩赐。
+    """从一个外神恩赐体系得到的恩赐。
 
     adaptation 为当前层运用熟练度；skipped 表示越级接受；
     序列零的短暂授予在 expires_day 回落到 previous_level（为空则恩赐结束）。

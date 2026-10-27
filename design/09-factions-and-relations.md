@@ -65,7 +65,7 @@
 | 派别名称未知 | 暗影世界 | Master of the Shadow Cottage |
 | 派别名称未知 | 失序之国 | 三十三天、天帝 |
 
-受箓记录实际源质与传承，合道是被源质吞噬、等同死亡。通路按第十一篇开放，七个源质的联系与状态见第十六篇。
+西大陆派别只作为世界背景，西大陆受箓不作为可玩的成长路线。通路按第十一篇开放，七个源质的联系与状态见第十六篇。
 
 ## 加入与贡献
 
@@ -109,7 +109,7 @@
 
 ## 依据
 
-- 《诡秘之主》第1369章的七源质封印；《宿命之环》第1037、1089、1153、1171、1177章的受箓、源质与合道者，参见[西大陆原文索引](https://lordofthemysteries.fandom.com/wiki/Western_Continent)。
+- 《诡秘之主》第1369章的七源质封印；《宿命之环》第1037、1089、1153、1171、1177章的源质与合道者，参见[西大陆原文索引](https://lordofthemysteries.fandom.com/wiki/Western_Continent)。
 - [外神及原著组织索引](https://lordofthemysteries.fandom.com/wiki/Outer_Deities)、[摩斯苦修会](https://lordofthemysteries.fandom.com/wiki/Moses_Ascetic_Order)、[要素黎明](https://lordofthemysteries.fandom.com/wiki/Element_Dawn)。
 - [卷毛狒狒研究会](https://lordofthemysteries.fandom.com/wiki/Curly-Haired_Baboons_Research_Society)、[真理学派](https://lordofthemysteries.fandom.com/wiki/School_of_Truth)、[寻梦者](https://lordofthemysteries.fandom.com/wiki/Dreamseekers)、[塔罗会](https://lordofthemysteries.fandom.com/wiki/Tarot_Club)。外神作者原帖链接集中于第十八篇。
 - 原著未载：灾祸之城、暗影世界、失序之国相关派别的正式名称，部分作者补充组织的成立日期、地点与编制，以及 Master of the Shadow Cottage 的已确认中文原文名。大地母神教会持有月亮配方的具体范围未知。
