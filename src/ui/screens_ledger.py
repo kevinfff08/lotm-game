@@ -32,7 +32,7 @@ class LedgerScreen(Screen[None]):
     def compose(self) -> ComposeResult:
         theme = self._ctx.theme
         body = self.lines() or [theme.paint("暂无记录", "muted")]
-        text = "\n".join([theme.paint(self.TITLE_TEXT, "focus"), "", *body])
+        text = "\n".join([theme.heading(self.TITLE_TEXT), theme.rule(), "", *body])
         yield VerticalScroll(Static(text), classes="panel")
 
     def lines(self) -> list[str]:
@@ -131,7 +131,7 @@ class MapScreen(LedgerScreen):
                 f"秩序{state.order}  供应{state.supply}  "
                 f"污染{state.pollution}  战争{state.war}"
             )
-        result += ["", theme.paint("通路", "focus")]
+        result += ["", theme.heading("通路")]
         for destination in engine.travel.destinations(run):
             line = (
                 f"  {destination.name}：{destination.mode}，{destination.days}日，"
@@ -195,7 +195,7 @@ class CausalityScreen(LedgerScreen):
         for seal in state.seals.values():
             result.append(escape(f"封印：「{seal.name}」"))
         if state.records:
-            result += ["", theme.paint("记录", "focus")]
+            result += ["", theme.heading("记录")]
             for record in state.records[-RECENT_RECORDS:]:
                 date = engine.calendar.text(record.day)
                 result.append(escape(f"  {date}［{record.kind}］{record.text}"))
@@ -220,7 +220,9 @@ class AdvancementScreen(LedgerScreen):
             return [theme.paint("已在本途径的最高序列", "muted")]
         sequence = content.sequence(character.pathway, target)
         formula = content.formulas.get(sequence.formula)
-        result = [theme.paint(f"目标：{sequence.name}（序列{target}）", "focus")]
+        pathway = content.pathways[character.pathway]
+        result = [theme.card(pathway.id, pathway.color, []), ""]
+        result.append(theme.paint(f"目标：{sequence.name}（序列{target}）", "focus"))
         stage = character.formulas.get(sequence.formula)
         result.append(f"配方：{stage.value if stage else '尚未取得'}")
         if formula is not None:
@@ -242,7 +244,7 @@ class AdvancementScreen(LedgerScreen):
             brewed_day=run.world.day,
         )
         report = engine.advancement.assess(run, potion)
-        result += ["", theme.paint("若此刻服下", "focus")]
+        result += ["", theme.heading("若此刻服下")]
         for label, value in report.lines:
             result.append(f"  {label}：{value:+d}")
         result.append(f"  失败万分点：{report.total}")

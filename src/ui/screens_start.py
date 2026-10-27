@@ -3,6 +3,7 @@
 import secrets
 from typing import ClassVar
 
+from rich.markup import escape
 from textual.app import ComposeResult
 from textual.binding import BindingType
 from textual.containers import Horizontal, Vertical, VerticalScroll
@@ -48,9 +49,12 @@ class TitleScreen(Screen[None]):
 
     def compose(self) -> ComposeResult:
         cfg = self._ctx.config
+        theme = self._ctx.theme
         with Vertical(classes="dialog"):
+            yield Static(theme.frontispiece(), classes="center")
             yield Static(cfg.title, classes="title")
             yield Static(cfg.subtitle, classes="title muted")
+            yield Static(theme.rule(40), classes="center")
             options = [Option("开始人生", id=TITLE_NEW)]
             if self._ctx.store.has_save():
                 options.append(Option("继续人生", id=TITLE_CONTINUE))
@@ -93,73 +97,108 @@ class NewLifeScreen(Screen[None]):
     def compose(self) -> ComposeResult:
         content = self._ctx.engine.content
         cfg = self._ctx.engine.config.start
-        with VerticalScroll(classes="dialog"):
-            yield Static("新人生", classes="title")
-            yield Input(placeholder="姓名", id="name")
-            yield Select(
-                [(_date_label(d), d) for d in cfg.start_dates],
-                value=cfg.start_date,
-                allow_blank=False,
-                id="start",
-            )
-            yield Input(value=str(DEFAULT_AGE), placeholder="年龄", id="age")
-            yield Select(
-                [
-                    (b.name + "：" + b.description, b.id)
-                    for b in content.backgrounds.values()
-                ],
-                prompt="出身",
-                id="background",
-            )
-            yield Select(
-                [(x.name, x.id) for x in content.locations.values() if x.starting],
-                prompt="城市",
-                id="city",
-            )
-            yield Select(
-                [
-                    (f"{p.name}（{p.sequence(9).name}）：{p.theme}", p.id)
-                    for p in content.pathways.values()
-                ],
-                prompt="意向途径（可不选）",
-                id="intent",
-            )
-            yield Input(placeholder="生活承诺，例如：照顾家人", id="commitment")
-            unlocked = [
-                content.perks[p]
-                for p in sorted(self._ctx.store.archive().perks)
-                if p in content.perks
-            ]
-            if unlocked:
-                world = self._ctx.engine.config.world
-                yield Static(
-                    f"传承优势：预算{world.legacy_budget}点，"
-                    f"最多{world.legacy_max_perks}项"
+        with Horizontal(classes="dialog"):
+            with VerticalScroll(id="newlife-form"):
+                yield Static("新人生", classes="title")
+                yield Input(placeholder="姓名", id="name")
+                yield Select(
+                    [(_date_label(d), d) for d in cfg.start_dates],
+                    value=cfg.start_date,
+                    allow_blank=False,
+                    id="start",
                 )
-                yield SelectionList[str](
-                    *[
-                        (f"{perk.name}（{perk.cost}点）：{perk.description}", perk.id)
-                        for perk in unlocked
+                yield Input(value=str(DEFAULT_AGE), placeholder="年龄", id="age")
+                yield Select(
+                    [
+                        (b.name + "：" + b.description, b.id)
+                        for b in content.backgrounds.values()
                     ],
-                    id="perks",
+                    prompt="出身",
+                    id="background",
                 )
-            yield Static(
-                f"六项属性：各自从{cfg.attribute_base}起，共有{cfg.attribute_points}点"
-                f"可以追加，单项最多{cfg.attribute_bonus_max}点；须全部分完才能开始。"
-                "体魄关乎伤病，身手关乎动作，学识关乎知识与鉴定，察觉关乎发现，"
-                "交涉关乎与人打交道，意志关乎抵御侵蚀。",
-                classes="muted",
-            )
-            yield Button("平均分配", id="spread")
-            for attribute in Attribute:
-                with Horizontal(classes="attr-row"):
-                    yield Button("－", id=f"minus-{attribute.name}")
-                    yield Label(
-                        self._attr_text(attribute), id=f"label-{attribute.name}"
+                yield Select(
+                    [(x.name, x.id) for x in content.locations.values() if x.starting],
+                    prompt="城市",
+                    id="city",
+                )
+                yield Select(
+                    [
+                        (f"{p.name}（{p.sequence(9).name}）：{p.theme}", p.id)
+                        for p in content.pathways.values()
+                    ],
+                    prompt="意向途径（可不选）",
+                    id="intent",
+                )
+                yield Input(placeholder="生活承诺，例如：照顾家人", id="commitment")
+                unlocked = [
+                    content.perks[p]
+                    for p in sorted(self._ctx.store.archive().perks)
+                    if p in content.perks
+                ]
+                if unlocked:
+                    world = self._ctx.engine.config.world
+                    yield Static(
+                        f"传承优势：预算{world.legacy_budget}点，"
+                        f"最多{world.legacy_max_perks}项"
                     )
-                    yield Button("＋", id=f"plus-{attribute.name}")
-            yield Static("", id="problems", classes="danger")
-            yield Button("核对出身与开始", id="begin", variant="primary")
+                    yield SelectionList[str](
+                        *[
+                            (
+                                f"{perk.name}（{perk.cost}点）：{perk.description}",
+                                perk.id,
+                            )
+                            for perk in unlocked
+                        ],
+                        id="perks",
+                    )
+                yield Static(
+                    f"六项属性：各自从{cfg.attribute_base}起，共有{cfg.attribute_points}点"
+                    f"可以追加，单项最多{cfg.attribute_bonus_max}点；须全部分完才能开始。"
+                    "体魄关乎伤病，身手关乎动作，学识关乎知识与鉴定，察觉关乎发现，"
+                    "交涉关乎与人打交道，意志关乎抵御侵蚀。",
+                    classes="muted",
+                )
+                yield Button("平均分配", id="spread")
+                for attribute in Attribute:
+                    with Horizontal(classes="attr-row"):
+                        yield Button("－", id=f"minus-{attribute.name}")
+                        yield Label(
+                            self._attr_text(attribute), id=f"label-{attribute.name}"
+                        )
+                        yield Button("＋", id=f"plus-{attribute.name}")
+                yield Static("", id="problems", classes="danger")
+                yield Button("核对出身与开始", id="begin", variant="primary")
+            yield Static(self._card(None), id="newlife-card", classes="panel")
+
+    def on_select_changed(self, message: Select.Changed) -> None:
+        if message.select.id == "intent":
+            value = message.value
+            card = self.query_one("#newlife-card", Static)
+            card.update(self._card(value if isinstance(value, str) else None))
+
+    def _card(self, pathway_id: str | None) -> str:
+        theme = self._ctx.theme
+        content = self._ctx.engine.content
+        pathway = content.pathways.get(pathway_id or "")
+        if pathway is None:
+            return "\n".join(
+                [
+                    theme.heading("意向途径"),
+                    "",
+                    theme.paint("尚未选定。", "muted"),
+                    theme.paint("意向只决定你最初留意的方向，", "muted"),
+                    theme.paint("真正踏上哪条路，要看这一生的际遇。", "muted"),
+                ]
+            )
+        first = pathway.sequence(9).name
+        caption = [
+            theme.hue(f"{pathway.name}·序列九 {first}", pathway.color, bold=True),
+            "",
+            escape(pathway.theme),
+            "",
+            theme.paint(pathway.playstyle, "muted"),
+        ]
+        return theme.card(pathway.id, pathway.color, caption)
 
     def on_button_pressed(self, message: Button.Pressed) -> None:
         button = message.button.id or ""
