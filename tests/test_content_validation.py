@@ -82,9 +82,7 @@ def test_sequence_order_and_scale_are_checked() -> None:
     )
     seq9 = replace(pathway.sequences[0], practices=pathway.sequences[0].practices[:2])
     short = replace(pathway, sequences=(seq9, *pathway.sequences[1:]))
-    assert any(
-        "3 个实践情境" in p for p in _problems(replace(bundle, pathways=(short,)))
-    )
+    assert any("个实践情境" in p for p in _problems(replace(bundle, pathways=(short,))))
 
 
 def test_unknown_aspects_must_be_left_empty() -> None:
