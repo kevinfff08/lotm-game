@@ -677,7 +677,7 @@ text = "收取高价，把模糊启示说成兄长明晨平安归来"
 cost = {  }
 risk = "客户会依据你的保证出行，事后追责会落到你的摊位上。"
 check = { "main" = "交涉", "sub" = "意志", "difficulty" = 35 }
-success = { "text" = "她把钱袋放下，按你的话乘上夜船。多收的钱足够支付几日房租，你却开始享受左右求问者决定的权力。", "effects" = [{ "stats" = { "现金" = 720, "失控负荷" = 160, "沉溺" = 3 }, "heat" = 3 }] }
+success = { "text" = "她放下钱袋，又把兄长留下的祭祀笔记押给你，按你的话乘上夜船。你开始享受左右求问者决定的权力。", "effects" = [{ "stats" = { "现金" = 240, "失控负荷" = 160, "沉溺" = 3 }, "heat" = 3, "clues" = ["失踪者的笔记里抄着与表盖相同的祭祀符号。"] }] }
 failure = { "text" = "她在船坞遭到抢劫后带警察找到你。预言被当作诱骗的证据，赔款和盘问一起压了下来。", "effects" = [{ "stats" = { "现金" = -480, "失控负荷" = 230 }, "heat" = 10 }] }
 facts = [{ "tags" = ["欺骗"], "contexts" = ["售卖确定答案"], "cluster" = "fool-9-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
 
@@ -717,11 +717,11 @@ failure = { "text" = "助手反咬你是卖家。你被扣留到深夜，摊位�
 facts = [{ "tags" = ["调查", "验证"], "contexts" = ["印证启示"], "cluster" = "fool-9-p2", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
 
 [[events.choices]]
-text = "反复抛币直到得到吉兆，立即促成收购拿佣金"
+text = "反复抛币直到得到吉兆，立即促成收购"
 cost = { "spirituality" = 2 }
 risk = "省掉查证可立刻成交，诅咒出事后交易双方都会追查你。"
 check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 38 }
-success = { "text" = "商人终于听到了想要的答案，把佣金塞进你手里。你选择相信最后那枚硬币，划木声跟随买主远去。", "effects" = [{ "stats" = { "现金" = 600, "失控负荷" = 180, "沉溺" = 4 }, "heat" = 4 }] }
+success = { "text" = "商人终于听到想要的答案，塞来佣金，还许你先看他下一批货。你选择相信最后那枚硬币，划木声随买主远去。", "effects" = [{ "stats" = { "现金" = 180, "失控负荷" = 180, "沉溺" = 4 }, "heat" = 4, "clues" = ["商人另有一条收购灵性物品的黑市门路。"] }] }
 failure = { "text" = "木盒当场裂开，助手尖叫着抓住你的手臂。你被溢出的诅咒灼伤，商人指认是你的占卜诱使他开盒。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 260 }, "pollution" = { "盒中诅咒" = 10 }, "heat" = 12 }] }
 facts = [{ "tags" = ["占卜"], "contexts" = ["以占卜替代判断"], "cluster" = "fool-9-p2", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
 
@@ -809,7 +809,7 @@ text = "讥讽领头者，甩出飞牌报复羞辱"
 cost = { "spirituality" = 2 }
 risk = "当场出气并夺走钱袋；暴露能力后帮派会记住这个敌人。"
 check = { "main" = "身手", "sub" = "意志", "difficulty" = 43 }
-success = { "text" = "纸牌割开他的脸，你抢走钱袋和照片。笑容终于变成发泄的怒吼，快意使你反复回味下一次报复。", "effects" = [{ "stats" = { "现金" = 960, "失控负荷" = 180, "沉溺" = 5 }, "heat" = 15 }] }
+success = { "text" = "纸牌割开他的脸，你夺回照片，顺手扯走钱袋。笑容终于变成发泄的怒吼，快意使你反复回味下一次报复。", "effects" = [{ "stats" = { "现金" = 180, "失控负荷" = 180, "沉溺" = 5 }, "heat" = 15 }] }
 failure = { "text" = "飞牌刚离手，枪声便响了。你被打穿肩膀，照片碎在污水中，几条街都听到了对你的追杀。", "effects" = [{ "stats" = { "生命" = -38, "失控负荷" = 230 }, "heat" = 20 }] }
 facts = [{ "tags" = ["挑衅"], "contexts" = ["情绪爆发"], "cluster" = "fool-8-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
 
@@ -851,9 +851,9 @@ facts = [{ "tags" = ["伪装", "表演"], "contexts" = ["滑稽掩护意图"], "
 [[events.choices]]
 text = "公开展示飞牌，喝令全场跪下交出枪手"
 cost = { "spirituality" = 2 }
-risk = "威慑最快，且可从混乱中拿走枪手的钱；身份会成为众目所见。"
+risk = "威慑最快，还能截下枪手的武器；身份会成为众目所见。"
 check = { "main" = "交涉", "sub" = "身手", "difficulty" = 43 }
-success = { "text" = "你把三张牌钉进桌面，人群扑倒，枪手丢枪逃走。你踩住他落下的钱袋，享受全场对你的畏惧。", "effects" = [{ "stats" = { "现金" = 840, "失控负荷" = 170, "沉溺" = 4 }, "heat" = 14 }] }
+success = { "text" = "你把三张牌钉进桌面，人群扑倒，枪手丢枪逃走。你拾起那把刻着记号的手枪，享受全场对你的畏惧。", "effects" = [{ "stats" = { "失控负荷" = 170, "沉溺" = 4 }, "heat" = 14, "clues" = ["枪手遗落的手枪刻着雇主的记号。"] }] }
 failure = { "text" = "枪手借跪倒的人群还击，现场变成踩踏。目击者记住你的威胁，巡警到来时把你也列为凶徒。", "effects" = [{ "stats" = { "生命" = -27, "失控负荷" = 210 }, "heat" = 20 }] }
 facts = [{ "tags" = ["威慑"], "contexts" = ["炫耀暴露意图"], "cluster" = "fool-8-p2", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
 
@@ -897,7 +897,7 @@ text = "当众怒斥破坏者，飞牌封住他的退路索要赔偿"
 cost = { "spirituality" = 2 }
 risk = "出气和赔偿同时到手的机会，代价是让全场看见你的真实本领。"
 check = { "main" = "身手", "sub" = "交涉", "difficulty" = 46 }
-success = { "text" = "那人丢下钱袋翻窗逃跑。你踩上台沿宣示自己的力量，观众的恐惧比掌声更令你兴奋。", "effects" = [{ "stats" = { "现金" = 1200, "失控负荷" = 190, "沉溺" = 5 }, "heat" = 16 }] }
+success = { "text" = "那人丢下钱袋和帽子翻窗逃跑。你踩上台沿宣示自己的力量，观众的恐惧比掌声更令你兴奋。", "effects" = [{ "stats" = { "现金" = 240, "失控负荷" = 190, "沉溺" = 5 }, "heat" = 16, "clues" = ["破坏者遗落的帽子里缝着雇主的名片。"] }] }
 failure = { "text" = "你只顾盯住帽子下的脸，倒塌的横杆击中后脑。对手从容脱身，目击者向巡警报告了飞牌伤人的表演者。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 240 }, "heat" = 18 }] }
 facts = [{ "tags" = ["挑衅"], "contexts" = ["情绪爆发"], "cluster" = "fool-8-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般" }, { "tags" = ["威慑"], "contexts" = ["炫耀暴露意图"], "cluster" = "fool-8-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
 
@@ -910,7 +910,7 @@ success = { "text" = "你从碎木中爬出，助手被观众拖离台上。赔�
 [[events]]
 id = "fool-7-p1"
 title = "伏击者的舞台"
-text = "走私者约你在库房验货，却提前封死了正门。你发现屋顶有人移动，地上还洒着灯油；货箱后的几名工人正看着你，指望这个魔术师带他们脱身。只要抢在伏击发动前拿走酬金，今晚的收入足以抵数场演出。"
+text = "走私者约你在库房验货，却提前封死了正门。你发现屋顶有人移动，地上还洒着灯油；货箱后的几名工人正看着你，指望这个魔术师带他们脱身。钱箱里压着走私者的货单，抢在伏击发动前就能拿走。"
 category = "实践"
 pathway = "fool"
 sequence = 7
@@ -923,7 +923,7 @@ text = "先藏纸人、布火种，再以佯装验货展开反击"
 cost = { "spirituality" = 8, "cash" = 48 }
 risk = "准备消耗时间，对方可能在火种就位前开枪。"
 check = { "main" = "学识", "sub" = "身手", "difficulty" = 56 }
-success = { "text" = "枪弹穿透的是折起的纸人。你从后窗的火苗里走出，空气弹击倒枪手，按排练的路线带工人退出。", "effects" = [{ "stats" = { "现金" = 960, "疲劳" = 10 } }] }
+success = { "text" = "枪弹穿透的是折起的纸人。你从后窗的火苗里走出，空气弹击倒枪手，按排练的路线带工人退出。", "effects" = [{ "stats" = { "疲劳" = 10 }, "clues" = ["走私者库房的货单与接头暗号。"] }] }
 failure = { "text" = "屋顶的火种被踢灭，第二发子弹逼你仓促使用替身。你从烧红的门框间挤出，手臂和背部留下大片灼伤。", "effects" = [{ "stats" = { "生命" = -30, "灵性" = -12, "失控负荷" = 110 } }] }
 facts = [{ "tags" = ["谋划", "表演"], "contexts" = ["准备落实"], "cluster" = "fool-7-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
 
@@ -932,8 +932,8 @@ text = "用幻象把埋伏变成一场逃脱表演，让工人按你的手势配
 cost = { "spirituality" = 12 }
 risk = "幻象需要同时骗过伏击者并引导真实观众。"
 check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 60 }
-success = { "text" = "你让数个人影同时穿过火线，喊声与掌声成为掩盖脚步的节拍。工人直到站上街面才看懂刚才的换位，惊呼替你完成谢幕。", "effects" = [{ "stats" = { "现金" = 600 }, "clues" = ["走私者库房的暗门位置。"] }] }
-failure = { "text" = "一个工人把幻象误认成出口，惊叫打乱了你的节奏。你跳回火中将他拖出，脸被热浪烧伤，酬金留在库房。", "effects" = [{ "stats" = { "生命" = -24, "灵性" = -18 }, "heat" = 5 }] }
+success = { "text" = "你让数个人影同时穿过火线，喊声与掌声成为掩盖脚步的节拍。工人直到站上街面才看懂刚才的换位，惊呼替你完成谢幕。", "effects" = [{ "clues" = ["走私者库房的暗门位置。"] }] }
+failure = { "text" = "一个工人把幻象误认成出口，惊叫打乱了你的节奏。你跳回火中将他拖出，脸被热浪烧伤，货单留在库房。", "effects" = [{ "stats" = { "生命" = -24, "灵性" = -18 }, "heat" = 5 }] }
 facts = [{ "tags" = ["表演"], "contexts" = ["观众回应"], "cluster" = "fool-7-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
 
 [[events.choices]]
@@ -941,14 +941,14 @@ text = "跳过布置，直接用空气弹抢下钱箱"
 cost = { "spirituality" = 5 }
 risk = "抢先出手可独吞钱箱，失去替身与火焰落点的准备。"
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 53 }
-success = { "text" = "空气弹打穿箱锁，你抱着钱冲进侧巷。轻松的得手让你觉得准备只是胆怯，下一次还想照样赌过去。", "effects" = [{ "stats" = { "现金" = 2400, "失控负荷" = 180, "沉溺" = 4 }, "heat" = 10 }] }
+success = { "text" = "空气弹打穿箱锁，你抱着钱箱和货单冲进侧巷。轻松的得手让你觉得准备只是胆怯，下一次还想照样赌过去。", "effects" = [{ "stats" = { "现金" = 360, "失控负荷" = 180, "沉溺" = 4 }, "heat" = 10, "clues" = ["钱箱夹层里的走私货单。"] }] }
 failure = { "text" = "伏击者等的正是这一下。侧门落锁，近距离散弹撕开胸腹，你靠最后一张纸人换来带伤爬出的机会。", "effects" = [{ "stats" = { "生命" = -48, "灵性" = -12, "失控负荷" = 260 }, "heat" = 12 }] }
 facts = [{ "tags" = ["狩猎"], "contexts" = ["跳过准备"], "cluster" = "fool-7-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
 
 [[events.choices]]
 text = "留出后窗给工人，独自放弃验货逃走"
 cost = { "cash" = 96 }
-risk = "损失订金与酬劳，走私者也会把你视作泄密者。"
+risk = "损失订金，走私者也会把你视作泄密者。"
 success = { "text" = "你撞开后窗跳入泥沟。工人随后逃散，钱箱仍留在火药味浓重的屋子里。", "effects" = [{ "stats" = { "生命" = -6 }, "heat" = 3 }] }
 
 [[events]]
@@ -963,12 +963,12 @@ cooldown_days = 7
 max_times = 0
 
 [[events.choices]]
-text = "检查火路和替身，用精心准备的逃脱戏完成受雇演出"
+text = "检查火路和替身，用精心准备的逃脱戏完成演出"
 cost = { "spirituality" = 7, "cash" = 72 }
 risk = "组织者会临时加码火势，希望你显出真正神迹。"
 check = { "main" = "学识", "sub" = "身手", "difficulty" = 54 }
-success = { "text" = "你调整了灯油，预留的火路承受住临时加高的火焰。观众见证了一场惊险演出，你按约领到普通报酬。", "effects" = [{ "stats" = { "现金" = 720 } }] }
-failure = { "text" = "募款人暗中锁了退场门。替身替你烧焦，跳出的火苗仍舔上衣领，医药支出抵掉了报酬。", "effects" = [{ "stats" = { "生命" = -22, "现金" = -240, "失控负荷" = 80 } }] }
+success = { "text" = "你调整了灯油，预留的火路承受住临时加高的火焰。观众见证了一场惊险演出，教会人员也记下了募款人的手法。", "effects" = [{ "clues" = ["募款人借假神迹敛财，教会人员已在留意。"] }] }
+failure = { "text" = "募款人暗中锁了退场门。替身替你烧焦，跳出的火苗仍舔上衣领，医药花费不菲。", "effects" = [{ "stats" = { "生命" = -22, "现金" = -240, "失控负荷" = 80 } }] }
 facts = [{ "tags" = ["谋划", "表演"], "contexts" = ["准备落实"], "cluster" = "fool-7-p2", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
 
 [[events.choices]]
@@ -983,9 +983,9 @@ facts = [{ "tags" = ["表演"], "contexts" = ["观众回应"], "cluster" = "fool
 [[events.choices]]
 text = "省去正式演出，宣称护符已获神赐并分走捐款"
 cost = {  }
-risk = "用一句神谕替代精彩表现，所得远高于演出费；非法传教会被追查。"
+risk = "用一句神谕替代精彩表现，省力又受追捧；非法传教会被追查。"
 check = { "main" = "交涉", "sub" = "学识", "difficulty" = 45 }
-success = { "text" = "病人排队购买护符，募款人如约分账。你再也不必调动观众的惊奇，只需享受他们的信任和钱。", "effects" = [{ "stats" = { "现金" = 3600, "失控负荷" = 200, "沉溺" = 5 }, "heat" = 15 }] }
+success = { "text" = "病人排队购买护符，募款人如约分账，还引你见了幕后的传教者。你不必再调动观众的惊奇，只需享受他们的信任。", "effects" = [{ "stats" = { "现金" = 360, "失控负荷" = 200, "沉溺" = 5 }, "heat" = 15, "clues" = ["募款会背后另有一名非法传教者。"] }] }
 failure = { "text" = "一位病人当场恶化，教会人员扣住你的手腕。虚假的神赐让你成为主犯，捐款被没收，另有重额赔偿。", "effects" = [{ "stats" = { "现金" = -1200, "失控负荷" = 260 }, "heat" = 24 }] }
 facts = [{ "tags" = ["欺骗"], "contexts" = ["敷衍观众"], "cluster" = "fool-7-p2", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
 
@@ -998,7 +998,7 @@ success = { "text" = "助手收起纸人跟你从侧门出去。募款人的咒�
 [[events]]
 id = "fool-7-p3"
 title = "水线以下的出口"
-text = "你追踪的邪教徒钻进地下排水道，闸门突然落下，水面迅速上涨。身后还有两名被绑的证人。你带着纸张、火柴与一盏灯，前方的黑暗却传来缓慢的念诵；追上去有机会拿到对方携带的配方。"
+text = "你追踪的邪教徒钻进地下排水道，闸门突然落下，水面迅速上涨。身后还有两名被绑的证人。你带着纸张、火柴与一盏灯，前方的黑暗却传来缓慢的念诵；追上去有机会夺下对方念诵用的抄本。"
 category = "实践"
 pathway = "fool"
 sequence = 7
@@ -1011,7 +1011,7 @@ text = "预先安排空气细管与逃脱顺序，再用空气弹打断闸锁"
 cost = { "spirituality" = 10 }
 risk = "闸门碎裂会带来急流，计划必须包括证人的落脚处。"
 check = { "main" = "学识", "sub" = "身手", "difficulty" = 59 }
-success = { "text" = "细管把空气送到水下，你先解开证人的绳索，再用空气弹击碎锁舌。三人随着受控的水流滑到出口，带走了见证邪教仪式的证词。", "effects" = [{ "stats" = { "现金" = 960, "疲劳" = 14 } }] }
+success = { "text" = "细管把空气送到水下，你先解开证人的绳索，再用空气弹击碎锁舌。三人随着受控的水流滑到出口，带走了见证邪教仪式的证词。", "effects" = [{ "stats" = { "疲劳" = 14 }, "clues" = ["证人供出参与地下仪式者的名单。"] }] }
 failure = { "text" = "断锁的碎片卡住闸门，水压突然增大。你把空气留给证人，自己呛水抽搐，爬出时肺部灼痛难忍。", "effects" = [{ "stats" = { "生命" = -32, "灵性" = -14, "失控负荷" = 90 } }] }
 facts = [{ "tags" = ["谋划", "表演"], "contexts" = ["准备落实"], "cluster" = "fool-7-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
 
@@ -1025,19 +1025,19 @@ failure = { "text" = "一名证人抢先扑向幻象，灯落入水中。你被�
 facts = [{ "tags" = ["表演"], "contexts" = ["观众回应"], "cluster" = "fool-7-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
 
 [[events.choices]]
-text = "敷衍证人说出口已备，直接追上教徒夺取配方"
+text = "敷衍证人说出口已备，直接追上教徒夺取抄本"
 cost = { "spirituality" = 6 }
-risk = "可抢到高价抄本，撤离时将独自面对水压与追杀。"
+risk = "可抢到教徒的抄本，撤离时将独自面对水压与追杀。"
 check = { "main" = "身手", "sub" = "意志", "difficulty" = 56 }
-success = { "text" = "你用空气弹逼对方丢下抄本，换来一笔黑市赏金。证人仍在等待你许诺的出口，求救声随闸门合拢变弱；你把侥幸得手看作天赋。", "effects" = [{ "stats" = { "现金" = 4800, "失控负荷" = 240, "沉溺" = 5, "人性" = -3 }, "heat" = 12 }] }
-failure = { "text" = "水灌进喉咙时，纸人已经湿透。你在最后一处气泡下失去呼吸，配方从指间漂远。", "effects" = [{ "death" = "在封闭水道中窒息" }] }
+success = { "text" = "你用空气弹逼对方丢下抄本。证人仍在等你许诺的出口，求救声随闸门合拢变弱；你把侥幸得手看作天赋。", "effects" = [{ "stats" = { "失控负荷" = 240, "沉溺" = 5, "人性" = -3 }, "heat" = 12, "clues" = ["邪教徒抄本里的聚会暗语与下游据点。"] }] }
+failure = { "text" = "水灌进喉咙时，纸人已经湿透。你在最后一处气泡下失去呼吸，抄本从指间漂远。", "effects" = [{ "death" = "在封闭水道中窒息" }] }
 facts = [{ "tags" = ["狩猎"], "contexts" = ["跳过准备"], "cluster" = "fool-7-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般" }, { "tags" = ["欺骗"], "contexts" = ["敷衍观众"], "cluster" = "fool-7-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
 lethal = true
 
 [[events.choices]]
 text = "从检修孔爬出，把位置交给巡逻者"
 cost = { "cash" = 120 }
-risk = "支付紧急救援的雇工费，邪教徒会带走配方。"
+risk = "支付紧急救援的雇工费，邪教徒会带走抄本。"
 success = { "text" = "你从铁梯上爬回街面，叫来工人拆闸。两名证人是否撑得住等待，成了你此后整夜听见的水声。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 45 } }] }
 
 [[events]]
@@ -1056,7 +1056,7 @@ text = "照线人的记忆与习惯回应，把关切妹妹的焦躁带进角色
 cost = { "spirituality" = 5 }
 risk = "熟人会连续追问生活细节，识破后的追杀就在门外。"
 check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 62 }
-success = { "text" = "你按旧信里的称呼抱怨妹妹，守卫的枪口放低。聚会继续，你记下祭祀地点后以熟悉的借口告退。", "effects" = [{ "stats" = { "现金" = 1200 }, "clues" = ["邪教下一次祭祀的地点与时间。"] }, { "unlock_projects" = ["fool-5-ritual"] }] }
+success = { "text" = "你按旧信里的称呼抱怨妹妹，守卫的枪口放低。聚会继续，你记下祭祀地点后以熟悉的借口告退。", "effects" = [{ "clues" = ["邪教下一次祭祀的地点与时间。"] }, { "unlock_projects" = ["fool-5-ritual"] }] }
 failure = { "text" = "一个童年称呼说错了。主持者的笑容凝固，枪声紧接着响起，你带着腹部伤口翻进污水沟。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 130 }, "heat" = 12 }] }
 facts = [{ "tags" = ["伪装", "表演"], "contexts" = ["融入身份"], "cluster" = "fool-6-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
 
@@ -1065,16 +1065,16 @@ text = "用自己的记忆稳住角色边界，只带走情报并交还存款"
 cost = { "spirituality" = 7, "cash" = 120 }
 risk = "交还钱款会引发额外问话，仍须维持潜入。"
 check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60 }
-success = { "text" = "你想起真实住处的门声，在入戏最深处找回自己。钱款原样留在桌上，离开后你换回自己的声音报告情报。", "effects" = [{ "stats" = { "现金" = 720, "人性" = 1 } }, { "unlock_projects" = ["fool-5-ritual"] }] }
+success = { "text" = "你想起真实住处的门声，在入戏最深处找回自己。钱款原样留在桌上，离开后你换回自己的声音报告情报。", "effects" = [{ "stats" = { "人性" = 1 } }, { "unlock_projects" = ["fool-5-ritual"] }] }
 failure = { "text" = "你短暂的停顿被当作迟疑背叛。追来的守卫认出你的变脸，线人的身份随之暴露，你和他都失去了藏身处。", "effects" = [{ "stats" = { "生命" = -24, "现金" = -600 }, "heat" = 15 }] }
 facts = [{ "tags" = ["确认自我", "克制欲望"], "contexts" = ["保留自身来处"], "cluster" = "fool-6-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
 
 [[events.choices]]
 text = "改变线人的行事方式，冒用身份提走组织存款"
 cost = { "spirituality" = 4 }
-risk = "一夜致富且省掉潜入的后续责任，邪教会循财物流向复仇。"
+risk = "立刻拿到组织的献金账册，省掉潜入的后续责任；邪教会循财物流向复仇。"
 check = { "main" = "交涉", "sub" = "身手", "difficulty" = 54 }
-success = { "text" = "你用这张脸签下提款文书。大额现钞到手，线人的人生和你的欲望开始混在一起，下一次变回原貌反而令人失落。", "effects" = [{ "stats" = { "现金" = 12000, "失控负荷" = 230, "沉溺" = 7 }, "heat" = 18 }] }
+success = { "text" = "你用这张脸签下提款文书，拿走献金账册和一叠现钞。线人的人生和你的欲望混在一起，变回原貌反而令人失落。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 230, "沉溺" = 7 }, "heat" = 18, "clues" = ["邪教献金账册：资助者与转运人名单。"] }] }
 failure = { "text" = "存款凭条本就是试探。门窗同时关闭，你在众人的诵念中被按上祭台。", "effects" = [{ "death" = "潜入身份暴露，被邪教献祭" }] }
 facts = [{ "tags" = ["欺骗"], "contexts" = ["牟利改写身份"], "cluster" = "fool-6-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
 lethal = true
@@ -1119,7 +1119,7 @@ text = "留下来继承这份亲情与积蓄，把借来的身份当作自己"
 cost = { "spirituality" = 3 }
 risk = "得到安全屋、积蓄与家人的照顾，原有生活会逐渐让位。"
 check = { "main" = "交涉", "sub" = "意志", "difficulty" = 48 }
-success = { "text" = "老人把钱袋和钥匙交给你。你越来越习惯她的称呼，甚至开始嫌弃自己的过去是多余的负担。", "effects" = [{ "stats" = { "现金" = 9600, "失控负荷" = 240, "沉溺" = 8, "人性" = -2 }, "living_covered_days" = 14 }] }
+success = { "text" = "老人把钱袋和钥匙交给你。你越来越习惯她的称呼，甚至开始嫌弃自己的过去是多余的负担。", "effects" = [{ "stats" = { "现金" = 360, "失控负荷" = 240, "沉溺" = 8, "人性" = -2 }, "living_covered_days" = 14 }] }
 failure = { "text" = "熟人来访时你应错了名字，老人终于明白发生了什么。探子趁争执冲进屋内，你带着伤逃跑，积蓄与归属一并失去。", "effects" = [{ "stats" = { "生命" = -26, "现金" = -960, "失控负荷" = 300 }, "heat" = 12 }] }
 facts = [{ "tags" = ["欺骗"], "contexts" = ["沉溺借来人生"], "cluster" = "fool-6-p2", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
 
@@ -1145,7 +1145,7 @@ text = "依照商人的交往习惯周旋，用他的处境谈一笔延期"
 cost = { "spirituality" = 5, "cash" = 240 }
 risk = "熟悉债务的人会检验你的反应；延期也需要付出利息。"
 check = { "main" = "交涉", "sub" = "学识", "difficulty" = 61 }
-success = { "text" = "你用他惯有的讨价方式把金额拆开，债主相信了眼前的人。付出一期利息后，你得以见到黑市卖家。", "effects" = [{ "stats" = { "现金" = 1440 }, "clues" = ["卖家将在原约时间出现。"] }, { "unlock_projects" = ["fool-5-ritual"] }] }
+success = { "text" = "你用他惯有的讨价方式把金额拆开，债主相信了眼前的人。付出一期利息后，你得以见到黑市卖家。", "effects" = [{ "clues" = ["卖家将在原约时间出现。"] }, { "unlock_projects" = ["fool-5-ritual"] }] }
 failure = { "text" = "你把旧伤放错了位置，刀手立刻反锁房门。你从窗边逃出时被划伤，债主把假冒者的消息散进黑市。", "effects" = [{ "stats" = { "生命" = -27, "现金" = -480 }, "heat" = 10 }] }
 facts = [{ "tags" = ["伪装", "表演"], "contexts" = ["融入身份"], "cluster" = "fool-6-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
 
@@ -1161,9 +1161,9 @@ facts = [{ "tags" = ["确认自我", "克制欲望"], "contexts" = ["保留自�
 [[events.choices]]
 text = "改写身份的旧习惯，签下新借据，把富裕人生据为己有"
 cost = { "spirituality" = 3 }
-risk = "贷款立刻到账；债务、追杀和沉溺会跟随这张脸。"
+risk = "借款与债主的门路立刻到手；债务、追杀和沉溺会跟随这张脸。"
 check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 52 }
-success = { "text" = "你第一次觉得自己本就该住在这样的房间。贷款到手，签名越来越流畅，真实人生的名字却越来越陌生。", "effects" = [{ "stats" = { "现金" = 18000, "失控负荷" = 260, "沉溺" = 8 }, "heat" = 14 }] }
+success = { "text" = "你第一次觉得自己本就该住在这样的房间。借据换来债主手里的卖家名册，签名越来越流畅，真实的名字却越来越陌生。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 260, "沉溺" = 8 }, "heat" = 14, "clues" = ["债主手中记有黑市卖家往来的担保名册。"] }] }
 failure = { "text" = "签名被看出笔势有异，债主将你交给刀手。你靠变脸制造片刻混乱逃出，肋骨已折了两根。", "effects" = [{ "stats" = { "生命" = -38, "失控负荷" = 280 }, "heat" = 20 }] }
 facts = [{ "tags" = ["欺骗"], "contexts" = ["牟利改写身份"], "cluster" = "fool-6-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般" }, { "tags" = ["欺骗"], "contexts" = ["沉溺借来人生"], "cluster" = "fool-6-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
 
@@ -1176,7 +1176,7 @@ success = { "text" = "你赤脚落进后院，灯下那张旧面孔留给债主�
 [[events]]
 id = "fool-5-p1"
 title = "窗后牵线的人"
-text = "你已将尾随自己的袭击者转化为秘偶，让他回到同伙等候的窗口。屋内另一名非凡者正在查看每个人的灵体之线，桌上的赏金足够买到下一条材料线索。本体藏在巷尾，距离还在你的控制范围内。"
+text = "你已将尾随自己的袭击者转化为秘偶，让他回到同伙等候的窗口。屋内另一名非凡者正在查看每个人的灵体之线，桌上摊着他们准备交换的材料线索。本体藏在巷尾，距离还在你的控制范围内。"
 category = "实践"
 pathway = "fool"
 sequence = 5
@@ -1189,7 +1189,7 @@ text = "留在暗处安排秘偶递话，以假情报引同伙进入伏击位置
 cost = { "spirituality" = 12 }
 risk = "对手可能顺着秘偶的异常反查控制者。"
 check = { "main" = "察觉", "sub" = "学识", "difficulty" = 65 }
-success = { "text" = "秘偶抱怨追踪失败，诱使同伙亲自走向你布好的死角。你从头到尾都没在窗口露面，带走了桌上的赏金。", "effects" = [{ "stats" = { "现金" = 2400 } }, { "unlock_projects" = ["fool-4-search", "fool-4-ritual", "fool-4-mask"] }] }
+success = { "text" = "秘偶抱怨追踪失败，诱使同伙亲自走向你布好的死角。你从头到尾都没在窗口露面，带走了桌上的材料线索。", "effects" = [{ "clues" = ["袭击者同伙手中的一条非凡材料交易线索。"] }, { "unlock_projects" = ["fool-4-search", "fool-4-ritual", "fool-4-mask"] }] }
 failure = { "text" = "对手忽然抓住秘偶的手腕，视线沿街扫来。你切断追击路线逃走，胸口却已经中了隔窗射来的子弹。", "effects" = [{ "stats" = { "生命" = -32, "灵性" = -16, "失控负荷" = 150 }, "heat" = 12 }] }
 facts = [{ "tags" = ["谋划", "伪装"], "contexts" = ["幕后导演"], "cluster" = "fool-5-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
 
@@ -1198,29 +1198,29 @@ text = "观察同伙反应，让秘偶保持生前的口癖与小习惯"
 cost = { "spirituality" = 15 }
 risk = "维持可信身份比直接传话更耗灵性。"
 check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 68 }
-success = { "text" = "秘偶先摸左边口袋再骂了一声，同伙终于放下戒心，交出未用的联络地址。你读到了这个身份留下的生活痕迹。", "effects" = [{ "stats" = { "现金" = 1200 }, "clues" = ["敌方接头地址及辨认暗号。"] }, { "unlock_projects" = ["fool-4-search", "fool-4-ritual", "fool-4-mask"] }] }
+success = { "text" = "秘偶先摸左边口袋再骂了一声，同伙终于放下戒心，交出未用的联络地址。你读到了这个身份留下的生活痕迹。", "effects" = [{ "clues" = ["敌方接头地址及辨认暗号。"] }, { "unlock_projects" = ["fool-4-search", "fool-4-ritual", "fool-4-mask"] }] }
 failure = { "text" = "熟人问起只有两人知道的伤疤，秘偶的停顿暴露了死亡。对方一路追查街角的藏身处，逼你烧掉住址证据。", "effects" = [{ "stats" = { "生命" = -20, "现金" = -960 }, "heat" = 16 }] }
 facts = [{ "tags" = ["表演", "观察"], "contexts" = ["秘偶身份连贯"], "cluster" = "fool-5-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
 
 [[events.choices]]
-text = "让本体走到窗前，以力量威逼同伙交出全部赏金"
+text = "让本体走到窗前，以力量威逼同伙交出全部线索"
 cost = { "spirituality" = 8 }
-risk = "更快拿到大笔现金，但对方会直接记住操纵者。"
+risk = "更快拿到全部线索，但对方会直接记住操纵者。"
 check = { "main" = "交涉", "sub" = "身手", "difficulty" = 58 }
-success = { "text" = "你捏住对方的灵体之线，看着他在恐惧中把钱推来。由自己亲口接受求饶的滋味，比幕后操纵更令人沉醉。", "effects" = [{ "stats" = { "现金" = 6000, "失控负荷" = 220, "沉溺" = 5 }, "heat" = 18 }] }
+success = { "text" = "你捏住对方的灵体之线，看着他在恐惧中把线索和钱袋推来。亲口接受求饶的滋味，比幕后操纵更令人沉醉。", "effects" = [{ "stats" = { "现金" = 360, "失控负荷" = 220, "沉溺" = 5 }, "heat" = 18, "clues" = ["袭击者同伙手中的一条非凡材料交易线索。"] }] }
 failure = { "text" = "他在思考变慢前扣响了扳机。你跌回巷道，几名同伙已经看清本体的面孔，接下来的追杀有了明确对象。", "effects" = [{ "stats" = { "生命" = -42, "失控负荷" = 240 }, "heat" = 22 }] }
 facts = [{ "tags" = ["威慑"], "contexts" = ["本体抢占前台"], "cluster" = "fool-5-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
 
 [[events.choices]]
 text = "舍弃窗口这条线，退离秘偶的控制距离"
 cost = {  }
-risk = "失去秘偶和赏金，敌人也会从尸体发现袭击失败。"
+risk = "失去秘偶和线索，敌人也会从尸体发现袭击失败。"
 success = { "text" = "窗口里的人影慢慢瘫倒。你离开整条街，收拾行李搬走，已经布置数日的入口就此作废。", "effects" = [{ "stats" = { "现金" = -480, "疲劳" = 10 } }] }
 
 [[events]]
 id = "fool-5-p2"
 title = "秘偶的旧友"
-text = "你操纵的秘偶在码头被旧友拦下，对方是一名非凡者，正追问失踪同伴的下落。你透过秘偶的眼睛看见他袖中握着武器。若能维持身份，他愿拿出一笔钱，请你共同接手死者留下的生意。"
+text = "你操纵的秘偶在码头被旧友拦下，对方是一名非凡者，正追问失踪同伴的下落。你透过秘偶的眼睛看见他袖中握着武器。若能维持身份，他愿带秘偶接手死者留下的门路。"
 category = "实践"
 pathway = "fool"
 sequence = 5
@@ -1233,7 +1233,7 @@ text = "藏住本体，借第三方送来的催工口信把对话引向别处"
 cost = { "cash" = 240, "spirituality" = 10 }
 risk = "旁人的介入可能使对方警觉这是安排好的局。"
 check = { "main" = "学识", "sub" = "交涉", "difficulty" = 63 }
-success = { "text" = "送货人的叫喊让秘偶自然离席，旧友跟随它走到公开的工棚。你把危险谈话变成一场有旁人见证的普通争执。", "effects" = [{ "stats" = { "现金" = 1800 } }, { "unlock_projects" = ["fool-4-search", "fool-4-ritual", "fool-4-mask"] }] }
+success = { "text" = "送货人的叫喊让秘偶自然离席，旧友跟随它走到公开的工棚。你把危险谈话变成一场有旁人见证的普通争执。", "effects" = [{ "clues" = ["旧友所在的非凡者小圈子及其聚会地点。"] }, { "unlock_projects" = ["fool-4-search", "fool-4-ritual", "fool-4-mask"] }] }
 failure = { "text" = "旧友先追到送信人，再找到你藏身的门后。灵性冲击撕裂感官，你失去一截指尖才逃离码头。", "effects" = [{ "stats" = { "生命" = -28, "灵性" = -18 }, "heat" = 14 }] }
 facts = [{ "tags" = ["谋划", "伪装"], "contexts" = ["幕后导演"], "cluster" = "fool-5-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
 
@@ -1242,7 +1242,7 @@ text = "让熟悉的场景唤回秘偶记忆，按旧友记得的性格回应"
 cost = { "spirituality" = 14 }
 risk = "被唤起的片段零散，错认一段经历就会暴露。"
 check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 67 }
-success = { "text" = "旧酒馆的名字唤起一幕争吵，你让秘偶用旧日的语气赔礼。对方的目光缓下来，生意交接也顺着原有关系继续。", "effects" = [{ "stats" = { "现金" = 2400 } }, { "unlock_projects" = ["fool-4-search", "fool-4-ritual", "fool-4-mask"] }] }
+success = { "text" = "旧酒馆的名字唤起一幕争吵，你让秘偶用旧日的语气赔礼。对方的目光缓下来，门路交接也顺着原有关系继续。", "effects" = [{ "clues" = ["死者生前的交易往来与旧友的联络方式。"] }, { "unlock_projects" = ["fool-4-search", "fool-4-ritual", "fool-4-mask"] }] }
 failure = { "text" = "你把债主误称成恩人。旧友当即发动攻击，秘偶被毁，本体沿感官联系承受刺痛与追踪。", "effects" = [{ "stats" = { "生命" = -22, "失控负荷" = 180 }, "heat" = 15 }] }
 facts = [{ "tags" = ["表演", "观察"], "contexts" = ["秘偶身份连贯"], "cluster" = "fool-5-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
 
@@ -1251,7 +1251,7 @@ text = "改掉秘偶的旧脾气，答应所有条件先骗走定金"
 cost = {  }
 risk = "交易最容易成立，之后这段关系会变成追索本体的线索。"
 check = { "main" = "交涉", "sub" = "学识", "difficulty" = 54 }
-success = { "text" = "从来谨慎的人突然慷慨，仍让旧友乐于付钱。你卷走定金，越来越把每张脸都当作一次性的提款工具。", "effects" = [{ "stats" = { "现金" = 7200, "失控负荷" = 240, "沉溺" = 5 }, "heat" = 12 }] }
+success = { "text" = "从来谨慎的人突然慷慨，仍让旧友乐于付钱。你卷走定金，越来越把每张脸都当作一次性的提款工具。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 240, "沉溺" = 5 }, "heat" = 12, "clues" = ["旧友手里死者留下的门路与货源。"] }] }
 failure = { "text" = "旧友察觉转变太过突兀，用试探性的攻击验明了秘偶。他沿码头消息找到你的住处，迫使你弃掉财物逃命。", "effects" = [{ "stats" = { "生命" = -26, "现金" = -1440, "失控负荷" = 200 }, "heat" = 20 }] }
 facts = [{ "tags" = ["欺骗"], "contexts" = ["任意改写秘偶"], "cluster" = "fool-5-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
 
@@ -1259,12 +1259,12 @@ facts = [{ "tags" = ["欺骗"], "contexts" = ["任意改写秘偶"], "cluster" =
 text = "制造卸货事故，放弃秘偶与这桩生意"
 cost = { "cash" = 360 }
 risk = "掩盖死亡需要赔偿工人，旧友可能继续查下去。"
-success = { "text" = "落下的货箱遮住了秘偶僵死的一刻。你退出它的视野，码头上的呼救声与未来收益一起远去。", "effects" = [{ "stats" = { "失控负荷" = 50 }, "heat" = 4 }] }
+success = { "text" = "落下的货箱遮住了秘偶僵死的一刻。你退出它的视野，码头上的呼救声与这条门路一起远去。", "effects" = [{ "stats" = { "失控负荷" = 50 }, "heat" = 4 }] }
 
 [[events]]
 id = "fool-5-p3"
 title = "祭台外的窄廊"
-text = "你跟踪的邪教小头目躲进祭室，守卫在窄廊里轮流换岗。你已抓住其中一人的灵体之线，控制尚在加深；室内的颂唱正在侵蚀你的注意力。若带走献祭账目，悬赏会很丰厚，直接冲进去也许更快。"
+text = "你跟踪的邪教小头目躲进祭室，守卫在窄廊里轮流换岗。你已抓住其中一人的灵体之线，控制尚在加深；室内的颂唱正在侵蚀你的注意力。带走献祭账目就能顺藤摸到整个据点，直接冲进去也许更快。"
 category = "实践"
 pathway = "fool"
 sequence = 5
@@ -1277,7 +1277,7 @@ text = "把守卫彻底秘偶化，留在幕后导演换岗和开门"
 cost = { "spirituality" = 16 }
 risk = "控制过程会被同伴打断，祭祀呓语持续侵入感官。"
 check = { "main" = "意志", "sub" = "察觉", "difficulty" = 69 }
-success = { "text" = "守卫的呼吸渐缓，最后一句招呼成为你安排的台词。你让他引走同伴，另由侧门取走账目，本体始终藏在廊外。", "effects" = [{ "stats" = { "现金" = 3600 } }, { "unlock_projects" = ["fool-4-search", "fool-4-ritual", "fool-4-mask"] }] }
+success = { "text" = "守卫的呼吸渐缓，最后一句招呼成为你安排的台词。你让他引走同伴，另由侧门取走账目，本体始终藏在廊外。", "effects" = [{ "clues" = ["献祭账目：邪教据点的献金来源。"] }, { "unlock_projects" = ["fool-4-search", "fool-4-ritual", "fool-4-mask"] }] }
 failure = { "text" = "守卫的同伴猛推了他一下，迟缓的意识挣开控制。警报响起，祭室的呓语沿着视线灌入你的脑海。", "effects" = [{ "stats" = { "生命" = -24, "灵性" = -20, "失控负荷" = 200 }, "pollution" = { "祭室呓语" = 8 }, "heat" = 12 }] }
 facts = [{ "tags" = ["谋划", "伪装"], "contexts" = ["幕后导演"], "cluster" = "fool-5-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
 
@@ -1286,16 +1286,16 @@ text = "先观察值勤习惯，让秘偶逐一完成原定交接"
 cost = { "spirituality" = 18, "cash" = 240 }
 risk = "多等一轮可维持身份，也给祭祀更多推进时间。"
 check = { "main" = "察觉", "sub" = "学识", "difficulty" = 71 }
-success = { "text" = "你让秘偶照旧嫌弃冷汤、检查门闩，再把钥匙递给下班者。全套细节使主持者放松戒心，账目和受害者名单一并到手。", "effects" = [{ "stats" = { "现金" = 2400 }, "clues" = ["可用于追查献祭参与者的名单。"] }, { "unlock_projects" = ["fool-4-search", "fool-4-ritual", "fool-4-mask"] }] }
+success = { "text" = "你让秘偶照旧嫌弃冷汤、检查门闩，再把钥匙递给下班者。全套细节使主持者放松戒心，账目和受害者名单一并到手。", "effects" = [{ "clues" = ["可用于追查献祭参与者的名单。"] }, { "unlock_projects" = ["fool-4-search", "fool-4-ritual", "fool-4-mask"] }] }
 failure = { "text" = "晚了一次敲门就引来主持者亲查。秘偶倒下时，你看见对方朝本体所在的位置笑了一下，随后剧痛击穿太阳穴。", "effects" = [{ "stats" = { "生命" = -34, "失控负荷" = 230 }, "pollution" = { "祭祀反噬" = 10 }, "heat" = 16 }] }
 facts = [{ "tags" = ["表演", "观察"], "contexts" = ["秘偶身份连贯"], "cluster" = "fool-5-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
 
 [[events.choices]]
 text = "本体现身威逼，令刚转化的守卫冒充主持者的心腹搜走献金"
 cost = { "spirituality" = 8 }
-risk = "现金就在祭室，公开压服守卫会让所有生还者记住你。"
+risk = "献金就在祭室，公开压服守卫会让所有生还者记住你。"
 check = { "main" = "身手", "sub" = "意志", "difficulty" = 61 }
-success = { "text" = "你用空气弹轰开祭门，让一贯畏缩的守卫突然以主持者心腹自居，把献金扫进袋里。众人的疑惑与惊恐使你陶醉，亲手夺取的快感压过了幕后导演的耐心。", "effects" = [{ "stats" = { "现金" = 12000, "失控负荷" = 280, "沉溺" = 6 }, "heat" = 24 }] }
+success = { "text" = "你用空气弹轰开祭门，让一贯畏缩的守卫突然以主持者心腹自居，把献金扫进袋里。众人的疑惑与惊恐使你陶醉，亲手夺取的快感压过了幕后导演的耐心。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 280, "沉溺" = 6 }, "heat" = 24, "clues" = ["祭室献金袋里的捐献者名册。"] }] }
 failure = { "text" = "颂唱在你跨过门槛时骤然合一。失控的灵性将你钉在祭台旁，守卫终于可以从容举枪。", "effects" = [{ "death" = "本体暴露于祭室，被仪式与枪击杀死" }] }
 facts = [{ "tags" = ["威慑"], "contexts" = ["本体抢占前台"], "cluster" = "fool-5-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }, { "tags" = ["欺骗"], "contexts" = ["任意改写秘偶"], "cluster" = "fool-5-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
 lethal = true
@@ -1303,7 +1303,7 @@ lethal = true
 [[events.choices]]
 text = "在转化完成前放开守卫，循原路撤退"
 cost = {  }
-risk = "失去今晚的账目与赏金，守卫会报告这场异常。"
+risk = "失去今晚的账目与线索，守卫会报告这场异常。"
 success = { "text" = "你松开无形丝线，守卫扶墙喘息。回到街上时，祭室的灯仍亮着，随后几天你只能改换住处。", "effects" = [{ "stats" = { "现金" = -360, "疲劳" = 12 }, "heat" = 4 }] }
 
 [[events]]
@@ -1349,11 +1349,18 @@ text = "舍弃大厅的秘偶，把追逐引向空置后院"
 cost = { "spirituality" = 8, "cash" = 2400 }
 risk = "损失布置与现场线索，承担撤离时的伤势。"
 success = { "text" = "后院接连炸起烟尘，你混入远处街影。几日准备和多个秘偶留在废墟中，敌人的行踪也断了。", "effects" = [{ "stats" = { "生命" = -14, "疲劳" = 16 } }] }
+[[events.choices]]
+text = "把外套挂上残柱以口技示敌，徒步绕出后廊"
+risk = "不动用灵性，全凭手法与时机，攻击稍偏便会扫中本体。"
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 81 }
+facts = [{ "tags" = ["谋划", "欺骗"], "contexts" = ["诡异误导"], "cluster" = "fool-4-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "残柱后的外套替你说完最后一句话，攻击轰碎了它。你从后廊碎石间走出，对手仍追着回声。", "effects" = [{ "stats" = { "生命" = -10, "疲劳" = 22 } }, { "unlock_projects" = ["fool-3-search", "fool-3-ritual"] }] }
+failure = { "text" = "回声晚了半拍，余波掀翻后廊。你带着断裂的肋骨爬出，几条灵之虫在衣下焦黑。", "effects" = [{ "stats" = { "生命" = -44, "失控负荷" = 260 } }] }
 
 [[events]]
 id = "fool-4-p2"
 title = "所有目击者都指向你"
-text = "黑市上出现一份你的画像，一名半神猎手依照目击者提供的方向逐街搜捕。你手头几个秘偶都能变成这张脸。卖家愿付重金请你当众杀退追兵，这也意味着主动走到所有人的目光里。"
+text = "黑市上出现一份你的画像，一名半神猎手依照目击者提供的方向逐街搜捕。你手头几个秘偶都能变成这张脸。卖家愿交出全部货源，请你当众杀退追兵，这也意味着主动走到所有人的目光里。"
 category = "实践"
 pathway = "fool"
 sequence = 4
@@ -1366,7 +1373,7 @@ text = "安排相互矛盾的目击，让追兵追到一连串换位后的空壳
 cost = { "spirituality" = 20, "cash" = 720 }
 risk = "每段假线索都可能被重新拼出本体的位置。"
 check = { "main" = "学识", "sub" = "交涉", "difficulty" = 75 }
-success = { "text" = "画像上的人同时在两条街买报，又从第三个门口走出。猎手闯进你预留的误导现场，卖家趁机撤走货物并付酬。", "effects" = [{ "stats" = { "现金" = 7200 } }, { "unlock_projects" = ["fool-3-search", "fool-3-ritual"] }] }
+success = { "text" = "画像上的人同时在两条街买报，又从第三个门口走出。猎手闯进你预留的误导现场，卖家趁机撤走货物，交出了画像的来路。", "effects" = [{ "clues" = ["黑市画像出自一名替半神猎手收集目击的中间人。"] }, { "unlock_projects" = ["fool-3-search", "fool-3-ritual"] }] }
 failure = { "text" = "一位目击者记住了真正的步态。猎手越过假线索直扑本体，你付出大片虫体才从刀锋下换走。", "effects" = [{ "stats" = { "生命" = -42, "现金" = -1200, "失控负荷" = 280 }, "heat" = 18 }] }
 facts = [{ "tags" = ["谋划", "欺骗"], "contexts" = ["诡异误导"], "cluster" = "fool-4-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
 
@@ -1380,11 +1387,11 @@ failure = { "text" = "你错把摊主的视野当成车夫，一次同步转头�
 facts = [{ "tags" = ["伪装", "谋划"], "contexts" = ["分散掩护"], "cluster" = "fool-4-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
 
 [[events.choices]]
-text = "集中力量征服追兵，公开要求卖家加倍付钱"
+text = "集中力量征服追兵，逼卖家交出全部货源"
 cost = { "spirituality" = 14 }
-risk = "当众胜利能换高额报酬；猎手会掌握本体和出手方式。"
+risk = "当众胜利能逼卖家交出货源；猎手会掌握本体和出手方式。"
 check = { "main" = "身手", "sub" = "意志", "difficulty" = 71 }
-success = { "text" = "你用空气炮与灵体之线压住猎手，卖家战栗着付出双倍。真身受人敬畏的满足感盖过了布置秘偶的细致。", "effects" = [{ "stats" = { "现金" = 18000, "失控负荷" = 280, "沉溺" = 6 }, "heat" = 24 }] }
+success = { "text" = "你用空气炮与灵体之线压住猎手，卖家战栗着交出货源和钱袋。真身受人敬畏的满足感盖过了布置秘偶的细致。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 280, "沉溺" = 6 }, "heat" = 24, "clues" = ["卖家的非凡物品货源与接头人。"] }] }
 failure = { "text" = "猎手故意退让，引你站到预设位置。攻击摧毁近处秘偶，你的身体几乎被撕成两半。", "effects" = [{ "stats" = { "生命" = -62, "失控负荷" = 420 }, "heat" = 22 }] }
 facts = [{ "tags" = ["征服"], "contexts" = ["集中本体逞强"], "cluster" = "fool-4-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
 
@@ -1428,7 +1435,7 @@ text = "以本体聚拢力量正面驱逐黑暗，迫使营地众人奉你为主
 cost = { "spirituality" = 16 }
 risk = "服从可换来全部物资，正面接触也会扩大高位窥视。"
 check = { "main" = "意志", "sub" = "身手", "difficulty" = 74 }
-success = { "text" = "你把黑暗轰退，命令同行者交出储备与钱款。他们的恐惧成为你炫示力量的回报，虫体却越来越兴奋。", "effects" = [{ "stats" = { "现金" = 12000, "失控负荷" = 320, "沉溺" = 7 }, "anchor_people" = 20, "heat" = 15 }] }
+success = { "text" = "你把黑暗轰退，命令同行者交出储备与钱款。他们的恐惧成为你炫示力量的回报，虫体却越来越兴奋。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 320, "沉溺" = 7 }, "anchor_people" = 20, "heat" = 15 }] }
 failure = { "text" = "那道注视越过火光直接落在聚拢的虫体上。你强行换位才拖出半副身体，耳边多了一声永远慢半拍的呼吸。", "effects" = [{ "stats" = { "生命" = -65, "失控负荷" = 500 }, "pollution" = { "荒野高位窥视" = 18 } }] }
 facts = [{ "tags" = ["威慑"], "contexts" = ["正面炫示真身"], "cluster" = "fool-4-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }, { "tags" = ["征服"], "contexts" = ["集中本体逞强"], "cluster" = "fool-4-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
 
@@ -1437,6 +1444,13 @@ text = "保住营火附近的人撤离，放弃失踪者与辎重"
 cost = { "cash" = 2400, "spirituality" = 8 }
 risk = "黑暗中的人仍在呼救，补给损失会迫使队伍改道。"
 success = { "text" = "你护着残存火光退去。呼救声越来越远，队伍清点人数时留出了几个再无人回应的位置。", "effects" = [{ "stats" = { "生命" = -10, "人性" = -2, "失控负荷" = 70 } }] }
+[[events.choices]]
+text = "点起假营火模仿呼救，反诱黑暗后徒步寻人"
+risk = "不动用灵性，你得亲自走进黑暗边缘。"
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 83 }
+facts = [{ "tags" = ["谋划", "欺骗"], "contexts" = ["诡异误导"], "cluster" = "fool-4-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "模仿者扑向空营火，你借它暴露的位置绕到侧后，把走失的同行者一个个领回灯下。", "effects" = [{ "stats" = { "生命" = -12, "疲劳" = 24 }, "clues" = ["模仿声音的污染生物会先扑向最亮的火光。"] }, { "unlock_projects" = ["fool-3-search", "fool-3-ritual"] }] }
+failure = { "text" = "黑暗没有上当，反而用你的声音回应你。你拖回一名同行者，背上留下三道发黑的爪痕。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 280 }, "pollution" = { "荒野污染生物" = 8 } }] }
 
 [[events]]
 id = "fool-3-p1"
@@ -1454,7 +1468,7 @@ text = "比较两层建筑史，找到陷阱出现前的门廊并召来对应器
 cost = { "spirituality" = 22, "cash" = 480 }
 risk = "错误断代会让投影把你带到陷阱正中。"
 check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
-success = { "text" = "你从刻痕认出门廊的改建顺序，历史中的器物恰好打开旧锁。众人沿旧图标出的隐蔽通道绕过陷阱，取出可出售的遗物。", "effects" = [{ "stats" = { "现金" = 9600 }, "clues" = ["遗迹经历过两次用途不同的改建。"] }, { "unlock_projects" = ["fool-2-search", "fool-2-aux-search", "fool-2-ritual"] }] }
+success = { "text" = "你从刻痕认出门廊的改建顺序，历史中的器物恰好打开旧锁。众人沿旧图标出的隐蔽通道绕过陷阱，取出门后的古代遗物。", "effects" = [{ "clues" = ["遗迹经历过两次用途不同的改建。"] }, { "unlock_projects" = ["fool-2-search", "fool-2-aux-search", "fool-2-ritual"] }] }
 failure = { "text" = "你把修缮误作初建，召来的门匙触发后添的咒文。符号在视野里燃烧，血从七窍涌出。", "effects" = [{ "stats" = { "生命" = -44, "灵性" = -25, "失控负荷" = 340 }, "pollution" = { "遗迹咒文" = 10 } }] }
 facts = [{ "tags" = ["回忆历史", "研究"], "contexts" = ["研究古代"], "cluster" = "fool-3-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
 
@@ -1472,7 +1486,7 @@ text = "跳过研究，窃走遗迹中显眼的投影财物去兜售"
 cost = { "spirituality" = 14 }
 risk = "最快获得现款，投影消失后买主会追查卖家。"
 check = { "main" = "交涉", "sub" = "身手", "difficulty" = 70 }
-success = { "text" = "你把短暂的辉煌当作真品卖出，拿走买主的钱。古代只剩可榨取的价值，追问历史的耐心被暴利取代。", "effects" = [{ "stats" = { "现金" = 24000, "失控负荷" = 280, "沉溺" = 6 }, "heat" = 18 }] }
+success = { "text" = "你把短暂的辉煌当作真品卖出，拿走买主的钱。古代只剩可榨取的价值，追问历史的耐心被一时的得手取代。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 280, "沉溺" = 6 }, "heat" = 18, "clues" = ["黑市上收购古代投影器物的买主。"] }] }
 failure = { "text" = "投影在买主手里消散，对方随即发动预留的封锁。你撕裂虫体逃离，交易身份和研究住址一并暴露。", "effects" = [{ "stats" = { "生命" = -40, "现金" = -3600, "失控负荷" = 320 }, "heat" = 25 }] }
 facts = [{ "tags" = ["窃取"], "contexts" = ["只攫取投影"], "cluster" = "fool-3-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
 
@@ -1498,7 +1512,7 @@ text = "交叉比对抄本与亲历资料，研究删改发生的年代"
 cost = { "cash" = 1200, "spirituality" = 20 }
 risk = "接近真相也会接近文字背后的污染。"
 check = { "main" = "学识", "sub" = "意志", "difficulty" = 82 }
-success = { "text" = "两种笔迹的先后揭开了伪造过程，你找回古史的一环，并将有风险的内容封存。藏书人接受了完整研究的价格。", "effects" = [{ "stats" = { "现金" = 7200 }, "clues" = ["祭祀记载被后世抄写者有意改动。"] }, { "unlock_projects" = ["fool-2-search", "fool-2-aux-search", "fool-2-ritual"] }] }
+success = { "text" = "两种笔迹的先后揭开了伪造过程，你找回古史的一环，并将有风险的内容封存。藏书人只得接受完整的研究。", "effects" = [{ "clues" = ["祭祀记载被后世抄写者有意改动。"] }, { "unlock_projects" = ["fool-2-search", "fool-2-aux-search", "fool-2-ritual"] }] }
 failure = { "text" = "比对让被隐藏的称谓在心中完整浮现。你抹去最后一行仍感到有视线透过纸面注视自己。", "effects" = [{ "stats" = { "灵性" = -28, "失控负荷" = 380 }, "pollution" = { "古史中的高位知识" = 15 } }] }
 facts = [{ "tags" = ["回忆历史", "研究"], "contexts" = ["研究古代"], "cluster" = "fool-3-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
 
@@ -1516,7 +1530,7 @@ text = "迎合买主删改历史，把自己的投影当成佐证换取高价"
 cost = { "spirituality" = 12 }
 risk = "钱款立刻结清，但编造结论会腐蚀自身对历史的理解。"
 check = { "main" = "交涉", "sub" = "学识", "difficulty" = 72 }
-success = { "text" = "买主满意地加价，投影给谎言罩上可信的光。你开始习惯只留下对自己有利的历史。", "effects" = [{ "stats" = { "现金" = 30000, "失控负荷" = 300, "沉溺" = 6 }, "heat" = 12 }] }
+success = { "text" = "买主满意地加价，投影给谎言罩上可信的光。你开始习惯只留下对自己有利的历史。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 300, "沉溺" = 6 }, "heat" = 12, "clues" = ["藏书人补齐的那一页古史抄本。"] }] }
 failure = { "text" = "买主认出了投影中的年代错位，扣住钱款并把你赶出交易圈。你执意维持的假结论又在冥想时化成混杂回声。", "effects" = [{ "stats" = { "现金" = -4800, "失控负荷" = 380 }, "heat" = 16 }] }
 facts = [{ "tags" = ["欺骗"], "contexts" = ["漠视历史"], "cluster" = "fool-3-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
 
@@ -1560,7 +1574,7 @@ text = "夺取陌生投影的力量，再用虚构的旧事掩盖矛盾"
 cost = { "spirituality" = 16 }
 risk = "强大的借力可立即反杀，历史污染会顺着接受的联系进入。"
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 78 }
-success = { "text" = "你借来的攻击逼退强敌，顺手取走他遗落的财物。每当矛盾浮现，你就替自己补一段更顺心的过去。", "effects" = [{ "stats" = { "现金" = 24000, "失控负荷" = 380, "沉溺" = 7 }, "pollution" = { "接受虚假历史" = 12 } }] }
+success = { "text" = "你借来的攻击逼退强敌，顺手取走他遗落的财物。每当矛盾浮现，你就替自己补一段更顺心的过去。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 380, "沉溺" = 7 }, "clues" = ["强敌遗落物上留着追索你的印记。"], "pollution" = { "接受虚假历史" = 12 } }] }
 failure = { "text" = "你接受了那段陌生的过去，却再也找不到自己的位置。虫体散入无边迷雾，现实中的身体化为无人回应的残骸。", "effects" = [{ "death" = "迷失在历史迷雾，意识与身体崩解" }] }
 facts = [{ "tags" = ["窃取"], "contexts" = ["只攫取投影"], "cluster" = "fool-3-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }, { "tags" = ["欺骗"], "contexts" = ["漠视历史"], "cluster" = "fool-3-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
 lethal = true
@@ -1570,6 +1584,13 @@ text = "提前退出历史，烧掉藏身处的线索后迁移"
 cost = { "spirituality" = 12, "cash" = 4800 }
 risk = "失去一处长期经营的住处和尚未完成的研究。"
 success = { "text" = "你从灰白迷雾跃回火光中，把研究和衣物一并留在屋内。追击者得到废墟，你带伤走向陌生的街道。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 90 } }] }
+[[events.choices]]
+text = "不再借力，默诵笔记里的真实年表辨出诱饵"
+risk = "不耗灵性，只能慢慢比对，现实追击正在逼近。"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 90 }
+facts = [{ "tags" = ["回忆历史", "研究"], "contexts" = ["研究古代"], "cluster" = "fool-3-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+success = { "text" = "你一条条对照笔记里的年月，找出那段陌生细节的错位，循真实年表退回另一片迷雾。", "effects" = [{ "stats" = { "生命" = -10, "疲劳" = 26 } }, { "unlock_projects" = ["fool-2-search", "fool-2-aux-search", "fool-2-ritual"] }] }
+failure = { "text" = "你核到一半，追击已穿透迷雾。你带着裂开的虫体逃回现实，藏身处被烧得只剩焦梁。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 420 } }] }
 
 [[events]]
 id = "fool-2-p1"
@@ -1605,7 +1626,7 @@ text = "教唆幸存者把所有祈愿都指向你，以服从交换救援"
 cost = { "spirituality" = 20 }
 risk = "得到更集中信仰与资源，愿望将变成你制造依赖的工具。"
 check = { "main" = "交涉", "sub" = "意志", "difficulty" = 78 }
-success = { "text" = "他们在寒夜里齐声呼唤你，交出仅剩的现金。你满足一部分请求，再让下一批人等候，逐渐享受掌控祈求的感觉。", "effects" = [{ "stats" = { "现金" = 24000, "失控负荷" = 360, "沉溺" = 8, "人性" = -3 }, "anchor_people" = 400, "heat" = 24 }] }
+success = { "text" = "他们在寒夜里齐声呼唤你，交出仅剩的现金。你满足一部分请求，再让下一批人等候，逐渐享受掌控祈求的感觉。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 360, "沉溺" = 8, "人性" = -3 }, "anchor_people" = 400, "heat" = 24 }] }
 failure = { "text" = "有人认出你在故意拖延，祈祷转成诅咒。教会介入与人群冲突同时爆发，你承受着混乱指向带来的精神撕裂。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 600 }, "heat" = 30, "pollution" = { "扭曲的祈愿" = 15 } }] }
 facts = [{ "tags" = ["教唆"], "contexts" = ["制造依赖的祈愿"], "cluster" = "fool-2-p1", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
 
@@ -1647,9 +1668,9 @@ facts = [{ "tags" = ["回应愿望", "救援"], "contexts" = ["奇迹改变困�
 [[events.choices]]
 text = "窃取捐款，只以最省力的奇迹维持公开崇拜"
 cost = { "spirituality" = 18 }
-risk = "立即得到巨额资金，病人会继续留在组织者安排的依赖中。"
+risk = "立即得到捐款与公开崇拜，病人会继续留在组织者安排的依赖中。"
 check = { "main" = "交涉", "sub" = "意志", "difficulty" = 77 }
-success = { "text" = "组织者把钱箱交给你，病人继续等待下一次显灵。你开始计算每一次奇迹能换来多少收入，而非他们得到了什么。", "effects" = [{ "stats" = { "现金" = 48000, "失控负荷" = 380, "沉溺" = 8, "人性" = -4 }, "heat" = 18 }] }
+success = { "text" = "组织者把钱箱交给你，病人继续等待下一次显灵。你开始计算每一次奇迹能换来多少收入，而非他们得到了什么。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 380, "沉溺" = 8, "人性" = -4 }, "anchor_people" = 150, "heat" = 18 }] }
 failure = { "text" = "失踪的捐款被揭出，组织者把全部责任推给你。信徒的认知剧烈翻转，诅咒般的呼喊刺进每条虫体。", "effects" = [{ "stats" = { "失控负荷" = 650, "灵性" = -25 }, "heat" = 28, "pollution" = { "崇拜反噬" = 18 } }] }
 facts = [{ "tags" = ["窃取"], "contexts" = ["奇迹谋私"], "cluster" = "fool-2-p2", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
 
@@ -1693,7 +1714,7 @@ text = "暗中教唆居民献出财物，再把领主黄金一起搬进自己的
 cost = { "spirituality" = 22 }
 risk = "借救援制造依赖并私吞财物，财富来得远比逐户回应快。"
 check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 81 }
-success = { "text" = "你先移走钱箱，再给恐惧的人群留下一条窄路。成堆黄金带来满足，祈愿者在你眼里渐渐只剩支付能力。", "effects" = [{ "stats" = { "现金" = 72000, "失控负荷" = 420, "沉溺" = 9, "人性" = -5 }, "heat" = 25 }] }
+success = { "text" = "你先移走钱箱，再给恐惧的人群留下一条窄路。黄金藏进只有你知道的去处，祈愿者在你眼里渐渐只剩支付能力。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 420, "沉溺" = 9, "人性" = -5 }, "anchor_people" = 150, "heat" = 25 }] }
 failure = { "text" = "黄金的迁移暴露了出口位置，敌对力量顺势袭来。你抛掉钱箱才从激流中重聚，人群看见了你先救的是什么。", "effects" = [{ "stats" = { "生命" = -55, "现金" = -12000, "失控负荷" = 550 }, "heat" = 32 }] }
 facts = [{ "tags" = ["教唆"], "contexts" = ["制造依赖的祈愿"], "cluster" = "fool-2-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }, { "tags" = ["窃取"], "contexts" = ["奇迹谋私"], "cluster" = "fool-2-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
 
@@ -1702,6 +1723,13 @@ text = "只撤出眼前一批居民，交出资金供幸存者继续渡河"
 cost = { "spirituality" = 16, "cash" = 24000 }
 risk = "奇迹积累得以保留，远处尚未接应的人会继续面临洪水。"
 success = { "text" = "你把眼前的人放上高地，雇来仍能航行的船。河对岸的灯一盏盏灭去，未完成的呼唤比感谢更清晰。", "effects" = [{ "stats" = { "人性" = -2, "失控负荷" = 120 }, "anchor_people" = 30 }] }
+[[events.choices]]
+text = "不动积累，亲自涉水结绳，带居民逐批渡河"
+risk = "不靠奇迹，激流与上游的神性只会更近。"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 97 }
+facts = [{ "tags" = ["回应愿望", "观察"], "contexts" = ["理解真实愿望"], "cluster" = "fool-2-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你问清每户要和谁一起走，按家人分批结绳渡河。粮食丢了一半，人群在高地彼此认领。", "effects" = [{ "stats" = { "生命" = -12, "疲劳" = 30 }, "anchor_people" = 120 }, { "unlock_projects" = ["fool-1-search", "fool-1-aux-search", "fool-1-ritual"] }] }
+failure = { "text" = "一根绳在激流中断开，你跳下去捞人，冰冷的神性钻进虫体。仍有家庭在高地找不到亲人。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 420 }, "pollution" = { "洪水中的神性" = 8 } }] }
 
 [[events]]
 id = "fool-1-p1"
@@ -1746,6 +1774,13 @@ text = "牺牲沿街秘偶，撤走最靠近攻击落点的人"
 cost = { "spirituality" = 20, "cash" = 6000 }
 risk = "失去多处身份与布置，袭击者保留主动。"
 success = { "text" = "你放弃熟悉的门牌，让幸存者从后巷离开。爆炸吞掉几张经营多年的面孔，城市里留下了无法解释的尸体。", "effects" = [{ "stats" = { "生命" = -16, "失控负荷" = 130 }, "heat" = 8 }] }
+[[events.choices]]
+text = "扮作巡街者徒步改换门牌，悄悄引离居民"
+risk = "不动用能力，本体只能藏在一件旧外套之下。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 101 }
+facts = [{ "tags" = ["伪装", "谋划"], "contexts" = ["侍奉诡秘"], "cluster" = "fool-1-p1", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你以巡街者的身份敲门劝离，又调换了两处门牌。攻击落下时，那条街只剩空屋与一具秘偶。", "effects" = [{ "stats" = { "生命" = -14, "疲劳" = 30 } }, { "unlock_projects" = ["fool-1-search-second", "fool-1-search-third", "fool-uniqueness-search", "fool-apotheosis", "fool-throne"] }] }
+failure = { "text" = "天使的力量循着门牌落向你的外套。你撕下大片虫体才脱身，居民在余波里惊散。", "effects" = [{ "stats" = { "生命" = -60, "失控负荷" = 500 } }] }
 
 [[events]]
 id = "fool-1-p2"
@@ -1781,7 +1816,7 @@ text = "正面征服使者，强取庇护的资源并公布自己的身份"
 cost = { "spirituality" = 26 }
 risk = "最快取得可交易的贵重物，也会把自身推到高位存在面前。"
 check = { "main" = "意志", "sub" = "身手", "difficulty" = 88 }
-success = { "text" = "使者丢下用作见面礼的财物退去，你当众宣告胜利。用力量替代精妙连接变得格外轻松，代价是高位存在终于知道你在哪里。", "effects" = [{ "stats" = { "现金" = 96000, "失控负荷" = 450, "沉溺" = 8 }, "heat" = 35, "pollution" = { "高位关注" = 10 } }] }
+success = { "text" = "使者丢下用作见面礼的财物退去，你当众宣告胜利。用力量替代精妙连接变得格外轻松，代价是高位存在终于知道你在哪里。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 450, "沉溺" = 8 }, "heat" = 35, "clues" = ["使者遗落的见面礼带着高位存在的气息。"], "pollution" = { "高位关注" = 10 } }] }
 failure = { "text" = "使者只是接触的入口。你打碎载体的瞬间，背后的力量侵入聚拢的虫体；你逃离时已分不清哪句命令来自自己。", "effects" = [{ "stats" = { "生命" = -75, "失控负荷" = 850 }, "pollution" = { "高位意志侵入" = 30 } }] }
 facts = [{ "tags" = ["征服"], "contexts" = ["蛮力取代连接"], "cluster" = "fool-1-p2", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
 
@@ -1790,6 +1825,13 @@ text = "结束会面，毁掉接触用的秘偶与住处"
 cost = { "cash" = 12000, "spirituality" = 18 }
 risk = "庇护机会消失，现有敌人仍需自行面对。"
 success = { "text" = "使者对一张死去的脸讲完最后一句话。你放弃整处据点，带着尚未解决的威胁迁往别处。", "effects" = [{ "stats" = { "生命" = -10, "疲劳" = 20 } }] }
+[[events.choices]]
+text = "扮作使者的随员旁听，记下每种口音的破绽"
+risk = "不耗灵性，本体要站在使者身后几步之内。"
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 102 }
+facts = [{ "tags" = ["伪装", "谋划"], "contexts" = ["侍奉诡秘"], "cluster" = "fool-1-p2", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你混在随员里听完全部条件，从口音更替里找出它真正要的代价。使者离开时没认出身后的人。", "effects" = [{ "stats" = { "疲劳" = 28 }, "clues" = ["庇护要求公开暴露真实祈愿指向。"] }, { "unlock_projects" = ["fool-1-search-second", "fool-1-search-third", "fool-uniqueness-search", "fool-apotheosis", "fool-throne"] }] }
+failure = { "text" = "使者忽然换成你最熟悉的口音，你的呼吸乱了一拍。随员散开，你在高位窥视中强撑着离开。", "effects" = [{ "stats" = { "生命" = -38, "失控负荷" = 520 }, "pollution" = { "使者背后的高位窥视" = 12 } }] }
 
 [[events]]
 id = "fool-1-p3"
@@ -1825,7 +1867,7 @@ text = "显露真身正面征服封锁者，要求被救者献出全部财物"
 cost = { "spirituality" = 28 }
 risk = "可同时获得战果、财富与崇拜，失败会把本体交给高位围猎。"
 check = { "main" = "意志", "sub" = "身手", "difficulty" = 90 }
-success = { "text" = "封锁被你撕开，人们跪着交出钱款。你将这次蛮力胜利当作自身超越一切的证明，渐渐沉迷公开的臣服。", "effects" = [{ "stats" = { "现金" = 120000, "失控负荷" = 500, "沉溺" = 9, "人性" = -4 }, "anchor_people" = 300, "heat" = 40 }] }
+success = { "text" = "封锁被你撕开，人们跪着交出钱款。你将这次蛮力胜利当作自身超越一切的证明，渐渐沉迷公开的臣服。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 500, "沉溺" = 9, "人性" = -4 }, "anchor_people" = 300, "heat" = 40 }] }
 failure = { "text" = "围猎者等到所有虫体聚向同一个方向才合拢力量。肉身被击碎，灵体也被持续封住，历史中的复生联系随之遭到截断。", "effects" = [{ "death" = "本体落入高位围猎，存续与复生联系被截断" }] }
 facts = [{ "tags" = ["威慑"], "contexts" = ["公开自我神化"], "cluster" = "fool-1-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }, { "tags" = ["征服"], "contexts" = ["蛮力取代连接"], "cluster" = "fool-1-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
 lethal = true
@@ -1835,6 +1877,13 @@ text = "撤去连接，只带走近处的人并放弃其余身份"
 cost = { "spirituality" = 22, "cash" = 9600 }
 risk = "保住部分同行者，未接应的人与经营的身份留在封锁内。"
 success = { "text" = "少数人跟你穿过短暂打开的门。门闭合后，他们开始逐个清点缺席者，你却只能收回仍有回应的视线。", "effects" = [{ "stats" = { "生命" = -20, "人性" = -2, "失控负荷" = 150 }, "anchor_people" = 20 }] }
+[[events.choices]]
+text = "扮作送货人，把同行者藏进货车逐批出城"
+risk = "不动用连接，每一趟都要从封锁者眼前经过。"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 103 }
+facts = [{ "tags" = ["伪装", "谋划"], "contexts" = ["侍奉诡秘"], "cluster" = "fool-1-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "货车在封锁线前一次次被翻查，空箱底下却始终没人。最后一批人出城时，你仍是那个满身灰的送货人。", "effects" = [{ "stats" = { "疲劳" = 32 }, "anchor_people" = 80 }, { "unlock_projects" = ["fool-1-search-second", "fool-1-search-third", "fool-uniqueness-search", "fool-apotheosis", "fool-throne"] }] }
+failure = { "text" = "第三趟时，围猎者的注视停在你脸上。你弃车撕开一条退路，车上的人有一半没能跟上。", "effects" = [{ "stats" = { "生命" = -56, "失控负荷" = 560 }, "heat" = 16 }] }
 
 [[events]]
 id = "fool-9-a1-use"
@@ -2367,6 +2416,8 @@ failure = { "text" = "朋友迟迟没有点火，追问你梦里究竟看见了�
 
 [[events.choices]]
 text = "说明尚无定论，陪朋友封好笔记"
+failure = { "text" = "朋友坚持当晚就烧，你只抢下几页封好。余下的笔记在炉火里卷曲，夹页的来历再无从查起。", "effects" = [{ "stats" = { "疲劳" = 5 } }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 47 }
 facts = [{ "cluster" = "fool-9-p6", "position" = "主导", "scale" = "个人", "intensity" = "一般", "tags" = ["确认自我", "守护"] }]
 success = { "text" = "你收拾好餐桌，同朋友把书装进隔离匣。今晚的相伴没有答案，也无需靠预言维持。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
 
@@ -2405,6 +2456,13 @@ check = { "main" = "意志", "sub" = "身手", "difficulty" = 47 }
 facts = [{ "cluster" = "fool-8-p4", "position" = "主导", "scale" = "个人", "intensity" = "一般", "tags" = ["挑衅"], "contexts" = ["情绪爆发"] }]
 success = { "text" = "你把对方逼到楼梯口，终于吼出憋住的话。尾随者退去，病房里的朋友却听清了你的恐惧。", "effects" = [{ "stats" = { "失控负荷" = 170, "沉溺" = 3 }, "heat" = 6 }] }
 failure = { "text" = "尾随者没有退，反手亮出带收容印记的指环。你在楼梯口挨了一记重击，病房的位置也被他看清。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 220 }, "heat" = 8 }] }
+[[events.choices]]
+text = "不借身体控制，硬撑笑脸陪他说完经过"
+risk = "没有能力托住表情，悲伤随时会漏出来。"
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60 }
+facts = [{ "tags" = ["表演", "克制欲望"], "contexts" = ["笑容掩藏情绪"], "cluster" = "fool-8-p4", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你的嘴角几次发颤，仍笑着陪他说完收容经过。走出病房时，脸已经僵得发疼。", "effects" = [{ "clues" = ["伤者记得收容匣闭合前曾被人换过方向。"], "stats" = { "疲劳" = 10 } }] }
+failure = { "text" = "笑容在第三句话时碎了。伤者别过头不再多说，你在走廊里站了很久。", "effects" = [{ "stats" = { "失控负荷" = 80, "疲劳" = 8 } }] }
 
 # 依据：本序列小丑身体控制与飞牌许可；笑容掩藏情绪见第214章，滑稽掩护意图为本文件已有推导。运河接应为匿名情境。
 [[events]]
@@ -2444,6 +2502,13 @@ check = { "main" = "交涉", "sub" = "身手", "difficulty" = 48 }
 facts = [{ "cluster" = "fool-8-p5", "position" = "主导", "scale" = "个人", "intensity" = "一般", "tags" = ["威慑"], "contexts" = ["炫耀暴露意图"] }]
 success = { "text" = "纸牌钉住桥栏，你当众宣布谁再靠近就断谁的手指。对方让开了路，也记下了护送者的脸与本领。", "effects" = [{ "stats" = { "失控负荷" = 170, "沉溺" = 3 }, "heat" = 8 }] }
 failure = { "text" = "对方抬手接住飞牌，冷笑着退进桥洞。证人吓得松手，账册沉进运河，你的脸留在了桥头那双眼里。", "effects" = [{ "stats" = { "失控负荷" = 210 }, "heat" = 10 }] }
+[[events.choices]]
+text = "压住惊惧笑着哄证人，趴上湿阶一寸寸拉回"
+risk = "全凭手臂与胆量，石阶随时会再滑一次。"
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 61 }
+facts = [{ "tags" = ["表演", "克制欲望"], "contexts" = ["笑容掩藏情绪"], "cluster" = "fool-8-p5", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你趴在湿阶上笑着数拍，一寸寸把证人拖回。账册还在，手肘却磨得见了骨。", "effects" = [{ "clues" = ["证人保住了记有邪教联络人的账页。"], "stats" = { "生命" = -6, "疲劳" = 12 } }] }
+failure = { "text" = "你的笑声发了颤，证人慌乱踢蹬，账册落水。你拖着人滚回岸上，桥头那双眼睛记住了你。", "effects" = [{ "stats" = { "生命" = -10, "疲劳" = 10 }, "heat" = 3 }] }
 
 # 依据：小丑以笑容控制真实情绪，见第214章；滑稽掩护意图依本序列守则推导。掩护身份下的茶会为匿名情境。
 [[events]]
@@ -2483,6 +2548,8 @@ failure = { "text" = "朋友没有退，反问你在怕什么。你答不出，�
 
 [[events.choices]]
 text = "承认需要独处，等客人走后封存残页"
+failure = { "text" = "朋友不肯走，坚持留下陪你。你只能当着客人收拾炉灰，残页上的半行咒文又多了几双眼睛看见。", "effects" = [{ "stats" = { "疲劳" = 5 }, "heat" = 2 }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 52 }
 facts = [{ "cluster" = "fool-8-p6", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "tags" = ["确认自我", "记录"] }]
 success = { "text" = "你没有把小丑的笑脸当作必须永远戴着的脸。客人离开后，你复核炉灰，给朋友留下一张道歉便条。", "effects" = [{ "stats" = { "疲劳" = 4 } }] }
 
@@ -2525,6 +2592,13 @@ check = { "main" = "身手", "sub" = "察觉", "difficulty" = 57 }
 facts = [{ "cluster" = "fool-7-p4", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "tags" = ["狩猎"], "contexts" = ["跳过准备"] }]
 success = { "text" = "空气弹把异兽逼回角落，你省去全部布置就夺回主动。乘客齐声惊叫，你开始把侥幸当成熟练。", "effects" = [{ "clues" = ["异兽被暂时压制在货厢尾部。"], "stats" = { "失控负荷" = 180, "沉溺" = 4 }, "heat" = 6 }] }
 failure = { "text" = "你射穿的是空箱，异兽从头顶扑下。退路没有灯火，只有一张纸人替你挡住第一口咬噬。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 220 }, "heat" = 6 }] }
+[[events.choices]]
+text = "不用戏法，按隔厢结构挂铃举灯引兽入厢"
+risk = "不动用能力，全凭事先摸清的隔厢与时机。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 66 }
+facts = [{ "tags" = ["谋划", "表演"], "contexts" = ["准备落实"], "cluster" = "fool-7-p4", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你把铃铛挂进空厢，又举着备用灯谢幕般后退。异兽循声撞进腾空的货厢，队员合上了闸。", "effects" = [{ "clues" = ["异兽追逐声响时会忽略侧面的真实门闩。"], "stats" = { "疲劳" = 14 } }] }
+failure = { "text" = "铃铛响早了一拍，异兽转头扑向灯光。你护着灯退出车厢，肩上多了一道爪痕。", "effects" = [{ "stats" = { "生命" = -18, "疲劳" = 10, "失控负荷" = 60 } }] }
 
 # 依据：第370、381章魔术师充分准备、获得观众回应；火焰跳跃须有真实火焰落点，幻象不能替代。匿名展览情境。
 [[events]]
@@ -2563,6 +2637,13 @@ check = { "main" = "交涉", "sub" = "意志", "difficulty" = 58 }
 facts = [{ "cluster" = "fool-7-p5", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "tags" = ["欺骗"], "contexts" = ["敷衍观众"] }]
 success = { "text" = "你用神秘腔调代替了表演，让客人在黑暗中空等。同伴趁乱撤走展品，观众睁眼后只看见你匆匆退场。", "effects" = [{ "clues" = ["危险展品已被撤走，现场见证一片混乱。"], "stats" = { "失控负荷" = 170, "沉溺" = 3 }, "heat" = 5 }] }
 failure = { "text" = "有人在黑暗里摸到展柜，尖叫声四起。看守循声逼近，你用掉一张纸人替身才挤出人群。", "effects" = [{ "stats" = { "灵性" = -8, "失控负荷" = 220 }, "heat" = 8 }] }
+[[events.choices]]
+text = "不用能力，先试钥匙再以纸牌魔术引开视线"
+risk = "不借火焰与幻象，手法稍慢就会被看守察觉。"
+check = { "main" = "学识", "sub" = "身手", "difficulty" = 67 }
+facts = [{ "tags" = ["谋划", "表演"], "contexts" = ["准备落实"], "cluster" = "fool-7-p5", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你开场前试过钥匙，又把满厅目光引向飞起的纸牌。收藏家趁掌声撤换展品，柜中只留复制品。", "effects" = [{ "clues" = ["展品底座有两次搬运留下的不同蜡封。"], "stats" = { "疲劳" = 12 } }] }
+failure = { "text" = "一张纸牌落错了方向，看守的目光停在展柜上。你照常谢幕，撤换只好推迟到下一场。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 4 }] }
 
 # 依据：第370、381章魔术师的准备与真实观众回应；骨骼软化可挣脱普通束缚，伤害转移对同一伤势限一次。匿名同行聚会情境。
 [[events]]
@@ -2768,6 +2849,13 @@ check = { "main" = "交涉", "sub" = "身手", "difficulty" = 62 }
 facts = [{ "cluster" = "fool-5-p4", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "tags" = ["欺骗"], "contexts" = ["任意改写秘偶"] }]
 success = { "text" = "秘偶突然摆出从未有过的官威，喝令守卫让开。你抢到了联络册，自相矛盾的身份也随之留在封锁线上。", "effects" = [{ "clues" = ["旅馆联络点当日的联络册副本。"], "stats" = { "失控负荷" = 220, "沉溺" = 4 }, "heat" = 10 }] }
 failure = { "text" = "守卫要它出示证件。秘偶答不出自封的官职，被按在墙上搜身，你隔着六十米感到肋骨一阵阵发紧。", "effects" = [{ "stats" = { "生命" = -14, "失控负荷" = 260 }, "heat" = 12 }] }
+[[events.choices]]
+text = "以阁楼灯影扮作寻常住户，用灯语指挥接应者"
+risk = "不动秘偶，只靠窗口的灯与接应者的眼力。"
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 76 }
+facts = [{ "tags" = ["谋划", "伪装"], "contexts" = ["幕后导演"], "cluster" = "fool-5-p4", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你像夜归住户般开关窗灯，用约定节拍让接应者绕到后巷。联络册被带出，本体始终留在阁楼。", "effects" = [{ "clues" = ["邪教徒换班前会把核验记录送上二楼。"], "stats" = { "疲劳" = 14 } }] }
+failure = { "text" = "一盏路灯恰在此时熄灭，接应者误读了节拍。你收起灯语，联络册仍困在旅馆里。", "effects" = [{ "stats" = { "疲劳" = 12 }, "heat" = 4 }] }
 
 # 依据：第849章秘偶大师躲在幕后导演；秘偶完全转化后原主体死亡，只能调用原有能力和被唤起的记忆。匿名组织冲突情境。
 [[events]]
@@ -2808,6 +2896,13 @@ check = { "main" = "身手", "sub" = "意志", "difficulty" = 63 }
 facts = [{ "cluster" = "fool-5-p5", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "tags" = ["威慑"], "contexts" = ["本体抢占前台"] }]
 success = { "text" = "你推开邻室的门，以空气弹击碎主位的椅背，逼双方交出记录。进展立刻加快，你却享受起所有人望向真身的目光。", "effects" = [{ "clues" = ["两队被迫交出的行动图核验记录。"], "stats" = { "失控负荷" = 240, "沉溺" = 5 }, "heat" = 12 }] }
 failure = { "text" = "两队同时把武器转向你。空气弹只击碎半张椅背，你从邻室窗口跃出，脸已被双方看清。", "effects" = [{ "stats" = { "生命" = -26, "失控负荷" = 280 }, "heat" = 16 }] }
+[[events.choices]]
+text = "扮成送茶仆役递纸条，在幕后安排双方核对"
+risk = "本体要走进会场边缘，纸条的笔迹也可能被认出。"
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 78 }
+facts = [{ "tags" = ["谋划", "伪装"], "contexts" = ["幕后导演"], "cluster" = "fool-5-p5", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你端着茶盘绕桌，把问题写在杯垫下分送双方。争吵变成互相查验，没人多看送茶的人一眼。", "effects" = [{ "clues" = ["行动图在两队交接之后、会所封门之前遭到复制。"], "stats" = { "疲劳" = 14 } }] }
+failure = { "text" = "一方翻起杯垫认出了陌生笔迹，会场开始搜人。你放下茶盘退出，秘偶仍被困在主位旁。", "effects" = [{ "stats" = { "疲劳" = 12 }, "heat" = 6 }] }
 
 # 依据：秘偶大师幕后导演与连贯身份见第849章及本序列 sources；只用既有秘偶，在百米内操纵，不赋予本体能力。
 [[events]]
@@ -2893,6 +2988,13 @@ check = { "main" = "身手", "sub" = "意志", "difficulty" = 73 }
 facts = [{ "cluster" = "fool-4-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "tags" = ["征服"], "contexts" = ["集中本体逞强"] }]
 success = { "text" = "空气炮击碎钟架，半神被迫退下高台。你独自接受队伍的仰望，真身的位置也被对方完整记住。", "effects" = [{ "clues" = ["敌对半神撤离钟楼时暴露了备用据点的方向。"], "stats" = { "失控负荷" = 280, "沉溺" = 6 }, "heat" = 14 }] }
 failure = { "text" = "对方让开钟架，等你聚拢力量才封住退路。你撕掉受创的虫体逃走，钟楼连同没收回的布置一起崩塌。", "effects" = [{ "stats" = { "生命" = -42, "失控负荷" = 360 }, "heat" = 12 }] }
+[[events.choices]]
+text = "扮作敲钟人提早三拍敲钟，打乱开场信号"
+risk = "不靠秘偶与灵之虫，本体要登上半神眼皮下的钟楼。"
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 85 }
+facts = [{ "tags" = ["谋划", "欺骗"], "contexts" = ["诡异误导"], "cluster" = "fool-4-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "钟声在仪式开场前响起，半神循错误的节拍出手，力量落进空街。队伍借余音转入侧巷。", "effects" = [{ "clues" = ["钟楼半神会优先锁定发出开场手势的目标。"], "stats" = { "生命" = -8, "疲劳" = 22 } }] }
+failure = { "text" = "半神察觉钟声的错拍，余波扫过钟楼。你从断梯跳下，肩骨碎裂，仪式队伍仓促退回掩体。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 240 } }] }
 
 # 依据：诡法师诡异误导、分散掩护为本文件依名称深意推导的守则；秘偶能力赋予不能消除分裂代价。匿名半神交涉情境。
 [[events]]
@@ -2933,6 +3035,13 @@ check = { "main" = "交涉", "sub" = "意志", "difficulty" = 75 }
 facts = [{ "cluster" = "fool-4-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "tags" = ["威慑"], "contexts" = ["正面炫示真身"] }]
 success = { "text" = "你用空气炮震碎桌旁的空箱，要双方在真身面前交人。交换立刻推进，你却开始喜欢两名半神同时低头的样子。", "effects" = [{ "clues" = ["双方以公开担保的形式交出了扣押名单。"], "stats" = { "失控负荷" = 280, "沉溺" = 6 }, "heat" = 15 }] }
 failure = { "text" = "一名半神不肯在胁迫下交人，反手掀翻停战桌。交换当场破裂，你的真身成了双方共同的靶子。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 360 }, "heat" = 16 }] }
+[[events.choices]]
+text = "亲手写三份互相矛盾的交接单分送双方"
+risk = "不动用秘偶，笔迹与送达时机都可能出卖你。"
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 86 }
+facts = [{ "tags" = ["谋划", "欺骗"], "contexts" = ["诡异误导"], "cluster" = "fool-4-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "三份交接单各差一个时辰，双方为对齐时间被迫报出被扣者所在。你始终没在桌边露面。", "effects" = [{ "clues" = ["停战双方各自保留了一处未申报的扣押点。"], "stats" = { "疲劳" = 22 } }] }
+failure = { "text" = "一名半神比对笔迹，认出三份出自同一只手。交接停摆，双方开始搜寻写单的人。", "effects" = [{ "stats" = { "生命" = -16, "失控负荷" = 200 }, "heat" = 10 }] }
 
 # 依据：第946章灵之虫分裂、赋予与不完整神话形态的危险；诡法师守则依名称深意推导。疗养院事故为匿名情境。
 [[events]]
@@ -2973,6 +3082,13 @@ check = { "main" = "身手", "sub" = "意志", "difficulty" = 76 }
 facts = [{ "cluster" = "fool-4-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "tags" = ["征服"], "contexts" = ["集中本体逞强"] }]
 success = { "text" = "炮击逼退扭曲的肢体，受困者蜂拥出门。你在窗前停留过久，享受众人把恐惧与希望一并投向真身。", "effects" = [{ "region_state" = { "秩序" = 1 }, "stats" = { "失控负荷" = 300, "沉溺" = 6 }, "heat" = 16 }] }
 failure = { "text" = "对方的冲击直压聚拢的虫体，你来不及分散便被甩进墙里。剩下的秘偶拉走伤者，你带着残缺的形体退出院区。", "effects" = [{ "stats" = { "生命" = -45, "失控负荷" = 380 }, "heat" = 12 }] }
+[[events.choices]]
+text = "伪造院方撤离令，以假钟声把人引向后楼梯"
+risk = "不用能力，你须亲自进院敲钟，失控者就在楼上。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 87 }
+facts = [{ "tags" = ["谋划", "欺骗"], "contexts" = ["诡异误导"], "cluster" = "fool-4-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "院钟按撤离令的节拍响起，受困者以为院方仍在指挥，循后楼梯离开。失控者追着钟声撞进空楼。", "effects" = [{ "region_state" = { "秩序" = 1 }, "stats" = { "生命" = -8, "疲劳" = 24 } }] }
+failure = { "text" = "钟声把失控者也引到了楼梯口。你推着最后几人冲出侧门，被神话形态的余波甩在墙上。", "effects" = [{ "stats" = { "生命" = -45, "失控负荷" = 300 }, "pollution" = { "疗养院神话形态冲击" = 4 } }] }
 
 # 依据：第1138章古代来客与研究古代的两重扮演；历史投影依熟悉程度与联系召唤，不能永久替代实物。匿名河堤勘验情境。
 [[events]]
@@ -3048,6 +3164,8 @@ failure = { "text" = "保管者翻出一份旁证，与你所说的亲历对不�
 
 [[events.choices]]
 text = "暂不作证，封好矛盾拓片供双方再核"
+failure = { "text" = "主持人当场拍板沿用旧次序，拓片被收进保管者的柜中。你没有作证，也失去了再议的席位。", "effects" = [{ "stats" = { "疲劳" = 12 } }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 83 }
 facts = [{ "cluster" = "fool-3-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "tags" = ["记录", "克制欲望"] }]
 success = { "text" = "你把互不相容的两份拓片并排封好，拒绝用位格代替证据。重刻被推迟，守卷者仍保留了再议的席位。", "effects" = [{ "stats" = { "疲劳" = 12 } }] }
 
@@ -3090,6 +3208,13 @@ check = { "main" = "交涉", "sub" = "学识", "difficulty" = 82 }
 facts = [{ "cluster" = "fool-3-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "tags" = ["欺骗"], "contexts" = ["漠视历史"] }]
 success = { "text" = "你用不存在的古代成功病例压下质疑，取得处置的主导权。纸肺开始变薄时，众人才发现你没有安排替代方案。", "effects" = [{ "stats" = { "失控负荷" = 300, "沉溺" = 5, "人性" = -2 }, "heat" = 10 }] }
 failure = { "text" = "医师当场要你写出那份古代病例的出处。你写不出来，伤者的家人把你请出了收容站。", "effects" = [{ "stats" = { "失控负荷" = 340 }, "heat" = 10 }] }
+[[events.choices]]
+text = "不动能力，照旧病历的观察法陪医师逐项记录"
+risk = "不借投影，观察条件只能靠你凭记忆复述。"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 92 }
+facts = [{ "tags" = ["回忆历史", "研究"], "contexts" = ["研究古代"], "cluster" = "fool-3-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你按古代病历的次序口述每项观察，医师据此分开创伤与污染，没照搬旧日失败的办法。", "effects" = [{ "clues" = ["旧病历记录的是创伤，今日的病例另有污染接触。"], "stats" = { "疲劳" = 22 } }] }
+failure = { "text" = "你记得的观察条件缺了一环，医师迟迟下不了判断。伤者撑过时限，却多受了一轮污染。", "effects" = [{ "stats" = { "疲劳" = 18, "失控负荷" = 140 } }] }
 
 # 依据：奇迹师按既往同类愿望积累实现奇迹，见本序列 sources 与愿望能力；防止依赖为本文件名称深意推导。匿名停产情境。
 [[events]]
@@ -3177,6 +3302,13 @@ check = { "main" = "交涉", "sub" = "意志", "difficulty" = 83 }
 facts = [{ "cluster" = "fool-2-p5", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "tags" = ["教唆"], "contexts" = ["制造依赖的祈愿"] }]
 success = { "text" = "你许诺只为留下供奉的人安排去路，更多人撕掉了寻找亲友的地址。营地变得好管，你开始用奇迹替所有人选择余生。", "effects" = [{ "anchor_people" = 160, "stats" = { "失控负荷" = 380, "沉溺" = 8, "人性" = -3 }, "heat" = 10 }] }
 failure = { "text" = "一名幸存者当众撕碎你的许诺，说要找的是活着的朋友。营地里的人纷纷收回请求，相应的愿望积累也散了一截。", "effects" = [{ "stats" = { "失控负荷" = 450 }, "heat" = 12 }] }
+[[events.choices]]
+text = "不用奇迹，逐户写下真实去向交给接应方"
+risk = "不耗积累，只能慢慢联络，组织者会阻挠。"
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 97 }
+facts = [{ "tags" = ["回应愿望", "观察"], "contexts" = ["理解真实愿望"], "cluster" = "fool-2-p5", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂" }]
+success = { "text" = "你把每户想去的地方写成名单，亲自送到各地接应方手里。迁移慢了许多，去向却都由他们自己选定。", "effects" = [{ "clues" = ["收容营所列的归乡地点与幸存者实际的接应关系不符。"], "anchor_people" = 40, "stats" = { "疲劳" = 26 } }] }
+failure = { "text" = "组织者扣下你的名单，只放行返乡的车。你保住几张空白车票，其余的人仍被排进整齐的归程。", "effects" = [{ "stats" = { "疲劳" = 22, "失控负荷" = 120 }, "heat" = 6 }] }
 
 # 依据：奇迹可在积累充分时使区域神性消散，见本序列愿望与奇迹能力；愿望及自我边界沿用已有守则。匿名神性交战余波。
 [[events]]
@@ -3217,6 +3349,13 @@ check = { "main" = "交涉", "sub" = "意志", "difficulty" = 84 }
 facts = [{ "cluster" = "fool-2-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "tags" = ["窃取"], "contexts" = ["奇迹谋私"] }]
 success = { "text" = "你只清出供人跪拜的一角，再让秘偶暗中收走共有的种袋。圣地显得整洁，居民重开耕作的打算却没了种子。", "effects" = [{ "anchor_people" = 80, "region_state" = { "供应" = -1 }, "stats" = { "失控负荷" = 400, "沉溺" = 8, "人性" = -3 }, "heat" = 12 }] }
 failure = { "text" = "一位老人认出被秘偶拖走的种袋上写着自家的姓氏。圣地还没立起，盗种的传言已传遍田垄。", "effects" = [{ "stats" = { "失控负荷" = 460 }, "heat" = 16 }] }
+[[events.choices]]
+text = "不耗积累，逐户核对种袋，带人清出安全田垄"
+risk = "不消散残光，只能避开它划出边界，回声仍会侵扰。"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 98 }
+facts = [{ "tags" = ["回应愿望", "观察"], "contexts" = ["理解真实愿望"], "cluster" = "fool-2-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你按种袋上的姓氏逐户问明要收回哪里，带人避开残光清出几条田垄。播种重新开始，只是慢了一季。", "effects" = [{ "clues" = ["麦田的神性残留在旧渠两侧分布不均。"], "anchor_people" = 40, "stats" = { "疲劳" = 28 } }] }
+failure = { "text" = "田里的回声压过交谈，你带居民退回安全处。种袋还在，没能回应的愿望只好推到下一季。", "effects" = [{ "stats" = { "失控负荷" = 260, "疲劳" = 20 } }] }
 
 # 依据：诡秘侍者嫁接距离与出入口、诡秘之境隐匿联系，见本序列能力；两条扮演守则依名称深意推导。匿名天使封锁情境。
 [[events]]
@@ -3300,6 +3439,13 @@ check = { "main" = "交涉", "sub" = "意志", "difficulty" = 92 }
 facts = [{ "cluster" = "fool-1-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "tags" = ["威慑"], "contexts" = ["公开自我神化"] }]
 success = { "text" = "你以真身宣布停展，命所有人见证自己的裁决。鉴定者暂时退让，宾客把你的名字写进每份报告，遮蔽随称颂消失。", "effects" = [{ "clues" = ["停展报告保留了鉴定方的完整公开署名。"], "stats" = { "失控负荷" = 450, "沉溺" = 9 }, "heat" = 22 }] }
 failure = { "text" = "鉴定天使没有退，反请你亲手揭开隔离帘。你在众目之下进退两难，遗骸残留的注视落在你的真身上。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 560 }, "pollution" = { "遗骸残留注视" = 15 }, "heat" = 22 }] }
+[[events.choices]]
+text = "以普通宾客身份入席，暗中把观礼者引向侧厅"
+risk = "不动用能力，你得坐在天使看得见的位置上。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 106 }
+facts = [{ "tags" = ["伪装", "谋划"], "contexts" = ["侍奉诡秘"], "cluster" = "fool-1-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+success = { "text" = "你戴着普通宾客的面孔，借寒暄把一桌桌人领去侧厅。席卡空着，遗骸前始终没有聚起众人的目光。", "effects" = [{ "clues" = ["鉴定方坚持直视遗骸的安排与公开流程不符。"], "stats" = { "疲劳" = 26 } }] }
+failure = { "text" = "天使点名请写着你名字的席位入座。你只能起身离场，侧厅里的观礼者又被叫回陈列区。", "effects" = [{ "stats" = { "失控负荷" = 360 }, "heat" = 10 }] }
 
 # 依据：嫁接使遥远出入口相接、诡秘之境隔开内外联系，见诡秘侍者能力；暗处连接与隐于身份后依名称深意推导。匿名跨地区交涉。
 [[events]]
@@ -3340,6 +3486,13 @@ check = { "main" = "意志", "sub" = "身手", "difficulty" = 93 }
 facts = [{ "cluster" = "fool-1-p6", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "tags" = ["征服"], "contexts" = ["蛮力取代连接"] }]
 success = { "text" = "你聚拢力量轰碎城外的空地，强令双方先停战再听裁决。军队撤回，争端却只因畏惧你而暂停，你开始享受替所有人作主。", "effects" = [{ "region_state" = { "战争" = -1 }, "stats" = { "失控负荷" = 480, "沉溺" = 9, "人性" = -2 }, "heat" = 24 }] }
 failure = { "text" = "两位天使同时把你视为胁迫者，反击直接压住本体。你牺牲布置才脱身，没厘清的撤防书仍在推动集结。", "effects" = [{ "stats" = { "生命" = -50, "失控负荷" = 600 }, "heat" = 24 }] }
+[[events.choices]]
+text = "扮作两城的抄写员，亲手对齐附页装订孔"
+risk = "不借能力，只能当着两位天使逐页核对。"
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 107 }
+facts = [{ "tags" = ["伪装", "谋划"], "contexts" = ["侍奉诡秘"], "cluster" = "fool-1-p6", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂" }]
+success = { "text" = "你以抄写员的身份把两份附页并排钉好，错位的装订孔当众显露。双方叫停集结，没人记住核对者的脸。", "effects" = [{ "region_state" = { "战争" = -1 }, "clues" = ["撤防书的共同水印掩盖了两套不同的附页次序。"], "stats" = { "疲劳" = 28 } }] }
+failure = { "text" = "一位天使要抄写员报上姓名。你答得太慢，核对被叫停，城外的集结又推进了一程。", "effects" = [{ "stats" = { "失控负荷" = 380 }, "heat" = 12 }] }
 
 [[materials]]
 id = "fool-9-main"

@@ -933,7 +933,7 @@ max_times = 0
 text = "跨过断索下水救人，同时割开碍事的货网"
 cost = {  }
 risk = "落水者会把你拖入浪底；货主会扣掉损失。"
-success = { "text" = "你随船身起伏跃入水中，把新手托回绳网。货箱消失在浪后，救起的人吐着海水，你的一份工钱被扣走。", "effects" = [{ "stats" = { "现金" = -120, "疲劳" = 8 } }] }
+success = { "text" = "你随船身起伏跃入水中，把新手托回绳网。货箱消失在浪后，救起的人吐着海水，货主把箱子的损失记在了你头上。", "effects" = [{ "stats" = { "现金" = -120, "疲劳" = 8 } }] }
 check = { "main" = "身手", "sub" = "体魄", "difficulty" = 48 }
 failure = { "text" = "横浪把你砸向船腹，断索划开肩膀。新手的手从掌心滑脱，船长在浪后再也找不到他。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 35 } }] }
 facts = [{ "tags" = ["航行", "守护"], "cluster" = "tyrant-9-p1:风浪中的值勤", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君9：心得1"] }]
@@ -952,12 +952,14 @@ text = "把救人的差事交给新手同伴，收货主的钱躲进舱里"
 cost = {  }
 risk = "保住体力和报酬；你把共同承担的海上风险推给了别人。"
 success = { "text" = "干燥船舱里多了一袋钱。门外的呼救逐渐减弱，你发现自己开始把这种轻松当作应得的待遇。", "effects" = [{ "stats" = { "现金" = 480, "沉溺" = 7, "失控负荷" = 65 } }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 38 }
+failure = { "text" = "船长把你从舱里拖回甲板，货主的钱也被收走。新手已经不见，浪里只剩那截绳结。", "effects" = [{ "stats" = { "沉溺" = 5, "失控负荷" = 55 } }] }
 facts = [{ "tags" = ["违约"], "cluster" = "tyrant-9-p1:风浪中的值勤", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君9：误解1"] }]
 
 [[events]]
 id = "tyrant-9-p2"
 title = "船底的食人螺"
-text = "拖曳的绳圈缠住船底，水下那团影子露出食人螺的轮廓。一名水手下去解绳后带着血浮起；若能猎到它，黑市愿意付出远超过本次船薪的价钱，但船已被回流拖向浅礁。"
+text = "拖曳的绳圈缠住船底，水下那团影子露出食人螺的轮廓。一名水手下去解绳后带着血浮起；若能猎到它，螺体在黑市能卖出好价钱，但船已被回流拖向浅礁。"
 category = "实践"
 pathway = "tyrant"
 sequence = 9
@@ -970,7 +972,7 @@ max_times = 0
 text = "看清回流，潜下十五米内的船底，解绳后猎取食人螺"
 cost = {  }
 risk = "食人螺的反击可能伤手，取得的食人螺可以配药或出售。"
-success = { "text" = "你借幻鳞滑出绳圈，避开咬合，用刀结束了食人螺的挣扎。船脱离回流，收起的螺体足作一份主材。", "effects" = [{ "stats" = { "疲劳" = 10 }, "add_items" = { "tyrant-9-bio-2" = 1 } }] }
+success = { "text" = "你借幻鳞滑出绳圈，避开咬合，用刀结束了食人螺的挣扎。船脱离回流，螺壳内侧刻着别人留下的回流记号。", "effects" = [{ "stats" = { "疲劳" = 10 }, "clues" = ["食人螺：螺壳内侧的回流记号，有人在这片水域投放过它"] }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 55 }
 failure = { "text" = "螺口咬住小腿，你割断外衣才浮上水面。血迹沿船尾拖开，水手们只得另付拖船费。", "effects" = [{ "stats" = { "生命" = -28, "现金" = -240 } }] }
 facts = [{ "tags" = ["航行", "观察", "狩猎"], "cluster" = "tyrant-9-p2:船底的食人螺", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君9：心得2"] }]
@@ -990,7 +992,7 @@ cost = {  }
 risk = "省去下潜风险，但有人会为错误情报受伤。"
 success = { "text" = "奖金落进口袋，替你下水的人被咬伤。你把血迹说成他的笨拙，越来越熟练地用言辞代替对海的判断。", "effects" = [{ "stats" = { "现金" = 360, "沉溺" = 8, "失控负荷" = 70 } }] }
 check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 30 }
-failure = { "text" = "受伤水手当众指出你根本没有下水。船长扣下薪水，危险与谎言一同在脑中反复作响。", "effects" = [{ "stats" = { "现金" = -480, "沉溺" = 5, "失控负荷" = 50 } }] }
+failure = { "text" = "受伤水手当众指出你根本没有下水。船长收回奖金，罚你赔他的药钱，危险与谎言一同在脑中反复作响。", "effects" = [{ "stats" = { "现金" = -480, "沉溺" = 5, "失控负荷" = 50 } }] }
 facts = [{ "tags" = ["欺骗"], "cluster" = "tyrant-9-p2:船底的食人螺", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君9：误解2"] }]
 
 [[events]]
@@ -1009,7 +1011,7 @@ max_times = 0
 text = "先稳住甲板和缆绳，再停船接受盘查"
 cost = {  }
 risk = "走私货被扣，你也会因在场接受审问。"
-success = { "text" = "你让船员伏低，把缆绳递给巡逻艇。船保住了，货主被带走，你拿不到这一趟的余薪，却得到代罚者对救船行为的认可。", "effects" = [{ "stats" = { "现金" = -180 }, "faction_trust" = { "faction-storms" = 3 }, "heat" = 2 }] }
+success = { "text" = "你让船员伏低，把缆绳递给巡逻艇。船保住了，货主被带走，他许下的护送钱落了空，你却得到代罚者对救船行为的认可。", "effects" = [{ "stats" = { "现金" = -180 }, "faction_trust" = { "faction-storms" = 3 }, "heat" = 2 }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
 failure = { "text" = "货主突然撞开你跳海，缆绳抽伤你的脸。巡逻艇将整船扣下，你的身份也被登记。", "effects" = [{ "stats" = { "生命" = -12 }, "heat" = 8, "faction_trust" = { "faction-storms" = -3 } }] }
 facts = [{ "tags" = ["航行", "守护"], "cluster" = "tyrant-9-p3:巡逻灯下的水路", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君9：心得1"] }]
@@ -1018,7 +1020,7 @@ facts = [{ "tags" = ["航行", "守护"], "cluster" = "tyrant-9-p3:巡逻灯下�
 text = "收取报酬，观察灯光和水流，亲自护送货主游过船底"
 cost = { "spirituality" = 3 }
 risk = "需亲自潜过暗流，帮助走私者逃脱会招致代罚者追查。"
-success = { "text" = "你贴着龙骨游过灯束，把货主送到岸边。报酬足抵多月船薪，巡逻艇也记住了水下那个异常灵活的身影。", "effects" = [{ "stats" = { "现金" = 1200, "疲劳" = 10 }, "heat" = 18, "faction_trust" = { "faction-storms" = -8 } }] }
+success = { "text" = "你贴着龙骨游过灯束，把货主送到岸边。他付了钱，说出接货人的暗号；巡逻艇也记住了水下那个异常灵活的身影。", "effects" = [{ "clues" = ["走私货主上岸后的接货暗号"], "stats" = { "现金" = 240, "疲劳" = 10 }, "heat" = 18, "faction_trust" = { "faction-storms" = -8 } }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 58 }
 failure = { "text" = "货主在暗流中乱抓，巡逻艇的攻击擦过你的肩。你带着伤上岸，钱袋和货主一起落进代罚者手中。", "effects" = [{ "stats" = { "生命" = -25 }, "heat" = 22, "faction_trust" = { "faction-storms" = -12 } }] }
 facts = [{ "tags" = ["航行", "观察"], "cluster" = "tyrant-9-p3:巡逻灯下的水路", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君9：心得2"] }]
@@ -1027,7 +1029,9 @@ facts = [{ "tags" = ["航行", "观察"], "cluster" = "tyrant-9-p3:巡逻灯下�
 text = "拿走逃生报酬，违背护送承诺，独自藏到货舱夹层"
 cost = {  }
 risk = "立即得钱且免于下水，船员将替你承受盘查。"
-success = { "text" = "货主等不到你，开始指控其他船员。你抱着钱屏住呼吸，把背弃船上约定换来的安全反复品味。", "effects" = [{ "stats" = { "现金" = 1200, "沉溺" = 9, "失控负荷" = 80 }, "heat" = 10 }] }
+success = { "text" = "货主等不到你，开始指控其他船员。你抱着钱袋屏住呼吸，把背弃船上约定换来的安全反复品味。", "effects" = [{ "stats" = { "现金" = 300, "沉溺" = 9, "失控负荷" = 80 }, "heat" = 10 }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+failure = { "text" = "货主带着代罚者撬开夹层，当众喊出你收钱的事。钱袋被没收，你的名字也被登记在案。", "effects" = [{ "stats" = { "沉溺" = 6, "失控负荷" = 65 } }] }
 facts = [{ "tags" = ["违约"], "cluster" = "tyrant-9-p3:巡逻灯下的水路", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君9：误解1"] }]
 
 [[events]]
@@ -1064,8 +1068,19 @@ facts = [{ "tags" = ["威慑", "征服"], "cluster" = "tyrant-8-p1:挑衅背后�
 text = "压下愤怒，与打手分取这次勒索的钱"
 cost = {  }
 risk = "保全自己并分到钱；把应当爆发的怒意换成了合作。"
-success = { "text" = "你接过钱，任受伤船员被拖走。胸中那股没有出口的怒火越来越烫，你却开始期待下一次分账。", "effects" = [{ "stats" = { "现金" = 720, "沉溺" = 8, "失控负荷" = 70 }, "heat" = 5 }] }
+success = { "text" = "你接过钱，任受伤船员被拖走。打手还说出了背后收账的人；胸中那股怒火越来越烫，你却开始期待下一次分账。", "effects" = [{ "clues" = ["码头打手背后的收账人"], "stats" = { "现金" = 300, "沉溺" = 8, "失控负荷" = 70 }, "heat" = 5 }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 34 }
+failure = { "text" = "打手收了你的让步又反悔，当众笑你不敢动手。你攥着拳头站在原地，怒火在骨头里乱撞。", "effects" = [{ "stats" = { "沉溺" = 5, "失控负荷" = 60 } }] }
 facts = [{ "tags" = ["克制欲望", "协商"], "cluster" = "tyrant-8-p1:挑衅背后的枪口", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君8：误解1"] }]
+
+[[events.choices]]
+text = "不借积蓄的怒意，空手逼近枪口喝令放人"
+cost = {  }
+risk = "货箱后的枪口一直没有移开。"
+success = { "text" = "你一步步走到货箱前，喝令持枪者放下枪。对方的手在发抖，船员趁机爬走，打手骂着散开。", "effects" = [{ "stats" = { "疲劳" = 9 } }] }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 51 }
+failure = { "text" = "持枪者被你逼急了扣下扳机，子弹擦过你的腰。打手趁乱把船员拖进了巷子。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 45 } }] }
+facts = [{ "tags" = ["威慑", "确认自我"], "cluster" = "tyrant-8-p1:挑衅背后的枪口", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君8：心得2"] }]
 
 [[events]]
 id = "tyrant-8-p2"
@@ -1101,15 +1116,24 @@ facts = [{ "tags" = ["威慑", "确认自我"], "cluster" = "tyrant-8-p2:只剩�
 text = "让怒火砸穿整片舱壁，顺手抢走货主的钱箱"
 cost = { "spirituality" = 4 }
 risk = "容易破开出口并抢到钱，但落物会压死正在逃生的人。"
-success = { "text" = "狂暴的拳头撞开舱壁，钱箱落入手中。碎梁同时砸倒了一个刚钻出门的人，你的痛快在惨叫里继续膨胀。", "effects" = [{ "stats" = { "现金" = 1800, "沉溺" = 12, "失控负荷" = 110 }, "heat" = 18 }] }
+success = { "text" = "狂暴的拳头撞开舱壁，钱箱连同夹着的走私账页落入手中。碎梁砸倒了一个刚钻出门的人，你的痛快在惨叫里继续膨胀。", "effects" = [{ "clues" = ["货主钱箱里的走私账页"], "stats" = { "现金" = 360, "沉溺" = 12, "失控负荷" = 110 }, "heat" = 18 }] }
 check = { "main" = "体魄", "sub" = "身手", "difficulty" = 30 }
 failure = { "text" = "你连同钱箱跌进坍塌处，火焰烧伤双腿。暴怒还催着你向求救者挥拳。", "effects" = [{ "stats" = { "生命" = -35, "沉溺" = 9, "失控负荷" = 100 }, "heat" = 12 }] }
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "tyrant-8-p2:只剩三次敲击的舱门", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君8：误解2"] }]
 
+[[events.choices]]
+text = "吼开抓袖的货主，徒手扳开变形的舱门"
+cost = {  }
+risk = "门框烫手，火已经舔到油桶边。"
+success = { "text" = "你吼得货主松了手，十指扣进门缝一寸寸扳开。被困者爬出来时，你的指甲已翻起两片。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 9 } }] }
+check = { "main" = "体魄", "sub" = "身手", "difficulty" = 53 }
+failure = { "text" = "门框在你手里卡死，火舌卷上袖口。你被救火队拖开时，门后的敲击声已经停了。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 50 } }] }
+facts = [{ "tags" = ["威慑", "确认自我"], "cluster" = "tyrant-8-p2:只剩三次敲击的舱门", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君8：心得2"] }]
+
 [[events]]
 id = "tyrant-8-p3"
-title = "雇主的试探"
-text = "雇主当众鞭打一名欠薪船员，又暗示只要你替他教训抗议者，就把领班职位交给你。你听出这是故意激怒：一旦你乱打，他就能让代罚者抓走“失控的非凡者”。船员望着你，愤怒终于有了重量。"
+title = "掮客的试探"
+text = "码头掮客当众鞭打一名拒交保护费的船员，又暗示只要你替他教训抗议者，就把手下一队打手交给你调遣。你听出这是故意激怒：一旦你乱打，他就能让代罚者抓走“失控的非凡者”。船员望着你，愤怒终于有了重量。"
 category = "实践"
 pathway = "tyrant"
 sequence = 8
@@ -1119,29 +1143,40 @@ cooldown_days = 7
 max_times = 0
 
 [[events.choices]]
-text = "夺鞭反击，以一阵暴风般的攻势逼雇主放人"
+text = "夺鞭反击，以一阵暴风般的攻势逼掮客放人"
 cost = { "spirituality" = 8 }
-risk = "雇主的保镖会反击，你将失去这份工作收入。"
-success = { "text" = "你把鞭子砸在雇主脚前，连击打散保镖。船员脱身了，解雇和扣薪也同时到来。", "effects" = [{ "stats" = { "现金" = -600, "疲劳" = 7 }, "heat" = 5 }] }
+risk = "掮客的保镖会反击，码头上会多一伙记恨你的人。"
+success = { "text" = "你把鞭子砸在掮客脚前，连击打散保镖。船员脱身了，砸烂的货摊却要你赔。", "effects" = [{ "stats" = { "现金" = -600, "疲劳" = 7 }, "heat" = 5 }] }
 check = { "main" = "体魄", "sub" = "意志", "difficulty" = 48 }
-failure = { "text" = "保镖的夹击打断你的肋骨，雇主把殴打雇员的指控推给了你；欠薪船员仍被拖回仓库。", "effects" = [{ "stats" = { "生命" = -26 }, "heat" = 15 }] }
-facts = [{ "tags" = ["威慑", "征服"], "cluster" = "tyrant-8-p3:雇主的试探", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君8：心得1"] }]
+failure = { "text" = "保镖的夹击打断你的肋骨，掮客把伤人的指控推给了你；那名船员仍被拖回仓库。", "effects" = [{ "stats" = { "生命" = -26 }, "heat" = 15 }] }
+facts = [{ "tags" = ["威慑", "征服"], "cluster" = "tyrant-8-p3:掮客的试探", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君8：心得1"] }]
 
 [[events.choices]]
-text = "拒绝领班职位，选定鞭打者为目标，只打掉他行凶的手"
+text = "拒绝统领打手，选定鞭打者为目标，只打掉他行凶的手"
 cost = { "spirituality" = 5 }
-risk = "报酬落空；对方会记恨你。"
-success = { "text" = "你让怒火在鞭子第二次举起时爆发，手腕折断的声音压过叫骂。你带船员离开，港口雇工名册上多了封针对你的投诉。", "effects" = [{ "stats" = { "现金" = -240 }, "heat" = 3 }] }
+risk = "打手落不到你手里；对方会记恨你。"
+success = { "text" = "你让怒火在鞭子第二次举起时爆发，手腕折断的声音压过叫骂。你带船员离开，掮客开始在码头上散布你的画像。", "effects" = [{ "stats" = { "现金" = -240 }, "heat" = 3 }] }
 check = { "main" = "身手", "sub" = "意志", "difficulty" = 40 }
 failure = { "text" = "对方用船员挡住这一击，受伤者倒在你怀里；赔付药费时，你一直盯着自己的拳头。", "effects" = [{ "stats" = { "现金" = -480, "失控负荷" = 60 } }] }
-facts = [{ "tags" = ["威慑", "确认自我"], "cluster" = "tyrant-8-p3:雇主的试探", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君8：心得2"] }]
+facts = [{ "tags" = ["威慑", "确认自我"], "cluster" = "tyrant-8-p3:掮客的试探", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君8：心得2"] }]
 
 [[events.choices]]
-text = "接受领班职位，任怒意朝那些顶嘴的船员倾泻"
+text = "接受统领打手，任怒意朝那些顶嘴的船员倾泻"
 cost = {  }
-risk = "职位和预付薪水立刻到手；怒火将由雇主替你选择出口。"
-success = { "text" = "人群在你的拳头前散开，雇主满意地把预付薪水交来。你发现服从这样的刺激比亲自判断轻松得多。", "effects" = [{ "stats" = { "现金" = 2400, "沉溺" = 12, "失控负荷" = 100 }, "heat" = 10 }] }
-facts = [{ "tags" = ["播撒灾祸"], "cluster" = "tyrant-8-p3:雇主的试探", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君8：误解2"] }]
+risk = "一队打手立刻归你调遣；怒火将由掮客替你选择出口。"
+success = { "text" = "人群在你的拳头前散开，掮客满意地把仓库钥匙交给你。你发现服从这样的刺激比亲自判断轻松得多。", "effects" = [{ "clues" = ["掮客仓库的钥匙与夜里出入的人"], "stats" = { "现金" = 240, "沉溺" = 12, "失控负荷" = 100 }, "heat" = 10 }] }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 34 }
+failure = { "text" = "一名船员抄起铁钩还手，掮客趁机喊来代罚者，指你是失控的非凡者。你被押去盘问，什么也没得到。", "effects" = [{ "stats" = { "沉溺" = 8, "失控负荷" = 85 } }] }
+facts = [{ "tags" = ["播撒灾祸"], "cluster" = "tyrant-8-p3:掮客的试探", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君8：误解2"] }]
+
+[[events.choices]]
+text = "不动怒意，挡在船员前当众说破这场激将"
+cost = {  }
+risk = "掮客的保镖已经握紧了棍子。"
+success = { "text" = "你站到鞭子前，一字一句说破他在等你失控。围观的人越聚越多，掮客只得放人，却把你的脸记在心里。", "effects" = [{ "stats" = { "疲劳" = 8 } }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 46 }
+failure = { "text" = "保镖抢先动手，你硬挨两棍仍没还手。船员被拖回仓库，你带着肿胀的脸离开。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 40 } }] }
+facts = [{ "tags" = ["威慑", "确认自我"], "cluster" = "tyrant-8-p3:掮客的试探", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君8：心得2"] }]
 
 [[events]]
 id = "tyrant-7-p1"
@@ -1159,7 +1194,7 @@ max_times = 0
 text = "驶入陌生通道，亲自探明暗礁和出口"
 cost = { "cash" = 480 }
 risk = "试航消耗补给，失败会撞礁伤人。"
-success = { "text" = "你在两排暗礁之间找到连续深水，把新航线连到外海。船东支付发现奖金，船首擦破的木板仍需要更换。", "effects" = [{ "stats" = { "现金" = 3600, "疲劳" = 10 } }] }
+success = { "text" = "你在两排暗礁之间找到连续深水，把新航线连到外海。船东付了奖金，航线也记进你的日志；船首擦破的木板仍需更换。", "effects" = [{ "clues" = ["礁群间通往外海的深水通道"], "stats" = { "现金" = 360, "疲劳" = 10 } }] }
 check = { "main" = "察觉", "sub" = "学识", "difficulty" = 58 }
 failure = { "text" = "涌浪盖住了浅礁，船底被撕开，一名船员随货物落海。你撞伤头部，最后一批补给也泡坏了。", "effects" = [{ "stats" = { "生命" = -20, "现金" = -1200, "失控负荷" = 50 } }] }
 facts = [{ "tags" = ["航行", "探索"], "cluster" = "tyrant-7-p1:海图的空白", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君7：心得1"] }]
@@ -1177,7 +1212,7 @@ facts = [{ "tags" = ["航行", "观察"], "cluster" = "tyrant-7-p1:海图的空�
 text = "改画旧海图，把已知水道包装成自己的发现领奖金"
 cost = {  }
 risk = "可省下探路成本；伪图会让后船误航。"
-success = { "text" = "漂亮图纸换来一大笔钱。你知道那条线没有经过试航，却开始用“迟早有人会验证”替自己开脱。", "effects" = [{ "stats" = { "现金" = 3600, "沉溺" = 9, "失控负荷" = 75 }, "heat" = 5 }] }
+success = { "text" = "漂亮图纸换来一袋钱和船东的信任。你知道那条线没有经过试航，却开始用“迟早有人会验证”替自己开脱。", "effects" = [{ "stats" = { "现金" = 360, "沉溺" = 9, "失控负荷" = 75 }, "heat" = 5 }] }
 check = { "main" = "交涉", "sub" = "学识", "difficulty" = 38 }
 failure = { "text" = "舵手指出了旧图上相同的错误，船东追回报酬并向港务人员举报。", "effects" = [{ "stats" = { "现金" = -720, "失控负荷" = 50, "沉溺" = 5 }, "heat" = 12 }] }
 facts = [{ "tags" = ["欺骗", "记录"], "cluster" = "tyrant-7-p1:海图的空白", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君7：误解1"] }]
@@ -1198,7 +1233,7 @@ max_times = 0
 text = "沿磁场和洋流抵岸，带人探索淡水入口与残墙外围"
 cost = { "spirituality" = 8 }
 risk = "危险生物与知识污染；发现可换取实地勘查报酬。"
-success = { "text" = "你避开会让人眩晕的纹路，探出通向淡水的入口。灌木里的生物被水浪逼退，岛岸终于能落在海图上。", "effects" = [{ "stats" = { "现金" = 1800, "疲劳" = 8 } }] }
+success = { "text" = "你避开会让人眩晕的纹路，探出通向淡水的入口。灌木里的生物被水浪逼退，岛岸终于能落在海图上。", "effects" = [{ "clues" = ["雾岛残墙外围的非凡纹路"], "stats" = { "现金" = 300, "疲劳" = 8 } }] }
 check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
 failure = { "text" = "拖曳声从背后贴近，非凡纹路又在脑中闪回。你带伤撤出，同行者留下的血迹一直延伸到墙根。", "effects" = [{ "stats" = { "生命" = -22, "灵性" = -10 }, "pollution" = { "残墙非凡痕迹" = 12 } }] }
 facts = [{ "tags" = ["航行", "探索"], "cluster" = "tyrant-7-p2:雾后的陆影", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君7：心得1"] }]
@@ -1207,7 +1242,7 @@ facts = [{ "tags" = ["航行", "探索"], "cluster" = "tyrant-7-p2:雾后的陆�
 text = "绕岛航行观察潮汐，只标出可泊船的背风水面"
 cost = { "cash" = 240 }
 risk = "放弃残墙秘密与高额收购，只保留海况发现。"
-success = { "text" = "你在涨潮前找出背风泊位，让取水小艇有了退路。中间人收回高价，你只领到基础勘测费。", "effects" = [{ "stats" = { "现金" = 600, "疲劳" = 4 } }] }
+success = { "text" = "你在涨潮前找出背风泊位，让取水小艇有了退路。中间人收回高价，你只领到基础勘测费。", "effects" = [{ "stats" = { "现金" = 240, "疲劳" = 4 } }] }
 check = { "main" = "察觉", "sub" = "学识", "difficulty" = 43 }
 failure = { "text" = "看似平缓的入口藏着横流，小艇翻覆。你拉回一名水手，丢失的水桶和器具要从收入中赔偿。", "effects" = [{ "stats" = { "生命" = -10, "现金" = -360 } }] }
 facts = [{ "tags" = ["航行", "观察"], "cluster" = "tyrant-7-p2:雾后的陆影", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君7：心得2"] }]
@@ -1216,7 +1251,7 @@ facts = [{ "tags" = ["航行", "观察"], "cluster" = "tyrant-7-p2:雾后的陆�
 text = "从旧记录拼出一份岛内秘密，冒充实地发现卖给中间人"
 cost = {  }
 risk = "省去上岛危险，但假线索会诱人闯入污染地点。"
-success = { "text" = "中间人把钱推来，你连那处残墙背后是什么都没看过。虚构发现带来的奖赏盖过了探索的冲动。", "effects" = [{ "stats" = { "现金" = 2400, "失控负荷" = 85, "沉溺" = 10 } }] }
+success = { "text" = "中间人把钱推来，你连那处残墙背后是什么都没看过。虚构发现带来的奖赏盖过了探索的冲动。", "effects" = [{ "stats" = { "现金" = 360, "失控负荷" = 85, "沉溺" = 10 } }] }
 check = { "main" = "学识", "sub" = "交涉", "difficulty" = 40 }
 failure = { "text" = "中间人认出了抄来的记录，把假货退回，并放话要在下一座港口讨债。", "effects" = [{ "stats" = { "现金" = -480, "失控负荷" = 60, "沉溺" = 6 }, "heat" = 10 }] }
 facts = [{ "tags" = ["欺骗", "记录"], "cluster" = "tyrant-7-p2:雾后的陆影", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君7：误解1"] }]
@@ -1246,7 +1281,7 @@ facts = [{ "tags" = ["航行", "观察"], "cluster" = "tyrant-7-p3:季风与违�
 text = "尝试近岸新航道，探一条能接应客船的退路"
 cost = { "spirituality" = 8, "cash" = 240 }
 risk = "新航道更险，成功可能兼顾救援与交期。"
-success = { "text" = "你用水浪推开撞来的浮木，带小艇穿出近岸窄道。客船沿新线撤离，船东勉强保住半数交期奖金。", "effects" = [{ "stats" = { "现金" = 1200, "疲劳" = 12 } }] }
+success = { "text" = "你用水浪推开撞来的浮木，带小艇穿出近岸窄道。客船沿新线撤离，船东勉强保住半数交期奖金。", "effects" = [{ "clues" = ["季风季可接应客船的近岸窄道"], "stats" = { "现金" = 300, "疲劳" = 12 } }] }
 check = { "main" = "学识", "sub" = "身手", "difficulty" = 62 }
 failure = { "text" = "窄道尽头已被涨潮封住，回程撞断了桨。客船独自闯进风暴，你只能看着求救灯灭去。", "effects" = [{ "stats" = { "生命" = -18, "现金" = -600, "失控负荷" = 60 } }] }
 facts = [{ "tags" = ["航行", "探索"], "cluster" = "tyrant-7-p3:季风与违期赔偿", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君7：心得1"] }]
@@ -1255,7 +1290,7 @@ facts = [{ "tags" = ["航行", "探索"], "cluster" = "tyrant-7-p3:季风与违�
 text = "违背领航约定，按船东要求走旧线换取赶期奖金"
 cost = {  }
 risk = "钱多而省事，但以船员生命押注旧经验。"
-success = { "text" = "风暴边缘让你侥幸穿过，奖金如数到账。船员不知道你压下了怎样的预警，你却越来越依赖这种侥幸。", "effects" = [{ "stats" = { "现金" = 3000, "沉溺" = 12, "失控负荷" = 95 } }] }
+success = { "text" = "风暴边缘让你侥幸穿过，奖金如数到账。船员不知道你压下了怎样的预警，你却越来越依赖这种侥幸。", "effects" = [{ "stats" = { "现金" = 360, "沉溺" = 12, "失控负荷" = 95 } }] }
 check = { "main" = "身手", "sub" = "学识", "difficulty" = 65 }
 failure = { "text" = "风切打碎舵轮，两名船员被卷走。你抓着残索活下来，港口却已经开始追查是谁隐瞒了天气。", "effects" = [{ "stats" = { "生命" = -38, "失控负荷" = 120, "沉溺" = 8 }, "heat" = 20 }] }
 facts = [{ "tags" = ["违约"], "cluster" = "tyrant-7-p3:季风与违期赔偿", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君7：误解2"] }]
@@ -1294,13 +1329,24 @@ facts = [{ "tags" = ["表演", "威慑"], "cluster" = "tyrant-6-p1:风中的断�
 text = "按买家定死的直线滑向对岸，舍弃绕崖救人的变通，领取全额报酬"
 cost = { "spirituality" = 6 }
 risk = "少耗灵性、保住报酬，向导将失去救援。"
-success = { "text" = "风托着你沿图上的直线落地，钱袋递到手里。身后绳索断裂的声音很轻，把所有选择交给这张图让你感到省心，下一次你还想照着它飞。", "effects" = [{ "stats" = { "现金" = 2400, "沉溺" = 10, "失控负荷" = 90 } }] }
+success = { "text" = "风托着你沿图上的直线落地，钱袋和一封密信递到手里。身后绳索断裂的声音很轻，照着这张图飞让你感到省心。", "effects" = [{ "clues" = ["对岸买家急于得到的消息"], "stats" = { "现金" = 360, "沉溺" = 10, "失控负荷" = 90 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 45 }
+failure = { "text" = "横风把你推离画定的直线，你撞上对岸岩壁才停住。买家嫌你误了时辰，身后的绳索已经断了。", "effects" = [{ "stats" = { "生命" = -15, "沉溺" = 6, "失控负荷" = 75 } }] }
 facts = [{ "tags" = ["执行规则"], "cluster" = "tyrant-6-p1:风中的断桥", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君6：误解1"] }]
+
+[[events.choices]]
+text = "不借风，沿崖壁探出攀援路，把向导拖上来"
+cost = {  }
+risk = "岩缝湿滑，枪声还没有停。"
+success = { "text" = "你沿岩缝探出一条落脚路，攀到断索旁把向导拽上平台。对岸的人早已离开，你的指尖磨得见血。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 14 } }] }
+check = { "main" = "身手", "sub" = "体魄", "difficulty" = 66 }
+failure = { "text" = "岩缝在你脚下崩落，你吊在半空才抓住断索。向导没等到你，坠进了谷底。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 60 } }] }
+facts = [{ "tags" = ["探索", "救援"], "cluster" = "tyrant-6-p1:风中的断桥", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君6：心得1"] }]
 
 [[events]]
 id = "tyrant-6-p2"
 title = "窗口传来的密谈"
-text = "你答应替船员查清被克扣的薪水，仓库高窗里传出雇主与中间人的低语。风能把谈话送来，但巡逻者正向屋顶靠近。你听见他们拿死去的船员取笑，怒意忽然比晚风更烈。"
+text = "你答应替遇难船员的家属查清被吞没的抚恤，仓库高窗里传出货主与中间人的低语。风能把谈话送来，但巡逻者正向屋顶靠近。你听见他们拿死去的船员取笑，怒意忽然比晚风更烈。"
 category = "实践"
 pathway = "tyrant"
 sequence = 6
@@ -1313,28 +1359,37 @@ max_times = 0
 text = "顺气流换过几个窗角，借风听完账目，再滑翔带回证据"
 cost = { "spirituality" = 14 }
 risk = "窃听失败会遭枪击并暴露身份。"
-success = { "text" = "话音贴着气流送入耳中，你在巡逻者抬头前换了落脚处。船员拿到讨薪所需的线索，你收下约定的调查费。", "effects" = [{ "stats" = { "现金" = 960, "疲劳" = 6 } }] }
+success = { "text" = "话音贴着气流送入耳中，你在巡逻者抬头前换了落脚处。家属拿到账目证据，你也听出中间人背后另有非凡者撑腰。", "effects" = [{ "clues" = ["仓库中间人背后撑腰的非凡者"], "stats" = { "现金" = 240, "疲劳" = 6 } }] }
 check = { "main" = "察觉", "sub" = "身手", "difficulty" = 56 }
 failure = { "text" = "窗里突然熄灯，屋顶有人拽住你的腿。你用狂风挣脱，肩头却挨了一枪，委托也暴露了。", "effects" = [{ "stats" = { "生命" = -24 }, "heat" = 16 }] }
 facts = [{ "tags" = ["探索"], "cluster" = "tyrant-6-p2:窗口传来的密谈", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君6：心得1"] }]
 
 [[events.choices]]
-text = "忽然撞开窗户，用暴躁的风压逼雇主当面交出欠薪"
+text = "撞开窗户，用暴躁的风压逼货主当面交出吞没的抚恤"
 cost = { "spirituality" = 18 }
 risk = "更直接但会损坏仓库，官方将追查冲突。"
-success = { "text" = "窗框崩裂，你的怒吼让两人伏倒。欠薪被抛出，风里夹着船员的欢呼；你也得承担破窗和威逼的后果。", "effects" = [{ "stats" = { "现金" = 360, "疲劳" = 10 }, "heat" = 18 }] }
+success = { "text" = "窗框崩裂，你的怒吼让两人伏倒。抚恤和账本被抛出，家属终于等到交代；你也得承担破窗和威逼的后果。", "effects" = [{ "stats" = { "疲劳" = 10 }, "heat" = 18, "clues" = ["货主吞没抚恤的账本"] }] }
 check = { "main" = "意志", "sub" = "体魄", "difficulty" = 60 }
-failure = { "text" = "中间人突然反击，碎玻璃被掀回你脸上。雇主趁混乱逃走，留下一份指控非凡者抢劫的口供。", "effects" = [{ "stats" = { "生命" = -26, "灵性" = -8 }, "heat" = 24 }] }
+failure = { "text" = "中间人突然反击，碎玻璃被掀回你脸上。货主趁混乱逃走，留下一份指控非凡者抢劫的口供。", "effects" = [{ "stats" = { "生命" = -26, "灵性" = -8 }, "heat" = 24 }] }
 facts = [{ "tags" = ["表演", "威慑"], "cluster" = "tyrant-6-p2:窗口传来的密谈", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君6：心得2"] }]
 
 [[events.choices]]
-text = "任暴躁迁怒到整座仓库，卷走现金和替雇主做事的工人"
+text = "任暴躁迁怒到整座仓库，卷走现金和替货主做事的工人"
 cost = { "spirituality" = 10 }
 risk = "更容易抢到钱，工人会被风抛落，怒气将变成惯性。"
-success = { "text" = "钱和碎木一起飞进怀里，几个工人跌下楼梯。你不再分辨谁扣了薪，迁怒带来的轻松让狂风迟迟不肯停。", "effects" = [{ "stats" = { "现金" = 3600, "沉溺" = 14, "失控负荷" = 120 }, "heat" = 30 }] }
+success = { "text" = "钱和碎木一起飞进怀里，几个工人跌下楼梯。你不再分辨谁吞了抚恤，迁怒带来的轻松让狂风迟迟不肯停。", "effects" = [{ "stats" = { "现金" = 360, "沉溺" = 14, "失控负荷" = 120 }, "heat" = 30 }] }
 check = { "main" = "意志", "sub" = "身手", "difficulty" = 40 }
 failure = { "text" = "货架砸进风里，重物撞断手臂。你仍对着呻吟的工人发怒，直到巡逻哨声逼近。", "effects" = [{ "stats" = { "生命" = -32, "失控负荷" = 100, "沉溺" = 10 }, "heat" = 28 }] }
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "tyrant-6-p2:窗口传来的密谈", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君6：误解2"] }]
+
+[[events.choices]]
+text = "不借风，贴着屋檐攀到窗下偷听账目"
+cost = {  }
+risk = "巡逻者的灯每隔一会儿便扫过屋顶。"
+success = { "text" = "你贴着排水管攀到窗下，在巡逻者绕回前听完了账目。家属拿到证据，你的手臂被铁皮割出几道口子。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 10 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 62 }
+failure = { "text" = "排水管松脱，你摔进后巷。巡逻者听见声响，窗里的人立刻熄了灯。", "effects" = [{ "stats" = { "生命" = -22 } }] }
+facts = [{ "tags" = ["探索"], "cluster" = "tyrant-6-p2:窗口传来的密谈", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君6：心得1"] }]
 
 [[events]]
 id = "tyrant-6-p3"
@@ -1370,8 +1425,19 @@ facts = [{ "tags" = ["表演", "威慑"], "cluster" = "tyrant-6-p3:百米水下�
 text = "照雇主预定路线取箱返航，放弃探索救援出口"
 cost = { "spirituality" = 7 }
 risk = "省下救人的灵性并拿到全额打捞款，同伴将溺亡。"
-success = { "text" = "固定指令替你省去了判断，货箱换来厚厚一叠钞票。困在舱框里的同伴没能回来，你开始依赖那条替你决定一切的返程线。", "effects" = [{ "stats" = { "现金" = 3600, "沉溺" = 11, "失控负荷" = 100 } }] }
+success = { "text" = "固定指令替你省去了判断，箱里封着的非凡物品让雇主大喜。困在舱框里的同伴没能回来，你开始依赖那条替你决定一切的返程线。", "effects" = [{ "clues" = ["沉船货箱里封存的非凡物品"], "stats" = { "现金" = 360, "沉溺" = 11, "失控负荷" = 100 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 47 }
+failure = { "text" = "预定返程线上的旧缆早已锈断，你抱着箱子在黑暗里多绕了一圈。浮起时，同伴已经没有动静。", "effects" = [{ "stats" = { "生命" = -20, "沉溺" = 6, "失控负荷" = 80 } }] }
 facts = [{ "tags" = ["执行规则"], "cluster" = "tyrant-6-p3:百米水下的返程", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君6：误解1"] }]
+
+[[events.choices]]
+text = "不借水流，沿船壳摸出另一处破口拖人绕出"
+cost = {  }
+risk = "深处那道影子仍在绕行。"
+success = { "text" = "你在黑暗里一寸寸摸过船壳，找到另一处破口，拖着同伴绕了出去。箱子留在深处，你的肺像要炸开。", "effects" = [{ "stats" = { "生命" = -10, "疲劳" = 14 } }] }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 66 }
+failure = { "text" = "破口太窄，你推出同伴时被暗流卷回船腹，挣扎许久才浮起。同伴没有醒来。", "effects" = [{ "stats" = { "生命" = -32, "失控负荷" = 65 } }] }
+facts = [{ "tags" = ["探索", "救援"], "cluster" = "tyrant-6-p3:百米水下的返程", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君6：心得1"] }]
 
 [[events]]
 id = "tyrant-5-p1"
@@ -1407,8 +1473,19 @@ facts = [{ "tags" = ["表演", "确认自我"], "cluster" = "tyrant-5-p1:炮火�
 text = "假装唱到力竭，暗中收下出卖货船的分成"
 cost = {  }
 risk = "保留灵性并得到高额分成，船员将被迫投降。"
-success = { "text" = "你把普通嘶喊装成尽力施法，等敌人登船后领到分账。听者真实的痛苦被你当成表演的背景，下一次作假似乎更容易了。", "effects" = [{ "stats" = { "现金" = 6000, "沉溺" = 12, "失控负荷" = 110 }, "heat" = 15 }] }
+success = { "text" = "你把普通嘶喊装成尽力施法，等敌人登船后领到分账，也听出中间人背后的买主。听者的痛苦成了表演的背景，下次作假更容易了。", "effects" = [{ "clues" = ["买走货船的中间人背后的买主"], "stats" = { "现金" = 360, "沉溺" = 12, "失控负荷" = 110 }, "heat" = 15 }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 41 }
+failure = { "text" = "船长听出你的嘶喊里没有一丝灵性，夺过指挥把你推到船尾。敌人登船后，中间人再没来找你。", "effects" = [{ "stats" = { "沉溺" = 8, "失控负荷" = 90 } }] }
 facts = [{ "tags" = ["欺骗"], "cluster" = "tyrant-5-p1:炮火间的歌声", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君5：误解1"] }]
+
+[[events.choices]]
+text = "不施歌声，以本嗓领唱号子护伤员登艇"
+cost = {  }
+risk = "号子会暴露你们的位置。"
+success = { "text" = "你用不带灵性的本嗓唱起熟悉的号子，水手们跟着节拍把伤员送上救生艇。货船弃在火里，你的嗓子哑了。", "effects" = [{ "stats" = { "疲劳" = 12 } }] }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 56 }
+failure = { "text" = "炮声盖过了号子，一条救生艇翻覆。你把落水的伤员拖回来时，肩头被碎木划开。", "effects" = [{ "stats" = { "生命" = -22, "失控负荷" = 50 } }] }
+facts = [{ "tags" = ["表演", "确认自我"], "cluster" = "tyrant-5-p1:炮火间的歌声", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君5：心得2"] }]
 
 [[events]]
 id = "tyrant-5-p2"
@@ -1444,10 +1521,19 @@ facts = [{ "tags" = ["表演", "威慑"], "cluster" = "tyrant-5-p2:水幕后的�
 text = "模仿买家指定的强者唱腔，表演出“完全掌握”的样子收取赏金"
 cost = { "spirituality" = 6 }
 risk = "暂时退到买家护卫后面得钱，却用假身份代替自己的海洋之声。"
-success = { "text" = "买家被熟悉的唱腔取悦，护卫替你接过战斗。你拿到赏金，越来越在意别人的喝彩，自己的节奏反而模糊了。", "effects" = [{ "stats" = { "现金" = 3600, "沉溺" = 10, "失控负荷" = 85 } }] }
+success = { "text" = "买家被熟悉的唱腔取悦，护卫替你接过战斗。你拿到赏金和他的引荐，越来越在意别人的喝彩，自己的节奏反而模糊了。", "effects" = [{ "clues" = ["买家熟悉的那位强者的落脚处"], "stats" = { "现金" = 360, "沉溺" = 10, "失控负荷" = 85 } }] }
 check = { "main" = "交涉", "sub" = "学识", "difficulty" = 38 }
 failure = { "text" = "护卫听出模仿掩盖了真正的施法空隙，把你推回火线。你挨了一击，赏金也被收回。", "effects" = [{ "stats" = { "生命" = -20, "沉溺" = 7, "失控负荷" = 70 } }] }
 facts = [{ "tags" = ["表演", "伪装"], "cluster" = "tyrant-5-p2:水幕后的逼近", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君5：误解2"] }]
+
+[[events.choices]]
+text = "不施法，按自己的节奏领唱，带船员拖伤员后撤"
+cost = {  }
+risk = "敌人随时会从货箱后探身。"
+success = { "text" = "你不跟买家的节拍，只按自己的呼吸领唱，船员拖着伤员一步步退进货箱后。敌人追丢了你们，你的喉咙渗了血。", "effects" = [{ "stats" = { "生命" = -4, "疲劳" = 12 } }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 61 }
+failure = { "text" = "你的歌声暴露了位置，射线擦过你的腰。伤员被重新扣下。", "effects" = [{ "stats" = { "生命" = -26, "失控负荷" = 55 } }] }
+facts = [{ "tags" = ["表演", "确认自我"], "cluster" = "tyrant-5-p2:水幕后的逼近", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君5：心得2"] }]
 
 [[events]]
 id = "tyrant-5-p3"
@@ -1465,7 +1551,7 @@ max_times = 0
 text = "按自己的呼吸节奏唱出深水之声，逐个搬开压住人的船壳"
 cost = { "spirituality" = 26 }
 risk = "水流冲撞与掠食者反击会重伤，可能有人等不到获救。"
-success = { "text" = "你的声音在水中震荡，掠食者暂时绕开。最后一块船壳被抬起，你带回数名潜水者，其中一人仍须抢救。", "effects" = [{ "stats" = { "现金" = 2400, "生命" = -8, "疲劳" = 12 } }] }
+success = { "text" = "你的声音在水中震荡，掠食者暂时绕开。最后一块船壳被抬起，你带回数名潜水者，其中一人仍须抢救。", "effects" = [{ "clues" = ["塌落船壳下那艘沉船的来历"], "stats" = { "现金" = 360, "生命" = -8, "疲劳" = 12 } }] }
 check = { "main" = "体魄", "sub" = "意志", "difficulty" = 64 }
 failure = { "text" = "船壳再次塌落，两名潜水者的敲击停了。你托着剩下的人上浮，胸腔疼得几乎无法发声。", "effects" = [{ "stats" = { "生命" = -30, "灵性" = -12, "失控负荷" = 80 } }] }
 facts = [{ "tags" = ["表演", "确认自我"], "cluster" = "tyrant-5-p3:深水里的求救声", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君5：心得2"] }]
@@ -1474,7 +1560,7 @@ facts = [{ "tags" = ["表演", "确认自我"], "cluster" = "tyrant-5-p3:深水�
 text = "以震慑之歌打开退路，切断装备把离出口最近的人带走"
 cost = { "spirituality" = 16, "cash" = 600 }
 risk = "赔偿装备，救援范围较小；深处的人可能溺亡。"
-success = { "text" = "你唱着把掠食者赶出出口，拖人上浮。获救者活了下来，深处的敲击声却没能一起回到水面。", "effects" = [{ "stats" = { "现金" = 720, "疲劳" = 8, "失控负荷" = 20 } }] }
+success = { "text" = "你唱着把掠食者赶出出口，拖人上浮。获救者活了下来，深处的敲击声却没能一起回到水面。", "effects" = [{ "stats" = { "现金" = 240, "疲劳" = 8, "失控负荷" = 20 } }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 50 }
 failure = { "text" = "被切开的装备勾住你的手，掠食者趁停顿咬伤肩部。你只抢回一个人，诊治费用耗掉了酬劳。", "effects" = [{ "stats" = { "生命" = -24, "现金" = -480 } }] }
 facts = [{ "tags" = ["表演", "威慑"], "cluster" = "tyrant-5-p3:深水里的求救声", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君5：心得1"] }]
@@ -1483,8 +1569,19 @@ facts = [{ "tags" = ["表演", "威慑"], "cluster" = "tyrant-5-p3:深水里的�
 text = "骗领队说其余人已经获救，只带他离开并收全额报酬"
 cost = { "spirituality" = 8 }
 risk = "更快、更省灵性，余下潜水者会被留在深处。"
-success = { "text" = "领队把全队的钱交给你，直到下一次清点人数才发现谎言。你回避那些空床，却反复想着如此轻易拿到的报酬。", "effects" = [{ "stats" = { "现金" = 4800, "沉溺" = 13, "失控负荷" = 110 }, "heat" = 12 }] }
+success = { "text" = "领队把全队的钱交给你，直到下一次清点人数才发现谎言。你回避那些空床，却反复想着如此轻易拿到的报酬。", "effects" = [{ "stats" = { "现金" = 360, "沉溺" = 13, "失控负荷" = 110 }, "heat" = 12 }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 44 }
+failure = { "text" = "领队在水下回头清点人数，识破谎言后挣开你游回深处。你没拦住他，空着手浮上水面。", "effects" = [{ "stats" = { "沉溺" = 8, "失控负荷" = 90 } }] }
 facts = [{ "tags" = ["欺骗"], "cluster" = "tyrant-5-p3:深水里的求救声", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君5：误解1"] }]
+
+[[events.choices]]
+text = "不唱歌，系好绳索一趟趟下潜撬开船壳"
+cost = {  }
+risk = "掠食者正绕着绳索打转。"
+success = { "text" = "你系好绳索一趟趟下潜，用撬棍把船壳撬开一道缝。救上来的人比歌声能救的少，你的肺像被火烧过。", "effects" = [{ "stats" = { "生命" = -10, "疲劳" = 16 } }] }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 70 }
+failure = { "text" = "掠食者盯上了你的绳索，你被咬伤小腿，只拖回一个人。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 50 } }] }
+facts = [{ "tags" = ["救援"], "cluster" = "tyrant-5-p3:深水里的求救声", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [] }]
 
 [[events]]
 id = "tyrant-4-p1"
@@ -1520,10 +1617,19 @@ facts = [{ "tags" = ["献祭", "承受痛苦"], "cluster" = "tyrant-4-p1:风暴�
 text = "撕毁撤离约定，把整片工事和住区卷走，直接夺走港口税款"
 cost = { "spirituality" = 22 }
 risk = "大范围毁灭更容易取胜，将造成平民死亡与教会敌视。"
-success = { "text" = "风柱越过所有边界，敌人与居民一同消失在碎屑里。你从破库里取得税款，听着恐惧的呼喊，开始渴望下次同样省事的胜利。", "effects" = [{ "stats" = { "现金" = 24000, "沉溺" = 18, "失控负荷" = 240 }, "heat" = 55, "region_state" = { "秩序" = -25, "供应" = -30 }, "faction_trust" = { "faction-storms" = -25 } }] }
+success = { "text" = "风柱越过所有边界，敌人与居民一同消失在碎屑里。你从破库里取走税款和半神的密件，听着恐惧的呼喊，开始渴望下次同样省事的胜利。", "effects" = [{ "clues" = ["工事半神遗下的密件"], "stats" = { "现金" = 480, "沉溺" = 18, "失控负荷" = 240 }, "heat" = 55, "region_state" = { "秩序" = -25, "供应" = -30 }, "faction_trust" = { "faction-storms" = -25 } }] }
 check = { "main" = "意志", "sub" = "体魄", "difficulty" = 58 }
 failure = { "text" = "敌方半神趁你放任灾害穿过风眼重创你。风柱失去指引扑向码头，逃难的人与财货一起落海。", "effects" = [{ "stats" = { "生命" = -50, "沉溺" = 12, "失控负荷" = 260 }, "heat" = 60, "region_state" = { "秩序" = -30, "供应" = -30 } }] }
 facts = [{ "tags" = ["播撒灾祸", "违约"], "cluster" = "tyrant-4-p1:风暴越过工事", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君4：误解1"] }]
+
+[[events.choices]]
+text = "不施灾祸，以鳞甲之身守在撤离路口"
+cost = {  }
+risk = "炮火会先落到你身上。"
+success = { "text" = "你站在撤离路口，以鳞甲硬挡飞来的碎片，直到最后一户人家走远。工事没拔掉，代罚者记下了你挡过的每一发炮。", "effects" = [{ "stats" = { "生命" = -12, "疲劳" = 16 } }] }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 72 }
+failure = { "text" = "一发炮弹在你脚边炸开，你被掀进瓦砾。撤离队伍乱了，几户人家没能走出住区。", "effects" = [{ "stats" = { "生命" = -45, "失控负荷" = 120 } }] }
+facts = [{ "tags" = ["守护", "承受痛苦"], "cluster" = "tyrant-4-p1:风暴越过工事", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [] }]
 
 [[events]]
 id = "tyrant-4-p2"
@@ -1538,7 +1644,7 @@ cooldown_days = 7
 max_times = 0
 
 [[events.choices]]
-text = "指挥观察员撤离裂层，把地震集中于敌方通道，逐次推动地陷与岩浆喷涌"
+text = "令观察员撤离裂层，把地震压向敌方通道，逐次地陷喷涌"
 cost = { "spirituality" = 38 }
 risk = "引震偏移会波及城镇并招来教会追捕。"
 success = { "text" = "地陷沿通道推进，岩浆封住敌人的退路。城镇仍塌了数座房屋，你必须带着胜利与伤亡接受盘问。", "effects" = [{ "stats" = { "失控负荷" = 90 }, "heat" = 25, "region_state" = { "秩序" = -8, "供应" = -10 } }] }
@@ -1559,10 +1665,19 @@ facts = [{ "tags" = ["献祭", "承受痛苦"], "cluster" = "tyrant-4-p2:裂层�
 text = "把城镇当作祭品，隐瞒借震范围，收下地契后离开灾场"
 cost = { "spirituality" = 18 }
 risk = "省去收束与赔偿，敌人和灾民将一同被埋葬。"
-success = { "text" = "整段岩层被掀开，追兵埋进熔岩。你带着地契离开，把远处的哭声说成必须献出的代价，却没有留下承担它。", "effects" = [{ "stats" = { "现金" = 30000, "沉溺" = 18, "失控负荷" = 250 }, "heat" = 60, "region_state" = { "秩序" = -30, "供应" = -35 }, "faction_trust" = { "faction-storms" = -30 } }] }
+success = { "text" = "整段岩层被掀开，追兵埋进熔岩。你带着地契离开，把远处的哭声说成必须献出的代价，却没有留下承担它。", "effects" = [{ "stats" = { "现金" = 480, "沉溺" = 18, "失控负荷" = 250 }, "heat" = 60, "region_state" = { "秩序" = -30, "供应" = -35 }, "faction_trust" = { "faction-storms" = -30 } }] }
 check = { "main" = "学识", "sub" = "意志", "difficulty" = 55 }
 failure = { "text" = "断层的回震追上了你，岩浆毁掉了退路。你带着烧伤爬出地裂，毁城的指控已随幸存者传开。", "effects" = [{ "stats" = { "生命" = -55, "沉溺" = 12, "失控负荷" = 280 }, "heat" = 65, "region_state" = { "秩序" = -35, "供应" = -35 } }] }
 facts = [{ "tags" = ["献祭", "欺骗"], "cluster" = "tyrant-4-p2:裂层上的祭仪", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君4：误解2"] }]
+
+[[events.choices]]
+text = "不引震，断后护送灾民退上高地"
+cost = {  }
+risk = "追杀者随时会从岩层下钻出。"
+success = { "text" = "你不借地震，只带灾民翻上高地，自己断后挡住追兵的冷枪。敌人从通道逃了，城镇没有再塌一座房。", "effects" = [{ "stats" = { "生命" = -14, "疲劳" = 16 } }] }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 75 }
+failure = { "text" = "追兵从岩层下钻出截住队伍，你挡下两枪仍倒在路边。几名灾民没能爬上高地。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 120 } }] }
+facts = [{ "tags" = ["守护", "承受痛苦"], "cluster" = "tyrant-4-p2:裂层上的祭仪", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [] }]
 
 [[events]]
 id = "tyrant-4-p3"
@@ -1577,16 +1692,16 @@ cooldown_days = 7
 max_times = 0
 
 [[events.choices]]
-text = "以怒吼掀毁受侵蚀的转运栈桥，再用死亡旋律干扰封印物，指挥队伍分离它们"
+text = "怒吼掀毁转运栈桥，以死亡旋律干扰封印物，指挥分离"
 cost = { "spirituality" = 36 }
 risk = "灵性反击与封印破裂，会带来污染。"
-success = { "text" = "怒吼震断了栈桥，你的旋律随即压住异常回响，押运者按节奏把物品移开。几个人仍在哭泣，货运停了下来，你收取报酬后也得处理脑中的残音。", "effects" = [{ "stats" = { "现金" = 6000, "失控负荷" = 70 }, "pollution" = { "封印物残余回响" = 3 } }, { "region_state" = { "供应" = -3, "秩序" = -2 } }] }
+success = { "text" = "怒吼震断了栈桥，旋律随即压住异常回响，押运者按节奏把物品移开。货运停了下来，你收下报酬，还得处理脑中的残音。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 70 }, "pollution" = { "封印物残余回响" = 3 } }, { "region_state" = { "供应" = -3, "秩序" = -2 } }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
 failure = { "text" = "旋律被另一道声音拖住，几件物品同时突破封锁。押运者当场倒下，你的灵体也被残留侵入。", "effects" = [{ "stats" = { "生命" = -30, "灵性" = -18, "失控负荷" = 180 }, "pollution" = { "转运封印物污染" = 20 }, "heat" = 20 }] }
 facts = [{ "tags" = ["播撒灾祸", "指挥"], "cluster" = "tyrant-4-p3:封印物间的死亡旋律", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君4：心得1"] }]
 
 [[events.choices]]
-text = "承担最靠近封印物的位置，以自己的伤痛维持旋律，为队伍撤离献出报酬"
+text = "守在最近的封印物旁，以伤痛维持旋律，献出报酬助撤"
 cost = { "spirituality" = 28, "life" = 10, "cash" = 3600 }
 risk = "放弃收入并承受污染，保住人员后仍会丢失部分物品。"
 success = { "text" = "你咬着流血的舌头唱完一段，押运者将昏迷同伴拖出封锁。散落的物品留待后援处理，代罚者记下了你承担的位置。", "effects" = [{ "stats" = { "失控负荷" = 60 }, "pollution" = { "封印物近距接触" = 5 }, "faction_trust" = { "faction-storms" = 4 } }] }
@@ -1598,10 +1713,19 @@ facts = [{ "tags" = ["献祭", "承受痛苦"], "cluster" = "tyrant-4-p3:封印�
 text = "宣称押运者必须成为祭品，把他们留在封锁里，收取买家的高价"
 cost = { "spirituality" = 16 }
 risk = "用他人的命省去自己的代价，买卖痕迹会引来官方。"
-success = { "text" = "押运者相信了你的话，留在死亡旋律中等待。买家带走机会并付钱，封锁里再无回应，你开始迷恋这种由别人流血的祭仪。", "effects" = [{ "stats" = { "现金" = 18000, "沉溺" = 20, "失控负荷" = 240 }, "heat" = 45, "faction_trust" = { "faction-storms" = -30 } }] }
+success = { "text" = "押运者相信了你的话，留在死亡旋律中等待。买家带走机会并付钱，封锁里再无回应，你开始迷恋这种由别人流血的祭仪。", "effects" = [{ "clues" = ["出高价的买家想要的那件封印物"], "stats" = { "现金" = 480, "沉溺" = 20, "失控负荷" = 240 }, "heat" = 45, "faction_trust" = { "faction-storms" = -30 } }] }
 check = { "main" = "交涉", "sub" = "意志", "difficulty" = 58 }
 failure = { "text" = "队长识破了说辞，冲突使封锁彻底破裂。污染刺进你脑中，幸存押运者将你的交易公开。", "effects" = [{ "stats" = { "生命" = -38, "沉溺" = 12, "失控负荷" = 220 }, "pollution" = { "转运封印物污染" = 18 }, "heat" = 50 }] }
 facts = [{ "tags" = ["献祭", "欺骗"], "cluster" = "tyrant-4-p3:封印物间的死亡旋律", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君4：误解2"] }]
+
+[[events.choices]]
+text = "不施旋律，捂住双耳冲进封锁拖出押运者"
+cost = {  }
+risk = "亡亲的声音同样会钻进你耳中。"
+success = { "text" = "你捂着耳朵冲进封锁，把听见亡亲声音的押运者一个个拖出来。封印物仍在异常，你耳中满是哭声。", "effects" = [{ "stats" = { "生命" = -10, "疲劳" = 16 } }] }
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 74 }
+failure = { "text" = "一件封印物在你身旁突破，呓语钻进脑中。你只拖出两人，自己倒在封锁线外。", "effects" = [{ "stats" = { "生命" = -32, "失控负荷" = 150 } }] }
+facts = [{ "tags" = ["守护", "救援"], "cluster" = "tyrant-4-p3:封印物间的死亡旋律", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [] }]
 
 [[events]]
 id = "tyrant-3-p1"
@@ -1637,10 +1761,19 @@ facts = [{ "tags" = ["守护", "履行神职"], "cluster" = "tyrant-3-p1:王的�
 text = "把渔民作为贡品送入深水，以献祭换取首领退让"
 cost = { "spirituality" = 18 }
 risk = "立即省下战斗消耗并收取贡税，以臣民的生命维持统治。"
-success = { "text" = "海兽吞下贡船后暂时退开，剩下的人缴纳了更多贡税。你把献祭带来的安静当成臣服，愈发依赖这种廉价的王权。", "effects" = [{ "stats" = { "现金" = 24000, "沉溺" = 20, "失控负荷" = 250 }, "heat" = 35, "region_state" = { "秩序" = -15 }, "faction_trust" = { "faction-storms" = -20 } }] }
+success = { "text" = "海兽吞下贡船后暂时退开，剩下的人缴纳了更多贡税。你把献祭带来的安静当成臣服，愈发依赖这种廉价的王权。", "effects" = [{ "clues" = ["海兽首领栖身的深水"], "stats" = { "现金" = 480, "沉溺" = 20, "失控负荷" = 250 }, "heat" = 35, "region_state" = { "秩序" = -15 }, "faction_trust" = { "faction-storms" = -20 } }] }
 check = { "main" = "意志", "sub" = "交涉", "difficulty" = 62 }
 failure = { "text" = "首领吞下贡品后仍袭向岸边，你被迫撤离。献祭和失守一起传开，愤怒的幸存者向教会告发你。", "effects" = [{ "stats" = { "生命" = -35, "沉溺" = 12, "失控负荷" = 220 }, "heat" = 45, "region_state" = { "秩序" = -20 } }] }
 facts = [{ "tags" = ["献祭"], "cluster" = "tyrant-3-p1:王的海域与海兽", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君3：误解1"] }]
+
+[[events.choices]]
+text = "不动用权柄，以王的身份亲守渔船回岸"
+cost = {  }
+risk = "海兽首领会把你当成最近的挑战者。"
+success = { "text" = "你不借海水，只凭鳞甲与身手守在渔船外侧，一次次挡开海兽的冲撞。船都回了岸，远端渔场暂时让给了它。", "effects" = [{ "stats" = { "生命" = -15, "疲劳" = 16 } }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 76 }
+failure = { "text" = "首领撞翻了最后一条船，你把落水的渔民托上岸，自己被撕开一道长口。", "effects" = [{ "stats" = { "生命" = -45, "失控负荷" = 100 } }] }
+facts = [{ "tags" = ["守护", "履行神职"], "cluster" = "tyrant-3-p1:王的海域与海兽", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君3：心得2"] }]
 
 [[events]]
 id = "tyrant-3-p2"
@@ -1658,7 +1791,7 @@ max_times = 0
 text = "指挥海中鱼群协同搜索，沿水面旧景亲自追到货舱"
 cost = { "spirituality" = 38 }
 risk = "深入邪教遗留物附近可能受污染并遭潜伏者反击。"
-success = { "text" = "海面把沉没前的航迹连成线，你循着号令抵达残骸。失踪者的下落被查清，货舱封锁后商人支付了寻货费。", "effects" = [{ "stats" = { "现金" = 9600, "失控负荷" = 65 }, "pollution" = { "沉船仪式残留" = 4 } }] }
+success = { "text" = "海面把沉没前的航迹连成线，你循着号令抵达残骸。失踪者的下落查清了，你还在封锁前的货舱里找到献祭者的名录。", "effects" = [{ "clues" = ["沉船货舱里的献祭者名录"], "stats" = { "现金" = 360, "失控负荷" = 65 }, "pollution" = { "沉船仪式残留" = 4 } }] }
 check = { "main" = "察觉", "sub" = "意志", "difficulty" = 82 }
 failure = { "text" = "旧景里的仪式痕迹牵动了货舱残留，你的判断被重复的哀号冲散。潜伏者趁机袭击，家属等来的只有一份失踪名单。", "effects" = [{ "stats" = { "生命" = -35, "灵性" = -18, "失控负荷" = 160 }, "pollution" = { "沉船邪教残留" = 18 } }] }
 facts = [{ "tags" = ["征服", "指挥"], "cluster" = "tyrant-3-p2:水面倒映的旧景", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君3：心得1"] }]
@@ -1676,10 +1809,19 @@ facts = [{ "tags" = ["守护", "履行神职"], "cluster" = "tyrant-3-p2:水面�
 text = "掀起毁灭水滴炸碎沉船与证据，以净空海域为名索取赏金"
 cost = { "spirituality" = 24 }
 risk = "省去追查且可领奖，尚存的被困者和证据会一并消失。"
-success = { "text" = "水滴释放的毁灭力量把残骸抹去，商人按“威胁已除”付钱。家属再无从寻找亲人，你却越来越喜欢这种干净利落的统治。", "effects" = [{ "stats" = { "现金" = 16000, "沉溺" = 18, "失控负荷" = 230 }, "heat" = 30, "region_state" = { "供应" = -10, "污染" = 8 } }] }
+success = { "text" = "水滴释放的毁灭力量把残骸抹去，商人按“威胁已除”付钱。家属再无从寻找亲人，你却越来越喜欢这种干净利落的统治。", "effects" = [{ "stats" = { "现金" = 480, "沉溺" = 18, "失控负荷" = 230 }, "heat" = 30, "region_state" = { "供应" = -10, "污染" = 8 } }] }
 check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
 failure = { "text" = "货舱残留随爆裂散开，近岸水面浮出大片死鱼。污染侵入你的身体，赏金也被愤怒的商人收回。", "effects" = [{ "stats" = { "生命" = -38, "沉溺" = 12, "失控负荷" = 210 }, "pollution" = { "炸散的邪教残留" = 20 }, "heat" = 40, "region_state" = { "污染" = 18 } }] }
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "tyrant-3-p2:水面倒映的旧景", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君3：误解2"] }]
+
+[[events.choices]]
+text = "不借权柄，随搜救船沿旧景航迹下潜打捞"
+cost = {  }
+risk = "沉船附近的残留会扰乱判断。"
+success = { "text" = "你随搜救船一程程下潜，把遗体与两名幸存者带上岸。沉船位置交给教会，家属终于有了确切消息。", "effects" = [{ "stats" = { "疲劳" = 16 } }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 72 }
+failure = { "text" = "残留冲乱了你的判断，一条搜救船触礁。你把船员拖回，却没能找到更多的人。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 90 } }] }
+facts = [{ "tags" = ["守护", "履行神职"], "cluster" = "tyrant-3-p2:水面倒映的旧景", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君3：心得2"] }]
 
 [[events]]
 id = "tyrant-3-p3"
@@ -1715,10 +1857,19 @@ facts = [{ "tags" = ["征服", "指挥"], "cluster" = "tyrant-3-p3:炮口朝向�
 text = "把舰队和住区一同交给巨型海啸，夺取冲上岸的军饷"
 cost = { "spirituality" = 26 }
 risk = "打击更容易，自己的臣民也会被淹没，国家与教会将敌视你。"
-success = { "text" = "海啸卷走炮舰，也越过堤岸冲进人群。你拿到冲出的军饷，统治的土地只剩泥浆；毁灭替你省下了分辨敌我的力气。", "effects" = [{ "stats" = { "现金" = 48000, "沉溺" = 22, "失控负荷" = 300 }, "heat" = 65, "region_state" = { "秩序" = -35, "供应" = -40, "战争" = 25 }, "faction_trust" = { "faction-storms" = -30 } }] }
+success = { "text" = "海啸卷走炮舰，也越过堤岸冲进人群。你拿到冲出的军饷，统治的土地只剩泥浆；毁灭替你省下了分辨敌我的力气。", "effects" = [{ "stats" = { "现金" = 480, "沉溺" = 22, "失控负荷" = 300 }, "heat" = 65, "region_state" = { "秩序" = -35, "供应" = -40, "战争" = 25 }, "faction_trust" = { "faction-storms" = -30 } }] }
 check = { "main" = "意志", "sub" = "体魄", "difficulty" = 65 }
 failure = { "text" = "敌方半神趁巨浪回卷重创你，军饷与住区一同沉入海底。你失去了港口，却仍想用更大的浪证明威严。", "effects" = [{ "stats" = { "生命" = -58, "沉溺" = 16, "失控负荷" = 320 }, "heat" = 70, "region_state" = { "秩序" = -40, "供应" = -40, "战争" = 30 } }] }
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "tyrant-3-p3:炮口朝向住区", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君3：误解2"] }]
+
+[[events.choices]]
+text = "不掀海浪，挡在堤岸前宣告此海受你庇护"
+cost = {  }
+risk = "半神未必理会一句宣告。"
+success = { "text" = "你立在堤岸前，当众宣告这片海受你庇护，独自挡下第一轮炮击。舰队迟疑着撤炮，你的鳞甲碎了一片。", "effects" = [{ "stats" = { "生命" = -18, "疲劳" = 16 } }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 78 }
+failure = { "text" = "半神不理会宣告，炮弹越过你落进住区。你扑进火里救人，自己也被弹片撕开。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 170 } }] }
+facts = [{ "tags" = ["守护", "履行神职"], "cluster" = "tyrant-3-p3:炮口朝向住区", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君3：心得2"] }]
 
 [[events]]
 id = "tyrant-2-p1"
@@ -1744,10 +1895,10 @@ lethal = true
 
 [[events.choices]]
 text = "以威慑逼退推进者，亲自平息退路上的灾害保护逃难者"
-cost = { "spirituality" = 40, "cash" = 24000 }
+cost = { "spirituality" = 40 }
 risk = "消耗资源护送难民，敌人可能保留据点；失败仍会重伤。"
-success = { "text" = "恐惧之音令追兵迟疑，你当着难民的面把雷云推离撤离线。数万人走出受灾区，你付出了安置费，敌方仍据守着半座港口。", "effects" = [{ "stats" = { "失控负荷" = 110 }, "heat" = 20, "region_state" = { "供应" = -8, "战争" = 8 } }] }
-check = { "main" = "意志", "sub" = "学识", "difficulty" = 82 }
+success = { "text" = "恐惧之音令追兵迟疑，你当着难民的面把雷云推离撤离线。数万人走出受灾区，你守着安置点熬到天明，敌方仍据守着半座港口。", "effects" = [{ "stats" = { "失控负荷" = 110, "疲劳" = 10 }, "heat" = 20, "region_state" = { "供应" = -8, "战争" = 8 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 86 }
 failure = { "text" = "敌方天使利用止灾的空隙反扑，撤离道路再次被封。你重伤退下，死伤在拥挤的人群中迅速增加。", "effects" = [{ "stats" = { "生命" = -60, "失控负荷" = 260 }, "heat" = 35, "region_state" = { "秩序" = -25, "供应" = -25 } }] }
 facts = [{ "tags" = ["威慑", "守护"], "cluster" = "tyrant-2-p1:天灾的面孔", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君2：心得2"] }]
 
@@ -1755,10 +1906,19 @@ facts = [{ "tags" = ["威慑", "守护"], "cluster" = "tyrant-2-p1:天灾的面�
 text = "谎称敌人仍在，放任雷灾延烧，以恐惧收取整港贡金"
 cost = { "spirituality" = 30 }
 risk = "收益巨大，灾难会造成成千上万的伤亡，教会将联合追查。"
-success = { "text" = "敌军已走，雷云却仍笼罩人群。贡金和哀求不断送来，你沉醉于持续的恐惧，废墟里每日又添上许多尸体。", "effects" = [{ "stats" = { "现金" = 120000, "沉溺" = 25, "失控负荷" = 450 }, "heat" = 80, "region_state" = { "秩序" = -45, "供应" = -45, "战争" = 30 }, "faction_trust" = { "faction-storms" = -40 } }] }
+success = { "text" = "敌军已走，雷云却仍笼罩人群。贡金和哀求不断送来，你沉醉于持续的恐惧，废墟里每日又添上许多尸体。", "effects" = [{ "stats" = { "现金" = 480, "沉溺" = 25, "失控负荷" = 450 }, "heat" = 80, "region_state" = { "秩序" = -45, "供应" = -45, "战争" = 30 }, "faction_trust" = { "faction-storms" = -40 } }] }
 check = { "main" = "意志", "sub" = "交涉", "difficulty" = 72 }
 failure = { "text" = "恐惧转成绝望，混乱的人群冲击你的追随者。敌对天使趁机重创你，灾害仍在无人引导地蔓延。", "effects" = [{ "stats" = { "生命" = -65, "沉溺" = 18, "失控负荷" = 500 }, "heat" = 85, "region_state" = { "秩序" = -50, "供应" = -50 } }] }
 facts = [{ "tags" = ["播撒灾祸", "欺骗"], "cluster" = "tyrant-2-p1:天灾的面孔", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君2：误解1"] }]
+
+[[events.choices]]
+text = "不施灾力，以天使之身立在撤离线前"
+cost = {  }
+risk = "敌对天使会看出你没有动用灾力。"
+success = { "text" = "你不引雷云，只以天使之身立在撤离线前。追兵在你面前停步，数万人走出港口，敌方仍据守半座城。", "effects" = [{ "stats" = { "生命" = -20, "疲劳" = 18 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 88 }
+failure = { "text" = "敌对天使识破你未动灾力，正面撞来。你挡住第一击，撤离线却被冲断，伤亡在人群里蔓延。", "effects" = [{ "stats" = { "生命" = -62, "失控负荷" = 250 } }] }
+facts = [{ "tags" = ["威慑", "守护"], "cluster" = "tyrant-2-p1:天灾的面孔", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君2：心得2"] }]
 
 [[events]]
 id = "tyrant-2-p2"
@@ -1783,10 +1943,10 @@ facts = [{ "tags" = ["播撒灾祸", "威慑"], "cluster" = "tyrant-2-p2:失声�
 
 [[events.choices]]
 text = "威慑驻军后主动平息干扰，掩护紧急调度恢复"
-cost = { "spirituality" = 38, "cash" = 18000 }
+cost = { "spirituality" = 38 }
 risk = "敌人也能恢复联络，需要付出护航与物资。"
-success = { "text" = "你令紊乱在众目睽睽下退去，求援信号终于穿过海岸。敌军得到撤退命令，你为医疗与运输支付了代价，仍有人畏惧地向你低头。", "effects" = [{ "stats" = { "失控负荷" = 100 }, "heat" = 18, "region_state" = { "供应" = -5, "战争" = 5 } }] }
-check = { "main" = "察觉", "sub" = "意志", "difficulty" = 80 }
+success = { "text" = "你令紊乱在众目睽睽下退去，求援信号终于穿过海岸。敌军得到撤退命令，你亲自押送医疗与运输车队，仍有人畏惧地向你低头。", "effects" = [{ "stats" = { "失控负荷" = 100, "疲劳" = 10 }, "heat" = 18, "region_state" = { "供应" = -5, "战争" = 5 } }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 84 }
 failure = { "text" = "恢复的线路先被敌军占用，炮火追上救援车队。你在截住追击时受创，多座医院再度失去消息。", "effects" = [{ "stats" = { "生命" = -45, "失控负荷" = 220 }, "heat" = 28, "region_state" = { "秩序" = -15, "供应" = -20 } }] }
 facts = [{ "tags" = ["威慑", "守护"], "cluster" = "tyrant-2-p2:失声的城市群", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君2：心得2"] }]
 
@@ -1794,8 +1954,19 @@ facts = [{ "tags" = ["威慑", "守护"], "cluster" = "tyrant-2-p2:失声的城�
 text = "违背恢复通信的承诺，让紊乱继续，收取军需商的独占款"
 cost = { "spirituality" = 26 }
 risk = "省下主动收束的力量，独占款到手，城市将长期失联。"
-success = { "text" = "商人沿预留的运输线获利，钱送到你面前。断联地区连求救都传不出，你在这片沉默里体会到令人上瘾的支配。", "effects" = [{ "stats" = { "现金" = 96000, "沉溺" = 24, "失控负荷" = 400 }, "heat" = 75, "region_state" = { "秩序" = -35, "供应" = -40, "战争" = 30 }, "faction_trust" = { "faction-storms" = -30 } }] }
+success = { "text" = "商人沿预留的运输线获利，钱送到你面前。断联地区连求救都传不出，你在这片沉默里体会到令人上瘾的支配。", "effects" = [{ "stats" = { "现金" = 480, "沉溺" = 24, "失控负荷" = 400 }, "heat" = 75, "region_state" = { "秩序" = -35, "供应" = -40, "战争" = 30 }, "faction_trust" = { "faction-storms" = -30 } }] }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 76 }
+failure = { "text" = "一座灯塔用火光传出了求援，教会循讯号找到你。军需商撇清关系，紊乱被迫收回。", "effects" = [{ "stats" = { "沉溺" = 16, "失控负荷" = 380 } }] }
 facts = [{ "tags" = ["播撒灾祸", "违约"], "cluster" = "tyrant-2-p2:失声的城市群", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君2：误解2"] }]
+
+[[events.choices]]
+text = "不施紊乱，亲自现身逼驻军退出电报站"
+cost = {  }
+risk = "敌方高序列会趁你收着灾力时出手。"
+success = { "text" = "你只以现身逼得驻军撤出电报站，再守着线路让疏散命令发出。敌军仍在集结，求援信号已穿过海岸。", "effects" = [{ "stats" = { "生命" = -15, "疲劳" = 18 } }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 86 }
+failure = { "text" = "敌方高序列趁你未展开灾力抢先攻来，你带伤守住一座电报站，其余几城仍旧失声。", "effects" = [{ "stats" = { "生命" = -50, "失控负荷" = 230 } }] }
+facts = [{ "tags" = ["威慑", "守护"], "cluster" = "tyrant-2-p2:失声的城市群", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君2：心得2"] }]
 
 [[events]]
 id = "tyrant-2-p3"
@@ -1811,10 +1982,10 @@ max_times = 0
 
 [[events.choices]]
 text = "在众人绝望时现身，亲手平息暴雪，留下救援物资"
-cost = { "spirituality" = 50, "cash" = 30000 }
+cost = { "spirituality" = 50 }
 risk = "止灾期间承受反击；灾害造成的死亡与损失已经发生。"
-success = { "text" = "雪云在你的命令下裂开，人群看见了使灾害结束的人。冻死者留在路边，幸存者接过物资时仍在颤抖，你的名声从此同时带着感激和恐惧。", "effects" = [{ "stats" = { "失控负荷" = 150 }, "heat" = 30, "region_state" = { "秩序" = -12, "供应" = -20 } }] }
-check = { "main" = "意志", "sub" = "察觉", "difficulty" = 90 }
+success = { "text" = "雪云在你的命令下裂开，人群看见了使灾害结束的人。冻死者留在路边，幸存者接过物资时仍在颤抖，你的名声从此同时带着感激和恐惧。", "effects" = [{ "stats" = { "失控负荷" = 150, "疲劳" = 10 }, "heat" = 30, "region_state" = { "秩序" = -12, "供应" = -20 } }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 94 }
 failure = { "text" = "暴雪被敌方干预推回人群，你在争夺中重伤。冰封道路上倒下的人越来越多，止灾的承诺变成新的绝望。", "effects" = [{ "stats" = { "生命" = -58, "失控负荷" = 300 }, "heat" = 50, "region_state" = { "秩序" = -30, "供应" = -35 } }] }
 facts = [{ "tags" = ["威慑", "守护"], "cluster" = "tyrant-2-p3:雪难顶峰的现身", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君2：心得2"] }]
 
@@ -1831,8 +2002,19 @@ facts = [{ "tags" = ["播撒灾祸", "威慑"], "cluster" = "tyrant-2-p3:雪难�
 text = "背弃止灾承诺，让他们再恐惧一夜，收取所有赎灾钱"
 cost = { "spirituality" = 24 }
 risk = "巨额钱财和服从换来大量冻死者，沉溺与失控急剧上升。"
-success = { "text" = "每一袋钱都伴着求你停手的哭声。你享受着灾难仍会听命于自己的确信，天亮时，道路两旁多了成排僵硬的尸体。", "effects" = [{ "stats" = { "现金" = 144000, "沉溺" = 28, "失控负荷" = 500 }, "heat" = 90, "region_state" = { "秩序" = -50, "供应" = -50 }, "faction_trust" = { "faction-storms" = -45 } }] }
+success = { "text" = "每一袋钱都伴着求你停手的哭声。你享受着灾难仍会听命于自己的确信，天亮时，道路两旁多了成排僵硬的尸体。", "effects" = [{ "stats" = { "现金" = 480, "沉溺" = 28, "失控负荷" = 500 }, "heat" = 90, "region_state" = { "秩序" = -50, "供应" = -50 }, "faction_trust" = { "faction-storms" = -45 } }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 76 }
+failure = { "text" = "赶来的高序列在夜里截断暴雪，难民看清了是谁在收钱。钱袋被抢散，恐惧变成了仇恨。", "effects" = [{ "stats" = { "沉溺" = 18, "失控负荷" = 420 } }] }
 facts = [{ "tags" = ["播撒灾祸", "违约"], "cluster" = "tyrant-2-p3:雪难顶峰的现身", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君2：误解2"] }]
+
+[[events.choices]]
+text = "不施灾力，徒手破开冰路带难民走出"
+cost = {  }
+risk = "雪还在下，你没有收回雪云。"
+success = { "text" = "你徒手破开冰封的路面，领着难民一段段走出风雪。冻死者留在路边，活着的人记住了你。", "effects" = [{ "stats" = { "生命" = -18, "疲劳" = 18 } }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 92 }
+failure = { "text" = "暴雪越下越大，高序列的干预逼近。你只带出一小队人，身后的道路已被冰封。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 280 } }] }
+facts = [{ "tags" = ["守护", "救援"], "cluster" = "tyrant-2-p3:雪难顶峰的现身", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = [] }]
 
 [[events]]
 id = "tyrant-1-p1"
@@ -1858,10 +2040,10 @@ lethal = true
 
 [[events.choices]]
 text = "让怒意化为雷神之鸣，保持判断掩护疏散，放弃追杀"
-cost = { "spirituality" = 48, "cash" = 36000 }
+cost = { "spirituality" = 48 }
 risk = "更少战果、更大安置成本，仍要承受天使压力。"
-success = { "text" = "雷鸣震退追击，你在每一次怒意上涌时继续辨认撤离线。敌人带伤离开，城市留下大片废墟，你把所得投入了安置。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 130 }, "heat" = 30, "region_state" = { "供应" = -15, "战争" = 8 } }] }
-check = { "main" = "意志", "sub" = "学识", "difficulty" = 86 }
+success = { "text" = "雷鸣震退追击，你在每一次怒意上涌时继续辨认撤离线。敌人带伤离开，城市留下大片废墟，你留下来亲自看守安置区。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 130, "疲劳" = 10 }, "heat" = 30, "region_state" = { "供应" = -15, "战争" = 8 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
 failure = { "text" = "敌人以追随者作掩护再次反击，你为维持疏散路线承受重创。哀号与怒意挤满意识，继续思考变得异常艰难。", "effects" = [{ "stats" = { "生命" = -65, "失控负荷" = 320 }, "heat" = 45, "region_state" = { "秩序" = -25, "供应" = -30 } }] }
 facts = [{ "tags" = ["威慑", "确认自我"], "cluster" = "tyrant-1-p1:天罚落下之前", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君1：心得2"] }]
 
@@ -1869,10 +2051,19 @@ facts = [{ "tags" = ["威慑", "确认自我"], "cluster" = "tyrant-1-p1:天罚�
 text = "将整片城区判为敌巢，掩盖无辜者身份，以天罚夺取其财富"
 cost = { "spirituality" = 38 }
 risk = "更容易清场获利，欺骗性的裁决将造成大规模死亡。"
-success = { "text" = "闪电抹平了敌人也抹平了住区，你把幸存者的财物收作“罪产”。裁决成为获利的工具，雷声里的怒意逐渐盖过人声。", "effects" = [{ "stats" = { "现金" = 180000, "沉溺" = 28, "失控负荷" = 550 }, "heat" = 95, "region_state" = { "秩序" = -50, "供应" = -55, "战争" = 35 }, "faction_trust" = { "faction-storms" = -45 } }] }
+success = { "text" = "闪电抹平了敌人也抹平了住区，你把幸存者的财物收作“罪产”。裁决成为获利的工具，雷声里的怒意逐渐盖过人声。", "effects" = [{ "stats" = { "现金" = 480, "沉溺" = 28, "失控负荷" = 550 }, "heat" = 95, "region_state" = { "秩序" = -50, "供应" = -55, "战争" = 35 }, "faction_trust" = { "faction-storms" = -45 } }] }
 check = { "main" = "意志", "sub" = "体魄", "difficulty" = 76 }
 failure = { "text" = "敌人从毁灭中逃脱并回击你，城区却已彻底毁坏。幸存者公开了裁决谎言，追杀从多个方向逼近。", "effects" = [{ "stats" = { "生命" = -65, "失控负荷" = 600, "沉溺" = 20 }, "heat" = 100, "region_state" = { "秩序" = -55, "供应" = -55 } }] }
 facts = [{ "tags" = ["审判", "欺骗"], "cluster" = "tyrant-1-p1:天罚落下之前", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君1：误解1"] }]
+
+[[events.choices]]
+text = "不降天罚，以神躯立在疏散线前喝退追随者"
+cost = {  }
+risk = "敌对天使足以杀死收着力量的你。"
+success = { "text" = "你压住怒意，只以神躯立在疏散线前。敌对天使的追随者不敢上前，城区保住了大半，敌人仍在暗处。", "effects" = [{ "stats" = { "生命" = -20, "疲劳" = 20 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 92 }
+failure = { "text" = "敌对天使趁你收力撞来，死亡的力量撕开你的躯体。疏散线后退了几条街。", "effects" = [{ "stats" = { "生命" = -70, "失控负荷" = 330 } }] }
+facts = [{ "tags" = ["威慑", "确认自我"], "cluster" = "tyrant-1-p1:天罚落下之前", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君1：心得2"] }]
 
 [[events]]
 id = "tyrant-1-p2"
@@ -1898,10 +2089,10 @@ lethal = true
 
 [[events.choices]]
 text = "在怒意中继续辨认信息边界，以雷神之鸣迫退对手后保护传讯"
-cost = { "spirituality" = 48, "cash" = 24000 }
+cost = { "spirituality" = 48 }
 risk = "敌人可能逃走，要承担维修与掩护的损耗。"
-success = { "text" = "你压住放弃思考的冲动，让雷鸣逼敌人改道。对手逃出追击区，医院和港口的传讯得以延续，维修费由你承担。", "effects" = [{ "stats" = { "失控负荷" = 140 }, "heat" = 25, "region_state" = { "供应" = -6 } }] }
-check = { "main" = "意志", "sub" = "察觉", "difficulty" = 88 }
+success = { "text" = "你压住放弃思考的冲动，让雷鸣逼敌人改道。对手逃出追击区，医院和港口的传讯得以延续，你守着线路直到修复。", "effects" = [{ "stats" = { "失控负荷" = 140, "疲劳" = 10 }, "heat" = 25, "region_state" = { "供应" = -6 } }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 92 }
 failure = { "text" = "对手趁你分辨边界折返袭击，精神与躯体同时遭到重创。城市传讯大片中断，救援失去了调度。", "effects" = [{ "stats" = { "生命" = -60, "灵性" = -20, "失控负荷" = 330 }, "heat" = 40, "region_state" = { "秩序" = -20, "供应" = -20 } }] }
 facts = [{ "tags" = ["威慑", "确认自我"], "cluster" = "tyrant-1-p2:被雷霆截断的信息", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君1：心得2"] }]
 
@@ -1909,11 +2100,20 @@ facts = [{ "tags" = ["威慑", "确认自我"], "cluster" = "tyrant-1-p2:被雷�
 text = "借愤怒之源放弃思考，提升力量，连同全城信息一起摧毁"
 cost = { "spirituality" = 32 }
 risk = "力量逼近真神，思考被放弃；大范围毁灭会伤及自己的追随者。"
-success = { "text" = "怒意提供了令人战栗的力量，敌人的信息化退路与全城传讯一起破碎。你夺走敌方财物，却无法在快意中清楚记住死了多少人。", "effects" = [{ "stats" = { "现金" = 120000, "沉溺" = 32, "失控负荷" = 650 }, "heat" = 95, "region_state" = { "秩序" = -45, "供应" = -50, "战争" = 25 }, "faction_trust" = { "faction-storms" = -40 } }] }
+success = { "text" = "怒意提供了令人战栗的力量，敌人的信息化退路与全城传讯一起破碎。你夺走敌方财物，却无法在快意中清楚记住死了多少人。", "effects" = [{ "stats" = { "现金" = 480, "沉溺" = 32, "失控负荷" = 650 }, "heat" = 95, "region_state" = { "秩序" = -45, "供应" = -50, "战争" = 25 }, "faction_trust" = { "faction-storms" = -40 } }] }
 check = { "main" = "意志", "sub" = "体魄", "difficulty" = 72 }
 failure = { "text" = "失去思考的进攻被敌人引向空处，反击刺入你的本体。狂怒仍在暴涨，你却已失去了改变结局的机会。", "effects" = [{ "death" = "放弃思考后被信息化天使诱杀", "region_state" = { "秩序" = -50, "供应" = -50 } }] }
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "tyrant-1-p2:被雷霆截断的信息", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君1：误解2"] }]
 lethal = true
+
+[[events.choices]]
+text = "不施雷霆，逐条辨认传讯，挑出混入的线索"
+cost = {  }
+risk = "每多辨一条，对手便逃远一分。"
+success = { "text" = "你压住怒意，在城市传讯里逐条辨认，把对手混入的线索一一挑出。敌人逃远了，医院和港口的传讯没有中断。", "effects" = [{ "stats" = { "疲劳" = 20 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 96 }
+failure = { "text" = "信息越辨越乱，怒意几次逼你干脆毁掉一切。你停下手时，敌人早已遁走。", "effects" = [{ "stats" = { "疲劳" = 12, "失控负荷" = 300 } }] }
+facts = [{ "tags" = ["观察", "确认自我"], "cluster" = "tyrant-1-p2:被雷霆截断的信息", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = [] }]
 
 [[events]]
 id = "tyrant-1-p3"
@@ -1939,10 +2139,10 @@ lethal = true
 
 [[events.choices]]
 text = "保留思考，以光之化身突击敌人，为居民争取撤离而放弃长久占岛"
-cost = { "spirituality" = 54, "cash" = 48000 }
-risk = "放弃据点收益，付出安置费用，突击失败会重伤。"
-success = { "text" = "你化作逼近光速的能量掠过防线，把怒意落在敌方天使身上。对手暂退，居民乘船离岛，你也放弃了此地的占领收入。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 160 }, "heat" = 35, "region_state" = { "战争" = 12, "供应" = -12 } }] }
-check = { "main" = "身手", "sub" = "意志", "difficulty" = 92 }
+cost = { "spirituality" = 54 }
+risk = "放弃据点收益，亲自护送安置，突击失败会重伤。"
+success = { "text" = "你化作逼近光速的能量掠过防线，把怒意落在敌方天使身上。对手暂退，居民乘船离岛，你也放弃了此地的占领收入。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 160, "疲劳" = 10 }, "heat" = 35, "region_state" = { "战争" = 12, "供应" = -12 } }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 96 }
 failure = { "text" = "敌人预判了突击方向，你重新凝聚时伤口已贯穿胸腹。撤离船队损失惨重，岛上还有未能等到救援的人。", "effects" = [{ "stats" = { "生命" = -65, "失控负荷" = 350 }, "heat" = 50, "region_state" = { "秩序" = -25, "供应" = -30 } }] }
 facts = [{ "tags" = ["威慑", "确认自我"], "cluster" = "tyrant-1-p3:风暴地狱的边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君1：心得2"] }]
 
@@ -1950,11 +2150,20 @@ facts = [{ "tags" = ["威慑", "确认自我"], "cluster" = "tyrant-1-p3:风暴�
 text = "借愤怒之源抛弃思考，用整个岛的永久风暴换取速胜"
 cost = { "spirituality" = 40 }
 risk = "省去分辨和疏散，居民将被吞没，岛屿永久受损。"
-success = { "text" = "力量随着怒意升腾，敌人的据点和居民区一起陷入风暴地狱。你收走撤出前的岛库，身后的永久灾区成为沉溺于神威的证明。", "effects" = [{ "stats" = { "现金" = 240000, "沉溺" = 35, "失控负荷" = 700 }, "heat" = 100, "region_state" = { "秩序" = -60, "供应" = -60, "战争" = 40 }, "set_flags" = ["暴君：风暴地狱永久灾区"], "faction_trust" = { "faction-storms" = -50 } }] }
+success = { "text" = "力量随着怒意升腾，敌人的据点和居民区一起陷入风暴地狱。你收走撤出前的岛库，身后的永久灾区成为沉溺于神威的证明。", "effects" = [{ "stats" = { "现金" = 480, "沉溺" = 35, "失控负荷" = 700 }, "heat" = 100, "region_state" = { "秩序" = -60, "供应" = -60, "战争" = 40 }, "set_flags" = ["暴君：风暴地狱永久灾区"], "faction_trust" = { "faction-storms" = -50 } }] }
 check = { "main" = "意志", "sub" = "体魄", "difficulty" = 78 }
 failure = { "text" = "对手借你失去判断时贴近本体，最后一击穿过雷霆。你与岛上的居民一同毁灭，风暴却永远留了下来。", "effects" = [{ "death" = "在愤怒之源与风暴地狱中遭天使反杀", "region_state" = { "秩序" = -60, "供应" = -60 }, "set_flags" = ["暴君：风暴地狱永久灾区"] }] }
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "tyrant-1-p3:风暴地狱的边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君1：误解2"] }]
 lethal = true
+
+[[events.choices]]
+text = "不建风暴地狱，以神躯护送居民登船离岛"
+cost = {  }
+risk = "海岛仍在敌对天使手中。"
+success = { "text" = "你不施风暴，只以神躯护着一船船居民离岛。敌对天使没有出手拦截，海岛仍在它手中。", "effects" = [{ "stats" = { "生命" = -18, "疲劳" = 20 } }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 96 }
+failure = { "text" = "敌人在最后一船离岸时袭来，你挡住了攻击，伤口贯穿肩胸，有一条船没能出港。", "effects" = [{ "stats" = { "生命" = -68, "失控负荷" = 340 } }] }
+facts = [{ "tags" = ["守护", "确认自我"], "cluster" = "tyrant-1-p3:风暴地狱的边界", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = [] }]
 
 # 依据：《诡秘之主》第6、58、513、1282章及作者《暴君途径能力》（2025-10-06）：水性、甲板平衡、强健体魄与幻鳞；水手守则依名称深意推导。潮沟取证为匿名个案。
 [[events]]
@@ -2039,6 +2248,15 @@ check = { "main" = "身手", "sub" = "察觉", "difficulty" = 36 }
 failure = { "text" = "你落在湿滑的石阶上扭伤脚踝，回头看见同伴独自守着匣子。押运记录写下了你离岗的时刻。", "effects" = [{ "stats" = { "生命" = -6, "沉溺" = 4, "失控负荷" = 40 }, "faction_trust" = { "faction-storms" = -6 } }] }
 facts = [{ "tags" = ["违约"], "cluster" = "tyrant-9-p5", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君9：误解1"] }]
 
+[[events.choices]]
+text = "守在匣边，看准横流指挥舵手转向脱钩"
+cost = {  }
+risk = "要在扭打声里分神看水，舵手未必跟得上。"
+success = { "text" = "你伏在匣边盯住横流，喊舵手在浪谷里转向。铁钩被扯脱，接应船擦着船舷没入雾中。", "effects" = [{ "stats" = { "疲劳" = 8 }, "clues" = ["换船命令的蜡印与押运封条不符"] }] }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 48 }
+failure = { "text" = "舵手慢了半拍，两船撞在一起。你扑在匣子上护住它，额角被栏杆撞破。", "effects" = [{ "stats" = { "生命" = -8, "疲劳" = 6 } }] }
+facts = [{ "tags" = ["航行", "观察"], "cluster" = "tyrant-9-p5", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君9：心得2"] }]
+
 # 依据：《诡秘之主》第6、58、513、1282章及作者《暴君途径能力》（2025-10-06）：水性、甲板平衡、强健体魄与幻鳞；水手守则依名称深意推导。夜渡护送为匿名个案。
 [[events]]
 id = "tyrant-9-p6"
@@ -2121,6 +2339,15 @@ success = { "text" = "主持人宣布了预先谈好的胜负，对手不再毁�
 check = { "main" = "交涉", "sub" = "意志", "difficulty" = 34 }
 failure = { "text" = "对手当场反悔，把谈好的条件喊给所有观众听。你被嘘下拳室，憋住的怒火在骨头里乱撞。", "effects" = [{ "stats" = { "沉溺" = 4, "失控负荷" = 45 } }] }
 facts = [{ "tags" = ["克制欲望", "协商"], "cluster" = "tyrant-8-p4", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君8：误解1"] }]
+
+[[events.choices]]
+text = "不借能力，按约定一步步把对手逼出圈"
+cost = {  }
+risk = "对手比你熟悉这间拳室的规矩。"
+success = { "text" = "你没有动用怒意，只按规矩一步步压上去。对手退出圈线时，你满身淤青，拳室承认了胜负。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 9 } }] }
+check = { "main" = "体魄", "sub" = "身手", "difficulty" = 48 }
+failure = { "text" = "对手抓住你的空当，一记肘击把你打出圈外。怀表的碎片还躺在圈边。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 20 } }] }
+facts = [{ "tags" = ["威慑", "征服"], "cluster" = "tyrant-8-p4", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君8：心得1"] }]
 
 # 依据：《诡秘之主》第65、67章及作者《暴君途径能力》（2025-10-06）：暴怒与蓄积后爆发的暴怒一击；暴怒之民守则依名称深意推导。客厅胁迫为匿名个案。
 [[events]]
@@ -2206,6 +2433,15 @@ check = { "main" = "体魄", "sub" = "意志", "difficulty" = 31 }
 failure = { "text" = "报信者挨了几拳仍死死护着头，掮客嫌你不够狠，收起了底册。你停手时，指节上全是别人的血。", "effects" = [{ "stats" = { "沉溺" = 6, "人性" = -2, "失控负荷" = 55 } }] }
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "tyrant-8-p6", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君8：误解2"] }]
 
+[[events.choices]]
+text = "空手迎上守柜者，硬夺他手里的钥匙"
+cost = {  }
+risk = "掮客的袖口里藏着短刀。"
+success = { "text" = "你硬挨一刀，把掮客压在铁柜上夺下钥匙。底册里的交接地点清晰可读，报信者没再挨打。", "effects" = [{ "stats" = { "生命" = -8, "疲劳" = 8 } }] }
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 49 }
+failure = { "text" = "短刀划开你的前臂，掮客退进内室锁上了门。底册仍在铁柜里。", "effects" = [{ "stats" = { "生命" = -14, "失控负荷" = 20 } }] }
+facts = [{ "tags" = ["威慑", "征服"], "cluster" = "tyrant-8-p6", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君8：心得1"] }]
+
 # 依据：本文件所引《诡秘之主》第65、157、221、366章及 Advancement 页所引航海家扮演心得：海上定位、航海学识，以探索与亲历海况推进航程。漂瓶追查为匿名个案。
 [[events]]
 id = "tyrant-7-p4"
@@ -2248,6 +2484,15 @@ check = { "main" = "学识", "sub" = "交涉", "difficulty" = 41 }
 failure = { "text" = "护航者对照旧图上的同一处空白，当面问你哪天去过那里。伪造的航迹被撕成两半。", "effects" = [{ "stats" = { "沉溺" = 4, "失控负荷" = 50 }, "heat" = 6 }] }
 facts = [{ "tags" = ["欺骗", "记录"], "cluster" = "tyrant-7-p4", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君7：误解1"] }]
 
+[[events.choices]]
+text = "不靠能力，随船逐段测风速推算漂瓶来路"
+cost = {  }
+risk = "测一段就要多耗一个夜班。"
+success = { "text" = "你随船逐段测下风向与漂速，熬了两个夜班，才把最显眼的那只瓶排除。追查慢了，航迹却可以核验。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 56 }
+failure = { "text" = "你的推算与盐壳对不上，只好把整段标作待核。护航者已经追着最近的瓶子出了海。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+facts = [{ "tags" = ["航行", "观察"], "cluster" = "tyrant-7-p4", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君7：心得2"] }]
+
 # 依据：本文件所引《诡秘之主》第65、157、221、366章及 Advancement 页所引航海家扮演心得：海上定位、航海学识，以探索与亲历海况推进航程。罗盘争议为匿名个案。
 [[events]]
 id = "tyrant-7-p5"
@@ -2289,6 +2534,15 @@ success = { "text" = "你把旧海图摊作结案依据，免去后半夜值舵�
 check = { "main" = "交涉", "sub" = "学识", "difficulty" = 39 }
 failure = { "text" = "被指控者当场请求复航，船长同意了。你的结论在第一处偏转点就站不住脚，答应过的核验成了笑柄。", "effects" = [{ "stats" = { "沉溺" = 4, "失控负荷" = 50 }, "faction_trust" = { "faction-storms" = -6 } }] }
 facts = [{ "tags" = ["违约"], "cluster" = "tyrant-7-p5", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君7：误解2"] }]
+
+[[events.choices]]
+text = "不靠能力，借岸标与测深锤逐段复走争议段"
+cost = {  }
+risk = "夜雨遮住岸标，每一段都要停船重测。"
+success = { "text" = "你借每一处岸标与测深读数推回航向，熬过整夜雨才复现那次偏转。两人的操舵都没有出错。", "effects" = [{ "stats" = { "疲劳" = 12 } }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 57 }
+failure = { "text" = "雨幕吞掉了岸标，测深锤也被礁石扯断。复核只能等下一个晴夜。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+facts = [{ "tags" = ["航行", "观察"], "cluster" = "tyrant-7-p5", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君7：心得2"] }]
 
 # 依据：本文件所引《诡秘之主》第65、157、221、366章及 Advancement 页所引航海家扮演心得：海洋眷顾与天气海况判断；航海家守则依名称深意推导。岛港封锁为匿名个案。
 [[events]]
@@ -2373,6 +2627,15 @@ check = { "main" = "意志", "sub" = "交涉", "difficulty" = 42 }
 failure = { "text" = "一名队员违令钻进夹层，被你当众喝回。等你们照图搜完楼梯，病室已经空了。", "effects" = [{ "stats" = { "沉溺" = 4, "失控负荷" = 55 } }] }
 facts = [{ "tags" = ["执行规则"], "cluster" = "tyrant-6-p4", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君6：误解1"] }]
 
+[[events.choices]]
+text = "不靠能力，敲击井壁辨音，另找夹层通路"
+cost = {  }
+risk = "敲击声可能惊动看守。"
+success = { "text" = "你沿井壁一段段敲击，听出夹层的空响，凿开薄墙找到被反锁的病室。耗了大半夜，里面的人还活着。", "effects" = [{ "stats" = { "疲劳" = 12 } }] }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 58 }
+failure = { "text" = "敲击声惊动了看守，病室里的人被转往更深处。你只摸清了夹层的入口。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 8 } }] }
+facts = [{ "tags" = ["探索"], "cluster" = "tyrant-6-p4", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君6：心得1"] }]
+
 # 依据：《诡秘之主》第634、700、808、810、812、813章及起点设定集：风刃、夜视，像风一样自由、偶尔暴躁；风眷者守则依名称深意推导。印刷所会谈为匿名个案。
 [[events]]
 id = "tyrant-6-p5"
@@ -2415,6 +2678,15 @@ success = { "text" = "纸盘与油墨一同飞起，同行被撞到墙上，底�
 check = { "main" = "意志", "sub" = "体魄", "difficulty" = 45 }
 failure = { "text" = "狂风掀翻了油墨架，你自己也被撞上墙。各团体趁乱带着线索离开，从此不再与你同桌。", "effects" = [{ "stats" = { "生命" = -8, "沉溺" = 6, "失控负荷" = 70 }, "heat" = 10 }] }
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "tyrant-6-p5", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君6：误解2"] }]
+
+[[events.choices]]
+text = "不借风，先温言劝说，再骤然拍桌喝令开锁"
+cost = {  }
+risk = "持版者未必会被一声怒喝吓住。"
+success = { "text" = "你先温声劝了两句，骤然拍桌怒喝。持版者被这一变吓住，交出锁钥，会谈在开着的门旁继续。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 61 }
+failure = { "text" = "持版者冷笑着不为所动，几个团体看出你虚张声势，会谈不欢而散。", "effects" = [{ "stats" = { "失控负荷" = 15 } }] }
+facts = [{ "tags" = ["表演", "威慑"], "cluster" = "tyrant-6-p5", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君6：心得2"] }]
 
 # 依据：《诡秘之主》第190、634、808、810、812章及起点设定集：驾风短途飞行与滑翔，像风一样自由；风眷者守则依名称深意推导。列车接应为匿名个案。
 [[events]]
@@ -2499,6 +2771,15 @@ check = { "main" = "交涉", "sub" = "学识", "difficulty" = 43 }
 failure = { "text" = "证人摸着门板，察觉歌声里没有灵性的震动，当场把你认作假冒者。追踪者循着争吵声撞开了门。", "effects" = [{ "stats" = { "生命" = -12, "沉溺" = 5, "失控负荷" = 65 }, "heat" = 8 }] }
 facts = [{ "tags" = ["表演", "伪装"], "cluster" = "tyrant-5-p4", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["暴君5：误解2"] }]
 
+[[events.choices]]
+text = "不施歌声，循铜铃辨步伐，扶证人从侧门撤"
+cost = {  }
+risk = "侧门外是否有人，你无从确认。"
+success = { "text" = "你按铜铃的节奏判断追踪者的步伐，带证人摸黑穿过后台。证言保住了，你们在侧巷里躲到天亮。", "effects" = [{ "stats" = { "疲劳" = 12 } }] }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 66 }
+failure = { "text" = "铜铃停了，追踪者已绕到侧门。你推开证人挨了一击，证言只带出一半。", "effects" = [{ "stats" = { "生命" = -14, "失控负荷" = 25 } }] }
+facts = [{ "tags" = ["观察", "守护"], "cluster" = "tyrant-5-p4", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = [] }]
+
 # 依据：作者《暴君途径能力》（2025-10-06）及本文件所引歌唱、电光传声、风之束缚正文：声音化作电光远距离传送，旋风束缚行动；海洋歌者守则依名称深意推导。河口查缉为匿名个案。
 [[events]]
 id = "tyrant-5-p5"
@@ -2540,6 +2821,15 @@ success = { "text" = "你保住了灵性，队长却按你的报告举起进攻�
 check = { "main" = "交涉", "sub" = "意志", "difficulty" = 41 }
 failure = { "text" = "队长看出你根本没有发声，夺回了旗。小队按兵不动，河口的号子照常响起，一条渡船中弹起火。", "effects" = [{ "stats" = { "沉溺" = 5, "失控负荷" = 70 }, "heat" = 6 }] }
 facts = [{ "tags" = ["欺骗"], "cluster" = "tyrant-5-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君5：误解1"] }]
+
+[[events.choices]]
+text = "不发声，压低身子带小队贴芦苇撤离"
+cost = {  }
+risk = "哨兵的灯就在对岸。"
+success = { "text" = "你按岸边的灯影判断哨兵的视线，带小队贴着芦苇退走。传令次序只记下一半，没有人暴露。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 57 }
+failure = { "text" = "一名队员踩断苇秆，哨兵举起了灯。你们在胡乱的枪声里退回岸后，有人带了伤。", "effects" = [{ "stats" = { "生命" = -12, "疲劳" = 7 } }] }
+facts = [{ "tags" = ["观察", "守护"], "cluster" = "tyrant-5-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = [] }]
 
 # 依据：作者《暴君途径能力》（2025-10-06）及本文件所引歌唱正文：歌声干扰灵体、使人恍惚或激起烦躁；海洋歌者守则依名称深意推导。礼拜室送别为匿名个案。
 [[events]]
@@ -2625,6 +2915,15 @@ check = { "main" = "意志", "sub" = "学识", "difficulty" = 59 }
 failure = { "text" = "洪峰提前冲下山腰，探查队被卷走，半神却借泥流脱身。你站在浑水边，没人敢再提撤离信号。", "effects" = [{ "stats" = { "生命" = -15, "沉溺" = 9, "人性" = -2, "失控负荷" = 180 }, "region_state" = { "供应" = -12 }, "heat" = 15 }] }
 facts = [{ "tags" = ["播撒灾祸", "违约"], "cluster" = "tyrant-4-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君4：误解1"] }]
 
+[[events.choices]]
+text = "不施灾祸，冒烟火上山腰带回探查队"
+cost = {  }
+risk = "火线在风里不断改向。"
+success = { "text" = "你冒着烟火上山腰，找到最后一支探查队带他们退下。林地还在烧，撤离信号终于能放心发出。", "effects" = [{ "stats" = { "生命" = -10, "疲劳" = 16 } }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 77 }
+failure = { "text" = "火线绕到你们身后，你背着伤员冲出浓烟。探查队折了一人，林地仍未隔离。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 80 } }] }
+facts = [{ "tags" = ["守护", "救援"], "cluster" = "tyrant-4-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = [] }]
+
 # 依据：作者《暴君途径能力》（2025-10-06）：龙卷风与海啸、连环闪电；灾难主祭守则依名称深意推导，主祭亲身承担祭仪代价。石场祭仪为匿名个案。
 [[events]]
 id = "tyrant-4-p5"
@@ -2666,6 +2965,15 @@ success = { "text" = "囚徒被留在中央承受余波，你以自己的名字�
 check = { "main" = "交涉", "sub" = "意志", "difficulty" = 57 }
 failure = { "text" = "囚徒在雷光里挣断绳索，扑倒在记录者脚边。众人看清了署名下的血是谁的，你的名字被划掉。", "effects" = [{ "stats" = { "沉溺" = 8, "人性" = -2, "失控负荷" = 150 }, "heat" = 12 }] }
 facts = [{ "tags" = ["献祭", "欺骗"], "cluster" = "tyrant-4-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君4：误解2"] }]
+
+[[events.choices]]
+text = "不借雷电，割血献祭，领同行凿毁石台"
+cost = {  }
+risk = "没有雷光，余波只能靠血肉去承受。"
+success = { "text" = "你在中央割开手掌，以血确认承担者，领同行一锤锤凿毁受侵的石台。署名真实，你的手臂已经麻木。", "effects" = [{ "stats" = { "生命" = -12, "疲劳" = 16, "失控负荷" = 40 } }] }
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 80 }
+failure = { "text" = "余波顺着你的血涌上来，你倒在石台边。同行把你拖出去，祭仪未成，石场仍须封锁。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 110 } }] }
+facts = [{ "tags" = ["献祭", "承受痛苦"], "cluster" = "tyrant-4-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君4：心得2"] }]
 
 # 依据：作者《暴君途径能力》（2025-10-06）：暴雨与洪水、披甲与水下视觉；灾难主祭守则依名称深意推导，主祭亲身承担祭仪代价。档案馆毁库为匿名个案。
 [[events]]
@@ -2709,6 +3017,15 @@ check = { "main" = "交涉", "sub" = "学识", "difficulty" = 61 }
 failure = { "text" = "守库人从值班室的气窗爬出，浑身湿透地指认了你。私档保住了，馆方却把你从协助者名单上划去。", "effects" = [{ "stats" = { "沉溺" = 9, "人性" = -2, "失控负荷" = 160 }, "heat" = 12 }] }
 facts = [{ "tags" = ["献祭", "欺骗"], "cluster" = "tyrant-4-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君4：误解2"] }]
 
+[[events.choices]]
+text = "不施洪水，放下私档，亲自下库背出守库人"
+cost = {  }
+risk = "抽屉里的呼声会缠住下库的人。"
+success = { "text" = "你踩着漫过脚踝的冷水下到库底，把守库人背出值班室。私档留在了最深处，淹毁等你喘过气再主持。", "effects" = [{ "stats" = { "生命" = -8, "疲劳" = 16 } }] }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 78 }
+failure = { "text" = "呼声缠住你的脚步，你背着守库人摔在台阶上。两人都爬了出来，你的灵体被呼声刮伤。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 90 } }] }
+facts = [{ "tags" = ["守护", "救援"], "cluster" = "tyrant-4-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = [] }]
+
 # 依据：作者《暴君途径能力》（2025-10-06）及本文件海王能力依据：海域主宰、大海之怒；海王守则依名称深意推导。两湾争界为匿名个案。
 [[events]]
 id = "tyrant-3-p4"
@@ -2750,6 +3067,15 @@ success = { "text" = "你默许一方带走被扣居民作为祭品，换来签�
 check = { "main" = "意志", "sub" = "交涉", "difficulty" = 64 }
 failure = { "text" = "受许的一方带走居民后仍不撤网，另一湾闻讯起事。你两头都没换来臣服，只落下一份献祭的罪名。", "effects" = [{ "stats" = { "沉溺" = 10, "人性" = -2, "失控负荷" = 180 }, "region_state" = { "秩序" = -10 }, "heat" = 18 }] }
 facts = [{ "tags" = ["献祭"], "cluster" = "tyrant-3-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君3：误解1"] }]
+
+[[events.choices]]
+text = "不施权柄，亲驶争界当面核对两份海图"
+cost = {  }
+risk = "两方的半神都盯着你的船。"
+success = { "text" = "你亲自驶过争界，按礁石与水深逐条核对两份海图，当众指出各自的改画处。两方撤网，运粮船先行。", "effects" = [{ "stats" = { "疲劳" = 16 } }] }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 80 }
+failure = { "text" = "两位半神都不认你的核对，网墙原样立着。你夹在扣船者之间，挨了一记冷枪。", "effects" = [{ "stats" = { "生命" = -22, "失控负荷" = 90 } }] }
+facts = [{ "tags" = ["守护", "履行神职"], "cluster" = "tyrant-3-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君3：心得2"] }]
 
 # 依据：作者《暴君途径能力》（2025-10-06）及本文件海王能力依据：海王之躯、大海之怒；海王守则依名称深意推导。岸镇求援为匿名个案。
 [[events]]
@@ -2835,6 +3161,15 @@ check = { "main" = "意志", "sub" = "察觉", "difficulty" = 63 }
 failure = { "text" = "你收下了祭品，半神却当众宣称这份献礼归他所有。渔镇从此向两位海主同时献祭。", "effects" = [{ "stats" = { "沉溺" = 12, "人性" = -3, "失控负荷" = 190 }, "region_state" = { "秩序" = -8 } }] }
 facts = [{ "tags" = ["献祭"], "cluster" = "tyrant-3-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君3：误解1"] }]
 
+[[events.choices]]
+text = "不施权柄，跃下礁石把被缚者拖上来"
+cost = {  }
+risk = "暗流正把人往深处拖。"
+success = { "text" = "你跃进暗流割开绳索，把外乡人拖回礁石，当众说出这片海不收活人。半神冷笑退走，镇民解下了祭台的绳。", "effects" = [{ "stats" = { "生命" = -8, "疲劳" = 14 } }] }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 82 }
+failure = { "text" = "暗流把你们一同卷向深处，你拼力浮起时外乡人已没了气。半神在祭台上看着你。", "effects" = [{ "stats" = { "生命" = -26, "失控负荷" = 100 } }] }
+facts = [{ "tags" = ["守护", "履行神职"], "cluster" = "tyrant-3-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暴君3：心得2"] }]
+
 # 依据：作者《暴君途径能力》（2025-10-06）：天灾降临可毁灭港口乃至岛屿；天灾守则依名称深意推导。无人岛交涉为匿名个案。
 [[events]]
 id = "tyrant-2-p4"
@@ -2877,6 +3212,15 @@ success = { "text" = "雷电打碎见证船的桅杆，各城使者被迫写下�
 check = { "main" = "意志", "sub" = "交涉", "difficulty" = 76 }
 failure = { "text" = "一名使者冒雷撑起第二面白旗，各城船只同时掉头。你的谎言在众目之下落空，灾害仍在空岛上咆哮。", "effects" = [{ "stats" = { "沉溺" = 12, "人性" = -2, "失控负荷" = 320 }, "heat" = 30 }] }
 facts = [{ "tags" = ["播撒灾祸", "欺骗"], "cluster" = "tyrant-2-p4", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["暴君2：误解1"] }]
+
+[[events.choices]]
+text = "不降雷灾，以身挡在见证船前当面交涉"
+cost = {  }
+risk = "对方认定你不会让谈判桌变成灾源。"
+success = { "text" = "你把身躯挡在见证船与天使之间，当面要回航线。对方只交还一部分，见证者记下你没有动用恐惧。", "effects" = [{ "stats" = { "疲劳" = 18 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 88 }
+failure = { "text" = "对方认定你不敢动手，交涉再无进展。你护着见证船退出时挨了一记试探。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 150 } }] }
+facts = [{ "tags" = ["威慑", "守护"], "cluster" = "tyrant-2-p4", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["暴君2：心得2"] }]
 
 # 依据：作者《暴君途径能力》（2025-10-06）：磁极牵引、恐惧之音；天灾守则依名称深意推导。铁雨收束为匿名个案。
 [[events]]
@@ -2921,6 +3265,15 @@ check = { "main" = "意志", "sub" = "学识", "difficulty" = 74 }
 failure = { "text" = "铁梁偏离你的牵引，先砸穿了避难所，才落进拒绝你的城区。两边的人都只记得天上掉下了铁。", "effects" = [{ "stats" = { "生命" = -20, "沉溺" = 14, "人性" = -3, "失控负荷" = 360 }, "region_state" = { "供应" = -15, "秩序" = -12 }, "heat" = 35 }] }
 facts = [{ "tags" = ["播撒灾祸", "违约"], "cluster" = "tyrant-2-p5", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["暴君2：误解2"] }]
 
+[[events.choices]]
+text = "放慢牵引，亲自逐街领避难者回到地窖"
+cost = {  }
+risk = "铁雨压在磁场上的分量越来越重。"
+success = { "text" = "你放慢牵引，亲自逐街领避难者退回地窖。铁雨落得更迟，残骸压得你喘不过气，街上再没人闯进落区。", "effects" = [{ "stats" = { "疲劳" = 18 } }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 88 }
+failure = { "text" = "一段铁梁趁你分神脱出磁场，砸进空街。你赶回压住其余残骸，两名避难者受了伤。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 170 } }] }
+facts = [{ "tags" = ["守护", "指挥"], "cluster" = "tyrant-2-p5", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = [] }]
+
 # 依据：作者《暴君途径能力》（2025-10-06）：天灾降临；神话生物外形见作者配方帖开头；天灾守则依名称深意推导。群岛止灾为匿名个案。
 [[events]]
 id = "tyrant-2-p6"
@@ -2964,6 +3317,15 @@ check = { "main" = "意志", "sub" = "交涉", "difficulty" = 78 }
 failure = { "text" = "测风船把神话生物远去的记录传遍群岛，假战报不攻自破。风暴还在，跪拜的人已开始散去。", "effects" = [{ "stats" = { "沉溺" = 14, "人性" = -2, "失控负荷" = 330 }, "heat" = 28 }] }
 facts = [{ "tags" = ["播撒灾祸", "欺骗"], "cluster" = "tyrant-2-p6", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["暴君2：误解1"] }]
 
+[[events.choices]]
+text = "不动灾力，当众拒绝颂词，命测风船出海搜寻"
+cost = {  }
+risk = "祭司们会说你辜负了海民的敬畏。"
+success = { "text" = "你当着众祭司撕掉颂词，命测风船立刻出海搜寻失散者。风暴仍待你收束，居民看见了你的决定。", "effects" = [{ "stats" = { "疲劳" = 16 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
+failure = { "text" = "祭司们跪着不肯离去，搜寻拖到了天明。两条失散的船没能等到救援。", "effects" = [{ "stats" = { "失控负荷" = 150 } }] }
+facts = [{ "tags" = ["威慑", "守护"], "cluster" = "tyrant-2-p6", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["暴君2：心得2"] }]
+
 # 依据：作者《暴君途径能力》（2025-10-06）：天罚对死亡、堕落、污秽领域尤其有效，雷神之鸣带来恐惧与震慑；雷神守则依名称深意推导。远海祭场为匿名个案。
 [[events]]
 id = "tyrant-1-p4"
@@ -3005,6 +3367,15 @@ success = { "text" = "你用裁决压下证据，把调查者交给祭场看守�
 check = { "main" = "交涉", "sub" = "意志", "difficulty" = 77 }
 failure = { "text" = "调查者在雷声里把罪证抄送各城，你的宣判盖不住纸页。供奉者的旗还在，你的威严却裂开一道缝。", "effects" = [{ "stats" = { "沉溺" = 15, "人性" = -3, "失控负荷" = 420 }, "heat" = 40 }] }
 facts = [{ "tags" = ["审判", "欺骗"], "cluster" = "tyrant-1-p4", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["暴君1：误解1"] }]
+
+[[events.choices]]
+text = "不施天罚，当众宣读罪证，判祭场有罪"
+cost = {  }
+risk = "海下的天使正在积聚反击。"
+success = { "text" = "你没有动用雷霆，只在岛岸前逐条宣读罪证，判祭场有罪。供奉者放下了旗，海下天使没有现身。", "effects" = [{ "stats" = { "疲劳" = 20 } }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 102 }
+failure = { "text" = "海下天使趁你宣判时发起反击，你受创退到见证船前。罪证已经宣读，祭场仍在。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 230 } }] }
+facts = [{ "tags" = ["威慑", "审判"], "cluster" = "tyrant-1-p4", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["暴君1：心得1"] }]
 
 # 依据：作者《暴君途径能力》（2025-10-06）：光之化身，愤怒之源强化可短暂接近真神层次，代价是放弃思考；雷神守则依名称深意推导。海峡追击为匿名个案。
 [[events]]
@@ -3089,6 +3460,15 @@ success = { "text" = "你按盟友拟好的文字宣判，颂扬重新响起。�
 check = { "main" = "交涉", "sub" = "意志", "difficulty" = 74 }
 failure = { "text" = "一名幸存者冲上台举起亲属的遗物，颂扬声当场断了。你的宣判没能落定，谎言却已经说出口。", "effects" = [{ "stats" = { "沉溺" = 15, "人性" = -3, "失控负荷" = 380 }, "heat" = 25 }] }
 facts = [{ "tags" = ["审判", "欺骗"], "cluster" = "tyrant-1-p6", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["暴君1：误解1"] }]
+
+[[events.choices]]
+text = "不施雷霆，逐页核对凯旋书补回死者姓名"
+cost = {  }
+risk = "书记官与盟友都在等雷声盖印。"
+success = { "text" = "你让庆典停下，亲自逐页核对凯旋书与幸存者的指证，补回一个个名字。祭器的摧毁推迟到明日。", "effects" = [{ "stats" = { "疲劳" = 20 } }] }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 98 }
+failure = { "text" = "盟友坚称底册已毁，你核对到深夜只补回几个名字。庆典照常举行。", "effects" = [{ "stats" = { "疲劳" = 12, "失控负荷" = 150 } }] }
+facts = [{ "tags" = ["审判", "确认自我"], "cluster" = "tyrant-1-p6", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = [] }]
 
 [[events]]
 id = "tyrant-9-a1-use"
