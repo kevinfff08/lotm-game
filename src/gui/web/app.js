@@ -330,7 +330,7 @@ function renderMain(data) {
           .join("")
       : '<p class="muted">这里暂时没有可做的事。</p>';
     center = `<div class="narrative panel scroll"><h3>${esc(data.entry)}</h3>
-        ${data.hint ? `<div class="hint">${esc(data.hint)}</div>` : ""}${notes || '<p class="muted">日子照常过去。</p>'}</div>
+${notes || '<p class="muted">日子照常过去。</p>'}</div>
       <div class="options panel scroll">${options}</div>`;
   }
 

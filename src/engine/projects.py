@@ -20,7 +20,6 @@ PAUSED = "暂停"
 PENDING = "待裁决"
 SUCCEEDED = "成功"
 FAILED = "失败"
-ABANDONED = "已放弃"
 
 
 @dataclass(slots=True)
@@ -29,7 +28,6 @@ class ProjectDay:
 
     notes: list[str] = field(default_factory=list)
     event: str | None = None
-    finished: bool = False
 
 
 class ProjectRunner:
@@ -67,7 +65,7 @@ class ProjectRunner:
         progress = run.character.projects.get(project_id)
         if progress is None:
             return ["尚未发现这个项目"]
-        if progress.status in (SUCCEEDED, FAILED, ABANDONED) and not (
+        if progress.status in (SUCCEEDED, FAILED) and not (
             self.can_repeat(project_id)
             and (progress.status != SUCCEEDED or self.repeats_after_success(project_id))
         ):
@@ -118,7 +116,6 @@ class ProjectRunner:
             result.event = stage.event
             return result
         result.notes += self.conclude(run, project_id)
-        result.finished = run.character.active_project is None
         return result
 
     def conclude(self, run: RunState, project_id: str) -> list[str]:
@@ -161,15 +158,6 @@ class ProjectRunner:
             return [f"阶段「{stage.name}」完成", *notes]
         return [*notes, *self._finish(run, template, progress)]
 
-    def abandon(self, run: RunState, project_id: str) -> None:
-        """放弃项目；已发生的事实保留。"""
-        progress = run.character.projects[project_id]
-        progress.status = ABANDONED
-        if self.can_repeat(project_id):
-            self._restart(progress)
-        if run.character.active_project == project_id:
-            run.character.active_project = None
-
     def can_repeat(self, project_id: str) -> bool:
         """项目在放弃或失败后能否重新开始。"""
         return self._content.projects[project_id].repeatable
@@ -178,12 +166,6 @@ class ProjectRunner:
         """项目成功后能否再次进行：只有材料搜寻会再次需要，仪式等成果不重复领取。"""
         template = self._content.projects[project_id]
         return template.repeatable and template.category is ProjectCategory.MATERIAL
-
-    def discover(self, run: RunState, project_id: str) -> None:
-        """登记一个已发现的项目。"""
-        run.character.projects.setdefault(
-            project_id, ProjectProgress(status=DISCOVERED)
-        )
 
     def _finish(
         self, run: RunState, template: ProjectTemplate, progress: ProjectProgress
@@ -215,7 +197,6 @@ class ProjectRunner:
             progress.status = PAUSED
             result.notes.append(note)
         run.character.active_project = None
-        result.finished = True
 
     @staticmethod
     def _restart(progress: ProjectProgress) -> None:

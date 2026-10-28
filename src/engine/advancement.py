@@ -39,7 +39,6 @@ class AdvanceOutcome:
     """一次服药的结果。"""
 
     success: bool
-    rescued: bool = False
     died: bool = False
     roll: int = 0
     notes: list[str] = field(default_factory=list)
@@ -278,7 +277,6 @@ class AdvancementSystem:
             self._control.resolve_crisis(run)
             return AdvanceOutcome(
                 success=False,
-                rescued=True,
                 roll=roll,
                 notes=["你被及时剥离了失控的特性"],
             )

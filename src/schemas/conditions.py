@@ -17,7 +17,6 @@ class Condition:
     stats_min: dict[Stat, int] = field(default_factory=dict)
     stats_max: dict[Stat, int] = field(default_factory=dict)
     attributes_min: dict[Attribute, int] = field(default_factory=dict)
-    beyonder: bool | None = None
     pathways: tuple[str, ...] = ()
     sequence_at_most: int | None = None
     sequence_at_least: int | None = None

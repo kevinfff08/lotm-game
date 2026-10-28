@@ -10,7 +10,7 @@ from engine.genesis import LifeFactory, LifeSetup
 from foundation.typed_toml import TypedTomlReader
 from schemas.causality import LoopSpec, SealSpec
 from schemas.character import LifeStatus
-from schemas.character_parts import Absorbed, BoonContract
+from schemas.character_parts import BoonContract
 from schemas.config import GameConfig
 from schemas.effects import Effect
 from schemas.events import Check
@@ -45,10 +45,9 @@ def _run(engine: Engine) -> RunState:
         location="tingen",
         age=24,
         allocation={a: 6 for a in Attribute},
+        pathway="seer",
     )
     run = LifeFactory(engine).create(setup)
-    run.character.pathway, run.character.sequence = "seer", 9
-    run.character.absorbed.append(Absorbed("seer", 9))
     return run
 
 

@@ -6,7 +6,6 @@ from schemas.config_ui import UiConfig
 STAGE_ECHO = 1
 STAGE_EROSION = 2
 STAGE_RIFT = 3
-STAGE_CRITICAL = 4
 PERCENT = 100
 
 

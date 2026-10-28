@@ -82,10 +82,6 @@ class ConditionEvaluator:
 
     def _identity_failures(self, condition: Condition, run: RunState) -> Iterator[str]:
         character = run.character
-        if condition.beyonder is not None and condition.beyonder != (
-            character.sequence is not None
-        ):
-            yield "需要非凡者" if condition.beyonder else "需要仍是凡人"
         if condition.pathways and character.pathway not in condition.pathways:
             names = "、".join(
                 self._content.pathways[p].name for p in condition.pathways

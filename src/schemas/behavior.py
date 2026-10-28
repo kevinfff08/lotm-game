@@ -15,7 +15,6 @@ class Position(enum.StrEnum):
 class FactResult(enum.StrEnum):
     """行为事实的结果。"""
 
-    PENDING = "未定"
     SUCCESS = "成功"
     FAILURE = "失败"
     NEUTRAL = "中性"

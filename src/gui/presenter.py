@@ -208,7 +208,7 @@ class Presenter:
             location=str(form.get("city", "")),
             age=int(age) if age.isdigit() else 0,
             allocation=points,
-            pathway=str(pathway) if pathway else None,
+            pathway=str(pathway) if pathway else "",
             commitment=str(form.get("commitment", "")),
             perks=tuple(str(p) for p in perks) if isinstance(perks, list) else (),
             seed=secrets.randbits(SEED_BITS),
@@ -216,8 +216,6 @@ class Presenter:
         )
         factory = LifeFactory(self.engine)
         problems = factory.problems(setup)
-        if setup.pathway is None:
-            problems.append("请选择途径")
         if problems:
             return {"ok": False, "problems": problems}
         self.session = GameSession(self.engine, factory.create(setup))
@@ -268,7 +266,6 @@ class Presenter:
             "event": self._event(),
             "options": self._options(),
             "notes": self._narrative(self.last),
-            "hint": self._hint(),
         }
 
     def select_entry(self, entry: str) -> View:
@@ -287,12 +284,15 @@ class Presenter:
         c = run.character
         place = engine.content.locations[c.location].name
         age = engine.calendar.full_years(c.birth_day, run.world.day)
-        identity, color = "凡人", ""
         if c.pathway is not None and c.sequence is not None:
             pathway = engine.content.pathways[c.pathway]
             sequence = engine.content.sequence(c.pathway, c.sequence).name
             identity = f"{pathway.name}·{sequence}（序列{c.sequence}）"
             color = pathway.color
+        else:
+            identity = engine.endings.peak(c)
+            boon = engine.content.pathways.get(c.focus or "")
+            color = boon.color if boon is not None else ""
         return {
             "date": engine.calendar.text(run.world.day),
             "place": place,
@@ -405,12 +405,6 @@ class Presenter:
             }
             for index, option in enumerate(self._entry_options())
         ]
-
-    def _hint(self) -> str:
-        session = self._live()
-        if self.entry is Entry.PATHWAY and session.run.character.sequence is None:
-            return self.config.guide.mortal_hint.strip()
-        return ""
 
     def act(self, index: int, days: int) -> View:
         """执行当前入口的第 index 个行动；服药与复盘先返回确认或选择。"""
@@ -573,9 +567,7 @@ class Presenter:
             if p.unlock_flag in run.character.flags
         }
         c = run.character
-        peak = "凡人"
-        if c.pathway and c.sequence is not None:
-            peak = engine.content.sequence(c.pathway, c.sequence).name
+        peak = engine.endings.peak(c)
         record = LifeRecord(c.name, ending.name, epitaph, peak, run.practice_run)
         self.store.record_life(run, record, unlocked, engine.codex.collect(run))
         self.store.clear_save()

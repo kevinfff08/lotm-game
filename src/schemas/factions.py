@@ -14,7 +14,6 @@ class FactionKind(enum.StrEnum):
     STATE = "官方"
     SECRET = "秘密组织"
     FAMILY = "家族"
-    NETWORK = "网络"
     OUTER = "外神信徒"
 
 
@@ -27,7 +26,6 @@ class ServiceKind(enum.StrEnum):
     SANCTUARY = "宗教庇护"
     PURIFICATION = "净化"
     APPRAISAL = "鉴定"
-    LOAN = "借款"
     TRAINING = "训练"
 
 

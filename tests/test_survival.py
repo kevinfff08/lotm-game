@@ -9,10 +9,11 @@ from engine.assembly import Engine
 from engine.catalog import ActionId
 from engine.daycycle import DEATH_INJURY, DayContext
 from engine.genesis import LifeFactory, LifeSetup
+from engine.projects import DISCOVERED
 from engine.session import GameSession, Phase
 from foundation.typed_toml import TypedTomlReader
 from schemas.character import LifeStatus
-from schemas.character_parts import Absorbed, Potion
+from schemas.character_parts import Potion, ProjectProgress
 from schemas.config import GameConfig
 from schemas.effects import Effect
 from schemas.projects import ProjectCategory, ProjectTemplate, Stage
@@ -38,19 +39,16 @@ def _engine(revivals: int = REVIVALS) -> Engine:
     return Engine.build(ContentLibrary([bundle]), config)
 
 
-def _run(engine: Engine, beyonder: bool = True) -> RunState:
+def _run(engine: Engine) -> RunState:
     setup = LifeSetup(
         name="艾琳",
         background="clerk",
         location="tingen",
         age=24,
         allocation={a: 6 for a in Attribute},
+        pathway="seer",
     )
-    run = LifeFactory(engine).create(setup)
-    if beyonder:
-        run.character.pathway, run.character.sequence = "seer", 9
-        run.character.absorbed.append(Absorbed("seer", 9))
-    return run
+    return LifeFactory(engine).create(setup)
 
 
 def test_ability_extends_lifespan_to_stated_age() -> None:
@@ -59,8 +57,6 @@ def test_ability_extends_lifespan_to_stated_age() -> None:
     birth = run.character.birth_day
     expected = engine.calendar.add_years(birth, LONG_LIFE)
     assert engine.days.lifespan_day(run.character) == expected
-    mortal = _run(engine, beyonder=False)
-    assert engine.days.lifespan_day(mortal.character) == mortal.character.lifespan_day
 
 
 def test_revival_is_limited_by_count() -> None:
@@ -97,7 +93,7 @@ def test_detached_stage_pauses_personal_days_and_lifespan() -> None:
     run = _run(engine)
     run.character.cash = 0
     before = engine.days.lifespan_day(run.character)
-    engine.projects.discover(run, "seal")
+    run.character.projects["seal"] = ProjectProgress(status=DISCOVERED)
     assert not engine.projects.begin(run, "seal")
     life = run.character.life
     engine.days.settle(run, DayContext())

@@ -18,7 +18,7 @@ class LifeSetup:
     location: str
     age: int
     allocation: dict[Attribute, int]
-    pathway: str | None = None
+    pathway: str = ""
     commitment: str = ""
     perks: tuple[str, ...] = ()
     seed: int = 0
@@ -55,7 +55,9 @@ class LifeFactory:
             v < 0 or v > start.attribute_bonus_max for v in setup.allocation.values()
         ):
             problems.append(f"单项最多追加{start.attribute_bonus_max}点")
-        if setup.pathway is not None and setup.pathway not in content.pathways:
+        if not setup.pathway:
+            problems.append("请选择途径")
+        elif setup.pathway not in content.pathways:
             problems.append("途径不存在")
         cost = sum(content.perks[p].cost for p in setup.perks if p in content.perks)
         if any(p not in content.perks for p in setup.perks):
@@ -116,13 +118,11 @@ class LifeFactory:
             for effect in content.perks[perk].effects:
                 engine.effects.apply(effect, run)
         # 开局即非凡者：标准途径为刚服下序列九魔药，外神体系为刚接受第一层恩赐
-        notes: list[str] = []
-        if setup.pathway is not None:
-            if content.pathways[setup.pathway].kind is PathwayKind.BOON:
-                notes = engine.boons.initiate(run, setup.pathway)
-            else:
-                notes = engine.advancement.initiate(run, setup.pathway)
-            run.character.spirituality = engine.derived.spirit_max(run.character)
+        if content.pathways[setup.pathway].kind is PathwayKind.BOON:
+            notes = engine.boons.initiate(run, setup.pathway)
+        else:
+            notes = engine.advancement.initiate(run, setup.pathway)
+        run.character.spirituality = engine.derived.spirit_max(run.character)
         run.log.append(
             LogEntry(
                 day=start, text=f"{calendar.text(start)}，你在{location.name}醒来。"

@@ -180,10 +180,6 @@ class GameSession:
             raise ValueError("你不在交易中")
         return self._engine.market.sell(self._run, material_id)
 
-    def set_goal(self, goal: str | None) -> None:
-        """固定一个近期目标（不耗时）。"""
-        self._run.character.goal = goal
-
     def _plan_days(self, option: ActionOption, days: int) -> int:
         if option.action is ActionId.TRAVEL and option.target is not None:
             for destination in self._engine.travel.destinations(self._run):

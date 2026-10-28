@@ -156,7 +156,3 @@ class ControlSystem:
         character.flags.add(WEAKNESS_FLAG)
         character.cooldowns[WEAKNESS_FLAG] = run.world.day + self._cfg.weakness_days
         return True
-
-    def stage_name(self, character: CharacterState) -> str:
-        """当前失控阶段名称。"""
-        return self._derived.control_stage_name(character)

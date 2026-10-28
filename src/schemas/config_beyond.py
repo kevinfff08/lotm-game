@@ -47,7 +47,6 @@ class AscensionConfig:
     order_risk_by_count: tuple[int, ...]
     fused_will_divisor: int
     inherit_extra: int
-    rescue_life_divisor: int
     apotheosis_credential: str
     divine_credential: str
     rank_credentials: dict[str, str]

@@ -25,10 +25,6 @@ class RandomSource:
         """返回闭区间 [low, high] 内的均匀随机整数。"""
         return self._random.randint(low, high)
 
-    def unit(self) -> float:
-        """返回 [0, 1) 内的均匀随机数。"""
-        return self._random.random()
-
     def pick[T](self, items: Sequence[T]) -> T:
         """从非空序列中均匀取一个元素。"""
         if not items:

@@ -11,7 +11,6 @@ from schemas.stats import Attribute
 class EndingCategory(enum.StrEnum):
     """主结局分类（设计第十篇）。"""
 
-    MORTAL_OLD_AGE = "凡人终老"
     BEYONDER_OLD_AGE = "非凡终老"
     ACCIDENT = "意外与疾病"
     KILLED = "被杀与牺牲"

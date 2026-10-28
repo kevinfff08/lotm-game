@@ -21,15 +21,6 @@ class PaletteConfig:
 
 
 @dataclass(frozen=True, slots=True)
-class MotionConfig:
-    """文字动效参数（毫秒）。"""
-
-    typewriter_char_ms: int
-    typewriter_max_ms: int
-    highlight_ms: int
-
-
-@dataclass(frozen=True, slots=True)
 class DistortionConfig:
     """失控时叙述层异化的参数。"""
 
@@ -48,10 +39,9 @@ class GuideSection:
 
 @dataclass(frozen=True, slots=True)
 class GuideConfig:
-    """新手说明：开篇、凡人提示与分节帮助。"""
+    """新手说明：开篇与分节帮助。"""
 
     intro: str
-    mortal_hint: str
     sections: tuple[GuideSection, ...]
 
 
@@ -60,7 +50,6 @@ class UiConfig:
     """全部界面配置。"""
 
     palette: PaletteConfig
-    motion: MotionConfig
     distortion: DistortionConfig
     guide: GuideConfig
     title: str

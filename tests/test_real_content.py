@@ -28,7 +28,8 @@ def test_real_content_loads_and_every_start_is_playable() -> None:
     factory = LifeFactory(engine)
     starts = [loc for loc in engine.content.locations.values() if loc.starting]
     assert starts and engine.content.backgrounds
-    for background in engine.content.backgrounds:
+    pathways = list(engine.content.pathways)
+    for index, background in enumerate(engine.content.backgrounds):
         for location in starts:
             setup = LifeSetup(
                 name="试炼者",
@@ -36,6 +37,7 @@ def test_real_content_loads_and_every_start_is_playable() -> None:
                 location=location.id,
                 age=engine.config.start.age_min,
                 allocation={a: 6 for a in Attribute},
+                pathway=pathways[index % len(pathways)],
             )
             assert factory.problems(setup) == []
             session = GameSession(engine, factory.create(setup))
