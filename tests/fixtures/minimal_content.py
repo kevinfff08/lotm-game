@@ -54,7 +54,7 @@ def _sequence(number: int) -> Sequence:
     )
     rules = () if number == 0 else (rule, guard)
     practices = (
-        () if number == 0 else tuple(f"{PATHWAY}-{number}-p{i}" for i in (1, 2, 3))
+        () if number == 0 else tuple(f"{PATHWAY}-{number}-p{i}" for i in range(1, 7))
     )
     ability = Ability(
         id=f"a{number}",
@@ -129,7 +129,7 @@ def build() -> ContentBundle:
         )
         for n in range(9, -1, -1)
     )
-    practices = tuple(_practice(n, i) for n in range(9, 0, -1) for i in (1, 2, 3))
+    practices = tuple(_practice(n, i) for n in range(9, 0, -1) for i in range(1, 7))
     return ContentBundle(
         tags=(
             BehaviorTag(name="占卜", definition="施行占卜"),
