@@ -1,0 +1,408 @@
+# 势力事件：人物与场景采用不具名处境；组织、地点、信仰与传承以 world/factions.toml 为准。
+# 依据：.audit/audit_report_world.md 第1节，design/08、09、11、13；本文不增加具名人物、封印物或固定总部。
+# 配方 knowledge 的“已知”表示找到渠道；现有目录按组织兑换交付。缺少目录的序列九渠道补为危险委托的实物报酬。
+# 实物报酬先结算本次危险委托贡献30，再即时扣配方贡献10或主材贡献30，避免先消费过往贡献造成不足额兑付。
+# 序列九主材差额12480便士，等于当前黑市价62400的20%；不发放旧共享辅材，也不抄写范围外配方中的用量。
+# 履职凭据与 configs/default.toml 的 duty_credential_format 及 world/factions.toml 的 rank_titles 一致。
+# 入会后的身份、正式晋升、资源兑换与退出分别使用现有组织操作；departure 是退出操作之后的善后，非退出效果。
+# 背叛使用既有敌对旗标关闭本文件的合作事件；受追索者可交涉、负伤脱身或冒致命风险反击。
+# 原著未载：各一般人物的个案、临时住处、考验形式和具体内部任命；这里描述当次行动，不设固定编制或专属物品。
+# 原著未载：各势力完整高阶库存；本文件提供行动和实际目录入口，不承诺空缺库存。
+# 时代依据：神战及战神陨落见第一部第1268—1269章；年表索引 https://lordofthemysteries.fandom.com/wiki/Timeline 记1351年秋。
+# 原著未载：神战与家族诅咒解除的确切月日；1352-01-01是战后已知状态的年界，1353-01-01是1352年事件完成后的年界，均非断言发生日。
+# 亚伯拉罕诅咒见第一部第1294、1353章；仅在1351年底前写仍受诅咒，1352年只抽取无诅咒前提的家族事务，1353年后写已解除。
+# 战神教会普通守卫事务不声称巴德海尔仍在位；1352年起增加战后处境，教会的战后完整编制原著未载。
+# 烈阳组常规任务放在特里尔；科尔杜1358-04-09毁灭后的状态另写灾后调查。
+# 愚者教会与研究会在1352年相关发展完成后的1353-01-01开放；研究会确切成立月日原著未载，见第二部第48章。
+# 愚人节按已确认聚会日期1357-04-01开放，洛基创建与天尊信仰依世界审核索引；外部接触不发放研究会或派系成员身份。
+# 原著未载：塔罗会任意玩家的入会资格；移除旧纸角伏笔，不改变塔罗会的原著席位和聚会。
+
+[[events]]
+id = "evt-factions-iron-cross-intro"
+title = "特里尔的退役军官"
+text = "退役军官在酒馆听你讲完一场街头冲突，忽然要你指出双方谁真正控制了出口。他招募的队伍重视军团与配合，声称能教你猎人的本领。"
+category = "关系"
+locations = ["trier"]
+condition = { "none_of" = [{ "faction" = "faction-iron-cross", "faction_rank_min" = 1 }], "flags_none" = ["势务：iron-cross：敌对", "势务：iron-cross：已引荐"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "重访现场，解释双方的进退"
+facts = [{ "tags" = ["调查"], "cluster" = "重访现场，解释双方的进退", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你的判断经得起追问，他给出一次试训的机会。", "effects" = [{ "faction_trust" = { "faction-iron-cross" = 10 }, "contribution" = { "faction-iron-cross" = 10 }, "set_flags" = ["势务：iron-cross：已引荐"] }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+failure = { "text" = "冲突中的人认出你在打听，拳头先于回答落下。", "effects" = [{ "stats" = { "生命" = -4 }, "heat" = 0 }] }
+risk = "冲突里吃亏的那一方还在附近转悠"
+
+[[events.choices]]
+text = "购买训练用具，参加军官安排的试跑"
+facts = [{ "tags" = ["协商"], "cluster" = "购买训练用具，参加军官安排的试跑", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "你带回沿路观察的敌情，他邀你参加铁血十字会的考验。", "effects" = [{ "faction_trust" = { "faction-iron-cross" = 10 }, "contribution" = { "faction-iron-cross" = 10 }, "set_flags" = ["势务：iron-cross：已引荐"] }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 45 }
+failure = { "text" = "试跑途中有人故意尾随，疑惧让你连续几夜惊醒。", "effects" = [{ "stats" = { "失控负荷" = 6 } }] }
+risk = "试跑路线上总有同一个人与你擦肩"
+
+[[events.choices]]
+text = "把酒钱付清，回绝秘密军旅的邀约"
+facts = [{ "tags" = ["保守秘密"], "cluster" = "把酒钱付清，回绝秘密军旅的邀约", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你绕路离开酒馆，猎人传承的许诺随门关上。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-iron-cross" = -2 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-iron-cross-verify"
+title = "队形里的缺口"
+text = "试训没有观众，只有巷道里的伏兵和需要护送的同伴。退役军官说走出这条街的人才有资格谈军团，你听见屋顶有人上弦。"
+category = "关系"
+locations = ["trier"]
+condition = { "flags_all" = ["势务：iron-cross：已引荐"], "flags_none" = ["势务：iron-cross：敌对"], "none_of" = [{ "faction" = "faction-iron-cross", "faction_rank_min" = 1 }] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "识别伏击位置，配合同伴突围"
+facts = [{ "tags" = ["谋划", "守护"], "cluster" = "识别伏击位置，配合同伴突围", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "你们在号令中互相掩护，铁血十字会接纳你，猎人资料列入可求取的资源。", "effects" = [{ "join_faction" = "faction-iron-cross", "faction_trust" = { "faction-iron-cross" = 20 }, "contribution" = { "faction-iron-cross" = 10 }, "set_flags" = ["势务：iron-cross：已核验"], "knowledge" = { "red-priest-9" = "已知" }, "clear_flags" = ["势务：iron-cross：离开善后"] }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 45 }
+failure = { "text" = "你错认了撤退信号，木矢重重击中胸口。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 5 }, "faction_trust" = { "faction-iron-cross" = -5 }, "clear_flags" = ["势务：iron-cross：已引荐"] }] }
+risk = "屋顶传来拉弦声，巷口堆着可藏人的木箱"
+
+[[events.choices]]
+text = "自备烟障与绳具，从侧巷抢出通路"
+facts = [{ "tags" = ["谋划", "守护"], "cluster" = "自备烟障与绳具，从侧巷抢出通路", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 240 }
+success = { "text" = "你为队伍打开了第二条路，军官允许你留下接受训练。", "effects" = [{ "join_faction" = "faction-iron-cross", "faction_trust" = { "faction-iron-cross" = 20 }, "contribution" = { "faction-iron-cross" = 10 }, "set_flags" = ["势务：iron-cross：已核验"], "knowledge" = { "red-priest-9" = "已知" }, "clear_flags" = ["势务：iron-cross：离开善后"] }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 55 }
+failure = { "text" = "侧巷还有伏兵，你被掀翻后在石地上拖出一长串血迹。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 3 }, "faction_trust" = { "faction-iron-cross" = -5 }, "clear_flags" = ["势务：iron-cross：已引荐"] }] }
+risk = "侧巷两头都太安静了"
+
+[[events.choices]]
+text = "放下训练武器，退出这次试训"
+facts = [{ "tags" = ["克制欲望"], "cluster" = "放下训练武器，退出这次试训", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "同伴继续前进，你独自走回街头，错过了组织的接纳。", "effects" = [{ "clear_flags" = ["势务：iron-cross：已引荐"], "stats" = { "疲劳" = 6 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-iron-cross-commission-1"
+title = "行军账少的那一页"
+text = "一笔军需款失踪，押运者互相指责。军官要你查清是谁动了手，一名士兵却提出把最软弱的人打到认罪就能结案。"
+category = "机遇"
+locations = ["trier"]
+condition = { "faction" = "faction-iron-cross", "faction_rank_min" = 1, "flags_none" = ["势务：iron-cross：敌对"] }
+weight = 18
+cooldown_days = 10
+max_times = 0
+
+[[events.choices]]
+text = "沿采购与搬运经过查找藏款处"
+facts = [{ "tags" = ["调查", "推理"], "cluster" = "沿采购与搬运经过查找藏款处", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 24 }
+success = { "text" = "你在故意绕远的路线上找到藏款，真正的窃贼失去狡辩余地。", "effects" = [{ "contribution" = { "faction-iron-cross" = 10 }, "faction_trust" = { "faction-iron-cross" = 5 }, "stats" = { "现金" = 240 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 35 }
+failure = { "text" = "窃贼发现你接近，用棍棒打伤你后逃走。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2 }, "faction_trust" = { "faction-iron-cross" = -5 } }] }
+risk = "押运者里有人的靴子沾着别处的泥"
+
+[[events.choices]]
+text = "深入藏款者的住处，抓住同伙"
+facts = [{ "tags" = ["探索", "布置陷阱"], "cluster" = "深入藏款者的住处，抓住同伙", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "你趁同伙分钱时将其堵住，为军团找回额外失物。", "effects" = [{ "contribution" = { "faction-iron-cross" = 30 }, "faction_trust" = { "faction-iron-cross" = 10 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 50 }
+failure = { "text" = "住处布着伏击，你被铁丝绊倒，伤口灼痛得难以集中精神。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-iron-cross" = -5 }, "pollution" = {  } }] }
+risk = "藏款者的门口拉着一根几乎看不见的细线"
+
+[[events.choices]]
+text = "暴力逼最软弱的士兵认罪，私分剩款"
+facts = [{ "tags" = ["威慑", "欺骗"], "cluster" = "暴力逼最软弱的士兵认罪，私分剩款", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你迅速交出一个认罪者，也多拿一份钱，队伍从此有人见你就发抖。", "effects" = [{ "faction_trust" = { "faction-iron-cross" = -10 }, "stats" = { "现金" = 480, "失控负荷" = 6, "沉溺" = 4, "人性" = -2 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 30 }
+failure = { "text" = "被逼者反击刺伤你，真正的窃贼借机揭露分款经过。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2, "沉溺" = 5 }, "faction_trust" = { "faction-iron-cross" = -5 }, "heat" = 15 }] }
+risk = "那个软弱的士兵怀里藏着一把小刀"
+
+[[events]]
+id = "evt-factions-iron-cross-commission-2"
+title = "转动的标靶"
+text = "训练场上的标靶忽然转向队伍背后。教官早已把演练变成实战，一支受雇的袭击队正从围墙外逼近。"
+category = "机遇"
+locations = ["trier"]
+condition = { "faction" = "faction-iron-cross", "faction_rank_min" = 1, "flags_none" = ["势务：iron-cross：敌对"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "按队形换位，掩护受惊的新兵"
+facts = [{ "tags" = ["指挥", "守护"], "cluster" = "按队形换位，掩护受惊的新兵", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 48 }
+success = { "text" = "标靶暴露的死角被你补上，新兵在你的掩护下顶住了第一波袭击。", "effects" = [{ "contribution" = { "faction-iron-cross" = 30 }, "faction_trust" = { "faction-iron-cross" = 5 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 45 }
+failure = { "text" = "你下令慢了半拍，自己与新兵一起被击倒。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-iron-cross" = -5 } }] }
+risk = "新兵的手在抖，队形已经开始散乱"
+
+[[events.choices]]
+text = "翻出围墙，反包抄控制标靶的人"
+facts = [{ "tags" = ["狩猎", "探索"], "cluster" = "翻出围墙，反包抄控制标靶的人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+success = { "text" = "你夺下侧翼位置，逼袭击队提前撤走，军官记住了这次进攻。", "effects" = [{ "contribution" = { "faction-iron-cross" = 30 }, "faction_trust" = { "faction-iron-cross" = 10 }, "stats" = { "现金" = 1440, "灵性" = -6 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "围墙外是连环埋伏，你负伤突围，耳边仍是嘲笑般的号令。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-iron-cross" = -5 }, "pollution" = {  } }] }
+risk = "围墙外的脚步声比袭击队人数多"
+
+[[events.choices]]
+text = "让新兵顶住正面，自己抢走演练赏金"
+facts = [{ "tags" = ["欺骗", "利用漏洞"], "cluster" = "让新兵顶住正面，自己抢走演练赏金", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你抢先占据领奖位置，赏金进了口袋，替你挨打的人却无法站直。", "effects" = [{ "faction_trust" = { "faction-iron-cross" = -10 }, "stats" = { "现金" = 1440, "失控负荷" = 7, "沉溺" = 5, "人性" = -2 }, "heat" = 12 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 40 }
+failure = { "text" = "新兵当面揭穿你的指令，袭击者也趁乱补上一击。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4, "沉溺" = 5 }, "faction_trust" = { "faction-iron-cross" = -5 }, "heat" = 18 }] }
+risk = "新兵都在看你下一道命令"
+
+[[events]]
+id = "evt-factions-iron-cross-commission-3"
+title = "最后一节车厢"
+text = "运输车在追兵逼近前脱轨，最后一节里既有伤员，也有值钱的武器。军官催你决定，车轮下已经闻得到烧焦的气味。"
+category = "危险"
+locations = ["trier"]
+condition = { "faction" = "faction-iron-cross", "faction_rank_min" = 1, "flags_none" = ["势务：iron-cross：敌对"] }
+weight = 18
+cooldown_days = 35
+max_times = 0
+
+[[events.choices]]
+text = "先把伤员抬走，再封住追兵的路"
+facts = [{ "tags" = ["救援", "守护"], "cluster" = "先把伤员抬走，再封住追兵的路", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 72 }
+success = { "text" = "伤员全数撤出，武器留在燃烧的车厢里，你换来士兵的信任。", "effects" = [{ "contribution" = { "faction-iron-cross" = 30 }, "faction_trust" = { "faction-iron-cross" = 5 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "抬人时车厢塌下，你被压伤，仍有人困在火里。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-iron-cross" = -5 } }] }
+risk = "车厢顶棚吱嘎作响，随时可能塌下"
+
+[[events.choices]]
+text = "冲进车厢深处，连伤员与武器一起抢出"
+facts = [{ "tags" = ["救援", "承受痛苦"], "cluster" = "冲进车厢深处，连伤员与武器一起抢出", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 9 }
+success = { "text" = "你撑开变形车门，把枪箱推给同伴，背着最后一名伤员跳离火焰。", "effects" = [{ "contribution" = { "faction-iron-cross" = 30 }, "faction_trust" = { "faction-iron-cross" = 10 }, "stats" = { "现金" = 2400, "灵性" = -9 } }] }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 75 }
+failure = { "text" = "火药骤然爆开，你拖着烧伤爬出，队友的声音被轰鸣吞没。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 12 }, "faction_trust" = { "faction-iron-cross" = -5 }, "pollution" = { "战火惊惧" = 3 } }] }
+risk = "车厢深处的枪箱旁漏着火药"
+
+[[events.choices]]
+text = "撬开值钱货箱逃走，把伤员留给追兵"
+facts = [{ "tags" = ["窃取", "违约"], "cluster" = "撬开值钱货箱逃走，把伤员留给追兵", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "黑市给了你丰厚价钱，军团里再没人愿把背后交给你。", "effects" = [{ "faction_trust" = { "faction-iron-cross" = -10 }, "stats" = { "现金" = 2400, "失控负荷" = 8, "沉溺" = 6, "人性" = -2 }, "heat" = 14 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 55 }
+failure = { "text" = "追兵在货箱边追上你，刺刀伤与赃物一道留下。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6, "沉溺" = 5 }, "faction_trust" = { "faction-iron-cross" = -5 }, "heat" = 21 }] }
+risk = "追兵的马蹄声已经清晰可闻"
+
+[[events]]
+id = "evt-factions-iron-cross-commission-4"
+title = "尚未开战的伤亡"
+text = "几个训练队收到不同的集结令，一张提前写好的伤亡估算落在你手里。你要查清谁准备让一支队伍成为诱饵。"
+category = "危险"
+locations = ["trier"]
+condition = { "faction" = "faction-iron-cross", "faction_rank_min" = 1, "flags_none" = ["势务：iron-cross：敌对"] }
+weight = 18
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "联络各队核对命令，调整合围时机"
+facts = [{ "tags" = ["谋划", "指挥"], "cluster" = "联络各队核对命令，调整合围时机", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "cash" = 96 }
+requires = { "sequence_at_most" = 6 }
+success = { "text" = "你拆穿了冒名命令，军团改由同一方向推进，保住了被抛弃的侧翼。", "effects" = [{ "contribution" = { "faction-iron-cross" = 100 }, "faction_trust" = { "faction-iron-cross" = 5 }, "stats" = { "现金" = 3600 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "联络过慢让诱饵队先被打散，你在接应中被击伤。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-iron-cross" = -5 } }] }
+risk = "几份集结令的笔迹各不相同"
+
+[[events.choices]]
+text = "带队抢占指挥位置，逼幕后者露面"
+facts = [{ "tags" = ["征服", "狩猎"], "cluster" = "带队抢占指挥位置，逼幕后者露面", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 12 }
+success = { "text" = "你夺下对方发令之处，将其阴谋和藏款一起带回军团。", "effects" = [{ "contribution" = { "faction-iron-cross" = 100 }, "faction_trust" = { "faction-iron-cross" = 10 }, "stats" = { "现金" = 7200, "灵性" = -12 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
+failure = { "text" = "对方早备好交叉火力，你带着少数人负伤逃出。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 16 }, "faction_trust" = { "faction-iron-cross" = -5 }, "pollution" = { "战场残留" = 3 } }] }
+risk = "发令处的窗口架着不止一支枪"
+
+[[events.choices]]
+text = "照伤亡表送一队人去死，截留补给与赏金"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "照伤亡表送一队人去死，截留补给与赏金", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "预计的伤亡变成现实，你凭捷报分得了额外物资，活下来的人却认出了命令。", "effects" = [{ "faction_trust" = { "faction-iron-cross" = -10 }, "stats" = { "现金" = 7200, "失控负荷" = 9, "沉溺" = 7, "人性" = -2 }, "heat" = 16 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 70 }
+failure = { "text" = "被出卖者临阵回撤，你困在两面火力间，假命令成了追责证据。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8, "沉溺" = 5 }, "faction_trust" = { "faction-iron-cross" = -5 }, "heat" = 24 }] }
+risk = "那支队伍里有人已经开始怀疑命令"
+
+[[events]]
+id = "evt-factions-iron-cross-duty"
+title = "军团向前"
+text = "军官把指挥小队、地区行动与跨地区作战交给不同候选者。军需经手人另有猎人资料与材料的兑换清单。"
+category = "关系"
+locations = ["trier"]
+condition = { "faction" = "faction-iron-cross", "faction_rank_min" = 1, "flags_none" = ["势务：iron-cross：敌对"] }
+weight = 18
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "带小队夺下演练中被敌人占据的出口"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "带小队夺下演练中被敌人占据的出口", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 6 }
+requires = { "faction" = "faction-iron-cross", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_none" = ["势务：iron-cross：履职2"] }
+success = { "text" = "你让各人互相掩护夺下出口，军官认可你带兵的本领。", "effects" = [{ "contribution" = { "faction-iron-cross" = 30 }, "faction_trust" = { "faction-iron-cross" = 10 }, "stats" = { "现金" = 1200 }, "credentials" = ["履职：iron-cross：关系等级二"], "set_flags" = ["势务：iron-cross：履职2"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "指令互相冲突，小队被分割，你在突围时重伤。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-iron-cross" = -5 } }] }
+risk = "被占据的出口两侧都留着射击孔"
+
+[[events.choices]]
+text = "以圣者身份统领地区作战与补给"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以圣者身份统领地区作战与补给", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 15 }
+requires = { "faction" = "faction-iron-cross", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_none" = ["势务：iron-cross：履职3"], "sequence_at_most" = 4 }
+success = { "text" = "你将补给和进攻咬合起来，保住军团的推进，获准承担地区事务。", "effects" = [{ "contribution" = { "faction-iron-cross" = 100 }, "faction_trust" = { "faction-iron-cross" = 10 }, "stats" = { "现金" = 4800 }, "credentials" = ["履职：iron-cross：关系等级三"], "set_flags" = ["势务：iron-cross：履职3"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 85 }
+failure = { "text" = "补给线被截断，你在迎战中耗尽灵性，残部带伤退回。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 12 }, "faction_trust" = { "faction-iron-cross" = -5 } }] }
+risk = "补给线附近出现了陌生的骑手"
+
+[[events.choices]]
+text = "以天使身份组织跨地区军团协同"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以天使身份组织跨地区军团协同", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 25 }
+requires = { "faction" = "faction-iron-cross", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_none" = ["势务：iron-cross：履职4"], "sequence_at_most" = 2 }
+success = { "text" = "你把各队的行动汇成胜势，组织愿与你商议高位传承与战略任务。", "effects" = [{ "contribution" = { "faction-iron-cross" = 300 }, "faction_trust" = { "faction-iron-cross" = 10 }, "stats" = { "现金" = 12000 }, "credentials" = ["履职：iron-cross：关系等级四"], "set_flags" = ["势务：iron-cross：履职4"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 105 }
+failure = { "text" = "对手击破协同的关键一环，你承受反击，几处阵地同时失守。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 20 }, "faction_trust" = { "faction-iron-cross" = -5 } }] }
+risk = "几处阵地之间的联络时断时续"
+
+[[events.choices]]
+text = "向军需经手人询问猎人配方与主材"
+facts = [{ "tags" = ["协商"], "cluster" = "向军需经手人询问猎人配方与主材", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "军需官摊开猎人的资料，又为你安排了训练场上的教官。需要主材时，你可以带着积下的功劳回来找他。", "effects" = [{ "knowledge" = { "red-priest-9" = "已知" }, "clues" = ["军需官摊开猎人的资料，又为你安排了训练场上的教官。需要主材时，你可以带着积下的功劳回来找他。"], "stats" = { "疲劳" = 3 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-iron-cross-betrayal"
+title = "买走一支队伍"
+text = "敌对雇佣军的中间人出百镑购买军团集结地。他说只需一次错误的命令，你就能挣脱微薄军饷。"
+category = "关系"
+locations = ["trier"]
+condition = { "faction" = "faction-iron-cross", "faction_rank_min" = 1, "flags_none" = ["势务：iron-cross：敌对"], "faction_trust_min" = 20 }
+weight = 18
+cooldown_days = 90
+max_times = 0
+
+[[events.choices]]
+text = "交出集结地与口令"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "交出集结地与口令", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "中间人付清钱，军团遇袭后按知情范围开始找你。", "effects" = [{ "faction_trust" = { "faction-iron-cross" = -40 }, "heat" = 30, "set_flags" = ["势务：iron-cross：敌对"], "stats" = { "现金" = 24000, "失控负荷" = 10, "沉溺" = 8, "人性" = -5 } }] }
+risk = "中间人说的错误命令，会让一整支队伍送命"
+
+[[events.choices]]
+text = "拿集结消息作饵，反包围买主"
+facts = [{ "tags" = ["布置陷阱", "保守秘密"], "cluster" = "拿集结消息作饵，反包围买主", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你们截住敌方联络者，军团因此抢得一次主动。", "effects" = [{ "contribution" = { "faction-iron-cross" = 30 }, "faction_trust" = { "faction-iron-cross" = 10 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 65 }
+failure = { "text" = "对方带来的伏兵先开火，你重伤倒在接头处。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-iron-cross" = -5 }, "heat" = 15 }] }
+risk = "中间人的同伴藏在接头处的阁楼里"
+
+[[events.choices]]
+text = "卖出空营地位置，抢先领走订金"
+facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "卖出空营地位置，抢先领走订金", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "敌人空跑，钱进你手里，军官却开始问你为何独自离队。", "effects" = [{ "stats" = { "现金" = 7200, "失控负荷" = 5 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 70 }
+failure = { "text" = "敌人提前侦察后识破交易，把证据与威胁一起送进营地。", "effects" = [{ "faction_trust" = { "faction-iron-cross" = -40 }, "heat" = 30, "set_flags" = ["势务：iron-cross：敌对"], "stats" = { "生命" = -20, "失控负荷" = 10 } }] }
+risk = "中间人说他们会先派斥候查看"
+
+[[events]]
+id = "evt-factions-iron-cross-departure"
+title = "离开集结号"
+text = "结束铁血十字会的组织身份后，军官要你交回军需并说明未完差遣。队友等着知道谁会接替你站在侧翼。"
+category = "关系"
+locations = ["trier"]
+condition = { "flags_all" = ["势务：iron-cross：已核验"], "flags_none" = ["势务：iron-cross：离开善后"], "none_of" = [{ "faction" = "faction-iron-cross", "faction_rank_min" = 1 }] }
+weight = 55
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "交清借物，陪接任者走完路线"
+facts = [{ "tags" = ["履约", "协商"], "cluster" = "交清借物，陪接任者走完路线", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "军官收回差遣，你和旧队友告别，开始寻找新的生计。", "effects" = [{ "set_flags" = ["势务：iron-cross：离开善后"], "clear_flags" = ["势务：iron-cross：已引荐", "势务：iron-cross：已核验"], "faction_trust" = { "faction-iron-cross" = -5 } }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+failure = { "text" = "差遣里的损失无人解释，军官追究到你，冲突使你受伤。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 3 }, "set_flags" = ["势务：iron-cross：敌对"], "heat" = 5 }] }
+risk = "军官面前摊着你经手的军需账"
+
+[[events.choices]]
+text = "趁下一次集结前离开营地"
+facts = [{ "tags" = ["伪装", "违约"], "cluster" = "趁下一次集结前离开营地", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你翻墙受伤，未交清的军需与秘密让军团将你列入追索。", "effects" = [{ "set_flags" = ["势务：iron-cross：离开善后", "势务：iron-cross：敌对"], "clear_flags" = ["势务：iron-cross：已引荐", "势务：iron-cross：已核验"], "stats" = { "生命" = -12 }, "heat" = 15, "faction_trust" = { "faction-iron-cross" = -20 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "巡逻队早在外墙守候，你重伤逃出，军官下令继续找人。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 10 }, "set_flags" = ["势务：iron-cross：敌对"], "heat" = 20 }] }
+risk = "营地外墙今夜加派了巡逻"
+
+[[events]]
+id = "evt-factions-iron-cross-pursuit"
+title = "封住侧翼的队伍"
+text = "你察觉两侧街口同时换了岗，铁血十字会的人正在收拢队形。军官让你交代集结地点怎样落进买主手里。"
+category = "危险"
+locations = ["trier"]
+condition = { "flags_all" = ["势务：iron-cross：敌对"] }
+weight = 70
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "交出买主证据，支付损失请中间人交涉"
+facts = [{ "tags" = ["协商", "揭露"], "cluster" = "交出买主证据，支付损失请中间人交涉", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 2400 }
+success = { "text" = "对方追回可用线索，接受中间人的安排，这轮追索停下，你也耗尽精力。", "effects" = [{ "clear_flags" = ["势务：iron-cross：敌对"], "faction_trust" = { "faction-iron-cross" = 10 }, "heat" = -10, "stats" = { "疲劳" = 20, "生命" = -8 } }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 70 }
+failure = { "text" = "证据中的矛盾让军官失去耐心，袭击使你重伤，围堵继续。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 12 }, "heat" = 15 }] }
+risk = "军官的手下按着枪，等着你说错一句"
+
+[[events.choices]]
+text = "从换岗间隙带伤突出去"
+facts = [{ "tags" = ["伪装", "探索"], "cluster" = "从换岗间隙带伤突出去", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你在侧翼合拢前逃出，伤口与耗损让下一次逃跑更加艰难。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10 }, "heat" = 8 }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "换岗是诱饵，围堵突然合拢，你重伤逃回原路。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 15 }, "heat" = 20 }] }
+risk = "换岗的间隙短得不自然"
+
+[[events.choices]]
+text = "正面冲破小队，以命争取退路"
+facts = [{ "tags" = ["狩猎", "承受痛苦"], "cluster" = "正面冲破小队，以命争取退路", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 15 }
+success = { "text" = "你打退眼前追索者，自己也伤重难支，枪声把官方引向这条街。", "effects" = [{ "clear_flags" = ["势务：iron-cross：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 90 }
+failure = { "text" = "交叉攻击封死最后一步，你倒在军团收拢的队形中。", "effects" = [{ "death" = "交叉攻击封死最后一步，你倒在军团收拢的队形中。" }] }
+risk = "两侧街口的小队已经收成合围，个个是久经战阵的非凡者；输了便倒在队形中"
+lethal = true
+
+[[events]]
+id = "evt-factions-iron-cross-protection"
+title = "营地内侧的铺位"
+text = "军官让你在营地内侧休息，同袍轮换着守住入口。外面的追查还在继续，军团暂时愿为你挡住近处窥探。"
+category = "危险"
+locations = ["trier"]
+condition = { "faction" = "faction-iron-cross", "faction_rank_min" = 1, "flags_none" = ["势务：iron-cross：敌对"], "faction_trust_min" = 40, "none_of" = [{ "heat_max" = 24 }] }
+weight = 45
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "支付食宿与伤药费用，接受同袍看护"
+facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "支付食宿与伤药费用，接受同袍看护", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "伤口被重新包好，你在脚步声的掩护下睡过一夜，追踪暂时失去落点。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = -5 }, "heat" = -5 }] }
+risk = ""
+
+[[events.choices]]
+text = "率同袍反查营地外的盯梢者"
+facts = [{ "tags" = ["守护", "布置陷阱"], "cluster" = "率同袍反查营地外的盯梢者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你们包围了敌方联络人，军团又掌握一条真实敌情。", "effects" = [{ "contribution" = { "faction-iron-cross" = 30 }, "faction_trust" = { "faction-iron-cross" = 10 }, "stats" = { "现金" = 720, "灵性" = -8 } }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "联络人带来埋伏，你受伤撤回，营地也被更多人注意。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-iron-cross" = -5 }, "heat" = 10 }] }
+risk = "盯梢者身边常有不同的人来替换"

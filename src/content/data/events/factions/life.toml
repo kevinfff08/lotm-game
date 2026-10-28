@@ -1,0 +1,449 @@
+# 势力事件：人物与场景采用不具名处境；组织、地点、信仰与传承以 world/factions.toml 为准。
+# 依据：.audit/audit_report_world.md 第1节，design/08、09、11、13；本文不增加具名人物、封印物或固定总部。
+# 配方 knowledge 的“已知”表示找到渠道；现有目录按组织兑换交付。缺少目录的序列九渠道补为危险委托的实物报酬。
+# 实物报酬先结算本次危险委托贡献30，再即时扣配方贡献10或主材贡献30，避免先消费过往贡献造成不足额兑付。
+# 序列九主材差额12480便士，等于当前黑市价62400的20%；不发放旧共享辅材，也不抄写范围外配方中的用量。
+# 履职凭据与 configs/default.toml 的 duty_credential_format 及 world/factions.toml 的 rank_titles 一致。
+# 入会后的身份、正式晋升、资源兑换与退出分别使用现有组织操作；departure 是退出操作之后的善后，非退出效果。
+# 背叛使用既有敌对旗标关闭本文件的合作事件；受追索者可交涉、负伤脱身或冒致命风险反击。
+# 原著未载：各一般人物的个案、临时住处、考验形式和具体内部任命；这里描述当次行动，不设固定编制或专属物品。
+# 原著未载：各势力完整高阶库存；本文件提供行动和实际目录入口，不承诺空缺库存。
+# 时代依据：神战及战神陨落见第一部第1268—1269章；年表索引 https://lordofthemysteries.fandom.com/wiki/Timeline 记1351年秋。
+# 原著未载：神战与家族诅咒解除的确切月日；1352-01-01是战后已知状态的年界，1353-01-01是1352年事件完成后的年界，均非断言发生日。
+# 亚伯拉罕诅咒见第一部第1294、1353章；仅在1351年底前写仍受诅咒，1352年只抽取无诅咒前提的家族事务，1353年后写已解除。
+# 战神教会普通守卫事务不声称巴德海尔仍在位；1352年起增加战后处境，教会的战后完整编制原著未载。
+# 烈阳组常规任务放在特里尔；科尔杜1358-04-09毁灭后的状态另写灾后调查。
+# 愚者教会与研究会在1352年相关发展完成后的1353-01-01开放；研究会确切成立月日原著未载，见第二部第48章。
+# 愚人节按已确认聚会日期1357-04-01开放，洛基创建与天尊信仰依世界审核索引；外部接触不发放研究会或派系成员身份。
+# 原著未载：塔罗会任意玩家的入会资格；移除旧纸角伏笔，不改变塔罗会的原著席位和聚会。
+
+[[events]]
+id = "evt-factions-life-school-intro"
+title = "药铺里连落的硬币"
+text = "药剂师三次拾起同一枚硬币，第三次却让它避开了坠落的玻璃瓶。他问你是否愿替生命学派查一位总遇厄运的病人，柜里还有月亮途径的药理书。"
+category = "关系"
+locations = ["backlund"]
+condition = { "none_of" = [{ "faction" = "faction-life-school", "faction_rank_min" = 1 }], "flags_none" = ["势务：life-school：敌对", "势务：life-school：已引荐"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "查清病人近日接触的物件"
+facts = [{ "tags" = ["调查"], "cluster" = "查清病人近日接触的物件", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你找到厄运反复出现的时间，药剂师邀你参加学派的考察。", "effects" = [{ "faction_trust" = { "faction-life-school" = 10 }, "contribution" = { "faction-life-school" = 10 }, "set_flags" = ["势务：life-school：已引荐"] }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+failure = { "text" = "追查时招牌砸落，你的肩头被木刺扎伤。", "effects" = [{ "stats" = { "生命" = -4 }, "heat" = 0 }] }
+risk = "病人家门口的招牌已经松了一半"
+
+[[events.choices]]
+text = "支付巡诊车费，随药剂师见病人"
+facts = [{ "tags" = ["协商"], "cluster" = "支付巡诊车费，随药剂师见病人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "你们避开一次倒塌，药剂师认为你值得继续合作。", "effects" = [{ "faction_trust" = { "faction-life-school" = 10 }, "contribution" = { "faction-life-school" = 10 }, "set_flags" = ["势务：life-school：已引荐"] }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 45 }
+failure = { "text" = "病人的不幸让你处处疑惧，回去时连脚下影子都像要绊倒你。", "effects" = [{ "stats" = { "失控负荷" = 6 } }] }
+risk = "跟着药剂师走了没几步，你就险些被马车擦到"
+
+[[events.choices]]
+text = "放弃试探硬币，取回普通药物离开"
+facts = [{ "tags" = ["保守秘密"], "cluster" = "放弃试探硬币，取回普通药物离开", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你错过了接近命运传承的机会，在街边等到不再心慌才走。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-life-school" = -2 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-life-school-verify"
+title = "赌桌旁的药箱"
+text = "学派让你护送一箱药，接头地点偏偏是正在查赌的屋子。有人鼓吹原初之月能免去一切代价，另一人示意你先看清门外的警察。"
+category = "关系"
+locations = ["backlund"]
+condition = { "flags_all" = ["势务：life-school：已引荐"], "flags_none" = ["势务：life-school：敌对"], "none_of" = [{ "faction" = "faction-life-school", "faction_rank_min" = 1 }] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "观察局势，护住药箱与被困的学徒"
+facts = [{ "tags" = ["观察", "守护"], "cluster" = "观察局势，护住药箱与被困的学徒", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "你带人和药离开搜查，学派接受你，怪物与药师资料有了可靠渠道。", "effects" = [{ "join_faction" = "faction-life-school", "faction_trust" = { "faction-life-school" = 20 }, "contribution" = { "faction-life-school" = 10 }, "set_flags" = ["势务：life-school：已核验"], "knowledge" = { "wheel-of-fortune-9" = "已知", "moon-9" = "已知" }, "clear_flags" = ["势务：life-school：离开善后"] }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 45 }
+failure = { "text" = "你选错了门，冲突中药箱砸伤你，药剂师只得重新安排接应。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 5 }, "faction_trust" = { "faction-life-school" = -5 }, "clear_flags" = ["势务：life-school：已引荐"] }] }
+risk = "门外的警察正一间间敲门"
+
+[[events.choices]]
+text = "准备替换箱与车马，将追踪者引开"
+facts = [{ "tags" = ["谋划", "守护"], "cluster" = "准备替换箱与车马，将追踪者引开", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 240 }
+success = { "text" = "药箱顺利抵达，学派认可你的判断，邀你参与后续研究。", "effects" = [{ "join_faction" = "faction-life-school", "faction_trust" = { "faction-life-school" = 20 }, "contribution" = { "faction-life-school" = 10 }, "set_flags" = ["势务：life-school：已核验"], "knowledge" = { "wheel-of-fortune-9" = "已知", "moon-9" = "已知" }, "clear_flags" = ["势务：life-school：离开善后"] }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 55 }
+failure = { "text" = "替换箱被当场识破，你在围堵中受伤，药品散了一地。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 3 }, "faction_trust" = { "faction-life-school" = -5 }, "clear_flags" = ["势务：life-school：已引荐"] }] }
+risk = "屋外有人盯着药箱的形状"
+
+[[events.choices]]
+text = "交回药箱，离开暗中分裂的人群"
+facts = [{ "tags" = ["克制欲望"], "cluster" = "交回药箱，离开暗中分裂的人群", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你错过学派的接纳，原初之月的许诺仍让你在回家路上心烦。", "effects" = [{ "clear_flags" = ["势务：life-school：已引荐"], "stats" = { "疲劳" = 6 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-life-school-commission-1"
+title = "硬币落下之前"
+text = "学派成员约你在一场赌局后接货，每次下注都有人恰好碰翻水杯。赌徒已经输得眼红，货箱却就在庄家脚边。"
+category = "机遇"
+locations = ["backlund"]
+condition = { "faction" = "faction-life-school", "faction_rank_min" = 1, "flags_none" = ["势务：life-school：敌对"] }
+weight = 18
+cooldown_days = 10
+max_times = 0
+
+[[events.choices]]
+text = "观察水杯与下注时机，拆穿骗局"
+facts = [{ "tags" = ["观察", "推理"], "cluster" = "观察水杯与下注时机，拆穿骗局", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 24 }
+success = { "text" = "你找出庄家暗号，货箱被交还，学派省去一场暴露身份的争斗。", "effects" = [{ "contribution" = { "faction-life-school" = 10 }, "faction_trust" = { "faction-life-school" = 5 }, "stats" = { "现金" = 240 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 35 }
+failure = { "text" = "庄家掀桌动手，你被碎杯划伤，接货也被打断。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2 }, "faction_trust" = { "faction-life-school" = -5 } }] }
+risk = "庄家身后站着两个抱臂的打手"
+
+[[events.choices]]
+text = "押上自己的赌本，逼庄家显出最后的手段"
+facts = [{ "tags" = ["谋划", "调查"], "cluster" = "押上自己的赌本，逼庄家显出最后的手段", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "你赌中他换牌的一刻，在全桌面前拿回货物，也赢得额外赏金。", "effects" = [{ "contribution" = { "faction-life-school" = 30 }, "faction_trust" = { "faction-life-school" = 10 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 50 }
+failure = { "text" = "失常的巧合接踵而来，你跌伤手腕，连思绪都被输赢撕扯。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-life-school" = -5 }, "pollution" = { "厄运影响" = 3 } }] }
+risk = "每次你想下注，桌上就有东西莫名倒下"
+
+[[events.choices]]
+text = "与庄家合谋，骗走赌徒的钱再分赃"
+facts = [{ "tags" = ["欺骗", "利用漏洞"], "cluster" = "与庄家合谋，骗走赌徒的钱再分赃", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "钱不断落进你们手里，你开始期待旁人输掉最后一枚硬币的表情。", "effects" = [{ "faction_trust" = { "faction-life-school" = -10 }, "stats" = { "现金" = 480, "失控负荷" = 6, "沉溺" = 4, "人性" = -2 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 30 }
+failure = { "text" = "输家识破作弊，围殴中你受了伤，学派也听说了你的生意。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2, "沉溺" = 5 }, "faction_trust" = { "faction-life-school" = -5 }, "heat" = 15 }] }
+risk = "输红眼的赌徒都盯着庄家的手"
+
+[[events]]
+id = "evt-factions-life-school-commission-2"
+title = "退回的诊金"
+text = "病人每次交出诊金，钱都会以意外方式回到他床边。学派怀疑他接触过危险物件，亲属则愿花钱请你把东西带走。"
+category = "机遇"
+locations = ["backlund"]
+condition = { "faction" = "faction-life-school", "faction_rank_min" = 1, "flags_none" = ["势务：life-school：敌对"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "追查钱的经手者，隔开可疑物件"
+facts = [{ "tags" = ["调查", "鉴定"], "cluster" = "追查钱的经手者，隔开可疑物件", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 48 }
+success = { "text" = "你找到被藏在钱袋中的异常来源，药剂师接手后，诊金终于正常付出。", "effects" = [{ "contribution" = { "faction-life-school" = 30 }, "faction_trust" = { "faction-life-school" = 5 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 45 }
+failure = { "text" = "亲属以为你要夺财，争执中你被推倒，旧伤再次裂开。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-life-school" = -5 } }] }
+risk = "亲属攥着钱袋，警惕地挡在床前"
+
+[[events.choices]]
+text = "带着可疑物件走一段路，观察厄运如何显现"
+facts = [{ "tags" = ["探索", "承受痛苦"], "cluster" = "带着可疑物件走一段路，观察厄运如何显现", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+success = { "text" = "连续的小事故暴露了物件的影响，学派得以安排封存。", "effects" = [{ "contribution" = { "faction-life-school" = 30 }, "faction_trust" = { "faction-life-school" = 10 }, "stats" = { "现金" = 1440, "灵性" = -6 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "坠物与滑倒接连发生，你带着骨折爬回药铺，精神也逼近崩溃。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-life-school" = -5 }, "pollution" = { "厄运影响" = 3 } }] }
+risk = "那件物件拿在手里，周围的东西都开始摇晃"
+
+[[events.choices]]
+text = "骗病人厄运已解除，收钱把物件卖给旁人"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "骗病人厄运已解除，收钱把物件卖给旁人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "病人的诊金和买家的货款都落入你手，倒霉的人只是换了一个。", "effects" = [{ "faction_trust" = { "faction-life-school" = -10 }, "stats" = { "现金" = 1440, "失控负荷" = 7, "沉溺" = 5, "人性" = -2 }, "heat" = 12 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 40 }
+failure = { "text" = "买家受伤后找上门，你在争斗中流血，转卖痕迹也被学派发现。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4, "沉溺" = 5 }, "faction_trust" = { "faction-life-school" = -5 }, "heat" = 18 }] }
+risk = "买家看起来身体硬朗，还不知道自己会倒霉"
+
+[[events]]
+id = "evt-factions-life-school-commission-3"
+title = "病房里的护符"
+text = "病人攥着一枚被封住的护符，祈求原初之月保佑。生命学派的成员分成两边，药剂师请你先把仍在发抖的孩子带出病房。"
+category = "危险"
+locations = ["backlund"]
+condition = { "faction" = "faction-life-school", "faction_rank_min" = 1, "flags_none" = ["势务：life-school：敌对"] }
+weight = 18
+cooldown_days = 35
+max_times = 0
+
+[[events.choices]]
+text = "护送孩子离开，协助药剂师隔离病人"
+facts = [{ "tags" = ["救援", "治疗"], "cluster" = "护送孩子离开，协助药剂师隔离病人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 72 }
+success = { "text" = "孩子脱离了病房里的影响，药剂师争取到治疗的时间。", "effects" = [{ "contribution" = { "faction-life-school" = 30 }, "faction_trust" = { "faction-life-school" = 5 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "病人突然抓住你，指甲深深嵌进皮肤。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-life-school" = -5 } }] }
+risk = "病人攥着护符的手指已经发青，眼神越来越亲热"
+
+[[events.choices]]
+text = "取下护符，查明病人为何越来越依赖它"
+facts = [{ "tags" = ["窥秘", "鉴定"], "cluster" = "取下护符，查明病人为何越来越依赖它", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 9 }
+success = { "text" = "你发现异常紧随护符接触而来，学派将它与病人分开处理。", "effects" = [{ "contribution" = { "faction-life-school" = 30 }, "faction_trust" = { "faction-life-school" = 10 }, "stats" = { "现金" = 2400, "灵性" = -9 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "指尖碰到护符时血液似乎沸腾，你一边流鼻血一边听见温柔的呼唤。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 12 }, "faction_trust" = { "faction-life-school" = -5 }, "pollution" = { "原初之月" = 3 } }] }
+risk = "护符的封口在微微鼓动，像底下有脉搏"
+
+[[events.choices]]
+text = "把护符交给鼓吹原初之月的人，收取介绍费"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "把护符交给鼓吹原初之月的人，收取介绍费", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "对方付钱接走护符和病人，药剂师只能看着病床空下来。", "effects" = [{ "faction_trust" = { "faction-life-school" = -10 }, "stats" = { "现金" = 2400, "失控负荷" = 8, "沉溺" = 6, "人性" = -2 }, "heat" = 14 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 55 }
+failure = { "text" = "两派当面争抢，护符的影响突然扩散，你受伤倒在病床旁。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6, "沉溺" = 5 }, "faction_trust" = { "faction-life-school" = -5 }, "heat" = 21 }] }
+risk = "两派的人都在病房门口盯着那枚护符"
+
+[[events]]
+id = "evt-factions-life-school-commission-4"
+title = "不断错过的巡诊"
+text = "巡诊队连日错过病人，每次迟到都有看似合理的巧合。一名成员已开始祈求原初之月指路，另一些人怀疑有人故意改动行程。"
+category = "危险"
+locations = ["backlund"]
+condition = { "faction" = "faction-life-school", "faction_rank_min" = 1, "flags_none" = ["势务：life-school：敌对"] }
+weight = 18
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "核查每次延误，重新安排巡诊与接应"
+facts = [{ "tags" = ["指挥", "调查"], "cluster" = "核查每次延误，重新安排巡诊与接应", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "cash" = 96 }
+requires = { "sequence_at_most" = 6 }
+success = { "text" = "你查出篡改路线的人，药车终于赶上最危急的一批病人。", "effects" = [{ "contribution" = { "faction-life-school" = 100 }, "faction_trust" = { "faction-life-school" = 5 }, "stats" = { "现金" = 3600 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "遗漏的暗号让药车再次扑空，你在返回途中受伤，更多病人耽误了治疗。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-life-school" = -5 } }] }
+risk = "几次延误的路线上都有同一家马车行"
+
+[[events.choices]]
+text = "带一队走最不顺的路，追出阻挠者"
+facts = [{ "tags" = ["探索", "谋划"], "cluster" = "带一队走最不顺的路，追出阻挠者", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 12 }
+success = { "text" = "你让阻挠者误以为计策得逞，在下一次改路时将他截住。", "effects" = [{ "contribution" = { "faction-life-school" = 100 }, "faction_trust" = { "faction-life-school" = 10 }, "stats" = { "现金" = 7200, "灵性" = -12 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
+failure = { "text" = "一路意外叠在一起，你和队员负伤返回，仍听见有人劝你向月祈祷。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 16 }, "faction_trust" = { "faction-life-school" = -5 }, "pollution" = { "厄运影响" = 3 } }] }
+risk = "那条路上接连有人摔断腿"
+
+[[events.choices]]
+text = "与篡改者合作，优先给富户送药抽成"
+facts = [{ "tags" = ["贿赂", "违约"], "cluster" = "与篡改者合作，优先给富户送药抽成", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "富户付的价钱填满腰包，真正急需治疗的人继续被安排在末尾。", "effects" = [{ "faction_trust" = { "faction-life-school" = -10 }, "stats" = { "现金" = 7200, "失控负荷" = 9, "沉溺" = 7, "人性" = -2 }, "heat" = 16 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 70 }
+failure = { "text" = "患者家属拦住车队，你被拖下车打伤，暗中收钱的事也传回学派。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8, "沉溺" = 5 }, "faction_trust" = { "faction-life-school" = -5 }, "heat" = 24 }] }
+risk = "家属们已经在诊所门口等了好几天"
+
+[[events]]
+id = "evt-factions-life-school-duty"
+title = "巧合之中的安排"
+text = "生命学派请你负责巡诊和派系分歧中的护送，药剂师也带来命运之轮与月亮途径的兑换目录。"
+category = "关系"
+locations = ["backlund"]
+condition = { "faction" = "faction-life-school", "faction_rank_min" = 1, "flags_none" = ["势务：life-school：敌对"] }
+weight = 18
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "带学徒查清一次连发事故的来源"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "带学徒查清一次连发事故的来源", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 6 }
+requires = { "faction" = "faction-life-school", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_none" = ["势务：life-school：履职2"] }
+success = { "text" = "你把人为布置与危险物件分开，学派认可你带领调查。", "effects" = [{ "contribution" = { "faction-life-school" = 30 }, "faction_trust" = { "faction-life-school" = 10 }, "stats" = { "现金" = 1200 }, "credentials" = ["履职：life-school：关系等级二"], "set_flags" = ["势务：life-school：履职2"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "事故在查验时再次发生，你和学徒被倒塌物压伤。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-life-school" = -5 } }] }
+risk = "事故现场的木梁看着结实，却总在人经过时吱嘎作响"
+
+[[events.choices]]
+text = "以圣者身份主持地区巡诊与派系冲突处置"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以圣者身份主持地区巡诊与派系冲突处置", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 15 }
+requires = { "faction" = "faction-life-school", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_none" = ["势务：life-school：履职3"], "sequence_at_most" = 4 }
+success = { "text" = "你让药品抵达，也保住受胁迫的成员，学派愿交给你地区事务。", "effects" = [{ "contribution" = { "faction-life-school" = 100 }, "faction_trust" = { "faction-life-school" = 10 }, "stats" = { "现金" = 4800 }, "credentials" = ["履职：life-school：关系等级三"], "set_flags" = ["势务：life-school：履职3"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 85 }
+failure = { "text" = "派系冲突在运药时爆发，你承受重创，病人仍在等待。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 12 }, "faction_trust" = { "faction-life-school" = -5 } }] }
+risk = "两派成员在药铺门口就差拔刀"
+
+[[events.choices]]
+text = "以天使身份协调跨地区的传承与人员保全"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以天使身份协调跨地区的传承与人员保全", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 25 }
+requires = { "faction" = "faction-life-school", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_none" = ["势务：life-school：履职4"], "sequence_at_most" = 2 }
+success = { "text" = "你顶住不利局面接回成员与资源，获得参与高位资源协商的信赖。", "effects" = [{ "contribution" = { "faction-life-school" = 300 }, "faction_trust" = { "faction-life-school" = 10 }, "stats" = { "现金" = 12000 }, "credentials" = ["履职：life-school：关系等级四"], "set_flags" = ["势务：life-school：履职4"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 105 }
+failure = { "text" = "高位干预打乱各处接应，你带着严重创伤结束部署。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 20 }, "faction_trust" = { "faction-life-school" = -5 } }] }
+risk = "几处接应点同时传来坏消息，巧得不正常"
+
+[[events.choices]]
+text = "请药剂师查怪物与药师的配方和材料"
+facts = [{ "tags" = ["协商"], "cluster" = "请药剂师查怪物与药师的配方和材料", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "药剂师答应让你查阅怪物的资料，又邀请你协助一场急诊；倘若救得下病人，药师的传承也可以作为酬谢。", "effects" = [{ "knowledge" = { "wheel-of-fortune-9" = "已知", "moon-9" = "已知" }, "clues" = ["药剂师答应让你查阅怪物的资料，又邀请你协助一场急诊；倘若救得下病人，药师的传承也可以作为酬谢。"], "stats" = { "疲劳" = 3 } }], "next_event" = "evt-factions-life-school-supply-moon" }
+risk = ""
+
+[[events]]
+id = "evt-factions-life-school-betrayal"
+title = "月下的另一种许诺"
+text = "原初之月的拥护者出百镑买学派药剂师与学徒的住址。他声称会让所有人摆脱厄运，你却看见他对躺在病床上的人格外感兴趣。"
+category = "关系"
+locations = ["backlund"]
+condition = { "faction" = "faction-life-school", "faction_rank_min" = 1, "flags_none" = ["势务：life-school：敌对"], "faction_trust_min" = 20 }
+weight = 18
+cooldown_days = 90
+max_times = 0
+
+[[events.choices]]
+text = "交出学徒与药剂师的住址"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "交出学徒与药剂师的住址", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "钱落袋，来客去接走自己看中的人，学派从泄密范围追到你。", "effects" = [{ "faction_trust" = { "faction-life-school" = -40 }, "heat" = 30, "set_flags" = ["势务：life-school：敌对"], "stats" = { "现金" = 24000, "失控负荷" = 10, "沉溺" = 8, "人性" = -5 } }] }
+risk = "来客说要让所有人摆脱厄运，眼睛却盯着病床"
+
+[[events.choices]]
+text = "约他到空诊室，把企图告知药剂师"
+facts = [{ "tags" = ["布置陷阱", "保守秘密"], "cluster" = "约他到空诊室，把企图告知药剂师", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "药剂师带人控制住来客，学徒的住处得以继续保密。", "effects" = [{ "contribution" = { "faction-life-school" = 30 }, "faction_trust" = { "faction-life-school" = 10 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 65 }
+failure = { "text" = "对方突然反击，你在混乱中受伤，诊室也受了侵扰。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-life-school" = -5 }, "heat" = 15 }] }
+risk = "来客身边的人走路时手一直按在腰间"
+
+[[events.choices]]
+text = "出售废弃巡诊地址，套取订金"
+facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "出售废弃巡诊地址，套取订金", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "来客扑空，你拿着钱回到药铺，却越来越难解释自己的行踪。", "effects" = [{ "stats" = { "现金" = 7200, "失控负荷" = 5 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 70 }
+failure = { "text" = "对方从病人查出废址，将你的交易和谎言一起送进学派。", "effects" = [{ "faction_trust" = { "faction-life-school" = -40 }, "heat" = 30, "set_flags" = ["势务：life-school：敌对"], "stats" = { "生命" = -20, "失控负荷" = 10 } }] }
+risk = "来客说他会先派人去病人家里问问"
+
+[[events]]
+id = "evt-factions-life-school-departure"
+title = "离开药铺的药方"
+text = "退出生命学派后，药剂师请你交代手中的巡诊与借物。另一派的人仍在路边等你，声称离开这一边就该投向他们。"
+category = "关系"
+locations = ["backlund"]
+condition = { "flags_all" = ["势务：life-school：已核验"], "flags_none" = ["势务：life-school：离开善后"], "none_of" = [{ "faction" = "faction-life-school", "faction_rank_min" = 1 }] }
+weight = 55
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "交清借物，结束手头巡诊"
+facts = [{ "tags" = ["伪装", "谋划"], "cluster" = "交清借物，结束手头巡诊", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 1200 }
+success = { "text" = "药剂师接住未完的照料，你得以带着自己的行李离开。", "effects" = [{ "set_flags" = ["势务：life-school：离开善后"], "clear_flags" = ["势务：life-school：已引荐", "势务：life-school：已核验"], "faction_trust" = { "faction-life-school" = -5 } }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 65 }
+failure = { "text" = "被藏起的物件引发事故，你受伤倒地，学派开始追查它的去向。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 10 }, "set_flags" = ["势务：life-school：敌对"], "heat" = 15 }] }
+risk = "你藏起的那件物件最近总让屋里出小意外"
+
+[[events.choices]]
+text = "绕过两派的来客，迁居到陌生街区"
+facts = [{ "tags" = ["伪装", "违约"], "cluster" = "绕过两派的来客，迁居到陌生街区", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "搬迁中你负了伤，失联留下的疑点却引来学派继续追问。", "effects" = [{ "set_flags" = ["势务：life-school：离开善后", "势务：life-school：敌对"], "clear_flags" = ["势务：life-school：已引荐", "势务：life-school：已核验"], "stats" = { "生命" = -12 }, "heat" = 15, "faction_trust" = { "faction-life-school" = -20 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "迁居地点被人提前说出，你遭袭重伤，离开的路又被堵住。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 10 }, "set_flags" = ["势务：life-school：敌对"], "heat" = 20 }] }
+risk = "另一派的人在你家门口转了三圈"
+
+[[events]]
+id = "evt-factions-life-school-pursuit"
+title = "坏运气的同路人"
+text = "一路的巧合把你逼回旧药铺附近，学派追查者终于出现。他们知道失踪学徒的消息曾经经过你的手。"
+category = "危险"
+locations = ["backlund"]
+condition = { "flags_all" = ["势务：life-school：敌对"] }
+weight = 70
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "交出另一派买家的去向，赔付并接受看护"
+facts = [{ "tags" = ["协商", "揭露"], "cluster" = "交出另一派买家的去向，赔付并接受看护", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 2400 }
+success = { "text" = "在看护下你交清线索，受害者得以接回，这轮追索结束。", "effects" = [{ "clear_flags" = ["势务：life-school：敌对"], "faction_trust" = { "faction-life-school" = 10 }, "heat" = -10, "stats" = { "疲劳" = 20, "生命" = -8 } }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 70 }
+failure = { "text" = "交易细节被揭穿，袭击和失常的巧合使你重伤。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 12 }, "heat" = 15 }] }
+risk = "追查者手里拿着你那天经手的药单"
+
+[[events.choices]]
+text = "舍弃行李，从拥挤市场中负伤逃走"
+facts = [{ "tags" = ["伪装", "探索"], "cluster" = "舍弃行李，从拥挤市场中负伤逃走", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你受伤甩开追查者，厄运般的意外仍让人心神不宁。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10 }, "heat" = 8 }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "市场的出口全被盯上，你在冲突中重伤，行踪再度暴露。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 15 }, "heat" = 20 }] }
+risk = "市场里接连有货摊莫名倒塌"
+
+[[events.choices]]
+text = "正面反击追查者，以命换这次脱身"
+facts = [{ "tags" = ["狩猎", "承受痛苦"], "cluster" = "正面反击追查者，以命换这次脱身", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 15 }
+success = { "text" = "你负重伤打退追查者，当前追索停止，市场里的交战却惊动官方。", "effects" = [{ "clear_flags" = ["势务：life-school：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 90 }
+failure = { "text" = "你错失最后一次避让，非凡攻击终结生命，药铺的灯仍在远处亮着。", "effects" = [{ "death" = "你错失最后一次避让，非凡攻击终结生命，药铺的灯仍在远处亮着。" }] }
+risk = "你走的每一步都踩在不幸的巧合上，追查者却始终从容；输了便是这一生最后的厄运"
+lethal = true
+
+[[events]]
+id = "evt-factions-life-school-protection"
+title = "药剂师留着的灯"
+text = "学派药剂师在关门后仍为你留灯。外面的追查逼近，药铺愿接住受伤的同伴，至少让今晚的药不必在街边喝下。"
+category = "危险"
+locations = ["backlund"]
+condition = { "faction" = "faction-life-school", "faction_rank_min" = 1, "flags_none" = ["势务：life-school：敌对"], "faction_trust_min" = 40, "none_of" = [{ "heat_max" = 24 }] }
+weight = 45
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "承担食宿和照料费用，留在药铺后室"
+facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "承担食宿和照料费用，留在药铺后室", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "你在熟悉的药味里恢复体力，精神稍安，追查者暂时失去行踪。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = -5 }, "heat" = -5 }] }
+risk = ""
+
+[[events.choices]]
+text = "与学徒查清附近刻意制造的巧合"
+facts = [{ "tags" = ["守护", "布置陷阱"], "cluster" = "与学徒查清附近刻意制造的巧合", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你找出故意引人注意的盯梢者，学派保住了这处庇护。", "effects" = [{ "contribution" = { "faction-life-school" = 30 }, "faction_trust" = { "faction-life-school" = 10 }, "stats" = { "现金" = 720, "灵性" = -8 } }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "盯梢者突然反击，你受伤倒地，药铺的秘密也受到威胁。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-life-school" = -5 }, "heat" = 10 }] }
+risk = "药铺附近接连有人跌倒，倒的位置都正对着门口"
+
+[[events]]
+id = "evt-factions-life-school-supply-moon"
+title = "药剂师的急诊"
+text = "学派的一位药剂师接下了半夜的急诊，却发现病人吞过来源不明的药液。病人呼吸渐弱，身旁还有试图带走剩余药瓶的人。药剂师要你护住现场，愿拿药师资料或主材支付报酬。"
+category = "危险"
+locations = ["backlund"]
+condition = { "faction" = "faction-life-school", "faction_rank_min" = 1, "flags_none" = ["势务：life-school：敌对"] }
+weight = 18
+cooldown_days = 45
+max_times = 0
+
+[[events.choices]]
+text = "辨认药瓶与症状，协助抢救后学习药师配方"
+facts = [{ "tags" = ["调查"], "cluster" = "辨认药瓶与症状，协助抢救后学习药师配方", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+requires = {  }
+success = { "text" = "你将瓶底沉淀交给药剂师检查，抢救终于奏效。天亮时，他把完整的药师配方教给了你。", "effects" = [{ "contribution" = { "faction-life-school" = 30 } }, { "contribution" = { "faction-life-school" = -10 } }, { "knowledge" = { "moon-9" = "已验证" } }] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "破裂的药瓶划伤手掌，残液渗进伤口，你的脉搏乱得连药剂师也变了脸色。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 8 }, "faction_trust" = { "faction-life-school" = -5 } }] }
+risk = "瓶底沉淀泛着奇怪的光泽，病人的呼吸越来越弱"
+
+[[events.choices]]
+text = "挡住抢夺药瓶的人，补款领走药师主材"
+facts = [{ "tags" = ["守护", "履约"], "cluster" = "挡住抢夺药瓶的人，补款领走药师主材", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 12480, "spirituality" = 4 }
+requires = {  }
+success = { "text" = "你护住药瓶，让药剂师有机会对症救治；差额付清后，一份药师主材成了这夜辛劳的回报。", "effects" = [{ "contribution" = { "faction-life-school" = 30 } }, { "contribution" = { "faction-life-school" = -30 } }, { "add_items" = { "moon-9-main" = 1 } }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "抢药瓶的人撞开门，碎玻璃刺进你的腿。预付的材料钱被用来填补这场抢救造成的损失。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 8 }, "faction_trust" = { "faction-life-school" = -5 }, "heat" = 8 }] }
+risk = "门外抢药瓶的人带着棍棒"
+
+[[events.choices]]
+text = "追出门截住投药人，领取追查酬金"
+facts = [{ "tags" = ["调查", "履约"], "cluster" = "追出门截住投药人，领取追查酬金", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = {  }
+requires = {  }
+success = { "text" = "投药人试图混进晨间的人群，你抓住他带回问话，拿到了约好的酬金。", "effects" = [{ "contribution" = { "faction-life-school" = 30 }, "faction_trust" = { "faction-life-school" = 5 }, "stats" = { "现金" = 1440 } }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 60 }
+failure = { "text" = "投药人把残液泼向你的脸，你捂着眼睛退回诊所，追查失败的酬金也随之取消。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-life-school" = -5 } }] }
+risk = "投药人混在围观的人群里，手里还有半瓶药液"

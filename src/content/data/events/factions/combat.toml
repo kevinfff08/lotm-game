@@ -1,0 +1,443 @@
+# 势力事件：人物与场景采用不具名处境；组织、地点、信仰与传承以 world/factions.toml 为准。
+# 依据：.audit/audit_report_world.md 第1节，design/08、09、11、13；本文不增加具名人物、封印物或固定总部。
+# 配方 knowledge 的“已知”表示找到渠道；现有目录按组织兑换交付。缺少目录的序列九渠道补为危险委托的实物报酬。
+# 实物报酬先结算本次危险委托贡献30，再即时扣配方贡献10或主材贡献30，避免先消费过往贡献造成不足额兑付。
+# 序列九主材差额12480便士，等于当前黑市价62400的20%；不发放旧共享辅材，也不抄写范围外配方中的用量。
+# 履职凭据与 configs/default.toml 的 duty_credential_format 及 world/factions.toml 的 rank_titles 一致。
+# 入会后的身份、正式晋升、资源兑换与退出分别使用现有组织操作；departure 是退出操作之后的善后，非退出效果。
+# 背叛使用既有敌对旗标关闭本文件的合作事件；受追索者可交涉、负伤脱身或冒致命风险反击。
+# 原著未载：各一般人物的个案、临时住处、考验形式和具体内部任命；这里描述当次行动，不设固定编制或专属物品。
+# 原著未载：各势力完整高阶库存；本文件提供行动和实际目录入口，不承诺空缺库存。
+# 时代依据：神战及战神陨落见第一部第1268—1269章；年表索引 https://lordofthemysteries.fandom.com/wiki/Timeline 记1351年秋。
+# 原著未载：神战与家族诅咒解除的确切月日；1352-01-01是战后已知状态的年界，1353-01-01是1352年事件完成后的年界，均非断言发生日。
+# 亚伯拉罕诅咒见第一部第1294、1353章；仅在1351年底前写仍受诅咒，1352年只抽取无诅咒前提的家族事务，1353年后写已解除。
+# 战神教会普通守卫事务不声称巴德海尔仍在位；1352年起增加战后处境，教会的战后完整编制原著未载。
+# 烈阳组常规任务放在特里尔；科尔杜1358-04-09毁灭后的状态另写灾后调查。
+# 愚者教会与研究会在1352年相关发展完成后的1353-01-01开放；研究会确切成立月日原著未载，见第二部第48章。
+# 愚人节按已确认聚会日期1357-04-01开放，洛基创建与天尊信仰依世界审核索引；外部接触不发放研究会或派系成员身份。
+# 原著未载：塔罗会任意玩家的入会资格；移除旧纸角伏笔，不改变塔罗会的原著席位和聚会。
+
+[[events]]
+id = "evt-factions-combat-intro"
+title = "圣密隆的试剑"
+text = "教会军士在训练场招募帮手，一名新兵却把剑指向了空无一人的角落。军士让你说出看见的情形，另一只手已经握住盾沿。"
+category = "关系"
+locations = ["feysac", "saint-millom"]
+condition = { "none_of" = [{ "faction" = "faction-combat", "faction_rank_min" = 1 }, { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }, { "faction" = "faction-truth-school", "faction_rank_min" = 1 }, { "faction" = "faction-dreamseekers", "faction_rank_min" = 1 }, { "faction" = "faction-sinners", "faction_rank_min" = 1 }, { "faction" = "faction-divine-descent-school", "faction_rank_min" = 1 }, { "faction" = "faction-night-strolling-society", "faction_rank_min" = 1 }, { "faction" = "faction-rose-primordial-moon", "faction_rank_min" = 1 }, { "faction" = "faction-celestial-sect", "faction_rank_min" = 1 }, { "faction" = "faction-bliss-society", "faction_rank_min" = 1 }, { "faction" = "faction-entrants", "faction_rank_min" = 1 }, { "faction" = "faction-sickness-church", "faction_rank_min" = 1 }, { "faction" = "faction-all-extinction-society", "faction_rank_min" = 1 }, { "faction" = "faction-hostel", "faction_rank_min" = 1 }, { "faction" = "faction-delicious-school", "faction_rank_min" = 1 }, { "faction" = "faction-blood-sanctify", "faction_rank_min" = 1 }, { "faction" = "faction-nois-family", "faction_rank_min" = 1 }, { "faction" = "faction-andrerad-family", "faction_rank_min" = 1 }, { "faction" = "faction-beria-family", "faction_rank_min" = 1 }], "flags_none" = ["势务：combat：敌对", "势务：combat：已引荐"], "heat_max" = 24 }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "绕到新兵侧后，看清他盯着什么"
+facts = [{ "tags" = ["调查"], "cluster" = "绕到新兵侧后，看清他盯着什么", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你发现躲在围墙后的袭击者，军士给了你参加守卫训练的机会。", "effects" = [{ "faction_trust" = { "faction-combat" = 10 }, "contribution" = { "faction-combat" = 10 }, "set_flags" = ["势务：combat：已引荐"] }] }
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 40 }
+failure = { "text" = "新兵受惊挥剑，你的肩头被剑锋擦开。", "effects" = [{ "stats" = { "生命" = -4 }, "heat" = 0 }] }
+risk = "新兵握剑的手在发抖，剑尖乱晃"
+
+[[events.choices]]
+text = "购置护具，替军士挡住慌乱的人群"
+facts = [{ "tags" = ["协商"], "cluster" = "购置护具，替军士挡住慌乱的人群", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "你守住了出口，军士愿意考察你的胆量。", "effects" = [{ "faction_trust" = { "faction-combat" = 10 }, "contribution" = { "faction-combat" = 10 }, "set_flags" = ["势务：combat：已引荐"] }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 45 }
+failure = { "text" = "隔着盾仍能听见新兵的惊叫，恐惧让你整夜攥着剑柄。", "effects" = [{ "stats" = { "失控负荷" = 6 } }] }
+risk = "围观的人群越挤越近，有人开始推搡"
+
+[[events.choices]]
+text = "离开训练场，去找普通的雇工活计"
+facts = [{ "tags" = ["保守秘密"], "cluster" = "离开训练场，去找普通的雇工活计", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你把这份军旅机会留给别人，在城中奔走到入夜。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-combat" = -2 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-combat-verify"
+title = "盾后的誓言"
+text = "教会守卫要护送一名受诅咒的伤兵进内院。伤兵挥出的拳头已经砸凹门板，军士请你站进盾墙的空位。"
+category = "关系"
+locations = ["feysac", "saint-millom"]
+condition = { "flags_all" = ["势务：combat：已引荐"], "flags_none" = ["势务：combat：敌对"], "none_of" = [{ "faction" = "faction-combat", "faction_rank_min" = 1 }, { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }, { "faction" = "faction-truth-school", "faction_rank_min" = 1 }, { "faction" = "faction-dreamseekers", "faction_rank_min" = 1 }, { "faction" = "faction-sinners", "faction_rank_min" = 1 }, { "faction" = "faction-divine-descent-school", "faction_rank_min" = 1 }, { "faction" = "faction-night-strolling-society", "faction_rank_min" = 1 }, { "faction" = "faction-rose-primordial-moon", "faction_rank_min" = 1 }, { "faction" = "faction-celestial-sect", "faction_rank_min" = 1 }, { "faction" = "faction-bliss-society", "faction_rank_min" = 1 }, { "faction" = "faction-entrants", "faction_rank_min" = 1 }, { "faction" = "faction-sickness-church", "faction_rank_min" = 1 }, { "faction" = "faction-all-extinction-society", "faction_rank_min" = 1 }, { "faction" = "faction-hostel", "faction_rank_min" = 1 }, { "faction" = "faction-delicious-school", "faction_rank_min" = 1 }, { "faction" = "faction-blood-sanctify", "faction_rank_min" = 1 }, { "faction" = "faction-nois-family", "faction_rank_min" = 1 }, { "faction" = "faction-andrerad-family", "faction_rank_min" = 1 }, { "faction" = "faction-beria-family", "faction_rank_min" = 1 }], "heat_max" = 24 }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "举盾守住空位，听口令推进"
+facts = [{ "tags" = ["守护", "执行规则"], "cluster" = "举盾守住空位，听口令推进", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "伤兵被送进内院，军士认可你的坚守，战士途径的训练向你开放。", "effects" = [{ "join_faction" = "faction-combat", "faction_trust" = { "faction-combat" = 20 }, "contribution" = { "faction-combat" = 10 }, "set_flags" = ["势务：combat：已核验"], "knowledge" = { "twilight-giant-9" = "已知" }, "clear_flags" = ["势务：combat：离开善后"] }] }
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 45 }
+failure = { "text" = "伤兵撞破盾沿，你倒下时听见自己的肋骨折断。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 5 }, "faction_trust" = { "faction-combat" = -5 }, "clear_flags" = ["势务：combat：已引荐"] }] }
+risk = "伤兵的拳头砸凹了门板，盾沿已经开裂"
+
+[[events.choices]]
+text = "带来结实绳索，从侧面协助制伏"
+facts = [{ "tags" = ["谋划", "守护"], "cluster" = "带来结实绳索，从侧面协助制伏", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 240 }
+success = { "text" = "绳索争取到合围的机会，你被接纳为教会的守卫助手。", "effects" = [{ "join_faction" = "faction-combat", "faction_trust" = { "faction-combat" = 20 }, "contribution" = { "faction-combat" = 10 }, "set_flags" = ["势务：combat：已核验"], "knowledge" = { "twilight-giant-9" = "已知" }, "clear_flags" = ["势务：combat：离开善后"] }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 55 }
+failure = { "text" = "伤兵拖着你撞上石柱，鲜血染透了军士扔来的布。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 3 }, "faction_trust" = { "faction-combat" = -5 }, "clear_flags" = ["势务：combat：已引荐"] }] }
+risk = "伤兵力气大得反常，绳索在他手里吱吱作响"
+
+[[events.choices]]
+text = "退出盾墙，把空位交给后来的守卫"
+facts = [{ "tags" = ["克制欲望"], "cluster" = "退出盾墙，把空位交给后来的守卫", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你失去了本次受训资格，回程时仍在回想盾牌相撞的响声。", "effects" = [{ "clear_flags" = ["势务：combat：已引荐"], "stats" = { "疲劳" = 6 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-combat-commission-1"
+title = "军毯上的划痕"
+text = "仓房里少了一个守夜士兵，他的军毯从里向外被划破。雪地里有拖行的痕迹，尽头是一间熄火的屋。"
+category = "机遇"
+locations = ["feysac", "saint-millom"]
+condition = { "faction" = "faction-combat", "faction_rank_min" = 1, "flags_none" = ["势务：combat：敌对"] }
+weight = 18
+cooldown_days = 10
+max_times = 0
+
+[[events.choices]]
+text = "循拖痕找人，与巡逻队合围屋子"
+facts = [{ "tags" = ["追踪", "守护"], "cluster" = "循拖痕找人，与巡逻队合围屋子", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 24 }
+success = { "text" = "你们找到被袭击者绑走的士兵，屋中的埋伏也被提前识破。", "effects" = [{ "contribution" = { "faction-combat" = 10 }, "faction_trust" = { "faction-combat" = 5 }, "stats" = { "现金" = 240 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 35 }
+failure = { "text" = "袭击者从屋后冲出，剑背砸在你的肩上。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2 }, "faction_trust" = { "faction-combat" = -5 } }] }
+risk = "熄火的屋后积雪上有新鲜脚印"
+
+[[events.choices]]
+text = "先入屋探明士兵的处境"
+facts = [{ "tags" = ["探索", "救援"], "cluster" = "先入屋探明士兵的处境", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "你割断束缚把人推出窗，士兵指明了袭击者藏身的夹墙。", "effects" = [{ "contribution" = { "faction-combat" = 30 }, "faction_trust" = { "faction-combat" = 10 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 50 }
+failure = { "text" = "屋里阴冷得像墓穴，你带着伤者爬出，伤口却迟迟感觉不到疼。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-combat" = -5 }, "pollution" = { "诅咒残留" = 3 } }] }
+risk = "屋里冷得不像有人住过，门缝结着白霜"
+
+[[events.choices]]
+text = "拿失踪士兵作死者报账，私分军饷"
+facts = [{ "tags" = ["欺骗", "窃取"], "cluster" = "拿失踪士兵作死者报账，私分军饷", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "军饷装进你的口袋，士兵归队后的第一句话却是追问谁埋了他的名字。", "effects" = [{ "faction_trust" = { "faction-combat" = -10 }, "stats" = { "现金" = 480, "失控负荷" = 6, "沉溺" = 4, "人性" = -2 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 30 }
+failure = { "text" = "巡逻队带回活人，当场识破你的账目，殴斗让你伤上加伤。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2, "沉溺" = 5 }, "faction_trust" = { "faction-combat" = -5 }, "heat" = 15 }] }
+risk = "巡逻队还在搜索，随时可能带回活人"
+
+[[events]]
+id = "evt-factions-combat-commission-2"
+title = "夜鸟的口令"
+text = "换岗的人说出了正确口令，林子里随即响起完全相同的一句。军士抬手示意停步，巡夜灯照不到第二个声音。"
+category = "机遇"
+locations = ["feysac", "saint-millom"]
+condition = { "faction" = "faction-combat", "faction_rank_min" = 1, "flags_none" = ["势务：combat：敌对"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "交叉询问换岗经过，寻找露出的破绽"
+facts = [{ "tags" = ["调查", "推理"], "cluster" = "交叉询问换岗经过，寻找露出的破绽", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 48 }
+success = { "text" = "你问出他答不上的值守细节，伏兵在盾墙前失去突袭机会。", "effects" = [{ "contribution" = { "faction-combat" = 30 }, "faction_trust" = { "faction-combat" = 5 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 45 }
+failure = { "text" = "错误的口令判断让伏兵靠近，刀锋划开你的大腿。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-combat" = -5 } }] }
+risk = "换岗者答话时总比旁人慢半拍"
+
+[[events.choices]]
+text = "举灯离队，逼暗处的人现身"
+facts = [{ "tags" = ["挑衅", "守护"], "cluster" = "举灯离队，逼暗处的人现身", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+success = { "text" = "弩箭暴露了伏兵方向，守卫借你的引诱包抄过去。", "effects" = [{ "contribution" = { "faction-combat" = 30 }, "faction_trust" = { "faction-combat" = 10 }, "stats" = { "现金" = 1440, "灵性" = -6 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "灯成了最醒目的靶子，你中箭倒地，林里的模仿声仍在笑。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-combat" = -5 }, "pollution" = {  } }] }
+risk = "林间那句口令的声调和你的一模一样"
+
+[[events.choices]]
+text = "把口令卖给伏兵，换取撤走的通路"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "把口令卖给伏兵，换取撤走的通路", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "伏兵让开道路并交钱，你身后的守卫却向假口令打开了门。", "effects" = [{ "faction_trust" = { "faction-combat" = -10 }, "stats" = { "现金" = 1440, "失控负荷" = 7, "沉溺" = 5, "人性" = -2 }, "heat" = 12 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 40 }
+failure = { "text" = "伏兵收下口令后翻脸，伤口与失职一起成为追索你的证据。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4, "沉溺" = 5 }, "faction_trust" = { "faction-combat" = -5 }, "heat" = 18 }] }
+risk = "伏兵要口令，却没说事后放不放人"
+
+[[events]]
+id = "evt-factions-combat-commission-3"
+title = "峡口的盾墙"
+text = "运送伤兵的车队被截在费萨克山路上。敌人压低身形逼近，盾墙已出现缺口，车轮还陷在碎石里。"
+category = "危险"
+locations = ["feysac", "saint-millom"]
+condition = { "faction" = "faction-combat", "faction_rank_min" = 1, "flags_none" = ["势务：combat：敌对"] }
+weight = 18
+cooldown_days = 35
+max_times = 0
+
+[[events.choices]]
+text = "指挥拉车者退开，稳住缺口"
+facts = [{ "tags" = ["指挥", "守护"], "cluster" = "指挥拉车者退开，稳住缺口", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 72 }
+success = { "text" = "盾墙撑到车轮脱困，伤兵车在你们掩护下离开峡口。", "effects" = [{ "contribution" = { "faction-combat" = 30 }, "faction_trust" = { "faction-combat" = 5 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "缺口扩大，数名护卫倒下，你拖着断裂的盾带撤回。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-combat" = -5 } }] }
+risk = "敌人的阵形压得很低，缺口还在变宽"
+
+[[events.choices]]
+text = "冲入缺口，迎击最先压来的敌人"
+facts = [{ "tags" = ["守护", "狩猎"], "cluster" = "冲入缺口，迎击最先压来的敌人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 9 }
+success = { "text" = "你的反击给队伍赢得转身的空间，军士在伤兵面前称赞了你的战功。", "effects" = [{ "contribution" = { "faction-combat" = 30 }, "faction_trust" = { "faction-combat" = 10 }, "stats" = { "现金" = 2400, "灵性" = -9 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "敌人的重击透过护具，你跪在石地上咳血，险些被下一剑贯穿。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 12 }, "faction_trust" = { "faction-combat" = -5 }, "pollution" = { "战场残留" = 3 } }] }
+risk = "最前面的敌人刀背上刻着陌生的符纹"
+
+[[events.choices]]
+text = "丢下伤兵抢走装钱的军需车"
+facts = [{ "tags" = ["窃取", "违约"], "cluster" = "丢下伤兵抢走装钱的军需车", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你赶走满载的车，追来的喊声里既有敌人也有伤兵。", "effects" = [{ "faction_trust" = { "faction-combat" = -10 }, "stats" = { "现金" = 2400, "失控负荷" = 8, "沉溺" = 6, "人性" = -2 }, "heat" = 14 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 55 }
+failure = { "text" = "军需车翻下石坡，你被压伤，追赶者从钱袋认出了你的选择。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6, "沉溺" = 5 }, "faction_trust" = { "faction-combat" = -5 }, "heat" = 21 }] }
+risk = "伤兵们都看着军需车，也看着你"
+
+[[events]]
+id = "evt-factions-combat-commission-4"
+title = "黄昏前的撤离"
+text = "几处守卫同时失联，聚落通往城里的道路只剩一条。教会把撤离队交给你；夜色将至，一支携带火把的队伍正在路旁等候。"
+category = "危险"
+locations = ["feysac", "saint-millom"]
+condition = { "faction" = "faction-combat", "faction_rank_min" = 1, "flags_none" = ["势务：combat：敌对"] }
+weight = 18
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "侦察火把队伍，分批护送居民通过"
+facts = [{ "tags" = ["指挥", "守护"], "cluster" = "侦察火把队伍，分批护送居民通过", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "cash" = 96 }
+requires = { "sequence_at_most" = 6 }
+success = { "text" = "你识破夹在居民间的伏兵，把队伍完整带进有守卫的街区。", "effects" = [{ "contribution" = { "faction-combat" = 100 }, "faction_trust" = { "faction-combat" = 5 }, "stats" = { "现金" = 3600 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "错误的行进次序使居民挤在路口，你回身救人时被长矛贯伤。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-combat" = -5 } }] }
+risk = "火把队伍里有人始终不肯摘下兜帽"
+
+[[events.choices]]
+text = "带少数人迎上火把，为撤离争取时间"
+facts = [{ "tags" = ["挑衅", "救援"], "cluster" = "带少数人迎上火把，为撤离争取时间", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 12 }
+success = { "text" = "你们截住袭击者，直到最后一车居民远去才从侧路撤回。", "effects" = [{ "contribution" = { "faction-combat" = 100 }, "faction_trust" = { "faction-combat" = 10 }, "stats" = { "现金" = 7200, "灵性" = -12 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
+failure = { "text" = "敌人从两侧合围，你踩着熄灭的火把冲出，把战友留在身后。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 16 }, "faction_trust" = { "faction-combat" = -5 }, "pollution" = {  } }] }
+risk = "火光后面的阴影比队伍人数多"
+
+[[events.choices]]
+text = "只护送付得起钱的商队，侵吞撤离经费"
+facts = [{ "tags" = ["贿赂", "违约"], "cluster" = "只护送付得起钱的商队，侵吞撤离经费", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "商队付了沉重的金钱，落后的居民却在天黑后失去护卫。", "effects" = [{ "faction_trust" = { "faction-combat" = -10 }, "stats" = { "现金" = 7200, "失控负荷" = 9, "沉溺" = 7, "人性" = -2 }, "heat" = 16 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 70 }
+failure = { "text" = "商队先被袭击，你负伤逃回，居民与军士都听到了买路的交易。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8, "沉溺" = 5 }, "faction_trust" = { "faction-combat" = -5 }, "heat" = 24 }] }
+risk = "商队护卫的眼神在居民和你之间来回打量"
+
+[[events]]
+id = "evt-factions-combat-duty"
+title = "守卫者的担子"
+text = "费萨克的教会军士需要能带人承担危险的守卫。兵器架旁，保管者也准备好黄昏巨人途径的兑换目录。"
+category = "关系"
+locations = ["feysac", "saint-millom"]
+condition = { "faction" = "faction-combat", "faction_rank_min" = 1, "flags_none" = ["势务：combat：敌对"] }
+weight = 18
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "带领守卫保住受袭的撤离通道"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "带领守卫保住受袭的撤离通道", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 6 }
+requires = { "faction" = "faction-combat", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_none" = ["势务：combat：履职2"] }
+success = { "text" = "你把盾墙维持到最后一车伤兵离去，军士认可你指挥守卫。", "effects" = [{ "contribution" = { "faction-combat" = 30 }, "faction_trust" = { "faction-combat" = 10 }, "stats" = { "现金" = 1200 }, "credentials" = ["履职：combat：关系等级二"], "set_flags" = ["势务：combat：履职2"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "盾墙被打穿，你在回身救人时受伤，撤离队伍失散。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-combat" = -5 } }] }
+risk = "撤离通道两侧的山坡上有反光"
+
+[[events.choices]]
+text = "以圣者身份统领地区猎魔与守护"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以圣者身份统领地区猎魔与守护", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 15 }
+requires = { "faction" = "faction-combat", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_none" = ["势务：combat：履职3"], "sequence_at_most" = 4 }
+success = { "text" = "你率队追到侵扰源头，聚落恢复通行，教会确认你的统领能力。", "effects" = [{ "contribution" = { "faction-combat" = 100 }, "faction_trust" = { "faction-combat" = 10 }, "stats" = { "现金" = 4800 }, "credentials" = ["履职：combat：关系等级三"], "set_flags" = ["势务：combat：履职3"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 85 }
+failure = { "text" = "猎魔行动遭反扑，你带着伤员撤回，身体仍在颤动。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 12 }, "faction_trust" = { "faction-combat" = -5 } }] }
+risk = "侵扰源头附近的野兽都不见了踪影"
+
+[[events.choices]]
+text = "以天使身份协调多地高危防御"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以天使身份协调多地高危防御", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 25 }
+requires = { "faction" = "faction-combat", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_none" = ["势务：combat：履职4"], "sequence_at_most" = 2 }
+success = { "text" = "你将各处守卫安排成相互接应的阵线，教会愿与你商议最深层的资源。", "effects" = [{ "contribution" = { "faction-combat" = 300 }, "faction_trust" = { "faction-combat" = 10 }, "stats" = { "现金" = 12000 }, "credentials" = ["履职：combat：关系等级四"], "set_flags" = ["势务：combat：履职4"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 105 }
+failure = { "text" = "高位敌手击破一处防线，你亲自承受袭击，付出惨重代价。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 20 }, "faction_trust" = { "faction-combat" = -5 } }] }
+risk = "几处防线同时传来异样的寂静"
+
+[[events.choices]]
+text = "向保管者询问战士配方与材料"
+facts = [{ "tags" = ["协商"], "cluster" = "向保管者询问战士配方与材料", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "军士让你先看战士的资料，再去找保管材料的教士。训练场上传来兵刃交击声，你的名字已列在下一批训练者中。", "effects" = [{ "knowledge" = { "twilight-giant-9" = "已知" }, "clues" = ["军士让你先看战士的资料，再去找保管材料的教士。训练场上传来兵刃交击声，你的名字已列在下一批训练者中。"], "stats" = { "疲劳" = 3 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-combat-betrayal"
+title = "守卫的缺口"
+text = "拜血教买主把百镑放在剑旁，要买守卫轮换和伤兵去处。军士仍信任你会守住那些人。"
+category = "关系"
+locations = ["feysac", "saint-millom"]
+condition = { "faction" = "faction-combat", "faction_rank_min" = 1, "flags_none" = ["势务：combat：敌对"], "faction_trust_min" = 20 }
+weight = 18
+cooldown_days = 90
+max_times = 0
+
+[[events.choices]]
+text = "交出真实轮换与伤兵位置"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "交出真实轮换与伤兵位置", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "买主收好消息，伤兵遭袭后的第一轮追问便落在你身上。", "effects" = [{ "faction_trust" = { "faction-combat" = -40, "faction-blood-sanctify" = 10 }, "heat" = 30, "set_flags" = ["势务：combat：敌对"], "stats" = { "现金" = 24000, "失控负荷" = 10, "沉溺" = 8, "人性" = -5 } }] }
+risk = "买主的剑柄缠着沾血的布条，他买的是活人"
+
+[[events.choices]]
+text = "引买主走进守卫演练的包围"
+facts = [{ "tags" = ["布置陷阱", "保守秘密"], "cluster" = "引买主走进守卫演练的包围", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "盾墙在交易处合拢，买主与钱一并落到军士手里。", "effects" = [{ "contribution" = { "faction-combat" = 30 }, "faction_trust" = { "faction-combat" = 10 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 65 }
+failure = { "text" = "买主抢先下手，你的护具被刺穿，包围出现缺口。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-combat" = -5 }, "heat" = 15 }] }
+risk = "买主的随从站在你够不着的位置"
+
+[[events.choices]]
+text = "卖假的轮换路线，拿走订金"
+facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "卖假的轮换路线，拿走订金", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "买主走向空岗，你独得订金，守卫争取到了备战时间。", "effects" = [{ "stats" = { "现金" = 7200, "失控负荷" = 5 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 70 }
+failure = { "text" = "对方抓到巡兵核实，收钱的证据也被送到了军士面前。", "effects" = [{ "faction_trust" = { "faction-combat" = -40, "faction-blood-sanctify" = -20 }, "heat" = 30, "set_flags" = ["势务：combat：敌对"], "stats" = { "生命" = -20, "失控负荷" = 10 } }] }
+risk = "买主说他会先找巡兵问清楚"
+
+[[events]]
+id = "evt-factions-combat-departure"
+title = "卸甲之后"
+text = "你已离开教会守卫身份，军士请你交还借用的护具，核清最后一队伤兵的去向。训练场依旧响着剑盾相击。"
+category = "关系"
+locations = ["feysac", "saint-millom"]
+condition = { "flags_all" = ["势务：combat：已核验"], "flags_none" = ["势务：combat：离开善后"], "none_of" = [{ "faction" = "faction-combat", "faction_rank_min" = 1 }] }
+weight = 55
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "交还护具，向军士说明撤离经过"
+facts = [{ "tags" = ["履约", "协商"], "cluster" = "交还护具，向军士说明撤离经过", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "伤兵去向得到确认，你卸下借来的甲，离开训练场。", "effects" = [{ "set_flags" = ["势务：combat：离开善后"], "clear_flags" = ["势务：combat：已引荐", "势务：combat：已核验"], "faction_trust" = { "faction-combat" = -5 } }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+failure = { "text" = "伤兵失踪的疑点落在你身上，守卫阻拦中你受伤，追索随即开始。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 3 }, "set_flags" = ["势务：combat：敌对"], "heat" = 5 }] }
+risk = "军士手里的名单上，失踪伤兵那一行被圈了出来"
+
+[[events.choices]]
+text = "避开军士，混进出城车队"
+facts = [{ "tags" = ["伪装", "违约"], "cluster" = "避开军士，混进出城车队", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你在爬车时受伤，军士把未交清的护具与秘密列入追查。", "effects" = [{ "set_flags" = ["势务：combat：离开善后", "势务：combat：敌对"], "clear_flags" = ["势务：combat：已引荐", "势务：combat：已核验"], "stats" = { "生命" = -12 }, "heat" = 15, "faction_trust" = { "faction-combat" = -20 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "车队被截下，你带着重伤逃出，守卫记下了你的退路。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 10 }, "set_flags" = ["势务：combat：敌对"], "heat" = 20 }] }
+risk = "出城车队每一辆都要掀篷检查"
+
+[[events]]
+id = "evt-factions-combat-pursuit"
+title = "盾墙拦住的路"
+text = "教会守卫带着封存器具挡住道路，军士在盾后念出你的名字。失踪伤兵与泄露的口令已经有了证人。"
+category = "危险"
+locations = ["feysac", "saint-millom"]
+condition = { "flags_all" = ["势务：combat：敌对"] }
+weight = 70
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "卸下武器，接受看守并补清证据"
+facts = [{ "tags" = ["协商", "执行规则"], "cluster" = "卸下武器，接受看守并补清证据", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 2400 }
+success = { "text" = "你熬过军士的盘问，赔付与追回的线索让这轮追索暂停。", "effects" = [{ "clear_flags" = ["势务：combat：敌对"], "faction_trust" = { "faction-combat" = 10 }, "heat" = -10, "stats" = { "疲劳" = 20, "生命" = -8 } }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 50 }
+failure = { "text" = "证人推翻你的辩解，盾墙压来，你受伤倒在道路中央。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 12 }, "heat" = 15 }] }
+risk = "盾墙后的军士已经念出了你的名字"
+
+[[events.choices]]
+text = "钻进运货小路，带伤摆脱最近的守卫"
+facts = [{ "tags" = ["伪装", "探索"], "cluster" = "钻进运货小路，带伤摆脱最近的守卫", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你被矛尖划伤仍冲出小路，军士的号令在背后继续响起。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10 }, "heat" = 8 }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "小路出口也有盾牌，你重伤撤回，追索更加紧迫。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 15 }, "heat" = 20 }] }
+risk = "运货小路尽头传来盾牌碰撞声"
+
+[[events.choices]]
+text = "迎着盾墙强行突围"
+facts = [{ "tags" = ["狩猎", "承受痛苦"], "cluster" = "迎着盾墙强行突围", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 15 }
+success = { "text" = "你以重创为代价击退守卫，当前追索暂止，官方警戒却上升了。", "effects" = [{ "clear_flags" = ["势务：combat：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 90 }
+failure = { "text" = "盾墙合拢，非凡重击压碎你的反抗，你死在未能越过的路口。", "effects" = [{ "death" = "盾墙合拢，非凡重击压碎你的反抗，你死在未能越过的路口。" }] }
+risk = "盾墙后站着带封存器具的非凡守卫；输了便死在路口"
+lethal = true
+
+[[events]]
+id = "evt-factions-combat-protection"
+title = "盾墙后的休息处"
+text = "军士让你在守卫住处休整，追查者还在外街盘桓。熟悉的盾牌立在门边，值勤者留下一碗热汤。"
+category = "危险"
+locations = ["feysac", "saint-millom"]
+condition = { "faction" = "faction-combat", "faction_rank_min" = 1, "flags_none" = ["势务：combat：敌对"], "faction_trust_min" = 40, "none_of" = [{ "heat_max" = 24 }] }
+weight = 45
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "支付食宿与伤药费用，留在守卫之间"
+facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "支付食宿与伤药费用，留在守卫之间", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "伤口得到包扎，守卫接过你的警惕，外面的追查暂时落空。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = -5 }, "heat" = -5 }] }
+risk = ""
+
+[[events.choices]]
+text = "与巡逻守卫反查外街的窥探"
+facts = [{ "tags" = ["守护", "布置陷阱"], "cluster" = "与巡逻守卫反查外街的窥探", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你们截住伪装的追踪者，军士认可你保住同袍的行动。", "effects" = [{ "contribution" = { "faction-combat" = 30 }, "faction_trust" = { "faction-combat" = 10 }, "stats" = { "现金" = 720, "灵性" = -8 } }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "对方从侧面袭来，你受伤撤回，守卫住处也暴露。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-combat" = -5 }, "heat" = 10 }] }
+risk = "外街的窥探者站姿像受过军中训练"
+
+[[events]]
+id = "evt-factions-combat-after-war"
+title = "陨落之后的守卫"
+text = "战神已经陨落，圣密隆来的守卫谈起战争中的损失，教会的旧日秩序正在变化。他仍请你协助护送伤残者，身后的聚落需要活着的人守住道路。"
+category = "时代"
+locations = ["feysac", "saint-millom"]
+condition = { "faction" = "faction-combat", "faction_rank_min" = 1, "flags_none" = ["势务：combat：敌对"], "date_from" = "1352-01-01" }
+weight = 18
+cooldown_days = 90
+max_times = 0
+
+[[events.choices]]
+text = "陪守卫护送伤残者穿过危险路段"
+facts = [{ "tags" = ["守护", "救援"], "cluster" = "陪守卫护送伤残者穿过危险路段", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 48 }
+success = { "text" = "你把伤残者送到目的地，守卫记住你的帮助；旧日的秩序已经改变，活人仍在彼此扶持。", "effects" = [{ "contribution" = { "faction-combat" = 30 }, "faction_trust" = { "faction-combat" = 10 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 55 }
+failure = { "text" = "袭击者趁队伍缓慢而来，你在护住车厢时受伤。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 4 }, "faction_trust" = { "faction-combat" = -5 } }] }
+risk = "路边的废车里有新的刀痕"
+
+[[events.choices]]
+text = "调查趁战后混乱夺取教会遗留的人"
+facts = [{ "tags" = ["调查", "探索"], "cluster" = "调查趁战后混乱夺取教会遗留的人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 8 }
+success = { "text" = "你带回实际的掠夺线索，让守卫在下一次转运前做了准备。", "effects" = [{ "contribution" = { "faction-combat" = 30 }, "faction_trust" = { "faction-combat" = 10 }, "stats" = { "现金" = 1440 } }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 70 }
+failure = { "text" = "掠夺者背后还有非凡者，你受重伤逃回，仍带着令人不安的残留。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 12 }, "faction_trust" = { "faction-combat" = -5 }, "pollution" = { "战后非凡残留" = 3 } }] }
+risk = "掠夺者身边有人披着教会旧日的斗篷"
+
+[[events.choices]]
+text = "假借旧日命令征收补给，私吞货款"
+facts = [{ "tags" = ["欺骗", "利用漏洞"], "cluster" = "假借旧日命令征收补给，私吞货款", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "旧有敬畏让你轻易得手，受害者向守卫说出了这道假命令。", "effects" = [{ "stats" = { "现金" = 4800, "失控负荷" = 8, "沉溺" = 5 }, "faction_trust" = { "faction-combat" = -20 }, "heat" = 20 }] }
+risk = "被征收的人认得旧日命令真正的样子"

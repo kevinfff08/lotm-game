@@ -1,0 +1,408 @@
+# 势力事件：人物与场景采用不具名处境；组织、地点、信仰与传承以 world/factions.toml 为准。
+# 依据：.audit/audit_report_world.md 第1节，design/08、09、11、13；本文不增加具名人物、封印物或固定总部。
+# 配方 knowledge 的“已知”表示找到渠道；现有目录按组织兑换交付。缺少目录的序列九渠道补为危险委托的实物报酬。
+# 实物报酬先结算本次危险委托贡献30，再即时扣配方贡献10或主材贡献30，避免先消费过往贡献造成不足额兑付。
+# 序列九主材差额12480便士，等于当前黑市价62400的20%；不发放旧共享辅材，也不抄写范围外配方中的用量。
+# 履职凭据与 configs/default.toml 的 duty_credential_format 及 world/factions.toml 的 rank_titles 一致。
+# 入会后的身份、正式晋升、资源兑换与退出分别使用现有组织操作；departure 是退出操作之后的善后，非退出效果。
+# 背叛使用既有敌对旗标关闭本文件的合作事件；受追索者可交涉、负伤脱身或冒致命风险反击。
+# 原著未载：各一般人物的个案、临时住处、考验形式和具体内部任命；这里描述当次行动，不设固定编制或专属物品。
+# 原著未载：各势力完整高阶库存；本文件提供行动和实际目录入口，不承诺空缺库存。
+# 时代依据：神战及战神陨落见第一部第1268—1269章；年表索引 https://lordofthemysteries.fandom.com/wiki/Timeline 记1351年秋。
+# 原著未载：神战与家族诅咒解除的确切月日；1352-01-01是战后已知状态的年界，1353-01-01是1352年事件完成后的年界，均非断言发生日。
+# 亚伯拉罕诅咒见第一部第1294、1353章；仅在1351年底前写仍受诅咒，1352年只抽取无诅咒前提的家族事务，1353年后写已解除。
+# 战神教会普通守卫事务不声称巴德海尔仍在位；1352年起增加战后处境，教会的战后完整编制原著未载。
+# 烈阳组常规任务放在特里尔；科尔杜1358-04-09毁灭后的状态另写灾后调查。
+# 愚者教会与研究会在1352年相关发展完成后的1353-01-01开放；研究会确切成立月日原著未载，见第二部第48章。
+# 愚人节按已确认聚会日期1357-04-01开放，洛基创建与天尊信仰依世界审核索引；外部接触不发放研究会或派系成员身份。
+# 原著未载：塔罗会任意玩家的入会资格；移除旧纸角伏笔，不改变塔罗会的原著席位和聚会。
+
+[[events]]
+id = "evt-factions-earth-intro"
+title = "诊所门口的泥脚印"
+text = "费内波特来的修女正在临时诊所照看病人。一个农夫腹痛倒地，鞋底粘着会缓慢蜷动的泥。她让你帮忙问清田地的情况。"
+category = "关系"
+locations = ["feynapotter", "backlund"]
+condition = { "none_of" = [{ "faction" = "faction-earth", "faction_rank_min" = 1 }, { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }, { "faction" = "faction-truth-school", "faction_rank_min" = 1 }, { "faction" = "faction-dreamseekers", "faction_rank_min" = 1 }, { "faction" = "faction-sinners", "faction_rank_min" = 1 }, { "faction" = "faction-divine-descent-school", "faction_rank_min" = 1 }, { "faction" = "faction-night-strolling-society", "faction_rank_min" = 1 }, { "faction" = "faction-rose-primordial-moon", "faction_rank_min" = 1 }, { "faction" = "faction-celestial-sect", "faction_rank_min" = 1 }, { "faction" = "faction-bliss-society", "faction_rank_min" = 1 }, { "faction" = "faction-entrants", "faction_rank_min" = 1 }, { "faction" = "faction-sickness-church", "faction_rank_min" = 1 }, { "faction" = "faction-all-extinction-society", "faction_rank_min" = 1 }, { "faction" = "faction-hostel", "faction_rank_min" = 1 }, { "faction" = "faction-delicious-school", "faction_rank_min" = 1 }, { "faction" = "faction-blood-sanctify", "faction_rank_min" = 1 }, { "faction" = "faction-nois-family", "faction_rank_min" = 1 }, { "faction" = "faction-andrerad-family", "faction_rank_min" = 1 }, { "faction" = "faction-beria-family", "faction_rank_min" = 1 }], "flags_none" = ["势务：earth：敌对", "势务：earth：已引荐"], "heat_max" = 24 }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "沿农夫的劳作经过查访同伴"
+facts = [{ "tags" = ["调查"], "cluster" = "沿农夫的劳作经过查访同伴", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你带回同样发病的工人，修女找到共同的水源，愿意继续与你合作。", "effects" = [{ "faction_trust" = { "faction-earth" = 10 }, "contribution" = { "faction-earth" = 10 }, "set_flags" = ["势务：earth：已引荐"] }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+failure = { "text" = "发狂的病人抓破你的手背，你没能问清田里的事。", "effects" = [{ "stats" = { "生命" = -4 }, "heat" = 0 }] }
+risk = "同伴里有人在抓挠自己的手背，眼神发直"
+
+[[events.choices]]
+text = "买来干净布料，陪修女处理受染衣物"
+facts = [{ "tags" = ["协商"], "cluster" = "买来干净布料，陪修女处理受染衣物", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "你们隔开了沾泥的鞋袜，修女将你介绍给教堂医师。", "effects" = [{ "faction_trust" = { "faction-earth" = 10 }, "contribution" = { "faction-earth" = 10 }, "set_flags" = ["势务：earth：已引荐"] }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 45 }
+failure = { "text" = "病人的呻吟让你想起自己的亲人，你在惊惧中度过一夜。", "effects" = [{ "stats" = { "失控负荷" = 6 } }] }
+risk = "病人的呻吟让你想起家里卧床的人"
+
+[[events.choices]]
+text = "把诊所位置告诉邻人，赶去自己的工地"
+facts = [{ "tags" = ["保守秘密"], "cluster" = "把诊所位置告诉邻人，赶去自己的工地", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你错过了随医师巡诊的机会，鞋底的泥仍让你难以安心。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-earth" = -2 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-earth-verify"
+title = "守到病人退热"
+text = "医师要去另一间病房，留下你照看一个不断抽搐的孩子。孩子母亲带来一篮麦穗，穗壳里爬出细小的虫；照料与查找病源都迫在眉睫。"
+category = "关系"
+locations = ["feynapotter", "backlund"]
+condition = { "flags_all" = ["势务：earth：已引荐"], "flags_none" = ["势务：earth：敌对"], "none_of" = [{ "faction" = "faction-earth", "faction_rank_min" = 1 }, { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }, { "faction" = "faction-truth-school", "faction_rank_min" = 1 }, { "faction" = "faction-dreamseekers", "faction_rank_min" = 1 }, { "faction" = "faction-sinners", "faction_rank_min" = 1 }, { "faction" = "faction-divine-descent-school", "faction_rank_min" = 1 }, { "faction" = "faction-night-strolling-society", "faction_rank_min" = 1 }, { "faction" = "faction-rose-primordial-moon", "faction_rank_min" = 1 }, { "faction" = "faction-celestial-sect", "faction_rank_min" = 1 }, { "faction" = "faction-bliss-society", "faction_rank_min" = 1 }, { "faction" = "faction-entrants", "faction_rank_min" = 1 }, { "faction" = "faction-sickness-church", "faction_rank_min" = 1 }, { "faction" = "faction-all-extinction-society", "faction_rank_min" = 1 }, { "faction" = "faction-hostel", "faction_rank_min" = 1 }, { "faction" = "faction-delicious-school", "faction_rank_min" = 1 }, { "faction" = "faction-blood-sanctify", "faction_rank_min" = 1 }, { "faction" = "faction-nois-family", "faction_rank_min" = 1 }, { "faction" = "faction-andrerad-family", "faction_rank_min" = 1 }, { "faction" = "faction-beria-family", "faction_rank_min" = 1 }], "heat_max" = 24 }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "照医师的嘱咐换水，把麦穗隔开"
+facts = [{ "tags" = ["治疗", "执行规则"], "cluster" = "照医师的嘱咐换水，把麦穗隔开", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "孩子的热退下来，你获准随教会巡诊，耕种者资料也有了求取的门路。", "effects" = [{ "join_faction" = "faction-earth", "faction_trust" = { "faction-earth" = 20 }, "contribution" = { "faction-earth" = 10 }, "set_flags" = ["势务：earth：已核验"], "knowledge" = { "mother-9" = "已知" }, "clear_flags" = ["势务：earth：离开善后"] }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 45 }
+failure = { "text" = "孩子在你怀里剧烈抽搐，你摔破药碗，碎片扎进手里。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 5 }, "faction_trust" = { "faction-earth" = -5 }, "clear_flags" = ["势务：earth：已引荐"] }] }
+risk = "孩子的抽搐一阵比一阵急，麦穗壳里还在往外爬虫"
+
+[[events.choices]]
+text = "雇车送孩子与麦穗去教堂，沿途守护"
+facts = [{ "tags" = ["谋划", "守护"], "cluster" = "雇车送孩子与麦穗去教堂，沿途守护", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 240 }
+success = { "text" = "车轮停下时孩子仍有呼吸，医师接纳你学习医农事务。", "effects" = [{ "join_faction" = "faction-earth", "faction_trust" = { "faction-earth" = 20 }, "contribution" = { "faction-earth" = 10 }, "set_flags" = ["势务：earth：已核验"], "knowledge" = { "mother-9" = "已知" }, "clear_flags" = ["势务：earth：离开善后"] }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 55 }
+failure = { "text" = "车子颠簸惊起虫群，你带着孩子逃出，手臂被咬得麻木。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 3 }, "faction_trust" = { "faction-earth" = -5 }, "clear_flags" = ["势务：earth：已引荐"] }] }
+risk = "篮里的虫被车声惊得一阵骚动"
+
+[[events.choices]]
+text = "在医师回来后交班，放下巡诊的打算"
+facts = [{ "tags" = ["克制欲望"], "cluster" = "在医师回来后交班，放下巡诊的打算", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你陪到天明才离开，教会把学徒的位置留给另一人。", "effects" = [{ "clear_flags" = ["势务：earth：已引荐"], "stats" = { "疲劳" = 6 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-earth-commission-1"
+title = "空床下的麦穗"
+text = "病人半夜离开诊所，床下压着一把新鲜麦穗。护士说他昨天还站不起来，如今田边却传来他的歌声。"
+category = "机遇"
+locations = ["feynapotter", "backlund"]
+condition = { "faction" = "faction-earth", "faction_rank_min" = 1, "flags_none" = ["势务：earth：敌对"] }
+weight = 18
+cooldown_days = 10
+max_times = 0
+
+[[events.choices]]
+text = "沿麦穗沾的泥追到田边"
+facts = [{ "tags" = ["追踪", "救援"], "cluster" = "沿麦穗沾的泥追到田边", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 24 }
+success = { "text" = "你找到昏倒的病人，歌声来自偷偷模仿他的盗药者。", "effects" = [{ "contribution" = { "faction-earth" = 10 }, "faction_trust" = { "faction-earth" = 5 }, "stats" = { "现金" = 240 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 35 }
+failure = { "text" = "盗药者从田埂扑来，你摔进沟里擦伤了腿。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2 }, "faction_trust" = { "faction-earth" = -5 } }] }
+risk = "田埂后的歌声忽远忽近，像有人在学"
+
+[[events.choices]]
+text = "进田搜索残留病源，带回检验"
+facts = [{ "tags" = ["探索", "研究"], "cluster" = "进田搜索残留病源，带回检验", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "你找出受污染的一小片麦苗，诊所据此停止了继续误食。", "effects" = [{ "contribution" = { "faction-earth" = 30 }, "faction_trust" = { "faction-earth" = 10 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 50 }
+failure = { "text" = "麦芒划破皮肤，伤口异常胀大，连脉搏都像在土里跳动。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-earth" = -5 }, "pollution" = { "作物污染" = 3 } }] }
+risk = "麦芒尖上泛着不该有的湿光"
+
+[[events.choices]]
+text = "替盗药者隐瞒去向，分走卖药的钱"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "替盗药者隐瞒去向，分走卖药的钱", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "药商付了现钱，诊所缺药的床位却越来越多。", "effects" = [{ "faction_trust" = { "faction-earth" = -10 }, "stats" = { "现金" = 480, "失控负荷" = 6, "沉溺" = 4, "人性" = -2 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 30 }
+failure = { "text" = "药被查出来源，盗药者把你推给愤怒的家属，拳头落在伤腿上。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2, "沉溺" = 5 }, "faction_trust" = { "faction-earth" = -5 }, "heat" = 15 }] }
+risk = "病人家属在诊所门口守着缺药的床位"
+
+[[events]]
+id = "evt-factions-earth-commission-2"
+title = "霜后仍在生长"
+text = "苗圃里一小块植物熬过寒霜，茎叶却缠住了浇水工的靴子。教会要查清它们的变化，地主愿出高价买下耐寒的种子。"
+category = "机遇"
+locations = ["feynapotter", "backlund"]
+condition = { "faction" = "faction-earth", "faction_rank_min" = 1, "flags_none" = ["势务：earth：敌对"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "隔离苗床，救出被缠住的工人"
+facts = [{ "tags" = ["耕作", "救援"], "cluster" = "隔离苗床，救出被缠住的工人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 48 }
+success = { "text" = "你挖开相连的根须，工人得救，正常的苗也保住了。", "effects" = [{ "contribution" = { "faction-earth" = 30 }, "faction_trust" = { "faction-earth" = 5 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 45 }
+failure = { "text" = "根须勒住手腕，你割开它们时带下了自己的皮肉。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-earth" = -5 } }] }
+risk = "根须还在往工人的裤腿里钻"
+
+[[events.choices]]
+text = "在封闭花盆里试种，观察蔓延方式"
+facts = [{ "tags" = ["生命培育", "研究"], "cluster" = "在封闭花盆里试种，观察蔓延方式", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+success = { "text" = "你追出根须向污染物聚拢的方向，找到了苗床下的源头。", "effects" = [{ "contribution" = { "faction-earth" = 30 }, "faction_trust" = { "faction-earth" = 10 }, "stats" = { "现金" = 1440, "灵性" = -6 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "盆土突然隆起，潮湿的孢子扑进鼻腔，你高烧着爬离暖房。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-earth" = -5 }, "pollution" = { "异常孢子" = 3 } }] }
+risk = "盆土表面微微起伏，像在呼吸"
+
+[[events.choices]]
+text = "私售耐寒种子，抢在封存前收钱"
+facts = [{ "tags" = ["欺骗", "窃取"], "cluster" = "私售耐寒种子，抢在封存前收钱", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "地主付得爽快，你的种子很快散进别人的田里。", "effects" = [{ "faction_trust" = { "faction-earth" = -10 }, "stats" = { "现金" = 1440, "失控负荷" = 7, "沉溺" = 5, "人性" = -2 }, "heat" = 12 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 40 }
+failure = { "text" = "地主的试种伤了人，他派护院打伤你，又将收据送进教堂。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4, "沉溺" = 5 }, "faction_trust" = { "faction-earth" = -5 }, "heat" = 18 }] }
+risk = "地主问得太急，像是已经许诺给了别人"
+
+[[events]]
+id = "evt-factions-earth-commission-3"
+title = "夜诊车里的挣扎"
+text = "转运中的非凡病人开始失控，车厢内传来骨节错位的声音。车夫已跳下车，病人的妻子还抱着药箱坐在他身边。"
+category = "危险"
+locations = ["feynapotter", "backlund"]
+condition = { "faction" = "faction-earth", "faction_rank_min" = 1, "flags_none" = ["势务：earth：敌对"] }
+weight = 18
+cooldown_days = 35
+max_times = 0
+
+[[events.choices]]
+text = "停住车，带妻子撤出后协助医师施治"
+facts = [{ "tags" = ["治疗", "救援"], "cluster" = "停住车，带妻子撤出后协助医师施治", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 72 }
+success = { "text" = "妻子被你拉到路边，医师争取到施治的时间，病人的抽搐逐渐缓和。", "effects" = [{ "contribution" = { "faction-earth" = 30 }, "faction_trust" = { "faction-earth" = 5 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "病人挣断束带，你被撞上车门，胸口留下深深的抓痕。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-earth" = -5 } }] }
+risk = "车厢里的束带已经崩开了一根"
+
+[[events.choices]]
+text = "钻进车厢压住病人，为医师争取片刻"
+facts = [{ "tags" = ["守护", "承受痛苦"], "cluster" = "钻进车厢压住病人，为医师争取片刻", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 9 }
+success = { "text" = "你死死守着车门，医师终于稳住病人；你们天亮才回到诊所。", "effects" = [{ "contribution" = { "faction-earth" = 30 }, "faction_trust" = { "faction-earth" = 10 }, "stats" = { "现金" = 2400, "灵性" = -9 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "病人的挣扎把你压进碎木里，混乱的灵性让你也开始痉挛。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 12 }, "faction_trust" = { "faction-earth" = -5 }, "pollution" = { "失控者残留" = 3 } }] }
+risk = "病人的骨节声一下比一下响，眼白翻起"
+
+[[events.choices]]
+text = "扔下病人，抢走药箱里的贵重药品"
+facts = [{ "tags" = ["窃取", "违约"], "cluster" = "扔下病人，抢走药箱里的贵重药品", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你带走药品换了钱，车厢后的求救一路追着你。", "effects" = [{ "faction_trust" = { "faction-earth" = -10 }, "stats" = { "现金" = 2400, "失控负荷" = 8, "沉溺" = 6, "人性" = -2 }, "heat" = 14 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 55 }
+failure = { "text" = "病人的妻子扯住你，失控者随即扑来，伤口和罪证一起留下。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6, "沉溺" = 5 }, "faction_trust" = { "faction-earth" = -5 }, "heat" = 21 }] }
+risk = "病人的妻子死死抱着药箱不肯撒手"
+
+[[events]]
+id = "evt-factions-earth-commission-4"
+title = "封蜡里的针孔"
+text = "乡间连续出现服药后恶化的病人，药瓶的封蜡都有细小针孔。一批药即将发往更多村庄，教会请你带人截查。"
+category = "危险"
+locations = ["feynapotter", "backlund"]
+condition = { "faction" = "faction-earth", "faction_rank_min" = 1, "flags_none" = ["势务：earth：敌对"] }
+weight = 18
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "拦下药车，挨户追回开封药瓶"
+facts = [{ "tags" = ["指挥", "治疗"], "cluster" = "拦下药车，挨户追回开封药瓶", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "cash" = 96 }
+requires = { "sequence_at_most" = 6 }
+success = { "text" = "你们从车辙追到投毒者的落脚处，病人换用了干净的药。", "effects" = [{ "contribution" = { "faction-earth" = 100 }, "faction_trust" = { "faction-earth" = 5 }, "stats" = { "现金" = 3600 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "遗漏的一辆车把毒药送走，你在救治中也沾染了毒物。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-earth" = -5 } }] }
+risk = "车辙分成了好几条，方向各不相同"
+
+[[events.choices]]
+text = "扮作送药者，带受染药瓶潜入收货处"
+facts = [{ "tags" = ["伪装", "调查"], "cluster" = "扮作送药者，带受染药瓶潜入收货处", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 12 }
+success = { "text" = "你看清了投毒者换瓶的手法，队伍在他逃走前包围了屋子。", "effects" = [{ "contribution" = { "faction-earth" = 100 }, "faction_trust" = { "faction-earth" = 10 }, "stats" = { "现金" = 7200, "灵性" = -12 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
+failure = { "text" = "对方逼你亲口试药，灼痛从食道一路烧进腹中。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 16 }, "faction_trust" = { "faction-earth" = -5 }, "pollution" = { "药物污染" = 3 } }] }
+risk = "收货处的人会让新来的送药者先尝一口"
+
+[[events.choices]]
+text = "拿投毒者的秘密换钱，放走他和药车"
+facts = [{ "tags" = ["威慑", "违约"], "cluster" = "拿投毒者的秘密换钱，放走他和药车", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "他留下了沉重的钱袋，你却知道这些药将被谁喝下。", "effects" = [{ "faction_trust" = { "faction-earth" = -10 }, "stats" = { "现金" = 7200, "失控负荷" = 9, "沉溺" = 7, "人性" = -2 }, "heat" = 16 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 70 }
+failure = { "text" = "投毒者先下手灭口，你中毒倒地，幸存者认出了药车旁的你。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8, "沉溺" = 5 }, "faction_trust" = { "faction-earth" = -5 }, "heat" = 24 }] }
+risk = "投毒者的帮手藏在药车篷布下面"
+
+[[events]]
+id = "evt-factions-earth-duty"
+title = "病床与田垄之间"
+text = "巡诊医师希望你承担更多人的生计与性命。教堂保管者正在整理母亲途径的兑换目录，等候成员提出需求。"
+category = "关系"
+locations = ["feynapotter", "backlund"]
+condition = { "faction" = "faction-earth", "faction_rank_min" = 1, "flags_none" = ["势务：earth：敌对"] }
+weight = 18
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "带队救治受染农工，追查田地病源"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "带队救治受染农工，追查田地病源", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 6 }
+requires = { "faction" = "faction-earth", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_none" = ["势务：earth：履职2"] }
+success = { "text" = "你让诊疗与清理同时推进，农工活着回家，医师认可你带领巡诊。", "effects" = [{ "contribution" = { "faction-earth" = 30 }, "faction_trust" = { "faction-earth" = 10 }, "stats" = { "现金" = 1200 }, "credentials" = ["履职：earth：关系等级二"], "set_flags" = ["势务：earth：履职2"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "你分配人手失误，病源扩散，自己也在救治中受伤。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-earth" = -5 } }] }
+risk = "病源附近的庄稼长得过分茂盛"
+
+[[events.choices]]
+text = "以圣者身份主持地区生命异变的处置"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以圣者身份主持地区生命异变的处置", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 15 }
+requires = { "faction" = "faction-earth", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_none" = ["势务：earth：履职3"], "sequence_at_most" = 4 }
+success = { "text" = "你统领医师与外勤找出异变核心，病床空下来，农田恢复劳作。", "effects" = [{ "contribution" = { "faction-earth" = 100 }, "faction_trust" = { "faction-earth" = 10 }, "stats" = { "现金" = 4800 }, "credentials" = ["履职：earth：关系等级三"], "set_flags" = ["势务：earth：履职3"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 85 }
+failure = { "text" = "异变在接近源头时爆发，你的身体与灵性都受到侵蚀。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 12 }, "faction_trust" = { "faction-earth" = -5 } }] }
+risk = "异变区里的生灵都在朝同一处聚拢"
+
+[[events.choices]]
+text = "以天使身份协调跨地区医治与生命守护"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以天使身份协调跨地区医治与生命守护", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 25 }
+requires = { "faction" = "faction-earth", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_none" = ["势务：earth：履职4"], "sequence_at_most" = 2 }
+success = { "text" = "你让濒危者得到持续接应，教会愿把更深层的资源协商交给你参与。", "effects" = [{ "contribution" = { "faction-earth" = 300 }, "faction_trust" = { "faction-earth" = 10 }, "stats" = { "现金" = 12000 }, "credentials" = ["履职：earth：关系等级四"], "set_flags" = ["势务：earth：履职4"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 105 }
+failure = { "text" = "高位污染突破防线，你在保护治疗者时负伤，几处救助同时停顿。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 20 }, "faction_trust" = { "faction-earth" = -5 } }] }
+risk = "几处求援信里描述的症状一模一样"
+
+[[events.choices]]
+text = "向教堂保管者询问耕种者资料与主材"
+facts = [{ "tags" = ["协商"], "cluster" = "向教堂保管者询问耕种者资料与主材", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "修女让你在耕种者的资料旁写下所需之物。药房后的保管者掌管主材，诊所里的医师也愿意教你处理田间与病榻上的难题。", "effects" = [{ "knowledge" = { "mother-9" = "已知" }, "clues" = ["修女让你在耕种者的资料旁写下所需之物。药房后的保管者掌管主材，诊所里的医师也愿意教你处理田间与病榻上的难题。"], "stats" = { "疲劳" = 3 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-earth-betrayal"
+title = "诊所名单的价钱"
+text = "拜血教的掮客愿出百镑买受伤非凡者的去处。那些人正躺在教会病床上，对方看中的却是他们脆弱时的身体与力量。"
+category = "关系"
+locations = ["feynapotter", "backlund"]
+condition = { "faction" = "faction-earth", "faction_rank_min" = 1, "flags_none" = ["势务：earth：敌对"], "faction_trust_min" = 20 }
+weight = 18
+cooldown_days = 90
+max_times = 0
+
+[[events.choices]]
+text = "交出病人去处换钱"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "交出病人去处换钱", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "名单与百镑交换，病床随后空了，医师从经手记录发现你的泄露。", "effects" = [{ "faction_trust" = { "faction-earth" = -40, "faction-blood-sanctify" = 10 }, "heat" = 30, "set_flags" = ["势务：earth：敌对"], "stats" = { "现金" = 24000, "失控负荷" = 10, "沉溺" = 8, "人性" = -5 } }] }
+risk = "掮客身上有洗不掉的血腥甜味"
+
+[[events.choices]]
+text = "让掮客到医师布防的空病房取名单"
+facts = [{ "tags" = ["布置陷阱", "保守秘密"], "cluster" = "让掮客到医师布防的空病房取名单", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "掮客被控制，病人的去向保住了秘密。", "effects" = [{ "contribution" = { "faction-earth" = 30 }, "faction_trust" = { "faction-earth" = 10 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 65 }
+failure = { "text" = "掮客拔刀冲出，你在护住医师时受了伤。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-earth" = -5 }, "heat" = 15 }] }
+risk = "掮客总把一只手藏在斗篷下"
+
+[[events.choices]]
+text = "卖一份已经搬空的诊所名单"
+facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "卖一份已经搬空的诊所名单", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你拿到订金，掮客扑空，医师多了一夜转移病人的时间。", "effects" = [{ "stats" = { "现金" = 7200, "失控负荷" = 5 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 70 }
+failure = { "text" = "掮客抓住搬运者查出真相，教会也发现了这场收钱交易。", "effects" = [{ "faction_trust" = { "faction-earth" = -40, "faction-blood-sanctify" = -20 }, "heat" = 30, "set_flags" = ["势务：earth：敌对"], "stats" = { "生命" = -20, "失控负荷" = 10 } }] }
+risk = "掮客说他会派人亲自去病房确认"
+
+[[events]]
+id = "evt-factions-earth-departure"
+title = "巡诊后的告别"
+text = "离开教会后，医师请你交代尚未结清的巡诊与药品去向。病人还认得你，药柜却已经由新的助手照看。"
+category = "关系"
+locations = ["feynapotter", "backlund"]
+condition = { "flags_all" = ["势务：earth：已核验"], "flags_none" = ["势务：earth：离开善后"], "none_of" = [{ "faction" = "faction-earth", "faction_rank_min" = 1 }] }
+weight = 55
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "陪医师完成病人和药物的交接"
+facts = [{ "tags" = ["履约", "协商"], "cluster" = "陪医师完成病人和药物的交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "病人得到接续照料，你向医师告别，诊所此后按新的安排开门。", "effects" = [{ "set_flags" = ["势务：earth：离开善后"], "clear_flags" = ["势务：earth：已引荐", "势务：earth：已核验"], "faction_trust" = { "faction-earth" = -5 } }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+failure = { "text" = "一批失药牵连到你，家属争执中你受伤，教会继续追究去向。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 3 }, "set_flags" = ["势务：earth：敌对"], "heat" = 5 }] }
+risk = "药柜的出入记录有几页被人撕去"
+
+[[events.choices]]
+text = "避开诊所，带私人物品迁居"
+facts = [{ "tags" = ["伪装", "违约"], "cluster" = "避开诊所，带私人物品迁居", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你急着搬离弄伤手臂，失药疑点让教会派人找你。", "effects" = [{ "set_flags" = ["势务：earth：离开善后", "势务：earth：敌对"], "clear_flags" = ["势务：earth：已引荐", "势务：earth：已核验"], "stats" = { "生命" = -12 }, "heat" = 15, "faction_trust" = { "faction-earth" = -20 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "家属与教会找上搬家车，你在冲突中重伤，离去也未能平息追问。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 10 }, "set_flags" = ["势务：earth：敌对"], "heat" = 20 }] }
+risk = "病人家属在诊所附近打听你的去向"
+
+[[events]]
+id = "evt-factions-earth-pursuit"
+title = "诊所门口的来客"
+text = "教会派来的非凡者带着封存器具守住诊所附近。他们掌握了药品与病人失踪的证据，你熟悉的医师也站在一旁。"
+category = "危险"
+locations = ["feynapotter", "backlund"]
+condition = { "flags_all" = ["势务：earth：敌对"] }
+weight = 70
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "接受看守，协助追回病人线索"
+facts = [{ "tags" = ["协商", "执行规则"], "cluster" = "接受看守，协助追回病人线索", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 2400 }
+success = { "text" = "你在看守中赔付并交代去向，医师确认新线索后，这轮追索暂告结束。", "effects" = [{ "clear_flags" = ["势务：earth：敌对"], "faction_trust" = { "faction-earth" = 10 }, "heat" = -10, "stats" = { "疲劳" = 20, "生命" = -8 } }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 50 }
+failure = { "text" = "你的说法再次伤害了病人家属的信任，冲突里你被制伤。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 12 }, "heat" = 15 }] }
+risk = "守在门口的非凡者已经取出封存器具"
+
+[[events.choices]]
+text = "绕过诊所，从运药车后藏身离去"
+facts = [{ "tags" = ["伪装", "探索"], "cluster" = "绕过诊所，从运药车后藏身离去", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你拖着被车沿割伤的腿离开，仍听得见有人叫你的名字。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10 }, "heat" = 8 }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "运药车被拦下，你在包围中受重伤，更多罪证被搜出。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 15 }, "heat" = 20 }] }
+risk = "运药车停的位置太巧，像是在等人"
+
+[[events.choices]]
+text = "正面破开教会的围堵"
+facts = [{ "tags" = ["狩猎", "承受痛苦"], "cluster" = "正面破开教会的围堵", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 15 }
+success = { "text" = "你负重伤击退这一队追索者，住客的报案却让官方追捕升级。", "effects" = [{ "clear_flags" = ["势务：earth：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 90 }
+failure = { "text" = "非凡反击击穿了身体，你没能走出曾经护送病人的那条街。", "effects" = [{ "death" = "非凡反击击穿了身体，你没能走出曾经护送病人的那条街。" }] }
+risk = "围堵者带着教会的非凡力量，医师也在一旁看着；输了便死在这条街上"
+lethal = true
+
+[[events]]
+id = "evt-factions-earth-protection"
+title = "病床旁的守护"
+text = "医师把你安排在诊所内侧，门外的追踪暂时由教会照应。你曾搬运过的病人把热水递给你。"
+category = "危险"
+locations = ["feynapotter", "backlund"]
+condition = { "faction" = "faction-earth", "faction_rank_min" = 1, "flags_none" = ["势务：earth：敌对"], "faction_trust_min" = 40, "none_of" = [{ "heat_max" = 24 }] }
+weight = 45
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "承担床位与药品费用，接受照料"
+facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "承担床位与药品费用，接受照料", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "伤口被清洗，紧绷的精神稍稍缓和，追踪者也失去今夜的落脚线索。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = -5 }, "heat" = -5 }] }
+risk = ""
+
+[[events.choices]]
+text = "协助教会查出盯着诊所的人"
+facts = [{ "tags" = ["守护", "布置陷阱"], "cluster" = "协助教会查出盯着诊所的人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你带同伴找到了盯梢者，病人与照料者都得以继续安心。", "effects" = [{ "contribution" = { "faction-earth" = 30 }, "faction_trust" = { "faction-earth" = 10 }, "stats" = { "现金" = 720, "灵性" = -8 } }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "盯梢者袭击了接应，你受伤退回，诊所也受到怀疑。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-earth" = -5 }, "heat" = 10 }] }
+risk = "盯梢者每次换班都在诊所对面的同一扇窗后"

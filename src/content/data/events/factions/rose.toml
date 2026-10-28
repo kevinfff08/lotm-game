@@ -1,0 +1,952 @@
+# 势力事件：人物与场景采用不具名处境；组织、地点、信仰与传承以 world/factions.toml 为准。
+# 依据：.audit/audit_report_world.md 第1节，design/08、09、11、13；本文不增加具名人物、封印物或固定总部。
+# 配方 knowledge 的“已知”表示找到渠道；现有目录按组织兑换交付。缺少目录的序列九渠道补为危险委托的实物报酬。
+# 实物报酬先结算本次危险委托贡献30，再即时扣配方贡献10或主材贡献30，避免先消费过往贡献造成不足额兑付。
+# 序列九主材差额12480便士，等于当前黑市价62400的20%；不发放旧共享辅材，也不抄写范围外配方中的用量。
+# 履职凭据与 configs/default.toml 的 duty_credential_format 及 world/factions.toml 的 rank_titles 一致。
+# 入会后的身份、正式晋升、资源兑换与退出分别使用现有组织操作；departure 是退出操作之后的善后，非退出效果。
+# 背叛使用既有敌对旗标关闭本文件的合作事件；受追索者可交涉、负伤脱身或冒致命风险反击。
+# 原著未载：各一般人物的个案、临时住处、考验形式和具体内部任命；这里描述当次行动，不设固定编制或专属物品。
+# 原著未载：各势力完整高阶库存；本文件提供行动和实际目录入口，不承诺空缺库存。
+# 时代依据：神战及战神陨落见第一部第1268—1269章；年表索引 https://lordofthemysteries.fandom.com/wiki/Timeline 记1351年秋。
+# 原著未载：神战与家族诅咒解除的确切月日；1352-01-01是战后已知状态的年界，1353-01-01是1352年事件完成后的年界，均非断言发生日。
+# 亚伯拉罕诅咒见第一部第1294、1353章；仅在1351年底前写仍受诅咒，1352年只抽取无诅咒前提的家族事务，1353年后写已解除。
+# 战神教会普通守卫事务不声称巴德海尔仍在位；1352年起增加战后处境，教会的战后完整编制原著未载。
+# 烈阳组常规任务放在特里尔；科尔杜1358-04-09毁灭后的状态另写灾后调查。
+# 愚者教会与研究会在1352年相关发展完成后的1353-01-01开放；研究会确切成立月日原著未载，见第二部第48章。
+# 愚人节按已确认聚会日期1357-04-01开放，洛基创建与天尊信仰依世界审核索引；外部接触不发放研究会或派系成员身份。
+# 原著未载：塔罗会任意玩家的入会资格；移除旧纸角伏笔，不改变塔罗会的原著席位和聚会。
+
+[[events]]
+id = "evt-factions-rose-temperance-intro"
+title = "门内克制的呼吸"
+text = "一位沉默的住客请你替他买来绷带，门内却传出骨节摩擦的响声。他正抵抗失控的冲动，楼下有人反复打听他的去向。"
+category = "关系"
+locations = ["backlund", "south-continent"]
+condition = { "none_of" = [{ "faction" = "faction-rose-temperance", "faction_rank_min" = 1 }, { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }, { "faction" = "faction-rose-primordial-moon", "faction_rank_min" = 1 }], "flags_none" = ["势务：rose-temperance：敌对", "势务：rose-temperance：已引荐"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "查清打听者的来路，提醒住客"
+facts = [{ "tags" = ["调查"], "cluster" = "查清打听者的来路，提醒住客", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你认出放纵派的追踪，住客愿意把你介绍给节制派同伴。", "effects" = [{ "faction_trust" = { "faction-rose-temperance" = 10 }, "contribution" = { "faction-rose-temperance" = 10 }, "set_flags" = ["势务：rose-temperance：已引荐"] }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+failure = { "text" = "打听者发现你在跟踪，锋利的指甲划开你的肩。", "effects" = [{ "stats" = { "生命" = -4 }, "heat" = 0 }] }
+risk = "打听者的指甲修得又长又尖，笑容甜得发腻"
+
+[[events.choices]]
+text = "付出搬迁车费，护送住客更换藏身处"
+facts = [{ "tags" = ["协商"], "cluster" = "付出搬迁车费，护送住客更换藏身处", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "住客撑住冲动与你同行，节制派给你留下了联络方式。", "effects" = [{ "faction_trust" = { "faction-rose-temperance" = 10 }, "contribution" = { "faction-rose-temperance" = 10 }, "set_flags" = ["势务：rose-temperance：已引荐"] }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 45 }
+failure = { "text" = "一路压抑的嘶声牵动你的恐惧，你回去后也开始害怕自己的怒意。", "effects" = [{ "stats" = { "失控负荷" = 6 } }] }
+risk = "门内的骨节声一路跟着你们，住客的呼吸越来越粗"
+
+[[events.choices]]
+text = "把绷带放在门口，放弃进一步接触"
+facts = [{ "tags" = ["保守秘密"], "cluster" = "把绷带放在门口，放弃进一步接触", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你绕开追踪者走了很久，错过这次求取传承与庇护的机会。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-rose-temperance" = -2 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-rose-temperance-verify"
+title = "留在门里的怒火"
+text = "节制派让你陪一位正在忍耐欲望的同伴守夜。楼下的人不停辱骂，还把酒瓶砸向门；追出去会很痛快，也会把藏身处交给放纵派。"
+category = "关系"
+locations = ["backlund", "south-continent"]
+condition = { "flags_all" = ["势务：rose-temperance：已引荐"], "flags_none" = ["势务：rose-temperance：敌对"], "none_of" = [{ "faction" = "faction-rose-temperance", "faction_rank_min" = 1 }, { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }, { "faction" = "faction-rose-primordial-moon", "faction_rank_min" = 1 }] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "守住门口，陪同伴把冲动熬过去"
+facts = [{ "tags" = ["克制欲望", "守护"], "cluster" = "守住门口，陪同伴把冲动熬过去", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "天亮后同伴仍认得你，节制派接纳你，囚犯资料与互助渠道向你开放。", "effects" = [{ "join_faction" = "faction-rose-temperance", "faction_trust" = { "faction-rose-temperance" = 20 }, "contribution" = { "faction-rose-temperance" = 10 }, "set_flags" = ["势务：rose-temperance：已核验"], "knowledge" = { "chained-9" = "已知" }, "clear_flags" = ["势务：rose-temperance：离开善后"] }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 45 }
+failure = { "text" = "你被挑衅激得失去分寸，推门时挨了袭击，同伴也险些冲出。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 5 }, "faction_trust" = { "faction-rose-temperance" = -5 }, "clear_flags" = ["势务：rose-temperance：已引荐"] }] }
+risk = "同伴的手指已经抠进了门板，你自己的怒火也在往上涌"
+
+[[events.choices]]
+text = "备好车与遮掩衣物，带同伴悄然撤离"
+facts = [{ "tags" = ["谋划", "守护"], "cluster" = "备好车与遮掩衣物，带同伴悄然撤离", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 240 }
+success = { "text" = "你们避开追踪者搬离，节制派愿将之后的护送交给你。", "effects" = [{ "join_faction" = "faction-rose-temperance", "faction_trust" = { "faction-rose-temperance" = 20 }, "contribution" = { "faction-rose-temperance" = 10 }, "set_flags" = ["势务：rose-temperance：已核验"], "knowledge" = { "chained-9" = "已知" }, "clear_flags" = ["势务：rose-temperance：离开善后"] }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 55 }
+failure = { "text" = "追踪者守在车旁，你在拖走同伴时被重击打伤。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 3 }, "faction_trust" = { "faction-rose-temperance" = -5 }, "clear_flags" = ["势务：rose-temperance：已引荐"] }] }
+risk = "车旁停着一个熟悉的醉汉，眼神却一点不醉"
+
+[[events.choices]]
+text = "等同伴平稳后辞别，把钥匙交回"
+facts = [{ "tags" = ["克制欲望"], "cluster" = "等同伴平稳后辞别，把钥匙交回", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你熬完这一夜再走，接近被缚者传承的机会也随之放下。", "effects" = [{ "clear_flags" = ["势务：rose-temperance：已引荐"], "stats" = { "疲劳" = 6 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-rose-temperance-commission-1"
+title = "门外的酒瓶"
+text = "辱骂再次从楼下传来，酒瓶撞在窗框上。藏身者的指甲嵌进掌心，你也记得对方曾怎样羞辱你；那人正独自走进小巷。"
+category = "机遇"
+locations = ["backlund", "south-continent"]
+condition = { "faction" = "faction-rose-temperance", "faction_rank_min" = 1, "flags_none" = ["势务：rose-temperance：敌对"] }
+weight = 18
+cooldown_days = 10
+max_times = 0
+
+[[events.choices]]
+text = "陪同伴守住窗后，记下挑衅者的退路"
+facts = [{ "tags" = ["克制欲望", "观察"], "cluster" = "陪同伴守住窗后，记下挑衅者的退路", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 24 }
+success = { "text" = "你们熬过了最难忍的片刻，并从退路认出了跟踪者的接应。", "effects" = [{ "contribution" = { "faction-rose-temperance" = 10 }, "faction_trust" = { "faction-rose-temperance" = 5 }, "stats" = { "现金" = 240 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 35 }
+failure = { "text" = "同伴冲撞窗框，你上前拦住时被划伤，怒意几乎盖过思绪。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2 }, "faction_trust" = { "faction-rose-temperance" = -5 } }] }
+risk = "同伴的指甲已经嵌进掌心渗出血"
+
+[[events.choices]]
+text = "绕路截住接应者，切断这次追踪"
+facts = [{ "tags" = ["谋划", "狩猎"], "cluster" = "绕路截住接应者，切断这次追踪", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "你避开故意留下的诱饵，抓住真正的接应者，保住了藏身处。", "effects" = [{ "contribution" = { "faction-rose-temperance" = 30 }, "faction_trust" = { "faction-rose-temperance" = 10 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 50 }
+failure = { "text" = "接应者以诅咒袭来，你带着流血的伤口逃回，愤怒变成撕裂般的痛。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-rose-temperance" = -5 }, "pollution" = { "欲望与诅咒" = 3 } }] }
+risk = "接应者身边留着一个太显眼的诱饵"
+
+[[events.choices]]
+text = "追进巷子痛打辱骂者，夺走他的财物"
+facts = [{ "tags" = ["狩猎", "窃取"], "cluster" = "追进巷子痛打辱骂者，夺走他的财物", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "报复让你畅快，钱也拿到了，藏身处却因你一路留下的痕迹暴露。", "effects" = [{ "faction_trust" = { "faction-rose-temperance" = -10 }, "stats" = { "现金" = 480, "失控负荷" = 6, "沉溺" = 4, "人性" = -2 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 30 }
+failure = { "text" = "巷里埋伏的追踪者一齐动手，你被打伤，胸中的怒火仍止不住。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2, "沉溺" = 5 }, "faction_trust" = { "faction-rose-temperance" = -5 }, "heat" = 15 }] }
+risk = "巷子尽头的阴影里不止一个人"
+
+[[events]]
+id = "evt-factions-rose-temperance-commission-2"
+title = "没有姓名的床"
+text = "避难住处的空床每夜出现人形压痕，受庇护者却说没人睡过。节制派担心有怨魂跟进了屋子，要你找出压痕与谁相连。"
+category = "机遇"
+locations = ["backlund", "south-continent"]
+condition = { "faction" = "faction-rose-temperance", "faction_rank_min" = 1, "flags_none" = ["势务：rose-temperance：敌对"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "轮流守夜，查清住客接触过的物品"
+facts = [{ "tags" = ["观察", "守护"], "cluster" = "轮流守夜，查清住客接触过的物品", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 48 }
+success = { "text" = "你找到藏着侵扰痕迹的旧衣，转移它后压痕消失。", "effects" = [{ "contribution" = { "faction-rose-temperance" = 30 }, "faction_trust" = { "faction-rose-temperance" = 5 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 45 }
+failure = { "text" = "住客在惊恐中袭击你，守夜被鲜血打断。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-rose-temperance" = -5 } }] }
+risk = "住客说起空床时一直不敢回头"
+
+[[events.choices]]
+text = "独自守在空床旁，追踪现身的灵体"
+facts = [{ "tags" = ["追踪", "窥秘"], "cluster" = "独自守在空床旁，追踪现身的灵体", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+success = { "text" = "你引出依附旧衣的灵体，替同伴争取到处理侵扰的时间。", "effects" = [{ "contribution" = { "faction-rose-temperance" = 30 }, "faction_trust" = { "faction-rose-temperance" = 10 }, "stats" = { "现金" = 1440, "灵性" = -6 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "身体忽然不听使唤，你挣扎着撞向墙面，疼痛才换来片刻清醒。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-rose-temperance" = -5 }, "pollution" = { "怨魂侵扰" = 3 } }] }
+risk = "空床上的压痕今晚比昨夜更深"
+
+[[events.choices]]
+text = "把空床住处卖给追踪者，谎称屋内早已无人"
+facts = [{ "tags" = ["揭露", "欺骗"], "cluster" = "把空床住处卖给追踪者，谎称屋内早已无人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "买主付钱后悄然离开，床上的压痕很快变成了真的失踪。", "effects" = [{ "faction_trust" = { "faction-rose-temperance" = -10 }, "stats" = { "现金" = 1440, "失控负荷" = 7, "沉溺" = 5, "人性" = -2 }, "heat" = 12 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 40 }
+failure = { "text" = "住客撞见交易，你被两边夹击，带着伤口逃进街巷。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4, "沉溺" = 5 }, "faction_trust" = { "faction-rose-temperance" = -5 }, "heat" = 18 }] }
+risk = "追踪者出价时问的是屋里每个人的名字"
+
+[[events]]
+id = "evt-factions-rose-temperance-commission-3"
+title = "敲门者的影子"
+text = "追踪者来到门前，屋里一名活尸同伴正死死压住撕咬的欲望。门外的人以同样的声音叫他的旧名，窗上的倒影开始移动。"
+category = "危险"
+locations = ["backlund", "south-continent"]
+condition = { "faction" = "faction-rose-temperance", "faction_rank_min" = 1, "flags_none" = ["势务：rose-temperance：敌对"] }
+weight = 18
+cooldown_days = 35
+max_times = 0
+
+[[events.choices]]
+text = "护住同伴，从预留出口撤走"
+facts = [{ "tags" = ["守护", "克制欲望"], "cluster" = "护住同伴，从预留出口撤走", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 72 }
+success = { "text" = "你握住他冰冷的手带出屋子，追踪者扑进了空房。", "effects" = [{ "contribution" = { "faction-rose-temperance" = 30 }, "faction_trust" = { "faction-rose-temperance" = 5 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "同伴被旧名激怒，你阻拦时遭到重击，门外的人也破门而入。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-rose-temperance" = -5 } }] }
+risk = "同伴听见旧名时牙关咬得咯咯作响"
+
+[[events.choices]]
+text = "留在门边诱使追踪者现身，掩护同伴"
+facts = [{ "tags" = ["布置陷阱", "守护"], "cluster" = "留在门边诱使追踪者现身，掩护同伴", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 9 }
+success = { "text" = "你让追踪者暴露了依附的位置，转身从侧窗退走，为同伴赢得逃命时间。", "effects" = [{ "contribution" = { "faction-rose-temperance" = 30 }, "faction_trust" = { "faction-rose-temperance" = 10 }, "stats" = { "现金" = 2400, "灵性" = -9 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "身体被怨魂控制般僵住，你直到撞碎窗子才带血挣脱。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 12 }, "faction_trust" = { "faction-rose-temperance" = -5 }, "pollution" = { "怨魂诅咒" = 3 } }] }
+risk = "窗上的倒影已经移到门边"
+
+[[events.choices]]
+text = "放任同伴撕咬追踪者，自己拿走撤离经费"
+facts = [{ "tags" = ["教唆", "窃取"], "cluster" = "放任同伴撕咬追踪者，自己拿走撤离经费", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "怒吼替你挡住追击，你抱着钱袋离开，同伴在疯狂中越陷越深。", "effects" = [{ "faction_trust" = { "faction-rose-temperance" = -10 }, "stats" = { "现金" = 2400, "失控负荷" = 8, "沉溺" = 6, "人性" = -2 }, "heat" = 14 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 55 }
+failure = { "text" = "疯狂者同时扑向你，追踪者又从暗处下手，你几乎死在门口。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6, "沉溺" = 5 }, "faction_trust" = { "faction-rose-temperance" = -5 }, "heat" = 21 }] }
+risk = "同伴的眼睛开始泛红，分不清敌我"
+
+[[events]]
+id = "evt-factions-rose-temperance-commission-4"
+title = "搬空的避难处"
+text = "放纵派追到了旧住处，几名年幼家属仍躲在隔壁。节制派让你安排撤离，积存的财物与药物也还留在屋内。"
+category = "危险"
+locations = ["backlund", "south-continent"]
+condition = { "faction" = "faction-rose-temperance", "faction_rank_min" = 1, "flags_none" = ["势务：rose-temperance：敌对"] }
+weight = 18
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "安排分散接应，先护送家属"
+facts = [{ "tags" = ["指挥", "救援"], "cluster" = "安排分散接应，先护送家属", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "cash" = 96 }
+requires = { "sequence_at_most" = 6 }
+success = { "text" = "家属全数离开，没带走的财物留给追踪者，你们保住了继续流亡的伙伴。", "effects" = [{ "contribution" = { "faction-rose-temperance" = 100 }, "faction_trust" = { "faction-rose-temperance" = 5 }, "stats" = { "现金" = 3600 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "接应暴露，哭喊引来追踪者，你在保护家属时受伤。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-rose-temperance" = -5 } }] }
+risk = "隔壁的孩子已经开始哭，声音传得很远"
+
+[[events.choices]]
+text = "返回旧址救出被困的人并取回药品"
+facts = [{ "tags" = ["救援", "探索"], "cluster" = "返回旧址救出被困的人并取回药品", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 12 }
+success = { "text" = "你抢在包围合拢前带人和药离开，伤员熬过了接下来的夜晚。", "effects" = [{ "contribution" = { "faction-rose-temperance" = 100 }, "faction_trust" = { "faction-rose-temperance" = 10 }, "stats" = { "现金" = 7200, "灵性" = -12 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
+failure = { "text" = "诅咒让伤口同时裂开，你拖着最后一人爬出，药品却散在旧屋。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 16 }, "faction_trust" = { "faction-rose-temperance" = -5 }, "pollution" = { "欲望母树" = 3 } }] }
+risk = "旧址门口飘着让人心跳加速的香气"
+
+[[events.choices]]
+text = "把一户家属的位置交给放纵派，换钱与通路"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "把一户家属的位置交给放纵派，换钱与通路", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "放纵派让开一条路，你带钱走过，身后的门被他们推开。", "effects" = [{ "faction_trust" = { "faction-rose-temperance" = -10 }, "stats" = { "现金" = 7200, "失控负荷" = 9, "沉溺" = 7, "人性" = -2 }, "heat" = 16 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 70 }
+failure = { "text" = "追踪者毁约追来，家属也认出你，你带着伤再找不到可信的门。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8, "沉溺" = 5 }, "faction_trust" = { "faction-rose-temperance" = -5 }, "heat" = 24 }] }
+risk = "放纵派向来不守和猎物的约定"
+
+[[events]]
+id = "evt-factions-rose-temperance-duty"
+title = "替同伴撑住的门"
+text = "节制派需要能在追杀与冲动中带人活下去的同伴。藏身处的保管者也愿为你查找被缚者资料与材料。"
+category = "关系"
+locations = ["backlund", "south-continent"]
+condition = { "faction" = "faction-rose-temperance", "faction_rank_min" = 1, "flags_none" = ["势务：rose-temperance：敌对"] }
+weight = 18
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "带几名同伴避开放纵派的诱捕"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "带几名同伴避开放纵派的诱捕", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 6 }
+requires = { "faction" = "faction-rose-temperance", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_none" = ["势务：rose-temperance：履职2"] }
+success = { "text" = "你把每个人带回清醒的日常，节制派认可你负责小组接应。", "effects" = [{ "contribution" = { "faction-rose-temperance" = 30 }, "faction_trust" = { "faction-rose-temperance" = 10 }, "stats" = { "现金" = 1200 }, "credentials" = ["履职：rose-temperance：关系等级二"], "set_flags" = ["势务：rose-temperance：履职2"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "一名同伴冲动暴露，你在救人时被诅咒与重击所伤。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-rose-temperance" = -5 } }] }
+risk = "诱捕地点的灯光和音乐都太过诱人"
+
+[[events.choices]]
+text = "以圣者身份主持地区避难与欲望压制"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以圣者身份主持地区避难与欲望压制", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 15 }
+requires = { "faction" = "faction-rose-temperance", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_none" = ["势务：rose-temperance：履职3"], "sequence_at_most" = 4 }
+success = { "text" = "你安排轮换与照料，让受追索者保住自我，获准协调更广的事务。", "effects" = [{ "contribution" = { "faction-rose-temperance" = 100 }, "faction_trust" = { "faction-rose-temperance" = 10 }, "stats" = { "现金" = 4800 }, "credentials" = ["履职：rose-temperance：关系等级三"], "set_flags" = ["势务：rose-temperance：履职3"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 85 }
+failure = { "text" = "追踪者攻入避难处，你承受众人的恐惧与敌人的袭击。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 12 }, "faction_trust" = { "faction-rose-temperance" = -5 } }] }
+risk = "避难处里有人这几天总在门口徘徊"
+
+[[events.choices]]
+text = "以天使身份协调跨地区的节制派庇护"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以天使身份协调跨地区的节制派庇护", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 25 }
+requires = { "faction" = "faction-rose-temperance", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_none" = ["势务：rose-temperance：履职4"], "sequence_at_most" = 2 }
+success = { "text" = "你保住多地流亡者的接应，成为高位资源与行动协商中的同伴。", "effects" = [{ "contribution" = { "faction-rose-temperance" = 300 }, "faction_trust" = { "faction-rose-temperance" = 10 }, "stats" = { "现金" = 12000 }, "credentials" = ["履职：rose-temperance：关系等级四"], "set_flags" = ["势务：rose-temperance：履职4"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 105 }
+failure = { "text" = "高位追索击穿防线，你带伤撤回，欲望仍在痛苦中翻涌。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 20 }, "faction_trust" = { "faction-rose-temperance" = -5 } }] }
+risk = "高位追索者的气息让所有人的欲望一齐翻涌"
+
+[[events.choices]]
+text = "向保管者求取囚犯资料与材料目录"
+facts = [{ "tags" = ["协商"], "cluster" = "向保管者求取囚犯资料与材料目录", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "看护者找出囚犯的资料和主材清单，与你逐项商谈。屋里的避难者仍在忍受欲望，下一次安抚也需要人手。", "effects" = [{ "knowledge" = { "chained-9" = "已知" }, "clues" = ["看护者找出囚犯的资料和主材清单，与你逐项商谈。屋里的避难者仍在忍受欲望，下一次安抚也需要人手。"], "stats" = { "疲劳" = 3 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-rose-temperance-betrayal"
+title = "放纵派的宴请"
+text = "放纵派来客带来一份疯子的主材、十镑现钱和仇人的行踪，只要你说出同伴藏身处。他知道你一直压着怎样的屈辱，也知道你急着取得更强的力量。"
+category = "关系"
+locations = ["backlund", "south-continent"]
+condition = { "faction" = "faction-rose-temperance", "faction_rank_min" = 1, "flags_none" = ["势务：rose-temperance：敌对"], "faction_trust_min" = 20 }
+weight = 18
+cooldown_days = 90
+max_times = 0
+
+[[events.choices]]
+text = "出卖藏身处，收下主材去追求报复"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "出卖藏身处，收下主材去追求报复", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "封存的疯子主材与十镑现钱落在你手里，来客也说出了仇人的去向。避难处随后遭袭，幸存同伴开始找你清算。", "effects" = [{ "faction_trust" = { "faction-rose-temperance" = -40, "faction-rose-indulgence" = 10 }, "heat" = 30, "set_flags" = ["势务：rose-temperance：敌对"], "stats" = { "现金" = 2400, "失控负荷" = 10, "沉溺" = 8, "人性" = -5 }, "add_items" = { "chained-8-main" = 1 }, "clues" = ["放纵派来客用你仇人的行踪促成交易，避难处的幸存者也开始寻找出卖者。"] }] }
+risk = "来客知道你所有的屈辱，主材就摆在你够得着的地方"
+
+[[events.choices]]
+text = "以藏身处作饵，反追来客的接应"
+facts = [{ "tags" = ["布置陷阱", "保守秘密"], "cluster" = "以藏身处作饵，反追来客的接应", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你们截住了追踪者，真正的住客得到转移时间。", "effects" = [{ "contribution" = { "faction-rose-temperance" = 30 }, "faction_trust" = { "faction-rose-temperance" = 10 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 65 }
+failure = { "text" = "来客的诅咒突然发作，你负伤返回，追踪仍咬在后面。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-rose-temperance" = -5 }, "heat" = 15 }] }
+risk = "来客的随从身上带着诅咒的腥甜气"
+
+[[events.choices]]
+text = "卖一处空屋，骗走来客的钱"
+facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "卖一处空屋，骗走来客的钱", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你得钱也拖慢了追索，却发现自己越来越想接受他允诺的报复。", "effects" = [{ "stats" = { "现金" = 1200, "失控负荷" = 5 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 70 }
+failure = { "text" = "来客找到空屋，幸存者也看见你收钱，两边都要你解释。", "effects" = [{ "faction_trust" = { "faction-rose-temperance" = -40, "faction-rose-indulgence" = -20 }, "heat" = 30, "set_flags" = ["势务：rose-temperance：敌对"], "stats" = { "生命" = -20, "失控负荷" = 10 } }] }
+risk = "来客说他会亲自去那间屋子看看"
+
+[[events]]
+id = "evt-factions-rose-temperance-departure"
+title = "少一人的避难处"
+text = "你已离开节制派，旧同伴请你把借用的住处交给下一家流亡者。放纵派还在附近，告别也得挑对时间。"
+category = "关系"
+locations = ["backlund", "south-continent"]
+condition = { "flags_all" = ["势务：rose-temperance：已核验"], "flags_none" = ["势务：rose-temperance：离开善后"], "none_of" = [{ "faction" = "faction-rose-temperance", "faction_rank_min" = 1 }] }
+weight = 55
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "护送下一家住客抵达，再交回钥匙"
+facts = [{ "tags" = ["伪装", "谋划"], "cluster" = "护送下一家住客抵达，再交回钥匙", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 1200 }
+success = { "text" = "你把接应交到同伴手里，避难处继续有人守护，你也能重新选择生活。", "effects" = [{ "set_flags" = ["势务：rose-temperance：离开善后"], "clear_flags" = ["势务：rose-temperance：已引荐", "势务：rose-temperance：已核验"], "faction_trust" = { "faction-rose-temperance" = -5 } }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 65 }
+failure = { "text" = "接应位置泄露，同伴怀疑你出卖了他们，你在袭击中受伤并遭追问。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 10 }, "set_flags" = ["势务：rose-temperance：敌对"], "heat" = 15 }] }
+risk = "放纵派的人就在接应路线附近游荡"
+
+[[events.choices]]
+text = "避开最后一次接应，独自迁居"
+facts = [{ "tags" = ["伪装", "违约"], "cluster" = "避开最后一次接应，独自迁居", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你带着擦伤匆匆离开，留下的家属无人接应，旧同伴开始找你算账。", "effects" = [{ "set_flags" = ["势务：rose-temperance：离开善后", "势务：rose-temperance：敌对"], "clear_flags" = ["势务：rose-temperance：已引荐", "势务：rose-temperance：已核验"], "stats" = { "生命" = -12 }, "heat" = 15, "faction_trust" = { "faction-rose-temperance" = -20 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "放纵派与旧同伴先后追来，你重伤脱身，敌意再难化解。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 10 }, "set_flags" = ["势务：rose-temperance：敌对"], "heat" = 20 }] }
+risk = "留下的家属还不知道你要走"
+
+[[events]]
+id = "evt-factions-rose-temperance-pursuit"
+title = "旧同伴的冷眼"
+text = "被你出卖后幸存的同伴找到住处。门外有人压住愤怒喘息，窗边的影子却已经先一步靠近。"
+category = "危险"
+locations = ["backlund", "south-continent"]
+condition = { "flags_all" = ["势务：rose-temperance：敌对"] }
+weight = 70
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "交出放纵派买主线索，赔付并请中间人保护家属"
+facts = [{ "tags" = ["协商", "揭露"], "cluster" = "交出放纵派买主线索，赔付并请中间人保护家属", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 2400 }
+success = { "text" = "家属得到接回的机会，同伴接受中间人的安排，这轮清算暂止。", "effects" = [{ "clear_flags" = ["势务：rose-temperance：敌对"], "faction_trust" = { "faction-rose-temperance" = 10 }, "heat" = -10, "stats" = { "疲劳" = 20, "生命" = -8 } }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 70 }
+failure = { "text" = "线索被认作继续欺骗，怨魂侵扰与重击让你受伤倒下。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 12 }, "heat" = 15 }] }
+risk = "幸存的同伴盯着你，压着愤怒的喘息"
+
+[[events.choices]]
+text = "从熟悉的后巷带伤撤离"
+facts = [{ "tags" = ["伪装", "探索"], "cluster" = "从熟悉的后巷带伤撤离", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你甩开最近的影子，伤口和灵性耗损让每次回头都更艰难。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10 }, "heat" = 8 }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "后巷正是同伴教你的退路，他们拦住你，你重伤挣出。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 15 }, "heat" = 20 }] }
+risk = "后巷是同伴教你的退路，他们也知道"
+
+[[events.choices]]
+text = "迎战昔日同伴，拼命打断清算"
+facts = [{ "tags" = ["狩猎", "承受痛苦"], "cluster" = "迎战昔日同伴，拼命打断清算", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 15 }
+success = { "text" = "你重创打退这一轮追索，旧日互助至此破碎，官方也听见了冲突。", "effects" = [{ "clear_flags" = ["势务：rose-temperance：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 90 }
+failure = { "text" = "压抑的愤怒化成致命反击，你死在曾得到庇护的住处外。", "effects" = [{ "death" = "压抑的愤怒化成致命反击，你死在曾得到庇护的住处外。" }] }
+risk = "昔日同伴压抑多年的怒意此刻全部朝你而来；输了便死在住处外"
+lethal = true
+
+[[events]]
+id = "evt-factions-rose-temperance-protection"
+title = "有人替你守门"
+text = "节制派同伴接过你握得发白的手，安排轮流守夜。放纵派的追踪还在附近，至少这一次你可以闭眼。"
+category = "危险"
+locations = ["backlund", "south-continent"]
+condition = { "faction" = "faction-rose-temperance", "faction_rank_min" = 1, "flags_none" = ["势务：rose-temperance：敌对"], "faction_trust_min" = 40, "none_of" = [{ "heat_max" = 24 }] }
+weight = 45
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "分担食宿与绷带费用，在同伴之间休整"
+facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "分担食宿与绷带费用，在同伴之间休整", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "你的伤口包好，冲动逐渐平稳，近处追踪者失去了今夜的方向。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = -5 }, "heat" = -5 }] }
+risk = ""
+
+[[events.choices]]
+text = "带同伴反查放纵派的接头"
+facts = [{ "tags" = ["守护", "布置陷阱"], "cluster" = "带同伴反查放纵派的接头", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你们打散了直接盯梢的人手，为避难者争取到转移时间。", "effects" = [{ "contribution" = { "faction-rose-temperance" = 30 }, "faction_trust" = { "faction-rose-temperance" = 10 }, "stats" = { "现金" = 720, "灵性" = -8 } }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "诅咒从暗处袭来，你负伤退回，守门的同伴也受到威胁。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-rose-temperance" = -5 }, "heat" = 10 }] }
+risk = "放纵派的接头人总在街角抽同一种甜烟"
+
+[[events]]
+id = "evt-factions-rose-temperance-double-identity"
+title = "被认出的夜宴来客"
+text = "节制派同伴在你身上发现夜宴的痕迹，放纵派也知道你曾为他们的猎物守门。门外的笑声正叫你选择。"
+category = "危险"
+locations = []
+condition = { "faction" = "faction-rose-temperance", "faction_rank_min" = 1, "any_of" = [{ "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }], "flags_none" = ["势务：rose-temperance：敌对", "势务：rose-indulgence：敌对"] }
+weight = 80
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "交出放纵派追猎的路线，护住避难者"
+facts = [{ "tags" = ["保守秘密", "揭露"], "cluster" = "交出放纵派追猎的路线，护住避难者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 5 }
+success = { "text" = "同伴接下线索继续守门，放纵派则把你列入下一次追猎。", "effects" = [{ "faction_trust" = { "faction-rose-temperance" = 10, "faction-rose-indulgence" = -40 }, "set_flags" = ["势务：rose-indulgence：敌对"], "heat" = 20 }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "你说出的路线被识破为过时消息，混战里你受伤，双方都更加警惕。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 10 }, "faction_trust" = { "faction-rose-temperance" = -20, "faction-rose-indulgence" = -20 }, "heat" = 25, "set_flags" = ["势务：rose-temperance：敌对", "势务：rose-indulgence：敌对"] }] }
+risk = "你手上的路线已经好几天没更新了"
+
+[[events.choices]]
+text = "编造互不相干的委托，掩饰两个身份"
+facts = [{ "tags" = ["欺骗", "伪装"], "cluster" = "编造互不相干的委托，掩饰两个身份", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 240 }
+success = { "text" = "你花钱买来行程证明，暂时拖延摊牌，却在每次欲望翻涌时想起两边目光。", "effects" = [{ "stats" = { "失控负荷" = 8 }, "heat" = 10 }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 75 }
+failure = { "text" = "两派的证人同时出现，你在冲突中重伤，两处门都对你关上。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 15 }, "set_flags" = ["势务：rose-temperance：敌对", "势务：rose-indulgence：敌对"], "faction_trust" = { "faction-rose-temperance" = -40, "faction-rose-indulgence" = -40 }, "heat" = 30 }] }
+risk = "两派都有人能核对你的行程"
+
+[[events]]
+id = "evt-factions-rose-indulgence-intro"
+title = "南大陆的夜宴"
+text = "陌生信徒把你带到热闹的院子，宾客以放纵忘掉恐惧。主持者提起欲望母树，许诺教人把压抑化成力量，门外却有人被拖进黑暗。"
+category = "关系"
+locations = ["south-continent"]
+condition = { "none_of" = [{ "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }, { "faction" = "faction-rose-temperance", "faction_rank_min" = 1 }, { "faction" = "faction-evernight", "faction_rank_min" = 1 }, { "faction" = "faction-storms", "faction_rank_min" = 1 }, { "faction" = "faction-sun", "faction_rank_min" = 1 }, { "faction" = "faction-wisdom", "faction_rank_min" = 1 }, { "faction" = "faction-steam", "faction_rank_min" = 1 }, { "faction" = "faction-earth", "faction_rank_min" = 1 }, { "faction" = "faction-combat", "faction_rank_min" = 1 }, { "faction" = "faction-rose-primordial-moon", "faction_rank_min" = 1 }], "flags_none" = ["势务：rose-indulgence：敌对", "势务：rose-indulgence：已引荐"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "打听被拖走者的去向，接近主持者"
+facts = [{ "tags" = ["调查"], "cluster" = "打听被拖走者的去向，接近主持者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你的胆量与欲求引起注意，信徒愿意带你参加入派考验。", "effects" = [{ "faction_trust" = { "faction-rose-indulgence" = 10 }, "contribution" = { "faction-rose-indulgence" = 10 }, "set_flags" = ["势务：rose-indulgence：已引荐"] }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+failure = { "text" = "守门者认出试探，指甲划伤你的脸，欢笑声却没有停。", "effects" = [{ "stats" = { "生命" = -4 }, "heat" = 8 }] }
+risk = "守门者的眼神在你身上来回打量，像在估价"
+
+[[events.choices]]
+text = "付出夜宴的供奉，接受信徒的引导"
+facts = [{ "tags" = ["协商"], "cluster" = "付出夜宴的供奉，接受信徒的引导", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "你被带入更隐秘的席间，主持者开始讲述被缚者传承。", "effects" = [{ "faction_trust" = { "faction-rose-indulgence" = 10 }, "contribution" = { "faction-rose-indulgence" = 10 }, "set_flags" = ["势务：rose-indulgence：已引荐"] }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 45 }
+failure = { "text" = "欢愉退去后，陌生的渴望仍在身体里攀爬，你整夜无法安睡。", "effects" = [{ "stats" = { "失控负荷" = 6 }, "pollution" = { "欲望母树" = 2 }, "heat" = 6 }] }
+risk = "院里的香气越吸越让人想留下"
+
+[[events.choices]]
+text = "离开夜宴，在城中另寻住处"
+facts = [{ "tags" = ["保守秘密"], "cluster" = "离开夜宴，在城中另寻住处", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你花了一晚避开跟随者，力量与享乐的许诺仍令人留恋。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-rose-indulgence" = -2 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-rose-indulgence-verify"
+title = "把欲望交出去"
+text = "主持者让每个来客说出最想报复或占有的人。院角有人被绑住作为仪式的一部分，信徒催你把渴望化成行动。"
+category = "关系"
+locations = ["south-continent"]
+condition = { "flags_all" = ["势务：rose-indulgence：已引荐"], "flags_none" = ["势务：rose-indulgence：敌对"], "none_of" = [{ "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }, { "faction" = "faction-rose-temperance", "faction_rank_min" = 1 }, { "faction" = "faction-evernight", "faction_rank_min" = 1 }, { "faction" = "faction-storms", "faction_rank_min" = 1 }, { "faction" = "faction-sun", "faction_rank_min" = 1 }, { "faction" = "faction-wisdom", "faction_rank_min" = 1 }, { "faction" = "faction-steam", "faction_rank_min" = 1 }, { "faction" = "faction-earth", "faction_rank_min" = 1 }, { "faction" = "faction-combat", "faction_rank_min" = 1 }, { "faction" = "faction-rose-primordial-moon", "faction_rank_min" = 1 }] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "参与向欲望母树的献祭，纵容自己的恶念"
+facts = [{ "tags" = ["献祭"], "cluster" = "参与向欲望母树的献祭，纵容自己的恶念", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "信徒欢迎你留下，囚犯的资料渠道近在眼前，新的渴望也扎进心底。", "effects" = [{ "join_faction" = "faction-rose-indulgence", "faction_trust" = { "faction-rose-indulgence" = 20 }, "contribution" = { "faction-rose-indulgence" = 10 }, "set_flags" = ["势务：rose-indulgence：已核验"], "knowledge" = { "chained-9" = "已知" }, "heat" = 12, "stats" = { "失控负荷" = 5, "人性" = -5 }, "pollution" = { "欲望母树" = 2 }, "clear_flags" = ["势务：rose-indulgence：离开善后"] }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 45 }
+failure = { "text" = "欲望压过了自我，你撕扯自己的皮肤，几乎沦为仪式的牺牲。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 5 }, "faction_trust" = { "faction-rose-indulgence" = -5 }, "pollution" = { "欲望母树" = 3 }, "clear_flags" = ["势务：rose-indulgence：已引荐"] }] }
+risk = "被绑的人一直盯着你，你心底的恶念也在抬头"
+
+[[events.choices]]
+text = "协助守住院子，把围观者赶离仪式"
+facts = [{ "tags" = ["谋划", "守护"], "cluster" = "协助守住院子，把围观者赶离仪式", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 240 }
+success = { "text" = "主持者认可你的配合，允许你加入放纵派的行动与学习。", "effects" = [{ "join_faction" = "faction-rose-indulgence", "faction_trust" = { "faction-rose-indulgence" = 20 }, "contribution" = { "faction-rose-indulgence" = 10 }, "set_flags" = ["势务：rose-indulgence：已核验"], "knowledge" = { "chained-9" = "已知" }, "heat" = 12, "stats" = { "失控负荷" = 5, "人性" = -5 }, "pollution" = { "欲望母树" = 2 }, "clear_flags" = ["势务：rose-indulgence：离开善后"] }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 55 }
+failure = { "text" = "被驱赶者反抗，你在混乱中受伤，街上的搜查者也记住了院门。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 3 }, "faction_trust" = { "faction-rose-indulgence" = -5 }, "pollution" = { "欲望母树" = 3 }, "clear_flags" = ["势务：rose-indulgence：已引荐"] }] }
+risk = "围观者里有人在默记院门的位置"
+
+[[events.choices]]
+text = "趁乐声盖过脚步离开，放弃入派"
+facts = [{ "tags" = ["克制欲望"], "cluster" = "趁乐声盖过脚步离开，放弃入派", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你跌跌撞撞走出院子，没能拿到传承，也终于离开催促你的声音。", "effects" = [{ "clear_flags" = ["势务：rose-indulgence：已引荐"], "stats" = { "疲劳" = 6 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-rose-indulgence-commission-1"
+title = "香料箱里的喘息"
+text = "送来的香料箱里夹着仪式用品，打开时人群的渴望忽然高涨。主持者让你送去夜宴，搬运者却已抱着箱子不肯松手。"
+category = "机遇"
+locations = ["south-continent"]
+condition = { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1, "flags_none" = ["势务：rose-indulgence：敌对"] }
+weight = 18
+cooldown_days = 10
+max_times = 0
+
+[[events.choices]]
+text = "压住搬运者，把物资送进仪式场"
+facts = [{ "tags" = ["威慑", "献祭"], "cluster" = "压住搬运者，把物资送进仪式场", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 24 }
+success = { "text" = "夜宴按时开场，主持者奖赏了你，院内的欢呼掩住了搬运者的哭声。", "effects" = [{ "contribution" = { "faction-rose-indulgence" = 10 }, "faction_trust" = { "faction-rose-indulgence" = 5 }, "stats" = { "现金" = 240, "人性" = -3, "失控负荷" = 4 }, "heat" = 10 }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 35 }
+failure = { "text" = "搬运者疯狂撕咬，你带着血才挣脱。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2 }, "faction_trust" = { "faction-rose-indulgence" = -5 } }] }
+risk = "搬运者抱箱子的手臂青筋暴起，眼神发狂"
+
+[[events.choices]]
+text = "亲自检查箱内物品，争取主持仪式的机会"
+facts = [{ "tags" = ["窥秘", "研究"], "cluster" = "亲自检查箱内物品，争取主持仪式的机会", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "你摸清了这批物资的用途，主持者允许你靠近仪式中心学习。", "effects" = [{ "contribution" = { "faction-rose-indulgence" = 30 }, "faction_trust" = { "faction-rose-indulgence" = 10 }, "stats" = { "现金" = 720, "人性" = -3, "失控负荷" = 10 }, "heat" = 10, "pollution" = { "欲望母树" = 3 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 50 }
+failure = { "text" = "气味牵动无法自控的欲念，你抓破皮肤仍觉得有枝条在体内伸展。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-rose-indulgence" = -5 }, "pollution" = { "欲望母树" = 3 } }] }
+risk = "箱缝里飘出的气味让你心跳加速"
+
+[[events.choices]]
+text = "私售部分物资，用廉价香料冒充交货"
+facts = [{ "tags" = ["窃取", "欺骗"], "cluster" = "私售部分物资，用廉价香料冒充交货", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "私卖与任务报酬一起到手，夜宴的失常则被你推给搬运者。", "effects" = [{ "faction_trust" = { "faction-rose-indulgence" = -10 }, "stats" = { "现金" = 480, "失控负荷" = 10, "沉溺" = 4, "人性" = -5 }, "heat" = 20 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 30 }
+failure = { "text" = "仪式出错后有人认出换货，你受伤逃跑，外面的巡查也发现了血迹。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2, "沉溺" = 5 }, "faction_trust" = { "faction-rose-indulgence" = -5 }, "heat" = 15 }] }
+risk = "主持者对每批物资都要亲自过目"
+
+[[events]]
+id = "evt-factions-rose-indulgence-commission-2"
+title = "为欲望签下的借据"
+text = "一个追求力量的来客欠下巨额款项，主持者说只要放纵欲望就能忘掉债务。借据旁边还有可让你分利的空白栏。"
+category = "机遇"
+locations = ["south-continent"]
+condition = { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1, "flags_none" = ["势务：rose-indulgence：敌对"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "逼来客兑现供奉，把财物交给主持者"
+facts = [{ "tags" = ["威慑", "献祭"], "cluster" = "逼来客兑现供奉，把财物交给主持者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 48 }
+success = { "text" = "供奉进入仪式，教众分出你的报酬，来客则更深地依赖夜宴。", "effects" = [{ "contribution" = { "faction-rose-indulgence" = 30 }, "faction_trust" = { "faction-rose-indulgence" = 5 }, "stats" = { "现金" = 720, "人性" = -3, "失控负荷" = 4 }, "heat" = 10 }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 45 }
+failure = { "text" = "来客突然反抗，你被推倒在供桌边，尖角刺进腹侧。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-rose-indulgence" = -5 } }] }
+risk = "来客的手一直在桌下摸索什么"
+
+[[events.choices]]
+text = "留在仪式中心，亲自承受被催发的欲望"
+facts = [{ "tags" = ["献祭", "窥秘"], "cluster" = "留在仪式中心，亲自承受被催发的欲望", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+success = { "text" = "你得到更多讲解与看重，满足退去之后却有更强的渴求占住身体。", "effects" = [{ "contribution" = { "faction-rose-indulgence" = 30 }, "faction_trust" = { "faction-rose-indulgence" = 10 }, "stats" = { "现金" = 1440, "灵性" = -6, "人性" = -3, "失控负荷" = 10 }, "heat" = 10, "pollution" = { "欲望母树" = 3 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "感官被放大到痛苦，你在无休止的渴望中咬伤自己。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-rose-indulgence" = -5 }, "pollution" = { "欲望母树" = 3 } }] }
+risk = "仪式中心的空气热得发黏，像有枝条在拂过皮肤"
+
+[[events.choices]]
+text = "添写高额债款，私吞来客余下的家产"
+facts = [{ "tags" = ["欺骗", "利用漏洞"], "cluster" = "添写高额债款，私吞来客余下的家产", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "家产很快归你，来客被迫把亲友也拖进同一场交易。", "effects" = [{ "faction_trust" = { "faction-rose-indulgence" = -10 }, "stats" = { "现金" = 1440, "失控负荷" = 11, "沉溺" = 5, "人性" = -5 }, "heat" = 22 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 40 }
+failure = { "text" = "来客拿着原据揭穿加款，你被同伙围殴，欺骗也引来了官方注意。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4, "沉溺" = 5 }, "faction_trust" = { "faction-rose-indulgence" = -5 }, "heat" = 18 }] }
+risk = "来客把原始借据藏在贴身口袋里"
+
+[[events]]
+id = "evt-factions-rose-indulgence-commission-3"
+title = "林边垂下的绳子"
+text = "转运队在林边看见垂下的绳子，先前失踪的向导悬在上面，脚尖还在动。教众催你取下他身上的路线，树林里有节制派的踪迹。"
+category = "危险"
+locations = ["south-continent"]
+condition = { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1, "flags_none" = ["势务：rose-indulgence：敌对"] }
+weight = 18
+cooldown_days = 35
+max_times = 0
+
+[[events.choices]]
+text = "警戒四周，取回向导携带的路线"
+facts = [{ "tags" = ["调查", "守护"], "cluster" = "警戒四周，取回向导携带的路线", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 72 }
+success = { "text" = "你发现伏兵留下的痕迹，队伍绕开陷阱把物资送走。", "effects" = [{ "contribution" = { "faction-rose-indulgence" = 30 }, "faction_trust" = { "faction-rose-indulgence" = 5 }, "stats" = { "现金" = 1200, "人性" = -3, "失控负荷" = 4 }, "heat" = 10 }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "绳子忽然收紧，伏兵从林间冲来，你中刀退到车旁。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-rose-indulgence" = -5 } }] }
+risk = "绳子还在轻轻摆动，林子里太安静了"
+
+[[events.choices]]
+text = "进入树林追捕设伏者"
+facts = [{ "tags" = ["狩猎", "探索"], "cluster" = "进入树林追捕设伏者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 9 }
+success = { "text" = "你逼退伏兵并夺回遗落的物资，主持者奖赏你的进攻。", "effects" = [{ "contribution" = { "faction-rose-indulgence" = 30 }, "faction_trust" = { "faction-rose-indulgence" = 10 }, "stats" = { "现金" = 2400, "灵性" = -9, "人性" = -3, "失控负荷" = 4 }, "heat" = 10 }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "树林里的诅咒让伤口自行裂开，你负伤返回仍听见绳索摩擦声。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 12 }, "faction_trust" = { "faction-rose-indulgence" = -5 }, "pollution" = { "诅咒残留" = 3 } }] }
+risk = "林间的树皮上刻着节制派的暗记"
+
+[[events.choices]]
+text = "拿随队平民试探陷阱，自己抢走向导的钱"
+facts = [{ "tags" = ["教唆", "窃取"], "cluster" = "拿随队平民试探陷阱，自己抢走向导的钱", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "平民替你踩出了危险路线，你轻易拿走财物，尖叫却引来更多追踪。", "effects" = [{ "faction_trust" = { "faction-rose-indulgence" = -10 }, "stats" = { "现金" = 2400, "失控负荷" = 12, "沉溺" = 6, "人性" = -5 }, "heat" = 24 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 55 }
+failure = { "text" = "被你推去的人挣扎着拉住你，陷阱与追兵一同逼来。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6, "沉溺" = 5 }, "faction_trust" = { "faction-rose-indulgence" = -5 }, "heat" = 21 }] }
+risk = "随队的平民已经开始害怕地看着你"
+
+[[events]]
+id = "evt-factions-rose-indulgence-commission-4"
+title = "欲望换来的通路"
+text = "放纵派要把仪式物资运出封锁地带。教众提出拿平民作抵押，让走私者替大家承担风险；主持者承诺把大笔赃款分给完成此事的人。"
+category = "危险"
+locations = ["south-continent"]
+condition = { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1, "flags_none" = ["势务：rose-indulgence：敌对"] }
+weight = 18
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "威逼走私者开路，护送物资通过"
+facts = [{ "tags" = ["威慑", "指挥"], "cluster" = "威逼走私者开路，护送物资通过", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "cash" = 96 }
+requires = { "sequence_at_most" = 6 }
+success = { "text" = "走私者接下运输，物资越过封锁，教众将报酬与下一次任务交给你。", "effects" = [{ "contribution" = { "faction-rose-indulgence" = 100 }, "faction_trust" = { "faction-rose-indulgence" = 5 }, "stats" = { "现金" = 3600, "人性" = -3, "失控负荷" = 4 }, "heat" = 10 }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "走私者向官方告密，伏击让你的队伍死伤，自己也中了弹。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-rose-indulgence" = -5 } }] }
+risk = "走私者的眼神总往官方哨所那边飘"
+
+[[events.choices]]
+text = "亲自潜入封锁处，抢出一条运送路线"
+facts = [{ "tags" = ["探索", "狩猎"], "cluster" = "亲自潜入封锁处，抢出一条运送路线", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 12 }
+success = { "text" = "你夺下关键出口，教众在你的掩护下通过，主持者格外看重这份功劳。", "effects" = [{ "contribution" = { "faction-rose-indulgence" = 100 }, "faction_trust" = { "faction-rose-indulgence" = 10 }, "stats" = { "现金" = 7200, "灵性" = -12, "人性" = -3, "失控负荷" = 4 }, "heat" = 10 }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
+failure = { "text" = "诅咒与枪火压住通路，你带着遍身伤口退回，欲望却仍催你前进。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 16 }, "faction_trust" = { "faction-rose-indulgence" = -5 }, "pollution" = { "欲望母树" = 3 } }] }
+risk = "封锁处的探照灯每隔一会儿就扫过一次"
+
+[[events.choices]]
+text = "真的交出平民作抵押，额外收取人口赃款"
+facts = [{ "tags" = ["献祭", "窃取"], "cluster" = "真的交出平民作抵押，额外收取人口赃款", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "走私者收下平民，钱与你的物资一同过关，被带走者的哭喊留在后面。", "effects" = [{ "faction_trust" = { "faction-rose-indulgence" = -10 }, "stats" = { "现金" = 7200, "失控负荷" = 13, "沉溺" = 7, "人性" = -5 }, "heat" = 26 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 70 }
+failure = { "text" = "抵押引起骚乱，官方追来，你受伤脱身，幸存者记住了交人的那只手。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8, "沉溺" = 5 }, "faction_trust" = { "faction-rose-indulgence" = -5 }, "heat" = 24 }] }
+risk = "被选作抵押的平民里有人认识你的脸"
+
+[[events]]
+id = "evt-factions-rose-indulgence-duty"
+title = "夜宴中心的席位"
+text = "主持者要你把欲望与恐惧引向更大的人群。旁边的保管者收着被缚者传承资料，等待你提出资源要求。"
+category = "关系"
+locations = ["south-continent"]
+condition = { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1, "flags_none" = ["势务：rose-indulgence：敌对"] }
+weight = 18
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "带教众护住一次纵欲仪式"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "带教众护住一次纵欲仪式", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 6 }
+requires = { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_none" = ["势务：rose-indulgence：履职2"] }
+success = { "text" = "你让仪式在围捕前完成，主持者认可你驱使人群的能力。", "effects" = [{ "contribution" = { "faction-rose-indulgence" = 30 }, "faction_trust" = { "faction-rose-indulgence" = 10 }, "stats" = { "现金" = 1200, "人性" = -5, "失控负荷" = 8, "沉溺" = 5 }, "credentials" = ["履职：rose-indulgence：关系等级二"], "set_flags" = ["势务：rose-indulgence：履职2"], "heat" = 15 }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "仪式催发的疯狂失去掌控，你被教众与追兵夹在血泊中。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-rose-indulgence" = -5 } }] }
+risk = "仪式所在的街区最近多了巡警"
+
+[[events.choices]]
+text = "以圣者身份统领地区仪式与对节制派的追猎"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以圣者身份统领地区仪式与对节制派的追猎", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 15 }
+requires = { "faction" = "faction-rose-indulgence", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_none" = ["势务：rose-indulgence：履职3"], "sequence_at_most" = 4 }
+success = { "text" = "你将俘获者与资源带回，组织让你进入更深的利益分配。", "effects" = [{ "contribution" = { "faction-rose-indulgence" = 100 }, "faction_trust" = { "faction-rose-indulgence" = 10 }, "stats" = { "现金" = 4800, "人性" = -5, "失控负荷" = 8, "沉溺" = 5 }, "credentials" = ["履职：rose-indulgence：关系等级三"], "set_flags" = ["势务：rose-indulgence：履职3"], "heat" = 15 }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 85 }
+failure = { "text" = "节制派反击，母树的侵蚀又加剧，你带着重创退回。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 12 }, "faction_trust" = { "faction-rose-indulgence" = -5 } }] }
+risk = "节制派的人在附近反复出现，像在设伏"
+
+[[events.choices]]
+text = "以天使身份协调跨地区的欲望与诅咒行动"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以天使身份协调跨地区的欲望与诅咒行动", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 25 }
+requires = { "faction" = "faction-rose-indulgence", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_none" = ["势务：rose-indulgence：履职4"], "sequence_at_most" = 2 }
+success = { "text" = "你的部署获得教众畏服，组织愿与你商议现有高位资源。", "effects" = [{ "contribution" = { "faction-rose-indulgence" = 300 }, "faction_trust" = { "faction-rose-indulgence" = 10 }, "stats" = { "现金" = 12000, "人性" = -5, "失控负荷" = 8, "沉溺" = 5 }, "credentials" = ["履职：rose-indulgence：关系等级四"], "set_flags" = ["势务：rose-indulgence：履职4"], "heat" = 15 }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 105 }
+failure = { "text" = "高位对手撕裂部署，渴望与痛苦一同淹没你，撤退耗去大量灵性。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 20 }, "faction_trust" = { "faction-rose-indulgence" = -5 } }] }
+risk = "高位对手的诅咒已经在几处据点留下痕迹"
+
+[[events.choices]]
+text = "向保管者询问囚犯配方与主材"
+facts = [{ "tags" = ["协商"], "cluster" = "向保管者询问囚犯配方与主材", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "主持者指向林子，说抓回出逃的人便可拿到囚犯的传承。谈起欲望母树的恩赐时，他的声音变成了低低的祈祷。", "effects" = [{ "knowledge" = { "chained-9" = "已知" }, "clues" = ["主持者指向林子，说抓回出逃的人便可拿到囚犯的传承。谈起欲望母树的恩赐时，他的声音变成了低低的祈祷。"], "stats" = { "疲劳" = 3 } }], "next_event" = "evt-factions-rose-indulgence-supply-chained" }
+risk = ""
+
+[[events]]
+id = "evt-factions-rose-indulgence-betrayal"
+title = "节制派的条件"
+text = "节制派接头人愿出百镑购买下一次追猎安排，以接回被捕同伴。主持者正在准备新的纵欲仪式，你知道巡守何时最松懈。"
+category = "关系"
+locations = ["south-continent"]
+condition = { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1, "flags_none" = ["势务：rose-indulgence：敌对"], "faction_trust_min" = 20 }
+weight = 18
+cooldown_days = 90
+max_times = 0
+
+[[events.choices]]
+text = "交出追猎安排与关押地点"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "交出追猎安排与关押地点", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "接头人付钱救人，放纵派在空牢门口认出了泄密范围。", "effects" = [{ "faction_trust" = { "faction-rose-indulgence" = -40, "faction-rose-temperance" = 10 }, "heat" = 30, "set_flags" = ["势务：rose-indulgence：敌对"], "stats" = { "现金" = 24000, "失控负荷" = 10, "沉溺" = 8, "人性" = -5 } }] }
+risk = "这笔钱买的是被捕者的自由，也是你在放纵派的性命"
+
+[[events.choices]]
+text = "假意交人，设局捕捉节制派接应者"
+facts = [{ "tags" = ["布置陷阱", "保守秘密"], "cluster" = "假意交人，设局捕捉节制派接应者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "主持者获得新的俘获机会，奖赏你的欺骗，节制派则记住了你。", "effects" = [{ "contribution" = { "faction-rose-indulgence" = 30 }, "faction_trust" = { "faction-rose-indulgence" = 10 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 65 }
+failure = { "text" = "接应者抢先识破，你在反击中负伤，关押点也暴露了。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-rose-indulgence" = -5 }, "heat" = 15 }] }
+risk = "节制派接头人身后的人站得很稳，不像普通流亡者"
+
+[[events.choices]]
+text = "卖出半真半假的关押消息，先领订金"
+facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "卖出半真半假的关押消息，先领订金", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你得到钱，双方的行动被拖慢，谁都开始怀疑你留着另一份打算。", "effects" = [{ "stats" = { "现金" = 7200, "失控负荷" = 5 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 70 }
+failure = { "text" = "接应者找出真地址，主持者也查到交易，你同时面临两边追问。", "effects" = [{ "faction_trust" = { "faction-rose-indulgence" = -40, "faction-rose-temperance" = -20 }, "heat" = 30, "set_flags" = ["势务：rose-indulgence：敌对"], "stats" = { "生命" = -20, "失控负荷" = 10 } }] }
+risk = "接头人说他会先派人去看关押点"
+
+[[events]]
+id = "evt-factions-rose-indulgence-departure"
+title = "散席后的人"
+text = "脱离放纵派后，夜宴仍派人来邀你。来客知道你的渴望，也知道你见过哪些仪式，窗下的笑声越来越近。"
+category = "关系"
+locations = ["south-continent"]
+condition = { "flags_all" = ["势务：rose-indulgence：已核验"], "flags_none" = ["势务：rose-indulgence：离开善后"], "none_of" = [{ "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }] }
+weight = 55
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "用积蓄换取隐蔽护送，清理旧联络痕迹"
+facts = [{ "tags" = ["伪装", "谋划"], "cluster" = "用积蓄换取隐蔽护送，清理旧联络痕迹", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 1200 }
+success = { "text" = "你走出旧日夜宴的范围，付出疲惫与财物，暂时保住独处的自由。", "effects" = [{ "set_flags" = ["势务：rose-indulgence：离开善后"], "clear_flags" = ["势务：rose-indulgence：已引荐", "势务：rose-indulgence：已核验"], "faction_trust" = { "faction-rose-indulgence" = -5 } }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 65 }
+failure = { "text" = "护送被认出，诅咒与袭击让你重伤，主持者下令追索叛徒。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 10 }, "set_flags" = ["势务：rose-indulgence：敌对"], "heat" = 15 }] }
+risk = "窗下的笑声一夜比一夜近"
+
+[[events.choices]]
+text = "趁宴席最喧闹时弃屋逃走"
+facts = [{ "tags" = ["伪装", "违约"], "cluster" = "趁宴席最喧闹时弃屋逃走", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你在翻越围墙时负伤，主持者从缺席察觉逃离，追猎随即开始。", "effects" = [{ "set_flags" = ["势务：rose-indulgence：离开善后", "势务：rose-indulgence：敌对"], "clear_flags" = ["势务：rose-indulgence：已引荐", "势务：rose-indulgence：已核验"], "stats" = { "生命" = -12 }, "heat" = 15, "faction_trust" = { "faction-rose-indulgence" = -20 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "追猎者已经守住出口，你受重伤逃出，欲望的回响依然紧随。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 10 }, "set_flags" = ["势务：rose-indulgence：敌对"], "heat" = 20 }] }
+risk = "宴席最热闹时，围墙边的人也最多"
+
+[[events]]
+id = "evt-factions-rose-indulgence-pursuit"
+title = "窗下的欲望低语"
+text = "主持者派来的人在窗下唤起你最深的欲望，墙角的阴影随呼唤移动。他们要把叛离者带回夜宴。"
+category = "危险"
+locations = ["south-continent"]
+condition = { "flags_all" = ["势务：rose-indulgence：敌对"] }
+weight = 70
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "求节制派接应，交出追猎者的真实路线"
+facts = [{ "tags" = ["协商", "揭露"], "cluster" = "求节制派接应，交出追猎者的真实路线", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 2400 }
+success = { "text" = "节制派截住近处追猎者，你付出财物与情报，得以熬过这轮追杀。", "effects" = [{ "clear_flags" = ["势务：rose-indulgence：敌对"], "faction_trust" = { "faction-rose-indulgence" = -10, "faction-rose-temperance" = 5 }, "heat" = -10, "stats" = { "疲劳" = 20, "生命" = -8 } }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 70 }
+failure = { "text" = "追猎者先到接应处，诅咒撕开伤口，你重伤退回。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 12 }, "heat" = 15 }] }
+risk = "节制派的回信里有一句话写得含糊"
+
+[[events.choices]]
+text = "咬住痛觉确认自己，带伤穿过后巷"
+facts = [{ "tags" = ["伪装", "探索"], "cluster" = "咬住痛觉确认自己，带伤穿过后巷", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你在渴望压倒理智前逃出，血迹与虚弱仍留在身上。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10 }, "heat" = 8 }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "阴影从后巷扑来，你重伤跌出包围，欲望却更难压下。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 15 }, "heat" = 20 }] }
+risk = "后巷的阴影随着窗下的低语一起移动"
+
+[[events.choices]]
+text = "反攻施咒者，拼死打断这轮追猎"
+facts = [{ "tags" = ["狩猎", "承受痛苦"], "cluster" = "反攻施咒者，拼死打断这轮追猎", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 15 }
+success = { "text" = "你以重创击退直接追来的人，当前追索停下，公开交战又招来官方。", "effects" = [{ "clear_flags" = ["势务：rose-indulgence：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 90 }
+failure = { "text" = "诅咒将欲望化为最后的痛苦，身体与自我一同崩溃在夜色中。", "effects" = [{ "death" = "诅咒将欲望化为最后的痛苦，身体与自我一同崩溃在夜色中。" }] }
+risk = "施咒者能把你的欲望变成刀，墙角的阴影已经贴到脚边；输了便连自我一起崩溃"
+lethal = true
+
+[[events]]
+id = "evt-factions-rose-indulgence-protection"
+title = "夜宴背后的暗室"
+text = "主持者安排教众把你藏进暗室，外面的官方追踪正在靠近。香料气味很浓，照料伤口的人还在谈下一场夜宴。"
+category = "危险"
+locations = ["south-continent"]
+condition = { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1, "flags_none" = ["势务：rose-indulgence：敌对"], "faction_trust_min" = 40, "none_of" = [{ "heat_max" = 24 }] }
+weight = 45
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "支付藏身开销，在教众看护下休息"
+facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "支付藏身开销，在教众看护下休息", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "伤口得到处理，你在喧闹间短暂睡去，近处搜查没有找到暗室。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = -5 }, "heat" = -5 }] }
+risk = ""
+
+[[events.choices]]
+text = "与教众反追盯梢的官方人手"
+facts = [{ "tags" = ["守护", "布置陷阱"], "cluster" = "与教众反追盯梢的官方人手", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "对方失去接应方向，主持者奖赏你这次掩护。", "effects" = [{ "contribution" = { "faction-rose-indulgence" = 30 }, "faction_trust" = { "faction-rose-indulgence" = 10 }, "stats" = { "现金" = 720, "灵性" = -8 } }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "追踪者将计就计，你负伤退回，暗室也被记进搜查范围。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-rose-indulgence" = -5 }, "heat" = 10 }] }
+risk = "官方的盯梢者换了便装，却一直守着同一个路口"
+
+[[events]]
+id = "evt-factions-rose-indulgence-official-exposure"
+title = "夜宴来客的画像"
+text = "你进入官方势力活动的城镇，调查者带着南大陆夜宴相关画像询问。放纵派的踪迹已经越海传来，屋后的路也被人守住。"
+category = "危险"
+locations = ["tingen", "backlund", "pritz-harbor", "trier", "bayam", "lenburg", "feynapotter", "feysac", "saint-millom"]
+condition = { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1, "flags_none" = ["势务：rose-indulgence：敌对"] }
+weight = 40
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "藏起仪式经历，以普通旅客身份应答"
+facts = [{ "tags" = ["伪装", "保守秘密"], "cluster" = "藏起仪式经历，以普通旅客身份应答", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 48 }
+success = { "text" = "你暂时离开询问处，但画像旁已添上关于你的新记录。", "effects" = [{ "heat" = 10, "stats" = { "疲劳" = 8 } }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "欲望牵动了失常的反应，调查者出手，你负伤退走。", "effects" = [{ "heat" = 25, "stats" = { "生命" = -20, "失控负荷" = 8 } }] }
+risk = "调查者手里的画像和你有几分相像"
+
+[[events.choices]]
+text = "供出一处放纵派往来，换取结束盘问"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "供出一处放纵派往来，换取结束盘问", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你交出的线索让调查者转移注意，自己仍留在案卷中，教众信任也受损。", "effects" = [{ "heat" = 8, "faction_trust" = { "faction-rose-indulgence" = -10 }, "stats" = { "失控负荷" = 5 } }] }
+risk = "你供出的往来，主持者迟早会知道是谁说的"
+
+[[events]]
+id = "evt-factions-rose-indulgence-supply-chained"
+title = "祭宴散后"
+text = "放纵派的一次聚会结束后，有人带走了被指定看管的俘虏。主持者要你把人追回来，声称囚犯途径的配方与主材会奖给敢于释放欲望的人。林中传来逃亡者压抑的咳嗽，屋里的人已为下一场祭仪备好绳索。"
+category = "危险"
+locations = ["south-continent"]
+condition = { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1, "flags_none" = ["势务：rose-indulgence：敌对"] }
+weight = 18
+cooldown_days = 45
+max_times = 0
+
+[[events.choices]]
+text = "循着咳嗽抓回逃亡者，换取囚犯配方"
+facts = [{ "tags" = ["追踪", "执行规则"], "cluster" = "循着咳嗽抓回逃亡者，换取囚犯配方", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+requires = {  }
+success = { "text" = "你把逃亡者拖回聚会处，主持者满意地传授了囚犯配方。那声哀求在仪式开始后仍缠着你。", "effects" = [{ "contribution" = { "faction-rose-indulgence" = 30 } }, { "contribution" = { "faction-rose-indulgence" = -10 } }, { "knowledge" = { "chained-9" = "已验证" }, "stats" = { "人性" = -5, "失控负荷" = 8 }, "heat" = 15 }] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "逃亡者拼死反抗，看守的诅咒又将你卷入其中；藤蔓般的痛感沿伤口钻进脊背。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 8 }, "faction_trust" = { "faction-rose-indulgence" = -5 }, "pollution" = { "欲望母树侵蚀" = 3 } }] }
+risk = "林中的咳嗽声断断续续，像在故意引你深入"
+
+[[events.choices]]
+text = "堵住逃亡的路，补款领取囚犯主材"
+facts = [{ "tags" = ["追踪", "执行规则"], "cluster" = "堵住逃亡的路，补款领取囚犯主材", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 12480, "spirituality" = 4 }
+requires = {  }
+success = { "text" = "你亲手将俘虏交给看守，随后补上钱款，拿到了囚犯主材。欲望把这份报酬涂上了刺眼的光。", "effects" = [{ "contribution" = { "faction-rose-indulgence" = 30 } }, { "contribution" = { "faction-rose-indulgence" = -30 } }, { "add_items" = { "chained-9-main" = 1 }, "stats" = { "人性" = -5, "失控负荷" = 8 }, "heat" = 15 }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "逃亡者在绝路上夺刀刺来，看守的诅咒随后穿过你的伤口；主持者连预付的材料钱也扣了下来。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 8 }, "faction_trust" = { "faction-rose-indulgence" = -5 }, "pollution" = { "欲望母树侵蚀" = 3 }, "heat" = 8 }] }
+risk = "逃亡者手里攥着从看守那里夺来的刀"
+
+[[events.choices]]
+text = "搜出藏人的帮手，索要现钱酬赏"
+facts = [{ "tags" = ["追踪", "执行规则"], "cluster" = "搜出藏人的帮手，索要现钱酬赏", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = {  }
+requires = {  }
+success = { "text" = "你揭出了藏身处，也领到了丰厚的钱。被捆走的人叫出了帮手的名字，你却只听见金币相撞。", "effects" = [{ "contribution" = { "faction-rose-indulgence" = 30 }, "faction_trust" = { "faction-rose-indulgence" = 5 }, "stats" = { "人性" = -5, "失控负荷" = 8 }, "heat" = 15 }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 60 }
+failure = { "text" = "帮手用沾血的绳索设下伏击，你被绊倒后几乎遭到勒死，回去时再也讨不到报酬。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-rose-indulgence" = -5 }, "pollution" = { "欲望母树侵蚀" = 3 } }] }
+risk = "藏人的帮手在林子里布过绳索"
+
+[[events]]
+id = "evt-factions-rose-temperance-infiltrate-rose-indulgence"
+title = "夜宴的第二张请柬"
+text = "节制派的晚课刚结束，有人往你口袋里塞了一张请柬：放纵派今晚开宴，酒、香料与毫无节制的欢愉都在等你，只要你愿意换一副面孔出席。"
+category = "关系"
+locations = ["south-continent", "backlund"]
+condition = { "faction" = "faction-rose-temperance", "faction_rank_min" = 1, "none_of" = [{ "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }], "flags_none" = ["势务：rose-temperance：敌对", "势务：rose-indulgence：敌对"] }
+weight = 12
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "戴上面具赴宴，以放纵派新客的身份入席"
+facts = [{ "tags" = ["伪装", "欺骗"], "cluster" = "戴上面具赴宴，以放纵派新客的身份入席", "scale" = "个人", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "你在宴席上被接纳为新客，学会了他们的暗号；回到节制派时，你用尽力气让呼吸重新平稳。", "effects" = [{ "join_faction" = "faction-rose-indulgence", "faction_trust" = { "faction-rose-indulgence" = 20 }, "set_flags" = ["秘密成员：rose-indulgence"], "stats" = { "失控负荷" = 20 } }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 72 }
+failure = { "text" = "酒过三巡，你还是没能放开，有人摘下了你的面具。宾客们的笑声变成了围堵，你翻窗而逃时摔伤了腿。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 30 }, "faction_trust" = { "faction-rose-temperance" = -15, "faction-rose-indulgence" = -20 }, "heat" = 20 }] }
+risk = "请柬上的香味让你的心跳快得不像自己"
+
+[[events.choices]]
+text = "把请柬交给节制派的长者"
+facts = [{ "tags" = ["揭露"], "cluster" = "把请柬交给节制派的长者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "长者烧掉请柬，记下你的克制；放纵派把你划进了需要报复的人。", "effects" = [{ "faction_trust" = { "faction-rose-temperance" = 8, "faction-rose-indulgence" = -20 } }] }
+
+[[events.choices]]
+text = "把请柬丢进水沟，照常回家"
+facts = []
+success = { "text" = "请柬被雨水泡烂，那场夜宴与你无关了。", "effects" = [] }
+
+[[events]]
+id = "evt-factions-rose-indulgence-infiltrate-rose-temperance"
+title = "晚课的空位"
+text = "放纵派的宴主想知道节制派在筹划什么。他递给你一身素色衣服：去晚课坐一个月，学会忍耐，把听到的都带回来。"
+category = "关系"
+locations = ["south-continent", "backlund"]
+condition = { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1, "none_of" = [{ "faction" = "faction-rose-temperance", "faction_rank_min" = 1 }], "flags_none" = ["势务：rose-indulgence：敌对", "势务：rose-temperance：敌对"] }
+weight = 12
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "换上素衣，以忏悔者的身份加入节制派"
+facts = [{ "tags" = ["伪装", "欺骗"], "cluster" = "换上素衣，以忏悔者的身份加入节制派", "scale" = "个人", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "节制派接纳了这名“回头的人”，你在晚课上学着克制；夜里，宴席的诱惑仍一阵阵涌上来。", "effects" = [{ "join_faction" = "faction-rose-temperance", "faction_trust" = { "faction-rose-temperance" = 20 }, "set_flags" = ["秘密成员：rose-temperance"], "stats" = { "失控负荷" = 20 } }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 72 }
+failure = { "text" = "晚课上有人提起宴会的细节，你脸上的笑意没藏住。长者当场把你请出门外，宴主听说后也嫌你无用。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 30 }, "faction_trust" = { "faction-rose-indulgence" = -15, "faction-rose-temperance" = -20 }, "heat" = 20 }] }
+risk = "宴主说“一个月”时笑得像在打赌"
+
+[[events.choices]]
+text = "推掉差事，向宴主表明你只想留在宴席上"
+facts = [{ "tags" = ["揭露"], "cluster" = "推掉差事，向宴主表明你只想留在宴席上", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "宴主收回素衣，没再勉强；节制派那边从此对你多一分防备。", "effects" = [{ "faction_trust" = { "faction-rose-indulgence" = 8, "faction-rose-temperance" = -20 } }] }
+
+[[events.choices]]
+text = "收下衣服，却一次也没去"
+facts = []
+success = { "text" = "衣服压在箱底，宴主渐渐不再找你办事。", "effects" = [] }

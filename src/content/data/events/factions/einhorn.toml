@@ -1,0 +1,449 @@
+# 势力事件：人物与场景采用不具名处境；组织、地点、信仰与传承以 world/factions.toml 为准。
+# 依据：.audit/audit_report_world.md 第1节，design/08、09、11、13；本文不增加具名人物、封印物或固定总部。
+# 配方 knowledge 的“已知”表示找到渠道；现有目录按组织兑换交付。缺少目录的序列九渠道补为危险委托的实物报酬。
+# 实物报酬先结算本次危险委托贡献30，再即时扣配方贡献10或主材贡献30，避免先消费过往贡献造成不足额兑付。
+# 序列九主材差额12480便士，等于当前黑市价62400的20%；不发放旧共享辅材，也不抄写范围外配方中的用量。
+# 履职凭据与 configs/default.toml 的 duty_credential_format 及 world/factions.toml 的 rank_titles 一致。
+# 入会后的身份、正式晋升、资源兑换与退出分别使用现有组织操作；departure 是退出操作之后的善后，非退出效果。
+# 背叛使用既有敌对旗标关闭本文件的合作事件；受追索者可交涉、负伤脱身或冒致命风险反击。
+# 原著未载：各一般人物的个案、临时住处、考验形式和具体内部任命；这里描述当次行动，不设固定编制或专属物品。
+# 原著未载：各势力完整高阶库存；本文件提供行动和实际目录入口，不承诺空缺库存。
+# 时代依据：神战及战神陨落见第一部第1268—1269章；年表索引 https://lordofthemysteries.fandom.com/wiki/Timeline 记1351年秋。
+# 原著未载：神战与家族诅咒解除的确切月日；1352-01-01是战后已知状态的年界，1353-01-01是1352年事件完成后的年界，均非断言发生日。
+# 亚伯拉罕诅咒见第一部第1294、1353章；仅在1351年底前写仍受诅咒，1352年只抽取无诅咒前提的家族事务，1353年后写已解除。
+# 战神教会普通守卫事务不声称巴德海尔仍在位；1352年起增加战后处境，教会的战后完整编制原著未载。
+# 烈阳组常规任务放在特里尔；科尔杜1358-04-09毁灭后的状态另写灾后调查。
+# 愚者教会与研究会在1352年相关发展完成后的1353-01-01开放；研究会确切成立月日原著未载，见第二部第48章。
+# 愚人节按已确认聚会日期1357-04-01开放，洛基创建与天尊信仰依世界审核索引；外部接触不发放研究会或派系成员身份。
+# 原著未载：塔罗会任意玩家的入会资格；移除旧纸角伏笔，不改变塔罗会的原著席位和聚会。
+
+[[events]]
+id = "evt-factions-einhorn-intro"
+title = "圣密隆的宫门"
+text = "艾因霍恩皇室的侍从正在筛选护送军官的人选。你在宫门外等了半日，终于获准解释自己的来历；任何夸大的功绩都可能被当场揭穿。"
+category = "关系"
+locations = ["feysac", "saint-millom"]
+condition = { "none_of" = [{ "faction" = "faction-einhorn", "faction_rank_min" = 1 }], "flags_none" = ["势务：einhorn：敌对", "势务：einhorn：已引荐"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "查清候选人中冒名者的军旅经历"
+facts = [{ "tags" = ["调查"], "cluster" = "查清候选人中冒名者的军旅经历", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你提供的证据经得住核查，侍从愿让你进入效忠考验。", "effects" = [{ "faction_trust" = { "faction-einhorn" = 10 }, "contribution" = { "faction-einhorn" = 10 }, "set_flags" = ["势务：einhorn：已引荐"] }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 65 }
+failure = { "text" = "冒名者的同伙把你拖到巷内打伤，宫门再次关闭。", "effects" = [{ "stats" = { "生命" = -4 }, "heat" = 0 }] }
+risk = "冒名者身边那几个同乡始终没走远"
+
+[[events.choices]]
+text = "支付礼服与担保费用，接受宫廷盘问"
+facts = [{ "tags" = ["协商"], "cluster" = "支付礼服与担保费用，接受宫廷盘问", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 2400 }
+success = { "text" = "你扛住关于出身与目的的追问，得到为皇室执行一次差事的机会。", "effects" = [{ "faction_trust" = { "faction-einhorn" = 10 }, "contribution" = { "faction-einhorn" = 10 }, "set_flags" = ["势务：einhorn：已引荐"] }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60 }
+failure = { "text" = "盘问翻出你最不愿示人的旧事，花费尽数落空，怀疑却留了下来。", "effects" = [{ "stats" = { "失控负荷" = 6 } }] }
+risk = "宫廷盘问官手边堆着厚厚一摞旧档"
+
+[[events.choices]]
+text = "离开宫门，在圣密隆另谋差事"
+facts = [{ "tags" = ["保守秘密"], "cluster" = "离开宫门，在圣密隆另谋差事", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你放弃了近在门内的传承，耗去一天才找到新的雇主。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-einhorn" = -2 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-einhorn-verify"
+title = "效忠的对象"
+text = "侍从带来一份皇室差遣：护送一位军官携机密文件离开宫廷。另一名贵族当面出价，要你把文件送错地方。费萨克皇室正在看你会怎样选择。"
+category = "关系"
+locations = ["feysac", "saint-millom"]
+condition = { "flags_all" = ["势务：einhorn：已引荐"], "flags_none" = ["势务：einhorn：敌对"], "none_of" = [{ "faction" = "faction-einhorn", "faction_rank_min" = 1 }] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "核实来令与军官身份，履行护送"
+facts = [{ "tags" = ["验证", "履约"], "cluster" = "核实来令与军官身份，履行护送", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "军官带文件抵达，艾因霍恩家族收你效力，猎人传承开始向你敞开。", "effects" = [{ "join_faction" = "faction-einhorn", "faction_trust" = { "faction-einhorn" = 20 }, "contribution" = { "faction-einhorn" = 10 }, "set_flags" = ["势务：einhorn：已核验"], "knowledge" = { "red-priest-9" = "已知" }, "clear_flags" = ["势务：einhorn：离开善后"] }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 45 }
+failure = { "text" = "伪令误导了路线，伏击者将你打翻在宫墙外。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 5 }, "faction_trust" = { "faction-einhorn" = -5 }, "clear_flags" = ["势务：einhorn：已引荐"] }] }
+risk = "来令上的火漆颜色比惯例深了一点"
+
+[[events.choices]]
+text = "出钱备好两辆车，换线带军官出城"
+facts = [{ "tags" = ["谋划", "守护"], "cluster" = "出钱备好两辆车，换线带军官出城", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 240 }
+success = { "text" = "你摆脱贵族眼线完成差遣，侍从将你留在皇室的受雇人手中。", "effects" = [{ "join_faction" = "faction-einhorn", "faction_trust" = { "faction-einhorn" = 20 }, "contribution" = { "faction-einhorn" = 10 }, "set_flags" = ["势务：einhorn：已核验"], "knowledge" = { "red-priest-9" = "已知" }, "clear_flags" = ["势务：einhorn：离开善后"] }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 55 }
+failure = { "text" = "两辆车都被截住，你在拼命护人时受了重伤。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 3 }, "faction_trust" = { "faction-einhorn" = -5 }, "clear_flags" = ["势务：einhorn：已引荐"] }] }
+risk = "出价的贵族在宫门外安排了不少眼线"
+
+[[events.choices]]
+text = "退还差遣信，放弃皇室的雇佣"
+facts = [{ "tags" = ["克制欲望"], "cluster" = "退还差遣信，放弃皇室的雇佣", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "侍从收走通行安排，你在宫门外重新成了无人关心的过客。", "effects" = [{ "clear_flags" = ["势务：einhorn：已引荐"], "stats" = { "疲劳" = 6 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-einhorn-commission-1"
+title = "宴席上空出的座位"
+text = "皇室宴席前，一名传令军官失踪了。他的座位被另一位来客占下，侍从发现来客的徽记与请柬互不相符。"
+category = "机遇"
+locations = ["feysac", "saint-millom"]
+condition = { "faction" = "faction-einhorn", "faction_rank_min" = 1, "flags_none" = ["势务：einhorn：敌对"] }
+weight = 18
+cooldown_days = 10
+max_times = 0
+
+[[events.choices]]
+text = "从侍从与车夫处核对来客行程"
+facts = [{ "tags" = ["调查", "观察"], "cluster" = "从侍从与车夫处核对来客行程", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 24 }
+success = { "text" = "你拆穿了借宴席刺探军务的冒名者，失踪军官也在偏屋被找到。", "effects" = [{ "contribution" = { "faction-einhorn" = 10 }, "faction_trust" = { "faction-einhorn" = 5 }, "stats" = { "现金" = 240 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 35 }
+failure = { "text" = "冒名者把餐刀刺向你，鲜血染坏了借来的礼服。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2 }, "faction_trust" = { "faction-einhorn" = -5 } }] }
+risk = "那位来客握餐刀的姿势像握匕首"
+
+[[events.choices]]
+text = "潜入偏屋，抢在宴会开始前救出军官"
+facts = [{ "tags" = ["探索", "救援"], "cluster" = "潜入偏屋，抢在宴会开始前救出军官", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "你解开军官的束缚，赶在假消息传到宫廷前拦下了来客。", "effects" = [{ "contribution" = { "faction-einhorn" = 30 }, "faction_trust" = { "faction-einhorn" = 10 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 50 }
+failure = { "text" = "偏屋布着伏击，你带着刀伤撞出门框，耳中还响着嘲笑。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-einhorn" = -5 }, "pollution" = {  } }] }
+risk = "偏屋门口的地毯上有拖拽的痕迹"
+
+[[events.choices]]
+text = "收钱替来客掩饰身份，分享宴席情报"
+facts = [{ "tags" = ["欺骗", "揭露"], "cluster" = "收钱替来客掩饰身份，分享宴席情报", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "来客付的金钱远胜侍从薪水，皇室的秘密开始沿你的嘴流出去。", "effects" = [{ "faction_trust" = { "faction-einhorn" = -10 }, "stats" = { "现金" = 480, "失控负荷" = 6, "沉溺" = 4, "人性" = -2 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 30 }
+failure = { "text" = "军官获救后认出了你的隐瞒，你在护卫围堵中负伤。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2, "沉溺" = 5 }, "faction_trust" = { "faction-einhorn" = -5 }, "heat" = 15 }] }
+risk = "军官随时可能被找到，他会记得是谁替来客圆谎"
+
+[[events]]
+id = "evt-factions-einhorn-commission-2"
+title = "军官的忠诚誓言"
+text = "一名军官要在宫廷前重申效忠，家属却被人扣作把柄。你奉命查明他突然失常的原因，逼迫者已经让他背熟了叛离宣言。"
+category = "机遇"
+locations = ["feysac", "saint-millom"]
+condition = { "faction" = "faction-einhorn", "faction_rank_min" = 1, "flags_none" = ["势务：einhorn：敌对"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "查清家属被扣的位置，协助皇室救人"
+facts = [{ "tags" = ["调查", "守护"], "cluster" = "查清家属被扣的位置，协助皇室救人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 48 }
+success = { "text" = "家属脱险后军官说出实情，宫廷得以收拢这名有用的效忠者。", "effects" = [{ "contribution" = { "faction-einhorn" = 30 }, "faction_trust" = { "faction-einhorn" = 5 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 45 }
+failure = { "text" = "绑架者发现搜查，把你击倒在楼梯上。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-einhorn" = -5 } }] }
+risk = "绑架者的据点外有人整夜守着楼梯"
+
+[[events.choices]]
+text = "独自潜进扣押处，为解救队打开后门"
+facts = [{ "tags" = ["伪装", "救援"], "cluster" = "独自潜进扣押处，为解救队打开后门", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+success = { "text" = "你从内部打开门，军官亲眼看见家属走出，愿为你作证。", "effects" = [{ "contribution" = { "faction-einhorn" = 30 }, "faction_trust" = { "faction-einhorn" = 10 }, "stats" = { "现金" = 1440, "灵性" = -6 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "门内藏着非凡者，你的恐惧被放大，带伤逃出后仍浑身发抖。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-einhorn" = -5 }, "pollution" = { "心灵胁迫" = 3 } }] }
+risk = "扣押处门缝里透出一股让人心慌的压迫感"
+
+[[events.choices]]
+text = "威胁军官追加钱款，暂时隐瞒家属的下落"
+facts = [{ "tags" = ["威慑", "违约"], "cluster" = "威胁军官追加钱款，暂时隐瞒家属的下落", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "军官典当财物付给你，皇室的差遣被你变成自己的生意。", "effects" = [{ "faction_trust" = { "faction-einhorn" = -10 }, "stats" = { "现金" = 1440, "失控负荷" = 7, "沉溺" = 5, "人性" = -2 }, "heat" = 12 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 40 }
+failure = { "text" = "军官向宫廷坦白，绑架者也反咬你，你同时承受追查与刀伤。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4, "沉溺" = 5 }, "faction_trust" = { "faction-einhorn" = -5 }, "heat" = 18 }] }
+risk = "军官已被逼到极限，随时会向宫廷坦白"
+
+[[events]]
+id = "evt-factions-einhorn-commission-3"
+title = "密室外的护卫"
+text = "皇室保存的红祭司传承资料正在转移，负责押送的军官遇刺。宫廷让你带队接手，密室外的护卫中有人已经握反了刀柄。"
+category = "危险"
+locations = ["feysac", "saint-millom"]
+condition = { "faction" = "faction-einhorn", "faction_rank_min" = 1, "flags_none" = ["势务：einhorn：敌对"] }
+weight = 18
+cooldown_days = 35
+max_times = 0
+
+[[events.choices]]
+text = "重新排定护卫，搜出刺客后护送资料"
+facts = [{ "tags" = ["指挥", "守护"], "cluster" = "重新排定护卫，搜出刺客后护送资料", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 72 }
+success = { "text" = "你逼出潜伏者，将密封资料安全送进皇室保管处。", "effects" = [{ "contribution" = { "faction-einhorn" = 30 }, "faction_trust" = { "faction-einhorn" = 5 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "刺客抢先动手，你的护卫倒下，自己也在争夺箱子时负伤。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-einhorn" = -5 } }] }
+risk = "护卫里有人刀柄握反了，眼神躲着你"
+
+[[events.choices]]
+text = "追击刺客到暗室，夺回被抢的一页"
+facts = [{ "tags" = ["狩猎", "探索"], "cluster" = "追击刺客到暗室，夺回被抢的一页", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 9 }
+success = { "text" = "你带回血迹未干的页张，皇室追查出了另一位经手人。", "effects" = [{ "contribution" = { "faction-einhorn" = 30 }, "faction_trust" = { "faction-einhorn" = 10 }, "stats" = { "现金" = 2400, "灵性" = -9 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "暗室中的非凡残留与刺客一同袭来，你几乎爬不回亮处。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 12 }, "faction_trust" = { "faction-einhorn" = -5 }, "pollution" = { "传承残留" = 3 } }] }
+risk = "暗室里残留着陈旧的血腥与铁锈气"
+
+[[events.choices]]
+text = "把资料流转时间卖给贵族，分取夺取收益"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "把资料流转时间卖给贵族，分取夺取收益", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "金钱秘密送到你手里，皇室却从失窃时间反查到你的轮值。", "effects" = [{ "faction_trust" = { "faction-einhorn" = -10 }, "stats" = { "现金" = 2400, "失控负荷" = 8, "沉溺" = 6, "人性" = -2 }, "heat" = 14 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 55 }
+failure = { "text" = "贵族拿你作替罪者，伤口尚未包好，追捕就到了门外。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6, "沉溺" = 5 }, "faction_trust" = { "faction-einhorn" = -5 }, "heat" = 21 }] }
+risk = "贵族要你轮值的时刻，宫廷事后一查便知"
+
+[[events]]
+id = "evt-factions-einhorn-commission-4"
+title = "皇室与军令"
+text = "相互矛盾的命令让数支军队停在原地。皇室要你找出伪令来源，军官们却担心任何选择都会被当作不忠。"
+category = "危险"
+locations = ["feysac", "saint-millom"]
+condition = { "faction" = "faction-einhorn", "faction_rank_min" = 1, "flags_none" = ["势务：einhorn：敌对"] }
+weight = 18
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "核实命令流转，恢复军队统一行动"
+facts = [{ "tags" = ["指挥", "调查"], "cluster" = "核实命令流转，恢复军队统一行动", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "cash" = 96 }
+requires = { "sequence_at_most" = 6 }
+success = { "text" = "伪造军令的人被揪出，各队重新行动，皇室将后续协调交给你。", "effects" = [{ "contribution" = { "faction-einhorn" = 100 }, "faction_trust" = { "faction-einhorn" = 5 }, "stats" = { "现金" = 3600 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "一支队伍误入伏击，你赶去补救时中弹，宫廷开始追问延误。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-einhorn" = -5 } }] }
+risk = "几份军令的签发时间彼此矛盾"
+
+[[events.choices]]
+text = "带队夺回遭占据的传令处"
+facts = [{ "tags" = ["征服", "守护"], "cluster" = "带队夺回遭占据的传令处", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 12 }
+success = { "text" = "你控制传令处，取回真正的指令，平息了正在扩大的军中争斗。", "effects" = [{ "contribution" = { "faction-einhorn" = 100 }, "faction_trust" = { "faction-einhorn" = 10 }, "stats" = { "现金" = 7200, "灵性" = -12 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
+failure = { "text" = "对手以交叉火力迎接你，突围后剩下的士兵寥寥无几。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 16 }, "faction_trust" = { "faction-einhorn" = -5 }, "pollution" = { "战场残留" = 3 } }] }
+risk = "传令处的窗口后有交错的枪口"
+
+[[events.choices]]
+text = "把伪令当成征发借口，侵吞军费"
+facts = [{ "tags" = ["利用漏洞", "窃取"], "cluster" = "把伪令当成征发借口，侵吞军费", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "军费在混乱里转入私囊，你获得财富，也把自己绑在一纸假命令上。", "effects" = [{ "faction_trust" = { "faction-einhorn" = -10 }, "stats" = { "现金" = 7200, "失控负荷" = 9, "沉溺" = 7, "人性" = -2 }, "heat" = 16 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 70 }
+failure = { "text" = "核查者追到征发现场，你受伤逃离，盖章的收据成了铁证。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8, "沉溺" = 5 }, "faction_trust" = { "faction-einhorn" = -5 }, "heat" = 24 }] }
+risk = "征发现场的收据上都会盖你的章"
+
+[[events]]
+id = "evt-factions-einhorn-duty"
+title = "皇室的信赖"
+text = "皇室侍从带来宫廷与军队高层的差遣。家族保管者也愿为受信任的效力者查阅红祭司传承的兑换目录。"
+category = "关系"
+locations = ["feysac", "saint-millom"]
+condition = { "faction" = "faction-einhorn", "faction_rank_min" = 1, "flags_none" = ["势务：einhorn：敌对"] }
+weight = 18
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "带护卫识破宫廷会面中的刺杀"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "带护卫识破宫廷会面中的刺杀", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 6 }
+requires = { "faction" = "faction-einhorn", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_none" = ["势务：einhorn：履职2"] }
+success = { "text" = "你在会面开始前清出刺客，侍从认可你统领皇室雇员。", "effects" = [{ "contribution" = { "faction-einhorn" = 30 }, "faction_trust" = { "faction-einhorn" = 10 }, "stats" = { "现金" = 1200 }, "credentials" = ["履职：einhorn：关系等级二"], "set_flags" = ["势务：einhorn：履职2"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "刺杀提前发动，你负伤拦住凶手，仍有人倒在宫门旁。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-einhorn" = -5 } }] }
+risk = "会面名单上多了一个没人认识的随从"
+
+[[events.choices]]
+text = "以圣者身份协调地区军务与皇室秘密护送"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以圣者身份协调地区军务与皇室秘密护送", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 15 }
+requires = { "faction" = "faction-einhorn", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_none" = ["势务：einhorn：履职3"], "sequence_at_most" = 4 }
+success = { "text" = "你让相互冲突的军令重新归一，机密安全抵达，皇室交给你更重的差遣。", "effects" = [{ "contribution" = { "faction-einhorn" = 100 }, "faction_trust" = { "faction-einhorn" = 10 }, "stats" = { "现金" = 4800 }, "credentials" = ["履职：einhorn：关系等级三"], "set_flags" = ["势务：einhorn：履职3"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 85 }
+failure = { "text" = "伪令引你踏入伏击，你带着重伤回报损失。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 12 }, "faction_trust" = { "faction-einhorn" = -5 } }] }
+risk = "护送路线的军令和昨夜的版本不同"
+
+[[events.choices]]
+text = "以天使身份参与跨地区军务与高位资源谈判"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以天使身份参与跨地区军务与高位资源谈判", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 25 }
+requires = { "faction" = "faction-einhorn", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_none" = ["势务：einhorn：履职4"], "sequence_at_most" = 2 }
+success = { "text" = "你以实际战果赢得皇室核心的信赖，得以参与家族掌握的高位资源协商。", "effects" = [{ "contribution" = { "faction-einhorn" = 300 }, "faction_trust" = { "faction-einhorn" = 10 }, "stats" = { "现金" = 12000 }, "credentials" = ["履职：einhorn：关系等级四"], "set_flags" = ["势务：einhorn：履职4"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 105 }
+failure = { "text" = "另一位高位存在击破护送，你付出沉重伤亡，宫廷的问责随之而来。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 20 }, "faction_trust" = { "faction-einhorn" = -5 } }] }
+risk = "对面阵营里有你看不透位格的人物"
+
+[[events.choices]]
+text = "请皇室保管者查猎人配方与主材"
+facts = [{ "tags" = ["协商"], "cluster" = "请皇室保管者查猎人配方与主材", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "宫廷侍从问你是否愿意递送一份军令。你在皇室面前立下的功劳，可以换来猎人的资料与主材。", "effects" = [{ "knowledge" = { "red-priest-9" = "已知" }, "clues" = ["宫廷侍从问你是否愿意递送一份军令。你在皇室面前立下的功劳，可以换来猎人的资料与主材。"], "stats" = { "疲劳" = 3 } }], "next_event" = "evt-factions-einhorn-supply-red-priest" }
+risk = ""
+
+[[events]]
+id = "evt-factions-einhorn-betrayal"
+title = "皇室差遣的另一份薪水"
+text = "敌国间谍出百镑购买皇室军令与宫廷来往。他在桌边说起远方自由的生活，宫门内却有人以性命担保过你。"
+category = "关系"
+locations = ["feysac", "saint-millom"]
+condition = { "faction" = "faction-einhorn", "faction_rank_min" = 1, "flags_none" = ["势务：einhorn：敌对"], "faction_trust_min" = 20 }
+weight = 18
+cooldown_days = 90
+max_times = 0
+
+[[events.choices]]
+text = "交出皇室军令与会面安排"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "交出皇室军令与会面安排", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "间谍拿到情报，你得到钱，宫廷很快从泄密的命令范围锁定你。", "effects" = [{ "faction_trust" = { "faction-einhorn" = -40 }, "heat" = 30, "set_flags" = ["势务：einhorn：敌对"], "stats" = { "现金" = 24000, "失控负荷" = 10, "沉溺" = 8, "人性" = -5 } }] }
+risk = "间谍许诺远方的自由，宫门内却有人以性命担保过你"
+
+[[events.choices]]
+text = "假意收钱，将间谍引到皇室护卫面前"
+facts = [{ "tags" = ["布置陷阱", "保守秘密"], "cluster" = "假意收钱，将间谍引到皇室护卫面前", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "间谍与联络证据被截获，侍从把你的忠诚与判断一并上报。", "effects" = [{ "contribution" = { "faction-einhorn" = 30 }, "faction_trust" = { "faction-einhorn" = 10 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 65 }
+failure = { "text" = "间谍预置了退路，你在围捕中负伤，秘密接头也随之暴露。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-einhorn" = -5 }, "heat" = 15 }] }
+risk = "间谍的随从中有人一直望着退路"
+
+[[events.choices]]
+text = "出售过时军令，赌对方来不及核实"
+facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "出售过时军令，赌对方来不及核实", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你得了订金，假令拖慢对方动作，但宫廷仍会追问你为何私见间谍。", "effects" = [{ "stats" = { "现金" = 7200, "失控负荷" = 5 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 70 }
+failure = { "text" = "间谍拿到新令核对，收款证据被送回宫廷，你失去了原有信任。", "effects" = [{ "faction_trust" = { "faction-einhorn" = -40 }, "heat" = 30, "set_flags" = ["势务：einhorn：敌对"], "stats" = { "生命" = -20, "失控负荷" = 10 } }] }
+risk = "间谍说他能弄到最新的军令核对"
+
+[[events]]
+id = "evt-factions-einhorn-departure"
+title = "宫门外的效忠者"
+text = "皇室雇佣已经结束，侍从要求交还出入凭据并核清接触的机密。宫门关上后，担保你的军官仍要向上面回答问题。"
+category = "关系"
+locations = ["feysac", "saint-millom"]
+condition = { "flags_all" = ["势务：einhorn：已核验"], "flags_none" = ["势务：einhorn：离开善后"], "none_of" = [{ "faction" = "faction-einhorn", "faction_rank_min" = 1 }] }
+weight = 55
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "交回出入安排，接受最后一次军务询问"
+facts = [{ "tags" = ["履约", "协商"], "cluster" = "交回出入安排，接受最后一次军务询问", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "军官确认你交清差遣，你离开圣密隆的宫门，未来由自己的选择承担。", "effects" = [{ "set_flags" = ["势务：einhorn：离开善后"], "clear_flags" = ["势务：einhorn：已引荐", "势务：einhorn：已核验"], "faction_trust" = { "faction-einhorn" = -5 } }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+failure = { "text" = "机密去向出现矛盾，护卫制住你时造成伤口，皇室继续追查。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 3 }, "set_flags" = ["势务：einhorn：敌对"], "heat" = 5 }] }
+risk = "侍从身后站着两名面无表情的护卫"
+
+[[events.choices]]
+text = "绕过宫廷询问，跟商队离开"
+facts = [{ "tags" = ["伪装", "违约"], "cluster" = "绕过宫廷询问，跟商队离开", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你在夜里登车受伤，宫廷把失联当作泄密嫌疑处理。", "effects" = [{ "set_flags" = ["势务：einhorn：离开善后", "势务：einhorn：敌对"], "clear_flags" = ["势务：einhorn：已引荐", "势务：einhorn：已核验"], "stats" = { "生命" = -12 }, "heat" = 15, "faction_trust" = { "faction-einhorn" = -20 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "商队被皇室护卫拦下，你重伤逃走，通缉消息随你传开。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 10 }, "set_flags" = ["势务：einhorn：敌对"], "heat" = 20 }] }
+risk = "出城的商队今晚都要过宫廷关卡"
+
+[[events]]
+id = "evt-factions-einhorn-pursuit"
+title = "宫廷的命令追来了"
+text = "皇室护卫带着军官的命令找到你，密封器具被放在街口。卖掉的军令已经造成损失，费萨克宫廷要你活着回答。"
+category = "危险"
+locations = ["feysac", "saint-millom"]
+condition = { "flags_all" = ["势务：einhorn：敌对"] }
+weight = 70
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "接受看守，供出间谍并交付赔偿"
+facts = [{ "tags" = ["协商", "执行规则"], "cluster" = "接受看守，供出间谍并交付赔偿", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 2400 }
+success = { "text" = "你在严密看守下交代情报，追回的线索使这轮追索暂时停下，体力也被耗空。", "effects" = [{ "clear_flags" = ["势务：einhorn：敌对"], "faction_trust" = { "faction-einhorn" = 10 }, "heat" = -10, "stats" = { "疲劳" = 20, "生命" = -8 } }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 50 }
+failure = { "text" = "供述与宫廷证据不符，护卫将你击伤，问责更加严厉。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 12 }, "heat" = 15 }] }
+risk = "街口放着封存器具，护卫手里拿着你泄露的军令抄本"
+
+[[events.choices]]
+text = "混进货队，带伤摆脱最近的护卫"
+facts = [{ "tags" = ["伪装", "探索"], "cluster" = "混进货队，带伤摆脱最近的护卫", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你付出伤口与灵性逃出街区，宫廷的命令却仍有效。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10 }, "heat" = 8 }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "货队也受到检查，你在冲突中重伤，更多人认得了你的脸。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 15 }, "heat" = 20 }] }
+risk = "货队的车夫正和护卫低声交谈"
+
+[[events.choices]]
+text = "迎战皇室护卫，强行突破封锁"
+facts = [{ "tags" = ["狩猎", "承受痛苦"], "cluster" = "迎战皇室护卫，强行突破封锁", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 15 }
+success = { "text" = "你以重创击退这支队伍，当前追索告一段落，官方追捕却更严。", "effects" = [{ "clear_flags" = ["势务：einhorn：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 90 }
+failure = { "text" = "护卫的非凡反击击穿胸腹，你倒在封锁线前，再未起身。", "effects" = [{ "death" = "护卫的非凡反击击穿胸腹，你倒在封锁线前，再未起身。" }] }
+risk = "皇室护卫中有红祭司途径的非凡者，封锁线已经收紧；输了便倒在线前"
+lethal = true
+
+[[events]]
+id = "evt-factions-einhorn-protection"
+title = "侍从安排的护送"
+text = "宫廷侍从派护卫接你离开被盯住的街区。皇室仍需要你的效力，愿为这次危险安排临时看护。"
+category = "危险"
+locations = ["feysac", "saint-millom"]
+condition = { "faction" = "faction-einhorn", "faction_rank_min" = 1, "flags_none" = ["势务：einhorn：敌对"], "faction_trust_min" = 40, "none_of" = [{ "heat_max" = 24 }] }
+weight = 45
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "承担休养费用，随皇室护卫撤到隐蔽处"
+facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "承担休养费用，随皇室护卫撤到隐蔽处", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "你在护卫轮值中恢复体力，近处窥探者扑空，伤口终于得以处理。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = -5 }, "heat" = -5 }] }
+risk = ""
+
+[[events.choices]]
+text = "配合护卫引出刺探皇室的人"
+facts = [{ "tags" = ["守护", "布置陷阱"], "cluster" = "配合护卫引出刺探皇室的人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "对方暴露联络，侍从收到你的实绩，皇室更看重这次配合。", "effects" = [{ "contribution" = { "faction-einhorn" = 30 }, "faction_trust" = { "faction-einhorn" = 10 }, "stats" = { "现金" = 720, "灵性" = -8 } }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "刺探者突然反击，你受伤退回，护送路线也遭暴露。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-einhorn" = -5 }, "heat" = 10 }] }
+risk = "刺探者的马车每天绕宫廷外墙一圈"
+
+[[events]]
+id = "evt-factions-einhorn-supply-red-priest"
+title = "宫廷急使"
+text = "宫廷侍从将一只普通信匣交给你，要你赶在军官离开圣密隆前送达。有人打听过使者的衣着，皇室要求你同时辨出尾随者。侍从说，这趟差事可以为你换来猎人途径的起步传承。"
+category = "危险"
+locations = ["feysac", "saint-millom"]
+condition = { "faction" = "faction-einhorn", "faction_rank_min" = 1, "flags_none" = ["势务：einhorn：敌对"] }
+weight = 18
+cooldown_days = 45
+max_times = 0
+
+[[events.choices]]
+text = "甩开尾随并送达军令，请领猎人配方"
+facts = [{ "tags" = ["调查"], "cluster" = "甩开尾随并送达军令，请领猎人配方", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+requires = {  }
+success = { "text" = "军官验过印记，让来人接管了跟踪者。宫廷认可你的差事，一份猎人配方由保管者亲手教给你。", "effects" = [{ "contribution" = { "faction-einhorn" = 30 } }, { "contribution" = { "faction-einhorn" = -10 } }, { "knowledge" = { "red-priest-9" = "已验证" } }] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "探子在门前刺穿了你的侧腹，信匣几乎脱手；宫廷要求你为泄露的行踪作出解释。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 8 }, "faction_trust" = { "faction-einhorn" = -5 } }] }
+risk = "打听使者衣着的人这两天一直在宫门外徘徊"
+
+[[events.choices]]
+text = "护住信匣穿过伏击，补款申领猎人主材"
+facts = [{ "tags" = ["守护", "履约"], "cluster" = "护住信匣穿过伏击，补款申领猎人主材", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 12480, "spirituality" = 4 }
+requires = {  }
+success = { "text" = "你带着裂开的外衣走进军官的住处。侍从为你结清功劳，收取差额后交付一份猎人主材。", "effects" = [{ "contribution" = { "faction-einhorn" = 30 } }, { "contribution" = { "faction-einhorn" = -30 } }, { "add_items" = { "red-priest-9-main" = 1 } }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "伏击者割开了你的衣袋，信匣虽被保住，身上的钱却散在街上；你带着伤回宫，失去了材料预付款。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 8 }, "faction_trust" = { "faction-einhorn" = -5 }, "heat" = 8 }] }
+risk = "信匣比看上去沉，街角已有人等着"
+
+[[events.choices]]
+text = "用替身车诱出探子，按约领取军饷"
+facts = [{ "tags" = ["调查", "履约"], "cluster" = "用替身车诱出探子，按约领取军饷", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = {  }
+requires = {  }
+success = { "text" = "探子伏在空车经过的路口，被赶来的守卫拿住。你的酬金随一封简短的回信送达。", "effects" = [{ "contribution" = { "faction-einhorn" = 30 }, "faction_trust" = { "faction-einhorn" = 5 }, "stats" = { "现金" = 1440 } }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 60 }
+failure = { "text" = "探子认出了替身车，反过来埋伏了你；肩上的枪伤与被扣的军饷让这次判断付出了代价。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-einhorn" = -5 } }] }
+risk = "探子在圣密隆待了多年，熟悉每一种替身伎俩"

@@ -1,0 +1,478 @@
+# 势力事件：人物与场景采用不具名处境；组织、地点、信仰与传承以 world/factions.toml 为准。
+# 依据：.audit/audit_report_world.md 第1节，design/08、09、11、13；本文不增加具名人物、封印物或固定总部。
+# 配方 knowledge 的“已知”表示找到渠道；现有目录按组织兑换交付。缺少目录的序列九渠道补为危险委托的实物报酬。
+# 实物报酬先结算本次危险委托贡献30，再即时扣配方贡献10或主材贡献30，避免先消费过往贡献造成不足额兑付。
+# 序列九主材差额12480便士，等于当前黑市价62400的20%；不发放旧共享辅材，也不抄写范围外配方中的用量。
+# 履职凭据与 configs/default.toml 的 duty_credential_format 及 world/factions.toml 的 rank_titles 一致。
+# 入会后的身份、正式晋升、资源兑换与退出分别使用现有组织操作；departure 是退出操作之后的善后，非退出效果。
+# 背叛使用既有敌对旗标关闭本文件的合作事件；受追索者可交涉、负伤脱身或冒致命风险反击。
+# 原著未载：各一般人物的个案、临时住处、考验形式和具体内部任命；这里描述当次行动，不设固定编制或专属物品。
+# 原著未载：各势力完整高阶库存；本文件提供行动和实际目录入口，不承诺空缺库存。
+# 时代依据：神战及战神陨落见第一部第1268—1269章；年表索引 https://lordofthemysteries.fandom.com/wiki/Timeline 记1351年秋。
+# 原著未载：神战与家族诅咒解除的确切月日；1352-01-01是战后已知状态的年界，1353-01-01是1352年事件完成后的年界，均非断言发生日。
+# 亚伯拉罕诅咒见第一部第1294、1353章；仅在1351年底前写仍受诅咒，1352年只抽取无诅咒前提的家族事务，1353年后写已解除。
+# 战神教会普通守卫事务不声称巴德海尔仍在位；1352年起增加战后处境，教会的战后完整编制原著未载。
+# 烈阳组常规任务放在特里尔；科尔杜1358-04-09毁灭后的状态另写灾后调查。
+# 愚者教会与研究会在1352年相关发展完成后的1353-01-01开放；研究会确切成立月日原著未载，见第二部第48章。
+# 愚人节按已确认聚会日期1357-04-01开放，洛基创建与天尊信仰依世界审核索引；外部接触不发放研究会或派系成员身份。
+# 原著未载：塔罗会任意玩家的入会资格；移除旧纸角伏笔，不改变塔罗会的原著席位和聚会。
+
+[[events]]
+id = "evt-factions-abraham-intro"
+title = "旅行者的旧课本"
+text = "一位隐居的老人卖掉家中杂物，却把一本旅行课本收回袖中。你替他挡住追问的买主后，他问你是否真愿意学习那些会引来危险的知识。"
+category = "关系"
+locations = ["backlund", "pritz-harbor"]
+condition = { "none_of" = [{ "faction" = "faction-abraham", "faction_rank_min" = 1 }], "flags_none" = ["势务：abraham：敌对", "势务：abraham：已引荐"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "查清跟踪老人的买主来历"
+facts = [{ "tags" = ["调查"], "cluster" = "查清跟踪老人的买主来历", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你找出意图抢书的人，老人愿意再见你一次。", "effects" = [{ "faction_trust" = { "faction-abraham" = 10 }, "contribution" = { "faction-abraham" = 10 }, "set_flags" = ["势务：abraham：已引荐"] }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 40 }
+failure = { "text" = "跟踪者在转角伏击，你被推倒在铁栏上。", "effects" = [{ "stats" = { "生命" = -4 }, "heat" = 0 }] }
+risk = "买主的同伴在街角来回踱步"
+
+[[events.choices]]
+text = "替老人安排车马，护送课本离开"
+facts = [{ "tags" = ["协商"], "cluster" = "替老人安排车马，护送课本离开", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "马车驶离旧街，他约你去听第一堂课。", "effects" = [{ "faction_trust" = { "faction-abraham" = 10 }, "contribution" = { "faction-abraham" = 10 }, "set_flags" = ["势务：abraham：已引荐"] }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 45 }
+failure = { "text" = "一路的窥视让你精神紧绷，连关门声都像有人低语。", "effects" = [{ "stats" = { "失控负荷" = 6 } }] }
+risk = "车窗外总有同一张脸一闪而过"
+
+[[events.choices]]
+text = "收下普通书籍，与老人道别"
+facts = [{ "tags" = ["保守秘密"], "cluster" = "收下普通书籍，与老人道别", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你花了一夜找住处，旅行课本再也没有出现在摊上。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-abraham" = -2 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-abraham-verify"
+title = "学徒的第一扇门"
+text = "老人承认自己出自亚伯拉罕家族，愿收你为学徒。他把一间上了锁的房间作为考题：如何让藏在里面、害怕追捕的学生平安出来？"
+category = "关系"
+locations = ["backlund", "pritz-harbor"]
+condition = { "flags_all" = ["势务：abraham：已引荐"], "flags_none" = ["势务：abraham：敌对"], "none_of" = [{ "faction" = "faction-abraham", "faction_rank_min" = 1 }] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "从窗缝与足迹判断房内的情况，劝学生开门"
+facts = [{ "tags" = ["观察", "说服"], "cluster" = "从窗缝与足迹判断房内的情况，劝学生开门", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "学生随你走出，老师接纳了你，向你指出学徒配方与后续学习的渠道。", "effects" = [{ "join_faction" = "faction-abraham", "faction_trust" = { "faction-abraham" = 20 }, "contribution" = { "faction-abraham" = 10 }, "set_flags" = ["势务：abraham：已核验"], "knowledge" = { "door-9" = "已知" }, "clear_flags" = ["势务：abraham：离开善后"] }] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 45 }
+failure = { "text" = "学生误认你是追捕者，砸来的玻璃划伤你的脸。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 5 }, "faction_trust" = { "faction-abraham" = -5 }, "clear_flags" = ["势务：abraham：已引荐"] }] }
+risk = "门后的学生呼吸急促，手里握着什么硬物"
+
+[[events.choices]]
+text = "买来绳梯，从后窗接应学生"
+facts = [{ "tags" = ["谋划", "守护"], "cluster" = "买来绳梯，从后窗接应学生", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 240 }
+success = { "text" = "你把人带到老师身边，他决定传授家族保存的旅行知识。", "effects" = [{ "join_faction" = "faction-abraham", "faction_trust" = { "faction-abraham" = 20 }, "contribution" = { "faction-abraham" = 10 }, "set_flags" = ["势务：abraham：已核验"], "knowledge" = { "door-9" = "已知" }, "clear_flags" = ["势务：abraham：离开善后"] }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 55 }
+failure = { "text" = "绳梯被屋内的人踢开，你摔落时扭伤了脊背。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 3 }, "faction_trust" = { "faction-abraham" = -5 }, "clear_flags" = ["势务：abraham：已引荐"] }] }
+risk = "后窗下的石板路湿滑，屋里有人守着窗口"
+
+[[events.choices]]
+text = "承认还没准备好，离开老师的住处"
+facts = [{ "tags" = ["克制欲望"], "cluster" = "承认还没准备好，离开老师的住处", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你把求学的请求收回，下一次接触又得从寻找开始。", "effects" = [{ "clear_flags" = ["势务：abraham：已引荐"], "stats" = { "疲劳" = 6 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-abraham-commission-1"
+title = "返程地址"
+text = "家族成员留下的札记夹着一个返程地址，每次翻页都能听见门闩落下。送信的学徒去了那里，再没回来。"
+category = "机遇"
+locations = ["backlund", "pritz-harbor"]
+condition = { "faction" = "faction-abraham", "faction_rank_min" = 1, "flags_none" = ["势务：abraham：敌对"] }
+weight = 18
+cooldown_days = 10
+max_times = 0
+
+[[events.choices]]
+text = "按街道与门牌查访，找到失踪学徒"
+facts = [{ "tags" = ["调查", "救援"], "cluster" = "按街道与门牌查访，找到失踪学徒", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 24 }
+success = { "text" = "你发现学徒被拘在相邻院子，救出他后才知道地址被人调换。", "effects" = [{ "contribution" = { "faction-abraham" = 10 }, "faction_trust" = { "faction-abraham" = 5 }, "stats" = { "现金" = 240 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 35 }
+failure = { "text" = "看守在门后伏击，你被门闩砸伤头部。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2 }, "faction_trust" = { "faction-abraham" = -5 } }] }
+risk = "相邻院子的门闩从里面插着"
+
+[[events.choices]]
+text = "走进发出关门声的屋子，找回原始札记"
+facts = [{ "tags" = ["探索", "窥秘"], "cluster" = "走进发出关门声的屋子，找回原始札记", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "你从墙缝中取回受染的页张，找到那位旅行者真正的落脚处。", "effects" = [{ "contribution" = { "faction-abraham" = 30 }, "faction_trust" = { "faction-abraham" = 10 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 50 }
+failure = { "text" = "门在背后合上，你转了许久才出来，身体虚弱得像走了数日。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-abraham" = -5 }, "pollution" = { "旅行遗留" = 3 } }] }
+risk = "翻页时的关门声越来越近，像就在身后"
+
+[[events.choices]]
+text = "出售学徒藏身处，替绑匪骗取赎金"
+facts = [{ "tags" = ["欺骗", "揭露"], "cluster" = "出售学徒藏身处，替绑匪骗取赎金", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "赎金分了一份给你，老师随后认出了你写的送款地址。", "effects" = [{ "faction_trust" = { "faction-abraham" = -10 }, "stats" = { "现金" = 480, "失控负荷" = 6, "沉溺" = 4, "人性" = -2 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 30 }
+failure = { "text" = "绑匪拿到钱后试图灭口，你爬出院门时满身刀伤。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2, "沉溺" = 5 }, "faction_trust" = { "faction-abraham" = -5 }, "heat" = 15 }] }
+risk = "绑匪的眼神说明他们不打算留活口"
+
+[[events]]
+id = "evt-factions-abraham-commission-2"
+title = "未拆的家书"
+text = "一封家书迟迟无人领取，封口处被人试探过。老师请你把它送到亲属手里，另一个买家却愿用大笔现金换里面的地址。"
+category = "机遇"
+locations = ["backlund", "pritz-harbor"]
+condition = { "faction" = "faction-abraham", "faction_rank_min" = 1, "flags_none" = ["势务：abraham：敌对"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "换路线送达家书，确认收件人处境"
+facts = [{ "tags" = ["履约", "守护"], "cluster" = "换路线送达家书，确认收件人处境", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 48 }
+success = { "text" = "信到了真正的亲属手里，他沿暗巷带你避开了窥视者。", "effects" = [{ "contribution" = { "faction-abraham" = 30 }, "faction_trust" = { "faction-abraham" = 5 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 45 }
+failure = { "text" = "假收件人拔刀抢信，你夺回信时被划伤。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-abraham" = -5 } }] }
+risk = "收件人的门口站着一个陌生的年轻人"
+
+[[events.choices]]
+text = "拆信追查疑点，再冒险核实其中地址"
+facts = [{ "tags" = ["窥秘", "调查"], "cluster" = "拆信追查疑点，再冒险核实其中地址", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+success = { "text" = "信里隐藏的求救被你看懂，家族及时接回了陷入困境的成员。", "effects" = [{ "contribution" = { "faction-abraham" = 30 }, "faction_trust" = { "faction-abraham" = 10 }, "stats" = { "现金" = 1440, "灵性" = -6 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "字迹与门后的低语重合，你在恐惧中受伤，仍记不起读过的最后一行。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-abraham" = -5 }, "pollution" = { "家书残留" = 3 } }] }
+risk = "封口处的蜡印下透出淡淡的低语"
+
+[[events.choices]]
+text = "把地址抄给买家，封好信照常送达"
+facts = [{ "tags" = ["揭露", "欺骗"], "cluster" = "把地址抄给买家，封好信照常送达", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "买家付款很快，那处住址不久便遭人搜索。", "effects" = [{ "faction_trust" = { "faction-abraham" = -10 }, "stats" = { "现金" = 1440, "失控负荷" = 7, "沉溺" = 5, "人性" = -2 }, "heat" = 12 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 40 }
+failure = { "text" = "收件人发现封蜡被动过，你在质问与袭击中负伤逃走。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4, "沉溺" = 5 }, "faction_trust" = { "faction-abraham" = -5 }, "heat" = 18 }] }
+risk = "收件人会仔细检查每一道封蜡"
+
+[[events]]
+id = "evt-factions-abraham-commission-3"
+title = "旅行笔记的空页"
+text = "护送中的旅行笔记突然多出空页，身边的学生坚持说其中写着回家的路。前方楼梯已经走过两次，每次都回到同一扇门前。"
+category = "危险"
+locations = ["backlund", "pritz-harbor"]
+condition = { "faction" = "faction-abraham", "faction_rank_min" = 1, "flags_none" = ["势务：abraham：敌对"] }
+weight = 18
+cooldown_days = 35
+max_times = 0
+
+[[events.choices]]
+text = "让学生闭上书，摸索真实的窗与楼梯"
+facts = [{ "tags" = ["确认自我", "守护"], "cluster" = "让学生闭上书，摸索真实的窗与楼梯", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 72 }
+success = { "text" = "你认出被遮住的通风窗，带学生从真实楼梯走出。", "effects" = [{ "contribution" = { "faction-abraham" = 30 }, "faction_trust" = { "faction-abraham" = 5 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "学生重新开书，你跌入看似相同的台阶，腿骨传来脆响。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-abraham" = -5 } }] }
+risk = "学生每翻一页，楼梯就多出一级"
+
+[[events.choices]]
+text = "翻阅空页，寻找误入之处的痕迹"
+facts = [{ "tags" = ["窥秘", "解密"], "cluster" = "翻阅空页，寻找误入之处的痕迹", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 9 }
+success = { "text" = "你辨出被覆盖的路线，顺着页边的标记找到出口。", "effects" = [{ "contribution" = { "faction-abraham" = 30 }, "faction_trust" = { "faction-abraham" = 10 }, "stats" = { "现金" = 2400, "灵性" = -9 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "路在眼前无止境展开，你撕下衣角系住自己，才带着血爬回原处。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 12 }, "faction_trust" = { "faction-abraham" = -5 }, "pollution" = { "空间迷乱" = 3 } }] }
+risk = "空页上浮现出你从未走过的走廊"
+
+[[events.choices]]
+text = "拿学生试路，私吞预付的护送费"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "拿学生试路，私吞预付的护送费", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "他的脚步替你指出出口，你带着钱跑出楼道，门后的呼喊随即远去。", "effects" = [{ "faction_trust" = { "faction-abraham" = -10 }, "stats" = { "现金" = 2400, "失控负荷" = 8, "沉溺" = 6, "人性" = -2 }, "heat" = 14 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 55 }
+failure = { "text" = "你挑中的路通向伏击者，伤口和失踪学生让你的谎言无处藏身。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6, "沉溺" = 5 }, "faction_trust" = { "faction-abraham" = -5 }, "heat" = 21 }] }
+risk = "前方的门后传来不属于学生的脚步"
+
+[[events]]
+id = "evt-factions-abraham-commission-4"
+title = "分散的行囊"
+text = "数名家族学徒准备各自远行，有人却把他们的落脚处卖给了追猎者。老师请你护送最危险的一段，车上装着多年积下的学习笔记。"
+category = "危险"
+locations = ["backlund", "pritz-harbor"]
+condition = { "faction" = "faction-abraham", "faction_rank_min" = 1, "flags_none" = ["势务：abraham：敌对"] }
+weight = 18
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "拆开行程，安排学徒与笔记分别出发"
+facts = [{ "tags" = ["指挥", "伪装"], "cluster" = "拆开行程，安排学徒与笔记分别出发", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "cash" = 96 }
+requires = { "sequence_at_most" = 6 }
+success = { "text" = "追猎者扑空，学徒在不同城镇保住了求学与生活的联系。", "effects" = [{ "contribution" = { "faction-abraham" = 100 }, "faction_trust" = { "faction-abraham" = 5 }, "stats" = { "现金" = 3600 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "一名学徒提前抵达约定地点，被尾随者盯住，你在接应时中弹。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-abraham" = -5 } }] }
+risk = "约定地点附近有人在打听陌生的旅客"
+
+[[events.choices]]
+text = "带着显眼行囊引开追猎者"
+facts = [{ "tags" = ["守护", "布置陷阱"], "cluster" = "带着显眼行囊引开追猎者", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 12 }
+success = { "text" = "追猎者随你进入预先选好的岔路，真正的行囊安全离开。", "effects" = [{ "contribution" = { "faction-abraham" = 100 }, "faction_trust" = { "faction-abraham" = 10 }, "stats" = { "现金" = 7200, "灵性" = -12 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
+failure = { "text" = "追猎者看穿诱饵，你被堵在封死的房门前，负伤才挤出后窗。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 16 }, "faction_trust" = { "faction-abraham" = -5 }, "pollution" = { "非凡追猎" = 3 } }] }
+risk = "追猎者里有人能嗅出行囊上的气味"
+
+[[events.choices]]
+text = "卖掉其中一人的行程，换其余人安全与私款"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "卖掉其中一人的行程，换其余人安全与私款", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "其余行囊顺利启程，你得了钱，被留下的学徒却再没回信。", "effects" = [{ "faction_trust" = { "faction-abraham" = -10 }, "stats" = { "现金" = 7200, "失控负荷" = 9, "沉溺" = 7, "人性" = -2 }, "heat" = 16 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 70 }
+failure = { "text" = "追猎者毁约追来，你受伤逃脱，家族已查到消息从何泄露。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8, "沉溺" = 5 }, "faction_trust" = { "faction-abraham" = -5 }, "heat" = 24 }] }
+risk = "追猎者从来不守和别人的约定"
+
+[[events]]
+id = "evt-factions-abraham-duty"
+title = "老师交出的行程"
+text = "老师请你从受教者变成能够照应其他学徒的人。家族保存的门途径资料与材料由经手成员分别处理，你也能先去提出兑换申请。"
+category = "关系"
+locations = ["backlund", "pritz-harbor"]
+condition = { "faction" = "faction-abraham", "faction_rank_min" = 1, "flags_none" = ["势务：abraham：敌对"] }
+weight = 18
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "带学徒安全完成一次秘密搬迁"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "带学徒安全完成一次秘密搬迁", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 6 }
+requires = { "faction" = "faction-abraham", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_none" = ["势务：abraham：履职2"] }
+success = { "text" = "你在途中识破跟踪，学徒带着课本抵达，老师认可你照应同门的能力。", "effects" = [{ "contribution" = { "faction-abraham" = 30 }, "faction_trust" = { "faction-abraham" = 10 }, "stats" = { "现金" = 1200 }, "credentials" = ["履职：abraham：关系等级二"], "set_flags" = ["势务：abraham：履职2"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "你漏看了一条跟踪线，搬迁遭袭，自己也受了重伤。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-abraham" = -5 } }] }
+risk = "搬迁路线上的车夫换了生面孔"
+
+[[events.choices]]
+text = "以圣者身份护送多地学徒与传承资料"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以圣者身份护送多地学徒与传承资料", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 15 }
+requires = { "faction" = "faction-abraham", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_none" = ["势务：abraham：履职3"], "sequence_at_most" = 4 }
+success = { "text" = "你将分散成员的接应安排妥当，家族愿让你承担地区事务。", "effects" = [{ "contribution" = { "faction-abraham" = 100 }, "faction_trust" = { "faction-abraham" = 10 }, "stats" = { "现金" = 4800 }, "credentials" = ["履职：abraham：关系等级三"], "set_flags" = ["势务：abraham：履职3"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 85 }
+failure = { "text" = "一处接应被人夺取，你为救回学徒受到重创。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 12 }, "faction_trust" = { "faction-abraham" = -5 } }] }
+risk = "几处接应点最近都有人打听过学徒"
+
+[[events.choices]]
+text = "以天使身份主持跨地区高危传承转移"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以天使身份主持跨地区高危传承转移", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 25 }
+requires = { "faction" = "faction-abraham", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_none" = ["势务：abraham：履职4"], "sequence_at_most" = 2 }
+success = { "text" = "你以实际护送保全了家族的人员与积存，成为高位资源协商的参与者。", "effects" = [{ "contribution" = { "faction-abraham" = 300 }, "faction_trust" = { "faction-abraham" = 10 }, "stats" = { "现金" = 12000 }, "credentials" = ["履职：abraham：关系等级四"], "set_flags" = ["势务：abraham：履职4"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 105 }
+failure = { "text" = "转移遭到高位窥伺，你拼尽灵性仍让部分资料落入敌手。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 20 }, "faction_trust" = { "faction-abraham" = -5 } }] }
+risk = "传承资料的转移消息似乎早已泄露"
+
+[[events.choices]]
+text = "向老师询问学徒配方与家族材料"
+facts = [{ "tags" = ["协商"], "cluster" = "向老师询问学徒配方与家族材料", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "老师将学徒的资料推到你面前，让你向保管材料的家族成员提出所需。说到更远的旅行时，他又翻出了另一册笔记。", "effects" = [{ "knowledge" = { "door-9" = "已知" }, "clues" = ["老师将学徒的资料推到你面前，让你向保管材料的家族成员提出所需。说到更远的旅行时，他又翻出了另一册笔记。"], "stats" = { "疲劳" = 3 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-abraham-betrayal"
+title = "老师的藏身处"
+text = "黑市买家出百镑询问老师的住址与家族笔记。老师还在给新学徒讲课，而买主已经备好了夜间闯门的工具。"
+category = "关系"
+locations = ["backlund", "pritz-harbor"]
+condition = { "faction" = "faction-abraham", "faction_rank_min" = 1, "flags_none" = ["势务：abraham：敌对"], "faction_trust_min" = 20 }
+weight = 18
+cooldown_days = 90
+max_times = 0
+
+[[events.choices]]
+text = "交出住址与课时"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "交出住址与课时", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "买主离开时向你举了举钱袋，家族随后带着遇袭的证据找来。", "effects" = [{ "faction_trust" = { "faction-abraham" = -40 }, "heat" = 30, "set_flags" = ["势务：abraham：敌对"], "stats" = { "现金" = 24000, "失控负荷" = 10, "沉溺" = 8, "人性" = -5 } }] }
+risk = "买主带着夜间撬门的工具，这一卖便是老师的命"
+
+[[events.choices]]
+text = "让买主去学徒预先撤空的屋子"
+facts = [{ "tags" = ["布置陷阱", "保守秘密"], "cluster" = "让买主去学徒预先撤空的屋子", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你和同门截住袭击者，老师的藏身处得以保全。", "effects" = [{ "contribution" = { "faction-abraham" = 30 }, "faction_trust" = { "faction-abraham" = 10 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 65 }
+failure = { "text" = "买主看穿空屋，反击让你受伤，家族也必须再次搬迁。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-abraham" = -5 }, "heat" = 15 }] }
+risk = "买主的帮手比约好的多出一个"
+
+[[events.choices]]
+text = "卖一个废弃住址，套取买主订金"
+facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "卖一个废弃住址，套取买主订金", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "买主空跑一夜，你带回现金，但老师开始怀疑你独自会面的动机。", "effects" = [{ "stats" = { "现金" = 7200, "失控负荷" = 5 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 70 }
+failure = { "text" = "买主找到真正的老师交出交易证据，你成了两边都要追问的人。", "effects" = [{ "faction_trust" = { "faction-abraham" = -40 }, "heat" = 30, "set_flags" = ["势务：abraham：敌对"], "stats" = { "生命" = -20, "失控负荷" = 10 } }] }
+risk = "买主说他还有别的消息来源"
+
+[[events]]
+id = "evt-factions-abraham-departure"
+title = "老师收回的课表"
+text = "你已结束与家族的组织关系，老师请你归还借用笔记，把仍需接应的学徒交给同门。离开的只是师徒差遣，旧日秘密仍跟着你。"
+category = "关系"
+locations = ["backlund", "pritz-harbor"]
+condition = { "flags_all" = ["势务：abraham：已核验"], "flags_none" = ["势务：abraham：离开善后"], "none_of" = [{ "faction" = "faction-abraham", "faction_rank_min" = 1 }] }
+weight = 55
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "交还笔记，陪同门接完最后一名学徒"
+facts = [{ "tags" = ["履约", "协商"], "cluster" = "交还笔记，陪同门接完最后一名学徒", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "老师收回课表，你们平静告别，求学的岁月成为自己的记忆。", "effects" = [{ "set_flags" = ["势务：abraham：离开善后"], "clear_flags" = ["势务：abraham：已引荐", "势务：abraham：已核验"], "faction_trust" = { "faction-abraham" = -5 } }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+failure = { "text" = "缺失笔记牵出泄密嫌疑，你在争执中受伤，家族开始追索。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 3 }, "set_flags" = ["势务：abraham：敌对"], "heat" = 5 }] }
+risk = "老师面前摆着你借过的笔记清单"
+
+[[events.choices]]
+text = "避开老师，带私人物品悄悄迁走"
+facts = [{ "tags" = ["伪装", "违约"], "cluster" = "避开老师，带私人物品悄悄迁走", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你翻窗受伤后离去，笔记与学徒的疑点让家族继续找你。", "effects" = [{ "set_flags" = ["势务：abraham：离开善后", "势务：abraham：敌对"], "clear_flags" = ["势务：abraham：已引荐", "势务：abraham：已核验"], "stats" = { "生命" = -12 }, "heat" = 15, "faction_trust" = { "faction-abraham" = -20 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "同门守在迁居路线，你受重伤脱身，旧关系变成敌意。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 10 }, "set_flags" = ["势务：abraham：敌对"], "heat" = 20 }] }
+risk = "迁居路线上那条巷子太安静了"
+
+[[events]]
+id = "evt-factions-abraham-pursuit"
+title = "走在门后的脚步"
+text = "你刚锁上住处，屋内便响起脚步。家族派来追查笔记的人从侧门现身，旧日学徒留下的路线已被他们查清。"
+category = "危险"
+locations = ["backlund", "pritz-harbor"]
+condition = { "flags_all" = ["势务：abraham：敌对"] }
+weight = 70
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "请老师信任的中间人收回泄露资料"
+facts = [{ "tags" = ["协商", "揭露"], "cluster" = "请老师信任的中间人收回泄露资料", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 2400 }
+success = { "text" = "你付出钱与漫长解释，交回的资料换来家族停止这轮追索。", "effects" = [{ "clear_flags" = ["势务：abraham：敌对"], "faction_trust" = { "faction-abraham" = 10 }, "heat" = -10, "stats" = { "疲劳" = 20, "生命" = -8 } }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 70 }
+failure = { "text" = "中间人指出你仍在隐瞒，袭击从门边逼来，你受伤退开。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 12 }, "heat" = 15 }] }
+risk = "中间人的笑容僵硬，像在替别人传话"
+
+[[events.choices]]
+text = "舍弃住处，从预先查过的外窗逃离"
+facts = [{ "tags" = ["伪装", "探索"], "cluster" = "舍弃住处，从预先查过的外窗逃离", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你带着撕开的伤口逃上街道，门后的脚步暂时被甩开。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10 }, "heat" = 8 }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "外窗也通向包围，你受重伤后才挤回人群。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 15 }, "heat" = 20 }] }
+risk = "外窗下的街面有人来回走动"
+
+[[events.choices]]
+text = "迎击追索者，拼命切断接近路线"
+facts = [{ "tags" = ["狩猎", "承受痛苦"], "cluster" = "迎击追索者，拼命切断接近路线", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 15 }
+success = { "text" = "你重伤打退这一批人，当前追索停止，街头的交战却招来官方。", "effects" = [{ "clear_flags" = ["势务：abraham：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 90 }
+failure = { "text" = "你没能挡住从侧面到来的攻击，生命在关上的门前结束。", "effects" = [{ "death" = "你没能挡住从侧面到来的攻击，生命在关上的门前结束。" }] }
+risk = "侧门后的追索者懂得门途径的手段，退路随时会被关上；输了便死在门前"
+lethal = true
+
+[[events]]
+id = "evt-factions-abraham-protection"
+title = "老师准备的空房"
+text = "老师让你暂住在一处刚腾出的房间，学徒们轮流送来饭食。追查的人仍在你原来的住处问话。"
+category = "危险"
+locations = ["backlund", "pritz-harbor"]
+condition = { "faction" = "faction-abraham", "faction_rank_min" = 1, "flags_none" = ["势务：abraham：敌对"], "faction_trust_min" = 40, "none_of" = [{ "heat_max" = 24 }] }
+weight = 45
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "承担食宿与照料，留在学徒的接应中"
+facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "承担食宿与照料，留在学徒的接应中", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "你包好伤口睡下，老师替你留意外面，这一夜终于有了安静。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = -5 }, "heat" = -5 }] }
+risk = ""
+
+[[events.choices]]
+text = "与同门查清来问话的陌生人"
+facts = [{ "tags" = ["守护", "布置陷阱"], "cluster" = "与同门查清来问话的陌生人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你们找到追查者的经手人，家族在下一次搜寻前转移了线索。", "effects" = [{ "contribution" = { "faction-abraham" = 30 }, "faction_trust" = { "faction-abraham" = 10 }, "stats" = { "现金" = 720, "灵性" = -8 } }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "陌生人反过来伏击，你带伤回来，老师不得不重新安排藏身。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-abraham" = -5 }, "heat" = 10 }] }
+risk = "问话的陌生人对学徒的名字太熟悉"
+
+[[events]]
+id = "evt-factions-abraham-curse-before"
+title = "满月前的探望"
+text = "满月将近，老师让你帮忙照看一位家族成员。伯特利的呓语仍折磨着这个家族；受教的外来学徒站在门外，也能从惨叫里听出那份危险。"
+category = "危险"
+locations = ["backlund", "pritz-harbor"]
+condition = { "faction" = "faction-abraham", "faction_rank_min" = 1, "flags_none" = ["势务：abraham：敌对"], "date_to" = "1351-12-31" }
+weight = 18
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "陪同门守在屋外，阻止痛苦中的人伤害自己"
+facts = [{ "tags" = ["守护", "安抚"], "cluster" = "陪同门守在屋外，阻止痛苦中的人伤害自己", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 48 }
+success = { "text" = "你们按住挣扎的手，等他恢复清醒；老师记住了这一夜的守候。", "effects" = [{ "contribution" = { "faction-abraham" = 30 }, "faction_trust" = { "faction-abraham" = 10 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 60 }
+failure = { "text" = "你没能稳住他，自己被抓伤，惊惧久久不散。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 10 }, "faction_trust" = { "faction-abraham" = -5 } }] }
+risk = "屋里的惨叫声越来越像在念诵什么"
+
+[[events.choices]]
+text = "接近发作的族人，记录他能说出的线索"
+facts = [{ "tags" = ["调查", "窥秘"], "cluster" = "接近发作的族人，记录他能说出的线索", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 10 }
+success = { "text" = "你留下关于发作经过的记录，帮助老师安排照看，却也记住了那种令人不安的声音。", "effects" = [{ "contribution" = { "faction-abraham" = 30 }, "faction_trust" = { "faction-abraham" = 10 }, "stats" = { "现金" = 1200, "失控负荷" = 8 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "近处的疯狂压垮思绪，你在惨叫里失去方向，醒来时满身血痕。", "effects" = [{ "stats" = { "生命" = -35, "灵性" = -15, "失控负荷" = 20 }, "pollution" = { "呓语侵扰" = 5 } }] }
+risk = "发作的族人眼中映出不属于此处的门"
+
+[[events.choices]]
+text = "答应看守后收钱离开，把轮值推给疲惫的学徒"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "答应看守后收钱离开，把轮值推给疲惫的学徒", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "钱已到手，疲惫的同门被迫继续熬夜，老师发现了你的失约。", "effects" = [{ "stats" = { "现金" = 1440, "沉溺" = 4, "失控负荷" = 6 }, "faction_trust" = { "faction-abraham" = -10 } }] }
+risk = "疲惫的学徒已经连熬了好几夜"
+
+[[events]]
+id = "evt-factions-abraham-curse-after"
+title = "终于安静的满月"
+text = "家族成员在满月下打开窗，第一次愿意谈起从前的恐惧。诅咒已经解除，老师请你陪他们整理能够重新出发的旅行安排；觊觎家族积存的人却仍在外面。"
+category = "关系"
+locations = ["backlund", "pritz-harbor"]
+condition = { "faction" = "faction-abraham", "faction_rank_min" = 1, "flags_none" = ["势务：abraham：敌对"], "date_from" = "1353-01-01" }
+weight = 18
+cooldown_days = 90
+max_times = 0
+
+[[events.choices]]
+text = "帮家族成员复查旅行路线并护送出发"
+facts = [{ "tags" = ["谋划", "守护"], "cluster" = "帮家族成员复查旅行路线并护送出发", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 48 }
+success = { "text" = "你们识破尾随者，把行囊送上车，窗前的安静终于延伸到路上。", "effects" = [{ "contribution" = { "faction-abraham" = 30 }, "faction_trust" = { "faction-abraham" = 10 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 55 }
+failure = { "text" = "尾随者趁出发袭击，你负伤返回，行程被迫改变。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 3 }, "faction_trust" = { "faction-abraham" = -5 } }] }
+risk = "街口那辆马车已经停了三天"
+
+[[events.choices]]
+text = "以旅行笔记作饵，反查觊觎传承的人"
+facts = [{ "tags" = ["布置陷阱", "调查"], "cluster" = "以旅行笔记作饵，反查觊觎传承的人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 8 }
+success = { "text" = "买家主动现身，你将其来路带回，家族保住新生活的第一段旅程。", "effects" = [{ "contribution" = { "faction-abraham" = 30 }, "faction_trust" = { "faction-abraham" = 10 }, "stats" = { "现金" = 1440 } }] }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 70 }
+failure = { "text" = "对方先看穿诱饵，你被伏击重伤，笔记也险些失去。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 8 }, "faction_trust" = { "faction-abraham" = -5 } }] }
+risk = "买家对家族积存的种类了如指掌"
+
+[[events.choices]]
+text = "出售安静满月后的出发时间"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "出售安静满月后的出发时间", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "买家付了钱，老师随后发现学徒被人在路上截住。", "effects" = [{ "stats" = { "现金" = 4800, "失控负荷" = 8, "沉溺" = 6 }, "faction_trust" = { "faction-abraham" = -40 }, "heat" = 20, "set_flags" = ["势务：abraham：敌对"] }] }
+risk = "买家只关心学徒何时上路、走哪条路"

@@ -1,0 +1,449 @@
+# 势力事件：人物与场景采用不具名处境；组织、地点、信仰与传承以 world/factions.toml 为准。
+# 依据：.audit/audit_report_world.md 第1节，design/08、09、11、13；本文不增加具名人物、封印物或固定总部。
+# 配方 knowledge 的“已知”表示找到渠道；现有目录按组织兑换交付。缺少目录的序列九渠道补为危险委托的实物报酬。
+# 实物报酬先结算本次危险委托贡献30，再即时扣配方贡献10或主材贡献30，避免先消费过往贡献造成不足额兑付。
+# 序列九主材差额12480便士，等于当前黑市价62400的20%；不发放旧共享辅材，也不抄写范围外配方中的用量。
+# 履职凭据与 configs/default.toml 的 duty_credential_format 及 world/factions.toml 的 rank_titles 一致。
+# 入会后的身份、正式晋升、资源兑换与退出分别使用现有组织操作；departure 是退出操作之后的善后，非退出效果。
+# 背叛使用既有敌对旗标关闭本文件的合作事件；受追索者可交涉、负伤脱身或冒致命风险反击。
+# 原著未载：各一般人物的个案、临时住处、考验形式和具体内部任命；这里描述当次行动，不设固定编制或专属物品。
+# 原著未载：各势力完整高阶库存；本文件提供行动和实际目录入口，不承诺空缺库存。
+# 时代依据：神战及战神陨落见第一部第1268—1269章；年表索引 https://lordofthemysteries.fandom.com/wiki/Timeline 记1351年秋。
+# 原著未载：神战与家族诅咒解除的确切月日；1352-01-01是战后已知状态的年界，1353-01-01是1352年事件完成后的年界，均非断言发生日。
+# 亚伯拉罕诅咒见第一部第1294、1353章；仅在1351年底前写仍受诅咒，1352年只抽取无诅咒前提的家族事务，1353年后写已解除。
+# 战神教会普通守卫事务不声称巴德海尔仍在位；1352年起增加战后处境，教会的战后完整编制原著未载。
+# 烈阳组常规任务放在特里尔；科尔杜1358-04-09毁灭后的状态另写灾后调查。
+# 愚者教会与研究会在1352年相关发展完成后的1353-01-01开放；研究会确切成立月日原著未载，见第二部第48章。
+# 愚人节按已确认聚会日期1357-04-01开放，洛基创建与天尊信仰依世界审核索引；外部接触不发放研究会或派系成员身份。
+# 原著未载：塔罗会任意玩家的入会资格；移除旧纸角伏笔，不改变塔罗会的原著席位和聚会。
+
+[[events]]
+id = "evt-factions-sauron-intro"
+title = "旧王室的门房"
+text = "索伦家族的管家在庄园门口挡住债主。他愿雇一个敢查清勒索来路的人；因蒂斯前王室的旧荣光，如今只剩褪色纹章和警惕的仆人。"
+category = "关系"
+locations = ["trier"]
+condition = { "none_of" = [{ "faction" = "faction-sauron", "faction_rank_min" = 1 }], "flags_none" = ["势务：sauron：敌对", "势务：sauron：已引荐"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "查清债主从哪里得知家族的秘密"
+facts = [{ "tags" = ["调查"], "cluster" = "查清债主从哪里得知家族的秘密", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你找到了泄密的经手者，管家愿意给你一次效力的机会。", "effects" = [{ "faction_trust" = { "faction-sauron" = 10 }, "contribution" = { "faction-sauron" = 10 }, "set_flags" = ["势务：sauron：已引荐"] }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+failure = { "text" = "债主的打手把你堵在墙边，殴打后才肯放人。", "effects" = [{ "stats" = { "生命" = -4 }, "heat" = 0 }] }
+risk = "债主带来的人袖口卷着，指节上有老茧"
+
+[[events.choices]]
+text = "垫付一笔护送费，接回被威胁的仆役"
+facts = [{ "tags" = ["协商"], "cluster" = "垫付一笔护送费，接回被威胁的仆役", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "仆役带回实情，管家将你列为可进一步考察的雇员。", "effects" = [{ "faction_trust" = { "faction-sauron" = 10 }, "contribution" = { "faction-sauron" = 10 }, "set_flags" = ["势务：sauron：已引荐"] }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 45 }
+failure = { "text" = "一路有人尾随，旧王室的纷争让你整夜反复惊醒。", "effects" = [{ "stats" = { "失控负荷" = 6 } }] }
+risk = "仆役说一路都有马车跟着他"
+
+[[events.choices]]
+text = "接下普通跑腿的钱，与庄园保持距离"
+facts = [{ "tags" = ["保守秘密"], "cluster" = "接下普通跑腿的钱，与庄园保持距离", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你绕路离开贵族区，错过了接近家族传承的契机。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = 24 }, "faction_trust" = { "faction-sauron" = -2 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-sauron-verify"
+title = "褪色纹章下的效忠"
+text = "管家请你护送家族的旧军官通过一次会面。对方可能是债主，也可能是想窃取红祭司传承的人。桌上放着雇佣契约，门外已有人拔出了剑。"
+category = "关系"
+locations = ["trier"]
+condition = { "flags_all" = ["势务：sauron：已引荐"], "flags_none" = ["势务：sauron：敌对"], "none_of" = [{ "faction" = "faction-sauron", "faction_rank_min" = 1 }] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "履行护送约定，查清会面的真正目的"
+facts = [{ "tags" = ["履约", "守护"], "cluster" = "履行护送约定，查清会面的真正目的", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "旧军官安全返回，家族接受你的效力，允许你求取猎人资料。", "effects" = [{ "join_faction" = "faction-sauron", "faction_trust" = { "faction-sauron" = 20 }, "contribution" = { "faction-sauron" = 10 }, "set_flags" = ["势务：sauron：已核验"], "knowledge" = { "red-priest-9" = "已知" }, "clear_flags" = ["势务：sauron：离开善后"] }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 45 }
+failure = { "text" = "会面突然变成伏击，你中刀倒在马车轮旁。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 5 }, "faction_trust" = { "faction-sauron" = -5 }, "clear_flags" = ["势务：sauron：已引荐"] }] }
+risk = "门外的人已经拔出了剑，会面的对方迟迟不肯摘下手套"
+
+[[events.choices]]
+text = "准备备用车辆，带旧军官绕过设伏街口"
+facts = [{ "tags" = ["谋划", "守护"], "cluster" = "准备备用车辆，带旧军官绕过设伏街口", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 240 }
+success = { "text" = "你以自己的安排保住了客人，管家把你留在家族事务中。", "effects" = [{ "join_faction" = "faction-sauron", "faction_trust" = { "faction-sauron" = 20 }, "contribution" = { "faction-sauron" = 10 }, "set_flags" = ["势务：sauron：已核验"], "knowledge" = { "red-priest-9" = "已知" }, "clear_flags" = ["势务：sauron：离开善后"] }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 55 }
+failure = { "text" = "备用车也被盯上，你带伤拖着旧军官躲进后院。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 3 }, "faction_trust" = { "faction-sauron" = -5 }, "clear_flags" = ["势务：sauron：已引荐"] }] }
+risk = "设伏的街口附近停着一辆没有车夫的马车"
+
+[[events.choices]]
+text = "退还护送约定，离开纹章下的屋子"
+facts = [{ "tags" = ["克制欲望"], "cluster" = "退还护送约定，离开纹章下的屋子", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "管家撤下你的姓名，家族传承的门再次关上。", "effects" = [{ "clear_flags" = ["势务：sauron：已引荐"], "stats" = { "疲劳" = 6 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-sauron-commission-1"
+title = "界石下的旧姓"
+text = "庄园的界石被翻出另一家人的姓。佃户说地下埋过死人，管家担心这件事会让家族再失一块土地。"
+category = "机遇"
+locations = ["trier"]
+condition = { "faction" = "faction-sauron", "faction_rank_min" = 1, "flags_none" = ["势务：sauron：敌对"] }
+weight = 18
+cooldown_days = 10
+max_times = 0
+
+[[events.choices]]
+text = "核对旧契与坟迹，追查争地者"
+facts = [{ "tags" = ["调查", "回忆历史"], "cluster" = "核对旧契与坟迹，追查争地者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 24 }
+success = { "text" = "你找出后刻的姓氏与真正的旧墓，家族保住土地，也找到了造假的对手。", "effects" = [{ "contribution" = { "faction-sauron" = 10 }, "faction_trust" = { "faction-sauron" = 5 }, "stats" = { "现金" = 240 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 35 }
+failure = { "text" = "争地者持械阻拦，你在界石旁被击伤。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2 }, "faction_trust" = { "faction-sauron" = -5 } }] }
+risk = "争地者带来的佃农手里都拿着农具"
+
+[[events.choices]]
+text = "夜入旧墓旁的地窖，带回被藏的证物"
+facts = [{ "tags" = ["探索", "窥秘"], "cluster" = "夜入旧墓旁的地窖，带回被藏的证物", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "你取回侵吞土地的凭据，发现死者遗物被人用于恐吓佃户。", "effects" = [{ "contribution" = { "faction-sauron" = 30 }, "faction_trust" = { "faction-sauron" = 10 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 50 }
+failure = { "text" = "阴冷从地窖深处涌出，你在逃离时撞碎了肋侧。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-sauron" = -5 }, "pollution" = { "旧墓残留" = 3 } }] }
+risk = "地窖口冒出的冷气带着墓土的腥味"
+
+[[events.choices]]
+text = "勒索争地者和管家，两边索取封口费"
+facts = [{ "tags" = ["威慑", "欺骗"], "cluster" = "勒索争地者和管家，两边索取封口费", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "两边的钱都到了手，佃户的争执也被你故意拖长。", "effects" = [{ "faction_trust" = { "faction-sauron" = -10 }, "stats" = { "现金" = 480, "失控负荷" = 6, "沉溺" = 4, "人性" = -2 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 30 }
+failure = { "text" = "双方一对消息便识破你，赶来的打手把你推倒在碎石上。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2, "沉溺" = 5 }, "faction_trust" = { "faction-sauron" = -5 }, "heat" = 15 }] }
+risk = "争地者和管家都不是会吃哑巴亏的人"
+
+[[events]]
+id = "evt-factions-sauron-commission-2"
+title = "领不到的抚恤"
+text = "退役者拿着家族旧军队的凭据讨抚恤，另一名来客却愿花钱买下这些身份。管家要你查清，衰落王室的名号还值多少。"
+category = "机遇"
+locations = ["trier"]
+condition = { "faction" = "faction-sauron", "faction_rank_min" = 1, "flags_none" = ["势务：sauron：敌对"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "查证退役者经历，把款项送到家属手里"
+facts = [{ "tags" = ["调查", "履约"], "cluster" = "查证退役者经历，把款项送到家属手里", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 48 }
+success = { "text" = "真正服过役的人得到补偿，伪造凭据的来客被你揭出。", "effects" = [{ "contribution" = { "faction-sauron" = 30 }, "faction_trust" = { "faction-sauron" = 5 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 45 }
+failure = { "text" = "假军人趁查验时偷袭，你被打伤，钱袋险些丢失。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-sauron" = -5 } }] }
+risk = "几个讨抚恤的人站姿不像当过兵"
+
+[[events.choices]]
+text = "扮作身份买家，追到伪造者的住处"
+facts = [{ "tags" = ["伪装", "探索"], "cluster" = "扮作身份买家，追到伪造者的住处", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+success = { "text" = "你找到成批伪造的介绍信，家族止住了一条冒名渠道。", "effects" = [{ "contribution" = { "faction-sauron" = 30 }, "faction_trust" = { "faction-sauron" = 10 }, "stats" = { "现金" = 1440, "灵性" = -6 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "伪造者早认出试探，你在烧毁的纸堆旁负伤逃出。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-sauron" = -5 }, "pollution" = {  } }] }
+risk = "伪造者的住处窗口堆满了待烧的纸"
+
+[[events.choices]]
+text = "替买家出售家族关系，抽取丰厚佣金"
+facts = [{ "tags" = ["欺骗", "揭露"], "cluster" = "替买家出售家族关系，抽取丰厚佣金", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "买家拿着你的介绍去敲门，你的佣金抵过几个月的微薄薪水。", "effects" = [{ "faction_trust" = { "faction-sauron" = -10 }, "stats" = { "现金" = 1440, "失控负荷" = 7, "沉溺" = 5, "人性" = -2 }, "heat" = 12 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 40 }
+failure = { "text" = "冒名者被抓后供出你，家族护卫在街上截住了你。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4, "沉溺" = 5 }, "faction_trust" = { "faction-sauron" = -5 }, "heat" = 18 }] }
+risk = "冒名者若被抓到，第一个供出的就是介绍人"
+
+[[events]]
+id = "evt-factions-sauron-commission-3"
+title = "林间的灯"
+text = "护送车离开特里尔，林间却多出一列与车速相同的灯。旧军官叫你护住车内的传承笔记，下一刻弩箭钉上车门。"
+category = "危险"
+locations = ["trier"]
+condition = { "faction" = "faction-sauron", "faction_rank_min" = 1, "flags_none" = ["势务：sauron：敌对"] }
+weight = 18
+cooldown_days = 35
+max_times = 0
+
+[[events.choices]]
+text = "带车避开亮处，组织护卫交替掩护"
+facts = [{ "tags" = ["指挥", "守护"], "cluster" = "带车避开亮处，组织护卫交替掩护", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 72 }
+success = { "text" = "护卫顶住袭击，车辆驶出林道，笔记和乘客都得以保全。", "effects" = [{ "contribution" = { "faction-sauron" = 30 }, "faction_trust" = { "faction-sauron" = 5 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "灯火误导了方向，你们陷入包围，你中箭后才找到出口。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-sauron" = -5 } }] }
+risk = "林间的灯火正在分成两列包抄"
+
+[[events.choices]]
+text = "冲向最前方的灯，截住伏击首领"
+facts = [{ "tags" = ["狩猎", "探索"], "cluster" = "冲向最前方的灯，截住伏击首领", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 9 }
+success = { "text" = "你逼首领现身，护卫借势驱散伏兵，家族重赏了这次反击。", "effects" = [{ "contribution" = { "faction-sauron" = 30 }, "faction_trust" = { "faction-sauron" = 10 }, "stats" = { "现金" = 2400, "灵性" = -9 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "灯下的人只是诱饵，真正的攻击从背后将你打翻。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 12 }, "faction_trust" = { "faction-sauron" = -5 }, "pollution" = { "非凡伏击" = 3 } }] }
+risk = "最前方那盏灯晃得太稳，不像有人提着"
+
+[[events.choices]]
+text = "丢下旧军官，偷走笔记交给买主"
+facts = [{ "tags" = ["窃取", "违约"], "cluster" = "丢下旧军官，偷走笔记交给买主", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "笔记换来大笔现金，家族很快悬赏寻找失约的护送者。", "effects" = [{ "faction_trust" = { "faction-sauron" = -10 }, "stats" = { "现金" = 2400, "失控负荷" = 8, "沉溺" = 6, "人性" = -2 }, "heat" = 14 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 55 }
+failure = { "text" = "买主和伏兵是同一路人，你被抢走笔记，还挨了一刀。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6, "沉溺" = 5 }, "faction_trust" = { "faction-sauron" = -5 }, "heat" = 21 }] }
+risk = "买主的人与林中伏兵用的是同一种弩"
+
+[[events]]
+id = "evt-factions-sauron-commission-4"
+title = "最后几座粮仓"
+text = "家族为维持旧部而调配粮食，破败的仓门外挤着欠租佃户。管家怕失去军心，也怕土地再被出售，让你带人维持转运。"
+category = "危险"
+locations = ["trier"]
+condition = { "faction" = "faction-sauron", "faction_rank_min" = 1, "flags_none" = ["势务：sauron：敌对"] }
+weight = 18
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "查清实际存粮，协调旧部与佃户领取"
+facts = [{ "tags" = ["指挥", "协商"], "cluster" = "查清实际存粮，协调旧部与佃户领取", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "cash" = 96 }
+requires = { "sequence_at_most" = 6 }
+success = { "text" = "粮车开出庄园，佃户保住口粮，旧部也接到了军需，家族暂时稳住局面。", "effects" = [{ "contribution" = { "faction-sauron" = 100 }, "faction_trust" = { "faction-sauron" = 5 }, "stats" = { "现金" = 3600 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "安排失衡引发抢粮，你被人群推倒，几辆车在混乱中被烧毁。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-sauron" = -5 } }] }
+risk = "仓门外的佃户越聚越多，已经有人在喊"
+
+[[events.choices]]
+text = "冒险追回被劫的粮车，缓解两头短缺"
+facts = [{ "tags" = ["狩猎", "救援"], "cluster" = "冒险追回被劫的粮车，缓解两头短缺", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 12 }
+success = { "text" = "你带回粮车和押运者，家族将这次危机中的功劳记在你身上。", "effects" = [{ "contribution" = { "faction-sauron" = 100 }, "faction_trust" = { "faction-sauron" = 10 }, "stats" = { "现金" = 7200, "灵性" = -12 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
+failure = { "text" = "劫车者藏在空车里，你中伏受伤，只能看着粮食被拖走。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 16 }, "faction_trust" = { "faction-sauron" = -5 }, "pollution" = {  } }] }
+risk = "被劫粮车的车辙在林边突然变浅"
+
+[[events.choices]]
+text = "扩大征收，截留额外粮款"
+facts = [{ "tags" = ["利用漏洞", "威慑"], "cluster" = "扩大征收，截留额外粮款", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "账面供给充足，你口袋也满了，佃户却带着饥饿离开田地。", "effects" = [{ "faction_trust" = { "faction-sauron" = -10 }, "stats" = { "现金" = 7200, "失控负荷" = 9, "沉溺" = 7, "人性" = -2 }, "heat" = 16 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 70 }
+failure = { "text" = "反抗者掀翻征收车，你负伤败退，管家从私账找到你的克扣。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8, "沉溺" = 5 }, "faction_trust" = { "faction-sauron" = -5 }, "heat" = 24 }] }
+risk = "佃户们已经饿了好几天，手里攥着木棍"
+
+[[events]]
+id = "evt-factions-sauron-duty"
+title = "旧部仍在等候"
+text = "管家请你维系剩余旧部与家族利益。旧书房的保管者则能为你查找猎人起步的传承目录。"
+category = "关系"
+locations = ["trier"]
+condition = { "faction" = "faction-sauron", "faction_rank_min" = 1, "flags_none" = ["势务：sauron：敌对"] }
+weight = 18
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "带旧部接回受胁迫的家族雇员"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "带旧部接回受胁迫的家族雇员", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 6 }
+requires = { "faction" = "faction-sauron", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_none" = ["势务：sauron：履职2"] }
+success = { "text" = "你把雇员与带走的秘密一同保全，管家认可你统领护送。", "effects" = [{ "contribution" = { "faction-sauron" = 30 }, "faction_trust" = { "faction-sauron" = 10 }, "stats" = { "现金" = 1200 }, "credentials" = ["履职：sauron：关系等级二"], "set_flags" = ["势务：sauron：履职2"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "接应变成伏击，你负伤返回，家族又失去一名可靠雇员。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-sauron" = -5 } }] }
+risk = "受胁迫的雇员信里写的会面地点太偏僻"
+
+[[events.choices]]
+text = "以圣者身份主持地区家族事务与传承护送"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以圣者身份主持地区家族事务与传承护送", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 15 }
+requires = { "faction" = "faction-sauron", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_none" = ["势务：sauron：履职3"], "sequence_at_most" = 4 }
+success = { "text" = "你保住家族尚存的关系和资源，衰落的门庭也开始倚重你的判断。", "effects" = [{ "contribution" = { "faction-sauron" = 100 }, "faction_trust" = { "faction-sauron" = 10 }, "stats" = { "现金" = 4800 }, "credentials" = ["履职：sauron：关系等级三"], "set_flags" = ["势务：sauron：履职3"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 85 }
+failure = { "text" = "争夺传承的对手袭来，你为保护旧部遭到重创。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 12 }, "faction_trust" = { "faction-sauron" = -5 } }] }
+risk = "觊觎传承的人最近频繁出入特里尔的沙龙"
+
+[[events.choices]]
+text = "以天使身份协调跨地区家族利益与高位传承"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以天使身份协调跨地区家族利益与高位传承", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 25 }
+requires = { "faction" = "faction-sauron", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_none" = ["势务：sauron：履职4"], "sequence_at_most" = 2 }
+success = { "text" = "你替家族接住几场危机，获得与核心成员谈判实际资源的席位。", "effects" = [{ "contribution" = { "faction-sauron" = 300 }, "faction_trust" = { "faction-sauron" = 10 }, "stats" = { "现金" = 12000 }, "credentials" = ["履职：sauron：关系等级四"], "set_flags" = ["势务：sauron：履职4"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 105 }
+failure = { "text" = "高位敌人打断协商，你的护送损失惨重，昔日承诺也受到质疑。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 20 }, "faction_trust" = { "faction-sauron" = -5 } }] }
+risk = "几位家族核心成员彼此并不信任"
+
+[[events.choices]]
+text = "去旧书房谈猎人资料与主材的兑换"
+facts = [{ "tags" = ["协商"], "cluster" = "去旧书房谈猎人资料与主材的兑换", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "管家提起一本抵押在外的教范。家族眼下付不出所有款项，愿以猎人的传承酬谢能取回旧物的人。", "effects" = [{ "knowledge" = { "red-priest-9" = "已知" }, "clues" = ["管家提起一本抵押在外的教范。家族眼下付不出所有款项，愿以猎人的传承酬谢能取回旧物的人。"], "stats" = { "疲劳" = 3 } }], "next_event" = "evt-factions-sauron-supply-red-priest" }
+risk = ""
+
+[[events]]
+id = "evt-factions-sauron-betrayal"
+title = "旧王室秘密的买主"
+text = "一位觊觎家族产业的贵族出百镑购买索伦旧部的联络与传承去向。他准备让衰落的门庭再也无力反抗。"
+category = "关系"
+locations = ["trier"]
+condition = { "faction" = "faction-sauron", "faction_rank_min" = 1, "flags_none" = ["势务：sauron：敌对"], "faction_trust_min" = 20 }
+weight = 18
+cooldown_days = 90
+max_times = 0
+
+[[events.choices]]
+text = "交出旧部与传承的去向"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "交出旧部与传承的去向", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "贵族付钱动手，管家从遇袭者的名单识别出你泄露了什么。", "effects" = [{ "faction_trust" = { "faction-sauron" = -40 }, "heat" = 30, "set_flags" = ["势务：sauron：敌对"], "stats" = { "现金" = 24000, "失控负荷" = 10, "沉溺" = 8, "人性" = -5 } }] }
+risk = "贵族要的不只是消息，他想让这个家族彻底倒下"
+
+[[events.choices]]
+text = "约买主看假契约，让旧部守住退路"
+facts = [{ "tags" = ["布置陷阱", "保守秘密"], "cluster" = "约买主看假契约，让旧部守住退路", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "家族截下了谋夺产业的证据，管家重赏你的周旋。", "effects" = [{ "contribution" = { "faction-sauron" = 30 }, "faction_trust" = { "faction-sauron" = 10 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 65 }
+failure = { "text" = "贵族护卫先动手，你负伤逃走，假契约落到对方手里。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-sauron" = -5 }, "heat" = 15 }] }
+risk = "贵族的护卫比约好的多"
+
+[[events.choices]]
+text = "卖一份夸大的资产清单，套取订金"
+facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "卖一份夸大的资产清单，套取订金", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "贵族为不存在的财富忙碌，你暂时得钱，却把家族拖进新的纷争。", "effects" = [{ "stats" = { "现金" = 7200, "失控负荷" = 5 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 70 }
+failure = { "text" = "贵族核实清单后告发你，管家也查出了私下收款。", "effects" = [{ "faction_trust" = { "faction-sauron" = -40 }, "heat" = 30, "set_flags" = ["势务：sauron：敌对"], "stats" = { "生命" = -20, "失控负荷" = 10 } }] }
+risk = "贵族身边跟着一位专门核账的律师"
+
+[[events]]
+id = "evt-factions-sauron-departure"
+title = "解除雇佣的账"
+text = "你已不再为索伦家族效力，管家请你交还借物与旧部联络。庄园的门依然破旧，担保过你的人却还站在门内。"
+category = "关系"
+locations = ["trier"]
+condition = { "flags_all" = ["势务：sauron：已核验"], "flags_none" = ["势务：sauron：离开善后"], "none_of" = [{ "faction" = "faction-sauron", "faction_rank_min" = 1 }] }
+weight = 55
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "向管家结清实际差遣，交接旧部联系"
+facts = [{ "tags" = ["履约", "协商"], "cluster" = "向管家结清实际差遣，交接旧部联系", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "借物与未完事务交清，管家送你走到门口，旧王室此后少了一个雇员。", "effects" = [{ "set_flags" = ["势务：sauron：离开善后"], "clear_flags" = ["势务：sauron：已引荐", "势务：sauron：已核验"], "faction_trust" = { "faction-sauron" = -5 } }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+failure = { "text" = "一份失窃凭据把责任指向你，护卫阻拦中你受伤，追索开始。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 3 }, "set_flags" = ["势务：sauron：敌对"], "heat" = 5 }] }
+risk = "管家身后站着两名旧部护卫"
+
+[[events.choices]]
+text = "不赴交接，变卖私物远走"
+facts = [{ "tags" = ["伪装", "违约"], "cluster" = "不赴交接，变卖私物远走", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你带着仓促出逃的擦伤离开，家族把未结疑点交给了追索者。", "effects" = [{ "set_flags" = ["势务：sauron：离开善后", "势务：sauron：敌对"], "clear_flags" = ["势务：sauron：已引荐", "势务：sauron：已核验"], "stats" = { "生命" = -12 }, "heat" = 15, "faction_trust" = { "faction-sauron" = -20 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "旧部在路上拦住你，重伤脱身后，家族已经公开寻找你的去向。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 10 }, "set_flags" = ["势务：sauron：敌对"], "heat" = 20 }] }
+risk = "出城的路口有旧部在打听你的去向"
+
+[[events]]
+id = "evt-factions-sauron-pursuit"
+title = "旧部追到门前"
+text = "索伦旧部带着曾被你出卖的联络记录出现，熟悉的军人动作把街巷划成了陷阱。管家要的是秘密的去处。"
+category = "危险"
+locations = ["trier"]
+condition = { "flags_all" = ["势务：sauron：敌对"] }
+weight = 70
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "交出买主与赃款去向，支付家族损失"
+facts = [{ "tags" = ["协商", "揭露"], "cluster" = "交出买主与赃款去向，支付家族损失", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 2400 }
+success = { "text" = "你在护卫看守下完成交代，家族停止当前追索，往后的日子要靠自己重建。", "effects" = [{ "clear_flags" = ["势务：sauron：敌对"], "faction_trust" = { "faction-sauron" = 10 }, "heat" = -10, "stats" = { "疲劳" = 20, "生命" = -8 } }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 70 }
+failure = { "text" = "管家识破遗漏，护卫发动攻击，你带着新伤被逼回屋内。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 12 }, "heat" = 15 }] }
+risk = "管家手里拿着你泄露出去的联络记录"
+
+[[events.choices]]
+text = "借庄园旧部不熟悉的街道撤逃"
+facts = [{ "tags" = ["伪装", "探索"], "cluster" = "借庄园旧部不熟悉的街道撤逃", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你越墙时撕开伤口，仍甩掉最近的护卫，追索却没有结束。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10 }, "heat" = 8 }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "街道尽头已有旧部等你，你重伤绕回，退路越来越少。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 15 }, "heat" = 20 }] }
+risk = "旧部熟悉特里尔的每条后街"
+
+[[events.choices]]
+text = "反击追来的护卫，拼命打断清算"
+facts = [{ "tags" = ["狩猎", "承受痛苦"], "cluster" = "反击追来的护卫，拼命打断清算", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 15 }
+success = { "text" = "你打退护卫付出重创，当前追索中止，公开的暴力却留下官方案情。", "effects" = [{ "clear_flags" = ["势务：sauron：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 90 }
+failure = { "text" = "旧部的夹击击中要害，你没能带着出卖家族的钱离开街口。", "effects" = [{ "death" = "旧部的夹击击中要害，你没能带着出卖家族的钱离开街口。" }] }
+risk = "旧部是受过红祭司途径训练的老兵，夹击已经成形；输了便死在街口"
+lethal = true
+
+[[events]]
+id = "evt-factions-sauron-protection"
+title = "庄园仍开的侧门"
+text = "管家为你打开侧门，旧部接过染血的外衣。追踪者还在城里打听，家族愿为效力有功者提供一处短暂休息的屋子。"
+category = "危险"
+locations = ["trier"]
+condition = { "faction" = "faction-sauron", "faction_rank_min" = 1, "flags_none" = ["势务：sauron：敌对"], "faction_trust_min" = 40, "none_of" = [{ "heat_max" = 24 }] }
+weight = 45
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "承担食宿与照料费用，留在旧部守护下"
+facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "承担食宿与照料费用，留在旧部守护下", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "伤势被照料，街上的搜寻没有找到这扇侧门，你得以恢复精神。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = -5 }, "heat" = -5 }] }
+risk = ""
+
+[[events.choices]]
+text = "同旧部追查打听庄园的人"
+facts = [{ "tags" = ["守护", "布置陷阱"], "cluster" = "同旧部追查打听庄园的人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你们找到冒名的访客，管家因此保住更多家族秘密。", "effects" = [{ "contribution" = { "faction-sauron" = 30 }, "faction_trust" = { "faction-sauron" = 10 }, "stats" = { "现金" = 720, "灵性" = -8 } }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "访客先动手，你负伤回来，庄园的庇护也被人看见。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-sauron" = -5 }, "heat" = 10 }] }
+risk = "打听庄园的访客说话带着外地口音，却熟知家族旧事"
+
+[[events]]
+id = "evt-factions-sauron-supply-red-priest"
+title = "旧军官的教范"
+text = "索伦家的旧军官把训练教范押给了债主，如今债主准备把附在其中的私密通信一并卖掉。管家要你先买回或抢回整本教范，愿拿家中的猎人传承作报酬，门外却已有另一名买家在等。"
+category = "危险"
+locations = ["trier"]
+condition = { "faction" = "faction-sauron", "faction_rank_min" = 1, "flags_none" = ["势务：sauron：敌对"] }
+weight = 18
+cooldown_days = 45
+max_times = 0
+
+[[events.choices]]
+text = "说服债主交还教范，求取猎人配方"
+facts = [{ "tags" = ["调查"], "cluster" = "说服债主交还教范，求取猎人配方", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+requires = {  }
+success = { "text" = "你点破通信会给债主招来的麻烦，换回了完整教范。管家将猎人配方从封套里抽出来，交你学习。", "effects" = [{ "contribution" = { "faction-sauron" = 30 } }, { "contribution" = { "faction-sauron" = -10 } }, { "knowledge" = { "red-priest-9" = "已验证" } }] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "买家的护卫在转角堵住你，枪托落在肩头；你留下半袖鲜血才脱身。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 8 }, "faction_trust" = { "faction-sauron" = -5 } }] }
+risk = "门外那名买家的护卫一直按着枪套"
+
+[[events.choices]]
+text = "截下买家的车取回教范，补款领取猎人主材"
+facts = [{ "tags" = ["守护", "履约"], "cluster" = "截下买家的车取回教范，补款领取猎人主材", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 12480, "spirituality" = 4 }
+requires = {  }
+success = { "text" = "你在车轮陷入坑洼时夺回包裹，付出的差额换来一份猎人主材；家族也认下了你的功劳。", "effects" = [{ "contribution" = { "faction-sauron" = 30 } }, { "contribution" = { "faction-sauron" = -30 } }, { "add_items" = { "red-priest-9-main" = 1 } }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "车内藏着第二个护卫，刀刃划开你的手臂；补给管家的材料款只能拿去赔偿丢失的教范。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 8 }, "faction_trust" = { "faction-sauron" = -5 }, "heat" = 8 }] }
+risk = "买家的车帘后不止一个人影"
+
+[[events.choices]]
+text = "赶在交易前找回旧军官，协助赎回并领酬"
+facts = [{ "tags" = ["调查", "履约"], "cluster" = "赶在交易前找回旧军官，协助赎回并领酬", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = {  }
+requires = {  }
+success = { "text" = "旧军官带你指认了赎物，你帮助管家保存秘密，收下他从私柜里取出的报酬。", "effects" = [{ "contribution" = { "faction-sauron" = 30 }, "faction_trust" = { "faction-sauron" = 5 }, "stats" = { "现金" = 1440 } }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 60 }
+failure = { "text" = "旧军官被债主扣住，你解围时遭到殴打，差事失败，管家也收回了酬金。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-sauron" = -5 } }] }
+risk = "债主的人把旧军官看得很紧"

@@ -1,0 +1,449 @@
+# 势力事件：人物与场景采用不具名处境；组织、地点、信仰与传承以 world/factions.toml 为准。
+# 依据：.audit/audit_report_world.md 第1节，design/08、09、11、13；本文不增加具名人物、封印物或固定总部。
+# 配方 knowledge 的“已知”表示找到渠道；现有目录按组织兑换交付。缺少目录的序列九渠道补为危险委托的实物报酬。
+# 实物报酬先结算本次危险委托贡献30，再即时扣配方贡献10或主材贡献30，避免先消费过往贡献造成不足额兑付。
+# 序列九主材差额12480便士，等于当前黑市价62400的20%；不发放旧共享辅材，也不抄写范围外配方中的用量。
+# 履职凭据与 configs/default.toml 的 duty_credential_format 及 world/factions.toml 的 rank_titles 一致。
+# 入会后的身份、正式晋升、资源兑换与退出分别使用现有组织操作；departure 是退出操作之后的善后，非退出效果。
+# 背叛使用既有敌对旗标关闭本文件的合作事件；受追索者可交涉、负伤脱身或冒致命风险反击。
+# 原著未载：各一般人物的个案、临时住处、考验形式和具体内部任命；这里描述当次行动，不设固定编制或专属物品。
+# 原著未载：各势力完整高阶库存；本文件提供行动和实际目录入口，不承诺空缺库存。
+# 时代依据：神战及战神陨落见第一部第1268—1269章；年表索引 https://lordofthemysteries.fandom.com/wiki/Timeline 记1351年秋。
+# 原著未载：神战与家族诅咒解除的确切月日；1352-01-01是战后已知状态的年界，1353-01-01是1352年事件完成后的年界，均非断言发生日。
+# 亚伯拉罕诅咒见第一部第1294、1353章；仅在1351年底前写仍受诅咒，1352年只抽取无诅咒前提的家族事务，1353年后写已解除。
+# 战神教会普通守卫事务不声称巴德海尔仍在位；1352年起增加战后处境，教会的战后完整编制原著未载。
+# 烈阳组常规任务放在特里尔；科尔杜1358-04-09毁灭后的状态另写灾后调查。
+# 愚者教会与研究会在1352年相关发展完成后的1353-01-01开放；研究会确切成立月日原著未载，见第二部第48章。
+# 愚人节按已确认聚会日期1357-04-01开放，洛基创建与天尊信仰依世界审核索引；外部接触不发放研究会或派系成员身份。
+# 原著未载：塔罗会任意玩家的入会资格；移除旧纸角伏笔，不改变塔罗会的原著席位和聚会。
+
+[[events]]
+id = "evt-factions-steam-intro"
+title = "厂房停摆之后"
+text = "工头领你到停机的厂房，已经拆下传动带的轴仍在旋转。机械之心的技师要找一个熟悉工序的人，随身工具在他箱里轻轻颤动。"
+category = "关系"
+locations = ["tingen", "backlund", "pritz-harbor", "trier"]
+condition = { "none_of" = [{ "faction" = "faction-steam", "faction_rank_min" = 1 }, { "faction" = "faction-aurora", "faction_rank_min" = 1 }, { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }, { "faction" = "faction-truth-school", "faction_rank_min" = 1 }, { "faction" = "faction-dreamseekers", "faction_rank_min" = 1 }, { "faction" = "faction-sinners", "faction_rank_min" = 1 }, { "faction" = "faction-divine-descent-school", "faction_rank_min" = 1 }, { "faction" = "faction-night-strolling-society", "faction_rank_min" = 1 }, { "faction" = "faction-rose-primordial-moon", "faction_rank_min" = 1 }, { "faction" = "faction-celestial-sect", "faction_rank_min" = 1 }, { "faction" = "faction-bliss-society", "faction_rank_min" = 1 }, { "faction" = "faction-entrants", "faction_rank_min" = 1 }, { "faction" = "faction-sickness-church", "faction_rank_min" = 1 }, { "faction" = "faction-all-extinction-society", "faction_rank_min" = 1 }, { "faction" = "faction-hostel", "faction_rank_min" = 1 }, { "faction" = "faction-delicious-school", "faction_rank_min" = 1 }, { "faction" = "faction-blood-sanctify", "faction_rank_min" = 1 }, { "faction" = "faction-nois-family", "faction_rank_min" = 1 }, { "faction" = "faction-andrerad-family", "faction_rank_min" = 1 }, { "faction" = "faction-beria-family", "faction_rank_min" = 1 }], "flags_none" = ["势务：steam：敌对", "势务：steam：已引荐"], "heat_max" = 24 }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "指出停机前最后接触机器的工位"
+facts = [{ "tags" = ["调查"], "cluster" = "指出停机前最后接触机器的工位", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "技师在那处找到异常零件，请你参加下一次检查。", "effects" = [{ "faction_trust" = { "faction-steam" = 10 }, "contribution" = { "faction-steam" = 10 }, "set_flags" = ["势务：steam：已引荐"] }] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+failure = { "text" = "转轴忽然弹动，飞出的铁屑划开你的脸。", "effects" = [{ "stats" = { "生命" = -4 }, "heat" = 0 }] }
+risk = "拆空的转轴仍在空转，周围飘着铁屑"
+
+[[events.choices]]
+text = "自费借来工具，陪技师拆开护罩"
+facts = [{ "tags" = ["协商"], "cluster" = "自费借来工具，陪技师拆开护罩", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "你撑住护罩让他看清里面，机械之心记下了你的帮忙。", "effects" = [{ "faction_trust" = { "faction-steam" = 10 }, "contribution" = { "faction-steam" = 10 }, "set_flags" = ["势务：steam：已引荐"] }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 45 }
+failure = { "text" = "金属震鸣久久留在耳内，连自己的脉搏也像汽锤。", "effects" = [{ "stats" = { "失控负荷" = 6 } }] }
+risk = "技师箱中的工具一靠近护罩就震得更厉害"
+
+[[events.choices]]
+text = "交还车间钥匙，去领普通工钱"
+facts = [{ "tags" = ["保守秘密"], "cluster" = "交还车间钥匙，去领普通工钱", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "检修在你身后继续，接触教会技术资料的机会随停机日过去。", "effects" = [{ "stats" = { "疲劳" = 4, "现金" = 24 }, "faction_trust" = { "faction-steam" = -2 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-steam-verify"
+title = "没有停下的影子"
+text = "机械之心安排你参加一次封存。工人的影子比身体慢半拍，技师正在追查机器沾染的非凡力量。留下来，就要学会把事故和异常一起扛住。"
+category = "关系"
+locations = ["tingen", "backlund", "pritz-harbor", "trier"]
+condition = { "flags_all" = ["势务：steam：已引荐"], "flags_none" = ["势务：steam：敌对"], "none_of" = [{ "faction" = "faction-steam", "faction_rank_min" = 1 }, { "faction" = "faction-aurora", "faction_rank_min" = 1 }, { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }, { "faction" = "faction-truth-school", "faction_rank_min" = 1 }, { "faction" = "faction-dreamseekers", "faction_rank_min" = 1 }, { "faction" = "faction-sinners", "faction_rank_min" = 1 }, { "faction" = "faction-divine-descent-school", "faction_rank_min" = 1 }, { "faction" = "faction-night-strolling-society", "faction_rank_min" = 1 }, { "faction" = "faction-rose-primordial-moon", "faction_rank_min" = 1 }, { "faction" = "faction-celestial-sect", "faction_rank_min" = 1 }, { "faction" = "faction-bliss-society", "faction_rank_min" = 1 }, { "faction" = "faction-entrants", "faction_rank_min" = 1 }, { "faction" = "faction-sickness-church", "faction_rank_min" = 1 }, { "faction" = "faction-all-extinction-society", "faction_rank_min" = 1 }, { "faction" = "faction-hostel", "faction_rank_min" = 1 }, { "faction" = "faction-delicious-school", "faction_rank_min" = 1 }, { "faction" = "faction-blood-sanctify", "faction_rank_min" = 1 }, { "faction" = "faction-nois-family", "faction_rank_min" = 1 }, { "faction" = "faction-andrerad-family", "faction_rank_min" = 1 }, { "faction" = "faction-beria-family", "faction_rank_min" = 1 }], "heat_max" = 24 }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "盯住影子的差错，提醒同伴切断传动"
+facts = [{ "tags" = ["观察", "守护"], "cluster" = "盯住影子的差错，提醒同伴切断传动", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "传动停住后影子重新重合，你成为机械之心的助手，获知通识者与窥秘人的资料渠道。", "effects" = [{ "join_faction" = "faction-steam", "faction_trust" = { "faction-steam" = 20 }, "contribution" = { "faction-steam" = 10 }, "set_flags" = ["势务：steam：已核验"], "knowledge" = { "paragon-9" = "已知", "hermit-9" = "已知" }, "clear_flags" = ["势务：steam：离开善后"] }] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 45 }
+failure = { "text" = "你晚喊了一息，齿轮咬伤手指，影子却还在替你转动把手。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 5 }, "faction_trust" = { "faction-steam" = -5 }, "clear_flags" = ["势务：steam：已引荐"] }] }
+risk = "影子比手慢半拍，正伸向转动的齿轮"
+
+[[events.choices]]
+text = "带上备用绳具，从护栏外拖出工人"
+facts = [{ "tags" = ["谋划", "守护"], "cluster" = "带上备用绳具，从护栏外拖出工人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 240 }
+success = { "text" = "工人被你拉离机器，技师接纳你参与外勤与研究。", "effects" = [{ "join_faction" = "faction-steam", "faction_trust" = { "faction-steam" = 20 }, "contribution" = { "faction-steam" = 10 }, "set_flags" = ["势务：steam：已核验"], "knowledge" = { "paragon-9" = "已知", "hermit-9" = "已知" }, "clear_flags" = ["势务：steam：离开善后"] }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 55 }
+failure = { "text" = "绳具卡进齿轮，你撞向栏杆，影子的疼痛比伤口更晚到来。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 3 }, "faction_trust" = { "faction-steam" = -5 }, "clear_flags" = ["势务：steam：已引荐"] }] }
+risk = "护栏内的地面油滑，传动带还在加速"
+
+[[events.choices]]
+text = "把工具交给下一位应试者"
+facts = [{ "tags" = ["克制欲望"], "cluster" = "把工具交给下一位应试者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你回到街面，失去这次进入封印物研究室的机会。", "effects" = [{ "clear_flags" = ["势务：steam：已引荐"], "stats" = { "疲劳" = 6 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-steam-commission-1"
+title = "多出来的齿轮"
+text = "拆开的机器多出一个齿轮，每次放回盘里，它的齿尖都会转向门。工人说昨晚有陌生人来问厂里的夜班。"
+category = "机遇"
+locations = ["tingen", "backlund", "pritz-harbor", "trier"]
+condition = { "faction" = "faction-steam", "faction_rank_min" = 1, "flags_none" = ["势务：steam：敌对"] }
+weight = 18
+cooldown_days = 10
+max_times = 0
+
+[[events.choices]]
+text = "查访夜班工人，追踪零件的来路"
+facts = [{ "tags" = ["调查", "鉴定"], "cluster" = "查访夜班工人，追踪零件的来路", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 24 }
+success = { "text" = "陌生人的落脚处被找到，齿轮与同批受染废料一同送往封存。", "effects" = [{ "contribution" = { "faction-steam" = 10 }, "faction_trust" = { "faction-steam" = 5 }, "stats" = { "现金" = 240 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 35 }
+failure = { "text" = "工人误以为你来扣薪，冲突中一根铁棒砸伤了你。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2 }, "faction_trust" = { "faction-steam" = -5 } }] }
+risk = "夜班工人都把铁棒放在手边"
+
+[[events.choices]]
+text = "在隔开的台面试装，观察异常指向"
+facts = [{ "tags" = ["制作", "研究"], "cluster" = "在隔开的台面试装，观察异常指向", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "短暂转动暴露了隐藏的连接位置，你及时拆断了向厂外延伸的异常。", "effects" = [{ "contribution" = { "faction-steam" = 30 }, "faction_trust" = { "faction-steam" = 10 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 50 }
+failure = { "text" = "齿轮逆着皮肉钻入手掌，你拔出它时仍感觉身体里有东西在转。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-steam" = -5 }, "pollution" = { "机械异常" = 3 } }] }
+risk = "齿轮在台面上自己挪动，齿尖始终朝向你"
+
+[[events.choices]]
+text = "把零件的异常卖点夸大，私自卖给收藏者"
+facts = [{ "tags" = ["欺骗", "窃取"], "cluster" = "把零件的异常卖点夸大，私自卖给收藏者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "收藏者开出的价钱让你心跳加快，厂里随后追问那只空盘。", "effects" = [{ "faction_trust" = { "faction-steam" = -10 }, "stats" = { "现金" = 480, "失控负荷" = 6, "沉溺" = 4, "人性" = -2 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 30 }
+failure = { "text" = "零件在验货时发作，你负伤逃离，买主把你的模样交给巡警。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2, "沉溺" = 5 }, "faction_trust" = { "faction-steam" = -5 }, "heat" = 15 }] }
+risk = "收藏者急着要货，从不问它会做什么"
+
+[[events]]
+id = "evt-factions-steam-commission-2"
+title = "迟到的影子"
+text = "维修室里，影子已经慢到能独自留在墙上。封存的器具漏出了影响，两个工人开始争抢同一个影子，谁也说不清它属于谁。"
+category = "机遇"
+locations = ["tingen", "backlund", "pritz-harbor", "trier"]
+condition = { "faction" = "faction-steam", "faction_rank_min" = 1, "flags_none" = ["势务：steam：敌对"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "遮住照明，按技师指引重新封存"
+facts = [{ "tags" = ["守护", "执行规则"], "cluster" = "遮住照明，按技师指引重新封存", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 48 }
+success = { "text" = "工人随你退出，墙上的影子在容器合拢时散去。", "effects" = [{ "contribution" = { "faction-steam" = 30 }, "faction_trust" = { "faction-steam" = 5 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 45 }
+failure = { "text" = "遮光布被拉进转轴，你的手臂擦过铁齿，墙上留下更多轮廓。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-steam" = -5 } }] }
+risk = "转轴边的遮光布被风吸得直往里卷"
+
+[[events.choices]]
+text = "进入维修室，把遗落的容器闭合"
+facts = [{ "tags" = ["探索", "承受痛苦"], "cluster" = "进入维修室，把遗落的容器闭合", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+success = { "text" = "你在影子交错间找回盖子，封存成功后，工人的脚下重新出现黑影。", "effects" = [{ "contribution" = { "faction-steam" = 30 }, "faction_trust" = { "faction-steam" = 10 }, "stats" = { "现金" = 1440, "灵性" = -6 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "影子扯住你的脚，你挣脱时感到一截灵性被留在了墙里。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-steam" = -5 }, "pollution" = { "封存泄漏" = 3 } }] }
+risk = "墙上的影子比屋里的人多出一道"
+
+[[events.choices]]
+text = "截留观察笔记，向竞争工坊兜售"
+facts = [{ "tags" = ["窃取", "违约"], "cluster" = "截留观察笔记，向竞争工坊兜售", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "工坊买下秘密，机械之心却从对方的试制中认出了你的笔记。", "effects" = [{ "faction_trust" = { "faction-steam" = -10 }, "stats" = { "现金" = 1440, "失控负荷" = 7, "沉溺" = 5, "人性" = -2 }, "heat" = 12 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 40 }
+failure = { "text" = "试制引发的异常反噬到验货现场，你浑身抽搐着被送回教堂。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4, "沉溺" = 5 }, "faction_trust" = { "faction-steam" = -5 }, "heat" = 18 }] }
+risk = "竞争工坊的试制间里已经传出怪响"
+
+[[events]]
+id = "evt-factions-steam-commission-3"
+title = "锅炉边的红线"
+text = "锅炉压力还在升高，一名学徒被倒下的管架压住。泄压轮就在滚烫蒸汽后面，工头抱着保险箱催你先搬值钱的东西。"
+category = "危险"
+locations = ["tingen", "backlund", "pritz-harbor", "trier"]
+condition = { "faction" = "faction-steam", "faction_rank_min" = 1, "flags_none" = ["势务：steam：敌对"] }
+weight = 18
+cooldown_days = 35
+max_times = 0
+
+[[events.choices]]
+text = "用备好的防烫布料，合力搬开管架"
+facts = [{ "tags" = ["救援", "制作"], "cluster" = "用备好的防烫布料，合力搬开管架", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 72 }
+success = { "text" = "管架被撑开，学徒拖着伤腿出来，你们赶在爆裂前离开厂房。", "effects" = [{ "contribution" = { "faction-steam" = 30 }, "faction_trust" = { "faction-steam" = 5 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "体魄", "sub" = "身手", "difficulty" = 60 }
+failure = { "text" = "蒸汽从接缝喷出，你双臂烫伤，抬到一半的管架再次落下。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-steam" = -5 } }] }
+risk = "管架下的接缝在嘶嘶冒汽"
+
+[[events.choices]]
+text = "冲过蒸汽，亲手转开泄压轮"
+facts = [{ "tags" = ["救援", "承受痛苦"], "cluster" = "冲过蒸汽，亲手转开泄压轮", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 9 }
+success = { "text" = "蒸汽沿泄压口轰鸣而出，你从轮边滑落，身后的学徒已被救起。", "effects" = [{ "contribution" = { "faction-steam" = 30 }, "faction_trust" = { "faction-steam" = 10 }, "stats" = { "现金" = 2400, "灵性" = -9 } }] }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 75 }
+failure = { "text" = "热浪扑进喉咙，你连喊声都发不出，跌进滚烫的积水。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 12 }, "faction_trust" = { "faction-steam" = -5 }, "pollution" = {  } }] }
+risk = "泄压轮周围的空气烫得发白"
+
+[[events.choices]]
+text = "接受工头分赃，先把保险箱拖走"
+facts = [{ "tags" = ["窃取", "违约"], "cluster" = "接受工头分赃，先把保险箱拖走", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你分到箱里的现钱，学徒的呼喊却在厂房坍塌后消失。", "effects" = [{ "faction_trust" = { "faction-steam" = -10 }, "stats" = { "现金" = 2400, "失控负荷" = 8, "沉溺" = 6, "人性" = -2 }, "heat" = 14 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 55 }
+failure = { "text" = "保险箱卡在门槛，蒸汽追上你们，工头在呻吟里供出了分赃。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6, "沉溺" = 5 }, "faction_trust" = { "faction-steam" = -5 }, "heat" = 21 }] }
+risk = "学徒的呼救声就在保险箱另一边"
+
+[[events]]
+id = "evt-factions-steam-commission-4"
+title = "废厂的用汽量"
+text = "早已停业的厂房仍在消耗蒸汽，夜里能听见锤打声。机械之心要你带队进去；厂外有人以高价收购里面流出的废件。"
+category = "危险"
+locations = ["tingen", "backlund", "pritz-harbor", "trier"]
+condition = { "faction" = "faction-steam", "faction_rank_min" = 1, "flags_none" = ["势务：steam：敌对"] }
+weight = 18
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "查清管路后分队进入，切断外运"
+facts = [{ "tags" = ["指挥", "调查"], "cluster" = "查清管路后分队进入，切断外运", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "cash" = 96 }
+requires = { "sequence_at_most" = 6 }
+success = { "text" = "你们截住借废厂掩护实验的人，工人的遗物也得以带回家属手中。", "effects" = [{ "contribution" = { "faction-steam" = 100 }, "faction_trust" = { "faction-steam" = 5 }, "stats" = { "现金" = 3600 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "管路图已被改过，你的队伍被困在高压管道间，多人负伤。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-steam" = -5 } }] }
+risk = "管路图上的墨迹比别处新"
+
+[[events.choices]]
+text = "深入主机间，关闭异变的传动装置"
+facts = [{ "tags" = ["探索", "制作"], "cluster" = "深入主机间，关闭异变的传动装置", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 12 }
+success = { "text" = "你找到仍在驱动设备的连接处，将其拆离，厂房终于静下来。", "effects" = [{ "contribution" = { "faction-steam" = 100 }, "faction_trust" = { "faction-steam" = 10 }, "stats" = { "现金" = 7200, "灵性" = -12 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
+failure = { "text" = "机器在停转前猛然反冲，金属与非凡残留一同扎进你的身体。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 16 }, "faction_trust" = { "faction-steam" = -5 }, "pollution" = { "封印物实验" = 3 } }] }
+risk = "主机间的锤打声与你的心跳渐渐合拍"
+
+[[events.choices]]
+text = "与收废件的人分账，放走满载的货车"
+facts = [{ "tags" = ["贿赂", "违约"], "cluster" = "与收废件的人分账，放走满载的货车", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "你得到整月薪资的数倍，货车却把受染部件送进了有人工作的工厂。", "effects" = [{ "faction_trust" = { "faction-steam" = -10 }, "stats" = { "现金" = 7200, "失控负荷" = 9, "沉溺" = 7, "人性" = -2 }, "heat" = 16 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 70 }
+failure = { "text" = "买主反咬你是主谋，追捕和飞溅的铁屑一起逼来。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8, "沉溺" = 5 }, "faction_trust" = { "faction-steam" = -5 }, "heat" = 24 }] }
+risk = "收废件的人身后跟着几个不像工人的帮手"
+
+[[events]]
+id = "evt-factions-steam-duty"
+title = "机器与封存之间"
+text = "机械之心的负责人让你挑起更危险的调查与研究；工坊执事则等着核对你要兑换的魔药资料与材料。"
+category = "关系"
+locations = ["tingen", "backlund", "pritz-harbor", "trier"]
+condition = { "faction" = "faction-steam", "faction_rank_min" = 1, "flags_none" = ["势务：steam：敌对"] }
+weight = 18
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "带队处置工坊里的封存泄漏"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "带队处置工坊里的封存泄漏", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 6 }
+requires = { "faction" = "faction-steam", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_none" = ["势务：steam：履职2"] }
+success = { "text" = "你把工人和异常部件一同带回，技师认可你组织现场处置的本领。", "effects" = [{ "contribution" = { "faction-steam" = 30 }, "faction_trust" = { "faction-steam" = 10 }, "stats" = { "现金" = 1200 }, "credentials" = ["履职：steam：关系等级二"], "set_flags" = ["势务：steam：履职2"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "部件突然活化，队员被卷入机器，你在救援中受了重伤。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-steam" = -5 } }] }
+risk = "泄漏部件表面浮着一层会动的油光"
+
+[[events.choices]]
+text = "以圣者身份统领地区封印物研究与转移"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以圣者身份统领地区封印物研究与转移", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 15 }
+requires = { "faction" = "faction-steam", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_none" = ["势务：steam：履职3"], "sequence_at_most" = 4 }
+success = { "text" = "你将受染设备隔离运输，保住工厂与研究人员，教会认可你的主持能力。", "effects" = [{ "contribution" = { "faction-steam" = 100 }, "faction_trust" = { "faction-steam" = 10 }, "stats" = { "现金" = 4800 }, "credentials" = ["履职：steam：关系等级三"], "set_flags" = ["势务：steam：履职3"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 85 }
+failure = { "text" = "转移中的非凡冲击撕裂防护，你和护送者一起负伤。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 12 }, "faction_trust" = { "faction-steam" = -5 } }] }
+risk = "转移清单上有几件对象标注着从未开封"
+
+[[events.choices]]
+text = "以天使身份协调跨地区的高危封印物研究"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以天使身份协调跨地区的高危封印物研究", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 25 }
+requires = { "faction" = "faction-steam", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_none" = ["势务：steam：履职4"], "sequence_at_most" = 2 }
+success = { "text" = "你的安排让各地研究互相支撑，高危对象被妥善收拢，核心谈判向你开放。", "effects" = [{ "contribution" = { "faction-steam" = 300 }, "faction_trust" = { "faction-steam" = 10 }, "stats" = { "现金" = 12000 }, "credentials" = ["履职：steam：关系等级四"], "set_flags" = ["势务：steam：履职4"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 105 }
+failure = { "text" = "实验遭到高位干扰，你付出大量灵性仍未能保全全部设备与人员。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 20 }, "faction_trust" = { "faction-steam" = -5 } }] }
+risk = "各地实验室近来同时报告了相同的干扰"
+
+[[events.choices]]
+text = "去工坊执事处询问通识者与窥秘人资源"
+facts = [{ "tags" = ["协商"], "cluster" = "去工坊执事处询问通识者与窥秘人资源", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "技师向你展示通识者的资料，又提起一批需要封存的窥秘手稿；完成回收的人可以选择窥秘人的传承作酬劳。", "effects" = [{ "knowledge" = { "paragon-9" = "已知", "hermit-9" = "已知" }, "clues" = ["技师向你展示通识者的资料，又提起一批需要封存的窥秘手稿；完成回收的人可以选择窥秘人的传承作酬劳。"], "stats" = { "疲劳" = 3 } }], "next_event" = "evt-factions-steam-supply-hermit" }
+risk = ""
+
+[[events]]
+id = "evt-factions-steam-betrayal"
+title = "研究室的门锁"
+text = "极光会中间人出百镑购买机械之心研究室的防护安排。机器里的危险被他称作最好的礼物，钞票已铺满工作台。"
+category = "关系"
+locations = ["tingen", "backlund", "pritz-harbor", "trier"]
+condition = { "faction" = "faction-steam", "faction_rank_min" = 1, "flags_none" = ["势务：steam：敌对"], "faction_trust_min" = 20 }
+weight = 18
+cooldown_days = 90
+max_times = 0
+
+[[events.choices]]
+text = "出售真实防护安排"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "出售真实防护安排", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "中间人带走秘密，研究室遇袭后，机械之心循值班人与图纸追到你。", "effects" = [{ "faction_trust" = { "faction-steam" = -40, "faction-aurora" = 10 }, "heat" = 30, "set_flags" = ["势务：steam：敌对"], "stats" = { "现金" = 24000, "失控负荷" = 10, "沉溺" = 8, "人性" = -5 } }] }
+risk = "中间人提到机器里的危险时，眼里透着虔诚"
+
+[[events.choices]]
+text = "用假检修约会布下围捕"
+facts = [{ "tags" = ["布置陷阱", "保守秘密"], "cluster" = "用假检修约会布下围捕", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "买主走进等待他的检修室，机械之心保住了研究对象。", "effects" = [{ "contribution" = { "faction-steam" = 30 }, "faction_trust" = { "faction-steam" = 10 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 65 }
+failure = { "text" = "买主先引爆随身危险物，你满身伤口跌出屋子。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-steam" = -5 }, "heat" = 15 }] }
+risk = "买主随身的皮箱里有东西在低声嗡鸣"
+
+[[events.choices]]
+text = "卖过时图纸，让买主在旧门外等待"
+facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "卖过时图纸，让买主在旧门外等待", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "订金归你，买主白等一夜，你得面对之后追问的眼睛。", "effects" = [{ "stats" = { "现金" = 7200, "失控负荷" = 5 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 70 }
+failure = { "text" = "对方提前勘察识破旧图，教会也查出了你把图纸带出研究室。", "effects" = [{ "faction_trust" = { "faction-steam" = -40, "faction-aurora" = -20 }, "heat" = 30, "set_flags" = ["势务：steam：敌对"], "stats" = { "生命" = -20, "失控负荷" = 10 } }] }
+risk = "买主曾派人在研究室外徘徊过好几天"
+
+[[events]]
+id = "evt-factions-steam-departure"
+title = "工具箱的最后一格"
+text = "退出机械之心后，技师约你交回工具与封存记录。工具箱最后一格是空的，工坊正在寻找一件失踪部件。"
+category = "关系"
+locations = ["tingen", "backlund", "pritz-harbor", "trier"]
+condition = { "flags_all" = ["势务：steam：已核验"], "flags_none" = ["势务：steam：离开善后"], "none_of" = [{ "faction" = "faction-steam", "faction_rank_min" = 1 }] }
+weight = 55
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "陪技师核清工具流转"
+facts = [{ "tags" = ["履约", "协商"], "cluster" = "陪技师核清工具流转", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "失踪部件在另一组工人那里找到，交接结束，你离开熟悉的工坊。", "effects" = [{ "set_flags" = ["势务：steam：离开善后"], "clear_flags" = ["势务：steam：已引荐", "势务：steam：已核验"], "faction_trust" = { "faction-steam" = -5 } }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+failure = { "text" = "一处记录把责任指向你，围拦中你受伤，机械之心开始追索。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 3 }, "set_flags" = ["势务：steam：敌对"], "heat" = 5 }] }
+risk = "工坊的工具登记上，失踪那一格旁边写着你的名字"
+
+[[events.choices]]
+text = "趁换班搬走私人物品，避开核查"
+facts = [{ "tags" = ["伪装", "违约"], "cluster" = "趁换班搬走私人物品，避开核查", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你被铁栏擦伤才离开，工具疑点留给了继续追查的人。", "effects" = [{ "set_flags" = ["势务：steam：离开善后", "势务：steam：敌对"], "clear_flags" = ["势务：steam：已引荐", "势务：steam：已核验"], "stats" = { "生命" = -12 }, "heat" = 15, "faction_trust" = { "faction-steam" = -20 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "出口已被封住，你在脱身中重伤，留下更明显的逃避痕迹。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 10 }, "set_flags" = ["势务：steam：敌对"], "heat" = 20 }] }
+risk = "换班的门卫比平时多了一倍"
+
+[[events]]
+id = "evt-factions-steam-pursuit"
+title = "楼梯上的金属声"
+text = "机械之心的人带着封存器具登上楼梯，停机的邻厂却在此刻重新响起。他们追问研究记录与失踪部件的去向。"
+category = "危险"
+locations = ["tingen", "backlund", "pritz-harbor", "trier"]
+condition = { "flags_all" = ["势务：steam：敌对"] }
+weight = 70
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "交清记录，接受看守和损失核查"
+facts = [{ "tags" = ["协商", "执行规则"], "cluster" = "交清记录，接受看守和损失核查", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 2400 }
+success = { "text" = "核查与赔付耗尽精力，追回的部件使这轮追索得以结束。", "effects" = [{ "clear_flags" = ["势务：steam：敌对"], "faction_trust" = { "faction-steam" = 10 }, "heat" = -10, "stats" = { "疲劳" = 20, "生命" = -8 } }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 50 }
+failure = { "text" = "记录里的缺口被找出，封存器具引发冲击，你受伤倒地。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 12 }, "heat" = 15 }] }
+risk = "楼梯上的人手里的封存器具已经打开"
+
+[[events.choices]]
+text = "借厂房噪声藏起脚步，从管道间撤离"
+facts = [{ "tags" = ["伪装", "探索"], "cluster" = "借厂房噪声藏起脚步，从管道间撤离", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "铁皮割开肩背，你仍逃到另一条街，金属声继续追着来。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10 }, "heat" = 8 }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "管道尽头也有人，蒸汽和袭击使你重伤败退。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 15 }, "heat" = 20 }] }
+risk = "管道间的阀门全被人拧开了"
+
+[[events.choices]]
+text = "击破封存器具支撑的围堵"
+facts = [{ "tags" = ["狩猎", "承受痛苦"], "cluster" = "击破封存器具支撑的围堵", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 15 }
+success = { "text" = "你顶着重创夺出出口，机械之心暂时撤开，官方追查却更严。", "effects" = [{ "clear_flags" = ["势务：steam：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 90 }
+failure = { "text" = "反击在近处爆发，你被倒塌的铁架与非凡冲击夺走了生命。", "effects" = [{ "death" = "反击在近处爆发，你被倒塌的铁架与非凡冲击夺走了生命。" }] }
+risk = "围堵者有封存器具撑腰，邻厂的机器也在跟着他们轰鸣；输了便葬身铁架之下"
+lethal = true
+
+[[events]]
+id = "evt-factions-steam-protection"
+title = "工坊的夜间床铺"
+text = "机械之心让你在工坊暂住，外面追查的人还没摸清内部出入口。技师一边修工具一边替你准备绷带。"
+category = "危险"
+locations = ["tingen", "backlund", "pritz-harbor", "trier"]
+condition = { "faction" = "faction-steam", "faction_rank_min" = 1, "flags_none" = ["势务：steam：敌对"], "faction_trust_min" = 40, "none_of" = [{ "heat_max" = 24 }] }
+weight = 45
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "付食宿费，在工坊接受照料"
+facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "付食宿费，在工坊接受照料", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "机器声盖住街头动静，你的伤势与惊惧都得到缓解。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = -5 }, "heat" = -5 }] }
+risk = ""
+
+[[events.choices]]
+text = "借检修路线引出跟踪者"
+facts = [{ "tags" = ["守护", "布置陷阱"], "cluster" = "借检修路线引出跟踪者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你和技师在侧门截住对方，保住工坊与自己的藏身处。", "effects" = [{ "contribution" = { "faction-steam" = 30 }, "faction_trust" = { "faction-steam" = 10 }, "stats" = { "现金" = 720, "灵性" = -8 } }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "跟踪者提前毁坏管道，你受伤撤回，工坊暴露在更多窥视下。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-steam" = -5 }, "heat" = 10 }] }
+risk = "跟踪者总在检修前一刻离开，像是知道路线"
+
+[[events]]
+id = "evt-factions-steam-supply-hermit"
+title = "黑布下的抄本"
+text = "机械之心准备封存一批窥秘者留下的手稿。搬运工只看了第一页便开始说梦话，保管者需要有人在封箱前找齐散落的页码。他把一份窥秘人资料和一份低阶特性列作酬劳，供你选择。"
+category = "危险"
+locations = ["tingen", "backlund", "pritz-harbor", "trier"]
+condition = { "faction" = "faction-steam", "faction_rank_min" = 1, "flags_none" = ["势务：steam：敌对"] }
+weight = 18
+cooldown_days = 45
+max_times = 0
+
+[[events.choices]]
+text = "循着梦话找回纸页，换取窥秘人配方"
+facts = [{ "tags" = ["调查"], "cluster" = "循着梦话找回纸页，换取窥秘人配方", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+requires = {  }
+success = { "text" = "你把梦话与页边符号对应，补齐了危险的缺页。保管者取出经过核验的窥秘人配方，逐项向你讲明。", "effects" = [{ "contribution" = { "faction-steam" = 30 } }, { "contribution" = { "faction-steam" = -10 } }, { "knowledge" = { "hermit-9" = "已验证" } }] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "一段咒文钻进脑海，你把几页纸当成自己的皮肤，直到技师将它们从你手上扯开。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 8 }, "faction_trust" = { "faction-steam" = -5 }, "pollution" = { "窥秘反噬" = 3 } }] }
+risk = "散页上的符号盯久了会在眼底留下残影"
+
+[[events.choices]]
+text = "裹住手稿带回封存室，补款取走窥秘人主材"
+facts = [{ "tags" = ["守护", "履约"], "cluster" = "裹住手稿带回封存室，补款取走窥秘人主材", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 12480, "spirituality" = 4 }
+requires = {  }
+success = { "text" = "黑布下的声音渐渐沉寂。技师收下差额，将一份窥秘人主材封装后交到你手中。", "effects" = [{ "contribution" = { "faction-steam" = 30 } }, { "contribution" = { "faction-steam" = -30 } }, { "add_items" = { "hermit-9-main" = 1 } }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "黑布被挣扎的工人扯破，纸页贴上你的伤口。你强忍着撕开它们，预付的材料款也赔进了这趟失败。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 8 }, "faction_trust" = { "faction-steam" = -5 }, "pollution" = { "窥秘反噬" = 3 }, "heat" = 8 }] }
+risk = "搬运工的梦话越来越响，黑布下有纸页在自己翻动"
+
+[[events.choices]]
+text = "用遮光箱回收手稿，领取现钱"
+facts = [{ "tags" = ["调查", "履约"], "cluster" = "用遮光箱回收手稿，领取现钱", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = {  }
+requires = {  }
+success = { "text" = "你让工人背对纸页合上箱盖，随后领走搬运与回收的报酬。", "effects" = [{ "contribution" = { "faction-steam" = 30 }, "faction_trust" = { "faction-steam" = 5 }, "stats" = { "现金" = 1440 } }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 60 }
+failure = { "text" = "工人忽然拿着手稿狂奔，你追出走廊才发现自己的手上全是抓痕，回收的酬金也被扣下。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-steam" = -5 }, "pollution" = { "窥秘反噬" = 3 } }] }
+risk = "说梦话的工人一直盯着那叠手稿"
