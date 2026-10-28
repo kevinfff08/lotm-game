@@ -1645,6 +1645,15 @@ cost = { "spirituality" = 6 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 55 }
 failure = { "text" = "邪教徒在你落笔时大笑，复述出移交人私下交代的每句话。黑焰扑上供词，移交人当场翻脸，你的手背烧出焦痕。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 180 }, "heat" = 6 }] }
 
+[[events.choices]]
+text = "不施刑具，摆出搜获的证据逐条逼问"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+cost = {  }
+risk = "不借痛苦撬口，审讯会拖得很长。"
+facts = [{ "tags" = ["调查", "威慑"], "cluster" = "justiciar-7-p1：封在灵魂里的供词", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者7：实践1"] }]
+success = { "text" = "你把搜出的祷文与灯油摆到他面前，每问一句就点破一处矛盾。他的笑容终于僵住，供出了献祭前的集合地点。", "effects" = [{ "stats" = { "疲劳" = 12 } }] }
+failure = { "text" = "他对着证据只是笑，黑焰随呼吸舔上桌面。你熬到天亮也没撬开他的口，手背被灯焰燎起水泡。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 110 } }] }
+
 [[events]]
 id = "justiciar-7-p2"
 title = "迟来的求饶"
@@ -1681,6 +1690,15 @@ success = { "text" = "你借彻底击溃他的意志迅速拿到签字，移交�
 cost = { "spirituality" = 6 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 54 }
 failure = { "text" = "你加重鞭挞时，囚犯的灵体突然崩溃，痛苦沿接触反灌。移交人趁你捂头退开毁掉供词，你既失去签字，也背上了致残的责任。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 180 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "不施刑，当着移交人逐句对质代写供词"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+cost = {  }
+risk = "不用威压，要直面移交人的阻挠。"
+facts = [{ "tags" = ["调查", "威慑"], "cluster" = "justiciar-7-p2：迟来的求饶", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者7：实践1"] }]
+success = { "text" = "你把代写供词与囚犯的伤口记录并排摊开，逼移交人解释每一处空白。囚犯趁机说出凶手要搭的那班车。", "effects" = [{ "clues" = ["凶手撤离搭乘的夜班车次。"], "stats" = { "疲劳" = 8 } }] }
+failure = { "text" = "移交人拍桌拒绝对质，叫卫兵把囚犯带走。你没问出凶手去向，名字反被记进妨碍移交的报告。", "effects" = [{ "stats" = { "失控负荷" = 60 }, "heat" = 3 }] }
 
 [[events]]
 id = "justiciar-7-p3"
@@ -1719,6 +1737,15 @@ cost = { "spirituality" = 5 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 58 }
 failure = { "text" = "证人逐字复述先前的问题，在场医生记下了你提示的每个词。委托人立刻与你划清界线，诊室把你的名字写进投诉。", "effects" = [{ "stats" = { "失控负荷" = 150 }, "heat" = 8 }] }
 
+[[events.choices]]
+text = "收起鞭影，只拿前后证言的矛盾追问"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 61 }
+cost = {  }
+risk = "不施刑，证人随时可能再度崩溃。"
+facts = [{ "tags" = ["调查", "威慑"], "cluster" = "justiciar-7-p3：撤回的证言", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者7：实践1"] }]
+success = { "text" = "你放下鞭影，把他前后两份证言的矛盾一处处摆出来。他终于承认，见过的接头人总戴着左手手套。", "effects" = [{ "clues" = ["接头人特征：只戴左手手套。"] }] }
+failure = { "text" = "证人一看见你的手就开始发抖，答非所问。委托人趁机撤回担保，证人被送回疗养院，线索断了。", "effects" = [{ "stats" = { "失控负荷" = 80 } }] }
+
 [[events]]
 id = "justiciar-6-p1"
 title = "争夺出口的人群"
@@ -1755,6 +1782,15 @@ success = { "text" = "护卫很快开出通路，买家把封印物的来历告�
 cost = { "spirituality" = 8 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 55 }
 failure = { "text" = "你撤去禁令后护卫立刻推倒前排人群，尚未清出通路就被暴走的封印物击中。你被卷入踩踏，买家夺路而逃，许诺的消息也没了下文。", "effects" = [{ "stats" = { "生命" = -22 }, "heat" = 12 }] }
+
+[[events.choices]]
+text = "高声定下先伤后众的次序，自己最后离场"
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 64 }
+cost = {  }
+risk = "不施禁令，只凭声音和身体维持出口。"
+facts = [{ "tags" = ["执行规则", "克制欲望"], "cluster" = "justiciar-6-p1：争夺出口的人群", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者6：实践2"] }]
+success = { "text" = "你吼出先伤员后众人的次序，用身体卡在门边逐个放行。持枪者被人群压在后排，你最后一个走出门。", "effects" = [{ "stats" = { "疲劳" = 16 } }] }
+failure = { "text" = "没有禁令压阵，喊声被枪响盖住。你守在门边被挤断了肋骨，后排仍有人倒下。", "effects" = [{ "stats" = { "生命" = -22, "失控负荷" = 60 } }] }
 
 [[events]]
 id = "justiciar-6-p2"
@@ -1793,6 +1829,15 @@ cost = { "spirituality" = 4 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 50 }
 failure = { "text" = "你刚为亲属改判，俘虏便叫出了前后矛盾。护卫停止配合，亲属在随后的突袭中受伤，你也挨了一枪。", "effects" = [{ "stats" = { "生命" = -20 }, "heat" = 14 }] }
 
+[[events.choices]]
+text = "当众裁定亲属违令，亲手收走其枪"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 63 }
+cost = {  }
+risk = "不动宣判之力，要当着家人执行同一标准。"
+facts = [{ "tags" = ["制定规则", "审判"], "cluster" = "justiciar-6-p2：亲属在禁令之内", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者6：实践1"] }]
+success = { "text" = "你当众说明禁令与违令者，亲手收走亲属的枪。护卫看见标准没有因亲疏改变，重新回到了岗位。", "effects" = [{ "stats" = { "疲劳" = 8 } }] }
+failure = { "text" = "亲属不肯交枪，护卫也趁机质疑禁令。墙外的敌人听见争吵，一颗子弹打穿车篷，擦过你的手臂。", "effects" = [{ "stats" = { "生命" = -14, "失控负荷" = 60 } }] }
+
 [[events]]
 id = "justiciar-6-p3"
 title = "约束自己的手"
@@ -1829,6 +1874,15 @@ success = { "text" = "你迅速杀死嫌犯，人质获救，隔壁的同伴再�
 cost = { "spirituality" = 8 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 57 }
 failure = { "text" = "禁令撤去的瞬间，同伙先从隔壁开枪。你中弹倒下，嫌犯用人质挡住追兵逃走；你留下的例外毁掉了最后的救援机会。", "effects" = [{ "stats" = { "生命" = -31 }, "heat" = 15 }] }
+
+[[events.choices]]
+text = "把自己的枪推出门外，以言语稳住嫌犯"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 65 }
+cost = {  }
+risk = "不施禁锢，只能赌嫌犯肯听。"
+facts = [{ "tags" = ["执行规则", "克制欲望"], "cluster" = "justiciar-6-p3：约束自己的手", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者6：实践2"] }]
+success = { "text" = "你把枪推过地板，让嫌犯看清你也守着禁令。他的手松了半寸，人质趁机挣开，你扑上去压住了刀。", "effects" = [{ "stats" = { "疲劳" = 8 } }] }
+failure = { "text" = "嫌犯以为你在拖时间，刀锋划破人质的脖颈。你扑上去夺刀，被他踢中胸口，他从出口逃了出去。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 70 } }] }
 
 [[events]]
 id = "justiciar-5-p1"
@@ -1867,6 +1921,15 @@ cost = { "spirituality" = 12 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 59 }
 failure = { "text" = "助手被惩戒压倒时，真正的押运员继续撕开封装。污染冲破你的晨光，雇主仓皇撤离，再不提随行的许诺。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 260 }, "pollution" = { "失守封装残留" = 6 }, "heat" = 15 }] }
 
+[[events.choices]]
+text = "当众宣明违令，徒手夺下押运员的枪"
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 66 }
+cost = {  }
+risk = "不放惩戒之光，近身时污染离你最近。"
+facts = [{ "tags" = ["审判", "执行规则"], "cluster" = "justiciar-5-p1：违反封存令的人", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者5：实践1"] }]
+success = { "text" = "你当众宣明他违反封存令，顶着枪口近身扣住手腕。枪落地时污染沾上你的袖口，押运员被拖离了封装。", "effects" = [{ "stats" = { "生命" = -10, "失控负荷" = 80 } }] }
+failure = { "text" = "他朝你脚边开了一枪，你扑倒时撞翻封装。污染泼上手臂，押运员趁乱冲进人群。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 200 } }] }
+
 [[events]]
 id = "justiciar-5-p2"
 title = "仇人的手套"
@@ -1903,6 +1966,15 @@ success = { "text" = "伤口周围的血肉迅速枯萎，仇人终于在你面�
 cost = { "spirituality" = 14 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 62 }
 failure = { "text" = "你指向心脏前，仇人先发动了手套中的反击。审查员赶到时看见你违背承诺的动作，仇人却趁乱逃走；伤痛和追责一起留给了你。", "effects" = [{ "stats" = { "生命" = -30 }, "faction_trust" = { "faction-mi9" = -20 }, "heat" = 18 }] }
+
+[[events.choices]]
+text = "收起宣判之手，亲自押着他等审查员"
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 68 }
+cost = {  }
+risk = "不施禁止，要听完他所有的挑衅。"
+facts = [{ "tags" = ["执行规则", "克制欲望"], "cluster" = "justiciar-5-p2：仇人的手套", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者5：实践2"] }]
+success = { "text" = "你把他反绑在椅背上，听他一句句讲那晚的细节，始终没有抬手。审查员推门时他还活着，你的指甲已掐进掌心。", "effects" = [{ "stats" = { "疲劳" = 14 } }] }
+failure = { "text" = "他的话一句比一句刺耳，你终究一拳砸在他脸上。他趁你喘息挣开绳索，撞碎窗户逃走。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 120 } }] }
 
 [[events]]
 id = "justiciar-5-p3"
@@ -1941,6 +2013,15 @@ cost = { "spirituality" = 14 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 63 }
 failure = { "text" = "禁止撤去的一瞬，失控者先撞破了封印边缘。你的宣判只击中他的肩膀，倾泻的污染卷走一名队友，你也被冲击掀翻。", "effects" = [{ "stats" = { "生命" = -34, "失控负荷" = 280 }, "heat" = 14, "pollution" = { "失控者污染" = 6 } }] }
 
+[[events.choices]]
+text = "不再加刑，用身体堵住封印缺口撑到闭合"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 69 }
+cost = {  }
+risk = "不耗灵性，代价落在自己的身体上。"
+facts = [{ "tags" = ["执行规则", "克制欲望"], "cluster" = "justiciar-5-p3：封印前的最后一分钟", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者5：实践2"] }]
+success = { "text" = "你不再出手，只用肩膀抵住封印最薄的一角。失控者一次次撞上来，你撑到闭合时，半边身子已被污染冻麻。", "effects" = [{ "stats" = { "生命" = -16, "失控负荷" = 120 } }] }
+failure = { "text" = "撞击比你预想的更猛，你被顶飞出去。封印裂开一道缝，污染淌了出来，队友拼命才补上。", "effects" = [{ "stats" = { "生命" = -34, "失控负荷" = 260 } }] }
+
 [[events]]
 id = "justiciar-4-p1"
 title = "雨中的处决距离"
@@ -1977,6 +2058,15 @@ success = { "text" = "对方被假承诺诱出口供，你随即握拳下挥结�
 cost = { "spirituality" = 24 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 71 }
 failure = { "text" = "目标识破了豁免条款，在你举起右拳前反击。你险些被当场击杀，出资者转身撤离，活下来的人记住了你的假契约。", "effects" = [{ "stats" = { "生命" = -42, "失控负荷" = 360 }, "heat" = 18 }] }
+
+[[events.choices]]
+text = "不立律令，当众约定放人质你也停手"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 72 }
+cost = {  }
+risk = "没有契约约束，全凭双方守信。"
+facts = [{ "tags" = ["立约", "履约"], "cluster" = "justiciar-4-p1：雨中的处决距离", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["审判者4：实践2"] }]
+success = { "text" = "你当众说出条件并先放下手。对方犹豫良久推开人质，你也守约看着他退进雨幕，只记下他逃走的方向。", "effects" = [{ "clues" = ["圣者逃离时取道的雨巷方向。"], "stats" = { "疲劳" = 12 } }] }
+failure = { "text" = "对方把你的停手当作软弱，拖着人质冲向巷口。你追上去替人质挡了一击，肋骨折断，目标消失在雨里。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 200 } }] }
 
 [[events]]
 id = "justiciar-4-p2"
@@ -2015,6 +2105,15 @@ cost = { "spirituality" = 20 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 73 }
 failure = { "text" = "对面的圣者发现了范围被暗中缩窄，随即把攻击压向资助者和你。工坊在交战中焚毁，你受了重伤，库房也化为灰烬。", "effects" = [{ "stats" = { "生命" = -44 }, "heat" = 20 }] }
 
+[[events.choices]]
+text = "把停战条款写上大门，亲自坐守两方之间"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 72 }
+cost = {  }
+risk = "不施律令，要以自身挡在两股力量中间。"
+facts = [{ "tags" = ["立约", "履约"], "cluster" = "justiciar-4-p2：没有写出的例外", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["审判者4：实践2"] }]
+success = { "text" = "你把条款写在工坊大门上让两边都看清，再亲自坐在中间守到天亮。资助者没能动手，次日的谈判照常开始。", "effects" = [{ "stats" = { "疲劳" = 16 } }] }
+failure = { "text" = "条款还没写完，资助者的护卫便越过了线。你夹在中间挨了两边的攻击，一架器具在工坊里失控爆裂。", "effects" = [{ "stats" = { "生命" = -34, "失控负荷" = 220 } }] }
+
 [[events]]
 id = "justiciar-4-p3"
 title = "沉入虚空的街区"
@@ -2051,6 +2150,15 @@ success = { "text" = "你抢在异常闭合前拿走研究成果，里面记着�
 cost = { "spirituality" = 10 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 69 }
 failure = { "text" = "你带着研究成果折返时，竞争者追上来指控背弃。空间裂隙切断路线，成果坠入虚空，你也在撕扯中重伤。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 300 }, "heat" = 17 }] }
+
+[[events.choices]]
+text = "宣布撤离次序，亲自带队逐户敲门"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 73 }
+cost = {  }
+risk = "不借律令稳住现实，只能和下沉的街区抢时间。"
+facts = [{ "tags" = ["制定规则", "执行规则"], "cluster" = "justiciar-4-p3：沉入虚空的街区", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["审判者4：实践1"] }]
+success = { "text" = "你在街口宣布撤离顺序与集合点，亲自带人一户户敲门。屋内的人影与灵体越来越难分辨，你仍把最后一户领了出来。", "effects" = [{ "stats" = { "疲劳" = 20, "失控负荷" = 120 } }] }
+failure = { "text" = "街区下沉得比你预想的快，你带着队伍绕了两次远路。几户人家来不及出来，连同房屋沉入虚空。", "effects" = [{ "stats" = { "生命" = -26, "失控负荷" = 260 } }] }
 
 [[events]]
 id = "justiciar-3-p1"
@@ -2089,6 +2197,15 @@ cost = { "spirituality" = 24 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 71 }
 failure = { "text" = "下一班列车进站后又倒退出去，站台上少了一整排影子。地方势力当众否认约定，循环把你拖回站钟下，你带着灼裂的灵体才挣脱。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 380 }, "heat" = 10 }] }
 
+[[events.choices]]
+text = "截停列车，亲自护送乘客逐批离开站台"
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 76 }
+cost = {  }
+risk = "不用剑与放逐，只能在循环里来回带人。"
+facts = [{ "tags" = ["执行规则", "守护"], "cluster" = "justiciar-3-p1：倒行的站台", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["审判者3：实践2"] }]
+success = { "text" = "你截停列车，按车厢顺序把乘客一批批领上楼梯，每走一轮就清点一次影子。最后一批出站时，双腿已失去知觉。", "effects" = [{ "stats" = { "疲劳" = 24, "失控负荷" = 140 } }] }
+failure = { "text" = "循环把你带回同一扇门，数到的人一次比一次少。你拖着最后几名乘客出站，几道影子没能跟上来。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 320 } }] }
+
 [[events]]
 id = "justiciar-3-p2"
 title = "混乱据点的邻居"
@@ -2125,6 +2242,15 @@ success = { "text" = "你借审判的威势扫清两处据点，盟友把政敌�
 cost = { "spirituality" = 28 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 77 }
 failure = { "text" = "政敌身旁的半神反击揭穿了虚报，你在两面交锋中失去对真实源头的追索。盟友翻脸撤走，混乱从地下室扩散，你被迫带伤逃离。", "effects" = [{ "stats" = { "生命" = -47, "失控负荷" = 400 }, "heat" = 22 }] }
+
+[[events.choices]]
+text = "沿居民口述，追出据点的进出路线"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 76 }
+cost = {  }
+risk = "不借审判之剑，只能步步摸近据点。"
+facts = [{ "tags" = ["追踪", "狩猎"], "cluster" = "justiciar-3-p2：混乱据点的邻居", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["审判者3：实践1"] }]
+success = { "text" = "你挨户问清夜里谁进出地下室，沿着同一串脚步摸到据点暗门。邻楼的会议照常结束，你堵住了据点的退路。", "effects" = [{ "clues" = ["混乱据点暗门的位置与成员进出时刻。"], "stats" = { "疲劳" = 20 } }] }
+failure = { "text" = "据点的人察觉有人打听，提前撤空了地下室。你追进下水道时遭到伏击，半神的攻击撕开肩头。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 300 } }] }
 
 [[events]]
 id = "justiciar-3-p3"
@@ -2163,6 +2289,15 @@ cost = { "spirituality" = 22 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 74 }
 failure = { "text" = "残余在你遮掩时迁向人多的一侧，吞掉了半间面包房。居民看见你站在井口一动不动，追随者也不敢再替你说话。", "effects" = [{ "stats" = { "生命" = -32, "失控负荷" = 360 }, "heat" = 12 }] }
 
+[[events.choices]]
+text = "不用剑，带工人逐个填封残余裂隙"
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 77 }
+cost = {  }
+risk = "不施神力，封堵要一处处亲手完成。"
+facts = [{ "tags" = ["执行规则", "守护"], "cluster" = "justiciar-3-p3：追猎后留下的街口", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["审判者3：实践2"] }]
+success = { "text" = "你带工人拉起麻绳，一处处填封街口的裂隙，自己守在最深的那处。三夜之后，再没有行人被吞走。", "effects" = [{ "stats" = { "疲劳" = 26 } }] }
+failure = { "text" = "一处裂隙在填封时骤然扩张，你拉住工人时被拖下半身。工人得救了，你的腿留下了撕裂的旧伤。", "effects" = [{ "stats" = { "生命" = -34, "失控负荷" = 240 } }] }
+
 [[events]]
 id = "justiciar-2-p1"
 title = "不等重的战场"
@@ -2199,6 +2334,15 @@ success = { "text" = "你扶持的一方迅速取胜，战后把对手的据点�
 cost = { "spirituality" = 30 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 82 }
 failure = { "text" = "被你暗中削弱的一方察觉失衡，敌对天使将攻击集中到你。你重伤失去分隔，允诺分利的盟友也在崩溃中失踪。", "effects" = [{ "stats" = { "生命" = -60, "失控负荷" = 650 }, "heat" = 24 }] }
+
+[[events.choices]]
+text = "站到两军之间，逐条谈定禁扰平民的条件"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 81 }
+cost = {  }
+risk = "不分割战场，只以你的中立作筹码。"
+facts = [{ "tags" = ["制定规则", "协商"], "cluster" = "justiciar-2-p1：不等重的战场", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["审判者2：实践1"] }]
+success = { "text" = "你逐条谈定：谁越过城镇边缘，谁就先失去你的中立。双方都怕你倒向对面，攻势第一次绕开了民居。", "effects" = [{ "stats" = { "疲劳" = 24 } }] }
+failure = { "text" = "一方嘴上答应，转身便把攻击投向平民聚集处。你冲过去挡下余波，被天使的力量灼穿肩胛。", "effects" = [{ "stats" = { "生命" = -50, "失控负荷" = 480 } }] }
 
 [[events]]
 id = "justiciar-2-p2"
@@ -2237,6 +2381,15 @@ cost = { "spirituality" = 26 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
 failure = { "text" = "你为援军打开缺口时，对面天使一并穿过。盟友与援军来不及会合便遭重击，你也被卷入失衡的余波。", "effects" = [{ "stats" = { "生命" = -58, "灵性" = -18 }, "heat" = 22 }] }
 
+[[events.choices]]
+text = "守住界线，转身去另一战场接走平民"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 82 }
+cost = {  }
+risk = "不施平衡之力，也不回应盟友的求援。"
+facts = [{ "tags" = ["执行规则", "克制欲望"], "cluster" = "justiciar-2-p2：被请走的援军", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["审判者2：实践2"] }]
+success = { "text" = "你没有为盟友开门，转身去另一片战场接走平民。盟友的呼喊在身后越来越远，你忍着没有回头。", "effects" = [{ "stats" = { "疲劳" = 24, "失控负荷" = 120 } }] }
+failure = { "text" = "你赶到时庇护所已塌了一角，带出来的人不到一半。盟友那边也传来坏消息，他再不肯接你的信。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 400 } }] }
+
 [[events]]
 id = "justiciar-2-p3"
 title = "停战后的献祭地"
@@ -2273,6 +2426,15 @@ success = { "text" = "胜者的供奉与信众开始涌向你，处置也迅速�
 cost = { "spirituality" = 28 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 84 }
 failure = { "text" = "被迫独担代价的一方当场反击，献祭残留从破裂环境中涌出。胜者中止供奉，你在两面压力下受到重创。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 720 }, "pollution" = { "失衡献祭残留" = 8 } }] }
+
+[[events.choices]]
+text = "把伤亡摆上桌，谈定各方封堵的份额"
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 83 }
+cost = {  }
+risk = "不借法律定义环境，只能靠谈判逼各方出力。"
+facts = [{ "tags" = ["制定规则", "协商"], "cluster" = "justiciar-2-p3：停战后的献祭地", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["审判者2：实践1"] }]
+success = { "text" = "你把村镇的伤亡数字摆上桌，逐项谈定各方该出的人手与材料。强势方不情愿地签了字，封堵当夜开始。", "effects" = [{ "stats" = { "疲劳" = 22 } }] }
+failure = { "text" = "强势方中途离席，弱势方独自撑着封堵。献祭残留冲出缺口，你赶去补位时被混乱的祷词灌满了耳朵。", "effects" = [{ "stats" = { "生命" = -44, "失控负荷" = 520 } }] }
 
 [[events]]
 id = "justiciar-1-p1"
@@ -2311,6 +2473,15 @@ cost = { "spirituality" = 34 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 86 }
 failure = { "text" = "持续扩张的紧急命令彼此冲突，敌对天使乘隙突入。权贵带着资源出逃，你独自承受秩序反噬，城市也失去了抵抗的协作。", "effects" = [{ "stats" = { "生命" = -61, "失控负荷" = 800 }, "heat" = 26 }] }
 
+[[events.choices]]
+text = "召集军官，当面定下分段迎敌的规则"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 85 }
+cost = {  }
+risk = "不借秩序代行，命令要一层层传下去。"
+facts = [{ "tags" = ["制定规则", "指挥"], "cluster" = "justiciar-1-p1：一城之上的规则", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["审判者1：实践1"] }]
+success = { "text" = "你把军官叫到地图前，逐段定下迎敌与撤离的次序。命令慢了半夜，城墙却在天亮前守住了。", "effects" = [{ "stats" = { "疲劳" = 30, "失控负荷" = 200 } }] }
+failure = { "text" = "军官们各执一词，规则还没传到前线，敌军已压上城墙。你亲自冲上去补缺口，被天使的余波掀下墙头。", "effects" = [{ "stats" = { "生命" = -58, "失控负荷" = 560 } }] }
+
 [[events]]
 id = "justiciar-1-p2"
 title = "自己的名字也在名单中"
@@ -2348,6 +2519,15 @@ cost = { "spirituality" = 30 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 84 }
 failure = { "text" = "火舌舔上书信时，万人的尊号与你的本名在脑中相撞。谋士的宣言没能压下追责，敌对天使趁你恍惚撕毁了休战条款。", "effects" = [{ "stats" = { "生命" = -55, "人性" = -3, "失控负荷" = 800 }, "heat" = 16 }] }
 
+[[events.choices]]
+text = "用本名写下自己的责任，在城门前宣读"
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 86 }
+cost = {  }
+risk = "不借国度名义，要独自承受众人的怒火。"
+facts = [{ "tags" = ["执行规则", "确认自我"], "cluster" = "justiciar-1-p2：自己的名字也在名单中", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["审判者1：实践2"] }]
+success = { "text" = "你用本名写下那次反击造成的伤亡，在城门前当众宣读。谋士沉默了，敌对天使接受了休战。", "effects" = [{ "stats" = { "疲劳" = 20, "人性" = 1 } }] }
+failure = { "text" = "宣读到一半，城中有人高喊要你偿命。人群冲上台阶，你没有退，额头被石块砸破，休战谈判推迟。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 300 } }] }
+
 [[events]]
 id = "justiciar-1-p3"
 title = "两个城市之间"
@@ -2384,6 +2564,15 @@ success = { "text" = "持续的裁决让两城都离不开你，你随时能决�
 cost = { "spirituality" = 32 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 88 }
 failure = { "text" = "两城发现了矛盾条款后同时停止协作，敌对天使沿着断裂的秩序袭来。没人再等你的裁决，你反被规则联系带来的力量击成重伤。", "effects" = [{ "stats" = { "生命" = -64, "失控负荷" = 900 }, "heat" = 28 }] }
+
+[[events.choices]]
+text = "往返两城，召集守军定下互援规程"
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 87 }
+cost = {  }
+risk = "不施神性，规程要靠你一处处去谈。"
+facts = [{ "tags" = ["制定规则", "指挥"], "cluster" = "justiciar-1-p3：两个城市之间", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["审判者1：实践1"] }]
+success = { "text" = "你往返两城之间，召集守军与居民代表当面定下互援规程。秩序慢慢接上，敌方挑起的冲突失去了缝隙。", "effects" = [{ "stats" = { "疲劳" = 32, "失控负荷" = 180 } }] }
+failure = { "text" = "你还在第二座城开会，第一座城的守军已按旧规则出击。两城的军队在路上撞个正着，伤亡已经发生。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 600 } }] }
 
 [[events]]
 id = "justiciar-9-a1-use"
@@ -3793,6 +3982,15 @@ facts = [{ "tags" = ["欺骗"], "cluster" = "justiciar-8-p4", "position" = "主�
 success = { "text" = "你提交虚假结论，院长打开捐助档案供你查阅。病房表面恢复安静，真正的看护已经知道你肯替人掩盖。", "effects" = [{ "clues" = ["诊所假案：院长开放的捐助人名单"], "stats" = { "沉溺" = 3 } }] }
 failure = { "text" = "杂役带着伤回到诊所，指出看护的去向。你的假结论立即失效，巡查责任连同诬陷一起压了下来。", "effects" = [{ "heat" = 10, "stats" = { "失控负荷" = 160 } }] }
 
+[[events.choices]]
+text = "逐床问话，追出冒名看护的去向"
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 56 }
+cost = {  }
+risk = "不借感应，只能靠病人的零碎记忆拼路线。"
+facts = [{ "tags" = ["调查", "追踪"], "cluster" = "justiciar-8-p4", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者8：实践1"] }]
+success = { "text" = "你逐床核对病人的描述和夜班脚步。三个病人都记得对方走向锅炉房，你在那里找到一件换下的白罩衫。", "effects" = [{ "clues" = ["冒名看护在锅炉房换下的白罩衫，口袋里有黑羽。"], "stats" = { "疲劳" = 10 } }] }
+failure = { "text" = "问话惊动了冒名看护，他从锅炉房后门翻出。你追出去时踩空台阶扭伤脚踝，只捡到一根黑羽。", "effects" = [{ "stats" = { "生命" = -10, "失控负荷" = 60 } }] }
+
 # 依据：作者补充：辖区路线识记、近距离异常感应与便携武器精通；匿名情境为玩法设计，守则含义沿用本序列依据，未载心得依名称深意推导。
 [[events]]
 id = "justiciar-8-p5"
@@ -3832,6 +4030,15 @@ check = { "main" = "交涉", "sub" = "意志", "difficulty" = 52 }
 facts = [{ "tags" = ["违约"], "cluster" = "justiciar-8-p5", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["出售巡守"] }]
 success = { "text" = "你交出空档，换到一条隐秘交易线索。棺穴里传来的刮擦越来越急，旧伙伴许诺以后还会给你这种便利。", "effects" = [{ "clues" = ["出售巡守：近期遗物交易的接头地点"], "stats" = { "人性" = -2 } }] }
 failure = { "text" = "旧伙伴趁你转身抢夺守墓记录，又向你开枪。你既失去消息，也留下了主动撤岗的证据。", "effects" = [{ "stats" = { "生命" = -16, "失控负荷" = 125 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "提灯守在棺穴边，先把亲属领进守墓屋"
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 57 }
+cost = {  }
+risk = "不借枪械精通，要靠灯光与站位逼退来客。"
+facts = [{ "tags" = ["执行规则", "守护"], "cluster" = "justiciar-8-p5", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者8：实践2"] }]
+success = { "text" = "你把亲属领进守墓屋锁好门，自己提灯守在棺穴边。来客摸到松土前看见灯光，丢下撬棍退进雨里。", "effects" = [{ "clues" = ["来客遗落的撬棍刻着旧货商的标记。"], "stats" = { "疲劳" = 10 } }] }
+failure = { "text" = "来客从背后的灌木扑出，撬棍砸在你肩上。亲属躲进了守墓屋，棺盖却被撬开一角。", "effects" = [{ "stats" = { "生命" = -14, "失控负荷" = 80 } }] }
 
 # 依据：作者补充：治安官的辖区依赖熟悉程度与民众支持；感应不等同全知；匿名情境为玩法设计，守则含义沿用本序列依据，未载心得依名称深意推导。
 [[events]]
@@ -3873,6 +4080,15 @@ facts = [{ "tags" = ["欺骗"], "cluster" = "justiciar-8-p6", "position" = "主�
 success = { "text" = "你用虚假记录结束了争议，也得到另一份未公开的巡查地图。地图上少了一个求救者，你却省下了追责。", "effects" = [{ "clues" = ["空案交易：相邻辖区未公开的巡查地图"], "stats" = { "人性" = -2 } }] }
 failure = { "text" = "证人从窗口高声报出你的姓名。空案报告与在场目击冲突，真正的袭击者趁机散播你包庇案件的消息。", "effects" = [{ "heat" = 11, "stats" = { "失控负荷" = 150 } }] }
 
+[[events.choices]]
+text = "按自己走过的巡线逐户敲门，护证人下楼"
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 57 }
+cost = {  }
+risk = "不靠格斗本能，只凭熟路与体力突围。"
+facts = [{ "tags" = ["执行规则", "守护"], "cluster" = "justiciar-8-p6", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者8：实践2"] }]
+success = { "text" = "你不管图上的边界，按平日的巡线逐户敲门，从后楼梯把证人带了下来。袭击者破门时只扑到一间空屋。", "effects" = [{ "stats" = { "疲劳" = 12 } }] }
+failure = { "text" = "后楼梯被人锁死，你撞开门时惊动了堵楼的人。你护着证人挨了一棍，证人的记录掉进了楼井。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 70 } }] }
+
 # 依据：《诡秘之主》第406、452章；作者补充：虚幻刑具需接触，武器与爆破精通；匿名情境为玩法设计，守则含义沿用本序列依据，未载心得依名称深意推导。
 [[events]]
 id = "justiciar-7-p4"
@@ -3913,6 +4129,15 @@ check = { "main" = "意志", "sub" = "察觉", "difficulty" = 57 }
 facts = [{ "tags" = ["威慑"], "cluster" = "justiciar-7-p4", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["沉迷施刑"] }]
 success = { "text" = "你把供词之后的沉默也当成反抗，直到对方再无力抬头。随身暗号落入你手，那种彻底服从的滋味挥之不去。", "effects" = [{ "clues" = ["过量施刑：爆破手随身的接应暗号"], "stats" = { "沉溺" = 4 } }] }
 failure = { "text" = "你加重刑罚时忽略了接应者，子弹打断施术。反震的雷光灼进自己的灵体，俘虏也失去了回答能力。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 170 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "不施刑具，当面剪开假引线逼他改口"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 61 }
+cost = {  }
+risk = "不借爆破精通与刑具，判断错一步就会引爆。"
+facts = [{ "tags" = ["调查", "威慑"], "cluster" = "justiciar-7-p4", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者7：实践1"] }]
+success = { "text" = "你当着他的面剪开一根假引线，说出另一根接错会先炸死谁。他额头冒汗，指向第三节车厢底下的接头。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+failure = { "text" = "他看穿你在虚张声势，死咬着错误的颜色不放。接应者的马蹄声近了，稽查员只能下令全车撤离。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 70 } }] }
 
 # 依据：作者补充：精神刺穿五米内直接攻击灵体；审讯者施刑与收刑守则；匿名情境为玩法设计，守则含义沿用本序列依据，未载心得依名称深意推导。
 [[events]]
@@ -3992,6 +4217,15 @@ check = { "main" = "交涉", "sub" = "意志", "difficulty" = 57 }
 facts = [{ "tags" = ["欺骗"], "cluster" = "justiciar-7-p6", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["预制口供"] }]
 success = { "text" = "你给恐惧指定了名字，领班交出各城联络表。掌声盖住演员的否认，你开始享受让答案服从观众。", "effects" = [{ "clues" = ["预制口供：剧团跨城联络表"], "stats" = { "沉溺" = 4 } }] }
 failure = { "text" = "演员叫出你预先提示的名字，乐手也作了证。剧团拒交联络表，受害者的同伴转而追问你。", "effects" = [{ "heat" = 12, "stats" = { "失控负荷" = 160 } }] }
+
+[[events.choices]]
+text = "收起刑具，按换枪顺序逐人对证"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 61 }
+cost = {  }
+risk = "不施刑，要顶住领班要一个主谋的催促。"
+facts = [{ "tags" = ["调查", "威慑"], "cluster" = "justiciar-7-p6", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["审判者7：实践1"] }]
+success = { "text" = "你让每个演员说出各自碰过道具的时刻，再把说法相悖的两人隔开对质。乐手先松了口，指出化妆间里换枪的人。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+failure = { "text" = "领班不断插话催你定罪，演员们的说法越对越乱。幕后的人从侧门溜走，只在粉盒上留下一枚指印。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 60 } }] }
 
 # 依据：《诡秘之主》第406、452章及作者补充：禁止、禁锢与释放，禁令包括施术者；匿名情境为玩法设计，守则含义沿用本序列依据，未载心得依名称深意推导。
 [[events]]
@@ -4152,6 +4386,15 @@ facts = [{ "tags" = ["扭曲规则"], "cluster" = "justiciar-5-p4", "position" =
 success = { "text" = "你让最容易制服的人承受宣判，领队交出珍藏猎踪。山下的人仍要避火，你却已经拿到下一场狩猎的方向。", "effects" = [{ "clues" = ["转移惩戒：领队珍藏的半神生物目击路线"], "stats" = { "人性" = -2 } }] }
 failure = { "text" = "助手举起指令时领队反而发动偷袭。你错置的惩戒没能压住主犯，灼热碎片刺穿肩头。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 260 }, "heat" = 7 }] }
 
+[[events.choices]]
+text = "当众指认纵火者，夺下火把扑灭火线"
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 66 }
+cost = {  }
+risk = "不施惩戒，要冲进烟里亲手执行。"
+facts = [{ "tags" = ["审判", "执行规则"], "cluster" = "justiciar-5-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["审判者5：实践1"] }]
+success = { "text" = "你在众猎队面前指认真正的纵火者，冲进烟里夺下火把，再带人沿禁火线挖出隔火沟。山下聚落保住了。", "effects" = [{ "stats" = { "疲劳" = 18 } }] }
+failure = { "text" = "领队把火把扔进灌木，火线一下窜高。你带人扑火到天亮，聚落外的谷仓还是烧了，领队早已不见。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 120 } }] }
+
 # 依据：作者能力补充：权威伏首、神秘学自我限制；惩戒骑士的尺度与兑现；匿名情境为玩法设计，守则含义沿用本序列依据，未载心得依名称深意推导。
 [[events]]
 id = "justiciar-5-p5"
@@ -4193,6 +4436,15 @@ facts = [{ "tags" = ["违约"], "cluster" = "justiciar-5-p5", "position" = "主�
 success = { "text" = "你把旧恨当成新的判词，病人崩溃后交出私藏地址。复仇暂时止住了你的颤抖，却没有留下原来的尺度。", "effects" = [{ "clues" = ["私刑所得：病人私藏的器具地址"], "stats" = { "人性" = -3, "沉溺" = 3 } }] }
 failure = { "text" = "追加的打击触发遗物反击，病房玻璃同时碎裂。你被贯穿肩膀，同行看见了被你撕毁的承诺。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 260 }, "heat" = 7 }] }
 
+[[events.choices]]
+text = "收起遗物，背过身只问作案地址"
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 68 }
+cost = {  }
+risk = "不借神秘自律，只能硬压住怒意。"
+facts = [{ "tags" = ["执行规则", "克制欲望"], "cluster" = "justiciar-5-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["审判者5：实践2"] }]
+success = { "text" = "你把遗物收进箱子，背过身去只问地址。怒意几次涌上喉咙，你都压了回去，名单上的幸存者有了准确门牌。", "effects" = [{ "clues" = ["受罚者供出的其余作案地址。"], "stats" = { "疲劳" = 12 } }] }
+failure = { "text" = "他看出你在忍，故意说起受害者临死前的话。你砸碎了床头的水杯，他从此闭口，名单只问出一半。", "effects" = [{ "stats" = { "失控负荷" = 120 } }] }
+
 # 依据：作者补充：选定惩戒对象、部位死亡宣判；不将惩戒写为无差别群杀；匿名情境为玩法设计，守则含义沿用本序列依据，未载心得依名称深意推导。
 [[events]]
 id = "justiciar-5-p6"
@@ -4232,6 +4484,15 @@ check = { "main" = "交涉", "sub" = "意志", "difficulty" = 65 }
 facts = [{ "tags" = ["扭曲规则"], "cluster" = "justiciar-5-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["转移惩戒"] }]
 success = { "text" = "你用扩大罪名换来整本名册，盟友立即接管各处联络。惩戒对象变得越来越容易指定，你也不再逐个询问。", "effects" = [{ "clues" = ["扩大惩戒：地区联络名册"], "stats" = { "人性" = -3 }, "heat" = 6 }] }
 failure = { "text" = "投降者发现停火无效，重新夺枪。你被近处枪火击倒，盟友也无法从报复中取得那本名册。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 260 }, "heat" = 7 }] }
+
+[[events.choices]]
+text = "只追究发令者，冲进站内亲手缴他的枪"
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 68 }
+cost = {  }
+risk = "不施惩戒之光，要在枪声中近身。"
+facts = [{ "tags" = ["审判", "执行规则"], "cluster" = "justiciar-5-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["审判者5：实践1"] }]
+success = { "text" = "你在枪声间隙冲进电报站，当众宣布只追究发令者，再亲手卸下首领的枪。部下面面相觑，先后放下了武器。", "effects" = [{ "stats" = { "生命" = -16 } }] }
+failure = { "text" = "首领的部下仍听他号令，你在门口中了两枪。你拖着伤把撤离人员挡到墙后，首领从后窗逃走。", "effects" = [{ "stats" = { "生命" = -32, "失控负荷" = 140 } }] }
 
 # 依据：作者补充：宽泛律令削弱神秘、契约内化于肉体与灵体；律令有时限且包括己方；匿名情境为玩法设计，守则含义沿用本序列依据，未载心得依名称深意推导。
 [[events]]
@@ -4273,6 +4534,15 @@ facts = [{ "tags" = ["欺骗"], "cluster" = "justiciar-4-p4", "position" = "主�
 success = { "text" = "医治者相信了你的宣告，抢在恶化前完成处置，并把病历交给你。你保住力量，却把所有风险藏在一张空纸后。", "effects" = [{ "clues" = ["虚假契约：患者未经删改的病历"], "stats" = { "人性" = -2 } }] }
 failure = { "text" = "医治者当场识破空白契约，患者的冲击同时穿过白帘。你来不及建立律令，受伤倒在尚未签名的纸旁。", "effects" = [{ "stats" = { "生命" = -32, "失控负荷" = 305 }, "heat" = 8 }] }
 
+[[events.choices]]
+text = "与医治者口头立约，徒手守在帘边"
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 72 }
+cost = {  }
+risk = "不施契约之力，只凭约定与身体承受外泄。"
+facts = [{ "tags" = ["立约", "履约"], "cluster" = "justiciar-4-p4", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["审判者4：实践2"] }]
+success = { "text" = "你与医治者约定都不动用非凡力量，自己守在白帘边接住呕血的助手。处置完成时，你的指尖已泛起铜色。", "effects" = [{ "stats" = { "疲劳" = 12, "失控负荷" = 140 } }] }
+failure = { "text" = "患者的力量骤然外泄，你守约没有出手，只能拖着助手后退。白帘撕开，医治者被迫中止处置。", "effects" = [{ "stats" = { "生命" = -26, "失控负荷" = 260 } }] }
+
 # 依据：作者补充：符合世界规则的契约、律令改变现实强弱；匿名遗迹不绑定原著史实；匿名情境为玩法设计，守则含义沿用本序列依据，未载心得依名称深意推导。
 [[events]]
 id = "justiciar-4-p5"
@@ -4312,6 +4582,15 @@ check = { "main" = "学识", "sub" = "意志", "difficulty" = 71 }
 facts = [{ "tags" = ["扭曲规则"], "cluster" = "justiciar-4-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["暗藏例外"] }]
 success = { "text" = "你把伤者划出名册，抢先取得内门图样。伙伴没有再质疑措辞，只在后来每次签字前逐字盯着你。", "effects" = [{ "clues" = ["暗改契约：抢先记录的内门图样"], "stats" = { "人性" = -3 } }] }
 failure = { "text" = "另一位半神指出名册被改，随即封住退路。你被迫在两队夹击中撤离，留下的伤者也成为违约证人。", "effects" = [{ "stats" = { "生命" = -32, "失控负荷" = 305 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "当众念完回程名册，自己背伤者殿后"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 72 }
+cost = {  }
+risk = "不施契约之力，回程的约束全靠你自己守。"
+facts = [{ "tags" = ["立约", "履约"], "cluster" = "justiciar-4-p5", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["审判者4：实践2"] }]
+success = { "text" = "你把每个人的名字写进回程名册当众念完，再背起伤者走在最后。领队咬着牙跟上，内门留给了下一次勘探。", "effects" = [{ "stats" = { "疲劳" = 22 } }] }
+failure = { "text" = "对手在石阶转角伏击，你护着背上的伤者摔进碎石。名册还在，你们却被困到第二天才走出厅堂。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 220 } }] }
 
 # 依据：作者能力补充：位格识别、律令与契约；不凭位格直接断定罪行；匿名情境为玩法设计，守则含义沿用本序列依据，未载心得依名称深意推导。
 [[events]]
@@ -4353,6 +4632,15 @@ facts = [{ "tags" = ["欺骗"], "cluster" = "justiciar-4-p6", "position" = "主�
 success = { "text" = "访客相信全场受约束，提前交出藏身网络。你获得情报的速度远胜正式交接，空白契约却仍躺在灯下。", "effects" = [{ "clues" = ["领事假契：访客交出的藏身网络"], "stats" = { "人性" = -2, "沉溺" = 3 }, "heat" = 5 }] }
 failure = { "text" = "隐藏圣者指出契约从未成立，访客立即以力量封住大厅。你被列为欺骗者，胸口承受了第一道反击。", "effects" = [{ "stats" = { "生命" = -32, "失控负荷" = 305 }, "heat" = 8 }] }
 
+[[events.choices]]
+text = "定下离开大厅中央的规程，亲自守门核对"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 72 }
+cost = {  }
+risk = "不借位格识别，要靠规程逼隐藏者露面。"
+facts = [{ "tags" = ["制定规则", "执行规则"], "cluster" = "justiciar-4-p6", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["审判者4：实践1"] }]
+success = { "text" = "你定下交接时人人离开大厅中央的规程，亲自站在门口逐个核对。那名仆役几次绕行都被你拦下，只得亮出身份退场。", "effects" = [{ "stats" = { "疲劳" = 14 } }] }
+failure = { "text" = "规程刚念完，仆役便借送茶之机靠近访客。你挡在中间，被半神力量震得吐血，交接只能推到次日。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 220 } }] }
+
 # 依据：《宿命之环》第698章及作者补充：感应、锁定混乱，借环境秩序追猎；匿名情境为玩法设计，守则含义沿用本序列依据，未载心得依名称深意推导。
 [[events]]
 id = "justiciar-3-p4"
@@ -4392,6 +4680,15 @@ check = { "main" = "交涉", "sub" = "意志", "difficulty" = 73 }
 facts = [{ "tags" = ["欺骗"], "cluster" = "justiciar-3-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["借猎除敌"] }]
 success = { "text" = "你沿观测员的假图指控旧敌，拿到对方被扣的研究档案。真正的红点继续移动，胜利却已经登上通报。", "effects" = [{ "clues" = ["借猎除敌：被扣的邻地研究档案"], "stats" = { "人性" = -3 }, "heat" = 7 }] }
 failure = { "text" = "旧敌拿出不同时间的测绘反驳，真实源头同时袭来。你陷在半神力量与伪证争议之间，重伤退出泵站。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 350 }, "heat" = 9 }] }
+
+[[events.choices]]
+text = "不信标记，徒步沿灌渠追踪真实红点"
+check = { "main" = "察觉", "sub" = "体魄", "difficulty" = 76 }
+cost = {  }
+risk = "不借跃迁与审判，追踪要靠双脚。"
+facts = [{ "tags" = ["追踪", "狩猎"], "cluster" = "justiciar-3-p4", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["审判者3：实践1"] }]
+success = { "text" = "你沿渠水逆流走了一夜，在第三道闸门下找到搬运遗物的人留下的车辙，红点的去向终于落在地上。", "effects" = [{ "clues" = ["搬运半神遗物的车辙，通向邻近领地。"], "stats" = { "疲劳" = 22 } }] }
+failure = { "text" = "渠水忽然倒灌，你被冲出半里，撞在闸门上。等你爬上岸，红点已越过邻近领地的界碑。", "effects" = [{ "stats" = { "生命" = -32, "失控负荷" = 260 } }] }
 
 # 依据：作者补充：都会辖区可近乎瞬移至非常熟悉之处；混乱猎手需收束追猎残留；匿名情境为玩法设计，守则含义沿用本序列依据，未载心得依名称深意推导。
 [[events]]
@@ -4434,6 +4731,15 @@ facts = [{ "tags" = ["利用漏洞"], "cluster" = "justiciar-3-p5", "position" =
 success = { "text" = "你用临时禁锢掩住座椅的残留，把它从清场名单中漏过。收藏家交出研究目录，行宫以后仍须请你压制余患。", "effects" = [{ "clues" = ["保留猎物：收藏家的半神遗物研究目录"], "stats" = { "沉溺" = 4 } }] }
 failure = { "text" = "禁锢松动时残留把你拖回席间。收藏家弃你而逃，你保留的猎物正沿每一次落座扩大影响。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 350 }, "heat" = 9 }] }
 
+[[events.choices]]
+text = "按侍从的指点逐席送宾客出门"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 76 }
+cost = {  }
+risk = "不借辖区移动，只能在回廊里一趟趟往返。"
+facts = [{ "tags" = ["执行规则", "守护"], "cluster" = "justiciar-3-p5", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["审判者3：实践2"] }]
+success = { "text" = "侍从记得每位宾客的来路，你照着他的指点一席席送人出门，自己守住回廊转角。宾客们终于没有再走回原处。", "effects" = [{ "stats" = { "疲劳" = 20 } }] }
+failure = { "text" = "你送到第三席时，回廊转角又变了方向。你和几名宾客一起被带回宴厅，撞翻长桌时割破了手。", "effects" = [{ "stats" = { "生命" = -26, "失控负荷" = 260 } }] }
+
 # 依据：作者补充：混乱感应、审判与初步分割战场；圣者面对神话残留；匿名情境为玩法设计，守则含义沿用本序列依据，未载心得依名称深意推导。
 [[events]]
 id = "justiciar-3-p6"
@@ -4474,6 +4780,15 @@ facts = [{ "tags" = ["利用漏洞"], "cluster" = "justiciar-3-p6", "position" =
 success = { "text" = "你把漏查写成保留警示，狩猎队交出完整路线作为酬答。钟楼仍需要你的力量，依赖也成为你舍不得清除的东西。", "effects" = [{ "clues" = ["保留鸣钟：狩猎队的完整神话生物追踪路线"], "stats" = { "沉溺" = 4 } }] }
 failure = { "text" = "漏下的回声从城区反扑，狩猎队拒绝移交记录。你被自己的清场声明困住，只能负伤重返已经扩大了的异常。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 350 }, "heat" = 9 }] }
 
+[[events.choices]]
+text = "逐座登楼，徒手压住失控守卫"
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 77 }
+cost = {  }
+risk = "不动神力，要一座座钟楼亲自登上去。"
+facts = [{ "tags" = ["执行规则", "守护"], "cluster" = "justiciar-3-p6", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["审判者3：实践2"] }]
+success = { "text" = "你一座座钟楼爬上去，徒手按住挥刀的守卫，再用铁链绑死钟锤。天亮时，整座城只剩正常的报时。", "effects" = [{ "stats" = { "疲劳" = 26 } }] }
+failure = { "text" = "第四座钟楼的守卫早已失控，从背后把你撞下楼梯。钟声又响起来，你带伤退出，清场只完成一半。", "effects" = [{ "stats" = { "生命" = -34, "失控负荷" = 280 } }] }
+
 # 依据：作者补充：不平衡感应可发现隐秘目标；平衡需落实相互制约而非永久等强；匿名情境为玩法设计，守则含义沿用本序列依据，未载心得依名称深意推导。
 [[events]]
 id = "justiciar-2-p4"
@@ -4513,6 +4828,15 @@ check = { "main" = "交涉", "sub" = "意志", "difficulty" = 77 }
 facts = [{ "tags" = ["扭曲规则"], "cluster" = "justiciar-2-p4", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["独占均衡"] }]
 success = { "text" = "你用新的解释保住盟友全部航路，取得航道秘图。对岸不得不暂停航行，力量差额被你写成了所谓公平。", "effects" = [{ "clues" = ["独占均衡：盟友交付的海峡隐蔽航道图"], "stats" = { "沉溺" = 5 }, "heat" = 8 }] }
 failure = { "text" = "对岸天使拒绝承认你的定义，直接攻击灯塔。盟友也不肯承担损失，你在两股神性之间重伤。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 395 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "亲自登上灯塔查验，再与三方重谈"
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 82 }
+cost = {  }
+risk = "不凭感应，要先在风浪里找到证据。"
+facts = [{ "tags" = ["制定规则", "协商"], "cluster" = "justiciar-2-p4", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["审判者2：实践1"] }]
+success = { "text" = "你顶着风浪爬上灯塔，找到第三方囤下的燃料桶。证据摆上桌后，三方只能重订轮流护航的条件。", "effects" = [{ "clues" = ["灯塔内第三方囤积的燃料与补给记录。"], "stats" = { "疲劳" = 20 } }] }
+failure = { "text" = "灯塔里的隐匿者在你登顶前发难，神性冲击掀翻了塔顶。你带伤落回码头，谈判就此中断。", "effects" = [{ "stats" = { "生命" = -42, "失控负荷" = 400 } }] }
 
 # 依据：作者补充：划分战场、超额成员暂时排斥；单对单平衡最长一分钟且强敌更短；匿名情境为玩法设计，守则含义沿用本序列依据，未载心得依名称深意推导。
 [[events]]
@@ -4594,6 +4918,15 @@ facts = [{ "tags" = ["违约"], "cluster" = "justiciar-2-p6", "position" = "主�
 success = { "text" = "你的追随者抢到粮库并献上供货名册，饥民先记住了你的名字。另一方停止开关，你的恩惠从此需要武力维持。", "effects" = [{ "clues" = ["偏袒抢粮：祭堂储粮的供货名册"], "stats" = { "人性" = -2 }, "heat" = 8 }] }
 failure = { "text" = "抢粮行动被对岸天使截住，对方循命令找到你。你在跨地区追击中负伤，粮库也随报复烧毁。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 395 }, "heat" = 10 }] }
 
+[[events.choices]]
+text = "当众点出己方追随者，押他们离开队伍"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 83 }
+cost = {  }
+risk = "不施环境限制，要当着两方折损自己的人。"
+facts = [{ "tags" = ["执行规则", "克制欲望"], "cluster" = "justiciar-2-p6", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["审判者2：实践2"] }]
+success = { "text" = "你当着两座祭堂的人点出混进队伍的追随者，亲自押他们离开山口。饥民没有记住你的名字，交粮却按约开始了。", "effects" = [{ "stats" = { "疲劳" = 16 } }] }
+failure = { "text" = "追随者当场拔刀拒绝离开，对岸以为遭了伏击，门后弓弦齐响。你挡在中间受了伤，交换停在第一批粮车。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 380 } }] }
+
 # 依据：作者补充：秩序之手可为城市或小国建立大量非底层规则，尚不能固定为永久；匿名情境为玩法设计，守则含义沿用本序列依据，未载心得依名称深意推导。
 [[events]]
 id = "justiciar-1-p4"
@@ -4635,6 +4968,15 @@ facts = [{ "tags" = ["利用漏洞"], "cluster" = "justiciar-1-p4", "position" =
 success = { "text" = "你让临时命令不断续期，所有机关都交出内部记录。全境的请示归于你一人，最初的救急变成无法放手的权力。", "effects" = [{ "clues" = ["紧急集权：小国各机关内部运作记录"], "stats" = { "沉溺" = 5 }, "heat" = 10 }] }
 failure = { "text" = "待批命令迅速堵死彼此的执行条件，异常沿积压回击。你受重创，执政者带着尚未交出的档案逃走。", "effects" = [{ "stats" = { "生命" = -44, "失控负荷" = 440 }, "heat" = 11 }] }
 
+[[events.choices]]
+text = "坐进医院值班室，以本名登记第一班交接"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 86 }
+cost = {  }
+risk = "不借秩序感应，要亲自走进停住的交接。"
+facts = [{ "tags" = ["执行规则", "确认自我"], "cluster" = "justiciar-1-p4", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["审判者1：实践2"] }]
+success = { "text" = "你用本名在值班簿上登记，亲手完成医院的第一次交接。其余机关看见了先例，跟着一处处转动起来。", "effects" = [{ "stats" = { "疲劳" = 24 } }] }
+failure = { "text" = "交接的那一刻，异常把你也定在原地。你一动不动坐到天黑，才被赶来的人摇醒，名字写得歪斜。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 500 } }] }
+
 # 依据：作者补充：秩序之手的规则覆盖与秩序感应；扮演而非成为、自我连续性；匿名情境为玩法设计，守则含义沿用本序列依据，未载心得依名称深意推导。
 [[events]]
 id = "justiciar-1-p5"
@@ -4674,6 +5016,15 @@ check = { "main" = "意志", "sub" = "察觉", "difficulty" = 83 }
 facts = [{ "tags" = ["违约"], "cluster" = "justiciar-1-p5", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["舍弃自我"] }]
 success = { "text" = "你把自己许诺保存的家书投入火中，宣布尊号就是全部自我。主持者交出各城秘密联络，熟悉的称呼再无人念起。", "effects" = [{ "clues" = ["舍弃旧名：庆典各城秘密联络"], "stats" = { "人性" = -5, "沉溺" = 10 } }] }
 failure = { "text" = "火焰升起时，万人的尊号在脑中互相撕扯。你烧去了家书却无法维持统一命令，失控征兆爬满身躯。", "effects" = [{ "stats" = { "人性" = -5, "失控负荷" = 750 }, "heat" = 12 }] }
+
+[[events.choices]]
+text = "当众取回家书，念出信尾的平常称呼"
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 87 }
+cost = {  }
+risk = "不借秩序感应，要在万人尊号中守住本名。"
+facts = [{ "tags" = ["执行规则", "确认自我"], "cluster" = "justiciar-1-p5", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["审判者1：实践2"] }]
+success = { "text" = "你从银盘上取回家书，当众念出信尾那个平常的称呼，再宣布庆典按既定分流照常进行。人群静了片刻，然后散开。", "effects" = [{ "stats" = { "疲劳" = 18 } }] }
+failure = { "text" = "你伸手去拿家书时，主持者高喊亵渎。尊号声压过了你的声音，你护着家书退出广场，庆典乱成一团。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 460 } }] }
 
 # 依据：作者补充：秩序之手能修改或暂去非底层规则、中止混乱；不建立永久神律；匿名情境为玩法设计，守则含义沿用本序列依据，未载心得依名称深意推导。
 [[events]]
