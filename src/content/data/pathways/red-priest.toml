@@ -905,8 +905,8 @@ effects = [{ "stats" = { "生命" = -18, "灵性" = -8 }, "heat" = 15 }]
 
 [[events.choices]]
 text = "约好送茶人制造响动，挑衅队长追查盲点"
-cost = { "spirituality" = 3 }
-check = { "main" = "交涉", "sub" = "学识", "difficulty" = 57 }
+cost = {  }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 59 }
 facts = [{ "tags" = ["挑衅", "谋划"], "cluster" = "红祭司8：紧闭的谈判门", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
 risk = "借外人之手避开正面冲突，接应者可能倒戈。"
 
@@ -1049,6 +1049,21 @@ effects = [{ "stats" = { "失控负荷" = 120, "沉溺" = 6, "人性" = -1 }, "h
 text = "火吞掉了货箱，也点燃污染物周围的仪式残留。尖啸贴着火焰钻进脑中，你在浓烟里几乎忘记自己的名字。"
 effects = [{ "stats" = { "生命" = -30, "灵性" = -15, "失控负荷" = 180 }, "pollution" = { "粮仓邪教仪式残留" = 12 } }]
 
+[[events.choices]]
+text = "冒着枪口先闯仓门，带搬运工抢出人质"
+cost = { "life" = 4 }
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 66 }
+facts = [{ "tags" = ["承受痛苦", "指挥"], "cluster" = "红祭司7：粮仓边的火光", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+risk = "没有火焰护身，枪口与油桶都要用身体去扛。"
+
+[events.choices.success]
+text = "你顶着枪口先撞开仓门，搬运工见有人在前便跟着冲进。人质被拖离油桶，走私者弃下粮车逃向后巷。"
+effects = [{ "stats" = { "疲劳" = 6 }, "clues" = ["获救人质指认的走私接头人。"] }]
+
+[events.choices.failure]
+text = "你冲到半途被枪火压在粮袋后，搬运工不敢再进。人质被拖进仓库深处，走私车趁乱驶向城门。"
+effects = [{ "stats" = { "生命" = -24 }, "heat" = 6 }]
+
 [[events]]
 id = "red-priest-7-p2"
 title = "不能点燃的帷幕"
@@ -1079,17 +1094,17 @@ effects = [{ "stats" = { "生命" = -12, "失控负荷" = 70 }, "heat" = 12, "re
 
 [[events.choices]]
 text = "站到帷幕前承受攻击，带工人揭开邪教祭物"
-cost = { "spirituality" = 12, "life" = 3 }
-check = { "main" = "意志", "sub" = "交涉", "difficulty" = 64 }
+cost = { "life" = 3 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 71 }
 facts = [{ "tags" = ["承受痛苦", "指挥"], "cluster" = "红祭司7：不能点燃的帷幕", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
 risk = "亲自进入祭坛可能受伤和污染。"
 
 [events.choices.success]
-text = "你先踏进油腻的帷幕后，火光烧尽遮挡。看见你承受袭击仍向前，工人们跟着拉开祭坛，把尚活着的受害者抬出；赶来的值夜者听取证言，对你的行动表示认可。"
+text = "你先踏进油腻的帷幕后，一把扯下遮挡。看见你承受袭击仍向前，工人们跟着拉开祭坛，把尚活着的受害者抬出；赶来的值夜者听取证言，对你的行动表示认可。"
 effects = [{ "faction_trust" = { "faction-evernight" = 5 }, "stats" = { "疲劳" = 8 } }]
 
 [events.choices.failure]
-text = "帷幕后伸出的手抓住你的脸，祭坛的低语打乱了火焰。你挣脱时有人倒在拥挤的出口，亲自点起的勇气留下了鲜血。"
+text = "帷幕后伸出的手抓住你的脸，祭坛的低语打乱了呼吸。你挣脱时有人倒在拥挤的出口，亲自点起的勇气留下了鲜血。"
 effects = [{ "stats" = { "生命" = -25, "失控负荷" = 120 }, "pollution" = { "祭坛低语" = 10 } }]
 
 [[events.choices]]
@@ -1164,6 +1179,21 @@ effects = [{ "stats" = { "失控负荷" = 130, "沉溺" = 6, "人性" = -1 }, "h
 [events.choices.failure]
 text = "补给袋只是引你靠近的诱饵。你伸手时火药爆开，灼热碎片穿透肌肉，追兵循爆炸确认了你的方向。"
 effects = [{ "stats" = { "生命" = -38, "失控负荷" = 180 }, "heat" = 20 }]
+
+[[events.choices]]
+text = "背起伤者穿过浓烟，以喊声为救援者引路"
+cost = { "life" = 3 }
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 65 }
+facts = [{ "tags" = ["承受痛苦", "指挥"], "cluster" = "红祭司7：灰烬里的信号", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+risk = "不借火焰，喊声会同时暴露给救援者和追兵。"
+
+[events.choices.success]
+text = "你压低身体穿过浓烟，每走一段便高声报出位置。救援者循声跟进，伤者被逐个抬出，追兵在烟里找不准方向。"
+effects = [{ "stats" = { "疲劳" = 8 }, "clues" = ["救援者记下的火场追兵出没方位。"] }]
+
+[events.choices.failure]
+text = "喊声也引来了追兵，子弹打在你脚边的焦木上。你护着伤者退回墙角，救援者只带走了一半的人。"
+effects = [{ "stats" = { "生命" = -26 }, "heat" = 6 }]
 
 [[events]]
 id = "red-priest-6-p1"
@@ -1398,6 +1428,21 @@ effects = [{ "stats" = { "失控负荷" = 180, "沉溺" = 8, "人性" = -1 }, "h
 text = "你沉浸于追逐濒死的呼吸，买家的非凡武器已对准后背。火球还在飞行，你的生命先被夺走。"
 effects = [{ "death" = "在窄桥上沉迷无差别收割，被买家的非凡武器击杀。" }]
 
+[[events.choices]]
+text = "伏到桥拱下先制住伏兵，再近身截车"
+cost = { "life" = 4 }
+check = { "main" = "察觉", "sub" = "体魄", "difficulty" = 77 }
+facts = [{ "tags" = ["观察", "狩猎"], "cluster" = "红祭司5：裂缝不在盾面", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+risk = "不动用收割与火球，只凭眼力和体力近身，桥下伏兵会先动手。"
+
+[events.choices.success]
+text = "你沿河岸摸到桥拱下，先折断伏兵的武器。护卫回身时右膝的空隙仍在，你将其撞下桥面，抢在买家瞄准前拖走货箱。"
+effects = [{ "stats" = { "疲劳" = 12 }, "clues" = ["桥下伏兵身上的接货暗号。"] }]
+
+[events.choices.failure]
+text = "伏兵先听见了水声，桥板在你头顶炸开。护卫把你踢进河里，你带着伤从下游爬上岸。"
+effects = [{ "stats" = { "生命" = -34 }, "heat" = 10 }]
+
 [[events]]
 id = "red-priest-5-p2"
 title = "落在药箱旁的刀"
@@ -1456,6 +1501,21 @@ effects = [{ "heat" = -8, "stats" = { "失控负荷" = 180, "沉溺" = 8 }, "set
 [events.choices.failure]
 text = "目标把燃烧的诱饵掷回你身上，从火线尚未合拢处逃走。药箱已经烧毁，你既失去战果，又承受非凡毒液与火焰的反噬。"
 effects = [{ "stats" = { "生命" = -38, "灵性" = -16, "失控负荷" = 160 }, "heat" = 15 }]
+
+[[events.choices]]
+text = "封死药房前后门，守到目标力竭后生擒"
+cost = { "life" = 3 }
+check = { "main" = "学识", "sub" = "体魄", "difficulty" = 75 }
+facts = [{ "tags" = ["狩猎", "谋划"], "cluster" = "红祭司5：落在药箱旁的刀", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+risk = "不借能力守门，拖得越久，目标越可能恢复。"
+
+[events.choices.success]
+text = "你锁死后门，把药箱推到自己脚边。藏在药房里的真身先耐不住现身，你压住其手腕，把活口与名单一起交给委托人。"
+effects = [{ "stats" = { "疲劳" = 12 }, "clues" = ["药房活口供出的走私链接头点。"] }]
+
+[events.choices.failure]
+text = "等待让目标恢复了力气，药房内侧的毒液先溅上你的手臂。你撞门退出，目标抱着药箱从窗口逃走。"
+effects = [{ "stats" = { "生命" = -32 }, "heat" = 8 }]
 
 [[events]]
 id = "red-priest-5-p3"
@@ -1516,6 +1576,21 @@ effects = [{ "stats" = { "失控负荷" = 200, "沉溺" = 9, "人性" = -1 }, "h
 text = "最后一个逃敌将你引进枪阵。你尚未从火焰中凝回身体，接连的非凡攻击便撕碎了意识。"
 effects = [{ "death" = "沉迷追杀进入枪阵，火焰化身中的意识被摧毁。" }]
 
+[[events.choices]]
+text = "先交还工资袋，再沿血迹追上枪手"
+cost = { "life" = 3 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 73 }
+facts = [{ "tags" = ["狩猎", "谋划"], "cluster" = "红祭司5：胜利后的第二声枪响", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+risk = "不动用收割，只凭追迹近身，枪手手里还有子弹。"
+
+[events.choices.success]
+text = "你把工资袋交给委托人，再沿血迹追进窄巷。枪手换弹时被你从侧面压倒，名单从内袋落到你手里。"
+effects = [{ "stats" = { "疲劳" = 10 }, "clues" = ["枪手名单上标出的特性买家接头处。"] }]
+
+[events.choices.failure]
+text = "血迹在巷口被人故意抹乱，枪手从屋顶开枪。你中弹倒地，他的同伴带着名单消失在人群里。"
+effects = [{ "stats" = { "生命" = -30 }, "heat" = 8 }]
+
 [[events]]
 id = "red-priest-4-p1"
 title = "雨中的缺口"
@@ -1573,6 +1648,21 @@ effects = [{ "stats" = { "人性" = -4, "失控负荷" = 180, "沉溺" = 6 }, "s
 [events.choices.failure]
 text = "留下的伤员过早阵亡，追兵沿缺口咬住撤退队形。你在弃车后才脱身，尸体和货物都留在雨里。"
 effects = [{ "stats" = { "生命" = -40, "人性" = -4 }, "region_state" = { "供应" = -3 } }]
+
+[[events.choices]]
+text = "以肉身挡在伤员前，喊出轮换顺序带车队绕行"
+cost = { "life" = 6 }
+check = { "main" = "体魄", "sub" = "交涉", "difficulty" = 83 }
+facts = [{ "tags" = ["指挥", "守护"], "cluster" = "红祭司4：雨中的缺口", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+risk = "不用钢化与联结，肉身挡炮，伤势全由自己承担。"
+
+[events.choices.success]
+text = "你凭圣者之躯挡下第一波碎石，伤员被抬上车。你按旧约定喊出轮换顺序，车队绕过白炽的桥面冲出泥路。"
+effects = [{ "stats" = { "疲劳" = 12 }, "region_state" = { "供应" = 1 } }]
+
+[events.choices.failure]
+text = "炮火掀翻你身旁的泥地，你护住伤员却来不及发令。车队在缺口前挤成一团，两车货物落入敌手。"
+effects = [{ "stats" = { "生命" = -40 }, "region_state" = { "供应" = -2 } }]
 
 [[events]]
 id = "red-priest-4-p2"
@@ -1632,6 +1722,21 @@ effects = [{ "stats" = { "失控负荷" = 180, "沉溺" = 6, "人性" = -1 }, "s
 text = "新兵在第一轮精神冲击中崩溃，威胁让其余人只顾躲避你的目光。桥头阵地丢失，你被反击打入水里。"
 effects = [{ "stats" = { "生命" = -45, "失控负荷" = 180 }, "region_state" = { "秩序" = -3 } }]
 
+[[events.choices]]
+text = "陪新兵守在第二排，以口令教他应答"
+cost = {  }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 81 }
+facts = [{ "tags" = ["指挥", "传授"], "cluster" = "红祭司4：没有回答的联结", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+risk = "不借联结，只靠口令与陪伴，训练会占去守桥的时间。"
+
+[events.choices.success]
+text = "你站到新兵身边，用手势和口令代替联结，一句句教他何时回应。敌人试水时他稳住了武器，喊出了自己的位置。"
+effects = [{ "stats" = { "疲劳" = 10 }, "set_flags" = ["红祭司：新兵学会口令应答"] }]
+
+[events.choices.failure]
+text = "敌人抢在教完之前过河，新兵在第二排被冲倒。你把他拖回岸边，自己挨了一刀。"
+effects = [{ "stats" = { "生命" = -28 }, "region_state" = { "秩序" = -1 } }]
+
 [[events]]
 id = "red-priest-4-p3"
 title = "名单上少了一个名字"
@@ -1689,6 +1794,21 @@ effects = [{ "stats" = { "失控负荷" = 160, "沉溺" = 5, "人性" = -4 }, "s
 [events.choices.failure]
 text = "撤退命令引起争执，失联者的朋友擅自折返。主力被争执拖住，敌军在山口追上，辎重和队形一起散开。"
 effects = [{ "stats" = { "生命" = -34, "人性" = -4 }, "region_state" = { "秩序" = -2 } }]
+
+[[events.choices]]
+text = "带两名自愿者折返山口，背回失联者"
+cost = { "life" = 5 }
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 84 }
+facts = [{ "tags" = ["指挥", "守护"], "cluster" = "红祭司4：名单上少了一个名字", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+risk = "不借联结搜寻，只能沿来路一处处找，山口仍在交火。"
+
+[events.choices.success]
+text = "你带两名自愿者沿来路折返，在岩缝后找到发烧的失联者。你背着他走在最外侧，替身后的人挡下零星射击。"
+effects = [{ "stats" = { "疲劳" = 14, "人性" = 1 } }]
+
+[events.choices.failure]
+text = "山口的火力比预想更密，一名自愿者为掩护你负伤。你们空手退回，名单上的空格仍然空着。"
+effects = [{ "stats" = { "生命" = -36, "疲劳" = 10 } }]
 
 [[events]]
 id = "red-priest-3-p1"
@@ -1748,6 +1868,21 @@ effects = [{ "stats" = { "失控负荷" = 180, "沉溺" = 6, "人性" = -1 }, "r
 text = "各队按假战报越过掩护线，敌军合围后才发现彼此相隔太远。败兵把你的军报钉在营门，威信与阵地同时崩塌。"
 effects = [{ "stats" = { "生命" = -35, "人性" = -4 }, "region_state" = { "战争" = 4, "秩序" = -6 }, "set_flags" = ["红祭司：三队不再信任战报"] }]
 
+[[events.choices]]
+text = "骑马逐队传令，当面说清渡河与撤桥次序"
+cost = {  }
+check = { "main" = "交涉", "sub" = "体魄", "difficulty" = 89 }
+facts = [{ "tags" = ["指挥", "说服"], "cluster" = "红祭司3：不同步的三面旗", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+risk = "不唱战歌，靠奔走传令，慢一步就会有一队被截断。"
+
+[events.choices.success]
+text = "你沿河岸驰过三队，对每位军官说清先后顺序。后队推迟撤桥，前锋渡河，粮车跟在第二梯队后驶离炮火。"
+effects = [{ "stats" = { "疲劳" = 14 }, "region_state" = { "秩序" = 2 } }]
+
+[events.choices.failure]
+text = "你赶到第三队时桥已拆去一半，敌军从上游压下。你在乱军中挨了一炮，三队仍各自为战。"
+effects = [{ "stats" = { "生命" = -36 }, "region_state" = { "秩序" = -3 } }]
+
 [[events]]
 id = "red-priest-3-p2"
 title = "被要求牺牲的侧翼"
@@ -1805,6 +1940,21 @@ effects = [{ "stats" = { "失控负荷" = 200, "沉溺" = 7, "人性" = -4 }, "s
 [events.choices.failure]
 text = "物资短缺使侧翼过早崩溃，敌人追上了载着祭品的车队。你被迫烧掉账目撤走，幸存者开始追索那些失踪的军械。"
 effects = [{ "stats" = { "生命" = -30 }, "heat" = 25, "region_state" = { "秩序" = -4 } }]
+
+[[events.choices]]
+text = "带观察员面见盟军，以实证逼其出兵"
+cost = {  }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 91 }
+facts = [{ "tags" = ["指挥", "说服"], "cluster" = "红祭司3：被要求牺牲的侧翼", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+risk = "不借战吼，只凭记录说服盟军，拖延的每一刻都由侧翼承担。"
+
+[events.choices.success]
+text = "你把观察员的记录摊在盟军指挥桌上，亲口说明侧翼撤离的路线。盟军无法再拖，预备队出发，侧翼交替后撤。"
+effects = [{ "stats" = { "疲劳" = 12 }, "region_state" = { "秩序" = 2 } }]
+
+[events.choices.failure]
+text = "盟军指挥官当众否认记录，谈判拖到天黑。侧翼按旧命令守到最后，你赶回时只接回了一半的人。"
+effects = [{ "stats" = { "生命" = -30 }, "region_state" = { "秩序" = -3 } }]
 
 [[events]]
 id = "red-priest-3-p3"
@@ -1864,6 +2014,21 @@ effects = [{ "stats" = { "失控负荷" = 200, "沉溺" = 8, "人性" = -1 }, "c
 text = "买家把交易消息卖给敌军，你的车队在后路被拦下。营中发现祭坛是空的，哗变与追兵同时逼来。"
 effects = [{ "stats" = { "生命" = -38 }, "heat" = 30, "region_state" = { "秩序" = -6 } }]
 
+[[events.choices]]
+text = "先把口粮分给伤员，再逐队说服夺回粮道"
+cost = {  }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 87 }
+facts = [{ "tags" = ["指挥", "说服"], "cluster" = "红祭司3：胜仗之后的祭火", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+risk = "不唱战歌也不献祭，饥饿的士兵未必愿意跟随。"
+
+[events.choices.success]
+text = "你打开自己的口粮先分给伤员，再一队队说明粮道的位置。士兵吃完最后的干粮跟你出发，夺回了两车粮食。"
+effects = [{ "stats" = { "疲劳" = 14 }, "region_state" = { "供应" = 3 } }]
+
+[events.choices.failure]
+text = "饥饿的士兵听完却不肯动身，只有少数人随你出击。你在粮道上受伤，带回的粮食不够一顿。"
+effects = [{ "stats" = { "生命" = -32 }, "region_state" = { "秩序" = -2 } }]
+
 [[events]]
 id = "red-priest-2-p1"
 title = "河口压低的云"
@@ -1921,6 +2086,21 @@ effects = [{ "stats" = { "失控负荷" = 260, "沉溺" = 9, "人性" = -1 }, "r
 [events.choices.failure]
 text = "天象在两种高位力量间撕裂，你再也压不住自己的精神波动。海水灌进城区，军队与居民一同被卷走，紫焰从你的指骨涌出。"
 effects = [{ "stats" = { "生命" = -55, "失控负荷" = 500 }, "region_state" = { "秩序" = -8, "污染" = 4 }, "pollution" = { "失控天象中的神性侵蚀" = 12 } }]
+
+[[events.choices]]
+text = "亲到码头逐队下令，组织军民分批撤离"
+cost = {  }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 99 }
+facts = [{ "tags" = ["指挥", "说服"], "cluster" = "红祭司2：河口压低的云", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+risk = "不调动风雨，撤离全靠人群听从命令，敌舰涨潮便会靠岸。"
+
+[events.choices.success]
+text = "你站在码头石阶上，逐队指明撤离的先后与路线。军民分批离岸，敌舰涨潮靠岸时只看见空荡的码头。"
+effects = [{ "stats" = { "疲劳" = 14 }, "region_state" = { "秩序" = 3 } }]
+
+[events.choices.failure]
+text = "人群挤上唯一的道路，敌舰提前靠岸。你挡在队尾受了重伤，部分军民被截在码头。"
+effects = [{ "stats" = { "生命" = -40 }, "region_state" = { "秩序" = -3 } }]
 
 [[events]]
 id = "red-priest-2-p2"
@@ -1980,6 +2160,21 @@ effects = [{ "stats" = { "失控负荷" = 260, "沉溺" = 9, "人性" = -4 }, "a
 text = "追随者在雪墙前停住，敌军立即掉头围攻山顶。你的落点被击穿，军资烧毁，幸存者也开始传播你的谎言。"
 effects = [{ "stats" = { "生命" = -50, "灵性" = -30 }, "anchor_people" = -900, "region_state" = { "秩序" = -5 } }]
 
+[[events.choices]]
+text = "亲领运输队徒步翻山，沿途扶起掉队者"
+cost = { "life" = 5 }
+check = { "main" = "交涉", "sub" = "体魄", "difficulty" = 97 }
+facts = [{ "tags" = ["指挥", "说服"], "cluster" = "红祭司2：同一场雪的两端", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+risk = "不动用天气与汇聚，风雪和追兵都要用脚步去抢时间。"
+
+[events.choices.success]
+text = "你走在运输队最后，扶起掉队的人，说清还剩几里。后卫跟上了队伍，追兵扑到山口时，运输队已越过脊线。"
+effects = [{ "stats" = { "疲劳" = 16 }, "region_state" = { "供应" = 2 } }]
+
+[events.choices.failure]
+text = "风雪比脚步更快，后卫被追兵截住。你回身断后时冻伤又中刀，只接回了一部分人。"
+effects = [{ "stats" = { "生命" = -42 }, "region_state" = { "秩序" = -2 } }]
+
 [[events]]
 id = "red-priest-2-p3"
 title = "被改道的雨"
@@ -2037,6 +2232,21 @@ effects = [{ "stats" = { "失控负荷" = 280, "沉溺" = 10, "人性" = -1 }, "
 [events.choices.failure]
 text = "雨带扩展成你未能收回的极端天象，敌军弃仓迁走。你得到的只是浸水空库，灾害却沿着你的精神波动反复加重。"
 effects = [{ "stats" = { "生命" = -38, "失控负荷" = 450 }, "region_state" = { "污染" = 3, "秩序" = -7 } }]
+
+[[events.choices]]
+text = "说服各队绕开洪区，亲自带人加固新路"
+cost = {  }
+check = { "main" = "交涉", "sub" = "体魄", "difficulty" = 99 }
+facts = [{ "tags" = ["指挥", "说服"], "cluster" = "红祭司2：被改道的雨", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+risk = "不再调动雨带，新路全靠人力，堤岸随时可能再塌。"
+
+[events.choices.success]
+text = "你沿河岸把绕行路线讲给每支队伍，亲自扛起沙袋加固路基。军队明日得以绕开洪区，受灾者也被安置到高处。"
+effects = [{ "stats" = { "疲劳" = 16 }, "region_state" = { "供应" = 3, "秩序" = 2 } }]
+
+[events.choices.failure]
+text = "堤岸在夜里又塌一段，新路被淹。你从水里拖出几名搬运者，粮车仍陷在泥里。"
+effects = [{ "stats" = { "生命" = -34 }, "region_state" = { "供应" = -3 } }]
 
 [[events]]
 id = "red-priest-1-p1"
@@ -2096,6 +2306,21 @@ effects = [{ "stats" = { "失控负荷" = 350, "沉溺" = 10, "人性" = -1 }, "
 text = "堡内的高位攻击沿你毁灭的空隙反击，军团被拖入火海。你在钢化的骨架碎裂前逃出，城中只剩废墟与更深的仇恨。"
 effects = [{ "stats" = { "生命" = -65, "失控负荷" = 450 }, "region_state" = { "战争" = 6, "秩序" = -8 } }]
 
+[[events.choices]]
+text = "亲率军团强攻城门，以战阵逼守军投降"
+cost = { "life" = 6 }
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 111 }
+facts = [{ "tags" = ["征服", "指挥"], "cluster" = "红祭司1：不肯降旗的堡垒", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+risk = "不动用权柄，攻坚全靠军团与你的身体，堡内武器仍在。"
+
+[events.choices.success]
+text = "你亲自领军团逐段夺下城门与箭楼。守军被分割后放下武器，接受你重新编排的军令，旧旗在城头降下。"
+effects = [{ "stats" = { "疲劳" = 16 }, "region_state" = { "战争" = -3, "秩序" = 2 } }]
+
+[events.choices.failure]
+text = "堡内非凡武器封住城门，攻势在墙下受挫。你亲自断后受了重伤，守军把旧旗插得更高。"
+effects = [{ "stats" = { "生命" = -48 }, "region_state" = { "战争" = 3 } }]
+
 [[events]]
 id = "red-priest-1-p2"
 title = "低下去的头颅"
@@ -2154,6 +2379,21 @@ effects = [{ "stats" = { "失控负荷" = 300, "沉溺" = 9, "人性" = -1 }, "r
 text = "要塞里藏着非凡陷阱，首领在你接收时下令合围。独立保留的军令全部转向你，要塞成了引你入城的诱饵。"
 effects = [{ "stats" = { "生命" = -58, "失控负荷" = 350 }, "heat" = 30, "region_state" = { "战争" = 6 } }]
 
+[[events.choices]]
+text = "封住密室出口，逐一截下首领的传令者"
+cost = {  }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 109 }
+facts = [{ "tags" = ["征服", "指挥"], "cluster" = "红祭司1：低下去的头颅", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+risk = "不施加权柄，靠封锁与盘查夺取军令，暗道可能漏掉一人。"
+
+[events.choices.success]
+text = "你带亲兵守住密室所有出口，逐一扣下传令者，当着首领的面改发军令。伏兵等不到号令，部下转而向你报到。"
+effects = [{ "stats" = { "疲劳" = 14 }, "region_state" = { "秩序" = 3 } }]
+
+[events.choices.failure]
+text = "一名传令者从暗道溜走，伏击提前发动。你在巷战里受了伤，首领仍握着半数军令。"
+effects = [{ "stats" = { "生命" = -44 }, "region_state" = { "秩序" = -3 } }]
+
 [[events]]
 id = "red-priest-1-p3"
 title = "重新升起的旧旗"
@@ -2211,6 +2451,21 @@ effects = [{ "stats" = { "失控负荷" = 320, "沉溺" = 10, "人性" = -1 }, "
 [events.choices.failure]
 text = "豪强在送出首批岁贡后联手封路，借口各自有权处置境内事务。你受伏击撤出，曾经索取贡赋的地盘彻底脱离控制。"
 effects = [{ "stats" = { "生命" = -54 }, "region_state" = { "秩序" = -6 }, "set_flags" = ["红祭司：边地交易失去控制"] }]
+
+[[events.choices]]
+text = "率军团回驻边地，惩办驻军再收编叛军"
+cost = { "life" = 5 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 111 }
+facts = [{ "tags" = ["征服", "指挥"], "cluster" = "红祭司1：重新升起的旧旗", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+risk = "不施加权柄，叛军背后的天使仍会出手。"
+
+[events.choices.success]
+text = "你回到边地，先撤换加税的驻军军官，再领兵逼近叛军营地。失去口实的叛军开营归降，被编入新的驻防。"
+effects = [{ "stats" = { "疲劳" = 16 }, "region_state" = { "秩序" = 3, "战争" = -2 } }]
+
+[events.choices.failure]
+text = "天使的暗中支持让叛军守住营门，驻军又在背后哗变。你两面受敌，带伤退出边地。"
+effects = [{ "stats" = { "生命" = -46 }, "region_state" = { "战争" = 3 } }]
 
 # 依据：《诡秘之主》第234章；《宿命之环》第25、27、54章：猎人感官、环境利用与猎物自觉。场合、人物与行动后果为匿名玩法情境。
 [[events]]
@@ -2998,6 +3253,20 @@ text = "你接连杀死退守者，却追着最后一名逃敌踏入护符阵。
 effects = [{ "stats" = { "生命" = -38, "失控负荷" = 170 } }]
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "red-priest-5-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["红祭司5：只求杀戮"] }]
 
+[[events.choices]]
+text = "数清换符节拍，趁间断扑进阵心夺簿"
+cost = { "life" = 4 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 77 }
+facts = [{ "tags" = ["观察", "狩猎"], "cluster" = "red-priest-5-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+
+[events.choices.success]
+text = "你在观众席下数清换符的节拍，于间断处扑进阵心。敌手刚擦亮火柴便被你按倒，联络簿只烧焦了一角。"
+effects = [{ "stats" = { "疲劳" = 10 }, "clues" = ["歌剧院地下联络簿上的勒索对象名录。"] }]
+
+[events.choices.failure]
+text = "护符阵在你踏入时恢复连接，冲击把你掀回台阶。敌手点燃抄本，你只抢下几页残纸。"
+effects = [{ "stats" = { "生命" = -30 }, "heat" = 6 }]
+
 # 依据：《诡秘之主》第695章；《宿命之环》第516章：弱点、收割与精准火焰；保全实际所得依收割者名称深意推导。场合、人物与行动后果为匿名玩法情境。
 [[events]]
 id = "red-priest-5-p6"
@@ -3113,6 +3382,20 @@ effects = [{ "clues" = ["健全部队撤出军医院时确认的隐蔽通路。"
 text = "重伤者没能守住第一轮冲击，追击直接咬上撤退队。你负伤丢失阵地，先前的命令仍在幸存者间被反复提起。"
 effects = [{ "stats" = { "生命" = -34, "人性" = -4, "失控负荷" = 160 } }]
 
+[[events.choices]]
+text = "举铁盘守住手术室门，分派伤员退入内院"
+cost = { "life" = 5 }
+check = { "main" = "体魄", "sub" = "交涉", "difficulty" = 83 }
+facts = [{ "tags" = ["指挥", "守护"], "cluster" = "red-priest-4-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+
+[events.choices.success]
+text = "你举着铁盘守在门口，按每人能握住的东西分派位置。重伤者退入内院，轻伤者守窗报警，敌人的突袭停在门前。"
+effects = [{ "stats" = { "疲劳" = 12 }, "clues" = ["军医院守卫记下的袭击者落脚方位。"] }]
+
+[events.choices.failure]
+text = "蓝白火焰烧穿铁盘，你的手臂被灼伤。伤员退得太慢，一间病房失去了屋顶。"
+effects = [{ "stats" = { "生命" = -36 }, "region_state" = { "秩序" = -1 } }]
+
 # 依据：《宿命之环》第742、749章；《诡秘之主》第1179章：钢化、武器化与指挥链；同袍共同成长依铁血骑士名称深意推导。场合、人物与行动后果为匿名玩法情境。
 [[events]]
 id = "red-priest-4-p5"
@@ -3169,6 +3452,20 @@ effects = [{ "region_state" = { "供应" = 1 }, "stats" = { "沉溺" = 6, "人�
 [events.choices.failure]
 text = "新兵服从了敌方模仿的命令，整队踏进交叉火力。你的威胁阻止了求证，也让撤退的联结迅速崩溃。"
 effects = [{ "stats" = { "生命" = -35, "失控负荷" = 170 }, "region_state" = { "秩序" = -2 } }]
+
+[[events.choices]]
+text = "停步示范敲击暗号，教各组用口令互认"
+cost = {  }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 79 }
+facts = [{ "tags" = ["指挥", "传授"], "cluster" = "red-priest-4-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+
+[events.choices.success]
+text = "你在升降机旁停下，用枪托敲出约定节拍让每组复述。伪令再响时，新兵先报口令再开火，夺回了岔口一角。"
+effects = [{ "stats" = { "疲劳" = 10 }, "clues" = ["炮廊里敌方模仿的敲击节奏记录。"] }]
+
+[events.choices.failure]
+text = "敌手趁你示范时逼近，回声打乱了口令。你护住新兵退回，肩上挨了一记重击。"
+effects = [{ "stats" = { "生命" = -30 }, "heat" = 4 }]
 
 # 依据：《宿命之环》第742、749章；《诡秘之主》第1179章：钢化、武器化与指挥链；同袍共同成长依铁血骑士名称深意推导。场合、人物与行动后果为匿名玩法情境。
 [[events]]
@@ -3284,6 +3581,20 @@ effects = [{ "clues" = ["电报局突袭中抢出的单份敌军调令。"], "st
 text = "仍在局内的战争主教正面反击，先头小队被蓝焰击散。你的假战报随伤者传回，下一次战歌已难得到回应。"
 effects = [{ "stats" = { "生命" = -32, "人性" = -4, "失控负荷" = 180 }, "region_state" = { "秩序" = -4 } }]
 
+[[events.choices]]
+text = "派信使以旧暗号联络各队，核实兵力再合击"
+cost = {  }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 91 }
+facts = [{ "tags" = ["指挥", "说服"], "cluster" = "red-priest-3-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+
+[events.choices.success]
+text = "你派出熟悉街巷的信使，用各队才知道的旧暗号互报兵力。确认彼此还活着后，各队按时合击，夺下电报局侧门。"
+effects = [{ "stats" = { "疲劳" = 12 }, "clues" = ["电报局侧门守卫的换防时刻。"] }]
+
+[events.choices.failure]
+text = "一名信使被截，暗号随之泄露。敌方广播念出了集合地点，你带队转移时受了伤。"
+effects = [{ "stats" = { "生命" = -32 }, "heat" = 12 }]
+
 # 依据：《宿命之环》第1037章及本序列 sources 所列作者《红祭司途径配方与能力》：战歌、迷雾、战争献祭；聚众与亲历战斗依战争主教名称深意推导。场合、人物与行动后果为匿名玩法情境。
 [[events]]
 id = "red-priest-3-p5"
@@ -3341,6 +3652,20 @@ effects = [{ "clues" = ["私扣军械箱中附带的敌军兵站补给地址。"
 text = "搬运者发现空箱，争执暴露了祭坛位置。敌方炮火打碎私车，你在落下的军械间受伤，队伍已知道你扣下了什么。"
 effects = [{ "stats" = { "生命" = -28, "失控负荷" = 190 }, "heat" = 18 }]
 
+[[events.choices]]
+text = "让两名军官分领两翼，亲自站在铁轨间督战"
+cost = { "life" = 5 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 89 }
+facts = [{ "tags" = ["指挥", "说服"], "cluster" = "red-priest-3-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+
+[events.choices.success]
+text = "你让两名军官各领一翼，自己站到两翼之间的铁轨上发令。争执停了，两翼同时推进，抢下弹药车厢的后半列。"
+effects = [{ "stats" = { "疲劳" = 14 }, "region_state" = { "供应" = 2 } }]
+
+[events.choices.failure]
+text = "重炮先落在铁轨中段，你的号令被爆炸截断。两翼各自退回，弹药车厢被敌军拖走。"
+effects = [{ "stats" = { "生命" = -34 }, "region_state" = { "供应" = -2 } }]
+
 # 依据：《宿命之环》第1037章及本序列 sources 所列作者《红祭司途径配方与能力》：战歌、迷雾、战争献祭；聚众与亲历战斗依战争主教名称深意推导。场合、人物与行动后果为匿名玩法情境。
 [[events]]
 id = "red-priest-3-p6"
@@ -3397,6 +3722,20 @@ effects = [{ "clues" = ["倒戈者冲锋前交出的敌营分布图。"], "stats
 [events.choices.failure]
 text = "完整的反击当场揭穿伤情谎言，新军在阵前溃散。你为堵住缺口承受重击，旧队员也不再敢只凭口令前进。"
 effects = [{ "stats" = { "生命" = -38, "人性" = -4, "失控负荷" = 190 } }]
+
+[[events.choices]]
+text = "与倒戈军官并肩站上前排，说服两队协同"
+cost = { "life" = 5 }
+check = { "main" = "交涉", "sub" = "体魄", "difficulty" = 87 }
+facts = [{ "tags" = ["指挥", "说服"], "cluster" = "red-priest-3-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+
+[events.choices.success]
+text = "你走到倒戈军官身旁站上前排，告诉两队谁先退、谁掩护。第一轮反击被顶住，倒戈者交出了追兵的番号。"
+effects = [{ "stats" = { "疲劳" = 12 }, "clues" = ["倒戈军官交出的追击部队番号。"] }]
+
+[events.choices.failure]
+text = "圣者的神话压迫让新军先溃，你在前排硬扛一击。两队退散，倒戈军官对你的承诺生出怀疑。"
+effects = [{ "stats" = { "生命" = -38 }, "region_state" = { "秩序" = -2 } }]
 
 # 依据：本序列 sources 所列作者《红祭司途径配方与能力》及能力索引：天气支配、十公里汇聚与火焰流星；天候服务战局依天气术士名称深意推导。场合、人物与行动后果为匿名玩法情境。
 [[events]]
@@ -3458,6 +3797,20 @@ text = "不加约束的风暴被敌方天使反用，砂石与雷电一同回卷
 effects = [{ "stats" = { "生命" = -48, "失控负荷" = 420 }, "region_state" = { "秩序" = -4 } }]
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "red-priest-2-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["红祭司2：沉醉天威"] }]
 
+[[events.choices]]
+text = "按测候记录排定节拍，亲口交代各队任务"
+cost = {  }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 99 }
+facts = [{ "tags" = ["指挥", "说服"], "cluster" = "red-priest-2-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+
+[events.choices.success]
+text = "你把风向记录逐条念给各队，约定趁炮声间隙推进，不借天象。追随者照约定分段压进，夺下水井旁的前沿阵地。"
+effects = [{ "stats" = { "疲劳" = 14 }, "region_state" = { "供应" = 2 } }]
+
+[events.choices.failure]
+text = "热浪让各队误判了间隙，前排在炮火下伏倒。你冲上去拖回伤者，自己被弹片击中。"
+effects = [{ "stats" = { "生命" = -36 }, "region_state" = { "秩序" = -2 } }]
+
 # 依据：本序列 sources 所列作者《红祭司途径配方与能力》及能力索引：天气支配、十公里汇聚与火焰流星；天候服务战局依天气术士名称深意推导。场合、人物与行动后果为匿名玩法情境。
 [[events]]
 id = "red-priest-2-p5"
@@ -3516,6 +3869,20 @@ effects = [{ "clues" = ["以追随者试探换来的海峡观测日志。"], "st
 [events.choices.failure]
 text = "敌方天使没有追逐小队，直接击中你的流星落点。你带伤逃离，谎报安全的口令已被幸存者记住。"
 effects = [{ "stats" = { "生命" = -46, "失控负荷" = 300 }, "heat" = 18 }]
+
+[[events.choices]]
+text = "把敌方换班灯号排成时刻表，令各队同时突击"
+cost = {  }
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 97 }
+facts = [{ "tags" = ["指挥", "说服"], "cluster" = "red-priest-2-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+
+[events.choices.success]
+text = "你把敌人的换班灯号写成各队共用的时刻表。灯灭时数队同时切断观测线，敌方天使来不及照应每一处。"
+effects = [{ "stats" = { "疲劳" = 14 }, "clues" = ["海峡要塞观测线的换班灯号顺序。"] }]
+
+[events.choices.failure]
+text = "一盏灯提前熄灭，有一队早了一步。云中的雷击落在他们身上，你赶去接应时也被击伤。"
+effects = [{ "stats" = { "生命" = -38 }, "heat" = 10 }]
 
 # 依据：本序列 sources 所列作者《红祭司途径配方与能力》及能力索引：天气支配、十公里汇聚与火焰流星；天候服务战局依天气术士名称深意推导。场合、人物与行动后果为匿名玩法情境。
 [[events]]
@@ -3577,6 +3944,20 @@ text = "雷暴随情绪扩张，钟楼外的屋顶接连被击穿。你试图停
 effects = [{ "stats" = { "生命" = -40, "失控负荷" = 430 }, "region_state" = { "秩序" = -5 } }]
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "red-priest-2-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["红祭司2：沉醉天威"] }]
 
+[[events.choices]]
+text = "依伤亡表派队清楼，请跪拜者起身救人"
+cost = {  }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 97 }
+facts = [{ "tags" = ["指挥", "说服"], "cluster" = "red-priest-2-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+
+[events.choices.success]
+text = "你接过伤亡表，让跪着的人起身去搬伤者，再逐楼指派小队清查。钟楼一座座沉默，记录员划去了获救者的名字。"
+effects = [{ "stats" = { "疲劳" = 14 }, "region_state" = { "秩序" = 2 } }]
+
+[events.choices.failure]
+text = "残军从钟楼射击，清楼小队被压在街口。你冲进去拖出伤员，煤气的火舌烧伤了你的手臂。"
+effects = [{ "stats" = { "生命" = -34 }, "region_state" = { "秩序" = -2 } }]
+
 # 依据：《宿命之环》第490、1113章及本序列 sources 所列作者《红祭司途径配方与能力》：征服、军团共享、毁灭之矛与以偶为兵；控制抵抗意志依征服者名称深意推导。场合、人物与行动后果为匿名玩法情境。
 [[events]]
 id = "red-priest-1-p4"
@@ -3637,6 +4018,20 @@ text = "敌方天使借毁灭扩散撤出，采石台仍在你脚下塌陷。被
 effects = [{ "stats" = { "生命" = -52, "失控负荷" = 400, "人性" = -4 } }]
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "red-priest-1-p4", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["红祭司1：屠戮替代臣服"] }]
 
+[[events.choices]]
+text = "按操演图找出石像空当，率军团攻占工事"
+cost = { "life" = 5 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 109 }
+facts = [{ "tags" = ["征服", "指挥"], "cluster" = "red-priest-1-p4", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂" }]
+
+[events.choices.success]
+text = "你按操演图找到石像转身时留下的空当，率军团从那里切入。工事被逐个占领，被困居民沿夺下的通道撤出。"
+effects = [{ "stats" = { "疲劳" = 16 }, "clues" = ["采石场石像转身空当与工事入口的对照记录。"] }]
+
+[events.choices.failure]
+text = "敌方天使改动了石像的节奏，空当成了陷阱。你带队突围时被石拳击伤，军团退回采石场外。"
+effects = [{ "stats" = { "生命" = -46 }, "region_state" = { "战争" = 2 } }]
+
 # 依据：《宿命之环》第490、1113章及本序列 sources 所列作者《红祭司途径配方与能力》：征服、军团共享、毁灭之矛与以偶为兵；控制抵抗意志依征服者名称深意推导。场合、人物与行动后果为匿名玩法情境。
 [[events]]
 id = "red-priest-1-p5"
@@ -3693,6 +4088,20 @@ effects = [{ "clues" = ["以撤军交易取得的半神拘押名单。"], "stats
 [events.choices.failure]
 text = "对手交来的是过时名单，随后依独立军令攻击离开的舰队。你受伤才退出交接海域，那张空席始终属于对方的安排。"
 effects = [{ "stats" = { "生命" = -46, "失控负荷" = 300 }, "heat" = 20 }]
+
+[[events.choices]]
+text = "亲率登船队强攻，夺下拘押船的舵室与航令"
+cost = { "life" = 5 }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 111 }
+facts = [{ "tags" = ["征服", "指挥"], "cluster" = "red-priest-1-p5", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂" }]
+
+[events.choices.success]
+text = "你亲率登船队跃上拘押船，逐舱压制押送兵，夺下舵室与航令。看守天使被迫弃船，甲板下的俘虏被带了出来。"
+effects = [{ "stats" = { "疲劳" = 16 }, "clues" = ["拘押船舵室缴获的岛群航令。"] }]
+
+[events.choices.failure]
+text = "看守天使在甲板上迎面截击，登船队被打回海里。你受伤撤回，拘押船借浪驶离岛群。"
+effects = [{ "stats" = { "生命" = -46 }, "heat" = 15 }]
 
 # 依据：《宿命之环》第490、1113章及本序列 sources 所列作者《红祭司途径配方与能力》：征服、军团共享、毁灭之矛与以偶为兵；控制抵抗意志依征服者名称深意推导。场合、人物与行动后果为匿名玩法情境。
 [[events]]
