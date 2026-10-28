@@ -36,6 +36,8 @@ class FactionConfig:
     duty_credential_format: str
     duty_from_rank: int
     hostile_flag_format: str
+    stipend_days: int
+    stipend_by_rank: tuple[int, ...]
 
 
 @dataclass(frozen=True, slots=True)
@@ -66,8 +68,6 @@ class WorldConfig:
     reserves_by_sequence: tuple[int, ...]
     legacy_budget: int
     legacy_max_perks: int
-    legacy_work_days: int
-    legacy_work_flag: str
     legacy_estate_cash: int
     legacy_estate_flag: str
     legacy_rest_categories: tuple[str, ...]

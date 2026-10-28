@@ -5,6 +5,7 @@ from pathlib import Path
 
 from content.library import ContentLibrary
 from engine.assembly import Engine
+from engine.daycycle import DayContext
 from engine.genesis import LifeFactory, LifeSetup
 from foundation.typed_toml import TypedTomlReader
 from schemas.character_parts import FormulaStage, Membership
@@ -99,3 +100,17 @@ def test_promotion_requires_duty_credential_and_hostile_flag_blocks_joining() ->
     outsider.character.factions["faction-night"] = Membership(trust=50)
     outsider.character.flags.add("势务：night：敌对")
     assert "他们视你为敌" in engine.factions.join_blockers(outsider, "faction-night")
+
+
+def test_members_receive_weekly_stipend_by_rank() -> None:
+    engine = _engine()
+    run = _run(engine)
+    cfg = engine.config.factions
+    run.character.factions["faction-night"] = Membership(
+        trust=30, available=0, total=20, rank=1, member=True
+    )
+    run.world.day += cfg.stipend_days - run.world.day % cfg.stipend_days
+    before = run.character.cash
+    summary = engine.days.settle(run, DayContext())
+    assert run.character.cash - before > cfg.stipend_by_rank[1] // 2
+    assert any("薪俸" in note for note in summary.notes)

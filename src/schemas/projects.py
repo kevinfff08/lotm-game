@@ -24,7 +24,6 @@ class ProjectCategory(enum.StrEnum):
     RITUAL = "晋升仪式"
     ANCHOR = "锚群建立"
     THRONE = "神位争夺"
-    TRAINING = "职业进修"
     STORY = "事件链"
     SEFIRAH = "源质争夺"
     OLD_ONE = "旧日晋升"

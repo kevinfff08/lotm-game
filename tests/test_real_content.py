@@ -7,6 +7,7 @@ import pytest
 
 from content.checker import ContentChecker
 from engine.assembly import Engine
+from engine.catalog import ActionId
 from engine.genesis import LifeFactory, LifeSetup
 from engine.session import GameSession
 from foundation.typed_toml import TypedTomlReader
@@ -77,3 +78,14 @@ def test_autoplayer_survives_real_content() -> None:
 @pytest.mark.slow
 def test_finished_content_passes_strict_validation() -> None:
     assert ContentChecker(strict=True).problems() == []
+
+
+def test_event_actions_name_real_actions() -> None:
+    engine = _engine()
+    actions = {a.value for a in ActionId}
+    wrong = {
+        e.id: e.action
+        for e in engine.content.events.values()
+        if e.action is not None and e.action not in actions
+    }
+    assert not wrong
