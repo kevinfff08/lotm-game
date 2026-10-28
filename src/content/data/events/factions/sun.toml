@@ -1,11 +1,11 @@
 # 势力事件：人物与场景采用不具名处境；组织、地点、信仰与传承以 world/factions.toml 为准。
 # 依据：.audit/audit_report_world.md 第1节，design/08、09、11、13；本文不增加具名人物、封印物或固定总部。
-# 配方 knowledge 的“已知”表示找到渠道；现有目录按组织兑换交付。缺少目录的序列九渠道补为危险委托的实物报酬。
-# 实物报酬先结算本次危险委托贡献30，再即时扣配方贡献10或主材贡献30，避免先消费过往贡献造成不足额兑付。
-# 序列九主材差额12480便士，等于当前黑市价62400的20%；不发放旧共享辅材，也不抄写范围外配方中的用量。
+# 配方认知仅开放当前途径下一序列的摘要；未明部分继续核验，不承诺组织持有完整高阶库存。
+# 入会与任务奖励以信任、贡献和线索为主；补给按途径及当前序列分支，不奖励序列九配方或主材料。
+# 职务提供护持或安全场所；组织兑换与每七日薪俸由引擎办理，事件不重复发薪。
 # 履职凭据与 configs/default.toml 的 duty_credential_format 及 world/factions.toml 的 rank_titles 一致。
 # 入会后的身份、正式晋升、资源兑换与退出分别使用现有组织操作；departure 是退出操作之后的善后，非退出效果。
-# 背叛使用既有敌对旗标关闭本文件的合作事件；受追索者可交涉、负伤脱身或冒致命风险反击。
+# 背叛以既有敌对标记关闭合作；交代赔付或以致命反击击破围堵可停止本轮追索，单纯脱身或能力脱身不消除敌对。
 # 原著未载：各一般人物的个案、临时住处、考验形式和具体内部任命；这里描述当次行动，不设固定编制或专属物品。
 # 原著未载：各势力完整高阶库存；本文件提供行动和实际目录入口，不承诺空缺库存。
 # 时代依据：神战及战神陨落见第一部第1268—1269章；年表索引 https://lordofthemysteries.fandom.com/wiki/Timeline 记1351年秋。
@@ -16,80 +16,95 @@
 # 愚者教会与研究会在1352年相关发展完成后的1353-01-01开放；研究会确切成立月日原著未载，见第二部第48章。
 # 愚人节按已确认聚会日期1357-04-01开放，洛基创建与天尊信仰依世界审核索引；外部接触不发放研究会或派系成员身份。
 # 原著未载：塔罗会任意玩家的入会资格；移除旧纸角伏笔，不改变塔罗会的原著席位和聚会。
+# 接洽成功或明确拒绝后不再出现，检定失败可在冷却后重来；退出善后清除已接洽记录，离开后可再次接洽；拒绝记录保留。核验失败保留引荐，可按冷却重试。
 
+# 依据：永恒烈阳教会的净化、公证与因蒂斯活动；科尔杜灾后日期沿用原条件。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-sun-intro"
 title = "教堂门前的假誓"
-text = "特里尔的教堂门前，两名商人指着同一份契约互相咒骂。老执事注意到其中一人说出神名时，衣领下闪过一块黑斑，请你留下作证。"
+text = "你识破契约上的非凡诱导后，纸边留下了一圈焦痕。特里尔的教会执事请你把纸放在日光里，询问你的途径与施术来源。院中证人仍在争吵，只有那张契约的影子，始终指向没有人的告解门。"
 category = "关系"
 locations = ["trier"]
-condition = { "none_of" = [{ "faction" = "faction-sun", "faction_rank_min" = 1 }, { "faction" = "faction-aurora", "faction_rank_min" = 1 }, { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }, { "faction" = "faction-truth-school", "faction_rank_min" = 1 }, { "faction" = "faction-dreamseekers", "faction_rank_min" = 1 }, { "faction" = "faction-sinners", "faction_rank_min" = 1 }, { "faction" = "faction-divine-descent-school", "faction_rank_min" = 1 }, { "faction" = "faction-night-strolling-society", "faction_rank_min" = 1 }, { "faction" = "faction-rose-primordial-moon", "faction_rank_min" = 1 }, { "faction" = "faction-celestial-sect", "faction_rank_min" = 1 }, { "faction" = "faction-bliss-society", "faction_rank_min" = 1 }, { "faction" = "faction-entrants", "faction_rank_min" = 1 }, { "faction" = "faction-sickness-church", "faction_rank_min" = 1 }, { "faction" = "faction-all-extinction-society", "faction_rank_min" = 1 }, { "faction" = "faction-hostel", "faction_rank_min" = 1 }, { "faction" = "faction-delicious-school", "faction_rank_min" = 1 }, { "faction" = "faction-blood-sanctify", "faction_rank_min" = 1 }, { "faction" = "faction-nois-family", "faction_rank_min" = 1 }, { "faction" = "faction-andrerad-family", "faction_rank_min" = 1 }, { "faction" = "faction-beria-family", "faction_rank_min" = 1 }], "flags_none" = ["势务：sun：敌对", "势务：sun：已引荐"], "heat_max" = 24 }
+condition = { "none_of" = [{ "faction" = "faction-sun", "faction_rank_min" = 1 }, { "faction" = "faction-aurora", "faction_rank_min" = 1 }, { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }, { "faction" = "faction-truth-school", "faction_rank_min" = 1 }, { "faction" = "faction-dreamseekers", "faction_rank_min" = 1 }, { "faction" = "faction-sinners", "faction_rank_min" = 1 }, { "faction" = "faction-divine-descent-school", "faction_rank_min" = 1 }, { "faction" = "faction-night-strolling-society", "faction_rank_min" = 1 }, { "faction" = "faction-rose-primordial-moon", "faction_rank_min" = 1 }, { "faction" = "faction-celestial-sect", "faction_rank_min" = 1 }, { "faction" = "faction-bliss-society", "faction_rank_min" = 1 }, { "faction" = "faction-entrants", "faction_rank_min" = 1 }, { "faction" = "faction-sickness-church", "faction_rank_min" = 1 }, { "faction" = "faction-all-extinction-society", "faction_rank_min" = 1 }, { "faction" = "faction-hostel", "faction_rank_min" = 1 }, { "faction" = "faction-delicious-school", "faction_rank_min" = 1 }, { "faction" = "faction-blood-sanctify", "faction_rank_min" = 1 }, { "faction" = "faction-nois-family", "faction_rank_min" = 1 }, { "faction" = "faction-andrerad-family", "faction_rank_min" = 1 }, { "faction" = "faction-beria-family", "faction_rank_min" = 1 }], "flags_none" = ["势务：sun：敌对", "势务：sun：已引荐", "势务：sun：已接洽", "势务：sun：拒绝接洽", "势务：sun：已核验"], "heat_max" = 24 }
 weight = 18
 cooldown_days = 21
 max_times = 0
 
 [[events.choices]]
-text = "追查契约最初交付给了谁"
-facts = [{ "tags" = ["调查"], "cluster" = "追查契约最初交付给了谁", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "印泥和证人的说法吻合，执事邀你参加教会的下一次调查。", "effects" = [{ "faction_trust" = { "faction-sun" = 10 }, "contribution" = { "faction-sun" = 10 }, "set_flags" = ["势务：sun：已引荐"] }] }
-check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
-failure = { "text" = "作假者把你推下台阶，混乱冲散了证人。", "effects" = [{ "stats" = { "生命" = -4 }, "heat" = 0 }] }
-risk = "作假者的手一直藏在外套里"
+text = "说明太阳传承，指出污染边界"
+facts = [{ "tags" = ["验证"], "cluster" = "教堂门前的假誓", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "执事认可你辨识邪物的经验，准备用净化协作核验你的克制；引荐记入庭院的案卷。", "effects" = [{ "faction_trust" = { "faction-sun" = 10 }, "contribution" = { "faction-sun" = 10 }, "set_flags" = ["势务：sun：已引荐", "势务：sun：已接洽"] }] }
+requires = { "pathways" = ["sun"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+failure = { "text" = "你划出的边界漏了纸背一行，焦痕顺着日光烧到指尖。执事收回契约，请你改日再来复述。", "effects" = [{ "stats" = { "生命" = -4, "失控负荷" = 6 } }] }
+risk = "契约在日光下越烧越烫"
 
 [[events.choices]]
-text = "垫付证人的车费，把他带到执事面前"
-facts = [{ "tags" = ["协商"], "cluster" = "垫付证人的车费，把他带到执事面前", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "cash" = 120 }
-success = { "text" = "证人终于开口，藏在争执里的威胁浮出水面。", "effects" = [{ "faction_trust" = { "faction-sun" = 10 }, "contribution" = { "faction-sun" = 10 }, "set_flags" = ["势务：sun：已引荐"] }] }
-check = { "main" = "意志", "sub" = "交涉", "difficulty" = 45 }
-failure = { "text" = "证人突然否认一切，你想起他的黑斑，整夜心悸。", "effects" = [{ "stats" = { "失控负荷" = 6 } }] }
-risk = "证人说起黑斑时，你的心跳也乱了"
+text = "交出施术来源，站进日光下受检"
+facts = [{ "tags" = ["确认自我", "协商"], "cluster" = "教堂门前的假誓", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你在日光里站满一刻钟，执事才收起圣徽，以受监察协作者的名义登记你，此后每次外勤都要先过一道净化。", "effects" = [{ "faction_trust" = { "faction-sun" = 5 }, "heat" = 4, "set_flags" = ["势务：sun：已引荐", "势务：sun：已接洽"] }] }
+requires = { "pathways" = ["hanged-man", "chained", "abyss", "eternal-aeon", "chaos-primogenitor", "patriarch", "chaos-mist", "condenser", "everlasting", "second-law", "sublunary-eye", "eternal-edict", "tail-devourer"] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 55 }
+failure = { "text" = "日光灼开你袖口下的旧痕，院中证人同时噤声。执事没有动手，只让守卫送你出门，并记下你的面孔。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 8 }, "heat" = 6 }] }
+risk = "烈阳教士视你的途径为必须净化的污秽"
 
 [[events.choices]]
-text = "避开争执，把自己的生意迁到别处"
-facts = [{ "tags" = ["保守秘密"], "cluster" = "避开争执，把自己的生意迁到别处", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你花了一天重新安排生意，教堂的调查与你擦身而过。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-sun" = -2 } }] }
-risk = ""
+text = "承认异途径力量，接受来源核对"
+facts = [{ "tags" = ["协商"], "cluster" = "教堂门前的假誓", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "执事没有收起圣徽，只让你交付可核实的证据；教会愿审查合作，不替你的来源担保。", "effects" = [{ "faction_trust" = { "faction-sun" = 10 }, "set_flags" = ["势务：sun：已引荐", "势务：sun：已接洽"] }] }
+requires = { "none_of" = [{ "pathways" = ["sun"] }, { "pathways" = ["hanged-man", "chained", "abyss", "eternal-aeon", "chaos-primogenitor", "patriarch", "chaos-mist", "condenser", "everlasting", "second-law", "sublunary-eye", "eternal-edict", "tail-devourer"] }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 45 }
+failure = { "text" = "你说不清那圈焦痕由谁的手法留下，证人反咬是你改了契约。执事暂扣证物，让你等下次传召。", "effects" = [{ "stats" = { "失控负荷" = 6, "疲劳" = 6 } }] }
+risk = "院中证人正急着找一个替罪的人"
 
+[[events.choices]]
+text = "封好证物离开，不接受教会引荐"
+facts = [{ "tags" = ["确认自我"], "cluster" = "教堂门前的假誓", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "执事留下证物与你的拒绝记录。院门重新关闭，契约的追查不会变成反复的入会劝说。", "effects" = [{ "set_flags" = ["势务：sun：已接洽", "势务：sun：拒绝接洽"] }] }
+
+# 依据：永恒烈阳教会的净化、公证与因蒂斯活动；科尔杜灾后日期沿用原条件。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-sun-verify"
 title = "晨祷后的灰烬"
-text = "教会准备焚烧一批被污染的旧物。一名住客却冲进院子，声称里面有他的全部积蓄。执事请你稳住他，随后的净化需要有人护住院门。"
+text = "净化院内，一批受染旧物正在敲响无人触碰的铜铃。执事请你先说明途径，再判断哪些位置可以靠近。一名住客要取回旧物里的家书，镜中却有第二只手先伸过去；考察的重点是阻断影响，而非证明谁更敢碰它。"
 category = "关系"
 locations = ["trier"]
-condition = { "flags_all" = ["势务：sun：已引荐"], "flags_none" = ["势务：sun：敌对"], "none_of" = [{ "faction" = "faction-sun", "faction_rank_min" = 1 }, { "faction" = "faction-aurora", "faction_rank_min" = 1 }, { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }, { "faction" = "faction-truth-school", "faction_rank_min" = 1 }, { "faction" = "faction-dreamseekers", "faction_rank_min" = 1 }, { "faction" = "faction-sinners", "faction_rank_min" = 1 }, { "faction" = "faction-divine-descent-school", "faction_rank_min" = 1 }, { "faction" = "faction-night-strolling-society", "faction_rank_min" = 1 }, { "faction" = "faction-rose-primordial-moon", "faction_rank_min" = 1 }, { "faction" = "faction-celestial-sect", "faction_rank_min" = 1 }, { "faction" = "faction-bliss-society", "faction_rank_min" = 1 }, { "faction" = "faction-entrants", "faction_rank_min" = 1 }, { "faction" = "faction-sickness-church", "faction_rank_min" = 1 }, { "faction" = "faction-all-extinction-society", "faction_rank_min" = 1 }, { "faction" = "faction-hostel", "faction_rank_min" = 1 }, { "faction" = "faction-delicious-school", "faction_rank_min" = 1 }, { "faction" = "faction-blood-sanctify", "faction_rank_min" = 1 }, { "faction" = "faction-nois-family", "faction_rank_min" = 1 }, { "faction" = "faction-andrerad-family", "faction_rank_min" = 1 }, { "faction" = "faction-beria-family", "faction_rank_min" = 1 }], "heat_max" = 24 }
+condition = { "flags_all" = ["势务：sun：已引荐"], "flags_none" = ["势务：sun：敌对", "势务：sun：拒绝接洽"], "none_of" = [{ "faction" = "faction-sun", "faction_rank_min" = 1 }, { "faction" = "faction-aurora", "faction_rank_min" = 1 }, { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }, { "faction" = "faction-truth-school", "faction_rank_min" = 1 }, { "faction" = "faction-dreamseekers", "faction_rank_min" = 1 }, { "faction" = "faction-sinners", "faction_rank_min" = 1 }, { "faction" = "faction-divine-descent-school", "faction_rank_min" = 1 }, { "faction" = "faction-night-strolling-society", "faction_rank_min" = 1 }, { "faction" = "faction-rose-primordial-moon", "faction_rank_min" = 1 }, { "faction" = "faction-celestial-sect", "faction_rank_min" = 1 }, { "faction" = "faction-bliss-society", "faction_rank_min" = 1 }, { "faction" = "faction-entrants", "faction_rank_min" = 1 }, { "faction" = "faction-sickness-church", "faction_rank_min" = 1 }, { "faction" = "faction-all-extinction-society", "faction_rank_min" = 1 }, { "faction" = "faction-hostel", "faction_rank_min" = 1 }, { "faction" = "faction-delicious-school", "faction_rank_min" = 1 }, { "faction" = "faction-blood-sanctify", "faction_rank_min" = 1 }, { "faction" = "faction-nois-family", "faction_rank_min" = 1 }, { "faction" = "faction-andrerad-family", "faction_rank_min" = 1 }, { "faction" = "faction-beria-family", "faction_rank_min" = 1 }], "heat_max" = 24 }
 weight = 18
 cooldown_days = 21
 max_times = 0
 
 [[events.choices]]
-text = "护住住客，守到净化结束"
-facts = [{ "tags" = ["守护", "履约"], "cluster" = "护住住客，守到净化结束", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "以太阳传承辨明邪物影响的外缘"
+facts = [{ "tags" = ["验证"], "cluster" = "晨祷后的灰烬", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把净化范围标在铜铃之外，住客在封锁后取回干净家书。执事认可你的克制，入会贡献记入兑换簿。", "effects" = [{ "join_faction" = "faction-sun", "faction_trust" = { "faction-sun" = 10 }, "contribution" = { "faction-sun" = 20 }, "set_flags" = ["势务：sun：已核验"], "clear_flags" = ["势务：sun：离开善后"] }] }
+requires = { "pathways" = ["sun"] }
 cost = { "spirituality" = 3 }
-success = { "text" = "光里升起灰烟，你在晨祷后接受教会差遣，也得知歌颂者资料的保管处。", "effects" = [{ "join_faction" = "faction-sun", "faction_trust" = { "faction-sun" = 20 }, "contribution" = { "faction-sun" = 10 }, "set_flags" = ["势务：sun：已核验"], "knowledge" = { "sun-9" = "已知" }, "clear_flags" = ["势务：sun：离开善后"] }] }
 check = { "main" = "意志", "sub" = "察觉", "difficulty" = 45 }
-failure = { "text" = "住客挣扎时掀倒火盆，你被烫伤，灰里仍响着他的哭声。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 5 }, "faction_trust" = { "faction-sun" = -5 }, "clear_flags" = ["势务：sun：已引荐"] }] }
-risk = "住客死死盯着火盆，随时会扑过去"
+failure = { "text" = "你的净化光压过了界线，铜铃炸裂，碎片划开手臂。镜中那只手缩回去前抓走了家书，执事让你下次重做。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 5 } }] }
+risk = "净化过了界，就会把家书一起烧掉"
 
 [[events.choices]]
-text = "买下住客的损失，冲进院里将他带出"
-facts = [{ "tags" = ["谋划", "守护"], "cluster" = "买下住客的损失，冲进院里将他带出", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "cash" = 240 }
-success = { "text" = "你们跌出光芒笼罩的院门，执事将下一次外勤交给了你。", "effects" = [{ "join_faction" = "faction-sun", "faction_trust" = { "faction-sun" = 20 }, "contribution" = { "faction-sun" = 10 }, "set_flags" = ["势务：sun：已核验"], "knowledge" = { "sun-9" = "已知" }, "clear_flags" = ["势务：sun：离开善后"] }] }
-check = { "main" = "身手", "sub" = "意志", "difficulty" = 55 }
-failure = { "text" = "住客突然朝灰堆扑去，你拦住他时被灼痛穿透双臂。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 3 }, "faction_trust" = { "faction-sun" = -5 }, "clear_flags" = ["势务：sun：已引荐"] }] }
-risk = "院中的光越来越烫，住客的脚步却在往里走"
+text = "按异途径知识辨认媒介并护住院门"
+facts = [{ "tags" = ["调查", "协商"], "cluster" = "晨祷后的灰烬", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你指出镜面与铜铃的对应，随后守住围观者的退路。执事接纳你承担外勤，兑换仍按实际渠道与贡献办理。", "effects" = [{ "join_faction" = "faction-sun", "faction_trust" = { "faction-sun" = 10 }, "contribution" = { "faction-sun" = 10 }, "set_flags" = ["势务：sun：已核验"], "clear_flags" = ["势务：sun：离开善后"] }] }
+requires = { "none_of" = [{ "pathways" = ["sun"] }] }
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 55 }
+failure = { "text" = "铜铃的回声越过你画的界线，镜中的手扣住你的腕骨。你带人退出后才稳住灵性；执事要求复核边界，不撤销引荐。", "effects" = [{ "stats" = { "生命" = -10, "失控负荷" = 12, "疲劳" = 5 } }] }
+risk = "镜中那只手比住客更快"
 
 [[events.choices]]
 text = "离开院门，让教堂另找守卫"
-facts = [{ "tags" = ["克制欲望"], "cluster" = "离开院门，让教堂另找守卫", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你失去这次受训机会，直到天黑仍闻见衣服上的烟气。", "effects" = [{ "clear_flags" = ["势务：sun：已引荐"], "stats" = { "疲劳" = 6 } }] }
+facts = [{ "tags" = ["克制欲望"], "cluster" = "晨祷后的灰烬", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你将核验所用的封袋交给净化者，离开晨祷后的院门。执事收回引荐，不再等你参加宣誓。", "effects" = [{ "clear_flags" = ["势务：sun：已引荐"], "set_flags" = ["势务：sun：拒绝接洽"] }] }
 risk = ""
 
+# 依据：永恒烈阳教会的净化、公证与因蒂斯活动；科尔杜灾后日期沿用原条件。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-sun-commission-1"
 title = "空座上的誓词"
-text = "公证前的最后一刻，证人看着空椅子不停改口。他说有个死去的合伙人正坐在那里，要求分走全部遗产。"
+text = "公证前，证人不断向空椅子改口，说死去的合伙人要求分走全部遗产。你受命检查誓词，发现每一次退让都会使椅脚更深地压进地面。伪证与真实的灵体干扰混在一起，执事还未宣布仪式开始。"
 category = "机遇"
 locations = ["trier"]
 condition = { "faction" = "faction-sun", "faction_rank_min" = 1, "flags_none" = ["势务：sun：敌对"] }
@@ -99,34 +114,38 @@ max_times = 0
 
 [[events.choices]]
 text = "追查遗嘱与合伙人的死亡经过"
-facts = [{ "tags" = ["调查", "审判"], "cluster" = "追查遗嘱与合伙人的死亡经过", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+facts = [{ "tags" = ["调查", "审判"], "cluster" = "空座上的誓词", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
 cost = { "cash" = 24 }
-success = { "text" = "你找出被篡改的日期，证人承认以亡者之名掩盖侵吞。", "effects" = [{ "contribution" = { "faction-sun" = 10 }, "faction_trust" = { "faction-sun" = 5 }, "stats" = { "现金" = 240 } }] }
-check = { "main" = "察觉", "sub" = "学识", "difficulty" = 35 }
-failure = { "text" = "证人带来的亲友突然动手，你带着伤口退到教堂门边。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2 }, "faction_trust" = { "faction-sun" = -5 } }] }
+success = { "text" = "你找出被篡改的日期，证人承认以亡者之名掩盖侵吞。", "effects" = [{ "contribution" = { "faction-sun" = 22 }, "faction_trust" = { "faction-sun" = 6 }, "stats" = { "疲劳" = 5 } }] }
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 40 }
+failure = { "text" = "证人带来的亲友突然动手，你带着伤口退到教堂门边。", "effects" = [{ "stats" = { "生命" = -7, "失控负荷" = 10 }, "heat" = 1 }] }
 risk = "证人的亲友在门外越聚越多"
 
 [[events.choices]]
-text = "陪证人坐到仪式开始，直视那张空椅子"
-facts = [{ "tags" = ["守护", "窥秘"], "cluster" = "陪证人坐到仪式开始，直视那张空椅子", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "spirituality" = 3 }
-success = { "text" = "椅下藏着施术媒介，净化的光照来前，你将它暴露在执事面前。", "effects" = [{ "contribution" = { "faction-sun" = 30 }, "faction_trust" = { "faction-sun" = 10 }, "stats" = { "现金" = 720 } }] }
-check = { "main" = "意志", "sub" = "学识", "difficulty" = 50 }
-failure = { "text" = "你听见亡者逐字重复誓词，胸口像被冰冷的手攥紧。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-sun" = -5 }, "pollution" = { "亡者残留" = 3 } }] }
-risk = "空椅子上的坐垫正慢慢陷下去"
+text = "以仲裁威严分开证词与亡者的要求"
+facts = [{ "tags" = ["审判", "调查"], "cluster" = "空座上的誓词", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你迫使证人逐条说明亲见事实，伪造的日期先露出破绽。遗产程序暂停，椅下的灵体媒介另交净化者处理。", "effects" = [{ "contribution" = { "faction-sun" = 24 }, "faction_trust" = { "faction-sun" = 6 }, "clues" = ["遗嘱日期被人用刮刀改过一次"] }, { "heat" = 3 }] }
+requires = { "abilities_any" = ["威严与仲裁"] }
+cost = { "spirituality" = 5 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 50 }
+failure = { "text" = "空椅上的东西也接下了你的威压，证人在两股压力间昏厥。仪式被迫延期，亲友指着你喊执法者滥权。", "effects" = [{ "stats" = { "失控负荷" = 10, "疲劳" = 6 }, "heat" = 6 }] }
+risk = "你的威严会同时落在活人与空椅上"
 
 [[events.choices]]
-text = "替伪证者圆谎，收取遗产的一份"
-facts = [{ "tags" = ["欺骗", "贿赂"], "cluster" = "替伪证者圆谎，收取遗产的一份", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "遗产很快分割，你得到远超薪水的钱，真正的继承人跪在院外哭泣。", "effects" = [{ "faction_trust" = { "faction-sun" = -10 }, "stats" = { "现金" = 480, "失控负荷" = 6, "沉溺" = 4, "人性" = -2 }, "heat" = 10 }] }
-check = { "main" = "交涉", "sub" = "身手", "difficulty" = 30 }
-failure = { "text" = "公证中谎言被揭破，你逃离时受伤，教会开始追究你的证词。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2, "沉溺" = 5 }, "faction_trust" = { "faction-sun" = -5 }, "heat" = 15 }] }
-risk = "真正的继承人就跪在院外，执事在留意你的神色"
+text = "从椅下媒介追问亡者真正的争议"
+facts = [{ "tags" = ["安魂", "揭露"], "cluster" = "空座上的誓词", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "亡者说出被藏起的契约副本，内容并非索取全部遗产。你取得独立证据，活人的伪证无法再借死者作掩护。", "effects" = [{ "contribution" = { "faction-sun" = 28 }, "faction_trust" = { "faction-sun" = 5 }, "clues" = ["合伙契约副本藏在公证处的旧档柜"] }, { "stats" = { "失控负荷" = 10 } }] }
+requires = { "abilities_any" = ["亡者通灵"] }
+cost = { "spirituality" = 6 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 50 }
+failure = { "text" = "亡者把临死前的怨恨整段倒给你，你听见自己替亡者念出誓词。椅脚又陷下一寸，你胸口像被冰手攥住。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 12 }, "pollution" = { "亡者残留" = 3 } }] }
+risk = "死去的合伙人对谁都不信任，包括你"
 
+# 依据：永恒烈阳教会的净化、公证与因蒂斯活动；科尔杜灾后日期沿用原条件。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-sun-commission-2"
 title = "空碗敲响时"
-text = "赈济结束后仍有空碗自己敲响。守夜人看见领过饭的人把整袋面粉生吞下去，随后又挤回队伍。"
+text = "赈济散场后，空碗仍在自己敲响。你随净化队回查粮袋，领过饭的人开始生吞面粉，腹部鼓胀却坚持饥饿。守夜人把门锁上，敲碗声反而从粮窖传来；一小块污染物正把饥饿传播给听见声音的人。"
 category = "机遇"
 locations = ["trier"]
 condition = { "faction" = "faction-sun", "faction_rank_min" = 1, "flags_none" = ["势务：sun：敌对"] }
@@ -136,34 +155,43 @@ max_times = 0
 
 [[events.choices]]
 text = "隔开饥民与异常者，护送他们求治"
-facts = [{ "tags" = ["救援", "守护"], "cluster" = "隔开饥民与异常者，护送他们求治", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+facts = [{ "tags" = ["救援", "守护"], "cluster" = "空碗敲响时", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
 cost = { "cash" = 48 }
-success = { "text" = "异常者在教士面前显露异状，真正挨饿的人终于领到了食物。", "effects" = [{ "contribution" = { "faction-sun" = 30 }, "faction_trust" = { "faction-sun" = 5 }, "stats" = { "现金" = 720 } }] }
-check = { "main" = "察觉", "sub" = "学识", "difficulty" = 45 }
-failure = { "text" = "被惊动的人咬住你的手腕，人群在尖叫中四散。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-sun" = -5 } }] }
+success = { "text" = "异常者在教士面前显露异状，真正挨饿的人终于领到了食物。", "effects" = [{ "contribution" = { "faction-sun" = 16 }, "faction_trust" = { "faction-sun" = 7 }, "stats" = { "疲劳" = 10 } }] }
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 45 }
+failure = { "text" = "被惊动的人咬住你的手腕，人群在尖叫中四散。", "effects" = [{ "stats" = { "生命" = -10, "失控负荷" = 12 }, "heat" = 2 }] }
 risk = "异常者的牙齿间还挂着面粉"
 
 [[events.choices]]
-text = "追进藏粮的地下室，找出异常来源"
-facts = [{ "tags" = ["追踪", "探索"], "cluster" = "追进藏粮的地下室，找出异常来源", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "spirituality" = 6 }
-success = { "text" = "你找到了混入粮袋的污染物，教堂封存后，空碗恢复寂静。", "effects" = [{ "contribution" = { "faction-sun" = 30 }, "faction_trust" = { "faction-sun" = 10 }, "stats" = { "现金" = 1440, "灵性" = -6 } }] }
-check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
-failure = { "text" = "你闻着面粉也涌出无法压下的饥饿，咬伤自己的嘴唇才退出来。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-sun" = -5 }, "pollution" = { "饥饿污染" = 3 } }] }
-risk = "地下室飘出的面粉味让你腹中一阵绞痛"
+text = "用日照照出粮袋里的异质阴影"
+facts = [{ "tags" = ["净化", "观察"], "cluster" = "空碗敲响时", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "日照逼出附在粮袋上的邪异痕迹，教士只封存受染的一批。余粮仍可救济，你保住了证物和供给。", "effects" = [{ "contribution" = { "faction-sun" = 30 }, "faction_trust" = { "faction-sun" = 6 } }, { "heat" = 4 }] }
+requires = { "abilities_any" = ["太阳能力：白昼与日照"] }
+cost = { "spirituality" = 7 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "日照落进粮窖，阴影没有退，反而顺着光钻进你的喉咙。你在面粉堆里干呕，饥饿压过了理智。", "effects" = [{ "stats" = { "生命" = -16, "失控负荷" = 10 }, "pollution" = { "饥饿污染" = 3 } }] }
+risk = "粮窖太深，日照只能照到袋口"
 
 [[events.choices]]
-text = "把沾染的粮袋卖给急需货物的商人"
-facts = [{ "tags" = ["窃取", "欺骗"], "cluster" = "把沾染的粮袋卖给急需货物的商人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "粮价让你大赚一笔，新的求救声却从另一条街响起。", "effects" = [{ "faction_trust" = { "faction-sun" = -10 }, "stats" = { "现金" = 1440, "失控负荷" = 7, "沉溺" = 5, "人性" = -2 }, "heat" = 12 }] }
-check = { "main" = "交涉", "sub" = "身手", "difficulty" = 40 }
-failure = { "text" = "商人开袋时当场发作，你被掀翻的货架砸伤，伙计认出了卖主。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4, "沉溺" = 5 }, "faction_trust" = { "faction-sun" = -5 }, "heat" = 18 }] }
-risk = "商人迫不及待要开袋验货"
+text = "安抚受染者并中断强迫吞食"
+facts = [{ "tags" = ["安抚", "治疗"], "cluster" = "空碗敲响时", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你先压住被诱发的吞咽冲动，防止病人继续伤害自己。人群得到救治窗口，粮窖仍要由净化队处理。", "effects" = [{ "contribution" = { "faction-sun" = 26 }, "faction_trust" = { "faction-sun" = 7 }, "clues" = ["受染者都先听见敲碗声才开始吞食"] }, { "stats" = { "疲劳" = 7 } }] }
+requires = { "abilities_any" = ["心理诊疗"] }
+cost = { "spirituality" = 6 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+failure = { "text" = "你接住病人的饥饿，自己的胃也跟着绞紧。一名受染者扑上来咬你的手腕，你挣开时满嘴是面粉的味道。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 10 }, "pollution" = { "饥饿污染" = 2 } }] }
+risk = "饥饿会顺着安抚的念头传给你"
 
+[[events.choices]]
+text = "停止发放全批粮食，护送领粮者隔离"
+facts = [{ "tags" = ["守护", "克制欲望"], "cluster" = "空碗敲响时", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你选择暂时停供，避免凭经验误分污染粮。领粮者得到看护，街上的怨言与粮窖里的敲声一起留给后续处置。", "effects" = [{ "stats" = { "疲劳" = 10 }, "contribution" = { "faction-sun" = 10 } }] }
+
+# 依据：永恒烈阳教会的净化、公证与因蒂斯活动；科尔杜灾后日期沿用原条件。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-sun-commission-3"
 title = "隔离墙内的积蓄"
-text = "受染房屋里的住客已经撤走，一位老妇仍抓着你求救：她的积蓄缝在床垫里。墙内的影子正沿砖缝爬向院外，教士开始准备净化。"
+text = "住客撤离后，一位老妇仍求你取回缝在床垫里的积蓄。你看见墙影沿砖缝爬向院外，床架却缓慢向没有门的内墙移动。净化队正准备封闭房屋，取财物的时间已不够普通人往返，床下还夹着住客的姓名簿。"
 category = "危险"
 locations = ["trier"]
 condition = { "faction" = "faction-sun", "faction_rank_min" = 1, "flags_none" = ["势务：sun：敌对"] }
@@ -173,119 +201,129 @@ max_times = 0
 
 [[events.choices]]
 text = "守住墙角，为净化队递送器具"
-facts = [{ "tags" = ["守护", "执行规则"], "cluster" = "守住墙角，为净化队递送器具", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+facts = [{ "tags" = ["守护", "执行规则"], "cluster" = "隔离墙内的积蓄", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
 cost = { "cash" = 72 }
-success = { "text" = "你挡住慌乱冲近的住客，净化的光扫过院墙，影子缩回裂缝。", "effects" = [{ "contribution" = { "faction-sun" = 30 }, "faction_trust" = { "faction-sun" = 5 }, "stats" = { "现金" = 1200 } }] }
-check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
-failure = { "text" = "器具在你手里碎裂，灼热和阴冷同时钻入伤口。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-sun" = -5 } }] }
+success = { "text" = "你挡住慌乱冲近的住客，净化的光扫过院墙，影子缩回裂缝。", "effects" = [{ "contribution" = { "faction-sun" = 25 }, "faction_trust" = { "faction-sun" = 5 }, "stats" = { "疲劳" = 8 } }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 60 }
+failure = { "text" = "器具在你手里碎裂，灼热和阴冷同时钻入伤口。", "effects" = [{ "stats" = { "生命" = -13, "失控负荷" = 14 }, "heat" = 3 }] }
 risk = "器具上的符文一碰就发烫"
 
 [[events.choices]]
-text = "赶在净化前冲进屋，搬出老妇的床垫"
-facts = [{ "tags" = ["救援", "探索"], "cluster" = "赶在净化前冲进屋，搬出老妇的床垫", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "spirituality" = 9 }
-success = { "text" = "你拖着床垫滚出门槛，老妇从烧焦的布里找回了积蓄。", "effects" = [{ "contribution" = { "faction-sun" = 30 }, "faction_trust" = { "faction-sun" = 10 }, "stats" = { "现金" = 2400, "灵性" = -9 } }] }
-check = { "main" = "意志", "sub" = "学识", "difficulty" = 75 }
-failure = { "text" = "床下的影子缠住你的脚，你撕裂衣物逃出，皮肤上仍留着暗斑。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 12 }, "faction_trust" = { "faction-sun" = -5 }, "pollution" = { "受染阴影" = 3 } }] }
-risk = "床底的影子已经伸到门槛边"
+text = "从院外摄回床垫内的布包与名簿"
+facts = [{ "tags" = ["救援", "守护"], "cluster" = "隔离墙内的积蓄", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你隔窗取出布包与名簿，逐件交给净化者复核。老妇找回积蓄，队伍也取得污染接触者名单，无人再进屋。", "effects" = [{ "contribution" = { "faction-sun" = 34 }, "faction_trust" = { "faction-sun" = 6 }, "clues" = ["名簿上有三户人家曾与墙影接触"] }, { "heat" = 3 }] }
+requires = { "abilities_any" = ["远距摄物"] }
+cost = { "spirituality" = 7 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 75 }
+failure = { "text" = "布包刚离开床垫，墙影就顺着你的牵引线爬出窗口。你撤手时它已攀上前臂，留下一片洗不掉的暗斑。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 10 }, "pollution" = { "受染阴影" = 3 } }] }
+risk = "牵引的那根线，墙影也能顺着爬过来"
 
 [[events.choices]]
-text = "告诉老妇钱已毁掉，私分抢出的积蓄"
-facts = [{ "tags" = ["欺骗", "窃取"], "cluster" = "告诉老妇钱已毁掉，私分抢出的积蓄", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你藏起足够付半年房租的钱，老妇在空床垫前彻底失了声音。", "effects" = [{ "faction_trust" = { "faction-sun" = -10 }, "stats" = { "现金" = 2400, "失控负荷" = 8, "沉溺" = 6, "人性" = -2 }, "heat" = 14 }] }
-check = { "main" = "交涉", "sub" = "身手", "difficulty" = 55 }
-failure = { "text" = "同伴从你的袖口摸出钱，争执耽搁了撤退，阴影抓伤了你的背。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6, "沉溺" = 5 }, "faction_trust" = { "faction-sun" = -5 }, "heat" = 21 }] }
-risk = "同伴就在你身后搬运，看得见你的袖口"
+text = "净化门廊阴影后掩护取回布包"
+facts = [{ "tags" = ["净化", "守护"], "cluster" = "隔离墙内的积蓄", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你烧去门廊的影子，给同伴开出短暂通道。布包得以带回，贴在墙上的名簿却随污染一同化灰。", "effects" = [{ "contribution" = { "faction-sun" = 30 }, "faction_trust" = { "faction-sun" = 5 } }, { "heat" = 4 }] }
+requires = { "abilities_any" = ["太阳能力：圣光与光明之火"] }
+cost = { "spirituality" = 7 }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 75 }
+failure = { "text" = "光明之火烧穿门廊，墙影却从床底绕到你身后。同伴拖你出门时，火已舔上整面墙，布包与名簿一并成灰。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 10 }, "heat" = 5 }] }
+risk = "火越旺，越照不到床底那块阴影"
 
+# 依据：永恒烈阳教会的净化、公证与因蒂斯活动；科尔杜灾后日期沿用原条件。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-sun-commission-4"
 title = "井底的第二层字"
-text = "郊外的井水变黑了。旧告示被水汽浸透，底下露出一段教人把血滴进井里的祷词。几户人家的门都已经从里面闩上。"
+text = "郊外井水变黑，浸透的告示底层露出滴血祷词。你带队封井时，几户门后开始用同一嗓音念诵，井壁的字又在向绳索攀爬。病人仍有清醒间歇，继续取水会把仪式带到下一村，必须分开救人与截断传播。"
 category = "危险"
 locations = ["trier"]
-condition = { "faction" = "faction-sun", "faction_rank_min" = 1, "flags_none" = ["势务：sun：敌对"] }
+condition = { "faction" = "faction-sun", "faction_rank_min" = 1, "flags_none" = ["势务：sun：敌对"], "any_of" = [{ "sequence_at_most" = 6 }, { "abilities_any" = ["白塔仪式解析"] }, { "abilities_any" = ["母亲：医师"] }] }
 weight = 18
 cooldown_days = 60
 max_times = 0
 
 [[events.choices]]
 text = "封住取水处，挨户接出病人"
-facts = [{ "tags" = ["指挥", "救援"], "cluster" = "封住取水处，挨户接出病人", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+facts = [{ "tags" = ["指挥", "救援"], "cluster" = "井底的第二层字", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
 cost = { "cash" = 96 }
 requires = { "sequence_at_most" = 6 }
-success = { "text" = "病人被接进车里，队伍沿水沟找到散播祷词的人，污染止在井边。", "effects" = [{ "contribution" = { "faction-sun" = 100 }, "faction_trust" = { "faction-sun" = 5 }, "stats" = { "现金" = 3600 } }] }
-check = { "main" = "察觉", "sub" = "学识", "difficulty" = 75 }
-failure = { "text" = "你把病人留在了下风口，更多住客发病，你也在搬运时倒下。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-sun" = -5 }, "region_state" = { "污染" = 8 } }] }
+success = { "text" = "病人被接进车里，队伍沿水沟找到散播祷词的人，污染止在井边。", "effects" = [{ "contribution" = { "faction-sun" = 95 }, "faction_trust" = { "faction-sun" = 8 }, "stats" = { "疲劳" = 12 } }] }
+check = { "main" = "察觉", "sub" = "体魄", "difficulty" = 75 }
+failure = { "text" = "你把病人留在了下风口，更多住客发病，你也在搬运时倒下。", "effects" = [{ "stats" = { "生命" = -16, "失控负荷" = 16 }, "heat" = 4 }] }
 risk = "下风口的人家已经有人咳出黑水"
 
 [[events.choices]]
-text = "下井拆除仪式痕迹，引导净化队接近"
-facts = [{ "tags" = ["探索", "守护"], "cluster" = "下井拆除仪式痕迹，引导净化队接近", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
-cost = { "spirituality" = 12 }
-success = { "text" = "你在井壁剥离那层带血的布置，光线沿绳索照入，水面恢复清澈。", "effects" = [{ "contribution" = { "faction-sun" = 100 }, "faction_trust" = { "faction-sun" = 10 }, "stats" = { "现金" = 7200, "灵性" = -12 } }] }
-check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
-failure = { "text" = "井水灌入肺里，祷词在脑海自行续写，撤离后你仍不断咳血。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 16 }, "faction_trust" = { "faction-sun" = -5 }, "pollution" = { "井水仪式" = 3 }, "region_state" = { "污染" = 8 } }] }
-risk = "井壁上的字迹在你注视时仍在增长"
+text = "解析滴血祷词并截断井边仪式节点"
+facts = [{ "tags" = ["研究", "净化"], "cluster" = "井底的第二层字", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你找出告示与井壁互相应答的部分，先遮断文字再交净化。完整祷词封入案卷，水源不再接受新的献血。", "effects" = [{ "contribution" = { "faction-sun" = 90 }, "faction_trust" = { "faction-sun" = 6 }, "clues" = ["滴血祷词以告示为应答，散播者沿水沟张贴"] }, { "stats" = { "疲劳" = 6 } }] }
+requires = { "abilities_any" = ["白塔仪式解析"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 90 }
+failure = { "text" = "你读得太全，祷词在脑中自行续写下一句。你咬破舌尖才停住，井壁的字已爬上你按过的绳索。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 16 }, "pollution" = { "井水仪式" = 3 } }] }
+risk = "要拆解祷词，就得先把它读完整"
 
 [[events.choices]]
-text = "索取高价赎水费，把干净水先卖给富户"
-facts = [{ "tags" = ["利用漏洞", "违约"], "cluster" = "索取高价赎水费，把干净水先卖给富户", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
-success = { "text" = "金钱堆满车厢，排在最后的人只好继续喝井水，怨恨随着病情扩散。", "effects" = [{ "faction_trust" = { "faction-sun" = -10 }, "stats" = { "现金" = 7200, "失控负荷" = 9, "沉溺" = 7, "人性" = -2 }, "heat" = 16 }] }
-check = { "main" = "交涉", "sub" = "身手", "difficulty" = 70 }
-failure = { "text" = "暴怒的人群推翻水车，你被踩伤，教会在撒满钱币的泥里找到你。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8, "沉溺" = 5 }, "faction_trust" = { "faction-sun" = -5 }, "heat" = 24 }] }
-risk = "排队的人越来越多，有人捏紧了石块"
+text = "处理病人的异常伤口并组织隔离"
+facts = [{ "tags" = ["治疗", "守护"], "cluster" = "井底的第二层字", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你辨出伤口中的灵性牵连，阻止病人在恍惚中继续献血。患者得救，井底布置仍需教会封锁清理。", "effects" = [{ "contribution" = { "faction-sun" = 85 }, "faction_trust" = { "faction-sun" = 8 } }, { "stats" = { "疲劳" = 8 } }] }
+requires = { "abilities_any" = ["母亲：医师"] }
+cost = { "spirituality" = 6 }
+check = { "main" = "学识", "sub" = "体魄", "difficulty" = 90 }
+failure = { "text" = "你剪断伤口里的灵性牵连，病人却在你手下同时抽搐，黑水溅进你的伤口。几户门后的念诵声更齐了。", "effects" = [{ "stats" = { "生命" = -32, "失控负荷" = 12 }, "pollution" = { "井水仪式" = 3 } }] }
+risk = "伤口里的牵连连着井，也连着下一个病人"
 
+# 依据：永恒烈阳教会的净化、公证与因蒂斯活动；科尔杜灾后日期沿用原条件。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-sun-duty"
 title = "光照到的地方"
-text = "教士请你承担更广的净化与守护。旁边的保管者拿着太阳途径的目录，等待你说明要申请的配方或材料。"
+text = "教士铺开数处待净化地点的案卷，每份都有不同颜色的污染边界。你能承担多大范围，要由位格与既往履约决定。庭院尽头的房间已清理妥当，保管者愿核对你的晋升准备，避免把净化任务的报酬误当成任命。"
 category = "关系"
 locations = ["trier"]
-condition = { "faction" = "faction-sun", "faction_rank_min" = 1, "flags_none" = ["势务：sun：敌对"] }
+condition = { "faction" = "faction-sun", "faction_rank_min" = 1, "flags_none" = ["势务：sun：敌对"], "any_of" = [{ "faction" = "faction-sun", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_none" = ["势务：sun：履职2"] }, { "faction" = "faction-sun", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_none" = ["势务：sun：履职3"], "sequence_at_most" = 4 }, { "faction" = "faction-sun", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_none" = ["势务：sun：履职4"], "sequence_at_most" = 2 }, { "faction" = "faction-sun", "faction_rank_min" = 1, "faction_trust_min" = 20 }] }
 weight = 18
 cooldown_days = 14
 max_times = 0
 
 [[events.choices]]
 text = "带队完成一处受染住屋的净化协作"
-facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "带队完成一处受染住屋的净化协作", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "光照到的地方", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
 cost = { "spirituality" = 6 }
 requires = { "faction" = "faction-sun", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_none" = ["势务：sun：履职2"] }
-success = { "text" = "居民安全撤出，你带队把净化物资送到核心，教士认可你的带班能力。", "effects" = [{ "contribution" = { "faction-sun" = 30 }, "faction_trust" = { "faction-sun" = 10 }, "stats" = { "现金" = 1200 }, "credentials" = ["履职：sun：关系等级二"], "set_flags" = ["势务：sun：履职2"] }] }
+success = { "text" = "居民安全撤出，你带队把净化物资送到核心，教士认可你的带班能力。", "effects" = [{ "contribution" = { "faction-sun" = 30 }, "faction_trust" = { "faction-sun" = 10 }, "credentials" = ["履职：sun：关系等级二"], "set_flags" = ["势务：sun：履职2"] }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
 failure = { "text" = "受染者冲破隔离，你在护送时受伤，污染顺着人群扩散。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-sun" = -5 } }] }
 risk = "受染者在隔离线后不停拍打木板"
 
 [[events.choices]]
 text = "以圣者身份主持地区净化行动"
-facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以圣者身份主持地区净化行动", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "光照到的地方", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
 cost = { "spirituality" = 15 }
 requires = { "faction" = "faction-sun", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_none" = ["势务：sun：履职3"], "sequence_at_most" = 4 }
-success = { "text" = "你统合几支队伍追到污染源头，地区的祈祷重新有了安定的声音。", "effects" = [{ "contribution" = { "faction-sun" = 100 }, "faction_trust" = { "faction-sun" = 10 }, "stats" = { "现金" = 4800 }, "credentials" = ["履职：sun：关系等级三"], "set_flags" = ["势务：sun：履职3"] }] }
+success = { "text" = "你统合几支队伍追到污染源头，地区的祈祷重新有了安定的声音。", "effects" = [{ "contribution" = { "faction-sun" = 100 }, "faction_trust" = { "faction-sun" = 10 }, "credentials" = ["履职：sun：关系等级三"], "set_flags" = ["势务：sun：履职3"] }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 85 }
 failure = { "text" = "污染源反扑，参与者死伤，你靠残余灵性才保住撤离。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 12 }, "faction_trust" = { "faction-sun" = -5 } }] }
 risk = "污染源周边的祈祷声忽高忽低，像在回应别的东西"
 
 [[events.choices]]
 text = "以天使身份协调多地的污秽驱除"
-facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以天使身份协调多地的污秽驱除", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "光照到的地方", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
 cost = { "spirituality" = 25 }
 requires = { "faction" = "faction-sun", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_none" = ["势务：sun：履职4"], "sequence_at_most" = 2 }
-success = { "text" = "你将各地受染线索接成完整行动，教会愿与你共同议定高危事务。", "effects" = [{ "contribution" = { "faction-sun" = 300 }, "faction_trust" = { "faction-sun" = 10 }, "stats" = { "现金" = 12000 }, "credentials" = ["履职：sun：关系等级四"], "set_flags" = ["势务：sun：履职4"] }] }
+success = { "text" = "你将各地受染线索接成完整行动，教会愿与你共同议定高危事务。", "effects" = [{ "contribution" = { "faction-sun" = 300 }, "faction_trust" = { "faction-sun" = 10 }, "credentials" = ["履职：sun：关系等级四"], "set_flags" = ["势务：sun：履职4"] }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 105 }
 failure = { "text" = "敌方高位力量反击，你承受侵蚀退回，几处接应同时中断。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 20 }, "faction_trust" = { "faction-sun" = -5 } }] }
 risk = "几处受染地点同时传来异常的光"
 
 [[events.choices]]
-text = "向保管者询问歌颂者配方与主材"
-facts = [{ "tags" = ["协商"], "cluster" = "向保管者询问歌颂者配方与主材", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "保管者将歌颂者的资料放在阳光下，另取出材料清单；你看见后面还列着更深一层的传承。", "effects" = [{ "knowledge" = { "sun-9" = "已知" }, "clues" = ["保管者将歌颂者的资料放在阳光下，另取出材料清单；你看见后面还列着更深一层的传承。"], "stats" = { "疲劳" = 3 } }] }
-risk = ""
+text = "交出净化记录，以贡献预约仪式房间"
+facts = [{ "tags" = ["协商", "确认自我"], "cluster" = "光照到的地方", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "保管者核对你的状态，从贡献簿划去一笔，安排一处经过检查的封闭房间。所需配方与材料另依当前序列申请。", "effects" = [{ "credentials" = ["安全仪式场所"], "contribution" = { "faction-sun" = -20 }, "stats" = { "疲劳" = 4 } }] }
+requires = { "faction" = "faction-sun", "faction_rank_min" = 1, "faction_trust_min" = 20 }
+cost = { "cash" = 240 }
 
+# 依据：永恒烈阳教会的净化、公证与因蒂斯活动；科尔杜灾后日期沿用原条件。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-sun-betrayal"
 title = "净化前的交易"
-text = "极光会来客以百镑买下一次净化的地点与时刻。那里还有等待救治的人，来客却只谈如何让仪式继续。"
+text = "一名仍在替极光会输送祭品的旧物商，拿出被诅咒者的藏身线索，要求你推迟一次净化。教会要处理的正是那批仪式媒介，商人却说只需多留一夜。救人的地址与延续献祭的时间被放在同一张纸上，等你签字。"
 category = "关系"
 locations = ["trier"]
 condition = { "faction" = "faction-sun", "faction_rank_min" = 1, "flags_none" = ["势务：sun：敌对"], "faction_trust_min" = 20 }
@@ -294,31 +332,37 @@ cooldown_days = 90
 max_times = 0
 
 [[events.choices]]
-text = "交出净化安排换取现钱"
-facts = [{ "tags" = ["揭露", "违约"], "cluster" = "交出净化安排换取现钱", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "买主带钱换走地点，教会的行动遭到袭击，你的名字进入追查。", "effects" = [{ "faction_trust" = { "faction-sun" = -40, "faction-aurora" = 10 }, "heat" = 30, "set_flags" = ["势务：sun：敌对"], "stats" = { "现金" = 24000, "失控负荷" = 10, "沉溺" = 8, "人性" = -5 } }] }
-risk = "来客只问时刻，从不问病人"
+text = "泄露净化安排，换取被藏者的地址"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "净化前的交易", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你获得藏身地址，对方趁空当搬走仪式媒介。教会发现净化目标被转移，停止向你开放合作。", "effects" = [{ "set_flags" = ["势务：sun：敌对"], "faction_trust" = { "faction-sun" = -40, "faction-aurora" = 10 }, "heat" = 24, "clues" = ["被诅咒者藏于旧货商租用的内院，仍须搜证"], "stats" = { "人性" = -3, "失控负荷" = 8 } }] }
+risk = "推迟的那一夜，祭品会多运走一批"
 
 [[events.choices]]
-text = "假意赴约，将买主引向教士"
-facts = [{ "tags" = ["布置陷阱", "保守秘密"], "cluster" = "假意赴约，将买主引向教士", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "教士在交易中控制住来客，净化队避开了伏击。", "effects" = [{ "contribution" = { "faction-sun" = 30 }, "faction_trust" = { "faction-sun" = 10 }, "stats" = { "现金" = 1200 } }] }
-check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 65 }
-failure = { "text" = "来客的袭击打断包围，你负伤退到教堂门外。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-sun" = -5 }, "heat" = 15 }] }
-risk = "来客带了两名沉默的随从"
+text = "把交换纸封入案卷，安排净化队追踪"
+facts = [{ "tags" = ["谋划", "保守秘密"], "cluster" = "净化前的交易", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "纸上的交接记号指向运送媒介的车辆，净化队提前截住。你保住任务，也为寻找被藏者添了可核对的路线。", "effects" = [{ "contribution" = { "faction-sun" = 30 }, "faction_trust" = { "faction-sun" = 10 }, "clues" = ["运送媒介的马车每晚绕经旧市集后门"] }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 65 }
+failure = { "text" = "旧物商从提前熄灭的烛台看出埋伏，掷出一只受染铜盒。你挡下时被灼伤，对方趁乱烧掉便笺，记住了你的脸。", "effects" = [{ "heat" = 12, "stats" = { "生命" = -20, "失控负荷" = 8 } }] }
+risk = "旧物商的随身箱里装着尚未净化的媒介"
 
 [[events.choices]]
-text = "出售空屋地址，保留真正净化地点"
-facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "出售空屋地址，保留真正净化地点", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "订金落袋，买主走向空屋，教会暂时得到准备的时间。", "effects" = [{ "stats" = { "现金" = 7200, "失控负荷" = 5 }, "heat" = 10 }] }
+text = "许下一个假推迟时刻，先拿到藏身地址"
+facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "净化前的交易", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "旧物商照假时刻搬运媒介，净化队正好堵在门口。你拿到藏身地址，对方把这笔账记在你身上。", "effects" = [{ "clues" = ["被诅咒者藏在旧市集的地窖里"], "heat" = 10, "stats" = { "失控负荷" = 5 }, "faction_trust" = { "faction-aurora" = -15 } }] }
 check = { "main" = "交涉", "sub" = "学识", "difficulty" = 70 }
-failure = { "text" = "买主找到真正的病人核实，教会也发现你做了私下交易。", "effects" = [{ "faction_trust" = { "faction-sun" = -40, "faction-aurora" = -20 }, "heat" = 30, "set_flags" = ["势务：sun：敌对"], "stats" = { "生命" = -20, "失控负荷" = 10 } }] }
-risk = "来客说他会派人先去看一眼"
+failure = { "text" = "旧物商提前一晚派人确认，发现净化并未推迟。教士也查出你签过那张纸，两边都在找你。", "effects" = [{ "set_flags" = ["势务：sun：敌对"], "faction_trust" = { "faction-sun" = -40, "faction-aurora" = -20 }, "heat" = 30, "stats" = { "生命" = -20, "失控负荷" = 10 } }] }
+risk = "旧物商会在净化前一晚派人确认"
 
+[[events.choices]]
+text = "在教士面前拒绝推迟净化"
+facts = [{ "tags" = ["保守秘密", "克制欲望"], "cluster" = "净化前的交易", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "商人带着未兑现的诱饵退去，净化按原定安排进行。你没有得到地址，受染媒介也没有多留一夜。", "effects" = [{ "faction_trust" = { "faction-sun" = 3 } }] }
+
+# 依据：永恒烈阳教会的净化、公证与因蒂斯活动；科尔杜灾后日期沿用原条件。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-sun-departure"
 title = "离开晨祷的座位"
-text = "退出教会后，执事请你交回净化事务的借物并说明经手契约。朝阳照进庭院，家属们仍在等候解释。"
+text = "你退出教会后，执事把仍由你见证过的契约摆在庭院里。借用器具已清点，最后一份契约上的签名却会在日光下淡去。家属要知道是谁改过条款，教士则要确认你是否将净化后的纸页换成了仍受污染的副本。"
 category = "关系"
 locations = ["trier"]
 condition = { "flags_all" = ["势务：sun：已核验"], "flags_none" = ["势务：sun：离开善后"], "none_of" = [{ "faction" = "faction-sun", "faction_rank_min" = 1 }] }
@@ -327,26 +371,27 @@ cooldown_days = 7
 max_times = 0
 
 [[events.choices]]
-text = "向执事与家属说清经手经过"
-facts = [{ "tags" = ["履约", "协商"], "cluster" = "向执事与家属说清经手经过", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "核对见证记录，把受染副本单独封存"
 cost = { "cash" = 120 }
-success = { "text" = "借物与争议交接完毕，你离开庭院，以自己的名义继续谋生。", "effects" = [{ "set_flags" = ["势务：sun：离开善后"], "clear_flags" = ["势务：sun：已引荐", "势务：sun：已核验"], "faction_trust" = { "faction-sun" = -5 } }] }
+facts = [{ "tags" = ["履约", "保守秘密"], "cluster" = "离开晨祷的座位", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你提供可独立核对的签认次序，执事收回器具并封好副本。你离开晨祷庭院，契约责任仍有清楚的归属。", "effects" = [{ "set_flags" = ["势务：sun：离开善后"], "clear_flags" = ["势务：sun：已引荐", "势务：sun：已核验", "势务：sun：已接洽"], "faction_trust" = { "faction-sun" = -5 }, "stats" = { "疲劳" = 6 } }] }
 check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
-failure = { "text" = "被隐瞒的契约争议浮出，家属激动推搡，你受伤离开后仍被追问。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 3 }, "set_flags" = ["势务：sun：敌对"], "heat" = 5 }] }
-risk = "家属手里攥着那份经你手的契约"
+failure = { "text" = "签认次序里有一处你记错了，家属当场指你改过条款，推搡中你撞上石阶。执事封存契约，转而追查你。", "effects" = [{ "set_flags" = ["势务：sun：离开善后", "势务：sun：敌对"], "stats" = { "生命" = -8, "失控负荷" = 3 }, "heat" = 5 }] }
+risk = "淡去的签名里，有一个是你见证过的"
 
 [[events.choices]]
-text = "不赴约，换住处避开教堂"
-facts = [{ "tags" = ["伪装", "违约"], "cluster" = "不赴约，换住处避开教堂", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你翻墙离开旧院时负伤，未结争议转成教会的追查。", "effects" = [{ "set_flags" = ["势务：sun：离开善后", "势务：sun：敌对"], "clear_flags" = ["势务：sun：已引荐", "势务：sun：已核验"], "stats" = { "生命" = -12 }, "heat" = 15, "faction_trust" = { "faction-sun" = -20 } }] }
+text = "私藏有价值的契约，拒绝完成副本交接"
+facts = [{ "tags" = ["违约", "保守秘密"], "cluster" = "离开晨祷的座位", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把纸页带离院子，家属的争议失去关键见证。教会记录缺失条目，以未交还受染证物为由继续追索。", "effects" = [{ "set_flags" = ["势务：sun：离开善后", "势务：sun：敌对"], "clear_flags" = ["势务：sun：已引荐", "势务：sun：已核验", "势务：sun：已接洽"], "faction_trust" = { "faction-sun" = -20 }, "heat" = 12 }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
-failure = { "text" = "教会在新住处找到你，争执升级，你带着重伤逃离。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 10 }, "set_flags" = ["势务：sun：敌对"], "heat" = 20 }] }
-risk = "教堂的侍从已经在打听你的新住址"
+failure = { "text" = "纸页在日光下发烫，守门的教士一眼看穿你的衣襟。你翻墙逃出庭院，摔断了两根手指，契约落回执事手里。", "effects" = [{ "set_flags" = ["势务：sun：离开善后", "势务：sun：敌对"], "clear_flags" = ["势务：sun：已引荐", "势务：sun：已核验", "势务：sun：已接洽"], "faction_trust" = { "faction-sun" = -20 }, "stats" = { "生命" = -35, "失控负荷" = 10 }, "heat" = 20 }] }
+risk = "受染纸页在日光下会发烫，藏不住多久"
 
+# 依据：永恒烈阳教会的净化、公证与因蒂斯活动；科尔杜灾后日期沿用原条件。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-sun-pursuit"
 title = "庭院里的光"
-text = "教会非凡者堵住街口，封存器具在日光下发出令人不安的亮色。他们带来了被你泄露的契约与受害者证词。"
+text = "街口的日光被封存器具折成一片耀眼庭院，教会调查者要求你走进光中核对契约。你携带的受染纸页正在发热，藏匿的借口变得越来越少。教士手里的证词有可查的签认次序，贸然反击只会增加另一桩事实。"
 category = "危险"
 locations = ["trier"]
 condition = { "flags_all" = ["势务：sun：敌对"] }
@@ -355,36 +400,47 @@ cooldown_days = 7
 max_times = 0
 
 [[events.choices]]
-text = "接受看守，拿出可追查的赔偿与证据"
-facts = [{ "tags" = ["协商", "执行规则"], "cluster" = "接受看守，拿出可追查的赔偿与证据", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "交出受染契约，接受公开核对与净化"
+facts = [{ "tags" = ["协商", "履约"], "cluster" = "庭院里的光", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "签认次序厘清了泄露范围，你交出剩余媒介并赔付受害家属，教士停止这轮追索。日光没有替你抹去旧案。", "effects" = [{ "clear_flags" = ["势务：sun：敌对"], "faction_trust" = { "faction-sun" = 10 }, "heat" = -8, "stats" = { "失控负荷" = -5, "疲劳" = 16, "生命" = -8 } }] }
 cost = { "cash" = 2400 }
-success = { "text" = "你受完盘问与看守，教会确认追回的线索有用，暂停了这次追索。", "effects" = [{ "clear_flags" = ["势务：sun：敌对"], "faction_trust" = { "faction-sun" = 10 }, "heat" = -10, "stats" = { "疲劳" = 20, "生命" = -8 } }] }
-check = { "main" = "交涉", "sub" = "意志", "difficulty" = 50 }
-failure = { "text" = "你交出的说法对不上证词，光中的攻击让你受伤，追究继续。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 12 }, "heat" = 15 }] }
-risk = "封存器具在日光下发出刺目的亮色"
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "证言与封存灰烬的来历互相抵触，光中的净化落在你身上，皮肤起泡。你退出庭院，足迹仍在向调查者交代方向。", "effects" = [{ "heat" = 12, "stats" = { "生命" = -25, "失控负荷" = 12 } }] }
+risk = "教士手里有你签过的每一页"
 
 [[events.choices]]
-text = "从背光小巷绕行，负伤摆脱近处追兵"
-facts = [{ "tags" = ["伪装", "探索"], "cluster" = "从背光小巷绕行，负伤摆脱近处追兵", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你躲过街口，擦伤与灵性透支迫使你停在暗处喘息。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10 }, "heat" = 8 }] }
+text = "见证交回证物与停止围堵的双方约定"
+facts = [{ "tags" = ["立约", "验证"], "cluster" = "庭院里的光", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把交付范围、赔付与停止围堵的承诺同时列明，双方接受后完成见证。追索暂停，原案责任仍留下清楚记录。", "effects" = [{ "clear_flags" = ["势务：sun：敌对"], "faction_trust" = { "faction-sun" = 8 }, "heat" = -3, "stats" = { "疲劳" = 14 } }] }
+requires = { "abilities_any" = ["太阳能力：契约见证"] }
+cost = { "spirituality" = 5, "cash" = 2400 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 60 }
+failure = { "text" = "调查者拒绝在你拟的约定上落名，契约之光在你掌心熄灭，反噬烧穿了手套。围堵没有松动。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 12 }, "heat" = 6 }] }
+risk = "约定须双方认可，调查者未必愿意落名"
+
+[[events.choices]]
+text = "钻进背光小巷，带伤甩开近处追兵"
+facts = [{ "tags" = ["探索", "承受痛苦"], "cluster" = "庭院里的光", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你沿着屋檐的阴影绕出三条街，擦伤与灵性透支迫使你停在地窖口喘息。光还停在原来的庭院里。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10 }, "heat" = 8 }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
-failure = { "text" = "巷口也被封住，你在冲突中重伤，更多目击者记下了你。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 15 }, "heat" = 20 }] }
-risk = "背光小巷尽头也有人影晃动"
+failure = { "text" = "巷口早有人举着镜面反光，日光一折便照透你的去路。你在冲突中重伤，更多目击者记下了你。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 15 }, "heat" = 20 }] }
+risk = "正午前后，特里尔的背光处很少"
 
 [[events.choices]]
-text = "冲破净化者的围堵"
-facts = [{ "tags" = ["狩猎", "承受痛苦"], "cluster" = "冲破净化者的围堵", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "冲破净化者的围堵，承担致命反击"
+facts = [{ "tags" = ["狩猎", "承受痛苦"], "cluster" = "庭院里的光", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
 cost = { "spirituality" = 15 }
-success = { "text" = "你带着灼痛杀出缺口，当前队伍被击退，官方追捕却更紧。", "effects" = [{ "clear_flags" = ["势务：sun：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
+success = { "text" = "你带着灼痛杀出光圈缺口，这支调查队被击退。教会改由更高位的人接手，特里尔的搜捕更紧了。", "effects" = [{ "clear_flags" = ["势务：sun：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
 check = { "main" = "意志", "sub" = "身手", "difficulty" = 90 }
-failure = { "text" = "你没能承受近距离的非凡反击，倒在照进巷口的光里。", "effects" = [{ "death" = "你没能承受近距离的非凡反击，倒在照进巷口的光里。" }] }
-risk = "围堵的净化者手中的光足以灼穿血肉；输了便倒在这里"
+failure = { "text" = "近距离的圣光贯穿你的防护，你倒在照进巷口的光里，再没有站起来。", "effects" = [{ "death" = "反击净化者时被杀", "ending" = "ending-killed" }] }
+risk = "围堵者手握净化之光，输了便死在庭院里"
 lethal = true
 
+# 依据：永恒烈阳教会的净化、公证与因蒂斯活动；科尔杜灾后日期沿用原条件。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-sun-protection"
 title = "教堂内的长椅"
-text = "追查者在街口等候，执事请你进教堂。你曾帮助过的人留出长椅，教士愿为你处理今夜的伤与恐惧。"
+text = "教堂给你留出受检查的内院，执事请你先交出会与追踪产生联系的物品。院外有人打听你净化过的旧物，门内的家属却愿作证说明当日经过。你可以接受伤势处理，也能将这些真实证词整理成一份可交付的说明。"
 category = "危险"
 locations = ["trier"]
 condition = { "faction" = "faction-sun", "faction_rank_min" = 1, "flags_none" = ["势务：sun：敌对"], "faction_trust_min" = 40, "none_of" = [{ "heat_max" = 24 }] }
@@ -393,24 +449,24 @@ cooldown_days = 30
 max_times = 0
 
 [[events.choices]]
-text = "承担食宿与照料费用，在堂内休整"
-facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "承担食宿与照料费用，在堂内休整", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "交出追踪媒介，在隔离院内处理伤势"
+facts = [{ "tags" = ["守护", "确认自我"], "cluster" = "教堂内的长椅", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你付清食宿与照料，教士把受染物另行封存，安排你在院内休整。外街失去媒介指向，旧案件仍需独立说明。", "effects" = [{ "stats" = { "生命" = 10, "疲劳" = -6, "失控负荷" = -5 }, "heat" = -5 }] }
 cost = { "cash" = 120 }
-success = { "text" = "窗上的光渐渐变暗，你的伤口被包好，追踪者暂时失去近处的线索。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = -5 }, "heat" = -5 }] }
-risk = ""
 
 [[events.choices]]
-text = "协助教士诱出街口的追踪者"
-facts = [{ "tags" = ["守护", "布置陷阱"], "cluster" = "协助教士诱出街口的追踪者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你们抓到持有真实线索的盯梢者，教堂守住了这次庇护。", "effects" = [{ "contribution" = { "faction-sun" = 30 }, "faction_trust" = { "faction-sun" = 10 }, "stats" = { "现金" = 720, "灵性" = -8 } }] }
-check = { "main" = "察觉", "sub" = "意志", "difficulty" = 65 }
-failure = { "text" = "追踪者发动袭击，你负伤退回，更多目光投向教堂。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-sun" = -5 }, "heat" = 10 }] }
-risk = "街口的追踪者带着能看穿伪装的同伴"
+text = "请在场家属各自记录净化当日的经过"
+facts = [{ "tags" = ["调查", "守护"], "cluster" = "教堂内的长椅", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "独立证词排除了被拼接的传闻，执事将其封入案卷。你获得可复核的澄清依据，教堂不用为未知事实担保。", "effects" = [{ "contribution" = { "faction-sun" = 20 }, "faction_trust" = { "faction-sun" = 5 }, "heat" = -8, "clues" = ["打听旧物的人拿着一份伪造的净化清单"] }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 65 }
+failure = { "text" = "一名“家属”在落笔时掏出了刀，对方是追踪者混进来的人。你挡下这一刀，伤口很深，院内庇护的消息也传了出去。", "effects" = [{ "heat" = 8, "stats" = { "生命" = -20, "失控负荷" = 6 } }] }
+risk = "院里的家属并非都认识彼此"
 
+# 依据：永恒烈阳教会的净化、公证与因蒂斯活动；科尔杜灾后日期沿用原条件。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-sun-cordu-after"
 title = "科尔杜的灰土"
-text = "科尔杜在灾变后只余废墟。教会人员在遗址边寻找遗留证据，脚下的灰土里偶尔露出生活器物，远处已经有人偷偷挖掘。"
+text = "科尔杜毁灭后，教会在灰土边缘寻找遗留证据。你参与外围调查，发现偷挖者带走的器物在袋里互相敲击，节奏却与废墟深处传来的声音相合。遗址没有恢复，任何把残留带往有人居住之处的交易，都在制造新的接触风险。"
 category = "危险"
 locations = ["cordu"]
 condition = { "faction" = "faction-sun", "faction_rank_min" = 1, "flags_none" = ["势务：sun：敌对"], "date_from" = "1358-04-09" }
@@ -420,7 +476,7 @@ max_times = 0
 
 [[events.choices]]
 text = "与调查者检查遗址边缘，阻止偷挖者带走残留"
-facts = [{ "tags" = ["调查", "守护"], "cluster" = "与调查者检查遗址边缘，阻止偷挖者带走残留", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+facts = [{ "tags" = ["调查", "守护"], "cluster" = "科尔杜的灰土", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
 cost = { "cash" = 72 }
 success = { "text" = "你们追回被挖走的器物，沿现场痕迹补上灾后调查的一处缺口。", "effects" = [{ "contribution" = { "faction-sun" = 30 }, "faction_trust" = { "faction-sun" = 10 }, "stats" = { "现金" = 960 } }] }
 check = { "main" = "察觉", "sub" = "学识", "difficulty" = 65 }
@@ -428,16 +484,21 @@ failure = { "text" = "灰土下突然传来异响，你受伤跌出探查范围�
 risk = "灰土下面时有闷响"
 
 [[events.choices]]
-text = "跟入偷挖者打开的残墙，抢救被困的人"
-facts = [{ "tags" = ["探索", "救援"], "cluster" = "跟入偷挖者打开的残墙，抢救被困的人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "spirituality" = 12 }
-success = { "text" = "你把被压住的人拖回调查者身边，他说出偷偷收购遗物的买家。", "effects" = [{ "contribution" = { "faction-sun" = 30 }, "faction_trust" = { "faction-sun" = 10 }, "stats" = { "现金" = 2400 } }] }
-check = { "main" = "意志", "sub" = "身手", "difficulty" = 80 }
-failure = { "text" = "残墙坍塌，污染与石块一起压来，你重伤爬回地面。", "effects" = [{ "stats" = { "生命" = -45, "灵性" = -15, "失控负荷" = 20 }, "pollution" = { "科尔杜灾变残留" = 8 } }] }
-risk = "残墙歪斜，墙缝里渗出冰冷的潮气"
+text = "鉴定被偷挖器物并隔离仍有联系的残留"
+facts = [{ "tags" = ["鉴定", "守护"], "cluster" = "科尔杜的灰土", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你辨明器物仍与遗址存在异常联系，逐件封存，追回的残留没有流入城镇。调查得到了完整的接触记录。", "effects" = [{ "contribution" = { "faction-sun" = 32 }, "faction_trust" = { "faction-sun" = 6 }, "clues" = ["偷挖者把器物卖给特里尔一名匿名收藏者"] }, { "stats" = { "疲劳" = 6 } }] }
+requires = { "abilities_any" = ["非凡物品鉴定"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 80 }
+failure = { "text" = "你握住器物细看时，它的敲击换成了你的心跳。你扔开它已迟了，灰土的寒意顺着掌纹爬到肘弯。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 14 }, "pollution" = { "科尔杜灾变残留" = 5 } }] }
+risk = "鉴定须亲手触碰，器物仍在应和废墟"
 
 [[events.choices]]
-text = "私卖从灰土里挖出的器物，隐瞒买家"
-facts = [{ "tags" = ["窃取", "违约"], "cluster" = "私卖从灰土里挖出的器物，隐瞒买家", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "买家付出高价，器物把灾后的危险带向别处，教会也从缺失的证据追问你。", "effects" = [{ "stats" = { "现金" = 4800, "失控负荷" = 10, "沉溺" = 5, "人性" = -3 }, "faction_trust" = { "faction-sun" = -20 }, "heat" = 25 }] }
-risk = "买家不问器物来历，只问能挖出多少"
+text = "观察器物敲击与灰土残留之间的对应"
+facts = [{ "tags" = ["窥秘", "记录"], "cluster" = "科尔杜的灰土", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你记录出同步的灵性痕迹，调查者据此确定外围隔离范围。窥视带来反噬，你没有借此深入灾变核心。", "effects" = [{ "contribution" = { "faction-sun" = 34 }, "faction_trust" = { "faction-sun" = 5 }, "clues" = ["器物的敲击与废墟深处同一处地下空间应和"] }, { "pollution" = { "窥秘反噬" = 3 }, "stats" = { "失控负荷" = 10 } }] }
+requires = { "abilities_any" = ["窥秘之眼"] }
+cost = { "spirituality" = 5 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+failure = { "text" = "你顺着敲击望得太深，废墟深处有东西回望过来。你双眼流血跌坐灰中，耳边的节奏一整天都不肯停。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 18 }, "pollution" = { "窥秘反噬" = 5 } }] }
+risk = "灾变核心不容窥看，看得越清楚越危险"
