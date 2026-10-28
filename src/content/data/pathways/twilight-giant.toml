@@ -1750,6 +1750,15 @@ text = "你抛下住客赶往那只邪物，却中了它的伏击。怨影仍留
 effects = [{ "stats" = { "生命" = -34, "失控负荷" = 260 }, "pollution" = { "出名邪物的反噬" = 7 }, "heat" = 10 }]
 facts = [{ "tags" = ["违约"], "cluster" = "黎明骑士：灯下的怨影", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["黎明骑士：背离1"] }]
 
+[[events.choices]]
+text = "点亮全屋灯火，逐间点名带住客下楼"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 64 }
+cost = {  }
+risk = "不展开晨曦，幻象会一路缠着队伍。"
+facts = [{ "tags" = ["指挥"], "cluster" = "黎明骑士：灯下的怨影", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["黎明骑士：真实实践"] }]
+success = { "text" = "你挨间敲门，逼每个人报出自己的名字再跟上。笑脸在灯下晃动，你走在最前，住客一个不少地到了街上。", "effects" = [{ "stats" = { "疲劳" = 18, "失控负荷" = 40 } }] }
+failure = { "text" = "第三间房里的人认定你是假的亲人，死死拖住门框。你硬把人扛出来时，怨影已在肩头留下冰冷的指痕。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 150 } }] }
+
 [[events]]
 id = "twilight-giant-6-p2"
 title = "错认的白光"
@@ -1801,6 +1810,15 @@ facts = [{ "tags" = ["欺骗"], "cluster" = "黎明骑士：错认的白光", "p
 text = "家属追问救援队的徽记，你答不上来。白光趁机攀上你的视线，怨魂借病人的眼睛记住了你。"
 effects = [{ "stats" = { "生命" = -22, "沉溺" = 5, "失控负荷" = 200 }, "heat" = 10, "pollution" = { "病房怨魂" = 5 } }]
 facts = [{ "tags" = ["欺骗"], "cluster" = "黎明骑士：错认的白光", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["黎明骑士：背离2"] }]
+
+[[events.choices]]
+text = "扯下窗帘遮住白光，指挥家属推床离窗"
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 65 }
+cost = {  }
+risk = "不揭开假光，怨魂仍藏在帘后窥看。"
+facts = [{ "tags" = ["指挥"], "cluster" = "黎明骑士：错认的白光", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["黎明骑士：真实实践"] }]
+success = { "text" = "你扯下窗帘压住白光，让家属一人一角推床。怨魂在布后挣动，你挡在窗前，直到最后一张床推出门外。", "effects" = [{ "stats" = { "疲劳" = 18, "失控负荷" = 50 } }] }
+failure = { "text" = "窗帘被白光烧出破洞，病人的眼睛又转向窗边。你扑过去按住床架，被怨魂拖着撞上窗棂。", "effects" = [{ "stats" = { "生命" = -26, "失控负荷" = 200 } }] }
 
 [[events]]
 id = "twilight-giant-6-p3"
@@ -1855,6 +1873,15 @@ text = "你追着功绩冲向敌首，护卫的反击把晨曦打碎。敌首逃
 effects = [{ "stats" = { "生命" = -42, "失控负荷" = 300 }, "heat" = 17, "faction_trust" = { "faction-combat" = -9 } }]
 facts = [{ "tags" = ["违约"], "cluster" = "黎明骑士：破晓前的冲锋", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["黎明骑士：背离1"] }]
 
+[[events.choices]]
+text = "不凝剑，举门板领伤员贴墙冲过枪线"
+check = { "main" = "身手", "sub" = "体魄", "difficulty" = 65 }
+cost = {  }
+risk = "没有晨曦兵装，只能用身体和门板挡枪火。"
+facts = [{ "tags" = ["指挥"], "cluster" = "黎明骑士：破晓前的冲锋", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["黎明骑士：真实实践"] }]
+success = { "text" = "你举着门板走在最前，喊着节拍让伤员贴墙跟进。子弹钉进木板，你的手臂发麻，队伍在天亮前冲过了封锁。", "effects" = [{ "stats" = { "生命" = -14, "疲劳" = 24 } }] }
+failure = { "text" = "门板在第二排枪火中裂开，你中弹跪倒，仍喊着让后面的人趴下。队伍被压回原处，伤员又少了一个。", "effects" = [{ "stats" = { "生命" = -38, "失控负荷" = 120 } }] }
+
 [[events]]
 id = "twilight-giant-5-p1"
 title = "驻剑的门槛"
@@ -1908,6 +1935,15 @@ text = "敌首把你引进交叉火力，徽记被人拖回暗处。你负伤退
 effects = [{ "stats" = { "生命" = -46, "失控负荷" = 340 }, "heat" = 18 }]
 facts = [{ "tags" = ["违约"], "cluster" = "守护者：驻剑的门槛", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["守护者：背离1"] }]
 
+[[events.choices]]
+text = "不立无形之墙，用身体堵住门槛守到车来"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 68 }
+cost = {  }
+risk = "没有驻剑之墙，每一击都直接落在身上。"
+facts = [{ "tags" = ["守护"], "cluster" = "守护者：驻剑的门槛", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["守护者：真实实践"] }]
+success = { "text" = "你只用身体卡住门口。追兵的刀一次次落在你身上，车队到时，门后的人一个个自己选了车厢。", "effects" = [{ "stats" = { "生命" = -22, "疲劳" = 24 } }] }
+failure = { "text" = "追兵从窗口绕了进来，你回身时肩背各挨一刀。车到时，屋里已有两人倒在地上。", "effects" = [{ "stats" = { "生命" = -42, "失控负荷" = 220 } }] }
+
 [[events]]
 id = "twilight-giant-5-p2"
 title = "可离开的庇护"
@@ -1959,6 +1995,15 @@ facts = [{ "tags" = ["欺骗"], "cluster" = "守护者：可离开的庇护", "p
 text = "一名住民在门外撞见早已撤走的追兵营地，你的说法当众破了。人们开始收拾行李，看你的目光只剩戒备。"
 effects = [{ "stats" = { "沉溺" = 6, "人性" = -2, "失控负荷" = 200 }, "heat" = 8 }]
 facts = [{ "tags" = ["欺骗"], "cluster" = "守护者：可离开的庇护", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["守护者：背离2"] }]
+
+[[events.choices]]
+text = "照实说出追兵人数，亲自断后护送愿走的人"
+check = { "main" = "体魄", "sub" = "身手", "difficulty" = 67 }
+cost = {  }
+risk = "不立墙，只凭剑和身体挡在队尾。"
+facts = [{ "tags" = ["守护", "确认自我"], "cluster" = "守护者：可离开的庇护", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["守护者：真实实践"] }]
+success = { "text" = "你把街角追兵的人数照实说出，再陪愿走的人走完最后一段。你没有立墙，只用剑和身体挡在队尾。", "effects" = [{ "stats" = { "生命" = -18, "疲劳" = 22 } }] }
+failure = { "text" = "追兵从侧巷扑出，你挡住一处，另一处的住民被砍伤。有人哭着退回屋里，雇主的人在门口等你认错。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 200 } }] }
 
 [[events]]
 id = "twilight-giant-5-p3"
@@ -2012,6 +2057,15 @@ text = "被赶出的人拼命扒住墙缘，怪物先撞进了这道缺口；你
 effects = [{ "stats" = { "生命" = -30, "沉溺" = 5, "人性" = -4, "失控负荷" = 260 }, "heat" = 18 }]
 facts = [{ "tags" = ["违约"], "cluster" = "守护者：墙后的名字", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["守护者：背离1"] }]
 
+[[events.choices]]
+text = "承认自己的偏爱，先背起最近的伤员"
+check = { "main" = "体魄", "sub" = "身手", "difficulty" = 67 }
+cost = {  }
+risk = "不立墙，只能一次护住一个人。"
+facts = [{ "tags" = ["守护", "确认自我"], "cluster" = "守护者：墙后的名字", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["守护者：真实实践"] }]
+success = { "text" = "你承认自己想先救熟人，却背起离你最近的那个陌生人。怪物的爪子落在你背上，你一步步把人送出街口。", "effects" = [{ "stats" = { "生命" = -24, "疲劳" = 22 } }] }
+failure = { "text" = "怪物撞开人群，你背着伤员摔倒在碎石上。恩人与富商都从你身边跑过，没有人回头。", "effects" = [{ "stats" = { "生命" = -44, "失控负荷" = 230 } }] }
+
 [[events]]
 id = "twilight-giant-4-p1"
 title = "药膏的颜色"
@@ -2063,6 +2117,15 @@ facts = [{ "tags" = ["欺骗"], "cluster" = "猎魔者：药膏的颜色", "posi
 text = "你刚宣布结案，井水便漫过石沿，水下的东西当众拖走一名村民。人们转而把绳子套向你。"
 effects = [{ "stats" = { "生命" = -30, "沉溺" = 5, "失控负荷" = 380 }, "heat" = 18 }]
 facts = [{ "tags" = ["欺骗"], "cluster" = "猎魔者：药膏的颜色", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["猎魔者：背离1"] }]
+
+[[events.choices]]
+text = "先松开独居者，亲自逐桶比对井水"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 73 }
+cost = {  }
+risk = "不调药膏，只靠比对辨出真正的污染源。"
+facts = [{ "tags" = ["鉴定"], "cluster" = "猎魔者：药膏的颜色", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["猎魔者：真实实践"] }]
+success = { "text" = "你让村民松开独居者，再一桶桶比对井水。污染只在入夜后浮上来，罪魁不是被捆的人，村民终于肯退开。", "effects" = [{ "stats" = { "疲劳" = 22, "失控负荷" = 50 }, "clues" = ["井水污染只在入夜后浮起，源头在井下水道。"] }] }
+failure = { "text" = "比对到第五桶，水下的东西拖住了吊绳。你被拽到井沿，手背沾上污水，村民仍不肯放人。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 260 } }] }
 
 [[events]]
 id = "twilight-giant-4-p2"
@@ -2117,6 +2180,15 @@ text = "你公开的杀意让邪物提前选好人质，它用幸存者挡住双
 effects = [{ "stats" = { "生命" = -49, "失控负荷" = 510 }, "pollution" = { "挑衅后邪物反噬" = 14 }, "heat" = 20 }]
 facts = [{ "tags" = ["挑衅"], "cluster" = "猎魔者：会模仿人的猎物", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["猎魔者：背离2"] }]
 
+[[events.choices]]
+text = "照常问伤，暗中以旧事盘问记下答错者"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 75 }
+cost = {  }
+risk = "不用猎魔技艺，问得越久越容易被它察觉。"
+facts = [{ "tags" = ["谋划"], "cluster" = "猎魔者：会模仿人的猎物", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["猎魔者：真实实践"] }]
+success = { "text" = "你照常问伤，顺带问些只有亲历者才知道的小事。有一人答得太准，你记下他的位置，等撤离时由同伴围住。", "effects" = [{ "stats" = { "疲劳" = 22 }, "clues" = ["幸存者中答得过分精准的那一人。"] }] }
+failure = { "text" = "盘问拖得太久，它察觉了你的意图，混在人群里扑向最近的孩子。你挡下一击，它又藏了回去。", "effects" = [{ "stats" = { "生命" = -34, "失控负荷" = 260 } }] }
+
 [[events]]
 id = "twilight-giant-4-p3"
 title = "剑上的残留"
@@ -2168,6 +2240,15 @@ facts = [{ "tags" = ["欺骗"], "cluster" = "猎魔者：剑上的残留", "posi
 text = "你刚揭开封印分装，潜伏的分体便顺着残留钻进握剑的手。买家扔下订金逃走，追查者循着异色找到了你。"
 effects = [{ "stats" = { "生命" = -34, "沉溺" = 6, "失控负荷" = 420 }, "heat" = 16, "pollution" = { "私藏神性残留" = 18 } }]
 facts = [{ "tags" = ["欺骗"], "cluster" = "猎魔者：剑上的残留", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["猎魔者：背离1"] }]
+
+[[events.choices]]
+text = "收剑入鞘，逐寸查验伤口与剑脊"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 74 }
+cost = {  }
+risk = "不调膏，只能靠查验找出藏着的分体。"
+facts = [{ "tags" = ["鉴定"], "cluster" = "猎魔者：剑上的残留", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["猎魔者：真实实践"] }]
+success = { "text" = "你把伤口与剑脊的残留逐寸比对。分体藏在剑格的缝里，你把它连同剑格一起封进铅盒，回绝了买家。", "effects" = [{ "stats" = { "疲劳" = 20, "失控负荷" = 60 } }] }
+failure = { "text" = "你查到剑格时，分体从缝里钻出咬住指尖。你甩开它，伤口的痒顺着手臂爬了上来。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 280 } }] }
 
 [[events]]
 id = "twilight-giant-3-p1"
@@ -2221,6 +2302,15 @@ text = "你刚让开通道，圣者便撕毁许诺，屏障从背后合拢。你
 effects = [{ "stats" = { "生命" = -46, "沉溺" = 6, "人性" = -3, "失控负荷" = 520 }, "heat" = 20 }]
 facts = [{ "tags" = ["违约"], "cluster" = "银骑士：银光中的通道", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["银骑士：背离1"] }]
 
+[[events.choices]]
+text = "不凝细剑，护着队伍沿屏障试出缝隙"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 83 }
+cost = {  }
+risk = "不借银光，火力全落在自己身上。"
+facts = [{ "tags" = ["履约"], "cluster" = "银骑士：银光中的通道", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["银骑士：真实实践"] }]
+success = { "text" = "你把队伍护在身后，沿屏障一段段试出缝隙。火力落在你的肩背上，队伍终于钻出了封锁。", "effects" = [{ "stats" = { "生命" = -30, "疲劳" = 30 } }] }
+failure = { "text" = "屏障在你试探时合拢，几名队员被隔在另一侧。你用身体撞开缺口，带出的人比带进来的少。", "effects" = [{ "stats" = { "生命" = -50, "失控负荷" = 480 } }] }
+
 [[events]]
 id = "twilight-giant-3-p2"
 title = "祝福与战功"
@@ -2272,6 +2362,15 @@ facts = [{ "tags" = ["欺骗"], "cluster" = "银骑士：祝福与战功", "posi
 text = "一名同伴当众念出自己的战绩，与你名下的记录逐条对不上。祝福迟迟不落，银光在你身上忽明忽暗。"
 effects = [{ "stats" = { "沉溺" = 6, "人性" = -3, "失控负荷" = 480 }, "faction_trust" = { "faction-combat" = -10 } }]
 facts = [{ "tags" = ["欺骗"], "cluster" = "银骑士：祝福与战功", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["银骑士：背离2"] }]
+
+[[events.choices]]
+text = "不披银甲，与同伴并排冲锋并亲记战绩"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 83 }
+cost = {  }
+risk = "没有银甲承击，冲锋的伤会更重。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "银骑士：祝福与战功", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["银骑士：真实实践"] }]
+success = { "text" = "你和同伴并排冲上城垛，每个人的出手你都看在眼里。战后你逐个报出名字，自己那一段只占其中一行。", "effects" = [{ "stats" = { "生命" = -26, "疲劳" = 30 } }] }
+failure = { "text" = "火力从城垛压下，你被击倒在半坡。同伴替你挡了一下，那一段战绩如实落在了他名下。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 450 } }] }
 
 [[events]]
 id = "twilight-giant-3-p3"
@@ -2326,6 +2425,15 @@ text = "邪物在你撤走时反悔，穿刺落进流动的银光，一部分水
 effects = [{ "stats" = { "生命" = -44, "沉溺" = 6, "人性" = -4, "失控负荷" = 560 }, "heat" = 18, "pollution" = { "邪物穿刺残留" = 10 } }]
 facts = [{ "tags" = ["违约"], "cluster" = "银骑士：水银里的伤痕", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["银骑士：背离1"] }]
 
+[[events.choices]]
+text = "不化水银，以肉身挡在伤员前硬接"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 82 }
+cost = {  }
+risk = "不化开身体，每一次穿刺都要实打实承受。"
+facts = [{ "tags" = ["履约"], "cluster" = "银骑士：水银里的伤痕", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["银骑士：真实实践"] }]
+success = { "text" = "你没有化开身体，只是站定在伤员前面。穿刺一次次贯穿你的手臂，伤员终于走完了那段路。", "effects" = [{ "stats" = { "生命" = -34, "疲劳" = 28 } }] }
+failure = { "text" = "第二次穿刺贯穿了你的腹部，你跪倒在伤员身前。邪物越过你，把最后一人拖走了。", "effects" = [{ "stats" = { "生命" = -56, "失控负荷" = 520 } }] }
+
 [[events]]
 id = "twilight-giant-2-p1"
 title = "暮色里的封印"
@@ -2378,6 +2486,15 @@ facts = [{ "tags" = ["欺骗"], "cluster" = "荣耀者：暮色里的封印", "p
 text = "共同救援者站上钟楼，当众念出各自的伤痕与名字。颂歌在半途哑了，城里开始流传你冒功的说法。"
 effects = [{ "stats" = { "沉溺" = 8, "人性" = -4, "失控负荷" = 800 }, "heat" = 20, "anchor_people" = -40 }]
 facts = [{ "tags" = ["欺骗"], "cluster" = "荣耀者：暮色里的封印", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["荣耀者：背离1"] }]
+
+[[events.choices]]
+text = "逐街疏散居民，每到一处报出同行者的名字"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 88 }
+cost = {  }
+risk = "不封住邪性，只能抢在衰败前撤人。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "荣耀者：暮色里的封印", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["荣耀者：真实实践"] }]
+success = { "text" = "你领着幸存者一条街一条街往外撤，每到一处都报出同行救援者的名字。颂歌里多了几个名字，也少了一个救主。", "effects" = [{ "stats" = { "疲劳" = 34, "失控负荷" = 200 } }] }
+failure = { "text" = "衰败比撤离更快，最后一条街的人没能出来。你站在暮色边缘，听见颂歌仍只唱你一个。", "effects" = [{ "stats" = { "生命" = -40, "人性" = -2, "失控负荷" = 600 } }] }
 
 [[events]]
 id = "twilight-giant-2-p2"
@@ -2432,6 +2549,15 @@ text = "你放任黄昏覆盖敌我所在的街区，对手却趁衰败逼近你
 effects = [{ "stats" = { "生命" = -85, "失控负荷" = 1200 }, "pollution" = { "滥用黄昏的反噬" = 25 }, "heat" = 35, "anchor_people" = -100 }]
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "荣耀者：无人鼓掌的防线", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["荣耀者：背离2"] }]
 
+[[events.choices]]
+text = "不动黄昏，以自身守住防线到撤离结束"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 89 }
+cost = {  }
+risk = "不使敌人衰老，它会一次次站起来。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "荣耀者：无人鼓掌的防线", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["荣耀者：真实实践"] }]
+success = { "text" = "你只凭身躯挡在防线最前，与敌人硬拼到撤离信号响起。没人喊你的名字，你知道这一战是谁打的。", "effects" = [{ "stats" = { "生命" = -50, "疲劳" = 36 } }] }
+failure = { "text" = "敌人倒下又站起，你被一次次击退。撤离信号响起时，防线后少了一批人。", "effects" = [{ "stats" = { "生命" = -75, "失控负荷" = 700 } }] }
+
 [[events]]
 id = "twilight-giant-2-p3"
 title = "荣耀后的废墟"
@@ -2458,16 +2584,16 @@ effects = [{ "stats" = { "生命" = -68, "失控负荷" = 800 }, "pollution" = {
 facts = [{ "tags" = ["履行神职", "确认自我"], "cluster" = "荣耀者：荣耀后的废墟", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["荣耀者：真实实践"] }]
 
 [[events.choices]]
-text = "安排迁离并承担费用，亲自护送活人再让危险残骸终结"
-risk = "迁离费用先付，封存破裂时仍要用自身承担高位冲击。"
-cost = { "cash" = 12000, "spirituality" = 52 }
-check = { "main" = "意志", "sub" = "体魄", "difficulty" = 74 }
+text = "以自身担保调来清理者迁离活人，再让残骸终结"
+risk = "以亲身担保与伤势换取迁离时间，封存破裂时仍要用自身承担高位冲击。"
+cost = { "cash" = 300, "spirituality" = 52, "life" = 18 }
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 78 }
 [events.choices.success]
 text = "你先让幸存者离开废墟，随后以巨剑终结盘踞的力量。记住自己造成的损失之后，你仍能接受人们对真实救援的感谢。"
-effects = [{ "stats" = { "人性" = 3, "疲劳" = 37 }, "anchor_people" = 90 }]
+effects = [{ "stats" = { "人性" = 3, "疲劳" = 44 }, "anchor_people" = 90 }]
 facts = [{ "tags" = ["履行神职", "确认自我"], "cluster" = "荣耀者：荣耀后的废墟", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["荣耀者：真实实践"] }]
 [events.choices.failure]
-text = "最后一批迁离者还在路上，封存处便裂开了；你以身挡住扩散，重伤与巨额支出同时压在身上，迁离也没能全部完成。"
+text = "最后一批迁离者还在路上，封存处便裂开了；你以身挡住扩散，重伤与担保的责任同时压在身上，迁离也没能全部完成。"
 effects = [{ "stats" = { "生命" = -74, "失控负荷" = 940 }, "heat" = 14 }]
 facts = [{ "tags" = ["履行神职", "确认自我"], "cluster" = "荣耀者：荣耀后的废墟", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["荣耀者：真实实践"] }]
 
@@ -2483,6 +2609,15 @@ facts = [{ "tags" = ["欺骗"], "cluster" = "荣耀者：荣耀后的废墟", "p
 text = "一名清理者把废墟下的名单交给报社，完美胜利当夜裂成丑闻。黄昏残留趁你分神，又吞下一条街。"
 effects = [{ "stats" = { "沉溺" = 8, "人性" = -4, "失控负荷" = 760 }, "heat" = 20, "anchor_people" = -40 }]
 facts = [{ "tags" = ["欺骗"], "cluster" = "荣耀者：荣耀后的废墟", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["荣耀者：背离1"] }]
+
+[[events.choices]]
+text = "亲手翻开废墟救人，再逐处记下损失"
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 87 }
+cost = {  }
+risk = "不收拢黄昏，残留会顺着双手爬上来。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "荣耀者：荣耀后的废墟", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["荣耀者：真实实践"] }]
+success = { "text" = "你搬开塌落的梁柱，一个个把人抬出来，再把损毁逐处写进清单。残留仍在，但废墟下的人都出来了。", "effects" = [{ "stats" = { "疲劳" = 36, "失控负荷" = 150 } }] }
+failure = { "text" = "你搬到第三处时，黄昏残留沿梁柱爬上手臂。你退开时已衰老了几分，废墟下还有人在喊。", "effects" = [{ "stats" = { "生命" = -50, "失控负荷" = 600 } }] }
 
 [[events]]
 id = "twilight-giant-1-p1"
@@ -2537,6 +2672,15 @@ text = "追随者当场质问神意的来处，你答迟了一瞬。敌人趁转
 effects = [{ "stats" = { "生命" = -60, "沉溺" = 8, "人性" = -4, "失控负荷" = 1000 }, "heat" = 35 }]
 facts = [{ "tags" = ["欺骗"], "cluster" = "神明之手：神罚降临之时", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["神明之手：背离1"] }]
 
+[[events.choices]]
+text = "不承接神罚，分批撤出追随者并亲自断后"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 94 }
+cost = {  }
+risk = "不借高位力量，只能以自身挡在最后。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "神明之手：神罚降临之时", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["神明之手：真实实践"] }]
+success = { "text" = "你把追随者分批撤向后方，自己挡在最后。敌人的攻势落了空，你还记得自己为何留下。", "effects" = [{ "stats" = { "生命" = -45, "疲劳" = 40 } }] }
+failure = { "text" = "高位力量追上了撤离的队伍，你回身硬接，记忆被震散了一角。追随者有一半没能出来。", "effects" = [{ "stats" = { "生命" = -85, "失控负荷" = 1000 } }] }
+
 [[events]]
 id = "twilight-giant-1-p2"
 title = "代行者自己的名字"
@@ -2563,16 +2707,16 @@ effects = [{ "stats" = { "生命" = -78, "失控负荷" = 1050 }, "pollution" = 
 facts = [{ "tags" = ["履行神职", "确认自我"], "cluster" = "神明之手：代行者自己的名字", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["神明之手：真实实践"] }]
 
 [[events.choices]]
-text = "动用自己的储备疏散人群，在最前方履行已选择的职责"
-risk = "动用储备换取撤离时间，追加袭击仍可能造成伤亡与记忆损伤。"
-cost = { "cash" = 18000, "spirituality" = 62 }
-check = { "main" = "意志", "sub" = "察觉", "difficulty" = 80 }
+text = "调动追随者护送疏散，在最前方履行已选择的职责"
+risk = "以自身伤势换取撤离时间，追加袭击仍可能造成伤亡与记忆损伤。"
+cost = { "spirituality" = 62, "life" = 20 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 83 }
 [events.choices.success]
-text = "你把储备换成撤离时间，亲自挡住追击者。战后你仍能讲述私人生活里的事，也知道这些记忆为何值得连同人群一起保护。"
-effects = [{ "stats" = { "人性" = 3, "疲劳" = 42 }, "anchor_people" = 160 }]
+text = "你让追随者护着人群先撤，亲自挡住追击者。战后你仍能讲述私人生活里的事，也知道这些记忆为何值得连同人群一起保护。"
+effects = [{ "stats" = { "人性" = 3, "疲劳" = 48 }, "anchor_people" = 160 }]
 facts = [{ "tags" = ["履行神职", "确认自我"], "cluster" = "神明之手：代行者自己的名字", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["神明之手：真实实践"] }]
 [events.choices.failure]
-text = "疏散队伍被卷入第二次袭击，你赶到时只能以自身承接余波；储备耗尽，失踪名单中还有你的熟人。"
+text = "疏散队伍被卷入第二次袭击，你赶到时只能以自身承接余波；护送的追随者也有人倒下，失踪名单中还有你的熟人。"
 effects = [{ "stats" = { "生命" = -88, "失控负荷" = 1200 }, "anchor_people" = -80 }]
 facts = [{ "tags" = ["履行神职", "确认自我"], "cluster" = "神明之手：代行者自己的名字", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["神明之手：真实实践"] }]
 
@@ -2588,6 +2732,15 @@ facts = [{ "tags" = ["献祭"], "cluster" = "神明之手：代行者自己的�
 text = "物件燃到一半，你的手先停了下来。追随者看见这一瞬的犹疑，高位意志却已顺着空出的位置涌入，烧掉了几段记忆。"
 effects = [{ "stats" = { "沉溺" = 10, "人性" = -8, "失控负荷" = 1100 }, "pollution" = { "高位意志的残留" = 15 } }]
 facts = [{ "tags" = ["献祭"], "cluster" = "神明之手：代行者自己的名字", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["神明之手：背离2"] }]
+
+[[events.choices]]
+text = "什么都不献出，以本名站到人群前断后"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 95 }
+cost = {  }
+risk = "不借任何力量，余波要由自己的身体承受。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "神明之手：代行者自己的名字", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["神明之手：真实实践"] }]
+success = { "text" = "你只报出自己的名字，挡在人群与交锋之间。追随者带着伤员撤走，你仍认得每一张熟悉的脸。", "effects" = [{ "stats" = { "生命" = -50, "疲劳" = 40 } }] }
+failure = { "text" = "高位交锋的余波压下来，你挡住大半，记忆被撕开几道口子。撤离的人里少了几个你认识的。", "effects" = [{ "stats" = { "生命" = -88, "失控负荷" = 1100 } }] }
 
 [[events]]
 id = "twilight-giant-1-p3"
@@ -2641,6 +2794,15 @@ facts = [{ "tags" = ["欺骗"], "cluster" = "神明之手：冥河边的侍奉",
 text = "你护着权贵先行，冥河气息顺着被延误的通路涌出，把两边的人一起卷住。你挡下侵蚀，谎称的指示也被当场拆穿。"
 effects = [{ "stats" = { "生命" = -70, "沉溺" = 8, "人性" = -5, "失控负荷" = 1200 }, "heat" = 30, "pollution" = { "冥河气息" = 20 } }]
 facts = [{ "tags" = ["欺骗"], "cluster" = "神明之手：冥河边的侍奉", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["神明之手：背离1"] }]
+
+[[events.choices]]
+text = "不承接力量，亲手把等候者一个个领出"
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 95 }
+cost = {  }
+risk = "不借侍奉之力，寒意会一路侵入身体。"
+facts = [{ "tags" = ["履行神职"], "cluster" = "神明之手：冥河边的侍奉", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["神明之手：真实实践"] }]
+success = { "text" = "你牵着等候的人一个个穿过冰冷的通路。权贵一家排在中间，没有人被落下。", "effects" = [{ "stats" = { "疲劳" = 44, "失控负荷" = 300 } }] }
+failure = { "text" = "寒意从通路两侧压来，你领出一半人时双腿已失去知觉。剩下的人被冥河气息卷向深处。", "effects" = [{ "stats" = { "生命" = -80, "失控负荷" = 1100 } }] }
 
 # 依据：《神秘设定集》(3)的战士心得：真实战斗与武器、防具掌握；作者《“巨人”途径能力》（2025-11-23），见本序列 sources。以下为匿名玩法情境，人物、个案及具体器物副作用不作原著设定。
 [[events]]
@@ -3155,6 +3317,15 @@ text = "你刚宣告净化完毕，机台便吐出与你相同的假命令。队
 effects = [{ "stats" = { "生命" = -26, "沉溺" = 5, "失控负荷" = 230 }, "heat" = 10 }]
 facts = [{ "tags" = ["欺骗"], "cluster" = "twilight-giant-6-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["黎明骑士：背离2"], "target_rank" = "中序列" }]
 
+[[events.choices]]
+text = "让队员抄下各台报文，逐条核对后拔线"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 64 }
+cost = {  }
+risk = "不驱散怨魂，只能靠核对分辨真假急讯。"
+facts = [{ "tags" = ["指挥"], "cluster" = "twilight-giant-6-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["黎明骑士：真实实践"], "target_rank" = "中序列" }]
+success = { "text" = "你让队员把每台机器的报文抄下来逐条对照。被改写的几台拔掉电线，真正的回电在天亮前发了出去。", "effects" = [{ "stats" = { "疲劳" = 16, "失控负荷" = 40 } }] }
+failure = { "text" = "抄出的报文一份比一份更像真的。你分不清该拔哪台，怨影顺着电线爬上手腕，回电又迟了一班车。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 160 } }] }
+
 # 依据：作者《“巨人”途径能力》（2025-11-23）的晨曦、兵装与光之风暴及其限制；守则依“黎明骑士”名称深意推导。以下为匿名玩法情境，人物、个案及具体器物副作用不作原著设定。
 [[events]]
 id = "twilight-giant-6-p5"
@@ -3208,6 +3379,15 @@ facts = [{ "tags" = ["违约"], "cluster" = "twilight-giant-6-p5", "position" = 
 text = "你弃下清渠职责冲向密匣，被暗处邪影撕伤。闸门在混乱中落下，尚未归队的人与匣子一起留在另一边。"
 effects = [{ "stats" = { "生命" = -30, "沉溺" = 5, "失控负荷" = 200 }, "heat" = 9 }]
 facts = [{ "tags" = ["违约"], "cluster" = "twilight-giant-6-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["黎明骑士：背离1"], "target_rank" = "中序列" }]
+
+[[events.choices]]
+text = "举灯带队沿管壁敲击，循回应找出真路"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 65 }
+cost = {  }
+risk = "不破除幻象，假岔口会一直诱人走错。"
+facts = [{ "tags" = ["指挥"], "cluster" = "twilight-giant-6-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["黎明骑士：真实实践"], "target_rank" = "中序列" }]
+success = { "text" = "你让队员沿管壁一路敲回去，只跟着回应的声音走。假岔口在灯下仍在，你们没有理会，终于找到被困的检修员。", "effects" = [{ "stats" = { "疲劳" = 18, "失控负荷" = 45 } }] }
+failure = { "text" = "回应声在渠里打了几个弯，一名队员走进不存在的岔口。你冲进去把人拖回，邪影在你背上抓出三道血痕。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 180 } }] }
 
 # 依据：作者《“巨人”途径能力》（2025-11-23）的晨曦、兵装与光之风暴及其限制；守则依“黎明骑士”名称深意推导。以下为匿名玩法情境，人物、个案及具体器物副作用不作原著设定。
 [[events]]
@@ -3263,6 +3443,15 @@ text = "你宣布驱邪成功时，怨影从台口抓伤了你。剧团看穿假
 effects = [{ "stats" = { "生命" = -28, "沉溺" = 6, "失控负荷" = 240 }, "heat" = 11 }]
 facts = [{ "tags" = ["欺骗"], "cluster" = "twilight-giant-6-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["黎明骑士：背离2"], "target_rank" = "中序列" }]
 
+[[events.choices]]
+text = "拉下总闸，摸黑指挥队员从侧门接人"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 65 }
+cost = {  }
+risk = "不用晨曦，黑暗里怨影与队员同样难辨。"
+facts = [{ "tags" = ["指挥"], "cluster" = "twilight-giant-6-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["黎明骑士：真实实践"], "target_rank" = "中序列" }]
+success = { "text" = "你拉下总闸，让掌声在黑暗里失去回应，再带队员摸到侧门一个个接人。冠冕的幻象没了灯光，你也没有回头去看。", "effects" = [{ "stats" = { "疲劳" = 16, "失控负荷" = 50 } }] }
+failure = { "text" = "灯一灭，怨影先扑到侧门。你挡在队员前面被拖进幕后，好一阵只听得见空座上的喝彩。", "effects" = [{ "stats" = { "生命" = -22, "失控负荷" = 200 } }] }
+
 # 依据：作者《“巨人”途径能力》（2025-11-23）的驻剑承伤、守护时放弃攻击；守则依“守护者”名称深意推导。以下为匿名玩法情境，人物、个案及具体器物副作用不作原著设定。
 [[events]]
 id = "twilight-giant-5-p4"
@@ -3316,6 +3505,15 @@ text = "你捏造停火失败的消息，俘虏却拿出刚收到的电报。骚
 effects = [{ "stats" = { "生命" = -36, "沉溺" = 5, "人性" = -2, "失控负荷" = 300 }, "heat" = 9 }]
 facts = [{ "tags" = ["欺骗"], "cluster" = "twilight-giant-5-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["守护者：背离2"] }]
 
+[[events.choices]]
+text = "站到俘虏与枪口之间，逐一点名交接"
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 67 }
+cost = {  }
+risk = "不立墙，枪口会先对准你自己。"
+facts = [{ "tags" = ["守护"], "cluster" = "twilight-giant-5-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["守护者：真实实践"] }]
+success = { "text" = "你张开双臂站到俘虏前面，让同袍先对准你。枪声没有响，你逐个点名交接，最后一人登车时才放下手。", "effects" = [{ "stats" = { "疲劳" = 16, "失控负荷" = 60 } }] }
+failure = { "text" = "一名同袍先开了枪，子弹打进你的肋下。俘虏扑倒在泥里，交接停在一半。", "effects" = [{ "stats" = { "生命" = -38, "失控负荷" = 220 } }] }
+
 # 依据：作者《“巨人”途径能力》（2025-11-23）的驻剑承伤、守护时放弃攻击；守则依“守护者”名称深意推导。以下为匿名玩法情境，人物、个案及具体器物副作用不作原著设定。
 [[events]]
 id = "twilight-giant-5-p5"
@@ -3368,6 +3566,15 @@ facts = [{ "tags" = ["违约"], "cluster" = "twilight-giant-5-p5", "position" = 
 text = "你离开守位后被兽王扑倒，降低的防御没能挡住利爪。检修处失去保护，钢缆断裂声在伤口的剧痛里格外清楚。"
 effects = [{ "stats" = { "生命" = -40, "沉溺" = 5, "人性" = -2, "失控负荷" = 320 }, "heat" = 9 }]
 facts = [{ "tags" = ["违约"], "cluster" = "twilight-giant-5-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["守护者：背离1"], "target_rank" = "中序列" }]
+
+[[events.choices]]
+text = "持剑守在钢缆旁，以身体挡下扑击"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 68 }
+cost = {  }
+risk = "不立墙，兽影从哪边来都得亲身去挡。"
+facts = [{ "tags" = ["守护"], "cluster" = "twilight-giant-5-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["守护者：真实实践"], "target_rank" = "中序列" }]
+success = { "text" = "你只拿剑柄与身体顶住扑向升降笼的兽影。钢缆一次次作响，检修员终于拧紧了制动器。", "effects" = [{ "stats" = { "生命" = -18, "疲劳" = 20 } }] }
+failure = { "text" = "兽群从笼顶翻下，你挡住正面却漏了上方。检修员被抓伤，制动器只修好一半。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 230 } }] }
 
 # 依据：作者《“巨人”途径能力》（2025-11-23）的驻剑承伤、守护时放弃攻击；守则依“守护者”名称深意推导。以下为匿名玩法情境，人物、个案及具体器物副作用不作原著设定。
 [[events]]
@@ -3423,6 +3630,15 @@ text = "你声称朋友不能独行，对方却出示已净化的检查记录。
 effects = [{ "stats" = { "沉溺" = 5, "人性" = -3, "失控负荷" = 260 }, "heat" = 8 }]
 facts = [{ "tags" = ["欺骗"], "cluster" = "twilight-giant-5-p6", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["守护者：背离2"], "target_rank" = "中序列" }]
 
+[[events.choices]]
+text = "先交还钥匙，再与朋友背靠背迎敌"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 67 }
+cost = {  }
+risk = "不立墙，驻点只能靠两人轮番守住。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "twilight-giant-5-p6", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["守护者：真实实践"], "target_rank" = "中序列" }]
+success = { "text" = "你先把钥匙放进朋友掌心，再与对方背靠背迎向诅咒。驻点守住了，对方离开前说，下次以客人的身份来访。", "effects" = [{ "stats" = { "生命" = -12, "疲劳" = 18 } }] }
+failure = { "text" = "钥匙刚交出，诅咒便扑向驻点。你和朋友各挨了一下，对方仍坚持天亮就走，你没有拦。", "effects" = [{ "stats" = { "生命" = -32, "失控负荷" = 200 } }] }
+
 # 依据：作者《“巨人”途径能力》（2025-11-23）的猎魔之眼、药膏印记与意图隐藏；守则依“猎魔者”名称深意推导。以下为匿名玩法情境，人物、个案及具体器物副作用不作原著设定。
 [[events]]
 id = "twilight-giant-4-p4"
@@ -3476,6 +3692,15 @@ facts = [{ "tags" = ["欺骗"], "cluster" = "twilight-giant-4-p4", "position" = 
 text = "你公布伪造鉴定，活跃邪物却从另一座展柜袭来。你被碎玻璃和神性残留同时刺伤，顾问们收走了你的报告。"
 effects = [{ "stats" = { "生命" = -44, "沉溺" = 5, "人性" = -2, "失控负荷" = 430 }, "heat" = 12 }]
 facts = [{ "tags" = ["欺骗"], "cluster" = "twilight-giant-4-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["猎魔者：背离1"], "target_rank" = "圣者" }]
+
+[[events.choices]]
+text = "翻出捐赠目录，逐件核对骨架来历"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 75 }
+cost = {  }
+risk = "不动用猎魔之眼，只能慢慢比对纸面记录。"
+facts = [{ "tags" = ["鉴定"], "cluster" = "twilight-giant-4-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["猎魔者：真实实践"], "target_rank" = "圣者" }]
+success = { "text" = "你一件件对照骨架编号与出土记录。多出的一具骨架没有来历，你把它圈出来，其余标本得以保留。", "effects" = [{ "stats" = { "疲劳" = 18 }, "clues" = ["标本馆中一具没有入藏记录的骨架。"] }] }
+failure = { "text" = "目录被改过几页，你核到深夜仍没找出多出的那具。玻璃后的敲击停了，展签上又添了一个名字。", "effects" = [{ "stats" = { "疲劳" = 20, "失控负荷" = 200 } }] }
 
 # 依据：作者《“巨人”途径能力》（2025-11-23）的猎魔之眼、药膏印记与意图隐藏；守则依“猎魔者”名称深意推导。以下为匿名玩法情境，人物、个案及具体器物副作用不作原著设定。
 [[events]]
@@ -3531,6 +3756,15 @@ text = "公开的杀意让恶魔提前截走诊车，你赶去时遭到伏击。
 effects = [{ "stats" = { "生命" = -50, "沉溺" = 5, "人性" = -2, "失控负荷" = 470 }, "heat" = 10, "pollution" = { "恶魔污血" = 10 } }]
 facts = [{ "tags" = ["挑衅"], "cluster" = "twilight-giant-4-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["猎魔者：背离2"], "target_rank" = "圣者" }]
 
+[[events.choices]]
+text = "照常巡诊，暗中排出恶魔转移的次序"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 75 }
+cost = {  }
+risk = "不隐藏意图也不调膏，全凭病例推出下一站。"
+facts = [{ "tags" = ["谋划"], "cluster" = "twilight-giant-4-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["猎魔者：真实实践"], "target_rank" = "圣者" }]
+success = { "text" = "你不动声色地记下每个病例的出现时间，排出恶魔转移的次序。伏击点设在巡诊路线之外，病人不会被卷进去。", "effects" = [{ "stats" = { "疲劳" = 20 }, "clues" = ["病例时间排出的恶魔下一处落脚点。"] }] }
+failure = { "text" = "排出的次序缺了一站，恶魔先到了那里。你赶到时，诊车旁又多了几名伤者。", "effects" = [{ "stats" = { "生命" = -26, "失控负荷" = 220 } }] }
+
 # 依据：作者《“巨人”途径能力》（2025-11-23）的猎魔之眼、药膏印记与意图隐藏；守则依“猎魔者”名称深意推导。以下为匿名玩法情境，人物、个案及具体器物副作用不作原著设定。
 [[events]]
 id = "twilight-giant-4-p6"
@@ -3584,6 +3818,15 @@ facts = [{ "tags" = ["欺骗"], "cluster" = "twilight-giant-4-p6", "position" = 
 text = "你伪造的供述刚送出，第二种污染便出现在新伤者身上。队伍质疑报告，神性残留也随被忽视的样本侵入你的手掌。"
 effects = [{ "stats" = { "沉溺" = 5, "人性" = -2, "失控负荷" = 450 }, "heat" = 13, "pollution" = { "被忽视样本的残留" = 8 } }]
 facts = [{ "tags" = ["欺骗"], "cluster" = "twilight-giant-4-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["猎魔者：背离1"], "target_rank" = "圣者" }]
+
+[[events.choices]]
+text = "量下两串足迹，逐段比对伤者口供"
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 74 }
+cost = {  }
+risk = "不布印记，只能凭痕迹分清两者。"
+facts = [{ "tags" = ["鉴定"], "cluster" = "twilight-giant-4-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["猎魔者：真实实践"], "target_rank" = "圣者" }]
+success = { "text" = "你蹲在岩地上量下两串足迹的深浅与间距，再对照伤者的口供。较轻的那串才对得上伤口，你把结论写进奏报。", "effects" = [{ "stats" = { "疲劳" = 18 }, "clues" = ["较轻的足迹才与伤者的伤口吻合。"] }] }
+failure = { "text" = "雨冲淡了较轻的足迹，你只量到一半。军官等不及，把巨躯写成了唯一的凶手。", "effects" = [{ "stats" = { "疲劳" = 16, "失控负荷" = 120 } }] }
 
 # 依据：作者《“巨人”途径能力》（2025-11-23）的银甲、银白细剑与相通光源下的隐藏；守则依“银骑士”名称深意推导。以下为匿名玩法情境，人物、个案及具体器物副作用不作原著设定。
 [[events]]
@@ -3639,6 +3882,15 @@ text = "你宣布扣留后遭两方质问，敌对圣者趁混乱击穿银甲。
 effects = [{ "stats" = { "生命" = -50, "沉溺" = 5, "人性" = -2, "失控负荷" = 640 }, "heat" = 14 }]
 facts = [{ "tags" = ["违约"], "cluster" = "twilight-giant-3-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["银骑士：背离1"], "target_rank" = "圣者" }]
 
+[[events.choices]]
+text = "走到广场中央，高声念出担保条款"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 83 }
+cost = {  }
+risk = "不借银光，只能以名字与身体镇住两边。"
+facts = [{ "tags" = ["履约"], "cluster" = "twilight-giant-3-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["银骑士：真实实践"], "target_rank" = "圣者" }]
+success = { "text" = "你走到钟楼下，高声念出担保书上的条款。术式迟疑了一瞬，交换趁这一瞬完成，你身上挨了一道擦伤。", "effects" = [{ "stats" = { "生命" = -20, "疲劳" = 22 } }] }
+failure = { "text" = "圣者的术式不理会你的担保，直接砸进广场。你挡住一半，另一半落在被交换的人群里。", "effects" = [{ "stats" = { "生命" = -52, "失控负荷" = 480 } }] }
+
 # 依据：作者《“巨人”途径能力》（2025-11-23）的银甲、银白细剑与相通光源下的隐藏；守则依“银骑士”名称深意推导。以下为匿名玩法情境，人物、个案及具体器物副作用不作原著设定。
 [[events]]
 id = "twilight-giant-3-p5"
@@ -3691,6 +3943,15 @@ facts = [{ "tags" = ["欺骗"], "cluster" = "twilight-giant-3-p5", "position" = 
 text = "你背诵借来的战绩时，被一位幸存见证者指出错处。赞颂中断，真假记忆仍在脑中纠缠，你一时叫不出旧友的称呼。"
 effects = [{ "stats" = { "沉溺" = 5, "人性" = -2, "失控负荷" = 640 }, "heat" = 11 }]
 facts = [{ "tags" = ["欺骗"], "cluster" = "twilight-giant-3-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["银骑士：背离2"], "target_rank" = "圣者" }]
+
+[[events.choices]]
+text = "陪旧友看完原画，再提剑下地下迎击"
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 83 }
+cost = {  }
+risk = "不借光潜近，要正面走下石阶接战。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "twilight-giant-3-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["银骑士：真实实践"], "target_rank" = "圣者" }]
+success = { "text" = "你陪旧友看完那幅没有银甲的画，再提剑走下石阶。邪物撞上来时，你记得画里那个人，正面接住了它。", "effects" = [{ "stats" = { "生命" = -26, "疲劳" = 26 } }] }
+failure = { "text" = "地下的冲击比预想更重，你被打回石阶上。旧友扶着你，你还叫得出对方的名字。", "effects" = [{ "stats" = { "生命" = -50, "失控负荷" = 460 } }] }
 
 # 依据：作者《“巨人”途径能力》（2025-11-23）的银甲、银白细剑与相通光源下的隐藏；守则依“银骑士”名称深意推导。以下为匿名玩法情境，人物、个案及具体器物副作用不作原著设定。
 [[events]]
@@ -3746,6 +4007,15 @@ text = "你把责任转移到队员名下，随队抄录者却交出原件。多
 effects = [{ "stats" = { "沉溺" = 5, "人性" = -3, "失控负荷" = 650 }, "heat" = 13 }]
 facts = [{ "tags" = ["欺骗"], "cluster" = "twilight-giant-3-p6", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["银骑士：背离2"], "target_rank" = "圣者" }]
 
+[[events.choices]]
+text = "按约站在墓门前，第一个迎上守卫"
+check = { "main" = "体魄", "sub" = "身手", "difficulty" = 83 }
+cost = {  }
+risk = "不借反光也不凝细剑，只凭身体接下首击。"
+facts = [{ "tags" = ["履约"], "cluster" = "twilight-giant-3-p6", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["银骑士：真实实践"], "target_rank" = "圣者" }]
+success = { "text" = "你按约站在墓门前第一个迎上守卫。重击震裂你的护臂，考察队从你身后安全退出，记录完整。", "effects" = [{ "stats" = { "生命" = -32, "疲劳" = 26 } }] }
+failure = { "text" = "守卫的第一击就打穿了你的防守。你倒在门槛上，队伍拖着你退回石阶，记录丢了一半。", "effects" = [{ "stats" = { "生命" = -54, "失控负荷" = 470 } }] }
+
 # 依据：作者《窥秘人途径能力》问答第2问的两种荣耀；黄昏牢笼、衰老与橘红风暴见《“巨人”途径能力》（2025-11-23）；终结后的责任依名称深意推导。以下为匿名玩法情境，人物、个案及具体器物副作用不作原著设定。
 [[events]]
 id = "twilight-giant-2-p4"
@@ -3799,6 +4069,15 @@ facts = [{ "tags" = ["欺骗"], "cluster" = "twilight-giant-2-p4", "position" = 
 text = "你宣称神殿已归附，公开的求援原文却流传出去。双方都质疑你的荣耀，颂词在耳边变成互不相容的斥责。"
 effects = [{ "stats" = { "沉溺" = 10, "人性" = -3, "失控负荷" = 940 }, "heat" = 15 }]
 facts = [{ "tags" = ["欺骗"], "cluster" = "twilight-giant-2-p4", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["荣耀者：背离1"], "target_rank" = "天使" }]
+
+[[events.choices]]
+text = "应神殿所求，亲自帮他们疏散堤岸居民"
+check = { "main" = "交涉", "sub" = "体魄", "difficulty" = 88 }
+cost = {  }
+risk = "不施黄昏，要赶在失控生物上岸前撤完人。"
+facts = [{ "tags" = ["履行神职"], "cluster" = "twilight-giant-2-p4", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["荣耀者：真实实践"], "target_rank" = "天使" }]
+success = { "text" = "你与神殿的人一起把居民撤到高处，失控生物撞上了空堤。神殿记下你的援手，祷词仍是他们自己的。", "effects" = [{ "stats" = { "疲劳" = 34, "失控负荷" = 150 } }] }
+failure = { "text" = "失控生物比疏散更快，冲垮了一段堤岸。你扛住塌落的石墙，仍有一批人被卷进了海里。", "effects" = [{ "stats" = { "生命" = -60, "失控负荷" = 650 } }] }
 
 # 依据：作者《窥秘人途径能力》问答第2问的两种荣耀；黄昏牢笼、衰老与橘红风暴见《“巨人”途径能力》（2025-11-23）；终结后的责任依名称深意推导。以下为匿名玩法情境，人物、个案及具体器物副作用不作原著设定。
 [[events]]
@@ -3856,6 +4135,15 @@ text = "你让风暴越过营地，敌方借破碎地形反扑。人群先被吞
 effects = [{ "stats" = { "生命" = -78, "沉溺" = 10, "人性" = -3, "失控负荷" = 990 }, "heat" = 18, "anchor_people" = -60 }]
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "twilight-giant-2-p5", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["荣耀者：背离2"], "target_rank" = "天使" }]
 
+[[events.choices]]
+text = "亲自逐营清点人数，守在界桩内迎敌"
+check = { "main" = "察觉", "sub" = "体魄", "difficulty" = 88 }
+cost = {  }
+risk = "不放风暴也不立牢笼，只能以身守线。"
+facts = [{ "tags" = ["履行神职"], "cluster" = "twilight-giant-2-p5", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["荣耀者：真实实践"], "target_rank" = "天使" }]
+success = { "text" = "你一处处清点营地，把最后的牧民送过界桩，再站回线内迎击。战线没有越过界桩，你身上的伤也都在线内。", "effects" = [{ "stats" = { "生命" = -40, "疲劳" = 32 } }] }
+failure = { "text" = "清点到第四处营地时，敌方天使压了过来。你被迫在营地边接战，帐篷与你的护甲一起被撕开。", "effects" = [{ "stats" = { "生命" = -70, "失控负荷" = 680 } }] }
+
 # 依据：作者《窥秘人途径能力》问答第2问的两种荣耀；黄昏牢笼、衰老与橘红风暴见《“巨人”途径能力》（2025-11-23）；终结后的责任依名称深意推导。以下为匿名玩法情境，人物、个案及具体器物副作用不作原著设定。
 [[events]]
 id = "twilight-giant-2-p6"
@@ -3909,6 +4197,15 @@ facts = [{ "tags" = ["欺骗"], "cluster" = "twilight-giant-2-p6", "position" = 
 text = "你先发出终结通报，敌人却当着见证者逃走。虚假的荣耀反噬了追随者的信任，耳中的颂诗开始像一份催命的契约。"
 effects = [{ "stats" = { "沉溺" = 10, "人性" = -2, "失控负荷" = 960 }, "heat" = 16 }]
 facts = [{ "tags" = ["欺骗"], "cluster" = "twilight-giant-2-p6", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["荣耀者：背离1"], "target_rank" = "天使" }]
+
+[[events.choices]]
+text = "拒绝交换，与各方共守要塞每一处出口"
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 88 }
+cost = {  }
+risk = "不施黄昏，只能靠封堵不让它再逃。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "twilight-giant-2-p6", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["荣耀者：真实实践"], "target_rank" = "天使" }]
+success = { "text" = "你拒绝了它的交换，与追来的各方一起封住要塞出口。它没能再逃一次，你撕掉了讨伐颂诗的最后一页。", "effects" = [{ "stats" = { "疲劳" = 34, "失控负荷" = 200 } }] }
+failure = { "text" = "它从一处无人看守的暗渠逃出要塞。你追出时已晚了一步，沿线城镇又要准备下一次袭击。", "effects" = [{ "stats" = { "疲劳" = 30, "失控负荷" = 600 } }] }
 
 # 依据：作者《“巨人”途径能力》（2025-11-23）的高位战技、短暂节制代行与丧失心智风险；两种晋升路线见本序列 sources；守则依名称深意推导。以下为匿名玩法情境，人物、个案及具体器物副作用不作原著设定。
 [[events]]
@@ -3964,6 +4261,15 @@ text = "你宣布清场是神意，传令记录随即暴露矛盾。队伍拒绝
 effects = [{ "stats" = { "沉溺" = 10, "人性" = -3, "失控负荷" = 1180 }, "heat" = 16 }]
 facts = [{ "tags" = ["欺骗"], "cluster" = "twilight-giant-1-p4", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["神明之手：背离1"] }]
 
+[[events.choices]]
+text = "退回伪令，亲自带各城队伍先疏散居民"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 94 }
+cost = {  }
+risk = "不借力处置，疏散会拖慢清理。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "twilight-giant-1-p4", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["神明之手：真实实践"] }]
+success = { "text" = "你把命令退回给传令者，亲自领着各城队伍先把居民撤走。污染区清空后，你在报告上签了自己的名字。", "effects" = [{ "stats" = { "疲劳" = 40, "失控负荷" = 300 } }] }
+failure = { "text" = "疏散拖延了处置，污染趁机越过外围。你挡住扩散，伪令的传言仍在几座城市间流传。", "effects" = [{ "stats" = { "生命" = -70, "失控负荷" = 1050 } }] }
+
 # 依据：作者《“巨人”途径能力》（2025-11-23）的高位战技、短暂节制代行与丧失心智风险；两种晋升路线见本序列 sources；守则依名称深意推导。以下为匿名玩法情境，人物、个案及具体器物副作用不作原著设定。
 [[events]]
 id = "twilight-giant-1-p5"
@@ -4017,6 +4323,15 @@ text = "书信已经烧尽，你试图承受更久的高位压力，意识却开
 effects = [{ "stats" = { "沉溺" = 15, "人性" = -6, "失控负荷" = 1260 }, "heat" = 12 }]
 facts = [{ "tags" = ["献祭"], "cluster" = "twilight-giant-1-p5", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["神明之手：背离2"] }]
 
+[[events.choices]]
+text = "收好书信，当众把指挥席交给接替者"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 95 }
+cost = {  }
+risk = "不借力收束，封锁要靠普通守卫的方式撑住。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "twilight-giant-1-p5", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["神明之手：真实实践"] }]
+success = { "text" = "你把书信收进衣袋，当众把指挥席交给接替者，再站到封锁线上做一名守卫。祭场的撞击停在天亮前。", "effects" = [{ "stats" = { "生命" = -30, "疲劳" = 36 } }] }
+failure = { "text" = "交接时祭场深处撞开一道口子，你以身挡住，伤得说不出话。接替者稳住了封锁，书信被血浸湿。", "effects" = [{ "stats" = { "生命" = -75, "失控负荷" = 1050 } }] }
+
 # 依据：作者《“巨人”途径能力》（2025-11-23）的高位战技、短暂节制代行与丧失心智风险；两种晋升路线见本序列 sources；守则依名称深意推导。以下为匿名玩法情境，人物、个案及具体器物副作用不作原著设定。
 [[events]]
 id = "twilight-giant-1-p6"
@@ -4069,6 +4384,15 @@ facts = [{ "tags" = ["欺骗"], "cluster" = "twilight-giant-1-p6", "position" = 
 text = "你以伪令驱逐熟人，对方却当众读出你亲手写的约定。沉默动摇了侍从的信任，你耳中只剩神像与本名彼此争吵。"
 effects = [{ "stats" = { "沉溺" = 10, "人性" = -2, "失控负荷" = 1200 }, "heat" = 13 }]
 facts = [{ "tags" = ["欺骗"], "cluster" = "twilight-giant-1-p6", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["神明之手：背离1"] }]
+
+[[events.choices]]
+text = "先出门见熟人，再分段清理遗物"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 95 }
+cost = {  }
+risk = "离开片刻，遗物的死寂可能趁隙扩散。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "twilight-giant-1-p6", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["神明之手：真实实践"] }]
+success = { "text" = "你绕过神像，出门让熟人叫了一声本名，再回去分段清理遗物。死寂没有扩散，纪念物留在你的口袋里。", "effects" = [{ "stats" = { "生命" = -30, "疲劳" = 36 } }] }
+failure = { "text" = "你出门的片刻，遗物击穿了一段防护。你赶回去以身拖住扩散，熟人的称呼在死寂里断断续续。", "effects" = [{ "stats" = { "生命" = -80, "失控负荷" = 1100 } }] }
 
 [[events]]
 id = "twilight-giant-9-a1-use"

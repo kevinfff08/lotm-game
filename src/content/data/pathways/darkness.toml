@@ -1813,7 +1813,7 @@ completion = [{ "add_items" = { "darkness-1-main" = 2, "darkness-uniqueness" = 1
 [[events]]
 id = "darkness-9-p1"
 title = "灯下没有影子"
-text = "巡街的值夜者让你守住巷口。煤气灯照不到的拱洞里有一双脚倒着走，只有你的暗夜视力看得清；旁边的赌馆正花高价找能熬通宵的看场人。"
+text = "巡街的值夜者让你守住巷口。煤气灯照不到的拱洞里有一双脚倒着走，只有你的暗夜视力看得清；隔壁地下赌馆的老板托人递话：只要后门今夜平安，他欠你一个人情。"
 category = "实践"
 pathway = "darkness"
 sequence = 9
@@ -1830,11 +1830,13 @@ success = { "text" = "你看清反折的膝盖，提前截住了逃向住家的�
 failure = { "text" = "你把墙后的抓挠误判成脚步，失控者扑到近前。爪痕划开肩膀，队员为救你失去了追击机会。", "effects" = [{ "stats" = { "生命" = -16, "疲劳" = 9 }, "faction_trust" = { "faction-evernight" = -2 } }] }
 
 [[events.choices]]
-text = "先收赌馆整夜的高薪，把异常说成醉汉"
+text = "替赌馆看住后门，把异常说成醉汉"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 36 }
 cost = {  }
-risk = "高薪即时到账；虚报会破坏小队信任。"
+risk = "赌馆老板的人情即刻到手；虚报会破坏小队信任。"
 facts = [{ "tags" = ["欺骗"], "cluster" = "黑暗·灯下没有影子", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·9·心得2捷径"], "target_rank" = "低序列" }]
-success = { "text" = "你坐在暖炉旁领到了整夜工钱。天亮时巷口留下血迹，值夜者开始追查昨夜是谁报了平安。", "effects" = [{ "stats" = { "现金" = 240, "沉溺" = 3 }, "faction_trust" = { "faction-evernight" = -7 } }] }
+success = { "text" = "你坐在赌馆暖炉旁守了一夜，老板记下了你的人情。天亮时巷口留下血迹，值夜者开始追查是谁报了平安。", "effects" = [{ "stats" = { "现金" = 60, "沉溺" = 3 }, "clues" = ["地下赌馆老板欠你的人情：可托他打听黑市中间人。"], "faction_trust" = { "faction-evernight" = -7 } }] }
+failure = { "text" = "你刚报出醉汉，拱洞里便传来抓挠声。谎话被队员当场拆穿，失控者趁乱撞翻了赌馆后门。", "effects" = [{ "stats" = { "生命" = -10, "沉溺" = 2 }, "faction_trust" = { "faction-evernight" = -5 } }] }
 
 [[events.choices]]
 text = "追查拱洞背后的拖痕，寻找失控者来处"
@@ -1848,7 +1850,7 @@ failure = { "text" = "碎瓶内侧残留的图纹钻进你的视野。你扶墙�
 [[events]]
 id = "darkness-9-p2"
 title = "第三次添煤"
-text = "深夜的调查桌上摊着一起失踪案的口供。越过午夜，你的思路越发清晰，终于发现几名失踪者都听过同一段祷词。被锁住的附页上却有一道像眼睛的污迹，黑市中间人愿意重金收购全文。"
+text = "深夜的调查桌上摊着一起失踪案的口供。越过午夜，你的思路越发清晰，终于发现几名失踪者都听过同一段祷词。被锁住的附页上却有一道像眼睛的污迹，黑市中间人愿以钱和一次引荐换走全文。"
 category = "实践"
 pathway = "darkness"
 sequence = 9
@@ -1865,12 +1867,12 @@ success = { "text" = "祷告的时刻与送煤车的路线重合。你画出地�
 failure = { "text" = "你赶到的地点已经清空，桌上只留下带血的衣扣。错失的几小时让下一名证人落入邪教徒手中。", "effects" = [{ "stats" = { "失控负荷" = 75, "现金" = -48 }, "faction_trust" = { "faction-evernight" = -3 } }] }
 
 [[events.choices]]
-text = "拆开污染附页，誊下完整祷词卖给中间人"
+text = "拆开污染附页，誊下完整祷词交给中间人"
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 56 }
 cost = {  }
-risk = "更高报酬伴随知识污染与失控风险。"
+risk = "黑市引荐伴随知识污染与失控风险。"
 facts = [{ "tags" = ["窥秘"], "cluster" = "黑暗·第三次添煤", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·9·心得1捷径"], "target_rank" = "低序列" }]
-success = { "text" = "你读到了值钱的秘密，拿到足够付数月房租的钱。入睡时却总觉得有另一个人也在默念那段祷词。", "effects" = [{ "stats" = { "现金" = 720, "失控负荷" = 190, "沉溺" = 6 }, "pollution" = { "禁忌祷词" = 9 }, "heat" = 5 }] }
+success = { "text" = "你读完了禁忌的全文，中间人付了钱，又许你一次黑市引荐。入睡时却总觉得有另一个人也在默念那段祷词。", "effects" = [{ "clues" = ["黑市中间人的引荐：可接触收购禁忌文本的买家。"], "stats" = { "现金" = 150, "失控负荷" = 190, "沉溺" = 6 }, "pollution" = { "禁忌祷词" = 9 }, "heat" = 5 }] }
 failure = { "text" = "纸上的眼睛睁开了。你醒来时正用头撞桌沿，中间人已经拿走纸张和钱袋。", "effects" = [{ "stats" = { "生命" = -22, "现金" = -180, "失控负荷" = 300 }, "pollution" = { "禁忌祷词" = 16 } }] }
 
 [[events.choices]]
@@ -2067,6 +2069,15 @@ success = { "text" = "你在韵脚落下的一刻扣住它的肘关节，恶臭�
 failure = { "text" = "你被它诡异的喘息带偏步伐，肋骨在近身撞击中裂开。押送队被迫封锁整层。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 100 } }] }
 requires = { "abilities_any" = ["午夜吟诵"] }
 
+[[events.choices]]
+text = "不念诗，徒手协助队员压住嫌犯"
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 56 }
+cost = {  }
+risk = "不借诗篇，近身肉搏的风险更高。"
+facts = [{ "tags" = ["狩猎", "确认自我"], "cluster" = "黑暗·查尼斯门外的换气声", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·8·心得2实践"], "target_rank" = "低序列" }]
+success = { "text" = "没有诗句可借，你只凭夜间格斗的步法扣住嫌犯手腕。它的喘息贴在耳边，你数着自己的呼吸撑到束缚扣紧。", "effects" = [{ "stats" = { "生命" = -8, "疲劳" = 12 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+failure = { "text" = "嫌犯的肘骨顶进你的腹部，家属的叫喊压过了口令。你被撞到墙边，队员用枪托才把它砸回地面。", "effects" = [{ "stats" = { "生命" = -24, "疲劳" = 8 } }] }
+
 [[events]]
 id = "darkness-8-p2"
 title = "屋脊上的韵脚"
@@ -2098,14 +2109,23 @@ failure = { "text" = "雨吞没了几个音节，逃犯把恐惧变成拼死一�
 requires = { "abilities_any" = ["午夜吟诵"] }
 
 [[events.choices]]
-text = "接受逃犯的买路钱，用诗声引开同伴"
+text = "接受逃犯的交易，用诗声引开同伴"
 check = { "main" = "交涉", "sub" = "意志", "difficulty" = 37 }
 cost = { "spirituality" = 5 }
-risk = "少冒坠落风险并获得高额现金，代价是小队信任。"
+risk = "少冒坠落风险并换到藏货线索，代价是小队信任。"
 facts = [{ "tags" = ["操纵心智"], "cluster" = "黑暗·屋脊上的韵脚", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·8·心得2捷径"], "target_rank" = "低序列" }]
-success = { "text" = "同伴恍惚地转向另一条屋脊，钱袋落进你怀里。下一次配合时，他们迟迟没有响应你的节拍。", "effects" = [{ "stats" = { "现金" = 600, "沉溺" = 5 }, "faction_trust" = { "faction-evernight" = -9 } }] }
+success = { "text" = "同伴恍惚地转向另一条屋脊，逃犯留给你一处藏货点和几枚钱币。下一次配合时，他们迟迟没有响应你的节拍。", "effects" = [{ "clues" = ["逃犯的藏货点：码头仓库后的一只空水箱。"], "stats" = { "现金" = 80, "沉溺" = 5 }, "faction_trust" = { "faction-evernight" = -9 } }] }
 failure = { "text" = "同伴察觉诗句里的异样，枪口转向你。逃犯抛下你逃走，教会开始核查这次追捕。", "effects" = [{ "stats" = { "失控负荷" = 180 }, "heat" = 12, "faction_trust" = { "faction-evernight" = -12 } }] }
 requires = { "abilities_any" = ["午夜吟诵"] }
+
+[[events.choices]]
+text = "不吟诵，沿另一侧屋脊追上去"
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 55 }
+cost = {  }
+risk = "只凭攀爬追逐，坠落的风险更大。"
+facts = [{ "tags" = ["狩猎"], "cluster" = "黑暗·屋脊上的韵脚", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·8·心得2实践"], "target_rank" = "低序列" }]
+success = { "text" = "你踩着湿瓦绕到他前方，凭夜里练出的落脚把人逼进烟囱夹角。罐子没碎，你的膝盖撞得发麻。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 12 }, "contribution" = { "faction-evernight" = 8 } }] }
+failure = { "text" = "瓦片在你脚下成片滑落，你抓住檐沟才没摔下去。逃犯翻进邻街，罐子在雨里磕出一道裂纹。", "effects" = [{ "stats" = { "生命" = -18, "疲劳" = 8 } }] }
 
 [[events]]
 id = "darkness-8-p3"
@@ -2128,12 +2148,12 @@ failure = { "text" = "你的韵律被合唱吞没，前排有人开始抽搐。�
 requires = { "abilities_any" = ["午夜吟诵"] }
 
 [[events.choices]]
-text = "收下经理的酬金，让观众恍惚着撑完演出"
+text = "答应经理，让观众恍惚着撑完演出"
 check = { "main" = "交涉", "sub" = "意志", "difficulty" = 38 }
 cost = { "spirituality" = 7 }
-risk = "保住演出收入，污染会随观众扩散。"
+risk = "换得经理的人情，污染会随观众扩散。"
 facts = [{ "tags" = ["欺骗"], "cluster" = "黑暗·返场的歌声", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·8·心得1捷径"], "target_rank" = "凡人" }]
-success = { "text" = "剧场勉强演到谢幕，经理付了双倍酬金。退场的人仍在低声唱歌，第二天值夜者循着你的演出记录找来。", "effects" = [{ "stats" = { "现金" = 840, "沉溺" = 6 }, "heat" = 10, "pollution" = { "来历不明的合唱" = 5 } }] }
+success = { "text" = "剧场勉强演到谢幕，经理答应替你追查那段歌的来处。退场的人仍在低声唱歌，第二天值夜者循着演出记录找来。", "effects" = [{ "clues" = ["剧场经理承诺追查那段合唱乐谱的来处。"], "stats" = { "现金" = 120, "沉溺" = 6 }, "heat" = 10, "pollution" = { "来历不明的合唱" = 5 } }] }
 failure = { "text" = "压下惊慌后，合唱反而更整齐了。你在满场笑声里失去方向，直到窗玻璃被人从外面砸开。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 260 }, "pollution" = { "来历不明的合唱" = 12 } }] }
 requires = { "abilities_any" = ["午夜吟诵"] }
 
@@ -2146,6 +2166,15 @@ facts = [{ "tags" = ["确认自我"], "cluster" = "黑暗·返场的歌声", "po
 success = { "text" = "你让恐惧盖过狂热，再用自己熟悉的节奏收束诗句。观众惊醒逃向出口，你独自留在台上，双腿仍在颤抖。", "effects" = [{ "stats" = { "失控负荷" = 60, "疲劳" = 15 }, "region_state" = { "秩序" = -1 } }] }
 failure = { "text" = "两股声音在你胸腔里争夺气息。你再也想不起下一次换气，倒地时听见观众跟着你的尖叫齐唱。", "effects" = [{ "stats" = { "生命" = -32, "灵性" = -16, "失控负荷" = 250 } }] }
 requires = { "abilities_any" = ["午夜吟诵"] }
+
+[[events.choices]]
+text = "不跟着唱，记住自己的呼吸撞开侧门"
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 55 }
+cost = {  }
+risk = "不施诗篇，要靠自己顶住合唱的牵引。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "黑暗·返场的歌声", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·8·心得2实践"], "target_rank" = "凡人" }]
+success = { "text" = "你咬住舌尖不跟着唱，用肩膀撞开侧门，把最近几排人推进雨里。合唱仍在身后，你还记得自己的呼吸。", "effects" = [{ "stats" = { "疲劳" = 16, "失控负荷" = 40 } }] }
+failure = { "text" = "侧门开了，你的嘴唇却已跟着歌声动起来。你被人流挤倒在门槛上，直到冷雨打醒才停止哼唱。", "effects" = [{ "stats" = { "生命" = -16, "失控负荷" = 150 }, "pollution" = { "来历不明的合唱" = 6 } }] }
 
 # 依据：作者《不眠者途径能力》（2025-06-16）的午夜诗篇；以诗理解人心、保有自身感受的守则依午夜诗人名称深意推导。葬礼为匿名玩法情境。
 [[events]]
@@ -2226,6 +2255,15 @@ facts = [{ "tags" = ["操纵心智"], "cluster" = "darkness-8-p5", "position" = 
 success = { "text" = "同伴错过了卖家递来的名片，你接下独享渠道的条件。下一次需要配合时，对方却先要求你把嘴闭上。", "effects" = [{ "clues" = ["卖家私交的符咒渠道，来源未经验证。"], "stats" = { "沉溺" = 6 }, "heat" = 4 }] }
 failure = { "text" = "同伴咬破舌尖挣出恍惚，袖中刀转而对准你。卖家趁机收起符咒退出门外，窄室里只剩两个互相戒备的人。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 110, "沉溺" = 3 }, "heat" = 5 }] }
 
+[[events.choices]]
+text = "按住同伴的刀，徒手抢在卖家前夺枪"
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 57 }
+cost = {  }
+risk = "不借诗篇，动作慢半拍就会挨枪。"
+facts = [{ "tags" = ["狩猎"], "cluster" = "darkness-8-p5", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·8·心得2实践"] }]
+success = { "text" = "你一手压住同伴的袖口，一手扣住枪管拧开。卖家还没推开保险，枪已落在桌上，你的指骨被扳得生疼。", "effects" = [{ "stats" = { "生命" = -6 }, "clues" = ["卖家供认：这批符咒出自一处夜间印坊。"] }] }
+failure = { "text" = "卖家后撤时撞翻油灯，你抓空了枪管。同伴的刀先出了袖，窄室里多了一道血口，卖家趁乱逃走。", "effects" = [{ "stats" = { "生命" = -14 }, "heat" = 3 }] }
+
 # 依据：作者《不眠者途径能力》（2025-06-16）的诗篇情绪影响；诗人与自身感受的界限依名称深意推导。旧友茶叙为匿名玩法情境。
 [[events]]
 id = "darkness-8-p6"
@@ -2305,6 +2343,15 @@ success = { "text" = "你抓住开门者的视线，把他拖进自己布置的�
 failure = { "text" = "门后的刀先于视线抵达。你带着伤口跌进了对方混乱的梦，醒来时已被拖离原先的位置。", "effects" = [{ "stats" = { "生命" = -31, "灵性" = -13, "失控负荷" = 150 } }] }
 requires = { "abilities_any" = ["梦魇入梦"] }
 
+[[events.choices]]
+text = "不入梦，记清楼梯摸到他身后夺枪"
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 63 }
+cost = {  }
+risk = "不借梦境，潜入时任何声响都会惊醒他。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "黑暗·隔墙的心跳", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·7·心得2实践"], "target_rank" = "中序列" }]
+success = { "text" = "你没有碰他的梦，只记着楼梯哪一级会响，摸到他背后按住信号枪。口供要慢慢问，楼下住户一直没醒。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 14 } }] }
+failure = { "text" = "第七级台阶还是响了。他转身扣下信号枪，红光照亮整条街，你在楼梯间与赶来的同伙撞个正着。", "effects" = [{ "stats" = { "生命" = -22, "疲劳" = 10 }, "heat" = 3 }] }
+
 [[events]]
 id = "darkness-7-p2"
 title = "审讯室里的第二扇门"
@@ -2329,9 +2376,9 @@ requires = { "abilities_any" = ["梦魇入梦"] }
 text = "让梦里的祭司替你发问，顺着称呼窥视门后"
 check = { "main" = "学识", "sub" = "意志", "difficulty" = 66 }
 cost = { "spirituality" = 12 }
-risk = "禁忌知识收益更高，梦境主导权与自我会被侵蚀。"
+risk = "能挖出更多禁忌暗语，梦境主导权与自我会被侵蚀。"
 facts = [{ "tags" = ["窥秘"], "cluster" = "黑暗·审讯室里的第二扇门", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·7·心得1捷径"], "target_rank" = "中序列" }]
-success = { "text" = "祭司替你问出了更多暗语，几乎每句话都能卖出高价。梦散之后，你发现自己开始用他的语气思考。", "effects" = [{ "stats" = { "现金" = 1200, "沉溺" = 8, "失控负荷" = 230 }, "pollution" = { "梦中邪教祷告" = 12 } }] }
+success = { "text" = "祭司替你问出了更多暗语，名单之外还牵出几处秘密据点。梦散之后，你发现自己开始用他的语气思考。", "effects" = [{ "clues" = ["门后称呼牵出的邪教据点，消息沾着梦中污染。"], "stats" = { "沉溺" = 8, "失控负荷" = 230 }, "pollution" = { "梦中邪教祷告" = 12 } }] }
 failure = { "text" = "门向你打开了一线。你醒来时在地上抽搐，俘虏已咬断自己的舌头，名单永远失去了出处。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 400 }, "pollution" = { "梦中邪教祷告" = 22 } }] }
 requires = { "abilities_any" = ["梦魇入梦"] }
 
@@ -2344,6 +2391,15 @@ facts = [{ "tags" = ["确认自我"], "cluster" = "黑暗·审讯室里的第二
 success = { "text" = "你把自己的脚步与他的脚步分开，血墙被一条熟悉的走廊隔断。你带出一段残缺暗语，俘虏也终于停止尖叫。", "effects" = [{ "stats" = { "疲劳" = 17 }, "clues" = ["被恐惧打断的接头暗语"] }] }
 failure = { "text" = "你认错了脚步的主人，俘虏的惨叫成了你自己的嗓音。小队强行唤醒你时，你已失去整夜的记忆。", "effects" = [{ "stats" = { "灵性" = -27, "失控负荷" = 180, "人性" = -2 } }] }
 requires = { "abilities_any" = ["梦魇入梦"] }
+
+[[events.choices]]
+text = "离开梦境，在灯下以自己的声音盘问"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 64 }
+cost = {  }
+risk = "放弃梦中的捷径，口供来得更慢。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "黑暗·审讯室里的第二扇门", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·7·心得2实践"], "target_rank" = "中序列" }]
+success = { "text" = "你主动醒来，把那个称呼留在梦里，只在灯下一句句追问。名单只问出半张，墙上的血迹没有跟你回来。", "effects" = [{ "stats" = { "疲劳" = 14 }, "clues" = ["俘虏在审讯中供出的半张接头名单。"] }] }
+failure = { "text" = "醒来后他只会重复那扇门。你逼问到天亮，他忽然安静地望向你身后，那目光让你整日无法合眼。", "effects" = [{ "stats" = { "疲劳" = 12, "失控负荷" = 90 } }] }
 
 [[events]]
 id = "darkness-7-p3"
@@ -2367,10 +2423,12 @@ requires = { "abilities_any" = ["梦魇入梦"] }
 
 [[events.choices]]
 text = "留下吃完那顿饭，让梦替你安慰旧日的遗憾"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 43 }
 cost = { "spirituality" = 5 }
 risk = "立刻得到慰藉和休息，送信人会错过救治。"
 facts = [{ "tags" = ["回忆历史"], "cluster" = "黑暗·永远送不到的信", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·7·心得2捷径"], "target_rank" = "中序列" }]
 success = { "text" = "故人把热汤递到你手里，你终于听见想听的话。离开时病床已空，送信人的最后一口气消失在你沉醉的梦里。", "effects" = [{ "stats" = { "疲劳" = -25, "沉溺" = 14, "人性" = -4, "失控负荷" = 170 } }] }
+failure = { "text" = "你坐下时汤已冷了，故人的脸一块块剥落。梦主的恐惧顺着餐桌涌来，小队摇醒你时，你满嘴都是灰。", "effects" = [{ "stats" = { "灵性" = -10, "沉溺" = 6, "失控负荷" = 120 } }] }
 requires = { "abilities_any" = ["梦魇入梦"] }
 
 [[events.choices]]
@@ -2382,6 +2440,15 @@ facts = [{ "tags" = ["引导梦境"], "cluster" = "黑暗·永远送不到的信
 success = { "text" = "你让恐怖的脚步紧追在他身后。他撞开最后一扇门，醒来时仍在尖叫，终于认出了守在床边的人。", "effects" = [{ "stats" = { "失控负荷" = 90, "疲劳" = 10 } }] }
 failure = { "text" = "追逐只让他跑进更深的楼层，梦里的恐惧反噬了你的意识。病床上的身体失去反应，小队只能把你抬出房间。", "effects" = [{ "stats" = { "生命" = -26, "失控负荷" = 320 }, "pollution" = { "反复封闭的噩梦" = 9 } }] }
 requires = { "abilities_any" = ["梦魇入梦"] }
+
+[[events.choices]]
+text = "不应童年旧名，守在床边唤他醒来"
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 64 }
+cost = {  }
+risk = "不入梦，只能等他自己找到出口。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "黑暗·永远送不到的信", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·7·心得2实践"], "target_rank" = "中序列" }]
+success = { "text" = "你不应那个童年的名字，只一遍遍报出自己如今的姓名，再叫他的。第三夜，他的手指动了，呼吸重新深了下去。", "effects" = [{ "stats" = { "疲劳" = 20 } }] }
+failure = { "text" = "你唤到嗓子嘶哑，他仍在梦里叫你的旧名。呼吸越来越浅，你守到天亮，自己也开始梦见那座楼梯。", "effects" = [{ "stats" = { "疲劳" = 16, "失控负荷" = 80 } }] }
 
 # 依据：作者《不眠者途径能力》（2025-06-16）的入梦塑梦；主导梦境且保持清醒依梦魇名称深意推导。地区材料审查为匿名玩法情境。
 [[events]]
@@ -2422,6 +2489,15 @@ check = { "main" = "意志", "sub" = "察觉", "difficulty" = 41 }
 facts = [{ "tags" = ["窥秘"], "cluster" = "darkness-7-p4", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·7·心得2捷径"] }]
 success = { "text" = "你拿到几个与案件无关的接头地点，觉得任何拒绝都只是可推开的门。醒来的同行看着你，收回了今后配合入梦的承诺。", "effects" = [{ "clues" = ["越界取得的同行私下接头地点。"], "stats" = { "沉溺" = 8, "人性" = -2 }, "heat" = 4 }] }
 failure = { "text" = "梦主察觉有人翻动私事，整座梦境轰然塌下。你被甩出梦外，同行捂着额头醒来，第一句话是让你出去。", "effects" = [{ "stats" = { "灵性" = -10, "失控负荷" = 120, "沉溺" = 4 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "守住约定不入梦，在现实中逐箱核对批号"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 61 }
+cost = {  }
+risk = "不碰梦境，只能靠账册与木箱找破绽。"
+facts = [{ "tags" = ["确认自我", "调查"], "cluster" = "darkness-7-p4", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·7·心得2实践"] }]
+success = { "text" = "你守着与同行的约定没有碰梦，只把账册与木箱上的批号逐一对齐。天亮前，三只木箱的封蜡对不上日期。", "effects" = [{ "stats" = { "疲劳" = 16 }, "clues" = ["验货疑点：三只木箱的封蜡晚于验货日期。"] }] }
+failure = { "text" = "账册一字不缺，箱子也一只不少。你对到天亮也没找出破绽，只能如实告诉调查组，现实里的记录毫无漏洞。", "effects" = [{ "stats" = { "疲劳" = 18 } }] }
 
 # 依据：作者《不眠者途径能力》（2025-06-16）的出入熟睡者梦境与清醒梦识；梦魇守则依名称深意推导。旅途接应为匿名玩法情境，梦中钟楼不改变现实时间。
 [[events]]
@@ -2500,6 +2576,15 @@ facts = [{ "tags" = ["操纵心智"], "cluster" = "darkness-7-p6", "position" = 
 success = { "text" = "梦里终于只剩服从，你得到一份漂亮的训练成绩。回到玻璃窗前，你仍期待每个清醒的人也用同样的姿态看你。", "effects" = [{ "stats" = { "沉溺" = 10, "人性" = -3, "失控负荷" = 80 } }] }
 failure = { "text" = "受训者在第四次屈服的梦里咬碎了牙，硬生生醒了过来。观察员在记录上写下“越过退出信号”，并把这一页呈了上去。", "effects" = [{ "stats" = { "沉溺" = 5, "失控负荷" = 130 }, "heat" = 5 }] }
 
+[[events.choices]]
+text = "暂停入梦，当面与最后一人谈清目的"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 62 }
+cost = {  }
+risk = "不靠梦境施压，训练可能就此中断。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "darkness-7-p6", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·7·心得2实践"] }]
+success = { "text" = "你停下入梦，隔着桌子承认自己也在等一句称赞。对方愣了很久，终于说出害怕的东西，成绩单上多了一行真话。", "effects" = [{ "stats" = { "疲劳" = 9 } }] }
+failure = { "text" = "你说得太直，对方以为被当众羞辱，拒绝继续训练。观察员写下未完成，你也没能说清自己为何停手。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 60 } }] }
+
 [[events]]
 id = "darkness-6-p1"
 title = "停尸间的回声"
@@ -2521,12 +2606,12 @@ failure = { "text" = "最强的怨恨冲破你的安抚，残灵穿过胸口。�
 requires = { "abilities_any" = ["安魂"] }
 
 [[events.choices]]
-text = "答应怨灵的复仇要求，跟着它追索赏金"
+text = "答应怨灵的复仇要求，跟着它追索凶手"
 check = { "main" = "察觉", "sub" = "意志", "difficulty" = 45 }
 cost = { "spirituality" = 7 }
 risk = "利用怨恨追凶更快，伤亡和追查会扩散。"
 facts = [{ "tags" = ["教唆"], "cluster" = "黑暗·停尸间的回声", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·6·心得1捷径"], "target_rank" = "中序列" }]
-success = { "text" = "怨灵带你找到凶手，暴起时连房内的租客也遭了殃。你领到赏钱，牙关却总在夜里不由自主地咬紧。", "effects" = [{ "stats" = { "现金" = 900, "沉溺" = 7 }, "heat" = 8, "pollution" = { "停尸间的怨恨" = 6 } }] }
+success = { "text" = "怨灵带你找到凶手，暴起时连房内的租客也遭了殃。你搜出凶手身上的信件，牙关却总在夜里不由自主地咬紧。", "effects" = [{ "clues" = ["凶手随身的信件，指向一处地下交易点。"], "stats" = { "沉溺" = 7 }, "heat" = 8, "pollution" = { "停尸间的怨恨" = 6 } }] }
 failure = { "text" = "怨灵认错了相似的气息，把你也卷进攻击。你从冰冷的手指间逃出，委托人以为是你纵灵行凶。", "effects" = [{ "stats" = { "生命" = -33, "失控负荷" = 230 }, "heat" = 14 }] }
 requires = { "abilities_any" = ["安魂"] }
 
@@ -2539,6 +2624,15 @@ facts = [{ "tags" = ["确认自我"], "cluster" = "黑暗·停尸间的回声", 
 success = { "text" = "你想起自己悼念亡者的方式，把那段记忆留在心里，再将怨灵的杀意抚平。房间安静下来，眼泪仍能从你脸上落下。", "effects" = [{ "stats" = { "疲劳" = 18 } }] }
 failure = { "text" = "你把自己的哀恸与怨灵混在了一起。安魂中断，几具尸体滚落地面，你被拖倒在血水里。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -22, "人性" = -2 } }] }
 requires = { "abilities_any" = ["安魂"] }
+
+[[events.choices]]
+text = "不施安魂，守在抽屉间念出亡者姓名"
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 62 }
+cost = {  }
+risk = "只凭悼念安抚残灵，耗时更长。"
+facts = [{ "tags" = ["安抚"], "cluster" = "黑暗·停尸间的回声", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·6·心得1实践"], "target_rank" = "中序列" }]
+success = { "text" = "你照着遗体登记簿一个个念出名字，陪那些残灵等到天亮。撞击声稀了下去，最强的怨恨仍在，却不再牵动别人。", "effects" = [{ "stats" = { "疲劳" = 20, "失控负荷" = 40 } }] }
+failure = { "text" = "名字念到一半，最强的怨恨撞开抽屉。你用身体顶住铁柜，冷意钻进骨头，守门人只能跑去求援。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 120 } }] }
 
 [[events]]
 id = "darkness-6-p2"
@@ -2580,6 +2674,15 @@ success = { "text" = "你记得自己为何愤怒，也记得枪前的人仍有�
 failure = { "text" = "家人的声音让你分心，枪手猛然转向了他。你扑过去挡住枪托，手臂折断，家人也受了伤。", "effects" = [{ "stats" = { "生命" = -29, "灵性" = -17, "人性" = -2 } }] }
 requires = { "abilities_any" = ["安魂"] }
 
+[[events.choices]]
+text = "挡在家人与医师前，以平常话语劝他放枪"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 65 }
+cost = {  }
+risk = "不触碰情绪，只能用言语对抗被挑起的杀意。"
+facts = [{ "tags" = ["安抚"], "cluster" = "黑暗·忘记害怕的枪手", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·6·心得1实践"], "target_rank" = "中序列" }]
+success = { "text" = "你不施安魂，只报出自己的名字，说他守的是谁的门。枪手的手抖了很久，枪口终于垂向地面。", "effects" = [{ "stats" = { "疲劳" = 14, "失控负荷" = 30 } }] }
+failure = { "text" = "你开口的瞬间他扣下扳机。子弹擦过肋侧，候诊的人群尖叫着扑倒，家人把你拖到柜台后面。", "effects" = [{ "stats" = { "生命" = -26, "疲劳" = 8 } }] }
+
 [[events]]
 id = "darkness-6-p3"
 title = "最后一次点名"
@@ -2602,10 +2705,12 @@ requires = { "abilities_any" = ["安魂"] }
 
 [[events.choices]]
 text = "请队长立即处决，用干脆的结局免去危险治疗"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 45 }
 cost = {  }
 risk = "最安全、最快的处理会放弃他的治疗机会。"
 facts = [{ "tags" = ["协商"], "cluster" = "黑暗·最后一次点名", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·6·心得1捷径"], "target_rank" = "中序列" }]
 success = { "text" = "枪响结束了点名。你省下了全部灵性，也得到队长对果断的认可；那张还认得你的脸却留在了每一次闭眼后。", "effects" = [{ "stats" = { "疲劳" = -8, "沉溺" = 5, "失控负荷" = 130 }, "faction_trust" = { "faction-evernight" = 1 } }] }
+failure = { "text" = "队长迟疑了一瞬，他听出你在求处决，扑向窗口。皮肤下的东西破体而出，你和队长一起被撞倒在地。", "effects" = [{ "stats" = { "生命" = -22, "沉溺" = 3, "失控负荷" = 150 } }] }
 requires = { "abilities_any" = ["安魂"] }
 
 [[events.choices]]
@@ -2617,6 +2722,15 @@ facts = [{ "tags" = ["确认自我"], "cluster" = "黑暗·最后一次点名", 
 success = { "text" = "他终于从名单里抬起头，叫出你的名字。你没有把自己的伤痛也磨去，陪他坐到晨光落在枪管上。", "effects" = [{ "stats" = { "疲劳" = 24 }, "faction_trust" = { "faction-evernight" = 4 } }] }
 failure = { "text" = "两人的记忆在安魂中纠缠，你开始相信死去的人正站在窗外。队长强行分开你们，队友的身体已扭曲成怪物。", "effects" = [{ "stats" = { "生命" = -24, "灵性" = -28, "失控负荷" = 350 }, "pollution" = { "队友失控的近距离冲击" = 14 } }] }
 requires = { "abilities_any" = ["安魂"] }
+
+[[events.choices]]
+text = "不施安魂，握着他的手一起念阵亡者名单"
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 64 }
+cost = {  }
+risk = "不动用能力，要用自己的悲恸陪他撑过去。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "黑暗·最后一次点名", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·6·心得2实践"], "target_rank" = "中序列" }]
+success = { "text" = "你不靠安魂，只把自己记得的几个名字一起念出来。他跟着念完最后一个，皮肤下的鼓动慢慢停了，你的眼眶也红了。", "effects" = [{ "stats" = { "疲劳" = 22 } }] }
+failure = { "text" = "名单念到一半，他的声音换成了阵亡者的声音。队长开枪时，你仍握着那只正在变形的手。", "effects" = [{ "stats" = { "生命" = -20, "人性" = -2, "失控负荷" = 200 } }] }
 
 # 依据：作者《不眠者途径能力》（2025-06-16）的直视灵体、安抚自然灵；安魂师守则依名称深意推导。水道纠纷为匿名玩法情境。
 [[events]]
@@ -2654,6 +2768,15 @@ check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 44 }
 facts = [{ "tags" = ["协商"], "cluster" = "darkness-6-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["黑暗·6·心得1捷径"] }]
 success = { "text" = "主管打开下游泄口，你免去了持续安魂。供水恢复得很快，下游的非凡联络站却随后报告了一夜的灵体骚动。", "effects" = [{ "stats" = { "疲劳" = -6, "沉溺" = 4 }, "region_state" = { "秩序" = -1 } }] }
 failure = { "text" = "泄口刚开，躁灵逆着水流撞回闸门。铁链崩断，两名工人落水，你跳下去拉人，冷水里全是撞击声。", "effects" = [{ "stats" = { "生命" = -14, "失控负荷" = 100, "沉溺" = 2 }, "region_state" = { "秩序" = -1 } }] }
+
+[[events.choices]]
+text = "压住对主管的火气，按规程申请缓开新闸"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 62 }
+cost = {  }
+risk = "不触碰灵体，只能说服主管让出时间。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "darkness-6-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["黑暗·6·心得2实践"] }]
+success = { "text" = "你没有冲主管发火，只把夜里的敲击记录摊在桌上。新闸缓开三天，自然灵在旧渠里慢慢散去，工人也能睡了。", "effects" = [{ "stats" = { "疲劳" = 12 } }] }
+failure = { "text" = "主管把记录推回给你，说工期不等鬼故事。你压着火走出门，水下的敲击当夜更急了。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 70 } }] }
 
 # 依据：作者《不眠者途径能力》（2025-06-16）的情绪治疗；安魂师保留自身悲喜的守则依名称深意推导。封印库轮换为匿名玩法情境，不增设封印物规则。
 [[events]]
@@ -2753,10 +2876,12 @@ requires = { "abilities_any" = ["牙齿封灵"] }
 
 [[events.choices]]
 text = "买下温顺的弱灵，把危险捕获委托转卖出去"
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 51 }
 cost = { "cash" = 180 }
 risk = "净赚现金、保全身体，回避了强灵的考验。"
 facts = [{ "tags" = ["协商"], "cluster" = "黑暗·第五颗牙", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·5·心得1捷径"], "target_rank" = "中序列" }]
 success = { "text" = "你安全地收进一只弱灵，转卖委托又挣回更多费用。牙中的众灵轻得几乎感觉不到，你开始偏爱这种没有压力的进步。", "effects" = [{ "stats" = { "现金" = 420, "沉溺" = 5 } }] }
+failure = { "text" = "中间人收了钱，递来的弱灵却在牙间尖叫。转卖的委托被买家退回，屋里的强灵也记住了你的气味。", "effects" = [{ "stats" = { "沉溺" = 3, "失控负荷" = 120 } }] }
 requires = { "abilities_any" = ["牙齿封灵"] }
 
 [[events.choices]]
@@ -2768,6 +2893,15 @@ facts = [{ "tags" = ["指挥"], "cluster" = "黑暗·第五颗牙", "position" =
 success = { "text" = "你分开压制与诱导的时机，让各灵轮换承受冲击。屋里的强灵被逼入角落，你趁机封住了它，收回的每颗牙都隐隐作痛。", "effects" = [{ "stats" = { "灵性" = -8, "疲劳" = 21, "失控负荷" = 85 } }] }
 failure = { "text" = "几个灵同时要求你改变指令，迟疑使包围崩解。一个灵从牙中逃逸，留下撕裂般的空洞与耳鸣。", "effects" = [{ "stats" = { "生命" = -19, "失控负荷" = 270 }, "pollution" = { "逃逸灵体的残留" = 8 } }] }
 requires = { "abilities_any" = ["牙齿封灵"] }
+
+[[events.choices]]
+text = "不动牙中众灵，彻夜摸清强灵的栖身处"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 69 }
+cost = {  }
+risk = "不封灵，只留下下次封印的把握。"
+facts = [{ "tags" = ["狩猎"], "cluster" = "黑暗·第五颗牙", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["黑暗·5·心得1实践"], "target_rank" = "中序列" }]
+success = { "text" = "你没有动牙中的灵，只沿着冷气在屋里一寸寸找。天亮前，你画出强灵每夜栖身的三处角落，下次来时不必再赌。", "effects" = [{ "stats" = { "疲劳" = 18, "失控负荷" = 60 }, "clues" = ["闹鬼屋中强灵的三处栖身角落。"] }] }
+failure = { "text" = "冷气忽然从背后压下，强灵直接撞进你的胸口。你跌出门槛，牙中的灵蜷得更紧，好几天不肯回应。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 180 } }] }
 
 [[events]]
 id = "darkness-5-p2"
@@ -2795,7 +2929,7 @@ check = { "main" = "意志", "sub" = "体魄", "difficulty" = 49 }
 cost = { "spirituality" = 14 }
 risk = "省去一半灵性，可能失去身体控制。"
 facts = [{ "tags" = ["献祭"], "cluster" = "黑暗·众声中的命令", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·5·心得2捷径"], "target_rank" = "中序列" }]
-success = { "text" = "它用你的双手撕开阻碍，救援比预想快得多。报酬到手后，它仍替你挑选食物，偶尔还借你的嘴笑出声。", "effects" = [{ "stats" = { "现金" = 960, "沉溺" = 10, "人性" = -4 }, "pollution" = { "让渡身体后的灵体侵入" = 10 } }] }
+success = { "text" = "它用你的双手撕开阻碍，救援比预想快得多。事后它仍替你挑选食物，偶尔还借你的嘴笑出声。", "effects" = [{ "stats" = { "沉溺" = 10, "人性" = -4, "失控负荷" = 80 }, "pollution" = { "让渡身体后的灵体侵入" = 10 } }] }
 failure = { "text" = "它先解开了其他牙齿的封印。你在自己的身体里听着众灵争吵，皮肉被抓得鲜血淋漓。", "effects" = [{ "stats" = { "生命" = -42, "失控负荷" = 420 }, "pollution" = { "让渡身体后的灵体侵入" = 18 } }] }
 requires = { "abilities_any" = ["牙齿封灵"] }
 
@@ -2809,10 +2943,19 @@ success = { "text" = "怨灵的寒气在牙间凝住。你封进了这场灾祸�
 failure = { "text" = "怨灵反向冲开你的口腔，牙齿碎在舌下。追着逃出来的你，它又拖走了一名幸存者。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 380 }, "faction_trust" = { "faction-evernight" = -5 } }] }
 requires = { "abilities_any" = ["牙齿封灵"] }
 
+[[events.choices]]
+text = "拒绝强灵接管，亲手背出最近的幸存者"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 71 }
+cost = {  }
+risk = "不放众灵，只靠自己的身体闯管道。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "黑暗·众声中的命令", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·5·心得2实践"], "target_rank" = "中序列" }]
+success = { "text" = "你让众灵安静待在牙里，自己弯腰钻进烫手的管道。背出第二个人时，怨灵的嘶声就在身后，手臂已经起泡。", "effects" = [{ "stats" = { "生命" = -12, "疲劳" = 22 } }] }
+failure = { "text" = "管道比你记得的更窄，怨灵从前方堵住出口。你被热灰燎伤，只拖出一个昏迷的人。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 150 } }] }
+
 [[events]]
 id = "darkness-5-p3"
 title = "牙间的交易"
-text = "一次通灵后，一只强大的自然灵愿意留在你身上，却要求每逢释放都由它选择攻击对象。你的几只弱灵已经因连续任务疲惫不堪，接受条件便能立即完成一笔高额委托。"
+text = "一次通灵后，一只强大的自然灵愿意留在你身上，却要求每逢释放都由它选择攻击对象。你的几只弱灵已经因连续任务疲惫不堪，接受条件便能立即了结手上那件棘手委托。"
 category = "实践"
 pathway = "darkness"
 sequence = 5
@@ -2830,11 +2973,13 @@ failure = { "text" = "牙面裂开，灵的冲击把下颌撞脱。你放弃了�
 requires = { "abilities_any" = ["牙齿封灵"] }
 
 [[events.choices]]
-text = "接受它的选敌权，立即完成高价委托"
+text = "接受它的选敌权，立即了结那件委托"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 54 }
 cost = { "spirituality" = 9 }
-risk = "立即获得报酬，失去统御并招来伤人追查。"
+risk = "立即了结委托，失去统御并招来伤人追查。"
 facts = [{ "tags" = ["协商"], "cluster" = "黑暗·牙间的交易", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·5·心得2捷径"], "target_rank" = "中序列" }]
-success = { "text" = "自然灵迅速完成清场，雇主付清了高额报酬。它最后追着一个无关的路人离开，你发现自己很难再向它发出相反命令。", "effects" = [{ "stats" = { "现金" = 1800, "沉溺" = 11, "人性" = -3 }, "heat" = 12, "pollution" = { "强灵反客为主" = 9 } }] }
+success = { "text" = "自然灵迅速清场，雇主交出它撕开的据点图。它最后追着一个无关的路人离开，你发现自己很难再向它发出相反命令。", "effects" = [{ "clues" = ["委托目标的地下据点图。"], "stats" = { "现金" = 200, "沉溺" = 11, "人性" = -3 }, "heat" = 12, "pollution" = { "强灵反客为主" = 9 } }] }
+failure = { "text" = "它答应得爽快，出牙后却先扑向雇主的护卫。委托当场作废，你用了整排牙齿的灵才把它压回来。", "effects" = [{ "stats" = { "生命" = -16, "沉溺" = 4, "失控负荷" = 200 }, "heat" = 6 }] }
 requires = { "abilities_any" = ["牙齿封灵"] }
 
 [[events.choices]]
@@ -2846,6 +2991,15 @@ facts = [{ "tags" = ["指挥", "确认自我"], "cluster" = "黑暗·牙间的�
 success = { "text" = "你把任务拆开，记住每个灵的反应，再由自己给出最终指令。赔掉的定金换来一次清醒的协同，疲惫的众灵重新安定。", "effects" = [{ "stats" = { "疲劳" = 16 } }] }
 failure = { "text" = "一次误解使两个灵相互攻击，房内桌椅被掀碎。雇主撤回了委托，你还要赔偿房东。", "effects" = [{ "stats" = { "现金" = -480, "失控负荷" = 180, "灵性" = -18 } }] }
 requires = { "abilities_any" = ["牙齿封灵"] }
+
+[[events.choices]]
+text = "回绝它的条件，亲自去委托现场踩点"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 66 }
+cost = {  }
+risk = "推迟委托，让疲惫的众灵先歇下。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "黑暗·牙间的交易", "position" = "主导", "scale" = "小群体", "intensity" = "突破", "contexts" = ["黑暗·5·心得2实践"], "target_rank" = "中序列" }]
+success = { "text" = "你把选择权留在自己手里，独自在目标住处外守了两夜。委托推迟了，带回的路线足够让众灵只出一次手。", "effects" = [{ "stats" = { "疲劳" = 18 }, "clues" = ["委托目标住处的守卫换班路线。"] }] }
+failure = { "text" = "第二夜你被目标雇的护卫发现，挨了一刀才脱身。委托方嫌你拖延，撤回了这件委托。", "effects" = [{ "stats" = { "生命" = -14, "疲劳" = 14 } }] }
 
 # 依据：灵巫原著心得：体内容纳的灵越强，消化越快；作者《不眠者途径能力》（2025-06-16）的牙齿封灵及四至五灵上限。同行暂托为匿名玩法情境。
 [[events]]
@@ -2885,6 +3039,15 @@ facts = [{ "tags" = ["欺骗"], "cluster" = "darkness-5-p4", "position" = "主�
 success = { "text" = "接洽者按签收簿交出边界情报，你没有承受那股压力。受伤同行仍独自压着反噬，记录上的安全交接却成了你的成绩。", "effects" = [{ "clues" = ["未完成强灵交接便取得的边界巡查情报。"], "stats" = { "沉溺" = 6 } }] }
 failure = { "text" = "接洽者让你当场敲齿示范，你牙里只有原来的几只灵。签收簿被收走，受伤同行的伤情记录上添了你的名字。", "effects" = [{ "stats" = { "沉溺" = 4 }, "heat" = 5 }] }
 
+[[events.choices]]
+text = "不接强灵，亲自扶着同行巡完边界"
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 67 }
+cost = {  }
+risk = "不承接强灵，只能陪同行一起扛着。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "darkness-5-p4", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["黑暗·5·心得2实践"] }]
+success = { "text" = "你没有替任何灵做主，只扶着同行沿边界走完一夜。强灵在对方牙中闹了三回，你每回都停下等它平复。", "effects" = [{ "stats" = { "疲劳" = 20 } }] }
+failure = { "text" = "第二段边界上，同行牙中的强灵猛然冲出。你挡在两人之间，被寒气撞断一根肋骨，巡查只完成一半。", "effects" = [{ "stats" = { "生命" = -22, "失控负荷" = 120 } }] }
+
 # 依据：作者《不眠者途径能力》（2025-06-16）的多灵协同与牙齿封灵上限；统御众灵依灵巫名称深意推导。多站调查为匿名玩法情境，不赋予封蜡特殊能力。
 [[events]]
 id = "darkness-5-p5"
@@ -2922,6 +3085,15 @@ check = { "main" = "意志", "sub" = "交涉", "difficulty" = 53 }
 facts = [{ "tags" = ["协商"], "cluster" = "darkness-5-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["黑暗·5·心得2捷径"] }]
 success = { "text" = "你接受它只追血腥气的条件，立即得到一处尸体位置。它随后追向毫不相干的伤者，你发现撤回命令已经很吃力。", "effects" = [{ "clues" = ["强灵自行追出的尸体位置，尚不能解释三站袭击。"], "stats" = { "疲劳" = -8, "沉溺" = 8 }, "heat" = 5 }] }
 failure = { "text" = "它答应得太快，出牙后便扑向联络站里包扎的伤员。你用整排牙齿的灵才把它拖回，下颌疼得说不出话。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 170, "沉溺" = 4 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "不放众灵，带调查组逐站比对封蜡"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 66 }
+cost = {  }
+risk = "不借众灵，人手与时间都要多花。"
+facts = [{ "tags" = ["指挥"], "cluster" = "darkness-5-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["黑暗·5·心得2实践"] }]
+success = { "text" = "你让三组人分头比对封蜡的蜡料与送达时刻，自己核对每份回报。两天后路线收拢到一条排水渠，人手已累得说不出话。", "effects" = [{ "stats" = { "疲劳" = 22 }, "clues" = ["三枚封蜡的送达时刻都指向同一条排水渠。"] }] }
+failure = { "text" = "三组人的回报互相矛盾，你一一追问也拼不出路线。第三天，第四处联络站送来了新的封蜡。", "effects" = [{ "stats" = { "疲劳" = 18, "失控负荷" = 60 } }] }
 
 # 依据：灵巫原著强灵容纳心得；作者《不眠者途径能力》（2025-06-16）的牙齿封灵及容量限制。宴席为匿名玩法情境，灵的插话属于反噬表现。
 [[events]]
@@ -2984,9 +3156,9 @@ requires = { "abilities_any" = ["黑夜领域"] }
 text = "追捕走私者，把整条街留给小队争取时间"
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 52 }
 cost = { "spirituality" = 20 }
-risk = "财富更容易到手，沉眠者失去半神守护。"
+risk = "材料线索更容易到手，沉眠者失去半神守护。"
 facts = [{ "tags" = ["狩猎"], "cluster" = "黑暗·沉眠街区", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·4·心得1捷径"], "target_rank" = "圣者" }]
-success = { "text" = "你在黑暗里轻易截住走私者，得到他藏在衣内的金条。回头时，街口已经摆满蒙布的担架。", "effects" = [{ "stats" = { "现金" = 3600, "沉溺" = 7, "人性" = -4 }, "faction_trust" = { "faction-evernight" = -10 } }] }
+success = { "text" = "你在黑暗里轻易截住走私者，夺下他缝在衣内的货单。回头时，街口已经摆满蒙布的担架。", "effects" = [{ "clues" = ["走私者的货单：几处非凡材料仓库与收货人。"], "stats" = { "沉溺" = 7, "人性" = -4 }, "faction_trust" = { "faction-evernight" = -10 } }] }
 failure = { "text" = "走私者引你撞上伏击，背后街区也失去了你的领域。你拖着伤躯回来，只看见撤退的小队。", "effects" = [{ "stats" = { "生命" = -43, "失控负荷" = 280 }, "faction_trust" = { "faction-evernight" = -12 } }] }
 requires = { "abilities_any" = ["黑夜领域"] }
 
@@ -2999,6 +3171,15 @@ facts = [{ "tags" = ["指挥", "确认自我"], "cluster" = "黑暗·沉眠街�
 success = { "text" = "你站在亡灵冲击最密的路口，让每个灵按次序接替。领域在反扑间一点点稳住，你的头发却已缠满冰霜。", "effects" = [{ "stats" = { "生命" = -10, "疲劳" = 26, "失控负荷" = 85 } }] }
 failure = { "text" = "你误判了反扑方向，几只灵同时被扯碎。寒意钻进牙根，护送伤员的路口被亡灵截断。", "effects" = [{ "stats" = { "生命" = -34, "灵性" = -35, "失控负荷" = 410 } }] }
 requires = { "abilities_any" = ["黑夜领域"] }
+
+[[events.choices]]
+text = "不展开领域，亲自堵在住家门前"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 82 }
+cost = {  }
+risk = "只凭半神之躯硬挡，伤势更重。"
+facts = [{ "tags" = ["守护"], "cluster" = "黑暗·沉眠街区", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·4·心得1实践"], "target_rank" = "圣者" }]
+success = { "text" = "你没有铺开黑夜，只用半神的身躯堵在最密的那扇门前。亡灵一次次撞上来，天亮前住户都还在呼吸。", "effects" = [{ "stats" = { "生命" = -16, "疲劳" = 28, "失控负荷" = 80 } }] }
+failure = { "text" = "亡灵绕过你钻进了侧窗，你回身时已慢了一步。几户人家的呼吸停了，你的手臂冻得失去知觉。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 300 } }] }
 
 [[events]]
 id = "darkness-4-p2"
@@ -3022,10 +3203,12 @@ requires = { "abilities_any" = ["黑夜领域"] }
 
 [[events.choices]]
 text = "假称已经封锁现场，等入夜后再轻松收尾"
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 58 }
 cost = {  }
 risk = "节省灵性和伤势，受困者承受等待的代价。"
 facts = [{ "tags" = ["欺骗"], "cluster" = "黑暗·正午的围捕", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·4·心得2捷径"], "target_rank" = "圣者" }]
-success = { "text" = "你避开了最难熬的正午，夜里只需处理一处空楼。敌人已经带走几名住户，任务奖金仍因你的报告照常发放。", "effects" = [{ "stats" = { "现金" = 2400, "疲劳" = -15, "沉溺" = 6 }, "faction_trust" = { "faction-evernight" = -8 } }] }
+success = { "text" = "你避开了最难熬的正午，夜里只需处理一处空楼。敌人已经带走几名住户，你的报告却仍被记作一次干净的围捕。", "effects" = [{ "stats" = { "疲劳" = -15, "沉溺" = 6, "人性" = -3 }, "faction_trust" = { "faction-evernight" = -8 } }] }
+failure = { "text" = "随队记录员上楼时，屋顶的住户还在呼救。你的报告被当场驳回，入夜后你仍得独自收拾这片战场。", "effects" = [{ "stats" = { "疲劳" = 10, "沉溺" = 3 }, "faction_trust" = { "faction-evernight" = -10 } }] }
 requires = { "abilities_any" = ["黑夜领域"] }
 
 [[events.choices]]
@@ -3038,10 +3221,19 @@ success = { "text" = "脚下的瓦片突然折断，敌人踉跄的一瞬被黑�
 failure = { "text" = "厄运让屋顶塌了半边，住户随敌人一起跌下。你用发丝接人时被反向拖落，石块砸在背上。", "effects" = [{ "stats" = { "生命" = -40, "灵性" = -26, "失控负荷" = 300 } }] }
 requires = { "abilities_any" = ["黑夜领域"] }
 
+[[events.choices]]
+text = "不展开领域，顶着日光逐层疏散"
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 81 }
+cost = {  }
+risk = "正午的削弱下硬撑，伤势与疲劳都更重。"
+facts = [{ "tags" = ["守护"], "cluster" = "黑暗·正午的围捕", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·4·心得1实践"], "target_rank" = "圣者" }]
+success = { "text" = "日光让你的身体沉得像铅，你仍一层层把住户背下楼。敌人扑下时你挡在楼梯口，衣服被血浸透。", "effects" = [{ "stats" = { "生命" = -18, "疲劳" = 26, "失控负荷" = 60 } }] }
+failure = { "text" = "正午的削弱让你慢了半拍，敌人从窗口拖走一名住户。你追到楼顶边缘，被一击打下楼梯。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 220 } }] }
+
 [[events]]
 id = "darkness-4-p3"
 title = "夜班的最后一刻"
-text = "黎明将近，工厂宿舍里的工人沉睡得很沉。一股灵体在墙缝间游走，每经过一张床便带走一点生机。雇主愿意补一笔钱，让你只守住管理人员所在的楼层。"
+text = "黎明将近，工厂宿舍里的工人沉睡得很沉。一股灵体在墙缝间游走，每经过一张床便带走一点生机。雇主许诺交出工厂的夜间出入记录，只要你先守住管理人员所在的楼层。"
 category = "实践"
 pathway = "darkness"
 sequence = 4
@@ -3059,11 +3251,13 @@ failure = { "text" = "灵体裹住熟睡者冲破发丝，几张床上的人再�
 requires = { "abilities_any" = ["守夜安魂"] }
 
 [[events.choices]]
-text = "收钱缩小领域，优先保住高薪楼层"
+text = "应雇主所求，缩小领域只保管理楼层"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 59 }
 cost = { "spirituality" = 16 }
-risk = "高薪与低消耗的交换，是放弃楼下熟睡者。"
+risk = "换取出入记录与低消耗，代价是放弃楼下熟睡者。"
 facts = [{ "tags" = ["协商"], "cluster" = "黑暗·夜班的最后一刻", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·4·心得1捷径"], "target_rank" = "圣者" }]
-success = { "text" = "你维持的小片黑夜稳如磐石，雇主如约付了钱。天亮时楼下抬出的担架排到街口，你的脚步却前所未有地轻快。", "effects" = [{ "stats" = { "现金" = 4800, "人性" = -5, "沉溺" = 8 }, "faction_trust" = { "faction-evernight" = -7 } }] }
+success = { "text" = "小片黑夜稳如磐石，雇主如约交出出入记录。天亮时楼下抬出的担架排到街口，你的脚步却前所未有地轻快。", "effects" = [{ "clues" = ["工厂雇主交出的夜间出入记录。"], "stats" = { "人性" = -5, "沉溺" = 8 }, "faction_trust" = { "faction-evernight" = -7 } }] }
+failure = { "text" = "你刚收拢黑夜，噬灵便顺着空出的楼梯扑向管理楼层。雇主的人倒在你脚边，楼下的工人也没能保住。", "effects" = [{ "stats" = { "人性" = -3, "沉溺" = 4, "失控负荷" = 200 }, "faction_trust" = { "faction-evernight" = -9 } }] }
 requires = { "abilities_any" = ["守夜安魂"] }
 
 [[events.choices]]
@@ -3075,6 +3269,15 @@ facts = [{ "tags" = ["指挥", "确认自我"], "cluster" = "黑暗·夜班的�
 success = { "text" = "你一次次把发困的意识拉回岗位，牙中的灵接替了每个缺口。黎明照进来时，噬灵终于撞上你等候已久的束缚。", "effects" = [{ "stats" = { "疲劳" = 30, "失控负荷" = 150 } }] }
 failure = { "text" = "漫长消耗使你听错了一道命令，众灵同时撤回。噬灵在失守处扑向工人，你受了重伤才把它逼走。", "effects" = [{ "stats" = { "生命" = -48, "灵性" = -40, "失控负荷" = 430 } }] }
 requires = { "abilities_any" = ["守夜安魂"] }
+
+[[events.choices]]
+text = "不施能力，挨床摇醒工人撤离"
+check = { "main" = "察觉", "sub" = "体魄", "difficulty" = 81 }
+cost = {  }
+risk = "只凭人力叫醒沉睡者，费时又费力。"
+facts = [{ "tags" = ["守护"], "cluster" = "黑暗·夜班的最后一刻", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·4·心得1实践"], "target_rank" = "圣者" }]
+success = { "text" = "你一张床一张床地摇醒工人，把他们赶到院子里的空地上。噬灵追出墙缝时，只剩你挡在门口。", "effects" = [{ "stats" = { "生命" = -14, "疲劳" = 28 } }] }
+failure = { "text" = "沉睡太深，许多人怎么也摇不醒。你背着第三个人下楼时，噬灵从墙缝里吸走了楼上几人的生机。", "effects" = [{ "stats" = { "生命" = -20, "疲劳" = 24, "失控负荷" = 160 } }] }
 
 # 依据：《宿命之环》第390章的黑暗遮掩；作者《不眠者途径能力》（2025-06-16）的守夜安魂。守夜人心得依名称深意推导，山院与圣者均为匿名玩法情境。
 [[events]]
@@ -3151,6 +3354,15 @@ facts = [{ "tags" = ["欺骗"], "cluster" = "darkness-4-p5", "position" = "主�
 success = { "text" = "队伍闯进钟楼，替你探出了攻击的方向。你避过第一轮反扑，却只能从重伤者的断续报告中听见自己留下的空位。", "effects" = [{ "clues" = ["由受伤队员探明的半神攻击方向。"], "stats" = { "沉溺" = 7 }, "heat" = 7 }] }
 failure = { "text" = "领队抬头看见钟锤还在晃，当场识破了你的话。队伍拒绝进楼，钟声在争执中又响一次，你独自冲进去时已晚了一步。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 200, "沉溺" = 4 }, "heat" = 6 }] }
 
+[[events.choices]]
+text = "让随队者留外，独自先上钟楼"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 83 }
+cost = {  }
+risk = "不施能力，只凭身体承受第一轮冲击。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "darkness-4-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["黑暗·4·心得2实践"] }]
+success = { "text" = "你让随队者守在门外，独自顶着第一轮冲击爬上钟楼。你用身体卡住钟锤，下一声终于没有响。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 120 } }] }
+failure = { "text" = "畸变的肢体从钟后横扫过来，你被砸下半层楼梯。钟锤落下，又一处避难所陷入沉睡。", "effects" = [{ "stats" = { "生命" = -38, "失控负荷" = 260 } }] }
+
 # 依据：作者《不眠者途径能力》（2025-06-16）的守夜安魂与黑夜领域；守护沉眠者、在压力中履职依守夜人名称深意推导。敌对圣者押送为匿名玩法情境。
 [[events]]
 id = "darkness-4-p6"
@@ -3191,7 +3403,7 @@ failure = { "text" = "押送队长挡在车门前，亮出受审处的印信。�
 [[events]]
 id = "darkness-3-p1"
 title = "恐惧先于脚步"
-text = "袭击者把数名人质赶进地下礼拜室，准备以他们的惊恐完成血祭。你走到阶梯口，恐惧灵光已经令门后的人停止祷告。敌人提出交出赎金，换你继续藏住面孔。"
+text = "袭击者把数名人质赶进地下礼拜室，准备以他们的惊恐完成血祭。你走到阶梯口，恐惧灵光已经令门后的人停止祷告。敌人提出交出同党名单，换你继续藏住面孔。"
 category = "实践"
 pathway = "darkness"
 sequence = 3
@@ -3209,13 +3421,13 @@ failure = { "text" = "敌人的恐惧转成了失控，畸变的身体冲进人�
 requires = { "abilities_any" = ["恐惧灵光"] }
 
 [[events.choices]]
-text = "收下赎金，以撤退换取人质暂时存活"
+text = "收下名单，以撤退换取人质暂时存活"
 check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 55 }
 cost = {  }
 risk = "安全交易可能保住人质，也让血祭者带着知识逃走。"
 facts = [{ "tags" = ["协商"], "cluster" = "黑暗·恐惧先于脚步", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·3·心得1捷径"], "target_rank" = "圣者" }]
-success = { "text" = "钱箱被抬到阶梯上，人质也活着走了出来。主持者带着仪式资料离开，你借交易避开了成为敌人梦魇的交锋。", "effects" = [{ "stats" = { "现金" = 6000, "沉溺" = 5 } }] }
-failure = { "text" = "对方在你清点赎金时引爆祭台，血雾从阶梯灌上来。人质的声音消失了，你的衣袖也沾上污染。", "effects" = [{ "stats" = { "生命" = -37, "失控负荷" = 320 }, "pollution" = { "血祭余波" = 14 } }] }
+success = { "text" = "名单被放在阶梯上，人质也活着走了出来。主持者带着仪式资料离开，你借交易避开了成为敌人梦魇的交锋。", "effects" = [{ "clues" = ["血祭主持者交出的同党名单，真伪未验。"], "stats" = { "沉溺" = 5, "人性" = -2 } }] }
+failure = { "text" = "对方在你核对名单时引爆祭台，血雾从阶梯灌上来。人质的声音消失了，你的衣袖也沾上污染。", "effects" = [{ "stats" = { "生命" = -37, "失控负荷" = 320 }, "pollution" = { "血祭余波" = 14 } }] }
 requires = { "abilities_any" = ["恐惧灵光"] }
 
 [[events.choices]]
@@ -3227,6 +3439,15 @@ facts = [{ "tags" = ["确认自我"], "cluster" = "黑暗·恐惧先于脚步", 
 success = { "text" = "你把惊惧引向祭台，再让涌动的黑暗吞没主持者。人质叫出救命恩人的称呼，你在那声音里记起自己仍有别的名字。", "effects" = [{ "stats" = { "生命" = -11, "失控负荷" = 135, "疲劳" = 28 } }] }
 failure = { "text" = "你在众人的恐惧中迟疑，祭台抢先喷出黑血。几名人质当场死亡，救援的记忆与他们的面孔一起反复折磨你。", "effects" = [{ "stats" = { "生命" = -45, "人性" = -4, "失控负荷" = 470 } }] }
 requires = { "abilities_any" = ["恐惧灵光"] }
+
+[[events.choices]]
+text = "收起灵光，报出本名走下阶梯救人"
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 92 }
+cost = {  }
+risk = "不让恐惧开路，袭击者会抢先动手。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "黑暗·恐惧先于脚步", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·3·心得2实践"], "target_rank" = "圣者" }]
+success = { "text" = "你没有让恐惧先行，只一步步走下去，报出自己的名字。袭击者慌乱开火，你挡在人质前，血祭在混乱中断了线。", "effects" = [{ "stats" = { "生命" = -24, "疲劳" = 26, "失控负荷" = 80 } }] }
+failure = { "text" = "没有灵光开路，袭击者抢先割开了一名人质的喉咙。你冲到祭台前时，血已流进凹槽。", "effects" = [{ "stats" = { "生命" = -40, "人性" = -2, "失控负荷" = 300 } }] }
 
 [[events]]
 id = "darkness-3-p2"
@@ -3252,9 +3473,9 @@ requires = { "abilities_any" = ["梦魇世界"] }
 text = "借猎手的恐惧立威，迫使居民长期向你求庇护"
 check = { "main" = "交涉", "sub" = "意志", "difficulty" = 67 }
 cost = { "spirituality" = 43 }
-risk = "取得财富与崇拜，沉溺和人性损耗显著。"
+risk = "取得情报与崇拜，沉溺和人性损耗显著。"
 facts = [{ "tags" = ["操纵心智"], "cluster" = "黑暗·小城同梦", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·3·心得2捷径"], "target_rank" = "圣者" }]
-success = { "text" = "你反复演示灾祸与救赎，让居民记住只有你能结束噩梦。供奉很快堆在门前，你也越来越喜欢那种全城屏息的安静。", "effects" = [{ "stats" = { "现金" = 7200, "沉溺" = 15, "人性" = -5 }, "anchor_people" = 30, "heat" = 16 }] }
+success = { "text" = "你反复演示灾祸与救赎，让居民记住只有你能结束噩梦。他们争相报出猎手的藏身处，你也越来越喜欢全城屏息的安静。", "effects" = [{ "clues" = ["小城居民供出的猎手藏身处与往来人名。"], "stats" = { "沉溺" = 15, "人性" = -5 }, "anchor_people" = 30, "heat" = 16 }] }
 failure = { "text" = "人群的恐惧在梦中失控，连猎手也被挤成了扭曲的影子。你被自己引发的惊惧刺穿，现实的街道陷入骚乱。", "effects" = [{ "stats" = { "生命" = -58, "失控负荷" = 560 }, "region_state" = { "秩序" = -6 } }] }
 requires = { "abilities_any" = ["梦魇世界"] }
 
@@ -3267,6 +3488,15 @@ facts = [{ "tags" = ["确认自我"], "cluster" = "黑暗·小城同梦", "posit
 success = { "text" = "你把一张熟悉的餐桌留在空街尽头，借它辨认自己的意志。猎手一一倒下，梦散后你仍记得为何想从这座城离开。", "effects" = [{ "stats" = { "疲劳" = 33, "失控负荷" = 145 }, "heat" = 8 }] }
 failure = { "text" = "你把虚构的房间当成了真正的家，迟迟没有察觉猎手靠近。梦境破裂时你已重伤，城中许多人永远失去一段记忆。", "effects" = [{ "stats" = { "生命" = -53, "人性" = -3, "失控负荷" = 490 } }] }
 requires = { "abilities_any" = ["梦魇世界"] }
+
+[[events.choices]]
+text = "不拉入梦，以真名走上主街引猎手现身"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 92 }
+cost = {  }
+risk = "不借梦魇，要以自身作饵承受枪火。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "黑暗·小城同梦", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·3·心得2实践"], "target_rank" = "圣者" }]
+success = { "text" = "你报出姓名走到广场中央。猎手从窗后开枪，你记下每处枪口，再一个个把人拖出屋外。居民只看见一个受伤的人。", "effects" = [{ "stats" = { "生命" = -30, "疲劳" = 30, "失控负荷" = 100 } }] }
+failure = { "text" = "枪声从四面窗口同时响起，你没能分清哪一扇后面有人。你带着几处贯穿伤撤出小城，猎手也记住了你的脸。", "effects" = [{ "stats" = { "生命" = -52, "失控负荷" = 260 }, "heat" = 5 }] }
 
 [[events]]
 id = "darkness-3-p3"
@@ -3290,10 +3520,12 @@ requires = { "abilities_any" = ["恐惧灵光"] }
 
 [[events.choices]]
 text = "把信烧掉，让幸存者只记住你的恐怖称呼"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 61 }
 cost = { "spirituality" = 20 }
-risk = "以失去自我联系换取物资与服从。"
+risk = "以失去自我联系换取情报与服从。"
 facts = [{ "tags" = ["挑衅"], "cluster" = "黑暗·戴上熟悉的脸", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·3·心得2捷径"], "target_rank" = "圣者" }]
-success = { "text" = "他们争相献出物资，追兵也因遍地传言绕道。你得到一支顺从的队伍，旧日生活的声音却在火里消失了。", "effects" = [{ "stats" = { "现金" = 8400, "人性" = -6, "沉溺" = 16 }, "anchor_people" = 45 }] }
+success = { "text" = "他们争相报出追兵的动向，追兵也因遍地传言绕道。你得到一支顺从的队伍，旧日生活的声音却在火里消失了。", "effects" = [{ "clues" = ["顺从的幸存者报出的追兵动向。"], "stats" = { "人性" = -6, "沉溺" = 16 }, "anchor_people" = 45 }] }
+failure = { "text" = "火刚烧到信角，一名幸存者扑上来抢下了它。人群望着你，恐惧里第一次掺进了怀疑。", "effects" = [{ "stats" = { "人性" = -2, "沉溺" = 6, "失控负荷" = 180 } }] }
 requires = { "abilities_any" = ["恐惧灵光"] }
 
 [[events.choices]]
@@ -3305,6 +3537,15 @@ facts = [{ "tags" = ["威慑", "引导梦境"], "cluster" = "黑暗·戴上熟�
 success = { "text" = "领头者在梦里看见自己的死期，黑暗随骨剑涌来，将他的躯体化入潮水。其余追兵丢下武器，再也不敢接近营地。", "effects" = [{ "stats" = { "疲劳" = 27, "失控负荷" = 180 }, "heat" = 10 }] }
 failure = { "text" = "追兵中藏着能抵住恐惧的强者，他从梦的裂口刺向你。你带着贯穿伤退回营地，幸存者被迫连夜逃亡。", "effects" = [{ "stats" = { "生命" = -57, "失控负荷" = 460 }, "region_state" = { "供应" = -2 } }] }
 requires = { "abilities_any" = ["恐惧灵光"] }
+
+[[events.choices]]
+text = "把信收好，不展灵光带众人连夜转移"
+check = { "main" = "察觉", "sub" = "体魄", "difficulty" = 88 }
+cost = {  }
+risk = "不以恐惧逼退追兵，只能抢在他们前面走。"
+facts = [{ "tags" = ["确认自我", "守护"], "cluster" = "黑暗·戴上熟悉的脸", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·3·心得2实践"], "target_rank" = "圣者" }]
+success = { "text" = "你把信塞进怀里，像从前那样走在队伍最后。追兵扑空时营地只剩熄灭的火堆，幸存者第一次敢靠近你说话。", "effects" = [{ "stats" = { "疲劳" = 30, "失控负荷" = 60 } }] }
+failure = { "text" = "转移的队伍太慢，追兵在河滩上咬住了队尾。你回身挡住刀锋，信纸被血浸透，几名幸存者没能过河。", "effects" = [{ "stats" = { "生命" = -42, "人性" = -2, "失控负荷" = 220 } }] }
 
 # 依据：作者《不眠者途径能力》（2025-06-16）的恐惧灵光；成为恐惧并保有恐惧之外身份依恐惧主教名称深意推导。矿镇布道者为匿名玩法情境。
 [[events]]
@@ -3381,6 +3622,15 @@ facts = [{ "tags" = ["挑衅"], "cluster" = "darkness-3-p5", "position" = "主�
 success = { "text" = "你反复指出居民无力守住港口，逼他们在同伴面前承认怯懦。服从来得很快，真正的生物却仍伏在封航的黑水里。", "effects" = [{ "stats" = { "沉溺" = 10, "人性" = -3 }, "heat" = 10, "region_state" = { "秩序" = -1 } }] }
 failure = { "text" = "惊恐越过了服从，人群冲向码头争抢小船。堤下的东西被岸上的喧哗引了上来，你不得不先去救落水的人。", "effects" = [{ "stats" = { "生命" = -18, "沉溺" = 6, "失控负荷" = 200 }, "heat" = 8, "region_state" = { "秩序" = -2 } }] }
 
+[[events.choices]]
+text = "以本名登上堤头，亲手迎击上岸的它"
+check = { "main" = "身手", "sub" = "体魄", "difficulty" = 91 }
+cost = {  }
+risk = "不让恐惧替你出场，正面搏杀伤势更重。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "darkness-3-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["黑暗·3·心得2实践"] }]
+success = { "text" = "你没有让恐惧替你出场，只在退潮时守着石堤。它扑上岸的那一刻，你用肩膀把它撞回黑水，补给船终于靠了岸。", "effects" = [{ "stats" = { "生命" = -26, "疲劳" = 26, "失控负荷" = 120 } }] }
+failure = { "text" = "它比你估计的更快，一爪把你按进堤石之间。你挣开时断了两根肋骨，它退回黑水，船仍不敢靠近。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 260 } }] }
+
 # 依据：作者《不眠者途径能力》（2025-06-16）关于恐惧灵光危及中低序列者的限制；恐惧之外保有自我依恐惧主教名称深意推导。复核会为匿名玩法情境。
 [[events]]
 id = "darkness-3-p6"
@@ -3423,7 +3673,7 @@ failure = { "text" = "受伤圣者顶着灵光站起，把你的威压当场记�
 [[events]]
 id = "darkness-2-p1"
 title = "被擦去的追踪者"
-text = "追踪者已把目光锁定在你护送的人群，任何一份公开记录都可能暴露路线。你能将追踪者从现实中擦去，封入隐秘之地；情报商却愿意用一大笔钱买这条路线。"
+text = "追踪者已把目光锁定在你护送的人群，任何一份公开记录都可能暴露路线。你能将追踪者从现实中擦去，封入隐秘之地；情报商却愿意拿追踪者的底细换这条路线。"
 category = "实践"
 pathway = "darkness"
 sequence = 2
@@ -3441,12 +3691,12 @@ failure = { "text" = "追踪者背后的高位力量碰到了你的封印。隐�
 requires = { "abilities_any" = ["隐秘之地"] }
 
 [[events.choices]]
-text = "出售真实路线，换取买家替你截住追踪者"
+text = "交出真实路线，换取买家替你截住追踪者"
 check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 64 }
 cost = {  }
-risk = "直接获利，隐秘对象失去保障。"
+risk = "直接换到底细，隐秘对象失去保障。"
 facts = [{ "tags" = ["揭露"], "cluster" = "黑暗·被擦去的追踪者", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·2·心得1捷径"], "target_rank" = "天使" }]
-success = { "text" = "买家付了足以重建生活的现金，追踪者也被引向别处。护送的人群却从此成了另一方手里的筹码。", "effects" = [{ "stats" = { "现金" = 18000, "沉溺" = 9, "人性" = -4 }, "faction_trust" = { "faction-evernight" = -12 } }] }
+success = { "text" = "买家交出追踪者的底细，追踪者也被引向别处。护送的人群却从此成了另一方手里的筹码。", "effects" = [{ "clues" = ["买家提供的追踪者底细与其背后势力。"], "stats" = { "沉溺" = 9, "人性" = -4 }, "faction_trust" = { "faction-evernight" = -12 } }] }
 failure = { "text" = "买家把路线同时卖给两方。你收到的是截杀的消息，来不及撤走的队伍被困在路上。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 360 }, "heat" = 24 }] }
 requires = { "abilities_any" = ["隐秘之地"] }
 
@@ -3459,6 +3709,15 @@ facts = [{ "tags" = ["确认自我"], "cluster" = "黑暗·被擦去的追踪者
 success = { "text" = "阴暗迷雾隔开了现实，你沿仍能辨认的轮廓接近追踪源头。想起出发时的目的，你在该重现的位置重新踏进街道。", "effects" = [{ "stats" = { "疲劳" = 31, "失控负荷" = 225 }, "clues" = ["追踪力量显露的位置"] }] }
 failure = { "text" = "迷雾里每一个出口都像原先的街口。你错过了护送队伍，再度重现时已经伤痕累累，被守卫当作入侵者。", "effects" = [{ "stats" = { "生命" = -48, "灵性" = -55, "失控负荷" = 550 }, "heat" = 16 }] }
 requires = { "abilities_any" = ["隐秘之地"] }
+
+[[events.choices]]
+text = "烧掉路单，亲自领人群绕行无记录的旧路"
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 101 }
+cost = {  }
+risk = "不施隐秘，只凭记忆与脚力瞒过追踪。"
+facts = [{ "tags" = ["保守秘密"], "cluster" = "黑暗·被擦去的追踪者", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·2·心得1实践"], "target_rank" = "天使" }]
+success = { "text" = "你烧掉所有路单，凭记忆领人群走上没有登记的旧路。追踪者的目光落在空空的驿站，你的靴底已经磨穿。", "effects" = [{ "stats" = { "疲劳" = 34, "失控负荷" = 100 } }] }
+failure = { "text" = "旧路在暴雨后塌了一段，你被迫让人群走回大路。追踪者的目光扫过队伍，你挡在最后承受了那一下。", "effects" = [{ "stats" = { "生命" = -46, "失控负荷" = 380 } }] }
 
 [[events]]
 id = "darkness-2-p2"
@@ -3482,10 +3741,12 @@ requires = { "abilities_any" = ["隐秘之地"] }
 
 [[events.choices]]
 text = "接受灵体的记忆，让隐秘成为永不被打扰的家"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 68 }
 cost = { "spirituality" = 20 }
 risk = "得到休息和隐蔽，代价是自我被外来的记忆侵蚀。"
 facts = [{ "tags" = ["操纵心智"], "cluster" = "黑暗·最后一个记得的人", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·2·心得2捷径"], "target_rank" = "天使" }]
 success = { "text" = "灵体的往事替你填满孤独，你终于得到毫无打扰的安静。再次想起现实的人时，他们的名字已经变得陌生。", "effects" = [{ "stats" = { "疲劳" = -35, "人性" = -7, "沉溺" = 18, "失控负荷" = 250 }, "heat" = -20 }] }
+failure = { "text" = "你刚伸手，灵体的往事便露出獠牙，它想占据的不是寂静，而是你。你挣脱时，封印裂开一道缝。", "effects" = [{ "stats" = { "生命" = -30, "沉溺" = 6, "失控负荷" = 380 } }] }
 requires = { "abilities_any" = ["隐秘之地"] }
 
 [[events.choices]]
@@ -3497,6 +3758,15 @@ facts = [{ "tags" = ["布置陷阱", "保守秘密"], "cluster" = "黑暗·最�
 success = { "text" = "讲述往事的声音从隐秘之地再次沉下去。你转移出口，把这段封印的存在收回秘密中，终于能听见自己的呼吸。", "effects" = [{ "stats" = { "灵性" = -12, "失控负荷" = 230 } }] }
 failure = { "text" = "转移的空隙让灵体扑向你的意识，它把你的名字变成一阵尖叫。外界察觉了异常，原先的出口暴露。", "effects" = [{ "stats" = { "生命" = -51, "失控负荷" = 610 }, "pollution" = { "隐秘之地中的灵体侵入" = 18 }, "heat" = 18 }] }
 requires = { "abilities_any" = ["隐秘之地"] }
+
+[[events.choices]]
+text = "离开隐秘之地，回现实赴一场旧约"
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 97 }
+cost = {  }
+risk = "不施能力，要独自面对已经疏远的亲友。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "黑暗·最后一个记得的人", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·2·心得2实践"], "target_rank" = "天使" }]
+success = { "text" = "你把灵体留在封印后，按旧日约定去见一位亲友。对方迟疑了很久才叫出你的名字，你在那声称呼里站稳了。", "effects" = [{ "stats" = { "疲劳" = 26, "失控负荷" = 120 } }] }
+failure = { "text" = "你赴约时，对方已认不出你，只客气地问你找谁。你站在门口，封印里的低语又响了起来。", "effects" = [{ "stats" = { "疲劳" = 22, "人性" = -2, "失控负荷" = 260 } }] }
 
 [[events]]
 id = "darkness-2-p3"
@@ -3519,12 +3789,12 @@ failure = { "text" = "外来的窥探撞进转化过程，死者的记忆扎入�
 requires = { "abilities_any" = ["隐秘化"] }
 
 [[events.choices]]
-text = "向争夺者透露运送时间，换现金与安全离开"
+text = "向争夺者透露运送时间，换取安全离开"
 check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 68 }
 cost = {  }
 risk = "更安全的撤离承诺可能成为双重出卖。"
 facts = [{ "tags" = ["揭露"], "cluster" = "黑暗·没有烙印的结晶", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·2·心得1捷径"], "target_rank" = "天使" }]
-success = { "text" = "你拿着钱走出包围圈，运送队却在下个街口遭到截杀。隐秘被你变成了最容易成交的货物。", "effects" = [{ "stats" = { "现金" = 24000, "沉溺" = 10, "人性" = -4 }, "faction_trust" = { "faction-evernight" = -15 } }] }
+success = { "text" = "你带着争夺者的据点名单走出包围圈，运送队却在下个街口遭到截杀。隐秘被你变成了最容易成交的货物。", "effects" = [{ "clues" = ["争夺者为交易留下的据点名单。"], "stats" = { "沉溺" = 10, "人性" = -4 }, "faction_trust" = { "faction-evernight" = -15 } }] }
 failure = { "text" = "争夺者先收下情报，再向你发动攻击。你失去钱袋，回收小队也因泄密陷入伏击。", "effects" = [{ "stats" = { "生命" = -56, "现金" = -2400 }, "heat" = 25, "faction_trust" = { "faction-evernight" = -18 } }] }
 requires = { "abilities_any" = ["隐秘化"] }
 
@@ -3537,6 +3807,15 @@ facts = [{ "tags" = ["确认自我"], "cluster" = "黑暗·没有烙印的结晶
 success = { "text" = "你在迷雾里重复伤员与自己的名字，凭现实的轮廓找到空屋。重现后，伤员终于摸到真实的地面，结晶则留给了争夺者。", "effects" = [{ "stats" = { "疲劳" = 34, "失控负荷" = 180 }, "faction_trust" = { "faction-evernight" = 2 } }] }
 failure = { "text" = "你把伤员的呼声误作外界呼唤，在包围圈里重现。袭击立刻落下，你用身体承受了一部分伤害，仍失去了一名同伴。", "effects" = [{ "stats" = { "生命" = -60, "人性" = -3, "失控负荷" = 520 } }] }
 requires = { "abilities_any" = ["隐秘化"] }
+
+[[events.choices]]
+text = "叫着同伴的名字，亲自背伤员突围"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 98 }
+cost = {  }
+risk = "放弃结晶，只凭身体冲出封锁。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "黑暗·没有烙印的结晶", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·2·心得2实践"], "target_rank" = "天使" }]
+success = { "text" = "你一遍遍叫着伤员的名字，背着他们从封锁最薄的墙头翻出。结晶留在原地，回收小队的人都活着。", "effects" = [{ "stats" = { "生命" = -28, "疲劳" = 34 } }] }
+failure = { "text" = "墙头上的伏击来得比预想更早。你护住背上的人，自己挨了几下重击，仍有一名同伴没能跟上。", "effects" = [{ "stats" = { "生命" = -58, "人性" = -2, "失控负荷" = 300 } }] }
 
 # 依据：作者《不眠者途径能力》（2025-06-16）的隐秘化、逆隐秘化；掌握显露时机依隐秘之仆名称深意推导。危险档案与印版为匿名玩法情境。
 [[events]]
@@ -3615,6 +3894,15 @@ facts = [{ "tags" = ["克制欲望"], "cluster" = "darkness-2-p5", "position" = 
 success = { "text" = "你放弃追问里面还有谁，大片城区连同伤员一并消失。眼前终于安静，最初保护通行者的目的却被省事的封印取代。", "effects" = [{ "stats" = { "疲劳" = -12, "沉溺" = 12, "人性" = -4 }, "region_state" = { "秩序" = -2 } }] }
 failure = { "text" = "范围太大，隐秘在北侧合不拢，异变从缺口渗出，伤员却已被一并藏起。你只能回头一处处找人，边界越补越乱。", "effects" = [{ "stats" = { "沉溺" = 8, "人性" = -2, "失控负荷" = 380 }, "region_state" = { "秩序" = -2, "污染" = 1 } }] }
 
+[[events.choices]]
+text = "不动用隐秘，在废园外亲手布下拦阻线"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 99 }
+cost = {  }
+risk = "不施隐秘，只能以人力和时间换通行线。"
+facts = [{ "tags" = ["布置陷阱"], "cluster" = "darkness-2-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["黑暗·2·心得1实践"] }]
+success = { "text" = "你用绳索、灰线与旧铁栏圈住废园，让异变只能撞向一处缺口。难民绕开那里通过，你守在缺口前一夜未动。", "effects" = [{ "stats" = { "疲劳" = 34, "失控负荷" = 150 } }] }
+failure = { "text" = "拦阻线只撑到午夜，异变从另一侧漫出。你带着封锁队边退边补，通行线又向外让了一段。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 380 } }] }
+
 # 依据：作者《不眠者途径能力》（2025-06-16）的隐秘状态隔绝外界相互影响；孤独中保持目的依隐秘之仆名称深意推导。交接与纪念碑为匿名玩法情境。
 [[events]]
 id = "darkness-2-p6"
@@ -3673,13 +3961,13 @@ failure = { "text" = "对方在灾祸落下前反击，你的躯体被撕裂，�
 requires = { "abilities_any" = ["厄难降临"] }
 
 [[events.choices]]
-text = "接受停战价款，以撤离换阵地里的俘虏"
+text = "接受停战条件，独自撤离阵地"
 check = { "main" = "交涉", "sub" = "意志", "difficulty" = 75 }
 cost = {  }
-risk = "用群众命运换取财富与撤离，仍可能被背叛。"
+risk = "用群众命运换取情报与撤离，仍可能被背叛。"
 facts = [{ "tags" = ["协商"], "cluster" = "黑暗·夜里归来的骑士", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·1·心得1捷径"], "target_rank" = "天使" }]
-success = { "text" = "敌人按约为你留出道路，装满金镑的箱子一起送到。你省去一场天使战争，阵地里的人则听见了敌人的脚步。", "effects" = [{ "stats" = { "现金" = 48000, "沉溺" = 12, "人性" = -6 } }] }
-failure = { "text" = "停战只是把你从黑暗里引出，日光已照到破口。敌人重创了你，钱和撤离道路一同消失。", "effects" = [{ "stats" = { "生命" = -75, "失控负荷" = 580 }, "heat" = 25 }] }
+success = { "text" = "敌人按约留出道路，还送来它麾下据点的位置。你省去一场天使战争，阵地里的人则听见了敌人的脚步。", "effects" = [{ "clues" = ["敌方天使为停战交出的麾下据点位置。"], "stats" = { "沉溺" = 12, "人性" = -6 } }] }
+failure = { "text" = "停战只是把你从黑暗里引出，日光已照到破口。敌人重创了你，许诺的撤离道路也随之消失。", "effects" = [{ "stats" = { "生命" = -75, "失控负荷" = 580 }, "heat" = 25 }] }
 requires = { "abilities_any" = ["厄难降临"] }
 
 [[events.choices]]
@@ -3691,6 +3979,15 @@ facts = [{ "tags" = ["指挥", "确认自我"], "cluster" = "黑暗·夜里归�
 success = { "text" = "躯体在一击中崩解，你从黑暗重新起身，命令仍清晰地传到众灵。第二次冲锋撕开包围，夜色里响起幸存者的呼喊。", "effects" = [{ "stats" = { "生命" = -10000 } }, { "stats" = { "生命" = 10000, "灵性" = -20, "失控负荷" = 330 } }] }
 failure = { "text" = "你再次归来，却发现一半众灵已经沉寂。敌人逼近晨光，你只来得及带走残部，记忆在死亡回响中一遍遍断裂。", "effects" = [{ "stats" = { "生命" = -10000 } }, { "stats" = { "生命" = 10000, "灵性" = -70, "失控负荷" = 700, "人性" = -5 } }] }
 requires = { "abilities_any" = ["厄难降临"] }
+
+[[events.choices]]
+text = "不降厄难，亲自组织人群守住缺口"
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 116 }
+cost = {  }
+risk = "不借能力，要以统帅之身硬撑到夜深。"
+facts = [{ "tags" = ["指挥"], "cluster" = "黑暗·夜里归来的骑士", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·1·心得2实践"], "target_rank" = "天使" }]
+success = { "text" = "你把能拿枪的人分到三处缺口，自己站在最亮的那一处。天亮前敌人退了一次，人群仍在你身后。", "effects" = [{ "stats" = { "生命" = -40, "疲劳" = 36, "失控负荷" = 200 } }] }
+failure = { "text" = "第三处缺口先破了。你赶过去时已经晚了，只能带剩下的人退进地下，听着头顶的脚步。", "effects" = [{ "stats" = { "生命" = -70, "人性" = -3, "失控负荷" = 500 } }] }
 
 [[events]]
 id = "darkness-1-p2"
@@ -3719,7 +4016,7 @@ check = { "main" = "意志", "sub" = "交涉", "difficulty" = 82 }
 cost = { "spirituality" = 42 }
 risk = "大幅节省灵性，生者与统帅意志成为交换物。"
 facts = [{ "tags" = ["献祭"], "cluster" = "黑暗·众灵与日出", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·1·心得2捷径"], "target_rank" = "天使" }]
-success = { "text" = "亡灵得到血肉便转向敌军，最艰难的争夺被省掉了。你的统御越来越依赖它们的饥饿，住区的人记住了这次献祭。", "effects" = [{ "stats" = { "现金" = 12000, "人性" = -8, "沉溺" = 15, "失控负荷" = 260 }, "heat" = 30, "region_state" = { "战争" = 2 } }] }
+success = { "text" = "亡灵得到血肉便转向敌军，最艰难的争夺被省掉了。你的统御越来越依赖它们的饥饿，住区的人记住了这次献祭。", "effects" = [{ "stats" = { "人性" = -8, "沉溺" = 15, "失控负荷" = 260 }, "heat" = 30, "region_state" = { "战争" = 2 } }] }
 failure = { "text" = "得到血肉的亡灵继续索取，反过来裹住了你。你重伤逃回尚有黑暗的阴影里，堤坝上的生者已经被吞没。", "effects" = [{ "stats" = { "生命" = -68, "失控负荷" = 720 }, "pollution" = { "失去统御的亡灵潮" = 24 } }] }
 requires = { "abilities_any" = ["灵之统帅"] }
 
@@ -3734,10 +4031,19 @@ failure = { "text" = "敌人把战斗引向无光可借的白昼，你的躯体�
 lethal = true
 requires = { "abilities_any" = ["灵之统帅"] }
 
+[[events.choices]]
+text = "带居民撤上堤坝，亲自断后"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 115 }
+cost = {  }
+risk = "不统御亡灵，要以身体挡住整股浪潮。"
+facts = [{ "tags" = ["指挥"], "cluster" = "黑暗·众灵与日出", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·1·心得2实践"], "target_rank" = "天使" }]
+success = { "text" = "你把居民分成三队撤向高处，自己站在堤坝缺口挡住亡灵潮。日出时你满身寒霜，身后的人一个不少。", "effects" = [{ "stats" = { "生命" = -45, "疲劳" = 38, "失控负荷" = 220 } }] }
+failure = { "text" = "亡灵潮冲垮了第二队的退路，你回身去救，被敌军的攻击贯穿肩头。撤上堤坝的人只剩一半。", "effects" = [{ "stats" = { "生命" = -80, "人性" = -3, "失控负荷" = 520 } }] }
+
 [[events]]
 id = "darkness-1-p3"
 title = "灾祸落下的地方"
-text = "深夜，一支敌对军队穿过仍有居民生活的区域，补给、医院与军械混在同一条道路上。你已经能够向整个区域降下厄难，也能投入更多力量使灾祸追随军队。敌方愿意用金钱换一场只做样子的袭击。"
+text = "深夜，一支敌对军队穿过仍有居民生活的区域，补给、医院与军械混在同一条道路上。你已经能够向整个区域降下厄难，也能投入更多力量使灾祸追随军队。敌方愿意用后方据点的位置换一场只做样子的袭击。"
 category = "实践"
 pathway = "darkness"
 sequence = 1
@@ -3755,13 +4061,13 @@ failure = { "text" = "目标的反击使灾祸偏向居民区，医院也在坍�
 requires = { "abilities_any" = ["黑暗之剑"] }
 
 [[events.choices]]
-text = "收下敌军的钱，制造一场足够响亮的假袭击"
+text = "答应敌军，制造一场足够响亮的假袭击"
 check = { "main" = "交涉", "sub" = "学识", "difficulty" = 78 }
 cost = { "spirituality" = 25 }
-risk = "低消耗高报酬，军队得以继续制造灾难。"
+risk = "低消耗换情报，军队得以继续制造灾难。"
 facts = [{ "tags" = ["欺骗"], "cluster" = "黑暗·灾祸落下的地方", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·1·心得1捷径"], "target_rank" = "天使" }]
-success = { "text" = "空车在约定地点毁掉，敌军付清钱款继续前进。你得到比鏖战更多的财富，留下的灾难却由下一个城区承受。", "effects" = [{ "stats" = { "现金" = 72000, "沉溺" = 14, "人性" = -5 }, "faction_trust" = { "faction-evernight" = -18 } }] }
-failure = { "text" = "敌军临时把伤员放进约定的空车。爆炸成为对你不利的证据，钱款消失，友方也开始追究。", "effects" = [{ "stats" = { "失控负荷" = 450 }, "heat" = 32, "faction_trust" = { "faction-evernight" = -20 } }] }
+success = { "text" = "空车在约定地点毁掉，敌军交出后方据点的位置继续前进。你省去了鏖战，留下的灾难却由下一个城区承受。", "effects" = [{ "clues" = ["敌军交出的后方据点位置。"], "stats" = { "沉溺" = 14, "人性" = -5 }, "faction_trust" = { "faction-evernight" = -18 } }] }
+failure = { "text" = "敌军临时把伤员放进约定的空车。爆炸成为对你不利的证据，约定作废，友方也开始追究。", "effects" = [{ "stats" = { "失控负荷" = 450 }, "heat" = 32, "faction_trust" = { "faction-evernight" = -20 } }] }
 requires = { "abilities_any" = ["黑暗之剑"] }
 
 [[events.choices]]
@@ -3773,6 +4079,15 @@ facts = [{ "tags" = ["指挥", "确认自我"], "cluster" = "黑暗·灾祸落�
 success = { "text" = "你让众灵迎击护卫，自己踏进最密集的火力。骨剑带起毁灭的黑潮，军械队在其中消融；你仍记得给撤离者留下一道命令。", "effects" = [{ "stats" = { "生命" = -27, "失控负荷" = 390 }, "region_state" = { "战争" = -5, "供应" = -2 } }] }
 failure = { "text" = "护卫中潜藏的天使击碎你的躯体，夜色让你再次归来。众灵已损失惨重，军械队带着火光冲进居民区。", "effects" = [{ "stats" = { "生命" = -10000 } }, { "stats" = { "生命" = 10000, "灵性" = -75, "失控负荷" = 800, "人性" = -4 }, "region_state" = { "秩序" = -5, "供应" = -4 } }] }
 requires = { "abilities_any" = ["黑暗之剑"] }
+
+[[events.choices]]
+text = "组织医院与补给车队避开军队路线"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 117 }
+cost = {  }
+risk = "不降厄难，只能抢在军队前疏散。"
+facts = [{ "tags" = ["指挥"], "cluster" = "黑暗·灾祸落下的地方", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["黑暗·1·心得2实践"], "target_rank" = "天使" }]
+success = { "text" = "你调开医院的车队，让补给与居民先走侧路。军队穿过时只剩空街，你在夜里守到最后一辆车离开。", "effects" = [{ "stats" = { "疲劳" = 38, "失控负荷" = 200 } }] }
+failure = { "text" = "侧路被军队的先头部队截住，你被迫正面迎击。医院的车队冲出来一半，另一半消失在火光里。", "effects" = [{ "stats" = { "生命" = -60, "人性" = -3, "失控负荷" = 480 } }] }
 
 # 依据：作者《不眠者途径能力》（2025-06-16）的厄难降临；主动成为对手厄难、承担进攻意志依厄难骑士名称深意推导。跨城节点战为匿名玩法情境。
 [[events]]
@@ -3811,6 +4126,15 @@ check = { "main" = "交涉", "sub" = "学识", "difficulty" = 79 }
 facts = [{ "tags" = ["利用漏洞", "欺骗"], "cluster" = "darkness-1-p4", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["黑暗·1·心得1捷径"] }]
 success = { "text" = "你借协同者的战果取得下一批据点情报，省去正面交锋。落款声称灾祸出自你手，真正的进攻却从未听从你的意志。", "effects" = [{ "clues" = ["借他人战果取得的后续据点情报。"], "stats" = { "沉溺" = 10 }, "heat" = 12 }] }
 failure = { "text" = "协同者认出命令上的时间早于你抵达，当场撕了那份落款。敌方趁联络站互相猜疑，重新接通了两处节点。", "effects" = [{ "stats" = { "沉溺" = 6, "失控负荷" = 260 }, "heat" = 14, "region_state" = { "战争" = 1 } }] }
+
+[[events.choices]]
+text = "签明全部范围，亲自带人疏散邻街"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 116 }
+cost = {  }
+risk = "先疏散会惊动据点，进攻难度更高。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "darkness-1-p4", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["黑暗·1·心得2实践"] }]
+success = { "text" = "你在命令上写满可能受波及的街道，亲自带协同者挨家疏散。厄难还未落下，邻街已经空了，敌方也听到了风声。", "effects" = [{ "stats" = { "疲劳" = 36, "失控负荷" = 180 } }] }
+failure = { "text" = "疏散惊动了据点，敌方天使提前转移了两处节点。你守住了承诺，进攻计划却要重订。", "effects" = [{ "stats" = { "疲劳" = 30, "失控负荷" = 300 } }] }
 
 # 依据：作者《不眠者途径能力》（2025-06-16）的灵之统帅，可统御众灵或令其沉睡；统帅者保持自我依厄难骑士名称深意推导。战后止兵为匿名玩法情境。
 [[events]]
@@ -3852,6 +4176,15 @@ facts = [{ "tags" = ["克制欲望"], "cluster" = "darkness-1-p5", "position" = 
 success = { "text" = "不安沉下去后，你终于不再费力分辨每一道命令。前锋冲过营地，副手的呼喊也变成了你不想听见的干扰。", "effects" = [{ "stats" = { "疲劳" = -15, "沉溺" = 14, "人性" = -5 }, "heat" = 18, "region_state" = { "秩序" = -2 } }] }
 failure = { "text" = "安魂压下了犹疑，也压低了你的号令。灵军不再分辨敌我，连副手的灵也被卷进冲锋，营地在夜里烧了起来。", "effects" = [{ "stats" = { "沉溺" = 10, "人性" = -6, "失控负荷" = 480 }, "heat" = 20, "region_state" = { "秩序" = -3 } }] }
 
+[[events.choices]]
+text = "亲自走到营地前，以本声点名强灵"
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 117 }
+cost = {  }
+risk = "不借统帅能力，要以自身挡住灵军。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "darkness-1-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["黑暗·1·心得2实践"] }]
+success = { "text" = "你站在营地与灵军之间，以本来的声音逐一点名强灵。它们在你面前停住，营地里的人看见的是骑士，而不是又一场灾祸。", "effects" = [{ "stats" = { "疲劳" = 34, "失控负荷" = 260 } }] }
+failure = { "text" = "强灵绕过你冲向营地边缘，你回身抓住它们，被撕开半边肩膀。营地烧了一角，好在无人死去。", "effects" = [{ "stats" = { "生命" = -60, "失控负荷" = 480 } }] }
+
 # 依据：作者《不眠者途径能力》（2025-06-16）的黑夜中回归、黑暗之剑与灵之统帅；主动进攻并保有统帅自我依厄难骑士名称深意推导。受污染天使遗骸的封存为匿名玩法情境。
 [[events]]
 id = "darkness-1-p6"
@@ -3889,6 +4222,15 @@ check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 77 }
 facts = [{ "tags" = ["协商"], "cluster" = "darkness-1-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["黑暗·1·心得1捷径"] }]
 success = { "text" = "回收者交出图纸，你撤队离开，不再承受遗骸的反冲。对方拆走封存设施，山外的异变也获得了继续扩散的机会。", "effects" = [{ "clues" = ["以撤去封锁换得的神殿内部图纸。"], "stats" = { "沉溺" = 12 }, "heat" = 12, "region_state" = { "污染" = 2 } }] }
 failure = { "text" = "封锁刚撤，回收者便带着遗骸的一截指骨消失在山道上，图纸是空白的。山外村镇的异变当夜又扩了一圈。", "effects" = [{ "stats" = { "沉溺" = 8, "失控负荷" = 300 }, "heat" = 14, "region_state" = { "污染" = 3 } }] }
+
+[[events.choices]]
+text = "不碰遗骸，亲自护送同行与记录下山"
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 115 }
+cost = {  }
+risk = "放弃截断攻势，只凭身躯挡下追击。"
+facts = [{ "tags" = ["确认自我"], "cluster" = "darkness-1-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["黑暗·1·心得2实践"] }]
+success = { "text" = "你不再管遗骸，背起受伤的同行先走。夜色里灵体几次扑来，你都用身躯挡住，调查记录完整地带出了山。", "effects" = [{ "stats" = { "生命" = -40, "疲劳" = 36 } }] }
+failure = { "text" = "灵体追到山腰，你护着同行滚下陡坡，记录散了一半。遗骸下的攻势仍未停。", "effects" = [{ "stats" = { "生命" = -70, "失控负荷" = 400 } }] }
 
 [[events]]
 id = "darkness-8-a1-use"
