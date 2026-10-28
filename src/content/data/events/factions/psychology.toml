@@ -1,11 +1,11 @@
 # 势力事件：人物与场景采用不具名处境；组织、地点、信仰与传承以 world/factions.toml 为准。
 # 依据：.audit/audit_report_world.md 第1节，design/08、09、11、13；本文不增加具名人物、封印物或固定总部。
-# 配方 knowledge 的“已知”表示找到渠道；现有目录按组织兑换交付。缺少目录的序列九渠道补为危险委托的实物报酬。
-# 实物报酬先结算本次危险委托贡献30，再即时扣配方贡献10或主材贡献30，避免先消费过往贡献造成不足额兑付。
-# 序列九主材差额12480便士，等于当前黑市价62400的20%；不发放旧共享辅材，也不抄写范围外配方中的用量。
+# 配方认知仅开放当前途径下一序列的摘要；未明部分继续核验，不承诺组织持有完整高阶库存。
+# 入会与任务奖励以信任、贡献和线索为主；补给按途径及当前序列分支，不奖励序列九配方或主材料。
+# 职务提供护持或安全场所；组织兑换与每七日薪俸由引擎办理，事件不重复发薪。
 # 履职凭据与 configs/default.toml 的 duty_credential_format 及 world/factions.toml 的 rank_titles 一致。
 # 入会后的身份、正式晋升、资源兑换与退出分别使用现有组织操作；departure 是退出操作之后的善后，非退出效果。
-# 背叛使用既有敌对旗标关闭本文件的合作事件；受追索者可交涉、负伤脱身或冒致命风险反击。
+# 背叛以既有敌对标记关闭合作；交代赔付或以致命反击击破围堵可停止本轮追索，单纯脱身或能力脱身不消除敌对。
 # 原著未载：各一般人物的个案、临时住处、考验形式和具体内部任命；这里描述当次行动，不设固定编制或专属物品。
 # 原著未载：各势力完整高阶库存；本文件提供行动和实际目录入口，不承诺空缺库存。
 # 时代依据：神战及战神陨落见第一部第1268—1269章；年表索引 https://lordofthemysteries.fandom.com/wiki/Timeline 记1351年秋。
@@ -16,80 +16,94 @@
 # 愚者教会与研究会在1352年相关发展完成后的1353-01-01开放；研究会确切成立月日原著未载，见第二部第48章。
 # 愚人节按已确认聚会日期1357-04-01开放，洛基创建与天尊信仰依世界审核索引；外部接触不发放研究会或派系成员身份。
 # 原著未载：塔罗会任意玩家的入会资格；移除旧纸角伏笔，不改变塔罗会的原著席位和聚会。
+# 接洽成功或明确拒绝后不再出现；接洽检定失败不留标记，冷却后可重来。退出善后清除已接洽记录，离开后可再次接洽；拒绝记录保留。核验失败保留引荐，可按冷却重试。
 
+# 依据：心理炼金会的空想家传承、访谈研究与隐秘组织活动。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-psychology-intro"
 title = "医生也在观察你"
-text = "心理诊所的医生请你描述候诊室里最不安的人。三位访客各说着无关的小事，其中一人的笑容始终比谈话慢半拍。"
+text = "你在一宗异常后留下的访谈记录，引来了心理医生的回信。会谈开始前，对方准确指出你刻意省略的施术时间，又请你确认自身途径。候诊室里三个人同时笑了一声，医生却只看着你握笔的手。"
 category = "关系"
 locations = ["backlund", "trier"]
-condition = { "none_of" = [{ "faction" = "faction-psychology", "faction_rank_min" = 1 }], "flags_none" = ["势务：psychology：敌对", "势务：psychology：已引荐"] }
+condition = { "none_of" = [{ "faction" = "faction-psychology", "faction_rank_min" = 1 }], "flags_none" = ["势务：psychology：敌对", "势务：psychology：已引荐", "势务：psychology：已接洽", "势务：psychology：拒绝接洽", "势务：psychology：已核验"] }
 weight = 18
 cooldown_days = 21
 max_times = 0
 
 [[events.choices]]
-text = "从手势与停顿判断恐惧的来由"
-facts = [{ "tags" = ["调查"], "cluster" = "从手势与停顿判断恐惧的来由", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你指出笑容掩盖的惊惧，医生邀你参加更隐秘的研讨。", "effects" = [{ "faction_trust" = { "faction-psychology" = 10 }, "contribution" = { "faction-psychology" = 10 }, "set_flags" = ["势务：psychology：已引荐"] }] }
+text = "用观众经验说明访谈中的防备"
+facts = [{ "tags" = ["观察", "验证"], "cluster" = "医生也在观察你", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
 check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
-failure = { "text" = "被你盯住的访客突然挥拳，你带着鼻血结束观察。", "effects" = [{ "stats" = { "生命" = -4 }, "heat" = 0 }] }
-risk = "那位访客笑着，指节却捏得发白"
+success = { "text" = "你指出那三声笑是事先安排的提示，医生点头记下。你被按研究同行接待，受邀参加一次反暗示核验。", "effects" = [{ "faction_trust" = { "faction-psychology" = 10 }, "contribution" = { "faction-psychology" = 10 }, "set_flags" = ["势务：psychology：已引荐", "势务：psychology：已接洽"] }] }
+failure = { "text" = "你把安排好的笑声当成了真实反应，答话越来越像在替自己辩解。医生合上本子，说改日再约。", "effects" = [{ "stats" = { "失控负荷" = 8, "疲劳" = 4 } }] }
+requires = { "pathways" = ["visionary"] }
+risk = "医生的提问本身就是一场观察"
 
 [[events.choices]]
-text = "付清诊金，讲述自己难以摆脱的梦"
-facts = [{ "tags" = ["协商"], "cluster" = "付清诊金，讲述自己难以摆脱的梦", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "cash" = 120 }
-success = { "text" = "医生从你的叙述看出观察的天分，留下了下次会面时间。", "effects" = [{ "faction_trust" = { "faction-psychology" = 10 }, "contribution" = { "faction-psychology" = 10 }, "set_flags" = ["势务：psychology：已引荐"] }] }
-check = { "main" = "意志", "sub" = "交涉", "difficulty" = 45 }
-failure = { "text" = "梦里的羞耻被一一唤起，你回家后仍分不清谁在评价自己。", "effects" = [{ "stats" = { "失控负荷" = 6 } }] }
-risk = "医生的笔在你开口前就已经开始记录"
+text = "说明相邻途径，划清心灵接触的界线"
+facts = [{ "tags" = ["协商", "确认自我"], "cluster" = "医生也在观察你", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 55 }
+success = { "text" = "医生对你途径里与心灵相通的部分很感兴趣，问得极细，最后同意先以协作者身份考察，记录由双方各存一份。", "effects" = [{ "faction_trust" = { "faction-psychology" = 5 }, "set_flags" = ["势务：psychology：已引荐", "势务：psychology：已接洽"], "heat" = 2 }] }
+failure = { "text" = "医生的追问越过了你划的线，你却没察觉自己已答了太多。离开诊所时，你记不清最后一句是谁说的。", "effects" = [{ "stats" = { "失控负荷" = 12 }, "heat" = 3 }] }
+requires = { "pathways" = ["sun", "tyrant", "white-tower", "hanged-man"] }
+risk = "对方想知道的比你准备说的多"
 
 [[events.choices]]
-text = "借口有事离开，结束这次诊疗"
-facts = [{ "tags" = ["保守秘密"], "cluster" = "借口有事离开，结束这次诊疗", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你在街头游荡到关门，心理炼金会的邀请没有送来。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-psychology" = -2 } }] }
-risk = ""
+text = "申明异途径身份，拒绝未经许可探查"
+facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "医生也在观察你", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 45 }
+success = { "text" = "医生接受明确边界，提出由你观察外在媒介、由学会处理心灵干预；合作仍要通过核验。", "effects" = [{ "faction_trust" = { "faction-psychology" = 10 }, "set_flags" = ["势务：psychology：已引荐", "势务：psychology：已接洽"] }] }
+failure = { "text" = "你守住了边界，却在候诊室的笑声里分了神，回答前后矛盾。医生客气地结束会谈，没再提合作。", "effects" = [{ "stats" = { "失控负荷" = 6, "疲劳" = 6 } }] }
+requires = { "none_of" = [{ "pathways" = ["visionary"] }, { "pathways" = ["sun", "tyrant", "white-tower", "hanged-man"] }] }
+risk = "候诊室的笑声专挑你开口时响起"
 
+[[events.choices]]
+text = "收回访谈副本，谢绝沙龙邀约"
+facts = [{ "tags" = ["确认自我"], "cluster" = "医生也在观察你", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "医生归还副本，取消后续招募会面。候诊室的笑声停下，你带着自己的记录离开。", "effects" = [{ "set_flags" = ["势务：psychology：已接洽", "势务：psychology：拒绝接洽"] }] }
+
+# 依据：心理炼金会的空想家传承、访谈研究与隐秘组织活动。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-psychology-verify"
 title = "被观察的观察者"
-text = "小型沙龙中有人故意谈起你的往事。医生看着你如何回应，另一个来客则悄悄引导众人嘲笑一个缺席者。考验藏在闲谈里。"
+text = "沙龙中有人故意谈起你的旧案，旁听者的措辞开始与你记忆里的声音重合。医生已看过你的途径记录，要求你分清推测、观察和直接干预。核验会在你发现诱导时结束，杯沿的口红印却已换了三种颜色。"
 category = "关系"
 locations = ["backlund", "trier"]
-condition = { "flags_all" = ["势务：psychology：已引荐"], "flags_none" = ["势务：psychology：敌对"], "none_of" = [{ "faction" = "faction-psychology", "faction_rank_min" = 1 }] }
+condition = { "flags_all" = ["势务：psychology：已引荐"], "flags_none" = ["势务：psychology：敌对", "势务：psychology：拒绝接洽"], "none_of" = [{ "faction" = "faction-psychology", "faction_rank_min" = 1 }] }
 weight = 18
 cooldown_days = 21
 max_times = 0
 
 [[events.choices]]
-text = "辨认谈话的引导，保持清醒地回应"
-facts = [{ "tags" = ["观察", "确认自我"], "cluster" = "辨认谈话的引导，保持清醒地回应", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "以观众传承标出诱导与真实情绪"
+facts = [{ "tags" = ["验证", "观察"], "cluster" = "被观察的观察者", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
 cost = { "spirituality" = 3 }
-success = { "text" = "医生指出你识破的试探，邀请你加入心理炼金会，观众资料从此有了渠道。", "effects" = [{ "join_faction" = "faction-psychology", "faction_trust" = { "faction-psychology" = 20 }, "contribution" = { "faction-psychology" = 10 }, "set_flags" = ["势务：psychology：已核验"], "knowledge" = { "visionary-9" = "已知" }, "clear_flags" = ["势务：psychology：离开善后"] }] }
 check = { "main" = "察觉", "sub" = "意志", "difficulty" = 45 }
-failure = { "text" = "你陷入对方激起的恐惧，冲动打碎茶杯，手心被割伤。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 5 }, "faction_trust" = { "faction-psychology" = -5 }, "clear_flags" = ["势务：psychology：已引荐"] }] }
-risk = "谈论你往事的人每句话都踩在你最在意的地方"
+success = { "text" = "你指出话题被转移的三个节点，没有把猜测充作读心结论。学会接纳你，贡献可用于后续研究与晋升资源。", "effects" = [{ "join_faction" = "faction-psychology", "faction_trust" = { "faction-psychology" = 10 }, "contribution" = { "faction-psychology" = 20 }, "set_flags" = ["势务：psychology：已核验"], "clear_flags" = ["势务：psychology：离开善后"] }] }
+failure = { "text" = "你看出了诱导，却忍不住顺手读了一个人的念头。医生当场叫停，说越界正是这次要考的东西，下次再来。", "effects" = [{ "stats" = { "失控负荷" = 12, "疲劳" = 5 } }] }
+requires = { "pathways" = ["visionary"] }
+risk = "最容易越界的正是看得最清楚的人"
 
 [[events.choices]]
-text = "安排另一场话题，找出最先推动嘲笑的人"
-facts = [{ "tags" = ["谋划", "守护"], "cluster" = "安排另一场话题，找出最先推动嘲笑的人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "cash" = 240 }
-success = { "text" = "你让试探者自己露出意图，沙龙接纳你为秘密研究的同伴。", "effects" = [{ "join_faction" = "faction-psychology", "faction_trust" = { "faction-psychology" = 20 }, "contribution" = { "faction-psychology" = 10 }, "set_flags" = ["势务：psychology：已核验"], "knowledge" = { "visionary-9" = "已知" }, "clear_flags" = ["势务：psychology：离开善后"] }] }
-check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 55 }
-failure = { "text" = "话题被反过来用在你身上，混乱中你跌倒受伤，众人的笑声挥之不去。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 3 }, "faction_trust" = { "faction-psychology" = -5 }, "clear_flags" = ["势务：psychology：已引荐"] }] }
-risk = "推动嘲笑的那位来客同样在观察你"
+text = "以异途径感知核对实物与叙述差异"
+facts = [{ "tags" = ["调查", "验证"], "cluster" = "被观察的观察者", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 55 }
+success = { "text" = "你用杯沿和座次推翻被植入的时间顺序，明确拒绝越界探查。医生认可协作，登记你的成员身份与考察贡献。", "effects" = [{ "join_faction" = "faction-psychology", "faction_trust" = { "faction-psychology" = 10 }, "contribution" = { "faction-psychology" = 10 }, "set_flags" = ["势务：psychology：已核验"], "clear_flags" = ["势务：psychology：离开善后"] }] }
+failure = { "text" = "你把旁听者的措辞写成自己的回忆，复述时才发现冲突，失手打碎了茶杯。医生中止谈话，允许整理后再核验。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 12 } }] }
+requires = { "none_of" = [{ "pathways" = ["visionary"] }] }
+risk = "口红印每换一次颜色，你的记忆就松动一分"
 
 [[events.choices]]
 text = "提前告辞，把邀请函交还医生"
-facts = [{ "tags" = ["克制欲望"], "cluster" = "提前告辞，把邀请函交还医生", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你保住了今夜的秘密，却要重新寻找愿意传授心理知识的人。", "effects" = [{ "clear_flags" = ["势务：psychology：已引荐"], "stats" = { "疲劳" = 6 } }] }
-risk = ""
+facts = [{ "tags" = ["克制欲望"], "cluster" = "被观察的观察者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你交回提示词卡，明确拒绝继续这场诱导实验。医生停下沙龙谈话，封存已取得的观察记录并撤回引荐。", "effects" = [{ "clear_flags" = ["势务：psychology：已引荐"], "set_flags" = ["势务：psychology：拒绝接洽"] }] }
 
+# 依据：心理炼金会的空想家传承、访谈研究与隐秘组织活动。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-psychology-commission-1"
 title = "停笔的访谈"
-text = "受访者每次提到家中的一面镜子就停笔，嘴上仍说一切安好。医生让你听完整段往事，窗外已有马车等着接他回去。"
+text = "受访者每提到镜子便停笔，嘴上仍说一切安好。你参与访谈记录，发现纸上却继续写出完整句子，内容比受访者说出口的往事早了一个片段。接人的马车一直未走，镜中留下的暗示正试图替当事人完成回答。"
 category = "机遇"
 locations = ["backlund", "trier"]
 condition = { "faction" = "faction-psychology", "faction_rank_min" = 1, "flags_none" = ["势务：psychology：敌对"] }
@@ -98,35 +112,39 @@ cooldown_days = 10
 max_times = 0
 
 [[events.choices]]
-text = "观察神态变化，问清他怕的是谁"
-facts = [{ "tags" = ["观察", "安抚"], "cluster" = "观察神态变化，问清他怕的是谁", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "移开镜面并以书面同意继续访谈"
+facts = [{ "tags" = ["观察", "安抚"], "cluster" = "停笔的访谈", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
 cost = { "cash" = 24 }
-success = { "text" = "停顿指向家中的施暴者，你为医生找到了能继续治疗的切口。", "effects" = [{ "contribution" = { "faction-psychology" = 10 }, "faction_trust" = { "faction-psychology" = 5 }, "stats" = { "现金" = 240 } }] }
-check = { "main" = "察觉", "sub" = "学识", "difficulty" = 35 }
-failure = { "text" = "你问得太急，他惊恐推倒桌子，墨瓶割伤了你的手。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2 }, "faction_trust" = { "faction-psychology" = -5 } }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 40 }
+success = { "text" = "你先让纸笔离开镜子，受访者终于能停下来选择是否继续。医生取得了未被强迫的陈述，异常镜仍需封存。", "effects" = [{ "contribution" = { "faction-psychology" = 18 }, "faction_trust" = { "faction-psychology" = 7 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "你问得太急，受访者惊恐地推倒桌子，墨瓶割伤了你的手。", "effects" = [{ "stats" = { "生命" = -7, "失控负荷" = 8 }, "heat" = 1 }] }
 risk = "受访者一提到镜子，手就去抓桌沿"
 
 [[events.choices]]
-text = "陪他回家，查明镜子对应的经历"
-facts = [{ "tags" = ["调查", "探索"], "cluster" = "陪他回家，查明镜子对应的经历", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "盯住受访者停笔前的手势，分出谁在作答"
+facts = [{ "tags" = ["观察", "调查"], "cluster" = "停笔的访谈", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
 cost = { "spirituality" = 3 }
-success = { "text" = "你找到触发惊惧的房间，让当事人和医生终于能谈起被压下的记忆。", "effects" = [{ "contribution" = { "faction-psychology" = 30 }, "faction_trust" = { "faction-psychology" = 10 }, "stats" = { "现金" = 720 } }] }
-check = { "main" = "意志", "sub" = "学识", "difficulty" = 50 }
-failure = { "text" = "房内的精神残留激起你自己的恐惧，你跌撞着逃下楼梯。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-psychology" = -5 }, "pollution" = { "精神残留" = 3 } }] }
-risk = "他家的楼梯口挂着一面蒙了布的镜子"
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 50 }
+success = { "text" = "对方停笔前，左手小指总先朝镜子一勾。你只按对方自己的手势提问，纸上那些早一步的句子开始断续。", "effects" = [{ "contribution" = { "faction-psychology" = 22 }, "faction_trust" = { "faction-psychology" = 5 }, "clues" = ["受访者的左手小指被镜中暗示牵动"], "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "你看得太专注，自己的小指也跟着勾了一下。纸上的句子转而写起你的往事，你慌忙合上本子。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 12 }, "pollution" = { "精神残留" = 2 } }] }
+requires = { "abilities_any" = ["细察肢体语言"] }
+risk = "镜中暗示会找上同样盯着镜子的人"
 
 [[events.choices]]
-text = "利用他的恐惧诱他付出额外诊金"
-facts = [{ "tags" = ["教唆", "欺骗"], "cluster" = "利用他的恐惧诱他付出额外诊金", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "他把钱放到你手里，依赖的眼神让你越来越享受摆布他的感觉。", "effects" = [{ "faction_trust" = { "faction-psychology" = -10 }, "stats" = { "现金" = 480, "失控负荷" = 6, "沉溺" = 4, "人性" = -2 }, "heat" = 10 }] }
-check = { "main" = "交涉", "sub" = "身手", "difficulty" = 30 }
-failure = { "text" = "他在惊恐中认出了你的圈套，失控的争执把你摔向壁炉。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2, "沉溺" = 5 }, "faction_trust" = { "faction-psychology" = -5 }, "heat" = 15 }] }
-risk = "他看你的眼神里只剩依赖，毫无防备"
+text = "鉴定访谈镜的触发方式并隔离媒介"
+facts = [{ "tags" = ["鉴定", "守护"], "cluster" = "停笔的访谈", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 50 }
+success = { "text" = "你确认镜框上的刻痕会随提问启动，移开媒介后纸笔恢复静止。受访者获得喘息，往事仍需之后自愿叙述。", "effects" = [{ "contribution" = { "faction-psychology" = 25 }, "faction_trust" = { "faction-psychology" = 5 }, "clues" = ["镜框刻痕会随提问启动"], "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "你翻过镜框查看刻痕，镜面正对着你。接下来一刻钟，你写下的鉴定报告全是受访者的往事。", "effects" = [{ "stats" = { "生命" = -10, "失控负荷" = 10 }, "pollution" = { "精神残留" = 3 } }] }
+requires = { "abilities_any" = ["非凡物品鉴定"] }
+risk = "镜面翻转时会映到鉴定者"
 
+# 依据：心理炼金会的空想家传承、访谈研究与隐秘组织活动。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-psychology-commission-2"
 title = "证人的空白"
-text = "证人能叙述案发经过，却想不起自己的站位。心理炼金会怀疑有人动过他的记忆，委托你追查；涉案商人则愿付钱买一段有利证词。"
+text = "证人能说出案发经过，却记不起自己的站位。你与学会对照现场，发现证人每次提到某位来客，瞳孔都会映出同一只摆钟。商人希望买一段有利证词，钟声中的暗示则在不断替换细节，逼证人把陌生措辞认成记忆。"
 category = "机遇"
 locations = ["backlund", "trier"]
 condition = { "faction" = "faction-psychology", "faction_rank_min" = 1, "flags_none" = ["势务：psychology：敌对"] }
@@ -136,44 +154,43 @@ max_times = 0
 
 [[events.choices]]
 text = "对照现场，陪证人找回感官细节"
-facts = [{ "tags" = ["调查", "验证"], "cluster" = "对照现场，陪证人找回感官细节", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+facts = [{ "tags" = ["调查", "验证"], "cluster" = "证人的空白", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
 cost = { "cash" = 48 }
-success = { "text" = "气味与脚步声接回了时间顺序，证人说出了被掩盖的来客。", "effects" = [{ "contribution" = { "faction-psychology" = 30 }, "faction_trust" = { "faction-psychology" = 5 }, "stats" = { "现金" = 720 } }] }
-check = { "main" = "察觉", "sub" = "学识", "difficulty" = 45 }
-failure = { "text" = "你逼近了最痛苦的记忆，证人挣扎时打伤了你。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-psychology" = -5 } }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 60 }
+success = { "text" = "气味与脚步声接回了时间顺序，证人说出了被掩盖的来客。", "effects" = [{ "contribution" = { "faction-psychology" = 26 }, "faction_trust" = { "faction-psychology" = 6 }, "stats" = { "疲劳" = 8 } }] }
+failure = { "text" = "你逼近了最痛苦的记忆，证人挣扎时打伤了你。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 10 }, "heat" = 2 }] }
 risk = "证人一回忆就开始发抖，眼神飘向门口"
 
 [[events.choices]]
-text = "深入追查施加暗示的来访者"
-facts = [{ "tags" = ["追踪", "窥秘"], "cluster" = "深入追查施加暗示的来访者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "spirituality" = 6 }
-success = { "text" = "你找到引导证词的暗号，把其使用者交给学会处置。", "effects" = [{ "contribution" = { "faction-psychology" = 30 }, "faction_trust" = { "faction-psychology" = 10 }, "stats" = { "现金" = 1440, "灵性" = -6 } }] }
-check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
-failure = { "text" = "暗示先落在你身上，你咬伤嘴唇才意识到自己正在替敌人开门。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-psychology" = -5 }, "pollution" = { "心灵暗示" = 3 } }] }
-risk = "来访者留下的名片上有一股让人放松的香气"
-
-[[events.choices]]
-text = "反复暗示商人的说法，收钱塑造伪证"
-facts = [{ "tags" = ["欺骗", "教唆"], "cluster" = "反复暗示商人的说法，收钱塑造伪证", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "证人终于把你的措辞当成自己的回忆，商人的报酬丰厚得令人心动。", "effects" = [{ "faction_trust" = { "faction-psychology" = -10 }, "stats" = { "现金" = 1440, "失控负荷" = 7, "沉溺" = 5, "人性" = -2 }, "heat" = 12 }] }
-check = { "main" = "交涉", "sub" = "身手", "difficulty" = 40 }
-failure = { "text" = "证人突然记起真相，愤怒与恐惧一起爆发，你的名字也进了案卷。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4, "沉溺" = 5 }, "faction_trust" = { "faction-psychology" = -5 }, "heat" = 18 }] }
-risk = "证人的记忆裂缝里还残留着另一个人的口吻"
-
-[[events.choices]]
-text = "以催眠干预重塑证人的叙述，收下商人酬金"
-facts = [{ "tags" = ["操纵心智", "欺骗"], "cluster" = "以催眠干预重塑证人的叙述，收下商人酬金", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "spirituality" = 15 }
-requires = { "abilities_any" = ["催眠干预"] }
-success = { "text" = "你攫住证人的注意，把商人准备的话嵌入叙述。他确信那是自己记得的经过，你也享受到更直接的控制与高额酬金。", "effects" = [{ "stats" = { "现金" = 3600, "失控负荷" = 12, "沉溺" = 10, "人性" = -4 }, "heat" = 20, "faction_trust" = { "faction-psychology" = -10 } }] }
+text = "经证人同意，以催眠隔开钟声暗示"
+facts = [{ "tags" = ["操纵心智", "安抚"], "cluster" = "证人的空白", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+cost = { "spirituality" = 8 }
 check = { "main" = "意志", "sub" = "交涉", "difficulty" = 65 }
-failure = { "text" = "证人抓住记忆冲突拼命反抗，干预崩断，你在精神震荡中受伤，商人也留下了指向你的证据。", "effects" = [{ "stats" = { "生命" = -20, "灵性" = -12, "失控负荷" = 18 }, "heat" = 25 }] }
-risk = "证人的意志在抵抗时会剧烈反弹"
+success = { "text" = "你在证人意识里垫进一段安静，钟声暂时传不过来。被替换的时段标了出来，你没有替对方填上任何一个字。", "effects" = [{ "contribution" = { "faction-psychology" = 32 }, "faction_trust" = { "faction-psychology" = 6 }, "clues" = ["钟声暗示替换的是案发前一刻钟"], "stats" = { "失控负荷" = 8 } }] }
+failure = { "text" = "钟声顺着你的催眠找到了你。证人抓住记忆冲突拼命反抗，干预崩断，你在精神震荡里咬破了舌头。", "effects" = [{ "stats" = { "生命" = -20, "灵性" = -10, "失控负荷" = 16 }, "pollution" = { "心灵暗示" = 3 } }] }
+requires = { "abilities_any" = ["催眠干预"] }
+risk = "催眠打开的通道，钟声暗示同样能走"
 
+[[events.choices]]
+text = "重构现场视线找出证词无法成立的站位"
+facts = [{ "tags" = ["推理", "验证"], "cluster" = "证人的空白", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+success = { "text" = "从证人所述的位置根本看不到摆钟。你以门窗和足迹排除被编造的视角，调查者无需改写记忆就拿到了反证。", "effects" = [{ "contribution" = { "faction-psychology" = 28 }, "faction_trust" = { "faction-psychology" = 6 }, "clues" = ["证人所述站位看不见那只摆钟"], "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "你重构到一半，发现自己记下的摆钟位置也是证人告诉你的。整份推演作废，商人的人已经来问过结果。", "effects" = [{ "stats" = { "失控负荷" = 10, "疲劳" = 8 }, "heat" = 4 }] }
+requires = { "abilities_any" = ["白塔现场重构"] }
+risk = "重构依赖的材料里混着被替换的细节"
+
+[[events.choices]]
+text = "拒收商人酬金，把干预证词的请求入档"
+facts = [{ "tags" = ["揭露", "确认自我"], "cluster" = "证人的空白", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把请求原文交给负责调查的人，没有替证人的空白编造答案。学会保住访谈边界，商人的来访也成为新证据。", "effects" = [{ "stats" = { "疲劳" = 10 }, "contribution" = { "faction-psychology" = 8 } }] }
+
+# 依据：心理炼金会的空想家传承、访谈研究与隐秘组织活动。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-psychology-commission-3"
 title = "无尽的争吵"
-text = "一场治疗陷入僵局，病人与家属开始重复同一句争吵。你陪同的心理医生也忽然停住，仿佛听见走廊里有人叫他。"
+text = "治疗室里，病人与家属反复争吵同一句话，医生也停住了笔。你发现走廊的留声筒没有转动，却仍传来叫人的声音。每次回应都会抹去刚说过的劝解，病历上已经写满同一行；必须让谈话重新接回真实记忆。"
 category = "危险"
 locations = ["backlund", "trier"]
 condition = { "faction" = "faction-psychology", "faction_rank_min" = 1, "flags_none" = ["势务：psychology：敌对"] }
@@ -182,120 +199,130 @@ cooldown_days = 35
 max_times = 0
 
 [[events.choices]]
-text = "唤起当事人具体的日常记忆，协助安抚"
-facts = [{ "tags" = ["安抚", "确认自我"], "cluster" = "唤起当事人具体的日常记忆，协助安抚", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "隔开走廊声音，以旧照片唤回具体记忆"
+facts = [{ "tags" = ["安抚", "确认自我"], "cluster" = "无尽的争吵", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
 cost = { "cash" = 72 }
-success = { "text" = "记忆把争吵拉回现实，医生终于重新接上谈话。", "effects" = [{ "contribution" = { "faction-psychology" = 30 }, "faction_trust" = { "faction-psychology" = 5 }, "stats" = { "现金" = 1200 } }] }
-check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
-failure = { "text" = "你也被拖进争执，激烈的幻觉让你撞破了额角。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-psychology" = -5 } }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60 }
+success = { "text" = "你遮住留声筒并让各人分别指认照片，争吵慢慢回到可谈论的往事。病人转出房间，媒介留待收容。", "effects" = [{ "contribution" = { "faction-psychology" = 30 }, "faction_trust" = { "faction-psychology" = 8 }, "stats" = { "疲劳" = 11 } }] }
+failure = { "text" = "你也被拖进争执，激烈的幻觉让你撞破了额角。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 12 }, "heat" = 3 }] }
 risk = "争吵的每一句都在你耳边重复回响"
 
 [[events.choices]]
-text = "穿过走廊，寻找共同受到刺激的源头"
-facts = [{ "tags" = ["探索", "调查"], "cluster" = "穿过走廊，寻找共同受到刺激的源头", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "spirituality" = 9 }
-success = { "text" = "你发现被人留下的心理暗示媒介，毁掉后，屋里的人逐渐平静。", "effects" = [{ "contribution" = { "faction-psychology" = 30 }, "faction_trust" = { "faction-psychology" = 10 }, "stats" = { "现金" = 2400, "灵性" = -9 } }] }
+text = "为各人建立不随回声消失的记忆锚点"
+facts = [{ "tags" = ["治疗", "安抚"], "cluster" = "无尽的争吵", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 75 }
-failure = { "text" = "走廊在感知里越拉越长，你被自己的惊惧困住，灵性几乎耗尽。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 12 }, "faction_trust" = { "faction-psychology" = -5 }, "pollution" = { "集体恐惧" = 3 } }] }
-risk = "走廊尽头的那扇门在你注视下慢慢变远"
+success = { "text" = "你让病人记住一道菜的味道，让家属记住一次出门的天气。回声抹不去这些锚点，争吵在第四遍时停下。", "effects" = [{ "contribution" = { "faction-psychology" = 34 }, "faction_trust" = { "faction-psychology" = 7 }, "stats" = { "疲劳" = 9 } }] }
+failure = { "text" = "锚点刚放下就被回声改写，病人开始把你说的话当作争吵内容。你被三个人同时指责，头痛欲裂。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 16 }, "pollution" = { "集体恐惧" = 3 } }] }
+requires = { "abilities_any" = ["心理诊疗"] }
+risk = "你的劝解也会被回声抹掉，变成争吵的一部分"
 
 [[events.choices]]
-text = "借混乱逼家属签下昂贵的长期疗养约定"
-facts = [{ "tags" = ["欺骗", "利用漏洞"], "cluster" = "借混乱逼家属签下昂贵的长期疗养约定", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "家属为求片刻平静付清了钱，你的声音开始让他们比病情更恐惧。", "effects" = [{ "faction_trust" = { "faction-psychology" = -10 }, "stats" = { "现金" = 2400, "失控负荷" = 8, "沉溺" = 6, "人性" = -2 }, "heat" = 14 }] }
-check = { "main" = "交涉", "sub" = "身手", "difficulty" = 55 }
-failure = { "text" = "医生恢复清醒后识破签约过程，家属将你推向碎裂的门框。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6, "沉溺" = 5 }, "faction_trust" = { "faction-psychology" = -5 }, "heat" = 21 }] }
-risk = "医生随时可能清醒过来"
+text = "安抚寄居留声筒并反复呼名的残灵"
+facts = [{ "tags" = ["安魂", "守护"], "cluster" = "无尽的争吵", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 75 }
+success = { "text" = "留声筒里是一位旧病人的残灵，一直在重复生前最后一次争吵。你陪它把那句话说完，声音从筒中退去。", "effects" = [{ "contribution" = { "faction-psychology" = 36 }, "faction_trust" = { "faction-psychology" = 6 }, "clues" = ["留声筒内寄居着一位旧病人的残灵"], "stats" = { "失控负荷" = 10 } }] }
+failure = { "text" = "残灵把你认成争吵的另一方，那句话从筒里直冲进你的脑海。你在走廊跪了很久，才想起自己是谁。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 14 }, "pollution" = { "亡魂侵扰" = 3 } }] }
+requires = { "abilities_any" = ["安魂"] }
+risk = "残灵只认得争吵中的那个人"
 
+# 依据：心理炼金会的空想家传承、访谈研究与隐秘组织活动。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-psychology-commission-4"
 title = "全城同一句梦话"
-text = "互不相识的病人开始梦见同一间房，醒后都想向那里走去。学会要你领人找出联系，入夜后连看护者也站到了门边。"
+text = "互不相识的病人梦见同一间房，醒后都要走向那里。你领人守住院门，看护者却也拿起外套。墙上地图正在梦游者指下褪去街名，只有目的地越来越清楚；共同接触者藏在这股暗示背后，等待众人到齐。"
 category = "危险"
 locations = ["backlund", "trier"]
-condition = { "faction" = "faction-psychology", "faction_rank_min" = 1, "flags_none" = ["势务：psychology：敌对"] }
+condition = { "faction" = "faction-psychology", "faction_rank_min" = 1, "flags_none" = ["势务：psychology：敌对"], "any_of" = [{ "sequence_at_most" = 6 }, { "abilities_any" = ["梦魇入梦"] }, { "abilities_any" = ["心理诊疗"] }] }
 weight = 18
 cooldown_days = 60
 max_times = 0
 
 [[events.choices]]
 text = "分组守护病人，追查共同接触的人"
-facts = [{ "tags" = ["指挥", "调查"], "cluster" = "分组守护病人，追查共同接触的人", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+facts = [{ "tags" = ["指挥", "调查"], "cluster" = "全城同一句梦话", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
 cost = { "cash" = 96 }
 requires = { "sequence_at_most" = 6 }
-success = { "text" = "你们截住散播暗示的人，梦游者在跨出院门前被唤醒。", "effects" = [{ "contribution" = { "faction-psychology" = 100 }, "faction_trust" = { "faction-psychology" = 5 }, "stats" = { "现金" = 3600 } }] }
-check = { "main" = "察觉", "sub" = "学识", "difficulty" = 75 }
-failure = { "text" = "看护者也受影响离开，失散的病人让整支队伍陷入混乱，你在寻找时受伤。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-psychology" = -5 } }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 80 }
+success = { "text" = "你们截住散播暗示的人，梦游者在跨出院门前被唤醒。", "effects" = [{ "contribution" = { "faction-psychology" = 90 }, "faction_trust" = { "faction-psychology" = 7 }, "stats" = { "疲劳" = 14 } }] }
+failure = { "text" = "看护者也受影响离开，失散的病人让整支队伍陷入混乱，你在寻找时受伤。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 16 }, "heat" = 4 }] }
 risk = "连看护者都朝门边站过去了"
 
 [[events.choices]]
-text = "随梦游者走到那间房，直面引导源头"
-facts = [{ "tags" = ["探索", "守护"], "cluster" = "随梦游者走到那间房，直面引导源头", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
-cost = { "spirituality" = 12 }
-success = { "text" = "你在众人到齐前揭开埋藏的暗示，房里的召唤失去依托。", "effects" = [{ "contribution" = { "faction-psychology" = 100 }, "faction_trust" = { "faction-psychology" = 10 }, "stats" = { "现金" = 7200, "灵性" = -12 } }] }
-check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
-failure = { "text" = "每个人的恐惧都向你涌来，退出房门后，你仍带着别人的梦魇。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 16 }, "faction_trust" = { "faction-psychology" = -5 }, "pollution" = { "心灵污染" = 3 } }] }
-risk = "那间房里传出许多人一起的呼吸声"
+text = "进入自愿受访者的梦定位共同房间"
+facts = [{ "tags" = ["引导梦境", "调查"], "cluster" = "全城同一句梦话", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 90 }
+success = { "text" = "梦里的房间有一扇朝东的窗，窗外是码头起重机。你凭这一点在现实里找到布置点，梦游者不必再充作探路人。", "effects" = [{ "contribution" = { "faction-psychology" = 100 }, "faction_trust" = { "faction-psychology" = 6 }, "clues" = ["梦中房间位于码头起重机附近"], "stats" = { "失控负荷" = 14 } }] }
+failure = { "text" = "你在梦里走到房门前，门后站着所有梦游者。他们一齐转头看你，你醒来时已穿好外套站在院门口。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 18 }, "pollution" = { "心灵污染" = 3 } }] }
+requires = { "abilities_any" = ["梦魇入梦"] }
+risk = "入梦者同样会被那间房召唤"
 
 [[events.choices]]
-text = "把受暗示者当成可出售的劳工介绍给富商"
-facts = [{ "tags" = ["教唆", "违约"], "cluster" = "把受暗示者当成可出售的劳工介绍给富商", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
-success = { "text" = "富商为听话的人手付钱，你享受了一阵操纵命运般的满足。", "effects" = [{ "faction_trust" = { "faction-psychology" = -10 }, "stats" = { "现金" = 7200, "失控负荷" = 9, "沉溺" = 7, "人性" = -2 }, "heat" = 16 }] }
-check = { "main" = "交涉", "sub" = "身手", "difficulty" = 70 }
-failure = { "text" = "人群突然挣脱暗示，受伤的你被认作把他们卖掉的人。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8, "沉溺" = 5 }, "faction_trust" = { "faction-psychology" = -5 }, "heat" = 24 }] }
-risk = "暗示随时可能松动，人群里有人眼神开始清醒"
+text = "逐一稳定受暗示者并安排清醒交接"
+facts = [{ "tags" = ["安抚", "守护"], "cluster" = "全城同一句梦话", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 90 }
+success = { "text" = "你让看护者两两对坐，轮流说出对方的名字。一整夜没有人跨出院门，诱导者的据点留给天亮后的接应队。", "effects" = [{ "contribution" = { "faction-psychology" = 85 }, "faction_trust" = { "faction-psychology" = 8 }, "stats" = { "疲劳" = 14 } }] }
+failure = { "text" = "你稳住了第七个人，第八个却是你自己。等你回过神，手已经推开院门，身后跟着一串梦游者。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 18 }, "heat" = 6 }] }
+requires = { "abilities_any" = ["心理诊疗"] }
+risk = "安抚的人也在同一股暗示里"
 
+# 依据：心理炼金会的空想家传承、访谈研究与隐秘组织活动。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-psychology-duty"
 title = "观察者的座位"
-text = "心理炼金会邀你负责更复杂的治疗与隐秘研究。主持沙龙的人也可带你查看观众途径的兑换目录。"
+text = "主持者将普通访谈、地区暗示调查与跨地梦境案件分别封卷，要求你按位格承担能解释清楚的干预。每份履职记录都要包含同意与越界情况。会谈结束前，医生请你留下当前的自我观察，讨论下一次服药的护持。"
 category = "关系"
 locations = ["backlund", "trier"]
-condition = { "faction" = "faction-psychology", "faction_rank_min" = 1, "flags_none" = ["势务：psychology：敌对"] }
+condition = { "faction" = "faction-psychology", "faction_rank_min" = 1, "flags_none" = ["势务：psychology：敌对"], "any_of" = [{ "faction" = "faction-psychology", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_none" = ["势务：psychology：履职2"] }, { "faction" = "faction-psychology", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_none" = ["势务：psychology：履职3"], "sequence_at_most" = 4 }, { "faction" = "faction-psychology", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_none" = ["势务：psychology：履职4"], "sequence_at_most" = 2 }, { "faction" = "faction-psychology", "faction_rank_min" = 1, "faction_trust_min" = 20 }] }
 weight = 18
 cooldown_days = 14
 max_times = 0
 
 [[events.choices]]
 text = "带小组追查一场针对病人的集体暗示"
-facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "带小组追查一场针对病人的集体暗示", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "观察者的座位", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
 cost = { "spirituality" = 6 }
 requires = { "faction" = "faction-psychology", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_none" = ["势务：psychology：履职2"] }
-success = { "text" = "你把暗示来源和受害者分开，学会认可你带领观察者。", "effects" = [{ "contribution" = { "faction-psychology" = 30 }, "faction_trust" = { "faction-psychology" = 10 }, "stats" = { "现金" = 1200 }, "credentials" = ["履职：psychology：关系等级二"], "set_flags" = ["势务：psychology：履职2"] }] }
+success = { "text" = "你把暗示来源和受害者分开，学会认可你带领观察者。", "effects" = [{ "contribution" = { "faction-psychology" = 30 }, "faction_trust" = { "faction-psychology" = 10 }, "credentials" = ["履职：psychology：关系等级二"], "set_flags" = ["势务：psychology：履职2"] }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
 failure = { "text" = "你误认了施术方向，小组陷入同一场恐惧，你在挣扎中受伤。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-psychology" = -5 } }] }
 risk = "病人们开始在同一时刻抬头"
 
 [[events.choices]]
 text = "以圣者身份主持地区心灵污染调查"
-facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以圣者身份主持地区心灵污染调查", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "观察者的座位", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
 cost = { "spirituality" = 15 }
 requires = { "faction" = "faction-psychology", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_none" = ["势务：psychology：履职3"], "sequence_at_most" = 4 }
-success = { "text" = "你组织治疗者接住发病者，追查得以深入，学会愿与你分享更核心的事务。", "effects" = [{ "contribution" = { "faction-psychology" = 100 }, "faction_trust" = { "faction-psychology" = 10 }, "stats" = { "现金" = 4800 }, "credentials" = ["履职：psychology：关系等级三"], "set_flags" = ["势务：psychology：履职3"] }] }
+success = { "text" = "你组织治疗者接住发病者，追查得以深入，学会愿与你分享更核心的事务。", "effects" = [{ "contribution" = { "faction-psychology" = 100 }, "faction_trust" = { "faction-psychology" = 10 }, "credentials" = ["履职：psychology：关系等级三"], "set_flags" = ["势务：psychology：履职3"] }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 85 }
 failure = { "text" = "污染从受访者转向调查组，你承受众人的恐惧而负伤。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 12 }, "faction_trust" = { "faction-psychology" = -5 } }] }
 risk = "调查组里已有人说起不属于自己的往事"
 
 [[events.choices]]
 text = "以天使身份协调跨地区的心灵交锋"
-facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以天使身份协调跨地区的心灵交锋", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "观察者的座位", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
 cost = { "spirituality" = 25 }
 requires = { "faction" = "faction-psychology", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_none" = ["势务：psychology：履职4"], "sequence_at_most" = 2 }
-success = { "text" = "你识破干预各组的共同意图，保住成员的自我，获准参与高层资源协商。", "effects" = [{ "contribution" = { "faction-psychology" = 300 }, "faction_trust" = { "faction-psychology" = 10 }, "stats" = { "现金" = 12000 }, "credentials" = ["履职：psychology：关系等级四"], "set_flags" = ["势务：psychology：履职4"] }] }
+success = { "text" = "你识破干预各组的共同意图，保住成员的自我，获准参与高层资源协商。", "effects" = [{ "contribution" = { "faction-psychology" = 300 }, "faction_trust" = { "faction-psychology" = 10 }, "credentials" = ["履职：psychology：关系等级四"], "set_flags" = ["势务：psychology：履职4"] }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 105 }
 failure = { "text" = "对手的高位干预击中你的薄弱处，创伤在身体与记忆中同时留下。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 20 }, "faction_trust" = { "faction-psychology" = -5 } }] }
 risk = "各地成员的报告里出现同一句陌生的话"
 
 [[events.choices]]
-text = "请主持者介绍观众配方与主材的经手人"
-facts = [{ "tags" = ["协商"], "cluster" = "请主持者介绍观众配方与主材的经手人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "沙龙主持者请药剂保管者与你见面。观众的资料摆在茶杯旁；训练安排和主材的交付，也终于有了可以当面交谈的人。", "effects" = [{ "knowledge" = { "visionary-9" = "已知" }, "clues" = ["沙龙主持者请药剂保管者与你见面。观众的资料摆在茶杯旁；训练安排和主材的交付，也终于有了可以当面交谈的人。"], "stats" = { "疲劳" = 3 } }] }
-risk = ""
+text = "以贡献和自我观察记录预约服药护持"
+facts = [{ "tags" = ["协商", "确认自我"], "cluster" = "观察者的座位", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+cost = { "cash" = 240 }
+success = { "text" = "医生与你核对记忆、情绪和消化情况，从贡献里扣去一笔，答应在服药时护持。访谈不会自动变成对你的心灵实验。", "effects" = [{ "credentials" = ["导师护持"], "contribution" = { "faction-psychology" = -20 }, "stats" = { "疲劳" = 4 } }] }
+requires = { "faction" = "faction-psychology", "faction_rank_min" = 1, "faction_trust_min" = 20 }
 
+# 依据：心理炼金会的空想家传承、访谈研究与隐秘组织活动。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-psychology-betrayal"
 title = "病人的秘密"
-text = "一个贵族出百镑购买学会保存的私密访谈。他要借病人的恐惧迫其服从，而你知道每一段最有效的软肋。"
+text = "病人的仇家带来一份针对你的诬告草稿，许诺销毁它，换学会保存的私密访谈。对方知道哪段恐惧最能逼病人服从，也知道你在调查中留下过哪些误会。杯中茶已经凉透，交易的价码是让另一个人的记忆代你受审。"
 category = "关系"
 locations = ["backlund", "trier"]
 condition = { "faction" = "faction-psychology", "faction_rank_min" = 1, "flags_none" = ["势务：psychology：敌对"], "faction_trust_min" = 20 }
@@ -304,31 +331,37 @@ cooldown_days = 90
 max_times = 0
 
 [[events.choices]]
-text = "交出访谈与恐惧的细节"
-facts = [{ "tags" = ["揭露", "违约"], "cluster" = "交出访谈与恐惧的细节", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "贵族付清钱，病人很快遭到控制，学会循泄露的细节追到你。", "effects" = [{ "faction_trust" = { "faction-psychology" = -40 }, "heat" = 30, "set_flags" = ["势务：psychology：敌对"], "stats" = { "现金" = 24000, "失控负荷" = 10, "沉溺" = 8, "人性" = -5 } }] }
-risk = "贵族说起病人时像在谈论马匹"
+text = "交出访谈软肋，换走针对自己的诬告"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "病人的秘密", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你拿到诬告底稿，病人的秘密却被用于威胁。学会发现访谈内容外流，取消对你的信任并开始追索副本。", "effects" = [{ "set_flags" = ["势务：psychology：敌对"], "faction_trust" = { "faction-psychology" = -40 }, "heat" = 21, "clues" = ["诬告底稿显示访谈买家伪造了关键来访日期"], "stats" = { "人性" = -3, "失控负荷" = 8 } }] }
+risk = "病人的恐惧会变成别人手里的绳子"
 
 [[events.choices]]
-text = "用假访谈引贵族现身，再交给学会"
-facts = [{ "tags" = ["布置陷阱", "保守秘密"], "cluster" = "用假访谈引贵族现身，再交给学会", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "贵族暴露意图与同伙，病人的秘密仍留在诊所。", "effects" = [{ "contribution" = { "faction-psychology" = 30 }, "faction_trust" = { "faction-psychology" = 10 }, "stats" = { "现金" = 1200 } }] }
-check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 65 }
-failure = { "text" = "贵族早安排护卫，你负伤退走，学会的试探也暴露了。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-psychology" = -5 }, "heat" = 15 }] }
-risk = "贵族身后的仆从站得笔直，手不离腰"
+text = "让对方复述威胁，用书面记录反证诬告"
+facts = [{ "tags" = ["谋划", "保守秘密"], "cluster" = "病人的秘密", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 65 }
+success = { "text" = "你取得威胁者对内容来源的亲笔说明，学会据此封存证据。病历未泄露，针对你的指控有了可独立核验的反证。", "effects" = [{ "contribution" = { "faction-psychology" = 30 }, "faction_trust" = { "faction-psychology" = 10 }, "clues" = ["威胁者亲笔承认诬告内容出自转述"] }] }
+failure = { "text" = "威胁者察觉你在诱导其留下笔迹，掀翻茶桌离开。门外的护卫追你到街角，学会的试探也暴露了。", "effects" = [{ "heat" = 15, "stats" = { "生命" = -25, "失控负荷" = 8 } }] }
+risk = "仇家带来的人守在门外"
 
 [[events.choices]]
-text = "出售掺假的访谈，让贵族误判软肋"
-facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "出售掺假的访谈，让贵族误判软肋", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "订金进了口袋，贵族的施压暂时落空，你却越来越享受操弄双方。", "effects" = [{ "stats" = { "现金" = 7200, "失控负荷" = 5 }, "heat" = 10 }] }
+text = "交一份删改过的访谈，先拿回诬告底稿"
+facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "病人的秘密", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "仇家拿着删改稿去威胁病人，却找不到能用的软肋。你拿回诬告底稿，对方从此视你为敌。", "effects" = [{ "clues" = ["诬告底稿的笔迹出自一名代笔人"], "heat" = 10, "stats" = { "失控负荷" = 5 } }] }
 check = { "main" = "交涉", "sub" = "学识", "difficulty" = 70 }
-failure = { "text" = "贵族的顾问识破伪造，学会也从收款发现你私售访谈。", "effects" = [{ "faction_trust" = { "faction-psychology" = -40 }, "heat" = 30, "set_flags" = ["势务：psychology：敌对"], "stats" = { "生命" = -20, "失控负荷" = 10 } }] }
-risk = "贵族身边带着一位擅长识谎的顾问"
+failure = { "text" = "仇家请来的人一眼看出访谈被删改，当场翻脸。学会也查到你私下带出病历，两边都要追究。", "effects" = [{ "set_flags" = ["势务：psychology：敌对"], "faction_trust" = { "faction-psychology" = -40 }, "heat" = 30, "stats" = { "生命" = -20, "失控负荷" = 10 } }] }
+risk = "仇家身边有懂心理学的人"
 
+[[events.choices]]
+text = "拒交病历，同意由第三人复核自己的旧案"
+facts = [{ "tags" = ["保守秘密", "克制欲望"], "cluster" = "病人的秘密", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你让旧案与病人的隐私分别接受核查。威胁者没有得到软肋，你也不再靠秘密交换掩饰调查中的失误。", "effects" = [{ "faction_trust" = { "faction-psychology" = 3 } }, { "heat" = -3 }] }
+
+# 依据：心理炼金会的空想家传承、访谈研究与隐秘组织活动。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-psychology-departure"
 title = "最后一次访谈"
-text = "退出学会后，医生请你赴最后一次访谈，交还病人资料。你熟悉他的笑容，也熟悉笑容背后试探的停顿。"
+text = "离开学会后，医生约你做最后一次资料交接。病历已装箱，桌上却还有你习惯使用的提示词卡。对方要确认你是否给病人留下未撤销的暗示，你也要知道这次谈话的边界；门外的钟被停下，避免任何旧诱导混入。"
 category = "关系"
 locations = ["backlund", "trier"]
 condition = { "flags_all" = ["势务：psychology：已核验"], "flags_none" = ["势务：psychology：离开善后"], "none_of" = [{ "faction" = "faction-psychology", "faction_rank_min" = 1 }] }
@@ -337,26 +370,27 @@ cooldown_days = 7
 max_times = 0
 
 [[events.choices]]
-text = "交还资料，平静回答访谈中的试探"
-facts = [{ "tags" = ["伪装", "谋划"], "cluster" = "交还资料，平静回答访谈中的试探", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "说明干预范围，移交病历并撤下提示卡"
 cost = { "cash" = 1200 }
-success = { "text" = "访谈结束，医生收起笔，你保住自己继续生活的空间。", "effects" = [{ "set_flags" = ["势务：psychology：离开善后"], "clear_flags" = ["势务：psychology：已引荐", "势务：psychology：已核验"], "faction_trust" = { "faction-psychology" = -5 } }] }
+facts = [{ "tags" = ["履约", "保守秘密"], "cluster" = "最后一次访谈", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
 check = { "main" = "意志", "sub" = "察觉", "difficulty" = 65 }
-failure = { "text" = "隐瞒被逐层剥开，你在惊惧中受伤，学会把你列入追索。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 10 }, "set_flags" = ["势务：psychology：敌对"], "heat" = 15 }] }
-risk = "医生的笑容停顿得恰到好处，像在等你出错"
+success = { "text" = "你与医生核对每次干预的同意记录，病历交由接替者保管。谈话在约定时间结束，未留下要求你返回的暗示。", "effects" = [{ "set_flags" = ["势务：psychology：离开善后"], "clear_flags" = ["势务：psychology：已引荐", "势务：psychology：已核验", "势务：psychology：已接洽"], "faction_trust" = { "faction-psychology" = -5 }, "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "医生的问题一层层剥开你忘记撤销的一条暗示。你在惊惧中撞翻椅子受伤，学会把你列入追索。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 10 }, "set_flags" = ["势务：psychology：敌对"], "heat" = 15 }] }
+risk = "你记不全自己留下过多少暗示"
 
 [[events.choices]]
-text = "错过约见，改变日常路线"
-facts = [{ "tags" = ["伪装", "违约"], "cluster" = "错过约见，改变日常路线", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你在翻越后院时受伤，逃避访谈让学会更想查明秘密去了哪里。", "effects" = [{ "set_flags" = ["势务：psychology：离开善后", "势务：psychology：敌对"], "clear_flags" = ["势务：psychology：已引荐", "势务：psychology：已核验"], "stats" = { "生命" = -12 }, "heat" = 15, "faction_trust" = { "faction-psychology" = -20 } }] }
+text = "藏下可操纵病人的提示词，拒绝说明干预"
+facts = [{ "tags" = ["违约", "保守秘密"], "cluster" = "最后一次访谈", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
-failure = { "text" = "改变路线的打算被看穿，你在拦截中重伤，自己也开始怀疑每个念头。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 10 }, "set_flags" = ["势务：psychology：敌对"], "heat" = 20 }] }
-risk = "你常走的路口多了一个擦鞋童"
+success = { "text" = "你把提示卡塞进袖口离开，保住对他人的影响，却无法证明已经停止越界。学会将缺失的提示卡列入追查。", "effects" = [{ "set_flags" = ["势务：psychology：离开善后", "势务：psychology：敌对"], "clear_flags" = ["势务：psychology：已引荐", "势务：psychology：已核验", "势务：psychology：已接洽"], "faction_trust" = { "faction-psychology" = -20 }, "heat" = 12 }] }
+failure = { "text" = "你藏卡的动作被看穿，门外的人拦住去路。你重伤挣脱，此后开始怀疑每一个突然冒出的念头。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 10 }, "set_flags" = ["势务：psychology：敌对"], "heat" = 20 }] }
+risk = "交接中断会留下敌对记录，学会将追回提示卡"
 
+# 依据：心理炼金会的空想家传承、访谈研究与隐秘组织活动。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-psychology-pursuit"
 title = "突然想回去的念头"
-text = "你忽然强烈地想回诊所道歉，走到街角才发现那并非自己的念头。学会的追索者已在路边等着，笑容和记忆里的医生一样。"
+text = "你突然强烈地想回诊所道歉，走到街角才察觉这念头每隔钟声便重来一次。学会的追索者坐在路边，摆着与你旧访谈相同的杯子。病历与暗示卡仍未归还，对方正借熟悉的节奏把你推向一场未经约定的会谈。"
 category = "危险"
 locations = ["backlund", "trier"]
 condition = { "flags_all" = ["势务：psychology：敌对"] }
@@ -365,36 +399,47 @@ cooldown_days = 7
 max_times = 0
 
 [[events.choices]]
-text = "交出泄露资料，向中间人支付隔离与保护费用"
-facts = [{ "tags" = ["协商", "揭露"], "cluster" = "交出泄露资料，向中间人支付隔离与保护费用", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "支付隔离费用，书面约定边界后归还病历"
+risk = "病历缺一页，你的辩解就会成为破绽"
+facts = [{ "tags" = ["协商", "履约"], "cluster" = "突然想回去的念头", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
 cost = { "cash" = 2400 }
-success = { "text" = "你在看护下辨认出暗示，资料的回收让学会停止这一轮追索。", "effects" = [{ "clear_flags" = ["势务：psychology：敌对"], "faction_trust" = { "faction-psychology" = 10 }, "heat" = -10, "stats" = { "疲劳" = 20, "生命" = -8 } }] }
 check = { "main" = "交涉", "sub" = "意志", "difficulty" = 70 }
-failure = { "text" = "你的辩解被反过来当作破绽，精神冲击让你受伤倒地。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 12 }, "heat" = 15 }] }
-risk = "中间人说话时，你总忍不住点头"
+success = { "text" = "你在明确同意范围后交回病历与提示卡，付清隔离问询的费用。学会撤去这轮追索，越界的旧记录仍会复核。", "effects" = [{ "clear_flags" = ["势务：psychology：敌对"], "faction_trust" = { "faction-psychology" = 10 }, "heat" = -10, "stats" = { "疲劳" = 18, "生命" = -6 } }] }
+failure = { "text" = "病历缺页让你的辩解成了破绽，对方顺着它推进一记精神冲击。你倒在路边，杯子还摆在原处。", "effects" = [{ "heat" = 15, "stats" = { "生命" = -25, "失控负荷" = 12 } }] }
 
 [[events.choices]]
 text = "用具体旧事确认自我，带伤改道"
-facts = [{ "tags" = ["伪装", "探索"], "cluster" = "用具体旧事确认自我，带伤改道", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你咬破嘴唇撑住念头，从另一条街逃开，心灵里的压力仍在。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10 }, "heat" = 8 }] }
+risk = "改道的念头未必出自你自己"
+facts = [{ "tags" = ["确认自我", "承受痛苦"], "cluster" = "突然想回去的念头", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
-failure = { "text" = "改道的意图也被预判，你在拦截中重伤，怀疑深入每次思考。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 15 }, "heat" = 20 }] }
-risk = "你的每个打算刚冒出，就像被人提前读到"
+success = { "text" = "你咬着舌尖默念童年住处的门牌，硬拐进另一条街，被路边的铁栏划破了腿。钟声暂时追不上来。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10 }, "heat" = 8 }] }
+failure = { "text" = "改道的念头也被对方预判，你在拦截中重伤。此后每次拐弯，你都要先怀疑这是不是自己的主意。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 15 }, "heat" = 20 }] }
 
 [[events.choices]]
-text = "冒险直面施加暗示的人，击破追索"
-facts = [{ "tags" = ["狩猎", "承受痛苦"], "cluster" = "冒险直面施加暗示的人，击破追索", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "spirituality" = 15 }
-success = { "text" = "你顶住心灵干预击退对手，血与灵性几乎耗尽，公开冲突也惊动官方。", "effects" = [{ "clear_flags" = ["势务：psychology：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
-check = { "main" = "意志", "sub" = "身手", "difficulty" = 90 }
-failure = { "text" = "暗示压过最后的自我，你在对手的控制下走向致命攻击。", "effects" = [{ "death" = "暗示压过最后的自我，你在对手的控制下走向致命攻击。" }] }
-risk = "路边那人的笑容和医生一模一样，你的念头正一个个被他接过去；输了便会亲手走向死亡"
-lethal = true
+text = "辨认回返冲动并稳定自己的真实意图"
+facts = [{ "tags" = ["安抚", "确认自我"], "cluster" = "突然想回去的念头", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+success = { "text" = "你给自己做了一次快速诊疗，把钟声与道歉冲动分开，从侧街离开。暗示暂时失效，学会仍会要你交回资料。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 6 }, "heat" = 3 }] }
+failure = { "text" = "你分析得越清楚，那念头越像出自本心。等你停下，已经坐在了追索者对面，杯里的茶正好温热。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 18 }, "heat" = 8 }] }
+requires = { "abilities_any" = ["心理诊疗"] }
+risk = "给自己诊疗时，最难分清的是自己的声音"
 
+[[events.choices]]
+text = "循钟声找到施暗示的人，当面击破"
+facts = [{ "tags" = ["狩猎", "确认自我"], "cluster" = "突然想回去的念头", "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+cost = { "spirituality" = 15 }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 90 }
+lethal = true
+success = { "text" = "你逆着钟声走到那张桌前，在对方再次开口前将其击倒。这轮追索中断，街上的骚动招来了警察。", "effects" = [{ "clear_flags" = ["势务：psychology：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
+failure = { "text" = "暗示压过最后的自我，你在对手的引导下主动走进致命一击。", "effects" = [{ "death" = "被心理炼金会追索者以暗示引向死亡" }] }
+risk = "你逼近的每一步，都像是对方替你选好的"
+
+# 依据：心理炼金会的空想家传承、访谈研究与隐秘组织活动。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-psychology-protection"
 title = "诊室里的安静"
-text = "医生请你在内室坐下，学会愿为受追查的成员提供临时看护。他一边谈你熟悉的日常，一边留意窗外的脚步。"
+text = "医生让你在内室坐下，先说明这次会谈不会未经许可进入记忆。窗外追踪者的脚步被钟声掩住，你却反复觉得必须起身开门。学会愿处理这段诱导，也希望你辨认它从哪次接触开始，避免下一位成员重复受害。"
 category = "危险"
 locations = ["backlund", "trier"]
 condition = { "faction" = "faction-psychology", "faction_rank_min" = 1, "flags_none" = ["势务：psychology：敌对"], "faction_trust_min" = 40, "none_of" = [{ "heat_max" = 24 }] }
@@ -403,16 +448,15 @@ cooldown_days = 30
 max_times = 0
 
 [[events.choices]]
-text = "付出看护费用，接受心理安抚"
-facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "付出看护费用，接受心理安抚", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "付清看护费用，在约定边界内接受安抚"
+facts = [{ "tags" = ["守护", "确认自我"], "cluster" = "诊室里的安静", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
 cost = { "cash" = 120 }
-success = { "text" = "你逐渐分清恐惧与事实，身体也在休息中恢复，近处搜寻暂时失去目标。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = -5 }, "heat" = -5 }] }
-risk = ""
+success = { "text" = "医生与你区分外来暗示与真实意愿，开门的冲动逐渐减弱。你在内室睡了一觉，追查仍需另办。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = -5, "疲劳" = -6 }, "heat" = -5 }] }
 
 [[events.choices]]
-text = "与观察者同伴一起识别门外的盯梢者"
-facts = [{ "tags" = ["守护", "布置陷阱"], "cluster" = "与观察者同伴一起识别门外的盯梢者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "对方在试探中露出动机，学会保住你与病人的隐私。", "effects" = [{ "contribution" = { "faction-psychology" = 30 }, "faction_trust" = { "faction-psychology" = 10 }, "stats" = { "现金" = 720, "灵性" = -8 } }] }
+text = "以自愿回忆对照接触记录，反查暗示来源"
+facts = [{ "tags" = ["调查", "守护"], "cluster" = "诊室里的安静", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
 check = { "main" = "察觉", "sub" = "意志", "difficulty" = 65 }
-failure = { "text" = "盯梢者察觉观察，反击引发混乱，你受伤倒下。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-psychology" = -5 }, "heat" = 10 }] }
-risk = "门外那人一直在模仿路人的步态"
+success = { "text" = "你只提供能够独立核实的接触片段，学会据此找出诱导窗口。没有人替你填补记忆，防范措施也有了明确对象。", "effects" = [{ "contribution" = { "faction-psychology" = 25 }, "faction_trust" = { "faction-psychology" = 8 }, "heat" = -8, "clues" = ["诱导始于一次路边借火的搭话"] }] }
+failure = { "text" = "你把一段推测误认作亲历，复述时又被催促开门。盯梢者察觉了反查，门外的骚乱让你受伤倒地。", "effects" = [{ "heat" = 10, "stats" = { "生命" = -25, "失控负荷" = 8 } }] }
+risk = "回忆时，开门的冲动最强"
