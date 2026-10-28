@@ -1,11 +1,11 @@
 # 势力事件：人物与场景采用不具名处境；组织、地点、信仰与传承以 world/factions.toml 为准。
 # 依据：.audit/audit_report_world.md 第1节，design/08、09、11、13；本文不增加具名人物、封印物或固定总部。
-# 配方 knowledge 的“已知”表示找到渠道；现有目录按组织兑换交付。缺少目录的序列九渠道补为危险委托的实物报酬。
-# 实物报酬先结算本次危险委托贡献30，再即时扣配方贡献10或主材贡献30，避免先消费过往贡献造成不足额兑付。
-# 序列九主材差额12480便士，等于当前黑市价62400的20%；不发放旧共享辅材，也不抄写范围外配方中的用量。
+# 主角已是非凡者；核验只授予成员身份、信任与贡献，实际传承仍按当前途径、序列及组织目录申请。
+# 补给按本途径当前序列九、八、七分支提供下一序列的残缺认知；更高序列及异途径可结算贡献，邪派另设放弃报酬的救援。
+# 本批不发放序列九配方或主材，不提前许诺未知高阶库存；导师护持与安全仪式场所凭据有效三十日。
 # 履职凭据与 configs/default.toml 的 duty_credential_format 及 world/factions.toml 的 rank_titles 一致。
 # 入会后的身份、正式晋升、资源兑换与退出分别使用现有组织操作；departure 是退出操作之后的善后，非退出效果。
-# 背叛使用既有敌对旗标关闭本文件的合作事件；受追索者可交涉、负伤脱身或冒致命风险反击。
+# 背叛沿用敌对旗标关闭合作；追索按组织性质处理，邪派的当晚围捕被打断不等于解除敌对。
 # 原著未载：各一般人物的个案、临时住处、考验形式和具体内部任命；这里描述当次行动，不设固定编制或专属物品。
 # 原著未载：各势力完整高阶库存；本文件提供行动和实际目录入口，不承诺空缺库存。
 # 时代依据：神战及战神陨落见第一部第1268—1269章；年表索引 https://lordofthemysteries.fandom.com/wiki/Timeline 记1351年秋。
@@ -17,79 +17,78 @@
 # 愚人节按已确认聚会日期1357-04-01开放，洛基创建与天尊信仰依世界审核索引；外部接触不发放研究会或派系成员身份。
 # 原著未载：塔罗会任意玩家的入会资格；移除旧纸角伏笔，不改变塔罗会的原著席位和聚会。
 
+# 依据：愚者教会的传承、立场与活动范围见 world/factions.toml、design/09；异常个案为匿名情境。
 [[events]]
 id = "evt-factions-fool-church-intro"
 title = "拜亚姆的新钟声"
-text = "教堂门前有人讲述白银城与月城走出黑暗的经历，一位执事正在招募护送药品的人。愚者的信徒给伤者让出长凳，港口仍有货物等待接应。"
+text = "拜亚姆的执事注意到你在码头驱散异常后留下的灯火，派人带回一段被污染的缆绳。教会想与这位非凡同行合作，接回仍困在恐惧里的归来者。长凳旁已经腾出讨论的位置，执事询问你的途径与能够承担的风险。"
 category = "关系"
 locations = ["bayam"]
-condition = { "none_of" = [{ "faction" = "faction-fool-church", "faction_rank_min" = 1 }], "flags_none" = ["势务：fool-church：敌对", "势务：fool-church：已引荐"], "date_from" = "1353-01-01", "heat_max" = 24 }
+condition = { "none_of" = [{ "faction" = "faction-fool-church", "faction_rank_min" = 1 }], "flags_none" = ["势务：fool-church：敌对", "势务：fool-church：已引荐", "势务：fool-church：已核验", "势务：fool-church：拒绝接洽", "势务：fool-church：终止核验"], "date_from" = "1353-01-01", "heat_max" = 24, "faction" = "faction-fool-church", "faction_trust_min" = 0 }
 weight = 18
 cooldown_days = 21
 max_times = 0
 
 [[events.choices]]
-text = "查清丢失药箱的转运经过"
-facts = [{ "tags" = ["调查"], "cluster" = "查清丢失药箱的转运经过", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你找回被错送的药箱，执事邀请你参与接下来的救助。", "effects" = [{ "faction_trust" = { "faction-fool-church" = 10 }, "contribution" = { "faction-fool-church" = 10 }, "set_flags" = ["势务：fool-church：已引荐"] }] }
-check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
-failure = { "text" = "偷药者在货栈袭击你，手臂被木板划伤。", "effects" = [{ "stats" = { "生命" = -4 }, "heat" = 0 }] }
-risk = "货栈里堆着几只被撬开的药箱"
+text = "以占卜家或太阳传承核对残留"
+facts = [{ "tags" = ["验证", "保守秘密"], "cluster" = "拜亚姆的新钟声", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "执事让你直接参与残留处理的核验，并出具引荐。教会需要你的既有本领，也要求保护被异常波及的人。", "effects" = [{ "contribution" = { "faction-fool-church" = 10 }, "faction_trust" = { "faction-fool-church" = 10 }, "set_flags" = ["势务：fool-church：已引荐"], "credentials" = ["引荐：fool-church"] }] }
+requires = { "pathways" = ["fool", "sun"] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+failure = { "text" = "你断定缆绳上的残留来自海里，执事却从绳结里抖出一撮岸上的灰。他道了谢，请你改日再来长凳边谈。", "effects" = [{ "stats" = { "疲劳" = 4, "失控负荷" = 3 } }] }
 
 [[events.choices]]
-text = "付出车费，把伤者送到教堂"
-facts = [{ "tags" = ["协商"], "cluster" = "付出车费，把伤者送到教堂", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "cash" = 120 }
-success = { "text" = "伤者及时得到照料，执事愿意进一步考察你的请求。", "effects" = [{ "faction_trust" = { "faction-fool-church" = 10 }, "contribution" = { "faction-fool-church" = 10 }, "set_flags" = ["势务：fool-church：已引荐"] }] }
+text = "说明异途径专长，约定救援职责"
+facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "拜亚姆的新钟声", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "执事接受你的能力边界，将护送与隔离列为核验内容。引荐不以改换途径为条件。", "effects" = [{ "contribution" = { "faction-fool-church" = 5 }, "faction_trust" = { "faction-fool-church" = 10 }, "set_flags" = ["势务：fool-church：已引荐"], "credentials" = ["引荐：fool-church"] }] }
+requires = { "none_of" = [{ "pathways" = ["fool", "sun"] }] }
 check = { "main" = "意志", "sub" = "交涉", "difficulty" = 45 }
-failure = { "text" = "伤者的惊叫一直留在耳内，你为这次接触彻夜难眠。", "effects" = [{ "stats" = { "失控负荷" = 6 } }] }
-risk = "伤者的伤口里有一种你从没见过的黑色"
+failure = { "text" = "缆绳在你说话时绞紧，你下意识松了手。执事看出你还没准备好面对那些归来者，邀约暂且搁下。", "effects" = [{ "stats" = { "疲劳" = 4, "失控负荷" = 3 } }] }
 
 [[events.choices]]
-text = "把教堂的位置告诉船员，返回自己的住处"
-facts = [{ "tags" = ["保守秘密"], "cluster" = "把教堂的位置告诉船员，返回自己的住处", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你错过了随队服务的机会，走回住处时码头已关了门。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-fool-church" = -2 } }] }
-risk = ""
+text = "封交受染缆绳，暂不接受成员引荐"
+facts = [{ "tags" = ["保守秘密", "克制欲望"], "cluster" = "拜亚姆的新钟声", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你将受染缆绳交给执事，拒绝把合作延伸为教会成员身份。执事收起长凳边的那张椅子。", "effects" = [{ "set_flags" = ["势务：fool-church：拒绝接洽"] }] }
 
+# 依据：愚者教会的传承、立场与活动范围见 world/factions.toml、design/09；异常个案为匿名情境。
 [[events]]
 id = "evt-factions-fool-church-verify"
 title = "为归来者留一盏灯"
-text = "一批从艰难生活中走来的人抵达港口，其中有人仍害怕夜晚。执事请你守住临时住处，把生病的人带进教堂。"
+text = "归来者的临时住处每熄一盏灯，墙上便多出一道爪痕。执事请你陪同病人撤离，并辨明是残留的恐惧还是附着的恶意。教会已经知道你的途径，允许你按专长处理；屋里的人要被当作有意愿的见证者，而非诱使异常现身的饵。"
 category = "关系"
 locations = ["bayam"]
-condition = { "flags_all" = ["势务：fool-church：已引荐"], "flags_none" = ["势务：fool-church：敌对"], "none_of" = [{ "faction" = "faction-fool-church", "faction_rank_min" = 1 }], "date_from" = "1353-01-01", "heat_max" = 24 }
+condition = { "flags_all" = ["势务：fool-church：已引荐"], "flags_none" = ["势务：fool-church：敌对", "势务：fool-church：已核验", "势务：fool-church：拒绝接洽", "势务：fool-church：终止核验"], "none_of" = [{ "faction" = "faction-fool-church", "faction_rank_min" = 1 }], "date_from" = "1353-01-01", "heat_max" = 24, "faction" = "faction-fool-church", "faction_trust_min" = 10 }
 weight = 18
 cooldown_days = 21
 max_times = 0
 
 [[events.choices]]
-text = "陪住客走过黑暗街口，协助安抚"
-facts = [{ "tags" = ["安抚", "守护"], "cluster" = "陪住客走过黑暗街口，协助安抚", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "按占卜家或太阳知识划定残留边界"
+facts = [{ "tags" = ["验证", "履约"], "cluster" = "为归来者留一盏灯", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你保留病人愿意提供的线索，封住仍在增生的爪痕。执事接纳你，把救援计入后续传承申请的贡献。", "effects" = [{ "contribution" = { "faction-fool-church" = 20 }, "faction_trust" = { "faction-fool-church" = 20 }, "join_faction" = "faction-fool-church", "set_flags" = ["势务：fool-church：已核验"], "clear_flags" = ["势务：fool-church：离开善后"] }] }
+requires = { "pathways" = ["fool", "sun"] }
 cost = { "spirituality" = 3 }
-success = { "text" = "住客在灯下安定下来，你被教会接纳，也获知占卜家与歌颂者的资料渠道。", "effects" = [{ "join_faction" = "faction-fool-church", "faction_trust" = { "faction-fool-church" = 20 }, "contribution" = { "faction-fool-church" = 10 }, "set_flags" = ["势务：fool-church：已核验"], "knowledge" = { "fool-9" = "已知", "sun-9" = "已知" }, "clear_flags" = ["势务：fool-church：离开善后"] }] }
-check = { "main" = "意志", "sub" = "察觉", "difficulty" = 45 }
-failure = { "text" = "惊慌的住客冲出队列，你在追回时跌伤。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 5 }, "faction_trust" = { "faction-fool-church" = -5 }, "clear_flags" = ["势务：fool-church：已引荐"] }] }
-risk = "几个住客在黑暗的街口停步，眼神惊惶"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 45 }
+failure = { "text" = "你划出的边界外又熄了一盏灯，新的爪痕落在病人枕边。执事把人先接走，请你下次再来核验。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 6 } }] }
 
 [[events.choices]]
-text = "备好车马与干净铺盖，接回病人"
-facts = [{ "tags" = ["谋划", "守护"], "cluster" = "备好车马与干净铺盖，接回病人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "cash" = 240 }
-success = { "text" = "病人平安抵达，执事邀请你继续参与教会事务。", "effects" = [{ "join_faction" = "faction-fool-church", "faction_trust" = { "faction-fool-church" = 20 }, "contribution" = { "faction-fool-church" = 10 }, "set_flags" = ["势务：fool-church：已核验"], "knowledge" = { "fool-9" = "已知", "sun-9" = "已知" }, "clear_flags" = ["势务：fool-church：离开善后"] }] }
-check = { "main" = "身手", "sub" = "意志", "difficulty" = 55 }
-failure = { "text" = "转运途中遭人劫道，你在保护病人时受伤。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 3 }, "faction_trust" = { "faction-fool-church" = -5 }, "clear_flags" = ["势务：fool-church：已引荐"] }] }
-risk = "转运路线要经过一段没有灯的码头"
+text = "让病人自行指认危险，分组带离房间"
+facts = [{ "tags" = ["守护", "履约"], "cluster" = "为归来者留一盏灯", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你与执事逐户核对人数，未把拒绝熄灯的人留下。教会认可这次救援，给予成员身份与贡献。", "effects" = [{ "contribution" = { "faction-fool-church" = 20 }, "faction_trust" = { "faction-fool-church" = 20 }, "join_faction" = "faction-fool-church", "set_flags" = ["势务：fool-church：已核验"], "clear_flags" = ["势务：fool-church：离开善后"] }] }
+requires = { "none_of" = [{ "pathways" = ["fool", "sun"] }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 55 }
+failure = { "text" = "你没能让转移人数与住处记录对应，一名病人又回到爪痕旁。执事先中止考察，与你重新核清撤离顺序。", "effects" = [{ "stats" = { "失控负荷" = 8, "疲劳" = 6 } }] }
 
 [[events.choices]]
-text = "把照料用品留下，告别这次轮值"
-facts = [{ "tags" = ["克制欲望"], "cluster" = "把照料用品留下，告别这次轮值", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你失去留下受训的机会，走远后仍看见教堂窗里的灯。", "effects" = [{ "clear_flags" = ["势务：fool-church：已引荐"], "stats" = { "疲劳" = 6 } }] }
-risk = ""
+text = "归还住处钥匙，退出教会成员核验"
+facts = [{ "tags" = ["保守秘密", "克制欲望"], "cluster" = "为归来者留一盏灯", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你交还住处钥匙，说明不再继续成员核验。执事接回尚待护送的人，救援不会因这次退出而停下。", "effects" = [{ "set_flags" = ["势务：fool-church：终止核验"], "clear_flags" = ["势务：fool-church：已引荐"] }] }
 
+# 依据：愚者教会的传承、立场与活动范围见 world/factions.toml、design/09；异常个案为匿名情境。
 [[events]]
 id = "evt-factions-fool-church-commission-1"
 title = "新住客的灯"
-text = "新住客不肯吹熄油灯，说黑暗里会有东西进屋。执事托你查清，窗外的划痕却显然刚刚留下。"
+text = "新住客不敢熄灯，窗外的划痕每夜升高一寸，油灯却从未耗尽。执事发现有人借恐惧偷取随身物品，但被偷走的物件正围着屋外排成一圈。你要查清这场盗窃怎样与异常相连；驱走小偷并不能阻止黑暗沿被害者的记忆进入房间。"
 category = "机遇"
 locations = ["bayam"]
 condition = { "faction" = "faction-fool-church", "faction_rank_min" = 1, "flags_none" = ["势务：fool-church：敌对"], "date_from" = "1353-01-01" }
@@ -98,35 +97,35 @@ cooldown_days = 10
 max_times = 0
 
 [[events.choices]]
-text = "守夜查清划痕，协助住客安定"
-facts = [{ "tags" = ["守护", "安抚"], "cluster" = "守夜查清划痕，协助住客安定", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "cash" = 24 }
-success = { "text" = "你找出借恐惧行窃的人，住客终于能在有人守护时睡去。", "effects" = [{ "contribution" = { "faction-fool-church" = 10 }, "faction_trust" = { "faction-fool-church" = 5 }, "stats" = { "现金" = 240 } }] }
-check = { "main" = "察觉", "sub" = "学识", "difficulty" = 35 }
-failure = { "text" = "窃贼从窗边反击，你受伤惊醒了整屋住客。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2 }, "faction_trust" = { "faction-fool-church" = -5 } }] }
-risk = "窗外的划痕边沾着新鲜的泥"
+text = "撤走屋外失物，陪住客核对实际发生的事"
+facts = [{ "tags" = ["调查", "守护"], "cluster" = "新住客的灯", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你拆开失物围成的圈，将住客转入另一间屋。灯火开始消耗灯油，附着在旧屋的恐惧尚需处理。", "effects" = [{ "contribution" = { "faction-fool-church" = 16 }, "faction_trust" = { "faction-fool-church" = 3 }, "stats" = { "疲劳" = 5 } }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 40 }
+failure = { "text" = "有件失物被藏进窗框，划痕越过了隔离线。你在接走住客时被黑暗中的碎木划伤。", "effects" = [{ "faction_trust" = { "faction-fool-church" = -3 }, "stats" = { "生命" = -6, "失控负荷" = 6 } }] }
 
 [[events.choices]]
-text = "沿窗外痕迹追到无人仓房"
-facts = [{ "tags" = ["追踪", "探索"], "cluster" = "沿窗外痕迹追到无人仓房", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "spirituality" = 3 }
-success = { "text" = "你夺回被偷的物资，也找出了更早几次恐吓的经手者。", "effects" = [{ "contribution" = { "faction-fool-church" = 30 }, "faction_trust" = { "faction-fool-church" = 10 }, "stats" = { "现金" = 720 } }] }
-check = { "main" = "意志", "sub" = "学识", "difficulty" = 50 }
-failure = { "text" = "仓房内残留的阴冷侵扰与你遭受的重击一道袭来。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-fool-church" = -5 }, "pollution" = { "仓房残留" = 3 } }] }
-risk = "仓房门缝里透出一股不属于海边的阴冷"
+text = "以失物占卜被布置的方向，找出遗漏媒介"
+facts = [{ "tags" = ["占卜", "解释预兆"], "cluster" = "新住客的灯", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你找到窗框中最后一枚纽扣，补全证据链。住客看着失物归还，不必再把灯火当成唯一的庇护。", "effects" = [{ "contribution" = { "faction-fool-church" = 32 }, "faction_trust" = { "faction-fool-church" = 4 }, "clues" = ["新住客的灯：你找到窗框中最后一枚纽扣，补全证据链。住客看着失物归还，不必再把灯火当成唯一的庇护。"], "heat" = 2 }] }
+requires = { "abilities_any" = ["占卜"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 50 }
+failure = { "text" = "灵摆绕着失物圈转个不停，最后指向住客本人。住客吓得打翻油灯，划痕趁黑越过窗框，你手背多了三道血口。", "effects" = [{ "faction_trust" = { "faction-fool-church" = -3 }, "stats" = { "生命" = -6, "失控负荷" = 6 } }] }
 
 [[events.choices]]
-text = "借住客的恐惧出售高价守夜承诺"
-facts = [{ "tags" = ["欺骗", "利用漏洞"], "cluster" = "借住客的恐惧出售高价守夜承诺", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "住客把积蓄交给你，你在守夜外多得一份钱，也越来越习惯他们的依赖。", "effects" = [{ "faction_trust" = { "faction-fool-church" = -10 }, "stats" = { "现金" = 480, "失控负荷" = 6, "沉溺" = 4, "人性" = -2 }, "heat" = 10 }] }
-check = { "main" = "交涉", "sub" = "身手", "difficulty" = 30 }
-failure = { "text" = "住客发现你夜里擅离，争执中你被打伤，执事得知了收钱经过。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2, "沉溺" = 5 }, "faction_trust" = { "faction-fool-church" = -5 }, "heat" = 15 }] }
-risk = "住客们把积蓄缝在衣襟里，什么都愿意给"
+text = "辨别真实残留与诱发的恐惧，协助住客安定"
+facts = [{ "tags" = ["安抚", "治疗"], "cluster" = "新住客的灯", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你没有逼住客立刻熄灯，而让其分辨眼前与回忆。人先恢复自主，执事得以从容封存仍受影响的房间。", "effects" = [{ "contribution" = { "faction-fool-church" = 26 }, "faction_trust" = { "faction-fool-church" = 3 }, "stats" = { "疲劳" = 2 }, "heat" = 2, "clues" = ["新住客的灯：你没有逼住客立刻熄灯，而让其分辨眼前与回忆。人先恢复自主，执事得以从容封存仍受影响的房间。"] }] }
+requires = { "abilities_any" = ["心理诊疗"] }
+cost = { "spirituality" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 50 }
+failure = { "text" = "你引住客回想那夜，回忆里的黑暗也跟着你进了屋。住客的恐惧落到你身上，你整晚不敢背对窗户。", "effects" = [{ "faction_trust" = { "faction-fool-church" = -3 }, "stats" = { "失控负荷" = 10, "疲劳" = 5 } }] }
 
+# 依据：愚者教会的传承、立场与活动范围见 world/factions.toml、design/09；异常个案为匿名情境。
 [[events]]
 id = "evt-factions-fool-church-commission-2"
 title = "海风里的求救"
-text = "送给教堂的物资漂在礁石边，一名搬运者困在倾斜的小艇上。执事请你接回人，附近商船却催着买走那批货。"
+text = "礁石边的小艇每次随浪落下，船上人就会多出一个向海里挥手的影子。教堂物资漂在附近，过往商船只肯买货，不愿听求救。执事请你接回活人；那声呼喊已经从不同方向传来，按普通风浪判断航线，会把救援船也带进礁石的包围。"
 category = "机遇"
 locations = ["bayam"]
 condition = { "faction" = "faction-fool-church", "faction_rank_min" = 1, "flags_none" = ["势务：fool-church：敌对"], "date_from" = "1353-01-01" }
@@ -135,35 +134,40 @@ cooldown_days = 21
 max_times = 0
 
 [[events.choices]]
-text = "雇艇接近，先将搬运者拉回"
-facts = [{ "tags" = ["航行", "救援"], "cluster" = "雇艇接近，先将搬运者拉回", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "cash" = 48 }
-success = { "text" = "搬运者抱住船舷，货物虽有损失，救助仍按时送进教堂。", "effects" = [{ "contribution" = { "faction-fool-church" = 30 }, "faction_trust" = { "faction-fool-church" = 5 }, "stats" = { "现金" = 720 } }] }
-check = { "main" = "察觉", "sub" = "学识", "difficulty" = 45 }
-failure = { "text" = "浪头将小艇撞翻，你在礁石上割伤了腿。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-fool-church" = -5 } }] }
-risk = "小艇已经倾斜，浪一阵比一阵高"
+text = "系牢岸绳，逐段核对水面实物再靠近"
+facts = [{ "tags" = ["调查", "守护"], "cluster" = "海风里的求救", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你避开声音引出的假航线，接回靠近船头的人。其余救援需要增援，物资被留在异常海域。", "effects" = [{ "contribution" = { "faction-fool-church" = 28 }, "faction_trust" = { "faction-fool-church" = 4 }, "stats" = { "疲劳" = 12 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "一声近在耳边的求救打乱判断，绳索突然绷紧。你撞上礁石，靠岸后才重新找到艇的位置。", "effects" = [{ "faction_trust" = { "faction-fool-church" = -3 }, "stats" = { "生命" = -8, "失控负荷" = 7 } }] }
 
 [[events.choices]]
-text = "涉水抢回救急药箱，再接出搬运者"
-facts = [{ "tags" = ["救援", "承受痛苦"], "cluster" = "涉水抢回救急药箱，再接出搬运者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "spirituality" = 6 }
-success = { "text" = "你顶着浪把药箱和人送上船，教堂的病人也得到了所需药物。", "effects" = [{ "contribution" = { "faction-fool-church" = 30 }, "faction_trust" = { "faction-fool-church" = 10 }, "stats" = { "现金" = 1440, "灵性" = -6 } }] }
-check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
-failure = { "text" = "暗流拖住你的脚，你挣出水面时浑身擦伤，连呼吸都在发痛。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-fool-church" = -5 }, "pollution" = {  } }] }
-risk = "礁石间的暗流卷着漂货打转"
+text = "依海上定位穿过假航线，接回全艇人员"
+facts = [{ "tags" = ["航行", "救援"], "cluster" = "海风里的求救", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你锁定小艇真实方位，无视绕岸呼喊的影子。活人全部上船，物资随后由教会按标记打捞。", "effects" = [{ "contribution" = { "faction-fool-church" = 54 }, "faction_trust" = { "faction-fool-church" = 7 }, "stats" = { "疲劳" = 4 }, "heat" = 2, "clues" = ["海风里的求救：你锁定小艇真实方位，无视绕岸呼喊的影子。活人全部上船，物资随后由教会按标记打捞。"] }] }
+requires = { "abilities_any" = ["海上定位"] }
+cost = { "spirituality" = 5 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 60 }
+failure = { "text" = "你定下的方位上漂着两艘一模一样的小艇。你驶向了挥手的那艘，船底擦过礁石，海水灌进了舱。", "effects" = [{ "faction_trust" = { "faction-fool-church" = -3 }, "stats" = { "生命" = -12, "失控负荷" = 6 } }] }
 
 [[events.choices]]
-text = "把漂货卖给商船，谎称全部沉没"
-facts = [{ "tags" = ["欺骗", "窃取"], "cluster" = "把漂货卖给商船，谎称全部沉没", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "商船付足了钱，幸存的搬运者却记得你把货抛向了哪条船。", "effects" = [{ "faction_trust" = { "faction-fool-church" = -10 }, "stats" = { "现金" = 1440, "失控负荷" = 7, "沉溺" = 5, "人性" = -2 }, "heat" = 12 }] }
-check = { "main" = "交涉", "sub" = "身手", "difficulty" = 40 }
-failure = { "text" = "接货时翻船受伤，赃物浮在水面，等候的执事看得一清二楚。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4, "沉溺" = 5 }, "faction_trust" = { "faction-fool-church" = -5 }, "heat" = 18 }] }
-risk = "幸存的搬运者正盯着你和商船"
+text = "辨认海中呼喊的残魂，问出礁区危险处"
+facts = [{ "tags" = ["安魂", "航行"], "cluster" = "海风里的求救", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你分清溺亡者的回声与活人的求救，取得沉船位置和安全水道。潮声仍在耳边重复死亡的一刻。", "effects" = [{ "contribution" = { "faction-fool-church" = 42 }, "faction_trust" = { "faction-fool-church" = 5 }, "stats" = { "失控负荷" = 6 }, "pollution" = { "受染仪轨残留" = 2 }, "clues" = ["海风里的求救：你分清溺亡者的回声与活人的求救，取得沉船位置和安全水道。潮声仍在耳边重复死亡的一刻。"] }] }
+requires = { "abilities_any" = ["亡者通灵"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "溺亡者把你当成来接他们的船，一齐攀上船舷。你耳中灌满海水声，醒来时救援船已偏进礁区。", "effects" = [{ "faction_trust" = { "faction-fool-church" = -3 }, "stats" = { "生命" = -8, "失控负荷" = 10 }, "pollution" = { "受染仪轨残留" = 2 } }] }
 
+[[events.choices]]
+text = "放弃捞货，先在岸边组织连续救援"
+facts = [{ "tags" = ["救援", "指挥"], "cluster" = "海风里的求救", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你召集自愿接应者守住绳端，将所有注意力留给水里的人。物资随潮漂走，求救者却不再孤立无援。", "effects" = [{ "faction_trust" = { "faction-fool-church" = -2 }, "stats" = { "人性" = 2 }, "heat" = -2 }] }
+
+# 依据：愚者教会的传承、立场与活动范围见 world/factions.toml、design/09；异常个案为匿名情境。
 [[events]]
 id = "evt-factions-fool-church-commission-3"
 title = "祈祷室里的陌生哭声"
-text = "祈祷室中不断传来陌生哭声，一名住客靠近便晕倒。执事在准备处理残留，门外还聚着不愿离开的家属。"
+text = "祈祷室不断传来陌生哭声，家属每靠近一步便想起一位从未存在的亲人。晕倒的住客手里握着空白悼词，纸上却有刚落的泪痕。执事准备隔离残留，请你分开真实哀伤与被塞进记忆的丧失；不能拿更多祈祷者来压过那道哭声。"
 category = "危险"
 locations = ["bayam"]
 condition = { "faction" = "faction-fool-church", "faction_rank_min" = 1, "flags_none" = ["势务：fool-church：敌对"], "date_from" = "1353-01-01" }
@@ -172,35 +176,35 @@ cooldown_days = 35
 max_times = 0
 
 [[events.choices]]
-text = "护住家属，协助封住残留影响"
-facts = [{ "tags" = ["守护", "安抚"], "cluster" = "护住家属，协助封住残留影响", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "cash" = 72 }
-success = { "text" = "家属被带到安全处，哭声随着处理逐渐消散。", "effects" = [{ "contribution" = { "faction-fool-church" = 30 }, "faction_trust" = { "faction-fool-church" = 5 }, "stats" = { "现金" = 1200 } }] }
-check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
-failure = { "text" = "晕倒者忽然挣扎，你被撞伤，哭声开始贴着耳边回响。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-fool-church" = -5 } }] }
-risk = "晕倒的住客手指还在抽动"
+text = "暂闭祈祷室，逐人核实悼词与家属记录"
+facts = [{ "tags" = ["调查", "守护"], "cluster" = "祈祷室里的陌生哭声", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你找到无人认领的悼词，把真实来访者带离影响范围。哭声留在封闭室内，源头仍待专门处理。", "effects" = [{ "contribution" = { "faction-fool-church" = 22 }, "faction_trust" = { "faction-fool-church" = 3 }, "stats" = { "疲劳" = 8 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "记录员也开始描述不存在的亲属，你不得不停止核对。关门时的哭声刺痛心神，隔离延误。", "effects" = [{ "faction_trust" = { "faction-fool-church" = -3 }, "stats" = { "生命" = -10, "失控负荷" = 8 } }] }
 
 [[events.choices]]
-text = "进入内室，拖出倒地的住客"
-facts = [{ "tags" = ["救援", "探索"], "cluster" = "进入内室，拖出倒地的住客", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "安抚哭声中徘徊的残留，护住真实记忆"
+facts = [{ "tags" = ["安魂", "守护"], "cluster" = "祈祷室里的陌生哭声", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你没有替哭声编造姓名，只让残留逐渐安静。住客能够说出真正亲属的名字，祈祷室继续隔离。", "effects" = [{ "contribution" = { "faction-fool-church" = 40 }, "faction_trust" = { "faction-fool-church" = 5 }, "stats" = { "疲劳" = 2 }, "heat" = 2, "clues" = ["祈祷室里的陌生哭声：你没有替哭声编造姓名，只让残留逐渐安静。住客能够说出真正亲属的名字，祈祷室继续隔离。"] }] }
+requires = { "abilities_any" = ["安魂"] }
+cost = { "spirituality" = 5 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 75 }
+failure = { "text" = "哭声在安抚中停了片刻，随即叫出你的名字。你想起一位从未有过的兄弟，扶着门框站了很久。", "effects" = [{ "faction_trust" = { "faction-fool-church" = -3 }, "stats" = { "生命" = -8, "失控负荷" = 12 } }] }
+
+[[events.choices]]
+text = "净化悼词上寄附的恶意，留下原纸核验"
+facts = [{ "tags" = ["净化", "验证"], "cluster" = "祈祷室里的陌生哭声", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你将光集中在泪痕而非家属身上，虚假的亲属记忆停止侵入。原纸留存，教会得以追查来历。", "effects" = [{ "contribution" = { "faction-fool-church" = 50 }, "faction_trust" = { "faction-fool-church" = 6 }, "stats" = { "失控负荷" = 3 }, "clues" = ["祈祷室里的陌生哭声：你将光集中在泪痕而非家属身上，虚假的亲属记忆停止侵入。原纸留存，教会得以追查来历。"] }] }
+requires = { "abilities_any" = ["太阳能力：圣光与光明之火"] }
 cost = { "spirituality" = 9 }
-success = { "text" = "你把住客带离哭声最强的位置，及时为救治争取到机会。", "effects" = [{ "contribution" = { "faction-fool-church" = 30 }, "faction_trust" = { "faction-fool-church" = 10 }, "stats" = { "现金" = 2400, "灵性" = -9 } }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 75 }
-failure = { "text" = "阴冷穿进身体，你带着住客爬出，却像连自己的声音也遗失了。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 12 }, "faction_trust" = { "faction-fool-church" = -5 }, "pollution" = { "亡灵残留" = 3 } }] }
-risk = "内室的哭声听起来像好几个人在同时哭"
+failure = { "text" = "光落在泪痕上，悼词连同家属手里的旧信一并焦黑。恶意躲进了真正的遗物，你被溅出的灼光烫伤。", "effects" = [{ "faction_trust" = { "faction-fool-church" = -5 }, "stats" = { "生命" = -12, "失控负荷" = 8 } }] }
 
-[[events.choices]]
-text = "谎称能消灾，收取家属赎人的钱"
-facts = [{ "tags" = ["欺骗", "教唆"], "cluster" = "谎称能消灾，收取家属赎人的钱", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "家属为亲人付尽积蓄，你得到的钱远超一轮值勤的报酬。", "effects" = [{ "faction_trust" = { "faction-fool-church" = -10 }, "stats" = { "现金" = 2400, "失控负荷" = 8, "沉溺" = 6, "人性" = -2 }, "heat" = 14 }] }
-check = { "main" = "交涉", "sub" = "身手", "difficulty" = 55 }
-failure = { "text" = "家属发现你只是勒索，愤怒与内室侵扰一起让你负伤倒下。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6, "沉溺" = 5 }, "faction_trust" = { "faction-fool-church" = -5 }, "heat" = 21 }] }
-risk = "家属们攥着最后的积蓄，眼里满是指望"
-
+# 依据：愚者教会的传承、立场与活动范围见 world/factions.toml、design/09；异常个案为匿名情境。
 [[events]]
 id = "evt-factions-fool-church-commission-4"
 title = "港口的拥挤避难处"
-text = "海难后的避难者挤满港口，物资迟迟未到。执事让你带人找回被截走的货车，住客中的病情已经加重。"
+text = "海难后的避难处挤满病人，送药车却每次驶过钟楼都回到港口。车上的货签越来越潮，病人的姓名接连出现在本该写货重的栏里。执事请你带队找回物资，也要查清哪一处正在把活人当作沉船货物登记；多派车只会增加被拖住的名字。"
 category = "危险"
 locations = ["bayam"]
 condition = { "faction" = "faction-fool-church", "faction_rank_min" = 1, "flags_none" = ["势务：fool-church：敌对"], "date_from" = "1353-01-01" }
@@ -209,36 +213,40 @@ cooldown_days = 60
 max_times = 0
 
 [[events.choices]]
-text = "协调救助与搜寻，把物资送到最危急处"
-facts = [{ "tags" = ["指挥", "救援"], "cluster" = "协调救助与搜寻，把物资送到最危急处", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
-cost = { "cash" = 96 }
-requires = { "sequence_at_most" = 6 }
-success = { "text" = "货车被追回，救助分到每处避难住屋，混乱渐渐平息。", "effects" = [{ "contribution" = { "faction-fool-church" = 100 }, "faction_trust" = { "faction-fool-church" = 5 }, "stats" = { "现金" = 3600 } }] }
-check = { "main" = "察觉", "sub" = "学识", "difficulty" = 75 }
-failure = { "text" = "运送失序造成抢夺，你在保护病人时受伤，更多人失去照料。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-fool-church" = -5 } }] }
-risk = "避难处里已经有人为一块面包打起来"
+text = "封住货签，改由未受影响的短路分批送药"
+facts = [{ "tags" = ["调查", "守护"], "cluster" = "港口的拥挤避难处", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你截断新增姓名，送回足够今夜使用的药品。被困车队留在原处，后续调查需要完整地图。", "effects" = [{ "contribution" = { "faction-fool-church" = 65 }, "faction_trust" = { "faction-fool-church" = 8 }, "stats" = { "疲劳" = 14 } }] }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "一张货签被漏掉，搬运队也走回钟楼。你在折返接应中受伤，药品供应又延迟一轮。", "effects" = [{ "faction_trust" = { "faction-fool-church" = -3 }, "stats" = { "生命" = -12, "失控负荷" = 9 } }] }
 
 [[events.choices]]
-text = "深入截货者的住处，抢回急需物资"
-facts = [{ "tags" = ["狩猎", "守护"], "cluster" = "深入截货者的住处，抢回急需物资", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
-cost = { "spirituality" = 12 }
-success = { "text" = "你带回物资和被绑的车夫，教会据此挽回了救助最急的一段时间。", "effects" = [{ "contribution" = { "faction-fool-church" = 100 }, "faction_trust" = { "faction-fool-church" = 10 }, "stats" = { "现金" = 7200, "灵性" = -12 } }] }
-check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
-failure = { "text" = "截货者设下埋伏，你负伤逃出，物资仍被困在暗处。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 16 }, "faction_trust" = { "faction-fool-church" = -5 }, "pollution" = {  } }] }
-risk = "截货者的住处外拴着几条不叫的狗"
+text = "对照货签与车程，找出循环登记的起点"
+facts = [{ "tags" = ["推理", "调查"], "cluster" = "港口的拥挤避难处", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你确认同一批旧船货签被重复使用，换下媒介后车队终于抵达。教会得到沉船来源，病人姓名不再增加。", "effects" = [{ "contribution" = { "faction-fool-church" = 90 }, "faction_trust" = { "faction-fool-church" = 11 }, "clues" = ["港口的拥挤避难处：你确认同一批旧船货签被重复使用，换下媒介后车队终于抵达。教会得到沉船来源，病人姓名不再增加。"], "heat" = 2 }] }
+requires = { "abilities_any" = ["白塔证据推演"] }
+cost = { "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 90 }
+failure = { "text" = "你追到的起点是一张写着你名字的新货签。车队又绕回港口，你在拆签时被潮湿的纸边割开了手腕。", "effects" = [{ "faction_trust" = { "faction-fool-church" = -3 }, "stats" = { "生命" = -12, "失控负荷" = 10 } }] }
 
 [[events.choices]]
-text = "与截货者分账，向避难者高价售货"
-facts = [{ "tags" = ["贿赂", "违约"], "cluster" = "与截货者分账，向避难者高价售货", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
-success = { "text" = "你从灾难里赚到一大笔钱，病人的空碗与药瓶却留在教堂门前。", "effects" = [{ "faction_trust" = { "faction-fool-church" = -10 }, "stats" = { "现金" = 7200, "失控负荷" = 9, "沉溺" = 7, "人性" = -2 }, "heat" = 16 }] }
-check = { "main" = "交涉", "sub" = "身手", "difficulty" = 70 }
-failure = { "text" = "车夫逃出揭穿交易，你在冲突中受伤，官方也找到了截货的线索。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8, "沉溺" = 5 }, "faction_trust" = { "faction-fool-church" = -5 }, "heat" = 24 }] }
-risk = "被绑的车夫随时可能逃出来"
+text = "占卜重复航迹的落点，给车队标出出口"
+facts = [{ "tags" = ["占卜", "指挥"], "cluster" = "港口的拥挤避难处", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你以未受染的星盘校正方向，将车队引出钟楼周围的循环。所有药品送达，额外占卜使灵性持续疲乏。", "effects" = [{ "contribution" = { "faction-fool-church" = 110 }, "faction_trust" = { "faction-fool-church" = 12 }, "stats" = { "失控负荷" = 3 }, "clues" = ["港口的拥挤避难处：你以未受染的星盘校正方向，将车队引出钟楼周围的循环。所有药品送达，额外占卜使灵性持续疲乏。"] }] }
+requires = { "abilities_any" = ["星盘占卜"] }
+cost = { "spirituality" = 10 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 90 }
+failure = { "text" = "星盘上的落点与钟楼重合，你领着车队又绕了一圈。指针在最后一刻反转，你的灵性被一并拖进循环。", "effects" = [{ "faction_trust" = { "faction-fool-church" = -3 }, "stats" = { "失控负荷" = 12, "疲劳" = 8 } }] }
 
+[[events.choices]]
+text = "把药品留给最近的病人，徒步传递告警"
+facts = [{ "tags" = ["治疗", "守护"], "cluster" = "港口的拥挤避难处", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你不再催车穿过钟楼，而把可用物资分给眼前的人。集中调度被打乱，已有病人先得到救治。", "effects" = [{ "faction_trust" = { "faction-fool-church" = -2 }, "stats" = { "人性" = 2 }, "heat" = -2 }] }
+
+# 依据：愚者教会的传承、立场与活动范围见 world/factions.toml、design/09；异常个案为匿名情境。
 [[events]]
 id = "evt-factions-fool-church-duty"
 title = "更多等待灯火的人"
-text = "教会需要能组织救助与处理非凡危险的人。执事也带来占卜家和歌颂者的兑换目录，请你说明所需。"
+text = "执事将守夜、地区救援和跨海接应分别列在灯下，每项旁边都记着尚未回来的姓名。教会按你的位格与实际职责安排任务，不要求以牺牲证明虔诚。你也可以先谈自己的晋升准备，让下一阶段的护持与救援轮值错开时间。"
 category = "关系"
 locations = ["bayam"]
 condition = { "faction" = "faction-fool-church", "faction_rank_min" = 1, "flags_none" = ["势务：fool-church：敌对"], "date_from" = "1353-01-01" }
@@ -247,45 +255,46 @@ cooldown_days = 14
 max_times = 0
 
 [[events.choices]]
-text = "带队接回海难中受困的信徒"
-facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "带队接回海难中受困的信徒", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
+text = "安排守夜与药物分送，隔开受染货签"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "更多等待灯火的人", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
 cost = { "spirituality" = 6 }
 requires = { "faction" = "faction-fool-church", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_none" = ["势务：fool-church：履职2"] }
-success = { "text" = "你们将受困者平安带回，执事认可你带领救助队。", "effects" = [{ "contribution" = { "faction-fool-church" = 30 }, "faction_trust" = { "faction-fool-church" = 10 }, "stats" = { "现金" = 1200 }, "credentials" = ["履职：fool-church：关系等级二"], "set_flags" = ["势务：fool-church：履职2"] }] }
+success = { "text" = "病人与物资各有独立记录，守夜不再被假货签牵引。执事确认你的履职，后来者有了可用的交接办法。", "effects" = [{ "contribution" = { "faction-fool-church" = 30 }, "faction_trust" = { "faction-fool-church" = 10 }, "stats" = {  }, "credentials" = ["履职：fool-church：关系等级二"], "set_flags" = ["势务：fool-church：履职2"] }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
-failure = { "text" = "救援队被浪头与敌袭打散，你带着伤者艰难撤回。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-fool-church" = -5 } }] }
-risk = "海难地点的浪里漂着不像船板的东西"
+failure = { "text" = "药品记录仍夹着受染货签，分送者绕回旧泊位。你受伤接回人员，执事暂不确认调度履职。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-fool-church" = -5 } }] }
+risk = "药品记录仍夹着受染货签，分送者绕回旧泊位"
 
 [[events.choices]]
-text = "以圣者身份主持地区救助与非凡护卫"
-facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以圣者身份主持地区救助与非凡护卫", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+text = "以圣者位格庇护地区避难处的撤离"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "更多等待灯火的人", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
 cost = { "spirituality" = 15 }
 requires = { "faction" = "faction-fool-church", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_none" = ["势务：fool-church：履职3"], "sequence_at_most" = 4 }
-success = { "text" = "你保住住客、药物和接应路线，教会愿让你协调地区事务。", "effects" = [{ "contribution" = { "faction-fool-church" = 100 }, "faction_trust" = { "faction-fool-church" = 10 }, "stats" = { "现金" = 4800 }, "credentials" = ["履职：fool-church：关系等级三"], "set_flags" = ["势务：fool-church：履职3"] }] }
+success = { "text" = "地区撤离保留每个人的去向，异常未能随名单扩散。教会承认你的地区职责并出具凭据。", "effects" = [{ "contribution" = { "faction-fool-church" = 100 }, "faction_trust" = { "faction-fool-church" = 10 }, "stats" = {  }, "credentials" = ["履职：fool-church：关系等级三"], "set_flags" = ["势务：fool-church：履职3"] }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 85 }
-failure = { "text" = "侵扰在救助处爆发，你的防护被突破，自己也受到重创。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 12 }, "faction_trust" = { "faction-fool-church" = -5 } }] }
-risk = "几处救助点同时报告了怪异的哭声"
+failure = { "text" = "地区名单遗漏一户仍受异常牵连的人，撤离队无法完成清点。你返回接应受创，履职尚待补完。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 12 }, "faction_trust" = { "faction-fool-church" = -5 } }] }
+risk = "地区名单遗漏一户仍受异常牵连的人，撤离队无法完成清点"
 
 [[events.choices]]
-text = "以天使身份协调跨地区守护与资源接应"
-facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以天使身份协调跨地区守护与资源接应", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
+text = "以天使位格协同跨海归来者的接应"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "更多等待灯火的人", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
 cost = { "spirituality" = 25 }
 requires = { "faction" = "faction-fool-church", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_none" = ["势务：fool-church：履职4"], "sequence_at_most" = 2 }
-success = { "text" = "你让各处危难者得到有效庇护，教会愿与你商议高位资源与责任。", "effects" = [{ "contribution" = { "faction-fool-church" = 300 }, "faction_trust" = { "faction-fool-church" = 10 }, "stats" = { "现金" = 12000 }, "credentials" = ["履职：fool-church：关系等级四"], "set_flags" = ["势务：fool-church：履职4"] }] }
+success = { "text" = "跨海接应接回最后一批归来者，沿途的异常联络被截断。高位履职完成，灯下的人名逐一勾去。", "effects" = [{ "contribution" = { "faction-fool-church" = 300 }, "faction_trust" = { "faction-fool-church" = 10 }, "stats" = {  }, "credentials" = ["履职：fool-church：关系等级四"], "set_flags" = ["势务：fool-church：履职4"] }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 105 }
-failure = { "text" = "高位袭击切断接应，你承受沉重伤害，原定援助被迫中止。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 20 }, "faction_trust" = { "faction-fool-church" = -5 } }] }
-risk = "跨地区的接应路线上出现了高位存在的痕迹"
+failure = { "text" = "跨海联络被虚假的求救声混入，接应队偏离预定水道。你承担反噬保住撤退，高位职责仍未完成。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 20 }, "faction_trust" = { "faction-fool-church" = -5 } }] }
+risk = "跨海联络被虚假的求救声混入，接应队偏离预定水道"
 
 [[events.choices]]
-text = "向执事查占卜家与歌颂者的资源目录"
-facts = [{ "tags" = ["协商"], "cluster" = "向执事查占卜家与歌颂者的资源目录", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "执事提起救济所里不断抛骰子的病人，愿以占卜家的传承酬谢解决异常的人。其他所需之物，也可以当面向他提出。", "effects" = [{ "knowledge" = { "fool-9" = "已知", "sun-9" = "已知" }, "clues" = ["执事提起救济所里不断抛骰子的病人，愿以占卜家的传承酬谢解决异常的人。其他所需之物，也可以当面向他提出。"], "stats" = { "疲劳" = 3 } }], "next_event" = "evt-factions-fool-church-supply-fool" }
-risk = ""
+text = "请执事协调本途径晋升时的导师护持"
+facts = [{ "tags" = ["协商", "验证"], "cluster" = "更多等待灯火的人", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "执事与你核对下一阶段的准备，安排导师近期在场。护持不替代消化与仪式，实际资源继续按目录申请。", "effects" = [{ "credentials" = ["导师护持"], "credential_days" = 30, "stats" = { "疲劳" = 5 } }] }
+cost = { "spirituality" = 3 }
 
+# 依据：愚者教会的传承、立场与活动范围见 world/factions.toml、design/09；异常个案为匿名情境。
 [[events]]
 id = "evt-factions-fool-church-betrayal"
 title = "避难者名单的出价"
-text = "黑市中间人出百镑买教会避难者的住处。他要找其中掌握非凡知识的人，长凳上的病人还以为你会继续为他们守夜。"
+text = "黑市中间人愿交出一批尚未拍卖的遗物，只换避难者的姓名与住处。对方专挑掌握非凡知识的人，称这会让他们得到更好的照料。你看见遗物上仍留着主人的求救刻痕，长凳边的病人却正把自己记得的危险写给下一批归来者。"
 category = "关系"
 locations = ["bayam"]
 condition = { "faction" = "faction-fool-church", "faction_rank_min" = 1, "flags_none" = ["势务：fool-church：敌对"], "date_from" = "1353-01-01", "faction_trust_min" = 20 }
@@ -294,31 +303,29 @@ cooldown_days = 90
 max_times = 0
 
 [[events.choices]]
-text = "出卖避难者住处"
-facts = [{ "tags" = ["揭露", "违约"], "cluster" = "出卖避难者住处", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "中间人拿钱换走名单，失踪发生后，教会循经手者找到了你。", "effects" = [{ "faction_trust" = { "faction-fool-church" = -40 }, "heat" = 30, "set_flags" = ["势务：fool-church：敌对"], "stats" = { "现金" = 24000, "失控负荷" = 10, "沉溺" = 8, "人性" = -5 } }] }
-risk = "中间人要找的是懂非凡知识的人，长凳上的病人还在等你守夜"
+text = "交出避难名单，取走遗物交易的线索"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "避难者名单的出价", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "中间人交出拍卖去向，追猎者随后找上避难处。教会从失踪顺序认出泄密范围，开始追查你的交易。", "effects" = [{ "faction_trust" = { "faction-fool-church" = -40 }, "set_flags" = ["势务：fool-church：敌对"], "heat" = 18, "clues" = ["中间人交出拍卖去向，追猎者随后找上避难处。教会从失踪顺序认出泄密范围，开始追查你的交易。"], "stats" = { "沉溺" = 4, "人性" = -3 } }] }
 
 [[events.choices]]
-text = "让买主进入已布防的空住处"
-facts = [{ "tags" = ["布置陷阱", "保守秘密"], "cluster" = "让买主进入已布防的空住处", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "买主暴露抓人的安排，教会接回受威胁者，奖赏了你的冒险。", "effects" = [{ "contribution" = { "faction-fool-church" = 30 }, "faction_trust" = { "faction-fool-church" = 10 }, "stats" = { "现金" = 1200 } }] }
-check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 65 }
-failure = { "text" = "买主带来的打手先袭击，你负伤退回，空住处也保不住了。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-fool-church" = -5 }, "heat" = 15 }] }
-risk = "中间人身后的打手比他本人更沉得住气"
+text = "凭求救刻痕占卜遗物去向，拒绝交换名单"
+facts = [{ "tags" = ["调查", "保守秘密"], "cluster" = "避难者名单的出价", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你沿刻痕找到可核查的运输方向，教会提前接应失物主人。名单未泄露，施术却让中间人记住了你的手段。", "effects" = [{ "contribution" = { "faction-fool-church" = 30 }, "faction_trust" = { "faction-fool-church" = 8 }, "heat" = 2, "clues" = ["你沿刻痕找到可核查的运输方向，教会提前接应失物主人。名单未泄露，施术却让中间人记住了你的手段。"] }] }
+requires = { "abilities_any" = ["占卜"] }
+cost = { "spirituality" = 7 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 65 }
+failure = { "text" = "刻痕里的求救太响，盖过了你的占卜。中间人看你失神，拿走遗物离开，追来的打手在巷口给了你一刀。", "effects" = [{ "faction_trust" = { "faction-fool-church" = -5 }, "stats" = { "生命" = -20, "失控负荷" = 8 }, "heat" = 10 }] }
 
 [[events.choices]]
-text = "出售旧住址，先套取买家订金"
-facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "出售旧住址，先套取买家订金", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "买家扑空，你拿到钱，避难者暂时多了搬迁的时间。", "effects" = [{ "stats" = { "现金" = 7200, "失控负荷" = 5 }, "heat" = 10 }] }
-check = { "main" = "交涉", "sub" = "学识", "difficulty" = 70 }
-failure = { "text" = "买家抓住搬家者核对，教会也得知你靠名单收钱。", "effects" = [{ "faction_trust" = { "faction-fool-church" = -40 }, "heat" = 30, "set_flags" = ["势务：fool-church：敌对"], "stats" = { "生命" = -20, "失控负荷" = 10 } }] }
-risk = "中间人说他会先找人核对住户"
+text = "拒绝交出姓名，将遗物特征告知失主"
+facts = [{ "tags" = ["克制欲望", "保守秘密"], "cluster" = "避难者名单的出价", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把能公开的特征带回教会，让失主自行决定是否追索。交易没有成交，避难处仍保持隐蔽。", "effects" = [{ "contribution" = { "faction-fool-church" = 5 }, "faction_trust" = { "faction-fool-church" = 3 }, "stats" = { "疲劳" = 5 } }] }
 
+# 依据：愚者教会的传承、立场与活动范围见 world/factions.toml、design/09；异常个案为匿名情境。
 [[events]]
 id = "evt-factions-fool-church-departure"
 title = "长凳旁的告别"
-text = "离开教会后，执事请你交接最后一批救助与借物。长凳上仍有人认得你，药箱已经准备好交给下一位帮手。"
+text = "你离开教会的组织身份后，执事请你交接最后一批药品与危险住处记录。长凳上的归来者仍认得你，愿意说明自己还需要哪些帮助。灯下的名单有一处名字会反复消失，交接必须指出这段残留，不能把异常当作漏写留给下一位守夜者。"
 category = "关系"
 locations = ["bayam"]
 condition = { "flags_all" = ["势务：fool-church：已核验"], "flags_none" = ["势务：fool-church：离开善后"], "none_of" = [{ "faction" = "faction-fool-church", "faction_rank_min" = 1 }], "date_from" = "1353-01-01" }
@@ -327,26 +334,25 @@ cooldown_days = 7
 max_times = 0
 
 [[events.choices]]
-text = "陪接任者完成救助交接"
-facts = [{ "tags" = ["履约", "协商"], "cluster" = "陪接任者完成救助交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "与接任者核清药物，标明会消失的姓名"
+facts = [{ "tags" = ["履约", "保守秘密"], "cluster" = "长凳旁的告别", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
 cost = { "cash" = 120 }
-success = { "text" = "住客得到照料，借物也交清，你在钟声里告别这一段生活。", "effects" = [{ "set_flags" = ["势务：fool-church：离开善后"], "clear_flags" = ["势务：fool-church：已引荐", "势务：fool-church：已核验"], "faction_trust" = { "faction-fool-church" = -5 } }] }
+success = { "text" = "你请当事人确认意愿，单独封存受影响的记录。执事接过守夜责任，双方不再借旧职位安排你的行动。", "effects" = [{ "set_flags" = ["势务：fool-church：离开善后"], "clear_flags" = ["势务：fool-church：已引荐", "势务：fool-church：已核验"], "revoke_credentials" = ["引荐：fool-church"], "heat" = -2, "stats" = { "疲劳" = 5 } }] }
 check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
-failure = { "text" = "物资缺失牵出争议，你在抢夺中受伤，教会继续追查去向。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 3 }, "set_flags" = ["势务：fool-church：敌对"], "heat" = 5 }] }
-risk = "执事手里的物资清单少了几行"
+failure = { "text" = "核对到一半，那个会消失的名字连同两箱药品一起不见了。执事认定你另有隐瞒，交接变成了争执，你被推倒在长凳上。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 3 }, "set_flags" = ["势务：fool-church：敌对"], "heat" = 5 }] }
 
 [[events.choices]]
-text = "避开交接，随下一艘船离开"
-facts = [{ "tags" = ["伪装", "违约"], "cluster" = "避开交接，随下一艘船离开", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你在登船时受伤，未完的差遣让执事请人继续找你。", "effects" = [{ "set_flags" = ["势务：fool-church：离开善后", "势务：fool-church：敌对"], "clear_flags" = ["势务：fool-church：已引荐", "势务：fool-church：已核验"], "stats" = { "生命" = -12 }, "heat" = 15, "faction_trust" = { "faction-fool-church" = -20 } }] }
+text = "避开最后一次清点，留下无人解释的残留"
+facts = [{ "tags" = ["违约", "伪装"], "cluster" = "长凳旁的告别", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你提前离港，名单上的缺口却让接任者无法找齐人。教会发现你未交代危险，开始追查未完成的救援责任。", "effects" = [{ "set_flags" = ["势务：fool-church：离开善后", "势务：fool-church：敌对"], "clear_flags" = ["势务：fool-church：已引荐", "势务：fool-church：已核验"], "revoke_credentials" = ["引荐：fool-church"], "faction_trust" = { "faction-fool-church" = -20 }, "heat" = 14, "stats" = { "疲劳" = 7 } }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
-failure = { "text" = "船还未离港就被截住，你重伤脱身，失联成为新的疑点。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 10 }, "set_flags" = ["势务：fool-church：敌对"], "heat" = 20 }] }
-risk = "下一艘船的乘客名单要过港口登记"
+failure = { "text" = "船还没离港，执事派来的人已站上舷梯。你重伤跳水脱身，名单上的残留与你的失踪一起成了疑点。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 10 }, "set_flags" = ["势务：fool-church：敌对"], "heat" = 20 }] }
 
+# 依据：愚者教会的传承、立场与活动范围见 world/factions.toml、design/09；异常个案为匿名情境。
 [[events]]
 id = "evt-factions-fool-church-pursuit"
 title = "名单上的人找来了"
-text = "被卖掉住址的幸存者跟着教会非凡者来到门前。对方带着封存器具，要求你交代失踪者与买主的去向。"
+text = "教会非凡者带着失踪者家属来到门前，没有先拿武器，只展开你经手过的名单。纸上缺失的姓名正在一点点渗出水迹，屋外的灯照着每一条退路。对方要知道名单卖给谁、还有谁能接回；家属沉默等着，金钱不能代替这些具体的回答。"
 category = "危险"
 locations = ["bayam"]
 condition = { "flags_all" = ["势务：fool-church：敌对"], "date_from" = "1353-01-01" }
@@ -355,36 +361,44 @@ cooldown_days = 7
 max_times = 0
 
 [[events.choices]]
-text = "接受看守，赔付并提供真实的救人线索"
-facts = [{ "tags" = ["协商", "执行规则"], "cluster" = "接受看守，赔付并提供真实的救人线索", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "交出买主去向，赔付并协助接回失踪者"
+facts = [{ "tags" = ["揭露", "协商"], "cluster" = "名单上的人找来了", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
 cost = { "cash" = 2400 }
-success = { "text" = "失踪者有了追回的希望，教会结束这轮追索，你也在看守中耗尽精力。", "effects" = [{ "clear_flags" = ["势务：fool-church：敌对"], "faction_trust" = { "faction-fool-church" = 10 }, "heat" = -10, "stats" = { "疲劳" = 20, "生命" = -8 } }] }
+success = { "text" = "教会先按线索安排接应，停止当前围堵。家属没有替你免除责任，名单的缺口终于有了可以追查的方向。", "effects" = [{ "faction_trust" = { "faction-fool-church" = 3 }, "stats" = { "疲劳" = 18 }, "heat" = -6, "clear_flags" = ["势务：fool-church：敌对"] }] }
 check = { "main" = "交涉", "sub" = "意志", "difficulty" = 50 }
-failure = { "text" = "幸存者揭穿隐瞒，冲突让你受伤，追索仍在继续。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 12 }, "heat" = 15 }] }
-risk = "幸存者的眼神里只有恨，教会非凡者的器具已经打开"
+failure = { "text" = "你说出的运输时刻与名单上渗出的水迹对不上，家属当场揭穿。封存器具打开，你带着伤被逼回屋内。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 12 }, "heat" = 15 }] }
 
 [[events.choices]]
-text = "从临港小路带伤逃离"
-facts = [{ "tags" = ["伪装", "探索"], "cluster" = "从临港小路带伤逃离", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你越过货堆甩开近处追索者，代价是伤口与难以恢复的灵性。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10 }, "heat" = 8 }] }
+text = "推演交易记录的断点，当面给出可查方向"
+facts = [{ "tags" = ["推理", "救援"], "cluster" = "名单上的人找来了", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你从自己保留的记录中找出转运时刻，交给来者立即核对。追索转为救援，你仍需面对后续问责。", "effects" = [{ "stats" = { "失控负荷" = 4, "疲劳" = 4 }, "heat" = 2, "clear_flags" = ["势务：fool-church：敌对"], "clues" = ["你从自己保留的记录中找出转运时刻，交给来者立即核对。追索转为救援，你仍需面对后续问责。"] }] }
+requires = { "abilities_any" = ["白塔证据推演"] }
+cost = { "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 70 }
+failure = { "text" = "你推出的转运时刻早已作废，来者核对后脸色更冷。家属扑上来撕扯，封存器具在你肩上留下一道冻伤。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 8 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "从灯火间的窄巷退走，放弃正面冲突"
+facts = [{ "tags" = ["探索", "承受痛苦"], "cluster" = "名单上的人找来了", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你避开家属所在的位置，却被追索者在巷口击伤。教会记下新的去向，失踪者的问题仍没有回答。", "effects" = [{ "stats" = { "生命" = -12, "疲劳" = 8 }, "heat" = 5 }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
-failure = { "text" = "小路已被守住，你重伤退回，更多人见到了你的脸。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 15 }, "heat" = 20 }] }
-risk = "临港小路两侧的货堆后面有人影"
+failure = { "text" = "灯火外的窄巷已有非凡者守住，你带着重伤才脱离拦截。名单仍没有得到回答，教会继续寻找失踪者。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 10 }, "heat" = 12 }] }
 
 [[events.choices]]
-text = "正面冲破追索，承担致命反击"
-facts = [{ "tags" = ["狩猎", "承受痛苦"], "cluster" = "正面冲破追索，承担致命反击", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "打翻封存器具，正面冲破门前的队伍"
+facts = [{ "tags" = ["征服", "承受痛苦"], "cluster" = "名单上的人找来了", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
 cost = { "spirituality" = 15 }
-success = { "text" = "你付出重创击退当前队伍，港口官方却开始更严厉地追捕你。", "effects" = [{ "clear_flags" = ["势务：fool-church：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
+success = { "text" = "你踢翻器具，硬生生撞开门前的教会非凡者。这一轮追索中止，港口官方却开始更严厉地搜捕你。", "effects" = [{ "clear_flags" = ["势务：fool-church：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
 check = { "main" = "意志", "sub" = "身手", "difficulty" = 90 }
-failure = { "text" = "反击击穿你的防护，你倒在曾经护送避难者走过的街上。", "effects" = [{ "death" = "反击击穿你的防护，你倒在曾经护送避难者走过的街上。" }] }
-risk = "教会非凡者带着封存器具守在门前，幸存者也在旁看着；输了便倒在这条街上"
+failure = { "text" = "器具在你扑上来时合拢，门前的灯一齐熄灭。你倒在曾护送避难者走过的街上。", "effects" = [{ "death" = "器具在你扑上来时合拢，门前的灯一齐熄灭。你倒在曾护送避难者走过的街上。" }] }
+risk = "门前的教会非凡者带着封存器具，家属在一旁看着；输了便倒在这条街上"
 lethal = true
 
+# 依据：愚者教会的传承、立场与活动范围见 world/factions.toml、design/09；异常个案为匿名情境。
 [[events]]
 id = "evt-factions-fool-church-protection"
 title = "长凳后留出的床"
-text = "执事把你带到教堂后面的床位，港口追踪者仍在打听去向。受过救助的住客轮流送来饭食，愿意替你守住门。"
+text = "执事在教堂后侧留出床位，请你先把可能被追踪的物件交给封装者。受过救助的住客自愿守在外门，却不该知道需要保密的路线。港口来客仍在打听你，你可以安心治疗，也能协助区分真正求助与借探访追查的声音，免得危险随庇护传给旁人。"
 category = "危险"
 locations = ["bayam"]
 condition = { "faction" = "faction-fool-church", "faction_rank_min" = 1, "flags_none" = ["势务：fool-church：敌对"], "faction_trust_min" = 40, "none_of" = [{ "heat_max" = 24 }], "date_from" = "1353-01-01" }
@@ -393,24 +407,25 @@ cooldown_days = 30
 max_times = 0
 
 [[events.choices]]
-text = "承担食宿与照料费用，接受教会保护"
-facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "承担食宿与照料费用，接受教会保护", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "封交可疑物件，让自愿看护者照料伤势"
+facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "长凳后留出的床", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
 cost = { "cash" = 120 }
-success = { "text" = "伤口得到处理，屋里的热饭与人声让你平静，近处追踪暂时断开。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = -5 }, "heat" = -5 }] }
-risk = ""
+success = { "text" = "执事安排独立封存，住客只负责不涉机密的照看。你恢复体力，求助者的来往也没有被你的追踪连累。", "effects" = [{ "stats" = { "生命" = 14, "疲劳" = -8, "失控负荷" = -4 }, "heat" = -6, "living_covered_days" = 3 }] }
 
 [[events.choices]]
-text = "同教会护卫反查盯着住客的人"
-facts = [{ "tags" = ["守护", "布置陷阱"], "cluster" = "同教会护卫反查盯着住客的人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你们找到准备再次抓人的中间人，教会保住了这批避难者。", "effects" = [{ "contribution" = { "faction-fool-church" = 30 }, "faction_trust" = { "faction-fool-church" = 10 }, "stats" = { "现金" = 720, "灵性" = -8 } }] }
+text = "观察探访者的反应，分开求助与窥探"
+facts = [{ "tags" = ["调查", "守护"], "cluster" = "长凳后留出的床", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你发现一位来客只关注后门轮值，将其交给执事核查。真正求助者仍可进入，教会取得追踪者的线索。", "effects" = [{ "contribution" = { "faction-fool-church" = 25 }, "faction_trust" = { "faction-fool-church" = 5 }, "heat" = -8, "stats" = { "疲劳" = 4 }, "clues" = ["你发现一位来客只关注后门轮值，将其交给执事核查。真正求助者仍可进入，教会取得追踪者的线索。"] }] }
+requires = { "abilities_any" = ["细察肢体语言"] }
+cost = { "spirituality" = 5 }
 check = { "main" = "察觉", "sub" = "意志", "difficulty" = 65 }
-failure = { "text" = "中间人带人袭击，你受伤退回，住客也得再次转移。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-fool-church" = -5 }, "heat" = 10 }] }
-risk = "盯梢者总在救济发放时混在人群里"
+failure = { "text" = "你盯住了一个紧张的求助者，真正的窥探者从你身后走过。当夜后门被撬，你受伤拦下来人，住客只得再次转移。", "effects" = [{ "faction_trust" = { "faction-fool-church" = -5 }, "stats" = { "生命" = -25, "失控负荷" = 8 }, "heat" = 10 }] }
 
+# 依据：愚者教会的传承、立场与活动范围见 world/factions.toml、design/09；异常个案为匿名情境。
 [[events]]
 id = "evt-factions-fool-church-supply-fool"
 title = "病榻旁的骰子"
-text = "一位信众在救济所里不断抛骰子，认定某个点数出现时就会有人死去。执事请你查清他碰过的物品，安置同屋的病人。教会愿将占卜家起步的知识或主材交给承担这件差事的人。"
+text = "救济所的病人不断抛骰子，每落一次相同点数，灯下就多一张没有主人的床影。执事请你查明骰子与附着物的联系，先让同屋病人远离。事后，教会可从存档里替占卜家同伴抄出下一阶的残页。"
 category = "危险"
 locations = ["bayam"]
 condition = { "faction" = "faction-fool-church", "faction_rank_min" = 1, "flags_none" = ["势务：fool-church：敌对"], "date_from" = "1353-01-01" }
@@ -419,31 +434,35 @@ cooldown_days = 45
 max_times = 0
 
 [[events.choices]]
-text = "追问骰子的来历并隔离污染物，求教占卜家配方"
-facts = [{ "tags" = ["调查"], "cluster" = "追问骰子的来历并隔离污染物，求教占卜家配方", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "spirituality" = 6 }
-requires = {  }
-success = { "text" = "你找到病人此前拾来的沾染物，协助执事将它封好。病房安静后，执事为你讲授完整的占卜家配方。", "effects" = [{ "contribution" = { "faction-fool-church" = 30 } }, { "contribution" = { "faction-fool-church" = -10 } }, { "knowledge" = { "fool-9" = "已验证" } }] }
+text = "以外包装占卜来源，隔离骰子附着物，换取教会存档残页"
+facts = [{ "tags" = ["验证", "履约"], "cluster" = "病榻旁的骰子", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你用未受染的包装确认来路，协助执事封好骰子。执事从存档里抄出下一序列的残页，缺处画着一枚骰子。", "effects" = [{ "contribution" = { "faction-fool-church" = 10 }, "faction_trust" = { "faction-fool-church" = 5 }, "knowledge" = { "fool-8" = "残缺" }, "stats" = { "疲劳" = 4 } }] }
+requires = { "pathways" = ["fool"], "sequence_at_most" = 9, "sequence_at_least" = 9, "abilities_any" = ["占卜"] }
+cost = { "spirituality" = 5 }
 check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
-failure = { "text" = "你接过骰子时突然看见满屋的尸体，扶墙走出几步才发现自己一直站在原地。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 8 }, "faction_trust" = { "faction-fool-church" = -5 }, "pollution" = { "异常窥视" = 3 } }] }
-risk = "骰子落定时，屋里的灯火都会暗一下"
+failure = { "text" = "包装上的来路被骰子点数覆盖，你占出的只是同一个六。床影多了一张，你按住骰子的手指冻得发紫。", "effects" = [{ "faction_trust" = { "faction-fool-church" = -5 }, "stats" = { "生命" = -10, "失控负荷" = 8 } }] }
 
 [[events.choices]]
-text = "带病人脱离异常影响，补款取占卜家主材"
-facts = [{ "tags" = ["守护", "履约"], "cluster" = "带病人脱离异常影响，补款取占卜家主材", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "cash" = 12480, "spirituality" = 4 }
-requires = {  }
-success = { "text" = "你把病人挪到安全住处，守候到他认清周围的人。教会收下差额，把约定的占卜家主材交给你。", "effects" = [{ "contribution" = { "faction-fool-church" = 30 } }, { "contribution" = { "faction-fool-church" = -30 } }, { "add_items" = { "fool-9-main" = 1 } }] }
-check = { "main" = "身手", "sub" = "意志", "difficulty" = 65 }
-failure = { "text" = "病人挣扎着打翻灯盏，沾染物的影响卷向你。你烧伤了双臂，预付的材料款也用在了这场事故的善后。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 8 }, "faction_trust" = { "faction-fool-church" = -5 }, "pollution" = { "异常窥视" = 3 }, "heat" = 8 }] }
-risk = "病人的手一直攥着骰子，不让任何人碰"
+text = "以小丑平衡接稳病人，带离反复出现的床影，换取教会存档残页"
+facts = [{ "tags" = ["验证", "履约"], "cluster" = "病榻旁的骰子", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你稳稳接住突然挣扎的病人，避免骰子再次落地。教会交给你下一序列的配方片段，墨迹在灯下微微晃动。", "effects" = [{ "contribution" = { "faction-fool-church" = 10 }, "faction_trust" = { "faction-fool-church" = 5 }, "knowledge" = { "fool-7" = "残缺" }, "stats" = { "疲劳" = 4 } }] }
+requires = { "pathways" = ["fool"], "sequence_at_most" = 8, "sequence_at_least" = 8, "abilities_any" = ["小丑身体控制"] }
+cost = { "spirituality" = 7 }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 65 }
+failure = { "text" = "病人挣扎的力道不像人，你被甩向墙角，骰子落了地。新的床影铺在你脚下，你的影子短暂地躺了上去。", "effects" = [{ "faction_trust" = { "faction-fool-church" = -5 }, "stats" = { "生命" = -18, "失控负荷" = 8 } }] }
 
 [[events.choices]]
-text = "找出传播恐慌的人，安置伤者并领报酬"
-facts = [{ "tags" = ["调查", "履约"], "cluster" = "找出传播恐慌的人，安置伤者并领报酬", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = {  }
-requires = {  }
-success = { "text" = "你查明有人借骰子恐吓病人，将经过交给执事后，获得照料伤者的酬金。", "effects" = [{ "contribution" = { "faction-fool-church" = 30 }, "faction_trust" = { "faction-fool-church" = 5 }, "stats" = { "现金" = 1440 } }] }
-check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 60 }
-failure = { "text" = "你追问得太急，惊恐的人群将你推倒，异常又在耳边炸响；这次安置失败，报酬被转给了接手者。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-fool-church" = -5 }, "pollution" = { "异常窥视" = 3 } }] }
-risk = "同屋的人已经开始互相怀疑"
+text = "让替身承担床影的牵引，接走同屋病人，换取教会存档残页"
+facts = [{ "tags" = ["验证", "履约"], "cluster" = "病榻旁的骰子", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你用纸人替下追向自己的牵引，为病人腾出安全出口。执事递来下一序列的残页，说其余部分仍在核对。", "effects" = [{ "contribution" = { "faction-fool-church" = 10 }, "faction_trust" = { "faction-fool-church" = 5 }, "knowledge" = { "fool-6" = "残缺" }, "stats" = { "疲劳" = 4 } }] }
+requires = { "pathways" = ["fool"], "sequence_at_most" = 7, "sequence_at_least" = 7, "abilities_any" = ["纸人替身"] }
+cost = { "spirituality" = 7 }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 60 }
+failure = { "text" = "纸人被床影吞下，牵引又找回到你身上。你拖着同屋病人退出门外，胸口像压着一副湿冷的被褥。", "effects" = [{ "faction_trust" = { "faction-fool-church" = -5 }, "stats" = { "生命" = -12, "失控负荷" = 10 } }] }
+
+[[events.choices]]
+text = "把骰子与床影的记录交给执事，只记贡献"
+facts = [{ "tags" = ["记录", "守护"], "cluster" = "病榻旁的骰子", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把骰子与床影的记录交给执事，选择保留贡献。教会先安置同屋病人，再按你的现有途径讨论后续资源。", "effects" = [{ "contribution" = { "faction-fool-church" = 30 }, "faction_trust" = { "faction-fool-church" = 5 }, "stats" = { "疲劳" = 8 } }] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "你漏记一次骰子落点，床影在转移中重新出现。执事暂缓结算，你在拉回病人时承受异常冲击。", "effects" = [{ "faction_trust" = { "faction-fool-church" = -3 }, "stats" = { "生命" = -10, "失控负荷" = 8 } }] }
