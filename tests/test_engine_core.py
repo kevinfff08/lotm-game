@@ -1,6 +1,6 @@
 """引擎核心的测试：日历、条件、检定与效果。错误会静默改变每一局。"""
 
-from schemas.character_parts import Absorbed, FormulaStage
+from schemas.character_parts import Absorbed, BoonContract, FormulaStage
 from schemas.conditions import Condition
 from schemas.effects import Effect
 from schemas.events import Check
@@ -97,3 +97,18 @@ def test_ability_combination_and_digestion_conditions() -> None:
     run.character.absorbed.append(Absorbed("seer", 9, progress=4000))
     assert kit.conditions.holds(Condition(digestion_min=4000), run)
     assert not kit.conditions.holds(Condition(digestion_min=4001), run)
+
+
+def test_boon_conditions_check_active_contract_and_level() -> None:
+    kit = build_kit()
+    run = new_run(kit)
+    needs = Condition(boons=("seer",), boon_level_at_most=8)
+    assert kit.conditions.missing(needs, run) == [
+        f"需要恩赐：{kit.content.pathways['seer'].name}"
+    ]
+    run.character.boons["seer"] = BoonContract(level=9)
+    assert kit.conditions.missing(needs, run) == ["需要恩赐第8层或更高"]
+    run.character.boons["seer"].level = 8
+    assert kit.conditions.holds(needs, run)
+    run.character.boons["seer"].status = "已收回"
+    assert not kit.conditions.holds(Condition(boons=("seer",)), run)

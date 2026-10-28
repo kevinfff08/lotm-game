@@ -10,8 +10,9 @@ from schemas.behavior import BehaviorFact
 from schemas.conditions import Condition
 from schemas.content import ContentBundle
 from schemas.effects import Effect
-from schemas.events import Choice, Event, EventCategory, Outcome
+from schemas.events import Check, Choice, Event, EventCategory, Outcome
 from schemas.pathways import Aspect
+from schemas.stats import Attribute
 from tests.fixtures import minimal_content
 
 
@@ -82,9 +83,7 @@ def test_sequence_order_and_scale_are_checked() -> None:
     )
     seq9 = replace(pathway.sequences[0], practices=pathway.sequences[0].practices[:2])
     short = replace(pathway, sequences=(seq9, *pathway.sequences[1:]))
-    assert any(
-        "3 个实践情境" in p for p in _problems(replace(bundle, pathways=(short,)))
-    )
+    assert any("个实践情境" in p for p in _problems(replace(bundle, pathways=(short,))))
 
 
 def test_unknown_aspects_must_be_left_empty() -> None:
@@ -101,3 +100,14 @@ def test_unknown_aspects_must_be_left_empty() -> None:
     )
     clean = replace(pathway, sequences=(seq9_clean, *pathway.sequences[1:]))
     assert _problems(replace(bundle, pathways=(clean,), formulas=formulas)) == []
+
+
+def test_check_ability_bonus_keys_are_permissions() -> None:
+    bundle = minimal_content.build()
+    check = Check(
+        main=Attribute.LEARNING, difficulty=40, ability_bonus={"无此许可": 10}
+    )
+    choice = Choice(text="选", success=Outcome(text="果"), check=check)
+    event = _extra_event(choices=(choice,))
+    problems = _problems(replace(bundle, events=(*bundle.events, event)))
+    assert any("能力加成「无此许可」不是任何能力的许可" in p for p in problems)

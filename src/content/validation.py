@@ -15,7 +15,9 @@ from schemas.projects import ProjectTemplate
 from schemas.stats import Attribute
 
 SEQUENCE_NUMBERS = tuple(range(9, -1, -1))
-PRACTICES_PER_SEQUENCE = 3
+# 每序列的实践情境数量：扩充期间允许 3～6 个，扩充完成后收紧为 6 个
+PRACTICES_MIN = 3
+PRACTICES_MAX = 6
 RULES_MIN, RULES_MAX = 2, 4
 TAGS_PER_GROUP_MAX = 4
 TAGS_PER_FACT_MAX = 4
@@ -150,8 +152,8 @@ class ContentValidator:
     ) -> None:
         if number == 0:
             return
-        if len(practices) != PRACTICES_PER_SEQUENCE:
-            self._fail(f"{where} 需要 {PRACTICES_PER_SEQUENCE} 个实践情境")
+        if not PRACTICES_MIN <= len(practices) <= PRACTICES_MAX:
+            self._fail(f"{where} 需要 {PRACTICES_MIN} 至 {PRACTICES_MAX} 个实践情境")
         if not RULES_MIN <= len(rules) <= RULES_MAX:
             self._fail(f"{where} 需要 {RULES_MIN} 至 {RULES_MAX} 条守则")
 
@@ -192,7 +194,10 @@ class ContentValidator:
             for fact in choice.facts:
                 self._check_fact(fact, at)
             if choice.check is not None:
-                self._check_bonus_keys(choice.check.ability_bonus, at)
+                # 检定的能力加成以能力许可为键：持有该许可时生效
+                for permission in choice.check.ability_bonus:
+                    if permission not in self._permissions:
+                        self._fail(f"{at} 的能力加成「{permission}」不是任何能力的许可")
             for outcome in (choice.success, choice.failure):
                 if outcome is not None:
                     self._check_outcome(outcome, at)
