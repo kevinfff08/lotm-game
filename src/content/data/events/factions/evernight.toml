@@ -1,0 +1,476 @@
+# 势力事件：人物与场景采用不具名处境；组织、地点、信仰与传承以 world/factions.toml 为准。
+# 依据：.audit/audit_report_world.md 第1节，design/08、09、11、13；本文不增加具名人物、封印物或固定总部。
+# 配方 knowledge 的“已知”表示找到渠道；现有目录按组织兑换交付。缺少目录的序列九渠道补为危险委托的实物报酬。
+# 实物报酬先结算本次危险委托贡献30，再即时扣配方贡献10或主材贡献30，避免先消费过往贡献造成不足额兑付。
+# 序列九主材差额12480便士，等于当前黑市价62400的20%；不发放旧共享辅材，也不抄写范围外配方中的用量。
+# 履职凭据与 configs/default.toml 的 duty_credential_format 及 world/factions.toml 的 rank_titles 一致。
+# 入会后的身份、正式晋升、资源兑换与退出分别使用现有组织操作；departure 是退出操作之后的善后，非退出效果。
+# 背叛使用既有敌对旗标关闭本文件的合作事件；受追索者可交涉、负伤脱身或冒致命风险反击。
+# 原著未载：各一般人物的个案、临时住处、考验形式和具体内部任命；这里描述当次行动，不设固定编制或专属物品。
+# 原著未载：各势力完整高阶库存；本文件提供行动和实际目录入口，不承诺空缺库存。
+# 时代依据：神战及战神陨落见第一部第1268—1269章；年表索引 https://lordofthemysteries.fandom.com/wiki/Timeline 记1351年秋。
+# 原著未载：神战与家族诅咒解除的确切月日；1352-01-01是战后已知状态的年界，1353-01-01是1352年事件完成后的年界，均非断言发生日。
+# 亚伯拉罕诅咒见第一部第1294、1353章；仅在1351年底前写仍受诅咒，1352年只抽取无诅咒前提的家族事务，1353年后写已解除。
+# 战神教会普通守卫事务不声称巴德海尔仍在位；1352年起增加战后处境，教会的战后完整编制原著未载。
+# 烈阳组常规任务放在特里尔；科尔杜1358-04-09毁灭后的状态另写灾后调查。
+# 愚者教会与研究会在1352年相关发展完成后的1353-01-01开放；研究会确切成立月日原著未载，见第二部第48章。
+# 愚人节按已确认聚会日期1357-04-01开放，洛基创建与天尊信仰依世界审核索引；外部接触不发放研究会或派系成员身份。
+# 原著未载：塔罗会任意玩家的入会资格；移除旧纸角伏笔，不改变塔罗会的原著席位和聚会。
+
+[[events]]
+id = "evt-factions-evernight-intro"
+title = "天亮前的证词"
+text = "你在夜里看见邻居对着空巷鞠躬，次日他便失踪了。一位值夜者队长请你带路；桌上压着安保公司的名片，旁边是一支装好子弹的左轮。"
+category = "关系"
+locations = ["tingen", "backlund", "pritz-harbor"]
+condition = { "none_of" = [{ "faction" = "faction-evernight", "faction_rank_min" = 1 }, { "faction" = "faction-aurora", "faction_rank_min" = 1 }, { "faction" = "faction-demoness", "faction_rank_min" = 1 }, { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }, { "faction" = "faction-truth-school", "faction_rank_min" = 1 }, { "faction" = "faction-dreamseekers", "faction_rank_min" = 1 }, { "faction" = "faction-sinners", "faction_rank_min" = 1 }, { "faction" = "faction-divine-descent-school", "faction_rank_min" = 1 }, { "faction" = "faction-night-strolling-society", "faction_rank_min" = 1 }, { "faction" = "faction-rose-primordial-moon", "faction_rank_min" = 1 }, { "faction" = "faction-celestial-sect", "faction_rank_min" = 1 }, { "faction" = "faction-bliss-society", "faction_rank_min" = 1 }, { "faction" = "faction-entrants", "faction_rank_min" = 1 }, { "faction" = "faction-sickness-church", "faction_rank_min" = 1 }, { "faction" = "faction-all-extinction-society", "faction_rank_min" = 1 }, { "faction" = "faction-hostel", "faction_rank_min" = 1 }, { "faction" = "faction-delicious-school", "faction_rank_min" = 1 }, { "faction" = "faction-blood-sanctify", "faction_rank_min" = 1 }, { "faction" = "faction-nois-family", "faction_rank_min" = 1 }, { "faction" = "faction-andrerad-family", "faction_rank_min" = 1 }, { "faction" = "faction-beria-family", "faction_rank_min" = 1 }], "flags_none" = ["势务：evernight：敌对", "势务：evernight：已引荐"], "heat_max" = 24 }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "带队重走失踪者的路线"
+facts = [{ "tags" = ["调查"], "cluster" = "带队重走失踪者的路线", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你认出雨水冲淡的血迹。队长把下一次会面的地址交给你。", "effects" = [{ "faction_trust" = { "faction-evernight" = 10 }, "contribution" = { "faction-evernight" = 10 }, "set_flags" = ["势务：evernight：已引荐"] }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+failure = { "text" = "巷里的袭击者砸伤了你的额角，搜查被迫中断。", "effects" = [{ "stats" = { "生命" = -4 }, "heat" = 0 }] }
+risk = "巷子深处还有一道人影没走"
+
+[[events.choices]]
+text = "出钱请车夫作证，自己留在询问室"
+facts = [{ "tags" = ["协商"], "cluster" = "出钱请车夫作证，自己留在询问室", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "两份证词接上了失踪者最后一段行程，你获准参加夜间试勤。", "effects" = [{ "faction_trust" = { "faction-evernight" = 10 }, "contribution" = { "faction-evernight" = 10 }, "set_flags" = ["势务：evernight：已引荐"] }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 45 }
+failure = { "text" = "反复追问唤醒了你拼命遗忘的那张脸，你整晚听见敲门。", "effects" = [{ "stats" = { "失控负荷" = 6 } }] }
+risk = "回想那张脸时，耳边又响起敲门声"
+
+[[events.choices]]
+text = "把名片压在抽屉底，搬离旧住处"
+facts = [{ "tags" = ["保守秘密"], "cluster" = "把名片压在抽屉底，搬离旧住处", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "搬家耗去一个晚上；接近值夜者的机会留在了旧街。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-evernight" = -2 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-evernight-verify"
+title = "留给醒着的人的座位"
+text = "试勤夜里，担架上的伤者忽然开始用死者的嗓音说话。队长按住他的肩，叫你守住油灯。熬过这一夜，你便要在守护城市和守护自己之间作出承诺。"
+category = "关系"
+locations = ["tingen", "backlund", "pritz-harbor"]
+condition = { "flags_all" = ["势务：evernight：已引荐"], "flags_none" = ["势务：evernight：敌对"], "none_of" = [{ "faction" = "faction-evernight", "faction_rank_min" = 1 }, { "faction" = "faction-aurora", "faction_rank_min" = 1 }, { "faction" = "faction-demoness", "faction_rank_min" = 1 }, { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }, { "faction" = "faction-truth-school", "faction_rank_min" = 1 }, { "faction" = "faction-dreamseekers", "faction_rank_min" = 1 }, { "faction" = "faction-sinners", "faction_rank_min" = 1 }, { "faction" = "faction-divine-descent-school", "faction_rank_min" = 1 }, { "faction" = "faction-night-strolling-society", "faction_rank_min" = 1 }, { "faction" = "faction-rose-primordial-moon", "faction_rank_min" = 1 }, { "faction" = "faction-celestial-sect", "faction_rank_min" = 1 }, { "faction" = "faction-bliss-society", "faction_rank_min" = 1 }, { "faction" = "faction-entrants", "faction_rank_min" = 1 }, { "faction" = "faction-sickness-church", "faction_rank_min" = 1 }, { "faction" = "faction-all-extinction-society", "faction_rank_min" = 1 }, { "faction" = "faction-hostel", "faction_rank_min" = 1 }, { "faction" = "faction-delicious-school", "faction_rank_min" = 1 }, { "faction" = "faction-blood-sanctify", "faction_rank_min" = 1 }, { "faction" = "faction-nois-family", "faction_rank_min" = 1 }, { "faction" = "faction-andrerad-family", "faction_rank_min" = 1 }, { "faction" = "faction-beria-family", "faction_rank_min" = 1 }], "heat_max" = 24 }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "稳住灯火，协助队长安抚伤者"
+facts = [{ "tags" = ["守护", "安抚"], "cluster" = "稳住灯火，协助队长安抚伤者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "伤者终于睡去。你接下值夜者的轮值，接待员告诉你低阶魔药资料由谁保管。", "effects" = [{ "join_faction" = "faction-evernight", "faction_trust" = { "faction-evernight" = 20 }, "contribution" = { "faction-evernight" = 10 }, "set_flags" = ["势务：evernight：已核验"], "knowledge" = { "darkness-9" = "已知", "fool-9" = "已知", "death-9" = "已知" }, "clear_flags" = ["势务：evernight：离开善后"] }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 45 }
+failure = { "text" = "灯油泼在手上，死者的惊叫留在你的耳中。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 5 }, "faction_trust" = { "faction-evernight" = -5 }, "clear_flags" = ["势务：evernight：已引荐"] }] }
+risk = "伤者喉咙里的死者嗓音越来越清楚"
+
+[[events.choices]]
+text = "带上自购的急救用品，把伤者抬出异变房间"
+facts = [{ "tags" = ["谋划", "守护"], "cluster" = "带上自购的急救用品，把伤者抬出异变房间", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 240 }
+success = { "text" = "你顶着挣扎把担架送进车厢，队长认可你承担外勤的决心。", "effects" = [{ "join_faction" = "faction-evernight", "faction_trust" = { "faction-evernight" = 20 }, "contribution" = { "faction-evernight" = 10 }, "set_flags" = ["势务：evernight：已核验"], "knowledge" = { "darkness-9" = "已知", "fool-9" = "已知", "death-9" = "已知" }, "clear_flags" = ["势务：evernight：离开善后"] }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 55 }
+failure = { "text" = "伤者突然翻身，担架撞断了你的肋骨。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 3 }, "faction_trust" = { "faction-evernight" = -5 }, "clear_flags" = ["势务：evernight：已引荐"] }] }
+risk = "伤者四肢绷得像铁，力气大得反常"
+
+[[events.choices]]
+text = "交回轮值牌，告别这次试勤"
+facts = [{ "tags" = ["克制欲望"], "cluster" = "交回轮值牌，告别这次试勤", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "油灯由别人接过；你走出安保公司的门，放下了今后轮值的约定。", "effects" = [{ "clear_flags" = ["势务：evernight：已引荐"], "stats" = { "疲劳" = 6 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-evernight-commission-1"
+title = "不肯睡去的街"
+text = "每到午夜，一条街上的灯便同时熄灭。你陪同值夜者巡逻，窗后的人眼窝深陷，却坚持说自己刚刚睡醒。最后一扇窗后传来刮挠声。"
+category = "机遇"
+locations = ["tingen", "backlund", "pritz-harbor"]
+condition = { "faction" = "faction-evernight", "faction_rank_min" = 1, "flags_none" = ["势务：evernight：敌对"] }
+weight = 18
+cooldown_days = 10
+max_times = 0
+
+[[events.choices]]
+text = "逐户敲门，找出清醒者共同见过的人"
+facts = [{ "tags" = ["调查", "观察"], "cluster" = "逐户敲门，找出清醒者共同见过的人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 24 }
+success = { "text" = "你从重复的睡前行程中找到那个兜售草药的过客，队伍堵住了他的去路。", "effects" = [{ "contribution" = { "faction-evernight" = 10 }, "faction_trust" = { "faction-evernight" = 5 }, "stats" = { "现金" = 240 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 35 }
+failure = { "text" = "你漏问了一间屋，里面的人突然扑出，抓伤了你的颈侧。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2 }, "faction_trust" = { "faction-evernight" = -5 } }] }
+risk = "有几扇门后连呼吸声都听不见"
+
+[[events.choices]]
+text = "守在最后一扇窗下，直面刮挠声"
+facts = [{ "tags" = ["守护", "探索"], "cluster" = "守在最后一扇窗下，直面刮挠声", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "你掀开窗帘救出蜷缩的住客，藏在床下的施术痕迹也暴露了。", "effects" = [{ "contribution" = { "faction-evernight" = 30 }, "faction_trust" = { "faction-evernight" = 10 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 50 }
+failure = { "text" = "指甲刮擦声钻入头骨；你跌下窗沿，醒来时仍在梦里爬行。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-evernight" = -5 }, "pollution" = { "梦境残留" = 3 } }] }
+risk = "刮挠声停顿时，你自己的眼皮也沉了下去"
+
+[[events.choices]]
+text = "侵入受害者梦境，追查让整条街失眠的形象"
+facts = [{ "tags" = ["引导梦境", "调查"], "cluster" = "侵入受害者梦境，追查让整条街失眠的形象", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 12 }
+requires = { "abilities_any" = ["梦魇入梦"] }
+success = { "text" = "你走进重复的黑巷，循梦者的惊惧找到施术者留下的面孔，值夜者据此展开追查。", "effects" = [{ "contribution" = { "faction-evernight" = 30 }, "faction_trust" = { "faction-evernight" = 10 }, "stats" = { "现金" = 960, "失控负荷" = 3 } }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 65 }
+failure = { "text" = "梦里的刮挠扑向你，强行醒来时灵性几乎透支，噩梦仍附在意识边缘。", "effects" = [{ "stats" = { "生命" = -15, "灵性" = -15, "失控负荷" = 15 }, "pollution" = { "梦境污染" = 5 } }] }
+risk = "整条街的梦叠在一起，深处有东西在等人进来"
+
+[[events.choices]]
+text = "拿邻居当诱饵，独自截走兜售者的钱袋"
+facts = [{ "tags" = ["欺骗", "窃取"], "cluster" = "拿邻居当诱饵，独自截走兜售者的钱袋", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "钱袋落进你怀里，队友赶到时只见到被你推向危险的邻居。", "effects" = [{ "faction_trust" = { "faction-evernight" = -10 }, "stats" = { "现金" = 480, "失控负荷" = 6, "沉溺" = 4, "人性" = -2 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 30 }
+failure = { "text" = "过客看穿了你的暗示，诱饵喊出了你的名字，利器随即扎进你的手臂。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2, "沉溺" = 5 }, "faction_trust" = { "faction-evernight" = -5 }, "heat" = 15 }] }
+risk = "兜售者的袖口里藏着刀光，邻居一直盯着你"
+
+[[events]]
+id = "evt-factions-evernight-commission-2"
+title = "湿鞋旁的亡者"
+text = "家属拒绝埋葬死者，每夜都把一双湿鞋放在床前。屋里的水迹已经延伸到孩子的枕头下。值夜者要你查清牵挂，也准备了收殓用的布。"
+category = "机遇"
+locations = ["tingen", "backlund", "pritz-harbor"]
+condition = { "faction" = "faction-evernight", "faction_rank_min" = 1, "flags_none" = ["势务：evernight：敌对"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "陪家属讲完死者最后一天，协助收殓"
+facts = [{ "tags" = ["收殓", "安抚"], "cluster" = "陪家属讲完死者最后一天，协助收殓", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 48 }
+success = { "text" = "家属说出隐瞒的溺亡地点；遗体归入棺中，孩子终于止住哭声。", "effects" = [{ "contribution" = { "faction-evernight" = 30 }, "faction_trust" = { "faction-evernight" = 5 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 45 }
+failure = { "text" = "家属撕开裹尸布，阴冷扑在你胸口，你跪地咳出了血。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-evernight" = -5 } }] }
+risk = "家属攥着裹尸布的手一直在发抖"
+
+[[events.choices]]
+text = "沿湿脚印下到地窖，找回牵住亡魂的遗物"
+facts = [{ "tags" = ["追踪", "探索"], "cluster" = "沿湿脚印下到地窖，找回牵住亡魂的遗物", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+success = { "text" = "你从污水中摸出死者遗留的家书，交还家属后，水迹在黎明前干涸。", "effects" = [{ "contribution" = { "faction-evernight" = 30 }, "faction_trust" = { "faction-evernight" = 10 }, "stats" = { "现金" = 1440, "灵性" = -6 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "地窖里积水没过鼻尖，死者的窒息在你身上重演。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-evernight" = -5 }, "pollution" = { "亡魂侵扰" = 3 } }] }
+risk = "地窖积水冷得刺骨，水面照不出你的倒影"
+
+[[events.choices]]
+text = "把遗物卖给收购旧物的人，谎称已经烧毁"
+facts = [{ "tags" = ["欺骗", "窃取"], "cluster" = "把遗物卖给收购旧物的人，谎称已经烧毁", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "买主付了高价，家属的哭声却在你下次值勤时再次响起。", "effects" = [{ "faction_trust" = { "faction-evernight" = -10 }, "stats" = { "现金" = 1440, "失控负荷" = 7, "沉溺" = 5, "人性" = -2 }, "heat" = 12 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 40 }
+failure = { "text" = "买主受惊报案，亡者循着被你弄湿的衣袖找上门。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4, "沉溺" = 5 }, "faction_trust" = { "faction-evernight" = -5 }, "heat" = 18 }] }
+risk = "家属每晚都守在门口，收购人的眼神躲躲闪闪"
+
+[[events]]
+id = "evt-factions-evernight-commission-3"
+title = "封条后的脚步"
+text = "封存室的门缝里洒出灰尘，脚步在无人值守的角落骤然停住。更换容器时封印出了差错，你与同伴隔着门板同时听见了自己的名字。"
+category = "危险"
+locations = ["tingen", "backlund", "pritz-harbor"]
+condition = { "faction" = "faction-evernight", "faction_rank_min" = 1, "flags_none" = ["势务：evernight：敌对"] }
+weight = 18
+cooldown_days = 35
+max_times = 0
+
+[[events.choices]]
+text = "拉住同伴，合力恢复封存流程"
+facts = [{ "tags" = ["执行规则", "守护"], "cluster" = "拉住同伴，合力恢复封存流程", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 72 }
+success = { "text" = "你们忍住回头的冲动把容器闭合，脚步最终停在厚门里面。", "effects" = [{ "contribution" = { "faction-evernight" = 30 }, "faction_trust" = { "faction-evernight" = 5 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "门板猛然弹开，你被撞倒，脑海里多了一段陌生的童年。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-evernight" = -5 } }] }
+risk = "门后的脚步正跟着你们的呼吸变换节奏"
+
+[[events.choices]]
+text = "撬开内门，拖出被困的封存员"
+facts = [{ "tags" = ["救援", "承受痛苦"], "cluster" = "撬开内门，拖出被困的封存员", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 9 }
+success = { "text" = "封存员抓住你的手滚出内室，你顶着耳边的召唤把门重新压住。", "effects" = [{ "contribution" = { "faction-evernight" = 30 }, "faction_trust" = { "faction-evernight" = 10 }, "stats" = { "现金" = 2400, "灵性" = -9 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "你拖出来的影子比真人先开口，撕裂般的疼痛从手臂蔓延。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 12 }, "faction_trust" = { "faction-evernight" = -5 }, "pollution" = { "封印物侵蚀" = 3 } }] }
+risk = "内门缝里伸出的影子比封存员的身形长得多"
+
+[[events.choices]]
+text = "趁混乱偷抄封存方法，卖给黑市"
+facts = [{ "tags" = ["窃取", "窥秘"], "cluster" = "趁混乱偷抄封存方法，卖给黑市", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "抄本换来一大叠钞票，调查封存事故的人开始询问你的值勤时段。", "effects" = [{ "faction_trust" = { "faction-evernight" = -10 }, "stats" = { "现金" = 2400, "失控负荷" = 8, "沉溺" = 6, "人性" = -2 }, "heat" = 14 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 55 }
+failure = { "text" = "抄写时你漏掉一个警示，视野被陌生符号塞满，同伴也发现了藏纸。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6, "沉溺" = 5 }, "faction_trust" = { "faction-evernight" = -5 }, "heat" = 21 }] }
+risk = "封存手册的警示页边角发黑，同伴正往这边看"
+
+[[events]]
+id = "evt-factions-evernight-commission-4"
+title = "水站里的最后一盏灯"
+text = "失踪者的足迹汇入封闭水站，地下传来整齐的敲击。你带队进入，前方是被困居民，后方则有人扯断了退路上的绳索。"
+category = "危险"
+locations = ["tingen", "backlund", "pritz-harbor"]
+condition = { "faction" = "faction-evernight", "faction_rank_min" = 1, "flags_none" = ["势务：evernight：敌对"] }
+weight = 18
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "沿检修通道分队救人，留下接应"
+facts = [{ "tags" = ["指挥", "救援"], "cluster" = "沿检修通道分队救人，留下接应", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "cash" = 96 }
+requires = { "sequence_at_most" = 6 }
+success = { "text" = "接应者守住出口，居民一个接一个爬出水道；你带着最后一名队员返回。", "effects" = [{ "contribution" = { "faction-evernight" = 100 }, "faction_trust" = { "faction-evernight" = 5 }, "stats" = { "现金" = 3600 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "你误判了地下岔路，队员在黑暗中失散，你负伤拖回一具遗体。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8, "人性" = -3 }, "faction_trust" = { "faction-evernight" = -5 } }] }
+risk = "岔路口的水声分不清来自哪一头"
+
+[[events.choices]]
+text = "领头下到蓄水池，截断异常源头"
+facts = [{ "tags" = ["探索", "守护"], "cluster" = "领头下到蓄水池，截断异常源头", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 12 }
+success = { "text" = "你找到仪式遗留的布置，带队拆散它，四壁的敲击终于止息。", "effects" = [{ "contribution" = { "faction-evernight" = 100 }, "faction_trust" = { "faction-evernight" = 10 }, "stats" = { "现金" = 7200, "灵性" = -12 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
+failure = { "text" = "池壁上同时伸来苍白的手，你挣脱时把血和一部分清醒留在了水底。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 16 }, "faction_trust" = { "faction-evernight" = -5 }, "pollution" = { "仪式残留" = 3 } }] }
+risk = "蓄水池水面下浮着许多只手的轮廓"
+
+[[events.choices]]
+text = "炸毁入口省去搜救，冒领完整战果"
+facts = [{ "tags" = ["欺骗", "播撒灾祸"], "cluster" = "炸毁入口省去搜救，冒领完整战果", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "爆破封住异常，也封住求救声。报酬先到手，幸存者家属随后来到门前。", "effects" = [{ "faction_trust" = { "faction-evernight" = -10 }, "stats" = { "现金" = 7200, "失控负荷" = 9, "沉溺" = 7, "人性" = -2 }, "heat" = 16 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 70 }
+failure = { "text" = "爆炸沿检修管反冲，你被埋在碎石下，搜救队从断断续续的喊声里听出了真相。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8, "沉溺" = 5 }, "faction_trust" = { "faction-evernight" = -5 }, "heat" = 24 }] }
+risk = "爆破线沿检修道铺开，下面还有人在呼救"
+
+[[events]]
+id = "evt-factions-evernight-duty"
+title = "更深处的值勤"
+text = "队长把夜巡、封存与跨城救援的安排放到你面前。楼下也等着保管魔药目录的执事，你可以先去谈下一次兑换。"
+category = "关系"
+locations = ["tingen", "backlund", "pritz-harbor"]
+condition = { "faction" = "faction-evernight", "faction_rank_min" = 1, "flags_none" = ["势务：evernight：敌对"] }
+weight = 18
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "带一班新人完成失控者的围堵"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "带一班新人完成失控者的围堵", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 6 }
+requires = { "faction" = "faction-evernight", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_none" = ["势务：evernight：履职2"] }
+success = { "text" = "你让新人守住出口，自己带队合围；队长认可你独立带班的本领。", "effects" = [{ "contribution" = { "faction-evernight" = 30 }, "faction_trust" = { "faction-evernight" = 10 }, "stats" = { "现金" = 1200 }, "credentials" = ["履职：evernight：关系等级二"], "set_flags" = ["势务：evernight：履职2"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "围堵留下缺口，失控者撞进人群，你救人时遭到重创。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-evernight" = -5 } }] }
+risk = "失控者的嘶吼里已经听不出人声"
+
+[[events.choices]]
+text = "以圣者身份主持城区封印物转移"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以圣者身份主持城区封印物转移", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 15 }
+requires = { "faction" = "faction-evernight", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_none" = ["势务：evernight：履职3"], "sequence_at_most" = 4 }
+success = { "text" = "你将最危险的一段转移亲自接下，封存完好，城区得以继续安睡。", "effects" = [{ "contribution" = { "faction-evernight" = 100 }, "faction_trust" = { "faction-evernight" = 10 }, "stats" = { "现金" = 4800 }, "credentials" = ["履职：evernight：关系等级三"], "set_flags" = ["势务：evernight：履职3"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 85 }
+failure = { "text" = "封存的影响在途中外泄，你的灵性与身体一同承受冲击。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 12 }, "faction_trust" = { "faction-evernight" = -5 } }] }
+risk = "封存箱表面在途中结出了白霜"
+
+[[events.choices]]
+text = "以天使身份协调跨城守护与高危封存"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以天使身份协调跨城守护与高危封存", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 25 }
+requires = { "faction" = "faction-evernight", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_none" = ["势务：evernight：履职4"], "sequence_at_most" = 2 }
+success = { "text" = "你的指挥让两处危局得到接应，教会愿与你商议更深层的资源与责任。", "effects" = [{ "contribution" = { "faction-evernight" = 300 }, "faction_trust" = { "faction-evernight" = 10 }, "stats" = { "现金" = 12000 }, "credentials" = ["履职：evernight：关系等级四"], "set_flags" = ["势务：evernight：履职4"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 105 }
+failure = { "text" = "跨城接应被敌人切断，你在抵挡非凡袭击时付出沉重代价。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 20 }, "faction_trust" = { "faction-evernight" = -5 } }] }
+risk = "两座城的求援同时亮起，敌人在等你分兵"
+
+[[events.choices]]
+text = "去找执事询问魔药资料与主材"
+facts = [{ "tags" = ["协商"], "cluster" = "去找执事询问魔药资料与主材", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "执事把不眠者、占卜家、收尸人的资料翻给你看，又带你去找负责封存主材的人。窗外刚响起夜巡的钟声。", "effects" = [{ "knowledge" = { "darkness-9" = "已知", "fool-9" = "已知", "death-9" = "已知" }, "clues" = ["执事把不眠者、占卜家、收尸人的资料翻给你看，又带你去找负责封存主材的人。窗外刚响起夜巡的钟声。"], "stats" = { "疲劳" = 3 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-evernight-betrayal"
+title = "封存室的买价"
+text = "极光会的中间人愿出一百镑买值夜者的封存轮值。足够远走的钱已经放在桌上，买主只等你说出门何时最薄弱。"
+category = "关系"
+locations = ["tingen", "backlund", "pritz-harbor"]
+condition = { "faction" = "faction-evernight", "faction_rank_min" = 1, "flags_none" = ["势务：evernight：敌对"], "faction_trust_min" = 20 }
+weight = 18
+cooldown_days = 90
+max_times = 0
+
+[[events.choices]]
+text = "交出真实轮值，收下百镑"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "交出真实轮值，收下百镑", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "买主拿着轮值离开。钱很沉，值夜者的追查也很快循着被袭时刻找向你。", "effects" = [{ "faction_trust" = { "faction-evernight" = -40, "faction-aurora" = 10 }, "heat" = 30, "set_flags" = ["势务：evernight：敌对"], "stats" = { "现金" = 24000, "失控负荷" = 10, "沉溺" = 8, "人性" = -5 } }] }
+risk = "中间人的袖扣上刻着极光会的纹样，这笔钱收下便回不了头"
+
+[[events.choices]]
+text = "安排队友在交易处设伏"
+facts = [{ "tags" = ["布置陷阱", "保守秘密"], "cluster" = "安排队友在交易处设伏", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "极光会买主带着钱落入围堵，封存室保住了秘密。", "effects" = [{ "contribution" = { "faction-evernight" = 30 }, "faction_trust" = { "faction-evernight" = 10 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 65 }
+failure = { "text" = "买主先察觉包围，枪响后你负伤倒在桌边。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-evernight" = -5 }, "heat" = 15 }] }
+risk = "买主带来的随从站位过于分散，像在等什么信号"
+
+[[events.choices]]
+text = "卖一份错开的轮值，拿钱拖住买主"
+facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "卖一份错开的轮值，拿钱拖住买主", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你收走订金，买主扑空，短暂的骗局替封存室争取到了时间。", "effects" = [{ "stats" = { "现金" = 7200, "失控负荷" = 5 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 70 }
+failure = { "text" = "买主抓到知情者核实，值夜者也看见了你的收款，两边都在追你。", "effects" = [{ "faction_trust" = { "faction-evernight" = -40, "faction-aurora" = -20 }, "heat" = 30, "set_flags" = ["势务：evernight：敌对"], "stats" = { "生命" = -20, "失控负荷" = 10 } }] }
+risk = "买主说他有办法核实每一条轮值"
+
+[[events]]
+id = "evt-factions-evernight-departure"
+title = "交还夜巡的钥匙"
+text = "离开组织后，值夜者约你交回轮值钥匙，核清你曾接触的封存。队长希望平静结束，屋里的灯却仍让你想起每一次失控。"
+category = "关系"
+locations = ["tingen", "backlund", "pritz-harbor"]
+condition = { "flags_all" = ["势务：evernight：已核验"], "flags_none" = ["势务：evernight：离开善后"], "none_of" = [{ "faction" = "faction-evernight", "faction_rank_min" = 1 }] }
+weight = 55
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "陪队长走完最后一轮交接"
+facts = [{ "tags" = ["履约", "协商"], "cluster" = "陪队长走完最后一轮交接", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "钥匙回到队长手中，旧有值勤告一段落，你带着伤痕回归自己的生活。", "effects" = [{ "set_flags" = ["势务：evernight：离开善后"], "clear_flags" = ["势务：evernight：已引荐", "势务：evernight：已核验"], "faction_trust" = { "faction-evernight" = -5 } }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+failure = { "text" = "封存记录出现泄漏证据，问询变成看守，你受伤挣脱后被追查。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 3 }, "set_flags" = ["势务：evernight：敌对"], "heat" = 5 }] }
+risk = "队长桌上摊着你经手过的封存记录"
+
+[[events.choices]]
+text = "避开约见，从后街藏起行踪"
+facts = [{ "tags" = ["伪装", "违约"], "cluster" = "避开约见，从后街藏起行踪", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你拖着翻墙擦出的伤离开，未完成的交接成了值夜者继续找你的理由。", "effects" = [{ "set_flags" = ["势务：evernight：离开善后", "势务：evernight：敌对"], "clear_flags" = ["势务：evernight：已引荐", "势务：evernight：已核验"], "stats" = { "生命" = -12 }, "heat" = 15, "faction_trust" = { "faction-evernight" = -20 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "后街已有值守者，你重伤逃回，追索随脚步追来。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 10 }, "set_flags" = ["势务：evernight：敌对"], "heat" = 20 }] }
+risk = "后街拐角有人比你来得更早"
+
+[[events]]
+id = "evt-factions-evernight-pursuit"
+title = "梦里先来的敲门声"
+text = "梦里有人走过你家的走廊，醒来时值夜者已经在门外，手中带着封存的器具。他们要你解释泄密与失踪。"
+category = "危险"
+locations = ["tingen", "backlund", "pritz-harbor"]
+condition = { "flags_all" = ["势务：evernight：敌对"] }
+weight = 70
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "接受看守，交出证据协助追回泄露"
+facts = [{ "tags" = ["协商", "执行规则"], "cluster" = "接受看守，交出证据协助追回泄露", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 2400 }
+success = { "text" = "你在严密看守下熬过问询，赔付与证词换来停止这轮追索，旧案仍留有记录。", "effects" = [{ "clear_flags" = ["势务：evernight：敌对"], "faction_trust" = { "faction-evernight" = 10 }, "heat" = -10, "stats" = { "疲劳" = 20, "生命" = -8 } }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 50 }
+failure = { "text" = "你的说法被识破，封存器具的影响压来，争执留下新的伤口。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 12 }, "heat" = 15 }] }
+risk = "门外的人握着封存器具，语气已经不容商量"
+
+[[events.choices]]
+text = "从邻屋屋顶带伤绕走"
+facts = [{ "tags" = ["伪装", "探索"], "cluster" = "从邻屋屋顶带伤绕走", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你跌伤肩膀仍逃出了包围，梦里的脚步却还没有离开。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10 }, "heat" = 8 }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "屋顶退路被堵，袭击让你伤上加伤，追查继续。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 15 }, "heat" = 20 }] }
+risk = "屋顶瓦片湿滑，邻屋窗后也有人影"
+
+[[events.choices]]
+text = "正面击破围堵，承担致命反击"
+facts = [{ "tags" = ["狩猎", "承受痛苦"], "cluster" = "正面击破围堵，承担致命反击", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 15 }
+success = { "text" = "你付出血与灵性的代价突破包围，值夜者这次行动失败，官方追捕却更加严厉。", "effects" = [{ "clear_flags" = ["势务：evernight：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 90 }
+failure = { "text" = "值夜者制住你时，非凡冲击已摧毁了生机；你死在自己试图逃出的门前。", "effects" = [{ "death" = "值夜者制住你时，非凡冲击已摧毁了生机；你死在自己试图逃出的门前。" }] }
+risk = "门外不止一名值夜者，有人带着能致命的封印物；这一搏输了便是死"
+lethal = true
+
+[[events]]
+id = "evt-factions-evernight-protection"
+title = "夜巡队留下的灯"
+text = "追查你的人守到住处外，值夜者队长给你留了一间亮着灯的屋子，愿为并肩作战的同伴守住这一夜。"
+category = "危险"
+locations = ["tingen", "backlund", "pritz-harbor"]
+condition = { "faction" = "faction-evernight", "faction_rank_min" = 1, "flags_none" = ["势务：evernight：敌对"], "faction_trust_min" = 40, "none_of" = [{ "heat_max" = 24 }] }
+weight = 45
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "付出住宿与看护费用，在值夜者守护下休整"
+facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "付出住宿与看护费用，在值夜者守护下休整", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "你睡过一段安稳的觉，伤口得到处理，街上寻找你的目光暂时少了。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = -5 }, "heat" = -5 }] }
+risk = ""
+
+[[events.choices]]
+text = "带队友反查窥视者"
+facts = [{ "tags" = ["守护", "布置陷阱"], "cluster" = "带队友反查窥视者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你们识破了跟踪者的接头，队长认可你的冒险。", "effects" = [{ "contribution" = { "faction-evernight" = 30 }, "faction_trust" = { "faction-evernight" = 10 }, "stats" = { "现金" = 720, "灵性" = -8 } }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "窥视者先袭击，你受伤退回，住处也被更多人认出。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-evernight" = -5 }, "heat" = 10 }] }
+risk = "跟踪者换班的间隙太短，像是早有防备"
+
+[[events]]
+id = "evt-factions-evernight-double-identity"
+title = "两份祈祷之间"
+text = "值夜者在你的私物里发现极光会接头的痕迹。队长把它放到灯下，聚会主持者却在同一天催你返回。"
+category = "危险"
+locations = []
+condition = { "faction" = "faction-evernight", "faction_rank_min" = 1, "any_of" = [{ "faction" = "faction-aurora", "faction_rank_min" = 1 }], "flags_none" = ["势务：evernight：敌对", "势务：aurora：敌对"] }
+weight = 80
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "向值夜者交出极光会的真实接头"
+facts = [{ "tags" = ["保守秘密", "揭露"], "cluster" = "向值夜者交出极光会的真实接头", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 5 }
+success = { "text" = "队长留下你继续协助调查，极光会则把泄露接头的事记在你身上。", "effects" = [{ "faction_trust" = { "faction-evernight" = 10, "faction-aurora" = -40 }, "set_flags" = ["势务：aurora：敌对"], "heat" = 20 }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "说法无法自圆其说，队长出手制止你，双方的怀疑一齐加深。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 10 }, "faction_trust" = { "faction-evernight" = -20, "faction-aurora" = -20 }, "heat" = 25, "set_flags" = ["势务：evernight：敌对", "势务：aurora：敌对"] }] }
+risk = "队长的手一直没有离开枪套"
+
+[[events.choices]]
+text = "以更换住处掩饰往来，争取拖延"
+facts = [{ "tags" = ["欺骗", "伪装"], "cluster" = "以更换住处掩饰往来，争取拖延", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 240 }
+success = { "text" = "你耗去积蓄暂时圆住两份行程，下一次约见却更难安排。", "effects" = [{ "stats" = { "失控负荷" = 8 }, "heat" = 10 }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 75 }
+failure = { "text" = "两边同时追到住处，交锋中你重伤，两个身份一起暴露。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 15 }, "set_flags" = ["势务：evernight：敌对", "势务：aurora：敌对"], "faction_trust" = { "faction-evernight" = -40, "faction-aurora" = -40 }, "heat" = 30 }] }
+risk = "两边的人都已经打听过你的新住址"
+
+[[events]]
+id = "evt-factions-evernight-infiltrate-aurora"
+title = "灯下递来的名片"
+text = "一名聚会主持者在教堂外拦住你。他说值夜者的封印物骗不了“真正的造物主”，只要你愿意，今晚的布道会给你留一个座位，也给你看值夜者档案里没有的东西。"
+category = "关系"
+locations = ["tingen", "backlund"]
+condition = { "faction" = "faction-evernight", "faction_rank_min" = 1, "none_of" = [{ "faction" = "faction-aurora", "faction_rank_min" = 1 }], "flags_none" = ["势务：evernight：敌对", "势务：aurora：敌对"] }
+weight = 12
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "接下邀请，以另一个名字坐进布道人群"
+facts = [{ "tags" = ["伪装", "欺骗"], "cluster" = "接下邀请，以另一个名字坐进布道人群", "scale" = "个人", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "你在人群里学会了他们的手势与祷词，极光会把你记作新入会的兄弟；口袋里的值夜者徽章始终没被翻出来。", "effects" = [{ "join_faction" = "faction-aurora", "faction_trust" = { "faction-aurora" = 20 }, "set_flags" = ["秘密成员：aurora"], "stats" = { "失控负荷" = 20 } }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 70 }
+failure = { "text" = "祷词念到一半，邻座的人盯住你袖口的银线。你被推出后门，一路有人尾随，回到教堂时队长已经听说你去过哪里。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 30 }, "faction_trust" = { "faction-evernight" = -15, "faction-aurora" = -20 }, "heat" = 20 }] }
+risk = "布道厅里低沉的赞美声让你的灵性一阵阵发紧"
+
+[[events.choices]]
+text = "把名片交给队长，说明对方的接头方式"
+facts = [{ "tags" = ["揭露"], "cluster" = "把名片交给队长，说明对方的接头方式", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "队长记下接头方式，派人去盯那间聚会所；对方很快知道是谁走漏了消息。", "effects" = [{ "faction_trust" = { "faction-evernight" = 8, "faction-aurora" = -20 } }] }
+
+[[events.choices]]
+text = "把名片扔进壁炉，装作从未见过"
+facts = []
+success = { "text" = "名片烧成了灰，主持者没有再出现；你也错过了看清那群人的机会。", "effects" = [] }

@@ -1,0 +1,434 @@
+# 势力事件：人物与场景采用不具名处境；组织、地点、信仰与传承以 world/factions.toml 为准。
+# 依据：.audit/audit_report_world.md 第1节，design/08、09、11、13；本文不增加具名人物、封印物或固定总部。
+# 配方 knowledge 的“已知”表示找到渠道；现有目录按组织兑换交付。缺少目录的序列九渠道补为危险委托的实物报酬。
+# 实物报酬先结算本次危险委托贡献30，再即时扣配方贡献10或主材贡献30，避免先消费过往贡献造成不足额兑付。
+# 序列九主材差额12480便士，等于当前黑市价62400的20%；不发放旧共享辅材，也不抄写范围外配方中的用量。
+# 履职凭据与 configs/default.toml 的 duty_credential_format 及 world/factions.toml 的 rank_titles 一致。
+# 入会后的身份、正式晋升、资源兑换与退出分别使用现有组织操作；departure 是退出操作之后的善后，非退出效果。
+# 背叛使用既有敌对旗标关闭本文件的合作事件；受追索者可交涉、负伤脱身或冒致命风险反击。
+# 原著未载：各一般人物的个案、临时住处、考验形式和具体内部任命；这里描述当次行动，不设固定编制或专属物品。
+# 原著未载：各势力完整高阶库存；本文件提供行动和实际目录入口，不承诺空缺库存。
+# 时代依据：神战及战神陨落见第一部第1268—1269章；年表索引 https://lordofthemysteries.fandom.com/wiki/Timeline 记1351年秋。
+# 原著未载：神战与家族诅咒解除的确切月日；1352-01-01是战后已知状态的年界，1353-01-01是1352年事件完成后的年界，均非断言发生日。
+# 亚伯拉罕诅咒见第一部第1294、1353章；仅在1351年底前写仍受诅咒，1352年只抽取无诅咒前提的家族事务，1353年后写已解除。
+# 战神教会普通守卫事务不声称巴德海尔仍在位；1352年起增加战后处境，教会的战后完整编制原著未载。
+# 烈阳组常规任务放在特里尔；科尔杜1358-04-09毁灭后的状态另写灾后调查。
+# 愚者教会与研究会在1352年相关发展完成后的1353-01-01开放；研究会确切成立月日原著未载，见第二部第48章。
+# 愚人节按已确认聚会日期1357-04-01开放，洛基创建与天尊信仰依世界审核索引；外部接触不发放研究会或派系成员身份。
+# 原著未载：塔罗会任意玩家的入会资格；移除旧纸角伏笔，不改变塔罗会的原著席位和聚会。
+
+[[events]]
+id = "evt-factions-blood-sanctify-intro"
+title = "黑市里的献礼"
+text = "中间人拿出深渊途径的传闻，邀请你替拜血教送一份“献礼”。街角有失踪者的画像，包裹里却传出细微挣扎，他笑着问你是否还想要力量。"
+category = "关系"
+locations = ["backlund", "south-continent"]
+condition = { "none_of" = [{ "faction" = "faction-blood-sanctify", "faction_rank_min" = 1 }, { "faction" = "faction-evernight", "faction_rank_min" = 1 }, { "faction" = "faction-storms", "faction_rank_min" = 1 }, { "faction" = "faction-sun", "faction_rank_min" = 1 }, { "faction" = "faction-wisdom", "faction_rank_min" = 1 }, { "faction" = "faction-steam", "faction_rank_min" = 1 }, { "faction" = "faction-earth", "faction_rank_min" = 1 }, { "faction" = "faction-combat", "faction_rank_min" = 1 }], "flags_none" = ["势务：blood-sanctify：敌对", "势务：blood-sanctify：已引荐"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "查清收货地点，接近主持者"
+facts = [{ "tags" = ["调查"], "cluster" = "查清收货地点，接近主持者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你找到隐秘的祭场，中间人把你的胆量说给主持者听。", "effects" = [{ "faction_trust" = { "faction-blood-sanctify" = 10 }, "contribution" = { "faction-blood-sanctify" = 10 }, "set_flags" = ["势务：blood-sanctify：已引荐"] }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+failure = { "text" = "守门人怀疑你来告密，匕首划开手臂，血滴在失踪者画像前。", "effects" = [{ "stats" = { "生命" = -4 }, "heat" = 8 }] }
+risk = "包裹里的挣扎越来越弱，守门人的刀就别在腰后"
+
+[[events.choices]]
+text = "付出一笔供奉，随中间人走进后院"
+facts = [{ "tags" = ["协商"], "cluster" = "付出一笔供奉，随中间人走进后院", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "你被允许旁听下一次考验，深渊知识近得令你心跳加快。", "effects" = [{ "faction_trust" = { "faction-blood-sanctify" = 10 }, "contribution" = { "faction-blood-sanctify" = 10 }, "set_flags" = ["势务：blood-sanctify：已引荐"] }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 45 }
+failure = { "text" = "院里的血腥气唤起不受控制的渴望，你离开后仍被人尾随。", "effects" = [{ "stats" = { "失控负荷" = 6 }, "pollution" = { "深渊侵蚀" = 2 }, "heat" = 6 }] }
+risk = "后院飘来的血腥气让你喉咙发干"
+
+[[events.choices]]
+text = "放下包裹，绕开黑市交易"
+facts = [{ "tags" = ["保守秘密"], "cluster" = "放下包裹，绕开黑市交易", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你失去这条力量捷径，换了数条街才甩掉中间人的目光。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-blood-sanctify" = -2 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-blood-sanctify-verify"
+title = "血祭前的选择"
+text = "祭场上的人仍在挣扎。主持者说参与献祭便能取得拜血教的信任，旁边还放着供后来者分取的赃款；官方搜捕的哨声隔街响起。"
+category = "关系"
+locations = ["backlund", "south-continent"]
+condition = { "flags_all" = ["势务：blood-sanctify：已引荐"], "flags_none" = ["势务：blood-sanctify：敌对"], "none_of" = [{ "faction" = "faction-blood-sanctify", "faction_rank_min" = 1 }, { "faction" = "faction-evernight", "faction_rank_min" = 1 }, { "faction" = "faction-storms", "faction_rank_min" = 1 }, { "faction" = "faction-sun", "faction_rank_min" = 1 }, { "faction" = "faction-wisdom", "faction_rank_min" = 1 }, { "faction" = "faction-steam", "faction_rank_min" = 1 }, { "faction" = "faction-earth", "faction_rank_min" = 1 }, { "faction" = "faction-combat", "faction_rank_min" = 1 }] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "参与向恶魔的献祭，以血表明效忠"
+facts = [{ "tags" = ["献祭"], "cluster" = "参与向恶魔的献祭，以血表明效忠", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "主持者认可你，罪犯配方的渠道向你开放；血迹洗去后，渴望仍留在心底。", "effects" = [{ "join_faction" = "faction-blood-sanctify", "faction_trust" = { "faction-blood-sanctify" = 20 }, "contribution" = { "faction-blood-sanctify" = 10 }, "set_flags" = ["势务：blood-sanctify：已核验"], "knowledge" = { "abyss-9" = "已知" }, "heat" = 12, "stats" = { "失控负荷" = 5, "人性" = -5 }, "pollution" = { "深渊侵蚀" = 2 }, "clear_flags" = ["势务：blood-sanctify：离开善后"] }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 45 }
+failure = { "text" = "祭场的恐惧反扑，你伏倒流血，几乎被当成下一份祭品。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 5 }, "faction_trust" = { "faction-blood-sanctify" = -5 }, "pollution" = { "深渊侵蚀" = 3 }, "clear_flags" = ["势务：blood-sanctify：已引荐"] }] }
+risk = "祭品的眼睛一直盯着你，你的手心却渴得发烫"
+
+[[events.choices]]
+text = "护住祭场出口，协助教众躲过搜查"
+facts = [{ "tags" = ["谋划", "守护"], "cluster" = "护住祭场出口，协助教众躲过搜查", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 240 }
+success = { "text" = "你把追查引向别处，主持者收你入教，许诺用实际任务换取传承。", "effects" = [{ "join_faction" = "faction-blood-sanctify", "faction_trust" = { "faction-blood-sanctify" = 20 }, "contribution" = { "faction-blood-sanctify" = 10 }, "set_flags" = ["势务：blood-sanctify：已核验"], "knowledge" = { "abyss-9" = "已知" }, "heat" = 12, "stats" = { "失控负荷" = 5, "人性" = -5 }, "pollution" = { "深渊侵蚀" = 2 }, "clear_flags" = ["势务：blood-sanctify：离开善后"] }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 55 }
+failure = { "text" = "搜查者突入巷口，你中枪逃回，教众也开始怀疑你的行踪。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 3 }, "faction_trust" = { "faction-blood-sanctify" = -5 }, "pollution" = { "深渊侵蚀" = 3 }, "clear_flags" = ["势务：blood-sanctify：已引荐"] }] }
+risk = "隔街的哨声越来越近，巷口只有一条路"
+
+[[events.choices]]
+text = "趁争执切断束缚，放走祭品后逃离"
+facts = [{ "tags" = ["克制欲望"], "cluster" = "趁争执切断束缚，放走祭品后逃离", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你连夜躲避教众，失去入教机会，却保住了自己尚能说出的拒绝。", "effects" = [{ "clear_flags" = ["势务：blood-sanctify：已引荐"], "stats" = { "疲劳" = 6 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-blood-sanctify-commission-1"
+title = "少掉的祭品"
+text = "库管报出的数目少了两人。锁链下有新鲜血迹，主持者要你在仪式前追回逃走者，赃款将按带回的人头分给教众。"
+category = "机遇"
+locations = ["backlund", "south-continent"]
+condition = { "faction" = "faction-blood-sanctify", "faction_rank_min" = 1, "flags_none" = ["势务：blood-sanctify：敌对"] }
+weight = 18
+cooldown_days = 10
+max_times = 0
+
+[[events.choices]]
+text = "追查脱逃路线，将藏匿者送回祭场"
+facts = [{ "tags" = ["追踪", "献祭"], "cluster" = "追查脱逃路线，将藏匿者送回祭场", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 24 }
+success = { "text" = "你把逃脱者带回，主持者分出报酬，他们的呼救被唱诵盖住。", "effects" = [{ "contribution" = { "faction-blood-sanctify" = 10 }, "faction_trust" = { "faction-blood-sanctify" = 5 }, "stats" = { "现金" = 240, "人性" = -3, "失控负荷" = 4 }, "heat" = 10 }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 35 }
+failure = { "text" = "逃脱者拼命抵抗，你被钝器击伤，邻人听见了求救。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2 }, "faction_trust" = { "faction-blood-sanctify" = -5 } }] }
+risk = "逃脱者藏身的屋里有邻居在走动"
+
+[[events.choices]]
+text = "潜入藏匿处，抢在官方接应前夺人"
+facts = [{ "tags" = ["伪装", "狩猎"], "cluster" = "潜入藏匿处，抢在官方接应前夺人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "你赶在巡逻者到来前带走目标，获得祭场里更大的份额。", "effects" = [{ "contribution" = { "faction-blood-sanctify" = 30 }, "faction_trust" = { "faction-blood-sanctify" = 10 }, "stats" = { "现金" = 720, "人性" = -3, "失控负荷" = 4 }, "heat" = 10 }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 50 }
+failure = { "text" = "藏匿者求救引来反击，恐惧与恶意攫住你，你带着伤口爬出后门。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-blood-sanctify" = -5 }, "pollution" = { "深渊侵蚀" = 3 } }] }
+risk = "藏匿处外已有巡逻者的提灯在晃"
+
+[[events.choices]]
+text = "杀死知情者，伪报祭品数量侵吞赏钱"
+facts = [{ "tags" = ["欺骗", "狩猎"], "cluster" = "杀死知情者，伪报祭品数量侵吞赏钱", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你省去了押送，领走更多赃款，主持者迟早会追查失踪的祭品。", "effects" = [{ "faction_trust" = { "faction-blood-sanctify" = -10 }, "stats" = { "现金" = 480, "失控负荷" = 10, "沉溺" = 4, "人性" = -5 }, "heat" = 20 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 30 }
+failure = { "text" = "幸存者逃出去报案，你负伤退回，血案将官方引向你的住处。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2, "沉溺" = 5 }, "faction_trust" = { "faction-blood-sanctify" = -5 }, "heat" = 15 }] }
+risk = "知情者的家人就住在隔壁"
+
+[[events]]
+id = "evt-factions-blood-sanctify-commission-2"
+title = "替别人签的承诺"
+text = "欠债者被迫按下手印，教众准备把他送进血祭。中间人提议由你替更多人签下承诺，赃款便可以翻倍。"
+category = "机遇"
+locations = ["backlund", "south-continent"]
+condition = { "faction" = "faction-blood-sanctify", "faction_rank_min" = 1, "flags_none" = ["势务：blood-sanctify：敌对"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "押送欠债者，搜出他藏起的财物"
+facts = [{ "tags" = ["威慑", "窃取"], "cluster" = "押送欠债者，搜出他藏起的财物", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 48 }
+success = { "text" = "教众收到人和财物，分出你的报酬，欠债者的绝望让你难以平静。", "effects" = [{ "contribution" = { "faction-blood-sanctify" = 30 }, "faction_trust" = { "faction-blood-sanctify" = 5 }, "stats" = { "现金" = 720, "人性" = -3, "失控负荷" = 4 }, "heat" = 10 }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 45 }
+failure = { "text" = "欠债者挣断绳子，你在追赶中被刺伤。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-blood-sanctify" = -5 } }] }
+risk = "欠债者的手一直在绳结上磨"
+
+[[events.choices]]
+text = "逼近幕后放债者，夺取整批抵押名单"
+facts = [{ "tags" = ["狩猎", "调查"], "cluster" = "逼近幕后放债者，夺取整批抵押名单", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+success = { "text" = "你截下名单，祭场获得更多目标，主持者重赏你的狠辣。", "effects" = [{ "contribution" = { "faction-blood-sanctify" = 30 }, "faction_trust" = { "faction-blood-sanctify" = 10 }, "stats" = { "现金" = 1440, "灵性" = -6, "人性" = -3, "失控负荷" = 4 }, "heat" = 10 }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "放债者以恶意反制，你的恐惧被扯到极限，带伤才挣脱。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-blood-sanctify" = -5 }, "pollution" = { "深渊侵蚀" = 3 } }] }
+risk = "放债者身边的空气里有一股甜腻的腐味"
+
+[[events.choices]]
+text = "伪造更多人的手印，预领祭场的赏钱"
+facts = [{ "tags" = ["欺骗", "利用漏洞"], "cluster" = "伪造更多人的手印，预领祭场的赏钱", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你凭空扩大了收款数额，无辜者的名字却真的被教众拿去追索。", "effects" = [{ "faction_trust" = { "faction-blood-sanctify" = -10 }, "stats" = { "现金" = 1440, "失控负荷" = 11, "沉溺" = 5, "人性" = -5 }, "heat" = 22 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 40 }
+failure = { "text" = "被冒名者找到证据，教众和官方同时追来，你在混乱中受伤。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4, "沉溺" = 5 }, "faction_trust" = { "faction-blood-sanctify" = -5 }, "heat" = 18 }] }
+risk = "被冒名的人里有几个认识教众"
+
+[[events]]
+id = "evt-factions-blood-sanctify-commission-3"
+title = "暗巷里的愿望"
+text = "转运仪式物资时，中间人说恶魔听得见愿望。箱子旁的人以财富与报复诱惑你，巷外却有追查失踪案的便衣靠近。"
+category = "危险"
+locations = ["backlund", "south-continent"]
+condition = { "faction" = "faction-blood-sanctify", "faction_rank_min" = 1, "flags_none" = ["势务：blood-sanctify：敌对"] }
+weight = 18
+cooldown_days = 35
+max_times = 0
+
+[[events.choices]]
+text = "遮住血迹，护送物资穿过暗巷"
+facts = [{ "tags" = ["伪装", "献祭"], "cluster" = "遮住血迹，护送物资穿过暗巷", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 72 }
+success = { "text" = "物资送入后院，教众付钱，便衣暂时失去了踪迹。", "effects" = [{ "contribution" = { "faction-blood-sanctify" = 30 }, "faction_trust" = { "faction-blood-sanctify" = 5 }, "stats" = { "现金" = 1200, "人性" = -3, "失控负荷" = 4 }, "heat" = 10 }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "箱子翻倒露出血迹，逃跑时你被枪托砸伤。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-blood-sanctify" = -5 } }] }
+risk = "箱缝在往外渗血，便衣正朝巷口走来"
+
+[[events.choices]]
+text = "向仪式中的恶魔许愿，求取秘密的答案"
+facts = [{ "tags" = ["窥秘", "献祭"], "cluster" = "向仪式中的恶魔许愿，求取秘密的答案", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 9 }
+success = { "text" = "主持者将一段禁忌知识交给你，恶意的低语也从此贴着你的欲望。", "effects" = [{ "contribution" = { "faction-blood-sanctify" = 30 }, "faction_trust" = { "faction-blood-sanctify" = 10 }, "stats" = { "现金" = 2400, "灵性" = -9, "人性" = -3, "失控负荷" = 10 }, "heat" = 10, "pollution" = { "深渊侵蚀" = 3 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "回应先让你看见最渴望的东西，随后撕开理智，鲜血从口鼻溢出。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 12 }, "faction_trust" = { "faction-blood-sanctify" = -5 }, "pollution" = { "深渊侵蚀" = 3 } }] }
+risk = "中间人提到愿望时，你心底最想要的东西浮了上来"
+
+[[events.choices]]
+text = "用被押者当诱饵拖住便衣，抢走货款"
+facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "用被押者当诱饵拖住便衣，抢走货款", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "被押者的挣扎替你挡住追捕，你带着货款躲进黑市。", "effects" = [{ "faction_trust" = { "faction-blood-sanctify" = -10 }, "stats" = { "现金" = 2400, "失控负荷" = 12, "沉溺" = 6, "人性" = -5 }, "heat" = 24 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 55 }
+failure = { "text" = "便衣看穿诱饵，你被击伤，拜血教也发现款项去了哪里。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6, "沉溺" = 5 }, "faction_trust" = { "faction-blood-sanctify" = -5 }, "heat" = 21 }] }
+risk = "便衣的同伴从另一头包抄过来"
+
+[[events]]
+id = "evt-factions-blood-sanctify-commission-4"
+title = "仪式的内账"
+text = "地方祭场准备转移，内账记着失踪者、赃款和恶魔崇拜的往来。官方正在逼近，主持者让你带队搬走记录与祭品。"
+category = "危险"
+locations = ["backlund", "south-continent"]
+condition = { "faction" = "faction-blood-sanctify", "faction_rank_min" = 1, "flags_none" = ["势务：blood-sanctify：敌对"] }
+weight = 18
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "分批转移祭场的人与记录"
+facts = [{ "tags" = ["指挥", "伪装"], "cluster" = "分批转移祭场的人与记录", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "cash" = 96 }
+requires = { "sequence_at_most" = 6 }
+success = { "text" = "记录被送走，祭场换到暗处，主持者以大笔赃款奖赏了你。", "effects" = [{ "contribution" = { "faction-blood-sanctify" = 100 }, "faction_trust" = { "faction-blood-sanctify" = 5 }, "stats" = { "现金" = 3600, "人性" = -3, "失控负荷" = 4 }, "heat" = 10 }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "官方截住一批转运者，你中弹退走，幸存者开始供述名单。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-blood-sanctify" = -5 } }] }
+risk = "官方的马车已经停在两条街外"
+
+[[events.choices]]
+text = "打开内账，追查恶魔家族的交易线索"
+facts = [{ "tags" = ["窥秘", "调查"], "cluster" = "打开内账，追查恶魔家族的交易线索", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 12 }
+success = { "text" = "你辨认出与恶魔家族有关的经手记录，掌握了足以要价的秘密。", "effects" = [{ "contribution" = { "faction-blood-sanctify" = 100 }, "faction_trust" = { "faction-blood-sanctify" = 10 }, "stats" = { "现金" = 7200, "灵性" = -12, "人性" = -3, "失控负荷" = 4 }, "heat" = 10 }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
+failure = { "text" = "账页间残留的恶意将你拖入幻觉，你醒来时已经把自己的手抓得血肉模糊。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 16 }, "faction_trust" = { "faction-blood-sanctify" = -5 }, "pollution" = { "深渊侵蚀" = 3 } }] }
+risk = "内账的纸页摸上去是温热的"
+
+[[events.choices]]
+text = "卖掉整本内账，独吞祭场资金"
+facts = [{ "tags" = ["揭露", "窃取"], "cluster" = "卖掉整本内账，独吞祭场资金", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "足够远走高飞的钱到了手里，教众的灭口者却顺着买主追来。", "effects" = [{ "faction_trust" = { "faction-blood-sanctify" = -10 }, "stats" = { "现金" = 7200, "失控负荷" = 13, "沉溺" = 7, "人性" = -5 }, "heat" = 26 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 70 }
+failure = { "text" = "买主把你交给另一方索价，你负伤逃出，内账也成了指证你的证据。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8, "沉溺" = 5 }, "faction_trust" = { "faction-blood-sanctify" = -5 }, "heat" = 24 }] }
+risk = "愿意出高价买内账的人，往往也想灭口"
+
+[[events]]
+id = "evt-factions-blood-sanctify-duty"
+title = "祭场里的位置"
+text = "主持者让你承担更大的祭场与转运。深渊途径的保管者在旁等着，资源与功劳在血腥气里一同谈判。"
+category = "关系"
+locations = ["backlund", "south-continent"]
+condition = { "faction" = "faction-blood-sanctify", "faction_rank_min" = 1, "flags_none" = ["势务：blood-sanctify：敌对"] }
+weight = 18
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "带教众完成一次祭场迁移"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "带教众完成一次祭场迁移", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 6 }
+requires = { "faction" = "faction-blood-sanctify", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_none" = ["势务：blood-sanctify：履职2"] }
+success = { "text" = "你将祭品和赃款带走，主持者认可你驱使教众的手段。", "effects" = [{ "contribution" = { "faction-blood-sanctify" = 30 }, "faction_trust" = { "faction-blood-sanctify" = 10 }, "stats" = { "现金" = 1200, "人性" = -5, "失控负荷" = 8, "沉溺" = 5 }, "credentials" = ["履职：blood-sanctify：关系等级二"], "set_flags" = ["势务：blood-sanctify：履职2"], "heat" = 15 }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "搜捕队截住迁移者，你中弹倒地，祭场的秘密随俘虏暴露。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-blood-sanctify" = -5 } }] }
+risk = "迁移路线上的警察多了一倍"
+
+[[events.choices]]
+text = "以圣者身份统领地区血祭与秘密争夺"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以圣者身份统领地区血祭与秘密争夺", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 15 }
+requires = { "faction" = "faction-blood-sanctify", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_none" = ["势务：blood-sanctify：履职3"], "sequence_at_most" = 4 }
+success = { "text" = "你保住祭场和交易，主持者让你接触更深层的事务。", "effects" = [{ "contribution" = { "faction-blood-sanctify" = 100 }, "faction_trust" = { "faction-blood-sanctify" = 10 }, "stats" = { "现金" = 4800, "人性" = -5, "失控负荷" = 8, "沉溺" = 5 }, "credentials" = ["履职：blood-sanctify：关系等级三"], "set_flags" = ["势务：blood-sanctify：履职3"], "heat" = 15 }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 85 }
+failure = { "text" = "祭场反噬叠加官方袭击，你在伤痛与疯狂中勉强脱身。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 12 }, "faction_trust" = { "faction-blood-sanctify" = -5 } }] }
+risk = "其他祭场的主持者都在盯着这个位置"
+
+[[events.choices]]
+text = "以天使身份协调跨地区深渊信仰行动"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以天使身份协调跨地区深渊信仰行动", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 25 }
+requires = { "faction" = "faction-blood-sanctify", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_none" = ["势务：blood-sanctify：履职4"], "sequence_at_most" = 2 }
+success = { "text" = "你让各处仪式相互接应，教团愿与你商议高位资源交换。", "effects" = [{ "contribution" = { "faction-blood-sanctify" = 300 }, "faction_trust" = { "faction-blood-sanctify" = 10 }, "stats" = { "现金" = 12000, "人性" = -5, "失控负荷" = 8, "沉溺" = 5 }, "credentials" = ["履职：blood-sanctify：关系等级四"], "set_flags" = ["势务：blood-sanctify：履职4"], "heat" = 15 }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 105 }
+failure = { "text" = "高位恶意反扑，你的欲望失去控制，血与灵性一同流失。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 20 }, "faction_trust" = { "faction-blood-sanctify" = -5 } }] }
+risk = "跨地区的仪式需要更多血，而高位的恶意早已盯上你"
+
+[[events.choices]]
+text = "向祭场保管者询问罪犯配方与主材"
+facts = [{ "tags" = ["协商"], "cluster" = "向祭场保管者询问罪犯配方与主材", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "保管者把罪犯的资料放在染血的桌上，示意你提出所需主材。墙外传来压低的祈祷声，功劳与价钱都有人记着。", "effects" = [{ "knowledge" = { "abyss-9" = "已知" }, "clues" = ["保管者把罪犯的资料放在染血的桌上，示意你提出所需主材。墙外传来压低的祈祷声，功劳与价钱都有人记着。"], "stats" = { "疲劳" = 3 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-blood-sanctify-betrayal"
+title = "祭场外的赏金"
+text = "官方调查者愿用百镑换拜血教的内账与祭场位置。那上面也有你自己的罪行，教众则已在问谁与便衣见过面。"
+category = "关系"
+locations = ["backlund", "south-continent"]
+condition = { "faction" = "faction-blood-sanctify", "faction_rank_min" = 1, "flags_none" = ["势务：blood-sanctify：敌对"], "faction_trust_min" = 20 }
+weight = 18
+cooldown_days = 90
+max_times = 0
+
+[[events.choices]]
+text = "交出祭场与内账中的真相"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "交出祭场与内账中的真相", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "调查者付款收证，围捕开始后，拜血教把灭口的目光转向你。", "effects" = [{ "faction_trust" = { "faction-blood-sanctify" = -40, "faction-evernight" = 10 }, "heat" = -15, "set_flags" = ["势务：blood-sanctify：敌对"], "stats" = { "现金" = 24000, "失控负荷" = 10, "沉溺" = 8, "人性" = -5 } }] }
+risk = "内账上也写着你的罪行，教众已在打听谁见过便衣"
+
+[[events.choices]]
+text = "假装献出内账，诱调查者踏入伏击"
+facts = [{ "tags" = ["布置陷阱", "保守秘密"], "cluster" = "假装献出内账，诱调查者踏入伏击", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "教众获得撤离时间，主持者奖赏你，官方也记住了诱捕者。", "effects" = [{ "contribution" = { "faction-blood-sanctify" = 30 }, "faction_trust" = { "faction-blood-sanctify" = 10 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 65 }
+failure = { "text" = "调查者看穿陷阱，你负伤退走，祭场被顺藤摸瓜。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-blood-sanctify" = -5 }, "heat" = 15 }] }
+risk = "调查者带来的人手比你预想的多"
+
+[[events.choices]]
+text = "交出已放弃的祭场，隐去新地址"
+facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "交出已放弃的祭场，隐去新地址", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "部分赏金到手，你暂时同时欺瞒了官方与教众。", "effects" = [{ "stats" = { "现金" = 7200, "失控负荷" = 5 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 70 }
+failure = { "text" = "调查者发现时差，教众也听说你的私会，暗巷里开始有人等你。", "effects" = [{ "faction_trust" = { "faction-blood-sanctify" = -40, "faction-evernight" = -20 }, "heat" = 30, "set_flags" = ["势务：blood-sanctify：敌对"], "stats" = { "生命" = -20, "失控负荷" = 10 } }] }
+risk = "调查者说会先去旧祭场核实"
+
+[[events]]
+id = "evt-factions-blood-sanctify-departure"
+title = "洗不净的血"
+text = "脱离拜血教的组织身份后，昔日教众开始打听你的住处。你知道他们会怎样处理见过祭场的人，门外已经有拖动重物的声音。"
+category = "关系"
+locations = ["backlund", "south-continent"]
+condition = { "flags_all" = ["势务：blood-sanctify：已核验"], "flags_none" = ["势务：blood-sanctify：离开善后"], "none_of" = [{ "faction" = "faction-blood-sanctify", "faction_rank_min" = 1 }] }
+weight = 55
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "花钱联系可靠接应，交出祭场线索换隐蔽转移"
+facts = [{ "tags" = ["伪装", "谋划"], "cluster" = "花钱联系可靠接应，交出祭场线索换隐蔽转移", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 1200 }
+success = { "text" = "你付出钱与秘密逃开旧住处，身心俱疲，却终于离开眼前的灭口安排。", "effects" = [{ "set_flags" = ["势务：blood-sanctify：离开善后"], "clear_flags" = ["势务：blood-sanctify：已引荐", "势务：blood-sanctify：已核验"], "faction_trust" = { "faction-blood-sanctify" = -5 } }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 65 }
+failure = { "text" = "接应被教众先发现，匕首与恶意让你重伤，拜血教正式追杀你。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 10 }, "set_flags" = ["势务：blood-sanctify：敌对"], "heat" = 15 }] }
+risk = "门外传来拖动重物的声音"
+
+[[events.choices]]
+text = "烧掉旧衣物，从后墙逃离"
+facts = [{ "tags" = ["伪装", "违约"], "cluster" = "烧掉旧衣物，从后墙逃离", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你带着翻墙的伤逃出，烧焦的血迹告诉教众你已经叛逃。", "effects" = [{ "set_flags" = ["势务：blood-sanctify：离开善后", "势务：blood-sanctify：敌对"], "clear_flags" = ["势务：blood-sanctify：已引荐", "势务：blood-sanctify：已核验"], "stats" = { "生命" = -12 }, "heat" = 15, "faction_trust" = { "faction-blood-sanctify" = -20 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "后墙有人等着，你受重伤滚进沟里，追踪仍没有停止。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 10 }, "set_flags" = ["势务：blood-sanctify：敌对"], "heat" = 20 }] }
+risk = "后墙外的沟渠边有新鲜的脚印"
+
+[[events]]
+id = "evt-factions-blood-sanctify-pursuit"
+title = "被选作祭品的人"
+text = "你回家时看见祭场用过的绳结放在门边，教众在暗处等着。主持者已经把你列为下一次血祭要追回的人。"
+category = "危险"
+locations = ["backlund", "south-continent"]
+condition = { "flags_all" = ["势务：blood-sanctify：敌对"] }
+weight = 70
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "把真实祭场线索交给官方，支付转移与藏身费用"
+facts = [{ "tags" = ["协商", "揭露"], "cluster" = "把真实祭场线索交给官方，支付转移与藏身费用", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 2400 }
+success = { "text" = "官方截住直接追来的教众，你在看守下转移，保住性命并结束这轮追杀。", "effects" = [{ "clear_flags" = ["势务：blood-sanctify：敌对"], "faction_trust" = { "faction-blood-sanctify" = -10, "faction-evernight" = 5 }, "heat" = -10, "stats" = { "疲劳" = 20, "生命" = -8 } }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 70 }
+failure = { "text" = "教众抢先认出接应，恶意与刀刃压来，你重伤退回。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 12 }, "heat" = 15 }] }
+risk = "接应你的官方人员身后好像有人跟着"
+
+[[events.choices]]
+text = "掀翻门边杂物，带伤逃进街头"
+facts = [{ "tags" = ["伪装", "探索"], "cluster" = "掀翻门边杂物，带伤逃进街头", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你拖着血迹逃开近处刀手，祭场的追猎仍会回来。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10 }, "heat" = 8 }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "街头也有教众，你在围殴中重伤，新的血迹更容易被追上。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 15 }, "heat" = 20 }] }
+risk = "门边的绳结上沾着新血，街头也有教众"
+
+[[events.choices]]
+text = "反猎杀祭场刀手，拼死打断追索"
+facts = [{ "tags" = ["狩猎", "承受痛苦"], "cluster" = "反猎杀祭场刀手，拼死打断追索", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 15 }
+success = { "text" = "你重创击溃这一批刀手，当前追杀中止，满街血迹却引来官方。", "effects" = [{ "clear_flags" = ["势务：blood-sanctify：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 90 }
+failure = { "text" = "你被拖回暗处，致命的攻击终结了抵抗，祭场的绳结再一次收紧。", "effects" = [{ "death" = "你被拖回暗处，致命的攻击终结了抵抗，祭场的绳结再一次收紧。" }] }
+risk = "暗处的刀手带着被深渊浸透的恶意，他们要的是活祭；输了便成为下一份祭品"
+lethal = true
+
+[[events]]
+id = "evt-factions-blood-sanctify-protection"
+title = "祭场外的藏身屋"
+text = "教众把你接进隐蔽屋子，追查失踪案的便衣还在街上。主持者仍觉得你有用，愿出人看护，也要你分担开销。"
+category = "危险"
+locations = ["backlund", "south-continent"]
+condition = { "faction" = "faction-blood-sanctify", "faction_rank_min" = 1, "flags_none" = ["势务：blood-sanctify：敌对"], "faction_trust_min" = 40, "none_of" = [{ "heat_max" = 24 }] }
+weight = 45
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "付出藏身钱，在教众看护下处理伤口"
+facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "付出藏身钱，在教众看护下处理伤口", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "伤口止住血，近处追兵扑空，你在压低的祷词间短暂休息。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = -5 }, "heat" = -5 }] }
+risk = ""
+
+[[events.choices]]
+text = "配合教众反查便衣的接应"
+facts = [{ "tags" = ["守护", "布置陷阱"], "cluster" = "配合教众反查便衣的接应", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你带回官方联络的线索，主持者奖赏这次冒险。", "effects" = [{ "contribution" = { "faction-blood-sanctify" = 30 }, "faction_trust" = { "faction-blood-sanctify" = 10 }, "stats" = { "现金" = 720, "灵性" = -8 } }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "便衣先叫来支援，你中弹撤回，藏身屋也暴露了。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-blood-sanctify" = -5 }, "heat" = 10 }] }
+risk = "便衣接应处的窗口一直亮着灯"
+
+[[events]]
+id = "evt-factions-blood-sanctify-official-exposure"
+title = "失踪画像旁的盘问"
+text = "官方调查者在失踪者画像旁拦住你，开始询问黑市与血祭的传闻。你的同伙刚从附近经过，街口的出口正在被封住。"
+category = "危险"
+locations = ["tingen", "backlund", "pritz-harbor", "trier", "bayam", "lenburg", "feynapotter", "feysac", "saint-millom"]
+condition = { "faction" = "faction-blood-sanctify", "faction_rank_min" = 1, "flags_none" = ["势务：blood-sanctify：敌对"] }
+weight = 40
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "用日常交易掩饰行程，接受短暂搜查"
+facts = [{ "tags" = ["伪装", "保守秘密"], "cluster" = "用日常交易掩饰行程，接受短暂搜查", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 48 }
+success = { "text" = "你走出搜查，调查者记住了你的住处，街上不再像从前那样自由。", "effects" = [{ "heat" = 10, "stats" = { "疲劳" = 8 } }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "搜查发现沾血痕迹，你受伤逃走，案件立刻扩大。", "effects" = [{ "heat" = 25, "stats" = { "生命" = -20, "失控负荷" = 8 } }] }
+risk = "调查者的目光停在你的袖口上"
+
+[[events.choices]]
+text = "交出一名祭场经手者的行踪换脱身"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "交出一名祭场经手者的行踪换脱身", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "调查者转去追那条线索，你也被记为与祭场有关的人，教众开始怀疑你。", "effects" = [{ "heat" = 8, "faction_trust" = { "faction-blood-sanctify" = -10 }, "stats" = { "失控负荷" = 5 } }] }
+risk = "你说出的名字，教众迟早会知道是谁卖的"

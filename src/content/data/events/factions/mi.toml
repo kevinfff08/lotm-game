@@ -1,0 +1,466 @@
+# 势力事件：人物与场景采用不具名处境；组织、地点、信仰与传承以 world/factions.toml 为准。
+# 依据：.audit/audit_report_world.md 第1节，design/08、09、11、13；本文不增加具名人物、封印物或固定总部。
+# 配方 knowledge 的“已知”表示找到渠道；现有目录按组织兑换交付。缺少目录的序列九渠道补为危险委托的实物报酬。
+# 实物报酬先结算本次危险委托贡献30，再即时扣配方贡献10或主材贡献30，避免先消费过往贡献造成不足额兑付。
+# 序列九主材差额12480便士，等于当前黑市价62400的20%；不发放旧共享辅材，也不抄写范围外配方中的用量。
+# 履职凭据与 configs/default.toml 的 duty_credential_format 及 world/factions.toml 的 rank_titles 一致。
+# 入会后的身份、正式晋升、资源兑换与退出分别使用现有组织操作；departure 是退出操作之后的善后，非退出效果。
+# 背叛使用既有敌对旗标关闭本文件的合作事件；受追索者可交涉、负伤脱身或冒致命风险反击。
+# 原著未载：各一般人物的个案、临时住处、考验形式和具体内部任命；这里描述当次行动，不设固定编制或专属物品。
+# 原著未载：各势力完整高阶库存；本文件提供行动和实际目录入口，不承诺空缺库存。
+# 时代依据：神战及战神陨落见第一部第1268—1269章；年表索引 https://lordofthemysteries.fandom.com/wiki/Timeline 记1351年秋。
+# 原著未载：神战与家族诅咒解除的确切月日；1352-01-01是战后已知状态的年界，1353-01-01是1352年事件完成后的年界，均非断言发生日。
+# 亚伯拉罕诅咒见第一部第1294、1353章；仅在1351年底前写仍受诅咒，1352年只抽取无诅咒前提的家族事务，1353年后写已解除。
+# 战神教会普通守卫事务不声称巴德海尔仍在位；1352年起增加战后处境，教会的战后完整编制原著未载。
+# 烈阳组常规任务放在特里尔；科尔杜1358-04-09毁灭后的状态另写灾后调查。
+# 愚者教会与研究会在1352年相关发展完成后的1353-01-01开放；研究会确切成立月日原著未载，见第二部第48章。
+# 愚人节按已确认聚会日期1357-04-01开放，洛基创建与天尊信仰依世界审核索引；外部接触不发放研究会或派系成员身份。
+# 原著未载：塔罗会任意玩家的入会资格；移除旧纸角伏笔，不改变塔罗会的原著席位和聚会。
+
+[[events]]
+id = "evt-factions-mi9-intro"
+title = "便衣递来的烟"
+text = "码头警署的一名便衣问起你曾见过的车夫。他把烟推来，说若能查清车夫替谁送信，贝克兰德西区会有人愿意雇你。"
+category = "关系"
+locations = ["backlund"]
+condition = { "none_of" = [{ "faction" = "faction-mi9", "faction_rank_min" = 1 }, { "faction" = "faction-demoness", "faction_rank_min" = 1 }], "flags_none" = ["势务：mi9：敌对", "势务：mi9：已引荐"], "heat_max" = 24 }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "查访车夫的停靠处，带回可验证的行踪"
+facts = [{ "tags" = ["调查"], "cluster" = "查访车夫的停靠处，带回可验证的行踪", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "便衣核实后给出下一次接头地点，军情九处开始考察你。", "effects" = [{ "faction_trust" = { "faction-mi9" = 10 }, "contribution" = { "faction-mi9" = 10 }, "set_flags" = ["势务：mi9：已引荐"] }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 40 }
+failure = { "text" = "车夫发现跟踪，把你撞倒在车轮边。", "effects" = [{ "stats" = { "生命" = -4 }, "heat" = 0 }] }
+risk = "车夫总把车停在能随时冲出去的位置"
+
+[[events.choices]]
+text = "出钱雇另一辆车，陪便衣跟到终点"
+facts = [{ "tags" = ["协商"], "cluster" = "出钱雇另一辆车，陪便衣跟到终点", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "你们找到藏信处，便衣邀你接受正式的秘密差遣。", "effects" = [{ "faction_trust" = { "faction-mi9" = 10 }, "contribution" = { "faction-mi9" = 10 }, "set_flags" = ["势务：mi9：已引荐"] }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 45 }
+failure = { "text" = "反复的身份盘问让你难以安睡，路上每张脸都像在监视你。", "effects" = [{ "stats" = { "失控负荷" = 6 } }] }
+risk = "便衣的问题一个比一个细，像在核对什么"
+
+[[events.choices]]
+text = "把见过的车牌留下，退出这份差事"
+facts = [{ "tags" = ["保守秘密"], "cluster" = "把见过的车牌留下，退出这份差事", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你耗了一天才回到自己的工作，西区的门暂时没有为你打开。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-mi9" = -2 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-mi9-verify"
+title = "西区的密封信"
+text = "军情九处让你护送一位证人，密封信里装着他指证魔女教派的材料。便衣在出发前重问了你的经历，王室的差遣也意味着别人有权追查你。"
+category = "关系"
+locations = ["backlund"]
+condition = { "flags_all" = ["势务：mi9：已引荐"], "flags_none" = ["势务：mi9：敌对"], "none_of" = [{ "faction" = "faction-mi9", "faction_rank_min" = 1 }, { "faction" = "faction-demoness", "faction_rank_min" = 1 }], "heat_max" = 24 }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "核对证人口供，按约护送到接头处"
+facts = [{ "tags" = ["调查", "守护"], "cluster" = "核对证人口供，按约护送到接头处", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "证人带着材料抵达，你被纳入军情九处的人手，仲裁人与律师资料有了渠道。", "effects" = [{ "join_faction" = "faction-mi9", "faction_trust" = { "faction-mi9" = 20 }, "contribution" = { "faction-mi9" = 10 }, "set_flags" = ["势务：mi9：已核验"], "knowledge" = { "justiciar-9" = "已知", "black-emperor-9" = "已知" }, "clear_flags" = ["势务：mi9：离开善后"] }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 45 }
+failure = { "text" = "接头被敌人识破，你在掩护证人时受伤。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 5 }, "faction_trust" = { "faction-mi9" = -5 }, "clear_flags" = ["势务：mi9：已引荐"] }] }
+risk = "证人说话时总瞟向窗外的某个方向"
+
+[[events.choices]]
+text = "备好替换车辆，以假路线诱开跟踪者"
+facts = [{ "tags" = ["谋划", "守护"], "cluster" = "备好替换车辆，以假路线诱开跟踪者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 240 }
+success = { "text" = "你把证人送进西区的屋子，长官认可你的机变，接受你效力。", "effects" = [{ "join_faction" = "faction-mi9", "faction_trust" = { "faction-mi9" = 20 }, "contribution" = { "faction-mi9" = 10 }, "set_flags" = ["势务：mi9：已核验"], "knowledge" = { "justiciar-9" = "已知", "black-emperor-9" = "已知" }, "clear_flags" = ["势务：mi9：离开善后"] }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 55 }
+failure = { "text" = "跟踪者堵住备用车，你被拖下车殴打，文件险些被夺。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 3 }, "faction_trust" = { "faction-mi9" = -5 }, "clear_flags" = ["势务：mi9：已引荐"] }] }
+risk = "那辆跟踪的马车换了两次车夫"
+
+[[events.choices]]
+text = "交回密封信，拒绝继续受雇"
+facts = [{ "tags" = ["克制欲望"], "cluster" = "交回密封信，拒绝继续受雇", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "便衣收回安排，你绕了很久才确认没人跟你回家。", "effects" = [{ "clear_flags" = ["势务：mi9：已引荐"], "stats" = { "疲劳" = 6 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-mi9-commission-1"
+title = "重复的通行号码"
+text = "两张通行证写着同一号码，其中一张刚放走一辆可疑马车。军情九处要查出谁借官方名义通行，柜里的旧档却被提前抽走。"
+category = "机遇"
+locations = ["backlund"]
+condition = { "faction" = "faction-mi9", "faction_rank_min" = 1, "flags_none" = ["势务：mi9：敌对"] }
+weight = 18
+cooldown_days = 10
+max_times = 0
+
+[[events.choices]]
+text = "查问岗哨与车夫，追溯证件来路"
+facts = [{ "tags" = ["调查", "执行规则"], "cluster" = "查问岗哨与车夫，追溯证件来路", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 24 }
+success = { "text" = "你把两段行程接在一起，找出复制通行证的人。", "effects" = [{ "contribution" = { "faction-mi9" = 10 }, "faction_trust" = { "faction-mi9" = 5 }, "stats" = { "现金" = 240 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 35 }
+failure = { "text" = "车夫掀翻车门逃跑，你被重重撞伤。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2 }, "faction_trust" = { "faction-mi9" = -5 } }] }
+risk = "车夫的手一直搭在车门把上"
+
+[[events.choices]]
+text = "越过阻拦调取旧档，找出背后签发者"
+facts = [{ "tags" = ["探索", "调查"], "cluster" = "越过阻拦调取旧档，找出背后签发者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "旧档暴露了内应，长官追回被调走的卷宗，额外记下你的功劳。", "effects" = [{ "contribution" = { "faction-mi9" = 30 }, "faction_trust" = { "faction-mi9" = 10 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 50 }
+failure = { "text" = "内应发现调阅，在档案室外袭击你，恐吓也让你难以集中精神。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-mi9" = -5 }, "pollution" = {  } }] }
+risk = "档案室外的走廊里有人在来回踱步"
+
+[[events.choices]]
+text = "保留空白证件替商人放行，收取私款"
+facts = [{ "tags" = ["利用漏洞", "贿赂"], "cluster" = "保留空白证件替商人放行，收取私款", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "商人争相出价，你赚得比薪水快，岗哨的记录也越来越接近你。", "effects" = [{ "faction_trust" = { "faction-mi9" = -10 }, "stats" = { "现金" = 480, "失控负荷" = 6, "沉溺" = 4, "人性" = -2 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 30 }
+failure = { "text" = "通行者出事后供出交易，你被堵在岗亭，受伤的手仍攥着收款。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2, "沉溺" = 5 }, "faction_trust" = { "faction-mi9" = -5 }, "heat" = 15 }] }
+risk = "商人们出价太急，像是要运见不得人的东西"
+
+[[events]]
+id = "evt-factions-mi9-commission-2"
+title = "两份相反的证词"
+text = "证人前后两份笔录互相冲突，长官催你找出伪证者。被告的家属愿付钱换一个干脆的结论，证人则盯着门口不敢开口。"
+category = "机遇"
+locations = ["backlund"]
+condition = { "faction" = "faction-mi9", "faction_rank_min" = 1, "flags_none" = ["势务：mi9：敌对"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "据现场痕迹质询，裁定哪份证词可信"
+facts = [{ "tags" = ["调查", "审判"], "cluster" = "据现场痕迹质询，裁定哪份证词可信", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 48 }
+success = { "text" = "你揭出胁迫证人的人，裁定得到现场证据支持，案件继续追向幕后。", "effects" = [{ "contribution" = { "faction-mi9" = 30 }, "faction_trust" = { "faction-mi9" = 5 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 45 }
+failure = { "text" = "你误判了沉默，真正的袭击者闯入房间，将你打伤。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-mi9" = -5 } }] }
+risk = "证人一直盯着门口，被告家属的随从也不像善类"
+
+[[events.choices]]
+text = "带证人回到现场，逼藏匿者露面"
+facts = [{ "tags" = ["守护", "谋划"], "cluster" = "带证人回到现场，逼藏匿者露面", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+success = { "text" = "你用再次取证引出威胁者，军情九处获得更多追查线索。", "effects" = [{ "contribution" = { "faction-mi9" = 30 }, "faction_trust" = { "faction-mi9" = 10 }, "stats" = { "现金" = 1440, "灵性" = -6 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "对手先发制人，你与证人一起倒在墙边，旧有恐惧被重新唤醒。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-mi9" = -5 }, "pollution" = { "心灵威胁" = 3 } }] }
+risk = "那条后巷两头都停着不熟悉的马车"
+
+[[events.choices]]
+text = "收钱替有利的一方裁定，销毁相反笔录"
+facts = [{ "tags" = ["贿赂", "欺骗"], "cluster" = "收钱替有利的一方裁定，销毁相反笔录", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "长官很快看到结案材料，你拿到了厚实酬金，冤屈留给了被你抹掉的人。", "effects" = [{ "faction_trust" = { "faction-mi9" = -10 }, "stats" = { "现金" = 1440, "失控负荷" = 7, "沉溺" = 5, "人性" = -2 }, "heat" = 12 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 40 }
+failure = { "text" = "副本早被藏起，你在夺证时受伤，伪造裁定成了自己的罪证。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4, "沉溺" = 5 }, "faction_trust" = { "faction-mi9" = -5 }, "heat" = 18 }] }
+risk = "相反的笔录可能还有一份副本"
+
+[[events]]
+id = "evt-factions-mi9-commission-3"
+title = "送证人的后门"
+text = "追踪者守在正门，证人却在后门前停住，声称还有一件事没说。他知道的秘密可能让报酬翻倍，也可能让接应的人先杀了他。"
+category = "危险"
+locations = ["backlund"]
+condition = { "faction" = "faction-mi9", "faction_rank_min" = 1, "flags_none" = ["势务：mi9：敌对"] }
+weight = 18
+cooldown_days = 35
+max_times = 0
+
+[[events.choices]]
+text = "先护送脱险，再把补充证词交给长官"
+facts = [{ "tags" = ["救援", "履约"], "cluster" = "先护送脱险，再把补充证词交给长官", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 72 }
+success = { "text" = "证人活着抵达，补充证词引出新的嫌疑者，你获得后续保护任务。", "effects" = [{ "contribution" = { "faction-mi9" = 30 }, "faction_trust" = { "faction-mi9" = 5 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "你低估了后巷追兵，护送中受伤，证人的秘密也泄了出去。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-mi9" = -5 } }] }
+risk = "后巷的路灯被人打碎了"
+
+[[events.choices]]
+text = "带证人进暗巷，当场问清致命的秘密"
+facts = [{ "tags" = ["调查", "威慑"], "cluster" = "带证人进暗巷，当场问清致命的秘密", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 9 }
+success = { "text" = "你逼出隐藏的交易地点，及时换路避开原定接应中的埋伏。", "effects" = [{ "contribution" = { "faction-mi9" = 30 }, "faction_trust" = { "faction-mi9" = 10 }, "stats" = { "现金" = 2400, "灵性" = -9 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "逼问耗去逃命的时间，追兵赶到，你中弹倒在垃圾堆旁。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 12 }, "faction_trust" = { "faction-mi9" = -5 }, "pollution" = {  } }] }
+risk = "证人每拖一刻，追兵的脚步就近一分"
+
+[[events.choices]]
+text = "拿证人秘密勒索买主，把接应地点卖掉"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "拿证人秘密勒索买主，把接应地点卖掉", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "买主付钱买到证人，你独得几倍报酬，军情九处却失去了活口。", "effects" = [{ "faction_trust" = { "faction-mi9" = -10 }, "stats" = { "现金" = 2400, "失控负荷" = 8, "沉溺" = 6, "人性" = -2 }, "heat" = 14 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 55 }
+failure = { "text" = "买主准备把你一同灭口，你负伤逃走，双方都掌握了你的交易。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6, "沉溺" = 5 }, "faction_trust" = { "faction-mi9" = -5 }, "heat" = 21 }] }
+risk = "买主的人看证人的眼神，也在打量你"
+
+[[events]]
+id = "evt-factions-mi9-commission-4"
+title = "盖好章的空白纸"
+text = "地区证物将要移交，箱里竟有盖好章的空白文书。有人愿花大钱买下它们，另有人催你先追那批与魔女教派有关的证物。"
+category = "危险"
+locations = ["backlund"]
+condition = { "faction" = "faction-mi9", "faction_rank_min" = 1, "flags_none" = ["势务：mi9：敌对"] }
+weight = 18
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "封住空白文书，带队追回被换走的证物"
+facts = [{ "tags" = ["指挥", "调查"], "cluster" = "封住空白文书，带队追回被换走的证物", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "cash" = 96 }
+requires = { "sequence_at_most" = 6 }
+success = { "text" = "证物重新归箱，空白文书也保住了经手记录，长官确认你的协调能力。", "effects" = [{ "contribution" = { "faction-mi9" = 100 }, "faction_trust" = { "faction-mi9" = 5 }, "stats" = { "现金" = 3600 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "换箱者抢先袭击，证物四散，你在追击中受伤。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-mi9" = -5 } }] }
+risk = "换箱者已经提前摸清了移交的路线"
+
+[[events.choices]]
+text = "用空白文书设下假调令，诱内应来取货"
+facts = [{ "tags" = ["谋划", "布置陷阱"], "cluster" = "用空白文书设下假调令，诱内应来取货", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 12 }
+success = { "text" = "内应按调令现身，军情九处截下他与教派往来的材料。", "effects" = [{ "contribution" = { "faction-mi9" = 100 }, "faction_trust" = { "faction-mi9" = 10 }, "stats" = { "现金" = 7200, "灵性" = -12 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
+failure = { "text" = "内应识破调令反设伏击，你带伤逃出，手上的授权也遭到质疑。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 16 }, "faction_trust" = { "faction-mi9" = -5 }, "pollution" = {  } }] }
+risk = "内应在档案处待了十几年，什么调令都见过"
+
+[[events.choices]]
+text = "利用调拨空隙挪走赃物，把盖章纸卖掉"
+facts = [{ "tags" = ["利用漏洞", "窃取"], "cluster" = "利用调拨空隙挪走赃物，把盖章纸卖掉", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "你获得大笔赃款，纸上的官印让更多非法命令开始以王室名义流转。", "effects" = [{ "faction_trust" = { "faction-mi9" = -10 }, "stats" = { "现金" = 7200, "失控负荷" = 9, "沉溺" = 7, "人性" = -2 }, "heat" = 16 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 70 }
+failure = { "text" = "挪用留下了签名，接货时你被包围，伤口与证据一起送到长官桌前。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8, "沉溺" = 5 }, "faction_trust" = { "faction-mi9" = -5 }, "heat" = 24 }] }
+risk = "盖章纸上的编号都登记在册"
+
+[[events]]
+id = "evt-factions-mi9-duty"
+title = "西区交来的重任"
+text = "长官请你承担更深的王室差遣，隔壁的资料保管员也备着仲裁人与律师起步的兑换目录。"
+category = "关系"
+locations = ["backlund"]
+condition = { "faction" = "faction-mi9", "faction_rank_min" = 1, "flags_none" = ["势务：mi9：敌对"] }
+weight = 18
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "带便衣截获一场魔女教派的秘密交易"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "带便衣截获一场魔女教派的秘密交易", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 6 }
+requires = { "faction" = "faction-mi9", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_none" = ["势务：mi9：履职2"] }
+success = { "text" = "你们带回活口与证物，长官认可你统领小组的能力。", "effects" = [{ "contribution" = { "faction-mi9" = 30 }, "faction_trust" = { "faction-mi9" = 10 }, "stats" = { "现金" = 1200 }, "credentials" = ["履职：mi9：关系等级二"], "set_flags" = ["势务：mi9：履职2"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "交易变成伏击，你受伤撤回，同行便衣遭到追杀。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-mi9" = -5 } }] }
+risk = "交易地点周围的镜面都被人擦得锃亮"
+
+[[events.choices]]
+text = "以圣者身份协调地区非凡案件与王室机密"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以圣者身份协调地区非凡案件与王室机密", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 15 }
+requires = { "faction" = "faction-mi9", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_none" = ["势务：mi9：履职3"], "sequence_at_most" = 4 }
+success = { "text" = "你在各队之间接住被割裂的线索，军情九处让你承担地区事务。", "effects" = [{ "contribution" = { "faction-mi9" = 100 }, "faction_trust" = { "faction-mi9" = 10 }, "stats" = { "现金" = 4800 }, "credentials" = ["履职：mi9：关系等级三"], "set_flags" = ["势务：mi9：履职3"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 85 }
+failure = { "text" = "机密落入对手手里，你亲自接应时遭受重创。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 12 }, "faction_trust" = { "faction-mi9" = -5 } }] }
+risk = "几起案件的线索被人刻意割断"
+
+[[events.choices]]
+text = "以天使身份参与跨地区王室行动与高位谈判"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以天使身份参与跨地区王室行动与高位谈判", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 25 }
+requires = { "faction" = "faction-mi9", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_none" = ["势务：mi9：履职4"], "sequence_at_most" = 2 }
+success = { "text" = "你保全了数处秘密行动，得以和核心经手者协商实际高位资源。", "effects" = [{ "contribution" = { "faction-mi9" = 300 }, "faction_trust" = { "faction-mi9" = 10 }, "stats" = { "现金" = 12000 }, "credentials" = ["履职：mi9：关系等级四"], "set_flags" = ["势务：mi9：履职4"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 105 }
+failure = { "text" = "高位对手击破你的安排，你带着创伤回到西区，等待的是严厉追问。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 20 }, "faction_trust" = { "faction-mi9" = -5 } }] }
+risk = "对手手里也握着王室才有的授权"
+
+[[events.choices]]
+text = "向保管员询问仲裁人与律师的资料和材料"
+facts = [{ "tags" = ["协商"], "cluster" = "向保管员询问仲裁人与律师的资料和材料", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "保管员打开锁柜，将仲裁人与律师的资料并排放好。配方、主材和后续训练的经手人，都列在他的册子里。", "effects" = [{ "knowledge" = { "justiciar-9" = "已知", "black-emperor-9" = "已知" }, "clues" = ["保管员打开锁柜，将仲裁人与律师的资料并排放好。配方、主材和后续训练的经手人，都列在他的册子里。"], "stats" = { "疲劳" = 3 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-mi9-betrayal"
+title = "镜中人的百镑"
+text = "魔女教派中间人出百镑购买军情九处证人的住址。她把钱放到镜边，说只要一句话，今后的追查便与你无关。"
+category = "关系"
+locations = ["backlund"]
+condition = { "faction" = "faction-mi9", "faction_rank_min" = 1, "flags_none" = ["势务：mi9：敌对"], "faction_trust_min" = 20 }
+weight = 18
+cooldown_days = 90
+max_times = 0
+
+[[events.choices]]
+text = "交出证人与接应人的地址"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "交出证人与接应人的地址", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "钱到了手，证人遇袭，军情九处按知情范围开始追索你。", "effects" = [{ "faction_trust" = { "faction-mi9" = -40, "faction-demoness" = 10 }, "heat" = 30, "set_flags" = ["势务：mi9：敌对"], "stats" = { "现金" = 24000, "失控负荷" = 10, "沉溺" = 8, "人性" = -5 } }] }
+risk = "中间人把钱放在镜边，说今后的追查与你无关；证人就住在那个地址"
+
+[[events.choices]]
+text = "约她来取真地址，让便衣提前埋伏"
+facts = [{ "tags" = ["布置陷阱", "保守秘密"], "cluster" = "约她来取真地址，让便衣提前埋伏", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "中间人在镜边露出退路，便衣截下了教派新的联络线索。", "effects" = [{ "contribution" = { "faction-mi9" = 30 }, "faction_trust" = { "faction-mi9" = 10 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 65 }
+failure = { "text" = "她识破包围，你在镜面袭击中受伤，便衣也被迫撤回。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-mi9" = -5 }, "heat" = 15 }] }
+risk = "镜子里的她比镜外的她多眨了一次眼"
+
+[[events.choices]]
+text = "出售早已撤空的证人住处"
+facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "出售早已撤空的证人住处", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你得了订金，教派扑空，却让自己被两套调查同时关注。", "effects" = [{ "stats" = { "现金" = 7200, "失控负荷" = 5 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 70 }
+failure = { "text" = "她从旧住客查到撤离时间，将收钱的证据送到西区。", "effects" = [{ "faction_trust" = { "faction-mi9" = -40, "faction-demoness" = -20 }, "heat" = 30, "set_flags" = ["势务：mi9：敌对"], "stats" = { "生命" = -20, "失控负荷" = 10 } }] }
+risk = "她说她们能从旧住客那里问出一切"
+
+[[events]]
+id = "evt-factions-mi9-departure"
+title = "归还密封信袋"
+text = "你已离开军情九处的任职，便衣请你到西区交回借物并说明尚未交割的证据。老同僚的礼貌里藏着审查。"
+category = "关系"
+locations = ["backlund"]
+condition = { "flags_all" = ["势务：mi9：已核验"], "flags_none" = ["势务：mi9：离开善后"], "none_of" = [{ "faction" = "faction-mi9", "faction_rank_min" = 1 }] }
+weight = 55
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "接受最后的询问，交清经手证物"
+facts = [{ "tags" = ["履约", "协商"], "cluster" = "接受最后的询问，交清经手证物", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "便衣接过信袋，未完差遣移交给下一人，你离开西区的门。", "effects" = [{ "set_flags" = ["势务：mi9：离开善后"], "clear_flags" = ["势务：mi9：已引荐", "势务：mi9：已核验"], "faction_trust" = { "faction-mi9" = -5 } }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+failure = { "text" = "证物缺口指向你，便衣制止离去时将你击伤，追查继续。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 3 }, "set_flags" = ["势务：mi9：敌对"], "heat" = 5 }] }
+risk = "老同僚笑得很客气，手边却摊着证物清单"
+
+[[events.choices]]
+text = "错过约见，更换住处躲开同僚"
+facts = [{ "tags" = ["伪装", "违约"], "cluster" = "错过约见，更换住处躲开同僚", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你带着翻墙伤躲到陌生街区，军情九处把失联视作重大疑点。", "effects" = [{ "set_flags" = ["势务：mi9：离开善后", "势务：mi9：敌对"], "clear_flags" = ["势务：mi9：已引荐", "势务：mi9：已核验"], "stats" = { "生命" = -12 }, "heat" = 15, "faction_trust" = { "faction-mi9" = -20 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "搬家车被便衣截住，你重伤逃走，王室机构开始继续追索。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 10 }, "set_flags" = ["势务：mi9：敌对"], "heat" = 20 }] }
+risk = "你的新住处附近多了一个卖报的少年"
+
+[[events]]
+id = "evt-factions-mi9-pursuit"
+title = "西区的便衣换了人"
+text = "你认识的便衣已经退出，新的追索者带着封存器具守住街口。证人被害与私售情报都有了指向你的材料。"
+category = "危险"
+locations = ["backlund"]
+condition = { "flags_all" = ["势务：mi9：敌对"] }
+weight = 70
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "接受拘押看守，交清买主与赃款线索"
+facts = [{ "tags" = ["协商", "执行规则"], "cluster" = "接受拘押看守，交清买主与赃款线索", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 2400 }
+success = { "text" = "你在严厉问询后提供有效证据，赔付与合作使这轮追索暂止。", "effects" = [{ "clear_flags" = ["势务：mi9：敌对"], "faction_trust" = { "faction-mi9" = 10 }, "heat" = -10, "stats" = { "疲劳" = 20, "生命" = -8 } }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 50 }
+failure = { "text" = "材料中的矛盾拆穿你，便衣将你击伤，案件更加严重。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 12 }, "heat" = 15 }] }
+risk = "新来的便衣毫无通融的意思，封存器具就摆在街口"
+
+[[events.choices]]
+text = "借人群与后门带伤摆脱近处便衣"
+facts = [{ "tags" = ["伪装", "探索"], "cluster" = "借人群与后门带伤摆脱近处便衣", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你付出伤口与灵性脱身，西区的档案里仍留着你的名字。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10 }, "heat" = 8 }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "后门正有便衣等候，你重伤逃回，退路又少一条。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 15 }, "heat" = 20 }] }
+risk = "后门外的人群里有人一直没动"
+
+[[events.choices]]
+text = "迎战封存器具与便衣，强行突破"
+facts = [{ "tags" = ["狩猎", "承受痛苦"], "cluster" = "迎战封存器具与便衣，强行突破", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 15 }
+success = { "text" = "你以重创打退当前追索队，王室机构转而扩大官方追捕。", "effects" = [{ "clear_flags" = ["势务：mi9：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 90 }
+failure = { "text" = "封存器具的影响让你失去最后的行动，致命反击结束了生命。", "effects" = [{ "death" = "封存器具的影响让你失去最后的行动，致命反击结束了生命。" }] }
+risk = "追索队带着封存器具，背后是王室的授权；输了便死在街口"
+lethal = true
+
+[[events]]
+id = "evt-factions-mi9-protection"
+title = "便衣守着的房间"
+text = "西区长官让便衣把你带到临时房间。追查你的人仍在街头，王室机构愿先保住仍有用的办事者。"
+category = "危险"
+locations = ["backlund"]
+condition = { "faction" = "faction-mi9", "faction_rank_min" = 1, "flags_none" = ["势务：mi9：敌对"], "faction_trust_min" = 40, "none_of" = [{ "heat_max" = 24 }] }
+weight = 45
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "承担食宿与看护开销，留在便衣保护下"
+facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "承担食宿与看护开销，留在便衣保护下", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "伤口被处理，紧绷的精神稍稍松开，街头搜寻暂时落空。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = -5 }, "heat" = -5 }] }
+risk = ""
+
+[[events.choices]]
+text = "与便衣反查魔女教派的盯梢"
+facts = [{ "tags" = ["守护", "布置陷阱"], "cluster" = "与便衣反查魔女教派的盯梢", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你们发现对方的接应，长官认可这次保密与反查。", "effects" = [{ "contribution" = { "faction-mi9" = 30 }, "faction_trust" = { "faction-mi9" = 10 }, "stats" = { "现金" = 720, "灵性" = -8 } }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "教派追踪者突然袭来，你带伤撤回，保护住处也暴露。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-mi9" = -5 }, "heat" = 10 }] }
+risk = "盯梢者总站在能照到房间窗户的镜面旁"
+
+[[events]]
+id = "evt-factions-mi9-double-identity"
+title = "镜边的西区信封"
+text = "便衣认出了你参加教派会面的身影，教派联系人也看到西区送来的密封信。两份差遣开始要求你交出对方。"
+category = "危险"
+locations = []
+condition = { "faction" = "faction-mi9", "faction_rank_min" = 1, "any_of" = [{ "faction" = "faction-demoness", "faction_rank_min" = 1 }], "flags_none" = ["势务：mi9：敌对", "势务：demoness：敌对"] }
+weight = 80
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "向军情九处提供教派接应地点"
+facts = [{ "tags" = ["保守秘密", "揭露"], "cluster" = "向军情九处提供教派接应地点", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 5 }
+success = { "text" = "西区接受可核实的线索，教派的镜中追猎却由此指向你。", "effects" = [{ "faction_trust" = { "faction-mi9" = 10, "faction-demoness" = -40 }, "set_flags" = ["势务：demoness：敌对"], "heat" = 20 }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "接应地点已换，便衣怀疑你拖延，袭击与怀疑一同逼来。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 10 }, "faction_trust" = { "faction-mi9" = -20, "faction-demoness" = -20 }, "heat" = 25, "set_flags" = ["势务：mi9：敌对", "势务：demoness：敌对"] }] }
+risk = "教派最近频繁更换接应地点"
+
+[[events.choices]]
+text = "准备两套假行程，维持双面差遣"
+facts = [{ "tags" = ["欺骗", "伪装"], "cluster" = "准备两套假行程，维持双面差遣", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 240 }
+success = { "text" = "你用钱与谎言拖过这次询问，下一次接头仍会检验伪装。", "effects" = [{ "stats" = { "失控负荷" = 8 }, "heat" = 10 }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 75 }
+failure = { "text" = "来客在同一面镜前碰上，两个身份同时败露，你负伤逃离。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 15 }, "set_flags" = ["势务：mi9：敌对", "势务：demoness：敌对"], "faction_trust" = { "faction-mi9" = -40, "faction-demoness" = -40 }, "heat" = 30 }] }
+risk = "两边都有人在核对你每晚的去向"
+
+[[events]]
+id = "evt-factions-mi9-infiltrate-demoness"
+title = "镜子里的招募"
+text = "上级把一份档案推到你面前：西区有一个魔女教派的据点，需要有人以信徒身份进去。档案最后一页写着，前一个去的人没有回来。"
+category = "关系"
+locations = ["backlund"]
+condition = { "faction" = "faction-mi9", "faction_rank_min" = 1, "none_of" = [{ "faction" = "faction-demoness", "faction_rank_min" = 1 }], "flags_none" = ["势务：mi9：敌对", "势务：demoness：敌对"] }
+weight = 12
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "以信徒的身份接近魔女教派，打入据点"
+facts = [{ "tags" = ["伪装", "欺骗"], "cluster" = "以信徒的身份接近魔女教派，打入据点", "scale" = "个人", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "魔女教派接纳了你，你在镜前立下誓约；军情九处的联络暗号只记在你自己的脑子里。", "effects" = [{ "join_faction" = "faction-demoness", "faction_trust" = { "faction-demoness" = 20 }, "set_flags" = ["秘密成员：demoness"], "stats" = { "失控负荷" = 20 } }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 75 }
+failure = { "text" = "入会仪式上，镜中的倒影比你先做出了动作。你在混乱中逃出据点，镜面碎片划开了手臂，对方已经记住了你的脸。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 30 }, "faction_trust" = { "faction-mi9" = -15, "faction-demoness" = -20 }, "heat" = 20 }] }
+risk = "档案照片上的镜子里，好像有人回头看了你一眼"
+
+[[events.choices]]
+text = "以缺乏经验为由，请求换人执行"
+facts = [{ "tags" = ["揭露"], "cluster" = "以缺乏经验为由，请求换人执行", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "上级把任务交给了别人，档案里多了一行对你的评价；教派那边从未知道你的名字。", "effects" = [{ "faction_trust" = { "faction-mi9" = 8, "faction-demoness" = -20 } }] }
+
+[[events.choices]]
+text = "拖延回复，让档案在桌上放凉"
+facts = []
+success = { "text" = "档案被收回，任务转给了更急于立功的人。", "effects" = [] }

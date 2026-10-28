@@ -1,0 +1,478 @@
+# 势力事件：人物与场景采用不具名处境；组织、地点、信仰与传承以 world/factions.toml 为准。
+# 依据：.audit/audit_report_world.md 第1节，design/08、09、11、13；本文不增加具名人物、封印物或固定总部。
+# 配方 knowledge 的“已知”表示找到渠道；现有目录按组织兑换交付。缺少目录的序列九渠道补为危险委托的实物报酬。
+# 实物报酬先结算本次危险委托贡献30，再即时扣配方贡献10或主材贡献30，避免先消费过往贡献造成不足额兑付。
+# 序列九主材差额12480便士，等于当前黑市价62400的20%；不发放旧共享辅材，也不抄写范围外配方中的用量。
+# 履职凭据与 configs/default.toml 的 duty_credential_format 及 world/factions.toml 的 rank_titles 一致。
+# 入会后的身份、正式晋升、资源兑换与退出分别使用现有组织操作；departure 是退出操作之后的善后，非退出效果。
+# 背叛使用既有敌对旗标关闭本文件的合作事件；受追索者可交涉、负伤脱身或冒致命风险反击。
+# 原著未载：各一般人物的个案、临时住处、考验形式和具体内部任命；这里描述当次行动，不设固定编制或专属物品。
+# 原著未载：各势力完整高阶库存；本文件提供行动和实际目录入口，不承诺空缺库存。
+# 时代依据：神战及战神陨落见第一部第1268—1269章；年表索引 https://lordofthemysteries.fandom.com/wiki/Timeline 记1351年秋。
+# 原著未载：神战与家族诅咒解除的确切月日；1352-01-01是战后已知状态的年界，1353-01-01是1352年事件完成后的年界，均非断言发生日。
+# 亚伯拉罕诅咒见第一部第1294、1353章；仅在1351年底前写仍受诅咒，1352年只抽取无诅咒前提的家族事务，1353年后写已解除。
+# 战神教会普通守卫事务不声称巴德海尔仍在位；1352年起增加战后处境，教会的战后完整编制原著未载。
+# 烈阳组常规任务放在特里尔；科尔杜1358-04-09毁灭后的状态另写灾后调查。
+# 愚者教会与研究会在1352年相关发展完成后的1353-01-01开放；研究会确切成立月日原著未载，见第二部第48章。
+# 愚人节按已确认聚会日期1357-04-01开放，洛基创建与天尊信仰依世界审核索引；外部接触不发放研究会或派系成员身份。
+# 原著未载：塔罗会任意玩家的入会资格；移除旧纸角伏笔，不改变塔罗会的原著席位和聚会。
+
+[[events]]
+id = "evt-factions-moses-intro"
+title = "阿瓦隆的闭眼讲课"
+text = "苦修士闭着眼讲述知识，停顿时却说出了你心中刚生出的疑问。他邀请你听完下一段，承诺让求知者接触摩斯苦修会保存的传承。"
+category = "关系"
+locations = ["avalon"]
+condition = { "none_of" = [{ "faction" = "faction-moses", "faction_rank_min" = 1 }, { "faction" = "faction-element-dawn", "faction_rank_min" = 1 }], "flags_none" = ["势务：moses：敌对", "势务：moses：已引荐"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "追问引文出处，检查他的讲述"
+facts = [{ "tags" = ["调查"], "cluster" = "追问引文出处，检查他的讲述", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你的问题触到真正的书目，苦修士允你进入下一次考察。", "effects" = [{ "faction_trust" = { "faction-moses" = 10 }, "contribution" = { "faction-moses" = 10 }, "set_flags" = ["势务：moses：已引荐"] }] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+failure = { "text" = "旁听者忽然发狂，撞翻你后夺门而出。", "effects" = [{ "stats" = { "生命" = -4 }, "heat" = 8 }] }
+risk = "旁听者里有人眼神发直，手指不停抽动"
+
+[[events.choices]]
+text = "付出抄本费用，承受一段闭眼讲解"
+facts = [{ "tags" = ["协商"], "cluster" = "付出抄本费用，承受一段闭眼讲解", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "讲解结束后你仍记得大半内容，苦修士愿意引你入门。", "effects" = [{ "faction_trust" = { "faction-moses" = 10 }, "contribution" = { "faction-moses" = 10 }, "set_flags" = ["势务：moses：已引荐"] }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 45 }
+failure = { "text" = "知识像尖针一样挤入脑袋，你在无人的街上听见继续讲课的声音。", "effects" = [{ "stats" = { "失控负荷" = 6 }, "pollution" = { "隐匿贤者" = 2 }, "heat" = 6 }] }
+risk = "苦修士每讲一句，你的太阳穴就跳一下"
+
+[[events.choices]]
+text = "堵住耳朵走出屋子，放弃今夜的课程"
+facts = [{ "tags" = ["保守秘密"], "cluster" = "堵住耳朵走出屋子，放弃今夜的课程", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你撑到海风吹散幻听，苦修士收回了留给你的空位。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-moses" = -2 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-moses-verify"
+title = "翻开的禁文"
+text = "入门的苦修士将禁文推到你面前。摩斯苦修会保存的知识与隐匿贤者的灌输纠缠在一起，窗外的北海风声渐渐变成句子。"
+category = "关系"
+locations = ["avalon"]
+condition = { "flags_all" = ["势务：moses：已引荐"], "flags_none" = ["势务：moses：敌对"], "none_of" = [{ "faction" = "faction-moses", "faction_rank_min" = 1 }, { "faction" = "faction-element-dawn", "faction_rank_min" = 1 }] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "翻开禁文，在灌输中辨认已学过的知识"
+facts = [{ "tags" = ["窥秘", "承受痛苦"], "cluster" = "翻开禁文，在灌输中辨认已学过的知识", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "你撑着读完，苦修士接纳你，窥秘人与通识者的资料有了求取渠道。", "effects" = [{ "join_faction" = "faction-moses", "faction_trust" = { "faction-moses" = 20 }, "contribution" = { "faction-moses" = 10 }, "set_flags" = ["势务：moses：已核验"], "knowledge" = { "hermit-9" = "已知", "paragon-9" = "已知" }, "heat" = 12, "stats" = { "失控负荷" = 5 }, "pollution" = { "隐匿贤者" = 2 }, "clear_flags" = ["势务：moses：离开善后"] }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 45 }
+failure = { "text" = "知识越过理解直接涌入，你咬破手背仍停不下复述。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 5 }, "faction_trust" = { "faction-moses" = -5 }, "pollution" = { "隐匿贤者" = 3 }, "clear_flags" = ["势务：moses：已引荐"] }] }
+risk = "禁文的字句不用读就自己钻进脑子"
+
+[[events.choices]]
+text = "备好蒙眼与遮光用具，护送发作的同门"
+facts = [{ "tags" = ["谋划", "守护"], "cluster" = "备好蒙眼与遮光用具，护送发作的同门", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 240 }
+success = { "text" = "你把同门送到能照料他的地方，组织认可你的应变，愿意传授入门知识。", "effects" = [{ "join_faction" = "faction-moses", "faction_trust" = { "faction-moses" = 20 }, "contribution" = { "faction-moses" = 10 }, "set_flags" = ["势务：moses：已核验"], "knowledge" = { "hermit-9" = "已知", "paragon-9" = "已知" }, "heat" = 12, "stats" = { "失控负荷" = 5 }, "pollution" = { "隐匿贤者" = 2 }, "clear_flags" = ["势务：moses：离开善后"] }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 55 }
+failure = { "text" = "同门突然睁眼，你在混乱中撞伤，陌生图像仍映在视野里。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 3 }, "faction_trust" = { "faction-moses" = -5 }, "pollution" = { "隐匿贤者" = 3 }, "clear_flags" = ["势务：moses：已引荐"] }] }
+risk = "同门的眼皮在颤，像有什么要从里面睁开"
+
+[[events.choices]]
+text = "合上书，退还这次求学的资格"
+facts = [{ "tags" = ["克制欲望"], "cluster" = "合上书，退还这次求学的资格", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你走出房门后吐了很久，那些允诺的知识仍令人心痒。", "effects" = [{ "clear_flags" = ["势务：moses：已引荐"], "stats" = { "疲劳" = 6 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-moses-commission-1"
+title = "水印下的正文"
+text = "受潮抄本的水印盖住几行字，白纸一受热便发出叹息。苦修士要你查明抄本来源，藏在水印下的正文却像在诱你读完。"
+category = "机遇"
+locations = ["avalon"]
+condition = { "faction" = "faction-moses", "faction_rank_min" = 1, "flags_none" = ["势务：moses：敌对"] }
+weight = 18
+cooldown_days = 10
+max_times = 0
+
+[[events.choices]]
+text = "查纸张与装订，找到抄写者"
+facts = [{ "tags" = ["鉴定", "调查"], "cluster" = "查纸张与装订，找到抄写者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 24 }
+success = { "text" = "你追出污染抄本的流转，苦修会收回了同源的散本。", "effects" = [{ "contribution" = { "faction-moses" = 10 }, "faction_trust" = { "faction-moses" = 5 }, "stats" = { "现金" = 240 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 35 }
+failure = { "text" = "抄写者惊惧动手，破碎的灯罩划伤你。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2 }, "faction_trust" = { "faction-moses" = -5 } }] }
+risk = "抄写者的手边放着沉重的铜灯"
+
+[[events.choices]]
+text = "烘干纸页，读出水印遮住的正文"
+facts = [{ "tags" = ["窥秘", "研究"], "cluster" = "烘干纸页，读出水印遮住的正文", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "你解开了与旧抄本相关的线索，也在耳中留下隐匿贤者的低语。", "effects" = [{ "contribution" = { "faction-moses" = 30 }, "faction_trust" = { "faction-moses" = 10 }, "stats" = { "现金" = 720, "失控负荷" = 6 }, "pollution" = { "隐匿贤者" = 3 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 50 }
+failure = { "text" = "叹息变成成串知识，你眼前发黑，身体控制开始松动。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-moses" = -5 }, "pollution" = { "隐匿贤者" = 3 } }] }
+risk = "水印下的字一受热就开始轻轻叹息，催你读下去"
+
+[[events.choices]]
+text = "把未读懂的正文卖给急于求知的人"
+facts = [{ "tags" = ["传授", "欺骗"], "cluster" = "把未读懂的正文卖给急于求知的人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "买家为禁文付出高价，你看着他如饥似渴地展开纸页。", "effects" = [{ "faction_trust" = { "faction-moses" = -10 }, "stats" = { "现金" = 480, "失控负荷" = 6, "沉溺" = 4, "人性" = -2 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 30 }
+failure = { "text" = "买家当场发作，狂乱的复述牵动你的思绪，争斗留下血迹。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2, "沉溺" = 5 }, "faction_trust" = { "faction-moses" = -5 }, "heat" = 15 }] }
+risk = "买家的眼里只有求知的饥渴"
+
+[[events]]
+id = "evt-factions-moses-commission-2"
+title = "讲到一半的秘术"
+text = "学生们围着一份残缺讲义等待授课。讲师忽然开始反复念一个音节，黑板上的字却在你回头时多出一行。"
+category = "机遇"
+locations = ["avalon"]
+condition = { "faction" = "faction-moses", "faction_rank_min" = 1, "flags_none" = ["势务：moses：敌对"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "暂停讲解，追查新字与旧讲义的联系"
+facts = [{ "tags" = ["调查", "安抚"], "cluster" = "暂停讲解，追查新字与旧讲义的联系", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 48 }
+success = { "text" = "你找出让讲师发作的段落，带学生离开后，他终于停下复述。", "effects" = [{ "contribution" = { "faction-moses" = 30 }, "faction_trust" = { "faction-moses" = 5 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 45 }
+failure = { "text" = "学生争抢讲义，你在混乱中被撞伤，耳里多了同样的音节。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-moses" = -5 } }] }
+risk = "学生们开始跟着讲师一起念那个音节"
+
+[[events.choices]]
+text = "接近黑板，理解灌输正在指向的知识"
+facts = [{ "tags" = ["窥秘", "研究"], "cluster" = "接近黑板，理解灌输正在指向的知识", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+success = { "text" = "你辨出了残篇之间的联系，苦修会收下这次冒险所得。", "effects" = [{ "contribution" = { "faction-moses" = 30 }, "faction_trust" = { "faction-moses" = 10 }, "stats" = { "现金" = 1440, "灵性" = -6, "失控负荷" = 6 }, "pollution" = { "隐匿贤者" = 3 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "每理解一行，脑中就挤入更多字，你倒地时仍在伸手书写。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-moses" = -5 }, "pollution" = { "隐匿贤者" = 3 } }] }
+risk = "黑板上的新字每多一行，你的头就更痛"
+
+[[events.choices]]
+text = "把半懂的秘术当成完整课程，收取重金"
+facts = [{ "tags" = ["欺骗", "传授"], "cluster" = "把半懂的秘术当成完整课程，收取重金", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "学生付清了钱，第一次照着练习便有人抽搐，你已经把报酬收进衣内。", "effects" = [{ "faction_trust" = { "faction-moses" = -10 }, "stats" = { "现金" = 1440, "失控负荷" = 7, "沉溺" = 5, "人性" = -2 }, "heat" = 12 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 40 }
+failure = { "text" = "发作的学生扑向讲台，你受伤倒地，半懂的知识也在你脑内失去次序。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4, "沉溺" = 5 }, "faction_trust" = { "faction-moses" = -5 }, "heat" = 18 }] }
+risk = "学生们急着要完整的秘术，没人问是否安全"
+
+[[events]]
+id = "evt-factions-moses-commission-3"
+title = "闭眼的搬书人"
+text = "搬书的同门一直闭眼，箱子却像知道路一样拖着他走。苦修会让你接回这批书，远处有人在呼喊要素黎明的暗号。"
+category = "危险"
+locations = ["avalon"]
+condition = { "faction" = "faction-moses", "faction_rank_min" = 1, "flags_none" = ["势务：moses：敌对"] }
+weight = 18
+cooldown_days = 35
+max_times = 0
+
+[[events.choices]]
+text = "用绳索牵住同门，循预定路线撤回"
+facts = [{ "tags" = ["守护", "履约"], "cluster" = "用绳索牵住同门，循预定路线撤回", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 72 }
+success = { "text" = "你们在对手接近前带回箱子，同门睁眼时已经回到安全的灯下。", "effects" = [{ "contribution" = { "faction-moses" = 30 }, "faction_trust" = { "faction-moses" = 5 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "同门忽然挣断绳索，你被拖倒，箱角撞裂肩骨。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-moses" = -5 } }] }
+risk = "箱子拖人的力道越来越大，绳子在打滑"
+
+[[events.choices]]
+text = "睁眼查阅箱内书页，找出引导者"
+facts = [{ "tags" = ["窥秘", "探索"], "cluster" = "睁眼查阅箱内书页，找出引导者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 9 }
+success = { "text" = "你发现牵引方向藏在受染书页里，移开它便截住了异动。", "effects" = [{ "contribution" = { "faction-moses" = 30 }, "faction_trust" = { "faction-moses" = 10 }, "stats" = { "现金" = 2400, "灵性" = -9, "失控负荷" = 6 }, "pollution" = { "隐匿贤者" = 3 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "灌输像潮水扑来，你跪在书箱前呕血，久久忘了自己是谁。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 12 }, "faction_trust" = { "faction-moses" = -5 }, "pollution" = { "隐匿贤者" = 3 } }] }
+risk = "箱里的书页隔着木板也在低语"
+
+[[events.choices]]
+text = "把书箱卖给要素黎明的接头人"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "把书箱卖给要素黎明的接头人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "对方买下整箱资料，摩斯苦修会很快从缺失书目认出了你的背叛。", "effects" = [{ "faction_trust" = { "faction-moses" = -10 }, "stats" = { "现金" = 2400, "失控负荷" = 8, "沉溺" = 6, "人性" = -2 }, "heat" = 14 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 55 }
+failure = { "text" = "交割处爆发冲突，你夹在两派之间受伤，双方都看清了你的脸。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6, "沉溺" = 5 }, "faction_trust" = { "faction-moses" = -5 }, "heat" = 21 }] }
+risk = "要素黎明的人就在附近，苦修会的人也在"
+
+[[events]]
+id = "evt-factions-moses-commission-4"
+title = "回收与焚毁"
+text = "一批受染抄本流向各处求知者，要素黎明也在截查。苦修会命你带队收回，接头人却说将它们全部烧掉最省事。"
+category = "危险"
+locations = ["avalon"]
+condition = { "faction" = "faction-moses", "faction_rank_min" = 1, "flags_none" = ["势务：moses：敌对"] }
+weight = 18
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "分队取回抄本，护送仍能清醒的读者"
+facts = [{ "tags" = ["指挥", "调查"], "cluster" = "分队取回抄本，护送仍能清醒的读者", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "cash" = 96 }
+requires = { "sequence_at_most" = 6 }
+success = { "text" = "抄本与读者被带回阿瓦隆的住处，你保住了组织需要的知识。", "effects" = [{ "contribution" = { "faction-moses" = 100 }, "faction_trust" = { "faction-moses" = 5 }, "stats" = { "现金" = 3600 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "你漏掉一个抄写点，新的发作者拖住队伍，你在搜寻中受伤。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-moses" = -5 } }] }
+risk = "几处抄写点的灯彻夜不熄"
+
+[[events.choices]]
+text = "带走最危险的原本，追索污染根源"
+facts = [{ "tags" = ["窥秘", "研究"], "cluster" = "带走最危险的原本，追索污染根源", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 12 }
+success = { "text" = "你找出各份抄本的共同源头，原本终于离开公开流通。", "effects" = [{ "contribution" = { "faction-moses" = 100 }, "faction_trust" = { "faction-moses" = 10 }, "stats" = { "现金" = 7200, "灵性" = -12, "失控负荷" = 6 }, "pollution" = { "隐匿贤者" = 3 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
+failure = { "text" = "原本的知识压碎了思绪，你边流血边重复早已听不懂的句子。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 16 }, "faction_trust" = { "faction-moses" = -5 }, "pollution" = { "隐匿贤者" = 3 } }] }
+risk = "原本的封皮摸上去像在发热跳动"
+
+[[events.choices]]
+text = "烧掉上交本，私藏原本向敌对者索价"
+facts = [{ "tags" = ["窃取", "欺骗"], "cluster" = "烧掉上交本，私藏原本向敌对者索价", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "焚毁掩盖了缺页，私藏换来重金，直到两派都追问那份原本。", "effects" = [{ "faction_trust" = { "faction-moses" = -10 }, "stats" = { "现金" = 7200, "失控负荷" = 9, "沉溺" = 7, "人性" = -2 }, "heat" = 16 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 70 }
+failure = { "text" = "火焰让书页里的低语一齐爆发，你带着烧伤与污染逃出。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8, "沉溺" = 5 }, "faction_trust" = { "faction-moses" = -5 }, "heat" = 24 }] }
+risk = "火光会惊动书页里的东西，两派都在找这份原本"
+
+[[events]]
+id = "evt-factions-moses-duty"
+title = "知识潮水前的人"
+text = "苦修会把更多抄本与求知者交给你照管。闭眼的保管者也能为你查找隐者与完美者的兑换目录。"
+category = "关系"
+locations = ["avalon"]
+condition = { "faction" = "faction-moses", "faction_rank_min" = 1, "flags_none" = ["势务：moses：敌对"] }
+weight = 18
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "带同门收回一次灌输后散落的抄本"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "带同门收回一次灌输后散落的抄本", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 6 }
+requires = { "faction" = "faction-moses", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_none" = ["势务：moses：履职2"] }
+success = { "text" = "你收拢书页与发作者，苦修会认可你在知识潮水中的组织能力。", "effects" = [{ "contribution" = { "faction-moses" = 30 }, "faction_trust" = { "faction-moses" = 10 }, "stats" = { "现金" = 1200 }, "credentials" = ["履职：moses：关系等级二"], "set_flags" = ["势务：moses：履职2"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "发作者同时睁眼，涌来的知识让你倒地流血。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-moses" = -5 } }] }
+risk = "散落的抄本附近有人已经睁着眼说梦话"
+
+[[events.choices]]
+text = "以圣者身份主持地区抄本回收与对要素黎明的争夺"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以圣者身份主持地区抄本回收与对要素黎明的争夺", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 15 }
+requires = { "faction" = "faction-moses", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_none" = ["势务：moses：履职3"], "sequence_at_most" = 4 }
+success = { "text" = "你保住了苦修会看重的原稿，受信任程度足以参与地区事务。", "effects" = [{ "contribution" = { "faction-moses" = 100 }, "faction_trust" = { "faction-moses" = 10 }, "stats" = { "现金" = 4800 }, "credentials" = ["履职：moses：关系等级三"], "set_flags" = ["势务：moses：履职3"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 85 }
+failure = { "text" = "要素黎明截断运输，原稿的污染又反扑，你负伤败退。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 12 }, "faction_trust" = { "faction-moses" = -5 } }] }
+risk = "要素黎明的人在运输路线上出现过"
+
+[[events.choices]]
+text = "以天使身份协调跨地区的高危知识争夺"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以天使身份协调跨地区的高危知识争夺", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 25 }
+requires = { "faction" = "faction-moses", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_none" = ["势务：moses：履职4"], "sequence_at_most" = 2 }
+success = { "text" = "你让各处求知者接回断裂传承，组织愿与你讨论更高位的资源。", "effects" = [{ "contribution" = { "faction-moses" = 300 }, "faction_trust" = { "faction-moses" = 10 }, "stats" = { "现金" = 12000 }, "credentials" = ["履职：moses：关系等级四"], "set_flags" = ["势务：moses：履职4"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 105 }
+failure = { "text" = "高位灌输越过准备直入脑海，你靠最后的清醒带着创伤退走。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 20 }, "faction_trust" = { "faction-moses" = -5 } }] }
+risk = "高位灌输的余波让附近的海鸟都不再落地"
+
+[[events.choices]]
+text = "向保管者询问窥秘人与通识者的资源"
+facts = [{ "tags" = ["协商"], "cluster" = "向保管者询问窥秘人与通识者的资源", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "苦修士取出窥秘人的资料，又指着转个不停的机括说，懂得处置这件异常的人还可以求取通识者的传承。", "effects" = [{ "knowledge" = { "hermit-9" = "已知", "paragon-9" = "已知" }, "clues" = ["苦修士取出窥秘人的资料，又指着转个不停的机括说，懂得处置这件异常的人还可以求取通识者的传承。"], "stats" = { "疲劳" = 3 } }], "next_event" = "evt-factions-moses-supply-paragon" }
+risk = ""
+
+[[events]]
+id = "evt-factions-moses-betrayal"
+title = "翡翠城的买书人"
+text = "要素黎明的人以五十镑和格斗学者的配方，换取苦修会受染原稿的存放处。读过原稿的人都知道灌输的痛苦，也知道组织怎样追索带走知识的人。"
+category = "关系"
+locations = ["avalon"]
+condition = { "faction" = "faction-moses", "faction_rank_min" = 1, "flags_none" = ["势务：moses：敌对"], "faction_trust_min" = 20 }
+weight = 18
+cooldown_days = 90
+max_times = 0
+
+[[events.choices]]
+text = "交出原稿位置，换取格斗学者配方与钱款"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "交出原稿位置，换取格斗学者配方与钱款", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "买主交出经过核验的格斗学者配方和现钱，随后带人截走原稿。苦修会沿你碰过的书页开始追查。", "effects" = [{ "faction_trust" = { "faction-moses" = -40, "faction-element-dawn" = 10 }, "heat" = 30, "set_flags" = ["势务：moses：敌对"], "stats" = { "现金" = 12000, "失控负荷" = 10, "沉溺" = 8, "人性" = -5 }, "knowledge" = { "hermit-8" = "已验证" } }] }
+risk = "对方的配方核过真伪，代价是那些读过原稿的同门"
+
+[[events.choices]]
+text = "借原稿为饵，引买主暴露接应者"
+facts = [{ "tags" = ["布置陷阱", "保守秘密"], "cluster" = "借原稿为饵，引买主暴露接应者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "苦修会截住对方的联络，你保住原稿并获得赏赐。", "effects" = [{ "contribution" = { "faction-moses" = 30 }, "faction_trust" = { "faction-moses" = 10 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 65 }
+failure = { "text" = "买主抢先破局，非凡冲击让你带伤退走。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-moses" = -5 }, "heat" = 15 }] }
+risk = "买主的接应者藏在码头的仓库里"
+
+[[events.choices]]
+text = "出售一处空书库的地址"
+facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "出售一处空书库的地址", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "订金到手，对方在空书库等待，灌输的低语却让你难以安眠。", "effects" = [{ "stats" = { "现金" = 7200, "失控负荷" = 5 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 70 }
+failure = { "text" = "要素黎明发现旧址已空，将你的交易交给苦修会施压。", "effects" = [{ "faction_trust" = { "faction-moses" = -40, "faction-element-dawn" = -20 }, "heat" = 30, "set_flags" = ["势务：moses：敌对"], "stats" = { "生命" = -20, "失控负荷" = 10 } }] }
+risk = "要素黎明的人说他们会先去看一眼书库"
+
+[[events]]
+id = "evt-factions-moses-departure"
+title = "离开仍在讲课的屋子"
+text = "退出苦修会后，你已不再上课，灌输却仍会在闭眼时开始。昔日同门要你交还抄本，并说明与要素黎明的来往。"
+category = "关系"
+locations = ["avalon"]
+condition = { "flags_all" = ["势务：moses：已核验"], "flags_none" = ["势务：moses：离开善后"], "none_of" = [{ "faction" = "faction-moses", "faction_rank_min" = 1 }] }
+weight = 55
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "付钱找护送，交还抄本后改换生活"
+facts = [{ "tags" = ["伪装", "谋划"], "cluster" = "付钱找护送，交还抄本后改换生活", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 1200 }
+success = { "text" = "你在护送下走出旧住处，代价是耗尽精力与财物；这次离去暂未招来追杀。", "effects" = [{ "set_flags" = ["势务：moses：离开善后"], "clear_flags" = ["势务：moses：已引荐", "势务：moses：已核验"], "faction_trust" = { "faction-moses" = -5 } }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 65 }
+failure = { "text" = "交接暴露你留过副本，知识与袭击一同压来，苦修会开始追索。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 10 }, "set_flags" = ["势务：moses：敌对"], "heat" = 15 }] }
+risk = "同门说起你的副本时，语气平静得可怕"
+
+[[events.choices]]
+text = "抛弃旧抄本，从夜航码头逃走"
+facts = [{ "tags" = ["伪装", "违约"], "cluster" = "抛弃旧抄本，从夜航码头逃走", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "登船时你负了伤，苦修会从失踪与焚纸的痕迹认定你带走秘密。", "effects" = [{ "set_flags" = ["势务：moses：离开善后", "势务：moses：敌对"], "clear_flags" = ["势务：moses：已引荐", "势务：moses：已核验"], "stats" = { "生命" = -12 }, "heat" = 15, "faction_trust" = { "faction-moses" = -20 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "码头已有同门等着，灌输使你踉跄受重伤，逃亡仍得继续。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 10 }, "set_flags" = ["势务：moses：敌对"], "heat" = 20 }] }
+risk = "夜航码头上站着几个闭眼的人"
+
+[[events]]
+id = "evt-factions-moses-pursuit"
+title = "知识替他们认出了你"
+text = "你闭眼时总听见同一句讲解，睁眼后发现旧同门就在街口。苦修会沿你接触过的抄本追来，要你交代卖给要素黎明的东西。"
+category = "危险"
+locations = ["avalon"]
+condition = { "flags_all" = ["势务：moses：敌对"] }
+weight = 70
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "请要素黎明接应，交出苦修会追索的线索"
+facts = [{ "tags" = ["协商", "揭露"], "cluster" = "请要素黎明接应，交出苦修会追索的线索", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 2400 }
+success = { "text" = "你以钱与知识换得保护，直接追来的同门被逼退，当前追索停下。", "effects" = [{ "clear_flags" = ["势务：moses：敌对"], "faction_trust" = { "faction-moses" = -10, "faction-element-dawn" = 5 }, "heat" = -10, "stats" = { "疲劳" = 20, "生命" = -8 } }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 70 }
+failure = { "text" = "接应位置泄露，灌输与攻击让你倒地受伤，低语更加尖锐。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 12 }, "heat" = 15 }] }
+risk = "要素黎明的接应人回信很慢"
+
+[[events.choices]]
+text = "蒙住眼辨认熟悉街道，带伤离开"
+facts = [{ "tags" = ["伪装", "探索"], "cluster" = "蒙住眼辨认熟悉街道，带伤离开", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你跌伤肩背仍甩掉近处同门，知识的余音却没有散去。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10 }, "heat" = 8 }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "街道已被对方摸清，你在伏击中重伤，脑内仍继续讲课。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 15 }, "heat" = 20 }] }
+risk = "熟悉的街道上，有人闭着眼却始终朝向你"
+
+[[events.choices]]
+text = "迎着灌输反攻，拼命打散追索者"
+facts = [{ "tags" = ["狩猎", "承受痛苦"], "cluster" = "迎着灌输反攻，拼命打散追索者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 15 }
+success = { "text" = "你重创击退同门，当前跟踪被切断，街头冲突也引来官方调查。", "effects" = [{ "clear_flags" = ["势务：moses：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 90 }
+failure = { "text" = "强行灌入的知识击碎自我，身体在力量反噬中崩溃，生命就此结束。", "effects" = [{ "death" = "强行灌入的知识击碎自我，身体在力量反噬中崩溃，生命就此结束。" }] }
+risk = "同门引来的灌输像潮水压在你的意识上；输了自我会碎在知识里"
+lethal = true
+
+[[events]]
+id = "evt-factions-moses-protection"
+title = "闭眼之后的守候"
+text = "苦修会给你留了一处避开追踪的住处，同门愿照看伤口。窗外的搜寻暂时受阻，屋里的讲解也放低了声音。"
+category = "危险"
+locations = ["avalon"]
+condition = { "faction" = "faction-moses", "faction_rank_min" = 1, "flags_none" = ["势务：moses：敌对"], "faction_trust_min" = 40, "none_of" = [{ "heat_max" = 24 }] }
+weight = 45
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "支付休养费用，在同门看护下闭眼休息"
+facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "支付休养费用，在同门看护下闭眼休息", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "伤口得到清理，疲惫的精神获得片刻喘息，近处追踪失去落点。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = -5 }, "heat" = -5 }] }
+risk = ""
+
+[[events.choices]]
+text = "与同门反查要素黎明的窥探"
+facts = [{ "tags" = ["守护", "布置陷阱"], "cluster" = "与同门反查要素黎明的窥探", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你们找出对方的接头，保住这次藏书与人员的庇护。", "effects" = [{ "contribution" = { "faction-moses" = 30 }, "faction_trust" = { "faction-moses" = 10 }, "stats" = { "现金" = 720, "灵性" = -8 } }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "对方识破试探，你受伤返回，藏身之处也被找到了。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-moses" = -5 }, "heat" = 10 }] }
+risk = "窥探者身上有翡翠城的香料气味"
+
+[[events]]
+id = "evt-factions-moses-supply-paragon"
+title = "旋转不停的机括"
+text = "苦修士从一处失火房屋收回几件器具，其中一枚机括在没有动力时仍不断转动。看过结构的人开始不眠不休地画图。会里要你拆开外壳查清污染，并以通识者的传承抵酬。"
+category = "危险"
+locations = ["avalon"]
+condition = { "faction" = "faction-moses", "faction_rank_min" = 1, "flags_none" = ["势务：moses：敌对"] }
+weight = 18
+cooldown_days = 45
+max_times = 0
+
+[[events.choices]]
+text = "隔着遮布分析结构，换取通识者配方"
+facts = [{ "tags" = ["调查"], "cluster" = "隔着遮布分析结构，换取通识者配方", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+requires = {  }
+success = { "text" = "你指出齿轮相扣处的异常，苦修士将污染部件分开封存，随后传授完整的通识者配方。", "effects" = [{ "contribution" = { "faction-moses" = 30 } }, { "contribution" = { "faction-moses" = -10 } }, { "knowledge" = { "paragon-9" = "已验证" } }] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "结构图在脑中越铺越大，你的手指像齿轮一样痉挛，甚至想用刀修改自己的骨节。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 8 }, "faction_trust" = { "faction-moses" = -5 }, "pollution" = { "隐匿贤者知识灌输" = 3 } }] }
+risk = "看过机括的人都在不停画图，手指磨出了血"
+
+[[events.choices]]
+text = "封闭机括并运回保管处，补款领取通识者主材"
+facts = [{ "tags" = ["守护", "履约"], "cluster" = "封闭机括并运回保管处，补款领取通识者主材", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 12480, "spirituality" = 4 }
+requires = {  }
+success = { "text" = "器具在途中磨破了包装，你用备用布重新裹紧。补款交清后，保管者交出通识者主材。", "effects" = [{ "contribution" = { "faction-moses" = 30 } }, { "contribution" = { "faction-moses" = -30 } }, { "add_items" = { "paragon-9-main" = 1 } }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "包装突然裂开，转动声钻进耳内，令你撞破了头。保管者把预付的钱用于追回散落的器具。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 8 }, "faction_trust" = { "faction-moses" = -5 }, "pollution" = { "隐匿贤者知识灌输" = 3 }, "heat" = 8 }] }
+risk = "机括在包装里转得越来越快"
+
+[[events.choices]]
+text = "记录转动规律引导师父拆解，领取报酬"
+facts = [{ "tags" = ["调查", "履约"], "cluster" = "记录转动规律引导师父拆解，领取报酬", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = {  }
+requires = {  }
+success = { "text" = "你将手绘的结构图交给拆解者，争取到足够的时间闭合容器，也领到了应得的现钱。", "effects" = [{ "contribution" = { "faction-moses" = 30 }, "faction_trust" = { "faction-moses" = 5 }, "stats" = { "现金" = 1440 } }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 60 }
+failure = { "text" = "你画错的一道齿纹让拆解者触发异常，反噬扭伤了你的关节；负责善后的人取走了酬金。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-moses" = -5 }, "pollution" = { "隐匿贤者知识灌输" = 3 } }] }
+risk = "拆解者的手已经开始跟着机括的节奏抖动"
+
+[[events]]
+id = "evt-factions-moses-infiltrate-element-dawn"
+title = "翡翠城的回信"
+text = "一封没有署名的信邀请你去特里尔见一位要素黎明的联络人。信里说，苦修会的誓言束缚不住真正追求知识的人，他们愿意与你交换。"
+category = "关系"
+locations = ["trier"]
+condition = { "faction" = "faction-moses", "faction_rank_min" = 1, "none_of" = [{ "faction" = "faction-element-dawn", "faction_rank_min" = 1 }], "flags_none" = ["势务：moses：敌对", "势务：element-dawn：敌对"] }
+weight = 12
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "赴约，以交换知识为名加入要素黎明"
+facts = [{ "tags" = ["伪装", "欺骗"], "cluster" = "赴约，以交换知识为名加入要素黎明", "scale" = "个人", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "联络人接受了你，你得到一份要素黎明的入会凭记；苦修会的誓言仍在你心里压着。", "effects" = [{ "join_faction" = "faction-element-dawn", "faction_trust" = { "faction-element-dawn" = 20 }, "set_flags" = ["秘密成员：element-dawn"], "stats" = { "失控负荷" = 20 } }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 72 }
+failure = { "text" = "联络人用一个只有苦修会成员才懂的暗语试探你，你下意识回应了。会面不欢而散，两边都开始留意你的去向。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 30 }, "faction_trust" = { "faction-moses" = -15, "faction-element-dawn" = -20 }, "heat" = 20 }] }
+risk = "信纸边缘有一道细小的仪式符号，正对着你的名字"
+
+[[events.choices]]
+text = "把信交给苦修会的上级"
+facts = [{ "tags" = ["揭露"], "cluster" = "把信交给苦修会的上级", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "上级称赞你的坦白，要素黎明那边很快知道是谁交出了信。", "effects" = [{ "faction_trust" = { "faction-moses" = 8, "faction-element-dawn" = -20 } }] }
+
+[[events.choices]]
+text = "烧掉信，不去赴约"
+facts = []
+success = { "text" = "信化成了灰，再没有第二封送来。", "effects" = [] }

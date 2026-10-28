@@ -1,0 +1,408 @@
+# 势力事件：人物与场景采用不具名处境；组织、地点、信仰与传承以 world/factions.toml 为准。
+# 依据：.audit/audit_report_world.md 第1节，design/08、09、11、13；本文不增加具名人物、封印物或固定总部。
+# 配方 knowledge 的“已知”表示找到渠道；现有目录按组织兑换交付。缺少目录的序列九渠道补为危险委托的实物报酬。
+# 实物报酬先结算本次危险委托贡献30，再即时扣配方贡献10或主材贡献30，避免先消费过往贡献造成不足额兑付。
+# 序列九主材差额12480便士，等于当前黑市价62400的20%；不发放旧共享辅材，也不抄写范围外配方中的用量。
+# 履职凭据与 configs/default.toml 的 duty_credential_format 及 world/factions.toml 的 rank_titles 一致。
+# 入会后的身份、正式晋升、资源兑换与退出分别使用现有组织操作；departure 是退出操作之后的善后，非退出效果。
+# 背叛使用既有敌对旗标关闭本文件的合作事件；受追索者可交涉、负伤脱身或冒致命风险反击。
+# 原著未载：各一般人物的个案、临时住处、考验形式和具体内部任命；这里描述当次行动，不设固定编制或专属物品。
+# 原著未载：各势力完整高阶库存；本文件提供行动和实际目录入口，不承诺空缺库存。
+# 时代依据：神战及战神陨落见第一部第1268—1269章；年表索引 https://lordofthemysteries.fandom.com/wiki/Timeline 记1351年秋。
+# 原著未载：神战与家族诅咒解除的确切月日；1352-01-01是战后已知状态的年界，1353-01-01是1352年事件完成后的年界，均非断言发生日。
+# 亚伯拉罕诅咒见第一部第1294、1353章；仅在1351年底前写仍受诅咒，1352年只抽取无诅咒前提的家族事务，1353年后写已解除。
+# 战神教会普通守卫事务不声称巴德海尔仍在位；1352年起增加战后处境，教会的战后完整编制原著未载。
+# 烈阳组常规任务放在特里尔；科尔杜1358-04-09毁灭后的状态另写灾后调查。
+# 愚者教会与研究会在1352年相关发展完成后的1353-01-01开放；研究会确切成立月日原著未载，见第二部第48章。
+# 愚人节按已确认聚会日期1357-04-01开放，洛基创建与天尊信仰依世界审核索引；外部接触不发放研究会或派系成员身份。
+# 原著未载：塔罗会任意玩家的入会资格；移除旧纸角伏笔，不改变塔罗会的原著席位和聚会。
+
+[[events]]
+id = "evt-factions-storms-intro"
+title = "潮水送来的证物"
+text = "港口执事拦住了刚下船的你：昨夜的海难里有人看见船底长出手臂。代罚者正在收集目击者，你鞋里的海砂还没有干。"
+category = "关系"
+locations = ["pritz-harbor", "bayam", "damir"]
+condition = { "none_of" = [{ "faction" = "faction-storms", "faction_rank_min" = 1 }, { "faction" = "faction-aurora", "faction_rank_min" = 1 }, { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }, { "faction" = "faction-truth-school", "faction_rank_min" = 1 }, { "faction" = "faction-dreamseekers", "faction_rank_min" = 1 }, { "faction" = "faction-sinners", "faction_rank_min" = 1 }, { "faction" = "faction-divine-descent-school", "faction_rank_min" = 1 }, { "faction" = "faction-night-strolling-society", "faction_rank_min" = 1 }, { "faction" = "faction-rose-primordial-moon", "faction_rank_min" = 1 }, { "faction" = "faction-celestial-sect", "faction_rank_min" = 1 }, { "faction" = "faction-bliss-society", "faction_rank_min" = 1 }, { "faction" = "faction-entrants", "faction_rank_min" = 1 }, { "faction" = "faction-sickness-church", "faction_rank_min" = 1 }, { "faction" = "faction-all-extinction-society", "faction_rank_min" = 1 }, { "faction" = "faction-hostel", "faction_rank_min" = 1 }, { "faction" = "faction-delicious-school", "faction_rank_min" = 1 }, { "faction" = "faction-blood-sanctify", "faction_rank_min" = 1 }, { "faction" = "faction-nois-family", "faction_rank_min" = 1 }, { "faction" = "faction-andrerad-family", "faction_rank_min" = 1 }, { "faction" = "faction-beria-family", "faction_rank_min" = 1 }], "flags_none" = ["势务：storms：敌对", "势务：storms：已引荐"], "heat_max" = 24 }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "带执事去看受损船底"
+facts = [{ "tags" = ["调查"], "cluster" = "带执事去看受损船底", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你找到了新鲜抓痕，执事把你带到代罚者面前。", "effects" = [{ "faction_trust" = { "faction-storms" = 10 }, "contribution" = { "faction-storms" = 10 }, "set_flags" = ["势务：storms：已引荐"] }] }
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 40 }
+failure = { "text" = "船底残片割破手掌，你未能在涨潮前找到痕迹。", "effects" = [{ "stats" = { "生命" = -4 }, "heat" = 0 }] }
+risk = "船底裂口边缘锋利，潮水正在回涨"
+
+[[events.choices]]
+text = "租小艇陪执事检查外侧船壳"
+facts = [{ "tags" = ["协商"], "cluster" = "租小艇陪执事检查外侧船壳", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "小艇绕过暗礁，你指出破洞从内向外翻起，换来一次试航机会。", "effects" = [{ "faction_trust" = { "faction-storms" = 10 }, "contribution" = { "faction-storms" = 10 }, "set_flags" = ["势务：storms：已引荐"] }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 45 }
+failure = { "text" = "浪声盖住询问，恐惧让你忘了那一夜最关键的片段。", "effects" = [{ "stats" = { "失控负荷" = 6 } }] }
+risk = "一想起那一夜，浪声就在耳中放大"
+
+[[events.choices]]
+text = "挤上离港的货车，放下海难的事"
+facts = [{ "tags" = ["保守秘密"], "cluster" = "挤上离港的货车，放下海难的事", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你离开了堤岸，执事把寻找水手的差事交给别人。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-storms" = -2 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-storms-verify"
+title = "风里宣下的誓言"
+text = "代罚者的巡艇即将出港，一名水手却被缆绳拖进了水里。执事朝你扔来绳头；接受这份职责，往后海上的法度便有你的一份。"
+category = "关系"
+locations = ["pritz-harbor", "bayam", "damir"]
+condition = { "flags_all" = ["势务：storms：已引荐"], "flags_none" = ["势务：storms：敌对"], "none_of" = [{ "faction" = "faction-storms", "faction_rank_min" = 1 }, { "faction" = "faction-aurora", "faction_rank_min" = 1 }, { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }, { "faction" = "faction-truth-school", "faction_rank_min" = 1 }, { "faction" = "faction-dreamseekers", "faction_rank_min" = 1 }, { "faction" = "faction-sinners", "faction_rank_min" = 1 }, { "faction" = "faction-divine-descent-school", "faction_rank_min" = 1 }, { "faction" = "faction-night-strolling-society", "faction_rank_min" = 1 }, { "faction" = "faction-rose-primordial-moon", "faction_rank_min" = 1 }, { "faction" = "faction-celestial-sect", "faction_rank_min" = 1 }, { "faction" = "faction-bliss-society", "faction_rank_min" = 1 }, { "faction" = "faction-entrants", "faction_rank_min" = 1 }, { "faction" = "faction-sickness-church", "faction_rank_min" = 1 }, { "faction" = "faction-all-extinction-society", "faction_rank_min" = 1 }, { "faction" = "faction-hostel", "faction_rank_min" = 1 }, { "faction" = "faction-delicious-school", "faction_rank_min" = 1 }, { "faction" = "faction-blood-sanctify", "faction_rank_min" = 1 }, { "faction" = "faction-nois-family", "faction_rank_min" = 1 }, { "faction" = "faction-andrerad-family", "faction_rank_min" = 1 }, { "faction" = "faction-beria-family", "faction_rank_min" = 1 }], "heat_max" = 24 }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "抓牢绳索，跟巡艇救人"
+facts = [{ "tags" = ["救援", "航行"], "cluster" = "抓牢绳索，跟巡艇救人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "水手滚上甲板，你的名字被留在巡艇轮班中，水手魔药的渠道也向你打开。", "effects" = [{ "join_faction" = "faction-storms", "faction_trust" = { "faction-storms" = 20 }, "contribution" = { "faction-storms" = 10 }, "set_flags" = ["势务：storms：已核验"], "knowledge" = { "tyrant-9" = "已知" }, "clear_flags" = ["势务：storms：离开善后"] }] }
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 45 }
+failure = { "text" = "绳索从掌心剥走皮肉，艇上的人把你和伤者一起拖回。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 5 }, "faction_trust" = { "faction-storms" = -5 }, "clear_flags" = ["势务：storms：已引荐"] }] }
+risk = "缆绳绷得发烫，水下有东西在往回拖"
+
+[[events.choices]]
+text = "备好救生带，跃上邻艇包抄落水者"
+facts = [{ "tags" = ["谋划", "守护"], "cluster" = "备好救生带，跃上邻艇包抄落水者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 240 }
+success = { "text" = "你借邻艇挡住浪头，把人推回船舷，代罚者让你留下受训。", "effects" = [{ "join_faction" = "faction-storms", "faction_trust" = { "faction-storms" = 20 }, "contribution" = { "faction-storms" = 10 }, "set_flags" = ["势务：storms：已核验"], "knowledge" = { "tyrant-9" = "已知" }, "clear_flags" = ["势务：storms：离开善后"] }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 55 }
+failure = { "text" = "两艇在风中相撞，你夹在船舷之间，几乎被碾进海里。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 3 }, "faction_trust" = { "faction-storms" = -5 }, "clear_flags" = ["势务：storms：已引荐"] }] }
+risk = "风把两条小艇推得越来越近"
+
+[[events.choices]]
+text = "放开已有人接住的绳头，退回码头"
+facts = [{ "tags" = ["克制欲望"], "cluster" = "放开已有人接住的绳头，退回码头", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "巡艇带着救起的人远去，你错过了随队出海的席位。", "effects" = [{ "clear_flags" = ["势务：storms：已引荐"], "stats" = { "疲劳" = 6 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-storms-commission-1"
+title = "湿透的名牌"
+text = "船长说全员归航，缆绳上却挂着一块死去水手的名牌。那个应当死去的人正在领工资，他的鞋里不断流出海水。"
+category = "机遇"
+locations = ["pritz-harbor", "bayam", "damir"]
+condition = { "faction" = "faction-storms", "faction_rank_min" = 1, "flags_none" = ["势务：storms：敌对"] }
+weight = 18
+cooldown_days = 10
+max_times = 0
+
+[[events.choices]]
+text = "追问船长，逐个核对船员的旧事"
+facts = [{ "tags" = ["调查", "推理"], "cluster" = "追问船长，逐个核对船员的旧事", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 24 }
+success = { "text" = "冒名者答错了共同航行的细节，代罚者赶在他逃向海面前将其拦下。", "effects" = [{ "contribution" = { "faction-storms" = 10 }, "faction_trust" = { "faction-storms" = 5 }, "stats" = { "现金" = 240 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 35 }
+failure = { "text" = "冒名者掀翻舱盖，你跌进底舱撞伤肩膀。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2 }, "faction_trust" = { "faction-storms" = -5 } }] }
+risk = "船员们的手都不自觉地按在舱盖上"
+
+[[events.choices]]
+text = "跟着湿脚印钻进压舱水旁"
+facts = [{ "tags" = ["追踪", "探索"], "cluster" = "跟着湿脚印钻进压舱水旁", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "你在暗处找到被冒名者藏起的伤员，船长无法再替他遮掩。", "effects" = [{ "contribution" = { "faction-storms" = 30 }, "faction_trust" = { "faction-storms" = 10 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 50 }
+failure = { "text" = "黑水扑上脸，溺亡般的幻觉让你险些吸进整口污水。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-storms" = -5 }, "pollution" = {  } }] }
+risk = "压舱水黑得发亮，里面传出吞咽声"
+
+[[events.choices]]
+text = "收下船长封口钱，替冒名者作保"
+facts = [{ "tags" = ["贿赂", "欺骗"], "cluster" = "收下船长封口钱，替冒名者作保", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "船长补足了你的钱袋，获释者留给你的微笑让你不敢背对海面。", "effects" = [{ "faction_trust" = { "faction-storms" = -10 }, "stats" = { "现金" = 480, "失控负荷" = 6, "沉溺" = 4, "人性" = -2 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 30 }
+failure = { "text" = "船员当场揭穿你的保证，争执变成殴打，执事记下了收钱经过。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2, "沉溺" = 5 }, "faction_trust" = { "faction-storms" = -5 }, "heat" = 15 }] }
+risk = "获释者朝你笑时，嘴角淌着海水"
+
+[[events]]
+id = "evt-factions-storms-commission-2"
+title = "归航者不肯转身"
+text = "讨薪的船员背靠墙壁站了一夜。他说风暴里曾有同伴一直呼唤他，声音现在就在码头外。船主愿出重金让这件事安静结束。"
+category = "机遇"
+locations = ["pritz-harbor", "bayam", "damir"]
+condition = { "faction" = "faction-storms", "faction_rank_min" = 1, "flags_none" = ["势务：storms：敌对"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "陪他逐船寻找失踪者，带回遗体"
+facts = [{ "tags" = ["收殓", "调查"], "cluster" = "陪他逐船寻找失踪者，带回遗体", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 48 }
+success = { "text" = "你们在废舱找到失踪者，船员终于敢转身看向清晨的海。", "effects" = [{ "contribution" = { "faction-storms" = 30 }, "faction_trust" = { "faction-storms" = 5 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 45 }
+failure = { "text" = "舱内腐败气息让你昏厥，醒来时额头撞在冰冷的铁梯上。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-storms" = -5 } }] }
+risk = "废舱门缝里飘出甜腻的腐臭"
+
+[[events.choices]]
+text = "留在岸边听完风暴里的见闻"
+facts = [{ "tags" = ["窥秘", "安抚"], "cluster" = "留在岸边听完风暴里的见闻", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+success = { "text" = "你辨出叙述中反复出现的航线，代罚者据此封锁了危险水域。", "effects" = [{ "contribution" = { "faction-storms" = 30 }, "faction_trust" = { "faction-storms" = 10 }, "stats" = { "现金" = 1440, "灵性" = -6 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "他重复海上听到的声音，你也开始在寂静里听见呼唤。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-storms" = -5 }, "pollution" = { "海上呓语" = 3 } }] }
+risk = "他转述的呼唤里，有一声在叫你的名字"
+
+[[events.choices]]
+text = "威胁船主出双份封口钱，毁掉航海记录"
+facts = [{ "tags" = ["威慑", "违约"], "cluster" = "威胁船主出双份封口钱，毁掉航海记录", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "欠薪与封口费一并到手，船员却从此失去追查同伴的证据。", "effects" = [{ "faction_trust" = { "faction-storms" = -10 }, "stats" = { "现金" = 1440, "失控负荷" = 7, "沉溺" = 5, "人性" = -2 }, "heat" = 12 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 40 }
+failure = { "text" = "船主雇的打手将你堵在船梯，巡逻队也听到了勒索。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4, "沉溺" = 5 }, "faction_trust" = { "faction-storms" = -5 }, "heat" = 18 }] }
+risk = "船主身后跟着两个指节缠布的帮手"
+
+[[events]]
+id = "evt-factions-storms-commission-3"
+title = "雨中的救生索"
+text = "风暴把渔船压向礁石，水下有粗大的影子追着落水者。代罚者的攻击掀起白浪，你手里的救生索正一寸寸绷紧。"
+category = "危险"
+locations = ["pritz-harbor", "bayam", "damir"]
+condition = { "faction" = "faction-storms", "faction_rank_min" = 1, "flags_none" = ["势务：storms：敌对"] }
+weight = 18
+cooldown_days = 35
+max_times = 0
+
+[[events.choices]]
+text = "用艇身挡住浪头，把落水者拖回"
+facts = [{ "tags" = ["航行", "救援"], "cluster" = "用艇身挡住浪头，把落水者拖回", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 72 }
+success = { "text" = "艇板被撞裂，你仍把最后一个孩子拖上了甲板。", "effects" = [{ "contribution" = { "faction-storms" = 30 }, "faction_trust" = { "faction-storms" = 5 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "身手", "sub" = "体魄", "difficulty" = 60 }
+failure = { "text" = "艇身侧翻，断桨刺入腿部，你在浪里丢掉了绳头。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-storms" = -5 } }] }
+risk = "艇身吃水太深，浪头一次比一次高"
+
+[[events.choices]]
+text = "跳进海里解开缠住水手的网"
+facts = [{ "tags" = ["救援", "承受痛苦"], "cluster" = "跳进海里解开缠住水手的网", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 9 }
+success = { "text" = "你从影子逼近前割开渔网，水手抱住你的肩膀被拉回船上。", "effects" = [{ "contribution" = { "faction-storms" = 30 }, "faction_trust" = { "faction-storms" = 10 }, "stats" = { "现金" = 2400, "灵性" = -9 } }] }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 75 }
+failure = { "text" = "水下的冲击压碎胸中的气息，你拖着撕裂的腿爬回浮木。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 12 }, "faction_trust" = { "faction-storms" = -5 }, "pollution" = { "海怪残留" = 3 } }] }
+risk = "水下的影子正贴着渔网游近"
+
+[[events.choices]]
+text = "割断救生索，先抢打捞品里的现金"
+facts = [{ "tags" = ["窃取", "违约"], "cluster" = "割断救生索，先抢打捞品里的现金", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你保住了打捞箱，箱里的钱足够换一条小船，船上的空位却再也填不满。", "effects" = [{ "faction_trust" = { "faction-storms" = -10 }, "stats" = { "现金" = 2400, "失控负荷" = 8, "沉溺" = 6, "人性" = -2 }, "heat" = 14 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 55 }
+failure = { "text" = "水手看见你割绳，搏斗把你们一起卷入海里，岸上有人记住了你的脸。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6, "沉溺" = 5 }, "faction_trust" = { "faction-storms" = -5 }, "heat" = 21 }] }
+risk = "水手的视线始终没离开你手里的刀"
+
+[[events]]
+id = "evt-factions-storms-commission-4"
+title = "多出来的一声汽笛"
+text = "避风港已关闭入口，雾里仍有船鸣笛。瞭望手数出船上所有人都朝同一方向站着。代罚者将登船艇交给你，风暴正在港外聚集。"
+category = "危险"
+locations = ["pritz-harbor", "bayam", "damir"]
+condition = { "faction" = "faction-storms", "faction_rank_min" = 1, "flags_none" = ["势务：storms：敌对"] }
+weight = 18
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "带队截住来船，逐舱搜索操纵者"
+facts = [{ "tags" = ["指挥", "调查"], "cluster" = "带队截住来船，逐舱搜索操纵者", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "cash" = 96 }
+requires = { "sequence_at_most" = 6 }
+success = { "text" = "你们截住暗中控制船员的非凡者，航道在黎明前恢复通行。", "effects" = [{ "contribution" = { "faction-storms" = 100 }, "faction_trust" = { "faction-storms" = 5 }, "stats" = { "现金" = 3600 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "第一排船员突然扑来，登船队伤亡惨重，你从破舷跌回小艇。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-storms" = -5 } }] }
+risk = "来船甲板上的人同时转头看向登船艇"
+
+[[events.choices]]
+text = "抢上驾驶台，在靠岸前使船转向"
+facts = [{ "tags" = ["航行", "守护"], "cluster" = "抢上驾驶台，在靠岸前使船转向", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 12 }
+success = { "text" = "你忍住舵轮传来的刺痛，将船拖离居民密集的岸线。", "effects" = [{ "contribution" = { "faction-storms" = 100 }, "faction_trust" = { "faction-storms" = 10 }, "stats" = { "现金" = 7200, "灵性" = -12 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
+failure = { "text" = "汽笛直接在你头骨里响起，舵轮撕开掌心，船仍撞向防波堤。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 16 }, "faction_trust" = { "faction-storms" = -5 }, "pollution" = { "幽灵船侵扰" = 3 } }] }
+risk = "汽笛每响一次，舵轮就冒出一层寒霜"
+
+[[events.choices]]
+text = "放来船撞进货区，趁乱捞走值钱货箱"
+facts = [{ "tags" = ["播撒灾祸", "窃取"], "cluster" = "放来船撞进货区，趁乱捞走值钱货箱", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "货箱足够换来一大笔现钱，失火的码头和追捕令也都记在你名下。", "effects" = [{ "faction_trust" = { "faction-storms" = -10 }, "stats" = { "现金" = 7200, "失控负荷" = 9, "沉溺" = 7, "人性" = -2 }, "heat" = 16 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 70 }
+failure = { "text" = "船员从货箱间一齐抬头，你被拖进倒塌的舱口，赃款散落一地。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8, "沉溺" = 5 }, "faction_trust" = { "faction-storms" = -5 }, "heat" = 24 }] }
+risk = "货区灯火通明，船员们齐刷刷抬着头"
+
+[[events]]
+id = "evt-factions-storms-duty"
+title = "驶向更远的海面"
+text = "代罚者的指挥者询问你愿承担哪一段海域。港口库房正在开门，水手魔药的资料与材料申请也可在那里递交。"
+category = "关系"
+locations = ["pritz-harbor", "bayam", "damir"]
+condition = { "faction" = "faction-storms", "faction_rank_min" = 1, "flags_none" = ["势务：storms：敌对"] }
+weight = 18
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "带领巡艇查扣非法非凡货物"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "带领巡艇查扣非法非凡货物", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 6 }
+requires = { "faction" = "faction-storms", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_none" = ["势务：storms：履职2"] }
+success = { "text" = "你掌稳登船时机，巡艇带着赃物与活口归港，队员愿听你的口令。", "effects" = [{ "contribution" = { "faction-storms" = 30 }, "faction_trust" = { "faction-storms" = 10 }, "stats" = { "现金" = 1200 }, "credentials" = ["履职：storms：关系等级二"], "set_flags" = ["势务：storms：履职2"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "目标船突然反击，你落进海里，队员被迫冒险救你。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-storms" = -5 } }] }
+risk = "目标船的舷窗后有枪口反光"
+
+[[events.choices]]
+text = "以圣者身份统领一片海域的风暴救援"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以圣者身份统领一片海域的风暴救援", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 15 }
+requires = { "faction" = "faction-storms", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_none" = ["势务：storms：履职3"], "sequence_at_most" = 4 }
+success = { "text" = "你率队冲开危险海面，让数艘船得到接应，教会认可你的统领能力。", "effects" = [{ "contribution" = { "faction-storms" = 100 }, "faction_trust" = { "faction-storms" = 10 }, "stats" = { "现金" = 4800 }, "credentials" = ["履职：storms：关系等级三"], "set_flags" = ["势务：storms：履职3"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 85 }
+failure = { "text" = "风暴与敌袭同时压来，你负伤指挥撤退，仍有船没能归港。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 12 }, "faction_trust" = { "faction-storms" = -5 } }] }
+risk = "海面颜色发暗，风暴边缘还有不明船影"
+
+[[events.choices]]
+text = "以天使身份主持跨海域的非凡围剿"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以天使身份主持跨海域的非凡围剿", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 25 }
+requires = { "faction" = "faction-storms", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_none" = ["势务：storms：履职4"], "sequence_at_most" = 2 }
+success = { "text" = "你将海上各队联成合击，拔除了威胁航道的核心，对方的首领也失去退路。", "effects" = [{ "contribution" = { "faction-storms" = 300 }, "faction_trust" = { "faction-storms" = 10 }, "stats" = { "现金" = 12000 }, "credentials" = ["履职：storms：关系等级四"], "set_flags" = ["势务：storms：履职4"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 105 }
+failure = { "text" = "围剿遭到高位反击，你的防护被撕开，海面留下大片鲜血。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 20 }, "faction_trust" = { "faction-storms" = -5 } }] }
+risk = "对方首领身边的海浪逆着风向翻涌"
+
+[[events.choices]]
+text = "向港口执事询问水手资料与材料"
+facts = [{ "tags" = ["协商"], "cluster" = "向港口执事询问水手资料与材料", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "码头执事打开锁柜，指着水手的资料和一排封存容器说，你在海上挣来的功劳可以用在这里。", "effects" = [{ "knowledge" = { "tyrant-9" = "已知" }, "clues" = ["码头执事打开锁柜，指着水手的资料和一排封存容器说，你在海上挣来的功劳可以用在这里。"], "stats" = { "疲劳" = 3 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-storms-betrayal"
+title = "巡艇的空当"
+text = "极光会的掮客出百镑购买代罚者巡艇的空当。他准备让一船仪式用品穿港，你知道哪一夜会有人遇害。"
+category = "关系"
+locations = ["pritz-harbor", "bayam", "damir"]
+condition = { "faction" = "faction-storms", "faction_rank_min" = 1, "flags_none" = ["势务：storms：敌对"], "faction_trust_min" = 20 }
+weight = 18
+cooldown_days = 90
+max_times = 0
+
+[[events.choices]]
+text = "卖出真实巡航时刻"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "卖出真实巡航时刻", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "船在空当驶入，百镑进了钱袋，代罚者很快从你的值勤找到了缺口。", "effects" = [{ "faction_trust" = { "faction-storms" = -40, "faction-aurora" = 10 }, "heat" = 30, "set_flags" = ["势务：storms：敌对"], "stats" = { "现金" = 24000, "失控负荷" = 10, "沉溺" = 8, "人性" = -5 } }] }
+risk = "掮客说过，钱货两清之后便再不相识"
+
+[[events.choices]]
+text = "引买主登上伪装的巡艇"
+facts = [{ "tags" = ["布置陷阱", "保守秘密"], "cluster" = "引买主登上伪装的巡艇", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "掮客在船离岸后看见代罚者，走私计划随之暴露。", "effects" = [{ "contribution" = { "faction-storms" = 30 }, "faction_trust" = { "faction-storms" = 10 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 65 }
+failure = { "text" = "对方先开枪，你带伤落水，巡艇险些被夺。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-storms" = -5 }, "heat" = 15 }] }
+risk = "掮客的手下在码头各处都安排了眼睛"
+
+[[events.choices]]
+text = "谎报空当，收钱后让来船白等"
+facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "谎报空当，收钱后让来船白等", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你赚到订金，来船被你拖在外海，船主开始打听你的住处。", "effects" = [{ "stats" = { "现金" = 7200, "失控负荷" = 5 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 70 }
+failure = { "text" = "真实巡艇被对方监视，谎言揭破后，双方都认定你参与了走私。", "effects" = [{ "faction_trust" = { "faction-storms" = -40, "faction-aurora" = -20 }, "heat" = 30, "set_flags" = ["势务：storms：敌对"], "stats" = { "生命" = -20, "失控负荷" = 10 } }] }
+risk = "掮客说他会亲自盯着那一夜的巡艇"
+
+[[events]]
+id = "evt-factions-storms-departure"
+title = "卸下巡艇号牌"
+text = "你已经离开代罚者的组织身份，执事要你回港交还号牌并解释最后一段航程。熟悉的巡艇停在海雾里。"
+category = "关系"
+locations = ["pritz-harbor", "bayam", "damir"]
+condition = { "flags_all" = ["势务：storms：已核验"], "flags_none" = ["势务：storms：离开善后"], "none_of" = [{ "faction" = "faction-storms", "faction_rank_min" = 1 }] }
+weight = 55
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "向执事交清海上差遣与借物"
+facts = [{ "tags" = ["履约", "协商"], "cluster" = "向执事交清海上差遣与借物", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "号牌被收回，执事放你离港，码头的日常重新向你展开。", "effects" = [{ "set_flags" = ["势务：storms：离开善后"], "clear_flags" = ["势务：storms：已引荐", "势务：storms：已核验"], "faction_trust" = { "faction-storms" = -5 } }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+failure = { "text" = "旧案中出现你的名字，冲突让你受伤，巡艇开始追查你的行踪。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 3 }, "set_flags" = ["势务：storms：敌对"], "heat" = 5 }] }
+risk = "执事翻开的旧案卷里夹着你的值勤记录"
+
+[[events.choices]]
+text = "搭便船绕开港口询问"
+facts = [{ "tags" = ["伪装", "违约"], "cluster" = "搭便船绕开港口询问", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你在登船时擦伤腿，船却驶出了港湾，执事把你列入待追索者。", "effects" = [{ "set_flags" = ["势务：storms：离开善后", "势务：storms：敌对"], "clear_flags" = ["势务：storms：已引荐", "势务：storms：已核验"], "stats" = { "生命" = -12 }, "heat" = 15, "faction_trust" = { "faction-storms" = -20 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "便船被巡艇截住，你受伤落水，号牌成了留在岸上的证据。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 10 }, "set_flags" = ["势务：storms：敌对"], "heat" = 20 }] }
+risk = "港口今夜有巡艇在外海游弋"
+
+[[events]]
+id = "evt-factions-storms-pursuit"
+title = "雾里停住的巡艇"
+text = "代罚者巡艇靠上你搭乘的船，执法者提着封存器具登板。远处的海面已经起风，他们点名要你留下。"
+category = "危险"
+locations = ["pritz-harbor", "bayam", "damir"]
+condition = { "flags_all" = ["势务：storms：敌对"] }
+weight = 70
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "放下武器，交代走私与泄密的经过"
+facts = [{ "tags" = ["协商", "执行规则"], "cluster" = "放下武器，交代走私与泄密的经过", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 2400 }
+success = { "text" = "你在船舱里受看守并付出赔偿，提供的线索让这轮追索暂停。", "effects" = [{ "clear_flags" = ["势务：storms：敌对"], "faction_trust" = { "faction-storms" = 10 }, "heat" = -10, "stats" = { "疲劳" = 20, "生命" = -8 } }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 50 }
+failure = { "text" = "证词与航海记录不符，执法者出手将你击伤，案情更重。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 12 }, "heat" = 15 }] }
+risk = "执法者的手按在封存器具上，船舷外浪越来越高"
+
+[[events.choices]]
+text = "跳上接驳艇，带伤穿过浪头"
+facts = [{ "tags" = ["伪装", "探索"], "cluster" = "跳上接驳艇，带伤穿过浪头", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你被船舷划伤仍抢到一段距离，巡艇的汽笛继续跟来。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10 }, "heat" = 8 }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "接驳艇被截住，浪头与重击让你几乎失去意识。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 15 }, "heat" = 20 }] }
+risk = "接驳艇的缆绳已被人解开一半"
+
+[[events.choices]]
+text = "迎战登船者，强行夺出航路"
+facts = [{ "tags" = ["狩猎", "承受痛苦"], "cluster" = "迎战登船者，强行夺出航路", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 15 }
+success = { "text" = "你伤重仍冲出登船队，巡艇暂时退开，追捕的范围却扩大了。", "effects" = [{ "clear_flags" = ["势务：storms：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 90 }
+failure = { "text" = "海上的反击打碎了你的防御，身体沉入冰冷浪下，再没有浮上来。", "effects" = [{ "death" = "海上的反击打碎了你的防御，身体沉入冰冷浪下，再没有浮上来。" }] }
+risk = "登船者都是久经海战的代罚者，风暴正为他们助势；输了便沉入海底"
+lethal = true
+
+[[events]]
+id = "evt-factions-storms-protection"
+title = "巡艇留出的舱位"
+text = "你在港口受到追查，执事答应让你随巡艇避过最危险的一夜，船员正在收起舷梯。"
+category = "危险"
+locations = ["pritz-harbor", "bayam", "damir"]
+condition = { "faction" = "faction-storms", "faction_rank_min" = 1, "flags_none" = ["势务：storms：敌对"], "faction_trust_min" = 40, "none_of" = [{ "heat_max" = 24 }] }
+weight = 45
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "承担船上食宿，留在巡艇受庇护"
+facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "承担船上食宿，留在巡艇受庇护", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "风雨隔在舱外，伤口得以处理，近处的搜寻暂时落空。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = -5 }, "heat" = -5 }] }
+risk = ""
+
+[[events.choices]]
+text = "配合代罚者设局反查跟踪船"
+facts = [{ "tags" = ["守护", "布置陷阱"], "cluster" = "配合代罚者设局反查跟踪船", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "跟踪船被截住，你为巡艇带回了真实的敌情。", "effects" = [{ "contribution" = { "faction-storms" = 30 }, "faction_trust" = { "faction-storms" = 10 }, "stats" = { "现金" = 720, "灵性" = -8 } }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "对方先开火，你负伤回船，港口也听见了交战。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-storms" = -5 }, "heat" = 10 }] }
+risk = "跟踪船熄着灯，吃水深得不像空船"

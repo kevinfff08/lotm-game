@@ -1,0 +1,463 @@
+# 势力事件：人物与场景采用不具名处境；组织、地点、信仰与传承以 world/factions.toml 为准。
+# 依据：.audit/audit_report_world.md 第1节，design/08、09、11、13；本文不增加具名人物、封印物或固定总部。
+# 配方 knowledge 的“已知”表示找到渠道；现有目录按组织兑换交付。缺少目录的序列九渠道补为危险委托的实物报酬。
+# 实物报酬先结算本次危险委托贡献30，再即时扣配方贡献10或主材贡献30，避免先消费过往贡献造成不足额兑付。
+# 序列九主材差额12480便士，等于当前黑市价62400的20%；不发放旧共享辅材，也不抄写范围外配方中的用量。
+# 履职凭据与 configs/default.toml 的 duty_credential_format 及 world/factions.toml 的 rank_titles 一致。
+# 入会后的身份、正式晋升、资源兑换与退出分别使用现有组织操作；departure 是退出操作之后的善后，非退出效果。
+# 背叛使用既有敌对旗标关闭本文件的合作事件；受追索者可交涉、负伤脱身或冒致命风险反击。
+# 原著未载：各一般人物的个案、临时住处、考验形式和具体内部任命；这里描述当次行动，不设固定编制或专属物品。
+# 原著未载：各势力完整高阶库存；本文件提供行动和实际目录入口，不承诺空缺库存。
+# 时代依据：神战及战神陨落见第一部第1268—1269章；年表索引 https://lordofthemysteries.fandom.com/wiki/Timeline 记1351年秋。
+# 原著未载：神战与家族诅咒解除的确切月日；1352-01-01是战后已知状态的年界，1353-01-01是1352年事件完成后的年界，均非断言发生日。
+# 亚伯拉罕诅咒见第一部第1294、1353章；仅在1351年底前写仍受诅咒，1352年只抽取无诅咒前提的家族事务，1353年后写已解除。
+# 战神教会普通守卫事务不声称巴德海尔仍在位；1352年起增加战后处境，教会的战后完整编制原著未载。
+# 烈阳组常规任务放在特里尔；科尔杜1358-04-09毁灭后的状态另写灾后调查。
+# 愚者教会与研究会在1352年相关发展完成后的1353-01-01开放；研究会确切成立月日原著未载，见第二部第48章。
+# 愚人节按已确认聚会日期1357-04-01开放，洛基创建与天尊信仰依世界审核索引；外部接触不发放研究会或派系成员身份。
+# 原著未载：塔罗会任意玩家的入会资格；移除旧纸角伏笔，不改变塔罗会的原著席位和聚会。
+
+[[events]]
+id = "evt-factions-demoness-intro"
+title = "试衣镜后的来客"
+text = "裁缝店打烊后，一位歌女仍留在镜前。她说有人正在追查你接触过的非凡交易，愿给你庇护，代价是先替她查清一个贵族的行程。"
+category = "关系"
+locations = ["trier", "backlund"]
+condition = { "none_of" = [{ "faction" = "faction-demoness", "faction_rank_min" = 1 }, { "faction" = "faction-evernight", "faction_rank_min" = 1 }, { "faction" = "faction-mi9", "faction_rank_min" = 1 }], "flags_none" = ["势务：demoness：敌对", "势务：demoness：已引荐"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "查访贵族的车夫，带回可核实的行程"
+facts = [{ "tags" = ["调查"], "cluster" = "查访贵族的车夫，带回可核实的行程", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "歌女从暗门出来，承认自己与魔女教派有关，邀你再谈。", "effects" = [{ "faction_trust" = { "faction-demoness" = 10 }, "contribution" = { "faction-demoness" = 10 }, "set_flags" = ["势务：demoness：已引荐"] }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
+failure = { "text" = "车夫身后的护卫动手，你带着伤口离开车棚。", "effects" = [{ "stats" = { "生命" = -4 }, "heat" = 8 }] }
+risk = "车夫身后的护卫一直在擦拭手枪"
+
+[[events.choices]]
+text = "买来舞会消息，赴歌女的深夜之约"
+facts = [{ "tags" = ["协商"], "cluster" = "买来舞会消息，赴歌女的深夜之约", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "你交出的消息有用，她将你带到一个隐秘联系人面前。", "effects" = [{ "faction_trust" = { "faction-demoness" = 10 }, "contribution" = { "faction-demoness" = 10 }, "set_flags" = ["势务：demoness：已引荐"] }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 45 }
+failure = { "text" = "镜里有人比你先转头，你的惊惧被歌女看得清楚。", "effects" = [{ "stats" = { "失控负荷" = 6 }, "pollution" = { "镜面残留" = 2 }, "heat" = 6 }] }
+risk = "歌女身后的镜子里，倒影比她慢了一拍"
+
+[[events.choices]]
+text = "付清衣钱，放弃这份庇护"
+facts = [{ "tags" = ["保守秘密"], "cluster" = "付清衣钱，放弃这份庇护", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你连夜更换住处，教派的许诺留在了试衣镜里。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-demoness" = -2 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-demoness-verify"
+title = "以秘密作礼物"
+text = "教派要求你从一场私宴中带出一位证人的秘密。贵族们在灯下欢笑，镜中的倒影却像在等你先动手。刺客的道路被许诺为报酬。"
+category = "关系"
+locations = ["trier", "backlund"]
+condition = { "flags_all" = ["势务：demoness：已引荐"], "flags_none" = ["势务：demoness：敌对"], "none_of" = [{ "faction" = "faction-demoness", "faction_rank_min" = 1 }, { "faction" = "faction-evernight", "faction_rank_min" = 1 }, { "faction" = "faction-mi9", "faction_rank_min" = 1 }] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "扮作侍者接近证人，套出秘密"
+facts = [{ "tags" = ["伪装", "调查"], "cluster" = "扮作侍者接近证人，套出秘密", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "秘密交到联系人手里，你被收入教派，刺客资料的渠道随之打开。", "effects" = [{ "join_faction" = "faction-demoness", "faction_trust" = { "faction-demoness" = 20 }, "contribution" = { "faction-demoness" = 10 }, "set_flags" = ["势务：demoness：已核验"], "knowledge" = { "demoness-9" = "已知" }, "clear_flags" = ["势务：demoness：离开善后"], "heat" = 12 }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 45 }
+failure = { "text" = "证人认出试探，酒瓶砸开你的额头，护卫追到门边。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 5 }, "faction_trust" = { "faction-demoness" = -5 }, "clear_flags" = ["势务：demoness：已引荐"] }] }
+risk = "证人身边的护卫总在打量新来的侍者"
+
+[[events.choices]]
+text = "备好退路，把证人带离宴会再迫其开口"
+facts = [{ "tags" = ["谋划", "守护"], "cluster" = "备好退路，把证人带离宴会再迫其开口", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 240 }
+success = { "text" = "你控制住了会面的节奏，教派认可你的手段，将你留下受训。", "effects" = [{ "join_faction" = "faction-demoness", "faction_trust" = { "faction-demoness" = 20 }, "contribution" = { "faction-demoness" = 10 }, "set_flags" = ["势务：demoness：已核验"], "knowledge" = { "demoness-9" = "已知" }, "clear_flags" = ["势务：demoness：离开善后"], "heat" = 12 }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 55 }
+failure = { "text" = "证人反抗的动静引来护卫，你翻墙时被铁刺挂伤。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 3 }, "faction_trust" = { "faction-demoness" = -5 }, "clear_flags" = ["势务：demoness：已引荐"] }] }
+risk = "宴会的侧门外有巡夜的家丁"
+
+[[events.choices]]
+text = "把邀请函留在桌上，离开私宴"
+facts = [{ "tags" = ["克制欲望"], "cluster" = "把邀请函留在桌上，离开私宴", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你花尽车费才甩掉跟踪，教派收回这次引荐。", "effects" = [{ "clear_flags" = ["势务：demoness：已引荐"], "stats" = { "疲劳" = 6 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-demoness-commission-1"
+title = "布下的轮廓"
+text = "试衣镜被布盖住后，镜里仍有人形晃动。教派的一名成员失踪了，裁缝指着布边说，那道轮廓昨夜还在模仿他的动作。"
+category = "机遇"
+locations = ["trier", "backlund"]
+condition = { "faction" = "faction-demoness", "faction_rank_min" = 1, "flags_none" = ["势务：demoness：敌对"] }
+weight = 18
+cooldown_days = 10
+max_times = 0
+
+[[events.choices]]
+text = "查清失踪者来往，把裁缝带离镜前"
+facts = [{ "tags" = ["调查", "守护"], "cluster" = "查清失踪者来往，把裁缝带离镜前", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 24 }
+success = { "text" = "你找到布下留下的接头暗号，失踪者的去向终于有迹可循。", "effects" = [{ "contribution" = { "faction-demoness" = 10 }, "faction_trust" = { "faction-demoness" = 5 }, "stats" = { "现金" = 240 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 35 }
+failure = { "text" = "裁缝被镜中动作惊得撞向你，碎玻璃扎进手臂。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2 }, "faction_trust" = { "faction-demoness" = -5 } }] }
+risk = "裁缝的手一直在抖，镜布下的轮廓也跟着抖"
+
+[[events.choices]]
+text = "揭开镜布，查看轮廓留下的线索"
+facts = [{ "tags" = ["窥秘", "探索"], "cluster" = "揭开镜布，查看轮廓留下的线索", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "镜面上映出一段藏在框后的字迹，你据此找到被困的同伴。", "effects" = [{ "contribution" = { "faction-demoness" = 30 }, "faction_trust" = { "faction-demoness" = 10 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 50 }
+failure = { "text" = "倒影忽然贴近，冰冷从眼睛爬向全身，你带着满脸血退开。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-demoness" = -5 }, "pollution" = { "镜面侵扰" = 3 } }] }
+risk = "镜布边缘渗出一层冰凉的雾"
+
+[[events.choices]]
+text = "把镜中秘密卖给觊觎教派的买主"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "把镜中秘密卖给觊觎教派的买主", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "买主付了高价，裁缝店随后多出几名陌生访客。", "effects" = [{ "faction_trust" = { "faction-demoness" = -10 }, "stats" = { "现金" = 480, "失控负荷" = 6, "沉溺" = 4, "人性" = -2 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 30 }
+failure = { "text" = "买主反过来敲诈你，争斗打碎了镜子，你被残片划得遍体鳞伤。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2, "沉溺" = 5 }, "faction_trust" = { "faction-demoness" = -5 }, "heat" = 15 }] }
+risk = "买主问起教派时，眼睛亮得过分"
+
+[[events]]
+id = "evt-factions-demoness-commission-2"
+title = "舞会名帖"
+text = "一张被撤回的名帖仍能让你进入贵族私宴。教派要知道谁在出钱追捕成员，目标人物身边围满了献殷勤的客人。"
+category = "机遇"
+locations = ["trier", "backlund"]
+condition = { "faction" = "faction-demoness", "faction_rank_min" = 1, "flags_none" = ["势务：demoness：敌对"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "扮作远房熟人的随员，观察金钱往来"
+facts = [{ "tags" = ["伪装", "观察"], "cluster" = "扮作远房熟人的随员，观察金钱往来", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 48 }
+success = { "text" = "你认出付钱的中间人，为教派找到收买猎手的贵族。", "effects" = [{ "contribution" = { "faction-demoness" = 30 }, "faction_trust" = { "faction-demoness" = 5 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 45 }
+failure = { "text" = "随员的身份被当场戳破，你遭护卫殴打后才逃离。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-demoness" = -5 } }] }
+risk = "目标身边的人对生面孔格外留心"
+
+[[events.choices]]
+text = "接近目标最亲密的客人，诱其说出资助者"
+facts = [{ "tags" = ["表演", "说服"], "cluster" = "接近目标最亲密的客人，诱其说出资助者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+success = { "text" = "对方为博取你的信任说出秘密，你从花园小门带走了情报。", "effects" = [{ "contribution" = { "faction-demoness" = 30 }, "faction_trust" = { "faction-demoness" = 10 }, "stats" = { "现金" = 1440, "灵性" = -6 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "你听见对方声音里暗藏的指令，清醒时已经被按在冰冷栏杆上。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-demoness" = -5 }, "pollution" = { "精神暗示" = 3 } }] }
+risk = "那位客人的话音里有种让人想顺从的甜意"
+
+[[events.choices]]
+text = "编造丑闻勒索主人，同时出卖来宾秘密"
+facts = [{ "tags" = ["欺骗", "威慑"], "cluster" = "编造丑闻勒索主人，同时出卖来宾秘密", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "主人付钱平息丑闻，你同时拿到了教派的报酬与私款。", "effects" = [{ "faction_trust" = { "faction-demoness" = -10 }, "stats" = { "现金" = 1440, "失控负荷" = 7, "沉溺" = 5, "人性" = -2 }, "heat" = 12 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 40 }
+failure = { "text" = "两个买家当面相遇，你被堵在宴会厅，伤口和姓名一起暴露。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4, "沉溺" = 5 }, "faction_trust" = { "faction-demoness" = -5 }, "heat" = 18 }] }
+risk = "主人和来宾彼此都认识，消息传得飞快"
+
+[[events]]
+id = "evt-factions-demoness-commission-3"
+title = "失约的马车"
+text = "接应马车迟迟没来，军情九处的人已在巷口。同行魔女推开一面镜子，示意你跟上；那一侧的街道安静得听不见脚步。"
+category = "危险"
+locations = ["trier", "backlund"]
+condition = { "faction" = "faction-demoness", "faction_rank_min" = 1, "flags_none" = ["势务：demoness：敌对"] }
+weight = 18
+cooldown_days = 35
+max_times = 0
+
+[[events.choices]]
+text = "沿实街引开追兵，绕到下一处接应点"
+facts = [{ "tags" = ["伪装", "守护"], "cluster" = "沿实街引开追兵，绕到下一处接应点", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 72 }
+success = { "text" = "追兵追错巷子，你把受伤同伴带回教派联络处。", "effects" = [{ "contribution" = { "faction-demoness" = 30 }, "faction_trust" = { "faction-demoness" = 5 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "出口提前被封住，你挨了一枪才越过后院。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-demoness" = -5 } }] }
+risk = "巷口的便衣已经分成两路包抄"
+
+[[events.choices]]
+text = "跟随同伴穿过已打开的镜面通路"
+facts = [{ "tags" = ["穿越镜面", "探索"], "cluster" = "跟随同伴穿过已打开的镜面通路", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 9 }
+success = { "text" = "你紧跟她穿过映照的街道，从另一面镜子跌回现实，追兵暂时失去方向。", "effects" = [{ "contribution" = { "faction-demoness" = 30 }, "faction_trust" = { "faction-demoness" = 10 }, "stats" = { "现金" = 2400, "灵性" = -9 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "通路在你身后震荡，你迷失片刻，爬回现实后身体与倒影仍错开半拍。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 12 }, "faction_trust" = { "faction-demoness" = -5 }, "pollution" = { "镜中世界残留" = 3 } }] }
+risk = "镜子那一侧的街道安静得没有一丝风"
+
+[[events.choices]]
+text = "推同伴挡住追兵，拿走她的接应款"
+facts = [{ "tags" = ["欺骗", "窃取"], "cluster" = "推同伴挡住追兵，拿走她的接应款", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你带钱挤进人群，同伴的挣扎给了你最便宜的逃命时间。", "effects" = [{ "faction_trust" = { "faction-demoness" = -10 }, "stats" = { "现金" = 2400, "失控负荷" = 8, "沉溺" = 6, "人性" = -2 }, "heat" = 14 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 55 }
+failure = { "text" = "同伴拉住你的衣角，追兵的子弹同时击中你们，交易款洒在血里。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6, "沉溺" = 5 }, "faction_trust" = { "faction-demoness" = -5 }, "heat" = 21 }] }
+risk = "同伴的手一直攥着你的衣角"
+
+[[events]]
+id = "evt-factions-demoness-commission-4"
+title = "撤离前的骚乱"
+text = "教派的几处住址同时暴露，追兵沿街推进。你带着新成员等待撤离，有人提议点燃拥挤的房屋，把混乱留给官方。"
+category = "危险"
+locations = ["trier", "backlund"]
+condition = { "faction" = "faction-demoness", "faction_rank_min" = 1, "flags_none" = ["势务：demoness：敌对"] }
+weight = 18
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "分散新成员，从暗巷逐一送离"
+facts = [{ "tags" = ["指挥", "伪装"], "cluster" = "分散新成员，从暗巷逐一送离", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "cash" = 96 }
+requires = { "sequence_at_most" = 6 }
+success = { "text" = "你把人员拆进普通人流里，最后一名接头者也逃出搜查范围。", "effects" = [{ "contribution" = { "faction-demoness" = 100 }, "faction_trust" = { "faction-demoness" = 5 }, "stats" = { "现金" = 3600 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "一处接应被识破，你回头救人时受伤，更多住址随俘虏暴露。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-demoness" = -5 } }] }
+risk = "几条暗巷口都多了陌生的擦鞋匠"
+
+[[events.choices]]
+text = "回到封锁中心，接出携带秘本的成员"
+facts = [{ "tags" = ["救援", "探索"], "cluster" = "回到封锁中心，接出携带秘本的成员", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 12 }
+success = { "text" = "你带人穿过交火的后院，教派保住了人员与资料。", "effects" = [{ "contribution" = { "faction-demoness" = 100 }, "faction_trust" = { "faction-demoness" = 10 }, "stats" = { "现金" = 7200, "灵性" = -12 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
+failure = { "text" = "镜中的袭击比现实先到，你拖着被诅咒般疼痛的身体逃出。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 16 }, "faction_trust" = { "faction-demoness" = -5 }, "pollution" = { "灾祸残留" = 3 } }] }
+risk = "封锁中心的窗玻璃上映出不属于现实的人影"
+
+[[events.choices]]
+text = "纵火制造踩踏，趁搜捕队救人时搬走财物"
+facts = [{ "tags" = ["播撒灾祸", "窃取"], "cluster" = "纵火制造踩踏，趁搜捕队救人时搬走财物", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "混乱替你打开了路，满袋财物到手，伤亡也把你的名字推上追捕令。", "effects" = [{ "faction_trust" = { "faction-demoness" = -10 }, "stats" = { "现金" = 7200, "失控负荷" = 9, "沉溺" = 7, "人性" = -2 }, "heat" = 16 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 70 }
+failure = { "text" = "火势截断了自己的出口，你受了严重烧伤，幸存者指认了纵火者。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8, "沉溺" = 5 }, "faction_trust" = { "faction-demoness" = -5 }, "heat" = 24 }] }
+risk = "拥挤的房屋里还有老人和孩子，火一起便收不住"
+
+[[events]]
+id = "evt-factions-demoness-duty"
+title = "镜前的差遣"
+text = "教派要你承担更大的渗透与撤离行动。镜前的联系人也带着魔女途径的资源目录，等待你提出交换条件。"
+category = "关系"
+locations = ["trier", "backlund"]
+condition = { "faction" = "faction-demoness", "faction_rank_min" = 1, "flags_none" = ["势务：demoness：敌对"] }
+weight = 18
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "带人渗透一场针对教派的秘密聚会"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "带人渗透一场针对教派的秘密聚会", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 6 }
+requires = { "faction" = "faction-demoness", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_none" = ["势务：demoness：履职2"] }
+success = { "text" = "你们带回名单与退路，教派认可你安排潜伏的手段。", "effects" = [{ "contribution" = { "faction-demoness" = 30 }, "faction_trust" = { "faction-demoness" = 10 }, "stats" = { "现金" = 1200 }, "credentials" = ["履职：demoness：关系等级二"], "set_flags" = ["势务：demoness：履职2"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "伪装被揭破，你在追捕中受伤，同伴也被认出。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-demoness" = -5 } }] }
+risk = "那场秘密聚会的守门人要求每人报上真名"
+
+[[events.choices]]
+text = "以圣者身份主持地区隐秘行动与撤离"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以圣者身份主持地区隐秘行动与撤离", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 15 }
+requires = { "faction" = "faction-demoness", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_none" = ["势务：demoness：履职3"], "sequence_at_most" = 4 }
+success = { "text" = "你让受追捕成员脱身，保住几处重要联系，教派交给你更深层的事务。", "effects" = [{ "contribution" = { "faction-demoness" = 100 }, "faction_trust" = { "faction-demoness" = 10 }, "stats" = { "现金" = 4800 }, "credentials" = ["履职：demoness：关系等级三"], "set_flags" = ["势务：demoness：履职3"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 85 }
+failure = { "text" = "镜面中的伏击先一步抵达，你带着诅咒般的伤痛败退。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 12 }, "faction_trust" = { "faction-demoness" = -5 } }] }
+risk = "撤离路线上的镜面有几面被人提前打碎"
+
+[[events.choices]]
+text = "以天使身份协调跨地区的非凡对抗"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以天使身份协调跨地区的非凡对抗", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 25 }
+requires = { "faction" = "faction-demoness", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_none" = ["势务：demoness：履职4"], "sequence_at_most" = 2 }
+success = { "text" = "你将各处行动汇成合击，教派愿让你参与最高层实际资源的交换。", "effects" = [{ "contribution" = { "faction-demoness" = 300 }, "faction_trust" = { "faction-demoness" = 10 }, "stats" = { "现金" = 12000 }, "credentials" = ["履职：demoness：关系等级四"], "set_flags" = ["势务：demoness：履职4"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 105 }
+failure = { "text" = "高位对手从隐蔽处反击，镜与现实一同破裂，你付出沉重代价。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 20 }, "faction_trust" = { "faction-demoness" = -5 } }] }
+risk = "对手阵营里有人能看穿镜中的伪装"
+
+[[events.choices]]
+text = "与镜前联系人谈刺客配方和材料"
+facts = [{ "tags" = ["协商"], "cluster" = "与镜前联系人谈刺客配方和材料", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "联系人在梳妆镜前展开刺客的资料，另约保管主材的人与你见面。她说完交付地点，随手烧掉了写过地址的纸。", "effects" = [{ "knowledge" = { "demoness-9" = "已知" }, "clues" = ["联系人在梳妆镜前展开刺客的资料，另约保管主材的人与你见面。她说完交付地点，随手烧掉了写过地址的纸。"], "stats" = { "疲劳" = 3 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-demoness-betrayal"
+title = "西区开出的价码"
+text = "军情九处的便衣出百镑要教派的接应住址。那里的镜子还照着同伴的脸，你若开口，下一次照镜时可能先看见追杀者。"
+category = "关系"
+locations = ["trier", "backlund"]
+condition = { "faction" = "faction-demoness", "faction_rank_min" = 1, "flags_none" = ["势务：demoness：敌对"], "faction_trust_min" = 20 }
+weight = 18
+cooldown_days = 90
+max_times = 0
+
+[[events.choices]]
+text = "出卖教派接应处"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "出卖教派接应处", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "便衣付钱后发出搜查令，魔女教派很快知道是哪一处联络出了问题。", "effects" = [{ "faction_trust" = { "faction-demoness" = -40, "faction-mi9" = 10 }, "heat" = 30, "set_flags" = ["势务：demoness：敌对"], "stats" = { "现金" = 24000, "失控负荷" = 10, "沉溺" = 8, "人性" = -5 } }] }
+risk = "便衣说得轻松，教派的镜子却照得见出卖者"
+
+[[events.choices]]
+text = "以假交易引便衣暴露接头人"
+facts = [{ "tags" = ["布置陷阱", "保守秘密"], "cluster" = "以假交易引便衣暴露接头人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你为教派找到了追查者的来路，联系人奖赏你这次设局。", "effects" = [{ "contribution" = { "faction-demoness" = 30 }, "faction_trust" = { "faction-demoness" = 10 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 65 }
+failure = { "text" = "便衣先识破伪装，你中弹逃走，镜中仍照着伤口。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-demoness" = -5 }, "heat" = 15 }] }
+risk = "便衣的同事守在街角的马车里"
+
+[[events.choices]]
+text = "卖掉已撤空的接应处，独吞订金"
+facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "卖掉已撤空的接应处，独吞订金", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "军情九处扑空，教派也暂时平安，钱让你舍不得承认这次私会。", "effects" = [{ "stats" = { "现金" = 7200, "失控负荷" = 5 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 70 }
+failure = { "text" = "便衣从旧住客查到撤空时间，将你收款的证据散了出去。", "effects" = [{ "faction_trust" = { "faction-demoness" = -40, "faction-mi9" = -20 }, "heat" = 30, "set_flags" = ["势务：demoness：敌对"], "stats" = { "生命" = -20, "失控负荷" = 10 } }] }
+risk = "便衣说他们会先查访旧住客"
+
+[[events]]
+id = "evt-factions-demoness-departure"
+title = "蒙住所有镜子"
+text = "退出教派后，旧联络人仍能找到你常去的店。住处的镜子里偶尔出现一截陌生衣袖，离开已经变成一场隐秘逃亡。"
+category = "关系"
+locations = ["trier", "backlund"]
+condition = { "flags_all" = ["势务：demoness：已核验"], "flags_none" = ["势务：demoness：离开善后"], "none_of" = [{ "faction" = "faction-demoness", "faction_rank_min" = 1 }] }
+weight = 55
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "付钱找可靠护送，换住处并清除泄露的物件"
+facts = [{ "tags" = ["伪装", "谋划"], "cluster" = "付钱找可靠护送，换住处并清除泄露的物件", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 1200 }
+success = { "text" = "你走出被熟悉倒影包围的生活，筋疲力尽地在另一处屋子安顿下来。", "effects" = [{ "set_flags" = ["势务：demoness：离开善后"], "clear_flags" = ["势务：demoness：已引荐", "势务：demoness：已核验"], "faction_trust" = { "faction-demoness" = -5 } }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 65 }
+failure = { "text" = "护送安排泄露，镜边袭击使你重伤，教派认定你在叛逃。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 10 }, "set_flags" = ["势务：demoness：敌对"], "heat" = 15 }] }
+risk = "你常去的店里，旧联络人上周来过两次"
+
+[[events.choices]]
+text = "趁夜敲碎近处镜子，从后巷逃走"
+facts = [{ "tags" = ["伪装", "违约"], "cluster" = "趁夜敲碎近处镜子，从后巷逃走", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "玻璃割开你的手，你仍跑出旧街，教派却从碎镜确认了逃离。", "effects" = [{ "set_flags" = ["势务：demoness：离开善后", "势务：demoness：敌对"], "clear_flags" = ["势务：demoness：已引荐", "势务：demoness：已核验"], "stats" = { "生命" = -12 }, "heat" = 15, "faction_trust" = { "faction-demoness" = -20 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "你砸到的镜子后先伸出攻击，重伤逃走后追猎仍在继续。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 10 }, "set_flags" = ["势务：demoness：敌对"], "heat" = 20 }] }
+risk = "近处的镜子里那截衣袖又出现了"
+
+[[events]]
+id = "evt-factions-demoness-pursuit"
+title = "镜里比你先转头"
+text = "镜中倒影先向门边转去，随后你才听到敲门。教派的追猎者已经找上来，旧秘密与新伤口都可能成为她的凭依。"
+category = "危险"
+locations = ["trier", "backlund"]
+condition = { "flags_all" = ["势务：demoness：敌对"] }
+weight = 70
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "求军情九处接应，交出教派追猎的真实线索"
+facts = [{ "tags" = ["协商", "揭露"], "cluster" = "求军情九处接应，交出教派追猎的真实线索", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 2400 }
+success = { "text" = "你以财物与情报换到有效保护，追猎者被逼退，疲惫与旧案仍需承担。", "effects" = [{ "clear_flags" = ["势务：demoness：敌对"], "faction_trust" = { "faction-demoness" = -10, "faction-mi9" = 5 }, "heat" = -10, "stats" = { "疲劳" = 20, "生命" = -8 } }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 70 }
+failure = { "text" = "接应未到袭击已来，你在诅咒般的疼痛中受伤，藏身处暴露。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 12 }, "heat" = 15 }] }
+risk = "接头的便衣迟迟没到，门外的敲门声却越来越急"
+
+[[events.choices]]
+text = "遮住镜面，从未被照见的后巷逃走"
+facts = [{ "tags" = ["伪装", "探索"], "cluster" = "遮住镜面，从未被照见的后巷逃走", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你割伤手腕仍逃出近处包围，倒影里的陌生目光却没有消失。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10 }, "heat" = 8 }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "后巷的窗也映出追猎者，你重伤退走，血迹留在墙上。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 15 }, "heat" = 20 }] }
+risk = "后巷窗玻璃上映出一道熟悉的背影"
+
+[[events.choices]]
+text = "在她现身时反击，拼死破开镜边围堵"
+facts = [{ "tags" = ["狩猎", "承受痛苦"], "cluster" = "在她现身时反击，拼死破开镜边围堵", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 15 }
+success = { "text" = "你以重创击退追猎者，镜面归于安静，街上的战斗却使更多官方追兵循声赶来。", "effects" = [{ "clear_flags" = ["势务：demoness：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 90 }
+failure = { "text" = "镜中的袭击先到，致命诅咒夺走了你的呼吸与生命。", "effects" = [{ "death" = "镜中的袭击先到，致命诅咒夺走了你的呼吸与生命。" }] }
+risk = "镜中的倒影已先你一步转身，追猎者手中握着致命的诅咒；输了便再无呼吸"
+lethal = true
+
+[[events]]
+id = "evt-factions-demoness-protection"
+title = "放下镜帘之后"
+text = "教派把你接到临时住处，同行者在每次照镜前都会先确认周围。她愿替你守住这一夜，也要你分担藏身开销。"
+category = "危险"
+locations = ["trier", "backlund"]
+condition = { "faction" = "faction-demoness", "faction_rank_min" = 1, "flags_none" = ["势务：demoness：敌对"], "faction_trust_min" = 40, "none_of" = [{ "heat_max" = 24 }] }
+weight = 45
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "支付藏身费用，接受同伴照料"
+facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "支付藏身费用，接受同伴照料", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "伤口得到处理，镜帘放下后你终于短暂睡去，近处追踪被甩开。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = -5 }, "heat" = -5 }] }
+risk = ""
+
+[[events.choices]]
+text = "与同伴反查盯住店铺的便衣"
+facts = [{ "tags" = ["守护", "布置陷阱"], "cluster" = "与同伴反查盯住店铺的便衣", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你们认出盯梢的路线，教派在搜查到来前移走了接应。", "effects" = [{ "contribution" = { "faction-demoness" = 30 }, "faction_trust" = { "faction-demoness" = 10 }, "stats" = { "现金" = 720, "灵性" = -8 } }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "便衣先设了伏击，你负伤退回，更多接头痕迹暴露。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-demoness" = -5 }, "heat" = 10 }] }
+risk = "那个便衣每天都在同一个时辰买报纸"
+
+[[events]]
+id = "evt-factions-demoness-official-exposure"
+title = "镜店外的便衣"
+text = "官方调查者在镜店外认出了你的往来。他们掌握几处教派接应的线索，正等待你说明为什么出现在这里。"
+category = "危险"
+locations = ["tingen", "backlund", "pritz-harbor", "trier", "bayam", "lenburg", "feynapotter", "feysac", "saint-millom"]
+condition = { "faction" = "faction-demoness", "faction_rank_min" = 1, "flags_none" = ["势务：demoness：敌对"] }
+weight = 40
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "以真实买卖应对，掩饰与教派的联系"
+facts = [{ "tags" = ["伪装", "保守秘密"], "cluster" = "以真实买卖应对，掩饰与教派的联系", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 48 }
+success = { "text" = "你暂时走出问询，调查者仍把你的模样和镜店记在一起。", "effects" = [{ "heat" = 10, "stats" = { "疲劳" = 8 } }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "问答中的破绽被抓住，你受伤脱身，教派往来也因此更危险。", "effects" = [{ "heat" = 25, "stats" = { "生命" = -20, "失控负荷" = 8 } }] }
+risk = "调查者手里的名单上已经圈出了镜店"
+
+[[events.choices]]
+text = "交出一处已经撤空的接应地址"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "交出一处已经撤空的接应地址", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你换得走出街口的空当，地址进入案卷，教派也将追问谁提起了旧址。", "effects" = [{ "heat" = 8, "faction_trust" = { "faction-demoness" = -10 }, "stats" = { "失控负荷" = 5 } }] }
+risk = "说出旧址后，教派的人很快会知道是谁开的口"
+
+[[events]]
+id = "evt-factions-demoness-infiltrate-mi9"
+title = "西区的招聘告示"
+text = "教派的姐妹交给你一张政府部门的招聘告示：军情九处在招文书。她们想要一双能看见名单的眼睛。"
+category = "关系"
+locations = ["backlund"]
+condition = { "faction" = "faction-demoness", "faction_rank_min" = 1, "none_of" = [{ "faction" = "faction-mi9", "faction_rank_min" = 1 }], "flags_none" = ["势务：demoness：敌对", "势务：mi9：敌对"] }
+weight = 12
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "应聘入职，以文书身份进入军情九处"
+facts = [{ "tags" = ["伪装", "欺骗"], "cluster" = "应聘入职，以文书身份进入军情九处", "scale" = "个人", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "你通过了背景审查，坐进西区的档案室；每天下班前，你都要确认自己没在镜前停留太久。", "effects" = [{ "join_faction" = "faction-mi9", "faction_trust" = { "faction-mi9" = 20 }, "set_flags" = ["秘密成员：mi9"], "stats" = { "失控负荷" = 20 } }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 75 }
+failure = { "text" = "背景审查追到了你的旧住处，审查官在镜面上发现了不该有的痕迹。你被当场扣押又侥幸脱身，教派对你的失手相当不满。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 30 }, "faction_trust" = { "faction-demoness" = -15, "faction-mi9" = -20 }, "heat" = 20 }] }
+risk = "告示上的部门印章新得发亮，像刚刚刻好"
+
+[[events.choices]]
+text = "回绝姐妹，说你只愿在教派里侍奉"
+facts = [{ "tags" = ["揭露"], "cluster" = "回绝姐妹，说你只愿在教派里侍奉", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "姐妹收回告示，没再提起；军情九处的人从未注意到你。", "effects" = [{ "faction_trust" = { "faction-demoness" = 8, "faction-mi9" = -20 } }] }
+
+[[events.choices]]
+text = "收下告示，一直没有递交申请"
+facts = []
+success = { "text" = "招聘截止，姐妹们把这件事交给了更听话的人。", "effects" = [] }

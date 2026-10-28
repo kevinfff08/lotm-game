@@ -1,0 +1,545 @@
+# 势力事件：人物与场景采用不具名处境；组织、地点、信仰与传承以 world/factions.toml 为准。
+# 依据：.audit/audit_report_world.md 第1节，design/08、09、11、13；本文不增加具名人物、封印物或固定总部。
+# 配方 knowledge 的“已知”表示找到渠道；现有目录按组织兑换交付。缺少目录的序列九渠道补为危险委托的实物报酬。
+# 实物报酬先结算本次危险委托贡献30，再即时扣配方贡献10或主材贡献30，避免先消费过往贡献造成不足额兑付。
+# 序列九主材差额12480便士，等于当前黑市价62400的20%；不发放旧共享辅材，也不抄写范围外配方中的用量。
+# 履职凭据与 configs/default.toml 的 duty_credential_format 及 world/factions.toml 的 rank_titles 一致。
+# 入会后的身份、正式晋升、资源兑换与退出分别使用现有组织操作；departure 是退出操作之后的善后，非退出效果。
+# 背叛使用既有敌对旗标关闭本文件的合作事件；受追索者可交涉、负伤脱身或冒致命风险反击。
+# 原著未载：各一般人物的个案、临时住处、考验形式和具体内部任命；这里描述当次行动，不设固定编制或专属物品。
+# 原著未载：各势力完整高阶库存；本文件提供行动和实际目录入口，不承诺空缺库存。
+# 时代依据：神战及战神陨落见第一部第1268—1269章；年表索引 https://lordofthemysteries.fandom.com/wiki/Timeline 记1351年秋。
+# 原著未载：神战与家族诅咒解除的确切月日；1352-01-01是战后已知状态的年界，1353-01-01是1352年事件完成后的年界，均非断言发生日。
+# 亚伯拉罕诅咒见第一部第1294、1353章；仅在1351年底前写仍受诅咒，1352年只抽取无诅咒前提的家族事务，1353年后写已解除。
+# 战神教会普通守卫事务不声称巴德海尔仍在位；1352年起增加战后处境，教会的战后完整编制原著未载。
+# 烈阳组常规任务放在特里尔；科尔杜1358-04-09毁灭后的状态另写灾后调查。
+# 愚者教会与研究会在1352年相关发展完成后的1353-01-01开放；研究会确切成立月日原著未载，见第二部第48章。
+# 愚人节按已确认聚会日期1357-04-01开放，洛基创建与天尊信仰依世界审核索引；外部接触不发放研究会或派系成员身份。
+# 原著未载：塔罗会任意玩家的入会资格；移除旧纸角伏笔，不改变塔罗会的原著席位和聚会。
+
+[[events]]
+id = "evt-factions-aurora-intro"
+title = "救济后的小聚会"
+text = "贫民区发放面包的信徒邀请你留到夜里。他说真实造物主始终看着受苦的人，屋内传来祷告，饥饿之外还有某种声音牵着你靠近。"
+category = "关系"
+locations = ["tingen", "backlund", "trier"]
+condition = { "none_of" = [{ "faction" = "faction-aurora", "faction_rank_min" = 1 }, { "faction" = "faction-evernight", "faction_rank_min" = 1 }, { "faction" = "faction-storms", "faction_rank_min" = 1 }, { "faction" = "faction-sun", "faction_rank_min" = 1 }, { "faction" = "faction-steam", "faction_rank_min" = 1 }], "flags_none" = ["势务：aurora：敌对", "势务：aurora：已引荐"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "追问信徒接走的病人去了哪里"
+facts = [{ "tags" = ["调查"], "cluster" = "追问信徒接走的病人去了哪里", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你找到祷告屋，信徒认为你的执着值得进一步考验。", "effects" = [{ "faction_trust" = { "faction-aurora" = 10 }, "contribution" = { "faction-aurora" = 10 }, "set_flags" = ["势务：aurora：已引荐"] }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 40 }
+failure = { "text" = "守门者以为你是密探，把你打伤后抛回巷口。", "effects" = [{ "stats" = { "生命" = -4 }, "heat" = 8 }] }
+risk = "祷告屋门口的守门人一直在打量生面孔"
+
+[[events.choices]]
+text = "付出一份钱粮，坐进夜间布道的人群"
+facts = [{ "tags" = ["协商"], "cluster" = "付出一份钱粮，坐进夜间布道的人群", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "你承受着低语听完布道，外围信徒把你引向主持者。", "effects" = [{ "faction_trust" = { "faction-aurora" = 10 }, "contribution" = { "faction-aurora" = 10 }, "set_flags" = ["势务：aurora：已引荐"] }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 45 }
+failure = { "text" = "低语在布道结束后仍绕着你，街角的便衣也记住了来客。", "effects" = [{ "stats" = { "失控负荷" = 6 }, "pollution" = { "真实造物主呓语" = 2 }, "heat" = 6 }] }
+risk = "布道声里夹着一种不像人声的低语，街角还站着便衣"
+
+[[events.choices]]
+text = "把面包留给挨饿的人，离开聚会"
+facts = [{ "tags" = ["保守秘密"], "cluster" = "把面包留给挨饿的人，离开聚会", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你走过几条街才平复心跳，力量的许诺留在那盏油灯下面。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-aurora" = -2 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-aurora-verify"
+title = "祈祷声中的投名状"
+text = "主持者要你把一份染血的祈祷抄本送进被官方盯住的屋子。那里的信徒正在等人主持仪式，门外也许就有值夜者。"
+category = "关系"
+locations = ["tingen", "backlund", "trier"]
+condition = { "flags_all" = ["势务：aurora：已引荐"], "flags_none" = ["势务：aurora：敌对"], "none_of" = [{ "faction" = "faction-aurora", "faction_rank_min" = 1 }, { "faction" = "faction-evernight", "faction_rank_min" = 1 }, { "faction" = "faction-storms", "faction_rank_min" = 1 }, { "faction" = "faction-sun", "faction_rank_min" = 1 }, { "faction" = "faction-steam", "faction_rank_min" = 1 }] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "带抄本赴约，参与指向真实造物主的祈祷"
+facts = [{ "tags" = ["窥秘", "履约"], "cluster" = "带抄本赴约，参与指向真实造物主的祈祷", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "呓语贯穿身体，主持者认可你的信仰，把秘祈人及相关低阶资料的渠道告诉你。", "effects" = [{ "join_faction" = "faction-aurora", "faction_trust" = { "faction-aurora" = 20 }, "contribution" = { "faction-aurora" = 10 }, "set_flags" = ["势务：aurora：已核验"], "knowledge" = { "hanged-man-9" = "已知", "wheel-of-fortune-9" = "已知", "door-9" = "已知" }, "heat" = 12, "stats" = { "失控负荷" = 5 }, "pollution" = { "真实造物主呓语" = 2 }, "clear_flags" = ["势务：aurora：离开善后"] }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 45 }
+failure = { "text" = "祷词在脑内失去次序，你伏在地上流血，仪式被迫中断。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 5 }, "faction_trust" = { "faction-aurora" = -5 }, "pollution" = { "真实造物主呓语" = 3 }, "clear_flags" = ["势务：aurora：已引荐"] }] }
+risk = "抄本上的血迹还没干透，翻开时耳边先响起了呓语"
+
+[[events.choices]]
+text = "备好替换衣物，护送主持者穿过搜查"
+facts = [{ "tags" = ["谋划", "守护"], "cluster" = "备好替换衣物，护送主持者穿过搜查", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 240 }
+success = { "text" = "你顶着搜查把人送入屋内，极光会接纳了这个敢冒险的同伴。", "effects" = [{ "join_faction" = "faction-aurora", "faction_trust" = { "faction-aurora" = 20 }, "contribution" = { "faction-aurora" = 10 }, "set_flags" = ["势务：aurora：已核验"], "knowledge" = { "hanged-man-9" = "已知", "wheel-of-fortune-9" = "已知", "door-9" = "已知" }, "heat" = 12, "stats" = { "失控负荷" = 5 }, "pollution" = { "真实造物主呓语" = 2 }, "clear_flags" = ["势务：aurora：离开善后"] }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 55 }
+failure = { "text" = "便衣在路口截住你，逃跑时的枪伤让你的血滴满石阶。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 3 }, "faction_trust" = { "faction-aurora" = -5 }, "pollution" = { "真实造物主呓语" = 3 }, "clear_flags" = ["势务：aurora：已引荐"] }] }
+risk = "那屋子周围有几个闲人站得太久"
+
+[[events.choices]]
+text = "扔掉抄本，趁守门人转身离开"
+facts = [{ "tags" = ["克制欲望"], "cluster" = "扔掉抄本，趁守门人转身离开", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你绕过巡警与信徒才回到家，今夜的脚步声始终让你警醒。", "effects" = [{ "clear_flags" = ["势务：aurora：已引荐"], "stats" = { "疲劳" = 6 } }] }
+risk = ""
+
+[[events]]
+id = "evt-factions-aurora-commission-1"
+title = "面包下的祷词"
+text = "信徒把祷词藏进装面包的袋子。一位饥饿的工人读了第一行便跪倒，另一些人围过来，想要同样的“安慰”。"
+category = "机遇"
+locations = ["tingen", "backlund", "trier"]
+condition = { "faction" = "faction-aurora", "faction_rank_min" = 1, "flags_none" = ["势务：aurora：敌对"] }
+weight = 18
+cooldown_days = 10
+max_times = 0
+
+[[events.choices]]
+text = "护送工人到隐蔽处，让主持者接手布道"
+facts = [{ "tags" = ["伪装", "守护"], "cluster" = "护送工人到隐蔽处，让主持者接手布道", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 24 }
+success = { "text" = "工人跟你离开街头，聚会得以继续，极光会奖赏了你的接应。", "effects" = [{ "contribution" = { "faction-aurora" = 10 }, "faction_trust" = { "faction-aurora" = 5 }, "stats" = { "现金" = 240 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 35 }
+failure = { "text" = "工人突然尖叫，路人围住你，扭打让你受伤。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2 }, "faction_trust" = { "faction-aurora" = -5 } }] }
+risk = "围过来的工人眼神越来越亢奋"
+
+[[events.choices]]
+text = "与工人一同向真实造物主祈祷"
+facts = [{ "tags" = ["献祭", "窥秘"], "cluster" = "与工人一同向真实造物主祈祷", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 3 }
+success = { "text" = "你从呓语中抓住主持者教过的节奏，赢得信徒敬畏，也留下难以忘记的回响。", "effects" = [{ "contribution" = { "faction-aurora" = 30 }, "faction_trust" = { "faction-aurora" = 10 }, "stats" = { "现金" = 720, "失控负荷" = 6 }, "pollution" = { "真实造物主呓语" = 3 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 50 }
+failure = { "text" = "声音直接压过你的思绪，你咬破舌头，仍觉得有东西在替你说话。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-aurora" = -5 }, "pollution" = { "真实造物主呓语" = 3 } }] }
+risk = "工人念出的第一行，就让你的耳朵嗡嗡作响"
+
+[[events.choices]]
+text = "把祈祷卖作消灾的捷径，收下穷人的积蓄"
+facts = [{ "tags" = ["欺骗", "教唆"], "cluster" = "把祈祷卖作消灾的捷径，收下穷人的积蓄", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "钱很快攒满口袋，被你推向祷词的人却越来越狂热。", "effects" = [{ "faction_trust" = { "faction-aurora" = -10 }, "stats" = { "现金" = 480, "失控负荷" = 6, "沉溺" = 4, "人性" = -2 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 30 }
+failure = { "text" = "读过祷词的人发狂围住你，巡警在混乱中记下了你的模样。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2, "沉溺" = 5 }, "faction_trust" = { "faction-aurora" = -5 }, "heat" = 15 }] }
+risk = "被你劝去祈祷的人已经开始说胡话"
+
+[[events]]
+id = "evt-factions-aurora-commission-2"
+title = "错投的祈祷信"
+text = "祈祷信误送到普通裁缝家里，他开始在夜里自言自语。极光会催你在官方发现前处理，裁缝的女儿却拦在门口。"
+category = "机遇"
+locations = ["tingen", "backlund", "trier"]
+condition = { "faction" = "faction-aurora", "faction_rank_min" = 1, "flags_none" = ["势务：aurora：敌对"] }
+weight = 18
+cooldown_days = 21
+max_times = 0
+
+[[events.choices]]
+text = "带走信件，说服裁缝藏到信徒住处"
+facts = [{ "tags" = ["说服", "伪装"], "cluster" = "带走信件，说服裁缝藏到信徒住处", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 48 }
+success = { "text" = "裁缝随你消失在巷尾，官方来时只见到空屋。", "effects" = [{ "contribution" = { "faction-aurora" = 30 }, "faction_trust" = { "faction-aurora" = 5 }, "stats" = { "现金" = 720 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 45 }
+failure = { "text" = "裁缝把你认作呓语中的敌人，剪刀在你手上扎出深孔。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-aurora" = -5 } }] }
+risk = "裁缝手里一直攥着剪刀，对着空处说话"
+
+[[events.choices]]
+text = "听完裁缝复述，查清信中泄露的联络"
+facts = [{ "tags" = ["窥秘", "调查"], "cluster" = "听完裁缝复述，查清信中泄露的联络", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+success = { "text" = "你找出信里夹带的接头地址，极光会赶在搜查前转移了人。", "effects" = [{ "contribution" = { "faction-aurora" = 30 }, "faction_trust" = { "faction-aurora" = 10 }, "stats" = { "现金" = 1440, "灵性" = -6 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "复述让呓语同时钻进你的脑袋，你倒在裁衣台下抽搐。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-aurora" = -5 }, "pollution" = { "真实造物主呓语" = 3 } }] }
+risk = "裁缝每复述一句，屋里的影子就晃一下"
+
+[[events.choices]]
+text = "灭口夺走裁缝的积蓄，伪装成劫案"
+facts = [{ "tags" = ["狩猎", "欺骗"], "cluster" = "灭口夺走裁缝的积蓄，伪装成劫案", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "屋子安静下来，现金归你，女孩的目光却留在了你每次闭眼时。", "effects" = [{ "faction_trust" = { "faction-aurora" = -10 }, "stats" = { "现金" = 1440, "失控负荷" = 7, "沉溺" = 5, "人性" = -2 }, "heat" = 12 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 40 }
+failure = { "text" = "邻居撞见袭击，搏斗中你受了重伤，官方的追捕随报案而来。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4, "沉溺" = 5 }, "faction_trust" = { "faction-aurora" = -5 }, "heat" = 18 }] }
+risk = "裁缝的女儿堵在门口，邻居的窗还亮着灯"
+
+[[events]]
+id = "evt-factions-aurora-commission-3"
+title = "熄灯前的祭品"
+text = "密室即将举行仪式，搬运者把装着祭品的箱子推给你。箱内有指甲刮木的声音，门后的唱诵越来越整齐。"
+category = "危险"
+locations = ["tingen", "backlund", "trier"]
+condition = { "faction" = "faction-aurora", "faction_rank_min" = 1, "flags_none" = ["势务：aurora：敌对"] }
+weight = 18
+cooldown_days = 35
+max_times = 0
+
+[[events.choices]]
+text = "遮掩搬运痕迹，把箱子送到仪式处"
+facts = [{ "tags" = ["伪装", "献祭"], "cluster" = "遮掩搬运痕迹，把箱子送到仪式处", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 72 }
+success = { "text" = "仪式按时开始，主持者付给你报酬，箱内的刮擦声在唱诵中消失。", "effects" = [{ "contribution" = { "faction-aurora" = 30 }, "faction_trust" = { "faction-aurora" = 5 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "箱盖被撞开，挣扎者抓伤你，街上的人看见了血迹。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-aurora" = -5 } }] }
+risk = "箱子沉得像装着活人，搬运时还在晃动"
+
+[[events.choices]]
+text = "留在门内聆听仪式，争取更多秘传"
+facts = [{ "tags" = ["窥秘", "献祭"], "cluster" = "留在门内聆听仪式，争取更多秘传", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 9 }
+success = { "text" = "你听懂一段低阶仪式的讲解，主持者将你列入更受信任的人手。", "effects" = [{ "contribution" = { "faction-aurora" = 30 }, "faction_trust" = { "faction-aurora" = 10 }, "stats" = { "现金" = 2400, "灵性" = -9, "失控负荷" = 6 }, "pollution" = { "真实造物主呓语" = 3 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "仪式中的回响冲垮理智，你在地上爬行，分不清哪一道声音属于自己。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 12 }, "faction_trust" = { "faction-aurora" = -5 }, "pollution" = { "真实造物主呓语" = 3 } }] }
+risk = "门后的唱诵已经整齐到不像人能发出"
+
+[[events.choices]]
+text = "要挟主持者追加钱款，否则把祭品送给值夜者"
+facts = [{ "tags" = ["威慑", "违约"], "cluster" = "要挟主持者追加钱款，否则把祭品送给值夜者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "主持者付了封口钱，望向你的眼神却比门后的黑暗更冷。", "effects" = [{ "faction_trust" = { "faction-aurora" = -10 }, "stats" = { "现金" = 2400, "失控负荷" = 8, "沉溺" = 6, "人性" = -2 }, "heat" = 14 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 55 }
+failure = { "text" = "信徒从背后刺伤你，逃出的争斗声同时招来了巡逻者。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6, "沉溺" = 5 }, "faction_trust" = { "faction-aurora" = -5 }, "heat" = 21 }] }
+risk = "主持者身边的信徒手都藏在袖子里"
+
+[[events]]
+id = "evt-factions-aurora-commission-4"
+title = "搜捕逼近"
+text = "官方非凡者正在搜查聚会住处。极光会的人抱着仪式抄本四散奔逃，一位狂热信徒却要留下来，以血迎接神的注视。"
+category = "危险"
+locations = ["tingen", "backlund", "trier"]
+condition = { "faction" = "faction-aurora", "faction_rank_min" = 1, "flags_none" = ["势务：aurora：敌对"] }
+weight = 18
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "拆分撤离路线，藏起抄本与受伤信徒"
+facts = [{ "tags" = ["指挥", "伪装"], "cluster" = "拆分撤离路线，藏起抄本与受伤信徒", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "cash" = 96 }
+requires = { "sequence_at_most" = 6 }
+success = { "text" = "你把人带出包围，下一处聚会重新点起油灯，参与者都认得你的声音。", "effects" = [{ "contribution" = { "faction-aurora" = 100 }, "faction_trust" = { "faction-aurora" = 5 }, "stats" = { "现金" = 3600 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 75 }
+failure = { "text" = "暗号被官方截获，撤离队遭伏击，你带着枪伤逃出。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-aurora" = -5 } }] }
+risk = "街口出现了陌生的马车和穿便服的人"
+
+[[events.choices]]
+text = "回到搜查中的屋子，救走滞留信徒"
+facts = [{ "tags" = ["救援", "承受痛苦"], "cluster" = "回到搜查中的屋子，救走滞留信徒", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 12 }
+success = { "text" = "你在仪式开始前把他拖出，躲过追击后获得主持者格外看重。", "effects" = [{ "contribution" = { "faction-aurora" = 100 }, "faction_trust" = { "faction-aurora" = 10 }, "stats" = { "现金" = 7200, "灵性" = -12 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
+failure = { "text" = "血和呓语一起淹没房间，你挣出来时皮肉颤动，身后还有追捕声。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 16 }, "faction_trust" = { "faction-aurora" = -5 }, "pollution" = { "真实造物主呓语" = 3 } }] }
+risk = "屋里飘出浓重的血腥味和越来越高的祷声"
+
+[[events.choices]]
+text = "让狂热者发动袭击，自己带钱撤退"
+facts = [{ "tags" = ["教唆", "违约"], "cluster" = "让狂热者发动袭击，自己带钱撤退", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "袭击拖住了搜捕队，你独得活动经费，组织和官方都在寻找你。", "effects" = [{ "faction_trust" = { "faction-aurora" = -10 }, "stats" = { "现金" = 7200, "失控负荷" = 9, "沉溺" = 7, "人性" = -2 }, "heat" = 16 }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 70 }
+failure = { "text" = "狂热者当众喊出你的指使，你被卷进交火，秘密与伤口一并暴露。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8, "沉溺" = 5 }, "faction_trust" = { "faction-aurora" = -5 }, "heat" = 24 }] }
+risk = "狂热者的眼睛只盯着你一个人"
+
+[[events]]
+id = "evt-factions-aurora-duty"
+title = "狂热者的前列"
+text = "主持者让你承担更危险的布道、仪式和撤离。下一次祈祷前，你也可向经手人求取极光会掌握的魔药资料与材料。"
+category = "关系"
+locations = ["tingen", "backlund", "trier"]
+condition = { "faction" = "faction-aurora", "faction_rank_min" = 1, "flags_none" = ["势务：aurora：敌对"] }
+weight = 18
+cooldown_days = 14
+max_times = 0
+
+[[events.choices]]
+text = "带信徒穿过搜查，保全一次秘密仪式"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "带信徒穿过搜查，保全一次秘密仪式", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 6 }
+requires = { "faction" = "faction-aurora", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_none" = ["势务：aurora：履职2"] }
+success = { "text" = "你让仪式在追兵赶到前结束，主持者认可你指挥信徒的能力。", "effects" = [{ "contribution" = { "faction-aurora" = 30 }, "faction_trust" = { "faction-aurora" = 10 }, "stats" = { "现金" = 1200 }, "credentials" = ["履职：aurora：关系等级二"], "set_flags" = ["势务：aurora：履职2"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "信徒突然狂乱，搜捕队趁机突入，你中弹退走。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-aurora" = -5 } }] }
+risk = "信徒们在搜查逼近时开始低声狂笑"
+
+[[events.choices]]
+text = "以圣者身份统领地区布道与官方围剿中的撤离"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以圣者身份统领地区布道与官方围剿中的撤离", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 15 }
+requires = { "faction" = "faction-aurora", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_none" = ["势务：aurora：履职3"], "sequence_at_most" = 4 }
+success = { "text" = "你保住了多处聚会的人与抄本，主持者让你进入更深的秘密。", "effects" = [{ "contribution" = { "faction-aurora" = 100 }, "faction_trust" = { "faction-aurora" = 10 }, "stats" = { "现金" = 4800 }, "credentials" = ["履职：aurora：关系等级三"], "set_flags" = ["势务：aurora：履职3"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 85 }
+failure = { "text" = "呓语在交火中失序，你的队伍溃散，灵性与肉体都遭重创。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 12 }, "faction_trust" = { "faction-aurora" = -5 } }] }
+risk = "几处聚会点同时有人报告被跟踪"
+
+[[events.choices]]
+text = "以天使身份协调跨地区的隐秘行动"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以天使身份协调跨地区的隐秘行动", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
+cost = { "spirituality" = 25 }
+requires = { "faction" = "faction-aurora", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_none" = ["势务：aurora：履职4"], "sequence_at_most" = 2 }
+success = { "text" = "你的安排使各处行动互相接应，极光会愿与你商议高位资源与任务。", "effects" = [{ "contribution" = { "faction-aurora" = 300 }, "faction_trust" = { "faction-aurora" = 10 }, "stats" = { "现金" = 12000 }, "credentials" = ["履职：aurora：关系等级四"], "set_flags" = ["势务：aurora：履职4"] }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 105 }
+failure = { "text" = "高位对手截断仪式联系，你承受污染与袭击，撤回时几乎失去自我。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 20 }, "faction_trust" = { "faction-aurora" = -5 } }] }
+risk = "仪式联系中传来不属于主持者的回音"
+
+[[events.choices]]
+text = "向仪式主持者询问秘祈人与其他低阶资源"
+facts = [{ "tags" = ["协商"], "cluster" = "向仪式主持者询问秘祈人与其他低阶资源", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "主持者先让你认清秘祈人的资料，接着提起两个需要转移的成员。他们留下的怪物与学徒传承，也会用来酬谢护送者。", "effects" = [{ "knowledge" = { "hanged-man-9" = "已知", "wheel-of-fortune-9" = "已知", "door-9" = "已知" }, "clues" = ["主持者先让你认清秘祈人的资料，接着提起两个需要转移的成员。他们留下的怪物与学徒传承，也会用来酬谢护送者。"], "stats" = { "疲劳" = 3 } }], "next_event" = "evt-factions-aurora-supply-wheel-of-fortune" }
+risk = ""
+
+[[events]]
+id = "evt-factions-aurora-betrayal"
+title = "值夜者的悬赏"
+text = "一位值夜者愿以百镑悬赏交换极光会祭场的位置，并替真实告密者作证。祭场内还有被你带进去的人，教众也知道你今晚外出。"
+category = "关系"
+locations = ["tingen", "backlund", "trier"]
+condition = { "faction" = "faction-aurora", "faction_rank_min" = 1, "flags_none" = ["势务：aurora：敌对"], "faction_trust_min" = 20 }
+weight = 18
+cooldown_days = 90
+max_times = 0
+
+[[events.choices]]
+text = "交出祭场与主持者行踪"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "交出祭场与主持者行踪", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "悬赏落袋，值夜者据此展开围捕，极光会从失守地点找到了泄密者。", "effects" = [{ "faction_trust" = { "faction-aurora" = -40, "faction-evernight" = 10 }, "heat" = -15, "set_flags" = ["势务：aurora：敌对"], "stats" = { "现金" = 24000, "失控负荷" = 10, "沉溺" = 8, "人性" = -5 } }] }
+risk = "教众都知道你今晚外出，祭场里还有你带进去的人"
+
+[[events.choices]]
+text = "假意交线索，引值夜者进入埋伏"
+facts = [{ "tags" = ["布置陷阱", "保守秘密"], "cluster" = "假意交线索，引值夜者进入埋伏", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "主持者得以撤走，极光会奖赏你，对方受伤撤回并记住了你的脸。", "effects" = [{ "contribution" = { "faction-aurora" = 30 }, "faction_trust" = { "faction-aurora" = 10 }, "stats" = { "现金" = 1200 } }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 65 }
+failure = { "text" = "值夜者识破诱捕，你在冲突中受伤，祭场也被发现。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-aurora" = -5 }, "heat" = 15 }] }
+risk = "值夜者的同伴始终没有露面"
+
+[[events.choices]]
+text = "交一处真实空屋，隐瞒下一次聚会"
+facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "交一处真实空屋，隐瞒下一次聚会", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你拿到部分赏金，暂时拖住两边，双重隐瞒却让每次敲门都像追捕。", "effects" = [{ "stats" = { "现金" = 7200, "失控负荷" = 5 }, "heat" = 10 }] }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 70 }
+failure = { "text" = "值夜者核实后追问，极光会也查到了你的私会，两边都逼近。", "effects" = [{ "faction_trust" = { "faction-aurora" = -40, "faction-evernight" = -20 }, "heat" = 30, "set_flags" = ["势务：aurora：敌对"], "stats" = { "生命" = -20, "失控负荷" = 10 } }] }
+risk = "值夜者说他会先去现场核实"
+
+[[events]]
+id = "evt-factions-aurora-departure"
+title = "离开祷告之后"
+text = "你已脱离组织身份，昔日信徒仍追问为何缺席祈祷。夜里呓语再次响起，门下有人塞来下一次聚会的地点。"
+category = "关系"
+locations = ["tingen", "backlund", "trier"]
+condition = { "flags_all" = ["势务：aurora：已核验"], "flags_none" = ["势务：aurora：离开善后"], "none_of" = [{ "faction" = "faction-aurora", "faction_rank_min" = 1 }] }
+weight = 55
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "花钱安排隐蔽迁居，借转移甩开教众"
+facts = [{ "tags" = ["伪装", "谋划"], "cluster" = "花钱安排隐蔽迁居，借转移甩开教众", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 1200 }
+success = { "text" = "你把日常痕迹逐一切断，终于睡过一夜安静的觉，代价是耗尽精力与积蓄。", "effects" = [{ "set_flags" = ["势务：aurora：离开善后"], "clear_flags" = ["势务：aurora：已引荐", "势务：aurora：已核验"], "faction_trust" = { "faction-aurora" = -5 } }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 65 }
+failure = { "text" = "搬迁被跟踪者发现，你中刀逃走，极光会把你视作叛徒。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 10 }, "set_flags" = ["势务：aurora：敌对"], "heat" = 15 }] }
+risk = "门下塞进来的纸条越来越频繁"
+
+[[events.choices]]
+text = "趁聚会开始后弃屋逃走"
+facts = [{ "tags" = ["伪装", "违约"], "cluster" = "趁聚会开始后弃屋逃走", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你翻墙受伤仍逃出街区，教众很快把缺席与逃离联系起来。", "effects" = [{ "set_flags" = ["势务：aurora：离开善后", "势务：aurora：敌对"], "clear_flags" = ["势务：aurora：已引荐", "势务：aurora：已核验"], "stats" = { "生命" = -12 }, "heat" = 15, "faction_trust" = { "faction-aurora" = -20 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "教众先到门外，你受重伤逃脱，呓语与追踪同时紧逼。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 10 }, "set_flags" = ["势务：aurora：敌对"], "heat" = 20 }] }
+risk = "聚会开始的钟点，街口的人反而更多了"
+
+[[events]]
+id = "evt-factions-aurora-pursuit"
+title = "以你的名字祈祷"
+text = "旧聚会的人在窗外低声祈祷，句子里夹着你的名字。暗巷已经站满狂热信徒，主持者要把叛离者带回去。"
+category = "危险"
+locations = ["tingen", "backlund", "trier"]
+condition = { "flags_all" = ["势务：aurora：敌对"] }
+weight = 70
+cooldown_days = 7
+max_times = 0
+
+[[events.choices]]
+text = "向官方交出可核实的仪式线索，支付隐蔽转移费用"
+facts = [{ "tags" = ["协商", "揭露"], "cluster" = "向官方交出可核实的仪式线索，支付隐蔽转移费用", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 2400 }
+success = { "text" = "追兵被引来的调查者驱散，你在看守与转移中保住性命，这轮追杀暂止。", "effects" = [{ "clear_flags" = ["势务：aurora：敌对"], "faction_trust" = { "faction-aurora" = -10, "faction-evernight" = 5 }, "heat" = -10, "stats" = { "疲劳" = 20, "生命" = -8 } }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 70 }
+failure = { "text" = "教众抢先发现会面，你遭袭受伤，新的藏处随之暴露。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 12 }, "heat" = 15 }] }
+risk = "约你见面的调查者迟到了半个钟头"
+
+[[events.choices]]
+text = "撞开后窗，在低语中负伤逃离"
+facts = [{ "tags" = ["伪装", "探索"], "cluster" = "撞开后窗，在低语中负伤逃离", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你拖着血迹跑出聚会区，呓语仍在脑海里追问去向。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10 }, "heat" = 8 }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "后窗已有信徒等着，刀伤与疯狂一起逼近，你勉强退回。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 15 }, "heat" = 20 }] }
+risk = "后窗外的祷告声比前门更近"
+
+[[events.choices]]
+text = "反攻主持者，拼死打断追猎"
+facts = [{ "tags" = ["狩猎", "承受痛苦"], "cluster" = "反攻主持者，拼死打断追猎", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 15 }
+success = { "text" = "你以重创击溃直接追杀的人手，官方也因街上的尸体开始寻找你。", "effects" = [{ "clear_flags" = ["势务：aurora：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 90 }
+failure = { "text" = "狂热者将你拖进暗处，致命的袭击终结了挣扎，祈祷还在继续。", "effects" = [{ "death" = "狂热者将你拖进暗处，致命的袭击终结了挣扎，祈祷还在继续。" }] }
+risk = "暗巷里的狂热信徒都已不惧生死，主持者身上翻涌着呓语；输了便会死在祈祷声里"
+lethal = true
+
+[[events]]
+id = "evt-factions-aurora-protection"
+title = "祷告屋的后室"
+text = "你正被官方追查，极光会让你藏进祷告屋后室。信徒愿包扎伤口，墙外的低语却提醒你庇护来自哪里。"
+category = "危险"
+locations = ["tingen", "backlund", "trier"]
+condition = { "faction" = "faction-aurora", "faction_rank_min" = 1, "flags_none" = ["势务：aurora：敌对"], "faction_trust_min" = 40, "none_of" = [{ "heat_max" = 24 }] }
+weight = 45
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "交付藏身费用，在同伴看护下休整"
+facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "交付藏身费用，在同伴看护下休整", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 120 }
+success = { "text" = "伤口逐渐止血，近处追兵没有找到后室，你仍能在低语之间短暂睡下。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = -5 }, "heat" = -5 }] }
+risk = ""
+
+[[events.choices]]
+text = "配合教众引开盯梢者"
+facts = [{ "tags" = ["守护", "布置陷阱"], "cluster" = "配合教众引开盯梢者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "追查者被你们拖到错误街区，主持者奖赏这次掩护。", "effects" = [{ "contribution" = { "faction-aurora" = 30 }, "faction_trust" = { "faction-aurora" = 10 }, "stats" = { "现金" = 720, "灵性" = -8 } }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "盯梢者带来更多人，你负伤撤回，祷告屋也被发现。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-aurora" = -5 }, "heat" = 10 }] }
+risk = "盯梢者身后还跟着几个陌生的影子"
+
+[[events]]
+id = "evt-factions-aurora-official-exposure"
+title = "布道痕迹被认出"
+text = "你在官方教会活动的街区被便衣拦下，对方认出了祷告屋的来客。极光会的信仰与往来，此刻正变成可追查的证据。"
+category = "危险"
+locations = ["tingen", "backlund", "pritz-harbor", "trier", "bayam", "lenburg", "feynapotter", "feysac", "saint-millom"]
+condition = { "faction" = "faction-aurora", "faction_rank_min" = 1, "flags_none" = ["势务：aurora：敌对"] }
+weight = 40
+cooldown_days = 30
+max_times = 0
+
+[[events.choices]]
+text = "借真实工作解释行程，避开祭场话题"
+facts = [{ "tags" = ["伪装", "保守秘密"], "cluster" = "借真实工作解释行程，避开祭场话题", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 48 }
+success = { "text" = "你暂时走出盘问，祈祷屋的来客名单上却多了更清楚的描述。", "effects" = [{ "heat" = 10, "stats" = { "疲劳" = 8 } }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "便衣发现矛盾，你在挣脱中受伤，追查随之加紧。", "effects" = [{ "heat" = 25, "stats" = { "生命" = -20, "失控负荷" = 8 } }] }
+risk = "便衣的同伴已经在翻看来客名单"
+
+[[events.choices]]
+text = "抛出一处弃用聚会址，换取离开街口"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "抛出一处弃用聚会址，换取离开街口", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "便衣去核实旧址，你暂时脱身，也将极光会的一段往来留在了案卷。", "effects" = [{ "heat" = 8, "faction_trust" = { "faction-aurora" = -10 }, "stats" = { "失控负荷" = 5 } }] }
+risk = "便衣听到旧址时露出了然的神色，极光会的人也会知道是谁说出去的"
+
+[[events]]
+id = "evt-factions-aurora-supply-wheel-of-fortune"
+title = "不幸者的藏身处"
+text = "会里一个走怪物途径的低阶成员正在发高烧，嘟囔着追捕者将从哪扇门进来。主持者要你转移他，并承诺交出怪物配方或主材；楼下传来皮靴踏过积水的声音。"
+category = "危险"
+locations = ["tingen", "backlund", "trier"]
+condition = { "faction" = "faction-aurora", "faction_rank_min" = 1, "flags_none" = ["势务：aurora：敌对"] }
+weight = 18
+cooldown_days = 45
+max_times = 0
+
+[[events.choices]]
+text = "辨认他清醒时的话，护送后求取怪物配方"
+facts = [{ "tags" = ["调查"], "cluster" = "辨认他清醒时的话，护送后求取怪物配方", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+requires = {  }
+success = { "text" = "你从断续的话里找出尚未封锁的路。病人活着抵达藏身处，主持者交出了经核对的怪物配方。", "effects" = [{ "contribution" = { "faction-aurora" = 30 } }, { "contribution" = { "faction-aurora" = -10 } }, { "knowledge" = { "wheel-of-fortune-9" = "已验证" }, "stats" = { "失控负荷" = 5 }, "heat" = 12 }] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "追捕者封住出口，你在翻墙时被击中；病人惊叫着说出了你的相貌。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 8 }, "faction_trust" = { "faction-aurora" = -5 }, "pollution" = { "真实造物主呓语" = 3 } }] }
+risk = "病人的呓语里夹着真实造物主的名号，楼下皮靴声越来越近"
+
+[[events.choices]]
+text = "背着病人穿过搜捕，补款带走怪物主材"
+facts = [{ "tags" = ["守护", "履约"], "cluster" = "背着病人穿过搜捕，补款带走怪物主材", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 12480, "spirituality" = 4 }
+requires = {  }
+success = { "text" = "病人一路颤抖，最后在祈祷声里睡着。你补齐钱款，收到了说好的怪物主材。", "effects" = [{ "contribution" = { "faction-aurora" = 30 } }, { "contribution" = { "faction-aurora" = -30 } }, { "add_items" = { "wheel-of-fortune-9-main" = 1 }, "stats" = { "失控负荷" = 5 }, "heat" = 12 }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "病人在背上突然尖叫，你脚下一滑滚下台阶；接应处被查封，预付的材料钱也落了空。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 8 }, "faction_trust" = { "faction-aurora" = -5 }, "pollution" = { "真实造物主呓语" = 3 }, "heat" = 8 }] }
+risk = "积水里的皮靴声已经到了楼梯口"
+
+[[events.choices]]
+text = "设下假行踪引开搜捕者，领取转移酬金"
+facts = [{ "tags" = ["调查", "履约"], "cluster" = "设下假行踪引开搜捕者，领取转移酬金", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = {  }
+requires = {  }
+success = { "text" = "搜捕队跟着假脚印追向河岸，你在另一处落脚点领到钱，耳边仍残留病人的呓语。", "effects" = [{ "contribution" = { "faction-aurora" = 30 }, "faction_trust" = { "faction-aurora" = 5 }, "stats" = { "失控负荷" = 5 }, "heat" = 12 }], "next_event" = "evt-factions-aurora-supply-door" }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 60 }
+failure = { "text" = "搜捕者识破了假行踪，追来打断你的撤退，你捂着伤口逃进棚屋，再也赶不上结酬。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-aurora" = -5 }, "pollution" = { "真实造物主呓语" = 3 } }] }
+risk = "搜捕者里有人擅长辨认脚印的新旧"
+
+[[events]]
+id = "evt-factions-aurora-supply-door"
+title = "密室里的逃犯"
+text = "一名持有学徒资料的极光会成员被困在临街的屋内。外面有人守着，屋里的人神志又已被呓语扰乱，忘了自己留下的暗号。主持者要你把他带回聚会处，酬劳可以折作门途径的起步资源。"
+category = "危险"
+locations = ["tingen", "backlund", "trier"]
+condition = { "faction" = "faction-aurora", "faction_rank_min" = 1, "flags_none" = ["势务：aurora：敌对"] }
+weight = 18
+cooldown_days = 45
+max_times = 0
+
+[[events.choices]]
+text = "从错乱暗号中认出本人，带回后学习学徒配方"
+facts = [{ "tags" = ["调查"], "cluster" = "从错乱暗号中认出本人，带回后学习学徒配方", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "spirituality" = 6 }
+requires = {  }
+success = { "text" = "你凭交谈排除了冒名者，把真正的成员带回。主持者验过交接，向你传授了学徒配方。", "effects" = [{ "contribution" = { "faction-aurora" = 30 } }, { "contribution" = { "faction-aurora" = -10 } }, { "knowledge" = { "door-9" = "已验证" }, "stats" = { "失控负荷" = 5 }, "heat" = 12 }] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "屋里的人把你认作献祭的对象，呼喊招来街上的守卫，你在刀刃间逃出。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 8 }, "faction_trust" = { "faction-aurora" = -5 }, "pollution" = { "真实造物主呓语" = 3 } }] }
+risk = "屋里的人说话颠三倒四，眼神却紧盯着你的手"
+
+[[events.choices]]
+text = "趁守卫换岗接走成员，补款取得学徒主材"
+facts = [{ "tags" = ["守护", "履约"], "cluster" = "趁守卫换岗接走成员，补款取得学徒主材", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = { "cash" = 12480, "spirituality" = 4 }
+requires = {  }
+success = { "text" = "你把人从厨房后窗接了出来，抵达时才松开攥紧的手。补交的钱款被收起，一份学徒主材推到你面前。", "effects" = [{ "contribution" = { "faction-aurora" = 30 } }, { "contribution" = { "faction-aurora" = -30 } }, { "add_items" = { "door-9-main" = 1 }, "stats" = { "失控负荷" = 5 }, "heat" = 12 }] }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "屋里的信徒向你挥刀，街上的人又封住去路。你负伤突围，预付的钱却留在搜捕现场。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 8 }, "faction_trust" = { "faction-aurora" = -5 }, "pollution" = { "真实造物主呓语" = 3 }, "heat" = 8 }] }
+risk = "守卫换岗的间隙只有片刻，屋里的人握着刀"
+
+[[events.choices]]
+text = "引开监视者再安排转移，索取金钱报酬"
+facts = [{ "tags" = ["调查", "履约"], "cluster" = "引开监视者再安排转移，索取金钱报酬", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+cost = {  }
+requires = {  }
+success = { "text" = "你在街角制造了另一场值得盘问的争执，护送者趁机离开，随后将酬金送到约定处。", "effects" = [{ "contribution" = { "faction-aurora" = 30 }, "faction_trust" = { "faction-aurora" = 5 }, "stats" = { "失控负荷" = 5 }, "heat" = 12 }] }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 60 }
+failure = { "text" = "街角争执被看穿，守卫带着目击者径直追来；你失去报酬，肩头还留下了一道伤口。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-aurora" = -5 }, "pollution" = { "真实造物主呓语" = 3 } }] }
+risk = "街上的守卫已经起了疑心，正在询问路人"
+
+[[events]]
+id = "evt-factions-aurora-infiltrate-evernight"
+title = "教堂里的空职位"
+text = "聚会主持者把一份招募启事推到你面前：值夜者正在招文职。主持者希望你进去，替“造物主”看清那些封印物锁在哪里。"
+category = "关系"
+locations = ["tingen", "backlund"]
+condition = { "faction" = "faction-aurora", "faction_rank_min" = 1, "none_of" = [{ "faction" = "faction-evernight", "faction_rank_min" = 1 }], "flags_none" = ["势务：aurora：敌对", "势务：evernight：敌对"] }
+weight = 12
+cooldown_days = 60
+max_times = 0
+
+[[events.choices]]
+text = "应聘入职，以虔诚信徒的面目进入值夜者"
+facts = [{ "tags" = ["伪装", "欺骗"], "cluster" = "应聘入职，以虔诚信徒的面目进入值夜者", "scale" = "个人", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "你通过了核验，领到黑夜徽章和一份夜班排班表；没有人知道你在另一处还要背诵别的祷词。", "effects" = [{ "join_faction" = "faction-evernight", "faction_trust" = { "faction-evernight" = 20 }, "set_flags" = ["秘密成员：evernight"], "stats" = { "失控负荷" = 20 } }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 72 }
+failure = { "text" = "核验时一名队长要求你当场念诵黑夜祷文，你的停顿太长。你被扣下盘问一夜，极光会也断了与你的联络。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 30 }, "faction_trust" = { "faction-aurora" = -15, "faction-evernight" = -20 }, "heat" = 20 }] }
+risk = "面试的执事翻你履历时停顿了很久"
+
+[[events.choices]]
+text = "向主持者回报：教堂的核验太严，无法进入"
+facts = [{ "tags" = ["揭露"], "cluster" = "向主持者回报：教堂的核验太严，无法进入", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "主持者收回启事，赞许你的谨慎；值夜者那边的执事记住了你的面孔。", "effects" = [{ "faction_trust" = { "faction-aurora" = 8, "faction-evernight" = -20 } }] }
+
+[[events.choices]]
+text = "推说身体不适，拖到招募结束"
+facts = []
+success = { "text" = "招募名额被别人占去，主持者对你的冷淡多了几分怀疑。", "effects" = [] }
