@@ -6,11 +6,13 @@ from pathlib import Path
 import pytest
 
 from content.checker import ContentChecker
+from engine.acting import SettledFact, _matches
 from engine.assembly import Engine
 from engine.catalog import ActionId
 from engine.genesis import LifeFactory, LifeSetup
 from engine.session import GameSession
 from foundation.typed_toml import TypedTomlReader
+from schemas.behavior import FactResult
 from schemas.config_simulation import SimulationConfig
 from schemas.stats import Attribute
 from simulation.autoplayer import AutoPlayer, Policy
@@ -89,3 +91,31 @@ def test_event_actions_name_real_actions() -> None:
         if e.action is not None and e.action not in actions
     }
     assert not wrong
+
+
+def test_practice_choices_without_check_can_still_match_their_rules() -> None:
+    """无检定的选项结果为中性：若其行为事实只能在成功或失败时命中守则，就永远命中不了。"""
+    engine = _engine()
+    content = engine.content
+    blocked = []
+    for pathway in content.pathways.values():
+        for sequence in pathway.sequences:
+            branches = [
+                b for rule in sequence.rules for b in (*rule.valid, *rule.violation)
+            ]
+            for event_id in sequence.practices:
+                for choice in content.events[event_id].choices:
+                    if choice.check is not None:
+                        continue
+                    for fact in choice.facts:
+                        for branch in branches:
+                            if not branch.results:
+                                continue
+                            hit = any(
+                                _matches(branch, SettledFact(fact, r))
+                                for r in branch.results
+                            )
+                            neutral = SettledFact(fact, FactResult.NEUTRAL)
+                            if hit and not _matches(branch, neutral):
+                                blocked.append(f"{event_id}：{choice.text}")
+    assert not blocked
