@@ -194,7 +194,10 @@ class ContentValidator:
             for fact in choice.facts:
                 self._check_fact(fact, at)
             if choice.check is not None:
-                self._check_bonus_keys(choice.check.ability_bonus, at)
+                # 检定的能力加成以能力许可为键：持有该许可时生效
+                for permission in choice.check.ability_bonus:
+                    if permission not in self._permissions:
+                        self._fail(f"{at} 的能力加成「{permission}」不是任何能力的许可")
             for outcome in (choice.success, choice.failure):
                 if outcome is not None:
                     self._check_outcome(outcome, at)

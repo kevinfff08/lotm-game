@@ -1,11 +1,11 @@
 # 势力事件：人物与场景采用不具名处境；组织、地点、信仰与传承以 world/factions.toml 为准。
 # 依据：.audit/audit_report_world.md 第1节，design/08、09、11、13；本文不增加具名人物、封印物或固定总部。
-# 配方 knowledge 的“已知”表示找到渠道；现有目录按组织兑换交付。缺少目录的序列九渠道补为危险委托的实物报酬。
-# 实物报酬先结算本次危险委托贡献30，再即时扣配方贡献10或主材贡献30，避免先消费过往贡献造成不足额兑付。
-# 序列九主材差额12480便士，等于当前黑市价62400的20%；不发放旧共享辅材，也不抄写范围外配方中的用量。
+# 主角已是非凡者；核验只授予成员身份、信任与贡献，实际传承仍按当前途径、序列及组织目录申请。
+# 补给按本途径当前序列九、八、七分支提供下一序列的残缺认知；更高序列及异途径可结算贡献，邪派另设放弃报酬的救援。
+# 本批不发放序列九配方或主材，不提前许诺未知高阶库存；导师护持与安全仪式场所凭据有效三十日。
 # 履职凭据与 configs/default.toml 的 duty_credential_format 及 world/factions.toml 的 rank_titles 一致。
 # 入会后的身份、正式晋升、资源兑换与退出分别使用现有组织操作；departure 是退出操作之后的善后，非退出效果。
-# 背叛使用既有敌对旗标关闭本文件的合作事件；受追索者可交涉、负伤脱身或冒致命风险反击。
+# 背叛沿用敌对旗标关闭合作；追索按组织性质处理，邪派的当晚围捕被打断不等于解除敌对。
 # 原著未载：各一般人物的个案、临时住处、考验形式和具体内部任命；这里描述当次行动，不设固定编制或专属物品。
 # 原著未载：各势力完整高阶库存；本文件提供行动和实际目录入口，不承诺空缺库存。
 # 时代依据：神战及战神陨落见第一部第1268—1269章；年表索引 https://lordofthemysteries.fandom.com/wiki/Timeline 记1351年秋。
@@ -17,37 +17,44 @@
 # 愚人节按已确认聚会日期1357-04-01开放，洛基创建与天尊信仰依世界审核索引；外部接触不发放研究会或派系成员身份。
 # 原著未载：塔罗会任意玩家的入会资格；移除旧纸角伏笔，不改变塔罗会的原著席位和聚会。
 
+# 依据：design/09、world/factions.toml：研究会在1352年后成立；沿用1353-01-01开放，外部合作不授予成员身份。
 [[events]]
 id = "evt-factions-baboons-contact"
 title = "异乡人的讨论"
-text = "特里尔的一位研究会成员请你帮忙查找旧书。他谈起卷毛狒狒研究会时露出怀念的神情，随即把话题转回眼前的抄本；街角却有人在记来客的模样。"
+text = "研究会成员在旧书交易中看过你隔离异常的手法，邀请你以非凡同行身份核对一册受染译稿。对方说起一座你从未听过的城市，又主动略去聚会的地点。街角的记录者正画下所有来客的脸，稿中一段词句却与刚才的谈话同时改变，合作必须先约定保密边界。"
 category = "关系"
 locations = ["trier"]
-condition = { "date_from" = "1353-01-01" }
+condition = { "date_from" = "1353-01-01", "flags_none" = ["外联：baboons：拒绝"] }
 weight = 12
 cooldown_days = 60
 max_times = 0
 
 [[events.choices]]
-text = "核查书籍来路，完成这次外部委托"
-facts = [{ "tags" = ["调查", "履约"], "cluster" = "核查书籍来路，完成这次外部委托", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "cash" = 24 }
-success = { "text" = "你带回书籍出处，成员付了报酬，也记住了这位可靠的本地合作者。", "effects" = [{ "stats" = { "现金" = 480 }, "faction_trust" = { "faction-baboons" = 5 } }] }
+text = "用文献能力分离译稿原文与后加的暗示"
+facts = [{ "tags" = ["研究", "验证"], "cluster" = "异乡人的讨论", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你找出译稿中不属于同一笔迹的片段，成员封存危险页。双方留下可复核的研究线索，聚会的地点对方仍只字不提。", "effects" = [{ "faction_trust" = { "faction-baboons" = 8 }, "clues" = ["研究会外部合作：译稿后加暗示的笔迹与交付时间"], "heat" = 2 }] }
+requires = { "abilities_any" = ["白塔文献研读"] }
+cost = { "spirituality" = 4 }
 check = { "main" = "学识", "sub" = "察觉", "difficulty" = 45 }
-failure = { "text" = "盯梢者误认你带走重要秘密，在巷内袭击了你。", "effects" = [{ "stats" = { "生命" = -12 }, "heat" = 8 }] }
-risk = "盯梢者的笔记本上画满了来客的脸"
+failure = { "text" = "你分出的笔迹恰好是暗示的那一段，读完它才发觉词句换了顺序。成员抢回译稿，记录者已画下你的脸。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 8 }, "heat" = 8 }] }
 
 [[events.choices]]
-text = "追查街角记录来客的人"
-facts = [{ "tags" = ["追踪", "守护"], "cluster" = "追查街角记录来客的人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "spirituality" = 6 }
-success = { "text" = "你发现对方的接头，让讨论者及时撤走，获得额外的酬谢。", "effects" = [{ "stats" = { "现金" = 1200 }, "faction_trust" = { "faction-baboons" = 10 } }] }
+text = "观察记录者的动作，替讨论者找出撤离时机"
+facts = [{ "tags" = ["观察", "守护"], "cluster" = "异乡人的讨论", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你看出记录者每画完一张脸就向街角示意，提醒成员分批离开。对方认可你的非凡判断，留下一份匿名互助的联络凭据。", "effects" = [{ "faction_trust" = { "faction-baboons" = 10 }, "credentials" = ["研究会外部联系"], "credential_days" = 30, "heat" = 3 }] }
+requires = { "abilities_any" = ["细察肢体语言"] }
+cost = { "spirituality" = 4 }
 check = { "main" = "察觉", "sub" = "身手", "difficulty" = 65 }
-failure = { "text" = "对方先察觉跟踪，你受伤退回，自己的模样也被记下。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "heat" = 15 }] }
-risk = "街角那人记录得很专注，身边却没有同伴，太过镇定"
+failure = { "text" = "记录者的示意是做给你看的，真正的接头在你背后。你被堵进窄巷，带伤退回，自己的模样也进了那本画册。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "heat" = 15 }] }
 
 [[events.choices]]
-text = "把讨论者行踪卖给黑市打听者"
-facts = [{ "tags" = ["揭露", "违约"], "cluster" = "把讨论者行踪卖给黑市打听者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "买家付钱，研究会成员随后察觉泄密，原本的合作就此破裂。", "effects" = [{ "stats" = { "现金" = 3600, "沉溺" = 5 }, "faction_trust" = { "faction-baboons" = -40 }, "heat" = 20 }] }
-risk = "研究会成员对泄密向来记得很清楚，买家也不说要找他做什么"
+text = "逐页核对译稿，约定只交换可验证的部分"
+facts = [{ "tags" = ["研究", "保守秘密"], "cluster" = "异乡人的讨论", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把能核实的页码与未核实的猜想分开，对方同意共同封存译稿。合作只到这本译稿为止，对方没有再提那座城市。", "effects" = [{ "faction_trust" = { "faction-baboons" = 5 }, "clues" = ["研究会外部合作：受染译稿的独立核对记录"], "stats" = { "疲劳" = 5 } }] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 45 }
+failure = { "text" = "你核到第三页时，稿上的词句跟着你们的谈话改了。成员匆匆合稿离开，街角的人在巷口拦下了你。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "heat" = 8 }] }
+
+[[events.choices]]
+text = "封回译稿，拒绝留下可被追踪的联系方式"
+facts = [{ "tags" = ["克制欲望", "保守秘密"], "cluster" = "异乡人的讨论", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你明确不参与此次合作，将未读的页角封回。成员尊重边界，街角记录者没有得到新的聚会或住址线索。", "effects" = [{ "set_flags" = ["外联：baboons：拒绝"], "stats" = { "疲劳" = 2 } }] }
