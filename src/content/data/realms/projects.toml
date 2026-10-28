@@ -4,26 +4,26 @@
 # date_to 在当前引擎中含结束日。地下与泉水属于实际探索，不使用 detached。
 # 原著未载：统一界域时间倍率、通用镜界费用、通用体内封印修复和意识分离方案。
 
-# realm-cordu-livelihood：《宿命之环》第1章乡村生活背景；一般雇工与山路委托。
+# realm-cordu-livelihood：《宿命之环》第1章乡村生活背景；借随车委托追查山地材料去向，编号沿用。
 [[projects]]
 id = "realm-cordu-livelihood"
-name = "山路与羊毛钱"
+name = "羊毛车走过的山路"
 category = "隐秘界域"
-description = "接下一户村民的运货活，沿山路把羊毛送到接货处。泥地里的车辙和拖欠的工钱，是这段乡村生活留给你的第一批线索。"
+description = "一批山地材料在科尔杜的羊毛货路上换过手。你借随车委托跟着货走，核对每一处停留与接货的人。泥地里的车辙和袋口的针脚，比货主的说法可靠。"
 entry = { locations = ["cordu"], date_to = "1358-04-08" }
 repeatable = true
-success = [{ stats = { "现金" = 240 }, clues = ["科尔杜：运货者熟悉的山路与村民日常"], unlock_projects = ["realm-cordu-horoscopes"] }]
+success = [{ stats = { "现金" = 36 }, clues = ["科尔杜：运货者熟悉的山路与村民日常", "科尔杜货路：材料在山路停留点换手，接货人另有其人"], unlock_projects = ["realm-cordu-horoscopes"] }]
 [[projects.stages]]
 name = "接货之前"
 days = 1
-text = "货主把报酬压在未称重的羊毛下面，要求你先搬上车。雨已经透进麻袋；当面称清重量，会得罪急着出手的人，却能让接货时的争执有个凭据。"
+text = "货主催你把未称重的羊毛先搬上车。雨已经透进麻袋，几只袋子却比别的沉。当面过秤、拆看袋口，会得罪急着出手的人，也会让他猜到你不只是随车的帮手。"
 start = { locations = ["cordu"], date_to = "1358-04-08" }
 check = { main = "交涉", sub = "察觉", difficulty = 32 }
 failure = [{ stats = { "现金" = -36, "疲劳" = 6 } }]
 [[projects.stages]]
 name = "雨后的坡道"
 days = 2
-text = "车轮陷入坡上的泥沟，你得扛着湿羊毛走过狭窄的一段。坡下是碎石，后面的人催你赶在天黑前交货。把货送到后，你才能结清工钱并记住这条路。"
+text = "车轮陷入坡上的泥沟，你得扛着那几只沉袋走过狭窄的一段，不让它们离开视线。坡下是碎石，赶车人催你赶在天黑前到停留点。那里等货的人，才是你要认清的脸。"
 start = { locations = ["cordu"], date_to = "1358-04-08" }
 check = { main = "体魄", sub = "身手", difficulty = 38 }
 failure = [{ stats = { "生命" = -12, "现金" = -48 } }]
