@@ -1,11 +1,11 @@
 # 势力事件：人物与场景采用不具名处境；组织、地点、信仰与传承以 world/factions.toml 为准。
 # 依据：.audit/audit_report_world.md 第1节，design/08、09、11、13；本文不增加具名人物、封印物或固定总部。
-# 配方 knowledge 的“已知”表示找到渠道；现有目录按组织兑换交付。缺少目录的序列九渠道补为危险委托的实物报酬。
-# 实物报酬先结算本次危险委托贡献30，再即时扣配方贡献10或主材贡献30，避免先消费过往贡献造成不足额兑付。
-# 序列九主材差额12480便士，等于当前黑市价62400的20%；不发放旧共享辅材，也不抄写范围外配方中的用量。
+# 配方认知仅开放当前途径下一序列的摘要；未明部分继续核验，不承诺组织持有完整高阶库存。
+# 入会与任务奖励以信任、贡献和线索为主；补给按途径及当前序列分支，不奖励序列九配方或主材料。
+# 职务提供护持或安全场所；组织兑换与每七日薪俸由引擎办理，事件不重复发薪。
 # 履职凭据与 configs/default.toml 的 duty_credential_format 及 world/factions.toml 的 rank_titles 一致。
 # 入会后的身份、正式晋升、资源兑换与退出分别使用现有组织操作；departure 是退出操作之后的善后，非退出效果。
-# 背叛使用既有敌对旗标关闭本文件的合作事件；受追索者可交涉、负伤脱身或冒致命风险反击。
+# 背叛以既有敌对标记关闭合作；交代赔付或以致命反击击破围堵可停止本轮追索，单纯脱身或能力脱身不消除敌对。
 # 原著未载：各一般人物的个案、临时住处、考验形式和具体内部任命；这里描述当次行动，不设固定编制或专属物品。
 # 原著未载：各势力完整高阶库存；本文件提供行动和实际目录入口，不承诺空缺库存。
 # 时代依据：神战及战神陨落见第一部第1268—1269章；年表索引 https://lordofthemysteries.fandom.com/wiki/Timeline 记1351年秋。
@@ -16,80 +16,95 @@
 # 愚者教会与研究会在1352年相关发展完成后的1353-01-01开放；研究会确切成立月日原著未载，见第二部第48章。
 # 愚人节按已确认聚会日期1357-04-01开放，洛基创建与天尊信仰依世界审核索引；外部接触不发放研究会或派系成员身份。
 # 原著未载：塔罗会任意玩家的入会资格；移除旧纸角伏笔，不改变塔罗会的原著席位和聚会。
+# 接洽成功或明确拒绝后不再出现，检定失败可在冷却后重来；退出善后清除已接洽记录，离开后可再次接洽；拒绝记录保留。核验失败保留引荐，可按冷却重试。
 
+# 依据：知识与智慧之神教会在伦堡的研读、教育与危险知识管理。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-wisdom-intro"
 title = "伦堡的闭馆钟"
-text = "图书管理员在闭馆时叫住你：借阅者留下的译文里，有一句话正在一行行增加。他需要一个记得原文的人陪他找到借书者。"
+text = "你退回一页危险译稿，圈出了会随阅读增殖的句子。伦堡的教士在闭馆钟响后约见你，桌上放着未经传阅的原文。对方先问你的途径，再问你删去的是语义还是召唤条件；墨迹正向你的批注爬去。"
 category = "关系"
 locations = ["lenburg"]
-condition = { "none_of" = [{ "faction" = "faction-wisdom", "faction_rank_min" = 1 }, { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }, { "faction" = "faction-truth-school", "faction_rank_min" = 1 }, { "faction" = "faction-dreamseekers", "faction_rank_min" = 1 }, { "faction" = "faction-sinners", "faction_rank_min" = 1 }, { "faction" = "faction-divine-descent-school", "faction_rank_min" = 1 }, { "faction" = "faction-night-strolling-society", "faction_rank_min" = 1 }, { "faction" = "faction-rose-primordial-moon", "faction_rank_min" = 1 }, { "faction" = "faction-celestial-sect", "faction_rank_min" = 1 }, { "faction" = "faction-bliss-society", "faction_rank_min" = 1 }, { "faction" = "faction-entrants", "faction_rank_min" = 1 }, { "faction" = "faction-sickness-church", "faction_rank_min" = 1 }, { "faction" = "faction-all-extinction-society", "faction_rank_min" = 1 }, { "faction" = "faction-hostel", "faction_rank_min" = 1 }, { "faction" = "faction-delicious-school", "faction_rank_min" = 1 }, { "faction" = "faction-blood-sanctify", "faction_rank_min" = 1 }, { "faction" = "faction-nois-family", "faction_rank_min" = 1 }, { "faction" = "faction-andrerad-family", "faction_rank_min" = 1 }, { "faction" = "faction-beria-family", "faction_rank_min" = 1 }], "flags_none" = ["势务：wisdom：敌对", "势务：wisdom：已引荐"], "heat_max" = 24 }
+condition = { "none_of" = [{ "faction" = "faction-wisdom", "faction_rank_min" = 1 }, { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }, { "faction" = "faction-truth-school", "faction_rank_min" = 1 }, { "faction" = "faction-dreamseekers", "faction_rank_min" = 1 }, { "faction" = "faction-sinners", "faction_rank_min" = 1 }, { "faction" = "faction-divine-descent-school", "faction_rank_min" = 1 }, { "faction" = "faction-night-strolling-society", "faction_rank_min" = 1 }, { "faction" = "faction-rose-primordial-moon", "faction_rank_min" = 1 }, { "faction" = "faction-celestial-sect", "faction_rank_min" = 1 }, { "faction" = "faction-bliss-society", "faction_rank_min" = 1 }, { "faction" = "faction-entrants", "faction_rank_min" = 1 }, { "faction" = "faction-sickness-church", "faction_rank_min" = 1 }, { "faction" = "faction-all-extinction-society", "faction_rank_min" = 1 }, { "faction" = "faction-hostel", "faction_rank_min" = 1 }, { "faction" = "faction-delicious-school", "faction_rank_min" = 1 }, { "faction" = "faction-blood-sanctify", "faction_rank_min" = 1 }, { "faction" = "faction-nois-family", "faction_rank_min" = 1 }, { "faction" = "faction-andrerad-family", "faction_rank_min" = 1 }, { "faction" = "faction-beria-family", "faction_rank_min" = 1 }], "flags_none" = ["势务：wisdom：敌对", "势务：wisdom：已引荐", "势务：wisdom：已接洽", "势务：wisdom：拒绝接洽", "势务：wisdom：已核验"], "heat_max" = 24 }
 weight = 18
 cooldown_days = 21
 max_times = 0
 
 [[events.choices]]
-text = "按译文里的地名追问借阅者"
-facts = [{ "tags" = ["调查"], "cluster" = "按译文里的地名追问借阅者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你找到受惊的学生，管理员将你的观察转告教士。", "effects" = [{ "faction_trust" = { "faction-wisdom" = 10 }, "contribution" = { "faction-wisdom" = 10 }, "set_flags" = ["势务：wisdom：已引荐"] }] }
+text = "用白塔研读习惯解释删改理由"
+facts = [{ "tags" = ["验证"], "cluster" = "伦堡的闭馆钟", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "教士把你的批注夹进核验卷，按同途径研究者接待；禁阅室仍要等正式考察后开放。", "effects" = [{ "faction_trust" = { "faction-wisdom" = 10 }, "contribution" = { "faction-wisdom" = 10 }, "set_flags" = ["势务：wisdom：已引荐", "势务：wisdom：已接洽"] }] }
+requires = { "pathways" = ["white-tower"] }
 check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
-failure = { "text" = "学生以为你来灭口，玻璃瓶砸伤了你的额头。", "effects" = [{ "stats" = { "生命" = -4 }, "heat" = 0 }] }
-risk = "借阅者的门牌下堆着打碎的玻璃瓶"
+failure = { "text" = "你复述删改理由时，墨迹爬上了你的批注，把论证改成了另一句话。教士合上原文，请你改日再谈。", "effects" = [{ "stats" = { "生命" = -4, "失控负荷" = 6 } }] }
+risk = "原文就摊在桌上，墨迹正朝你的批注爬"
 
 [[events.choices]]
-text = "请抄写员带来底本，比较两版文字"
-facts = [{ "tags" = ["协商"], "cluster" = "请抄写员带来底本，比较两版文字", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "cash" = 120 }
-success = { "text" = "差异指向一段被隐去的引文，教士愿意考察你的学识。", "effects" = [{ "faction_trust" = { "faction-wisdom" = 10 }, "contribution" = { "faction-wisdom" = 10 }, "set_flags" = ["势务：wisdom：已引荐"] }] }
-check = { "main" = "意志", "sub" = "交涉", "difficulty" = 45 }
-failure = { "text" = "增加的字句映进眼底，你合上书后仍看得见它们。", "effects" = [{ "stats" = { "失控负荷" = 6 } }] }
-risk = "多出来的那行字，你越看越觉得眼熟"
+text = "如实报出途径，交出私人笔记受检"
+facts = [{ "tags" = ["确认自我", "协商"], "cluster" = "伦堡的闭馆钟", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "教士逐页翻完你的笔记，撕下两页投进炉火，才在名册上写下你。你只能在旁听席参加考察，借阅记录每周受查。", "effects" = [{ "faction_trust" = { "faction-wisdom" = 5 }, "heat" = 4, "set_flags" = ["势务：wisdom：已引荐", "势务：wisdom：已接洽"] }] }
+requires = { "pathways" = ["chained", "abyss", "eternal-aeon", "chaos-primogenitor", "patriarch", "chaos-mist", "condenser", "everlasting", "second-law", "sublunary-eye", "eternal-edict", "tail-devourer"] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 55 }
+failure = { "text" = "笔记里的一行字在教士眼前自行改写，对方立刻按响闭馆钟。你被请出侧门，门房把你的样貌抄进了禁入簿。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 8 }, "heat" = 6 }] }
+risk = "教会把你的途径列为禁书之外最危险的东西"
 
 [[events.choices]]
-text = "把记得的书名留下，离开闭馆后的长廊"
-facts = [{ "tags" = ["保守秘密"], "cluster" = "把记得的书名留下，离开闭馆后的长廊", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你错过教士的夜间考察，回去路上一直避着橱窗里的倒影。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-wisdom" = -2 } }] }
-risk = ""
+text = "提交异途径观察，保留施术细节"
+facts = [{ "tags" = ["协商"], "cluster" = "伦堡的闭馆钟", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "教士为你的观察另设复核页，要求独立证据。你获准参加考察，但不能直接接触原本。", "effects" = [{ "faction_trust" = { "faction-wisdom" = 10 }, "set_flags" = ["势务：wisdom：已引荐", "势务：wisdom：已接洽"] }] }
+requires = { "none_of" = [{ "pathways" = ["white-tower"] }, { "pathways" = ["chained", "abyss", "eternal-aeon", "chaos-primogenitor", "patriarch", "chaos-mist", "condenser", "everlasting", "second-law", "sublunary-eye", "eternal-edict", "tail-devourer"] }] }
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 45 }
+failure = { "text" = "你分不清自己删去的是语义还是召唤条件，教士在会谈记录上画了问号，请你带着更多证据再来。", "effects" = [{ "stats" = { "失控负荷" = 6, "疲劳" = 6 } }] }
+risk = "教士只接受能复查的论证"
 
+[[events.choices]]
+text = "封还译稿，终止这次招募会谈"
+facts = [{ "tags" = ["确认自我"], "cluster" = "伦堡的闭馆钟", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "教士在会谈记录末端写下谢绝，收回邀约；危险句子被留在闭馆后的铁柜里。", "effects" = [{ "set_flags" = ["势务：wisdom：已接洽", "势务：wisdom：拒绝接洽"] }] }
+
+# 依据：知识与智慧之神教会在伦堡的研读、教育与危险知识管理。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-wisdom-verify"
 title = "禁阅室外的问答"
-text = "教士将一页受损的译稿铺在灯下，问你哪些段落应当封存。答题时，纸上的字像虫一样缓慢爬动；这里的求知从来紧邻危险。"
+text = "教士把受损译稿与三份独立抄本放在灯下，请你报明途径，再圈出不能继续阅读的句子。纸上墨迹沿视线生长，空白处已经写出你的笔画；核验要求可复查的论证，也要求你知道何时必须合上书。"
 category = "关系"
 locations = ["lenburg"]
-condition = { "flags_all" = ["势务：wisdom：已引荐"], "flags_none" = ["势务：wisdom：敌对"], "none_of" = [{ "faction" = "faction-wisdom", "faction_rank_min" = 1 }, { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }, { "faction" = "faction-truth-school", "faction_rank_min" = 1 }, { "faction" = "faction-dreamseekers", "faction_rank_min" = 1 }, { "faction" = "faction-sinners", "faction_rank_min" = 1 }, { "faction" = "faction-divine-descent-school", "faction_rank_min" = 1 }, { "faction" = "faction-night-strolling-society", "faction_rank_min" = 1 }, { "faction" = "faction-rose-primordial-moon", "faction_rank_min" = 1 }, { "faction" = "faction-celestial-sect", "faction_rank_min" = 1 }, { "faction" = "faction-bliss-society", "faction_rank_min" = 1 }, { "faction" = "faction-entrants", "faction_rank_min" = 1 }, { "faction" = "faction-sickness-church", "faction_rank_min" = 1 }, { "faction" = "faction-all-extinction-society", "faction_rank_min" = 1 }, { "faction" = "faction-hostel", "faction_rank_min" = 1 }, { "faction" = "faction-delicious-school", "faction_rank_min" = 1 }, { "faction" = "faction-blood-sanctify", "faction_rank_min" = 1 }, { "faction" = "faction-nois-family", "faction_rank_min" = 1 }, { "faction" = "faction-andrerad-family", "faction_rank_min" = 1 }, { "faction" = "faction-beria-family", "faction_rank_min" = 1 }], "heat_max" = 24 }
+condition = { "flags_all" = ["势务：wisdom：已引荐"], "flags_none" = ["势务：wisdom：敌对", "势务：wisdom：拒绝接洽"], "none_of" = [{ "faction" = "faction-wisdom", "faction_rank_min" = 1 }, { "faction" = "faction-rose-indulgence", "faction_rank_min" = 1 }, { "faction" = "faction-truth-school", "faction_rank_min" = 1 }, { "faction" = "faction-dreamseekers", "faction_rank_min" = 1 }, { "faction" = "faction-sinners", "faction_rank_min" = 1 }, { "faction" = "faction-divine-descent-school", "faction_rank_min" = 1 }, { "faction" = "faction-night-strolling-society", "faction_rank_min" = 1 }, { "faction" = "faction-rose-primordial-moon", "faction_rank_min" = 1 }, { "faction" = "faction-celestial-sect", "faction_rank_min" = 1 }, { "faction" = "faction-bliss-society", "faction_rank_min" = 1 }, { "faction" = "faction-entrants", "faction_rank_min" = 1 }, { "faction" = "faction-sickness-church", "faction_rank_min" = 1 }, { "faction" = "faction-all-extinction-society", "faction_rank_min" = 1 }, { "faction" = "faction-hostel", "faction_rank_min" = 1 }, { "faction" = "faction-delicious-school", "faction_rank_min" = 1 }, { "faction" = "faction-blood-sanctify", "faction_rank_min" = 1 }, { "faction" = "faction-nois-family", "faction_rank_min" = 1 }, { "faction" = "faction-andrerad-family", "faction_rank_min" = 1 }, { "faction" = "faction-beria-family", "faction_rank_min" = 1 }], "heat_max" = 24 }
 weight = 18
 cooldown_days = 21
 max_times = 0
 
 [[events.choices]]
-text = "辨认译稿中夹入的召唤语"
-facts = [{ "tags" = ["鉴定", "窥秘"], "cluster" = "辨认译稿中夹入的召唤语", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "以白塔研读方法标出召唤条件"
+facts = [{ "tags" = ["验证"], "cluster" = "禁阅室外的问答", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你以不同抄本证实危险句式，原稿在被续读前封存。教士批准入会，贡献用于你当前层次所需的目录申请。", "effects" = [{ "join_faction" = "faction-wisdom", "faction_trust" = { "faction-wisdom" = 10 }, "contribution" = { "faction-wisdom" = 20 }, "set_flags" = ["势务：wisdom：已核验"], "clear_flags" = ["势务：wisdom：离开善后"] }] }
+requires = { "pathways" = ["white-tower"] }
 cost = { "spirituality" = 3 }
-success = { "text" = "你指出了污染的起点，教士收你参与研究，读者途径的目录随之开放。", "effects" = [{ "join_faction" = "faction-wisdom", "faction_trust" = { "faction-wisdom" = 20 }, "contribution" = { "faction-wisdom" = 10 }, "set_flags" = ["势务：wisdom：已核验"], "knowledge" = { "white-tower-9" = "已知" }, "clear_flags" = ["势务：wisdom：离开善后"] }] }
 check = { "main" = "学识", "sub" = "察觉", "difficulty" = 45 }
-failure = { "text" = "你把召唤语念成了普通句子，鲜血从鼻孔流到纸上。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 5 }, "faction_trust" = { "faction-wisdom" = -5 }, "clear_flags" = ["势务：wisdom：已引荐"] }] }
-risk = "纸上的字正朝你的指尖爬近"
+failure = { "text" = "你圈出召唤条件的同时也念出了它，鼻血滴在纸上。教士封住原稿，保留引荐，让你下次重做。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 5 } }] }
+risk = "要标出召唤条件，就得把它在心里读一遍"
 
 [[events.choices]]
-text = "备好遮光布，转移仍在阅读的学生"
-facts = [{ "tags" = ["谋划", "守护"], "cluster" = "备好遮光布，转移仍在阅读的学生", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "cash" = 240 }
-success = { "text" = "学生从桌前被你拉开，教士认可你的应变，将你留下受训。", "effects" = [{ "join_faction" = "faction-wisdom", "faction_trust" = { "faction-wisdom" = 20 }, "contribution" = { "faction-wisdom" = 10 }, "set_flags" = ["势务：wisdom：已核验"], "knowledge" = { "white-tower-9" = "已知" }, "clear_flags" = ["势务：wisdom：离开善后"] }] }
-check = { "main" = "身手", "sub" = "意志", "difficulty" = 55 }
-failure = { "text" = "学生反手扣住你，纸上的字钻进视野，直到你摔破灯罩才挣脱。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 3 }, "faction_trust" = { "faction-wisdom" = -5 }, "clear_flags" = ["势务：wisdom：已引荐"] }] }
-risk = "学生的眼珠随着字迹一起移动，手指僵在纸上"
+text = "用异途径观察与独立抄本交叉核对"
+facts = [{ "tags" = ["调查", "协商"], "cluster" = "禁阅室外的问答", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把不能解释的异常保留在记录里，没有编造答案。教士接纳你作研究协作者，并登记此次核验贡献。", "effects" = [{ "join_faction" = "faction-wisdom", "faction_trust" = { "faction-wisdom" = 10 }, "contribution" = { "faction-wisdom" = 10 }, "set_flags" = ["势务：wisdom：已核验"], "clear_flags" = ["势务：wisdom：离开善后"] }] }
+requires = { "none_of" = [{ "pathways" = ["white-tower"] }] }
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 55 }
+failure = { "text" = "你误把呼名当作注释，空白处的笔画刺进指腹，耳内留下反复的沙沙声；教士封住原稿，让你整理错误后再来。", "effects" = [{ "stats" = { "生命" = -10, "失控负荷" = 12, "疲劳" = 5 } }] }
+risk = "空白处已经在写你的笔画"
 
 [[events.choices]]
 text = "放下译稿，回到公开阅览室"
-facts = [{ "tags" = ["克制欲望"], "cluster" = "放下译稿，回到公开阅览室", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你留在了明亮而拥挤的大厅，密室里的课程就此与你无缘。", "effects" = [{ "clear_flags" = ["势务：wisdom：已引荐"], "stats" = { "疲劳" = 6 } }] }
+facts = [{ "tags" = ["克制欲望"], "cluster" = "禁阅室外的问答", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你合上禁阅页，注明已经读到的位置。馆员收回临时签条，把尚未解释的召唤语重新封入柜内。", "effects" = [{ "clear_flags" = ["势务：wisdom：已引荐"], "set_flags" = ["势务：wisdom：拒绝接洽"] }] }
 risk = ""
 
+# 依据：知识与智慧之神教会在伦堡的研读、教育与危险知识管理。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-wisdom-commission-1"
 title = "倒置书卡里的道歉"
-text = "书目卡上多了一句道歉。归还它后，那句话又出现在你的袖口纸条上。失踪借阅者的妹妹在馆外等了一整天。"
+text = "借阅卡上多出一句道歉，归还后它又出现在你的袖口纸条上。你受命核查传播，发现失踪借阅者的妹妹刚说出兄长姓名，馆内书脊便齐齐转向门口。歉语正在寻找下一位阅读者，目录夹层仍留着逆序的借阅编号。"
 category = "机遇"
 locations = ["lenburg"]
 condition = { "faction" = "faction-wisdom", "faction_rank_min" = 1, "flags_none" = ["势务：wisdom：敌对"] }
@@ -99,34 +114,38 @@ max_times = 0
 
 [[events.choices]]
 text = "查借阅顺序，找到最后接触书的人"
-facts = [{ "tags" = ["调查", "推理"], "cluster" = "查借阅顺序，找到最后接触书的人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+facts = [{ "tags" = ["调查", "推理"], "cluster" = "倒置书卡里的道歉", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
 cost = { "cash" = 24 }
-success = { "text" = "借阅者留下的求救次序被你还原，教士在夹层里找到了他的去向。", "effects" = [{ "contribution" = { "faction-wisdom" = 10 }, "faction_trust" = { "faction-wisdom" = 5 }, "stats" = { "现金" = 240 } }] }
-check = { "main" = "察觉", "sub" = "学识", "difficulty" = 35 }
-failure = { "text" = "你找错了拿书人，对方抄起镇纸打伤了你。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2 }, "faction_trust" = { "faction-wisdom" = -5 } }] }
+success = { "text" = "借阅者留下的求救次序被你还原，教士在夹层里找到了对方的去向。", "effects" = [{ "contribution" = { "faction-wisdom" = 20 }, "faction_trust" = { "faction-wisdom" = 4 }, "stats" = { "疲劳" = 4 } }] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+failure = { "text" = "你循错误借阅记录找错了人，对方以镇纸逼你退开；道歉字句仍在下一页生长。", "effects" = [{ "stats" = { "生命" = -7, "失控负荷" = 10 }, "heat" = 1 }] }
 risk = "拿书人的书包里露出一角黄铜镇纸"
 
 [[events.choices]]
-text = "翻到道歉指向的页码，追听低语"
-facts = [{ "tags" = ["窥秘", "研究"], "cluster" = "翻到道歉指向的页码，追听低语", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "spirituality" = 3 }
-success = { "text" = "低语说出受困者藏身的房间，你带人赶到，把昏迷者救回。", "effects" = [{ "contribution" = { "faction-wisdom" = 30 }, "faction_trust" = { "faction-wisdom" = 10 }, "stats" = { "现金" = 720 } }] }
-check = { "main" = "意志", "sub" = "学识", "difficulty" = 50 }
-failure = { "text" = "道歉变成你的嗓音，呼吸在书页合拢时骤然停顿。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-wisdom" = -5 }, "pollution" = { "禁书低语" = 3 } }] }
-risk = "道歉的笔迹和你自己的越来越像"
+text = "解出逆序编号而不朗读传染的歉语"
+facts = [{ "tags" = ["解密", "救援"], "cluster" = "倒置书卡里的道歉", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你将编号还原为藏身房间，带人救回失踪者；未向更多读者传递句子，原始编码成为独立证物。", "effects" = [{ "contribution" = { "faction-wisdom" = 24 }, "faction_trust" = { "faction-wisdom" = 5 }, "clues" = ["失踪者被歉语引进了旧装订间的夹墙"] }, { "stats" = { "疲劳" = 6 } }] }
+requires = { "abilities_any" = ["线索解密"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 50 }
+failure = { "text" = "你解到一半，编号自己倒转回去，指向你的住址。袖口纸条上的歉语多了一句，这次落款是你的名字。", "effects" = [{ "stats" = { "失控负荷" = 12, "疲劳" = 6 }, "pollution" = { "禁书低语" = 3 } }] }
+risk = "逆序编号本身就是歉语的一部分"
 
 [[events.choices]]
-text = "偷卖会自行显字的纸页"
-facts = [{ "tags" = ["窃取", "欺骗"], "cluster" = "偷卖会自行显字的纸页", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "藏书人以高价收下纸页，馆里很快查出你动过的书脊。", "effects" = [{ "faction_trust" = { "faction-wisdom" = -10 }, "stats" = { "现金" = 480, "失控负荷" = 6, "沉溺" = 4, "人性" = -2 }, "heat" = 10 }] }
-check = { "main" = "交涉", "sub" = "身手", "difficulty" = 30 }
-failure = { "text" = "买主被低语惊疯，撕咬你的手臂，纸页和交易都落进教士手里。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2, "沉溺" = 5 }, "faction_trust" = { "faction-wisdom" = -5 }, "heat" = 15 }] }
-risk = "买主追问纸页会不会说话时，眼里满是狂热"
+text = "从妹妹浅梦中寻找兄长告别的画面"
+facts = [{ "tags" = ["引导梦境", "调查"], "cluster" = "倒置书卡里的道歉", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你在得到同意后接触浅梦，找到兄长曾经过的侧门。失踪者获救，禁书的传播结构仍需另行研究。", "effects" = [{ "contribution" = { "faction-wisdom" = 28 }, "faction_trust" = { "faction-wisdom" = 6 } }, { "stats" = { "失控负荷" = 14 } }] }
+requires = { "abilities_any" = ["梦魇入梦"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 50 }
+failure = { "text" = "妹妹的梦里也摆着那张借阅卡，歉语把你认作下一位读者。你惊醒时喉咙里卡着半句道歉，她哭着不肯再睡。", "effects" = [{ "stats" = { "生命" = -10, "失控负荷" = 14 }, "pollution" = { "梦境残留" = 3 } }] }
+risk = "歉语也能在梦里找到读者"
 
+# 依据：知识与智慧之神教会在伦堡的研读、教育与危险知识管理。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-wisdom-commission-2"
 title = "未写完的脚注"
-text = "失踪学生的稿纸每天增加一行脚注，内容是别人尚未说出口的恐惧。管理员把稿纸交给你，楼上的房门正被人反锁。"
+text = "失踪学生的稿纸每天增加一行脚注，写的是住客尚未说出口的恐惧。你把稿纸带到楼下时，反锁房门里传来抄写声，灯下却没有人的影子。新脚注开始描述你的停顿，施术媒介与受害者隔着一层薄墙。"
 category = "机遇"
 locations = ["lenburg"]
 condition = { "faction" = "faction-wisdom", "faction_rank_min" = 1, "flags_none" = ["势务：wisdom：敌对"] }
@@ -136,34 +155,38 @@ max_times = 0
 
 [[events.choices]]
 text = "比对脚注与住客的往来，查出执笔者"
-facts = [{ "tags" = ["推理", "调查"], "cluster" = "比对脚注与住客的往来，查出执笔者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+facts = [{ "tags" = ["推理", "调查"], "cluster" = "未写完的脚注", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
 cost = { "cash" = 48 }
-success = { "text" = "你找出把恐惧当成题材的施术者，楼上受困的学生被救出。", "effects" = [{ "contribution" = { "faction-wisdom" = 30 }, "faction_trust" = { "faction-wisdom" = 5 }, "stats" = { "现金" = 720 } }] }
-check = { "main" = "察觉", "sub" = "学识", "difficulty" = 45 }
-failure = { "text" = "你敲错房门，藏在里面的人持刀刺伤你后逃走。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-wisdom" = -5 } }] }
+success = { "text" = "你找出把恐惧当成题材的施术者，楼上受困的学生被救出。", "effects" = [{ "contribution" = { "faction-wisdom" = 28 }, "faction_trust" = { "faction-wisdom" = 6 }, "stats" = { "疲劳" = 8 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "你敲错房门，藏在里面的人持刀刺伤你后逃走。", "effects" = [{ "stats" = { "生命" = -10, "失控负荷" = 12 }, "heat" = 2 }] }
 risk = "几间房门后都传来压低的抽泣"
 
 [[events.choices]]
-text = "带稿纸进入反锁的房间，追查自写的源头"
-facts = [{ "tags" = ["探索", "窥秘"], "cluster" = "带稿纸进入反锁的房间，追查自写的源头", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "spirituality" = 6 }
-success = { "text" = "房内藏着反复抄录的仪式文字，你遮住原稿，新的脚注终于停下。", "effects" = [{ "contribution" = { "faction-wisdom" = 30 }, "faction_trust" = { "faction-wisdom" = 10 }, "stats" = { "现金" = 1440, "灵性" = -6 } }] }
-check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
-failure = { "text" = "稿纸写出了你此刻的恐惧，你的手开始替它补全下一句。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-wisdom" = -5 }, "pollution" = { "自写稿纸" = 3 } }] }
-risk = "稿纸上最新一行已经写到了你的恐惧"
+text = "穿过无符文薄墙救出受困学生"
+facts = [{ "tags" = ["救援", "探索"], "cluster" = "未写完的脚注", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你绕开诱人续写的门页，接出昏迷学生后立即封墙。原稿留在隔离区，学生活着提供了写稿人的线索。", "effects" = [{ "contribution" = { "faction-wisdom" = 30 }, "faction_trust" = { "faction-wisdom" = 5 } }, { "heat" = 3 }] }
+requires = { "abilities_any" = ["携人开门"] }
+cost = { "spirituality" = 7 }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 60 }
+failure = { "text" = "你开的门落在稿纸那一侧，墙里全是未写完的脚注。你拖着学生挤回走廊，半边身子撞在门框上，墙面多了一行描写你的字。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 10 }, "pollution" = { "自写稿纸" = 3 } }] }
+risk = "薄墙那边先是稿纸，然后才是房间"
 
 [[events.choices]]
-text = "把脚注中的秘密卖给住客的仇家"
-facts = [{ "tags" = ["揭露", "违约"], "cluster" = "把脚注中的秘密卖给住客的仇家", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "秘密换到现钱，受害者却被迫逃离伦堡的住处。", "effects" = [{ "faction_trust" = { "faction-wisdom" = -10 }, "stats" = { "现金" = 1440, "失控负荷" = 7, "沉溺" = 5, "人性" = -2 }, "heat" = 12 }] }
-check = { "main" = "交涉", "sub" = "身手", "difficulty" = 40 }
-failure = { "text" = "仇家拿你的交易作把柄，刀刃抵上喉咙时，你交出了刚收的钱。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4, "沉溺" = 5 }, "faction_trust" = { "faction-wisdom" = -5 }, "heat" = 18 }] }
-risk = "仇家打听秘密时，手一直搭在腰间"
+text = "比较脚注格式定位反复抄写的原句"
+facts = [{ "tags" = ["研究", "推理"], "cluster" = "未写完的脚注", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你从引注顺序找出原句，把它与续写页分开封存。脚注停止增长，留下可供复查的传播次序。", "effects" = [{ "contribution" = { "faction-wisdom" = 26 }, "faction_trust" = { "faction-wisdom" = 7 }, "clues" = ["原句抄自一份私人译稿，译者的署名被刮去"] }, { "stats" = { "疲劳" = 6 } }] }
+requires = { "abilities_any" = ["白塔文献研读"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+failure = { "text" = "你比对到第七条引注时，新脚注开始描述你翻页的动作。你合上稿纸已迟，手指不受控地替它写完了一行。", "effects" = [{ "stats" = { "生命" = -14, "失控负荷" = 12 }, "pollution" = { "自写稿纸" = 3 } }] }
+risk = "你读得越仔细，稿纸越清楚你在读"
 
+# 依据：知识与智慧之神教会在伦堡的研读、教育与危险知识管理。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-wisdom-commission-3"
 title = "箱中呼名"
-text = "禁阅室换锁时，铁箱里传出你的名字。搬运者说箱中只是旧卷，可声音许诺回答你一生中最想知道的事。"
+text = "禁阅室换锁时，铁箱里叫出你的名字，许诺回答你最想知道的问题。你奉命移交箱子，搬运者却开始重复那些许诺；清单上的卷册数量每核对一次就多一项。箱盖未开，纸灰已在铰链边拼成一只耳朵。"
 category = "危险"
 locations = ["lenburg"]
 condition = { "faction" = "faction-wisdom", "faction_rank_min" = 1, "flags_none" = ["势务：wisdom：敌对"] }
@@ -173,119 +196,134 @@ max_times = 0
 
 [[events.choices]]
 text = "按卷册次序封装，把铁箱移入内室"
-facts = [{ "tags" = ["执行规则", "守护"], "cluster" = "按卷册次序封装，把铁箱移入内室", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+facts = [{ "tags" = ["执行规则", "守护"], "cluster" = "箱中呼名", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
 cost = { "cash" = 72 }
-success = { "text" = "你用布隔开视线，箱子在新门后安静下来，搬运者全数清醒着离开。", "effects" = [{ "contribution" = { "faction-wisdom" = 30 }, "faction_trust" = { "faction-wisdom" = 5 }, "stats" = { "现金" = 1200 } }] }
-check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
-failure = { "text" = "铁箱从手中滑落，呼名声震裂耳膜，你流着血爬出门外。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-wisdom" = -5 } }] }
+success = { "text" = "你用布隔开视线，箱子在新门后安静下来，搬运者全数清醒着离开。", "effects" = [{ "contribution" = { "faction-wisdom" = 26 }, "faction_trust" = { "faction-wisdom" = 7 }, "stats" = { "疲劳" = 10 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
+failure = { "text" = "铁箱从手中滑落，呼名声震裂耳膜，你流着血爬出门外。", "effects" = [{ "stats" = { "生命" = -13, "失控负荷" = 14 }, "heat" = 3 }] }
 risk = "铁箱比登记的重，搬运者手心全是汗"
 
 [[events.choices]]
-text = "回应呼唤，追问藏卷来源"
-facts = [{ "tags" = ["窥秘", "研究"], "cluster" = "回应呼唤，追问藏卷来源", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "spirituality" = 9 }
-success = { "text" = "你捕捉到引文之间的联系，找出教会急需追回的一部散失抄本。", "effects" = [{ "contribution" = { "faction-wisdom" = 30 }, "faction_trust" = { "faction-wisdom" = 10 }, "stats" = { "现金" = 2400, "灵性" = -9 } }] }
-check = { "main" = "意志", "sub" = "学识", "difficulty" = 75 }
-failure = { "text" = "回答你的声音越过了问题，陌生知识挤碎旧记忆，你在地上抽搐。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 12 }, "faction_trust" = { "faction-wisdom" = -5 }, "pollution" = { "禁忌知识" = 3 } }] }
-risk = "那个声音知道你从未告诉任何人的事"
+text = "鉴定呼名的触发条件再封装铁箱"
+facts = [{ "tags" = ["鉴定", "记录"], "cluster" = "箱中呼名", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你确定应答才会扩大影响，改用无声交接。搬运者全部清醒离开，触发条件写入箱外的危险记录。", "effects" = [{ "contribution" = { "faction-wisdom" = 34 }, "faction_trust" = { "faction-wisdom" = 6 }, "clues" = ["铁箱只在有人应答时增加卷册"] }, { "stats" = { "疲劳" = 6 } }] }
+requires = { "abilities_any" = ["非凡物品鉴定"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 75 }
+failure = { "text" = "鉴定时你下意识回了一个“是”。箱里的声音立刻换成你的口吻，陌生答案挤进旧记忆，你倒在铰链边抽搐。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 12 }, "pollution" = { "禁忌知识" = 3 } }] }
+risk = "鉴定要贴近箱盖，呼名声就在耳边"
 
 [[events.choices]]
-text = "偷抄箱中答复，向求知者高价兜售"
-facts = [{ "tags" = ["窃取", "传授"], "cluster" = "偷抄箱中答复，向求知者高价兜售", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "钱比你想象的多；听过答复的人却开始在睡梦中呼唤你。", "effects" = [{ "faction_trust" = { "faction-wisdom" = -10 }, "stats" = { "现金" = 2400, "失控负荷" = 8, "沉溺" = 6, "人性" = -2 }, "heat" = 14 }] }
-check = { "main" = "交涉", "sub" = "身手", "difficulty" = 55 }
-failure = { "text" = "抄本把读者的疯狂牵向你，教士赶来时你已经咬烂了嘴唇。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6, "沉溺" = 5 }, "faction_trust" = { "faction-wisdom" = -5 }, "heat" = 21 }] }
-risk = "求知者出价太高，像是早知道箱里有什么"
+text = "安抚搬运者并切断回应许诺的冲动"
+facts = [{ "tags" = ["安抚", "守护"], "cluster" = "箱中呼名", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你使搬运者把注意转回触觉和重量，合力将箱子送进新室。箱内知识未被试探，你承受了残留的求知冲动。", "effects" = [{ "contribution" = { "faction-wisdom" = 30 }, "faction_trust" = { "faction-wisdom" = 7 } }, { "stats" = { "疲劳" = 7, "失控负荷" = 8 } }] }
+requires = { "abilities_any" = ["心理诊疗"] }
+cost = { "spirituality" = 6 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 75 }
+failure = { "text" = "你替搬运者分担求知的渴望，自己却开始想问箱子一个问题。你咬住手背才没开口，搬运者已松手跑向箱边。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 14 }, "pollution" = { "禁忌知识" = 2 } }] }
+risk = "接过别人的渴望，它就成了你的渴望"
 
+[[events.choices]]
+text = "封箱退回原室，拒绝任何知识许诺"
+facts = [{ "tags" = ["克制欲望", "保守秘密"], "cluster" = "箱中呼名", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你守住不应答的规程，把搬运延期。铁箱仍在旧门后呼名，人员保持清醒，换锁只能另行安排。", "effects" = [{ "stats" = { "疲劳" = 10 }, "contribution" = { "faction-wisdom" = 10 } }] }
+
+# 依据：知识与智慧之神教会在伦堡的研读、教育与危险知识管理。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-wisdom-commission-4"
 title = "相同的一页"
-text = "数家阅览室有人发疯，查封的书里都夹着同一页。教会让你带人追索散本，藏书人却在门后点燃了炉火。"
+text = "数家阅览室出现疯病，查封的书里都夹着相同的一页。你带队追索散本，发现读者越想写出结尾，墨迹就越清楚。藏书人躲在门后烧稿，灰烬却从烟道落成完整字句，继续抄录与直接焚毁都在扩大传播。"
 category = "危险"
 locations = ["lenburg"]
-condition = { "faction" = "faction-wisdom", "faction_rank_min" = 1, "flags_none" = ["势务：wisdom：敌对"] }
+condition = { "faction" = "faction-wisdom", "faction_rank_min" = 1, "flags_none" = ["势务：wisdom：敌对"], "any_of" = [{ "sequence_at_most" = 6 }, { "abilities_any" = ["白塔术式解析"] }, { "abilities_any" = ["占星遮蔽"] }] }
 weight = 18
 cooldown_days = 60
 max_times = 0
 
 [[events.choices]]
 text = "分队截下散本，逐屋寻找受害者"
-facts = [{ "tags" = ["指挥", "调查"], "cluster" = "分队截下散本，逐屋寻找受害者", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+facts = [{ "tags" = ["指挥", "调查"], "cluster" = "相同的一页", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
 cost = { "cash" = 96 }
 requires = { "sequence_at_most" = 6 }
-success = { "text" = "你们赶在抄本外流前收齐了书页，受害者得到救治。", "effects" = [{ "contribution" = { "faction-wisdom" = 100 }, "faction_trust" = { "faction-wisdom" = 5 }, "stats" = { "现金" = 3600 } }] }
-check = { "main" = "察觉", "sub" = "学识", "difficulty" = 75 }
-failure = { "text" = "一份漏网抄本引出新的发病者，赶去救援时你也遭了袭击。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-wisdom" = -5 } }] }
+success = { "text" = "你们赶在抄本外流前收齐了书页，受害者得到救治。", "effects" = [{ "contribution" = { "faction-wisdom" = 95 }, "faction_trust" = { "faction-wisdom" = 6 }, "stats" = { "疲劳" = 11 } }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 75 }
+failure = { "text" = "一份漏网抄本引出新的发病者，赶去救援时你也遭了袭击。", "effects" = [{ "stats" = { "生命" = -16, "失控负荷" = 16 }, "heat" = 4 }] }
 risk = "街上已有人在默念那一页的句子"
 
 [[events.choices]]
-text = "亲自读完污染段落，找出传播的关键"
-facts = [{ "tags" = ["研究", "窥秘"], "cluster" = "亲自读完污染段落，找出传播的关键", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
-cost = { "spirituality" = 12 }
-success = { "text" = "你辨出反复诱人续写的句式，队伍据此截断了转抄。", "effects" = [{ "contribution" = { "faction-wisdom" = 100 }, "faction_trust" = { "faction-wisdom" = 10 }, "stats" = { "现金" = 7200, "灵性" = -12 } }] }
-check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
-failure = { "text" = "句式在你的脑中自行完成，污染随失控的抄写传到下一间屋。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 16 }, "faction_trust" = { "faction-wisdom" = -5 }, "pollution" = { "知识污染" = 3 } }] }
-risk = "污染段落的句子只读半句就想往下接"
+text = "解析续写机制并制作无正文的封存指引"
+facts = [{ "tags" = ["研究", "制定规则"], "cluster" = "相同的一页", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你分离了传播所需的句式结构，用编号代替危险正文。各处据此封存散本，不必让回收者逐页受染。", "effects" = [{ "contribution" = { "faction-wisdom" = 90 }, "faction_trust" = { "faction-wisdom" = 6 }, "clues" = ["那一页靠读者补写结尾来复制自身"] }, { "stats" = { "疲劳" = 6 } }] }
+requires = { "abilities_any" = ["白塔术式解析"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 90 }
+failure = { "text" = "句式在你脑中自行补完，你在指引稿上写下了危险正文的结尾。同僚夺下纸时，那页已多出三份抄本。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 16 }, "pollution" = { "知识污染" = 3 } }] }
+risk = "解析结构时，你也会想写出那个结尾"
 
 [[events.choices]]
-text = "藏起原页，向急于销案的藏书人敲诈"
-facts = [{ "tags" = ["窃取", "威慑"], "cluster" = "藏起原页，向急于销案的藏书人敲诈", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
-success = { "text" = "藏书人交出积蓄，你的私藏却成了下一次扩散的火种。", "effects" = [{ "faction_trust" = { "faction-wisdom" = -10 }, "stats" = { "现金" = 7200, "失控负荷" = 9, "沉溺" = 7, "人性" = -2 }, "heat" = 16 }] }
-check = { "main" = "交涉", "sub" = "身手", "difficulty" = 70 }
-failure = { "text" = "藏书人放火毁证，你带着烧伤逃出，街上已经有人读到了新的抄本。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8, "沉溺" = 5 }, "faction_trust" = { "faction-wisdom" = -5 }, "heat" = 24 }] }
-risk = "门后的炉火越烧越旺，纸灰的气味飘出门缝"
+text = "遮蔽自身指向，独自回收暴露队员的纸页"
+facts = [{ "tags" = ["守护", "保守秘密"], "cluster" = "相同的一页", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你隐去针对自身的占卜征兆，单独取回标记队员去向的纸页，再让同伴停用旧签条撤离。散本封好，危险内容仍待破解。", "effects" = [{ "contribution" = { "faction-wisdom" = 85 }, "faction_trust" = { "faction-wisdom" = 7 } }, { "stats" = { "失控负荷" = 12 } }] }
+requires = { "abilities_any" = ["占星遮蔽"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 90 }
+failure = { "text" = "烟道落下的灰字认不出你，却认得队员留在纸页上的签名。你抢回纸页时被燃着的稿堆埋了半身，烧伤从肩头蔓到后背。", "effects" = [{ "stats" = { "生命" = -34, "失控负荷" = 12 }, "heat" = 5 }] }
+risk = "遮蔽只护得住你，护不住纸上的签名"
 
+# 依据：知识与智慧之神教会在伦堡的研读、教育与危险知识管理。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-wisdom-duty"
 title = "藏书深处的责任"
-text = "伦堡的教士请你负责更危险的知识流转。禁阅室外另有保管者，可为你查找白塔途径的资料目录。"
+text = "禁阅室把受限知识分批移交，教士要求你对自己接手的阅读者与封存过程负责。低阶带队、地区禁书回收与跨地传播控制各有一份卷宗，不能只凭求知心认领。桌角另放着你的晋升研究摘要，等待导师批注。"
 category = "关系"
 locations = ["lenburg"]
-condition = { "faction" = "faction-wisdom", "faction_rank_min" = 1, "flags_none" = ["势务：wisdom：敌对"] }
+condition = { "faction" = "faction-wisdom", "faction_rank_min" = 1, "flags_none" = ["势务：wisdom：敌对"], "any_of" = [{ "faction" = "faction-wisdom", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_none" = ["势务：wisdom：履职2"] }, { "faction" = "faction-wisdom", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_none" = ["势务：wisdom：履职3"], "sequence_at_most" = 4 }, { "faction" = "faction-wisdom", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_none" = ["势务：wisdom：履职4"], "sequence_at_most" = 2 }, { "faction" = "faction-wisdom", "faction_rank_min" = 1, "faction_trust_min" = 20 }] }
 weight = 18
 cooldown_days = 14
 max_times = 0
 
 [[events.choices]]
 text = "带领抄写员回收会诱人续写的残稿"
-facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "带领抄写员回收会诱人续写的残稿", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "藏书深处的责任", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
 cost = { "spirituality" = 6 }
 requires = { "faction" = "faction-wisdom", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_none" = ["势务：wisdom：履职2"] }
-success = { "text" = "你及时截住续写，让抄写员清醒着离开，教士认可你主持小组研究。", "effects" = [{ "contribution" = { "faction-wisdom" = 30 }, "faction_trust" = { "faction-wisdom" = 10 }, "stats" = { "现金" = 1200 }, "credentials" = ["履职：wisdom：关系等级二"], "set_flags" = ["势务：wisdom：履职2"] }] }
+success = { "text" = "你及时截住续写，让抄写员清醒着离开，教士认可你主持小组研究。", "effects" = [{ "contribution" = { "faction-wisdom" = 30 }, "faction_trust" = { "faction-wisdom" = 10 }, "credentials" = ["履职：wisdom：关系等级二"], "set_flags" = ["势务：wisdom：履职2"] }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
-failure = { "text" = "一名抄写员突然发作，你在制服他时受伤，脑中也多出陌生句子。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-wisdom" = -5 } }] }
+failure = { "text" = "一名抄写员突然发作，你在制服对方时受伤，脑中也多出陌生句子。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-wisdom" = -5 } }] }
 risk = "一名抄写员握笔的手已经停不下来"
 
 [[events.choices]]
 text = "以圣者身份主持地区禁书追索"
-facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以圣者身份主持地区禁书追索", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "藏书深处的责任", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
 cost = { "spirituality" = 15 }
 requires = { "faction" = "faction-wisdom", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_none" = ["势务：wisdom：履职3"], "sequence_at_most" = 4 }
-success = { "text" = "你识别不同散本的共同源头，阻止知识污染扩展到更多学校。", "effects" = [{ "contribution" = { "faction-wisdom" = 100 }, "faction_trust" = { "faction-wisdom" = 10 }, "stats" = { "现金" = 4800 }, "credentials" = ["履职：wisdom：关系等级三"], "set_flags" = ["势务：wisdom：履职3"] }] }
+success = { "text" = "你识别不同散本的共同源头，阻止知识污染扩展到更多学校。", "effects" = [{ "contribution" = { "faction-wisdom" = 100 }, "faction_trust" = { "faction-wisdom" = 10 }, "credentials" = ["履职：wisdom：关系等级三"], "set_flags" = ["势务：wisdom：履职3"] }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 85 }
 failure = { "text" = "你误认了一段引文，灌输侵入整队，你在痛苦中失去片刻自我。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 12 }, "faction_trust" = { "faction-wisdom" = -5 } }] }
 risk = "几所学校的病人说着同样的梦话"
 
 [[events.choices]]
 text = "以天使身份组织跨国禁忌知识封存"
-facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以天使身份组织跨国禁忌知识封存", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "藏书深处的责任", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
 cost = { "spirituality" = 25 }
 requires = { "faction" = "faction-wisdom", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_none" = ["势务：wisdom：履职4"], "sequence_at_most" = 2 }
-success = { "text" = "你调动多处藏书与研究者完成封存，获得与教会深层资源持有者议事的资格。", "effects" = [{ "contribution" = { "faction-wisdom" = 300 }, "faction_trust" = { "faction-wisdom" = 10 }, "stats" = { "现金" = 12000 }, "credentials" = ["履职：wisdom：关系等级四"], "set_flags" = ["势务：wisdom：履职4"] }] }
+success = { "text" = "你调动多处藏书与研究者完成封存，获得与教会深层资源持有者议事的资格。", "effects" = [{ "contribution" = { "faction-wisdom" = 300 }, "faction_trust" = { "faction-wisdom" = 10 }, "credentials" = ["履职：wisdom：关系等级四"], "set_flags" = ["势务：wisdom：履职4"] }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 105 }
 failure = { "text" = "高位知识的反噬击穿防护，你带着破碎记忆与创伤结束行动。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 20 }, "faction_trust" = { "faction-wisdom" = -5 } }] }
 risk = "封存名单上有些书已经在别人的记忆里扎根"
 
 [[events.choices]]
-text = "向藏书保管者询问读者配方与材料"
-facts = [{ "tags" = ["协商"], "cluster" = "向藏书保管者询问读者配方与材料", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "教士从书架里取出读者的资料，在你的申请旁注上经手人的名字。主材保存在另一间上锁的房间。", "effects" = [{ "knowledge" = { "white-tower-9" = "已知" }, "clues" = ["教士从书架里取出读者的资料，在你的申请旁注上经手人的名字。主材保存在另一间上锁的房间。"], "stats" = { "疲劳" = 3 } }] }
-risk = ""
+text = "以贡献请导师核对晋升研究摘要"
+facts = [{ "tags" = ["协商", "确认自我"], "cluster" = "藏书深处的责任", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "导师划去不应提前接触的内容，答应在服药时护持，贡献簿上划去一笔。更深的知识仍须按当前位阶逐项申请。", "effects" = [{ "credentials" = ["导师护持"], "contribution" = { "faction-wisdom" = -20 }, "stats" = { "疲劳" = 4 } }] }
+requires = { "faction" = "faction-wisdom", "faction_rank_min" = 1, "faction_trust_min" = 20 }
+cost = { "cash" = 240 }
 
+# 依据：知识与智慧之神教会在伦堡的研读、教育与危险知识管理。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-wisdom-betrayal"
 title = "禁阅室的钥匙消息"
-text = "受染抄本的买家出百镑问禁阅室何时换锁。他想把里面的原稿重新散出去，你知道那会引起多少新的疯病。"
+text = "一位收藏受染抄本的人拿出禁文的缺页索引，要换禁阅室换锁的时刻。索引恰能解释你未能解开的引文，纸背却沾着同批失踪书页的灰。教士仍相信你会守住阅读边界，收藏者则催你把疑问变成一次越权。"
 category = "关系"
 locations = ["lenburg"]
 condition = { "faction" = "faction-wisdom", "faction_rank_min" = 1, "flags_none" = ["势务：wisdom：敌对"], "faction_trust_min" = 20 }
@@ -294,31 +332,37 @@ cooldown_days = 90
 max_times = 0
 
 [[events.choices]]
-text = "把换锁时刻交给藏书买家"
-facts = [{ "tags" = ["揭露", "违约"], "cluster" = "把换锁时刻交给藏书买家", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "钱足够让你换一座城市生活，伦堡教会也从原稿失窃追查到你。", "effects" = [{ "faction_trust" = { "faction-wisdom" = -40 }, "heat" = 30, "set_flags" = ["势务：wisdom：敌对"], "stats" = { "现金" = 24000, "失控负荷" = 10, "沉溺" = 8, "人性" = -5 } }] }
-risk = "买家说他只要原稿重新见光，不在乎会疯掉多少人"
+text = "交出换锁安排，换取缺页索引"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "禁阅室的钥匙消息", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "索引揭开了引文出处，禁阅室却在空当丢失原稿。教会顺着领阅记录认出你的泄密，调查转向你的住处。", "effects" = [{ "set_flags" = ["势务：wisdom：敌对"], "faction_trust" = { "faction-wisdom" = -40 }, "heat" = 27, "clues" = ["缺页引文出自一册被改名的私人抄本"], "stats" = { "人性" = -3, "失控负荷" = 8 } }] }
+risk = "领阅记录上，换锁那晚只有你的签名"
 
 [[events.choices]]
-text = "把买主引到教士守候的书屋"
-facts = [{ "tags" = ["布置陷阱", "保守秘密"], "cluster" = "把买主引到教士守候的书屋", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "买主在翻开空箱时被制伏，原稿保住了封存。", "effects" = [{ "contribution" = { "faction-wisdom" = 30 }, "faction_trust" = { "faction-wisdom" = 10 }, "stats" = { "现金" = 1200 } }] }
-check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 65 }
-failure = { "text" = "买主以受染文字反击，你倒地流血，几乎忘掉来意。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-wisdom" = -5 }, "heat" = 15 }] }
-risk = "买家的指尖有反复抄写留下的墨渍与血痕"
+text = "以无危险正文的假目录诱出递稿人"
+facts = [{ "tags" = ["谋划", "保守秘密"], "cluster" = "禁阅室的钥匙消息", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "递稿人按假目录来取件，被守候者拦住。你保全禁阅室，也追回索引对应的一份残稿，未把禁文传给围观者。", "effects" = [{ "contribution" = { "faction-wisdom" = 30 }, "faction_trust" = { "faction-wisdom" = 10 }, "clues" = ["缺页索引出自一册被改名的私人抄本"] }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 65 }
+failure = { "text" = "递稿人认出假目录里的故意错字，掀开一页受染残稿朝你的脸按来。你倒地流血，几乎忘了来意，对方带着原稿离开。", "effects" = [{ "heat" = 10, "stats" = { "生命" = -20, "失控负荷" = 8 } }] }
+risk = "收藏者手里的受染抄本可以当武器"
 
 [[events.choices]]
-text = "拿废稿伪装原稿，换走订金"
-facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "拿废稿伪装原稿，换走订金", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "买家抱着假稿离去，你得了钱，也留下随时会被识破的笔迹。", "effects" = [{ "stats" = { "现金" = 7200, "失控负荷" = 5 }, "heat" = 10 }] }
+text = "给出错开的换锁时刻，先抄下缺页索引"
+facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "禁阅室的钥匙消息", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "收藏者的人在假时刻撬门，被守夜的教士拦下。你抄得索引，对方却已认定你出卖了交易。", "effects" = [{ "clues" = ["缺页索引指向一册被改名的旧译本"], "heat" = 10, "stats" = { "失控负荷" = 5 } }] }
 check = { "main" = "交涉", "sub" = "学识", "difficulty" = 70 }
-failure = { "text" = "买家请人鉴定后找上门，教会在搜查中发现你的赃款。", "effects" = [{ "faction_trust" = { "faction-wisdom" = -40 }, "heat" = 30, "set_flags" = ["势务：wisdom：敌对"], "stats" = { "生命" = -20, "失控负荷" = 10 } }] }
-risk = "买家随身带着一位专门鉴定手稿的老人"
+failure = { "text" = "试门的人发现锁早已换过。收藏者撕掉索引，教会也查到你私下见过买主，两边都要追究。", "effects" = [{ "set_flags" = ["势务：wisdom：敌对"], "faction_trust" = { "faction-wisdom" = -40 }, "heat" = 30, "stats" = { "生命" = -20, "失控负荷" = 10 } }] }
+risk = "收藏者会在换锁前夜派人试门"
 
+[[events.choices]]
+text = "封还索引，申请由教士共同核查"
+facts = [{ "tags" = ["保守秘密", "克制欲望"], "cluster" = "禁阅室的钥匙消息", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "教士把索引列入待查而非私藏，你放弃独占答案。收藏者没得到时刻，原稿继续锁在禁阅室内。", "effects" = [{ "faction_trust" = { "faction-wisdom" = 3 } }] }
+
+# 依据：知识与智慧之神教会在伦堡的研读、教育与危险知识管理。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-wisdom-departure"
 title = "归还禁阅许可"
-text = "退出伦堡教会后，藏书保管者请你归还借卷，说明读过哪些受限段落。那只会呼名的箱子如今隔着两道门。"
+text = "你已归还禁阅许可，保管者仍请你列出曾读过的危险段落。借卷数量无误，索引却自动添上一本不存在的书，像在核对你脑中的记忆。交接要分清真实阅读与受染幻觉，任何省略都会影响下一位接触卷册的人。"
 category = "关系"
 locations = ["lenburg"]
 condition = { "flags_all" = ["势务：wisdom：已核验"], "flags_none" = ["势务：wisdom：离开善后"], "none_of" = [{ "faction" = "faction-wisdom", "faction_rank_min" = 1 }] }
@@ -327,26 +371,27 @@ cooldown_days = 7
 max_times = 0
 
 [[events.choices]]
-text = "逐卷交回，接受教士的询问"
-facts = [{ "tags" = ["履约", "协商"], "cluster" = "逐卷交回，接受教士的询问", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "逐项说明阅读范围，交还私人索引"
 cost = { "cash" = 120 }
-success = { "text" = "借卷回到书架，你的经历被妥善说明，保管者送你走出阅览室。", "effects" = [{ "set_flags" = ["势务：wisdom：离开善后"], "clear_flags" = ["势务：wisdom：已引荐", "势务：wisdom：已核验"], "faction_trust" = { "faction-wisdom" = -5 } }] }
-check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
-failure = { "text" = "一份缺页指向泄露，问询中的刺激让你受伤，追查随之开始。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 3 }, "set_flags" = ["势务：wisdom：敌对"], "heat" = 5 }] }
-risk = "保管者手里的借阅登记有几页折了角"
+facts = [{ "tags" = ["履约", "保守秘密"], "cluster" = "归还禁阅许可", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "保管者用原始借阅簿核对你的记录，将虚构书目隔离。你不再参与禁阅事务，已读知识仍受原来的保密约定约束。", "effects" = [{ "set_flags" = ["势务：wisdom：离开善后"], "clear_flags" = ["势务：wisdom：已引荐", "势务：wisdom：已核验", "势务：wisdom：已接洽"], "faction_trust" = { "faction-wisdom" = -5 }, "stats" = { "疲劳" = 6 } }] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+failure = { "text" = "你把那本不存在的书也列进了阅读范围，保管者认定有缺页外流。追问中你头痛欲裂，教会转而追查你的去向。", "effects" = [{ "set_flags" = ["势务：wisdom：离开善后", "势务：wisdom：敌对"], "stats" = { "生命" = -8, "失控负荷" = 3 }, "heat" = 5 }] }
+risk = "真实阅读与受染幻觉在你记忆里混在一起"
 
 [[events.choices]]
-text = "藏起借卷行踪，从城中改名迁居"
-facts = [{ "tags" = ["伪装", "违约"], "cluster" = "藏起借卷行踪，从城中改名迁居", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你翻越后院时受伤，带走的疑点让教会继续寻找你。", "effects" = [{ "set_flags" = ["势务：wisdom：离开善后", "势务：wisdom：敌对"], "clear_flags" = ["势务：wisdom：已引荐", "势务：wisdom：已核验"], "stats" = { "生命" = -12 }, "heat" = 15, "faction_trust" = { "faction-wisdom" = -20 } }] }
+text = "藏起私人索引，只归还表面的卷册"
+facts = [{ "tags" = ["违约", "保守秘密"], "cluster" = "归还禁阅许可", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你保留了未申报的阅读线索，自动增殖的书目却随你离馆。教会认定交接不完整，开始追查索引去向。", "effects" = [{ "set_flags" = ["势务：wisdom：离开善后", "势务：wisdom：敌对"], "clear_flags" = ["势务：wisdom：已引荐", "势务：wisdom：已核验", "势务：wisdom：已接洽"], "faction_trust" = { "faction-wisdom" = -20 }, "heat" = 12 }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
-failure = { "text" = "询问者早已守住出口，你在冲突中负重伤，借卷缺失再难解释。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 10 }, "set_flags" = ["势务：wisdom：敌对"], "heat" = 20 }] }
-risk = "后院的门今晚多了一把新锁"
+failure = { "text" = "索引在你衣袋里自己翻页，沙沙声惊动了门房。你推开询问者冲出馆门，摔下台阶，索引被留在了地上。", "effects" = [{ "set_flags" = ["势务：wisdom：离开善后", "势务：wisdom：敌对"], "clear_flags" = ["势务：wisdom：已引荐", "势务：wisdom：已核验", "势务：wisdom：已接洽"], "faction_trust" = { "faction-wisdom" = -20 }, "stats" = { "生命" = -35, "失控负荷" = 10 }, "heat" = 20 }] }
+risk = "私人索引会自己翻页，藏不住声音"
 
+# 依据：知识与智慧之神教会在伦堡的研读、教育与危险知识管理。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-wisdom-pursuit"
 title = "认得你笔迹的人"
-text = "教士在住处外展开一页你曾碰过的禁文，纸上的名字与敲门声重合。带着封存器具的同伴守住了出口。"
+text = "门外教士没有直接呼名，只递进一页你熟悉的批注。你每看懂一行，窗上的封锁符号便清楚一分；追索者正在用你留下的阅读习惯核实身份。被带走的卷册与索引都在清单上，他们等的是归还与来源说明。"
 category = "危险"
 locations = ["lenburg"]
 condition = { "flags_all" = ["势务：wisdom：敌对"] }
@@ -355,36 +400,47 @@ cooldown_days = 7
 max_times = 0
 
 [[events.choices]]
-text = "交还散页并接受隔离问询"
-facts = [{ "tags" = ["协商", "执行规则"], "cluster" = "交还散页并接受隔离问询", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "交还索引并解释每一份禁文的去向"
+facts = [{ "tags" = ["协商", "履约"], "cluster" = "认得你笔迹的人", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你赔偿流失的抄本，教士用馆藏记录核对你的说明，封存了流出的副本。追索停止，禁阅许可没有恢复。", "effects" = [{ "clear_flags" = ["势务：wisdom：敌对"], "faction_trust" = { "faction-wisdom" = 10 }, "heat" = -10, "stats" = { "疲劳" = 20, "生命" = -8 } }] }
 cost = { "cash" = 2400 }
-success = { "text" = "隔离中你交代了抄本去向，赔偿与回收结束后，这轮追索终于停下。", "effects" = [{ "clear_flags" = ["势务：wisdom：敌对"], "faction_trust" = { "faction-wisdom" = 10 }, "heat" = -10, "stats" = { "疲劳" = 20, "生命" = -8 } }] }
-check = { "main" = "交涉", "sub" = "意志", "difficulty" = 50 }
-failure = { "text" = "禁文的线索揭穿隐瞒，问询转为冲突，你受伤且心智失序。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 12 }, "heat" = 15 }] }
-risk = "纸上你的名字正随敲门声一笔笔加深"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+failure = { "text" = "你提交的阅读顺序与借阅卡冲突，问询转为冲突。门缝里递进的批注化成刺入眼底的字，你只得先逃离这间阅览室。", "effects" = [{ "heat" = 12, "stats" = { "生命" = -25, "失控负荷" = 12 } }] }
+risk = "教士手里有你每一次的借阅签名"
 
 [[events.choices]]
-text = "遮住视线，从侧窗翻出"
-facts = [{ "tags" = ["伪装", "探索"], "cluster" = "遮住视线，从侧窗翻出", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你割伤手臂逃进街头，名字仍像写在每一张纸上。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10 }, "heat" = 8 }] }
+text = "解出批注中的定位暗号并中断阅读"
+facts = [{ "tags" = ["解密", "确认自我"], "cluster" = "认得你笔迹的人", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你从行次里认出牵引结构，及时合页转移。教士失去这次借阅读定位的机会，但遗失卷册仍在追查中。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 4 }] }
+requires = { "abilities_any" = ["线索解密"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "暗号是双层的，你解开第一层时已经读完第二层。窗上的封锁符号亮到刺眼，你撞破后窗才脱身，额头留下一道割伤。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 10 }, "heat" = 12 }] }
+risk = "解开暗号前，你必须先读懂它"
+
+[[events.choices]]
+text = "遮住视线，从侧窗翻进后巷"
+facts = [{ "tags" = ["探索", "承受痛苦"], "cluster" = "认得你笔迹的人", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你用围巾蒙住双眼摸下排水管，碎玻璃割开手臂。走出三条街后，你的名字仍像写在每一张招贴上。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10 }, "heat" = 8 }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
-failure = { "text" = "侧窗已有守候者，精神冲击与重击让你重伤退回。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 15 }, "heat" = 20 }] }
-risk = "侧窗外的影子停住了很久没动"
+failure = { "text" = "侧窗下早有人守着，精神冲击与重击一起落下，你被拖回屋里才挣脱，伤得站不直。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 15 }, "heat" = 20 }] }
+risk = "蒙住眼睛，就只能凭手摸路"
 
 [[events.choices]]
 text = "直面禁文与围堵者，强行突破"
-facts = [{ "tags" = ["狩猎", "承受痛苦"], "cluster" = "直面禁文与围堵者，强行突破", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+facts = [{ "tags" = ["狩猎", "承受痛苦"], "cluster" = "认得你笔迹的人", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
 cost = { "spirituality" = 15 }
-success = { "text" = "你以沉重消耗击退追索者，散页在身后飞散，官方警戒随之升高。", "effects" = [{ "clear_flags" = ["势务：wisdom：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
+success = { "text" = "你撕碎递进来的批注，硬顶着字句冲开门口。追索者被击退，散页在身后飞散，伦堡的警戒随之升高。", "effects" = [{ "clear_flags" = ["势务：wisdom：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
 check = { "main" = "意志", "sub" = "身手", "difficulty" = 90 }
-failure = { "text" = "禁文里的力量越过你的防护，意识与生机一同崩溃在书页前。", "effects" = [{ "death" = "禁文里的力量越过你的防护，意识与生机一同崩溃在书页前。" }] }
-risk = "门外的教士捧着禁文，守在出口的人带着封存器具；输了你的意识会碎在书页前"
+failure = { "text" = "禁文里的力量越过你的防护，意识与生机一同崩溃在书页前。", "effects" = [{ "death" = "反击教会追索者时被禁文所杀", "ending" = "ending-killed" }] }
+risk = "教士带来的不止是人，还有封存过的禁文；输了便死"
 lethal = true
 
+# 依据：知识与智慧之神教会在伦堡的研读、教育与危险知识管理。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-wisdom-protection"
 title = "闭馆后的房间"
-text = "伦堡的教士让你在闭馆后留下。街上有人找你，而你为教会回收过的书如今隔在安全的门后。"
+text = "闭馆后，教士将你带进不存禁书的侧室，先要求列出近期读过的受染段落。追查者仍在街上寻找借阅痕迹，馆里的空白目录卡却可以用来核对谁曾调阅你的行踪。庇护附着在可检查的记录上，不能只靠一道门锁。"
 category = "危险"
 locations = ["lenburg"]
 condition = { "faction" = "faction-wisdom", "faction_rank_min" = 1, "flags_none" = ["势务：wisdom：敌对"], "faction_trust_min" = 40, "none_of" = [{ "heat_max" = 24 }] }
@@ -393,16 +449,15 @@ cooldown_days = 30
 max_times = 0
 
 [[events.choices]]
-text = "支付照料费用，接受教士的安抚与看护"
-facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "支付照料费用，接受教士的安抚与看护", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "交出阅读范围，在无禁书的侧室休整"
+facts = [{ "tags" = ["守护", "确认自我"], "cluster" = "闭馆后的房间", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你付清照料费用，教士确认没有新的知识污染随你入室，再安排值守。你睡过完整的一段时间，伤口也被处理。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = -5, "疲劳" = -8 }, "heat" = -5 }] }
 cost = { "cash" = 120 }
-success = { "text" = "安静的房间让精神稍稍恢复，伤口被处理，这一轮街头搜寻扑空。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = -5 }, "heat" = -5 }] }
-risk = ""
 
 [[events.choices]]
-text = "从借阅线索反查追踪者"
-facts = [{ "tags" = ["守护", "布置陷阱"], "cluster" = "从借阅线索反查追踪者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你找出假读者的接头，教士截住了准备窥探内室的人。", "effects" = [{ "contribution" = { "faction-wisdom" = 30 }, "faction_trust" = { "faction-wisdom" = 10 }, "stats" = { "现金" = 720, "灵性" = -8 } }] }
+text = "与保管者核对被调阅过的行踪目录"
+facts = [{ "tags" = ["调查", "守护"], "cluster" = "闭馆后的房间", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你们发现有人只查询你去过的馆舍，顺着签认找到代查者。馆方封存调阅记录，追踪者失去匿名取用目录的便利。", "effects" = [{ "contribution" = { "faction-wisdom" = 20 }, "faction_trust" = { "faction-wisdom" = 5 }, "heat" = -8, "clues" = ["代查者用的是一名已故教授的借阅证"] }] }
 check = { "main" = "察觉", "sub" = "意志", "difficulty" = 65 }
-failure = { "text" = "对方用受染页张先发难，你受伤，闭馆的住处也遭暴露。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-wisdom" = -5 }, "heat" = 10 }] }
-risk = "借阅登记里有个读者从不在白天出现"
+failure = { "text" = "目录卡里夹着一页受染残稿，你翻到它时字句扑进眼底。你昏倒在柜前，追踪者也借此确认了你的阅读习惯。", "effects" = [{ "heat" = 8, "stats" = { "生命" = -20, "失控负荷" = 8 } }] }
+risk = "追踪者在目录里也留了东西"
