@@ -10,7 +10,7 @@ from engine.derived import DerivedStats
 from engine.dice import Dice
 from engine.projects import DISCOVERED, ritual_complete
 from schemas.character import CharacterState, LifeStatus
-from schemas.character_parts import Absorbed, Potion, ProjectProgress
+from schemas.character_parts import Absorbed, FormulaStage, Potion, ProjectProgress
 from schemas.config import GameConfig
 from schemas.world_state import RunState
 
@@ -93,6 +93,19 @@ class AdvancementSystem:
         if roll <= report.total:
             return self._fail(run, potion, roll)
         return self._succeed(run, potion, report, roll)
+
+    def initiate(self, run: RunState, pathway: str) -> list[str]:
+        """开局：角色刚服下所选途径的序列九魔药并已稳定下来。"""
+        sequence = self._content.sequence(pathway, MORTAL_TARGET)
+        potion = Potion(
+            formula=sequence.formula,
+            pathway=pathway,
+            sequence=MORTAL_TARGET,
+            brewed_day=run.world.day,
+        )
+        run.character.formulas[sequence.formula] = FormulaStage.VERIFIED
+        report = RiskReport(pathway=pathway, sequence=MORTAL_TARGET)
+        return self._succeed(run, potion, report, roll=0).notes
 
     def _transfer(
         self, character: CharacterState, potion: Potion, report: RiskReport

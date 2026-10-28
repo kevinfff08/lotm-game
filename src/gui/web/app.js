@@ -163,8 +163,8 @@ async function renderNewLife() {
           <div class="attrs" id="attrs"></div>
           <div style="margin-top:8px"><button class="btn" id="spread">平均分配</button> <span class="muted" id="left"></span></div>
         </div></div>
-        <div class="field"><label>意向途径</label><div>
-          <div class="note">可不选。意向只决定你最初留意的方向，真正踏上哪条路，要看这一生的际遇。</div>
+        <div class="field"><label>途径</label><div>
+          <div class="note">选择你服下的第一份魔药。你将以这条途径的序列九开始这一生。</div>
           <div class="pathway-grid">${grid}</div></div></div>
         <div class="problems" id="problems"></div>
         <div style="display:flex;gap:10px;justify-content:flex-end">
@@ -222,7 +222,7 @@ async function renderNewLife() {
     const card = view.querySelector("#card");
     const p = form.pathways.find((x) => x.id === intent);
     if (!p) {
-      card.innerHTML = `<h3 class="heading">意向途径</h3><p class="muted">尚未选定。</p>
+      card.innerHTML = `<h3 class="heading">途径</h3><p class="muted">尚未选定。</p>
         <p class="muted">左侧的徽记是二十二条标准途径与十个外神恩赐体系。点选一项，查看它的序列九与主题。</p>`;
       return;
     }
@@ -252,7 +252,7 @@ async function renderNewLife() {
       background: value("background"),
       city: value("city"),
       commitment: value("commitment"),
-      intent,
+      pathway: intent,
       allocation: points,
       perks: [...view.querySelectorAll(".form input[type=checkbox]:checked")].map((x) => x.value),
     });

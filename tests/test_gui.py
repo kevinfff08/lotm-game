@@ -40,7 +40,7 @@ def _form(**extra: object) -> dict[str, object]:
         "age": "24",
         "start": "",
         "commitment": "照顾家人",
-        "intent": None,
+        "pathway": "seer",
         "allocation": {a.value: POINTS_EACH for a in Attribute},
         "perks": [],
     }
@@ -154,3 +154,16 @@ def test_every_official_pathway_has_its_image() -> None:
     for pathway in engine.content.pathways.values():
         assert (images / f"{pathway.id}.png").is_file(), pathway.id
     assert (WEB_ROOT / "index.html").is_file()
+
+
+def test_every_life_starts_at_sequence_nine(tmp_path: Path) -> None:
+    presenter = _presenter(tmp_path)
+    missing = presenter.start_life(_form(pathway=None))
+    assert missing["ok"] is False and "请选择途径" in missing["problems"]  # type: ignore[operator]
+    started = presenter.start_life(_form())
+    assert started["ok"] is True
+    session = presenter.session
+    assert session is not None
+    character = session.run.character
+    assert (character.pathway, character.sequence) == ("seer", 9)
+    assert character.history == ["seer:9"]

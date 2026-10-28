@@ -201,14 +201,14 @@ class Presenter:
         )
         perks = form.get("perks")
         age = str(form.get("age", ""))
-        intent = form.get("intent")
+        pathway = form.get("pathway")
         setup = LifeSetup(
             name=str(form.get("name", "")),
             background=str(form.get("background", "")),
             location=str(form.get("city", "")),
             age=int(age) if age.isdigit() else 0,
             allocation=points,
-            intent=str(intent) if intent else None,
+            pathway=str(pathway) if pathway else None,
             commitment=str(form.get("commitment", "")),
             perks=tuple(str(p) for p in perks) if isinstance(perks, list) else (),
             seed=secrets.randbits(SEED_BITS),
@@ -216,6 +216,8 @@ class Presenter:
         )
         factory = LifeFactory(self.engine)
         problems = factory.problems(setup)
+        if setup.pathway is None:
+            problems.append("请选择途径")
         if problems:
             return {"ok": False, "problems": problems}
         self.session = GameSession(self.engine, factory.create(setup))
