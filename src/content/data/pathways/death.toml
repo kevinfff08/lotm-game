@@ -1871,17 +1871,15 @@ effects = [{ "stats" = { "生命" = -12 }, "heat" = 3 }]
 facts = [{ "tags" = ["观察", "探索"], "cluster" = "death-8-p6", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-8-心得1"] }]
 
 [[events.choices]]
-text = "与附近的灵确认遗骨位置，再分别收殓"
-requires = { "abilities_any" = ["死亡之眼"] }
-cost = { "spirituality" = 5 }
-check = { "main" = "察觉", "sub" = "意志", "difficulty" = 49 }
+text = "逐格拆开夹层，凭骨形分别收殓遗骨"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 52 }
 [events.choices.success]
-text = "你按灵的指向取出遗骨，分别安置在干净裹布中。棺底不再起伏，盗墓者也失去了用死者威胁看守的筹码。"
-effects = [{ "stats" = { "疲劳" = 5 }, "clues" = ["夹层分藏了数人的遗骨，并非盗墓者所说的空棺。"] }]
+text = "你逐格拆开夹层，凭骨形把遗骨分别裹进干净的布。棺底不再起伏，盗墓者也失去了用死者威胁看守的筹码。"
+effects = [{ "stats" = { "疲劳" = 7 }, "clues" = ["夹层分藏了数人的遗骨，并非盗墓者所说的空棺。"] }]
 facts = [{ "tags" = ["收殓", "安魂"], "cluster" = "death-8-p6", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-8-心得2"] }]
 [events.choices.failure]
-text = "附近的灵只肯指出一半位置。你收殓了能找到的遗骨，夹层深处仍有东西在轻轻刮着木板。"
-effects = [{ "stats" = { "生命" = -6, "疲劳" = 6 } }]
+text = "夹层太窄，你只辨出一半遗骨并收殓。夹层深处仍有东西在轻轻刮着木板。"
+effects = [{ "stats" = { "生命" = -6, "疲劳" = 7 } }]
 facts = [{ "tags" = ["收殓", "安魂"], "cluster" = "death-8-p6", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-8-心得2"] }]
 
 [[events.choices]]
@@ -1950,6 +1948,18 @@ text = "你的转述刚出口，眼镜便在桌上自行裂开。旁听者起了
 effects = [{ "stats" = { "沉溺" = 3, "失控负荷" = 80 }, "heat" = 4 }]
 facts = [{ "tags" = ["违约", "欺骗"], "cluster" = "death-7-p4", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["death-7-违背2"] }]
 
+[[events.choices]]
+text = "调阅封锁令原件，与见证人逐条对质"
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 61 }
+[events.choices.success]
+text = "原件上的签发时刻与见证人的说法差了半个钟头。你推开主持人的笔记，把自己的结论写成可复核的问询记录。"
+effects = [{ "clues" = ["封锁令原件的签发时刻晚于救援命令。"], "stats" = { "疲劳" = 8 } }]
+facts = [{ "tags" = ["调查", "确认自我"], "cluster" = "death-7-p4", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["death-7-心得1"] }]
+[events.choices.failure]
+text = "档案室只交出抄本，见证人在对质中两次改口。先后没能澄清，你仍拒绝在一致的口供上签名。"
+effects = [{ "stats" = { "疲劳" = 9 }, "heat" = 3 }]
+facts = [{ "tags" = ["调查", "确认自我"], "cluster" = "death-7-p4", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["death-7-心得1"] }]
+
 # 依据：作者《收尸人途径能力》（2025-07-14）；通灵者能够与灵交流、借灵施法；回应遗愿与守住自我依名称深意推导。本场景为匿名原创实践。
 [[events]]
 id = "death-7-p5"
@@ -2004,6 +2014,18 @@ text = "开场前搭档冲上台，当众揭穿这场无人演出。名单没拿
 effects = [{ "stats" = { "沉溺" = 3, "失控负荷" = 60 }, "heat" = 5 }]
 facts = [{ "tags" = ["违约"], "cluster" = "death-7-p5", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["death-7-违背2"] }]
 
+[[events.choices]]
+text = "查问搭档与排练记录，请对方登台说完告别"
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 62 }
+[events.choices.success]
+text = "排练记录停在一次被打断的道歉上。你请搭档登台把话说完，铃声在答词后沉寂，舞台按约归还。"
+effects = [{ "stats" = { "疲劳" = 9 }, "clues" = ["排练记录里，那次道歉被一场意外的落幕打断。"] }]
+facts = [{ "tags" = ["调查", "安魂", "回应愿望"], "cluster" = "death-7-p5", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["death-7-心得2"] }]
+[events.choices.failure]
+text = "旧账翻到深夜也没找出缘由，搭档的告别没有得到回应。铃声照响，归还舞台只能延后。"
+effects = [{ "stats" = { "疲劳" = 10, "失控负荷" = 40 } }]
+facts = [{ "tags" = ["调查", "安魂", "回应愿望"], "cluster" = "death-7-p5", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["death-7-心得2"] }]
+
 # 依据：作者《收尸人途径能力》（2025-07-14）；通灵者能与自然灵、亡魂及活人的灵沟通；理解灵的经历而保留自己的判断依名称深意推导。本场景为匿名原创实践。
 [[events]]
 id = "death-7-p6"
@@ -2057,6 +2079,18 @@ facts = [{ "tags" = ["违约", "播撒灾祸"], "cluster" = "death-7-p6", "posit
 text = "队员犹豫着不肯点火，向导当众指你食言。火只烧着一角，呼唤声更尖了，队伍不再信任你。"
 effects = [{ "stats" = { "沉溺" = 3 }, "heat" = 4 }]
 facts = [{ "tags" = ["违约"], "cluster" = "death-7-p6", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["death-7-违背2"] }]
+
+[[events.choices]]
+text = "按向导记得的路线踏勘焦土，自己判断去留"
+check = { "main" = "体魄", "sub" = "学识", "difficulty" = 61 }
+[events.choices.success]
+text = "你用长杆探遍焦土，找出被烧空的地层。你没有顺从任何一个声音，凭勘测结果带队伍绕开了陷落处。"
+effects = [{ "stats" = { "疲劳" = 11 }, "clues" = ["焦土下方已被烧空，勘测出的绕行路线已经标记。"] }]
+facts = [{ "tags" = ["调查", "确认自我"], "cluster" = "death-7-p6", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["death-7-心得1"] }]
+[events.choices.failure]
+text = "长杆在焦土里断了半截，你踩空一脚才停下。队伍原地扎营，你仍按查明前的约定拒绝焚林。"
+effects = [{ "stats" = { "生命" = -8, "疲劳" = 11 } }]
+facts = [{ "tags" = ["调查", "确认自我"], "cluster" = "death-7-p6", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["death-7-心得1"] }]
 
 # 依据：作者《收尸人途径能力》（2025-07-14）；死灵导师以亡者之语驱使亡灵；清晰指挥及承担命令后果依名称深意推导。本场景为匿名原创实践。
 [[events]]
@@ -2128,6 +2162,18 @@ text = "接替者迟到半夜，你只好亲自守到天明才完成交班。报
 effects = [{ "contribution" = { "faction-numinous" = 3 }, "stats" = { "疲劳" = 12 } }]
 facts = [{ "tags" = ["守护", "指挥"], "cluster" = "death-6-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-6-心得2"] }]
 
+[[events.choices]]
+text = "亲守第三座哨所，组织居民从侧门分批通过"
+check = { "main" = "体魄", "sub" = "交涉", "difficulty" = 66 }
+[events.choices.success]
+text = "你站在守灵与侧门之间，按通行证把居民分批放过。守灵的冷意几次扑到身上，天亮前铁门外空了，旧命令仍待撤销。"
+effects = [{ "stats" = { "生命" = -6, "疲劳" = 13 }, "region_state" = { "秩序" = 2 } }]
+facts = [{ "tags" = ["守护", "指挥"], "cluster" = "death-6-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-6-心得2"] }]
+[events.choices.failure]
+text = "守灵把你也当成闯入者，扑击让居民队伍散开。你挡下大半，侧门只放过一半人，余下的要等下一夜。"
+effects = [{ "stats" = { "生命" = -16, "疲劳" = 13, "失控负荷" = 100 } }]
+facts = [{ "tags" = ["守护", "指挥"], "cluster" = "death-6-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-6-心得2"] }]
+
 # 依据：作者《收尸人途径能力》（2025-07-14）；亡者之语用于驱使与奴役亡灵；导师须理解部众力量、承担控制后果依名称深意推导。本场景为匿名原创实践。
 [[events]]
 id = "death-6-p5"
@@ -2183,6 +2229,18 @@ facts = [{ "tags" = ["放牧灵魂", "破坏秩序"], "cluster" = "death-6-p5", 
 text = "三只灵各自扑向不同的人，记账员摔下楼梯。合格印没有落下，拍卖人要你赔偿，买家都看见了失控。"
 effects = [{ "stats" = { "沉溺" = 3, "失控负荷" = 100 }, "heat" = 8 }]
 facts = [{ "tags" = ["放牧灵魂", "破坏秩序"], "cluster" = "death-6-p5", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["death-6-违背1"] }]
+
+[[events.choices]]
+text = "拒签合格印，带会场护卫疏散窗外买家"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 66 }
+[events.choices.success]
+text = "你当众写明验收不合格，带护卫分批疏散窗外的买家。三只灵仍在台上躁动，却再没有人站在它们够得着的地方。"
+effects = [{ "stats" = { "疲劳" = 9 }, "heat" = 4, "clues" = ["验收记录写明其中一只灵仍认上一位主人的手势。"] }]
+facts = [{ "tags" = ["守护", "指挥"], "cluster" = "death-6-p5", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["death-6-心得2"] }]
+[events.choices.failure]
+text = "拍卖人抢先摇铃，警戒的灵扑下台撞翻护卫。你推着买家退到街上，有人受伤，验收单被撕成两半。"
+effects = [{ "stats" = { "生命" = -12, "疲劳" = 9 }, "heat" = 5 }]
+facts = [{ "tags" = ["守护", "指挥"], "cluster" = "death-6-p5", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["death-6-心得2"] }]
 
 # 依据：作者《收尸人途径能力》（2025-07-14）；死灵导师能够驱使亡灵、唤起活尸与骷髅；指挥责任依名称深意推导，匿名停战个案。本场景为匿名原创实践。
 [[events]]
@@ -2240,6 +2298,18 @@ text = "敌方亡灵在你的号令下挣扎，两位领队同时察觉了你的
 effects = [{ "stats" = { "沉溺" = 4 }, "region_state" = { "战争" = 1 }, "heat" = 8 }]
 facts = [{ "tags" = ["放牧灵魂", "破坏秩序"], "cluster" = "death-6-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-6-违背2"] }]
 
+[[events.choices]]
+text = "与两位领队商定次序，亲自护送救护船"
+check = { "main" = "交涉", "sub" = "体魄", "difficulty" = 66 }
+[events.choices.success]
+text = "你与两位领队商定次序，让抬棺人分批走上窄桥，自己守在栏边给救护船打信号。亡灵仍在躁动，却没有人被扣下。"
+effects = [{ "stats" = { "疲劳" = 13 }, "region_state" = { "秩序" = 1 } }]
+facts = [{ "tags" = ["守护", "指挥"], "cluster" = "death-6-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-6-心得2"] }]
+[events.choices.failure]
+text = "旧军令驱动的灵扑上桥面，抬棺人慌忙退开。你用身体挡住倾倒的棺木，救护船擦伤后驶过，交接延到明日。"
+effects = [{ "stats" = { "生命" = -14, "疲劳" = 13, "失控负荷" = 80 } }]
+facts = [{ "tags" = ["守护", "指挥"], "cluster" = "death-6-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-6-心得2"] }]
+
 # 依据：作者《收尸人途径能力》（2025-07-14）；看门人以体内冥界收纳、囚禁、放出亡灵（正文第921、933章）；开关边界与克制收容欲依名称深意推导。本场景为匿名原创实践。
 [[events]]
 id = "death-5-p4"
@@ -2293,6 +2363,18 @@ facts = [{ "tags" = ["破坏秩序"], "cluster" = "death-5-p4", "position" = "�
 text = "恶灵出龛后先撞向你的眉心，地址只听到一半。它窜进排水道不知去向，追查落到了你头上。"
 effects = [{ "stats" = { "沉溺" = 3, "失控负荷" = 150 }, "heat" = 10 }]
 facts = [{ "tags" = ["破坏秩序"], "cluster" = "death-5-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-5-违背2"] }]
+
+[[events.choices]]
+text = "领住户撤出地窖，用砖石暂堵排水道"
+check = { "main" = "体魄", "sub" = "学识", "difficulty" = 73 }
+[events.choices.success]
+text = "你让住户先撤上街，再用砖石和湿泥堵死排水道。亡灵被挡回墓穴一侧，骨龛仍裂着，天亮前你还得再下去一趟。"
+effects = [{ "stats" = { "疲劳" = 14 }, "region_state" = { "秩序" = 1 } }]
+facts = [{ "tags" = ["守护", "救援"], "cluster" = "death-5-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+[events.choices.failure]
+text = "排水道里的灵撞散了砖石，你护着最后一户人家退上楼梯。地窖整夜失守，住户在街上等到天亮。"
+effects = [{ "stats" = { "生命" = -14, "疲劳" = 14 }, "region_state" = { "秩序" = -1 } }]
+facts = [{ "tags" = ["守护", "救援"], "cluster" = "death-5-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
 
 # 依据：作者《收尸人途径能力》（2025-07-14）；冥界之门吸入目标并能驱使门内亡灵；体内冥界可短时收容后释放。看门人守则依名称深意推导。本场景为匿名原创实践。
 [[events]]
@@ -2350,6 +2432,18 @@ text = "门开到一半，后车传来警戒队的呼喊，你本能地合拢掌
 effects = [{ "stats" = { "沉溺" = 4, "人性" = -3, "失控负荷" = 200 }, "heat" = 12 }]
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "death-5-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-5-违背1"] }]
 
+[[events.choices]]
+text = "沿车顶逐节走到后车，带警戒队步行撤离"
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 73 }
+[events.choices.success]
+text = "你从车顶逐节爬到后车，敲窗确认警戒队的人数，带他们沿桥栏步行撤出。灵影仍在敲窗，封锁要等后援收尾。"
+effects = [{ "stats" = { "疲劳" = 14 }, "heat" = 4 }]
+facts = [{ "tags" = ["守护", "救援"], "cluster" = "death-5-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+[events.choices.failure]
+text = "车顶结了白霜，你滑下一节车厢才抓住栏杆。警戒队有人被灵影缠住，你拖他出来时自己也被冻伤。"
+effects = [{ "stats" = { "生命" = -16, "疲劳" = 14, "失控负荷" = 100 } }]
+facts = [{ "tags" = ["守护", "救援"], "cluster" = "death-5-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂" }]
+
 # 依据：作者《收尸人途径能力》（2025-07-14）；体内冥界收容与放出亡灵、亡者之语约束亡灵；边界判断与自我看守依名称深意推导。本场景为匿名原创实践。
 [[events]]
 id = "death-5-p6"
@@ -2403,6 +2497,18 @@ facts = [{ "tags" = ["破坏秩序"], "cluster" = "death-5-p6", "position" = "�
 text = "约束撕开时恶灵反咬一口，方位只说出一半便逃了。同行重伤昏迷，旅店老板已去报警。"
 effects = [{ "stats" = { "沉溺" = 3, "失控负荷" = 150 }, "heat" = 12 }]
 facts = [{ "tags" = ["破坏秩序"], "cluster" = "death-5-p6", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["death-5-违背2"] }]
+
+[[events.choices]]
+text = "拒绝交易，点亮所有灯守着同行等支援"
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 72 }
+[events.choices.success]
+text = "你拒绝交易，点亮屋里所有的灯，整夜按住同行的手腕跟他说话。恶灵没能把宿主拖下去，支援在天亮时赶到。"
+effects = [{ "stats" = { "疲劳" = 16 } }]
+facts = [{ "tags" = ["守护", "克制欲望"], "cluster" = "death-5-p6", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+[events.choices.failure]
+text = "恶灵借同行的嘴喊出你的名字，楼下旅客撞开了门。你仍按住同行等到支援，他的呼吸却弱了许多。"
+effects = [{ "stats" = { "生命" = -8, "疲劳" = 16, "失控负荷" = 120 }, "heat" = 10 }]
+facts = [{ "tags" = ["守护", "克制欲望"], "cluster" = "death-5-p6", "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
 
 # 依据：作者《收尸人途径能力》（2025-07-14）；不死者周期性死亡复生并失忆，须重新寻回过去；接续人生的守则依名称深意推导，纪念仪式为匿名个案。本场景为匿名原创实践。
 [[events]]
@@ -2514,6 +2620,18 @@ text = "亡灵引船未成，羽蛇的死气先扑向你的部众。两艘船调
 effects = [{ "stats" = { "沉溺" = 4, "人性" = -3 }, "heat" = 12 }]
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "death-4-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-4-违背2"] }]
 
+[[events.choices]]
+text = "守住同归的约定，与协作者从外沿逐段封堵"
+check = { "main" = "学识", "sub" = "体魄", "difficulty" = 80 }
+[events.choices.success]
+text = "你们沿外沿碎石逐段布下封锁，进度慢了两天，死气被压回遗迹深处。两人都活着回来，几个聚落还要再停航一阵。"
+effects = [{ "stats" = { "疲劳" = 22 }, "region_state" = { "供应" = 1 }, "clues" = ["遗迹外沿的封锁点已逐段标记，可供后续加固。"] }]
+facts = [{ "tags" = ["确认自我", "回忆历史"], "cluster" = "death-4-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-4-心得1"] }]
+[events.choices.failure]
+text = "外沿的封锁被羽蛇的死气冲开一段，协作者受了伤。你背着对方撤回，约定守住了，海岸仍旧停航。"
+effects = [{ "stats" = { "生命" = -18, "疲劳" = 22, "失控负荷" = 200 }, "region_state" = { "供应" = -1 } }]
+facts = [{ "tags" = ["确认自我", "回忆历史"], "cluster" = "death-4-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-4-心得1"] }]
+
 # 依据：作者《收尸人途径能力》（2025-07-14）；不死者每六十年死亡复生、失忆后寻回过去；保持人生联系与直面死亡依名称深意推导。本场景为匿名原创实践。
 [[events]]
 id = "death-4-p6"
@@ -2622,6 +2740,18 @@ text = "左手刚落下，医师便睁眼扣住你的腕。几名伤员死去，
 effects = [{ "stats" = { "沉溺" = 4, "人性" = -4 }, "heat" = 15 }]
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "death-3-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-3-违背1"] }]
 
+[[events.choices]]
+text = "不动双手，按伤势重排帐篷并陪临终者告别"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 85 }
+[events.choices.success]
+text = "你按伤势而非军服重排帐篷，让还能救的人先得到照料，又守着将去的人说完话。救回的人不多，没有人被按旗帜丢下。"
+effects = [{ "stats" = { "疲劳" = 24 }, "region_state" = { "秩序" = 2 } }]
+facts = [{ "tags" = ["救援", "安魂"], "cluster" = "death-3-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-3-心得1"] }]
+[events.choices.failure]
+text = "军官拒绝混编帐篷，抢回各自的伤员。你守着几名临终者送完最后一程，更多人在争执中错过救治。"
+effects = [{ "stats" = { "疲劳" = 24, "失控负荷" = 250 }, "region_state" = { "秩序" = -1 } }]
+facts = [{ "tags" = ["救援", "安魂"], "cluster" = "death-3-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-3-心得1"] }]
+
 # 依据：作者《收尸人途径能力》（2025-07-14）；摆渡人能浮于冥河，并继承冥界之门与亡灵驱使；回应亡者归途、保持自我依名称深意推导。本场景为匿名原创实践。
 [[events]]
 id = "death-3-p5"
@@ -2677,6 +2807,18 @@ facts = [{ "tags" = ["放牧灵魂"], "cluster" = "death-3-p5", "position" = "�
 text = "被扣的亡魂不肯转到你的号令下，领主趁机反咬你争夺渡资。名单没到手，家族们都看清了你的意图。"
 effects = [{ "stats" = { "沉溺" = 4, "人性" = -2 }, "heat" = 15 }]
 facts = [{ "tags" = ["放牧灵魂"], "cluster" = "death-3-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-3-违背2"] }]
+
+[[events.choices]]
+text = "在葬场外逐一念名主持葬仪，退回供奉"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 85 }
+[events.choices.success]
+text = "你在葬场外逐张念出讣告上的名字，为每家主持简短的葬仪，退回领主的供奉。守灵没有退开，几个亡魂却循着名字离开了。"
+effects = [{ "stats" = { "疲劳" = 26 }, "heat" = 12, "clues" = ["被扣的亡魂里，有一部分会回应亲人念出的名字。"] }]
+facts = [{ "tags" = ["安魂", "确认自我"], "cluster" = "death-3-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-3-心得2"] }]
+[events.choices.failure]
+text = "守灵打断了葬仪，讣告被风卷走大半。你只念完十几个名字，仍把领主的供奉原样退回。"
+effects = [{ "stats" = { "疲劳" = 26, "失控负荷" = 250 }, "heat" = 10 }]
+facts = [{ "tags" = ["安魂", "确认自我"], "cluster" = "death-3-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-3-心得2"] }]
 
 # 依据：作者《收尸人途径能力》（2025-07-14）；生死双手的死亡与解除死亡能力、通灵交流；摆渡不等同无条件扣留亡者，依名称深意推导。本场景为匿名原创实践。
 [[events]]
@@ -2734,6 +2876,18 @@ text = "亡者在拘束下说出不属于自己的命令，卫队察觉异样拔
 effects = [{ "stats" = { "沉溺" = 4, "人性" = -2 }, "region_state" = { "秩序" = -2 }, "heat" = 15 }]
 facts = [{ "tags" = ["放牧灵魂"], "cluster" = "death-3-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-3-违背2"] }]
 
+[[events.choices]]
+text = "主持旧部的告别，请卫队按遗嘱接受新任"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 86 }
+[events.choices.success]
+text = "你在交接台前主持告别，让旧部一一向老人行礼。卫队按遗嘱接受新任，亡者随后离去，你没有为方便交接而伸出右手。"
+effects = [{ "stats" = { "疲劳" = 24 }, "region_state" = { "秩序" = 2 } }]
+facts = [{ "tags" = ["安魂", "确认自我"], "cluster" = "death-3-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-3-心得2"] }]
+[events.choices.failure]
+text = "卫队坚持要原主亲口下令，告别被争执打断。亡者仍在台前徘徊，交接推迟到下一日。"
+effects = [{ "stats" = { "疲劳" = 24, "失控负荷" = 250 }, "region_state" = { "秩序" = -1 } }]
+facts = [{ "tags" = ["安魂", "确认自我"], "cluster" = "death-3-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-3-心得2"] }]
+
 # 依据：作者《收尸人途径能力》（2025-07-14）；死亡执政官是亡者之王，能够奴役亡灵；审判并统治亡者的守则依名称深意推导。古王陵与殉葬亡军为匿名原创个案，不对应原著具体遗迹。
 [[events]]
 id = "death-2-p4"
@@ -2789,6 +2943,18 @@ facts = [{ "tags" = ["放牧灵魂", "破坏秩序"], "cluster" = "death-2-p4", 
 text = "旧王的残令与你的号令在军团中相撞，半数亡灵溃散进河谷村落。两国都把这场混乱记在你名下。"
 effects = [{ "stats" = { "沉溺" = 5 }, "region_state" = { "秩序" = -3 }, "heat" = 25 }]
 facts = [{ "tags" = ["放牧灵魂", "破坏秩序"], "cluster" = "death-2-p4", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["death-2-违背2"] }]
+
+[[events.choices]]
+text = "与学者逐页核对名册，裁定后交两国执行"
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 94 }
+[events.choices.success]
+text = "你与学者逐页核对名册，把殉葬者与追随者的去向写成裁定。两国按文书分派人手看守，河岸上的亡军暂时停步。"
+effects = [{ "stats" = { "疲劳" = 28 }, "region_state" = { "战争" = -1 }, "clues" = ["名册中殉葬者与追随者的名单已分开登记。"] }]
+facts = [{ "tags" = ["审判", "指挥"], "cluster" = "death-2-p4", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["death-2-心得1"] }]
+[events.choices.failure]
+text = "两国代表在名册的空白处争执不休，裁定只完成一半。亡军仍在河岸列阵，边界继续戒严。"
+effects = [{ "stats" = { "疲劳" = 28, "失控负荷" = 400 }, "region_state" = { "战争" = 1 } }]
+facts = [{ "tags" = ["审判", "指挥"], "cluster" = "death-2-p4", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["death-2-心得1"] }]
 
 # 依据：作者《收尸人途径能力》（2025-07-14）；完全的死亡能使大多数复活与替身手段失效；裁定终结并承担裁决重量依名称深意推导。本场景为匿名原创实践。
 [[events]]
@@ -2846,6 +3012,18 @@ text = "被告趁你改判挣开半道封印，看守同时举起武器对准你
 effects = [{ "stats" = { "沉溺" = 5 }, "heat" = 25 }]
 facts = [{ "tags" = ["放牧灵魂", "破坏秩序"], "cluster" = "death-2-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-2-违背2"] }]
 
+[[events.choices]]
+text = "依程序先追回被扣亡魂，再签延期执行书"
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 93 }
+[events.choices.success]
+text = "你按裁决程序逐条核对，要求被告先交出扣押的亡魂，再签下延期执行书。终刑未被废除，责任仍记在你名下。"
+effects = [{ "stats" = { "疲劳" = 28 }, "clues" = ["延期执行书列明被告交出的亡魂与尚待执行的终刑。"] }]
+facts = [{ "tags" = ["审判", "执行规则"], "cluster" = "death-2-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-2-心得2"] }]
+[events.choices.failure]
+text = "被告咬定亡魂已散，你核对到深夜也没找到下落。延期书签了，被扣的亡魂仍无消息。"
+effects = [{ "stats" = { "疲劳" = 28, "失控负荷" = 400 } }]
+facts = [{ "tags" = ["审判", "执行规则"], "cluster" = "death-2-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-2-心得2"] }]
+
 # 依据：作者《收尸人途径能力》（2025-07-14）；死亡之国覆盖大城市，国度内弱者立即死亡并转为亡灵；其危险不能被选择性豁免。统治责任依名称深意推导。本场景为匿名原创实践。
 [[events]]
 id = "death-2-p6"
@@ -2901,6 +3079,18 @@ facts = [{ "tags" = ["播撒灾祸"], "cluster" = "death-2-p6", "position" = "�
 text = "国度边界落在返乡队伍中间，一半人倒下，一半人逃回原路。旧城没有整齐的边界，只多了你造成的新坟。"
 effects = [{ "stats" = { "沉溺" = 8, "人性" = -8, "失控负荷" = 600 }, "region_state" = { "污染" = 4 }, "heat" = 40 }]
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "death-2-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-2-违背1"] }]
+
+[[events.choices]]
+text = "裁定驱赶越界，率返乡队伍绕开旧城"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 95 }
+[events.choices.success]
+text = "你当面裁定半神的驱赶越界，带返乡队伍绕开旧城。亡灵的迁移没有停，聚居地却提前得到消息，筑起了防线。"
+effects = [{ "stats" = { "疲劳" = 30 }, "region_state" = { "秩序" = 1 }, "heat" = 15 }]
+facts = [{ "tags" = ["审判", "指挥"], "cluster" = "death-2-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-2-心得1"] }]
+[events.choices.failure]
+text = "半神对你的裁定置若罔闻，亡灵冲散了队伍尾部。你护着大半人绕开，旧城的危机原样留下。"
+effects = [{ "stats" = { "生命" = -20, "疲劳" = 30, "失控负荷" = 500 }, "region_state" = { "秩序" = -2 } }]
+facts = [{ "tags" = ["审判", "指挥"], "cluster" = "death-2-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-2-心得1"] }]
 
 # 依据：作者《收尸人途径能力》（2025-07-14）；苍白皇帝以灵之主宰压制、奴役有灵之物；统御须服从自身意志的守则依名称深意推导。本场景为匿名原创实践。
 [[events]]
@@ -3012,6 +3202,18 @@ text = "宣告只落在花潮边缘，那里的人与花一同死去，核心仍
 effects = [{ "stats" = { "沉溺" = 8, "人性" = -8 }, "region_state" = { "秩序" = -3 }, "heat" = 40 }]
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "death-1-p5", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["death-1-违背1"] }]
 
+[[events.choices]]
+text = "收起苍白，按封锁规程调派各地非凡者救人"
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 99 }
+[events.choices.success]
+text = "你调派各地非凡者以湿布掩住口鼻，按封锁规程逐村救出居民。花潮仍在扩张，生根者救出一半，没有人被当作必要的牺牲。"
+effects = [{ "stats" = { "疲劳" = 34 }, "region_state" = { "供应" = -1 } }]
+facts = [{ "tags" = ["指挥", "执行规则"], "cluster" = "death-1-p5", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["death-1-心得1"] }]
+[events.choices.failure]
+text = "花粉穿透了湿布，两支救援队在狂喜中生根。你只救出最外围的村落，花潮越过了第二道封锁线。"
+effects = [{ "stats" = { "疲劳" = 34, "失控负荷" = 900 }, "region_state" = { "污染" = 3 } }]
+facts = [{ "tags" = ["指挥", "执行规则"], "cluster" = "death-1-p5", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["death-1-心得1"] }]
+
 # 依据：作者《收尸人途径能力》（2025-07-14）；灵之主宰可掌控灵魂、压制有灵之物；众声中的自身身份与苍白统御均依名称深意推导。本场景为匿名原创实践。
 [[events]]
 id = "death-1-p6"
@@ -3090,6 +3292,8 @@ text = "收下加价，把尸体与残留痕迹一起烧掉"
 cost = {  }
 risk = "省下守尸的整夜，却把凶手与怨念都留给了街区。"
 success = { "text" = "火焰毁掉了勒痕，你拿到双倍报酬。夜里家属门前传来湿脚步，你仍能听见那副喉咙的喘息。", "effects" = [{ "stats" = { "现金" = 240, "失控负荷" = 120, "沉溺" = 2 }, "region_state" = { "污染" = 2 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 36 }
+failure = { "text" = "火刚烧起，怨念便顺着烟缠上你的喉咙。值夜者闻到焦味赶来，勒痕只烧去一半，买主不再认账。", "effects" = [{ "stats" = { "生命" = -8, "沉溺" = 2 }, "heat" = 4 }] }
 facts = [{ "tags" = ["破坏秩序"], "cluster" = "死神·实践·9·1", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["death-9-违背1"] }]
 
 [[events.choices]]
@@ -3125,6 +3329,8 @@ text = "藏起戒指，收下封口钱"
 cost = {  }
 risk = "雇主买走你的沉默，亡者的牵挂转而缠住你。"
 success = { "text" = "铜戒指在口袋里发冷，钱袋却很沉。家属带着空缺离开，你每晚都听见有人在找那枚戒指。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 100, "沉溺" = 3 }, "pollution" = { "亡者怨念" = 4 } }] }
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 34 }
+failure = { "text" = "雇主嫌你手慢，钱袋只给了一半。家属瞥见你袖口的铜光，戒指的寒意已缠上手指。", "effects" = [{ "stats" = { "沉溺" = 2 }, "heat" = 3, "pollution" = { "亡者怨念" = 2 } }] }
 facts = [{ "tags" = ["窃取", "破坏秩序"], "cluster" = "死神·实践·9·2", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["death-9-违背2"] }]
 
 [[events.choices]]
@@ -3160,6 +3366,8 @@ text = "把尸体推向后车，先带酬金与马匹逃走"
 cost = {  }
 risk = "甩脱近处危险，送葬人会承受尸变。"
 success = { "text" = "马车轻了，车轮冲出泥沟。背后的惨叫很快被雨声盖住，你保住货款，街区却开始搜寻弃尸的车夫与收尸人。", "effects" = [{ "stats" = { "现金" = 300, "失控负荷" = 160, "人性" = -3 }, "heat" = 12, "region_state" = { "秩序" = -2 } }] }
+check = { "main" = "身手", "sub" = "体魄", "difficulty" = 35 }
+failure = { "text" = "马在泥里失蹄，你被甩下车，活尸与后车的惨叫一起追来。你徒步逃离，马车与货款都丢了。", "effects" = [{ "stats" = { "生命" = -10, "人性" = -1 }, "heat" = 8 }] }
 facts = [{ "tags" = ["破坏秩序"], "cluster" = "死神·实践·9·3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["death-9-违背1", "death-9-违背2"] }]
 
 [[events.choices]]
@@ -3174,7 +3382,7 @@ facts = [{ "tags" = ["安魂"], "cluster" = "死神·实践·9·3", "position" =
 [[events]]
 id = "death-8-p1"
 title = "旧墓下的轻响"
-text = "棺中敲击声像求救，也像诱饵。死亡之眼看见棺后有一处跳动的节点，旁边新开墓穴的送葬人还未离开。看守愿付钱请你尽快封土。"
+text = "棺中敲击声像求救，也像诱饵。死亡之眼看见棺后有一处跳动的节点，旁边新开墓穴的送葬人还未离开。看守愿付钱请你尽快封土，不再过问棺中的事。"
 category = "实践"
 pathway = "death"
 sequence = 8
@@ -3194,7 +3402,9 @@ facts = [{ "tags" = ["观察", "探索"], "cluster" = "死神·实践·8·1", "p
 text = "撬走棺中财物，把活尸赶向邻墓"
 cost = {  }
 risk = "更快拿到墓中财物，邻墓的活人将遭袭。"
-success = { "text" = "你带着陪葬物翻出墓墙。当天夜里邻墓传来惨叫，守墓人将你的工具痕迹交给了调查者。", "effects" = [{ "stats" = { "现金" = 960, "失控负荷" = 140, "沉溺" = 3 }, "heat" = 15, "region_state" = { "秩序" = -3 } }] }
+success = { "text" = "你带着陪葬物和一张旧契翻出墓墙。当天夜里邻墓传来惨叫，守墓人将你的工具痕迹交给了调查者。", "effects" = [{ "clues" = ["陪葬物里夹着一张旧契，标出这片墓地另几座被人动过的棺。"], "stats" = { "现金" = 120, "失控负荷" = 140, "沉溺" = 3 }, "heat" = 15, "region_state" = { "秩序" = -3 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 43 }
+failure = { "text" = "撬棍卡进棺缝，活尸先扑向你而不是邻墓。你空手翻墙逃走，肩上多了抓痕，工具落在墓里。", "effects" = [{ "stats" = { "生命" = -12, "沉溺" = 2 }, "heat" = 8 }] }
 facts = [{ "tags" = ["窃取", "破坏秩序"], "cluster" = "死神·实践·8·1", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["death-8-违背1"] }]
 
 [[events.choices]]
@@ -3209,7 +3419,7 @@ facts = [{ "tags" = ["收殓", "安魂"], "cluster" = "死神·实践·8·1", "p
 [[events]]
 id = "death-8-p2"
 title = "第二个墓穴"
-text = "水井泛起腐臭，一缕死气从旧坟流向井底。一个微弱的灵反复指向坟后，村民却只愿为封住井口出钱：他们怕再次开棺招来更多东西。"
+text = "水井泛起腐臭，一缕死气从旧坟流向井底。一个微弱的灵反复指向坟后，村民却只愿为封住井口出钱：他们怕再次开棺，会从坟里招来更多东西。"
 category = "实践"
 pathway = "death"
 sequence = 8
@@ -3228,8 +3438,10 @@ facts = [{ "tags" = ["收殓", "安魂"], "cluster" = "死神·实践·8·2", "p
 [[events.choices]]
 text = "只封井口，把污土填进另一家的墓穴"
 cost = {  }
-risk = "立刻收钱结工，死气会沿新墓与井道继续侵蚀。"
-success = { "text" = "井口看起来干净了，你收走全款。几天内邻墓与下游水桶同时发臭，死者的安眠再次被打断。", "effects" = [{ "stats" = { "现金" = 600, "失控负荷" = 130 }, "region_state" = { "污染" = 5, "供应" = -2 } }] }
+risk = "免去开棺之险，死气会沿新墓与井道继续侵蚀。"
+success = { "text" = "井口看起来干净了，村民付了封井的钱。几天内邻墓与下游水桶同时发臭，死者的安眠再次被打断。", "effects" = [{ "stats" = { "现金" = 240, "失控负荷" = 130 }, "region_state" = { "污染" = 5, "供应" = -2 } }] }
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 44 }
+failure = { "text" = "污土刚倒进墓穴，墓主的残灵就沿铁锹缠上来。井口封得歪斜，村民拒付，邻墓也被你掘乱。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 60 }, "heat" = 3, "region_state" = { "污染" = 2 } }] }
 facts = [{ "tags" = ["破坏秩序"], "cluster" = "死神·实践·8·2", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["death-8-违背2"] }]
 
 [[events.choices]]
@@ -3255,7 +3467,7 @@ cooldown_days = 7
 text = "先探明节点，安葬散落遗骨，再取出可安全移动的财物"
 cost = { "spirituality" = 7, "cash" = 144 }
 risk = "细致处置耗费灵性；塌方会割断退路。"
-success = { "text" = "你让雇工避开受力处，安置墓道遗骨后逐件取出财物。中间人扣掉了超时费，墓中的灵却停止追逐灯火。", "effects" = [{ "stats" = { "现金" = 720, "疲劳" = 7 } }] }
+success = { "text" = "你让雇工避开受力处，安置墓道遗骨后逐件取出财物。中间人扣掉了超时费，墓中的灵停止追逐灯火，还指出一间侧室。", "effects" = [{ "stats" = { "现金" = 240, "疲劳" = 7 }, "clues" = ["墓中的灵指出一间未被盗的侧室，入口藏在支撑柱后。"] }] }
 check = { "main" = "察觉", "sub" = "学识", "difficulty" = 55 }
 failure = { "text" = "支撑比预料中更脆，你被落石砸倒。雇工拖你出墓，器具与押金被埋在里面。", "effects" = [{ "stats" = { "生命" = -25, "现金" = -480 }, "pollution" = { "古墓死气" = 5 } }] }
 facts = [{ "tags" = ["观察", "探索"], "cluster" = "死神·实践·8·3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["death-8-心得1"] }]
@@ -3264,7 +3476,9 @@ facts = [{ "tags" = ["观察", "探索"], "cluster" = "死神·实践·8·3", "p
 text = "抢走节点旁最值钱的陪葬品，任由墓室坍塌"
 cost = {  }
 risk = "报酬更高，雇工与墓中亡灵承受坍塌。"
-success = { "text" = "你抱着财物冲出墓道，塌陷把身后的呼救吞没。中间人高价收货，亡灵与官方都循着这笔交易找来。", "effects" = [{ "stats" = { "现金" = 2400, "失控负荷" = 220, "人性" = -4, "沉溺" = 4 }, "heat" = 18 }] }
+success = { "text" = "你抱着财物冲出墓道，塌陷把身后的呼救吞没。中间人收货时报出了买家，亡灵与官方都循着这笔交易找来。", "effects" = [{ "clues" = ["黑市买家专收带死气的陪葬品，每月与中间人交割一次。"], "stats" = { "现金" = 360, "失控负荷" = 220, "人性" = -4, "沉溺" = 4 }, "heat" = 18 }] }
+check = { "main" = "身手", "sub" = "体魄", "difficulty" = 46 }
+failure = { "text" = "支撑先一步断裂，你只抓到一只空匣。雇工的呼救压在碎石下，你满身尘土爬出，墓中亡灵一路跟着。", "effects" = [{ "stats" = { "生命" = -18, "人性" = -2, "沉溺" = 2 }, "heat" = 10, "pollution" = { "古墓死气" = 4 } }] }
 facts = [{ "tags" = ["窃取", "破坏秩序"], "cluster" = "死神·实践·8·3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["death-8-违背1", "death-8-违背2"] }]
 
 [[events.choices]]
@@ -3290,7 +3504,7 @@ cooldown_days = 7
 text = "分别沟通生者与亡魂，借自然灵照清灯影"
 cost = { "spirituality" = 9 }
 risk = "恶意亡魂会把污染混进记忆，侵入你的感知。"
-success = { "text" = "自然灵照出两段记忆的交会处，你听见失踪者被带往的方向；退出通灵时，你仍记得自己的名字。", "effects" = [{ "stats" = { "现金" = 720 }, "region_state" = { "秩序" = 1 } }] }
+success = { "text" = "自然灵照出两段记忆的交会处，你听见失踪者被带往的方向；退出通灵时，你仍记得自己的名字。", "effects" = [{ "region_state" = { "秩序" = 1 }, "clues" = ["失踪者被带往的方向与两段记忆中的灯影交会处一致。"] }] }
 check = { "main" = "意志", "sub" = "察觉", "difficulty" = 56 }
 failure = { "text" = "你追随亡魂进入了低语。昏迷者突然尖叫，陌生记忆灌进脑海，你暂时分不清那盏灯属于谁。", "effects" = [{ "stats" = { "灵性" = -15, "失控负荷" = 180 }, "pollution" = { "通灵污染" = 8 } }] }
 facts = [{ "tags" = ["调查", "确认自我"], "cluster" = "死神·实践·7·1", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["death-7-心得1"] }]
@@ -3299,7 +3513,9 @@ facts = [{ "tags" = ["调查", "确认自我"], "cluster" = "死神·实践·7·
 text = "强行榨取亡魂，把全部记忆灌入自己"
 cost = { "spirituality" = 4 }
 risk = "更快得到藏身处，也会接收亡魂留下的恐惧与污染。"
-success = { "text" = "藏身处的位置清晰得像亲自去过，你拿到加急报酬。接下来的梦里，你一次次替亡魂走完遇害的夜晚。", "effects" = [{ "stats" = { "现金" = 1440, "失控负荷" = 250, "沉溺" = 4 }, "pollution" = { "通灵污染" = 12 } }] }
+success = { "text" = "藏身处的位置清晰得像亲自去过，你抢在所有人之前找到了门。接下来的梦里，你一次次替亡魂走完遇害的夜晚。", "effects" = [{ "clues" = ["亡魂记忆里的藏身处连门锁的位置都清清楚楚。"], "stats" = { "失控负荷" = 250, "沉溺" = 4 }, "pollution" = { "通灵污染" = 12 } }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 50 }
+failure = { "text" = "亡魂的恐惧先一步灌满脑海，你在巷口尖叫着醒来。藏身处没有看清，那个遇害的夜晚却留在你梦里。", "effects" = [{ "stats" = { "失控负荷" = 150, "沉溺" = 2 }, "pollution" = { "通灵污染" = 8 } }] }
 facts = [{ "tags" = ["放牧灵魂", "操纵心智"], "cluster" = "死神·实践·7·1", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["death-7-违背1"] }]
 
 [[events.choices]]
@@ -3325,7 +3541,7 @@ cooldown_days = 7
 text = "回应遗愿，借灵施法制住凶手，再送亡魂安息"
 cost = { "spirituality" = 10 }
 risk = "施法失误会让凶手袭击孩子，亡者的恨意也会冲撞自我。"
-success = { "text" = "亡魂的力量沿你的手指涌出，凶手被压倒在门边。你让亡者看见孩子获救，复仇的嘶吼终于变成告别。", "effects" = [{ "stats" = { "现金" = 960 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+success = { "text" = "亡魂的力量沿你的手指涌出，凶手被压倒在门边。你让亡者看见孩子获救，复仇的嘶吼终于变成告别。", "effects" = [{ "faction_trust" = { "faction-evernight" = 3 }, "clues" = ["凶手被制住后供出了指使他动手的人。"] }] }
 check = { "main" = "意志", "sub" = "身手", "difficulty" = 58 }
 failure = { "text" = "凶手挣脱束缚，你替孩子挡了一击。亡魂在耳中尖叫着要更多血，你花了很久才重新说出自己的话。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 210 }, "heat" = 6 }] }
 facts = [{ "tags" = ["安魂", "回应愿望"], "cluster" = "死神·实践·7·2", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["death-7-心得2"] }]
@@ -3334,7 +3550,9 @@ facts = [{ "tags" = ["安魂", "回应愿望"], "cluster" = "死神·实践·7·
 text = "允诺安息后又将亡魂留下，让它附身替你杀人"
 cost = { "spirituality" = 3 }
 risk = "快速除掉武装凶手，还能继续借力；亡者的复仇欲会留下。"
-success = { "text" = "凶手倒下了，附身的力量让你轻易夺走他的财物。亡魂听到你还要借它办事，憎恨开始同时指向你。", "effects" = [{ "stats" = { "现金" = 2400, "失控负荷" = 280, "沉溺" = 5 }, "pollution" = { "复仇亡魂" = 10 }, "heat" = 10 }] }
+success = { "text" = "凶手倒下了，附身的力量让你轻易搜出他藏起的信。亡魂听到你还要借它办事，憎恨开始同时指向你。", "effects" = [{ "clues" = ["凶手藏起的信写着指使者与下一个目标。"], "stats" = { "失控负荷" = 280, "沉溺" = 5 }, "pollution" = { "复仇亡魂" = 10 }, "heat" = 10 }] }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 51 }
+failure = { "text" = "亡魂附身时先冲向楼上的孩子，你咬破舌尖才夺回手脚。凶手趁乱逃走，被背弃的亡魂缠着你不放。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 200, "沉溺" = 2 }, "pollution" = { "复仇亡魂" = 6 }, "heat" = 6 }] }
 facts = [{ "tags" = ["违约", "放牧灵魂"], "cluster" = "死神·实践·7·2", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["death-7-违背2"] }]
 
 [[events.choices]]
@@ -3360,7 +3578,7 @@ cooldown_days = 7
 text = "伪装活尸混入，倾听亡灵的遭遇后引导受困者离开"
 cost = { "spirituality" = 12 }
 risk = "步态与气息暴露会引来围攻，怨魂的情绪会侵入心神。"
-success = { "text" = "你在僵硬的步伐间听清了囚禁者的位置，回应被困残灵的呼唤，把它们引向出口，自己也从死者的姿态中醒来。", "effects" = [{ "region_state" = { "污染" = -3 }, "stats" = { "现金" = 1200 } }] }
+success = { "text" = "你在僵硬的步伐间听清了囚禁者的位置，回应被困残灵的呼唤，把它们引向出口，自己也从死者的姿态中醒来。", "effects" = [{ "region_state" = { "污染" = -3 }, "clues" = ["囚禁失踪者的人每隔数日会回到地下室。"] }] }
 check = { "main" = "身手", "sub" = "意志", "difficulty" = 62 }
 failure = { "text" = "你下意识回应了活人的呼救，怨魂立刻辨认出温热的欲望。亡灵围住出口，抓挠与呓语一起追进身体。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 240 }, "pollution" = { "亡灵侵蚀" = 10 } }] }
 facts = [{ "tags" = ["调查", "确认自我"], "cluster" = "死神·实践·7·3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["death-7-心得1"] }]
@@ -3369,15 +3587,17 @@ facts = [{ "tags" = ["调查", "确认自我"], "cluster" = "死神·实践·7·
 text = "接纳怨魂的记忆，把追踪者引入地下室换取秘密"
 cost = {  }
 risk = "获得禁忌仪式线索，代价是袭击活人与让怨魂扎根。"
-success = { "text" = "怨魂向你敞开记忆，门后的追踪者被亡灵扑倒。你带走了足以卖钱的秘密，也带走了它的饥渴。", "effects" = [{ "stats" = { "现金" = 3600, "失控负荷" = 350, "沉溺" = 6, "人性" = -4 }, "heat" = 20, "pollution" = { "怨魂同化" = 12 } }] }
+success = { "text" = "怨魂向你敞开记忆，门后的追踪者被亡灵扑倒。你带走了整场仪式的秘密，也带走了它的饥渴。", "effects" = [{ "clues" = ["怨魂记忆里有整场仪式的步骤与主持者的面孔。"], "stats" = { "失控负荷" = 350, "沉溺" = 6, "人性" = -4 }, "heat" = 20, "pollution" = { "怨魂同化" = 12 } }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 53 }
+failure = { "text" = "追踪者在门口起了疑，转身就走。怨魂只吐出半段记忆，便把落空的饥渴转向了你。", "effects" = [{ "stats" = { "失控负荷" = 220, "沉溺" = 3 }, "pollution" = { "怨魂同化" = 8 }, "heat" = 8 }] }
 facts = [{ "tags" = ["操纵心智", "放牧灵魂"], "cluster" = "死神·实践·7·3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["death-7-违背1", "death-7-违背2"] }]
 
 [[events.choices]]
-text = "借灵传达受困者的呼唤，烧开出口护送他们离开"
-cost = { "cash" = 480, "spirituality" = 5 }
+text = "循受困者的呼救找到薄墙，烧开出口护送离开"
+cost = { "cash" = 480 }
 risk = "放弃中央仪式的秘密，突围会受伤。"
-success = { "text" = "你把受困者的请求带给附近自然灵，在它们协助下打开退路。残灵与活人离开地下室，中央的秘密与高价情报一并被你放弃。", "effects" = [{ "stats" = { "生命" = -10, "疲劳" = 10 }, "heat" = 7 }] }
-check = { "main" = "意志", "sub" = "体魄", "difficulty" = 61 }
+success = { "text" = "你循呼救找到最薄的砖墙，点火烧开退路。受困者与残灵一同离开地下室，中央的秘密与仪式线索一并被你放弃。", "effects" = [{ "stats" = { "生命" = -10, "疲劳" = 12 }, "heat" = 7 }] }
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 63 }
 failure = { "text" = "自然灵只肯开出一道窄缝，你被火燎伤后才把受困者推出去。残灵随人离开，地下室在身后塌落。", "effects" = [{ "stats" = { "生命" = -16, "疲劳" = 12 }, "heat" = 7 }] }
 facts = [{ "tags" = ["安魂", "回应愿望"], "cluster" = "死神·实践·7·3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["death-7-心得2"] }]
 
@@ -3395,7 +3615,7 @@ cooldown_days = 7
 text = "以亡者之语重新编排尸群，护住工人后清出出口"
 cost = { "spirituality" = 14 }
 risk = "命令失控时活尸会扑向隔壁，官方会追查施术者。"
-success = { "text" = "活尸在你的号令中逐一转向，把货箱搬成挡板。工人穿过出口，尸群回到你指定的位置，雇主付清工钱。", "effects" = [{ "stats" = { "现金" = 1920 }, "region_state" = { "秩序" = 2 } }] }
+success = { "text" = "活尸在你的号令中逐一转向，把货箱搬成挡板。工人穿过出口，尸群回到你指定的位置，箱底旧符文也被你拓下。", "effects" = [{ "region_state" = { "秩序" = 2 }, "clues" = ["箱底旧符文出自另一名死灵术使用者之手，能激起尸群凶性。"] }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 62 }
 failure = { "text" = "一道命令被尸群的饥饿冲散。工人被扑倒，你在混乱中受伤，仓房很快被官方包围。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 260 }, "heat" = 22, "region_state" = { "秩序" = -4 } }] }
 facts = [{ "tags" = ["指挥", "放牧灵魂"], "cluster" = "死神·实践·6·1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-6-心得1"] }]
@@ -3403,8 +3623,10 @@ facts = [{ "tags" = ["指挥", "放牧灵魂"], "cluster" = "死神·实践·6·
 [[events.choices]]
 text = "驱使尸群强拆货箱，任由活尸吞没阻路者"
 cost = { "spirituality" = 6 }
-risk = "更快交货并收取走私分成，工人与亡灵都会被当作耗材。"
-success = { "text" = "货物在追查者抵达前送走，你拿到分成。活尸的残躯堵住地板缝隙，亡者的嘶声开始混进你的号令。", "effects" = [{ "stats" = { "现金" = 7200, "失控负荷" = 400, "沉溺" = 6, "人性" = -5 }, "heat" = 30 }] }
+risk = "更快交货并换取走私人的暗路，工人与亡灵都会被当作耗材。"
+success = { "text" = "货物在追查者抵达前送走，走私人许你借用他们的暗路。活尸的残躯堵住地板缝隙，亡者的嘶声开始混进你的号令。", "effects" = [{ "clues" = ["走私人的暗路可绕过码头与仓区的检查。"], "stats" = { "失控负荷" = 400, "沉溺" = 6, "人性" = -5 }, "heat" = 30 }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 52 }
+failure = { "text" = "旧符文让尸群转身扑向你，货箱倒在出口。阻路者逃了出去，你撕开几具活尸才脱身，官方已到门外。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 250, "沉溺" = 3 }, "heat" = 25 }] }
 facts = [{ "tags" = ["放牧灵魂", "破坏秩序"], "cluster" = "死神·实践·6·1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-6-违背1"] }]
 
 [[events.choices]]
@@ -3414,6 +3636,15 @@ risk = "雇主会追讨损失，尸群留在门后被摧毁。"
 success = { "text" = "你按次序撤回尸群，让最后两具活尸挡住恶灵化的尸体。工人逃到巡逻灯光下，部分亡灵与走私收入留在仓内，雇主追讨损失。", "effects" = [{ "faction_trust" = { "faction-evernight" = 3 }, "stats" = { "失控负荷" = 50 }, "heat" = 6 }] }
 check = { "main" = "意志", "sub" = "察觉", "difficulty" = 63 }
 failure = { "text" = "尸群撤回时乱了次序，一具活尸被恶灵化的尸体夺走。你亲自断后，工人逃出，你带着伤和更重的负荷离开。", "effects" = [{ "stats" = { "生命" = -14, "失控负荷" = 140 }, "heat" = 6 }] }
+facts = [{ "tags" = ["守护", "指挥"], "cluster" = "死神·实践·6·1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-6-心得2"] }]
+
+[[events.choices]]
+text = "放下尸群的号令，与工人亲手推箱从隔壁撤出"
+cost = {  }
+risk = "体力与时间都由自己承担，尸群要回头逐一收回。"
+success = { "text" = "你与工人一起推开侧墙的货箱，从隔壁仓房撤出。尸群在原地躁动，你回头把它们一具具收回，天亮才离开。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 14 }, "heat" = 6 }] }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 66 }
+failure = { "text" = "货箱压住一名工人的腿，你回身去抬时尸群已躁动起来。众人带伤撤出，你断后时被抓伤。", "effects" = [{ "stats" = { "生命" = -16, "疲劳" = 14, "失控负荷" = 100 }, "heat" = 8 }] }
 facts = [{ "tags" = ["守护", "指挥"], "cluster" = "死神·实践·6·1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-6-心得2"] }]
 
 [[events]]
@@ -3430,7 +3661,7 @@ cooldown_days = 7
 text = "招募信使并约定接应，亲自承担危险路段"
 cost = { "spirituality" = 16, "cash" = 480 }
 risk = "高位气息可能循着通信接触你。"
-success = { "text" = "你在灵界边缘接下最后一段路。信件送到了，信使认出了召唤与回返的方向，雇主支付原定费用。", "effects" = [{ "stats" = { "现金" = 2880 }, "set_flags" = ["死神：已招募信使"] }] }
+success = { "text" = "你在灵界边缘接下最后一段路。信件送到了，信使认出了召唤与回返的方向，愿意继续为你传信。", "effects" = [{ "set_flags" = ["死神：已招募信使"], "clues" = ["收信处的高位气息有固定的起落时辰，可以避开。"] }] }
 check = { "main" = "意志", "sub" = "交涉", "difficulty" = 64 }
 failure = { "text" = "高位气息压过你的呼唤，信使仓皇逃离。信件遗失，收信处的注意落在你身上。", "effects" = [{ "stats" = { "灵性" = -20, "失控负荷" = 280 }, "pollution" = { "灵界窥视" = 10 }, "heat" = 12 }] }
 facts = [{ "tags" = ["守护", "指挥"], "cluster" = "死神·实践·6·2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-6-心得2"] }]
@@ -3439,7 +3670,7 @@ facts = [{ "tags" = ["守护", "指挥"], "cluster" = "死神·实践·6·2", "p
 text = "奴役信使，命令它闯过高位气息送信"
 cost = { "spirituality" = 8 }
 risk = "信确实可能送达，高位存在也可能沿命令反查你。"
-success = { "text" = "信使被你的命令推进门内，送达回音带回双倍款项；随后一束冰冷注意顺着召唤落在你身上。", "effects" = [{ "stats" = { "现金" = 5760, "失控负荷" = 380, "沉溺" = 5 }, "pollution" = { "高位注视" = 15 }, "heat" = 15 }] }
+success = { "text" = "信使被你的命令推进门内，送达回音带回了交易全貌；随后一束冰冷注意顺着召唤落在你身上。", "effects" = [{ "clues" = ["交易回音暴露了收信人的身份与交割地点。"], "stats" = { "失控负荷" = 380, "沉溺" = 5 }, "pollution" = { "高位注视" = 15 }, "heat" = 15 }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 52 }
 failure = { "text" = "信使在门内破碎，那道注意却沿命令完整返回。你呕出黑血，雇主也因未送达而索赔。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 500, "现金" = -1440 }, "pollution" = { "高位注视" = 20 } }] }
 facts = [{ "tags" = ["放牧灵魂"], "cluster" = "死神·实践·6·2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-6-违背2"] }]
@@ -3473,10 +3704,12 @@ failure = { "text" = "恶灵突破拦截钻进楼上，住户的尖叫打乱号�
 facts = [{ "tags" = ["指挥", "放牧灵魂"], "cluster" = "死神·实践·6·3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-6-心得1"] }]
 
 [[events.choices]]
-text = "命令亡者与恶灵同归于尽，夺取住户留下的财物"
+text = "命令亡者与恶灵同归于尽，搜刮住户的空屋"
 cost = { "spirituality" = 5 }
 risk = "省去控制交战的消耗，亡者与住户成为代价。"
-success = { "text" = "灵体在窗前撕碎彼此，住户仓促逃走。你从空屋取走报酬般的财物，命令中的冷酷越来越自然。", "effects" = [{ "stats" = { "现金" = 4800, "失控负荷" = 420, "沉溺" = 6 }, "heat" = 20, "region_state" = { "污染" = 4 } }] }
+success = { "text" = "灵体在窗前撕碎彼此，住户仓促逃走。你从空屋翻出一封召唤信，命令中的冷酷越来越自然。", "effects" = [{ "clues" = ["住户藏起的召唤信表明恶灵是被人引进楼里的。"], "stats" = { "失控负荷" = 420, "沉溺" = 6 }, "heat" = 20, "region_state" = { "污染" = 4 } }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 53 }
+failure = { "text" = "迟归的亡者在最后一刻违抗命令，扑回窗前护住旧居。恶灵趁势撕开你的号令，住户的尖叫引来巡逻。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 250, "沉溺" = 3 }, "heat" = 18 }] }
 facts = [{ "tags" = ["放牧灵魂", "破坏秩序"], "cluster" = "死神·实践·6·3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-6-违背1", "death-6-违背2"] }]
 
 [[events.choices]]
@@ -3486,6 +3719,15 @@ risk = "接应将增加灵性消耗，撤出后公寓落入恶灵手中。"
 success = { "text" = "你让亡者守住楼梯，最后亲自将它带出。住户翻窗逃生，公寓被恶灵占据，你还得支付临时安置费用。", "effects" = [{ "stats" = { "疲劳" = 12 }, "heat" = 8, "region_state" = { "污染" = 2 } }] }
 check = { "main" = "意志", "sub" = "察觉", "difficulty" = 65 }
 failure = { "text" = "迟归的亡者在楼梯上被恶灵缠住，你冲进去才把它拖出，自己也被抓伤。住户逃出，公寓仍落入恶灵手中。", "effects" = [{ "stats" = { "生命" = -14, "疲劳" = 14, "失控负荷" = 120 }, "heat" = 8, "region_state" = { "污染" = 2 } }] }
+facts = [{ "tags" = ["守护", "指挥"], "cluster" = "死神·实践·6·3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-6-心得2"] }]
+
+[[events.choices]]
+text = "亲自上楼组织住户分批撤离，挡在转角"
+cost = {  }
+risk = "不借亡者之力，伤势与延误都由自己承担。"
+success = { "text" = "你让青壮背起老人分批下楼，自己挡在楼梯转角。恶灵的爪痕落在你身上，住户全数撤出，迟归的亡者仍在楼下等你。", "effects" = [{ "stats" = { "生命" = -12, "疲劳" = 14 }, "heat" = 6, "region_state" = { "秩序" = 1 } }] }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 67 }
+failure = { "text" = "恶灵在转角撕开你的手臂，两户人家被困在顶楼。你拖着伤把他们背下来，公寓落入恶灵手中。", "effects" = [{ "stats" = { "生命" = -22, "疲劳" = 16, "失控负荷" = 120 }, "heat" = 8, "region_state" = { "污染" = 2 } }] }
 facts = [{ "tags" = ["守护", "指挥"], "cluster" = "死神·实践·6·3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-6-心得2"] }]
 
 [[events]]
@@ -3512,6 +3754,8 @@ text = "完全敞开门，把敌人与挡路者一并吸走"
 cost = { "spirituality" = 10 }
 risk = "迅速清空出口，活人也会被拖入冥界。"
 success = { "text" = "门前瞬间空了，追杀者再没有机会反击。你踩过散落的鞋，第一次觉得死亡比救援省事得多。", "effects" = [{ "region_state" = { "秩序" = -6, "污染" = 6 }, "stats" = { "失控负荷" = 550, "沉溺" = 8, "人性" = -8 }, "heat" = 35 }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 59 }
+failure = { "text" = "门开到一半，门内亡灵先扑出门槛。吸力把你也拖向门缝，你割破掌心才强行关上，挡路者已倒下一片。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 350, "沉溺" = 4, "人性" = -4 }, "heat" = 25, "region_state" = { "污染" = 3 } }] }
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "死神·实践·5·1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-5-违背1"] }]
 
 [[events.choices]]
@@ -3523,10 +3767,19 @@ facts = [{ "tags" = ["放牧灵魂", "克制欲望"], "cluster" = "死神·实�
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
 failure = { "text" = "囚徒在追击中撞开眉心缺口，你的手臂先向避难者挥去。你夺回身体时，追击者已经堵住另一条出口。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 280 }, "heat" = 12, "pollution" = { "体内囚徒反噬" = 10 } }] }
 
+[[events.choices]]
+text = "不开冥界之门，背起孩子带避难者从侧窗撤离"
+cost = {  }
+risk = "放弃以门结束战斗，要用身体挡住追杀者。"
+success = { "text" = "你没有动用掌心的烙印，背起孩子撞开侧窗。追杀者的刀划过你的背，避难者一个接一个翻出去，敌人仍在后面追。", "effects" = [{ "stats" = { "生命" = -18, "疲劳" = 14 }, "heat" = 8 }] }
+check = { "main" = "身手", "sub" = "体魄", "difficulty" = 73 }
+failure = { "text" = "侧窗卡死，你只能用身体堵住出口。追杀者的刀几次落下，孩子被推出窗外，你重伤才脱身。", "effects" = [{ "stats" = { "生命" = -32, "疲劳" = 14 }, "heat" = 10 }] }
+facts = [{ "tags" = ["守护", "救援"], "cluster" = "死神·实践·5·1", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+
 [[events]]
 id = "death-5-p2"
 title = "额前的陌生房客"
-text = "体内冥界的囚徒同时敲击眉心，其中一只恶灵提出交易：放它占用身体一夜，它就压服其他亡灵，并带回一笔足以换取高阶情报的钱。"
+text = "体内冥界的囚徒同时敲击眉心，其中一只恶灵提出交易：放它占用身体一夜，它就压服其他亡灵，并替你带回一段别处求不到的高阶情报。"
 category = "实践"
 pathway = "death"
 sequence = 5
@@ -3543,10 +3796,12 @@ failure = { "text" = "恶灵借其他囚徒的躁动撕开缺口。你恢复意�
 facts = [{ "tags" = ["放牧灵魂", "克制欲望"], "cluster" = "死神·实践·5·2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-5-心得2"] }]
 
 [[events.choices]]
-text = "让恶灵借身体一夜，换取压服囚徒与高额收入"
+text = "让恶灵借身体一夜，换取压服囚徒与高阶情报"
 cost = {  }
 risk = "省下压服的灵性，身体会成为恶灵实施暴行的工具。"
-success = { "text" = "囚笼安静得异常，你醒来时身边堆着钱。被借走的一夜留下许多空白，身体开始期待下一次让出主导。", "effects" = [{ "stats" = { "现金" = 12000, "失控负荷" = 600, "沉溺" = 10, "人性" = -6 }, "heat" = 35, "pollution" = { "恶灵侵占" = 12 } }, { "add_seal" = { "id" = "death-possessing-spirit", "name" = "侵占身体的恶灵", "leak_load" = 40, "leak_humanity" = 1, "pollution" = { "恶灵侵占" = 2 } }, "causality_note" = "体内恶灵取得侵占身体的机会，留下持续的异质意识与侵蚀。" }] }
+success = { "text" = "囚笼安静得异常，你醒来时手边压着一页陌生笔迹的情报。被借走的一夜留下许多空白，身体开始期待下一次让出主导。", "effects" = [{ "clues" = ["恶灵带回的情报指向一处冥界气息外泄的地下入口。"], "stats" = { "失控负荷" = 600, "沉溺" = 10, "人性" = -6 }, "heat" = 35, "pollution" = { "恶灵侵占" = 12 } }, { "add_seal" = { "id" = "death-possessing-spirit", "name" = "侵占身体的恶灵", "leak_load" = 40, "leak_humanity" = 1, "pollution" = { "恶灵侵占" = 2 } }, "causality_note" = "体内恶灵取得侵占身体的机会，留下持续的异质意识与侵蚀。" }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 58 }
+failure = { "text" = "恶灵刚要接管身体，其他囚徒便一齐冲撞。你在半夜惊醒，手边没有情报，只有撕碎的衣物和远处的哨声。", "effects" = [{ "stats" = { "失控负荷" = 350, "沉溺" = 4 }, "heat" = 20, "pollution" = { "恶灵侵占" = 8 } }] }
 facts = [{ "tags" = ["操纵心智", "破坏秩序"], "cluster" = "死神·实践·5·2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-5-违背2"] }]
 
 [[events.choices]]
@@ -3558,10 +3813,19 @@ facts = [{ "tags" = ["守护", "放牧灵魂"], "cluster" = "死神·实践·5·
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 62 }
 failure = { "text" = "交接时一只弱灵突然挣脱，恶灵趁分神撞击内侧。你带着同道索赔和更沉重的囚笼撤离。", "effects" = [{ "stats" = { "失控负荷" = 260, "现金" = -1440 }, "pollution" = { "体内囚徒反噬" = 8 } }] }
 
+[[events.choices]]
+text = "不动用囚笼，以冷水与疼痛守夜熬过敲击"
+cost = {  }
+risk = "压不服任何囚徒，只能整夜硬撑，不让谁得到身体。"
+success = { "text" = "你整夜不睡，用冷水和疼痛压住每一次松动。敲击声到天亮才稀疏下去，恶灵没有得到身体，囚徒也没有一个被压服。", "effects" = [{ "stats" = { "疲劳" = 16, "失控负荷" = 60 } }] }
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 74 }
+failure = { "text" = "天亮前你终于打了个盹，恶灵借机挪动你的手脚。你在门口醒来，指节带血，楼道里有人在喊。", "effects" = [{ "stats" = { "失控负荷" = 300, "疲劳" = 16 }, "heat" = 12, "pollution" = { "恶灵侵占" = 6 } }] }
+facts = [{ "tags" = ["克制欲望", "承受痛苦"], "cluster" = "死神·实践·5·2", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+
 [[events]]
 id = "death-5-p3"
 title = "囚笼的价钱"
-text = "灵教团的一名中间人愿以高价请你囚禁作乱恶灵。恶灵盘踞在病患体内，提出更好的价码：带它去人多的街上，它会主动离开宿主，并交出藏匿的财物。"
+text = "灵教团的一名中间人请你囚禁作乱恶灵，许以组织的人情。恶灵盘踞在病患体内，提出另一份价码：带它去人多的街上，它会主动离开宿主，并交出藏匿的秘密。"
 category = "实践"
 pathway = "death"
 sequence = 5
@@ -3572,26 +3836,37 @@ cooldown_days = 7
 text = "将恶灵从宿主剥离，囚入眉心后的冥界"
 cost = { "spirituality" = 28 }
 risk = "剥离时可能反噬；失守会让宿主和你同时受害。"
-success = { "text" = "恶灵从病患口鼻涌出，在眉心处缩成挣扎的阴影。你稳住囚笼接下报酬，宿主终于恢复了自己的呼吸。", "effects" = [{ "stats" = { "现金" = 9600 }, "faction_trust" = { "faction-numinous" = 3 } }, { "add_seal" = { "id" = "death-inner-prison", "name" = "体内冥界的躁动亡灵", "leak_load" = 12, "leak_humanity" = 0, "pollution" = { "体内囚徒反噬" = 1 } }, "causality_note" = "将此次遇到的亡灵收进体内冥界，持续承担囚徒反噬，直至主动放出并完成转交。" }] }
+success = { "text" = "恶灵从病患口鼻涌出，在眉心处缩成挣扎的阴影。你稳住囚笼，灵教团记下这份人情，宿主终于恢复了自己的呼吸。", "effects" = [{ "faction_trust" = { "faction-numinous" = 5 }, "clues" = ["恶灵挣扎时吐露了它最初附身的地点。"] }, { "add_seal" = { "id" = "death-inner-prison", "name" = "体内冥界的躁动亡灵", "leak_load" = 12, "leak_humanity" = 0, "pollution" = { "体内囚徒反噬" = 1 } }, "causality_note" = "将此次遇到的亡灵收进体内冥界，持续承担囚徒反噬，直至主动放出并完成转交。" }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 74 }
 failure = { "text" = "恶灵扯住宿主的灵向你猛撞。你被迫中断收容，病患再次昏迷，体内旧囚也趁机撞击囚笼。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 500 }, "pollution" = { "恶灵反噬" = 18 }, "faction_trust" = { "faction-numinous" = -8 } }] }
 facts = [{ "tags" = ["守护", "放牧灵魂"], "cluster" = "死神·实践·5·3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-5-心得1"] }]
 
 [[events.choices]]
-text = "依恶灵要求到闹市释放它，取走藏财"
+text = "依恶灵要求到闹市释放它，换取它藏的秘密"
 cost = { "spirituality" = 8 }
-risk = "钱与解脱近在眼前，新的宿主将由恶灵选择。"
-success = { "text" = "恶灵在街角钻进另一个温热身体，你按约找到藏财。旧宿主活了下来，新宿主的尖叫却一路跟着你。", "effects" = [{ "stats" = { "现金" = 24000, "失控负荷" = 650, "沉溺" = 9, "人性" = -8 }, "heat" = 40, "region_state" = { "污染" = 8 } }] }
+risk = "秘密与解脱近在眼前，新的宿主将由恶灵选择。"
+success = { "text" = "恶灵在街角钻进另一个温热身体，你按约找到它藏起的笔记。旧宿主活了下来，新宿主的尖叫却一路跟着你。", "effects" = [{ "clues" = ["恶灵藏起的笔记记着几处可供恶灵寄居的旧宅。"], "stats" = { "失控负荷" = 650, "沉溺" = 9, "人性" = -8 }, "heat" = 40, "region_state" = { "污染" = 8 } }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 57 }
+failure = { "text" = "恶灵在闹市先扑向一个孩子，离开前又反咬你一口。笔记没有找到，街角已乱成一团。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 400, "沉溺" = 4, "人性" = -4 }, "heat" = 30, "region_state" = { "污染" = 5 } }] }
 facts = [{ "tags" = ["播撒灾祸", "操纵心智", "破坏秩序"], "cluster" = "死神·实践·5·3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-5-违背1", "death-5-违背2"] }]
 
 [[events.choices]]
 text = "出资请同道牵制宿主，收容恶灵并加固体内囚笼"
 cost = { "cash" = 9600, "spirituality" = 12 }
-risk = "花去全部佣金换取同道牵制，仍须亲自承受囚笼里的反噬。"
-success = { "text" = "同道替你挡住第一轮反扑，你将恶灵囚入体内，再逐道压住旧囚的骚动。佣金用于支付协助，囚笼的重量仍由自己承担。", "effects" = [{ "stats" = { "疲劳" = 12, "失控负荷" = 80 } }, { "add_seal" = { "id" = "death-inner-prison", "name" = "体内冥界的躁动亡灵", "leak_load" = 12, "leak_humanity" = 0, "pollution" = { "体内囚徒反噬" = 1 } }, "causality_note" = "将此次遇到的亡灵收进体内冥界，持续承担囚徒反噬，直至主动放出并完成转交。" }] }
+risk = "花去大笔积蓄换取同道牵制，仍须亲自承受囚笼里的反噬。"
+success = { "text" = "同道替你挡住第一轮反扑，你将恶灵囚入体内，再逐道压住旧囚的骚动。积蓄用于支付协助，囚笼的重量仍由自己承担。", "effects" = [{ "stats" = { "疲劳" = 12, "失控负荷" = 80 } }, { "add_seal" = { "id" = "death-inner-prison", "name" = "体内冥界的躁动亡灵", "leak_load" = 12, "leak_humanity" = 0, "pollution" = { "体内囚徒反噬" = 1 } }, "causality_note" = "将此次遇到的亡灵收进体内冥界，持续承担囚徒反噬，直至主动放出并完成转交。" }] }
 facts = [{ "tags" = ["放牧灵魂", "克制欲望"], "cluster" = "死神·实践·5·3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["death-5-心得2"] }]
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 66 }
 failure = { "text" = "同道的牵制被恶灵冲散，你在强行收容时短暂失去意识。宿主倒地，体内旧囚同时冲向眉心。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 320 }, "pollution" = { "恶灵反噬" = 10 }, "faction_trust" = { "faction-numinous" = -5 } }] }
+
+[[events.choices]]
+text = "不动用囚笼，守住病患直到灵教团接手"
+cost = {  }
+risk = "整夜看守，恶灵仍在宿主体内，反扑由自己承受。"
+success = { "text" = "你绑住病患的手脚，整夜喂水、说话，不让恶灵带他下床。灵教团的人天亮才到，宿主保住了，你的嗓子哑得说不出话。", "effects" = [{ "stats" = { "疲劳" = 16 }, "faction_trust" = { "faction-numinous" = 2 } }] }
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 73 }
+failure = { "text" = "天亮前恶灵借宿主的嘴咬伤了你，病患挣脱绳索撞向窗。你把他拖回床上，接手的人看见满屋狼藉。", "effects" = [{ "stats" = { "生命" = -18, "疲劳" = 16, "失控负荷" = 150 }, "faction_trust" = { "faction-numinous" = -3 } }] }
+facts = [{ "tags" = ["守护", "克制欲望"], "cluster" = "死神·实践·5·3", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
 
 [[events]]
 id = "death-4-p1"
@@ -3616,7 +3891,9 @@ facts = [{ "tags" = ["确认自我", "回忆历史"], "cluster" = "死神·实�
 text = "借灵抹掉家属记忆，取走他们保留的旧物"
 cost = { "spirituality" = 8 }
 risk = "立刻获得旧物与安静，自己的人生也被改成方便的版本。"
-success = { "text" = "屋里的人不再追问。你带走旧物与寄存的钱，却逐渐记不清为什么需要这些人认出自己。", "effects" = [{ "stats" = { "现金" = 12000, "失控负荷" = 500, "人性" = -6, "沉溺" = 7 } }] }
+success = { "text" = "屋里的人不再追问。你带走旧物与他们代管的信，却逐渐记不清为什么需要这些人认出自己。", "effects" = [{ "clues" = ["旧物与信件记着你上一段人生的住址，却再无人能为你作证。"], "stats" = { "失控负荷" = 500, "人性" = -6, "沉溺" = 7 } }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 61 }
+failure = { "text" = "灵在改写时失了手，家属只忘掉一半，惊恐地喊出你的旧名。旧物散落一地，你仓皇离开。", "effects" = [{ "stats" = { "失控负荷" = 300, "沉溺" = 3, "人性" = -3 }, "heat" = 12 }] }
 facts = [{ "tags" = ["操纵心智", "破坏秩序"], "cluster" = "死神·实践·4·1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["death-4-违背1"] }]
 
 [[events.choices]]
@@ -3650,8 +3927,10 @@ facts = [{ "tags" = ["承受痛苦", "守护"], "cluster" = "死神·实践·4·
 [[events.choices]]
 text = "任攻击穿身，把同行者当诱饵换取反杀机会"
 cost = { "spirituality" = 10 }
-risk = "利用自己不死、他人会死的差异，轻易夺得敌人财物。"
-success = { "text" = "敌人转向温热的诱饵时，你从背后制住了他。战利品留在手中，同行者的沉默却让下一次牺牲更容易出口。", "effects" = [{ "stats" = { "现金" = 36000, "失控负荷" = 600, "人性" = -10, "沉溺" = 9 }, "heat" = 25 }] }
+risk = "利用自己不死、他人会死的差异，轻易反杀敌人。"
+success = { "text" = "敌人转向温热的诱饵时，你从背后制住了他，搜出他的行动令。同行者的沉默却让下一次牺牲更容易出口。", "effects" = [{ "clues" = ["敌人的行动令写着下一处清剿目标。"], "stats" = { "失控负荷" = 600, "人性" = -10, "沉溺" = 9 }, "heat" = 25 }] }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 63 }
+failure = { "text" = "敌人没有转向诱饵，刀从你胸口拔出又刺进同行者。反杀落空，你带着伤和一具尸体逃进灵界。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 400, "人性" = -5, "沉溺" = 4 }, "heat" = 20 }] }
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "死神·实践·4·2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["death-4-违背2"] }]
 
 [[events.choices]]
@@ -3662,6 +3941,15 @@ success = { "text" = "你以共同经历确认此刻的选择，抓住身边人�
 facts = [{ "tags" = ["确认自我", "回忆历史"], "cluster" = "死神·实践·4·2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["death-4-心得1"] }]
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 68 }
 failure = { "text" = "亲历记忆被战场死气搅碎，你把回返方向认成旧日街口。同行者从手中跌落，净化在出口烧伤你。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 380, "人性" = -2 }, "heat" = 15, "pollution" = { "战场死气" = 10 } }] }
+
+[[events.choices]]
+text = "不驱使亡灵，用身体挡住刀锋护同行者撤出"
+cost = {  }
+risk = "不耗灵性，只凭不死之躯硬撑，净化随时会落下。"
+success = { "text" = "刀锋一次次穿过你的胸膛，你始终挡在同行者与敌人之间。众人退出巷口时净化才落下，你的半边身体已被烧黑。", "effects" = [{ "stats" = { "生命" = -25, "疲劳" = 18, "失控负荷" = 80 } }] }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 80 }
+failure = { "text" = "净化来得比你预想更早，你被烧倒在巷口。同行者拖着你一起退出，有一人没能跟上。", "effects" = [{ "stats" = { "生命" = -40, "疲劳" = 18, "失控负荷" = 300 }, "heat" = 15 }] }
+facts = [{ "tags" = ["承受痛苦", "守护"], "cluster" = "死神·实践·4·2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["death-4-心得2"] }]
 
 [[events]]
 id = "death-4-p3"
@@ -3688,15 +3976,17 @@ text = "把被困者赶向攻击者，趁敌人转火独自脱身"
 cost = { "spirituality" = 12 }
 risk = "最快离开毁灭范围，其他人的死将成为你的掩护。"
 success = { "text" = "你在第一声惨叫时穿过灵界。敌人的封锁被活人拖住，你保住肉体与随身财物，却让不死逐渐变成轻贱生命的理由。", "effects" = [{ "stats" = { "失控负荷" = 700, "人性" = -12, "沉溺" = 10 }, "heat" = 35, "region_state" = { "秩序" = -6 } }] }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 63 }
+failure = { "text" = "被困者没有乱跑，反倒抱住了你的腿。敌人的净化扫过人群也扫过你，你穿进灵界时半边身体还在燃烧。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 450, "人性" = -6, "沉溺" = 4 }, "heat" = 25 }] }
 facts = [{ "tags" = ["播撒灾祸", "破坏秩序"], "cluster" = "死神·实践·4·3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["death-4-违背1", "death-4-违背2"] }]
 
 [[events.choices]]
 text = "循亲历记忆重找地下出口，抛下财物带众人突围"
-cost = { "cash" = 12000, "spirituality" = 20 }
-risk = "失去积蓄和安全据点，突围者仍会遭到追击。"
-success = { "text" = "你从旧日经过的回忆中认出一条地道，喊着自己的名字保持清醒。众人分头逃出，你在净化余波中舍弃了全部行李。", "effects" = [{ "stats" = { "生命" = -30, "疲劳" = 20 }, "heat" = 15 }] }
+cost = { "cash" = 480 }
+risk = "失去行李和安全据点，突围者仍会遭到追击。"
+success = { "text" = "你从旧日经过的回忆中认出一条地道，喊着自己的名字保持清醒。众人分头逃出，你在净化余波中舍弃了全部行李。", "effects" = [{ "stats" = { "生命" = -30, "疲劳" = 26, "失控负荷" = 60 }, "heat" = 15 }] }
 facts = [{ "tags" = ["确认自我", "回忆历史"], "cluster" = "死神·实践·4·3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["death-4-心得1"] }]
-check = { "main" = "意志", "sub" = "学识", "difficulty" = 74 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
 failure = { "text" = "回忆中的地道已经坍塌。你在净化吞没出口前爬出，却丢下行李与落在后面的呼喊。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 450, "人性" = -3 }, "heat" = 20, "pollution" = { "净化灼伤" = 12 } }] }
 
 [[events]]
@@ -3723,6 +4013,8 @@ text = "以左手让同伴死亡，一起渡走"
 cost = { "spirituality" = 12 }
 risk = "最快摆脱河下追索，也将亲手终结尚有归途的人。"
 success = { "text" = "同伴的挣扎停了，两道亡魂并肩离岸。你省下了拯救的消耗，开始觉得所有求生都只是渡客的迟疑。", "effects" = [{ "stats" = { "失控负荷" = 700, "沉溺" = 10, "人性" = -10 }, "region_state" = { "污染" = 3 }, "heat" = 30 }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 69 }
+failure = { "text" = "左手刚触到同伴，他便惊醒挣扎。死亡只落下一半，他在痛苦中撑了很久才断气，河下的东西循着哭喊而来。", "effects" = [{ "stats" = { "失控负荷" = 500, "沉溺" = 5, "人性" = -6 }, "heat" = 20, "pollution" = { "冥河侵蚀" = 10 } }] }
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "死神·实践·3·1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["death-3-违背1"] }]
 
 [[events.choices]]
@@ -3734,10 +4026,19 @@ facts = [{ "tags" = ["安魂", "确认自我"], "cluster" = "死神·实践·3·
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 72 }
 failure = { "text" = "河下的存在先抓住亡魂，你耗尽灵性才护住自己的归途。垂死者的呼吸随时间一同微弱下去。", "effects" = [{ "stats" = { "灵性" = -30, "失控负荷" = 420, "人性" = -2 }, "pollution" = { "冥河侵蚀" = 12 } }] }
 
+[[events.choices]]
+text = "背起垂死的同伴离开渡口，劝亡者独自上路"
+cost = {  }
+risk = "不动用双手，救治只能留待岸上，劝说也可能落空。"
+success = { "text" = "你劝亡者松开同伴的手，看着它独自走向彼岸，再背起垂死者离开渡口。他还活着，要靠后续救治才能撑过去。", "effects" = [{ "stats" = { "疲劳" = 24, "失控负荷" = 120 } }] }
+check = { "main" = "交涉", "sub" = "体魄", "difficulty" = 85 }
+failure = { "text" = "亡者不肯松手，河下的东西已经浮出水面。你硬拽走同伴，亡者在身后哭喊着沉了下去。", "effects" = [{ "stats" = { "生命" = -30, "疲劳" = 24, "失控负荷" = 380 }, "pollution" = { "冥河侵蚀" = 10 } }] }
+facts = [{ "tags" = ["救援", "安魂"], "cluster" = "死神·实践·3·1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["death-3-心得1"] }]
+
 [[events]]
 id = "death-3-p2"
 title = "带回来的承诺"
-text = "一家人请求你解除亲人的死亡。亡者的灵被恶灵缠住，仍在回应家人的呼唤；邪教中间人愿付出高价，请你把两者一同留下，作为今后借死亡拉拢信徒的活证明。"
+text = "一家人请求你解除亲人的死亡。亡者的灵被恶灵缠住，仍在回应家人的呼唤；邪教中间人愿献上重礼与信徒，请你把两者一同留下，作为今后借死亡拉拢信徒的活证明。"
 category = "实践"
 pathway = "death"
 sequence = 3
@@ -3757,17 +4058,28 @@ facts = [{ "tags" = ["安魂", "确认自我"], "cluster" = "死神·实践·3·
 text = "将亡者与恶灵一同奴役，收下中间人的献礼"
 cost = { "spirituality" = 16 }
 risk = "得到可驱使的强灵与邪教支持，亡者的归途被你扣下。"
-success = { "text" = "中间人带走听命的回返者，送来财物与追随者的承诺。你开始从每次告别里挑选值得留下的奴仆。", "effects" = [{ "stats" = { "现金" = 96000, "失控负荷" = 800, "沉溺" = 12, "人性" = -8 }, "faction_trust" = { "faction-numinous" = 5 }, "heat" = 40 }] }
+success = { "text" = "中间人带走听命的回返者，送来信徒名册与追随者的承诺。你开始从每次告别里挑选值得留下的奴仆。", "effects" = [{ "clues" = ["中间人留下的名册记着邪教在各地的接头人。"], "stats" = { "失控负荷" = 800, "沉溺" = 12, "人性" = -8 }, "faction_trust" = { "faction-numinous" = 5 }, "heat" = 40 }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 71 }
+failure = { "text" = "恶灵在奴役中反咬，回返者嘴里同时吐出两种声音。中间人吓得逃走，家属看清了你想做的事。", "effects" = [{ "stats" = { "失控负荷" = 550, "沉溺" = 5, "人性" = -4 }, "heat" = 25, "pollution" = { "恶灵纠缠" = 10 } }] }
 facts = [{ "tags" = ["放牧灵魂", "操纵心智"], "cluster" = "死神·实践·3·2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["death-3-违背2"] }]
 
 [[events.choices]]
 text = "护住受死亡侵蚀的家属，安魂送亡者走向彼岸"
-cost = { "cash" = 12000, "spirituality" = 24 }
+cost = { "cash" = 360, "spirituality" = 24 }
 risk = "庇护家属并送亡者离去，放弃献礼与重逢，还需承担补偿。"
-success = { "text" = "恶灵的死亡气息扑向家属，你以右手解除侵蚀带来的死亡，再送亡者走过最后一段路。丧葬支出与失去重逢的愤怒都由你接下。", "effects" = [{ "stats" = { "疲劳" = 15 }, "heat" = 10 }] }
+success = { "text" = "恶灵的死亡气息扑向家属，你以右手解除侵蚀带来的死亡，再送亡者走过最后一段路。丧葬支出与失去重逢的愤怒都由你接下。", "effects" = [{ "stats" = { "疲劳" = 20, "失控负荷" = 80 }, "heat" = 10 }] }
 facts = [{ "tags" = ["救援", "安魂"], "cluster" = "死神·实践·3·2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["death-3-心得1"] }]
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 76 }
 failure = { "text" = "家属在恶灵侵蚀中倒下，你的右手被纠缠的灵牵偏。死亡仍在屋内蔓延，安魂被迫中断。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 480 }, "heat" = 15, "pollution" = { "恶灵纠缠" = 12 }, "region_state" = { "污染" = 3 } }] }
+
+[[events.choices]]
+text = "拒绝中间人，陪家属守灵并主持告别"
+cost = {  }
+risk = "不解除死亡，也不动用双手，重逢的希望由你亲口回绝。"
+success = { "text" = "你陪家属守灵三夜，一句句念完告别。亡者听见熟悉的呼唤，挣开恶灵自行离去，你始终没有伸手把它留下。", "effects" = [{ "stats" = { "疲劳" = 24, "人性" = 1, "失控负荷" = 100 }, "region_state" = { "污染" = -1 } }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 86 }
+failure = { "text" = "恶灵在第二夜借亡者的声音哀求家属留下它。告别中断，家属与你争执不休，中间人仍在门外等待。", "effects" = [{ "stats" = { "疲劳" = 24, "失控负荷" = 400 }, "pollution" = { "恶灵纠缠" = 8 } }] }
+facts = [{ "tags" = ["安魂", "确认自我"], "cluster" = "死神·实践·3·2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["death-3-心得2"] }]
 
 [[events]]
 id = "death-3-p3"
@@ -3793,6 +4105,8 @@ text = "将整片水面纳入凝视，奴役死去的同行者继续前进"
 cost = { "spirituality" = 18 }
 risk = "直接清空阻碍并获得亡灵，同行者也会死亡。"
 success = { "text" = "沿途活物和阻碍一起凋零，新生亡灵跟在你身后。摆渡变得轻松了，你却开始忘记这些灵原先如何呼唤你。", "effects" = [{ "stats" = { "失控负荷" = 950, "沉溺" = 14, "人性" = -12 }, "heat" = 45, "region_state" = { "污染" = 8 } }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 72 }
+failure = { "text" = "凝视扫过水面时，敌对存在借反光回望了你。同行者死去，亡灵却不肯起身，你在凋零的河雾里迷失了很久。", "effects" = [{ "stats" = { "失控负荷" = 600, "沉溺" = 6, "人性" = -6 }, "heat" = 30, "pollution" = { "冥河侵蚀" = 14 } }] }
 facts = [{ "tags" = ["播撒灾祸", "放牧灵魂"], "cluster" = "死神·实践·3·3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["death-3-违背1", "death-3-违背2"] }]
 
 [[events.choices]]
@@ -3803,6 +4117,15 @@ success = { "text" = "你先把已僵冷的活人带回，再引亡魂避开争�
 facts = [{ "tags" = ["救援", "安魂"], "cluster" = "死神·实践·3·3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["death-3-心得1"] }]
 check = { "main" = "察觉", "sub" = "学识", "difficulty" = 78 }
 failure = { "text" = "解除死亡时敌人的净化击穿河雾。你受伤偏离渡路，待安息的魂散入更深水面。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 500, "灵性" = -20 }, "pollution" = { "冥河侵蚀" = 14 }, "heat" = 20 }] }
+
+[[events.choices]]
+text = "闭眼不看，牵着同行者退回，嘱亡魂随你靠岸"
+cost = {  }
+risk = "放弃渡路与凝视，只凭水声辨向，僵冷者随时会脱手。"
+success = { "text" = "你闭上眼，只凭水声与同行者的手判断方向。拦路者几次扑空，亡魂跟着你们回到岸边，这条渡路暂时放弃。", "effects" = [{ "stats" = { "疲劳" = 26, "失控负荷" = 120 }, "region_state" = { "秩序" = -2 } }] }
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 85 }
+failure = { "text" = "闭眼后水声把方向搅乱，四肢僵冷的那人从你手里滑走。你把其余人拖上岸，亡魂散进河雾。", "effects" = [{ "stats" = { "生命" = -30, "疲劳" = 26, "失控负荷" = 400, "人性" = -2 } }] }
+facts = [{ "tags" = ["救援", "安魂"], "cluster" = "死神·实践·3·3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["death-3-心得1"] }]
 
 [[events]]
 id = "death-2-p1"
@@ -3828,6 +4151,8 @@ text = "摧毁军团与魂盾，以恐怖压服其余亡者"
 cost = { "spirituality" = 22 }
 risk = "迅速结束叛乱，辖域将承受大规模魂体破碎的污染。"
 success = { "text" = "反抗声被一次性碾碎，远处亡灵同时伏地。王座周围空了，你开始把寂静当作统治唯一的回报。", "effects" = [{ "region_state" = { "秩序" = 5, "污染" = 15 }, "stats" = { "失控负荷" = 1000, "沉溺" = 15, "人性" = -10 }, "heat" = 50 }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 76 }
+failure = { "text" = "魂盾在碾压中炸开，碎魂扑向辖域的活人。你压住了叛军，周围的亡灵却趁乱四散。", "effects" = [{ "stats" = { "失控负荷" = 800, "沉溺" = 6, "人性" = -5 }, "heat" = 40, "region_state" = { "污染" = 10, "秩序" = -5 } }] }
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "死神·实践·2·1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-2-违背1"] }]
 
 [[events.choices]]
@@ -3838,6 +4163,15 @@ success = { "text" = "首领的复活准备在裁决下终止，其余军团带�
 facts = [{ "tags" = ["审判", "执行规则"], "cluster" = "死神·实践·2·1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-2-心得2"] }]
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 80 }
 failure = { "text" = "首领借魂盾挡住了裁决，军团反扑接应者。边界随退让失守，被扣押的亡魂也未能换回。", "effects" = [{ "stats" = { "失控负荷" = 700, "灵性" = -30 }, "region_state" = { "秩序" = -10, "战争" = 8 }, "faction_trust" = { "faction-numinous" = -6 }, "heat" = 30 }] }
+
+[[events.choices]]
+text = "亲临阵前宣读罪状，率辖域守军抢回魂盾"
+cost = {  }
+risk = "不动用王的权柄，守军要直面亡灵军团。"
+success = { "text" = "你走到叛军阵前，逐条宣读首领的罪状。守军趁亡灵迟疑抢回魂盾里的亡者，首领被孤立，军团的叛意散了大半。", "effects" = [{ "stats" = { "疲劳" = 28, "失控负荷" = 150 }, "region_state" = { "秩序" = 4 } }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 94 }
+failure = { "text" = "首领以魂盾挡住你的宣读，守军冲阵时折损了一队。你撤回裁决，叛军仍在边界盘踞。", "effects" = [{ "stats" = { "生命" = -30, "疲劳" = 28, "失控负荷" = 500 }, "region_state" = { "秩序" = -6 } }] }
+facts = [{ "tags" = ["审判", "指挥"], "cluster" = "死神·实践·2·1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-2-心得1"] }]
 
 [[events]]
 id = "death-2-p2"
@@ -3863,6 +4197,8 @@ text = "放走敌人，收下俘虏充作自己的亡灵部众"
 cost = { "spirituality" = 20 }
 risk = "立刻获得可奴役的灵，敌人将带着复活手段继续袭击。"
 success = { "text" = "俘虏换了一个主人，敌人带着笑意撤走。你获得新的奴仆，下一轮袭击却已经在边境酝酿。", "effects" = [{ "faction_trust" = { "faction-numinous" = 6 }, "region_state" = { "战争" = 10 }, "stats" = { "失控负荷" = 1050, "沉溺" = 13, "人性" = -8 } }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 77 }
+failure = { "text" = "敌人撤走前掀翻了俘虏的约束，几道亡魂扑回旧主身边。你只收下一半部众，边境又起袭击。", "effects" = [{ "stats" = { "失控负荷" = 700, "沉溺" = 5, "人性" = -4 }, "region_state" = { "战争" = 6 }, "heat" = 20 }] }
 facts = [{ "tags" = ["放牧灵魂", "破坏秩序"], "cluster" = "死神·实践·2·2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-2-违背2"] }]
 
 [[events.choices]]
@@ -3873,6 +4209,15 @@ success = { "text" = "你令新死守卫的灵接受号令，为幸存者打开�
 facts = [{ "tags" = ["审判", "指挥"], "cluster" = "死神·实践·2·2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-2-心得1"] }]
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 83 }
 failure = { "text" = "战场新死的亡灵被敌人夺走号令，反而堵住撤退者。你损失部众，敌人的下一次复活已在准备。", "effects" = [{ "stats" = { "失控负荷" = 650, "生命" = -30 }, "region_state" = { "战争" = 8, "秩序" = -6 }, "heat" = 30 }] }
+
+[[events.choices]]
+text = "当众定罪敌人，把幸存者编成轮值守队"
+cost = {  }
+risk = "不施加完全的死亡，敌人仍会复活，守队要轮番迎战。"
+success = { "text" = "你当众定下敌人的罪名，把幸存者编成轮值守队。敌人再次复活时，守队按你的部署拖住了它，围捕得以展开。", "effects" = [{ "stats" = { "疲劳" = 26 }, "region_state" = { "秩序" = 3, "战争" = -2 } }] }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 93 }
+failure = { "text" = "敌人借替身绕过守队，带走了几名哨兵的性命。你的裁定没有错，部署却慢了一步。", "effects" = [{ "stats" = { "生命" = -20, "疲劳" = 26, "失控负荷" = 450 }, "region_state" = { "战争" = 4 } }] }
+facts = [{ "tags" = ["审判", "指挥"], "cluster" = "死神·实践·2·2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-2-心得1"] }]
 
 [[events]]
 id = "death-2-p3"
@@ -3898,6 +4243,8 @@ text = "在全城展开死亡之国，以新生亡灵搜出敌人"
 cost = { "spirituality" = 40 }
 risk = "以整城弱者的死亡换来部众与最快的搜捕，招致官方围剿。"
 success = { "text" = "城市骤然沉寂，倒下的人化作亡灵起身。敌人的藏身处被万千目光指出，教会的追杀也从各地朝你汇聚。", "effects" = [{ "region_state" = { "秩序" = -30, "污染" = 25, "战争" = 20 }, "stats" = { "失控负荷" = 1800, "人性" = -30, "沉溺" = 25 }, "heat" = 100, "faction_trust" = { "faction-evernight" = -60 } }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 79 }
+failure = { "text" = "死亡之国只展开一半，边界撕过人群中央。弱者倒下，敌人却趁乱逃出城外，教会的追杀已经出发。", "effects" = [{ "stats" = { "失控负荷" = 1200, "沉溺" = 12, "人性" = -15 }, "heat" = 80, "region_state" = { "污染" = 15, "秩序" = -20 }, "faction_trust" = { "faction-evernight" = -40 } }] }
 facts = [{ "tags" = ["播撒灾祸", "放牧灵魂", "破坏秩序"], "cluster" = "死神·实践·2·3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-2-违背1", "death-2-违背2"] }]
 
 [[events.choices]]
@@ -3908,6 +4255,15 @@ success = { "text" = "你向实际追来的敌人施加完全的死亡，让他�
 facts = [{ "tags" = ["审判", "执行规则"], "cluster" = "死神·实践·2·3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-2-心得2"] }]
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 86 }
 failure = { "text" = "追击者在死亡落下前冲入撤离队伍。你重新施加裁决时，人群已经死伤，城市也落入敌手。", "effects" = [{ "stats" = { "失控负荷" = 800, "人性" = -5 }, "region_state" = { "秩序" = -14, "战争" = 10 }, "heat" = 45, "faction_trust" = { "faction-evernight" = -10 } }] }
+
+[[events.choices]]
+text = "公告袭击者特征，请教会与追随者分区搜捕"
+cost = {  }
+risk = "不动用国度，搜捕缓慢，教会未必信任你。"
+success = { "text" = "你把袭击者的特征告知当地教会，追随者分区护送人群。搜捕慢了两天，最后一名袭击者在码头被截住。", "effects" = [{ "stats" = { "疲劳" = 28 }, "region_state" = { "秩序" = 4 }, "faction_trust" = { "faction-evernight" = 2 } }] }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 95 }
+failure = { "text" = "教会怀疑你的来历，迟迟不肯配合。袭击者趁空隙杀了两名追随者，逃出了城。", "effects" = [{ "stats" = { "疲劳" = 28, "失控负荷" = 500 }, "heat" = 20, "region_state" = { "秩序" = -4 } }] }
+facts = [{ "tags" = ["审判", "指挥"], "cluster" = "死神·实践·2·3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-2-心得1"] }]
 
 [[events]]
 id = "death-1-p1"
@@ -3933,6 +4289,8 @@ text = "奴役辖域内每个有灵者，让所有抵抗成为空白"
 cost = { "spirituality" = 35 }
 risk = "立刻获得全面服从，居民与自身对自由意志的感受一同衰退。"
 success = { "text" = "每个念头都顺着你的号令转向，抵抗骤然消失。你听见整齐的应声，却越来越难记得曾经为何愿意听不同的回答。", "effects" = [{ "region_state" = { "秩序" = 12 }, "stats" = { "失控负荷" = 1800, "人性" = -25, "沉溺" = 25 }, "heat" = 85, "faction_trust" = { "faction-evernight" = -35 } }] }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 85 }
+failure = { "text" = "奴役铺到一半，敌方意志借万灵的回声反冲而来。半数居民失去神智，其余人惊醒逃散，抵抗变成了混乱。", "effects" = [{ "stats" = { "失控负荷" = 1400, "沉溺" = 12, "人性" = -12 }, "heat" = 60, "region_state" = { "秩序" = -10 }, "faction_trust" = { "faction-evernight" = -20 } }] }
 facts = [{ "tags" = ["操纵心智", "播撒灾祸"], "cluster" = "死神·实践·1·1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-1-违背1"] }]
 
 [[events.choices]]
@@ -3943,6 +4301,15 @@ success = { "text" = "你辨认出自己的意志，命令近旁的灵随你离�
 facts = [{ "tags" = ["确认自我"], "cluster" = "死神·实践·1·1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-1-心得2"] }]
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 89 }
 failure = { "text" = "近旁部众的灵被对手扭向另一道号令，你的本名一时淹没在回声里。退让变成溃散，外围与近旁的统治一起破裂。", "effects" = [{ "stats" = { "失控负荷" = 1100, "灵性" = -40 }, "region_state" = { "秩序" = -18 }, "pollution" = { "万灵回声" = 15 }, "heat" = 40 }] }
+
+[[events.choices]]
+text = "收起苍白，亲临辖域按守则组织居民守备"
+cost = {  }
+risk = "不动用权柄，辖域的器物与亡灵仍会继续失序。"
+success = { "text" = "你走遍辖域，按既定守则把居民编入守备，异动的器物与亡灵交由各处守队看管。敌方失去混乱可借，人人保住了意识。", "effects" = [{ "stats" = { "疲劳" = 30 }, "region_state" = { "秩序" = 6 } }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 99 }
+failure = { "text" = "器物的异动比你走得更快，几处守备在混乱中崩溃。你保住了核心城镇，外围辖域暂时失守。", "effects" = [{ "stats" = { "疲劳" = 30, "失控负荷" = 900 }, "region_state" = { "秩序" = -12 } }] }
+facts = [{ "tags" = ["指挥", "执行规则"], "cluster" = "死神·实践·1·1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-1-心得1"] }]
 
 [[events]]
 id = "death-1-p2"
@@ -3968,6 +4335,8 @@ text = "献出自己的名字，任由死亡的威严替你回应"
 cost = {  }
 risk = "统御变得省力而强盛，自我也会被称颂侵蚀。"
 success = { "text" = "所有质疑在古老回声里止息，你轻易压服了抵抗。随后你想起一个私人称呼，却无法确定那曾属于谁。", "effects" = [{ "region_state" = { "秩序" = 15 }, "stats" = { "失控负荷" = 1900, "沉溺" = 28, "人性" = -25 }, "pollution" = { "旧神精神残留" = 25 } }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 84 }
+failure = { "text" = "旧名涌入的瞬间你本能地抗拒，两种声音在喉间撕扯。抵抗没有止息，称颂已在你体内留下裂痕。", "effects" = [{ "stats" = { "失控负荷" = 1200, "沉溺" = 10, "人性" = -10 }, "pollution" = { "旧神精神残留" = 15 } }] }
 facts = [{ "tags" = ["操纵心智", "播撒灾祸"], "cluster" = "死神·实践·1·2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-1-违背2"] }]
 
 [[events.choices]]
@@ -3978,6 +4347,15 @@ success = { "text" = "你让核心部众执行撤守命令，在熟悉的私人�
 facts = [{ "tags" = ["指挥", "执行规则"], "cluster" = "死神·实践·1·2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-1-心得1"] }]
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
 failure = { "text" = "核心部众把混入的旧名当作你的命令，撤守过程成了互相争夺。你回到亲近者身边时，陌生回声仍在嘴边继续说话。", "effects" = [{ "stats" = { "失控负荷" = 1200, "沉溺" = 6 }, "pollution" = { "旧神精神残留" = 15 }, "region_state" = { "秩序" = -12 } }] }
+
+[[events.choices]]
+text = "暂停朝见，回到亲近者身边重述本名"
+cost = {  }
+risk = "辖域少了你的回应，抵抗会重新抬头。"
+success = { "text" = "你暂停所有朝见，与亲近者用旧日称呼交谈了整夜。混入的尊名在耳中淡去，辖域少了你的回应，抵抗也重新抬头。", "effects" = [{ "stats" = { "疲劳" = 26, "人性" = 2 }, "region_state" = { "秩序" = -6 } }] }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 97 }
+failure = { "text" = "亲近者的声音几次被古老称颂盖过，你说出的本名带着陌生腔调。你仍坚持说完，辖域在空缺中乱了一阵。", "effects" = [{ "stats" = { "疲劳" = 26, "失控负荷" = 900, "沉溺" = 4 }, "region_state" = { "秩序" = -8 } }] }
+facts = [{ "tags" = ["确认自我"], "cluster" = "死神·实践·1·2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-1-心得2"] }]
 
 [[events]]
 id = "death-1-p3"
@@ -4003,6 +4381,8 @@ text = "向整条街宣告死亡，让一切阻碍同时终结"
 cost = { "spirituality" = 40 }
 risk = "最快粉碎敌人，也将终结人群并加深与死亡的同化。"
 success = { "text" = "街上的声音在同一瞬间消失。你获得了毫无阻碍的道路，自己的名字也随幸存者的恐惧彻底与死亡相连。", "effects" = [{ "stats" = { "失控负荷" = 2200, "人性" = -30, "沉溺" = 30 }, "heat" = 100, "region_state" = { "秩序" = -30, "污染" = 20 }, "faction_trust" = { "faction-evernight" = -50 } }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 86 }
+failure = { "text" = "宣告落下时敌人借人群遮身，死亡吞没了半条街的逃难者。袭击者仍在，你的名字已和这场屠戮连在一起。", "effects" = [{ "stats" = { "失控负荷" = 1600, "人性" = -20, "沉溺" = 20 }, "heat" = 90, "region_state" = { "秩序" = -25, "污染" = 12 }, "faction_trust" = { "faction-evernight" = -40 } }] }
 facts = [{ "tags" = ["播撒灾祸", "操纵心智"], "cluster" = "死神·实践·1·3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-1-违背1", "death-1-违背2"] }]
 
 [[events.choices]]
@@ -4013,6 +4393,15 @@ success = { "text" = "你在万灵的噪声中认出自己的选择，让彩色�
 facts = [{ "tags" = ["确认自我"], "cluster" = "死神·实践·1·3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-1-心得2"] }]
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 92 }
 failure = { "text" = "苍白覆盖人群前，敌方攻击已经穿过空隙。你救回残余逃难者，失去的人名却随万灵回声反复击打自我。", "effects" = [{ "stats" = { "失控负荷" = 1000, "人性" = -6, "灵性" = -40 }, "region_state" = { "秩序" = -15, "战争" = 8 }, "heat" = 50 }] }
+
+[[events.choices]]
+text = "放下宣告，按撤离规程分派守军护送人群"
+cost = {  }
+risk = "不动用苍白，彩色攻击会直接落在你与守军身上。"
+success = { "text" = "你不再抬手，只按撤离规程分派守军护送人群。彩色攻击擦过你的肩，逃难者全数退出长街，敌人保住了阵地。", "effects" = [{ "stats" = { "生命" = -20, "疲劳" = 30 }, "region_state" = { "战争" = 6 } }] }
+check = { "main" = "体魄", "sub" = "交涉", "difficulty" = 99 }
+failure = { "text" = "守军在彩色攻击下溃散，你护着队伍尾部硬撑到最后。多数人逃了出去，你重伤，阵地彻底失守。", "effects" = [{ "stats" = { "生命" = -45, "疲劳" = 30, "失控负荷" = 800 }, "region_state" = { "战争" = 8, "秩序" = -10 } }] }
+facts = [{ "tags" = ["指挥", "执行规则"], "cluster" = "死神·实践·1·3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["death-1-心得1"] }]
 
 [[events]]
 id = "death-9-a1-use"
