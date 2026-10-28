@@ -41,7 +41,7 @@ def _play(presenter: Presenter, index: int) -> bool:
             "name": f"旅人{index}",
             "background": backgrounds[index % len(backgrounds)],
             "city": starts[index % len(starts)],
-            "intent": pathways[index % len(pathways)],
+            "pathway": pathways[index % len(pathways)],
             "start": dates[index % len(dates)],
             "age": "24",
             "allocation": {a.value: POINTS_EACH for a in Attribute},

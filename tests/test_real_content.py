@@ -58,7 +58,7 @@ def test_autoplayer_survives_real_content() -> None:
             location=location,
             age=engine.config.start.age_min,
             allocation={a: 6 for a in Attribute},
-            intent=pathway,
+            pathway=pathway,
             seed=seed,
         )
         session = GameSession(engine, LifeFactory(engine).create(setup))

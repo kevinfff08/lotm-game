@@ -55,7 +55,7 @@ class BatchSimulator:
                 location=self._location,
                 age=self._engine.config.start.age_min + seed % self._config.age_spread,
                 allocation={a: self._config.points_each for a in Attribute},
-                intent=pathway,
+                pathway=pathway,
                 seed=seed,
                 practice=True,
             )

@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 from engine.assembly import Engine
 from schemas.character import CharacterState
+from schemas.pathways import PathwayKind
 from schemas.stats import Attribute
 from schemas.world_state import LogEntry, RegionState, RunState, WorldState
 
@@ -17,7 +18,7 @@ class LifeSetup:
     location: str
     age: int
     allocation: dict[Attribute, int]
-    intent: str | None = None
+    pathway: str | None = None
     commitment: str = ""
     perks: tuple[str, ...] = ()
     seed: int = 0
@@ -54,8 +55,8 @@ class LifeFactory:
             v < 0 or v > start.attribute_bonus_max for v in setup.allocation.values()
         ):
             problems.append(f"单项最多追加{start.attribute_bonus_max}点")
-        if setup.intent is not None and setup.intent not in content.pathways:
-            problems.append("意向途径不存在")
+        if setup.pathway is not None and setup.pathway not in content.pathways:
+            problems.append("途径不存在")
         cost = sum(content.perks[p].cost for p in setup.perks if p in content.perks)
         if any(p not in content.perks for p in setup.perks):
             problems.append("传承优势不存在")
@@ -109,17 +110,25 @@ class LifeFactory:
         )
         run.character.lifespan_day = calendar.add_years(birth, years)
         run.character.spirituality = engine.derived.spirit_max(run.character)
-        if setup.intent is not None:
-            run.character.goal = setup.intent
+        run.character.goal = setup.pathway
         self._seed_world(run)
         for perk in setup.perks:
             for effect in content.perks[perk].effects:
                 engine.effects.apply(effect, run)
+        # 开局即非凡者：标准途径为刚服下序列九魔药，外神体系为刚接受第一层恩赐
+        notes: list[str] = []
+        if setup.pathway is not None:
+            if content.pathways[setup.pathway].kind is PathwayKind.BOON:
+                notes = engine.boons.initiate(run, setup.pathway)
+            else:
+                notes = engine.advancement.initiate(run, setup.pathway)
+            run.character.spirituality = engine.derived.spirit_max(run.character)
         run.log.append(
             LogEntry(
                 day=start, text=f"{calendar.text(start)}，你在{location.name}醒来。"
             )
         )
+        run.log += [LogEntry(day=start, text=note) for note in notes]
         return run
 
     def _seed_world(self, run: RunState) -> None:

@@ -146,6 +146,16 @@ class BoonSystem:
         name = self._content.sequence(formula.pathway, formula.sequence).name
         return GrantOutcome(True, [f"你得到了恩赐：{name}"])
 
+    def initiate(self, run: RunState, pathway_id: str) -> list[str]:
+        """开局：角色刚接受所选体系的第一层恩赐。"""
+        character = run.character
+        character.boons[pathway_id] = BoonContract(level=FIRST_LEVEL)
+        character.focus = pathway_id
+        base = self._config.advancement.base_risk_by_sequence[FIRST_LEVEL]
+        self._control.add(run, base // self._config.advancement.success_load_divisor)
+        name = self._content.sequence(pathway_id, FIRST_LEVEL).name
+        return [f"你得到了恩赐：{name}"]
+
     def daily(self, run: RunState) -> list[str]:
         """日终：短暂的序列零授予到期，回落到原有层级。"""
         notes: list[str] = []
