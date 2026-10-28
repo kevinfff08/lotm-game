@@ -8,7 +8,6 @@ from schemas.config import GameConfig
 from schemas.endings import Ending, EndingCategory
 from schemas.world_state import RunState
 
-WORK_DAYS_KEY = "累计工作日"
 CAUSE_CATEGORIES = {
     "寿终": None,
     "晋升陨落": EndingCategory.ADVANCEMENT_DEATH,
@@ -61,8 +60,6 @@ class EndingJudge:
         """按第十篇的跨局条件登记本局取得的传承资格标记。"""
         world = self._world
         character = run.character
-        if character.training.get(WORK_DAYS_KEY, 0) >= world.legacy_work_days:
-            character.flags.add(world.legacy_work_flag)
         if character.cash >= world.legacy_estate_cash:
             character.flags.add(world.legacy_estate_flag)
         if ending.category.value in world.legacy_rest_categories:

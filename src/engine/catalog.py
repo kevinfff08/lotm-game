@@ -141,10 +141,12 @@ class ActionCatalog:
         job = engine.content.jobs.get(character.job or "")
         work_reasons = []
         if job is None or job.id not in location.jobs:
-            work_reasons.append("这里没有你能做的工作")
+            work_reasons.append("这里没有你的掩护职业")
         elif not engine.conditions.holds(job.requires, run):
             work_reasons += engine.conditions.missing(job.requires, run)
-        label = f"谋生（{job.name}，日薪{job.daily_pay}便士）" if job else "谋生"
+        label = (
+            f"掩护职业（{job.name}，日薪{job.daily_pay}便士）" if job else "掩护职业"
+        )
         residence = engine.content.residences.get(character.residence)
         rest_label = (
             "安全休养" if residence and residence.safe else "休养（住处并不安全）"
@@ -164,7 +166,7 @@ class ActionCatalog:
             options.append(
                 self._option(
                     ActionId.CHANGE_JOB,
-                    f"另谋职业：{other.name}（日薪{other.daily_pay}便士）",
+                    f"换一份掩护职业：{other.name}（日薪{other.daily_pay}便士）",
                     other.id,
                     engine.conditions.missing(other.requires, run),
                 )

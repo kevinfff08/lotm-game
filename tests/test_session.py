@@ -8,7 +8,6 @@ from engine.assembly import Engine
 from engine.catalog import ActionId, ActionOption
 from engine.codex import FORMULAS, PATHWAYS, PLACES, Awareness
 from engine.daycycle import DayContext
-from engine.endings import WORK_DAYS_KEY
 from engine.genesis import LifeFactory, LifeSetup
 from engine.session import GameSession, Phase
 from foundation.snapshot import SnapshotCodec
@@ -179,21 +178,10 @@ def test_ending_grants_legacy_unlock_flags() -> None:
     engine = _engine()
     run = LifeFactory(engine).create(_setup())
     world = engine.config.world
-    run.character.training[WORK_DAYS_KEY] = world.legacy_work_days
     run.character.cash = world.legacy_estate_cash
     engine.endings.ending(run)
-    assert world.legacy_work_flag in run.character.flags
     assert world.legacy_estate_flag in run.character.flags
     assert world.legacy_rest_flag not in run.character.flags
-
-
-def test_work_counts_days_toward_legacy() -> None:
-    session = _session()
-    option = _option(session, ActionId.WORK)
-    session.start(option)
-    while session.phase is Phase.EVENT:
-        session.choose(0)
-    assert session.run.character.training.get(WORK_DAYS_KEY, 0) >= 1
 
 
 def test_event_without_affordable_choice_offers_fallback() -> None:

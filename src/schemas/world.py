@@ -7,7 +7,7 @@ from schemas.conditions import Condition
 
 @dataclass(frozen=True, slots=True)
 class Job:
-    """一种可谋生的职业。"""
+    """一种掩护职业：非凡者在公开身份下的普通工作与收入。"""
 
     id: str
     name: str

@@ -236,12 +236,28 @@ class DaySettler:
             and character.cooldowns.get(WEAKNESS_FLAG, 0) <= day
         ):
             character.flags.discard(WEAKNESS_FLAG)
+        if day % factions.stipend_days == 0:
+            self._stipends(run, summary)
         self._apotheosis(run, summary)
         self._expire_credentials(run, summary)
         loan = character.loan
         if loan is not None and day > loan.due_day and LOAN_FLAG not in character.flags:
             character.flags.add(LOAN_FLAG)
             summary.notes.append("借款已经逾期")
+
+    def _stipends(self, run: RunState, summary: DaySummary) -> None:
+        """正式成员按职位领取组织薪俸；敌对或已离开的组织不发放。"""
+        character = run.character
+        stipends = self._config.factions.stipend_by_rank
+        for faction_id, membership in character.factions.items():
+            if not membership.member or membership.hostile:
+                continue
+            pay = stipends[min(membership.rank, len(stipends) - 1)]
+            if pay <= 0:
+                continue
+            character.cash += pay
+            name = self._content.factions[faction_id].name
+            summary.notes.append(f"{name}发放薪俸{pay}便士")
 
     def _expire_credentials(self, run: RunState, summary: DaySummary) -> None:
         character = run.character

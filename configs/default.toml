@@ -207,6 +207,9 @@ heat_decay_days = 7
 duty_credential_format = "履职：{short}：{title}"
 duty_from_rank = 2
 hostile_flag_format = "势务：{short}：敌对"
+# 正式成员按职位领取的薪俸（便士），每七日发放一次；职位零为外围联系人，不领薪
+stipend_days = 7
+stipend_by_rank = [0, 240, 480, 960, 1920]
 
 [relations]
 neglect_days = 30
@@ -226,14 +229,12 @@ reserves_by_sequence = [0, 0, 0, 0, 0, 800, 2400, 7000, 20000, 60000]
 legacy_budget = 3
 legacy_max_perks = 2
 # 第十篇跨局传承的解锁条件：累计工作日、结局时净现金、止步或终老、正式加入组织
-legacy_work_days = 180
-legacy_work_flag = "传承解锁：职业工作一百八十日"
 legacy_estate_cash = 1200
 legacy_estate_flag = "传承解锁：净遗产一千二百便士"
 legacy_rest_categories = ["自愿止步", "非凡终老"]
 legacy_rest_flag = "传承解锁：止步或终老"
 legacy_faction_flags = { "faction-evernight" = "传承解锁：黑夜教会正式任务" }
-legacy_formula_flags = { "fool-9" = "传承解锁：已验证占卜家配方" }
+legacy_formula_flags = { "fool-8" = "传承解锁：已验证小丑配方" }
 stop_min_sequence = 5
 stop_min_years = 5
 apotheosis_days = 30
