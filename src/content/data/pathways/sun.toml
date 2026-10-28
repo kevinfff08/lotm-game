@@ -1603,6 +1603,13 @@ facts = [{ "tags" = ["协商"], "cluster" = "sun-8-p4", "position" = "主导", "
 success = { "text" = "家属被迫同意，邻居很快围满门口。你取得一次公开展示的机会，孩子却把睡衣领口拉到了脸上。", "effects" = [{ "heat" = 5, "stats" = { "沉溺" = 3 } }] }
 failure = { "text" = "家属当场翻脸，把你推出门外，孩子在屋里尖叫。你独自站在街上，眼里的光止不住地发烫。", "effects" = [{ "stats" = { "失控负荷" = 160, "沉溺" = 3 }, "heat" = 4 }] }
 
+[[events.choices]]
+text = "不点非凡之光，陪家属守夜祷告，亲手拖出床底木盒"
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 62 }
+facts = [{ "tags" = ["履行神职", "守护"], "cluster" = "sun-8-p4", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["太阳·祈光人·1"] }]
+success = { "text" = "你领着家属轮流祷告到后半夜，趁霜层变薄拖出木盒。孩子终于睡下，你的双手冻得一整天握不稳。", "effects" = [{ "stats" = { "疲劳" = 6 }, "clues" = ["家宅侵袭：床下旧木盒是幽灵藏身的媒介。"] }] }
+failure = { "text" = "木盒刚挪动，寒意就顺着手臂钻进胸口。你仍把家属挡在身后，直到天亮霜才退去。", "effects" = [{ "stats" = { "生命" = -12, "疲劳" = 5 }, "pollution" = { "不死生物残留" = 3 } }] }
+
 # 依据：祝福祈祷抵御寒冷与死亡影响，见本阶能力；把祈求之光带给需要者依祈光人名称深意推导；匿名组织交班。
 [[events]]
 id = "sun-8-p5"
@@ -1642,6 +1649,13 @@ facts = [{ "tags" = ["利用漏洞"], "cluster" = "sun-8-p5", "position" = "主�
 success = { "text" = "你按时结束值守，省下了后半夜的精力。门外三个人继续敲门，签字栏却让你轻易说服自己不再负责。", "effects" = [{ "stats" = { "疲劳" = -3, "沉溺" = 3 } }] }
 failure = { "text" = "退班者把签退单拍回桌上，引来值守主管。你援引的条款被当众驳回，后半夜还得为三人补做全部清点。", "effects" = [{ "stats" = { "失控负荷" = 150, "沉溺" = 3, "疲劳" = 5 }, "heat" = 2 }] }
 
+[[events.choices]]
+text = "听完退班者的请求，留灯陪他们逐件清点行囊"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 64 }
+facts = [{ "tags" = ["履行神职", "回应愿望"], "cluster" = "sun-8-p5", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["太阳·祈光人·2"] }]
+success = { "text" = "你没有动用祝福，只陪三人在灯下拆开每只行囊。天亮前找出带尸液的样品袋，你冻得指节发紫。", "effects" = [{ "stats" = { "疲劳" = 6 }, "clues" = ["轮值污染：墓园样品袋外层沾有尸液，交接须连包装检查。"] }] }
+failure = { "text" = "清点到最后一只样品袋时，尸液渗上了你的手背。三人得以退班，你却在检查区冻到天明。", "effects" = [{ "stats" = { "生命" = -10, "疲劳" = 5 }, "pollution" = { "不死生物残留" = 3 } }] }
+
 # 依据：白昼约十米、邪物感知与祝福祈祷见本阶能力；祈光人以祷告承接他人希望依名称深意推导；匿名护送途中。
 [[events]]
 id = "sun-8-p6"
@@ -1680,6 +1694,13 @@ check = { "main" = "交涉", "sub" = "意志", "difficulty" = 55 }
 facts = [{ "tags" = ["协商"], "cluster" = "sun-8-p6", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["太阳·祈光人·2违背"] }]
 success = { "text" = "同行接过你签下的移交纸，答应不追究你离队。你免去守夜的消耗，车内的求光声却始终没有得到回应。", "effects" = [{ "stats" = { "疲劳" = -4, "沉溺" = 4 }, "heat" = 3 }] }
 failure = { "text" = "同行收下移交纸，转身便把你报为擅离职守。线人隔着车板念出你的名字，那声音一路跟你下了山。", "effects" = [{ "stats" = { "失控负荷" = 160, "沉溺" = 4 }, "heat" = 5 }] }
+
+[[events.choices]]
+text = "不揭遮光布，陪线人低声祷告，持枪守在车门"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 64 }
+facts = [{ "tags" = ["履行神职", "守护"], "cluster" = "sun-8-p6", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["太阳·祈光人·1"] }]
+success = { "text" = "你在黑暗里陪线人念完整段祷词，亡灵试探车门时被你用枪托逼退。天亮后队伍没暴露位置，你一夜未眠。", "effects" = [{ "stats" = { "疲劳" = 7 } }] }
+failure = { "text" = "车门被撞开一条缝，冰冷的手抓住你的手腕。你把线人护在身后撑到天明，伤口结了一层白霜。", "effects" = [{ "stats" = { "生命" = -12, "疲劳" = 5 }, "pollution" = { "不死生物残留" = 3 } }] }
 
 # 依据：太阳圣水净化邪异、太阳神官以神术护佑信众见本阶能力与名称深意推导；匿名组织供给检查。
 [[events]]
@@ -1759,6 +1780,13 @@ check = { "main" = "体魄", "sub" = "意志", "difficulty" = 56 }
 facts = [{ "tags" = ["威慑"], "cluster" = "sun-7-p5", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["太阳·太阳神官·2违背"] }]
 success = { "text" = "武器上的神圣火光使枪口落地，集会立即受你控制。整齐的跪拜让你满足，你没有再听那些人原本要说的话。", "effects" = [{ "heat" = 5, "stats" = { "沉溺" = 4 } }] }
 failure = { "text" = "跪拜命令激起反抗，枪声在地下室炸开。你挥火劈开人群，事后才发现倒下的人里有人早已放下枪。", "effects" = [{ "stats" = { "生命" = -10, "失控负荷" = 220, "沉溺" = 5, "人性" = -2 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "放下武器站到枪口前，讲明销毁圣像的理由"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 65 }
+facts = [{ "tags" = ["履行神职", "说服"], "cluster" = "sun-7-p5", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["太阳·太阳神官·2"] }]
+success = { "text" = "你空着手站进人群，逐条说明黑液怎样侵蚀持有者。武装信徒退开半步，动摇者交出了通信簿。", "effects" = [{ "clues" = ["地下集会：交出的通信簿记载了圣像转手经过。"], "stats" = { "疲劳" = 5 }, "heat" = 2 }] }
+failure = { "text" = "有人扣下扳机，子弹擦过你的腰侧。你仍把话讲完，集会只肯留下圣像，带着通信簿散去了。", "effects" = [{ "stats" = { "生命" = -12, "疲劳" = 4 }, "heat" = 3 }] }
 
 # 依据：太阳光环约二十米，可净化并鼓舞同伴，见本阶能力；神官共同礼拜与护佑职责依名称深意推导；匿名地区轮守。
 [[events]]
@@ -1876,6 +1904,13 @@ facts = [{ "tags" = ["利用漏洞"], "cluster" = "sun-6-p5", "position" = "主�
 success = { "text" = "借用准时获批，双方把后续资料优先交给你。你没有问保管员能否偿付，纸上无人反对的空白替你省去了争执。", "effects" = [{ "clues" = ["待核实：调查组允诺提供封存物后续实验记录。"], "stats" = { "沉溺" = 3 }, "heat" = 3 }] }
 failure = { "text" = "签字刚完成，缺席的保管员便带着授权簿赶到。双方把漏洞推给见证者，你的契约印记在纸上发黑。", "effects" = [{ "stats" = { "失控负荷" = 230, "沉溺" = 3 }, "heat" = 5 }] }
 
+[[events.choices]]
+text = "拒签代偿条款，监督双方当面补齐授权再立约"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 69 }
+facts = [{ "tags" = ["立约", "执行规则"], "cluster" = "sun-6-p5", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["太阳·公证人·2"] }]
+success = { "text" = "你拒绝替缺席者落笔，守在铅箱旁等双方各自补齐授权。借用推迟到深夜，责任栏终于填上了在场者的名字。", "effects" = [{ "stats" = { "疲劳" = 6 }, "clues" = ["封存物借用：双人交接与事故责任已落实到在场签署者。"] }] }
+failure = { "text" = "时限一过，两方互相指责，铅箱在搬动中撞上门框。你扑上去压住箱盖，渗出的冲击震伤了手臂。", "effects" = [{ "stats" = { "生命" = -12, "疲劳" = 4 }, "heat" = 2 }] }
+
 # 依据：契约见证约束真实签约者、公证可无效化非凡效果，见本阶能力；契约执行与宣告责任依名称深意推导；匿名投降谈判。
 [[events]]
 id = "sun-6-p6"
@@ -1989,6 +2024,13 @@ check = { "main" = "交涉", "sub" = "意志", "difficulty" = 64 }
 facts = [{ "tags" = ["欺骗"], "cluster" = "sun-5-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·光之祭司·2违背"] }]
 success = { "text" = "听众把感谢齐齐投向你，筹办者马上开放新的讲坛。黑幕后的响动被掌声盖住，你开始舍不得纠正那份归功。", "effects" = [{ "heat" = 6, "stats" = { "沉溺" = 5 }, "clues" = ["待核实：展览筹办者愿引荐其他地区的公开布道场所。"] }] }
 failure = { "text" = "讲到个人神恩时，黑幕下的手指撕开丝绒，抓住了最近的观众。掌声变成尖叫，筹办者先撤下了你的画像。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 300, "沉溺" = 5 }, "heat" = 7 }] }
+
+[[events.choices]]
+text = "撤下讲稿与画像，亲口讲述众人怎样获救"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 73 }
+facts = [{ "tags" = ["履行神职", "表演"], "cluster" = "sun-5-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·光之祭司·2"] }]
+success = { "text" = "你请筹办者摘下画像，把讲坛让给受过庇护的人。他们讲出各自的获救经过，展厅最后响起的是对太阳的赞美。", "effects" = [{ "stats" = { "疲劳" = 5 }, "contribution" = { "faction-sun" = 3 }, "heat" = 2 }] }
+failure = { "text" = "筹办者当众抢回讲稿，台下议论四起。你仍讲完了获救经过，黑幕下的响动却在争执中无人留意。", "effects" = [{ "stats" = { "疲劳" = 4, "失控负荷" = 80 }, "heat" = 4 }] }
 
 # 依据：净化光环精细控制见本阶能力；驱散黑暗并使亲历者理解光明采用光之祭司原著心得；匿名检疫站撤站。
 [[events]]
@@ -2104,6 +2146,13 @@ facts = [{ "tags" = ["协商"], "cluster" = "sun-4-p5", "position" = "主导", "
 success = { "text" = "你亲手划去追责书上的名字，随从交出祭场图。交易免去了正面冲突，你也切断了曾答应为同伴保留的追问。", "effects" = [{ "clues" = ["秘密祭场：随从交出的完整布局图，来源尚需验证。"], "stats" = { "人性" = -4, "沉溺" = 6 } }] }
 failure = { "text" = "你刚划去第一个名字，随从便收起祭场图，改口要更多让步。胸口的金焰灼痛起来，那名字已无法写回去。", "effects" = [{ "stats" = { "失控负荷" = 300, "沉溺" = 6, "人性" = -4 } }] }
 
+[[events.choices]]
+text = "公开随从的侵蚀，带看守以圣水轮班清洗接触者"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 79 }
+facts = [{ "tags" = ["揭露", "净化"], "cluster" = "sun-4-p5", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["太阳·无暗者·1"] }]
+success = { "text" = "你当众指出随从衣袖上的污迹，带看守以圣水轮班清洗。追责书留在你怀里，情报由各方同时记录。", "effects" = [{ "clues" = ["敌对圣者：两名接触者衣袖带有同源侵蚀，须继续观察。"], "stats" = { "疲劳" = 6 }, "heat" = 3 }] }
+failure = { "text" = "随从察觉暴露，抢先撕开衣袖扑向看守。你用身体挡住侵蚀，手臂灰了一片，口供没能留存。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 160 }, "heat" = 4 }] }
+
 # 依据：太阳神鸟与太阳领域材料见本文件材料、项目；无暗者净化精神残留见本阶能力；保留珍贵情感依名称及仪式推导；匿名遗骸处理。
 [[events]]
 id = "sun-4-p6"
@@ -2142,6 +2191,13 @@ check = { "main" = "交涉", "sub" = "意志", "difficulty" = 71 }
 facts = [{ "tags" = ["协商"], "cluster" = "sun-4-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·无暗者·2违背"] }]
 success = { "text" = "你把死者记录交给负责人销毁，换来无人干预的处置权限。争议立刻安静，那个曾与你并肩的人也从这场胜利中消失。", "effects" = [{ "clues" = ["遗骸处理：你取得了处理场全部交接记录的查阅权。"], "stats" = { "人性" = -4, "沉溺" = 6 }, "heat" = 4 }] }
 failure = { "text" = "记录刚被销毁，旧友的家人便来认领遗物。负责人当众否认有过此人，你站在一旁，竟一时想不起那张脸。", "effects" = [{ "stats" = { "失控负荷" = 300, "沉溺" = 6, "人性" = -6 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "写下旧友的名字，再带队员逐件清洗登记遗骸"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 78 }
+facts = [{ "tags" = ["净化", "确认自我"], "cluster" = "sun-4-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·无暗者·2"] }]
+success = { "text" = "你先把旧友写进死亡记录，再与队员逐件清洗羽毛。悲伤没有烧尽，危险的部分也没有流进聚落。", "effects" = [{ "clues" = ["遗骸处理：收殓工具与容器的二次污染路径已记入报告。"], "stats" = { "疲劳" = 7 } }] }
+failure = { "text" = "清洗到第七片羽毛时，渗出的污染沿手套爬上手腕。你及时退开封存遗骸，旧友的名字仍写在记录上。", "effects" = [{ "stats" = { "生命" = -16, "失控负荷" = 160, "疲劳" = 5 } }] }
 
 # 依据：正义光环以自身准则增强或削弱行为，见本阶能力；平等践行与教导依正义导师名称深意推导；匿名半神冲突赔偿听证。
 [[events]]
@@ -2332,6 +2388,13 @@ facts = [{ "tags" = ["协商"], "cluster" = "sun-2-p5", "position" = "主导", "
 success = { "text" = "你交出名册，约定以后不再回应这些人的求助。援手接走伤员，你得以立即脱身，却亲自放弃了使那句嘱托有分量的承诺。", "effects" = [{ "stats" = { "疲劳" = -5, "人性" = -4, "沉溺" = 6 } }] }
 failure = { "text" = "另一位天使只接走能用的人。剩下的伤员在山口呼唤你的名字，你按约没有回应，那些名字从此越来越难想起。", "effects" = [{ "stats" = { "失控负荷" = 400, "沉溺" = 6, "人性" = -6 } }] }
 
+[[events.choices]]
+text = "背着伤员沿崩塌外侧步行，逐个核对名册上的名字"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 85 }
+facts = [{ "tags" = ["确认自我", "救援"], "cluster" = "sun-2-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·逐光者·2"] }]
+success = { "text" = "你不化光，只沿崩塌外侧一趟趟背人，每接出一人便念一遍名册。天亮时名册勾满，你的腿几乎迈不开。", "effects" = [{ "stats" = { "疲劳" = 9 }, "clues" = ["山口余波：死亡侵蚀主要滞留在崩塌内侧，外侧可作撤离通道。"] }] }
+failure = { "text" = "第三趟时山壁再次滑落，你护住背上的伤员，自己被压在碎石下。调查队挖出你时，还有两人没能接出。", "effects" = [{ "stats" = { "生命" = -28, "疲劳" = 8, "失控负荷" = 180 } }] }
+
 # 依据：太阳神鸟形态、太阳使者净化及光之矛封锁空间见本文件能力；依核心正义追光、以记忆救援依逐光者名称深意推导；匿名神话生物侵袭。
 [[events]]
 id = "sun-2-p6"
@@ -2370,6 +2433,13 @@ check = { "main" = "交涉", "sub" = "意志", "difficulty" = 79 }
 facts = [{ "tags" = ["征服"], "cluster" = "sun-2-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·逐光者·1违背"] }]
 success = { "text" = "守护者在天使威势前交出了印信，原有防卫转而服从你。收容区仍等待处理落羽，你先得到的却是一个只准赞美自己的位置。", "effects" = [{ "stats" = { "沉溺" = 6 }, "heat" = 8, "region_state" = { "秩序" = -2 } }] }
 failure = { "text" = "守护者交出印信后，原有防卫一哄而散。神鸟扑进无人指挥的收容区，你只能在自己的祭坛前收拾残局。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 450, "沉溺" = 6 }, "region_state" = { "秩序" = -3 }, "heat" = 9 }] }
+
+[[events.choices]]
+text = "记住误判的教训，挨户劝人背向鸟鸣撤离"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 86 }
+facts = [{ "tags" = ["确认自我", "救援"], "cluster" = "sun-2-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·逐光者·2"] }]
+success = { "text" = "你把那次误判讲给每户人听，劝他们背向鸟鸣离开。撤离慢得令人焦躁，落羽却只落在了空屋顶上。", "effects" = [{ "stats" = { "疲劳" = 8 }, "clues" = ["收容区撤离：下风侧旧路受到的落羽污染较轻，可供后续接应。"], "heat" = 4 }] }
+failure = { "text" = "仍有人跪地迎接鸟鸣，神鸟掠过时污秽洒落人群。你冲进去拖出伤者，那段误判的记忆再次灼痛。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 220 }, "heat" = 5 }] }
 
 # 依据：秩序化身依相关商业活动及整体秩序完好运转缓解伤势、神圣国度庇护城市，见本阶能力；承载共同生活依纯白天使名称深意推导；匿名城市防御。
 [[events]]
@@ -2450,6 +2520,13 @@ facts = [{ "tags" = ["操纵心智"], "cluster" = "sun-1-p5", "position" = "主�
 success = { "text" = "信众在强烈神圣感中放下各自的诉求，整齐重复你的称号。回应顿时轻松，你却再听不见其中哪个声音原本在求救。", "effects" = [{ "stats" = { "沉溺" = 8, "人性" = -4, "失控负荷" = 300 }, "heat" = 7 }] }
 failure = { "text" = "狂热扩散得比预料更快，人们开始互相检举不够虔诚者。你收回力量时，自己的名字也混进了称号里。", "effects" = [{ "stats" = { "失控负荷" = 600, "沉溺" = 8, "人性" = -6 }, "region_state" = { "秩序" = -2 }, "heat" = 8 }] }
 
+[[events.choices]]
+text = "承认自己不认识被指控者，逐户分开查证"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 87 }
+facts = [{ "tags" = ["履行神职", "确认自我"], "cluster" = "sun-1-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·纯白天使·1"] }]
+success = { "text" = "你当众承认不认识每位被指控者，随后逐户听取说法。查证拖了数日，公开神迹被推迟，没有人因一句祈求受罚。", "effects" = [{ "clues" = ["群体祈求：惩罚请求含互相矛盾的证言，需分别查证。"], "stats" = { "疲劳" = 8 }, "heat" = 3 }] }
+failure = { "text" = "传道者把你的查证说成动摇，街区间的指控越吵越烈。你守在被指控者门前，挨过了第一轮推搡。", "effects" = [{ "stats" = { "失控负荷" = 250, "疲劳" = 6 }, "heat" = 5 }] }
+
 # 依据：纯白之光净化与毁灭合一、神圣国度覆盖城市，见本阶能力；秩序庇护与保留自身承诺依名称深意推导；匿名天使遗留物事故。
 [[events]]
 id = "sun-1-p6"
@@ -2491,6 +2568,13 @@ facts = [{ "tags" = ["破坏秩序"], "cluster" = "sun-1-p6", "position" = "主�
 success = { "text" = "建筑、污染与全部记录一同瓦解，危险立刻结束。你得到果断的赞誉，失去赦免证明的人却从此被挡在原有生活之外。", "effects" = [{ "region_state" = { "污染" = -2, "秩序" = -4 }, "stats" = { "沉溺" = 7, "人性" = -4 }, "heat" = 8 }] }
 failure = { "text" = "纯白之光刚铺开便压不住边缘，外院的人也被卷入瓦解。档案与身份一同化为白尘，你在废墟中停下了手。", "effects" = [{ "stats" = { "失控负荷" = 700, "沉溺" = 7, "人性" = -8 }, "region_state" = { "秩序" = -5 }, "heat" = 10 }] }
 
+[[events.choices]]
+text = "进厅亲手搬出赦免档案，再处理遗留物"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 89 }
+facts = [{ "tags" = ["履行神职", "确认自我"], "cluster" = "sun-1-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·纯白天使·1"] }]
+success = { "text" = "你不急着释放纯白之光，先背着档案箱穿过瓦解的厅堂。最后一箱出门后，你才清理空厅，衣袍已被侵蚀得斑驳。", "effects" = [{ "clues" = ["赦免档案：原件已按箱移交共同保管，身份记录得以保留。"], "stats" = { "疲劳" = 9 } }] }
+failure = { "text" = "第三趟时侧厅坍塌，你护着档案箱冲出，背上被遗留物的污染划开。厅内仍留着半数档案。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 250, "疲劳" = 8 } }] }
+
 [[events]]
 id = "sun-9-p1"
 title = "井下的合唱"
@@ -2512,9 +2596,8 @@ failure = { "text" = "队伍刚接近支架，爬行的尸体就扑上来；你�
 
 [[events.choices]]
 text = "以自己也会恐惧的经历作颂，赞美第一位回头救人的工人"
-cost = { "spirituality" = 9 }
 risk = "坍塌处的木板被什么东西一下下撞着，头顶的碎石正簌簌往下掉。"
-check = { "main" = "意志", "sub" = "交涉", "difficulty" = 46 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 51 }
 facts = [{ "tags" = ["表演", "确认自我"], "cluster" = "太阳·歌颂者·井下的合唱", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["太阳·歌颂者·2"], "target_rank" = "低序列" }]
 success = { "text" = "你唱出那个沾满煤灰的人怎样折返。众人跟着歌声抬起伤者，你也重新握紧了救援绳。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 2 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-8-search"] }] }
 failure = { "text" = "颂歌被尸体撞击木板的巨响压过，你仍唱完最后一段，落石割开头皮，领班扣下了行动报酬。", "effects" = [{ "stats" = { "生命" = -12, "灵性" = -6, "失控负荷" = 80 }, "pollution" = { "不死生物残留" = 3 }, "heat" = 1, "unlock_projects" = ["sun-8-search"] }] }
@@ -2592,9 +2675,8 @@ failure = { "text" = "雾里的手抓住船帮，你在摇晃中落水；同伴�
 
 [[events.choices]]
 text = "唱起太阳升上海面的景象，把自己的害怕与希望一同唱出来"
-cost = { "spirituality" = 9 }
 risk = "雾浓得看不见桨尖，岸边那艘救生艇的船板上还有一道旧裂缝。"
-check = { "main" = "意志", "sub" = "交涉", "difficulty" = 52 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 57 }
 facts = [{ "tags" = ["表演", "确认自我"], "cluster" = "太阳·歌颂者·退潮后的呼救", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["太阳·歌颂者·2"], "target_rank" = "低序列" }]
 success = { "text" = "人们循着歌里的方向轮流划桨，疲惫的队伍重新有了力气；你记住了被救者道谢时的眼神。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 2 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-8-search"] }] }
 failure = { "text" = "雾里只剩自己的回声，你坚持唱着回航，却还要赔偿损坏的救生艇，手里的钱又少了一截。", "effects" = [{ "stats" = { "生命" = -13, "灵性" = -10, "失控负荷" = 120, "现金" = -48 }, "faction_trust" = { "faction-sun" = -4 }, "unlock_projects" = ["sun-8-search"] }] }
@@ -2654,7 +2736,7 @@ success = { "text" = "腐烂的脸转向窗外，你带着划破的腿奔入街�
 [[events]]
 id = "sun-8-p2"
 title = "墓道里的旅客"
-text = "一位拒绝跪拜的旅客被死亡气息困在墓道。你眼中的微缩太阳照出地上逐渐增多的霜，同行商人愿付酬劳，但要求把祝福优先给他。"
+text = "一位拒绝跪拜的旅客被死亡气息困在墓道。你眼中的微缩太阳照出地上逐渐增多的霜，同行商人愿付酬劳，但要求把祝福优先给他；墓道深处的敲击声越来越近。"
 category = "实践"
 pathway = "sun"
 sequence = 8
@@ -2672,9 +2754,8 @@ failure = { "text" = "死亡气息从裂缝涌出，祝福被不断消耗；你�
 
 [[events.choices]]
 text = "听完旅客的求救，以他的处境引领共同祷告"
-cost = { "spirituality" = 11 }
 risk = "墓道在前方分成好几条岔路，每一条深处都有声音在喊“救我”。"
-check = { "main" = "意志", "sub" = "交涉", "difficulty" = 53 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 59 }
 facts = [{ "tags" = ["履行神职", "回应愿望"], "cluster" = "太阳·祈光人·墓道里的旅客", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["太阳·祈光人·2"], "target_rank" = "低序列" }]
 success = { "text" = "旅客抓住你伸出的手，众人的祷告在墓道中连成一线，光照着每一步退路。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 2 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-7-search"] }] }
 failure = { "text" = "墓里的低语冒充旅客的声音，你追错岔道，返回时灵性透支，阴冷的耳语已在梦里扎根。", "effects" = [{ "stats" = { "生命" = -16, "灵性" = -9, "失控负荷" = 120 }, "pollution" = { "邪神低语" = 4 }, "unlock_projects" = ["sun-7-search"] }] }
@@ -2708,13 +2789,12 @@ success = { "text" = "微缩太阳映出缠住箱锁的黑气，日照灼得箱�
 failure = { "text" = "箱盖炸开，黑气直扑双眼；你的视野被烫成白色，邪物带着你的面容窜入走廊。", "effects" = [{ "stats" = { "生命" = -16, "灵性" = -12, "失控负荷" = 160, "现金" = -72 }, "faction_trust" = { "faction-sun" = -5 }, "unlock_projects" = ["sun-7-search"] }] }
 
 [[events.choices]]
-text = "回应学徒的恐惧，带他完成太阳仪式并以圣水试探箱锁"
-cost = { "spirituality" = 11 }
+text = "回应学徒的恐惧，带他祷告并以教会圣水试探箱锁"
 risk = "学徒端着圣水盆的手抖个不停，箱内的敲击忽然变成了一声熟悉的轻唤。"
-check = { "main" = "意志", "sub" = "交涉", "difficulty" = 56 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 62 }
 facts = [{ "tags" = ["履行神职", "回应愿望"], "cluster" = "太阳·祈光人·账房里的敲箱声", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["太阳·祈光人·2"], "target_rank" = "低序列" }]
 success = { "text" = "圣水触锁发出嘶鸣，学徒亲眼看见祈祷的回应，撤走守夜人后你们封闭了账房。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 2 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-7-search"] }] }
-failure = { "text" = "仪式途中箱内喊出了学徒母亲的声音，他碰翻圣水，你为拉住他而被阴影咬伤。", "effects" = [{ "stats" = { "生命" = -16, "灵性" = -12, "失控负荷" = 160, "现金" = -72 }, "faction_trust" = { "faction-sun" = -5 }, "unlock_projects" = ["sun-7-search"] }] }
+failure = { "text" = "祷告途中箱内喊出了学徒母亲的声音，他碰翻圣水，你为拉住他而被阴影咬伤。", "effects" = [{ "stats" = { "生命" = -16, "灵性" = -12, "失控负荷" = 160, "现金" = -72 }, "faction_trust" = { "faction-sun" = -5 }, "unlock_projects" = ["sun-7-search"] }] }
 
 [[events.choices]]
 text = "接受会计的高价，把祈祷服务改为只保护账簿"
@@ -2728,7 +2808,7 @@ failure = { "text" = "学徒追上货箱时出事，账房把你的收据交给�
 [[events]]
 id = "sun-7-p1"
 title = "病舍的圣水"
-text = "病人咳出的黑血在盆中蠕动，护士说夜里有人向他们许诺更强的神恩。捐款人要你把圣水留给愿意参加其私下仪式的人，价钱足以支付整间病舍的药费。"
+text = "病人咳出的黑血在盆中蠕动，护士说夜里有人向他们许诺更强的神恩。捐款人要你把圣水留给愿意参加其私下仪式的人，作为回报，愿引你去见那场仪式的主持者。"
 category = "实践"
 pathway = "sun"
 sequence = 7
@@ -2746,21 +2826,20 @@ failure = { "text" = "一名病人骤然弓起身体，污血喷进你的口鼻�
 
 [[events.choices]]
 text = "带护士与清醒的病人共同祈祷，讲清太阳神术怎样守护病舍"
-cost = { "spirituality" = 13 }
 risk = "几名病人的目光一直追着门口那个陌生的布道者，他正低声对谁说着话。"
-check = { "main" = "意志", "sub" = "交涉", "difficulty" = 54 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 61 }
 facts = [{ "tags" = ["履行神职", "说服"], "cluster" = "太阳·太阳神官·病舍的圣水", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["太阳·太阳神官·2"], "target_rank" = "中序列" }]
 success = { "text" = "共同礼拜稳住了病舍，护士认出诱导病人的话术，协助你把圣水送到每个床头。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 2 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-6-search"] }] }
 failure = { "text" = "私下传道者当场煽动病人，你为挡住袭向护士的病床受伤，捐款也被撤回。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10, "失控负荷" = 160 }, "pollution" = { "不死生物残留" = 5 }, "heat" = 3, "unlock_projects" = ["sun-6-search"] }] }
 
 [[events.choices]]
-text = "与捐款人约定按名单分配圣水，换取整季经费"
+text = "与捐款人约定按名单分配圣水，换取主持者的引见"
 cost = { "spirituality" = 3 }
 risk = "捐款人的名单比病床少了一半，护士看你的眼神已经冷下来；圣水瓶在你手里不再发热。"
 check = { "main" = "察觉", "sub" = "意志", "difficulty" = 44 }
 facts = [{ "tags" = ["协商"], "cluster" = "太阳·太阳神官·病舍的圣水", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["太阳·太阳神官·1违背"], "target_rank" = "中序列" }]
-success = { "text" = "药费立刻到账，名单外的人只能等候。你发现售卖神术比承担每一声求救容易得多。", "effects" = [{ "stats" = { "现金" = 720, "失控负荷" = 215, "沉溺" = 4 }, "heat" = 3, "unlock_projects" = ["sun-6-search"] }] }
-failure = { "text" = "名单在病舍传开，感染者砸碎圣水瓶，你被污血淋遍，教会扣下经费调查此事。", "effects" = [{ "stats" = { "生命" = -20, "灵性" = -10, "失控负荷" = 280, "沉溺" = 4 }, "pollution" = { "不死生物残留" = 5 }, "heat" = 3, "unlock_projects" = ["sun-6-search"] }] }
+success = { "text" = "捐款人当晚便带你见了仪式的主持者，名单外的病人只能等候。你发现售卖神术比承担每一声求救容易得多。", "effects" = [{ "stats" = { "现金" = 120, "失控负荷" = 215, "沉溺" = 4 }, "clues" = ["待核实：捐款人引见的私下仪式主持者，许诺给予更强的神恩。"], "heat" = 3, "unlock_projects" = ["sun-6-search"] }] }
+failure = { "text" = "名单在病舍传开，感染者砸碎圣水瓶，你被污血淋遍，教会随即调查此事。", "effects" = [{ "stats" = { "生命" = -20, "灵性" = -10, "失控负荷" = 280, "沉溺" = 4 }, "pollution" = { "不死生物残留" = 5 }, "heat" = 3, "unlock_projects" = ["sun-6-search"] }] }
 
 [[events]]
 id = "sun-7-p2"
@@ -2782,12 +2861,11 @@ success = { "text" = "力量与敏捷骤增，附有净化的刀锋划开活尸�
 failure = { "text" = "一具活尸从高窗落入，你转身挡住它时被扯开胸口，污秽沿血迹侵入。", "effects" = [{ "stats" = { "生命" = -17, "灵性" = -11, "失控负荷" = 160 }, "pollution" = { "邪神低语" = 5 }, "unlock_projects" = ["sun-6-search"] }] }
 
 [[events.choices]]
-text = "为守门者驱散恐惧，带众人边祈祷边建立防线"
-cost = { "spirituality" = 13 }
+text = "为守门者壮胆，带众人边祈祷边建立防线"
 risk = "侧门的门闩已被撞弯，守门者握盾的手还在发抖。"
-check = { "main" = "意志", "sub" = "交涉", "difficulty" = 57 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 64 }
 facts = [{ "tags" = ["履行神职", "说服"], "cluster" = "太阳·太阳神官·门外的异教徒", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["太阳·太阳神官·2"], "target_rank" = "中序列" }]
-success = { "text" = "太阳光环中，守门者重新举盾；陌生人跟着你的祷告传递绷带与子弹，礼拜堂撑过了长夜。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 2 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-6-search"] }] }
+success = { "text" = "祷声里，守门者重新举盾；陌生人跟着你的祷告传递绷带与子弹，礼拜堂撑过了长夜。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 2 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-6-search"] }] }
 failure = { "text" = "你讲到共同守护时，尸群撞垮侧门；声嘶力竭的祷告伴着枪声，一排伤者倒在祭坛前。", "effects" = [{ "stats" = { "生命" = -19, "灵性" = -11, "失控负荷" = 160 }, "pollution" = { "邪神低语" = 5 }, "unlock_projects" = ["sun-6-search"] }] }
 
 [[events.choices]]
@@ -2802,7 +2880,7 @@ failure = { "text" = "受惊的人群相互践踏，门口堵死；尸群趁乱�
 [[events]]
 id = "sun-7-p3"
 title = "渗血的祭桌"
-text = "祭桌下的黑液伸出细指，触到它的人开始念诵陌生尊名。一位富商请求先带走自己捐献的银器，许诺给你私人酬金；几名侍者已被黑液困在墙边。"
+text = "祭桌下的黑液伸出细指，触到它的人开始念诵陌生尊名。一位富商请求先带走自己捐献的银器，许诺日后在教区里替你说话；几名侍者已被黑液困在墙边。"
 category = "实践"
 pathway = "sun"
 sequence = 7
@@ -2819,27 +2897,26 @@ success = { "text" = "金焰铺过地面，黑色细指蜷缩焦裂，你在温�
 failure = { "text" = "黑液借圣火照出的影子扑来，你的手臂被缠住，耳内响起催促献祭的低语。", "effects" = [{ "stats" = { "生命" = -19, "灵性" = -14, "失控负荷" = 200, "现金" = -96 }, "faction_trust" = { "faction-sun" = -6 }, "unlock_projects" = ["sun-6-search"] }] }
 
 [[events.choices]]
-text = "指挥侍者一起赞美太阳，把净化后的祭坛重新用于共同礼拜"
-cost = { "spirituality" = 13 }
+text = "指挥侍者一起赞美太阳，把祭坛重新用于共同礼拜"
 risk = "黑液在祷告声里微微颤动，像在辨认声音从哪里来；侍者们离它只有一步之遥。"
-check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 67 }
 facts = [{ "tags" = ["履行神职", "说服"], "cluster" = "太阳·太阳神官·渗血的祭桌", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["太阳·太阳神官·2"], "target_rank" = "中序列" }]
 success = { "text" = "祷告压过陌生尊名，侍者从互相猜疑转为协力，祭桌上的太阳纹样再次显露。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 2 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-6-search"] }] }
 failure = { "text" = "礼拜声引来黑液的反扑，一名侍者被击倒，你为护住他耗尽灵性，低语仍在耳畔。", "effects" = [{ "stats" = { "生命" = -19, "灵性" = -14, "失控负荷" = 200, "现金" = -96 }, "faction_trust" = { "faction-sun" = -6 }, "unlock_projects" = ["sun-6-search"] }] }
 
 [[events.choices]]
-text = "收下富商报酬，先用神术给银器开出一条路"
+text = "答应富商的请托，先用神术给银器开出一条路"
 cost = { "spirituality" = 3 }
-risk = "银器表面爬着细细的黑纹，富商的仆从已守在后门；你接过钱袋时，掌心的光黯了下去。"
+risk = "银器表面爬着细细的黑纹，富商的仆从已守在后门；你点头的那一刻，掌心的光黯了下去。"
 check = { "main" = "察觉", "sub" = "意志", "difficulty" = 50 }
 facts = [{ "tags" = ["协商"], "cluster" = "太阳·太阳神官·渗血的祭桌", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["太阳·太阳神官·1违背"], "target_rank" = "中序列" }]
-success = { "text" = "银器被运走，重金换来富商长期供养；墙边的求救使你越来越想把神职解释成生意。", "effects" = [{ "stats" = { "现金" = 816, "失控负荷" = 215, "沉溺" = 4 }, "heat" = 5, "unlock_projects" = ["sun-6-search"] }] }
+success = { "text" = "银器被运走，富商许诺长期供养与引荐；墙边的求救使你越来越想把神职解释成交易。", "effects" = [{ "stats" = { "现金" = 160, "失控负荷" = 215, "沉溺" = 4 }, "clues" = ["待核实：富商许诺为你引荐教区内能调拨圣物的人。"], "heat" = 5, "unlock_projects" = ["sun-6-search"] }] }
 failure = { "text" = "黑液随银器攀上你的衣袖，富商带人逃走，你带着污染被留在塌下的祭桌旁。", "effects" = [{ "stats" = { "生命" = -19, "灵性" = -14, "失控负荷" = 320, "现金" = -96, "沉溺" = 4 }, "faction_trust" = { "faction-sun" = -6 }, "unlock_projects" = ["sun-6-search"] }] }
 
 [[events]]
 id = "sun-6-p1"
 title = "决斗中的第三句"
-text = "两名非凡者签了决斗契约，一方突然催动疑似借来的邪物。你是公证人，台下有人递来钱袋，请你立即宣告另一方的防御无效，让赌盘按预定结果收场。"
+text = "两名非凡者签了决斗契约，一方突然催动疑似借来的邪物。你是公证人，台下庄家递来字条，许诺一条非凡物品的门路，请你立即宣告另一方的防御无效，让赌盘按预定结果收场。"
 category = "实践"
 pathway = "sun"
 sequence = 6
@@ -2865,13 +2942,21 @@ success = { "text" = "金色光泽覆盖守约者的屏障，突袭被弹开；�
 failure = { "text" = "袭击者试图撕毁契约，震荡击穿台沿；你被碎木刺伤，担保金也因停赛被扣留。", "effects" = [{ "stats" = { "生命" = -21, "灵性" = -12, "失控负荷" = 200 }, "pollution" = { "不死生物残留" = 6 }, "heat" = 4, "unlock_projects" = ["sun-5-search", "sun-5-ritual"] }] }
 
 [[events.choices]]
-text = "收下钱袋，按庄家的暗示宣告防御无效"
+text = "接下庄家的请托，按其暗示宣告防御无效"
 cost = { "spirituality" = 4 }
-risk = "守约者死死盯着你的嘴唇，台下有证人看见了那只钱袋；“无效”还没出口，舌根已一阵灼痛。"
+risk = "守约者死死盯着你的嘴唇，台下有证人看见了那张字条；“无效”还没出口，舌根已一阵灼痛。"
 check = { "main" = "察觉", "sub" = "意志", "difficulty" = 48 }
 facts = [{ "tags" = ["审判"], "cluster" = "太阳·公证人·决斗中的第三句", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["太阳·公证人·1违背"], "target_rank" = "中序列" }]
-success = { "text" = "屏障在你的宣告下暗淡，赌盘立刻结算。报酬比整月公证收入更厚，你开始期待下一场同样简单的委托。", "effects" = [{ "stats" = { "现金" = 1200, "失控负荷" = 260, "沉溺" = 5 }, "heat" = 3, "unlock_projects" = ["sun-5-search", "sun-5-ritual"] }] }
-failure = { "text" = "守约者拼死反击，证人看见了钱袋；你被击伤，并成为教会调查决斗舞弊的对象。", "effects" = [{ "stats" = { "生命" = -23, "灵性" = -12, "失控负荷" = 320, "沉溺" = 4 }, "pollution" = { "不死生物残留" = 6 }, "heat" = 4, "unlock_projects" = ["sun-5-search", "sun-5-ritual"] }] }
+success = { "text" = "屏障在你的宣告下暗淡，赌盘立刻结算。庄家记下这份人情，你开始期待下一场同样简单的委托。", "effects" = [{ "stats" = { "现金" = 200, "失控负荷" = 260, "沉溺" = 5 }, "clues" = ["待核实：庄家许诺为你引见一位地下非凡物品贩子。"], "heat" = 3, "unlock_projects" = ["sun-5-search", "sun-5-ritual"] }] }
+failure = { "text" = "守约者拼死反击，证人交出了那张字条；你被击伤，并成为教会调查决斗舞弊的对象。", "effects" = [{ "stats" = { "生命" = -23, "灵性" = -12, "失控负荷" = 320, "沉溺" = 4 }, "pollution" = { "不死生物残留" = 6 }, "heat" = 4, "unlock_projects" = ["sun-5-search", "sun-5-ritual"] }] }
+
+[[events.choices]]
+text = "叫停决斗，当众逐项核验武器与契约条款"
+risk = "邪物仍在袭击者手里发烫，叫停的话一出口，你就成了两边共同的目标。"
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 61 }
+facts = [{ "tags" = ["审判", "揭露"], "cluster" = "太阳·公证人·决斗中的第三句", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["太阳·公证人·1"], "target_rank" = "中序列" }]
+success = { "text" = "你不借公证之力，只凭条款与证人逐项比对，借来的邪物被当众认出。赌盘作废，袭击者被押去复验。", "effects" = [{ "stats" = { "疲劳" = 4 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-5-search", "sun-5-ritual"] }] }
+failure = { "text" = "核验到一半，邪物的黑线扫过台面，你的手臂被划开。决斗虽被叫停，袭击者趁乱带着邪物逃走。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 120 }, "pollution" = { "不死生物残留" = 6 }, "heat" = 4, "unlock_projects" = ["sun-5-search", "sun-5-ritual"] }] }
 
 [[events]]
 id = "sun-6-p2"
@@ -2902,18 +2987,26 @@ success = { "text" = "非凡约束落在护送约定上，介绍人失去分开�
 failure = { "text" = "护送者在街口遭伏击，证物被抢；你为履行保障亲自挡下诅咒，受伤并暴露身份。", "effects" = [{ "stats" = { "生命" = -22, "灵性" = -13, "失控负荷" = 200 }, "pollution" = { "邪神低语" = 6 }, "unlock_projects" = ["sun-5-search", "sun-5-ritual"] }] }
 
 [[events.choices]]
-text = "利用入会契约的豁免条款把自己列为顾问，取得材料渠道报酬"
+text = "利用入会契约的豁免条款把自己列为顾问，换取材料渠道"
 cost = { "spirituality" = 4 }
 risk = "介绍人笑着递来笔，契约末尾还空着一行；你读到豁免条款时，手背的皮肤微微发痒。"
 check = { "main" = "察觉", "sub" = "意志", "difficulty" = 51 }
 facts = [{ "tags" = ["利用漏洞"], "cluster" = "太阳·公证人·写在皮肤上的条款", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["太阳·公证人·2违背"], "target_rank" = "中序列" }]
-success = { "text" = "你被允许带着报酬离开，年轻人仍坐在桌前。那段免责条款开始比任何正义更能让你安心。", "effects" = [{ "stats" = { "现金" = 1248, "失控负荷" = 260, "沉溺" = 5 }, "heat" = 4, "unlock_projects" = ["sun-5-search", "sun-5-ritual"] }] }
+success = { "text" = "你带着渠道地址离开，年轻人仍坐在桌前。那段免责条款开始比任何正义更能让你安心。", "effects" = [{ "stats" = { "失控负荷" = 260, "沉溺" = 5 }, "clues" = ["待核实：介绍人交出的晋升材料渠道，货源须亲自验看。"], "heat" = 4, "unlock_projects" = ["sun-5-search", "sun-5-ritual"] }] }
 failure = { "text" = "介绍人补上一句秘密附款，你的皮肤也出现文字；为挣脱联系，你付出了血与灵性。", "effects" = [{ "stats" = { "生命" = -24, "灵性" = -13, "失控负荷" = 320, "沉溺" = 4 }, "pollution" = { "邪神低语" = 6 }, "unlock_projects" = ["sun-5-search", "sun-5-ritual"] }] }
+
+[[events.choices]]
+text = "与求助者另立书面约定，亲自护送他和契约去教会"
+risk = "介绍人仍堵在门口，街口的人影越来越多；没有非凡约束，这份约定只能靠你自己兑现。"
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 63 }
+facts = [{ "tags" = ["立约", "执行规则"], "cluster" = "太阳·公证人·写在皮肤上的条款", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["太阳·公证人·2"], "target_rank" = "中序列" }]
+success = { "text" = "你与年轻人写下护送约定并亲自执行，一路挡开两次拦截。教会收下契约原件，你的外套被划成布条。", "effects" = [{ "stats" = { "疲劳" = 5 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-5-search", "sun-5-ritual"] }] }
+failure = { "text" = "街口伏击来得太快，契约原件被抢走一半。你把年轻人送到教会门前，自己被诅咒擦过肋骨。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 120 }, "pollution" = { "邪神低语" = 6 }, "unlock_projects" = ["sun-5-search", "sun-5-ritual"] }] }
 
 [[events]]
 id = "sun-6-p3"
 title = "自己的公证印记"
-text = "你曾认证的配方使服药者当场失控。现场残页上仍有你的印记，中间人提供一大笔钱，请你把问题说成服药者隐瞒了身体状况；门后已经传来撞击声。"
+text = "你曾认证的配方使服药者当场失控。现场残页上仍有你的印记，中间人许诺替你压下教会追查，请你把问题说成服药者隐瞒了身体状况；门后已经传来撞击声。"
 category = "实践"
 pathway = "sun"
 sequence = 6
@@ -2939,13 +3032,21 @@ success = { "text" = "家属接过赔款，见证人把残页封存；契约在�
 failure = { "text" = "家属刚签名，门内的怪物便撞穿墙壁；你为护住他们受伤，还失去已支付的救治费用。", "effects" = [{ "stats" = { "生命" = -22, "灵性" = -16, "失控负荷" = 240, "现金" = -120 }, "faction_trust" = { "faction-sun" = -7 }, "unlock_projects" = ["sun-5-search", "sun-5-ritual"] }] }
 
 [[events.choices]]
-text = "收下中间人的钱，宣告责任属于服药者并压下残页"
+text = "接受中间人的庇护，宣告责任属于服药者并压下残页"
 cost = { "spirituality" = 4 }
-risk = "家属手里攥着一沓纸页，中间人数钱时不敢看门；你开口前，那句宣告在喉间烫得像烧红的铁。"
+risk = "家属手里攥着一沓纸页，中间人说话时不敢看门；你开口前，那句宣告在喉间烫得像烧红的铁。"
 check = { "main" = "察觉", "sub" = "意志", "difficulty" = 54 }
 facts = [{ "tags" = ["审判"], "cluster" = "太阳·公证人·自己的公证印记", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["太阳·公证人·1违背"], "target_rank" = "中序列" }]
-success = { "text" = "中间人替你保住客户与声誉，你得到一笔厚实补偿。下一次公证时，回避自己的错误变得更容易。", "effects" = [{ "stats" = { "现金" = 1296, "失控负荷" = 260, "沉溺" = 5 }, "heat" = 5, "unlock_projects" = ["sun-5-search", "sun-5-ritual"] }] }
+success = { "text" = "中间人替你保住客户与声誉，教会的追查停在半途。下一次公证时，回避自己的错误变得更容易。", "effects" = [{ "stats" = { "失控负荷" = 260, "沉溺" = 5 }, "clues" = ["待核实：中间人掌握一批经你公证流出的配方去向。"], "heat" = 5, "unlock_projects" = ["sun-5-search", "sun-5-ritual"] }] }
 failure = { "text" = "家属找出配方副本，失控者的残留又缠上你的手；声誉与健康一同崩塌。", "effects" = [{ "stats" = { "生命" = -22, "灵性" = -16, "失控负荷" = 360, "现金" = -120, "沉溺" = 4 }, "faction_trust" = { "faction-sun" = -7 }, "unlock_projects" = ["sun-5-search", "sun-5-ritual"] }] }
+
+[[events.choices]]
+text = "当众承认印记出自自己，带人用铁链锁住失控者"
+risk = "门后的撞击越来越重，铁链只有一副；家属看你的眼神像在看凶手。"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 66 }
+facts = [{ "tags" = ["审判", "揭露"], "cluster" = "太阳·公证人·自己的公证印记", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["太阳·公证人·1"], "target_rank" = "中序列" }]
+success = { "text" = "你先认下配方错误，再与同伴合力锁住失控者。教会赶到时，残页与你的口供一并封存。", "effects" = [{ "stats" = { "疲劳" = 5 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-5-search", "sun-5-ritual"] }] }
+failure = { "text" = "铁链扣上前，失控者撕开了你的肩膀。你仍当众认下印记，盘查名单上第一个写着你的名字。", "effects" = [{ "stats" = { "生命" = -22, "失控负荷" = 120 }, "heat" = 4, "unlock_projects" = ["sun-5-search", "sun-5-ritual"] }] }
 
 [[events]]
 id = "sun-5-p1"
@@ -2968,20 +3069,19 @@ failure = { "text" = "影子从脚下缠住你，落下的光柱偏离本体；�
 
 [[events.choices]]
 text = "带伤者赞美太阳，以他们的回应定位仍活着的人并引出通道"
-cost = { "spirituality" = 17 }
 risk = "粮堆深处传来的回应里，有一声的节拍和其他人对不上。"
-check = { "main" = "意志", "sub" = "交涉", "difficulty" = 62 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 71 }
 facts = [{ "tags" = ["履行神职", "表演"], "cluster" = "太阳·光之祭司·粮仓中的光柱", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["太阳·光之祭司·2"], "target_rank" = "中序列" }]
-success = { "text" = "礼拜声在粮堆间彼此应和，净化光环护着伤者一段段移动；幸存者在晨光里重新聚齐。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 2 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-4-search", "sun-4-ritual", "sun-4-divine-search"] }] }
+success = { "text" = "礼拜声在粮堆间彼此应和，你护着伤者一段段移动；幸存者在晨光里重新聚齐。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 2 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-4-search", "sun-4-ritual", "sun-4-divine-search"] }] }
 failure = { "text" = "一声回应来自邪物，你为救人踏入污秽中心；众人拖你出来时，你已虚弱到说不出祷词。", "effects" = [{ "stats" = { "生命" = -24, "灵性" = -14, "失控负荷" = 240 }, "pollution" = { "不死生物残留" = 7 }, "heat" = 5, "unlock_projects" = ["sun-4-search", "sun-4-ritual", "sun-4-divine-search"] }] }
 
 [[events.choices]]
-text = "利用保险赔付安排全力光柱覆盖粮堆，一击收取酬金"
+text = "利用保险赔付安排全力光柱覆盖粮堆，一击了事"
 cost = { "spirituality" = 5 }
 risk = "仓门边的伤者还没拖出来，粮堆间满是光照不到的缝隙；你想到保险单时，掌中的光冷了一截。"
 check = { "main" = "察觉", "sub" = "意志", "difficulty" = 52 }
 facts = [{ "tags" = ["利用漏洞"], "cluster" = "太阳·光之祭司·粮仓中的光柱", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["太阳·光之祭司·1违背"], "target_rank" = "中序列" }]
-success = { "text" = "邪物与粮堆一起汽化，仓主立刻付钱。倒塌的货架下压着伤者，你却发现这种迅速结束最令人轻松。", "effects" = [{ "stats" = { "现金" = 2400, "失控负荷" = 305, "沉溺" = 5 }, "heat" = 3, "unlock_projects" = ["sun-4-search", "sun-4-ritual", "sun-4-divine-search"] }] }
+success = { "text" = "邪物与粮堆一起汽化，仓主连声道谢。倒塌的货架下压着伤者，你却发现这种迅速结束最令人轻松。", "effects" = [{ "stats" = { "现金" = 200, "疲劳" = -4, "失控负荷" = 305, "沉溺" = 5 }, "clues" = ["待核实：仓主答应替你打听附近粮道上的邪物踪迹。"], "heat" = 3, "unlock_projects" = ["sun-4-search", "sun-4-ritual", "sun-4-divine-search"] }] }
 failure = { "text" = "邪物借散落的阴影扑出，光柱先吞没了救援队；你被反击重创，官方随后追查这场焚毁。", "effects" = [{ "stats" = { "生命" = -26, "灵性" = -14, "失控负荷" = 360, "沉溺" = 4 }, "pollution" = { "不死生物残留" = 7 }, "heat" = 5, "unlock_projects" = ["sun-4-search", "sun-4-ritual", "sun-4-divine-search"] }] }
 
 [[events]]
@@ -3018,19 +3118,19 @@ cost = { "spirituality" = 5 }
 risk = "名册上那几个名字的墨迹还新，呼唤仍贴着光环外缘跟着队伍；你合上名册时，光环暗了一圈。"
 check = { "main" = "察觉", "sub" = "意志", "difficulty" = 55 }
 facts = [{ "tags" = ["利用漏洞"], "cluster" = "太阳·光之祭司·荒野队尾的呼声", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["太阳·光之祭司·1违背"], "target_rank" = "中序列" }]
-success = { "text" = "你节省了时间与灵性，护送报酬全数到手。留下的名字开始成为每次赞美时想跳过的空白。", "effects" = [{ "stats" = { "现金" = 2448, "失控负荷" = 305, "沉溺" = 5 }, "heat" = 4, "unlock_projects" = ["sun-4-search", "sun-4-ritual", "sun-4-divine-search"] }] }
-failure = { "text" = "失踪者化成的阴影追上队伍，粮袋在袭击中丢失；你为突围被咬伤，雇主扣下了报酬。", "effects" = [{ "stats" = { "生命" = -27, "灵性" = -15, "失控负荷" = 360, "沉溺" = 4 }, "pollution" = { "邪神低语" = 7 }, "unlock_projects" = ["sun-4-search", "sun-4-ritual", "sun-4-divine-search"] }] }
+success = { "text" = "你节省了时间与灵性，队伍按期抵达营地。留下的名字开始成为每次赞美时想跳过的空白。", "effects" = [{ "stats" = { "现金" = 240, "疲劳" = -5, "失控负荷" = 305, "沉溺" = 5 }, "heat" = 4, "unlock_projects" = ["sun-4-search", "sun-4-ritual", "sun-4-divine-search"] }] }
+failure = { "text" = "失踪者化成的阴影追上队伍，粮袋在袭击中丢失；你为突围被咬伤，护送记录也被追查。", "effects" = [{ "stats" = { "生命" = -27, "灵性" = -15, "失控负荷" = 360, "沉溺" = 4 }, "pollution" = { "邪神低语" = 7 }, "unlock_projects" = ["sun-4-search", "sun-4-ritual", "sun-4-divine-search"] }] }
 
 [[events.choices]]
-text = "放下大半行李与报酬，收拢队伍退回最近的营地"
+text = "放下大半行李，收拢队伍退回最近的营地"
 risk = "来路漫长而黑，大半行李一旦丢下便再难取回；队尾的呼唤仍在身后飘着。"
 cost = { "cash" = 960 }
-success = { "text" = "队伍沿来路退回，营地关门时仍有名字无人应答。雇主收回报酬，你把剩余口粮分给伤者。", "effects" = [{ "faction_trust" = { "faction-sun" = -6 }, "stats" = { "人性" = -3 } }] }
+success = { "text" = "队伍沿来路退回，营地关门时仍有名字无人应答。委托方不满，你把剩余口粮分给伤者。", "effects" = [{ "faction_trust" = { "faction-sun" = -6 }, "stats" = { "人性" = -3 } }] }
 
 [[events]]
 id = "sun-5-p3"
 title = "圣坛下的喉咙"
-text = "圣坛下埋着一团带人声的腐肉，靠近的人会听见秘密与晋升线索。一位研究者愿重金买下它，声称只需把箱子运走，礼拜便能恢复。"
+text = "圣坛下埋着一团带人声的腐肉，靠近的人会听见秘密与晋升线索。一位研究者想买下它，声称只需把箱子运走，礼拜便能恢复；几名侍者已整夜念着陌生的秘密。"
 category = "实践"
 pathway = "sun"
 sequence = 5
@@ -3047,22 +3147,21 @@ success = { "text" = "光柱烧穿盘结的肉须，地板下的众多嘴巴一�
 failure = { "text" = "腐肉吐出你的名字，圣光在惊惧中偏转；低语侵入脑海，胸口开始渗出黑血。", "effects" = [{ "stats" = { "生命" = -25, "灵性" = -18, "失控负荷" = 280, "现金" = -144 }, "faction_trust" = { "faction-sun" = -8 }, "unlock_projects" = ["sun-4-search", "sun-4-ritual", "sun-4-divine-search"] }] }
 
 [[events.choices]]
-text = "召集受低语影响的侍者礼拜，净化后共同赞美太阳"
-cost = { "spirituality" = 17 }
+text = "召集受低语影响的侍者礼拜，领他们共同赞美太阳"
 risk = "几名侍者的目光总往圣坛下飘，有人嘴唇翕动，无声地重复着什么。"
-check = { "main" = "意志", "sub" = "交涉", "difficulty" = 68 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 77 }
 facts = [{ "tags" = ["履行神职", "表演"], "cluster" = "太阳·光之祭司·圣坛下的喉咙", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["太阳·光之祭司·2"], "target_rank" = "中序列" }]
-success = { "text" = "侍者的声音从颤抖变为整齐，黑气被光环驱散；人们亲眼看见光明取代了许诺秘密的嘴。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 2 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-4-search", "sun-4-ritual", "sun-4-divine-search"] }] }
+success = { "text" = "侍者的声音从颤抖变为整齐，低语被祷声压下；人们亲眼看见光明取代了许诺秘密的嘴。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 2 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-4-search", "sun-4-ritual", "sun-4-divine-search"] }] }
 failure = { "text" = "侍者中有人偷偷贴近腐肉，礼拜被惨叫打断；你拖他回来时，双手已经被腐蚀。", "effects" = [{ "stats" = { "生命" = -25, "灵性" = -18, "失控负荷" = 280, "现金" = -144 }, "faction_trust" = { "faction-sun" = -8 }, "unlock_projects" = ["sun-4-search", "sun-4-ritual", "sun-4-divine-search"] }] }
 
 [[events.choices]]
-text = "把驱邪成果归给自己的秘密神恩，借腐肉的低语招揽更多资助"
+text = "把驱邪成果归给自己的秘密神恩，借腐肉的低语招揽追随者"
 cost = { "spirituality" = 5 }
 risk = "腐肉的低语对每个靠近的人都说着不同的话，谁也不知道它下一句会说出什么；你把太阳之名换成自己时，祷词在舌尖发苦。"
 check = { "main" = "察觉", "sub" = "意志", "difficulty" = 58 }
 facts = [{ "tags" = ["欺骗"], "cluster" = "太阳·光之祭司·圣坛下的喉咙", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["太阳·光之祭司·2违背"], "target_rank" = "中序列" }]
-success = { "text" = "捐款迅速涌来，你的名字取代太阳出现在感激中。每当低语送来新的秘密，你都更舍不得处理它。", "effects" = [{ "stats" = { "现金" = 2496, "失控负荷" = 305, "沉溺" = 5 }, "heat" = 5, "unlock_projects" = ["sun-4-search", "sun-4-ritual", "sun-4-divine-search"] }] }
-failure = { "text" = "低语当众说破了交易，受影响者暴起袭击；你失去资助，腐化却留在了身体里。", "effects" = [{ "stats" = { "生命" = -25, "灵性" = -18, "失控负荷" = 400, "现金" = -144, "沉溺" = 4 }, "faction_trust" = { "faction-sun" = -8 }, "unlock_projects" = ["sun-4-search", "sun-4-ritual", "sun-4-divine-search"] }] }
+success = { "text" = "追随者迅速聚来，你的名字取代太阳出现在感激中。每当低语送来新的秘密，你都更舍不得处理它。", "effects" = [{ "stats" = { "失控负荷" = 305, "沉溺" = 5 }, "clues" = ["待核实：腐肉的低语提到一处藏有非凡材料的旧祭坛。"], "heat" = 5, "unlock_projects" = ["sun-4-search", "sun-4-ritual", "sun-4-divine-search"] }] }
+failure = { "text" = "低语当众说破了交易，受影响者暴起袭击；追随者散去，腐化却留在了身体里。", "effects" = [{ "stats" = { "生命" = -25, "灵性" = -18, "失控负荷" = 400, "现金" = -144, "沉溺" = 4 }, "faction_trust" = { "faction-sun" = -8 }, "unlock_projects" = ["sun-4-search", "sun-4-ritual", "sun-4-divine-search"] }] }
 
 [[events]]
 id = "sun-4-p1"
@@ -3093,18 +3192,26 @@ success = { "text" = "你认出熟人仍残留的求生意志，将侵蚀从他�
 failure = { "text" = "侵蚀与熟人的记忆纠缠，你为保住他而长时间承受反扑；离开时已记不清一张亲近的脸。", "effects" = [{ "stats" = { "生命" = -27, "灵性" = -16, "失控负荷" = 280, "人性" = -12 }, "pollution" = { "不死生物残留" = 8 }, "heat" = 6, "unlock_projects" = ["sun-3-search", "sun-3-ritual", "sun-3-bird-search"] }] }
 
 [[events.choices]]
-text = "以保守教会秘密换取材料折价，只处理值守者表面的症状"
+text = "以保守教会秘密换取材料，只处理值守者表面的症状"
 cost = { "spirituality" = 6 }
 risk = "账柜后的阴影比白天更大，负责人的手一直搭在仓门门闩上；你点头的瞬间，体内的光像被罩进了灯罩。"
 check = { "main" = "察觉", "sub" = "意志", "difficulty" = 56 }
 facts = [{ "tags" = ["保守秘密"], "cluster" = "太阳·无暗者·教会仓库的污点", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·无暗者·1违背"], "target_rank" = "圣者" }]
-success = { "text" = "负责人兑现好处，仓库继续运作。你知道墙后的阴影仍在，净化冲动却渐渐变成维护这层体面的工具。", "effects" = [{ "stats" = { "现金" = 9600, "失控负荷" = 350, "沉溺" = 6 }, "heat" = 3, "unlock_projects" = ["sun-3-search", "sun-3-ritual", "sun-3-bird-search"] }] }
+success = { "text" = "负责人记下这份人情，仓库继续运作。你知道墙后的阴影仍在，净化冲动却渐渐变成维护这层体面的工具。", "effects" = [{ "stats" = { "失控负荷" = 350, "沉溺" = 6 }, "faction_trust" = { "faction-sun" = 6 }, "clues" = ["待核实：负责人许诺的珍贵材料仍在账外，交付时间未定。"], "heat" = 3, "unlock_projects" = ["sun-3-search", "sun-3-ritual", "sun-3-bird-search"] }] }
 failure = { "text" = "残留从账柜反扑到你身上，负责人关闭仓门自保；你带着重伤突围，也被教会指为事故责任人。", "effects" = [{ "stats" = { "生命" = -29, "灵性" = -16, "失控负荷" = 400, "沉溺" = 4 }, "pollution" = { "不死生物残留" = 8 }, "heat" = 6, "unlock_projects" = ["sun-3-search", "sun-3-ritual", "sun-3-bird-search"] }] }
+
+[[events.choices]]
+text = "当众封存账目，以圣水与仪式逐个清洗值守者"
+risk = "账柜后的污点仍在蔓延，负责人站在私人房间门口；不动用神术，清洗只能一寸寸来。"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 69 }
+facts = [{ "tags" = ["揭露", "净化"], "cluster" = "太阳·无暗者·教会仓库的污点", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·无暗者·1"], "target_rank" = "圣者" }]
+success = { "text" = "你把账目交给值守者共同封存，再以圣水和祷词逐个清洗。侵蚀退去时已近天明，负责人的房门被贴上了封条。", "effects" = [{ "stats" = { "疲劳" = 6 }, "contribution" = { "faction-sun" = 2 }, "faction_trust" = { "faction-sun" = -12 }, "unlock_projects" = ["sun-3-search", "sun-3-ritual", "sun-3-bird-search"] }] }
+failure = { "text" = "清洗到第三人时，污点从账柜里扑出，钻进你的伤口。账目仍被封存，你却得带着残留回去隔离。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 200 }, "pollution" = { "不死生物残留" = 8 }, "heat" = 6, "unlock_projects" = ["sun-3-search", "sun-3-ritual", "sun-3-bird-search"] }] }
 
 [[events]]
 id = "sun-4-p2"
 title = "灯旁的旧照片"
-text = "家人的旧照片被带回你面前，照片里却多出一个每夜靠近的影子。净化时，你连同那段亲近的感情都感到灼痛；一名交易者愿付钱研究照片中的残留。"
+text = "家人的旧照片被带回你面前，照片里却多出一个每夜靠近的影子。净化时，你连同那段亲近的感情都感到灼痛；一名交易者想要照片，研究其中的残留。"
 category = "实践"
 pathway = "sun"
 sequence = 4
@@ -3130,14 +3237,22 @@ success = { "text" = "照片边缘焦黑，熟悉的眼神仍在。你承受悲�
 failure = { "text" = "侵蚀反扑撕裂记忆，照片完整了，自己却对其中的人感到陌生；神性的冷漠趁空隙加深。", "effects" = [{ "stats" = { "生命" = -28, "灵性" = -17, "失控负荷" = 280, "人性" = -12 }, "pollution" = { "邪神低语" = 8 }, "unlock_projects" = ["sun-3-search", "sun-3-ritual", "sun-3-bird-search"] }] }
 
 [[events.choices]]
-text = "与交易者商定用情感剥离媒介抽走疼痛与牵挂，再出售照片"
+text = "与交易者商定用情感剥离媒介抽走疼痛与牵挂，再交出照片"
 cost = { "spirituality" = 6 }
 risk = "剥离媒介冷得没有一丝温度，照片里的影子在它靠近时缩向更深处；想到从此不再牵挂，你竟松了口气，这让你心底发寒。"
 check = { "main" = "察觉", "sub" = "意志", "difficulty" = 59 }
 facts = [{ "tags" = ["协商"], "cluster" = "太阳·无暗者·灯旁的旧照片", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·无暗者·2违背"], "target_rank" = "圣者" }]
-success = { "text" = "痛苦立刻安静下来，价款足以换来下一次远行。你发现舍掉情感如此轻松，连告别也变得无关紧要。", "effects" = [{ "stats" = { "现金" = 9648, "失控负荷" = 350, "沉溺" = 6 }, "heat" = 4, "unlock_projects" = ["sun-3-search", "sun-3-ritual", "sun-3-bird-search"] }] }
+success = { "text" = "痛苦立刻安静下来，交易者留下一份研究抄本。你发现舍掉情感如此轻松，连告别也变得无关紧要。", "effects" = [{ "stats" = { "失控负荷" = 350, "沉溺" = 6 }, "clues" = ["待核实：交易者的研究抄本记载了照片残留的来源。"], "heat" = 4, "unlock_projects" = ["sun-3-search", "sun-3-ritual", "sun-3-bird-search"] }] }
 failure = { "text" = "剥离触动影子藏身的更深处，失去情感支撑的意识遭到反噬，眼前只剩灼白的空洞。", "effects" = [{ "stats" = { "生命" = -30, "灵性" = -17, "失控负荷" = 400, "沉溺" = 4 }, "pollution" = { "邪神低语" = 8 }, "unlock_projects" = ["sun-3-search", "sun-3-ritual", "sun-3-bird-search"] }] }
 requires = { "items_all" = ["sun-emotion-medium"] }
+
+[[events.choices]]
+text = "守着旧照片彻夜回忆家人，以圣水一点点洗去影子"
+risk = "影子在灯下缓慢挪动，每想起一段往事，它就离照片里的人更近一分。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 72 }
+facts = [{ "tags" = ["净化", "确认自我"], "cluster" = "太阳·无暗者·灯旁的旧照片", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·无暗者·2"], "target_rank" = "圣者" }]
+success = { "text" = "你一边念出家人的名字，一边以圣水擦拭相纸。影子到天亮才褪尽，照片边缘起了皱，那份牵挂仍在。", "effects" = [{ "stats" = { "疲劳" = 6, "人性" = 2 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-3-search", "sun-3-ritual", "sun-3-bird-search"] }] }
+failure = { "text" = "影子顺着圣水的痕迹爬上你的指尖，记忆里的一张脸短暂模糊。你停手封起照片，眼眶灼痛。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 200, "人性" = -4 }, "pollution" = { "邪神低语" = 8 }, "unlock_projects" = ["sun-3-search", "sun-3-ritual", "sun-3-bird-search"] }] }
 
 [[events]]
 id = "sun-4-p3"
@@ -3176,6 +3291,14 @@ facts = [{ "tags" = ["保守秘密"], "cluster" = "太阳·无暗者·没有影�
 success = { "text" = "权限很快恢复，家属被挡在门外。你保住了声望，却开始把他们的哭诉当作光明事业里的杂音。", "effects" = [{ "stats" = { "失控负荷" = 350, "沉溺" = 6 }, "heat" = 5, "unlock_projects" = ["sun-3-search", "sun-3-ritual", "sun-3-bird-search"], "set_flags" = ["太阳：正义践行已违背"], "revoke_credentials" = ["太阳：三年正义"], "faction_trust" = { "faction-sun" = 8 } }] }
 failure = { "text" = "家属向其他教会求助，隐瞒被揭穿；追责与寄生残留同时找来，伤势与失控负荷一同恶化。", "effects" = [{ "stats" = { "生命" = -28, "灵性" = -20, "失控负荷" = 440, "现金" = -168, "沉溺" = 4 }, "faction_trust" = { "faction-sun" = -9 }, "unlock_projects" = ["sun-3-search", "sun-3-ritual", "sun-3-bird-search"], "set_flags" = ["太阳：正义践行已违背"], "revoke_credentials" = ["太阳：三年正义"] }] }
 
+[[events.choices]]
+text = "向家属承认遗漏，以仪式与圣水慢慢清除寄生"
+risk = "证人的眼神偶尔聚焦又散开；不借神术，清除要持续数日，教会的查封令随时会到。"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 75 }
+facts = [{ "tags" = ["揭露", "净化"], "cluster" = "太阳·无暗者·没有影子的证人", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·无暗者·1"], "target_rank" = "圣者" }]
+success = { "text" = "你当众说明自己的疏漏，此后每晚以仪式清洗寄生的残余。第五天，证人叫出了孩子的名字，你的救治仍被暂停。", "effects" = [{ "stats" = { "疲劳" = 7 }, "contribution" = { "faction-sun" = 2 }, "faction_trust" = { "faction-sun" = -12 }, "unlock_projects" = ["sun-3-search", "sun-3-ritual", "sun-3-bird-search"] }] }
+failure = { "text" = "仪式进行到第三晚，寄生者借证人的手掐住了你。你挣脱后照旧认下疏漏，家属却已不敢再让你靠近。", "effects" = [{ "stats" = { "生命" = -26, "失控负荷" = 220 }, "faction_trust" = { "faction-sun" = -9 }, "unlock_projects" = ["sun-3-search", "sun-3-ritual", "sun-3-bird-search"] }] }
+
 [[events]]
 id = "sun-3-p1"
 title = "十公里内的审判"
@@ -3196,13 +3319,12 @@ success = { "text" = "十公里内，放下人质的队伍获得增强，仍挟�
 failure = { "text" = "堕落者扭曲了现场规则，审判被反推回来；你遭重创，部分人质死在崩裂的光中。", "effects" = [{ "stats" = { "生命" = -28, "灵性" = -18, "失控负荷" = 320 }, "pollution" = { "不死生物残留" = 9 }, "heat" = 7, "unlock_projects" = ["sun-2-search", "sun-2-ritual", "sun-beacon-search"] }] }
 
 [[events.choices]]
-text = "先命同盟释放俘虏，自己进入光环承担这一选择"
-cost = { "spirituality" = 21 }
+text = "先命同盟释放俘虏，自己走上前线承担这一选择"
 risk = "同盟指挥官冷着脸收起了旗帜，堕落圣者的目光正落在你独自走入的方向。"
-check = { "main" = "意志", "sub" = "交涉", "difficulty" = 70 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 81 }
 facts = [{ "tags" = ["执行规则", "确认自我"], "cluster" = "太阳·正义导师·十公里内的审判", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·正义导师·2"], "target_rank" = "圣者" }]
 success = { "text" = "同盟怒斥你放弃优势，俘虏却因此得救；你迎着堕落者的攻击继续践行自己的准则。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 2 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-2-search", "sun-2-ritual", "sun-beacon-search"] }] }
-failure = { "text" = "同盟撤走支援，你独自承受圣者反击，光甲碎裂，救援队损失惨重。", "effects" = [{ "stats" = { "生命" = -30, "灵性" = -18, "失控负荷" = 320, "人性" = -13 }, "pollution" = { "不死生物残留" = 9 }, "heat" = 7, "unlock_projects" = ["sun-2-search", "sun-2-ritual", "sun-beacon-search"] }] }
+failure = { "text" = "同盟撤走支援，你独自承受圣者反击，伤口深可见骨，救援队损失惨重。", "effects" = [{ "stats" = { "生命" = -30, "灵性" = -18, "失控负荷" = 320, "人性" = -13 }, "pollution" = { "不死生物残留" = 9 }, "heat" = 7, "unlock_projects" = ["sun-2-search", "sun-2-ritual", "sun-beacon-search"] }] }
 
 [[events.choices]]
 text = "把同盟俘虏解释为必要担保，集中光环消灭敌方"
@@ -3210,7 +3332,7 @@ cost = { "spirituality" = 7 }
 risk = "你刚开口替俘虏找理由，体内的正义光环就猛然一缩，像有火从骨头里往外烧。"
 check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
 facts = [{ "tags" = ["扭曲规则"], "cluster" = "太阳·正义导师·十公里内的审判", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·正义导师·1违背"], "target_rank" = "圣者" }]
-success = { "text" = "战斗迅速倾向你这一边，同盟献上大量资源。你自己的正义却开始被反复改写，净化灼痛从体内升起。", "effects" = [{ "stats" = { "现金" = 24000, "失控负荷" = 1195, "沉溺" = 6 }, "heat" = 3, "set_flags" = ["太阳：正义践行已违背"], "revoke_credentials" = ["太阳：三年正义"], "unlock_projects" = ["sun-2-search", "sun-2-ritual", "sun-beacon-search"] }] }
+success = { "text" = "战斗迅速倾向你这一边，同盟许诺分你缴获。你自己的正义却开始被反复改写，净化灼痛从体内升起。", "effects" = [{ "stats" = { "失控负荷" = 1195, "沉溺" = 6 }, "clues" = ["待核实：同盟许诺缴获的圣者遗物交你优先挑选。"], "heat" = 3, "set_flags" = ["太阳：正义践行已违背"], "revoke_credentials" = ["太阳：三年正义"], "unlock_projects" = ["sun-2-search", "sun-2-ritual", "sun-beacon-search"] }] }
 failure = { "text" = "准则的裂隙被敌人抓住，正义力量反过来灼烧你；同盟逃散，你在失控边缘倒下。", "effects" = [{ "stats" = { "生命" = -32, "灵性" = -18, "失控负荷" = 440, "沉溺" = 4 }, "pollution" = { "不死生物残留" = 9 }, "heat" = 7, "unlock_projects" = ["sun-2-search", "sun-2-ritual", "sun-beacon-search"], "set_flags" = ["太阳：正义践行已违背"], "revoke_credentials" = ["太阳：三年正义"] }] }
 
 [[events]]
@@ -3242,13 +3364,21 @@ success = { "text" = "契约在金光中落定，信使交出线索，潜藏者�
 failure = { "text" = "潜藏者宁愿受罚也要伤人，你以身体挡住第一击；契约执行后，自己的伤口仍在腐烂。", "effects" = [{ "stats" = { "生命" = -31, "灵性" = -19, "失控负荷" = 320, "人性" = -13 }, "pollution" = { "邪神低语" = 9 }, "unlock_projects" = ["sun-2-search", "sun-2-ritual", "sun-beacon-search"] }] }
 
 [[events.choices]]
-text = "利用紧急例外宣布信使失去陈述资格，立即清除并接管其财物"
+text = "利用紧急例外宣布信使失去陈述资格，立即清除并收走遗物"
 cost = { "spirituality" = 7 }
 risk = "你刚想起“紧急例外”，胸口的准则便灼痛着拉紧；信使体内那道气息却像在期待它的死。"
 check = { "main" = "察觉", "sub" = "意志", "difficulty" = 63 }
 facts = [{ "tags" = ["利用漏洞"], "cluster" = "太阳·正义导师·带信的亡者", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·正义导师·2违背"], "target_rank" = "圣者" }]
-success = { "text" = "眼前危险迅速消散，守卫称赞你的决断。孩子的位置随信使沉寂，你开始习惯绕过自己珍重的标准。", "effects" = [{ "stats" = { "现金" = 24048, "失控负荷" = 1195, "沉溺" = 6 }, "heat" = 4, "set_flags" = ["太阳：正义践行已违背"], "revoke_credentials" = ["太阳：三年正义"], "unlock_projects" = ["sun-2-search", "sun-2-ritual", "sun-beacon-search"] }] }
+success = { "text" = "眼前危险迅速消散，守卫称赞你的决断。孩子的位置随信使沉寂，你开始习惯绕过自己珍重的标准。", "effects" = [{ "stats" = { "失控负荷" = 1195, "沉溺" = 6 }, "clues" = ["待核实：信使遗物中有一枚沾着陌生气息的信物。"], "heat" = 4, "set_flags" = ["太阳：正义践行已违背"], "revoke_credentials" = ["太阳：三年正义"], "unlock_projects" = ["sun-2-search", "sun-2-ritual", "sun-beacon-search"] }] }
 failure = { "text" = "信使的死亡放出了潜藏的邪物，自身准则的反噬又同时发作，你在两股力量中濒临崩溃。", "effects" = [{ "stats" = { "生命" = -33, "灵性" = -19, "失控负荷" = 440, "沉溺" = 4 }, "pollution" = { "邪神低语" = 9 }, "unlock_projects" = ["sun-2-search", "sun-2-ritual", "sun-beacon-search"], "set_flags" = ["太阳：正义践行已违背"], "revoke_credentials" = ["太阳：三年正义"] }] }
+
+[[events.choices]]
+text = "让信使隔着门陈述，自己守门承担接纳的风险"
+risk = "信使体内那道气息隔着门也压得人胸闷，守卫已把武器对准门缝。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 75 }
+facts = [{ "tags" = ["执行规则", "确认自我"], "cluster" = "太阳·正义导师·带信的亡者", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·正义导师·2"], "target_rank" = "圣者" }]
+success = { "text" = "你按自己的准则让信使陈述完毕，再亲手守住门缝。潜藏的气息几次试探都被挡回，孩子的位置得到证实。", "effects" = [{ "stats" = { "疲劳" = 4, "人性" = 2 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-2-search", "sun-2-ritual", "sun-beacon-search"] }] }
+failure = { "text" = "陈述到一半，潜藏者撞开门扑向你。你挡下第一击，信使却在冲突中散去，只留下半句地址。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 220 }, "pollution" = { "邪神低语" = 9 }, "unlock_projects" = ["sun-2-search", "sun-2-ritual", "sun-beacon-search"] }] }
 
 [[events]]
 id = "sun-3-p3"
@@ -3271,12 +3401,11 @@ failure = { "text" = "对方先发制人，神术穿过人群打向你；讲解�
 
 [[events.choices]]
 text = "把自己受过的教会优待一并列入裁定，退还利益后亲自守护证人"
-cost = { "spirituality" = 21 }
 risk = "证人住处外多了几张生面孔，你从前的同僚正在清点仓库的钥匙。"
-check = { "main" = "意志", "sub" = "交涉", "difficulty" = 76 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 83 }
 facts = [{ "tags" = ["执行规则", "确认自我"], "cluster" = "太阳·正义导师·教会交来的名单", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·正义导师·2"], "target_rank" = "圣者" }]
-success = { "text" = "资源与职位离你而去，证人却留下了证言。你在失去权势后，仍认得那条贯穿三年的正义。", "effects" = [{ "stats" = { "疲劳" = 3, "人性" = 2 }, "contribution" = { "faction-sun" = 2 }, "faction_trust" = { "faction-sun" = -20 }, "unlock_projects" = ["sun-2-search", "sun-2-ritual", "sun-beacon-search"] }] }
-failure = { "text" = "证人遭到追杀，你为守护他们被击穿光甲；原来的同僚封锁了你最后的补给渠道。", "effects" = [{ "stats" = { "生命" = -31, "灵性" = -22, "失控负荷" = 360, "现金" = -192, "人性" = -13 }, "faction_trust" = { "faction-sun" = -10 }, "unlock_projects" = ["sun-2-search", "sun-2-ritual", "sun-beacon-search"] }] }
+success = { "text" = "资源与职位离你而去，证人却留下了证言。你在失去权势后，仍认得那条贯穿三年的正义。", "effects" = [{ "stats" = { "疲劳" = 5, "人性" = 2 }, "contribution" = { "faction-sun" = 2 }, "faction_trust" = { "faction-sun" = -20 }, "unlock_projects" = ["sun-2-search", "sun-2-ritual", "sun-beacon-search"] }] }
+failure = { "text" = "证人遭到追杀，你为守护他们被打穿肩胛；原来的同僚封锁了你最后的补给渠道。", "effects" = [{ "stats" = { "生命" = -31, "灵性" = -22, "失控负荷" = 360, "现金" = -192, "人性" = -13 }, "faction_trust" = { "faction-sun" = -10 }, "unlock_projects" = ["sun-2-search", "sun-2-ritual", "sun-beacon-search"] }] }
 
 [[events.choices]]
 text = "借组织授权的豁免条款替上层结案，换取高阶资源"
@@ -3284,7 +3413,7 @@ cost = { "spirituality" = 7 }
 risk = "豁免条款的墨迹在你眼中发烫，正义光环在胸口躁动，像要从体内裂出。"
 check = { "main" = "察觉", "sub" = "意志", "difficulty" = 66 }
 facts = [{ "tags" = ["利用漏洞"], "cluster" = "太阳·正义导师·教会交来的名单", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·正义导师·2违背"], "target_rank" = "圣者" }]
-success = { "text" = "资源被迅速送来，名字重新出现在礼拜的赞颂中。每次念出正义时，体内都有灼热疼痛。", "effects" = [{ "stats" = { "现金" = 24096, "失控负荷" = 1195, "沉溺" = 6 }, "heat" = 5, "set_flags" = ["太阳：正义践行已违背"], "revoke_credentials" = ["太阳：三年正义"], "unlock_projects" = ["sun-2-search", "sun-2-ritual", "sun-beacon-search"] }] }
+success = { "text" = "教会的支持迅速恢复，名字重新出现在礼拜的赞颂中。每次念出正义时，体内都有灼热疼痛。", "effects" = [{ "stats" = { "失控负荷" = 1195, "沉溺" = 6 }, "faction_trust" = { "faction-sun" = 8 }, "contribution" = { "faction-sun" = 6 }, "heat" = 5, "set_flags" = ["太阳：正义践行已违背"], "revoke_credentials" = ["太阳：三年正义"], "unlock_projects" = ["sun-2-search", "sun-2-ritual", "sun-beacon-search"] }] }
 failure = { "text" = "豁免与你的核心准则冲突，正义光环失序；教会把事故推给你，神性反噬烧伤了身体。", "effects" = [{ "stats" = { "生命" = -31, "灵性" = -22, "失控负荷" = 480, "现金" = -192, "沉溺" = 4 }, "faction_trust" = { "faction-sun" = -10 }, "unlock_projects" = ["sun-2-search", "sun-2-ritual", "sun-beacon-search"], "set_flags" = ["太阳：正义践行已违背"], "revoke_credentials" = ["太阳：三年正义"] }] }
 
 [[events]]
@@ -3321,8 +3450,16 @@ cost = { "spirituality" = 8 }
 risk = "据点上空安静得反常，撤离者许诺时目光躲闪；你一想到“占领”，体内的光就灼成刺目的白，几乎照不见来路。"
 check = { "main" = "察觉", "sub" = "意志", "difficulty" = 64 }
 facts = [{ "tags" = ["征服"], "cluster" = "太阳·逐光者·失真的救援声", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·逐光者·1违背"], "target_rank" = "天使" }]
-success = { "text" = "战利品立刻到手，你获得一个愿意奉承强者的据点。追寻光的方向渐渐被占有与胜利替代。", "effects" = [{ "stats" = { "现金" = 72000, "失控负荷" = 440, "沉溺" = 7 }, "heat" = 3, "unlock_projects" = ["sun-1-search", "sun-1-ritual", "sun-angel-blood", "sun-1-rib-search"] }] }
+success = { "text" = "战利品立刻到手，你获得一个愿意奉承强者的据点。追寻光的方向渐渐被占有与胜利替代。", "effects" = [{ "stats" = { "现金" = 400, "失控负荷" = 440, "沉溺" = 7 }, "clues" = ["待核实：据点战利品中混有一件来历不明的天使遗物。"], "heat" = 3, "unlock_projects" = ["sun-1-search", "sun-1-ritual", "sun-angel-blood", "sun-1-rib-search"] }] }
 failure = { "text" = "据点里的伏击者先一步锁定了你，光化躯体被击碎，重组后仍背负严重污染。", "effects" = [{ "stats" = { "生命" = -35, "灵性" = -20, "失控负荷" = 480, "沉溺" = 4 }, "pollution" = { "不死生物残留" = 10 }, "heat" = 8, "unlock_projects" = ["sun-1-search", "sun-1-ritual", "sun-angel-blood", "sun-1-rib-search"] }] }
+
+[[events.choices]]
+text = "不化光，循着旧日约定的暗号步行入雾搜救"
+risk = "雾中每一步都可能撞上伏击，呼救声后那股天使威压一直没有移开。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 77 }
+facts = [{ "tags" = ["确认自我", "救援"], "cluster" = "太阳·逐光者·失真的救援声", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·逐光者·2"], "target_rank" = "天使" }]
+success = { "text" = "你按旧日约定的暗号逐一呼应，只回应能对上的人。步行搜寻花了整夜，你带出的伤者仍认得你的名字。", "effects" = [{ "stats" = { "疲劳" = 6, "人性" = 2 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-1-search", "sun-1-ritual", "sun-angel-blood", "sun-1-rib-search"] }] }
+failure = { "text" = "一声假暗号把你引进雾心，伏击击穿了你的肋侧。你背着一名伤者退出，身后的呼救渐渐停了。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 260 }, "pollution" = { "不死生物残留" = 10 }, "heat" = 8, "unlock_projects" = ["sun-1-search", "sun-1-ritual", "sun-angel-blood", "sun-1-rib-search"] }] }
 
 [[events]]
 id = "sun-2-p2"
@@ -3359,9 +3496,17 @@ cost = { "spirituality" = 8 }
 risk = "堕落者递来的光温暖得过分；你想到割舍那段救人记忆时，心中的道标闪烁得几乎熄灭。"
 check = { "main" = "察觉", "sub" = "意志", "difficulty" = 67 }
 facts = [{ "tags" = ["协商"], "cluster" = "太阳·逐光者·堕落者递来的光", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·逐光者·2违背"], "target_rank" = "天使" }]
-success = { "text" = "你交出与那段记忆相连的牵挂，换来对方许诺的资源。眼前道路忽然轻松，那个救人的选择为何重要却变得遥远。", "effects" = [{ "stats" = { "现金" = 72048, "失控负荷" = 440, "沉溺" = 7 }, "heat" = 4, "unlock_projects" = ["sun-1-search", "sun-1-ritual", "sun-angel-blood", "sun-1-rib-search"] }] }
+success = { "text" = "你交出与那段记忆相连的牵挂，换来对方许诺的资源。眼前道路忽然轻松，那个救人的选择为何重要却变得遥远。", "effects" = [{ "stats" = { "失控负荷" = 440, "沉溺" = 7 }, "clues" = ["待核实：堕落天使许诺的资源藏在一处尚未验证的祭所。"], "heat" = 4, "unlock_projects" = ["sun-1-search", "sun-1-ritual", "sun-angel-blood", "sun-1-rib-search"] }] }
 failure = { "text" = "被剥离的记忆成为入侵口，堕落气息吞没道标，你在狂热与痛苦中挣扎着逃离。", "effects" = [{ "stats" = { "生命" = -36, "灵性" = -21, "失控负荷" = 480, "沉溺" = 4 }, "pollution" = { "邪神低语" = 10 }, "unlock_projects" = ["sun-1-search", "sun-1-ritual", "sun-angel-blood", "sun-1-rib-search"] }] }
 requires = { "items_all" = ["sun-emotion-medium"] }
+
+[[events.choices]]
+text = "握住道标记忆，徒手解开囚禁者身上的细丝"
+risk = "细丝与堕落光辉相连，每解开一根，牢笼都发出低沉的鸣响。"
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 79 }
+facts = [{ "tags" = ["确认自我", "救援"], "cluster" = "太阳·逐光者·堕落者递来的光", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·逐光者·2"], "target_rank" = "天使" }]
+success = { "text" = "你一边默念出发时的理由，一边逐根解开细丝。堕落者察觉时，囚禁者已经越过牢笼的边界。", "effects" = [{ "stats" = { "疲劳" = 6, "人性" = 2 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-1-search", "sun-1-ritual", "sun-angel-blood", "sun-1-rib-search"] }] }
+failure = { "text" = "最后一根细丝牵动了整座牢笼，污染顺着手指涌进来。你护着囚禁者退出，记忆里一张脸变得模糊。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 260, "人性" = -6 }, "pollution" = { "邪神低语" = 10 }, "unlock_projects" = ["sun-1-search", "sun-1-ritual", "sun-angel-blood", "sun-1-rib-search"] }] }
 
 [[events]]
 id = "sun-2-p3"
@@ -3397,8 +3542,16 @@ cost = { "spirituality" = 8 }
 risk = "资源营地的人看你像看另一个袭击者，远处营地的呼救一声比一声弱；你渴望臣服时，体内的光反而更亮、更冷。"
 check = { "main" = "察觉", "sub" = "意志", "difficulty" = 70 }
 facts = [{ "tags" = ["征服"], "cluster" = "太阳·逐光者·两座同时熄灯的营地", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·逐光者·1违背"], "target_rank" = "天使" }]
-success = { "text" = "物资与服从一起汇来，你获得继续战斗的资本。追逐光明逐渐变成了追逐臣服。", "effects" = [{ "stats" = { "现金" = 72096, "失控负荷" = 440, "沉溺" = 7 }, "heat" = 5, "unlock_projects" = ["sun-1-search", "sun-1-ritual", "sun-angel-blood", "sun-1-rib-search"] }] }
+success = { "text" = "物资与服从一起汇来，你获得继续战斗的资本。追逐光明逐渐变成了追逐臣服。", "effects" = [{ "stats" = { "疲劳" = -6, "失控负荷" = 440, "沉溺" = 7 }, "region_state" = { "供应" = -1 }, "clues" = ["待核实：资源营地交出的物资清单里列有天使层次的材料。"], "heat" = 5, "unlock_projects" = ["sun-1-search", "sun-1-ritual", "sun-angel-blood", "sun-1-rib-search"] }] }
 failure = { "text" = "另一处营地拒绝，敌人借机吞噬其防线再夹击你；资源烧毁，你在重伤中听见失去的呼救。", "effects" = [{ "stats" = { "生命" = -34, "灵性" = -24, "失控负荷" = 520, "现金" = -216, "沉溺" = 4 }, "faction_trust" = { "faction-sun" = -11 }, "unlock_projects" = ["sun-1-search", "sun-1-ritual", "sun-angel-blood", "sun-1-rib-search"] }] }
+
+[[events.choices]]
+text = "以旧日的约定确认求救者，步行往返背出伤者"
+risk = "两处火光此起彼伏，不化光往返，你一次只能带出一个人。"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 81 }
+facts = [{ "tags" = ["确认自我", "救援"], "cluster" = "太阳·逐光者·两座同时熄灯的营地", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·逐光者·2"], "target_rank" = "天使" }]
+success = { "text" = "你只回应能说出旧日约定的声音，一趟趟把伤者背出火线。资源营地损失惨重，两边都有人活了下来。", "effects" = [{ "stats" = { "疲劳" = 8, "人性" = 2 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-1-search", "sun-1-ritual", "sun-angel-blood", "sun-1-rib-search"] }] }
+failure = { "text" = "第四趟时敌人截住退路，你挡下夹击，背上的伤者仍被火舌卷走。营地焚毁，你记住了他最后的话。", "effects" = [{ "stats" = { "生命" = -32, "失控负荷" = 280 }, "faction_trust" = { "faction-sun" = -11 }, "unlock_projects" = ["sun-1-search", "sun-1-ritual", "sun-angel-blood", "sun-1-rib-search"] }] }
 
 [[events]]
 id = "sun-1-p1"
@@ -3436,6 +3589,14 @@ check = { "main" = "察觉", "sub" = "意志", "difficulty" = 68 }
 facts = [{ "tags" = ["操纵心智"], "cluster" = "太阳·纯白天使·没有署名的祈求", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·纯白天使·1违背"], "target_rank" = "天使" }]
 success = { "text" = "信仰迅速整齐，调动力量更为轻松。你越来越难分清那张完美面孔与自己的脸。", "effects" = [{ "stats" = { "失控负荷" = 485, "沉溺" = 7 }, "heat" = 3, "unlock_projects" = ["sun-0-search", "sun-throne", "sun-apotheosis"], "anchor_people" = 2000 }] }
 failure = { "text" = "被强行统一的祈求让邪物找到共同入口，污染成潮灌入，你在神性狂热中几乎失去名字。", "effects" = [{ "stats" = { "生命" = -38, "灵性" = -22, "失控负荷" = 520, "沉溺" = 4 }, "pollution" = { "不死生物残留" = 11 }, "heat" = 9, "unlock_projects" = ["sun-0-search", "sun-throne", "sun-apotheosis"] }] }
+
+[[events.choices]]
+text = "以旧名署名回应，只接下能核实的真实危难"
+risk = "祈求多到无法逐一回应，城外的邪物正沿着信仰的指向一寸寸逼近。"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 83 }
+facts = [{ "tags" = ["履行神职", "确认自我"], "cluster" = "太阳·纯白天使·没有署名的祈求", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·纯白天使·1"], "target_rank" = "天使" }]
+success = { "text" = "你以自己的名字分辨祈求，只回应核实过的危难并亲自前往。邪物失去含混信仰的入口，你也没被完美形象吞没。", "effects" = [{ "stats" = { "疲劳" = 7, "人性" = 2 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-0-search", "sun-throne", "sun-apotheosis"] }] }
+failure = { "text" = "核实太慢，邪物先一步撕开两处街区。你赶去堵住缺口，伤势沉重，信众开始质疑你为何迟到。", "effects" = [{ "stats" = { "生命" = -34, "失控负荷" = 300 }, "pollution" = { "不死生物残留" = 11 }, "heat" = 9, "unlock_projects" = ["sun-0-search", "sun-throne", "sun-apotheosis"] }] }
 
 [[events]]
 id = "sun-1-p2"
@@ -3475,10 +3636,17 @@ success = { "text" = "崇拜者数量迅速增加，来访天使退让。你获�
 failure = { "text" = "失序人群被邪物吞没，崇拜化为怨恨；国度裂开，你在失去秩序的重击下濒临崩溃。", "effects" = [{ "stats" = { "生命" = -39, "灵性" = -23, "失控负荷" = 520, "沉溺" = 4 }, "pollution" = { "邪神低语" = 11 }, "unlock_projects" = ["sun-0-search", "sun-throne", "sun-apotheosis"] }] }
 
 [[events.choices]]
-text = "以巨额物资换取来访天使接管护送，自己掩护其撤离"
-risk = "来访天使看着你开出的物资清单，眼里是精明的权衡；那些信徒仍在呼唤他们自己的神。"
-cost = { "cash" = 240000 }
-success = { "text" = "两股神圣力量短暂合拢，护送者将人群带离国度边缘；你失去资源与扩展信仰的机会，守住了最后的撤离航道。", "effects" = [{ "stats" = { "灵性" = -28 }, "faction_trust" = { "faction-sun" = -8 } }] }
+text = "让出边缘守护权，请来访天使接管护送，自己掩护撤离"
+risk = "来访天使看着你让出的守护范围，眼里是精明的权衡；那些信徒仍在呼唤他们自己的神。"
+success = { "text" = "两股神圣力量短暂合拢，护送者将人群带离国度边缘；你让出边缘守护，也失去扩展信仰的机会，守住了最后的撤离航道。", "effects" = [{ "stats" = { "灵性" = -28 }, "faction_trust" = { "faction-sun" = -12 }, "contribution" = { "faction-sun" = -10 }, "region_state" = { "秩序" = -1 } }] }
+
+[[events.choices]]
+text = "亲自守在城门，逐一核验来者后放行"
+risk = "追兵的气息与你同阶，逐一核验意味着城门要长时间敞开。"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 84 }
+facts = [{ "tags" = ["履行神职", "守护"], "cluster" = "太阳·纯白天使·国度边缘的门", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·纯白天使·2"], "target_rank" = "天使" }]
+success = { "text" = "你不动用国度，只在门口逐一核验逃难者，把藏着邪物的几人隔开。放行到天亮，城门始终没有失守。", "effects" = [{ "stats" = { "疲劳" = 8 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-0-search", "sun-throne", "sun-apotheosis"] }] }
+failure = { "text" = "核验未完，信徒中有人爆发污染。你以身体挡住冲击，城门勉强关上，门外仍有人没能进来。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 300 }, "pollution" = { "邪神低语" = 11 }, "unlock_projects" = ["sun-0-search", "sun-throne", "sun-apotheosis"] }] }
 
 [[events]]
 id = "sun-1-p3"
@@ -3492,11 +3660,10 @@ cooldown_days = 0
 
 [[events.choices]]
 text = "亲自回应旧名，把这段有软弱的经历带回自己的祈祷"
-cost = { "spirituality" = 23 }
 risk = "来访者刚叫出你的旧名，体内的神性便本能地排斥，像有光要从你眼中射向他。"
-check = { "main" = "察觉", "sub" = "意志", "difficulty" = 82 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 91 }
 facts = [{ "tags" = ["履行神职", "确认自我"], "cluster" = "太阳·纯白天使·被留下的旧名", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["太阳·纯白天使·1"], "target_rank" = "天使" }]
-success = { "text" = "那个名字牵回具体的记忆，伤口仍疼，自己却重新完整；赞美声渐渐与自我分开。", "effects" = [{ "stats" = { "疲劳" = 2, "人性" = 0 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-0-search", "sun-throne", "sun-apotheosis"] }] }
+success = { "text" = "那个名字牵回具体的记忆，伤口仍疼，自己却重新完整；赞美声渐渐与自我分开。", "effects" = [{ "stats" = { "疲劳" = 6, "人性" = 0 }, "contribution" = { "faction-sun" = 2 }, "unlock_projects" = ["sun-0-search", "sun-throne", "sun-apotheosis"] }] }
 failure = { "text" = "神性排斥那些细小的回忆，你险些把来访者当作污秽净化；停手后灵性耗尽，人性仍流失了一部分。", "effects" = [{ "stats" = { "生命" = -37, "灵性" = -26, "失控负荷" = 440, "现金" = -240 }, "faction_trust" = { "faction-sun" = -12 }, "unlock_projects" = ["sun-0-search", "sun-throne", "sun-apotheosis"] }] }
 
 [[events.choices]]
