@@ -7,6 +7,7 @@ from engine.abilities import AbilityRegistry
 from engine.calendar import Calendar
 from engine.derived import DerivedStats
 from schemas.character import CharacterState
+from schemas.character_parts import BOON_ACTIVE
 from schemas.conditions import Condition
 from schemas.stats import Attribute, Stat
 from schemas.world_state import RunState
@@ -80,6 +81,27 @@ class ConditionEvaluator:
             if self._derived.attribute(character, Attribute(attribute)) < low:
                 yield f"{attribute.value}至少{low}"
 
+    def _boon_failures(
+        self, condition: Condition, character: CharacterState
+    ) -> Iterator[str]:
+        """恩赐条件：持有所列体系之一的生效恩赐；层级至少达到给定层（数字越小越高）。"""
+        active = {
+            k: c.level for k, c in character.boons.items() if c.status == BOON_ACTIVE
+        }
+        held = (
+            {k: v for k, v in active.items() if k in condition.boons}
+            if condition.boons
+            else active
+        )
+        if condition.boons and not held:
+            names = "、".join(self._content.pathways[b].name for b in condition.boons)
+            yield f"需要恩赐：{names}"
+            return
+        if condition.boon_level_at_most is not None and not any(
+            level <= condition.boon_level_at_most for level in held.values()
+        ):
+            yield f"需要恩赐第{condition.boon_level_at_most}层或更高"
+
     def _identity_failures(self, condition: Condition, run: RunState) -> Iterator[str]:
         character = run.character
         if condition.pathways and character.pathway not in condition.pathways:
@@ -96,6 +118,7 @@ class ConditionEvaluator:
             seq is not None and seq < condition.sequence_at_least
         ):
             yield f"序列不能高于{condition.sequence_at_least}"
+        yield from self._boon_failures(condition, character)
         if condition.locations and character.location not in condition.locations:
             names = "、".join(
                 self._content.locations[x].name for x in condition.locations
