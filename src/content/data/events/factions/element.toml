@@ -1,11 +1,11 @@
 # 势力事件：人物与场景采用不具名处境；组织、地点、信仰与传承以 world/factions.toml 为准。
 # 依据：.audit/audit_report_world.md 第1节，design/08、09、11、13；本文不增加具名人物、封印物或固定总部。
-# 配方 knowledge 的“已知”表示找到渠道；现有目录按组织兑换交付。缺少目录的序列九渠道补为危险委托的实物报酬。
-# 实物报酬先结算本次危险委托贡献30，再即时扣配方贡献10或主材贡献30，避免先消费过往贡献造成不足额兑付。
-# 序列九主材差额12480便士，等于当前黑市价62400的20%；不发放旧共享辅材，也不抄写范围外配方中的用量。
+# 主角已是非凡者；核验只授予成员身份、信任与贡献，实际传承仍按当前途径、序列及组织目录申请。
+# 补给按本途径当前序列九、八、七分支提供下一序列的残缺认知；更高序列及异途径可结算贡献，邪派另设放弃报酬的救援。
+# 本批不发放序列九配方或主材，不提前许诺未知高阶库存；导师护持与安全仪式场所凭据有效三十日。
 # 履职凭据与 configs/default.toml 的 duty_credential_format 及 world/factions.toml 的 rank_titles 一致。
 # 入会后的身份、正式晋升、资源兑换与退出分别使用现有组织操作；departure 是退出操作之后的善后，非退出效果。
-# 背叛使用既有敌对旗标关闭本文件的合作事件；受追索者可交涉、负伤脱身或冒致命风险反击。
+# 背叛沿用敌对旗标关闭合作；追索按组织性质处理，邪派的当晚围捕被打断不等于解除敌对。
 # 原著未载：各一般人物的个案、临时住处、考验形式和具体内部任命；这里描述当次行动，不设固定编制或专属物品。
 # 原著未载：各势力完整高阶库存；本文件提供行动和实际目录入口，不承诺空缺库存。
 # 时代依据：神战及战神陨落见第一部第1268—1269章；年表索引 https://lordofthemysteries.fandom.com/wiki/Timeline 记1351年秋。
@@ -17,79 +17,78 @@
 # 愚人节按已确认聚会日期1357-04-01开放，洛基创建与天尊信仰依世界审核索引；外部接触不发放研究会或派系成员身份。
 # 原著未载：塔罗会任意玩家的入会资格；移除旧纸角伏笔，不改变塔罗会的原著席位和聚会。
 
+# 依据：要素黎明的传承、立场与活动范围见 world/factions.toml、design/09；异常个案为匿名情境。
 [[events]]
 id = "evt-factions-element-dawn-intro"
 title = "来自翡翠城的航信"
-text = "因蒂斯的一名秘密成员请你辨认一批从北海流来的抄本。他提起伯纳黛特建立的要素黎明，以及远在拉夏岛翡翠城的总部，窗外有人开始盯梢。"
+text = "来自翡翠城的航信准确描出你隔离受染抄本的手法，信纸没有抄下任何咒文。要素黎明的接头人在窗边等你，桌上放着两只空封套。对方想确认你已有的非凡本领能否用于截断传播，并查清你是否替苦修会收书。"
 category = "关系"
 locations = ["rasha-emerald-city", "trier"]
-condition = { "none_of" = [{ "faction" = "faction-element-dawn", "faction_rank_min" = 1 }, { "faction" = "faction-moses", "faction_rank_min" = 1 }], "flags_none" = ["势务：element-dawn：敌对", "势务：element-dawn：已引荐"] }
+condition = { "none_of" = [{ "faction" = "faction-element-dawn", "faction_rank_min" = 1 }, { "faction" = "faction-moses", "faction_rank_min" = 1 }], "flags_none" = ["势务：element-dawn：敌对", "势务：element-dawn：已引荐", "势务：element-dawn：已核验", "势务：element-dawn：拒绝接洽", "势务：element-dawn：终止核验"], "faction" = "faction-element-dawn", "faction_trust_min" = 0 }
 weight = 18
 cooldown_days = 21
 max_times = 0
 
 [[events.choices]]
-text = "查清抄本中间人的行踪"
-facts = [{ "tags" = ["调查"], "cluster" = "查清抄本中间人的行踪", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你找到摩斯苦修会的转手痕迹，接头人愿意为你安排考验。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = 10 }, "contribution" = { "faction-element-dawn" = 10 }, "set_flags" = ["势务：element-dawn：已引荐"] }] }
+text = "按隐者经验说明灌输与抄写的边界"
+facts = [{ "tags" = ["验证", "保守秘密"], "cluster" = "来自翡翠城的航信", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "接头人让你直接参与原稿隔离的核验。你获得引荐，第一条约定是不得向未准备的人传授污染。", "effects" = [{ "contribution" = { "faction-element-dawn" = 10 }, "faction_trust" = { "faction-element-dawn" = 10 }, "set_flags" = ["势务：element-dawn：已引荐"], "credentials" = ["引荐：element-dawn"] }] }
+requires = { "pathways" = ["hermit"] }
 check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
-failure = { "text" = "盯梢者在街角袭击你，带血的纸被风卷走。", "effects" = [{ "stats" = { "生命" = -4 }, "heat" = 8 }] }
-risk = "窗外盯梢的人已经换了两次位置"
+failure = { "text" = "你讲到边界时顺口带出半句咒文，空封套自己鼓了起来。接头人用手掌压住它，让你改日再来。", "effects" = [{ "stats" = { "失控负荷" = 6, "疲劳" = 4 } }] }
 
 [[events.choices]]
-text = "付出安全住处的费用，护送接头人脱身"
-facts = [{ "tags" = ["协商"], "cluster" = "付出安全住处的费用，护送接头人脱身", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "cash" = 120 }
-success = { "text" = "你们甩开尾巴，他留下了下一次会面的安排。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = 10 }, "contribution" = { "faction-element-dawn" = 10 }, "set_flags" = ["势务：element-dawn：已引荐"] }] }
+text = "作为异途径同行提出外围撤离方案"
+facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "来自翡翠城的航信", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "对方将藏书信息遮住，只给出接人的时间。你被引荐为协作者，须先证明能守住撤离线路。", "effects" = [{ "contribution" = { "faction-element-dawn" = 5 }, "faction_trust" = { "faction-element-dawn" = 10 }, "set_flags" = ["势务：element-dawn：已引荐"], "credentials" = ["引荐：element-dawn"] }] }
+requires = { "none_of" = [{ "pathways" = ["hermit"] }] }
 check = { "main" = "意志", "sub" = "交涉", "difficulty" = 45 }
-failure = { "text" = "一段抄文在脑里突然展开，你在陌生声音中度过惊惧的一夜。", "effects" = [{ "stats" = { "失控负荷" = 6 }, "pollution" = { "隐匿贤者" = 2 }, "heat" = 6 }] }
-risk = "那批抄本只翻开一角，你就听见了低语"
+failure = { "text" = "接头人问到苦修会在码头的眼线，你的方案正好从那里经过。对方合上封套，说等你换条路再谈。", "effects" = [{ "stats" = { "失控负荷" = 3, "疲劳" = 4 } }] }
 
 [[events.choices]]
-text = "停止追查抄本，避开接头街口"
-facts = [{ "tags" = ["保守秘密"], "cluster" = "停止追查抄本，避开接头街口", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你放下这条通向神秘学的线索，花了一夜摆脱被窥视的感觉。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-element-dawn" = -2 } }] }
-risk = ""
+text = "退还航信，不参与此次回收队核验"
+facts = [{ "tags" = ["保守秘密", "克制欲望"], "cluster" = "来自翡翠城的航信", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你将航信封口，不提供接人的时间或自身能力细节。接头人收起空封套，要素黎明终止此次引荐。", "effects" = [{ "set_flags" = ["势务：element-dawn：拒绝接洽"] }] }
 
+# 依据：要素黎明的传承、立场与活动范围见 world/factions.toml、design/09；异常个案为匿名情境。
 [[events]]
 id = "evt-factions-element-dawn-verify"
 title = "两派之间的抄本"
-text = "摩斯苦修会的人正在逼一位抄写员交出藏书。要素黎明的接头人请你把他接出来，远处的呼喊里夹着令人头痛的句子。"
+text = "抄写员背着书箱站在两派之间，苦修会的呼喊每重复一次，箱带便勒紧一分。要素黎明要求接走人，同时封住仍在增生的抄页。你已说明途径，对方依此把原稿辨读或外围接应交给你，绝不允许用另一名读者替换受害者。"
 category = "关系"
 locations = ["rasha-emerald-city", "trier"]
-condition = { "flags_all" = ["势务：element-dawn：已引荐"], "flags_none" = ["势务：element-dawn：敌对"], "none_of" = [{ "faction" = "faction-element-dawn", "faction_rank_min" = 1 }, { "faction" = "faction-moses", "faction_rank_min" = 1 }] }
+condition = { "flags_all" = ["势务：element-dawn：已引荐"], "flags_none" = ["势务：element-dawn：敌对", "势务：element-dawn：已核验", "势务：element-dawn：拒绝接洽", "势务：element-dawn：终止核验"], "none_of" = [{ "faction" = "faction-element-dawn", "faction_rank_min" = 1 }, { "faction" = "faction-moses", "faction_rank_min" = 1 }], "faction" = "faction-element-dawn", "faction_trust_min" = 10 }
 weight = 18
 cooldown_days = 21
 max_times = 0
 
 [[events.choices]]
-text = "找到抄写员的后门，带人离开"
-facts = [{ "tags" = ["救援", "守护"], "cluster" = "找到抄写员的后门，带人离开", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "凭隐者知识分离灌输与书箱上的符记"
+facts = [{ "tags" = ["验证", "履约"], "cluster" = "两派之间的抄本", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你只标出传播媒介，没有朗读正文。书箱被隔离，抄写员得救，要素黎明为你办理入会。", "effects" = [{ "contribution" = { "faction-element-dawn" = 20 }, "faction_trust" = { "faction-element-dawn" = 20 }, "join_faction" = "faction-element-dawn", "set_flags" = ["势务：element-dawn：已核验"], "clear_flags" = ["势务：element-dawn：离开善后"] }] }
+requires = { "pathways" = ["hermit"] }
 cost = { "spirituality" = 3 }
-success = { "text" = "你接出抄写员与书，要素黎明接受你的合作，开放窥秘人资料的渠道。", "effects" = [{ "join_faction" = "faction-element-dawn", "faction_trust" = { "faction-element-dawn" = 20 }, "contribution" = { "faction-element-dawn" = 10 }, "set_flags" = ["势务：element-dawn：已核验"], "knowledge" = { "hermit-9" = "已知" }, "clear_flags" = ["势务：element-dawn：离开善后"] }] }
-check = { "main" = "察觉", "sub" = "身手", "difficulty" = 45 }
-failure = { "text" = "抄写员误信对手，你在门内被袭击，脑海也塞满了杂音。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 5 }, "faction_trust" = { "faction-element-dawn" = -5 }, "clear_flags" = ["势务：element-dawn：已引荐"] }] }
-risk = "抄写员的屋里传出苦修会的人压低的命令"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 45 }
+failure = { "text" = "你分离符记时多看了正文一眼，苦修会的呼喊立刻有了回音。箱带勒紧，回收队只好先把抄写员拖走。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 8 } }] }
 
 [[events.choices]]
-text = "准备替身行李，引走追查者再接应"
-facts = [{ "tags" = ["谋划", "守护"], "cluster" = "准备替身行李，引走追查者再接应", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "cash" = 240 }
-success = { "text" = "你让苦修会追错方向，接头人认可你的应变，带你进入组织。", "effects" = [{ "join_faction" = "faction-element-dawn", "faction_trust" = { "faction-element-dawn" = 20 }, "contribution" = { "faction-element-dawn" = 10 }, "set_flags" = ["势务：element-dawn：已核验"], "knowledge" = { "hermit-9" = "已知" }, "clear_flags" = ["势务：element-dawn：离开善后"] }] }
-check = { "main" = "身手", "sub" = "意志", "difficulty" = 55 }
-failure = { "text" = "对手识破诱饵，刀伤与强行灌来的知识让你几乎倒下。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 3 }, "faction_trust" = { "faction-element-dawn" = -5 }, "clear_flags" = ["势务：element-dawn：已引荐"] }] }
-risk = "追查者里有人闭着眼也能辨认方向"
+text = "切断接应者的听觉暴露，带人撤离"
+facts = [{ "tags" = ["守护", "履约"], "cluster" = "两派之间的抄本", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你用事先约定的手势完成接应，给封装者留足时间。要素黎明接纳这位守住能力边界的同行。", "effects" = [{ "contribution" = { "faction-element-dawn" = 20 }, "faction_trust" = { "faction-element-dawn" = 20 }, "join_faction" = "faction-element-dawn", "set_flags" = ["势务：element-dawn：已核验"], "clear_flags" = ["势务：element-dawn：离开善后"] }] }
+requires = { "none_of" = [{ "pathways" = ["hermit"] }] }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 55 }
+failure = { "text" = "你的手势被苦修会呼喊打乱，抄写员再次攥紧箱带。回收队先撤回人手，要求重新核验接应步骤。", "effects" = [{ "stats" = { "失控负荷" = 8, "疲劳" = 6 } }] }
 
 [[events.choices]]
-text = "把抄写员的位置转交接头人，退出争夺"
-facts = [{ "tags" = ["克制欲望"], "cluster" = "把抄写员的位置转交接头人，退出争夺", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你失去亲自证明自己的机会，两派的争斗仍留在身后。", "effects" = [{ "clear_flags" = ["势务：element-dawn：已引荐"], "stats" = { "疲劳" = 6 } }] }
-risk = ""
+text = "交还接应时间表，停止回收队考察"
+facts = [{ "tags" = ["保守秘密", "克制欲望"], "cluster" = "两派之间的抄本", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你交还接应时间表，不再申请成为回收队成员。对方将抄写员的住址收起，另请同伴完成撤离。", "effects" = [{ "set_flags" = ["势务：element-dawn：终止核验"], "clear_flags" = ["势务：element-dawn：已引荐"] }] }
 
+# 依据：要素黎明的传承、立场与活动范围见 world/factions.toml、design/09；异常个案为匿名情境。
 [[events]]
 id = "evt-factions-element-dawn-commission-1"
 title = "走得不同的钟"
-text = "古物商的几座钟开始在不同时间报响，听过钟声的人却都在同一刻头痛。要素黎明怀疑是混入旧货的受染物，摩斯苦修会也来问价。"
+text = "古物商的钟各报不同的时刻，听众却在同一瞬间头痛。要素黎明让你阻止下一轮钟响，苦修会来客已经递上收购单。你发现每座钟摆下都压着同样的书页，钟面显示的不是当地时间，而是各位读者首次看见那一页的时刻。"
 category = "机遇"
 locations = ["rasha-emerald-city", "trier"]
 condition = { "faction" = "faction-element-dawn", "faction_rank_min" = 1, "flags_none" = ["势务：element-dawn：敌对"] }
@@ -98,35 +97,35 @@ cooldown_days = 10
 max_times = 0
 
 [[events.choices]]
-text = "分开钟与听众，追查共同经手人"
-facts = [{ "tags" = ["调查", "鉴定"], "cluster" = "分开钟与听众，追查共同经手人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "cash" = 24 }
-success = { "text" = "你找到混入钟壳的受染纸张，报时恢复，头痛者被接走照料。", "effects" = [{ "contribution" = { "faction-element-dawn" = 10 }, "faction_trust" = { "faction-element-dawn" = 5 }, "stats" = { "现金" = 240 } }] }
-check = { "main" = "察觉", "sub" = "学识", "difficulty" = 35 }
-failure = { "text" = "商人把你当抢货者，钟壳砸伤了你的手臂。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2 }, "faction_trust" = { "faction-element-dawn" = -5 } }] }
-risk = "古物商把钟护得很紧，眼神戒备"
+text = "蒙住钟面，拆下摆锤并核查购入记录"
+facts = [{ "tags" = ["调查", "守护"], "cluster" = "走得不同的钟", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你让店里不再有人对照时刻，暂停了头痛发作。书页单独封存，收购者的来历还需要追查。", "effects" = [{ "contribution" = { "faction-element-dawn" = 20 }, "faction_trust" = { "faction-element-dawn" = 3 }, "stats" = { "疲劳" = 6 } }] }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 40 }
+failure = { "text" = "未拆的一座钟替其余钟报时，头痛骤然加重。你撞伤额角后封住店门，仍有一份书页下落不明。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = -3 }, "stats" = { "生命" = -6, "失控负荷" = 6 } }] }
 
 [[events.choices]]
-text = "守在钟前听完异响，辨出污染源头"
-facts = [{ "tags" = ["窥秘", "研究"], "cluster" = "守在钟前听完异响，辨出污染源头", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "按各钟节律的微差锁定最先触发者"
+facts = [{ "tags" = ["观察", "验证"], "cluster" = "走得不同的钟", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你记下每次振动先后，停住作为起点的钟摆。其余钟恢复正常，所有接触者得到安全转移。", "effects" = [{ "contribution" = { "faction-element-dawn" = 36 }, "faction_trust" = { "faction-element-dawn" = 4 }, "stats" = { "失控负荷" = 2 }, "clues" = ["走得不同的钟：你记下每次振动先后，停住作为起点的钟摆。其余钟恢复正常，所有接触者得到安全转移。"] }] }
+requires = { "abilities_any" = ["精密身心"] }
 cost = { "spirituality" = 3 }
-success = { "text" = "异响与旧抄文的节奏对应，你在苦修会取货前带走了来源。", "effects" = [{ "contribution" = { "faction-element-dawn" = 30 }, "faction_trust" = { "faction-element-dawn" = 10 }, "stats" = { "现金" = 720 } }] }
-check = { "main" = "意志", "sub" = "学识", "difficulty" = 50 }
-failure = { "text" = "报时在脑中失去间隔，杂乱知识让你倒在钟锤下面。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-element-dawn" = -5 }, "pollution" = { "知识残留" = 3 } }] }
-risk = "钟声一响，你的太阳穴就跟着抽痛"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 50 }
+failure = { "text" = "你数清的节律被下一轮钟响整个打乱，头痛从耳后炸开。你停错了钟摆，起点那座仍在店深处走着。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = -3 }, "stats" = { "生命" = -6, "失控负荷" = 6 } }] }
 
 [[events.choices]]
-text = "卖掉受染钟，向两派各收一份消息钱"
-facts = [{ "tags" = ["欺骗", "揭露"], "cluster" = "卖掉受染钟，向两派各收一份消息钱", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你收到了两笔报酬，苦修会和要素黎明随后都追到了古物商。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = -10 }, "stats" = { "现金" = 480, "失控负荷" = 6, "沉溺" = 4, "人性" = -2 }, "heat" = 10 }] }
-check = { "main" = "交涉", "sub" = "身手", "difficulty" = 30 }
-failure = { "text" = "买家将你的双重交易说破，争夺中你受伤，秘密也暴露了。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2, "沉溺" = 5 }, "faction_trust" = { "faction-element-dawn" = -5 }, "heat" = 15 }] }
-risk = "两派的人都在打听这批钟的下落"
+text = "拆开报时联动，保留受染书页的原位"
+facts = [{ "tags" = ["制作", "研究"], "cluster" = "走得不同的钟", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你确认声音靠纸页而非齿轮串联，逐一隔离共振处。完整装配记录保住，调查者可追溯受染过程。", "effects" = [{ "contribution" = { "faction-element-dawn" = 42 }, "faction_trust" = { "faction-element-dawn" = 5 }, "clues" = ["走得不同的钟：你确认声音靠纸页而非齿轮串联，逐一隔离共振处。完整装配记录保住，调查者可追溯受染过程。"], "heat" = 3 }] }
+requires = { "abilities_any" = ["神秘学与机械知识"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "身手", "difficulty" = 50 }
+failure = { "text" = "联动拆到一半，压在摆下的书页滑了出来，你瞥见了上面的字。所有钟同时报出你首次看见它的时刻。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = -3 }, "stats" = { "失控负荷" = 8 }, "pollution" = { "隐匿贤者灌输" = 1 } }] }
 
+# 依据：要素黎明的传承、立场与活动范围见 world/factions.toml、design/09；异常个案为匿名情境。
 [[events]]
 id = "evt-factions-element-dawn-commission-2"
 title = "被刮去的咒文"
-text = "一页咒文被反复刮改，抄写员说自己每次写完都会忘记原样。要素黎明要你追查侵扰，旁边的苦修会来客却许诺替他补全知识。"
+text = "抄写员每次刮去咒文，桌上的旧墨瓶就少一滴，自己却忘掉刚删去的内容。苦修会来客许诺补全知识，要素黎明要求先保存可验证的底稿。你不能让对方再试写一次；那块刮薄的纸已经透出另一只正在写字的手。"
 category = "机遇"
 locations = ["rasha-emerald-city", "trier"]
 condition = { "faction" = "faction-element-dawn", "faction_rank_min" = 1, "flags_none" = ["势务：element-dawn：敌对"] }
@@ -135,35 +134,40 @@ cooldown_days = 21
 max_times = 0
 
 [[events.choices]]
-text = "比对旧拓本，把抄写员带离诱导者"
-facts = [{ "tags" = ["鉴定", "守护"], "cluster" = "比对旧拓本，把抄写员带离诱导者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "cash" = 48 }
-success = { "text" = "你辨出后来混入的句子，抄写员终于能记住自己写过什么。", "effects" = [{ "contribution" = { "faction-element-dawn" = 30 }, "faction_trust" = { "faction-element-dawn" = 5 }, "stats" = { "现金" = 720 } }] }
-check = { "main" = "察觉", "sub" = "学识", "difficulty" = 45 }
-failure = { "text" = "来客突然袭击，你带着划伤才把抄写员推出屋外。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-element-dawn" = -5 } }] }
-risk = "苦修会来客的袖口里藏着细长的东西"
+text = "封住墨瓶与刮刀，核对已留下的底稿"
+facts = [{ "tags" = ["调查", "守护"], "cluster" = "被刮去的咒文", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你用不同时间的副本界定缺失部分，禁止继续试写。抄写员停止遗忘，墨瓶的来源尚未查明。", "effects" = [{ "contribution" = { "faction-element-dawn" = 28 }, "faction_trust" = { "faction-element-dawn" = 4 }, "stats" = { "疲劳" = 8 } }] }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+failure = { "text" = "一滴墨从瓶口落到副本，底稿也开始空白。你抢下尚存页角，耳边多出一段无法辨认的解释。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = -3 }, "stats" = { "生命" = -8, "失控负荷" = 7 } }] }
 
 [[events.choices]]
-text = "直读刮痕下的原句，寻找施术痕迹"
-facts = [{ "tags" = ["窥秘", "解密"], "cluster" = "直读刮痕下的原句，寻找施术痕迹", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "spirituality" = 6 }
-success = { "text" = "原句暴露了污染的传递方式，组织抢在下一轮灌输前转移了人。", "effects" = [{ "contribution" = { "faction-element-dawn" = 30 }, "faction_trust" = { "faction-element-dawn" = 10 }, "stats" = { "现金" = 1440, "灵性" = -6 } }] }
-check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
-failure = { "text" = "刮痕像裂口一样向脑海展开，你捂着流血的鼻子仍看见字迹。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-element-dawn" = -5 }, "pollution" = { "隐匿贤者" = 3 } }] }
-risk = "刮痕下的原句像裂缝一样在纸上蔓延"
+text = "唤回自己刚才读过的字序，重建安全索引"
+facts = [{ "tags" = ["记录", "验证"], "cluster" = "被刮去的咒文", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你只复述页码与删改位置，避免重现危险咒文。失去的比对关系恢复，抄写员不必再作试验。", "effects" = [{ "contribution" = { "faction-element-dawn" = 40 }, "faction_trust" = { "faction-element-dawn" = 5 }, "stats" = { "失控负荷" = 2 }, "clues" = ["被刮去的咒文：你只复述页码与删改位置，避免重现危险咒文。失去的比对关系恢复，抄写员不必再作试验。"] }] }
+requires = { "abilities_any" = ["记忆唤醒"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 60 }
+failure = { "text" = "你唤回的字序里混进一句咒文，念到一半才发觉。墨瓶又少一滴，你忘了自己为什么坐在这张桌前。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = -3 }, "stats" = { "失控负荷" = 10, "疲劳" = 4 } }] }
 
 [[events.choices]]
-text = "假称已解除侵扰，收钱把抄写员交给来客"
-facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "假称已解除侵扰，收钱把抄写员交给来客", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "来客付钱带走了人，你的任务很快有了漂亮却虚假的结局。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = -10 }, "stats" = { "现金" = 1440, "失控负荷" = 7, "沉溺" = 5, "人性" = -2 }, "heat" = 12 }] }
-check = { "main" = "交涉", "sub" = "身手", "difficulty" = 40 }
-failure = { "text" = "抄写员挣扎时高声叫出交易，你在两边的愤怒中负伤。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4, "沉溺" = 5 }, "faction_trust" = { "faction-element-dawn" = -5 }, "heat" = 18 }] }
-risk = "抄写员看你的眼神充满信任"
+text = "读出抄写员动笔前受到的重复指令"
+facts = [{ "tags" = ["观察", "安抚"], "cluster" = "被刮去的咒文", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你发现手并非随遗忘而写，而是听从墨瓶诱导。对方获得明确的停手信号，苦修会来客失去了借口。", "effects" = [{ "contribution" = { "faction-element-dawn" = 48 }, "faction_trust" = { "faction-element-dawn" = 6 }, "stats" = { "疲劳" = 2 }, "heat" = 2, "clues" = ["被刮去的咒文：你发现手并非随遗忘而写，而是听从墨瓶诱导。对方获得明确的停手信号，苦修会来客失去了借口。"] }] }
+requires = { "abilities_any" = ["读取表层念头"] }
+cost = { "spirituality" = 7 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+failure = { "text" = "抄写员脑中只有那只透出纸面的手，它也看见了你。你缩回心神时右手已握住刮刀，在桌面刻下半个字。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = -3 }, "stats" = { "生命" = -6, "失控负荷" = 9 } }] }
 
+[[events.choices]]
+text = "拒绝补全文字，护送抄写员离开两派"
+facts = [{ "tags" = ["守护", "克制欲望"], "cluster" = "被刮去的咒文", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把原稿留给封装者，先让抄写员远离墨瓶。资料暂时残缺，没人再拿记忆充当修补的代价。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = -2 }, "stats" = { "人性" = 2 }, "heat" = -2 }] }
+
+# 依据：要素黎明的传承、立场与活动范围见 world/factions.toml、design/09；异常个案为匿名情境。
 [[events]]
 id = "evt-factions-element-dawn-commission-3"
 title = "无记号的门"
-text = "回收受染藏书时，队伍在地下发现一扇没有标记的门。失踪同伴的声音从里面传来，原定出口却被摩斯苦修会的人占住。"
+text = "地下无记号的门后传出失踪同伴的声音，门缝吹出的灰尘却全落向上方。原定出口已被苦修会占住，回收队在墙上留下的箭头每隔几息便反向。你要判断同伴究竟被困在哪一侧，不能让整队循着熟悉的呼唤走进重叠的房间。"
 category = "危险"
 locations = ["rasha-emerald-city", "trier"]
 condition = { "faction" = "faction-element-dawn", "faction_rank_min" = 1, "flags_none" = ["势务：element-dawn：敌对"] }
@@ -172,35 +176,35 @@ cooldown_days = 35
 max_times = 0
 
 [[events.choices]]
-text = "组织突破出口，带已救出的人撤走"
-facts = [{ "tags" = ["指挥", "守护"], "cluster" = "组织突破出口，带已救出的人撤走", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "cash" = 72 }
-success = { "text" = "你打开出口，伤员和已回收的藏书安全撤出，门内的声音交给下一队追查。", "effects" = [{ "contribution" = { "faction-element-dawn" = 30 }, "faction_trust" = { "faction-element-dawn" = 5 }, "stats" = { "现金" = 1200 } }] }
-check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
-failure = { "text" = "出口的伏兵发动袭击，你带着伤者退回楼梯，失去更多藏书。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-element-dawn" = -5 } }] }
-risk = "出口方向传来不止一个人的脚步声"
+text = "用长绳固定退路，只探查门外一段空间"
+facts = [{ "tags" = ["调查", "守护"], "cluster" = "无记号的门", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你以绳长确认走廊多出一截，撤回未进入者。失踪同伴仍待营救，队伍保住了可返回的入口。", "effects" = [{ "contribution" = { "faction-element-dawn" = 22 }, "faction_trust" = { "faction-element-dawn" = 3 }, "stats" = { "疲劳" = 12 } }] }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+failure = { "text" = "绳端绕回自己脚下，走廊的上下翻转。你跌撞退回，留下的箭头已无法作为指引。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = -3 }, "stats" = { "生命" = -10, "失控负荷" = 8 } }] }
 
 [[events.choices]]
-text = "推开无记号的门，寻找失踪同伴"
-facts = [{ "tags" = ["探索", "救援"], "cluster" = "推开无记号的门，寻找失踪同伴", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "spirituality" = 9 }
-success = { "text" = "你辨出声音来自被困者，带他穿过废弃储藏室找到另一条路。", "effects" = [{ "contribution" = { "faction-element-dawn" = 30 }, "faction_trust" = { "faction-element-dawn" = 10 }, "stats" = { "现金" = 2400, "灵性" = -9 } }] }
+text = "绕开异常门扉，从相邻薄墙探入房间"
+facts = [{ "tags" = ["探索", "救援"], "cluster" = "无记号的门", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你只穿过可确认的墙面，找到被隔在近侧的同伴。回收队沿原绳撤走，没有进入声音更响的深处。", "effects" = [{ "contribution" = { "faction-element-dawn" = 50 }, "faction_trust" = { "faction-element-dawn" = 6 }, "stats" = { "疲劳" = 4 }, "heat" = 2, "clues" = ["无记号的门：你只穿过可确认的墙面，找到被隔在近侧的同伴。回收队沿原绳撤走，没有进入声音更响的深处。"] }] }
+requires = { "abilities_any" = ["携人开门"] }
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 75 }
+failure = { "text" = "薄墙另一侧仍是那扇无记号的门，只是从里面看。你拽着同伴的声音退回，带出来的只有一只空袖子。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = -3 }, "stats" = { "生命" = -12, "失控负荷" = 10 } }] }
+
+[[events.choices]]
+text = "询问门边残魂曾看见谁经过"
+facts = [{ "tags" = ["安魂", "调查"], "cluster" = "无记号的门", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "残魂认出敲门声属于早已死亡的搬运者，指出活人退向另一侧。你得到真实方向，代价是听见残魂最后的窒息。", "effects" = [{ "contribution" = { "faction-element-dawn" = 36 }, "faction_trust" = { "faction-element-dawn" = 4 }, "stats" = { "失控负荷" = 6 }, "pollution" = { "受染仪轨残留" = 2 }, "clues" = ["无记号的门：残魂认出敲门声属于早已死亡的搬运者，指出活人退向另一侧。你得到真实方向，代价是听见残魂最后的窒息。"] }] }
+requires = { "abilities_any" = ["亡者通灵"] }
+cost = { "spirituality" = 7 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 75 }
-failure = { "text" = "声音变成满耳知识，同伴也在发狂，你拖着重伤逃出门外。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 12 }, "faction_trust" = { "faction-element-dawn" = -5 }, "pollution" = { "禁文侵扰" = 3 } }] }
-risk = "门后那个声音偶尔会念出不属于同伴的词句"
+failure = { "text" = "残魂答话时用的是失踪同伴的嗓音，你跟着它走进了重叠的房间。灰尘落向头顶，你摸墙爬了很久才出来。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = -3 }, "stats" = { "生命" = -10, "失控负荷" = 10 }, "pollution" = { "受染仪轨残留" = 2 } }] }
 
-[[events.choices]]
-text = "用同伴位置换通行，再把回收款据为己有"
-facts = [{ "tags" = ["揭露", "违约"], "cluster" = "用同伴位置换通行，再把回收款据为己有", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "苦修会放你带钱离开，留下的人再也没有赶到接应处。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = -10 }, "stats" = { "现金" = 2400, "失控负荷" = 8, "沉溺" = 6, "人性" = -2 }, "heat" = 14 }] }
-check = { "main" = "交涉", "sub" = "身手", "difficulty" = 55 }
-failure = { "text" = "苦修会反悔抢夺藏书，你被夹在争斗中，泄密证据也落入组织手里。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6, "沉溺" = 5 }, "faction_trust" = { "faction-element-dawn" = -5 }, "heat" = 21 }] }
-risk = "苦修会的人答应得太爽快了"
-
+# 依据：要素黎明的传承、立场与活动范围见 world/factions.toml、design/09；异常个案为匿名情境。
 [[events]]
 id = "evt-factions-element-dawn-commission-4"
 title = "抢在苦修会之前"
-text = "两派同时追索一批受染抄本。要素黎明请你带队截住运输者，抄本已让沿路读者发狂，下一站是一处拥挤的读书会。"
+text = "运往读书会的不是一本原稿，而是数十份已经拆开的校样。沿路读者念出不同半句，拼在一起才会引发完整灌输。要素黎明请你赶在苦修会之前截断传播；抢走马车只能夺回一部分纸，真正的危险正在不同房间里逐段凑齐。"
 category = "危险"
 locations = ["rasha-emerald-city", "trier"]
 condition = { "faction" = "faction-element-dawn", "faction_rank_min" = 1, "flags_none" = ["势务：element-dawn：敌对"] }
@@ -209,36 +213,40 @@ cooldown_days = 60
 max_times = 0
 
 [[events.choices]]
-text = "堵住运送路线，救走读过抄本的人"
-facts = [{ "tags" = ["指挥", "救援"], "cluster" = "堵住运送路线，救走读过抄本的人", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
-cost = { "cash" = 96 }
-requires = { "sequence_at_most" = 6 }
-success = { "text" = "你们抢在读书会开场前截住抄本，也阻止苦修会带走发作者。", "effects" = [{ "contribution" = { "faction-element-dawn" = 100 }, "faction_trust" = { "faction-element-dawn" = 5 }, "stats" = { "现金" = 3600 } }] }
-check = { "main" = "察觉", "sub" = "学识", "difficulty" = 75 }
-failure = { "text" = "运输者换路，疯狂在读书会扩散，你在救人时受了伤。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-element-dawn" = -5 } }] }
-risk = "沿路已有读者在街边自言自语"
+text = "按投递清单逐处停课，收回已拆校样"
+facts = [{ "tags" = ["调查", "守护"], "cluster" = "抢在苦修会之前", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你让读书会停止拼读，回收大半校样。漏出的页角仍需追索，第一批读者已脱离灌输。", "effects" = [{ "contribution" = { "faction-element-dawn" = 60 }, "faction_trust" = { "faction-element-dawn" = 8 }, "stats" = { "疲劳" = 14 } }] }
+check = { "main" = "学识", "sub" = "身手", "difficulty" = 75 }
+failure = { "text" = "一处会面提早开场，半句经听众补齐。你赶到时遭到同步诵读的冲击，清单也被人取走。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = -3 }, "stats" = { "生命" = -12, "失控负荷" = 9 } }] }
 
 [[events.choices]]
-text = "迎击苦修会护送者，夺下污染原稿"
-facts = [{ "tags" = ["狩猎", "守护"], "cluster" = "迎击苦修会护送者，夺下污染原稿", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
-cost = { "spirituality" = 12 }
-success = { "text" = "你拖住对方，队友抢出原稿，这次交锋使要素黎明更倚重你。", "effects" = [{ "contribution" = { "faction-element-dawn" = 100 }, "faction_trust" = { "faction-element-dawn" = 10 }, "stats" = { "现金" = 7200, "灵性" = -12 } }] }
-check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
-failure = { "text" = "护送者以知识灌输压来，你带着撕裂般的头痛和伤口败退。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 16 }, "faction_trust" = { "faction-element-dawn" = -5 }, "pollution" = { "隐匿贤者" = 3 } }] }
-risk = "护送者都闭着眼睛，却走得比谁都稳"
+text = "用镜面逐点告警，约定只报页码不读正文"
+facts = [{ "tags" = ["记录", "守护"], "cluster" = "抢在苦修会之前", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你同时通知数处接应者，阻止半句被拼在一起。读书会全部疏散，但对手沿镜面察觉了告警网络。", "effects" = [{ "contribution" = { "faction-element-dawn" = 100 }, "faction_trust" = { "faction-element-dawn" = 12 }, "clues" = ["抢在苦修会之前：你同时通知数处接应者，阻止半句被拼在一起。读书会全部疏散，但对手沿镜面察觉了告警网络。"], "heat" = 2 }] }
+requires = { "abilities_any" = ["魔镜传讯"] }
+cost = { "spirituality" = 7 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 90 }
+failure = { "text" = "一面镜子里先出现的是读者念出的半句，你的告警把它传到了下一处。两个房间凑齐整句，你在镜前呛出血来。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = -5 }, "stats" = { "生命" = -12, "失控负荷" = 10 }, "heat" = 3 }] }
 
 [[events.choices]]
-text = "与苦修会私下分赃，谎报抄本已销毁"
-facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "与苦修会私下分赃，谎报抄本已销毁", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
-success = { "text" = "原稿换来巨款，组织接到的却是一堆空白纸灰。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = -10 }, "stats" = { "现金" = 7200, "失控负荷" = 9, "沉溺" = 7, "人性" = -2 }, "heat" = 16 }] }
-check = { "main" = "交涉", "sub" = "身手", "difficulty" = 70 }
-failure = { "text" = "苦修会留下交易证据，发作者又供出你的放行，你在追查中负伤。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8, "沉溺" = 5 }, "faction_trust" = { "faction-element-dawn" = -5 }, "heat" = 24 }] }
-risk = "发作的读者都记得是谁放了运输者过去"
+text = "稳定已受灌输的读者，截断补句冲动"
+facts = [{ "tags" = ["治疗", "安抚"], "cluster" = "抢在苦修会之前", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你让读者分别确认自己的意愿，不再替陌生句子寻找结尾。纸张未能全部收回，人的意识却得以保全。", "effects" = [{ "contribution" = { "faction-element-dawn" = 80 }, "faction_trust" = { "faction-element-dawn" = 10 }, "stats" = { "疲劳" = 4 }, "heat" = 2, "clues" = ["抢在苦修会之前：你让读者分别确认自己的意愿，不再替陌生句子寻找结尾。纸张未能全部收回，人的意识却得以保全。"] }] }
+requires = { "abilities_any" = ["心理诊疗"] }
+cost = { "spirituality" = 10 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 90 }
+failure = { "text" = "读者的补句冲动顺着你的安抚反流过来，你替他们说出了结尾。屋里安静了，灌输却落在你的脑中。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = -3 }, "stats" = { "失控负荷" = 14, "疲劳" = 6 }, "pollution" = { "隐匿贤者灌输" = 2 } }] }
 
+[[events.choices]]
+text = "先开放撤离路线，不扣押不愿交稿的读者"
+facts = [{ "tags" = ["救援", "协商"], "cluster" = "抢在苦修会之前", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你放弃追逐马车，带走被两派堵住的人。部分校样落入苦修会，读书会没有成为争夺的战场。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = -2 }, "stats" = { "人性" = 2 }, "heat" = -2 }] }
+
+# 依据：要素黎明的传承、立场与活动范围见 world/factions.toml、design/09；异常个案为匿名情境。
 [[events]]
 id = "evt-factions-element-dawn-duty"
 title = "黎明前的截击"
-text = "要素黎明要你承担截查受染知识与对抗摩斯苦修会的行动。来自翡翠城的经手人也带来隐者途径的兑换目录。"
+text = "回收队把受染书目与撤离名单放在两张桌上，要求候选者先区分物件和人的去向。街区接应、地区回收、跨海截查分别等待能够承担的成员。来自翡翠城的经手者另收晋升申请，先核对途径和消化，再谈现有目录中的资源。"
 category = "关系"
 locations = ["rasha-emerald-city", "trier"]
 condition = { "faction" = "faction-element-dawn", "faction_rank_min" = 1, "flags_none" = ["势务：element-dawn：敌对"] }
@@ -247,45 +255,46 @@ cooldown_days = 14
 max_times = 0
 
 [[events.choices]]
-text = "带同伴救出被苦修会控制的抄写员"
-facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "带同伴救出被苦修会控制的抄写员", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
+text = "接管街区接应，分开藏书与读者的路线"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "黎明前的截击", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
 cost = { "spirituality" = 6 }
 requires = { "faction" = "faction-element-dawn", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_none" = ["势务：element-dawn：履职2"] }
-success = { "text" = "你让抄写员和书页一起脱身，组织认可你主持小队行动。", "effects" = [{ "contribution" = { "faction-element-dawn" = 30 }, "faction_trust" = { "faction-element-dawn" = 10 }, "stats" = { "现金" = 1200 }, "credentials" = ["履职：element-dawn：关系等级二"], "set_flags" = ["势务：element-dawn：履职2"] }] }
+success = { "text" = "你让读者先撤、书箱后走，苦修会没能沿书追到人。回收队为你的独立指挥签发履职凭据。", "effects" = [{ "contribution" = { "faction-element-dawn" = 30 }, "faction_trust" = { "faction-element-dawn" = 10 }, "stats" = {  }, "credentials" = ["履职：element-dawn：关系等级二"], "set_flags" = ["势务：element-dawn：履职2"] }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
-failure = { "text" = "苦修会抢先反击，你受伤倒下，抄写员再被拖回。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-element-dawn" = -5 } }] }
-risk = "关押抄写员的屋子周围总有人闭眼静坐"
+failure = { "text" = "接应车把藏书与读者安排在一起，苦修会沿箱子追到人。你受伤拆散队伍，履职没有通过核验。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-element-dawn" = -5 } }] }
+risk = "接应车把藏书与读者安排在一起，苦修会沿箱子追到人"
 
 [[events.choices]]
-text = "以圣者身份主持地区禁文回收与两派交锋"
-facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以圣者身份主持地区禁文回收与两派交锋", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+text = "以圣者位格截断地区抄本的传播"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "黎明前的截击", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
 cost = { "spirituality" = 15 }
 requires = { "faction" = "faction-element-dawn", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_none" = ["势务：element-dawn：履职3"], "sequence_at_most" = 4 }
-success = { "text" = "你切断受染抄本的扩散，保住几队成员，要素黎明让你参与地区协调。", "effects" = [{ "contribution" = { "faction-element-dawn" = 100 }, "faction_trust" = { "faction-element-dawn" = 10 }, "stats" = { "现金" = 4800 }, "credentials" = ["履职：element-dawn：关系等级三"], "set_flags" = ["势务：element-dawn：履职3"] }] }
+success = { "text" = "地区读书会停止互传残句，受染本集中隔离。你完成地区职责，原件去向有据可查。", "effects" = [{ "contribution" = { "faction-element-dawn" = 100 }, "faction_trust" = { "faction-element-dawn" = 10 }, "stats" = {  }, "credentials" = ["履职：element-dawn：关系等级三"], "set_flags" = ["势务：element-dawn：履职3"] }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 85 }
-failure = { "text" = "对手把污染引向回收者，你的身体与精神一同受到重创。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 12 }, "faction_trust" = { "faction-element-dawn" = -5 } }] }
-risk = "苦修会最近在因蒂斯频繁调动人手"
+failure = { "text" = "地区回收漏了一处仍在拼读的书会，残句再次传播。你被灌输逼退，回收记录尚不能结清。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 12 }, "faction_trust" = { "faction-element-dawn" = -5 } }] }
+risk = "地区回收漏了一处仍在拼读的书会，残句再次传播"
 
 [[events.choices]]
-text = "以天使身份协调跨地区高危知识的争夺"
-facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以天使身份协调跨地区高危知识的争夺", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
+text = "以天使位格统筹跨海受染知识的回收"
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "黎明前的截击", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
 cost = { "spirituality" = 25 }
 requires = { "faction" = "faction-element-dawn", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_none" = ["势务：element-dawn：履职4"], "sequence_at_most" = 2 }
-success = { "text" = "你将各处行动连为有效接应，组织愿与你协商实际高位资源。", "effects" = [{ "contribution" = { "faction-element-dawn" = 300 }, "faction_trust" = { "faction-element-dawn" = 10 }, "stats" = { "现金" = 12000 }, "credentials" = ["履职：element-dawn：关系等级四"], "set_flags" = ["势务：element-dawn：履职4"] }] }
+success = { "text" = "各海路接应点不再共享危险正文，跨海传播被截断。海图上的红点一处处熄灭，经手者登记你的履职。", "effects" = [{ "contribution" = { "faction-element-dawn" = 300 }, "faction_trust" = { "faction-element-dawn" = 10 }, "stats" = {  }, "credentials" = ["履职：element-dawn：关系等级四"], "set_flags" = ["势务：element-dawn：履职4"] }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 105 }
-failure = { "text" = "高位敌手借知识发动反击，你带着碎裂记忆撤回，原定部署被打散。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 20 }, "faction_trust" = { "faction-element-dawn" = -5 } }] }
-risk = "高位存在的注视让几处行动同时出了岔子"
+failure = { "text" = "跨海告警中夹入危险正文，接应点反而成了传播点。你承受反噬撤出，战略职责需要重整。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 20 }, "faction_trust" = { "faction-element-dawn" = -5 } }] }
+risk = "跨海告警中夹入危险正文，接应点反而成了传播点"
 
 [[events.choices]]
-text = "向翡翠城来的经手人询问窥秘人资料与主材"
-facts = [{ "tags" = ["协商"], "cluster" = "向翡翠城来的经手人询问窥秘人资料与主材", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "经手人翻开窥秘人的资料，让你将所需主材写在旁边。另一位成员约你在封存室见面，商谈鉴定与更深层的学问。", "effects" = [{ "knowledge" = { "hermit-9" = "已知" }, "clues" = ["经手人翻开窥秘人的资料，让你将所需主材写在旁边。另一位成员约你在封存室见面，商谈鉴定与更深层的学问。"], "stats" = { "疲劳" = 3 } }] }
-risk = ""
+text = "请回收队导师审阅晋升所需的防护"
+facts = [{ "tags" = ["协商", "验证"], "cluster" = "黎明前的截击", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "导师核对你的途径与消化记录，答应近期陪同准备晋升。资料查阅仍按现有目录和贡献办理。", "effects" = [{ "credentials" = ["导师护持"], "credential_days" = 30, "stats" = { "疲劳" = 5 } }] }
+cost = { "spirituality" = 3 }
 
+# 依据：要素黎明的传承、立场与活动范围见 world/factions.toml、design/09；异常个案为匿名情境。
 [[events]]
 id = "evt-factions-element-dawn-betrayal"
 title = "阿瓦隆的邀价"
-text = "摩斯苦修会来客出百镑买要素黎明回收的原稿，还许诺更多知识。你刚救回的抄写员正靠着那些资料重新认识自己的经历。"
+text = "苦修会来客准确说出你遗失的一段研究记录，承诺补回那几页知识，只要给出要素黎明的原稿保管路线。桌边的水杯映出熟悉的字，却比记忆多了一句祷词。抄写员正在用原稿核对自己的经历，交出去也会把这个人重新送回争夺中。"
 category = "关系"
 locations = ["rasha-emerald-city", "trier"]
 condition = { "faction" = "faction-element-dawn", "faction_rank_min" = 1, "flags_none" = ["势务：element-dawn：敌对"], "faction_trust_min" = 20 }
@@ -294,31 +303,29 @@ cooldown_days = 90
 max_times = 0
 
 [[events.choices]]
-text = "卖出原稿的保管处"
-facts = [{ "tags" = ["揭露", "违约"], "cluster" = "卖出原稿的保管处", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "苦修会拿到地址，你拿到钱，要素黎明从失窃的时间找向你。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = -40, "faction-moses" = 10 }, "heat" = 30, "set_flags" = ["势务：element-dawn：敌对"], "stats" = { "现金" = 24000, "失控负荷" = 10, "沉溺" = 8, "人性" = -5 } }] }
-risk = "来客许诺的知识太多，抄写员还靠这些原稿找回自己"
+text = "交出保管路线，换回遗失研究的索引"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "阿瓦隆的邀价", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "来客留下能查找原记录的索引，额外祷词却跟着进入睡眠。要素黎明的回收队发现路线泄露，开始追索。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = -40 }, "set_flags" = ["势务：element-dawn：敌对"], "heat" = 12, "clues" = ["来客留下能查找原记录的索引，额外祷词却跟着进入睡眠。要素黎明的回收队发现路线泄露，开始追索。"], "stats" = { "沉溺" = 4, "人性" = -3 }, "pollution" = { "隐匿贤者灌输" = 4 } }] }
 
 [[events.choices]]
-text = "请同伴守在接头处，截住来客"
-facts = [{ "tags" = ["布置陷阱", "保守秘密"], "cluster" = "请同伴守在接头处，截住来客", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "苦修会的来客暴露了来路，原稿仍由要素黎明保管。", "effects" = [{ "contribution" = { "faction-element-dawn" = 30 }, "faction_trust" = { "faction-element-dawn" = 10 }, "stats" = { "现金" = 1200 } }] }
-check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 65 }
-failure = { "text" = "来客强行灌来知识，你在剧痛中流血倒下。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-element-dawn" = -5 }, "heat" = 15 }] }
-risk = "来客带着能强行灌输知识的同伴"
+text = "识别索引中夹入的灌输，封住来客的媒介"
+facts = [{ "tags" = ["调查", "保守秘密"], "cluster" = "阿瓦隆的邀价", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你避开多出的祷词，将水杯映像与来客路线分别留存。原稿及时转移，要素黎明掌握新的传播证据。", "effects" = [{ "contribution" = { "faction-element-dawn" = 30 }, "faction_trust" = { "faction-element-dawn" = 8 }, "heat" = 2, "clues" = ["你避开多出的祷词，将水杯映像与来客路线分别留存。原稿及时转移，要素黎明掌握新的传播证据。"] }] }
+requires = { "abilities_any" = ["危险用法识别"] }
+cost = { "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 65 }
+failure = { "text" = "你认出了夹入的祷词，却已默念过一遍。来客微笑着收起水杯离开，那句祷词当夜进了你的梦。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = -5 }, "stats" = { "生命" = -10, "失控负荷" = 10 }, "pollution" = { "隐匿贤者灌输" = 2 }, "heat" = 10 }] }
 
 [[events.choices]]
-text = "卖一批无关旧稿，骗取订金"
-facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "卖一批无关旧稿，骗取订金", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "苦修会抱着旧纸回去，你得了钱，也给自己留下迟早要面对的对手。", "effects" = [{ "stats" = { "现金" = 7200, "失控负荷" = 5 }, "heat" = 10 }] }
-check = { "main" = "交涉", "sub" = "学识", "difficulty" = 70 }
-failure = { "text" = "对方一眼识破旧稿，将你的私下交易散布给两派。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = -40, "faction-moses" = -20 }, "heat" = 30, "set_flags" = ["势务：element-dawn：敌对"], "stats" = { "生命" = -20, "失控负荷" = 10 } }] }
-risk = "来客身边有一位苦修会的鉴定者"
+text = "不接补全知识的条件，先护送抄写员转移"
+facts = [{ "tags" = ["克制欲望", "保守秘密"], "cluster" = "阿瓦隆的邀价", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你把尚缺的研究继续留作缺项，保住抄写员的自主。对方收回水杯，未能换走任何保管地点。", "effects" = [{ "contribution" = { "faction-element-dawn" = 5 }, "faction_trust" = { "faction-element-dawn" = 3 }, "stats" = { "疲劳" = 3 } }] }
 
+# 依据：要素黎明的传承、立场与活动范围见 world/factions.toml、design/09；异常个案为匿名情境。
 [[events]]
 id = "evt-factions-element-dawn-departure"
 title = "告别翡翠城的联络"
-text = "结束要素黎明的组织关系后，经手人要你交清受染藏书和未完接应。摩斯苦修会仍在盯着这些来往，离开的时间也成了秘密。"
+text = "结束要素黎明的组织关系后，你收到一份未完接应的名单，旁边没有原稿正文。回收队请你交还书箱并确认读者已脱离两派争夺。苦修会仍在盯船，离开的时间必须与藏书转移错开；最后一次交接，不能把旧同伴的去处带上码头。"
 category = "关系"
 locations = ["rasha-emerald-city", "trier"]
 condition = { "flags_all" = ["势务：element-dawn：已核验"], "flags_none" = ["势务：element-dawn：离开善后"], "none_of" = [{ "faction" = "faction-element-dawn", "faction_rank_min" = 1 }] }
@@ -327,26 +334,25 @@ cooldown_days = 7
 max_times = 0
 
 [[events.choices]]
-text = "与接任者交清藏书和路线"
-facts = [{ "tags" = ["履约", "协商"], "cluster" = "与接任者交清藏书和路线", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "将人书分别交割，错开船期后再离开"
+facts = [{ "tags" = ["履约", "保守秘密"], "cluster" = "告别翡翠城的联络", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
 cost = { "cash" = 120 }
-success = { "text" = "经手人核清了交付，你告别熟悉的联络，另寻自己的生活。", "effects" = [{ "set_flags" = ["势务：element-dawn：离开善后"], "clear_flags" = ["势务：element-dawn：已引荐", "势务：element-dawn：已核验"], "faction_trust" = { "faction-element-dawn" = -5 } }] }
 check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 40 }
-failure = { "text" = "一册缺失藏书引出泄密疑点，你在争执与袭击中受伤，组织追查起来。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 3 }, "set_flags" = ["势务：element-dawn：敌对"], "heat" = 5 }] }
-risk = "经手人点名要那一册借出未还的藏书"
+failure = { "text" = "一只书箱在交割时自己翻开，页码指向一位尚未转移的读者。回收队认定你留了暗线，当场扣人，你挣脱时受伤。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 3 }, "set_flags" = ["势务：element-dawn：敌对"], "heat" = 5 }] }
+success = { "text" = "你确认读者不再跟书同行，封回仍有污染的原稿。回收队解除你的交接责任，没有公开任何接应地点。", "effects" = [{ "set_flags" = ["势务：element-dawn：离开善后"], "clear_flags" = ["势务：element-dawn：已引荐", "势务：element-dawn：已核验"], "revoke_credentials" = ["引荐：element-dawn"], "heat" = -2, "stats" = { "疲劳" = 3 } }] }
 
 [[events.choices]]
-text = "避开交接，沿不曾使用的路线离开"
-facts = [{ "tags" = ["伪装", "违约"], "cluster" = "避开交接，沿不曾使用的路线离开", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你在隐蔽转移中负伤，未完的交接让要素黎明继续寻找你。", "effects" = [{ "set_flags" = ["势务：element-dawn：离开善后", "势务：element-dawn：敌对"], "clear_flags" = ["势务：element-dawn：已引荐", "势务：element-dawn：已核验"], "stats" = { "生命" = -12 }, "heat" = 15, "faction_trust" = { "faction-element-dawn" = -20 } }] }
+text = "提前搭船离开，隐瞒尚未接回的读者位置"
+facts = [{ "tags" = ["违约", "伪装"], "cluster" = "告别翡翠城的联络", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你独自离港，却让回收队在空屋里扑空。对方把未交代的地点视为可能被出卖的路线，开始沿船追查。", "effects" = [{ "set_flags" = ["势务：element-dawn：离开善后", "势务：element-dawn：敌对"], "clear_flags" = ["势务：element-dawn：已引荐", "势务：element-dawn：已核验"], "revoke_credentials" = ["引荐：element-dawn"], "faction_trust" = { "faction-element-dawn" = -20 }, "heat" = 8, "stats" = { "疲劳" = 7 } }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
-failure = { "text" = "旧路线的出口仍被盯住，你重伤脱身，敌意跟着离去。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 10 }, "set_flags" = ["势务：element-dawn：敌对"], "heat" = 20 }] }
-risk = "你想走的那条路上，也曾有回收队走过"
+failure = { "text" = "跳板上挂着你处理过的纸角，它们一齐反卷。回收队在舷梯下等你，你落水负重伤，追索已经开始。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 10 }, "set_flags" = ["势务：element-dawn：敌对"], "heat" = 20 }] }
 
+# 依据：要素黎明的传承、立场与活动范围见 world/factions.toml、design/09；异常个案为匿名情境。
 [[events]]
 id = "evt-factions-element-dawn-pursuit"
 title = "回收者堵住了船"
-text = "要素黎明的回收者查到了你准备乘坐的船。有人认出被卖掉原稿的纸张，另一人已经守住通往码头的路。"
+text = "回收队没有堵住所有旅客，只在船舷挂起几片你处理过的纸角。它们遇到你便同时反卷，码头接应者由此认出位置。要素黎明要收回被卖掉的原稿，也要找到受牵连的读者；你若扔稿进海，沿途看过内容的人将成为下一条追踪线。"
 category = "危险"
 locations = ["rasha-emerald-city", "trier"]
 condition = { "flags_all" = ["势务：element-dawn：敌对"] }
@@ -355,36 +361,44 @@ cooldown_days = 7
 max_times = 0
 
 [[events.choices]]
-text = "交出买主与原稿去向，赔付并请人调停"
-facts = [{ "tags" = ["协商", "揭露"], "cluster" = "交出买主与原稿去向，赔付并请人调停", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "交回原稿，赔付损失并指出读者去向"
+facts = [{ "tags" = ["揭露", "协商"], "cluster" = "回收者堵住了船", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
 cost = { "cash" = 2400 }
-success = { "text" = "原稿被追回，你付出财物与漫长问询，这轮追索随之结束。", "effects" = [{ "clear_flags" = ["势务：element-dawn：敌对"], "faction_trust" = { "faction-element-dawn" = 10 }, "heat" = -10, "stats" = { "疲劳" = 20, "生命" = -8 } }] }
 check = { "main" = "交涉", "sub" = "意志", "difficulty" = 70 }
-failure = { "text" = "原稿线索是假，对方的反击让你受伤，船也离开了。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 12 }, "heat" = 15 }] }
-risk = "调停人对原稿的去向问得太细"
+failure = { "text" = "你报出的读者住处已是空屋，回收者认定你在拖延。纸角在你身上贴成一片，码头的人把你按在缆桩旁。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 12 }, "heat" = 15 }] }
+success = { "text" = "回收队先接走仍受影响的读者，再封存原稿。纸角撤下，眼前追索暂停，你已失去过去的独立保管权限。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = 3 }, "stats" = { "疲劳" = 12 }, "heat" = -6, "clear_flags" = ["势务：element-dawn：敌对"] }] }
 
 [[events.choices]]
-text = "从装货口跳到岸边，带伤藏进行人"
-facts = [{ "tags" = ["伪装", "探索"], "cluster" = "从装货口跳到岸边，带伤藏进行人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你负伤摆脱最近的回收者，仍得面对下一次追查。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10 }, "heat" = 8 }] }
+text = "以占星遮蔽扰乱定位，离开纸角覆盖的船舷"
+facts = [{ "tags" = ["保守秘密", "探索"], "cluster" = "回收者堵住了船", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你使纸角暂时无法指明方向，沿下层舷梯撤出。回收队仍追查原稿，遮蔽也不能替读者解除污染。", "effects" = [{ "stats" = { "失控负荷" = 4, "疲劳" = 4 }, "heat" = 2 }] }
+requires = { "abilities_any" = ["占星遮蔽"] }
+cost = { "spirituality" = 9 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 60 }
+failure = { "text" = "遮蔽盖住了你，却没盖住你袖口沾的一角纸。它在舷梯口反卷，回收者顺着它追下底舱，你带伤从货口跳出。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 8 }, "heat" = 10 }] }
+
+[[events.choices]]
+text = "换到卸货小艇，冒着码头盘查离开泊位"
+facts = [{ "tags" = ["探索", "承受痛苦"], "cluster" = "回收者堵住了船", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你从摇晃的小艇退向外泊区，遭到回收者阻截受伤。船期记录留在码头，追索并未真正结束。", "effects" = [{ "stats" = { "生命" = -8, "疲劳" = 8 }, "heat" = 5 }] }
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
-failure = { "text" = "装货口也有人守候，你遭重击退回，伤势让脱身更难。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 15 }, "heat" = 20 }] }
-risk = "装货口旁堆着的货箱后有人影"
+failure = { "text" = "卸货小艇已被回收者截在码头阴影里，你重伤才爬上外泊船。船员记下你的模样，追索继续。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 10 }, "heat" = 12 }] }
 
 [[events.choices]]
-text = "反击码头的回收队，强行夺出路"
-facts = [{ "tags" = ["狩猎", "承受痛苦"], "cluster" = "反击码头的回收队，强行夺出路", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "撕毁船舷纸角，正面击退码头回收队"
+facts = [{ "tags" = ["征服", "承受痛苦"], "cluster" = "回收者堵住了船", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
 cost = { "spirituality" = 15 }
-success = { "text" = "你以重创击退当前队伍，追索暂断，港口官方却开始搜查交战者。", "effects" = [{ "clear_flags" = ["势务：element-dawn：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
+success = { "text" = "你扯下所有纸角，把带队的回收者打进海里。这一队的追索就此中断，码头的骚乱却引来了港口警察。", "effects" = [{ "clear_flags" = ["势务：element-dawn：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
 check = { "main" = "意志", "sub" = "身手", "difficulty" = 90 }
-failure = { "text" = "回收者的非凡反击击中要害，你倒在再也赶不上的船旁。", "effects" = [{ "death" = "回收者的非凡反击击中要害，你倒在再也赶不上的船旁。" }] }
-risk = "码头上的回收者都是要素黎明的非凡者，退路已被堵死；输了便倒在船旁"
+failure = { "text" = "被撕碎的纸角在空中拼回完整一页，回收者对着它念出正文。你沉进码头的黑水，没有再浮上来。", "effects" = [{ "death" = "被撕碎的纸角在空中拼回完整一页，回收者对着它念出正文。你沉进码头的黑水，没有再浮上来。" }] }
+risk = "回收队都是熟悉禁文的非凡者，船舷已被纸角封住；输了便沉在码头"
 lethal = true
 
+# 依据：要素黎明的传承、立场与活动范围见 world/factions.toml、design/09；异常个案为匿名情境。
 [[events]]
 id = "evt-factions-element-dawn-protection"
 title = "回收队留下的空位"
-text = "要素黎明回收队把你接入住处，摩斯苦修会的人还在外面找书与人。同行者替你留出铺位和一盆清水。"
+text = "回收队给你留出一盆清水和两只空封箱，要你先把伤口与携带的稿件分开处理。苦修会仍在附近找书，接应者不许用病人的住处存放原件。要素黎明愿为你争取休整时间，也需要核对是否有抄页借你的行李跨过了原定隔离线。"
 category = "危险"
 locations = ["rasha-emerald-city", "trier"]
 condition = { "faction" = "faction-element-dawn", "faction_rank_min" = 1, "flags_none" = ["势务：element-dawn：敌对"], "faction_trust_min" = 40, "none_of" = [{ "heat_max" = 24 }] }
@@ -393,24 +407,25 @@ cooldown_days = 30
 max_times = 0
 
 [[events.choices]]
-text = "分担藏身与照料费用，接受队伍看护"
-facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "分担藏身与照料费用，接受队伍看护", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "让人书分开安置，接受回收队的短期看护"
+facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "回收队留下的空位", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
 cost = { "cash" = 120 }
-success = { "text" = "伤口被清洗，知识回响暂时减弱，对方没能找到今晚的住处。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = -5 }, "heat" = -5 }] }
-risk = ""
+success = { "text" = "你的伤势得到处理，原稿另行隔离。回收队用空车引走追踪，没有把其他受庇护者的住址暴露出去。", "effects" = [{ "stats" = { "生命" = 10, "疲劳" = -8, "失控负荷" = -4 }, "heat" = -6, "living_covered_days" = 3 }] }
 
 [[events.choices]]
-text = "与回收队反追苦修会的联络者"
-facts = [{ "tags" = ["守护", "布置陷阱"], "cluster" = "与回收队反追苦修会的联络者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你们找到盯梢者的接应，回收队保住了原稿与伤员。", "effects" = [{ "contribution" = { "faction-element-dawn" = 30 }, "faction_trust" = { "faction-element-dawn" = 10 }, "stats" = { "现金" = 720, "灵性" = -8 } }] }
-check = { "main" = "察觉", "sub" = "意志", "difficulty" = 65 }
-failure = { "text" = "苦修会先发起攻击，你负伤撤回，新的接应处也暴露。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-element-dawn" = -5 }, "heat" = 10 }] }
-risk = "苦修会的联络者总在同一家咖啡馆闭眼静坐"
+text = "分析封箱之间的关联，找出越界的受染页"
+facts = [{ "tags" = ["调查", "守护"], "cluster" = "回收队留下的空位", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你发现两只箱子通过同一页码回应，拆开标记后截断定位。回收队得以换线，庇护不再与藏书混在一起。", "effects" = [{ "contribution" = { "faction-element-dawn" = 15 }, "faction_trust" = { "faction-element-dawn" = 5 }, "heat" = -8, "stats" = { "疲劳" = 4 }, "clues" = ["你发现两只箱子通过同一页码回应，拆开标记后截断定位。回收队得以换线，庇护不再与藏书混在一起。"] }] }
+requires = { "abilities_any" = ["白塔仪式解析"] }
+cost = { "spirituality" = 5 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 65 }
+failure = { "text" = "你拆开的标记是诱饵，另一只箱子借此报出了住处。苦修会的人夜里摸到门口，你负伤挡住，庇护暴露了。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = -5 }, "stats" = { "生命" = -25, "失控负荷" = 8 }, "heat" = 10 }] }
 
+# 依据：要素黎明的传承、立场与活动范围见 world/factions.toml、design/09；异常个案为匿名情境。
 [[events]]
 id = "evt-factions-element-dawn-double-identity"
 title = "两份相同的书目"
-text = "要素黎明发现你向苦修会递交的书目，苦修会也认出你参与过敌对方的回收。被争夺的原稿正握在你手里。"
+text = "两份书目被摆在同一张桌上，一份由你交给要素黎明，另一份出现在苦修会的运输箱里。原稿仍握在你手中，页边文字随两边的问话各自增生。你无法再用只研究不站队解释成员身份，必须交代原稿和读者的去向，或承担同时失去两边信任的后果。"
 category = "危险"
 locations = []
 condition = { "faction" = "faction-element-dawn", "faction_rank_min" = 1, "any_of" = [{ "faction" = "faction-moses", "faction_rank_min" = 1 }], "flags_none" = ["势务：element-dawn：敌对", "势务：moses：敌对"] }
@@ -420,26 +435,36 @@ max_times = 0
 
 [[events.choices]]
 text = "向要素黎明交代苦修会的运输路线"
-facts = [{ "tags" = ["保守秘密", "揭露"], "cluster" = "向要素黎明交代苦修会的运输路线", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "spirituality" = 5 }
+facts = [{ "tags" = ["保守秘密", "揭露"], "cluster" = "两份相同的书目", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
 success = { "text" = "要素黎明接住你的证据，苦修会随即将你视作泄密的敌人。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = 10, "faction-moses" = -40 }, "set_flags" = ["势务：moses：敌对"], "heat" = 20 }] }
+cost = { "spirituality" = 5 }
 check = { "main" = "交涉", "sub" = "意志", "difficulty" = 65 }
 failure = { "text" = "路线中藏着假线索，两派都怀疑你，冲突让你受伤。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 10 }, "faction_trust" = { "faction-element-dawn" = -20, "faction-moses" = -20 }, "heat" = 25, "set_flags" = ["势务：element-dawn：敌对", "势务：moses：敌对"] }] }
 risk = "苦修会的运输路线有几段你从未亲眼核实"
 
 [[events.choices]]
 text = "用不同散本解释两份书目"
-facts = [{ "tags" = ["欺骗", "伪装"], "cluster" = "用不同散本解释两份书目", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "cash" = 240 }
+facts = [{ "tags" = ["欺骗", "伪装"], "cluster" = "两份相同的书目", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
 success = { "text" = "你付钱调来更多旧稿，暂时掩盖重叠的行踪，知识与谎言都让头脑疼痛。", "effects" = [{ "stats" = { "失控负荷" = 8 }, "heat" = 10 }] }
-check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 75 }
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 80 }
 failure = { "text" = "散本来源被核清，两派在你住处争夺，你带着重伤失去两边信任。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 15 }, "set_flags" = ["势务：element-dawn：敌对", "势务：moses：敌对"], "faction_trust" = { "faction-element-dawn" = -40, "faction-moses" = -40 }, "heat" = 30 }] }
 risk = "两派都已派人核对过散本的来历"
+cost = { "cash" = 240 }
 
+[[events.choices]]
+text = "用独立证据核清原稿流向，主动向要素黎明交代"
+facts = [{ "tags" = ["揭露", "保守秘密"], "cluster" = "两份相同的书目", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你用封装时序排除假路线，把可核验的事实交给回收队。要素黎明接下调查，苦修会将你视作泄密者。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = 10, "faction-moses" = -40 }, "set_flags" = ["势务：moses：敌对"], "heat" = 12, "stats" = { "失控负荷" = 4 } }] }
+requires = { "abilities_any" = ["白塔证据推演"] }
+cost = { "spirituality" = 6 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 65 }
+failure = { "text" = "封装时序里有一段是你亲手伪造的，推演绕不过它。回收队听出破绽，苦修会也收到了风声，两边同时翻脸。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 10 }, "faction_trust" = { "faction-element-dawn" = -20, "faction-moses" = -20 }, "heat" = 25, "set_flags" = ["势务：element-dawn：敌对", "势务：moses：敌对"] }] }
+
+# 依据：要素黎明的传承、立场与活动范围见 world/factions.toml、design/09；异常个案为匿名情境。
 [[events]]
 id = "evt-factions-element-dawn-infiltrate-moses"
 title = "北海来客"
-text = "一名自称来自阿瓦隆的学者在旧书店与你搭话。他知道你和要素黎明的关系，却说摩斯苦修会愿意给你一个位置：只要你把两边都看过的书目带过去。"
+text = "旧书店的学者认出了你的回收手法，提出以同行身份参加摩斯苦修会的分拣。他知道你与要素黎明有联系，却只要求先交一份不含正文的目录。回收队希望借此查清污染来源，学者则在等你暴露熟悉的禁文；互换知识之前，必须先确定伪装能保护到谁。"
 category = "关系"
 locations = ["trier"]
 condition = { "faction" = "faction-element-dawn", "faction_rank_min" = 1, "none_of" = [{ "faction" = "faction-moses", "faction_rank_min" = 1 }], "flags_none" = ["势务：element-dawn：敌对", "势务：moses：敌对"] }
@@ -448,19 +473,28 @@ cooldown_days = 60
 max_times = 0
 
 [[events.choices]]
-text = "以访客学者的身份进入摩斯苦修会"
-facts = [{ "tags" = ["伪装", "欺骗"], "cluster" = "以访客学者的身份进入摩斯苦修会", "scale" = "个人", "position" = "主导", "intensity" = "复杂" }]
-success = { "text" = "苦修会接纳了你，给你一份进修书单和一个需要守住的誓言；你在两份书目之间来回誊抄。", "effects" = [{ "join_faction" = "faction-moses", "faction_trust" = { "faction-moses" = 20 }, "set_flags" = ["秘密成员：moses"], "stats" = { "失控负荷" = 20 } }] }
-check = { "main" = "学识", "sub" = "交涉", "difficulty" = 70 }
-failure = { "text" = "你的笔记里夹着要素黎明的标记，被学者一眼认出。他当场离开，第二天书店老板告诉你，有人打听过你的住处。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 30 }, "faction_trust" = { "faction-element-dawn" = -15, "faction-moses" = -20 }, "heat" = 20 }] }
+text = "以访学目录通过核验，取得苦修会外围身份"
+facts = [{ "tags" = ["伪装", "欺骗"], "cluster" = "北海来客", "scale" = "个人", "position" = "主导", "intensity" = "复杂" }]
+success = { "text" = "学者核对目录来源后接受你的协作，苦修会将你列为外围成员。两份书目开始交叠，隐瞒也成为持续的负荷。", "effects" = [{ "join_faction" = "faction-moses", "faction_trust" = { "faction-moses" = 20 }, "set_flags" = ["秘密成员：moses"], "stats" = { "失控负荷" = 20 } }] }
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 80 }
+failure = { "text" = "学者发现你的原稿层次记录与要素黎明回收单一致，立即扣住封套。你在抢回记录时受伤，伪装未能成立。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 30 }, "faction_trust" = { "faction-element-dawn" = -15, "faction-moses" = -20 }, "heat" = 20 }] }
 risk = "学者谈起要素黎明时，眼神比语气冷得多"
 
 [[events.choices]]
-text = "把学者的来意报告给要素黎明"
-facts = [{ "tags" = ["揭露"], "cluster" = "把学者的来意报告给要素黎明", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "要素黎明记下了这次试探，赞许你的忠诚；苦修会那边把你列入了需要提防的人。", "effects" = [{ "faction_trust" = { "faction-element-dawn" = 8, "faction-moses" = -20 } }] }
+text = "辨读原稿层次，以真实鉴定掩护外围接洽"
+facts = [{ "tags" = ["伪装", "保守秘密"], "cluster" = "北海来客", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你提供可验证的纸层判断，不朗读受染正文。学者认可已有本领，外围身份成立，两派间的风险仍未消失。", "effects" = [{ "join_faction" = "faction-moses", "faction_trust" = { "faction-moses" = 20 }, "set_flags" = ["秘密成员：moses"], "stats" = { "失控负荷" = 10 }, "heat" = 3 }] }
+requires = { "abilities_any" = ["遗址辨读"] }
+cost = { "spirituality" = 8 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 70 }
+failure = { "text" = "你的纸层判断用的是回收队的术语，学者当即合上封套。你抢回记录时受伤，伪装没能成立，两派都记下了这次接洽。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 25 }, "faction_trust" = { "faction-element-dawn" = -15, "faction-moses" = -20 }, "heat" = 20 }] }
 
 [[events.choices]]
-text = "婉拒对方，从此绕开那家书店"
-facts = []
-success = { "text" = "学者没有纠缠，书店里那批罕见抄本也再没机会翻到。", "effects" = [] }
+text = "报告学者的交换条件，停止向外递交目录"
+facts = [{ "tags" = ["揭露", "守护"], "cluster" = "北海来客", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "回收队记录这次接洽并保护有关读者，学者也知道邀约已被识破。你没有再取得一份相冲突的身份。", "effects" = [{ "contribution" = { "faction-element-dawn" = 5 }, "faction_trust" = { "faction-element-dawn" = 5, "faction-moses" = -10 } }] }
+
+[[events.choices]]
+text = "拒绝目录交换，将受染页留给原保管者"
+facts = [{ "tags" = ["克制欲望", "保守秘密"], "cluster" = "北海来客", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你只归还当场接触的纸页，没有拿书店来客作担保。对方中止邀约，罕见抄本仍须按原渠道申请。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
