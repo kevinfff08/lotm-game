@@ -1640,9 +1640,11 @@ failure = { "text" = "烛焰倒灌进鼻腔，祷词开始自行回响；家属�
 [[events.choices]]
 text = "抄下黑市旧答案，冒称已经亲自祈求"
 cost = { "cash" = 60 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 45 }
 risk = "家属攥着钱袋的手一直在抖；你刚想冒认，体内的魔药便泛起一阵刺耳的苦味。"
 facts = [{ "tags" = ["欺骗"], "cluster" = "hanged-man-9-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["秘祈人·背离心得1"] }]
-success = { "text" = "旧答案暂时骗过家属，你拿到了酬金。省下的祈求变成了越来越熟练的敷衍。", "effects" = [{ "stats" = { "现金" = 720 } }, { "stats" = { "失控负荷" = 45, "沉溺" = 5 } }] }
+success = { "text" = "旧答案暂时骗过家属，对方交出失踪者留下的祷文抄本。省下的祈求变成了越来越熟练的敷衍。", "effects" = [{ "clues" = ["倒吊人：失踪者留下的祷文抄本"] }, { "stats" = { "失控负荷" = 45, "沉溺" = 5 } }] }
+failure = { "text" = "家属拿旧答案去问别人，当场识破了你的冒认。谎言没换来什么，魔药的苦味却留在舌根。", "effects" = [{ "heat" = 4 }, { "stats" = { "失控负荷" = 30, "沉溺" = 2 } }] }
 
 [[events.choices]]
 text = "退还家属的定金，放弃这笔寻人酬金"
@@ -1651,7 +1653,7 @@ success = { "text" = "家属带着失望离开，你失去这次收入，已接�
 [[events]]
 id = "hanged-man-9-p2"
 title = "中间人的问价"
-text = "隐秘教团的中间人出价两镑，要你追问一页祭词如何唤起回应。他只肯展示半页，窗外却已有值夜者在询问附近的访客。"
+text = "隐秘教团的中间人出价两镑，要你追问一页祭词如何唤起回应。他只肯展示半页，纸边还沾着未干的蜡油；窗外已有值夜者在询问附近的访客。"
 category = "实践"
 pathway = "hanged-man"
 sequence = 9
@@ -1671,9 +1673,11 @@ failure = { "text" = "你念出的一个词惊动了楼外的巡查；中间人�
 [[events.choices]]
 text = "雇人代祈，再把转述当成自己的发现出售"
 cost = { "cash" = 120 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 46 }
 risk = "代祈人报价时眼神躲闪；想到要把别人的回答说成自己的，你舌根泛起魔药的苦涩。"
 facts = [{ "tags" = ["欺骗"], "cluster" = "hanged-man-9-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["秘祈人·背离心得1"] }]
 success = { "text" = "你付出一小笔钱换来答案，收下大部分酬金。别人替你接触隐秘，你逐渐只关心答案的售价。", "effects" = [{ "stats" = { "现金" = 480 } }, { "stats" = { "失控负荷" = 45, "沉溺" = 5 } }] }
+failure = { "text" = "代祈人的转述前后矛盾，中间人当场压价，还记下了你的住处。你白付了钱，舌根的苦味久久不散。", "effects" = [{ "heat" = 3 }, { "stats" = { "失控负荷" = 30, "沉溺" = 2 } }] }
 
 [[events.choices]]
 text = "拒绝这笔代问委托，留下抄本离开"
@@ -1712,14 +1716,23 @@ failure = { "text" = "回应挤走了你的名字。你撕破手掌才从恍惚�
 [[events.choices]]
 text = "照回应的要求献出被拘禁的人，换取更清楚的答案"
 cost = {  }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 44 }
 risk = "隔室的俘虏屏住了呼吸；回应在你脑中变得甜腻而急切，像早就在等这一句。"
 facts = [{ "tags" = ["献祭"], "cluster" = "hanged-man-9-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["秘祈人·背离心得2"] }]
-success = { "text" = "新的回答立刻变得清晰，你也获得教团的赏钱。对回应者的服从开始压过求知本身。", "effects" = [{ "pollution" = { "真实造物主呓语" = 10 }, "heat" = 18, "stats" = { "现金" = 1200, "人性" = -8 } }, { "stats" = { "失控负荷" = 45, "沉溺" = 5 } }] }
+success = { "text" = "新的回答立刻变得清晰，教团也把你记作可靠的献祭者。对回应者的服从开始压过求知本身。", "effects" = [{ "pollution" = { "真实造物主呓语" = 10 }, "heat" = 18, "clues" = ["倒吊人：献祭换来的祭祀幕后线索"], "faction_trust" = { "faction-aurora" = 3 }, "stats" = { "人性" = -8 } }, { "stats" = { "失控负荷" = 45, "沉溺" = 5 } }] }
+failure = { "text" = "俘虏在献祭前挣开绳索，惊叫引来看守。回应只留下甜腻的余音，你却已经作出了选择。", "effects" = [{ "pollution" = { "真实造物主呓语" = 5 }, "heat" = 12, "stats" = { "人性" = -4 } }, { "stats" = { "失控负荷" = 60, "沉溺" = 3 } }] }
+
+[[events.choices]]
+text = "合上回应，逐字核对纸上哪些问题出自自己"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 47 }
+facts = [{ "tags" = ["窥秘", "确认自我"], "cluster" = "hanged-man-9-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["秘祈人·心得2"] }]
+success = { "text" = "你划掉三行不属于自己的字，只留下最初的问题与位置。更深的缝隙失去着力点，隔室的俘虏仍在喘息。", "effects" = [{ "clues" = ["倒吊人：失踪者所在"] }, { "stats" = { "失控负荷" = 15, "疲劳" = 5 } }] }
+failure = { "text" = "陌生笔迹比你写得更快，你分不清哪一行是自己的。你撕掉整页才停下，答案也一并失去。", "effects" = [{ "stats" = { "失控负荷" = 50, "疲劳" = 5 } }] }
 
 [[events]]
 id = "hanged-man-8-p1"
 title = "告解者手上的戒痕"
-text = "一名教团信众承认自己偷卖了供物，正害怕被献祭。他把藏钱处告诉你；另一层只有你能听见的低语，催促你把这个秘密交出去。"
+text = "一名教团信众承认自己偷卖了供物，正害怕被献祭。他把藏钱处告诉你，手指反复摩挲戒痕；另一层只有你能听见的低语，催促你把这个秘密交出去。"
 category = "实践"
 pathway = "hanged-man"
 sequence = 8
@@ -1739,9 +1752,18 @@ failure = { "text" = "你听错了他的停顿，告解者割伤自己后逃进�
 [[events.choices]]
 text = "把藏钱处和告解卖给追债的教团成员"
 cost = {  }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 49 }
 risk = "低语把藏钱处念得格外清楚；一听见追债人的脚步，你心里竟先盘算起价钱。"
 facts = [{ "tags" = ["揭露"], "cluster" = "hanged-man-8-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["倾听者·背离心得1"] }]
-success = { "text" = "买家付给你一袋钱，告解者被拖走。你发现倾听别人的绝望开始像清点财产。", "effects" = [{ "faction_trust" = { "faction-aurora" = 3 }, "stats" = { "现金" = 1440 } }, { "stats" = { "失控负荷" = 45, "沉溺" = 5 } }] }
+success = { "text" = "追债者记下你的功劳，告解者被拖走。你发现倾听别人的绝望开始像清点财产。", "effects" = [{ "faction_trust" = { "faction-aurora" = 3 }, "clues" = ["倒吊人：追债者透露的供物去向"] }, { "stats" = { "失控负荷" = 45, "沉溺" = 5 } }] }
+failure = { "text" = "追债者嫌消息来得太巧，反过来盘问你的来历。告解者趁乱逃走，从此把你当作告密者。", "effects" = [{ "heat" = 6 }, { "stats" = { "失控负荷" = 30, "沉溺" = 2 } }] }
+
+[[events.choices]]
+text = "不借耳语，陪他把话说完，再帮他找退路"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 51 }
+facts = [{ "tags" = ["观察", "安抚"], "cluster" = "hanged-man-8-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["倾听者·心得1"] }]
+success = { "text" = "你只凭他的停顿和手势听出恐惧。他答应先躲到远郊亲戚家，低语因你的冷淡沉了下去，天亮时你也已疲惫不堪。", "effects" = [{ "stats" = { "疲劳" = 6, "失控负荷" = 10 } }] }
+failure = { "text" = "你漏听了他话里的犹豫，他半夜又回到教团据点。追债者顺着他找上门来，盘问你们那晚说过什么。", "effects" = [{ "heat" = 5 }, { "stats" = { "疲劳" = 6 } }] }
 
 [[events]]
 id = "hanged-man-8-p2"
@@ -1766,9 +1788,18 @@ failure = { "text" = "你忘了自己是在偷听，推门向里面的人复述�
 [[events.choices]]
 text = "顺着呓语去教唆门外的守卫打开封锁"
 cost = {  }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 51 }
 risk = "呓语替你挑好了守卫最想听的话，它们从你喉咙里出来时温顺得可怕。"
 facts = [{ "tags" = ["教唆"], "cluster" = "hanged-man-8-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["倾听者·背离心得2"] }]
 success = { "text" = "守卫受你煽动擅离位置，你轻易穿过封锁；此后每次需要力量，都更想贴近那个声音。", "effects" = [{ "heat" = -8, "credentials" = ["倒吊人：穿过封锁"], "credential_days" = 7, "pollution" = { "真实造物主呓语" = 8 } }, { "stats" = { "失控负荷" = 45, "沉溺" = 5 } }] }
+failure = { "text" = "守卫听出话里不属于你的腔调，拔枪喝问。你退回暗处时，呓语仍在耳内低笑。", "effects" = [{ "heat" = 10, "pollution" = { "真实造物主呓语" = 4 } }, { "stats" = { "失控负荷" = 40, "沉溺" = 2 } }] }
+
+[[events.choices]]
+text = "远离墙缝，守在街角记下进出的面孔"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 59 }
+facts = [{ "tags" = ["观察", "记录"], "cluster" = "hanged-man-8-p2", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你只靠眼睛记下三张面孔和一辆马车的号码。呓语没能贴近你，情报也少了一半，天亮时你已冻得发僵。", "effects" = [{ "clues" = ["倒吊人：极光会聚会的出入者"] }, { "stats" = { "疲劳" = 8 } }] }
+failure = { "text" = "神谕者的同伴从侧门绕出，你被迫混进人群离开，什么也没记全。耳后那股声音仍追了你两条街。", "effects" = [{ "stats" = { "疲劳" = 8, "失控负荷" = 15 } }] }
 
 [[events]]
 id = "hanged-man-8-p3"
@@ -1793,9 +1824,18 @@ failure = { "text" = "你在恍惚中说出了邻居的门牌。教团先一步�
 [[events.choices]]
 text = "教唆倾诉者照做，拿赏钱买下暂时的宁静"
 cost = {  }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 50 }
 risk = "耳语许诺的赏钱说到第三遍时，你已经在心里替倾诉者安排好了路线。"
 facts = [{ "tags" = ["教唆"], "cluster" = "hanged-man-8-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["倾听者·背离心得2"] }]
-success = { "text" = "人被带走后，耳语短暂温柔下来，你得到了报酬。你开始期待用下一次服从换取这种安静。", "effects" = [{ "pollution" = { "真实造物主呓语" = 12 }, "heat" = 10, "stats" = { "现金" = 1920, "人性" = -5 } }, { "stats" = { "失控负荷" = 45, "沉溺" = 5 } }] }
+success = { "text" = "人被带走后，耳语短暂温柔下来，教团把你记作可靠的引路人。你开始期待用下一次服从换取这种安静。", "effects" = [{ "pollution" = { "真实造物主呓语" = 12 }, "heat" = 10, "faction_trust" = { "faction-aurora" = 3 }, "stats" = { "人性" = -5 } }, { "stats" = { "失控负荷" = 45, "沉溺" = 5 } }] }
+failure = { "text" = "倾诉者半路惊醒，拖着邻居逃出街区。耳语没有得到服从，转而整夜在你脑中催促。", "effects" = [{ "pollution" = { "真实造物主呓语" = 6 }, "heat" = 5, "stats" = { "人性" = -2 } }, { "stats" = { "失控负荷" = 50, "沉溺" = 3 } }] }
+
+[[events.choices]]
+text = "不理会耳语，先安抚倾诉者，听清他被逼的经过"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 57 }
+facts = [{ "tags" = ["观察", "安抚"], "cluster" = "hanged-man-8-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["倾听者·心得1"] }]
+success = { "text" = "你只听他说，不听另一层声音。他说出逼迫者的名字和碰头时间，决定带邻居连夜出城，耳语在你沉默时格外刺耳。", "effects" = [{ "clues" = ["倒吊人：逼人献祭的教团联络人"] }, { "stats" = { "疲劳" = 6, "失控负荷" = 15 } }] }
+failure = { "text" = "他越说越乱，最终仍走向约定的会面处。你拦不住他，只记下了那条街名，耳语在身后发笑。", "effects" = [{ "heat" = 3 }, { "stats" = { "疲劳" = 6, "失控负荷" = 30 } }] }
 
 [[events]]
 id = "hanged-man-7-p1"
@@ -1820,9 +1860,18 @@ failure = { "text" = "一束灯光照出异常的影缘，你被枪弹擦伤，�
 [[events.choices]]
 text = "公开展露阴影武器，威吓警员立即退开"
 cost = {  }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 53 }
 risk = "掌心的阴影刚要成形，你便瞥见街角有人掏出记事本，远处的哨声在应和。"
 facts = [{ "tags" = ["威慑"], "cluster" = "hanged-man-7-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["隐修士·背离心得1"] }]
 success = { "text" = "警员惊慌退到街口，你省下整夜周旋。非凡者增援很快循报告追来。", "effects" = [{ "heat" = 25, "stats" = { "灵性" = 5 } }, { "stats" = { "失控负荷" = 45, "沉溺" = 5 } }] }
+failure = { "text" = "阴影在掌心散开得太早，警员没退，反而吹响警哨。你带着暴露的身形撤离，聚会也被迫中断。", "effects" = [{ "heat" = 20, "faction_trust" = { "faction-aurora" = -3 } }, { "stats" = { "失控负荷" = 30, "沉溺" = 2 } }] }
+
+[[events.choices]]
+text = "换上住户的旧外衣，把盘查引向空房"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 58 }
+facts = [{ "tags" = ["伪装", "履行神职"], "cluster" = "hanged-man-7-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐修士·心得1"] }]
+success = { "text" = "你扮成被吵醒的租客，抱怨空房里整夜有响动。值夜者转身去搜，你在楼梯口站到天亮，手指冻得发麻。", "effects" = [{ "faction_trust" = { "faction-aurora" = 2 } }, { "stats" = { "疲劳" = 10 } }] }
+failure = { "text" = "值夜者认出你鞋底沾着祭蜡，坚持逐层搜查。信众从后窗撤走，你的名字被写进盘问名单。", "effects" = [{ "heat" = 12, "faction_trust" = { "faction-aurora" = -2 } }, { "stats" = { "疲劳" = 8 } }] }
 
 [[events]]
 id = "hanged-man-7-p2"
@@ -1847,9 +1896,18 @@ failure = { "text" = "巡查者斩断长鞭，伤者坠落；你为拖回他挨�
 [[events.choices]]
 text = "交出同伴的藏身处，换取自己和初学者离开"
 cost = {  }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 56 }
 risk = "初学者正盯着你，等你示范暗处的人怎样对待同伴；你刚要开口，魔药的余韵便冷了下去。"
 facts = [{ "tags" = ["揭露"], "cluster" = "hanged-man-7-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["隐修士·背离心得2"] }]
 success = { "text" = "追捕转向侧廊，你们从另一扇门撤出。有人把你的果断当成保护，也有人从此闭口不言。", "effects" = [{ "heat" = -12, "faction_trust" = { "faction-aurora" = -8 } }, { "stats" = { "失控负荷" = 45, "沉溺" = 5 } }] }
+failure = { "text" = "巡查者收下消息仍不放人，同伴在侧廊听见了你的声音。你带着初学者狼狈逃出，什么也没保住。", "effects" = [{ "heat" = 10, "faction_trust" = { "faction-aurora" = -10 } }, { "stats" = { "失控负荷" = 30, "沉溺" = 2 } }] }
+
+[[events.choices]]
+text = "带初学者绕到钟楼，边找路边讲暗处守则"
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 61 }
+facts = [{ "tags" = ["传授", "履行神职"], "cluster" = "hanged-man-7-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐修士·心得2"] }]
+success = { "text" = "你们从钟楼后的煤道摸进侧廊，你低声讲怎样在暗处等候。同伴脱身时丢下了亵渎物，初学者学会了沉默。", "effects" = [{ "heat" = 4 }, { "stats" = { "疲劳" = 10 } }] }
+failure = { "text" = "煤道比记忆中更窄，巡查者先一步堵住出口。你推着初学者原路退回，同伴下落不明。", "effects" = [{ "heat" = 12, "faction_trust" = { "faction-aurora" = -4 } }, { "stats" = { "生命" = -10, "疲劳" = 8 } }] }
 
 [[events]]
 id = "hanged-man-7-p3"
@@ -1874,14 +1932,23 @@ failure = { "text" = "召唤物绕开追兵，撕咬你留下的影子；伤口�
 [[events.choices]]
 text = "供出邻近聚会的时间地点，把追兵引去那里"
 cost = {  }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 55 }
 risk = "你想起邻近聚会里那些熟悉的面孔；追兵首领正等着一个能交差的地址。"
 facts = [{ "tags" = ["揭露"], "cluster" = "hanged-man-7-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["隐修士·背离心得2"] }]
 success = { "text" = "你交出的消息比战斗更快奏效，这批信众得以撤走。另一个聚会替你承受袭击。", "effects" = [{ "heat" = -6, "faction_trust" = { "faction-aurora" = -10 }, "stats" = { "现金" = 480 } }, { "stats" = { "失控负荷" = 45, "沉溺" = 5 } }] }
+failure = { "text" = "追兵首领收下地址，仍分出一半人手守住窄门。邻近聚会遭了殃，你的信众也被截下几人。", "effects" = [{ "heat" = 8, "faction_trust" = { "faction-aurora" = -6 } }, { "stats" = { "失控负荷" = 30, "沉溺" = 2 } }] }
+
+[[events.choices]]
+text = "不召阴影，亲自守住窄门教信众分批撤离"
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 71 }
+facts = [{ "tags" = ["传授", "履行神职"], "cluster" = "hanged-man-7-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["隐修士·心得2"] }]
+success = { "text" = "你堵在窄门内侧，教他们贴墙、低头、数到七再走。最后一批人出门时你挨了两刀，阴影那端的饥饿始终没被唤醒。", "effects" = [{ "faction_trust" = { "faction-aurora" = 3 } }, { "stats" = { "生命" = -15, "疲劳" = 10 } }] }
+failure = { "text" = "追兵冲破外侧拐角，撤离队伍被截成两段。你护着后半段退回地下，前半段的人下落不明。", "effects" = [{ "heat" = 12, "faction_trust" = { "faction-aurora" = -5 } }, { "stats" = { "生命" = -25 } }] }
 
 [[events]]
 id = "hanged-man-6-p1"
 title = "谁来补上血肉"
-text = "苦修者在跋涉中受伤，你的血肉储备也将耗尽。屠户要价很高，追随者却主动露出手臂，愿意让主教取用；队伍还等着你带路。"
+text = "苦修者在跋涉中受伤，你的血肉储备也将耗尽。屠户要价很高，追随者却主动露出手臂，愿意让主教取用；队伍还在泥路上等你带路，伤者的绷带已经渗透。"
 category = "实践"
 pathway = "hanged-man"
 sequence = 6
@@ -1901,14 +1968,23 @@ failure = { "text" = "你在治疗时分神，补给耗尽而伤口再次崩开�
 [[events.choices]]
 text = "让追随者献出血肉，自己乘车赶去下一处传道"
 cost = {  }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 54 }
 risk = "追随者伸出的手臂苍白而顺从，你的目光在他们的血管上停得太久。"
 facts = [{ "tags" = ["指挥"], "cluster" = "hanged-man-6-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["蔷薇主教·背离心得1"] }]
 success = { "text" = "你的体力和路费都保住了，前方聚会如期开始；献出血肉的人倒在后面，疼痛从你的苦修中被转走。", "effects" = [{ "stats" = { "现金" = 480, "生命" = 18, "人性" = -3 } }, { "stats" = { "失控负荷" = 45, "沉溺" = 5 } }] }
+failure = { "text" = "献血的追随者在路边昏倒，余下的人不肯再上车。你独自赶到聚会处，台下只坐着寥寥几人。", "effects" = [{ "faction_trust" = { "faction-aurora" = -4 }, "stats" = { "人性" = -2 } }, { "stats" = { "失控负荷" = 30, "沉溺" = 2 } }] }
+
+[[events.choices]]
+text = "背起伤者步行，亲自带队绕远路去下一站"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 57 }
+facts = [{ "tags" = ["指挥", "履行神职"], "cluster" = "hanged-man-6-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["蔷薇主教·心得1"] }]
+success = { "text" = "你背着伤者走了整夜，队伍跟着你的脚印没有散。到站时你双肩磨破，苦修的疼痛仍留在自己身上。", "effects" = [{ "faction_trust" = { "faction-aurora" = 2 } }, { "stats" = { "生命" = -5, "疲劳" = 14 } }] }
+failure = { "text" = "泥路比预计更长，伤者在你背上发起高烧。队伍只得在半路扎营，下一站的聚会被迫延后。", "effects" = [{ "faction_trust" = { "faction-aurora" = -3 } }, { "stats" = { "疲劳" = 14 } }] }
 
 [[events]]
 id = "hanged-man-6-p2"
 title = "带刺的和平"
-text = "传道队伍被武装的反对者截住，双方都已有伤亡。你宣讲的爱与和平正在血泊旁接受检验；一枚血肉炸弹足以让阻拦者闭嘴。"
+text = "传道队伍被武装的反对者截住，双方都已有伤亡。你宣讲的爱与和平正在血泊旁接受检验；人群里还有妇女和孩子，一枚血肉炸弹足以让阻拦者闭嘴。"
 category = "实践"
 pathway = "hanged-man"
 sequence = 6
@@ -1928,9 +2004,11 @@ failure = { "text" = "披风抵住第一轮攻击，另一侧的冲击却击倒�
 [[events.choices]]
 text = "把血肉炸弹送入人群，用爆炸清出道路"
 cost = { "life" = 8, "spirituality" = 8 }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 55 }
 risk = "人群里有妇女和孩子，你掌中的血肉已开始膨胀发烫，“和平”两个字卡在喉咙里。"
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "hanged-man-6-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["蔷薇主教·背离心得2"] }]
 success = { "text" = "黏稠风暴卷走路障和阻拦者，道路立即空了，队伍毫发无伤地赶上了下一场聚会。以后提起和平，人们先想到爆炸。", "effects" = [{ "heat" = 30, "faction_trust" = { "faction-aurora" = 4 }, "stats" = { "人性" = -7 } }, { "stats" = { "失控负荷" = 45, "沉溺" = 5 } }] }
+failure = { "text" = "血肉炸弹在半空提前炸开，碎肉溅向两边的人群。路没有清出，传道队伍也被人当成了屠夫。", "effects" = [{ "heat" = 30, "faction_trust" = { "faction-aurora" = -4 }, "stats" = { "人性" = -7, "生命" = -12 } }, { "stats" = { "失控负荷" = 45, "沉溺" = 3 } }] }
 
 [[events.choices]]
 text = "带队撤离传道场，放弃争取这一群人"
@@ -1959,14 +2037,23 @@ failure = { "text" = "送水人剧烈呕吐引来守卫，你被迫提前现身�
 [[events.choices]]
 text = "融入送水人的血肉，脱身时直接撕开宿主"
 cost = { "spirituality" = 10 }
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 56 }
 risk = "送水人信任地朝你笑，他的血肉温热；你知道一旦融进去，离开时只能撕开他。"
 facts = [{ "tags" = ["寄生"], "cluster" = "hanged-man-6-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["蔷薇主教·背离心得2"] }]
 success = { "text" = "侦查被你避过，追随者从打开的门逃走。送水人死在门内，你从他的遗体补足了消耗。", "effects" = [{ "heat" = 20, "add_items" = { "hanged-man-flesh" = 1 }, "stats" = { "生命" = 25, "人性" = -8 } }, { "stats" = { "失控负荷" = 45, "沉溺" = 5 } }] }
+failure = { "text" = "你融入时送水人察觉异样，挣扎着撞向守卫。你被迫撕开他提前现身，仓房里的人一个也没救出。", "effects" = [{ "heat" = 24, "stats" = { "人性" = -8, "生命" = -20 } }, { "stats" = { "失控负荷" = 60, "沉溺" = 3 } }] }
+
+[[events.choices]]
+text = "扛着水桶混进送水队，挨过搜身后接应苦修者"
+check = { "main" = "体魄", "sub" = "身手", "difficulty" = 63 }
+facts = [{ "tags" = ["承受痛苦", "救援"], "cluster" = "hanged-man-6-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "守卫的棍子在你背上敲了三下才放行。你扛着空桶领苦修者从后门出来，送水人始终不知道你是谁。", "effects" = [{ "heat" = 5 }, { "stats" = { "生命" = -8, "疲劳" = 12 } }] }
+failure = { "text" = "搜身的守卫摸到你衣里的祷绳，当场把你按在地上。你挣脱后翻墙逃走，仓房从此加了双岗。", "effects" = [{ "heat" = 18 }, { "stats" = { "生命" = -15, "疲劳" = 10 } }] }
 
 [[events]]
 id = "hanged-man-5-p1"
 title = "火场里的亡者"
-text = "一次邪教冲突留下烧毁的屋子。亡者的灵魂仍在呼喊活人的名字，最凶戾的一个愿给你指路，条件是放任它吞噬其余亡魂。"
+text = "一次邪教冲突留下烧毁的屋子。亡者的灵魂仍在呼喊活人的名字，屋梁随时会塌；最凶戾的一个愿给你指路，条件是放任它吞噬其余亡魂。"
 category = "实践"
 pathway = "hanged-man"
 sequence = 5
@@ -1986,9 +2073,18 @@ failure = { "text" = "凶戾的灵魂撞开你的引导，尖叫撕裂了精神�
 [[events.choices]]
 text = "吞纳最强的灵魂，把其余亡者当作引它合作的筹码"
 cost = {  }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 59 }
 risk = "强魂报出藏钱处时格外殷勤，你身后那些细小的呼喊同时低了下去。"
 facts = [{ "tags" = ["放牧灵魂"], "cluster" = "hanged-man-5-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["牧羊人·背离心得1"] }]
-success = { "text" = "强魂立即指出藏钱处，你带着赃款离开。身后的细小呼喊逐个消失，力量比照看羊群更省事。", "effects" = [{ "credentials" = ["倒吊人：强魂指认的藏匿处"], "credential_days" = 7, "stats" = { "现金" = 2400, "人性" = -5 } }, { "stats" = { "失控负荷" = 45, "沉溺" = 5 } }] }
+success = { "text" = "强魂立即指出藏匿处，你取走里面的教团密信。身后的细小呼喊逐个消失，力量比照看羊群更省事。", "effects" = [{ "credentials" = ["倒吊人：强魂指认的藏匿处"], "credential_days" = 7, "clues" = ["倒吊人：强魂藏匿处的密信"], "stats" = { "人性" = -5 } }, { "stats" = { "失控负荷" = 45, "沉溺" = 5 } }] }
+failure = { "text" = "强魂吞下两个亡者后反咬向你。你压住它时错过了救援，藏匿处也早被人搬空。", "effects" = [{ "pollution" = { "亡魂怨念" = 6 }, "stats" = { "人性" = -5 } }, { "stats" = { "失控负荷" = 80, "沉溺" = 3 } }] }
+
+[[events.choices]]
+text = "不理会亡魂，冒火逐屋搜寻呼喊中的活人"
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 63 }
+facts = [{ "tags" = ["调查", "救援"], "cluster" = "hanged-man-5-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你用湿布捂住口鼻，一间间踢开烧焦的门，拖出两名还有呼吸的人。亡魂的呼喊无人回应，渐渐远去。", "effects" = [{ "stats" = { "生命" = -12, "疲劳" = 12 } }] }
+failure = { "text" = "屋梁在你头顶塌下，你只来得及护住自己退出火场。名字在灰烬中断续响起，你记住了每一个。", "effects" = [{ "stats" = { "生命" = -22, "疲劳" = 10, "失控负荷" = 20 } }] }
 
 [[events]]
 id = "hanged-man-5-p2"
@@ -2013,14 +2109,23 @@ failure = { "text" = "追兵识破了能力衔接，击穿你的退路；你为�
 [[events.choices]]
 text = "不可逆地替换最弱的灵魂，立刻调用新魂破局"
 cost = {  }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 61 }
 risk = "强敌的灵魂还带着死前的怒气，那个熟悉的声音正在小声叫你的名字。"
 facts = [{ "tags" = ["放牧灵魂"], "cluster" = "hanged-man-5-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["牧羊人·背离心得2"] }]
-success = { "text" = "强敌的灵魂进入体内，追兵被反击逼退。熟悉的声音永远消失，你把夺来的战利品收进衣袋。", "effects" = [{ "set_flags" = ["倒吊人：旧魂已不可逆替换"], "clear_flags" = ["倒吊人：留下落后的羊"], "stats" = { "现金" = 3600 } }, { "stats" = { "失控负荷" = 45, "沉溺" = 5 } }] }
+success = { "text" = "强敌的灵魂进入体内，追兵被反击逼退。熟悉的声音永远消失，你从敌人尸身上搜出其组织的信物。", "effects" = [{ "set_flags" = ["倒吊人：旧魂已不可逆替换"], "clear_flags" = ["倒吊人：留下落后的羊"], "clues" = ["倒吊人：强敌所属组织的信物"] }, { "stats" = { "失控负荷" = 45, "沉溺" = 5 } }] }
+failure = { "text" = "强敌的残魂不肯就范，在体内横冲直撞。追兵趁你失神逼近，你拖着伤退走，最弱的那只羊奄奄一息。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 85, "沉溺" = 3 } }] }
+
+[[events.choices]]
+text = "不补战力，带着七魂徒步绕远路甩开追兵"
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 67 }
+facts = [{ "tags" = ["探索", "克制欲望"], "cluster" = "hanged-man-5-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你不替换也不切换，只靠双腿穿过排水渠和屋顶。天亮时追兵失去踪迹，最弱的灵魂仍贴在你胸口。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 16 } }] }
+failure = { "text" = "排水渠尽头被铁栅封死，你只得回身硬闯，挨了两枪才脱身。最弱的灵魂在胸口不停发抖。", "effects" = [{ "stats" = { "生命" = -25, "疲劳" = 14 } }] }
 
 [[events]]
 id = "hanged-man-5-p3"
 title = "伸向牧群的手"
-text = "对手刚展示了窃取能力的手段，下一次伸手将瞄准你的放牧。众魂已经躁动：一旦放牧被夺，体内的特性混杂就会把你推入失控。"
+text = "对手刚展示了窃取能力的手段，下一次伸手将瞄准你的放牧。众魂已经躁动：一旦放牧被夺，体内的特性混杂就会把你推入失控。退路只剩身后一条窄巷。"
 category = "实践"
 pathway = "hanged-man"
 sequence = 5
@@ -2041,9 +2146,18 @@ lethal = true
 [[events.choices]]
 text = "释放落后的灵魂引走对手，趁他取走猎物时逃走"
 cost = {  }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 59 }
 risk = "落后的灵魂察觉到你的念头，抓着你不肯松开。"
 facts = [{ "tags" = ["放牧灵魂"], "cluster" = "hanged-man-5-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["牧羊人·背离心得2"] }]
 success = { "text" = "对手转而攫取被抛出的灵魂，你保住自己和其余战力。那个曾被你引导的声音成了换路的钱。", "effects" = [{ "heat" = -8, "set_flags" = ["倒吊人：抛弃落后灵魂"], "stats" = { "灵性" = 10 } }, { "stats" = { "失控负荷" = 45, "沉溺" = 5 } }] }
+failure = { "text" = "落后的灵魂死死缠住你，对手没被引开，反而抓住了这个破绽。你挣脱时被扯走一缕灵性，众魂躁动更甚。", "effects" = [{ "stats" = { "灵性" = -15, "失控负荷" = 70, "沉溺" = 3 } }] }
+
+[[events.choices]]
+text = "退进窄巷，借墙角折返与对手拉开距离"
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 71 }
+facts = [{ "tags" = ["守护", "克制欲望"], "cluster" = "hanged-man-5-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你不与那只手比快，只在墙角之间折返。对手两次扑空后失去耐心，众魂在你体内慢慢平静下来。", "effects" = [{ "heat" = 3 }, { "stats" = { "疲劳" = 14 } }] }
+failure = { "text" = "窄巷尽头堆满木箱，对手的指尖擦过你的后颈。你撞破木门逃走，众魂被扯得一阵剧痛。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 60, "疲劳" = 10 } }] }
 
 [[events]]
 id = "hanged-man-4-p1"
@@ -2068,9 +2182,18 @@ failure = { "text" = "一名信众把你的交易条件交给教会；其他人�
 [[events.choices]]
 text = "披上黑甲迫使众人服从，立即收走供奉"
 cost = {  }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 69 }
 risk = "黑甲在皮下躁动；众人眼里刚冒出的贪念，一见剑光就会缩回成恐惧。"
 facts = [{ "tags" = ["威慑"], "cluster" = "hanged-man-4-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["黑骑士·背离心得1"] }]
-success = { "text" = "他们在剑下交钱，眼前的任务迅速办成。强迫留下了服从与怨恨，仪式所需的自愿堕落尚未发生。", "effects" = [{ "heat" = 16, "stats" = { "现金" = 6000 } }, { "stats" = { "失控负荷" = 65, "沉溺" = 5 } }] }
+success = { "text" = "他们在剑下交出供奉与密约，眼前的任务迅速办成。强迫留下了服从与怨恨，仪式所需的自愿堕落尚未发生。", "effects" = [{ "heat" = 16, "clues" = ["倒吊人：信众交出的密约"], "stats" = { "现金" = 300 } }, { "stats" = { "失控负荷" = 65, "沉溺" = 5 } }] }
+failure = { "text" = "一名信众宁死不跪，当众咒骂黑骑士。人群四散，消息很快传进了教会。", "effects" = [{ "heat" = 22, "faction_trust" = { "faction-aurora" = -4 } }, { "stats" = { "失控负荷" = 40, "沉溺" = 3 } }] }
+
+[[events.choices]]
+text = "不露黑甲，以中间人身份分头约谈众人"
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 72 }
+facts = [{ "tags" = ["履行神职", "谋划"], "cluster" = "hanged-man-4-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["黑骑士·心得1"] }]
+success = { "text" = "你分三次约见，只谈他们各自想要的东西，不替任何人作决定。离开时已有两人主动打听越界的门路。", "effects" = [{ "stats" = { "人性" = -1 } }, { "stats" = { "疲劳" = 12, "失控负荷" = 15 } }] }
+failure = { "text" = "约谈的消息在信众间传开，他们以为你在离间，联手把你挡在门外。", "effects" = [{ "heat" = 10 }, { "stats" = { "疲劳" = 10 } }] }
 
 [[events]]
 id = "hanged-man-4-p2"
@@ -2095,9 +2218,18 @@ failure = { "text" = "活化的影子缠住目标时，同伴的反击命中你�
 [[events.choices]]
 text = "伪造命令把信众写成主使，自己出面协助调查"
 cost = {  }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 69 }
 risk = "被捕的信众朝你藏身的暗处望了一眼，眼里还有求救的光；伪造的命令在你手中发烫。"
 facts = [{ "tags" = ["欺骗"], "cluster" = "hanged-man-4-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["黑骑士·背离心得2"] }]
 success = { "text" = "追查暂时离开了你，表面的配合换来宽待。被押走的人承担了你发出的命令。", "effects" = [{ "heat" = -20, "faction_trust" = { "faction-evernight" = 4, "faction-aurora" = -10 } }, { "stats" = { "失控负荷" = 65, "沉溺" = 5 } }] }
+failure = { "text" = "伪造命令的笔迹被追捕者识破，信众当众喊出你的代号。你只得从暗处撤离，追索反而更紧。", "effects" = [{ "heat" = 25, "faction_trust" = { "faction-aurora" = -10 } }, { "stats" = { "失控负荷" = 40, "沉溺" = 3 } }] }
+
+[[events.choices]]
+text = "现身自认主使，把追索引到自己身上"
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 75 }
+facts = [{ "tags" = ["承受痛苦", "履行神职"], "cluster" = "hanged-man-4-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["黑骑士·心得2"] }]
+success = { "text" = "你走进灯下承认毁坛之事，追捕者松开信众扑向你。你挨了几下重击才脱身，通缉令上从此只有你的特征。", "effects" = [{ "heat" = 28, "faction_trust" = { "faction-aurora" = 4 } }, { "stats" = { "生命" = -15 } }] }
+failure = { "text" = "追捕者没有放人，反把你们一并押走。你在押解途中挣断镣铐逃脱，信众仍在他们手里。", "effects" = [{ "heat" = 32, "faction_trust" = { "faction-aurora" = -4 } }, { "stats" = { "生命" = -25 } }] }
 
 [[events]]
 id = "hanged-man-4-p3"
@@ -2122,9 +2254,18 @@ failure = { "text" = "堕落之影钻进人群，使沾染的器物倒戈伤人�
 [[events.choices]]
 text = "把释放地点说成敌人的祭坛，将灾难嫁祸给对手"
 cost = {  }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 69 }
 risk = "人群的怒火正需要一个名字；你把对手的祭坛说出口之前，嘴里先尝到一股铁锈味。"
 facts = [{ "tags" = ["欺骗"], "cluster" = "hanged-man-4-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["黑骑士·背离心得2"] }]
-success = { "text" = "敌对者接下了愤怒的人群，你得以休整并保住声望。内心的恶念被清走，罪责却被你主动推给别人。", "effects" = [{ "heat" = -12, "faction_trust" = { "faction-aurora" = 4 }, "stats" = { "现金" = 4800 } }, { "stats" = { "失控负荷" = 65, "沉溺" = 5 } }] }
+success = { "text" = "敌对者接下了愤怒的人群，你得以休整，信众对你更加信赖。内心的恶念被清走，罪责却被你主动推给别人。", "effects" = [{ "heat" = -12, "faction_trust" = { "faction-aurora" = 4 } }, { "stats" = { "失控负荷" = 65, "沉溺" = 5 } }] }
+failure = { "text" = "有人认出释放地点就在你常去的街口，怒火转回你的信众。恶念借乱局在你心里重新扎根。", "effects" = [{ "heat" = 20, "faction_trust" = { "faction-aurora" = -4 } }, { "stats" = { "失控负荷" = 45, "沉溺" = 3 } }] }
+
+[[events.choices]]
+text = "不剥离恶念，先疏散住户再独自苦熬"
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 79 }
+facts = [{ "tags" = ["承受痛苦", "履行神职"], "cluster" = "hanged-man-4-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["黑骑士·心得2"] }]
+success = { "text" = "你敲开每扇门催人离开，再把自己锁进空屋，听那段意识替你念完祷词。天亮时它退了回去，你满口是血。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 35, "疲劳" = 12 } }] }
+failure = { "text" = "疏散到一半，外来意识借你的嗓子喊出祷词，几名信众应声跪下。你咬破舌头夺回声音，住户已经吓散。", "effects" = [{ "heat" = 12 }, { "stats" = { "失控负荷" = 70, "疲劳" = 10 } }] }
 
 [[events]]
 id = "hanged-man-3-p1"
@@ -2149,9 +2290,18 @@ failure = { "text" = "年轻首在交涉未完时动手，老迈首夺取身体�
 [[events.choices]]
 text = "让年轻首压住另两首，立即处置叛徒取走财物"
 cost = {  }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 75 }
 risk = "另两首的沉默里带着怨毒，年轻首压住它们时，你的颈侧传来撕裂般的抽痛。"
 facts = [{ "tags" = ["分离意识"], "cluster" = "hanged-man-3-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["三首圣堂·背离心得1"] }]
-success = { "text" = "犹豫被暴烈的声音截断，财物很快归你。两侧头颅的沉默令人轻松，也使下一次压制更容易。", "effects" = [{ "stats" = { "现金" = 7200, "人性" = -4 } }, { "stats" = { "失控负荷" = 65, "沉溺" = 5 } }] }
+success = { "text" = "犹豫被暴烈的声音截断，叛徒的秘密与藏物很快归你。两侧头颅的沉默令人轻松，也使下一次压制更容易。", "effects" = [{ "clues" = ["倒吊人：叛徒藏物中的密件"], "stats" = { "人性" = -4 } }, { "stats" = { "失控负荷" = 65, "沉溺" = 5 } }] }
+failure = { "text" = "另两首在压制中同时反扑，叛徒趁你僵住逃走。颈侧被撕开，三种愤怒互相咬噬。", "effects" = [{ "set_flags" = ["倒吊人：三首争执加剧"], "stats" = { "生命" = -20 } }, { "stats" = { "失控负荷" = 90, "沉溺" = 3 } }] }
+
+[[events.choices]]
+text = "封住叛徒的嘴，押回据点再慢慢审问"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 78 }
+facts = [{ "tags" = ["调查", "克制欲望"], "cluster" = "hanged-man-3-p1", "position" = "主导", "scale" = "地区", "intensity" = "一般" }]
+success = { "text" = "你不让三首当场争出结论，只把叛徒捆好带走。一路上三张嘴互相埋怨，审问拖了三天，秘密终究到手。", "effects" = [{ "clues" = ["倒吊人：叛徒交出的秘密"] }, { "stats" = { "疲劳" = 16, "失控负荷" = 20 } }] }
+failure = { "text" = "押送途中敌人截击，叛徒在混乱中被灭口。三首各自认定错在别人，争吵整夜未停。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 50 } }] }
 
 [[events]]
 id = "hanged-man-3-p2"
@@ -2176,9 +2326,18 @@ failure = { "text" = "补全后的躯体各自争夺先后，出口失守；一�
 [[events.choices]]
 text = "命令另两首只服从主首，集中夺取资料库的财富"
 cost = {  }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 77 }
 risk = "地下传来伤者的敲击声，老迈首猛地扭头，主首的命令却让它嘴角渗出血来。"
 facts = [{ "tags" = ["指挥"], "cluster" = "hanged-man-3-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["三首圣堂·背离心得2"] }]
-success = { "text" = "三具躯体在同一命令下迅速夺回财物。其他求救声被一致忽略，你尝到消除分歧的效率。", "effects" = [{ "stats" = { "现金" = 12000, "人性" = -5 } }, { "stats" = { "失控负荷" = 65, "沉溺" = 5 } }] }
+success = { "text" = "三具躯体在同一命令下迅速夺回资料库的秘藏典籍。其他求救声被一致忽略，你尝到消除分歧的效率。", "effects" = [{ "clues" = ["倒吊人：资料库的秘藏典籍"], "stats" = { "人性" = -5 } }, { "stats" = { "失控负荷" = 65, "沉溺" = 5 } }] }
+failure = { "text" = "命令压不住老迈首，躯体在走廊里僵持。资料烧去大半，伤者的呼救也断了。", "effects" = [{ "faction_trust" = { "faction-aurora" = -8 }, "heat" = 15, "stats" = { "生命" = -25 } }, { "stats" = { "失控负荷" = 90, "沉溺" = 3 } }] }
+
+[[events.choices]]
+text = "不分体，独自先下地下救出伤者"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 84 }
+facts = [{ "tags" = ["救援", "承受痛苦"], "cluster" = "hanged-man-3-p2", "position" = "主导", "scale" = "地区", "intensity" = "一般" }]
+success = { "text" = "你只用一副身体，背着伤者一趟趟穿过烟道。资料库烧塌了，出口的圣者没有追下来，教团记住了你救的人。", "effects" = [{ "faction_trust" = { "faction-aurora" = 4 } }, { "stats" = { "生命" = -20, "疲劳" = 18 } }] }
+failure = { "text" = "第三趟时烟道塌了一半，你护着两名伤者困到天亮。资料尽毁，出口也已失守。", "effects" = [{ "faction_trust" = { "faction-aurora" = -6 }, "heat" = 15 }, { "stats" = { "生命" = -35, "疲劳" = 16 } }] }
 
 [[events]]
 id = "hanged-man-3-p3"
@@ -2204,9 +2363,18 @@ lethal = true
 [[events.choices]]
 text = "让饥饿的一首作主，吞食近处伤者立即恢复"
 cost = {  }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 76 }
 risk = "伤者的呼吸近在咫尺，年轻首的饥饿几乎要盖过另外两个声音。"
 facts = [{ "tags" = ["分离意识"], "cluster" = "hanged-man-3-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["三首圣堂·背离心得1"] }]
 success = { "text" = "新生手指抓住伤者，血肉很快填满空缺。三首恢复完整，那个最饥饿的声音也取得了主导。", "effects" = [{ "heat" = 35, "stats" = { "生命" = 1000, "人性" = -12 } }, { "stats" = { "失控负荷" = 65, "沉溺" = 5 } }] }
+failure = { "text" = "年轻首扑出时伤者滚开，你只啃下一块皮肉。饥饿没有止住，三首为这次失手互相撕咬。", "effects" = [{ "heat" = 20, "stats" = { "人性" = -6 } }, { "stats" = { "失控负荷" = 90, "沉溺" = 3 } }] }
+
+[[events.choices]]
+text = "压住饥饿伏在瓦砾下，等追兵过去再找尸肉"
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 81 }
+facts = [{ "tags" = ["克制欲望", "承受痛苦"], "cluster" = "hanged-man-3-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "你压住年轻首的饥饿，在瓦砾下一动不动。追兵踩过横梁离开，你才一寸寸爬向尸肉，伤者早已逃远。", "effects" = [{ "stats" = { "疲劳" = 18, "失控负荷" = 30 } }] }
+failure = { "text" = "追兵听见瓦砾下的喘息，长矛一次次刺下。你被迫再挪远几尺，残存细胞又死去一片。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 80 } }] }
 
 [[events]]
 id = "hanged-man-2-p1"
@@ -2231,9 +2399,18 @@ failure = { "text" = "你的解释被另一名布道者截取，传说被推向�
 [[events.choices]]
 text = "捏造一个更悦耳的启示，宣称献金即可得到庇护"
 cost = {  }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 84 }
 risk = "供桌前的人满眼期待；你还没开口，就已开始享受他们即将发出的赞美。"
 facts = [{ "tags" = ["欺骗"], "cluster" = "hanged-man-2-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["秽语长老·背离心得1"] }]
-success = { "text" = "捐献迅速堆满供桌，人们赞美长老仁慈。你获得名望与财富，自己也开始爱听这套解释。", "effects" = [{ "anchor_people" = 15, "stats" = { "现金" = 24000 } }, { "stats" = { "失控负荷" = 65, "沉溺" = 5 } }] }
+success = { "text" = "供桌前跪满了人，众人赞美长老仁慈。你获得名望与追随，自己也开始爱听这套解释。", "effects" = [{ "anchor_people" = 15, "faction_trust" = { "faction-aurora" = 5 } }, { "stats" = { "失控负荷" = 65, "沉溺" = 5 } }] }
+failure = { "text" = "布道者当场指出启示与旧传说矛盾，人群交头接耳。献祭没被阻止，你的话却成了笑柄。", "effects" = [{ "faction_trust" = { "faction-aurora" = -5 } }, { "stats" = { "失控负荷" = 45, "沉溺" = 3 } }] }
+
+[[events.choices]]
+text = "不借秽语，逐条对照原始记载讲清传说"
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 86 }
+facts = [{ "tags" = ["传授", "履行神职"], "cluster" = "hanged-man-2-p1", "position" = "主导", "scale" = "地区", "intensity" = "一般", "contexts" = ["秽语长老·心得1"] }]
+success = { "text" = "你拿出当年的手稿，一句句指出后人的添改。讲到天亮，持刀的信众终于放下祭刀，许多人仍半信半疑。", "effects" = [{ "anchor_people" = 15 }, { "stats" = { "疲劳" = 16 } }] }
+failure = { "text" = "原始记载被人当场指为伪作，信众更相信流传的版本。献祭被推迟，却没有取消。", "effects" = [{ "faction_trust" = { "faction-aurora" = -4 } }, { "stats" = { "疲劳" = 14 } }] }
 
 [[events]]
 id = "hanged-man-2-p2"
@@ -2258,9 +2435,18 @@ failure = { "text" = "目标被污秽击中，随行的高位庇护者却趁你�
 [[events.choices]]
 text = "收下停战价钱，准许他带人离开以保全自己的洁净"
 cost = {  }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 83 }
 risk = "钱袋沉甸甸地摆在面前，你发现自己正为不必亲口施咒而暗暗松了口气。"
 facts = [{ "tags" = ["协商"], "cluster" = "hanged-man-2-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["秽语长老·背离心得2"] }]
-success = { "text" = "对方带人远去，供奉足以支撑今后的传道。你保住了没有亲手施咒的形象，把惩戒者的一半身份留在身后。", "effects" = [{ "heat" = -15, "stats" = { "现金" = 36000 } }, { "stats" = { "失控负荷" = 65, "沉溺" = 5 } }] }
+success = { "text" = "对方带人远去，留下一批教团典籍作停战凭证。你保住了不必亲口施咒的形象，把惩戒者的一半身份留在身后。", "effects" = [{ "heat" = -15, "clues" = ["倒吊人：异端留下的教团典籍"] }, { "stats" = { "失控负荷" = 65, "沉溺" = 5 } }] }
+failure = { "text" = "你刚表示接受，他便借谈判的间隙带人遁走，凭证也没留下。你没有施咒，也没守住威信。", "effects" = [{ "faction_trust" = { "faction-aurora" = -6 } }, { "stats" = { "失控负荷" = 45, "沉溺" = 3 } }] }
+
+[[events.choices]]
+text = "当众宣读他的罪状，独自拦在出口承受反击"
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 91 }
+facts = [{ "tags" = ["审判", "承受痛苦"], "cluster" = "hanged-man-2-p2", "position" = "主导", "scale" = "地区", "intensity" = "一般", "contexts" = ["秽语长老·心得2"] }]
+success = { "text" = "你一条条念出他的罪行，挡住出口不让人群跟随。庇护者出手，你硬挨下来，追随者大半留在原地。", "effects" = [{ "heat" = 15 }, { "stats" = { "生命" = -25, "疲劳" = 14 } }] }
+failure = { "text" = "庇护者的一击把你掀到墙边，传道者趁机带人远去。罪状念到一半，已经没人再听。", "effects" = [{ "heat" = 20 }, { "stats" = { "生命" = -40 } }] }
 
 [[events]]
 id = "hanged-man-2-p3"
@@ -2285,9 +2471,18 @@ failure = { "text" = "言灵束住异端时，他的同伙发动袭击；祭坛�
 [[events.choices]]
 text = "协商私下离开，让他保留财产并换取沉默"
 cost = {  }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 84 }
 risk = "富有的追随者们在等你表态，受害者的家属站在最后一排，没有一个人抬头。"
 facts = [{ "tags" = ["协商"], "cluster" = "hanged-man-2-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["秽语长老·背离心得2"] }]
-success = { "text" = "献金和追随者大半留下，报纸也听不到丑闻。你继续享有先知的声望，受害者等不到惩戒。", "effects" = [{ "heat" = -10, "faction_trust" = { "faction-aurora" = 6 }, "stats" = { "现金" = 48000 } }, { "stats" = { "失控负荷" = 65, "沉溺" = 5 } }] }
+success = { "text" = "追随者大半留下，报纸也听不到丑闻。你继续享有先知的声望，受害者等不到惩戒。", "effects" = [{ "heat" = -10, "faction_trust" = { "faction-aurora" = 6 }, "anchor_people" = 20 }, { "stats" = { "失控负荷" = 65, "沉溺" = 5 } }] }
+failure = { "text" = "异端收下承诺，离开前却公开了你的庇护。富有的追随者撤走大半，受害者家属的沉默变成了控诉。", "effects" = [{ "heat" = 15, "faction_trust" = { "faction-aurora" = -6 } }, { "stats" = { "失控负荷" = 45, "沉溺" = 3 } }] }
+
+[[events.choices]]
+text = "当众承认庇护失察，召集受害家属共同审断"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 90 }
+facts = [{ "tags" = ["审判", "承受痛苦"], "cluster" = "hanged-man-2-p3", "position" = "主导", "scale" = "地区", "intensity" = "一般", "contexts" = ["秽语长老·心得2"] }]
+success = { "text" = "你在家属面前说出失察，再听他们逐一陈述。审断拖了整周，异端被逐出，你的名字与污秽一同留在记录里。", "effects" = [{ "heat" = 15, "faction_trust" = { "faction-aurora" = -3 } }, { "stats" = { "疲劳" = 16 } }] }
+failure = { "text" = "家属的指控越说越重，异端的同伙趁机煽动。审断散场时，你在两边都失了信任。", "effects" = [{ "heat" = 20, "faction_trust" = { "faction-aurora" = -8 } }, { "stats" = { "疲劳" = 14 } }] }
 
 [[events]]
 id = "hanged-man-1-p1"
@@ -2312,9 +2507,18 @@ failure = { "text" = "黑海吞掉迎面的攻击，敌方天使却绕向撤退�
 [[events.choices]]
 text = "命令追随者留下断后，自己以援救者身份迎接幸存者"
 cost = {  }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 91 }
 risk = "追随者已经握紧武器望着你；逃难者胸前的圣徽在光下亮得刺眼。"
 facts = [{ "tags" = ["指挥"], "cluster" = "hanged-man-1-p1", "position" = "主导", "intensity" = "复杂", "contexts" = ["暗天使·背离心得1"] }]
 success = { "text" = "你没有暴露黑暗权柄，感激的祈祷转向你的形象。断后者独自承受杀戮，你得到一张光明的面孔。", "effects" = [{ "heat" = -15, "anchor_people" = 60 }, { "stats" = { "失控负荷" = 65, "沉溺" = 5 } }] }
+failure = { "text" = "追随者没有断后，转身随逃难者一同奔逃。追击撞进人群，你只能现出黑暗收拾残局。", "effects" = [{ "heat" = 35, "faction_trust" = { "faction-evernight" = -8 } }, { "stats" = { "失控负荷" = 45, "沉溺" = 3 } }] }
+
+[[events.choices]]
+text = "不展黑海，亲身挡在撤退路尾直到天亮"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 96 }
+facts = [{ "tags" = ["履行神职", "确认自我"], "cluster" = "hanged-man-1-p1", "position" = "主导", "scale" = "地区", "intensity" = "一般", "contexts" = ["暗天使·心得1"] }]
+success = { "text" = "你只凭身躯站在路尾，一次次挡回追击。逃难者走进教堂时没人回头，你知道自己守的就是这份背影。", "effects" = [{ "heat" = 20 }, { "stats" = { "生命" = -30, "疲劳" = 18 } }] }
+failure = { "text" = "天使层次的追击绕过你，撕开队伍的侧翼。你拖住大半追兵，仍有人倒在路上。", "effects" = [{ "heat" = 30 }, { "stats" = { "生命" = -45, "疲劳" = 16 } }] }
 
 [[events]]
 id = "hanged-man-1-p2"
@@ -2339,9 +2543,18 @@ failure = { "text" = "眷属完全执行了你的命令，对手却借空隙破�
 [[events.choices]]
 text = "对外宣称眷属擅自行事，把战果和责任分开领受"
 cost = {  }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 91 }
 risk = "眷属们静静等着命令，你已经在斟酌措辞，好让罪名落在它们身上。"
 facts = [{ "tags" = ["欺骗"], "cluster" = "hanged-man-1-p2", "position" = "主导", "intensity" = "复杂", "contexts" = ["暗天使·背离心得2"] }]
 success = { "text" = "眷属继续忠实作战，你以制止暴行的姿态获得拥戴。命令源自你，清白的名声也被你拿走。", "effects" = [{ "heat" = -20, "anchor_people" = 80, "faction_trust" = { "faction-aurora" = 8 } }, { "stats" = { "失控负荷" = 65, "沉溺" = 5 } }] }
+failure = { "text" = "守城者在战线上亲眼见你发令，谎言当场破产。眷属的暴行和你的名字一起传遍城中。", "effects" = [{ "heat" = 40, "faction_trust" = { "faction-aurora" = -8 } }, { "stats" = { "失控负荷" = 45, "沉溺" = 3 } }] }
+
+[[events.choices]]
+text = "不外放眷属，亲自守在战线最薄处"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 98 }
+facts = [{ "tags" = ["承受痛苦", "确认自我"], "cluster" = "hanged-man-1-p2", "position" = "主导", "scale" = "地区", "intensity" = "一般", "contexts" = ["暗天使·心得2"] }]
+success = { "text" = "你独自站在居民区前，以身躯承接试探。战线没有推回，也没有破开，守城者看见了你流血的样子。", "effects" = [{ "heat" = 20, "region_state" = { "战争" = -1 } }, { "stats" = { "生命" = -35, "疲劳" = 18 } }] }
+failure = { "text" = "高位力量同时压向两处，你守住一边，另一边燃起大火。", "effects" = [{ "heat" = 35, "region_state" = { "战争" = 3 } }, { "stats" = { "生命" = -50 } }] }
 
 [[events]]
 id = "hanged-man-1-p3"
@@ -2366,9 +2579,18 @@ failure = { "text" = "你控制的阴影护住了入口，却未能及时抵达�
 [[events.choices]]
 text = "伪称持证者已经背叛，让追随者替你销毁罪证"
 cost = {  }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 92 }
 risk = "追随者对你毫无怀疑，只等你一句话；羽翼上的重量仿佛被悄悄卸下，你竟感到一阵轻松。"
 facts = [{ "tags" = ["欺骗"], "cluster" = "hanged-man-1-p3", "position" = "主导", "intensity" = "复杂", "contexts" = ["暗天使·背离心得2"] }]
-success = { "text" = "信仰群体免于分裂，向你的祈祷更加整齐。追随者双手染血，你继续享有守护者的名声。", "effects" = [{ "heat" = -18, "anchor_people" = 50, "stats" = { "现金" = 60000 } }, { "stats" = { "失控负荷" = 65, "沉溺" = 5 } }] }
+success = { "text" = "信仰群体免于分裂，向你的祈祷更加整齐。追随者双手染血，你继续享有守护者的名声。", "effects" = [{ "heat" = -18, "anchor_people" = 50 }, { "stats" = { "失控负荷" = 65, "沉溺" = 5 } }] }
+failure = { "text" = "一名追随者在销毁前偷看了罪证，转身交给了教会。你的谎言与罪证一起流传开来。", "effects" = [{ "heat" = 30, "faction_trust" = { "faction-aurora" = -8 } }, { "stats" = { "失控负荷" = 45, "沉溺" = 3 } }] }
+
+[[events.choices]]
+text = "公开承认罪证属实，在光下等待追索"
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 97 }
+facts = [{ "tags" = ["承受痛苦", "确认自我"], "cluster" = "hanged-man-1-p3", "position" = "主导", "scale" = "地区", "intensity" = "一般", "contexts" = ["暗天使·心得2"] }]
+success = { "text" = "你在信众面前说出罪证的内容，追索随之落到你身上。持证者没能回来，真相却已无法抹去。", "effects" = [{ "heat" = 35, "faction_trust" = { "faction-aurora" = -6 } }, { "stats" = { "疲劳" = 16 } }] }
+failure = { "text" = "你刚开口，敌人便抢先放出伪证，把一切说成你的污蔑。信众分裂，你在两边都受追问。", "effects" = [{ "heat" = 40, "faction_trust" = { "faction-aurora" = -10 } }, { "stats" = { "疲劳" = 16 } }] }
 
 # 依据：秘祈人祈求秘密、承受危险认知据《阅读者途径魔药配方》问答第16问；祭祀知识与灵感据作者2025-06-02能力篇序列9。印刷铺为匿名玩法情境。
 [[events]]
@@ -2941,6 +3163,13 @@ facts = [{ "tags" = ["放牧灵魂"], "cluster" = "hanged-man-5-p6", "position" 
 success = { "text" = "棺车安静了，争斗转入你的胸腔。你借恶灵的怨念逼出押运秘密，原有魂灵的求助却被当成力量不足的证据。", "effects" = [{ "clues" = ["倒吊人：恶灵逼出的押运秘密"], "stats" = { "沉溺" = 8, "失控负荷" = 40 } }] }
 failure = { "text" = "恶灵与旧魂在你胸腔里撕咬，你被迫把它逐回棺中。押运秘密没有到手，旧魂已对你闭口。", "effects" = [{ "stats" = { "生命" = -10, "失控负荷" = 60, "沉溺" = 4 } }] }
 
+[[events.choices]]
+text = "核对货单找出死者名字，请队员守住封条"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 69 }
+facts = [{ "tags" = ["调查", "记录"], "cluster" = "hanged-man-5-p6", "position" = "主导", "scale" = "地区", "intensity" = "一般" }]
+success = { "text" = "你逐页对照货单与停尸票，查出死者的姓名和死因。封条在队员手下撑到天亮，恶灵仍在棺中低吼，等你再作处置。", "effects" = [{ "clues" = ["倒吊人：棺中死者的姓名"] }, { "stats" = { "疲劳" = 12 } }] }
+failure = { "text" = "记录被人改过两处，你查不出名字。封条在黎明前崩开，恶灵冲进山林，车队只得空棺上路。", "effects" = [{ "heat" = 4 }, { "stats" = { "疲劳" = 12 } }] }
+
 # 依据：黑骑士在黑暗中执行神意据《阅读者途径魔药配方》问答第16问；统御目标阴影据作者能力篇序列4。盐仓行动为匿名玩法情境。
 [[events]]
 id = "hanged-man-4-p4"
@@ -3169,6 +3398,13 @@ facts = [{ "tags" = ["指挥"], "cluster" = "hanged-man-3-p6", "position" = "主
 success = { "text" = "三首被迫追向同一个目标，侦知了神话生物退去的方位。两岸再无协调者，求救声在你争夺猎获时被潮声吞掉。", "effects" = [{ "clues" = ["倒吊人：受伤神话生物的退去方位"], "heat" = 20, "stats" = { "沉溺" = 7, "人性" = -3 } }] }
 failure = { "text" = "三首追到暗礁，神话生物却潜入深水。猎物没到手，守堤者的求救也已无人回应。", "effects" = [{ "heat" = 15, "stats" = { "沉溺" = 4, "人性" = -3 } }] }
 
+[[events.choices]]
+text = "不分体，亲自守在堤岸薄弱处传递哨报"
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 84 }
+facts = [{ "tags" = ["守护", "记录"], "cluster" = "hanged-man-3-p6", "position" = "主导", "scale" = "地区", "intensity" = "一般" }]
+success = { "text" = "你只用一副身体守在堤上，按时把潮位抄给两岸。年轻首在耳边抱怨猎物远去，预警来得慢，却没有中断。", "effects" = [{ "stats" = { "生命" = -8, "疲劳" = 16 } }] }
+failure = { "text" = "浪头漫过堤顶，你抱住木桩才没被卷走。哨报中断了半个时辰，港口被迫封航。", "effects" = [{ "stats" = { "生命" = -20, "疲劳" = 14 } }] }
+
 # 依据：秽语长老以启示引导追随者据《阅读者途径魔药配方》问答第16问；倾听与秽语自述提升力量据作者能力篇序列8、2。跨地区争议为匿名玩法情境。
 [[events]]
 id = "hanged-man-2-p4"
@@ -3281,6 +3517,13 @@ check = { "main" = "交涉", "sub" = "意志", "difficulty" = 83 }
 facts = [{ "tags" = ["欺骗"], "cluster" = "hanged-man-2-p6", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["秽语长老·背离心得1"] }]
 success = { "text" = "半神立即向各船传达你的保证，人群的祷告整齐起来。你保住先知的声望，也亲手把航向指回了等待祭品的港口。", "effects" = [{ "anchor_people" = 20, "stats" = { "沉溺" = 8, "人性" = -4 } }] }
 failure = { "text" = "船上有人认出海图的破绽，你的保证在众人面前裂开。拥戴没有到来，谎言已经出口。", "effects" = [{ "heat" = 15, "stats" = { "沉溺" = 4, "人性" = -2 } }] }
+
+[[events.choices]]
+text = "乘小艇逐船出示海图，讲明神示的伪造之处"
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 90 }
+facts = [{ "tags" = ["传授", "履行神职"], "cluster" = "hanged-man-2-p6", "position" = "主导", "scale" = "跨地区", "intensity" = "一般", "contexts" = ["秽语长老·心得1"] }]
+success = { "text" = "你逐船摊开海图，指出航线与神示对不上的地方。一半船只当夜转向，另一半仍在犹豫，你的嗓子已经沙哑。", "effects" = [{ "anchor_people" = 10 }, { "stats" = { "疲劳" = 18 } }] }
+failure = { "text" = "风浪让小艇难以靠近，你只说服了两条船。领船继续驶向假港，海面上的祷告越发整齐。", "effects" = [{ "stats" = { "生命" = -10, "疲劳" = 16 } }] }
 
 # 依据：暗天使作为光之影承担阴暗职责据《审判者途径能力》问答第6问；阴影统治者掌控利用阴影世界据作者能力篇序列1。停战处置为匿名玩法情境。
 [[events]]
@@ -3396,6 +3639,13 @@ check = { "main" = "交涉", "sub" = "意志", "difficulty" = 91 }
 facts = [{ "tags" = ["欺骗"], "cluster" = "hanged-man-1-p6", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["暗天使·背离心得2"] }]
 success = { "text" = "主持者撤去封锁，庆典如期扩大。你的名字留在胜利告示上，守卫替你承受控诉，污染从无人认领的通道继续渗出。", "effects" = [{ "heat" = -10, "anchor_people" = 20, "stats" = { "沉溺" = 8, "人性" = -4 }, "region_state" = { "污染" = 2 } }] }
 failure = { "text" = "守卫当众指认你下的命令，主持者被迫重新封锁。谎言没有保住庆典，污染仍在通道里渗出。", "effects" = [{ "heat" = 20, "region_state" = { "污染" = 2 }, "stats" = { "沉溺" = 4, "人性" = -3 } }] }
+
+[[events.choices]]
+text = "下到地下逐段封门，亲手写下全部处置"
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 98 }
+facts = [{ "tags" = ["履行神职", "确认自我"], "cluster" = "hanged-man-1-p6", "position" = "主导", "scale" = "跨地区", "intensity" = "一般", "contexts" = ["暗天使·心得1"] }]
+success = { "text" = "你不施展权柄，一扇扇关闭交接点的铁门，把每处处置写进报告。天使没有被打散，信众却赶在庆典前撤出。", "effects" = [{ "heat" = 10 }, { "stats" = { "疲劳" = 18 } }] }
+failure = { "text" = "地下通道比图纸多出三条岔路，你封住两处，第三处被对方抢先打开。污染顺着庆典的人群向上漫去。", "effects" = [{ "heat" = 20, "region_state" = { "污染" = 3 } }, { "stats" = { "疲劳" = 16 } }] }
 
 [[events]]
 id = "hanged-man-9-a1-use"

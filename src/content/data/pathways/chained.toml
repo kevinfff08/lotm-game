@@ -1609,11 +1609,19 @@ risk = "工头背后挤着几个来不及退开的旁观者。"
 success = { "text" = "横梁摧毁了他的办公室，工头抖着交出欠薪。所有人都让开路，狂化后的你迷恋的是这份服从。", "effects" = [{ "stats" = { "现金" = 240, "失控负荷" = 420, "沉溺" = 12 }, "heat" = 18 }] }
 failure = { "text" = "横梁偏斜，砸中了旁观者。警笛响起时，你还在向人群嘶吼，直到失血把狂化拖回低谷。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 650, "沉溺" = 10 }, "heat" = 30 }] }
 facts = [{ "tags" = ["征服"], "cluster" = "chained-8-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人", "contexts" = ["chained-8-p1", "chained-8:放纵实践"] }]
+[[events.choices]]
+text = "不狂化，咬牙用撬杠一寸寸抬起横梁"
+cost = { "life" = 6 }
+risk = "没有狂化的力气，每一寸都要靠肩背硬扛。"
+check = { "main" = "体魄", "difficulty" = 63 }
+facts = [{ "tags" = ["克制欲望", "承受痛苦"], "contexts" = ["chained-8-p1", "chained-8:节制实践"], "cluster" = "chained-8-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "凡人" }]
+success = { "text" = "你没有松开理智，用撬杠和肩背一寸寸抬起横梁。工人钻了出来，你忍住了把撬杠甩向工头的念头。", "effects" = [{ "stats" = { "生命" = -8, "疲劳" = 26 } }] }
+failure = { "text" = "撬杠在半途打滑，横梁压回原处；你肩背撕裂，仍死死守着没让怒意冲出来。", "effects" = [{ "stats" = { "生命" = -24, "疲劳" = 24, "失控负荷" = 120 } }] }
 
 [[events]]
 id = "chained-8-p2"
 title = "地下拳场"
-text = "地下拳场的庄家把一瓶据称取自狼人的血和一袋金镑摆到台边，承诺你再赢两场便能拿走。对手用了激怒人的话，观众喊着让你折断他的脖子。你知道怎样主动松开理智，也记得上一次狂化后整夜想伤害身边人的感觉。"
+text = "地下拳场的庄家把一瓶据称取自狼人的血摆到台边，承诺你再赢两场便能拿走。对手用了激怒人的话，观众喊着让你折断他的脖子。你知道怎样主动松开理智，也记得上一次狂化后整夜想伤害身边人的感觉。"
 category = "实践"
 pathway = "chained"
 sequence = 8
@@ -1625,7 +1633,7 @@ text = "带着狂化的余力退到角落，熬过观众的嘘声"
 cost = { "life" = 5 }
 check = { "main" = "意志", "difficulty" = 57 }
 risk = "裁判偏向庄家，对手仍在朝你的头部出拳。"
-success = { "text" = "你顶住最后几拳让比赛结束，放弃整袋奖金。疼痛帮你把恶意留在自身，退场时还能认出伙伴的声音。", "effects" = [{ "stats" = { "生命" = -7, "疲劳" = 18, "现金" = 240 } }] }
+success = { "text" = "你顶住最后几拳让比赛结束，放弃那瓶狼人血。疼痛帮你把恶意留在自身，退场时还能认出伙伴的声音。", "effects" = [{ "stats" = { "生命" = -7, "疲劳" = 18, "现金" = 240 } }] }
 failure = { "text" = "对手趁你收束力量击中后脑。你被拖下擂台，醒来时既没有奖金，也失去了寄放的钱袋。", "effects" = [{ "stats" = { "生命" = -30, "现金" = -600, "失控负荷" = 150 } }] }
 facts = [{ "tags" = ["克制欲望", "承受痛苦"], "cluster" = "chained-8-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "低序列", "contexts" = ["chained-8-p2", "chained-8:节制实践"] }]
 
@@ -1643,7 +1651,7 @@ text = "挑起全场的吼声，把理智彻底押上赌桌"
 cost = { "spirituality" = 8 }
 check = { "main" = "体魄", "difficulty" = 49 }
 risk = "庄家已经开始让人关门，胜利后还有下一场。"
-success = { "text" = "你连胜两场，骨头断裂声换来那瓶狼人血和半袋金镑。夜里观众的呐喊仍在脑中鼓动，推动你寻找下一次爆发。", "effects" = [{ "stats" = { "现金" = 1200, "失控负荷" = 650, "沉溺" = 16 }, "add_items" = { "aux-chained-7-1" = 1 }, "heat" = 20 }] }
+success = { "text" = "你连胜两场，骨头断裂声换来那瓶狼人血和一点彩头。夜里观众的呐喊仍在脑中鼓动，推动你寻找下一次爆发。", "effects" = [{ "stats" = { "现金" = 240, "失控负荷" = 650, "沉溺" = 16 }, "add_items" = { "aux-chained-7-1" = 1 }, "heat" = 20 }] }
 failure = { "text" = "对方也是非凡者，反击打断你的节奏。你在疯狂中伤了裁判，被追打着逃出拳场，赌金与身份一同暴露。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 850, "沉溺" = 12 }, "heat" = 35 }] }
 facts = [{ "tags" = ["挑衅"], "cluster" = "chained-8-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "低序列", "contexts" = ["chained-8-p2", "chained-8:放纵实践"] }]
 
@@ -1711,6 +1719,14 @@ risk = "涵洞里的呼救正在接近街上的灯火。"
 success = { "text" = "你结束追猎，也吞下最鲜活的血肉。伤口迅速合拢，饥渴暂时平息，人类的面孔却淡了一层。", "effects" = [{ "stats" = { "生命" = 18, "失控负荷" = 600, "沉溺" = 14 }, "heat" = 25, "faction_trust" = { "faction-rose-temperance" = -12 } }] }
 failure = { "text" = "伤者点燃了随身的求救焰火。追来的非凡者击伤你的灵体，你拖着血迹逃走，嗜血冲动仍未得到满足。", "effects" = [{ "stats" = { "生命" = -38, "失控负荷" = 800 }, "heat" = 35 }] }
 facts = [{ "tags" = ["狩猎"], "cluster" = "chained-7-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "中序列", "contexts" = ["chained-7-p1", "chained-7:放纵实践"] }]
+[[events.choices]]
+text = "不狼化，循足迹徒步追犬，在涵洞前收手"
+cost = { "life" = 5 }
+risk = "不借狼人之力，追得慢，血味却一样近。"
+check = { "main" = "察觉", "difficulty" = 66 }
+facts = [{ "tags" = ["狩猎", "克制欲望"], "contexts" = ["chained-7-p1", "chained-7:节制实践"], "cluster" = "chained-7-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "中序列" }]
+success = { "text" = "你压着变形的冲动徒步追踪，在涵洞前截住野犬后便停手。伤者爬出来时，你脸上没有一根黑毛。", "effects" = [{ "stats" = { "疲劳" = 16 }, "heat" = 2 }] }
+failure = { "text" = "野犬绕回涵洞咬住你的小腿，血味几乎逼出变形；你咬牙守在洞口，等来巡夜队。", "effects" = [{ "stats" = { "生命" = -22, "失控负荷" = 180 }, "heat" = 8 }] }
 
 [[events]]
 id = "chained-7-p2"
@@ -1785,6 +1801,14 @@ risk = "领队正低声念诵祈祷，第二支队伍可能很快赶到。"
 success = { "text" = "毒性控制了落单的队员，他替你带出追查你的案卷。在傀儡尚未崩溃的短暂时间里，你能用熟悉的脚步误导追捕者，代价是又一人的短命异化。", "effects" = [{ "stats" = { "失控负荷" = 650, "沉溺" = 15 }, "clues" = ["值夜者案卷标出了你从河岸到租屋的全部爪印。"], "heat" = 32 }] }
 failure = { "text" = "对方察觉毒性后及时求援。你被围在巷尾，灵体重创，原先藏身的人家也被列入调查。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 850 }, "heat" = 48 }] }
 facts = [{ "tags" = ["征服"], "cluster" = "chained-7-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "中序列", "contexts" = ["chained-7-p3", "chained-7:放纵实践"] }]
+[[events.choices]]
+text = "忍住黑毛，以人的脚步回家并抹去爪印"
+cost = { "life" = 6 }
+risk = "不动用能力，伤口与爪印都只能靠双手处理。"
+check = { "main" = "意志", "difficulty" = 72 }
+facts = [{ "tags" = ["确认自我", "承受痛苦"], "contexts" = ["chained-7-p3", "chained-7:节制实践"], "cluster" = "chained-7-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "中序列" }]
+success = { "text" = "你在河边硬把变形压回皮肤下，用泥水抹平最显眼的几处爪印，以人的脚步敲响家门。", "effects" = [{ "stats" = { "生命" = -10, "疲劳" = 20 }, "heat" = -3 }] }
+failure = { "text" = "变形在你清理爪印时冲破皮肤，值夜者循血迹赶到河边；你只得放弃回家，绕路藏身。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 260 }, "heat" = 16 }] }
 
 [[events]]
 id = "chained-6-p1"
@@ -1822,6 +1846,14 @@ risk = "血味来自你正在护送的人，他还清醒地看着你。"
 success = { "text" = "新鲜血肉平息了饥渴，你的腐泥淹住门口，夺下追杀者刻着记号的武器。冷廊里少了一个求救声。", "effects" = [{ "clues" = ["追杀者的武器刻有放纵派猎杀小队的记号。"], "stats" = { "生命" = 25, "现金" = 480, "失控负荷" = 850, "沉溺" = 18 }, "heat" = 32, "faction_trust" = { "faction-rose-temperance" = -20 } }] }
 failure = { "text" = "敌人趁你俯身进食时攻击灵体。你倒在自己的腐泥里，伤者与救援者都成了混战的牺牲者。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 1100 }, "heat" = 42 }] }
 facts = [{ "tags" = ["狩猎", "播撒灾祸"], "cluster" = "chained-6-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "中序列", "contexts" = ["chained-6-p1", "chained-6:放纵实践"] }]
+[[events.choices]]
+text = "不动能力，背起担架绕冷廊撤离，咬住饥渴"
+cost = { "life" = 8 }
+risk = "没有冰墙与亡者，伤者的血味离你只有一臂。"
+check = { "main" = "意志", "difficulty" = 73 }
+facts = [{ "tags" = ["守护", "克制欲望"], "contexts" = ["chained-6-p1", "chained-6:节制实践"], "cluster" = "chained-6-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "中序列" }]
+success = { "text" = "你没有竖墙，也没有唤尸，只用僵硬的身体背起担架从后门撤出。血味一路贴着你，你始终没低头。", "effects" = [{ "stats" = { "疲劳" = 24 }, "faction_trust" = { "faction-rose-temperance" = 4 }, "heat" = 6 }] }
+failure = { "text" = "腐蚀液泼进冷廊，你用后背护住伤者，皮肉嘶嘶作响；担架撤出去了，你倒在门口。", "effects" = [{ "stats" = { "生命" = -34, "失控负荷" = 300 }, "heat" = 10 }] }
 
 [[events]]
 id = "chained-6-p2"
@@ -1847,7 +1879,7 @@ text = "先吃饱，再替中间人把闯入者埋进腐泥"
 cost = { "spirituality" = 18 }
 check = { "main" = "体魄", "difficulty" = 50 }
 risk = "门外的囚徒仍在挣扎，附近有监视黑市的脚步。"
-success = { "text" = "温热血肉使痛苦迅速平息，你守住交易地，中间人说出了下一批活人的来处。此后每逢饥饿，他的提议都会先于人的面孔浮现。", "effects" = [{ "clues" = ["黑市中间人从一处私设拘押点取得活人。"], "stats" = { "生命" = 30, "现金" = 1440, "失控负荷" = 1000, "沉溺" = 25 }, "heat" = 28 }] }
+success = { "text" = "温热血肉使痛苦迅速平息，你守住交易地，中间人说出了下一批活人的来处。此后每逢饥饿，他的提议都会先于人的面孔浮现。", "effects" = [{ "clues" = ["黑市中间人从一处私设拘押点取得活人。"], "stats" = { "生命" = 30, "现金" = 240, "失控负荷" = 1000, "沉溺" = 25 }, "heat" = 28 }] }
 failure = { "text" = "监视者破门时，你仍沉迷于进食。净化力量撕开尸身，黑市同伙丢下你逃走。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 1400 }, "heat" = 40 }] }
 facts = [{ "tags" = ["狩猎", "播撒灾祸"], "cluster" = "chained-6-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "中序列", "contexts" = ["chained-6-p2", "chained-6:放纵实践"] }]
 
@@ -1912,9 +1944,17 @@ text = "持续占住店员，让他替你搬走账页和暗柜"
 cost = { "spirituality" = 20 }
 check = { "main" = "意志", "difficulty" = 57 }
 risk = "他对雇主的恐惧正与你的占有欲相互放大。"
-success = { "text" = "你用他的手搬空暗柜，再借他的怨恨掩住反抗。离开时他仍重复着你下过的命令，整批转运货单已在你手里。", "effects" = [{ "stats" = { "现金" = 2400, "失控负荷" = 850, "沉溺" = 20 }, "clues" = ["暗柜货单记下放纵派三处收货地点。"], "heat" = 25 }] }
+success = { "text" = "你用他的手搬空暗柜，再借他的怨恨掩住反抗。离开时他仍重复着你下过的命令，整批转运货单已在你手里。", "effects" = [{ "stats" = { "现金" = 240, "失控负荷" = 850, "沉溺" = 20 }, "clues" = ["暗柜货单记下放纵派三处收货地点。"], "heat" = 25 }] }
 failure = { "text" = "宿主被恐惧压垮，警戒触发后与你一同痉挛。你被迫舍弃肉体掠回镜面，店里留下了指向你的灵性画像。", "effects" = [{ "stats" = { "生命" = -42, "灵性" = -40, "失控负荷" = 1100 }, "heat" = 38 }] }
 facts = [{ "tags" = ["寄生"], "cluster" = "chained-5-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "中序列", "contexts" = ["chained-5-p1", "chained-5:放纵实践"] }]
+[[events.choices]]
+text = "认清那份恨意，忍着不附身，只记下转运时刻"
+cost = { "life" = 6 }
+risk = "不附身，只能耐着性子等店员自己露出破绽。"
+check = { "main" = "意志", "difficulty" = 75 }
+facts = [{ "tags" = ["确认自我", "承受痛苦"], "contexts" = ["chained-5-p1", "chained-5:节制实践"], "cluster" = "chained-5-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "中序列" }]
+success = { "text" = "你在银币倒影里守了整夜，任店员的恨意撩拨你的旧怨，只记下暗柜开合的时刻。", "effects" = [{ "clues" = ["古物店：暗柜开合与转运时刻"], "stats" = { "疲劳" = 22 } }] }
+failure = { "text" = "店员忽然抬头望向倒影，警戒器物同时轻颤；你压下附身的冲动退走，什么也没带出来。", "effects" = [{ "stats" = { "生命" = -16, "失控负荷" = 260 } }] }
 
 [[events]]
 id = "chained-5-p2"
@@ -1949,9 +1989,17 @@ text = "借他的怨恨占据意志，杀进债主家清算旧账"
 cost = { "spirituality" = 26 }
 check = { "main" = "意志", "difficulty" = 60 }
 risk = "他开始把你的记忆当成自己的经历。"
-success = { "text" = "你借他的身体完成复仇，翻出债主雇用非凡打手的账目。怨恨获得了出口，宿主却失去对这段人生的主导，你也越来越贪恋替人行动的快意。", "effects" = [{ "stats" = { "现金" = 2400, "失控负荷" = 1100, "沉溺" = 25 }, "clues" = ["债主账目记有黑帮雇用的非凡打手名单。"], "heat" = 32 }] }
+success = { "text" = "你借他的身体完成复仇，翻出债主雇用非凡打手的账目。怨恨获得了出口，宿主却失去对这段人生的主导，你也越来越贪恋替人行动的快意。", "effects" = [{ "stats" = { "现金" = 240, "失控负荷" = 1100, "沉溺" = 25 }, "clues" = ["债主账目记有黑帮雇用的非凡打手名单。"], "heat" = 32 }] }
 failure = { "text" = "债主的灵性防护同时击中宿主和你。男人死在门内，你带着破碎意识逃散，复仇的执念反而扎得更深。", "effects" = [{ "stats" = { "生命" = -50, "灵性" = -45, "失控负荷" = 1500 }, "heat" = 45 }] }
 facts = [{ "tags" = ["寄生", "操纵心智"], "cluster" = "chained-5-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "中序列", "contexts" = ["chained-5-p2", "chained-5:放纵实践"] }]
+[[events.choices]]
+text = "不附身，说出自己的旧怨，劝他放下刀离开"
+cost = { "life" = 6 }
+risk = "不动用能力，打手随时会循着他的哭声找来。"
+check = { "main" = "意志", "difficulty" = 79 }
+facts = [{ "tags" = ["确认自我", "承受痛苦"], "contexts" = ["chained-5-p2", "chained-5:节制实践"], "cluster" = "chained-5-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "中序列" }]
+success = { "text" = "你在镜中说出当年的屈辱，也说出那份恨没有替你讨回什么。男人放下刀，跟着你从后门离开。", "effects" = [{ "stats" = { "人性" = 1, "疲劳" = 22 } }] }
+failure = { "text" = "男人听完反而更恨，握刀冲了出去；你压住附身的冲动没有追，镜里只剩你一个人的脸。", "effects" = [{ "stats" = { "失控负荷" = 320, "人性" = -1 } }] }
 
 [[events]]
 id = "chained-5-p3"
@@ -1986,9 +2034,17 @@ text = "让他相信亡妻回来了，长期控制他的生活与意志"
 cost = { "spirituality" = 20 }
 check = { "main" = "交涉", "difficulty" = 58 }
 risk = "镜前的誓言越来越密，他已准备把名字和财产都交给倒影。"
-success = { "text" = "你顺着悲伤塑造他的愿望，轻易得到栖身之处和他全部的顺从。每次回应都让怨恨更像你的本性。", "effects" = [{ "stats" = { "现金" = 2400, "失控负荷" = 950, "沉溺" = 24 }, "pollution" = { "怨魂残留" = 8 } }] }
+success = { "text" = "你顺着悲伤塑造他的愿望，轻易得到栖身之处和他全部的顺从。每次回应都让怨恨更像你的本性。", "effects" = [{ "living_covered_days" = 14, "stats" = { "现金" = 360, "失控负荷" = 950, "沉溺" = 24 }, "pollution" = { "怨魂残留" = 8 } }] }
 failure = { "text" = "真正的残留怨念与你争夺宿主。屋主发疯，尖叫惊动邻居，你在相互撕扯中失去大片记忆。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 1600 }, "pollution" = { "怨魂残留" = 20 }, "heat" = 35 }] }
 facts = [{ "tags" = ["操纵心智"], "cluster" = "chained-5-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "中序列", "contexts" = ["chained-5-p3", "chained-5:放纵实践"] }]
+[[events.choices]]
+text = "认出自己的失去，不附身，只陪他说到天亮"
+cost = { "life" = 6 }
+risk = "不动用能力，月夜的饥渴会一直啃着你。"
+check = { "main" = "意志", "difficulty" = 78 }
+facts = [{ "tags" = ["确认自我", "承受痛苦"], "contexts" = ["chained-5-p3", "chained-5:节制实践"], "cluster" = "chained-5-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "中序列" }]
+success = { "text" = "你没有冒充谁，只在镜边说起自己失去的人。屋主哭到天亮，终于肯离开那面镜子。", "effects" = [{ "stats" = { "疲劳" = 24 }, "faction_trust" = { "faction-rose-temperance" = 2 } }] }
+failure = { "text" = "月色越来越深，灵魂饥渴压过了你的声音；屋主仍对镜呼唤，你狼狈地退进墙里。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 380 } }] }
 
 [[events]]
 id = "chained-4-p1"
@@ -2017,6 +2073,14 @@ risk = "货架后的呼吸声说明坍塌会吞掉仍活着的人。"
 success = { "text" = "铁器自行转动，货架像巨手合拢。你取走敌人留下的木偶毛发与常用品，压倒整座库房的痛快却难以散去。", "effects" = [{ "stats" = { "失控负荷" = 1300, "沉溺" = 25 }, "add_items" = { "aux-chained-4-2" = 1, "aux-chained-4-3" = 1 }, "heat" = 35, "region_state" = { "秩序" = -6 } }] }
 failure = { "text" = "敌人借坍塌建立诅咒联系，你与破碎器物一起受创。疯狂沿身躯裂纹涌入，圣者的追索紧跟而来。", "effects" = [{ "stats" = { "生命" = -70, "失控负荷" = 1800 }, "pollution" = { "圣者诅咒" = 22 }, "heat" = 45 }] }
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "chained-4-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "圣者", "contexts" = ["chained-4-p1", "chained-4:放纵实践"] }]
+[[events.choices]]
+text = "不施咒，亲手撬开后墙放出活人，咬住欲望"
+cost = { "life" = 10 }
+risk = "不借物化与骚灵，圣者的木偶就在身后。"
+check = { "main" = "意志", "difficulty" = 84 }
+facts = [{ "tags" = ["克制欲望", "承受痛苦"], "contexts" = ["chained-4-p1", "chained-4:节制实践"], "cluster" = "chained-4-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "圣者" }]
+success = { "text" = "你没有动用诅咒，用双手一块块撬开后墙。木偶的眼睛一路盯着你，活人从缺口逃了出去。", "effects" = [{ "stats" = { "生命" = -12, "疲劳" = 28 }, "faction_trust" = { "faction-rose-temperance" = 4 } }] }
+failure = { "text" = "敌人把一名俘虏推到你手边，诅咒联系擦过你的手腕；你忍痛撤回，后墙只开了一道缝。", "effects" = [{ "stats" = { "生命" = -32, "失控负荷" = 360 } }] }
 
 [[events]]
 id = "chained-4-p2"
@@ -2051,9 +2115,17 @@ text = "反过来攥住祂的随身物，逼祂交出线索和诅咒旧物"
 cost = { "spirituality" = 34 }
 check = { "main" = "意志", "difficulty" = 68 }
 risk = "那枚袖扣里藏着另一道圣者诅咒。"
-success = { "text" = "你让来客的衣物成为囚笼，逼出诅咒之物的线索和一件受其诅咒的旧物。强迫别人的顺手感渐渐压过对自身束缚的体会。", "effects" = [{ "stats" = { "现金" = 9600, "失控负荷" = 1200, "沉溺" = 24 }, "add_items" = { "aux-chained-3-2" = 1 }, "clues" = ["放纵派圣者交出一处诅咒之物活动范围的线索。"], "heat" = 25 }] }
+success = { "text" = "你让来客的衣物成为囚笼，逼出诅咒之物的线索和一件受其诅咒的旧物。强迫别人的顺手感渐渐压过对自身束缚的体会。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 1200, "沉溺" = 24 }, "add_items" = { "aux-chained-3-2" = 1 }, "clues" = ["放纵派圣者交出一处诅咒之物活动范围的线索。"], "heat" = 25 }] }
 failure = { "text" = "袖扣反向咬住你的灵体。祂取走你用于施咒的媒介，你重伤逃生，此后每一次异样心悸都可能是新的追杀。", "effects" = [{ "stats" = { "生命" = -65, "失控负荷" = 1600 }, "pollution" = { "圣者诅咒" = 25 } }] }
 facts = [{ "tags" = ["征服"], "cluster" = "chained-4-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "圣者", "contexts" = ["chained-4-p2", "chained-4:放纵实践"] }]
+[[events.choices]]
+text = "拒绝交易，认清那根线，起身空手离席"
+cost = { "life" = 8 }
+risk = "不动用能力，那些线索会随来客一起离开。"
+check = { "main" = "察觉", "difficulty" = 87 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "contexts" = ["chained-4-p2", "chained-4:节制实践"], "cluster" = "chained-4-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "圣者" }]
+success = { "text" = "你看清袖扣牵动的是谁的节奏，把晋升线索留在桌上，起身离开。窗外的器物在你走过时停住。", "effects" = [{ "stats" = { "疲劳" = 24 }, "heat" = 6 }] }
+failure = { "text" = "你起身时，一件器物已缠住你的影子；你硬生生扯断联系离开，灵性留下一道裂口。", "effects" = [{ "stats" = { "生命" = -26, "失控负荷" = 320 } }] }
 
 [[events]]
 id = "chained-4-p3"
@@ -2092,6 +2164,14 @@ success = { "text" = "无数器物暴起，营地成了诅咒的迷宫。你借�
 failure = { "text" = "敌人把扩散的诅咒重新导回你身上。营地焚毁，你的木偶躯壳与灵体一同崩裂，最后一点自我在反噬中消失。", "effects" = [{ "death" = "圣者诅咒反噬，木偶本体与灵魂被摧毁" }] }
 lethal = true
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "chained-4-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "圣者", "contexts" = ["chained-4-p3", "chained-4:放纵实践"] }]
+[[events.choices]]
+text = "不施咒，亲自带难民从山道撤离，压住疯狂"
+cost = { "life" = 10 }
+risk = "没有演出与预置诅咒，追索只能靠脚程甩开。"
+check = { "main" = "意志", "difficulty" = 87 }
+facts = [{ "tags" = ["克制欲望", "承受痛苦"], "contexts" = ["chained-4-p3", "chained-4:节制实践"], "cluster" = "chained-4-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "圣者" }]
+success = { "text" = "你只走在难民最前面，把每一阵疯狂的冲动都压回胸口。傀儡被毁，人走完了山道。", "effects" = [{ "stats" = { "生命" = -10, "疲劳" = 30 }, "faction_trust" = { "faction-rose-temperance" = 4 } }] }
+failure = { "text" = "另一轮诅咒在山道中段落下，你用身体挡住最近的几人；联系被敌人摸到一半才断开。", "effects" = [{ "stats" = { "生命" = -38, "失控负荷" = 380 }, "heat" = 10 }] }
 
 [[events]]
 id = "chained-3-p1"
@@ -2117,9 +2197,17 @@ text = "让街区所有敌意都化成无声小兽，直接夺取对方据点"
 cost = { "spirituality" = 56 }
 check = { "main" = "意志", "difficulty" = 72 }
 risk = "街边惊惶的人也在怨恨这场冲突。"
-success = { "text" = "你逐个将目光所及的敌对者变形，借恐惧接管据点、储金和其中秘藏的恶咒。沉默成了任何反对声的终点。", "effects" = [{ "stats" = { "现金" = 24000, "失控负荷" = 1600, "沉溺" = 30 }, "add_items" = { "aux-chained-2-3" = 1 }, "heat" = 45, "region_state" = { "秩序" = -12 } }] }
+success = { "text" = "你逐个将目光所及的敌对者变形，借恐惧接管据点、储金和其中秘藏的恶咒。沉默成了任何反对声的终点。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 1600, "沉溺" = 30 }, "add_items" = { "aux-chained-2-3" = 1 }, "heat" = 45, "region_state" = { "秩序" = -12 } }] }
 failure = { "text" = "圣者把人群当作媒介反击。你积蓄的诅咒在体内炸开，喉间再也挤不出属于自己的意志。", "effects" = [{ "stats" = { "生命" = -75, "失控负荷" = 2200 }, "pollution" = { "圣者诅咒" = 30 }, "heat" = 50 }] }
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "chained-3-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "圣者", "contexts" = ["chained-3-p1", "chained-3:放纵实践"] }]
+[[events.choices]]
+text = "不开口，以沉默守住门后，派人护证人离开"
+cost = { "life" = 8 }
+risk = "不释放积蓄的诅咒，全凭追随者读懂你的眼神。"
+check = { "main" = "交涉", "difficulty" = 88 }
+facts = [{ "tags" = ["指挥", "确认自我"], "contexts" = ["chained-3-p1", "chained-3:节制实践"], "cluster" = "chained-3-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "圣者" }]
+success = { "text" = "你一言不发地守在门后，只用眼神示意追随者带证人从地窖离开。敲击越来越急，诅咒始终没越过门槛。", "effects" = [{ "stats" = { "疲劳" = 26 }, "heat" = 8 }] }
+failure = { "text" = "追随者误读了你的眼神，带证人走向前门；你挡在门口承受了三下带咒的敲击。", "effects" = [{ "stats" = { "生命" = -34, "失控负荷" = 400 } }] }
 
 [[events]]
 id = "chained-3-p2"
@@ -2157,6 +2245,14 @@ risk = "受惊的追随者可能把威慑视作诅咒降临自身。"
 success = { "text" = "举刀者变成小兽，刑具落地的声音压过喧哗。你收住进一步惩罚的冲动，给众人时间重新理解眼神。", "effects" = [{ "stats" = { "疲劳" = 26 }, "anchor_people" = -30, "heat" = 10 }] }
 failure = { "text" = "诅咒与护教者身上的防护撞在一起，台前伤亡扩大。众人四散，你积蓄的力量消耗殆尽。", "effects" = [{ "stats" = { "灵性" = -50, "失控负荷" = 1000 }, "anchor_people" = -200, "heat" = 25 }] }
 facts = [{ "tags" = ["克制欲望", "威慑"], "cluster" = "chained-3-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "圣者", "contexts" = ["chained-3-p2", "chained-3:节制实践"] }]
+[[events.choices]]
+text = "走下台解开俘虏，以眼神命护教者押去审问"
+cost = { "life" = 6 }
+risk = "不施咒也不附身，人群会看见你亲自走下台。"
+check = { "main" = "交涉", "difficulty" = 89 }
+facts = [{ "tags" = ["指挥", "确认自我"], "contexts" = ["chained-3-p2", "chained-3:节制实践"], "cluster" = "chained-3-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "圣者" }]
+success = { "text" = "你亲手解开绳索，再用目光指向审问室。护教者愣了片刻，终于读懂了完整的意思。", "effects" = [{ "anchor_people" = 60, "stats" = { "疲劳" = 26 } }] }
+failure = { "text" = "护教者把你的动作当成亲自行刑，人群骚动；你护着俘虏退回台后，威望受了损。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 360 }, "anchor_people" = -40 }] }
 
 [[events]]
 id = "chained-3-p3"
@@ -2191,10 +2287,18 @@ text = "让知情者全部沉睡，趁寂静夺取据点和追随者"
 cost = { "spirituality" = 48 }
 check = { "main" = "意志", "difficulty" = 70 }
 risk = "那些联系里也包括被胁迫的人，睡梦会使他们失去逃离火场的机会。"
-success = { "text" = "整片据点陷入沉睡，你迫使幸存者归顺，连同据点的资金一并收下。无人反驳的寂静像药一样令你渴望重复。", "effects" = [{ "stats" = { "现金" = 36000, "失控负荷" = 1800, "沉溺" = 32 }, "anchor_people" = 300, "heat" = 50 }] }
+success = { "text" = "整片据点陷入沉睡，你迫使幸存者归顺，连同据点的资金一并收下。无人反驳的寂静像药一样令你渴望重复。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 1800, "沉溺" = 32 }, "anchor_people" = 300, "heat" = 50 }] }
 failure = { "text" = "同阶诅咒在睡眠中反扑，先吞没熟睡者，再沿媒介撕碎你的灵魂。你成为器物里最后一声无声尖叫。", "effects" = [{ "death" = "诅咒之物的媒介反噬摧毁了本体灵魂" }] }
 lethal = true
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "chained-3-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "圣者", "contexts" = ["chained-3-p3", "chained-3:放纵实践"] }]
+[[events.choices]]
+text = "不施咒，亲自复核追随者给出的知情名单"
+cost = { "life" = 6 }
+risk = "不动用诅咒，羞辱的回声会陪你核完每一个名字。"
+check = { "main" = "察觉", "difficulty" = 91 }
+facts = [{ "tags" = ["指挥", "确认自我"], "contexts" = ["chained-3-p3", "chained-3:节制实践"], "cluster" = "chained-3-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "target_rank" = "圣者" }]
+success = { "text" = "你逐一核对名单上的人与敌方住处的联系，划掉无辜者，只把施咒者的住处交给追随者监视。", "effects" = [{ "clues" = ["敌方圣者住处的确切位置"], "anchor_people" = 40, "stats" = { "疲劳" = 28 } }] }
+failure = { "text" = "核对拖得太久，器物里的羞辱一遍遍涌上来；追随者擅自行动，名单上多了两户。", "effects" = [{ "stats" = { "失控负荷" = 420 }, "anchor_people" = -30, "heat" = 10 }] }
 
 [[events]]
 id = "chained-2-p1"
@@ -2229,10 +2333,18 @@ text = "把来访者及整条街都卷入邪念，夺走封印队的储备"
 cost = { "spirituality" = 55 }
 check = { "main" = "意志", "difficulty" = 78 }
 risk = "惊恐正从引路人传向街边每一扇窗。"
-success = { "text" = "欲望与疯狂越过窗墙，封印队陷入相互攻击。你拿走他们的储备与追索清单，居所以恐惧拓宽了边界。", "effects" = [{ "stats" = { "现金" = 72000, "失控负荷" = 2300, "沉溺" = 35 }, "clues" = ["封印队的追索清单列出他们盯上的另外几处古老居所。"], "heat" = 60, "region_state" = { "污染" = 20, "秩序" = -20 } }] }
+success = { "text" = "欲望与疯狂越过窗墙，封印队陷入相互攻击。你拿走他们的储备与追索清单，居所以恐惧拓宽了边界。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 2300, "沉溺" = 35 }, "clues" = ["封印队的追索清单列出他们盯上的另外几处古老居所。"], "heat" = 60, "region_state" = { "污染" = 20, "秩序" = -20 } }] }
 failure = { "text" = "支持封印队的高位力量循扩散诅咒锁定核心，凭依与灵魂同时被击碎，所有复生准备也被抹去。", "effects" = [{ "death" = "凭依及复生联系遭高位封印一并毁灭" }] }
 lethal = true
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "chained-2-p1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "target_rank" = "天使", "contexts" = ["chained-2-p1", "chained-2:放纵实践"] }]
+[[events.choices]]
+text = "不出手，带跟随者转移凭依，以身挡住封印"
+cost = { "life" = 20 }
+risk = "不施诅咒，封印会完整落在你身上。"
+check = { "main" = "意志", "difficulty" = 99 }
+facts = [{ "tags" = ["守护", "承受痛苦"], "contexts" = ["chained-2-p1", "chained-2:节制实践"], "cluster" = "chained-2-p1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "target_rank" = "天使" }]
+success = { "text" = "你没有放出邪念，只让跟随者把凭依从墙后移走，自己站在原处承受封印。封印队拆开的是一面空墙。", "effects" = [{ "stats" = { "生命" = -24, "疲劳" = 32 }, "heat" = 12 }] }
+failure = { "text" = "封印落在你身上的同时，盗墓者认出了凭依的去向；你拖着裂开的形体追回它。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 480 }, "heat" = 18 }] }
 
 [[events]]
 id = "chained-2-p2"
@@ -2271,6 +2383,14 @@ success = { "text" = "你以变形和恐惧逼迫守卫让路，夺回凭依并�
 failure = { "text" = "护送者以人群为饵引你显形，随后摧毁核心及灵界中的复生联系。你的最后一念随城中的尖叫一起熄灭。", "effects" = [{ "death" = "争夺居所时核心及灵界复生准备被摧毁" }] }
 lethal = true
 facts = [{ "tags" = ["征服"], "cluster" = "chained-2-p2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "target_rank" = "天使", "contexts" = ["chained-2-p2", "chained-2:放纵实践"] }]
+[[events.choices]]
+text = "不驱使生灵，循旧路标徒步追踪凭依去向"
+cost = { "life" = 15 }
+risk = "不动用力量，外显形态的裂缝会随每一步加深。"
+check = { "main" = "学识", "difficulty" = 99 }
+facts = [{ "tags" = ["回忆历史", "确认自我"], "contexts" = ["chained-2-p2", "chained-2:节制实践"], "cluster" = "chained-2-p2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "target_rank" = "天使" }]
+success = { "text" = "你凭记忆里的旧路标一段段追下去，在封印场所前截住护送队。凭依回到手中，跟随者无一伤亡。", "effects" = [{ "stats" = { "生命" = -20, "疲劳" = 34 }, "heat" = 20 }] }
+failure = { "text" = "旧路标已被改建抹去，你追错了方向；护送队离封印场所又近了一程，形态的裂缝更深。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 520 } }] }
 
 [[events]]
 id = "chained-2-p3"
@@ -2296,10 +2416,18 @@ text = "把恶意尽数引向家族的敌人，换取一整片领地的供奉"
 cost = { "spirituality" = 60 }
 check = { "main" = "意志", "difficulty" = 80 }
 risk = "祭献者的祈求已开始包含无辜后人的名字。"
-success = { "text" = "世代仇恨获得了出口，敌对家族在诅咒中崩溃，供奉迅速汇聚。历史的邪念成为你每次回应时最熟悉的语气。", "effects" = [{ "stats" = { "现金" = 96000, "失控负荷" = 2700, "沉溺" = 42 }, "anchor_people" = 1000, "heat" = 60, "region_state" = { "污染" = 25 } }] }
+success = { "text" = "世代仇恨获得了出口，敌对家族在诅咒中崩溃，供奉迅速汇聚。历史的邪念成为你每次回应时最熟悉的语气。", "effects" = [{ "stats" = { "现金" = 480, "失控负荷" = 2700, "沉溺" = 42 }, "anchor_people" = 1000, "heat" = 60, "region_state" = { "污染" = 25 } }] }
 failure = { "text" = "另一天使接住扩散的联系，把诅咒送回你的古老核心。凭依连同复生准备一并瓦解，你成为历史里又一件被毁的邪物。", "effects" = [{ "death" = "历史联系反噬，核心与复生准备一并瓦解" }] }
 lethal = true
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "chained-2-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "target_rank" = "天使", "contexts" = ["chained-2-p3", "chained-2:放纵实践"] }]
+[[events.choices]]
+text = "不施咒，带家族逐代核对纹样的来历"
+cost = { "life" = 10 }
+risk = "不动用力量，投来的诅咒只能硬扛。"
+check = { "main" = "学识", "difficulty" = 101 }
+facts = [{ "tags" = ["回忆历史", "确认自我"], "contexts" = ["chained-2-p3", "chained-2:节制实践"], "cluster" = "chained-2-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "target_rank" = "天使" }]
+success = { "text" = "你与家族一代代对照纹样与族谱，分清哪段仇恨属于祖先，哪段属于今天。诅咒失去了附着的理由。", "effects" = [{ "clues" = ["古物纹样：被移用的年代"], "stats" = { "疲劳" = 32 } }] }
+failure = { "text" = "核对到最后一代时，另一位古代邪物的诅咒落下；家族成员互相指责，古物仍留在他们手中。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 480 } }] }
 
 [[events]]
 id = "chained-1-p1"
@@ -2338,6 +2466,14 @@ success = { "text" = "狼人、活尸与木偶从哨所扑出，短命的军队�
 failure = { "text" = "低语接管了异化者，也沿命令找到了你的本体。疯狂把核心及灵魂一并吞没，你失去了最后一次回应旧名的机会。", "effects" = [{ "death" = "异类转化成为高位污染入口，本体与自我被吞没" }] }
 lethal = true
 facts = [{ "tags" = ["播撒灾祸", "征服"], "cluster" = "chained-1-p1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "target_rank" = "天使", "contexts" = ["chained-1-p1", "chained-1:放纵实践"] }]
+[[events.choices]]
+text = "不施神性，亲自带士兵撤离，回应旧友的呼唤"
+cost = { "life" = 20 }
+risk = "不动用囚笼，低语会混进每一声呼唤。"
+check = { "main" = "察觉", "difficulty" = 111 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "contexts" = ["chained-1-p1", "chained-1:节制实践"], "cluster" = "chained-1-p1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "target_rank" = "天使" }]
+success = { "text" = "你没有张开囚笼，只循旧友的声音把士兵一队队领出哨所。黑潮漫过空营，异化停在了边界。", "effects" = [{ "anchor_people" = 120, "stats" = { "生命" = -20, "疲劳" = 34 } }] }
+failure = { "text" = "母树的低语混进旧友的声音，你领错了一队人；撤出来时，有几名士兵已不再是人。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 700 } }] }
 
 [[events]]
 id = "chained-1-p2"
@@ -2376,6 +2512,14 @@ success = { "text" = "一支异种军队扑向敌阵，村民短暂的赞颂引�
 failure = { "text" = "敌对天使抓住转化联系反向施咒，整村异种与本体同时崩裂，残存灵魂也被摧毁。", "effects" = [{ "death" = "异类军队的联系被反向利用，本体与灵魂同毁" }] }
 lethal = true
 facts = [{ "tags" = ["征服"], "cluster" = "chained-1-p2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "target_rank" = "天使", "contexts" = ["chained-1-p2", "chained-1:放纵实践"] }]
+[[events.choices]]
+text = "拒绝转化，亲自断后护送村民撤离"
+cost = { "life" = 25 }
+risk = "不施神性，天使的攻击会先落在你身上。"
+check = { "main" = "意志", "difficulty" = 113 }
+facts = [{ "tags" = ["克制欲望", "承受痛苦"], "contexts" = ["chained-1-p2", "chained-1:节制实践"], "cluster" = "chained-1-p2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "target_rank" = "天使" }]
+success = { "text" = "你没有赐予狼牙，只以本身挡在村口，让村民从后山撤走。赞颂停了，活下来的人都还是人。", "effects" = [{ "anchor_people" = 200, "stats" = { "生命" = -30, "疲劳" = 34 } }] }
+failure = { "text" = "敌方天使的攻击越过你落进村里，你拖着残缺的形体护住最后一批人。", "effects" = [{ "stats" = { "生命" = -50, "失控负荷" = 900 } }] }
 
 [[events]]
 id = "chained-1-p3"
@@ -2414,6 +2558,14 @@ success = { "text" = "折磨暂时远去，祈求者迅速聚拢，愿意把一�
 failure = { "text" = "低语顺着你的承认占满每一条联系。名字、记忆与复生可能一并归于另一意志，留下的神孽只会响应祂的呼唤。", "effects" = [{ "death" = "接受高位低语后自我被彻底吞没" }] }
 lethal = true
 facts = [{ "tags" = ["征服"], "cluster" = "chained-1-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "target_rank" = "旧日", "contexts" = ["chained-1-p3", "chained-1:放纵实践"] }]
+[[events.choices]]
+text = "不回应祈求，独坐读完旧信，逐字认回名字"
+cost = { "life" = 20 }
+risk = "不动用能力，祈求与低语会一起涌来。"
+check = { "main" = "意志", "difficulty" = 115 }
+facts = [{ "tags" = ["确认自我", "克制欲望"], "contexts" = ["chained-1-p3", "chained-1:节制实践"], "cluster" = "chained-1-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "target_rank" = "旧日" }]
+success = { "text" = "你不再回应任何一处祈求，只把旧信一字一字读完。读到最后一行时，字迹终于不再变换。", "effects" = [{ "stats" = { "生命" = -20, "疲劳" = 34 }, "pollution" = { "欲望母树" = -4 } }] }
+failure = { "text" = "低语在你读到一半时换了字迹，你把那个名字念出了声；黑色黏液又覆盖了一层旧纹。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 1000 }, "pollution" = { "欲望母树" = 10 } }] }
 
 [[events]]
 id = "chained-9-a1-use"
