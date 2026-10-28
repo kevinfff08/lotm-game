@@ -29,6 +29,7 @@ def _setup(start_date: str = "") -> LifeSetup:
         location="tingen",
         age=24,
         allocation={a: 6 for a in Attribute},
+        pathway="seer",
         start_date=start_date,
     )
 

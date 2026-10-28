@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from content.library import ContentLibrary
 from engine.conditions import ConditionEvaluator
 from engine.control import ControlSystem, Relief
-from engine.effects import CREDENTIAL_EXPIRY, EffectApplier
+from engine.effects import EffectApplier
 from engine.market import Market
 from schemas.character_parts import FormulaStage, Membership
 from schemas.config import GameConfig
@@ -138,7 +138,8 @@ class FactionDesk:
             ServiceView(
                 index,
                 self._label(service),
-                *self._price(run, service),
+                service.contribution,
+                service.cash,
                 tuple(self._service_blockers(run, faction, service)),
             )
             for index, service in enumerate(self.catalogue(faction_id))
@@ -196,9 +197,7 @@ class FactionDesk:
         reasons = self._service_blockers(run, faction, service)
         if reasons:
             return reasons
-        contribution, cash = self._price(run, service)
-        if self._sponsored(run, service):
-            self._record_sponsorship(run, faction_id)
+        contribution, cash = service.contribution, service.cash
         membership = run.character.factions[faction_id]
         membership.available -= contribution
         self._effects.change_stat(run.character, Stat.CASH, -cash)
@@ -242,7 +241,7 @@ class FactionDesk:
         self, run: RunState, faction: Faction, service: Service
     ) -> list[str]:
         membership = run.character.factions.get(faction.id, Membership())
-        contribution, cash = self._price(run, service)
+        contribution, cash = service.contribution, service.cash
         reasons: list[str] = []
         if not membership.member:
             reasons.append("只对成员开放")
@@ -272,40 +271,6 @@ class FactionDesk:
     def _exchanges(self, channels: tuple[Channel, ...], faction_id: str) -> bool:
         return any(
             c.kind is ChannelKind.FACTION and c.target == faction_id for c in channels
-        )
-
-    def _price(self, run: RunState, service: Service) -> tuple[int, int]:
-        if self._sponsored(run, service):
-            return 0, 0
-        return service.contribution, service.cash
-
-    def _sponsored(self, run: RunState, service: Service) -> bool:
-        """凡人成员第一次申请序列九主材料由组织垫付（设计第九篇）。"""
-        if service.kind is not ServiceKind.MATERIAL or service.target is None:
-            return False
-        material = self._content.materials[service.target]
-        if (
-            material.role is not MaterialRole.MAIN
-            or material.sequence != FIRST_SEQUENCE
-        ):
-            return False
-        character = run.character
-        if character.sequence is not None:
-            return False
-        fmt = self._config.factions.sponsorship_flag_format
-        return not any(
-            fmt.format(short=_short(f)) in character.flags for f in character.factions
-        )
-
-    def _record_sponsorship(self, run: RunState, faction_id: str) -> None:
-        cfg = self._config.factions
-        flag = cfg.sponsorship_flag_format.format(short=_short(faction_id))
-        character = run.character
-        character.flags.add(flag)
-        contract = f"{flag}：服务契约"
-        character.credentials.add(contract)
-        character.cooldowns[f"{CREDENTIAL_EXPIRY}{contract}"] = (
-            run.world.day + cfg.sponsorship_contract_days
         )
 
     def _label(self, service: Service) -> str:

@@ -114,6 +114,7 @@ def _run(engine: Engine) -> RunState:
         location="tingen",
         age=24,
         allocation={a: 6 for a in Attribute},
+        pathway="seer",
     )
     run = LifeFactory(engine).create(setup)
     run.character.items["offering"] = 3
@@ -136,7 +137,7 @@ def test_grant_gives_boon_without_characteristic() -> None:
     assert contract.level == 9
     assert not contract.skipped
     assert run.character.items["offering"] == 2
-    assert not run.character.absorbed
+    assert [p.pathway for p in run.character.absorbed] == ["seer"]
     abilities = {a.id for a in engine.abilities.owned(run.character)}
     assert f"{BOON}-a9" in abilities
 
@@ -149,7 +150,7 @@ def test_focused_practice_adapts_instead_of_digesting() -> None:
     report = engine.acting.settle(run, [fact])
     assert report.gained == 180
     assert run.character.boons[BOON].adaptation == 180
-    assert not run.character.absorbed
+    assert [p.pathway for p in run.character.absorbed] == ["seer"]
 
 
 def test_provider_revokes_boon_by_effect() -> None:
@@ -207,6 +208,7 @@ def test_sefirah_fusion_risk_formula() -> None:
     engine = _engine()
     run = _run(engine)
     run.character.humanity = 90
+    run.character.load = 0
     stage = Stage(
         name="本体融合", days=1, risk=StageRisk.SEFIRAH, risk_target="sefirah-castle"
     )
@@ -288,10 +290,10 @@ def test_divine_grant_records_the_divinity_milestone() -> None:
     engine = _engine()
     run = _granted(engine)
     run.character.boons[BOON].level = 1
-    run.character.items["offering"] = 3
     formula = engine.content.formulas[f"{BOON}-0"]
     for seed in range(200):
         run.seed = seed
+        run.character.items["offering"] = 3
         if engine.boons.grant(run, formula).success:
             break
     assert engine.config.ascension.divine_credential in run.character.credentials
@@ -300,7 +302,7 @@ def test_divine_grant_records_the_divinity_milestone() -> None:
 def test_high_milestones_raise_rank() -> None:
     engine = _engine()
     run = _run(engine)
-    assert engine.abilities.rank(run.character) is Rank.MORTAL
+    assert engine.abilities.rank(run.character) is Rank.LOW
     run.character.credentials.add("里程碑：旧日")
     assert engine.abilities.rank(run.character) is Rank.OLD_ONE
     run.character.credentials.add("里程碑：支柱")

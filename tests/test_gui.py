@@ -12,7 +12,7 @@ from foundation.typed_toml import TypedTomlReader
 from gui.bridge import Bridge
 from gui.presenter import PAGES, PATHWAY_IMAGES, WEB_ROOT, Presenter
 from persistence.stores import GameStore
-from schemas.character_parts import Absorbed, FormulaStage
+from schemas.character_parts import FormulaStage
 from schemas.config import GameConfig
 from schemas.config_ui import UiConfig
 from schemas.stats import Attribute
@@ -60,6 +60,7 @@ def _setup() -> LifeSetup:
         location="tingen",
         age=24,
         allocation={a: POINTS_EACH for a in Attribute},
+        pathway="seer",
     )
 
 
@@ -107,24 +108,21 @@ def test_new_life_flow_actions_and_events(tmp_path: Path) -> None:
 def test_pages_render_for_an_initiate(tmp_path: Path) -> None:
     presenter = _presenter(tmp_path)
     run = LifeFactory(presenter.engine).create(_setup())
-    run.character.pathway, run.character.sequence = "seer", 9
-    run.character.absorbed.append(Absorbed("seer", 9))
     run.character.formulas["f8"] = FormulaStage.UNVERIFIED
     presenter.session = GameSession(presenter.engine, run)
     for name in PAGES:
         page = _json(presenter.page(name))
         assert isinstance(page, dict) and page["title"] == name and page["blocks"]
-    hint = presenter.select_entry(Entry.PATHWAY.value)["hint"]
-    assert hint == ""
 
 
-def test_mortal_hint_and_review_rules(tmp_path: Path) -> None:
+def test_review_lists_the_current_sequence_rules(tmp_path: Path) -> None:
     presenter = _presenter(tmp_path)
     presenter.session = GameSession(
         presenter.engine, LifeFactory(presenter.engine).create(_setup())
     )
-    assert presenter.select_entry(Entry.PATHWAY.value)["hint"]
-    assert presenter.review_rules() == []
+    rules = _json(presenter.review_rules())
+    assert isinstance(rules, list) and rules
+    assert all(set(rule) == {"id", "label"} for rule in rules)
 
 
 def test_death_shows_ending_and_archives_life(tmp_path: Path) -> None:

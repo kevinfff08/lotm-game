@@ -22,7 +22,6 @@ class FormulaStage(enum.StrEnum):
     PARTIAL = "残缺"
     UNVERIFIED = "完整未鉴定"
     VERIFIED = "已验证"
-    FALSIFIED = "已证伪"
 
 
 @dataclass(slots=True)

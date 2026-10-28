@@ -2119,36 +2119,6 @@ risk = "部分街区将失去庇护，信众认知会留下裂痕。"
 success = { "text" = "被你带走的人跪在远处，望着仍在燃烧的家园。感谢与质问一同传来，人性提醒你记住那些未能回应的声音。", "effects" = [{ "stats" = { "人性" = -2, "失控负荷" = 180 }, "anchor_people" = 200 }] }
 
 [[events]]
-id = "fool-entry-information"
-title = "旧书摊后的配方"
-category = "机遇"
-action = "调查"
-text = "旧书摊的伙计将你引到后巷，卖家拿出一份占卜家配方，索价五十镑。纸页的材料名看似完整，有一行用量却被重新描过。另一位等候的客人戴着压低的礼帽，始终不肯露出眼睛。"
-locations = ["tingen", "backlund"]
-cooldown_days = 7
-max_times = 0
-condition = { "beyonder" = false }
-
-[[events.choices]]
-text = "买下抄本，逐行鉴别改动处"
-cost = { "cash" = 12000 }
-risk = "可能买到被篡改或受污染的抄本，钱款交出后卖家就会离开。"
-check = { "main" = "学识", "sub" = "察觉", "difficulty" = 50 }
-success = { "text" = "你分辨出那行改动只是纠正了抄写错误，原始用量仍可复原。配方收进衣袋，另有核验入口可继续查证。", "effects" = [{ "knowledge" = { "fool-9" = "已知" }, "unlock_projects" = ["fool-formula-verification"] }] }
-failure = { "text" = "墨迹下藏着一段诱导冥想的文字。你撕去污染最重的一角，留下残缺配方，付出的钱已经追不回来。", "effects" = [{ "knowledge" = { "fool-9" = "残缺" }, "pollution" = { "配方抄本污染" = 5 }, "stats" = { "失控负荷" = 80 }, "unlock_projects" = ["fool-formula-verification"] }] }
-
-[[events.choices]]
-text = "支付消息费，改从密修会与黑市寻找可信版本"
-cost = { "cash" = 240 }
-risk = "获得接头消息而非现成配方，接下来仍需付费核验。"
-success = { "text" = "你买下了可再次接触卖家的线索，也得知密修会掌握这条途径。礼帽客记住了你询问的内容。", "effects" = [{ "knowledge" = { "fool-9" = "听闻" }, "unlock_projects" = ["fool-formula-verification"], "heat" = 2 }] }
-
-[[events.choices]]
-text = "留住五十镑，离开这次交易"
-risk = "这份抄本会卖给等候的客人，下一次线索仍需重新寻找。"
-success = { "text" = "你把纸页推回，礼帽客立刻坐到了空出的椅子上。回到街面时，旧书摊已收起通往后巷的木板。", "effects" = [{ "stats" = { "疲劳" = 3 } }] }
-
-[[events]]
 id = "fool-4-search-route"
 title = "主眼与真实魂体"
 text = "黑市中间人展示了诡术邪怪留下的血迹，另一条来自密修会的消息则涉及灵界掠夺者。两条线索需要分别查实；有人已在询问谁打算购买半神材料。"

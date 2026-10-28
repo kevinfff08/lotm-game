@@ -32,13 +32,11 @@ ageless_from_sequence = 4
 revival_life_percent = 25
 revival_load = 500
 revival_exempt_causes = ["彻底失控", "寿终", "晋升失控", "晋升陨落", "融合失控"]
-mortal_training_cap = 60
-beyonder_training_cap = 80
+training_cap = 80
 training_days_per_point = 30
 training_block_load = 7000
 training_block_life = 30
 training_cost_public = 12
-training_cost_mentor = 24
 life_max_cap = 200
 
 [recovery]
@@ -57,7 +55,6 @@ spirit_base = 20
 spirit_per_will = 2
 spirit_per_tier = 10
 spirit_cap = 320
-overdraft_life_per_point = 2
 
 [digestion]
 full = 10000
@@ -77,16 +74,12 @@ verify_clusters = 3
 [acting]
 violation_load = 150
 violation_indulgence = 5
-severe_indulgence = 15
-severe_humanity = 5
 streak_days = 7
 streak_indulgence = 5
 self_life_indulgence = 10
 self_life_humanity = 3
 humanity_cooldown_days = 7
 indulgence_cooldown_days = 3
-relation_loss_humanity = 4
-mourning_humanity = 2
 
 [control]
 maximum = 10000
@@ -97,16 +90,11 @@ floor_extra_portion = 300
 daily_by_rank = { "凡人" = 0, "低序列" = 0, "中序列" = 0, "圣者" = 2, "天使" = 6, "真神" = 10, "旧日" = 20, "支柱" = 30 }
 anchor_divisor = 5
 pollution_divisor = 20
-fright = 100
-relation_loss = 200
 low_spirit_percent = 10
 low_spirit_load = 80
 zero_spirit_load = 80
-overdraft_load = 200
 fatigue_load_threshold = 80
 fatigue_load = 40
-exposure_loads = [200, 600, 1500, 3000]
-exposure_pollution = 20
 stage_thresholds = [3000, 5000, 7000, 8500, 10000]
 stage_names = ["稳定", "异响", "侵蚀", "裂隙", "临界", "完全失控"]
 stage_penalties = [0, -3, -5, -10, -15]
@@ -120,13 +108,10 @@ therapy_cooldown_days = 7
 sanctuary_relief = 800
 sanctuary_cooldown_days = 30
 purify_amount = 10
-purify_cooldown_days = 7
 digestion_relief = 300
 rescue_life_percent = 25
 rescue_load = 8000
 weakness_days = 30
-death_residue = 5
-madness_residue = 10
 
 [advancement]
 base_risk_by_sequence = [3000, 2200, 1800, 1500, 1200, 800, 650, 500, 400, 300]
@@ -147,7 +132,6 @@ risk_max = 9950
 suggested_life_percent = 60
 suggested_spirit_percent = 50
 suggested_fatigue = 60
-suggested_load = 5000
 success_load_divisor = 4
 adjacent_early = 4000
 special_edge = 1500
@@ -157,10 +141,7 @@ stacking = 5000
 stacking_pollution = 30
 skip_each = 4000
 adjacent_from_sequence = 4
-mystery_group_from_sequence = 3
-potion_safe_days = 1
 potion_fuse_days = 3
-failed_fragment_load = 2000
 mentor_credential = "导师护持"
 site_credential = "安全仪式场所"
 high_credential = "高位护持"
@@ -179,13 +160,9 @@ state_ceiling = 10
 base_percent = 50
 min_percent = 5
 max_percent = 95
-critical_divisor = 5
-difficulties = { "轻易" = 20, "普通" = 40, "困难" = 60, "极难" = 80, "凡俗极限" = 100 }
 
 [events]
 category_weights = { "日常" = 30, "机遇" = 20, "关系" = 15, "危险" = 15, "途径" = 15, "时代" = 5 }
-default_weight = 10
-default_cooldown_days = 14
 freshness_window_days = 30
 freshness_factors = [1.0, 0.25, 0.0]
 goal_factor = 2.0
@@ -194,9 +171,7 @@ location_factor = 2.0
 era_factor = 2.0
 aggregation_same_divisor = 25
 aggregation_adjacent_divisor = 50
-category_modifier_cap = 4.0
 ambient_chance_percent = 40
-stalled_investigations = 3
 # 事件的全部选项都不可选时追加的退路（不产生效果）
 fallback_choice = "暂且作罢"
 fallback_outcome = "眼下你拿不出这些条件，只能先把这件事放下。"
@@ -209,21 +184,11 @@ pause_fatigue = 80
 pence_per_pound = 240
 main_price_by_sequence = [0, 0, 0, 0, 0, 4000, 1600, 800, 400, 200]
 formula_ratio = 0.25
-auxiliary_ratio = 0.05
-scarcity_single = 1.5
-scarcity_few = 1.2
 black_market_factor = 1.3
 pollution_discount_per_ten = 0.05
 purity_floor = 0.5
 buyback_ratio = 0.6
-anonymity_ratio = 0.1
-anonymity_heat = 5
 appraisal_formula_ratio = 0.1
-appraisal_material_ratio = 0.01
-restock_days = 7
-hunt_preparation_cost = 120
-hunt_difficulty = 60
-hunt_alert = 10
 # 第六篇：配方鉴定耗时一日，学识检定难度六十，费用为配方参考价的百分之十
 appraisal_difficulty = 60
 
@@ -231,39 +196,21 @@ appraisal_difficulty = 60
 rank_trust = [0, 20, 40, 65, 85]
 rank_contribution = [0, 20, 100, 400, 1000]
 join_trust = 20
-task_contribution = { "普通" = 10, "危险" = 30, "地区" = 100, "战略" = 300 }
 formula_contribution_by_sequence = [0, 3200, 1600, 800, 400, 160, 80, 40, 20, 10]
 material_contribution_by_sequence = [0, 6000, 3000, 1500, 1000, 600, 240, 120, 60, 30]
 service_rank_by_sequence = [9, 4, 4, 3, 3, 2, 2, 2, 1, 1]
 material_cash_percent = 20
 trust_keep = 5
-trust_risk = 10
-trust_minor_breach = -10
 trust_betrayal = -40
-heat_thresholds = [25, 50, 75, 100]
 heat_decay = 5
 heat_decay_days = 7
-betrayal_heat = 30
 duty_credential_format = "履职：{short}：{title}"
 duty_from_rank = 2
 hostile_flag_format = "势务：{short}：敌对"
-sponsorship_flag_format = "组织垫付：{short}"
-sponsorship_contract_days = 730
 
 [relations]
-talk_closeness = 3
-talk_cooldown_days = 7
-promise_trust = 5
-promise_suspicion = -3
-rescue_closeness = 8
-rescue_trust = 10
-gift_closeness = 2
-gift_cooldown_days = 30
-lie_trust = -10
-lie_suspicion = 15
 neglect_days = 30
 acquaintance = [20, 30, 0]
-important = [40, 50, 0]
 
 [anchors]
 people_steps = [1, 10, 100, 1000, 10000, 100000]
@@ -283,7 +230,7 @@ legacy_work_days = 180
 legacy_work_flag = "传承解锁：职业工作一百八十日"
 legacy_estate_cash = 1200
 legacy_estate_flag = "传承解锁：净遗产一千二百便士"
-legacy_rest_categories = ["自愿止步", "凡人终老", "非凡终老"]
+legacy_rest_categories = ["自愿止步", "非凡终老"]
 legacy_rest_flag = "传承解锁：止步或终老"
 legacy_faction_flags = { "faction-evernight" = "传承解锁：黑夜教会正式任务" }
 legacy_formula_flags = { "fool-9" = "传承解锁：已验证占卜家配方" }
@@ -323,7 +270,6 @@ order_risk_by_count = [0, 1000, 2500]
 # 已融合源质每日附加负荷＝最高残留意志÷此数（向上取整）
 fused_will_divisor = 10
 inherit_extra = 3000
-rescue_life_divisor = 4
 apotheosis_credential = "里程碑：成神"
 # 第十篇：短暂接受序列零级恩赐即记录受赐神性里程碑
 divine_credential = "里程碑：受赐神性"

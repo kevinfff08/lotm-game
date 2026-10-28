@@ -48,7 +48,7 @@ src/
   gui/          桌面窗口界面：展示层、页面接口与 web/ 下的页面、样式和途径图像
   simulation/   自动游玩（仅用于程序排错）
 configs/        运行参数（代码中无魔法数字）
-scripts/        入口脚本：play.py、validate_content.py、simulate.py
+scripts/        工具脚本：validate_content.py、simulate.py
 tests/          测试
 design/         设计文档
 ```

@@ -52,17 +52,24 @@ def test_formula_channels_become_priced_services() -> None:
 def test_member_can_exchange_formula() -> None:
     engine = _engine()
     run = _run(engine)
+    cfg = engine.config.factions
     run.character.factions["faction-night"] = Membership(
-        trust=30, available=50, total=50, rank=1, member=True
+        trust=30,
+        available=500,
+        total=500,
+        rank=cfg.service_rank_by_sequence[8],
+        member=True,
     )
     index = next(
         i
         for i, s in enumerate(engine.factions.catalogue("faction-night"))
-        if s.target == "f9"
+        if s.target == "f8"
     )
+    assert not engine.factions.services(run, "faction-night")[index].reasons
     engine.factions.use(run, "faction-night", index)
-    assert run.character.formulas["f9"] is FormulaStage.VERIFIED
-    assert run.character.factions["faction-night"].available == 50 - 10
+    assert run.character.formulas["f8"] is FormulaStage.VERIFIED
+    spent = cfg.formula_contribution_by_sequence[8]
+    assert run.character.factions["faction-night"].available == 500 - spent
 
 
 def _run(engine: Engine) -> RunState:
@@ -72,6 +79,7 @@ def _run(engine: Engine) -> RunState:
         location="tingen",
         age=24,
         allocation={a: 6 for a in Attribute},
+        pathway="seer",
     )
     return LifeFactory(engine).create(setup)
 

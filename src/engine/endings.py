@@ -2,6 +2,7 @@
 
 from content.library import ContentLibrary
 from engine.calendar import Calendar
+from schemas.character import CharacterState
 from schemas.character_parts import FormulaStage
 from schemas.config import GameConfig
 from schemas.endings import Ending, EndingCategory
@@ -35,8 +36,6 @@ class EndingJudge:
             return self._content.endings[run.ending].category
         cause = run.death_cause
         if cause == "寿终":
-            if run.character.sequence is None:
-                return EndingCategory.MORTAL_OLD_AGE
             return EndingCategory.BEYONDER_OLD_AGE
         mapped = CAUSE_CATEGORIES.get(cause or "")
         return mapped if mapped is not None else EndingCategory.KILLED
@@ -81,8 +80,18 @@ class EndingJudge:
         character = run.character
         age = self._calendar.full_years(character.birth_day, run.world.day)
         year = self._calendar.year(run.world.day)
-        if character.pathway is None or character.sequence is None:
-            peak = "凡人"
-        else:
-            peak = self._content.sequence(character.pathway, character.sequence).name
-        return f"{character.name}，享年{age}岁，卒于{year}年。最高位格：{peak}。"
+        return (
+            f"{character.name}，享年{age}岁，卒于{year}年。"
+            f"最高位格：{self.peak(character)}。"
+        )
+
+    def peak(self, character: CharacterState) -> str:
+        """当前最高的力量名称：实体序列优先，否则为层级最高的恩赐。"""
+        if character.pathway is not None and character.sequence is not None:
+            return self._content.sequence(character.pathway, character.sequence).name
+        if character.boons:
+            pathway, contract = min(
+                character.boons.items(), key=lambda item: item[1].level
+            )
+            return self._content.sequence(pathway, contract.level).name
+        return "失去力量"

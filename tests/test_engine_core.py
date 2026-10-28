@@ -21,9 +21,8 @@ def test_conditions_and_missing_reasons() -> None:
     run = new_run(kit)
     assert kit.conditions.holds(Condition(stats_min={Stat.CASH: 2400}), run)
     assert not kit.conditions.holds(Condition(stats_min={Stat.CASH: 2401}), run)
-    assert kit.conditions.missing(Condition(beyonder=True), run) == ["需要非凡者"]
     run.character.pathway, run.character.sequence = "seer", 9
-    assert kit.conditions.holds(Condition(beyonder=True, sequence_at_least=9), run)
+    assert kit.conditions.holds(Condition(sequence_at_least=9), run)
     assert not kit.conditions.holds(Condition(sequence_at_most=8), run)
     either = Condition(any_of=(Condition(flags_all=("甲",)), Condition(age_min=20)))
     assert kit.conditions.holds(either, run)

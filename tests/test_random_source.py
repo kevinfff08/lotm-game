@@ -13,12 +13,12 @@ def test_same_seed_same_sequence() -> None:
 
 
 def test_derived_sources_are_stable_and_independent() -> None:
-    assert (
-        RandomSource(7).derive("事件").unit() == RandomSource(7).derive("事件").unit()
-    )
-    assert (
-        RandomSource(7).derive("事件").unit() != RandomSource(7).derive("晋升").unit()
-    )
+    assert RandomSource(7).derive("事件").integer(0, 10**9) == RandomSource(7).derive(
+        "事件"
+    ).integer(0, 10**9)
+    assert RandomSource(7).derive("事件").integer(0, 10**9) != RandomSource(7).derive(
+        "晋升"
+    ).integer(0, 10**9)
 
 
 def test_weighted_pick_respects_zero_weight() -> None:

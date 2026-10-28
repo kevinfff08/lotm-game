@@ -23,8 +23,6 @@ class CheckResult:
 
     success: bool
     percent: int
-    critical: bool
-    disaster: bool
 
 
 class CheckResolver:
@@ -96,16 +94,7 @@ class CheckResolver:
                 run.character.spirituality -= cost
                 value = self._dice.roll(run, "命运重掷", ROLL_SIDES)
                 success = value <= threshold
-        critical = success and value <= threshold // self._config.critical_divisor
-        disaster_line = (
-            threshold
-            + (ROLL_SIDES - threshold)
-            * (self._config.critical_divisor - 1)
-            // self._config.critical_divisor
-        )
-        return CheckResult(
-            success, percent, critical, not success and value > disaster_line
-        )
+        return CheckResult(success, percent)
 
 
 def _clamp(value: int, low: int, high: int) -> int:

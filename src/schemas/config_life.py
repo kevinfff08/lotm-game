@@ -39,13 +39,11 @@ class LivingConfig:
     revival_life_percent: int
     revival_load: int
     revival_exempt_causes: tuple[str, ...]
-    mortal_training_cap: int
-    beyonder_training_cap: int
+    training_cap: int
     training_days_per_point: int
     training_block_load: int
     training_block_life: int
     training_cost_public: int
-    training_cost_mentor: int
     life_max_cap: int
 
 
@@ -68,4 +66,3 @@ class RecoveryConfig:
     spirit_per_will: int
     spirit_per_tier: int
     spirit_cap: int
-    overdraft_life_per_point: int

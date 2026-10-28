@@ -35,7 +35,6 @@ class ActingReport:
 
     echo: str = ECHO_NONE
     gained: int = 0
-    violations: int = 0
     completed: bool = False
     notes: list[str] = field(default_factory=list)
 
@@ -246,7 +245,6 @@ class ActingEvaluator:
             character, Stat.INDULGENCE, self._acting.violation_indulgence
         )
         report.echo = ECHO_CONFLICT
-        report.violations += 1
         report.notes.append("体内的力量与你的行为相互冲撞")
 
     def _learn(self, character: CharacterState, rule: ActingRule, cluster: str) -> None:

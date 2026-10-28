@@ -25,14 +25,10 @@ class ProjectCategory(enum.StrEnum):
     ANCHOR = "锚群建立"
     THRONE = "神位争夺"
     TRAINING = "职业进修"
-    SLUMBER = "长眠"
-    CLOSURE = "人生收束"
     STORY = "事件链"
     SEFIRAH = "源质争夺"
     OLD_ONE = "旧日晋升"
     PILLAR = "支柱"
-    BOON = "恩赐终局"
-    BRIDGE = "实体桥接"
     REALM = "隐秘界域"
 
 

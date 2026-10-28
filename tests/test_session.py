@@ -3,8 +3,6 @@
 from dataclasses import replace
 from pathlib import Path
 
-import pytest
-
 from content.library import ContentLibrary
 from engine.assembly import Engine
 from engine.catalog import ActionId, ActionOption
@@ -43,6 +41,7 @@ def _setup(seed: int = 3) -> LifeSetup:
         location="tingen",
         age=24,
         allocation=allocation,
+        pathway="seer",
         seed=seed,
     )
 
@@ -103,20 +102,12 @@ def test_investigation_event_interrupts_then_continues() -> None:
     assert session.run.world.day == day + 1
 
 
-def test_practice_is_blocked_for_mortals() -> None:
-    session = _session()
-    option = _option(session, ActionId.PRACTICE)
-    assert option.reasons
-    with pytest.raises(ValueError):
-        session.start(option)
-
-
 def test_fatal_drink_ends_life_with_an_ending() -> None:
     for seed in range(60):
         session = _session(seed)
         run = session.run
         run.character.load = 9000
-        run.character.potions.append(Potion("f9", "seer", 9, brewed_day=run.world.day))
+        run.character.potions.append(Potion("f8", "seer", 8, brewed_day=run.world.day))
         session.start(_option(session, ActionId.DRINK))
         if session.phase is Phase.ENDED:
             assert run.ending is not None

@@ -28,16 +28,12 @@ class ActingConfig:
 
     violation_load: int
     violation_indulgence: int
-    severe_indulgence: int
-    severe_humanity: int
     streak_days: int
     streak_indulgence: int
     self_life_indulgence: int
     self_life_humanity: int
     humanity_cooldown_days: int
     indulgence_cooldown_days: int
-    relation_loss_humanity: int
-    mourning_humanity: int
 
 
 @dataclass(frozen=True, slots=True)
@@ -52,16 +48,11 @@ class ControlConfig:
     daily_by_rank: dict[str, int]
     anchor_divisor: int
     pollution_divisor: int
-    fright: int
-    relation_loss: int
     low_spirit_percent: int
     low_spirit_load: int
     zero_spirit_load: int
-    overdraft_load: int
     fatigue_load_threshold: int
     fatigue_load: int
-    exposure_loads: tuple[int, ...]
-    exposure_pollution: int
     stage_thresholds: tuple[int, ...]
     stage_names: tuple[str, ...]
     stage_penalties: tuple[int, ...]
@@ -75,10 +66,7 @@ class ControlConfig:
     sanctuary_relief: int
     sanctuary_cooldown_days: int
     purify_amount: int
-    purify_cooldown_days: int
     digestion_relief: int
     rescue_life_percent: int
     rescue_load: int
     weakness_days: int
-    death_residue: int
-    madness_residue: int

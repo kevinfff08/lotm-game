@@ -23,7 +23,6 @@ class LifeStatus(enum.StrEnum):
     """存续状态。"""
 
     ALIVE = "存活"
-    RESCUE = "待救援"
     ENDED = "终局"
 
 

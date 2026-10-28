@@ -156,11 +156,7 @@ class ActionCatalog:
                 ActionId.SELF_LIFE, "自我生活（与亲友相处、处理私事）", None, []
             ),
         ]
-        cap = (
-            engine.config.living.mortal_training_cap
-            if character.sequence is None
-            else engine.config.living.beyonder_training_cap
-        )
+        cap = engine.config.living.training_cap
         for job_id in location.jobs:
             other = engine.content.jobs[job_id]
             if other.id == character.job:

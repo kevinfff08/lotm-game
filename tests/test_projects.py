@@ -6,8 +6,9 @@ from pathlib import Path
 from content.library import ContentLibrary
 from engine.assembly import Engine
 from engine.genesis import LifeFactory, LifeSetup
-from engine.projects import ABANDONED, DISCOVERED, SUCCEEDED, ritual_complete
+from engine.projects import DISCOVERED, SUCCEEDED, ritual_complete
 from foundation.typed_toml import TypedTomlReader
+from schemas.character_parts import ProjectProgress
 from schemas.config import GameConfig
 from schemas.effects import Effect
 from schemas.projects import ProjectCategory, ProjectTemplate, Stage
@@ -46,10 +47,11 @@ def _run(engine: Engine) -> RunState:
         location="tingen",
         age=24,
         allocation={a: 6 for a in Attribute},
+        pathway="seer",
     )
     run = LifeFactory(engine).create(setup)
     for project in (HUNT, RITE, REDO):
-        engine.projects.discover(run, project)
+        run.character.projects[project] = ProjectProgress(status=DISCOVERED)
     return run
 
 
@@ -57,17 +59,6 @@ def _complete(engine: Engine, run: RunState, project: str) -> None:
     for _ in range(2):
         assert not engine.projects.begin(run, project)
         engine.projects.work_day(run)
-
-
-def test_abandoned_repeatable_project_restarts_from_first_stage() -> None:
-    engine = _engine()
-    run = _run(engine)
-    assert not engine.projects.begin(run, HUNT)
-    engine.projects.work_day(run)
-    engine.projects.abandon(run, HUNT)
-    progress = run.character.projects[HUNT]
-    assert (progress.status, progress.stage) == (DISCOVERED, 0)
-    assert not engine.projects.blockers(run, HUNT)
 
 
 def test_succeeded_repeatable_project_can_begin_again() -> None:
@@ -79,21 +70,12 @@ def test_succeeded_repeatable_project_can_begin_again() -> None:
     assert run.character.projects[HUNT].stage == 0
 
 
-def test_ordinary_project_stays_closed() -> None:
-    engine = _engine()
-    run = _run(engine)
-    engine.projects.abandon(run, RITE)
-    assert run.character.projects[RITE].status == ABANDONED
-    assert engine.projects.blockers(run, RITE)
-
-
 def test_repeatable_ritual_is_not_redone_after_success() -> None:
     engine = _engine()
     run = _run(engine)
     _complete(engine, run, REDO)
     assert run.character.projects[REDO].status == SUCCEEDED
     assert engine.projects.blockers(run, REDO)
-    engine.projects.abandon(run, RITE)
 
 
 def test_ritual_with_expired_window_is_incomplete() -> None:
