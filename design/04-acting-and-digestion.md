@@ -143,7 +143,7 @@
 
 ## 实践内容
 
-标准途径每个序列（九至一）固定三个实践情境，恩赐各层（九至零）各固定三个。实践情境作为玩法事件，取材于原著能力、原著设定与日常处境；具名人物、组织、地点与物品均采用原著已有条目，日常互动使用不具名的一般对象。情境对应原著心得或依名称深意推导的守则，通过第十三篇的行为事实识别有效实践、违背、自我沉溺与中性行为。
+标准途径每个序列（九至一）固定六个实践情境，恩赐各层（九至一）各固定六个，第零层另有三个。实践情境作为玩法事件，取材于原著能力、原著设定与日常处境；具名人物、组织、地点与物品均采用原著已有条目，日常互动使用不具名的一般对象。情境对应原著心得或依名称深意推导的守则，通过第十三篇的行为事实识别有效实践、违背、自我沉溺与中性行为。
 
 ## 依据
 
@@ -151,4 +151,4 @@
 - 占卜家的“占卜不是万能的”、对命运的敬畏，参见[扮演心得与正文引文](https://lordofthemysteries.fandom.com/wiki/Acting_Method/List_of_Acting_Principles)和[愚者途径晋升](https://lordofthemysteries.fandom.com/wiki/Fool_Pathway/Advancement)。
 - 倒吊人作者配方帖（2025-05-26）及问答：[原帖](https://mp.weixin.qq.com/s/4_PQbn6cUOVIt3w36eSfFQ)、[扮演条目](https://lordofthemysteries.fandom.com/wiki/Hanged_Man_Pathway/Advancement)；黄昏巨人作者问答及《神秘设定集》(3)：[扮演条目与原文索引](https://lordofthemysteries.fandom.com/wiki/Twilight_Giant_Pathway/Advancement)。
 - 其他心得来源：[空想家](https://lordofthemysteries.fandom.com/wiki/Visionary_Pathway/Advancement)、[太阳](https://lordofthemysteries.fandom.com/wiki/Sun_Pathway/Advancement)、[暴君](https://lordofthemysteries.fandom.com/wiki/Tyrant_Pathway/Advancement)的正文扮演条目；不眠者采用作者“22 Days Trivia”，与灵巫的出处同见[黑暗途径扮演索引](https://lordofthemysteries.fandom.com/wiki/Darkness_Pathway/Advancement)。魔女、红祭司采用《诡秘之主》第234、304、552、1130、1193章，《宿命之环》第54、113、148、151、269、391、401、435、591、830章；律师至混乱导师采用作者《黑皇帝途径魔药配方》问答第3、8、10、15问，见[黑皇帝扮演索引](https://lordofthemysteries.fandom.com/wiki/Black_Emperor_Pathway/Advancement)。
-- 原著与作者问答未给出心得的序列，其守则在依据中注明“依名称深意推导”，写明对应名称及深层含义，并以正面陈述表达实践要求。每序列及恩赐层级三个实践情境，以及消化基准、每日收益、证据簇、冷却和进度展示，均为游戏机制。
+- 原著与作者问答未给出心得的序列，其守则在依据中注明“依名称深意推导”，写明对应名称及深层含义，并以正面陈述表达实践要求。每序列及恩赐层级六个实践情境，以及消化基准、每日收益、证据簇、冷却和进度展示，均为游戏机制。
