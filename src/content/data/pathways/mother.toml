@@ -1053,8 +1053,8 @@ failure = { "text" = "一粒种壳在指间爆开，你听见自己的名字从�
 [[events.choices]]
 text = "辨土补种，留下健康植株作下一季的种源"
 risk = "卖种人盯着你选出的种袋，挡住了棚门。"
-check = { "main" = "交涉", "sub" = "意志", "difficulty" = 42 }
-cost = { "spirituality" = 2 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 43 }
+cost = {  }
 facts = [{ "tags" = ["耕作", "守护"], "cluster" = "mother-9-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲9：心得2"] }]
 success = { "text" = "你顶住争执，补种了能适应这块土的谷物，并把留种的苗盘分开；卖种人记恨上你，下一季却有了来处。", "effects" = [{ "stats" = { "疲劳" = 5 }, "faction_trust" = { "faction-earth" = 2 } }] }
 failure = { "text" = "争执惊动了帮卖种人撑腰的打手，他们掀翻了你留下的苗盘。留种全毁，你还挨了几拳。", "effects" = [{ "stats" = { "生命" = -12, "疲劳" = 8 } }] }
@@ -1090,8 +1090,8 @@ failure = { "text" = "你判断错了受损最重的田块，管事抓住漏洞�
 [[events.choices]]
 text = "拦下粮车，按地块为佃户分配留种"
 risk = "粮贩已经把粮袋装车，车旁站着收债的人。"
-check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 45 }
-cost = { "spirituality" = 2 }
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 46 }
+cost = {  }
 facts = [{ "tags" = ["耕作", "守护"], "cluster" = "mother-9-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲9：心得2"] }]
 success = { "text" = "你按土质分出适宜的种粮，装回佃户家里的陶缸；他们接下下一季的照料，收债人记住了你的脸。", "effects" = [{ "stats" = { "人性" = 2, "疲劳" = 6 }, "heat" = 2 }] }
 failure = { "text" = "收债人抢先扣下粮袋，还把你推下了车辕。失去种粮的佃户离开庄园，这片地再无人照料。", "effects" = [{ "stats" = { "生命" = -8, "疲劳" = 10 } }] }
@@ -1127,8 +1127,8 @@ failure = { "text" = "你误踏进一处被冰掩住的暗坑，寒意沿小腿�
 [[events.choices]]
 text = "背走留种苗盘，连夜迁到背风的高处"
 risk = "河堤上的脚印越来越深，像有什么东西跟着你走。"
-check = { "main" = "体魄", "sub" = "意志", "difficulty" = 44 }
-cost = { "spirituality" = 2 }
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 45 }
+cost = {  }
 facts = [{ "tags" = ["耕作", "守护"], "cluster" = "mother-9-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲9：心得2"] }]
 success = { "text" = "你一趟趟背出苗盘，受寒的根系在高地重新舒展。霜冻吞了旧田，留下的种苗足够重新开种。", "effects" = [{ "stats" = { "疲劳" = 12, "人性" = 1 } }] }
 failure = { "text" = "你在冻土上为护苗盘摔断了几根肋骨；等你爬起来，半数苗根已被冻透。", "effects" = [{ "stats" = { "生命" = -20, "疲劳" = 16 } }] }
@@ -1179,6 +1179,13 @@ facts = [{ "tags" = ["欺骗"], "cluster" = "mother-8-p1", "position" = "主导"
 success = { "text" = "表面的伤口闭合了，雇主把仓库钥匙交到你手里。你发现自己开始把下一位病人的忍痛当作节省灵性的机会。", "effects" = [{ "stats" = { "沉溺" = 5, "失控负荷" = 200, "人性" = -1 }, "clues" = ["码头仓库的出入许可"] }] }
 failure = { "text" = "搬运工在诊所门口倒下，重新裂开的伤口露出坏死组织。围观者扣住你，巡警带走了诊断书。", "effects" = [{ "stats" = { "失控负荷" = 320 }, "heat" = 18, "faction_trust" = { "faction-earth" = -10 } }] }
 
+[[events.choices]]
+text = "不用触疗，按外科步骤清创并复位脱臼"
+check = { "main" = "学识", "sub" = "身手", "difficulty" = 52 }
+facts = [{ "tags" = ["治疗", "观察"], "cluster" = "mother-8-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲8：心得1"] }]
+success = { "text" = "你点亮三盏灯，一层层剪去坏死组织，再把脱臼的手复位。暗痕随烂肉被夹出，病人疼得昏过去，却保住了这只手。", "effects" = [{ "clues" = ["搬运工旧伤里的暗色灵性残留"] }, { "stats" = { "疲劳" = 10 } }] }
+failure = { "text" = "坏死比看上去更深，你剪到一半便止不住血。病人被送往医院，雇主把这次失手讲给了半条街。", "effects" = [{ "heat" = 4, "faction_trust" = { "faction-earth" = -2 } }, { "stats" = { "疲劳" = 8 } }] }
+
 [[events]]
 id = "mother-8-p2"
 title = "不肯打开的心"
@@ -1215,6 +1222,13 @@ cost = { "spirituality" = 6 }
 facts = [{ "tags" = ["治疗", "利用漏洞"], "cluster" = "mother-8-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲8：偏离2"] }]
 success = { "text" = "你扩大了灵魂切除，病人虚弱得难以回应，家属把这份安静当成康复，逢人称赞你的医术。你清楚伤害仍在，却开始沉迷手术刀能决定他人处境的感觉。", "effects" = [{ "stats" = { "失控负荷" = 400, "沉溺" = 7, "人性" = -2 } }] }
 failure = { "text" = "切割波及维系意识的部分，病人再也没能醒来；家属的喊声引来调查，你的灵性也被撕开的创面灼伤。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 600 }, "heat" = 22, "faction_trust" = { "faction-earth" = -12 } }] }
+
+[[events.choices]]
+text = "陪他说话到天亮，等他自己同意再换药"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 55 }
+facts = [{ "tags" = ["治疗", "救援"], "cluster" = "mother-8-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲8：心得2"] }]
+success = { "text" = "你不碰那道伤，只守在床边讲白天的事。天亮时他终于让你换下敷料，墙内的哭声仍在，却没再把他逼到窗边。", "effects" = [{ "stats" = { "疲劳" = 12 } }] }
+failure = { "text" = "他整夜蜷着不肯开口，黑斑在清晨又扩大一圈。家属嫌你耽误工夫，另请了别的医生。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 60 } }] }
 
 [[events]]
 id = "mother-8-p3"
@@ -1253,6 +1267,13 @@ facts = [{ "tags" = ["利用漏洞"], "cluster" = "mother-8-p3", "position" = "�
 success = { "text" = "工人暂时又能上工，每隔几日便回来求你。你开始按复发的日子排定诊期，治愈本身反倒成了障碍。", "effects" = [{ "stats" = { "现金" = 96, "失控负荷" = 250, "沉溺" = 6, "人性" = -1 } }] }
 failure = { "text" = "一名工人当街咳血倒地，调查者从账目找到你。账目把你和车间绑在一起，病人的家属再也不肯让你靠近。", "effects" = [{ "stats" = { "现金" = -96, "失控负荷" = 320 }, "heat" = 20, "faction_trust" = { "faction-earth" = -10 } }] }
 
+[[events.choices]]
+text = "逐床问诊记下梦境，按常规退热并隔离病人"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 54 }
+facts = [{ "tags" = ["治疗", "观察"], "cluster" = "mother-8-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲8：心得1"] }]
+success = { "text" = "你不施触疗，只逐床量体温、记梦境，把咳血者隔开。病例拼出同一处通风口，调查者据此封了车间。", "effects" = [{ "clues" = ["车间病例共有的通风口"] }, { "stats" = { "疲劳" = 10 } }] }
+failure = { "text" = "你记到第四张床时开始咳嗽，记录被血沫染污。老板趁乱让工人复工，病情又传开两人。", "effects" = [{ "stats" = { "疲劳" = 8, "生命" = -6 } }] }
+
 [[events]]
 id = "mother-7-p1"
 title = "仓前的病田"
@@ -1289,6 +1310,13 @@ cost = { "spirituality" = 10 }
 facts = [{ "tags" = ["窃取", "征服"], "cluster" = "mother-7-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲7：偏离1"] }]
 success = { "text" = "粮食堆满仓房，你凭粮袋决定谁能吃饱，第一次尝到祭司被绝对依赖的滋味。布道者也转而跪在你脚边。", "effects" = [{ "stats" = { "失控负荷" = 320, "沉溺" = 6, "人性" = -1 } }] }
 failure = { "text" = "仓门被冲开，你的私藏清单落到村民手里。争抢酿成踩踏，教会调查者把灾祸的责任记到你名下。", "effects" = [{ "stats" = { "生命" = -16, "失控负荷" = 420 }, "heat" = 18, "faction_trust" = { "faction-earth" = -12 }, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "以祭司身份主持分粮，带村民挖沟晒根"
+check = { "main" = "交涉", "sub" = "体魄", "difficulty" = 58 }
+facts = [{ "tags" = ["救援", "履行神职"], "cluster" = "mother-7-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲7：心得1"] }]
+success = { "text" = "你不催生作物，只按户分粮，再带人沿田垄挖开排水沟。病根被晒干了一半，布道者在人群里失了声。", "effects" = [{ "stats" = { "疲劳" = 14 } }] }
+failure = { "text" = "沟挖到病网最密处，根系缠住了铁锹。几名村民累倒，布道者趁机说你惹怒了土地。", "effects" = [{ "faction_trust" = { "faction-earth" = -2 } }, { "stats" = { "疲劳" = 12 } }] }
 
 [[events]]
 id = "mother-7-p2"
@@ -1327,6 +1355,13 @@ facts = [{ "tags" = ["播撒灾祸"], "cluster" = "mother-7-p2", "position" = "�
 success = { "text" = "你一夜走遍田垄，把下一季也催进这次收成。领主当众把祭坛钥匙交给你，残株与干裂的土地留在身后，你还想再做一次。", "effects" = [{ "stats" = { "失控负荷" = 420, "沉溺" = 7, "人性" = -1 }, "clues" = ["村中祭坛下的旧仪式刻文"], "region_state" = { "供应" = -1 } }] }
 failure = { "text" = "灵性在最后几垄耗尽，纠结的根系撕开渠岸。邻田受损、种袋见底，领主当众收回许诺，农户围住你追讨损失。", "effects" = [{ "stats" = { "生命" = -16, "灵性" = -20, "失控负荷" = 650 }, "heat" = 16, "faction_trust" = { "faction-earth" = -10 }, "region_state" = { "供应" = -3 } }] }
 
+[[events.choices]]
+text = "主持向邻村借粮，亲自守住明年的种袋"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 58 }
+facts = [{ "tags" = ["救援", "履行神职"], "cluster" = "mother-7-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲7：心得1"] }]
+success = { "text" = "你连夜赶到邻村，以祭司身份担保借粮。村民吃上稀粥，种袋一粒未动，领主收回了祭坛的许诺。", "effects" = [{ "stats" = { "疲劳" = 14 } }] }
+failure = { "text" = "邻村只肯借出一半，饥饿的人围住种袋。你挡在前面挨了推搡，种袋被撕开一角。", "effects" = [{ "stats" = { "疲劳" = 12, "生命" = -6 } }] }
+
 [[events]]
 id = "mother-7-p3"
 title = "溢出田埂的藤"
@@ -1364,6 +1399,13 @@ facts = [{ "tags" = ["播撒灾祸"], "cluster" = "mother-7-p3", "position" = "�
 success = { "text" = "藤蔓压倒邻田，种荚结满水渠。你分得半袋活藤种，开始以更多可吞没的土地估算下一次收成。", "effects" = [{ "stats" = { "失控负荷" = 400, "沉溺" = 6, "人性" = -1 }, "clues" = ["同行收集变异藤种的据点"] }] }
 failure = { "text" = "藤蔓缠死了护院，火焰又烧进邻屋。那名同行远远逃开，你带着满身烫伤成了盘查名单上的首要嫌疑人。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 500 }, "heat" = 25, "faction_trust" = { "faction-earth" = -14 }, "region_state" = { "供应" = -3 } }] }
 
+[[events.choices]]
+text = "不驱虫群，带村民拿斧锯逐户破墙救人"
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 61 }
+facts = [{ "tags" = ["救援", "履行神职"], "cluster" = "mother-7-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲7：心得1"] }]
+success = { "text" = "你分好人手，一户户锯开缠门的藤。最后一个孩子被递出窗口时，你满手都是藤汁灼出的水泡。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 14 } }] }
+failure = { "text" = "藤条在锯口处又抽出新芽，一面墙随之倒塌。你拖出两人，屋里仍有一个孩子没有出来。", "effects" = [{ "heat" = 4 }, { "stats" = { "生命" = -12, "疲劳" = 12 } }] }
+
 [[events]]
 id = "mother-6-p1"
 title = "两只培养皿"
@@ -1377,8 +1419,8 @@ cooldown_days = 7
 [[events.choices]]
 text = "对照两组结构与代谢，验证真正分解毒素的部分"
 risk = "培养皿的盖子微微鼓起，细丝已经碰到玻璃口。"
-check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
-cost = { "spirituality" = 12 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 66 }
+cost = {  }
 facts = [{ "tags" = ["研究", "验证"], "cluster" = "mother-6-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲6：心得1"] }]
 success = { "text" = "你分开吸附毒液与分解毒液的现象，反复验证后留下能净化水样的培养物；井边的人终于敢接过煮开的水。", "effects" = [{ "stats" = { "疲劳" = 10 }, "clues" = ["分解毒素的培养物记录"] }, { "unlock_projects" = ["mother-5-ritual"] }] }
 failure = { "text" = "毒液只是暂时被菌体吸收，破裂的细胞把毒素重新释放。你吸入雾滴，手臂迅速麻木，水井也被迫封闭。", "effects" = [{ "stats" = { "生命" = -26, "失控负荷" = 220 }, "pollution" = { "试验生物毒素" = 9 }, "region_state" = { "供应" = -1 } }] }
@@ -1414,8 +1456,8 @@ cooldown_days = 7
 [[events.choices]]
 text = "检查发声组织与生长记录，验证哭声怎样产生"
 risk = "每次开灯，种荚都会把声音变得更接近你熟悉的人。"
-check = { "main" = "学识", "sub" = "意志", "difficulty" = 62 }
-cost = { "spirituality" = 10 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 67 }
+cost = {  }
 facts = [{ "tags" = ["研究", "验证"], "cluster" = "mother-6-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲6：心得1"] }]
 success = { "text" = "你找到受温度刺激收缩的发声腔，把记录与切片对应起来。哭声仍令人不安，却有了能够反复检验的生理原因。", "effects" = [{ "stats" = { "疲劳" = 12 }, "faction_trust" = { "faction-earth" = 2 } }, { "unlock_projects" = ["mother-5-ritual"] }] }
 failure = { "text" = "你在切片时忽略了成熟荚壳，碎屑扎入耳道。哭声贴着灵性响起，你摔碎了样本，仍无法摆脱那声呼唤。", "effects" = [{ "stats" = { "生命" = -16, "失控负荷" = 380 }, "pollution" = { "异常种荚刺激" = 7 } }] }
@@ -1460,8 +1502,8 @@ failure = { "text" = "毒性沿湿布渗进你的手掌，试出的药剂又加�
 [[events.choices]]
 text = "追查水样变化，停下试验并转移受影响者"
 risk = "停下培养会毁掉手头最难得的一批活样本。"
-check = { "main" = "交涉", "sub" = "体魄", "difficulty" = 60 }
-cost = { "spirituality" = 12 }
+check = { "main" = "交涉", "sub" = "体魄", "difficulty" = 66 }
+cost = {  }
 facts = [{ "tags" = ["研究", "守护"], "cluster" = "mother-6-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲6：心得2"] }]
 success = { "text" = "你弃掉这一批活样本，带人离开毒水，清除排水中的污染源。重新开放水沟时，你已认识到每个样本都活在更大的环境里。", "effects" = [{ "stats" = { "人性" = 3, "疲劳" = 18 } }, { "unlock_projects" = ["mother-5-ritual"] }] }
 failure = { "text" = "受影响者拒绝跟随毒源的主人，转移拖到天黑。一个孩子陷入昏迷，邻居又堵住了车道，你的解释再也没人相信。", "effects" = [{ "stats" = { "疲劳" = 12, "失控负荷" = 250 }, "heat" = 16, "faction_trust" = { "faction-earth" = -9 } }] }
@@ -1512,6 +1554,13 @@ facts = [{ "tags" = ["征服"], "cluster" = "mother-5-p1", "position" = "主导"
 success = { "text" = "你靠更强的熊身把对手压进兽笼，猎手当场交出兽巢图。各种身体在你眼里渐渐只剩力量大小，原本细致的气味与步态都变得无关紧要。", "effects" = [{ "stats" = { "失控负荷" = 400, "沉溺" = 7, "人性" = -1 }, "clues" = ["猎手手绘的超凡兽巢图"] }] }
 failure = { "text" = "你忽略了护巢兽群的包抄，被围在河湾。猎手为保住兽笼朝混战中的你开枪，幸存的行脚人也看见了这场强夺。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 500 }, "heat" = 28, "faction_trust" = { "faction-earth" = -12 } }] }
 
+[[events.choices]]
+text = "不变形，徒步沿河岸探出浅滩再带人过河"
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 68 }
+facts = [{ "tags" = ["探索", "观察"], "cluster" = "mother-5-p1", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲5：心得1"] }]
+success = { "text" = "你踩着碎石逆流走了半里，找到能站稳的浅滩。行脚人扶着你拉起的绳索过河，你腿上满是冰冷的淤青。", "effects" = [{ "stats" = { "疲劳" = 16 } }] }
+failure = { "text" = "河底一块石头翻转，你被冲出数丈才抓住树根。行脚人还困在对岸，天色已暗。", "effects" = [{ "stats" = { "生命" = -12, "疲劳" = 14 } }] }
+
 [[events]]
 id = "mother-5-p2"
 title = "城市下面的呼吸"
@@ -1548,6 +1597,13 @@ cost = { "spirituality" = 18 }
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "mother-5-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲5：偏离2"] }]
 success = { "text" = "仓库稳住了，包工头打开库门任你挑拣。邻街房屋向泥里倾斜，你却沉迷于让整片地面服从自己脚步的感觉。", "effects" = [{ "stats" = { "失控负荷" = 450, "沉溺" = 7, "人性" = -2 }, "clues" = ["仓库旧货中的非凡残件"] }] }
 failure = { "text" = "沼泽化扩展到你脚下，裂开的墙体把你埋入瓦砾。获救的邻居记住了你的施法动作，官方非凡者开始封锁出口。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 600 }, "heat" = 30, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "从地面逐段撑起支护，循呼救声挖到工人"
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 71 }
+facts = [{ "tags" = ["探索", "观察"], "cluster" = "mother-5-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲5：心得1"] }]
+success = { "text" = "你带人从地面一节节撑起木架，循声挖到空腔。两名工人被拉出时已经脱力，你的指甲全翻了起来。", "effects" = [{ "stats" = { "生命" = -6, "疲劳" = 18 } }] }
+failure = { "text" = "支护刚撑起一段，泥土便从侧面塌下。你只救出一人，另一处呼救声渐渐弱了。", "effects" = [{ "stats" = { "生命" = -10, "疲劳" = 16 } }] }
 
 [[events]]
 id = "mother-5-p3"
@@ -1586,6 +1642,13 @@ facts = [{ "tags" = ["征服"], "cluster" = "mother-5-p3", "position" = "主导"
 success = { "text" = "你以体型和利爪压过对手，猎人也退到林外。领地的气味比人的称呼更能使你满足，回到人形竟让你感到失落。", "effects" = [{ "stats" = { "沉溺" = 10, "失控负荷" = 500, "人性" = -2 } }] }
 failure = { "text" = "战斗把熊性推到失控边缘，你转身扑向雇主。枪弹与爪伤遍布全身，幸存者把你当作袭人的怪物悬赏。", "effects" = [{ "stats" = { "生命" = -42, "失控负荷" = 900 }, "heat" = 32, "faction_trust" = { "faction-earth" = -12 } }] }
 
+[[events.choices]]
+text = "远离巢边，带猎人沿足迹倒查异兽来处"
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 69 }
+facts = [{ "tags" = ["探索", "观察"], "cluster" = "mother-5-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲5：心得1"] }]
+success = { "text" = "你远离巢边，换回人形与猎人一起沿足迹倒查。逃走的异兽原是从别人的兽笼里挣脱的，猎人收了枪，转去找笼主。", "effects" = [{ "clues" = ["逃走异兽原先的兽笼"] }, { "stats" = { "疲劳" = 12 } }] }
+failure = { "text" = "足迹在溪边断了，猎人失去耐心，返身朝巢穴开枪。幼兽受惊四散，你只拦住了一人。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
 [[events]]
 id = "mother-4-p1"
 title = "没有姓名的搬运者"
@@ -1622,6 +1685,13 @@ cost = { "spirituality" = 20 }
 facts = [{ "tags" = ["利用漏洞"], "cluster" = "mother-4-p1", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["母亲4：偏离1"] }]
 success = { "text" = "加重后的魔像把整段废墟拖开，负责人把整片残料都划归给你。你开始用产量替代对造物的理解，胸中涌起再造更大躯体的冲动。", "effects" = [{ "stats" = { "失控负荷" = 600, "沉溺" = 7, "人性" = -2 }, "clues" = ["废墟残料中的灵性残片"] }] }
 failure = { "text" = "过重的手臂扯碎躯干，残灵卷着石块扑向围观者。你付出重伤才压住暴走，现场随即被官方封锁。", "effects" = [{ "stats" = { "生命" = -45, "失控负荷" = 900 }, "heat" = 25, "region_state" = { "秩序" = -2 } }] }
+
+[[events.choices]]
+text = "让魔像停下，亲自带人听声撬梁救人"
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 75 }
+facts = [{ "tags" = ["救援", "观察"], "cluster" = "mother-4-p1", "position" = "主导", "scale" = "地区", "intensity" = "一般" }]
+success = { "text" = "你让魔像原地站着，自己带人一处处听敲击、撬横梁。清理慢了一半，官方接管时，被困者已全部被抬了出来。", "effects" = [{ "stats" = { "疲劳" = 16 } }] }
+failure = { "text" = "你们撬开的横梁压塌了另一侧，一名救援者受伤。魔像在一旁仍不停地听着废墟里的敲击。", "effects" = [{ "stats" = { "生命" = -10, "疲劳" = 14 } }] }
 
 [[events]]
 id = "mother-4-p2"
@@ -1660,6 +1730,13 @@ facts = [{ "tags" = ["征服"], "cluster" = "mother-4-p2", "position" = "主导"
 success = { "text" = "熟悉的步态和称呼终于让委托者拥抱了她，委托者把亡者遗物尽数交给你。夜里你却开始整理自己的旧照片，期待下一次把失去的人留住。", "effects" = [{ "stats" = { "沉溺" = 12, "失控负荷" = 650, "人性" = -2 }, "clues" = ["委托者交出的亡者遗物与日记"] }] }
 failure = { "text" = "反复改造让灵与身体相互排斥，新生者当众说出被迫复演那些往事的经历。委托者转而指控你，你自己的思念也变成无法平息的执念。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 1000 }, "heat" = 22, "faction_trust" = { "faction-earth" = -10 } }] }
 
+[[events.choices]]
+text = "暂缓炼成，先陪委托者说完亡者的往事"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 77 }
+facts = [{ "tags" = ["安抚", "克制欲望"], "cluster" = "mother-4-p2", "position" = "主导", "scale" = "小群体", "intensity" = "一般" }]
+success = { "text" = "你收起材料，听他把亡妻的往事说到深夜。他终于承认想要的是一场告别，炼成推迟了，照片被他自己收回怀里。", "effects" = [{ "stats" = { "疲劳" = 12 } }] }
+failure = { "text" = "他越说越激动，指责你不肯帮忙，把照片拍在桌上就走。材料仍摆在原处，你也想起了自己失去的人。", "effects" = [{ "stats" = { "疲劳" = 10 } }] }
+
 [[events]]
 id = "mother-4-p3"
 title = "停不下来的手臂"
@@ -1696,6 +1773,13 @@ cost = { "spirituality" = 24 }
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "mother-4-p3", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["母亲4：偏离1"] }]
 success = { "text" = "水被源源不断送进城里，工匠把魔像的控制印交给了你。苗圃彻底枯死，你却被那双永不停工的手臂吸引，觉得这才像合格的作品。", "effects" = [{ "stats" = { "失控负荷" = 750, "沉溺" = 9, "人性" = -2 }, "region_state" = { "供应" = -1 } }] }
 failure = { "text" = "多股残灵同时夺取躯体，钢臂把工匠和水渠一同撕碎。你遭到反噬，活下来的人把这场灾难和你的名字绑在一起。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 1200 }, "heat" = 35, "faction_trust" = { "faction-earth" = -15 }, "region_state" = { "供应" = -3 } }] }
+
+[[events.choices]]
+text = "关闭引水闸，亲手拆下钢臂的接合"
+check = { "main" = "身手", "sub" = "学识", "difficulty" = 78 }
+facts = [{ "tags" = ["制作", "观察"], "cluster" = "mother-4-p3", "position" = "主导", "scale" = "地区", "intensity" = "一般", "contexts" = ["母亲4：心得1"] }]
+success = { "text" = "你爬上钢臂，趁挥动的间隙拧松接合螺栓。手臂垂下时撞裂了你的肋骨，苗圃保住了最后几畦水。", "effects" = [{ "stats" = { "生命" = -12, "疲劳" = 14 } }] }
+failure = { "text" = "螺栓锈死，钢臂把你甩进空渠。周围的超凡生物仍在狂躁，工匠站在远处冷眼旁观。", "effects" = [{ "stats" = { "生命" = -20, "疲劳" = 12 } }] }
 
 [[events]]
 id = "mother-3-p1"
@@ -1734,6 +1818,13 @@ facts = [{ "tags" = ["征服"], "cluster" = "mother-3-p1", "position" = "主导"
 success = { "text" = "亡者围住追兵，你轻松夺回战利品。它们的战力让安葬显得越来越可惜，棺木在你眼里逐渐变成军械库。", "effects" = [{ "stats" = { "失控负荷" = 900, "沉溺" = 10, "人性" = -3 }, "clues" = ["追兵所携封印物的来历"] }] }
 failure = { "text" = "恶灵转而撕咬护送者，残留的疯狂沿控制联系涌回。幸存者逃出去报信，你被列为操纵亡灵袭人的圣者。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 1400 }, "heat" = 35, "faction_trust" = { "faction-earth" = -18 }, "pollution" = { "恶灵反噬" = 12 } }] }
 
+[[events.choices]]
+text = "亲手撬棺查明敲击，按旧礼逐一安葬亡者"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 87 }
+facts = [{ "tags" = ["收殓", "观察"], "cluster" = "mother-3-p1", "position" = "主导", "scale" = "地区", "intensity" = "一般", "contexts" = ["母亲3：心得1"] }]
+success = { "text" = "你不动用权柄，亲手撬开棺盖：敲击来自卡住的遗物。你照旧礼一具具安葬起身的死者，天亮时满手是土。", "effects" = [{ "stats" = { "疲劳" = 18 } }] }
+failure = { "text" = "棺盖刚开，圣者的残余灵性扑上你的脸。起身的死者越聚越多，护送者只能弃车后撤。", "effects" = [{ "stats" = { "失控负荷" = 120, "疲劳" = 14 } }] }
+
 [[events]]
 id = "mother-3-p2"
 title = "活着的名字"
@@ -1770,6 +1861,13 @@ cost = { "spirituality" = 24 }
 facts = [{ "tags" = ["利用漏洞", "播撒灾祸"], "cluster" = "mother-3-p2", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["母亲3：偏离1"] }]
 success = { "text" = "泥土吞下两个来源，追来的死灵失去目标。医院把整份名册移交给你，你也发现把复杂处境当作可埋之物是多么省力。", "effects" = [{ "stats" = { "失控负荷" = 800, "沉溺" = 9, "人性" = -3 }, "clues" = ["撤离医院的完整病人名册"] }] }
 failure = { "text" = "活人的呼喊穿透薄土，被撤离者听见。你卷入收殓的灵性骤然反噬，调查队封住出口，把幸存者的指认记录下来。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 1400 }, "heat" = 38, "faction_trust" = { "faction-earth" = -20 } }] }
+
+[[events.choices]]
+text = "按名册逐床核对生死，亲手收殓真正的死者"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 87 }
+facts = [{ "tags" = ["收殓", "观察"], "cluster" = "mother-3-p2", "position" = "主导", "scale" = "地区", "intensity" = "一般", "contexts" = ["母亲3：心得1"] }]
+success = { "text" = "你一床床核对名册，把还在呼吸的人送上撤离车。真正的死者由你亲手收殓，棺上那个名字被你划去。", "effects" = [{ "stats" = { "疲劳" = 18 } }] }
+failure = { "text" = "死灵在核对完之前涌到院外，名册在慌乱中被踩烂。你只送出了一半病人。", "effects" = [{ "stats" = { "失控负荷" = 120, "疲劳" = 14 } }] }
 
 [[events]]
 id = "mother-3-p3"
@@ -1808,6 +1906,13 @@ facts = [{ "tags" = ["征服", "窃取"], "cluster" = "mother-3-p3", "position" 
 success = { "text" = "各村把祭品摆到你门前，死者替你看住每条田垄。比起送别，你越来越喜欢这支听命且不知疲倦的队伍。", "effects" = [{ "stats" = { "失控负荷" = 1000, "沉溺" = 12, "人性" = -3 } }] }
 failure = { "text" = "巡田的恶灵把活人拖入坟地，恐惧传遍整个地区。教会派出追查者，亡者的怨怒也沿联系撕扯你的意识。", "effects" = [{ "stats" = { "生命" = -34, "失控负荷" = 1600 }, "heat" = 40, "faction_trust" = { "faction-earth" = -22 }, "pollution" = { "役使亡者的怨怒" = 14 } }] }
 
+[[events.choices]]
+text = "逐村拜访家属，按旧俗为亡者重办葬礼"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 88 }
+facts = [{ "tags" = ["收殓", "安魂"], "cluster" = "mother-3-p3", "position" = "主导", "scale" = "地区", "intensity" = "一般", "contexts" = ["母亲3：心得2"] }]
+success = { "text" = "你一户户坐下，听家属说完亡者生前的事，再陪他们重办葬礼。巡田的亡者少了一半，孩子夜里不再被叫出门。", "effects" = [{ "stats" = { "疲劳" = 18 } }] }
+failure = { "text" = "家属坚持要留下守卫，葬礼办到第三村便没人再来。夜里门外的叫声仍在继续。", "effects" = [{ "faction_trust" = { "faction-earth" = -2 } }, { "stats" = { "疲劳" = 14 } }] }
+
 [[events]]
 id = "mother-2-p1"
 title = "荒地里的第二代"
@@ -1845,6 +1950,13 @@ facts = [{ "tags" = ["征服"], "cluster" = "mother-2-p1", "position" = "主导"
 success = { "text" = "依赖集中成服从，追随者把各地供奉送来。你只需一个念头就能奖惩整片种群，饥饿也成了亲近你的理由。", "effects" = [{ "stats" = { "失控负荷" = 1400, "沉溺" = 15, "人性" = -3 } }] }
 failure = { "text" = "一处供给中断触发连锁饥饿，强联系使大片死者化为恶灵扑向你。追随者暴动，你自己的后代也在诅咒这份掌控。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 2200 }, "heat" = 40, "faction_trust" = { "faction-earth" = -20 }, "region_state" = { "秩序" = -3, "供应" = -5 } }] }
 
+[[events.choices]]
+text = "徒步走遍病区立桩划界，劝追随者等待"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 101 }
+facts = [{ "tags" = ["观察", "克制欲望"], "cluster" = "mother-2-p1", "position" = "主导", "scale" = "跨地区", "intensity" = "一般" }]
+success = { "text" = "你徒步走过数十里病区，用木桩一处处标出界线。追随者不得不跟着你等待，健康的种群在界线外慢慢扩开。", "effects" = [{ "stats" = { "疲劳" = 20 } }] }
+failure = { "text" = "病征越过你插下的界线，追随者开始私下催生。你回头时，又有两片繁殖地染了病。", "effects" = [{ "stats" = { "疲劳" = 16 } }] }
+
 [[events]]
 id = "mother-2-p2"
 title = "永不落叶的城"
@@ -1881,6 +1993,13 @@ cost = { "spirituality" = 40 }
 facts = [{ "tags" = ["播撒灾祸"], "cluster" = "mother-2-p2", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["母亲2：偏离2"] }]
 success = { "text" = "城内仍是盛夏，统治者率全城向你跪拜。被你放弃的土地持续荒芜，你逐渐只愿听见花开与出生的声音。", "effects" = [{ "stats" = { "失控负荷" = 1600, "沉溺" = 16, "人性" = -3 }, "region_state" = { "供应" = -2 } }] }
 failure = { "text" = "灾民冲进常青的城，追踪荒芜来源的高位者锁定了你。你在两地相反的呼声中遭受重创，全城的跪拜也成为罪证。", "effects" = [{ "stats" = { "生命" = -60, "失控负荷" = 2400 }, "heat" = 48, "faction_trust" = { "faction-earth" = -25 }, "region_state" = { "秩序" = -4, "供应" = -4 } }] }
+
+[[events.choices]]
+text = "走进城中当面说明，落叶为何不是背弃"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 101 }
+facts = [{ "tags" = ["说服", "确认自我"], "cluster" = "mother-2-p2", "position" = "主导", "scale" = "跨地区", "intensity" = "一般" }]
+success = { "text" = "你在广场上站了一整天，回答每一个关于落叶的质问。统治者没有改口，城中却开始有人自己扫起落叶。", "effects" = [{ "stats" = { "疲劳" = 18 } }] }
+failure = { "text" = "人群把你的话当成威胁，城门对你关上。城外的植株仍在互相绞杀。", "effects" = [{ "stats" = { "疲劳" = 16 } }] }
 
 [[events]]
 id = "mother-2-p3"
@@ -1920,6 +2039,13 @@ success = { "text" = "荒芜吞下仍在抵抗的生命，你在空地上重新�
 failure = { "text" = "你正面触动残留的完整神话力量，生命在荒芜与反噬中同时崩解。意识最后听见的是空巢里永远停止的呼声。", "effects" = [{ "stats" = {  }, "death" = "施加荒芜时遭神话生物残留反噬，肉体与灵性一同崩解。" }] }
 lethal = true
 
+[[events.choices]]
+text = "不用荒芜与人偶，徒步追随幸存种群的足迹"
+check = { "main" = "察觉", "sub" = "体魄", "difficulty" = 103 }
+facts = [{ "tags" = ["探索", "观察"], "cluster" = "mother-2-p3", "position" = "主导", "scale" = "跨地区", "intensity" = "一般" }]
+success = { "text" = "你沿着空壳与爪痕走了三天，追上正迁往残留处的幸存种群。你在它们前方点起火堆，把它们引向另一片水源。", "effects" = [{ "stats" = { "疲劳" = 20 } }] }
+failure = { "text" = "足迹在亡者聚集的沼地断开，你绕了一整天才找回方向。又有一群幸存者没入了那团残留。", "effects" = [{ "stats" = { "疲劳" = 18, "失控负荷" = 100 } }] }
+
 [[events]]
 id = "mother-1-p1"
 title = "断流的河道"
@@ -1956,6 +2082,13 @@ cost = { "spirituality" = 45 }
 facts = [{ "tags" = ["征服"], "cluster" = "mother-1-p1", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["母亲1：偏离1"] }]
 success = { "text" = "港口繁盛起来，献给你的祭祀沿新河道汇聚。你喜欢万物只为一处意志流动的秩序，开始把自然的分歧当成对自己的冒犯。", "effects" = [{ "stats" = { "沉溺" = 18, "失控负荷" = 1800, "人性" = -3 }, "region_state" = { "供应" = -2 } }] }
 failure = { "text" = "被截断的自然联系承受反作用，你在山水间的身体被撕裂。饥渴的城市将你视作灾源，港口的供奉也随封锁中止。", "effects" = [{ "stats" = { "生命" = -65, "失控负荷" = 2600 }, "heat" = 50, "faction_trust" = { "faction-earth" = -25 }, "region_state" = { "供应" = -5 } }] }
+
+[[events.choices]]
+text = "沿干涸河床徒步上溯，亲眼查明改道处"
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 111 }
+facts = [{ "tags" = ["探索", "观察"], "cluster" = "mother-1-p1", "position" = "主导", "scale" = "跨地区", "intensity" = "一般", "contexts" = ["母亲1：心得1"] }]
+success = { "text" = "你不与山水融合，沿龟裂的河床走了数日，在一处新塌的岩缝前停下。改道的源头找到了，港城的使者还在身后追赶。", "effects" = [{ "stats" = { "疲劳" = 22 } }] }
+failure = { "text" = "河床在峡谷里分成数道旧沟，你走错了两次。下游又有一座城断了水。", "effects" = [{ "stats" = { "疲劳" = 18 } }] }
 
 [[events]]
 id = "mother-1-p2"
@@ -1994,6 +2127,13 @@ facts = [{ "tags" = ["征服"], "cluster" = "mother-1-p2", "position" = "主导"
 success = { "text" = "外界的危险与人的离去一同被挡住，居民跪着求取通行。每一次恳求都让你更确信自己拥有他们，孤独也披上了被需要的外衣。", "effects" = [{ "stats" = { "沉溺" = 22, "失控负荷" = 2000, "人性" = -3 } }] }
 failure = { "text" = "居民试图破开边界，你把抵抗当成背叛。反复修补的世界扭曲了你的自我，亲友也把你当成必须逃离的囚禁者。", "effects" = [{ "stats" = { "生命" = -50, "失控负荷" = 2800 }, "heat" = 42, "faction_trust" = { "faction-earth" = -25 } }] }
 
+[[events.choices]]
+text = "住进乐园，听居民逐一陈述去留"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 113 }
+facts = [{ "tags" = ["安抚", "观察"], "cluster" = "mother-1-p2", "position" = "主导", "scale" = "跨地区", "intensity" = "一般" }]
+success = { "text" = "你在乐园里住了几天，听每个人说完想走还是想留。你记下他们的名字，也被亲友叫回了自己的名字。", "effects" = [{ "stats" = { "疲劳" = 20 } }] }
+failure = { "text" = "要走的人与要留的人争执起来，你夹在中间被两边指责。出口仍由你掌握，没人再相信你会松手。", "effects" = [{ "stats" = { "疲劳" = 16 } }] }
+
 [[events]]
 id = "mother-1-p3"
 title = "沿着根系回家"
@@ -2031,6 +2171,13 @@ facts = [{ "tags" = ["窥秘"], "cluster" = "mother-1-p3", "position" = "主导"
 success = { "text" = "你强行穿过湿红的树林，抢先取回几页高位资料。抄在心里的文字仍在回响，抢先占有秘密的满足盖过了对沿途自然的理解，也盖过归家的念头。", "effects" = [{ "stats" = { "沉溺" = 24, "失控负荷" = 2400, "人性" = -3 }, "clues" = ["受侵蚀根系深处的高位资料残页"], "pollution" = { "受侵蚀自然的秘密" = 18 } }] }
 failure = { "text" = "你融入的根系被侵蚀反过来掌控，身体在穿行时长出陌生的孕育器官。资料就在眼前，最后一个属于你的名字却已被抹去。", "effects" = [{ "stats" = {  }, "death" = "融入受侵蚀自然时失去自我，身体与所孕育世界一同异化。" }] }
 lethal = true
+
+[[events.choices]]
+text = "放弃融合，背着行囊徒步翻山回到旧居"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 115 }
+facts = [{ "tags" = ["探索", "观察"], "cluster" = "mother-1-p3", "position" = "主导", "scale" = "跨地区", "intensity" = "一般", "contexts" = ["母亲1：心得1"] }]
+success = { "text" = "你不再借根系穿行，背着行囊翻过三道山脊。路远了许多，湿红的侵蚀没机会碰到你，旧居的门牌还在。", "effects" = [{ "stats" = { "疲劳" = 22 } }] }
+failure = { "text" = "山路遇上暴雨，你在崖下困了两夜。旧居的高位资料被别的势力抢先取走。", "effects" = [{ "stats" = { "生命" = -15, "疲劳" = 20 } }] }
 
 # 依据：作者2025-11-10《母亲途径能力》（见本文件 sources）；耕种者辨种、识候与栽培能力；守则依名称深意推导，耕作须服从真实生长条件。屋顶掩护为匿名玩法情境。
 [[events]]
@@ -2141,6 +2288,13 @@ check = { "main" = "交涉", "sub" = "意志", "difficulty" = 48 }
 success = { "text" = "追踪者信了警告，封锁院门后撤开。你趁空隙读到了纸条，却任由仍健康的豆株被倒上了石灰。", "effects" = [{ "clues" = ["旧友纸条中尚可辨认的藏身方向"], "stats" = { "疲劳" = 5, "失控负荷" = 120, "沉溺" = 4, "人性" = -1 }, "heat" = 3 }], "facts" = [{ "tags" = ["欺骗"], "cluster" = "mother-9-p6", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲9：偏离1"] }] }
 failure = { "text" = "对方要求你演示毒性，谎言随即被戳穿。你在围堵中受伤，追踪者也知道了旧友与一名耕种者的联系。", "effects" = [{ "stats" = { "生命" = -10, "失控负荷" = 220, "沉溺" = 3 }, "heat" = 12 }], "facts" = [{ "tags" = ["欺骗"], "cluster" = "mother-9-p6", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲9：偏离1"] }] }
 
+[[events.choices]]
+text = "先用湿土护住豆株，再到邻街打听旧友去向"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 49 }
+facts = [{ "tags" = ["耕作", "守护"], "cluster" = "mother-9-p6", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲9：心得2"] }]
+success = { "text" = "你把豆株连土盖好，才去邻街逐户打听。卖菜的老妇记得旧友往码头去了，你回来时豆荚还在，腿已走得发软。", "effects" = [{ "clues" = ["旧友离院后的去向"] }, { "stats" = { "疲劳" = 8 } }] }
+failure = { "text" = "你打听得太久，追踪者先一步翻进院子，豆株被连根拔起。旧友的去向只问到一半。", "effects" = [{ "heat" = 3 }, { "stats" = { "疲劳" = 6 } }] }
+
 # 依据：作者2025-11-10《母亲途径能力》（见本文件 sources）；医师接触病灶治疗、外科接合及给予生命；依名称深意推导治疗真实伤病与维系患者自身。匿名非凡决斗余波。
 [[events]]
 id = "mother-8-p4"
@@ -2178,6 +2332,13 @@ cost = { "spirituality" = 8 }
 check = { "main" = "交涉", "sub" = "意志", "difficulty" = 54 }
 success = { "text" = "你把渗血遮在完整皮肤下面，胜者替你挡开了盘问。病人仍在失血，你却把这次被强者认可记成了治疗的成果。", "effects" = [{ "clues" = ["胜者用来操控决斗见证者的名单"], "stats" = { "疲劳" = 5, "失控负荷" = 180, "沉溺" = 4, "人性" = -1 }, "heat" = 3 }], "facts" = [{ "tags" = ["欺骗"], "cluster" = "mother-8-p4", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲8：偏离1"] }] }
 failure = { "text" = "败者尚未出门便倒下，撑裂的伤口揭穿了诊断。胜者拒绝认账，你被愤怒的见证者围住并打伤。", "effects" = [{ "stats" = { "生命" = -14, "失控负荷" = 280, "沉溺" = 3 }, "heat" = 12 }], "facts" = [{ "tags" = ["欺骗"], "cluster" = "mother-8-p4", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲8：偏离1"] }] }
+
+[[events.choices]]
+text = "按战场办法包扎止血，不碰那份效忠书"
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 55 }
+facts = [{ "tags" = ["治疗", "救援"], "cluster" = "mother-8-p4", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲8：心得2"] }]
+success = { "text" = "你用止血带勒住上臂，剪开手套压住断口。伤者撑到能自己站起，那份效忠书原样留在药箱上，没人敢替他签。", "effects" = [{ "stats" = { "疲劳" = 8 } }] }
+failure = { "text" = "血从指缝里不停渗出，胜者不耐烦地掀开帘布。伤者被抬走时仍在流血，你的药箱也被踢翻。", "effects" = [{ "heat" = 3 }, { "stats" = { "疲劳" = 8 } }] }
 
 # 依据：作者2025-11-10《母亲途径能力》（见本文件 sources）；医师以灵视和症状判断病灶、治疗灵魂须患者放开身心；依名称深意推导不以表象冒充疗效。匿名会诊情境。
 [[events]]
@@ -2252,6 +2413,13 @@ check = { "main" = "交涉", "sub" = "意志", "difficulty" = 54 }
 success = { "text" = "你把已恢复的接合处说成随时会断，邻居取消行程，把勘测船的航线转给你。皮箱重新放回床下，你发现被需要比治愈更令自己满足。", "effects" = [{ "clues" = ["勘测船原拟前往的海域"], "stats" = { "疲劳" = 5, "失控负荷" = 180, "沉溺" = 4, "人性" = -1 }, "heat" = 3 }], "facts" = [{ "tags" = ["欺骗", "利用漏洞"], "cluster" = "mother-8-p6", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲8：偏离2"] }] }
 failure = { "text" = "邻居拿出同行的复查单，认出了你夸大的危险。告别提前结束，你在无人求助的诊室里反复听见虚假的呻吟。", "effects" = [{ "stats" = { "失控负荷" = 280, "灵性" = -12, "沉溺" = 3 }, "heat" = 12 }], "facts" = [{ "tags" = ["欺骗", "利用漏洞"], "cluster" = "mother-8-p6", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲8：偏离2"] }] }
 
+[[events.choices]]
+text = "照常拆线，把护理要点写给邻居带走"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 54 }
+facts = [{ "tags" = ["治疗", "观察"], "cluster" = "mother-8-p6", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲8：心得1"] }]
+success = { "text" = "你用镊子一针针拆线，边拆边讲伤口哪里还会痛。邻居攥着那张护理单出了门，告别信留在针线盒旁。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "最后一针扯动了残伤，邻居疼得缩回手。出发推迟了一天，你在复查单上写下多余的叮嘱。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+
 # 依据：作者2025-11-10《母亲途径能力》（见本文件 sources）；丰收祭司三十米内驱使虫豸草木及范围催生；依名称深意推导分享丰收与保全再萌芽条件。匿名铁路封锁事件。
 [[events]]
 id = "mother-7-p4"
@@ -2288,6 +2456,13 @@ cost = { "spirituality" = 0 }
 check = { "main" = "交涉", "sub" = "意志", "difficulty" = 58 }
 success = { "text" = "众人为了口粮接受你的条件，带队者交出撤离路线。你把饥饿造成的顺从听成赞美，不愿再归还粮车钥匙。", "effects" = [{ "clues" = ["被迫交出的撤离路线"], "stats" = { "疲劳" = 9, "失控负荷" = 240, "沉溺" = 4, "人性" = -1 }, "heat" = 3 }], "facts" = [{ "tags" = ["征服"], "cluster" = "mother-7-p4", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["母亲7：偏离1"] }] }
 failure = { "text" = "撤离者冲开车门，钥匙在争夺中划破你的脸。私扣粮食的事被公开，你同时失去队伍信任和对虫群的专注。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 340, "沉溺" = 3 }, "heat" = 12 }], "facts" = [{ "tags" = ["征服"], "cluster" = "mother-7-p4", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["母亲7：偏离1"] }] }
+
+[[events.choices]]
+text = "用湿草熏开虫群，按名单分出可食存粮"
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 59 }
+facts = [{ "tags" = ["救援", "履行神职"], "cluster" = "mother-7-p4", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲7：心得1"] }]
+success = { "text" = "你点起湿草熏开虫群，逐袋筛出能吃的粮食，按名单分给撤离者。仓管看你忙到天亮，没再提烧车的事。", "effects" = [{ "stats" = { "疲劳" = 14 } }] }
+failure = { "text" = "烟把虫群赶进了相邻车厢，撤离者以为粮车起火，争相涌上站台。", "effects" = [{ "heat" = 3 }, { "stats" = { "疲劳" = 10 } }] }
 
 # 依据：作者2025-11-10《母亲途径能力》（见本文件 sources）；丰收祭司具祈雨、祈晴仪式及催生能力；依名称深意推导丰收由共同耕作者分享。匿名地方祭典。
 [[events]]
@@ -2326,6 +2501,13 @@ cost = { "spirituality" = 10 }
 check = { "main" = "学识", "sub" = "察觉", "difficulty" = 59 }
 success = { "text" = "你耗尽留种植株，把祭台铺得丰盛，换来开放封锁卷宗的机会。空掉的花田藏在夜色里，你却只想再次听见喝彩。", "effects" = [{ "clues" = ["封锁卷宗中的匿名证人地址"], "stats" = { "疲劳" = 9, "失控负荷" = 240, "沉溺" = 4, "人性" = -1 }, "heat" = 3 }], "facts" = [{ "tags" = ["利用漏洞"], "cluster" = "mother-7-p5", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["母亲7：偏离2"] }] }
 failure = { "text" = "催出的花穗很快枯黑，来宾发现祭台后的空田。你遭到追问，反复握持催生也使手臂生出痛痒的细须。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 340, "沉溺" = 3 }, "heat" = 12 }], "facts" = [{ "tags" = ["利用漏洞"], "cluster" = "mother-7-p5", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["母亲7：偏离2"] }] }
+
+[[events.choices]]
+text = "冒雨排水护住授粉田，按实际照料分配采收"
+check = { "main" = "体魄", "sub" = "学识", "difficulty" = 59 }
+facts = [{ "tags" = ["生命培育", "维持循环"], "cluster" = "mother-7-p5", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲7：心得2"] }]
+success = { "text" = "你和照料者在泥里挖了一夜排水沟，授粉田没被淹。采收按实际照料分配，捐赠者的席位空着，没人去坐。", "effects" = [{ "stats" = { "疲劳" = 16 } }] }
+failure = { "text" = "雨势太大，排水沟塌了两段，半片花田泡在水里。照料者仍跟着你干到天亮。", "effects" = [{ "stats" = { "疲劳" = 14 } }] }
 
 # 依据：作者2025-11-10《母亲途径能力》（见本文件 sources）；丰收祭司驱使三十米内虫豸须遵从物种本能，范围催生仍需生命周期；依名称深意推导保护丰收接续。匿名组织任务。
 [[events]]
@@ -2481,6 +2663,13 @@ check = { "main" = "学识", "sub" = "察觉", "difficulty" = 68 }
 success = { "text" = "你以杂交培育强化幼虫对胶料的趋向，让它们随封蜡进入邮路。秘密收件点陆续暴露，信件与物资封套接连被毁，你把扩散记成了成功。", "effects" = [{ "clues" = ["虫害暴露出的部分秘密收件点"], "stats" = { "疲劳" = 9, "失控负荷" = 300, "沉溺" = 7, "人性" = -1 }, "heat" = 3 }], "facts" = [{ "tags" = ["播撒灾祸"], "cluster" = "mother-6-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["母亲6：偏离2"] }] }
 failure = { "text" = "虫群先在寄件处爆发，巡查者循封蜡找到你。回收时毒虫扑满口鼻，你连同被截的联络图一起暴露。", "effects" = [{ "stats" = { "生命" = -22, "失控负荷" = 400, "沉溺" = 3 }, "heat" = 12 }], "facts" = [{ "tags" = ["播撒灾祸"], "cluster" = "mother-6-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["母亲6：偏离2"] }] }
 
+[[events.choices]]
+text = "逐封记下蛀孔与收件地，按邮路排查胶料"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 67 }
+facts = [{ "tags" = ["研究", "验证"], "cluster" = "mother-6-p6", "position" = "主导", "scale" = "地区", "intensity" = "一般", "contexts" = ["母亲6：心得1"] }]
+success = { "text" = "你把每个蛀孔的位置抄进表格，再比对收件地与胶料来源。三天后同一批胶的去向浮出，虫卵始终没离开柜子。", "effects" = [{ "clues" = ["被蛀密函共用的胶料来源"] }, { "stats" = { "疲劳" = 14 } }] }
+failure = { "text" = "密函太多，记录到一半便有新一批被蛀。你没能查清胶料来源，邮路只好全线暂停。", "effects" = [{ "stats" = { "疲劳" = 12 } }] }
+
 # 依据：作者2025-11-10《母亲途径能力》（见本文件 sources）；德鲁伊可化巨熊、借动物感官行动并施自然憎恶，后者只放大环境已有风险；依名称深意推导体验身体并返回自我。匿名城市巡展。
 [[events]]
 id = "mother-5-p4"
@@ -2519,6 +2708,13 @@ cost = { "spirituality" = 16 }
 check = { "main" = "体魄", "sub" = "意志", "difficulty" = 73 }
 success = { "text" = "你靠力量冲散兽群，逼守卫交出密账。撞击声渐渐像服从的证明，你甚至不愿换回那双握不住铁栏的人手。", "effects" = [{ "clues" = ["巡展夹带的非凡物品密账"], "stats" = { "疲劳" = 9, "失控负荷" = 400, "沉溺" = 7, "人性" = -1 }, "heat" = 3 }], "facts" = [{ "tags" = ["征服"], "cluster" = "mother-5-p4", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["母亲5：偏离1"] }] }
 failure = { "text" = "兽群惊逃时撞翻灯架，守卫集中朝你开枪。你带着枪伤脱身，熊的怒意仍驱使你回头追逐逃散的人。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 500, "沉溺" = 3 }, "heat" = 12 }], "facts" = [{ "tags" = ["征服"], "cluster" = "mother-5-p4", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["母亲5：偏离1"] }] }
+
+[[events.choices]]
+text = "买票混进展场，按喂食时刻记下藏货路线"
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 71 }
+facts = [{ "tags" = ["探索", "观察"], "cluster" = "mother-5-p4", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲5：心得1"] }]
+success = { "text" = "你随人群绕了三圈，只看喂食员的去向。天黑前你画出了藏货院的出入路线，那头熊撞笼的声音一直跟着你。", "effects" = [{ "clues" = ["异兽展藏货院的出入路线"] }, { "stats" = { "疲劳" = 12 } }] }
+failure = { "text" = "守卫注意到你总在同一处徘徊，把你请出了展场。门票作废，路线只记下一半。", "effects" = [{ "heat" = 3 }, { "stats" = { "疲劳" = 10 } }] }
 
 # 依据：作者2025-11-10《母亲途径能力》（见本文件 sources）；德鲁伊地底潜行、汲取土中养分和空气；依名称深意推导融入自然节奏而不以支配取代理解。匿名地区勘界任务。
 [[events]]
@@ -2559,6 +2755,13 @@ check = { "main" = "意志", "sub" = "学识", "difficulty" = 72 }
 success = { "text" = "你让争执者陷进泥中，双方终于在你画定的界线上签字。勘界图迅速到手，树林的节奏却被你听成了领主的号令。", "effects" = [{ "clues" = ["被迫签署的两队勘界图"], "stats" = { "疲劳" = 9, "失控负荷" = 400, "沉溺" = 7, "人性" = -1 }, "heat" = 3 }], "facts" = [{ "tags" = ["征服"], "cluster" = "mother-5-p5", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["母亲5：偏离2"] }] }
 failure = { "text" = "对方趁地面松软打断施法，你跌入自己造出的泥沼。争斗留下的伤口与公开用能力胁迫的记录一同留在身上。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 500, "沉溺" = 3 }, "heat" = 12 }], "facts" = [{ "tags" = ["征服"], "cluster" = "mother-5-p5", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["母亲5：偏离2"] }] }
 
+[[events.choices]]
+text = "徒步沿绳线测量，按时回营交出实测图"
+check = { "main" = "学识", "sub" = "体魄", "difficulty" = 71 }
+facts = [{ "tags" = ["探索", "确认自我"], "cluster" = "mother-5-p5", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲5：心得2"] }]
+success = { "text" = "你沿着湿土一桩桩量到天黑，发现支桩下的土被旧沟淘空。你按时回营，把实测图摊在写着自己姓名的席卡旁。", "effects" = [{ "stats" = { "疲劳" = 14 } }] }
+failure = { "text" = "雨水冲乱了桩位，你量到一半便辨不清旧沟的方向。回营时已经迟了，双方都不信你的草图。", "effects" = [{ "stats" = { "疲劳" = 12 } }] }
+
 # 依据：作者2025-11-10《母亲途径能力》（见本文件 sources）；德鲁伊可短暂变化为晋升仪式掌握的生物，本阶不能使用其超凡能力；依名称深意推导认识借来身体的限制。匿名海岸侦察。
 [[events]]
 id = "mother-5-p6"
@@ -2597,6 +2800,13 @@ check = { "main" = "交涉", "sub" = "意志", "difficulty" = 73 }
 success = { "text" = "队伍信了你借来的名声，抢到一箱转运清单。你明知这次只是运气，却把化身的外貌当成无所不能的保证。", "effects" = [{ "clues" = ["抢先取得的潮窟转运清单"], "stats" = { "疲劳" = 9, "失控负荷" = 400, "沉溺" = 7, "人性" = -1 }, "heat" = 3 }], "facts" = [{ "tags" = ["利用漏洞"], "cluster" = "mother-5-p6", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["母亲5：偏离1"] }] }
 failure = { "text" = "潮水在队伍入洞后骤涨，你返回救人时撞伤胸骨。同行认出所谓预知没有依据，原先的依赖变成了戒备。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 500, "沉溺" = 3 }, "heat" = 12 }], "facts" = [{ "tags" = ["利用漏洞"], "cluster" = "mother-5-p6", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["母亲5：偏离1"] }] }
 
+[[events.choices]]
+text = "守在岸上的潮线标尺旁，记下洞口开合时刻"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 72 }
+facts = [{ "tags" = ["探索", "观察"], "cluster" = "mother-5-p6", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "contexts" = ["母亲5：心得1"] }]
+success = { "text" = "你在礁石上守了两轮潮水，记清洞口开合的时刻。队伍据此选定进洞时机，你被浪打得浑身湿透。", "effects" = [{ "stats" = { "疲劳" = 14 } }] }
+failure = { "text" = "第二轮潮水来得比预想更早，标尺被冲走，你攀上礁顶才没被卷入。记录只剩一半。", "effects" = [{ "stats" = { "生命" = -8, "疲劳" = 12 } }] }
+
 # 依据：作者2025-11-10《母亲途径能力》（见本文件 sources）；古代炼金师以残缺灵和材料炼成有大地特质的魔像；依名称深意推导造物须能自主存续。匿名圣者遗址处置。
 [[events]]
 id = "mother-4-p4"
@@ -2634,6 +2844,13 @@ cost = { "spirituality" = 24 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 79 }
 success = { "text" = "你把残灵锁进贴门的石躯，迫造物堵住冲击，队长交出了内室勘察记录。你把石身裂纹看作忠诚，创造者的责任逐渐缩成一声命令。", "effects" = [{ "clues" = ["内室勘察记录的交接副本"], "stats" = { "疲劳" = 16, "失控负荷" = 600, "沉溺" = 7, "人性" = -3 }, "heat" = 8 }], "facts" = [{ "tags" = ["征服"], "cluster" = "mother-4-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["母亲4：偏离2"] }] }
 failure = { "text" = "被锁死的灵无处退让，反冲沿炼成联系撕裂你的身体。门墙一起崩塌，驻守队把暴走责任归到你身上。", "effects" = [{ "stats" = { "生命" = -34, "失控负荷" = 700, "沉溺" = 6 }, "heat" = 24 }], "facts" = [{ "tags" = ["征服"], "cluster" = "mother-4-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["母亲4：偏离2"] }] }
+
+[[events.choices]]
+text = "记下裂缝开合，用石料木楔手工加固外墙"
+check = { "main" = "体魄", "sub" = "学识", "difficulty" = 77 }
+facts = [{ "tags" = ["制作", "观察"], "cluster" = "mother-4-p4", "position" = "主导", "scale" = "地区", "intensity" = "一般", "contexts" = ["母亲4：心得1"] }]
+success = { "text" = "你记下裂缝每日开合的位置，用木楔和碎石一层层垫实。外墙撑过这一轮冲击，你的手掌被震得失去知觉。", "effects" = [{ "stats" = { "疲劳" = 16 } }] }
+failure = { "text" = "神性冲击把木楔一根根崩出，你被碎石划伤。队长仍坚持要一扇能关死的门。", "effects" = [{ "stats" = { "生命" = -10, "疲劳" = 14 } }] }
 
 # 依据：作者2025-11-10《母亲途径能力》（见本文件 sources）；古代炼金师可用残缺的灵与材料炼成长期存活的普通人类；不赋予造物未经记载的力量。依名称深意推导创造者容纳他者。匿名半神会谈。
 [[events]]
@@ -2709,6 +2926,13 @@ check = { "main" = "交涉", "sub" = "意志", "difficulty" = 81 }
 success = { "text" = "你施展触疗却得不到回应，仍遮住增生组织，宣称病人正在恢复。病历到手，院方推迟封存，你用虚假的疗效守住了救治者的名声。", "effects" = [{ "clues" = ["以虚假治疗保证取得的保密病历"], "stats" = { "疲劳" = 16, "失控负荷" = 600, "沉溺" = 7, "人性" = -3 }, "heat" = 8 }], "facts" = [{ "tags" = ["利用漏洞"], "cluster" = "mother-4-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["母亲4：偏离1"] }] }
 failure = { "text" = "触疗无法挽救已失控的身体，病人骤然挣脱束缚。你被异化肢体贯穿肩部，所有人都听见了先前的保证。", "effects" = [{ "stats" = { "生命" = -34, "失控负荷" = 700, "沉溺" = 6 }, "heat" = 24 }], "facts" = [{ "tags" = ["利用漏洞"], "cluster" = "mother-4-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["母亲4：偏离1"] }] }
 
+[[events.choices]]
+text = "不签承诺书，如实写清病情后顶一班巡守"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 81 }
+facts = [{ "tags" = ["守护", "克制欲望"], "cluster" = "mother-4-p6", "position" = "主导", "scale" = "地区", "intensity" = "一般" }]
+success = { "text" = "你没有签承诺书，只把病情如实写清，再换下最疲惫的巡守。一夜过去，防线未破，院长收回了那张纸。", "effects" = [{ "stats" = { "疲劳" = 16 } }] }
+failure = { "text" = "巡守到后半夜，病人的增生组织撞开了床栏。你压住他直到封存人员赶来，胸口被划开一道。", "effects" = [{ "stats" = { "生命" = -15, "疲劳" = 14 } }] }
+
 # 依据：作者2025-11-10《母亲途径能力》（见本文件 sources）；抬棺人可使十公里内死灵回归大地；完整神话生物不能被直接消散。依名称深意推导辨认亡者并承担收殓。匿名圣者沉船事故。
 [[events]]
 id = "mother-3-p4"
@@ -2746,6 +2970,13 @@ cost = { "spirituality" = 30 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 89 }
 success = { "text" = "你把遗骸藏入自己的棺中，迫使恶灵带路，取得了秘密泊位。每一具原本该送走的遗体，都开始像尚未读完的档案。", "effects" = [{ "clues" = ["被迫指认的秘密泊位"], "stats" = { "疲劳" = 16, "失控负荷" = 850, "沉溺" = 10, "人性" = -3 }, "heat" = 8 }], "facts" = [{ "tags" = ["窃取", "征服"], "cluster" = "mother-3-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["母亲3：偏离2"] }] }
 failure = { "text" = "被拘留的恶灵反扑，卷起船板刺穿你的身体。幸存者认出你私藏的遗骸，两支回收队一起转而追索你。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 950, "沉溺" = 6 }, "heat" = 24 }], "facts" = [{ "tags" = ["窃取", "征服"], "cluster" = "mother-3-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["母亲3：偏离2"] }] }
+
+[[events.choices]]
+text = "赶在涨潮前清点名册，亲手为可辨认者入殓"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 89 }
+facts = [{ "tags" = ["收殓", "观察"], "cluster" = "mother-3-p4", "position" = "主导", "scale" = "地区", "intensity" = "一般", "contexts" = ["母亲3：心得1"] }]
+success = { "text" = "你逐具对照旧伤与证词，把能辨认的死者装进棺木。最危险的遗体仍列在无主货物里，你在旁边写下警告。", "effects" = [{ "stats" = { "疲劳" = 18 } }] }
+failure = { "text" = "潮水先一步漫上甲板，亡灵追着打捞灯涌来。你只来得及收殓三具，其余随船沉回海湾。", "effects" = [{ "stats" = { "失控负荷" = 120, "疲劳" = 14 } }] }
 
 # 依据：作者2025-11-10《母亲途径能力》（见本文件 sources）；抬棺人以棺材与大地承接死亡，回归大地对完整神话生物有限制；依名称深意推导停止对亡者索取。匿名遗骨争议。
 [[events]]
@@ -2785,6 +3016,13 @@ check = { "main" = "交涉", "sub" = "意志", "difficulty" = 89 }
 success = { "text" = "你用亡灵守住遗骨并取得全部档案，馆方不敢再靠近展厅。送葬者的名号成了所有权，你开始期待下一件无人认领的遗物。", "effects" = [{ "clues" = ["展厅全部保管档案中的残页"], "stats" = { "疲劳" = 16, "失控负荷" = 850, "沉溺" = 10, "人性" = -3 }, "heat" = 8 }], "facts" = [{ "tags" = ["征服"], "cluster" = "mother-3-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["母亲3：偏离2"] }] }
 failure = { "text" = "亡灵在你的驱使下闯入观众梦境，怨怒随联系反噬。你重伤倒下，馆方把这场侵扰归到新保管人名下。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 950, "沉溺" = 6 }, "heat" = 24 }], "facts" = [{ "tags" = ["征服"], "cluster" = "mother-3-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["母亲3：偏离2"] }] }
 
+[[events.choices]]
+text = "劝馆方撤下遗骨，为梦中亡者立名安葬"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 91 }
+facts = [{ "tags" = ["收殓", "安魂"], "cluster" = "mother-3-p5", "position" = "主导", "scale" = "地区", "intensity" = "一般", "contexts" = ["母亲3：心得2"] }]
+success = { "text" = "你说服馆方撤下展签，把参观者梦里听到的名字抄上灵牌，再主持一场葬礼。那片陌生墓地从梦里淡去了。", "effects" = [{ "stats" = { "疲劳" = 18 } }] }
+failure = { "text" = "半神不肯撤展，你只能在铅帘外为亡者念名。梦仍在继续，馆方也拒绝再交出档案。", "effects" = [{ "stats" = { "疲劳" = 14 } }] }
+
 # 依据：作者2025-11-10《母亲途径能力》（见本文件 sources）；抬棺人可用棺与大地封印死灵类天使，不能以回归大地直接消散完整神话生物；依名称深意推导准确辨明死亡状态。匿名高位停战。
 [[events]]
 id = "mother-3-p6"
@@ -2821,6 +3059,13 @@ cost = { "spirituality" = 0 }
 check = { "main" = "交涉", "sub" = "意志", "difficulty" = 88 }
 success = { "text" = "你用含混的死亡记录换来停战地图，把仍在挣扎的棺交给接收方。所有人都称送别完成，只有你知道危险只是换了看守。", "effects" = [{ "clues" = ["以失实交接换来的停战部署图"], "stats" = { "疲劳" = 16, "失控负荷" = 850, "沉溺" = 10, "人性" = -3 }, "heat" = 8 }], "facts" = [{ "tags" = ["利用漏洞"], "cluster" = "mother-3-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["母亲3：偏离1"] }] }
 failure = { "text" = "棺中天使在签字时发出清晰回应，谎报当场被戳穿。双方的攻击与神性余波一同落向你，地图也被撕毁。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 950, "沉溺" = 6 }, "heat" = 24 }], "facts" = [{ "tags" = ["利用漏洞"], "cluster" = "mother-3-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["母亲3：偏离1"] }] }
+
+[[events.choices]]
+text = "拒绝签字，守着空棺等双方另派见证"
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 91 }
+facts = [{ "tags" = ["守护", "克制欲望"], "cluster" = "mother-3-p6", "position" = "主导", "scale" = "地区", "intensity" = "一般" }]
+success = { "text" = "你坐在空棺上不让任何人搬动，直到双方各派来新的见证者。停战推迟了两天，棺里的东西始终没有离开地穴。", "effects" = [{ "stats" = { "疲劳" = 18 } }] }
+failure = { "text" = "交棺者失去耐心，派人强行抬棺。你拦下一半人手，棺底的封印被磕出一道裂缝。", "effects" = [{ "stats" = { "生命" = -15, "疲劳" = 14, "失控负荷" = 100 } }] }
 
 # 依据：作者2025-11-10《母亲途径能力》（见本文件 sources）；荒芜主母可在任何环境创造可食植物、施丰饶与荒芜；依名称深意推导亲历衰败和新生并保存人的判断。匿名地区火山灾后。
 [[events]]
@@ -2860,6 +3105,13 @@ check = { "main" = "意志", "sub" = "学识", "difficulty" = 104 }
 success = { "text" = "你以荒芜毁掉私人种源，整齐粮田覆盖灰层，半神交出全部补给地图。饥饿的人更依赖你，你也越来越厌恶未经允许的新芽。", "effects" = [{ "clues" = ["强行收缴的聚落补给地图"], "stats" = { "疲劳" = 24, "失控负荷" = 1300, "沉溺" = 10, "人性" = -3 }, "heat" = 8 }], "facts" = [{ "tags" = ["征服"], "cluster" = "mother-2-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["母亲2：偏离2"] }] }
 failure = { "text" = "被毁种源激起抵抗，你分心时撞上灰下的神性残留。枯荣冲突在体内爆发，你带着大片异化失去对新粮田的控制。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 1400, "沉溺" = 6 }, "heat" = 24 }], "facts" = [{ "tags" = ["征服"], "cluster" = "mother-2-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["母亲2：偏离2"] }] }
 
+[[events.choices]]
+text = "带聚落刨开灰层，挨户收存各家果核"
+check = { "main" = "体魄", "sub" = "学识", "difficulty" = 102 }
+facts = [{ "tags" = ["耕作", "守护"], "cluster" = "mother-2-p4", "position" = "主导", "scale" = "地区", "intensity" = "一般" }]
+success = { "text" = "你和幸存者一起刨开灰层，把活芽移到背阴处，各家果核都编号收好。迁徙晚了几日，种源一样也没少。", "effects" = [{ "stats" = { "疲劳" = 20 } }] }
+failure = { "text" = "灰下余温烫伤了好几双手，带队半神不愿再等，下令先走。你只来得及收下一半果核。", "effects" = [{ "stats" = { "生命" = -8, "疲劳" = 16 } }] }
+
 # 依据：作者2025-11-10《母亲途径能力》（见本文件 sources）；荒芜主母具有荒芜、丰收权柄并可驯化低智慧动物；依名称深意推导丰盛包含终结，不能用统治代替枯荣。匿名跨地区迁徙事件。
 [[events]]
 id = "mother-2-p5"
@@ -2898,6 +3150,13 @@ check = { "main" = "意志", "sub" = "学识", "difficulty" = 105 }
 success = { "text" = "你清空捕食者活动区，赢得拥护者交出的边境见闻。白旗继续飘扬，饥饿却积在兽群内部，你把每声异议都当成对丰饶的冒犯。", "effects" = [{ "clues" = ["拥护者提供的边境非凡活动见闻"], "stats" = { "疲劳" = 24, "失控负荷" = 1300, "沉溺" = 10, "人性" = -3 }, "heat" = 8 }], "facts" = [{ "tags" = ["征服"], "cluster" = "mother-2-p5", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["母亲2：偏离1"] }] }
 failure = { "text" = "捕食者逃向聚落，兽群又因拥挤倒毙。两端死亡的反馈同时袭来，你重伤失去控制，白旗被践踏进泥里。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 1400, "沉溺" = 6 }, "heat" = 24 }], "facts" = [{ "tags" = ["征服"], "cluster" = "mother-2-p5", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["母亲2：偏离1"] }] }
 
+[[events.choices]]
+text = "陪守旗者走一段迁徙路，说明衰老与死亡"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 102 }
+facts = [{ "tags" = ["说服", "观察"], "cluster" = "mother-2-p5", "position" = "主导", "scale" = "跨地区", "intensity" = "一般" }]
+success = { "text" = "你陪他们走在兽群后面，看衰老的个体一头头掉队。守旗者沉默很久，终于降下白旗，让捕食者回到高原。", "effects" = [{ "stats" = { "疲劳" = 18 } }] }
+failure = { "text" = "守旗者认定你要放弃他们，护卫把你挡在队伍外。兽群继续啃着幼林往邻地挤去。", "effects" = [{ "stats" = { "疲劳" = 16 } }] }
+
 # 依据：作者2025-11-10《母亲途径能力》（见本文件 sources）；荒芜主母三十公里荒芜领域可使生命流逝、能力衰弱，可施丰饶培育环境；依名称深意推导敢于终结也敢于孕育。匿名天使冲突后续。
 [[events]]
 id = "mother-2-p6"
@@ -2935,6 +3194,13 @@ cost = { "spirituality" = 40 }
 check = { "main" = "交涉", "sub" = "意志", "difficulty" = 106 }
 success = { "text" = "你以随时会衰败的归途逼出效忠与敌情。俘虏称你为母亲时不敢抬头，你却只愿听见称呼，不愿看见他们的恐惧。", "effects" = [{ "clues" = ["受威胁者交出的敌方集结点"], "stats" = { "疲劳" = 24, "失控负荷" = 1300, "沉溺" = 10, "人性" = -3 }, "heat" = 8 }], "facts" = [{ "tags" = ["征服"], "cluster" = "mother-2-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["母亲2：偏离2"] }] }
 failure = { "text" = "获释者察觉生命流逝，赎俘中断，敌方天使重新施压。你在权柄冲突中重伤，威胁也成了双方共同的指控。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 1400, "沉溺" = 6 }, "heat" = 24 }], "facts" = [{ "tags" = ["征服"], "cluster" = "mother-2-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["母亲2：偏离2"] }] }
+
+[[events.choices]]
+text = "陪获释者徒步穿过隔离带，种下那根枯枝"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 104 }
+facts = [{ "tags" = ["救援", "耕作"], "cluster" = "mother-2-p6", "position" = "主导", "scale" = "地区", "intensity" = "一般" }]
+success = { "text" = "你陪他们走过整片死草，把孩子的枯枝插进门前湿土。树没有立刻发芽，获释者却都平安回了家。", "effects" = [{ "stats" = { "疲劳" = 18 } }] }
+failure = { "text" = "隔离带上的荒芜让两名获释者昏倒，你背着人往返数趟，天黑时才走完。", "effects" = [{ "stats" = { "生命" = -10, "疲劳" = 18 } }] }
 
 # 依据：作者2025-11-10《母亲途径能力》（见本文件 sources）；自然行者可融合山水矿石并亲和、驱使自然概念中的火焰雷电；依名称深意推导理解自然联系并包容他者。匿名高位边境冲突。
 [[events]]
@@ -2975,6 +3241,13 @@ check = { "main" = "意志", "sub" = "学识", "difficulty" = 115 }
 success = { "text" = "你强令山水只为一方承受雷击，对方交出边防情报。另一侧的焦土仍在呼救，你却开始把地图上的界线当作自然应有的边界。", "effects" = [{ "clues" = ["偏袒一方换来的边防情报"], "stats" = { "疲劳" = 24, "失控负荷" = 1800, "沉溺" = 10, "人性" = -3 }, "heat" = 8 }], "facts" = [{ "tags" = ["征服"], "cluster" = "mother-1-p4", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["母亲1：偏离1"] }] }
 failure = { "text" = "两侧天使的力量在矿脉相撞，你与山体一起被撕裂。受害聚落的指认传遍边境，情报交接也在反击中中断。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 1900, "沉溺" = 6 }, "heat" = 24 }], "facts" = [{ "tags" = ["征服"], "cluster" = "mother-1-p4", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["母亲1：偏离1"] }] }
 
+[[events.choices]]
+text = "驻守育种园，帮管理员把苗种搬进矿洞"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 114 }
+facts = [{ "tags" = ["耕作", "守护"], "cluster" = "mother-1-p4", "position" = "主导", "scale" = "跨地区", "intensity" = "一般" }]
+success = { "text" = "你在雷光下帮管理员把苗盘一箱箱搬进矿洞，两边的种苗一株也没扔。雷暴未散，园子已经空了。", "effects" = [{ "stats" = { "疲劳" = 20 } }] }
+failure = { "text" = "一道落雷击中园边的铁架，你护着管理员扑倒在地，最后几箱苗种烧成了灰。", "effects" = [{ "stats" = { "生命" = -15, "疲劳" = 18 } }] }
+
 # 依据：作者2025-11-10《母亲途径能力》（见本文件 sources）；自然行者能孕育自然概念的独立世界、改造环境并亲和光热；依名称深意推导世界须容纳他者生活。匿名异度世界实验。
 [[events]]
 id = "mother-1-p5"
@@ -3012,6 +3285,13 @@ cost = { "spirituality" = 0 }
 check = { "main" = "交涉", "sub" = "意志", "difficulty" = 116 }
 success = { "text" = "你以撤去庇护威胁异议者，家庭被迫交出全部生活记录。哭声减少的报告摆到面前，你不再允许有人说那只是疲惫。", "effects" = [{ "clues" = ["被迫收缴的家庭生活记录"], "stats" = { "疲劳" = 24, "失控负荷" = 1800, "沉溺" = 10, "人性" = -3 }, "heat" = 8 }], "facts" = [{ "tags" = ["征服"], "cluster" = "mother-1-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["母亲1：偏离2"] }] }
 failure = { "text" = "家人拒绝交出孩子，警戒天使也质疑你的强迫。争执震动世界边界，你在修补中受伤，最熟悉的称呼变成了控诉。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 1900, "沉溺" = 6 }, "heat" = 24 }], "facts" = [{ "tags" = ["征服"], "cluster" = "mother-1-p5", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["母亲1：偏离2"] }] }
+
+[[events.choices]]
+text = "和照料者缝起厚帘，为孩子围出一间暗室"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 115 }
+facts = [{ "tags" = ["守护", "克制欲望"], "cluster" = "mother-1-p5", "position" = "主导", "scale" = "地区", "intensity" = "一般" }]
+success = { "text" = "你和照料者缝起厚帘，在角落围出一间能熄灯的暗室。警戒天使默许了这间屋子，孩子们第一次睡到天亮。", "effects" = [{ "stats" = { "疲劳" = 18 } }] }
+failure = { "text" = "天使拒绝任何遮挡，帘幕挂上又被扯下。照料者只能抱着孩子轮流在走廊里哄睡。", "effects" = [{ "stats" = { "疲劳" = 16 } }] }
 
 # 依据：作者2025-11-10《母亲途径能力》（见本文件 sources）；自然行者可与大地、矿石、水流真正融合，不同自然要素的穿行速度不同；依名称深意推导认识联系并给自己留人的位置。匿名跨地区调查。
 [[events]]
@@ -3051,6 +3331,13 @@ cost = { "spirituality" = 50 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 117 }
 success = { "text" = "你把变化压进固定边界，投资者交出各城秘藏的勘探卷宗。图纸终于整齐，你却越来越难容忍自然中不服从标尺的部分。", "effects" = [{ "clues" = ["强行固定矿图换来的秘密勘探卷宗"], "stats" = { "疲劳" = 24, "失控负荷" = 1800, "沉溺" = 10, "人性" = -3 }, "heat" = 8 }], "facts" = [{ "tags" = ["征服"], "cluster" = "mother-1-p6", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["母亲1：偏离1"] }] }
 failure = { "text" = "被压住的水脉在别处冲破地层，你融合的岩体随之碎裂。数城同时出现塌陷，卷宗尚未到手，你已成了灾变的源头。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 1900, "沉溺" = 6 }, "heat" = 24 }], "facts" = [{ "tags" = ["征服"], "cluster" = "mother-1-p6", "position" = "主导", "scale" = "跨地区", "intensity" = "复杂", "contexts" = ["母亲1：偏离1"] }] }
+
+[[events.choices]]
+text = "随勘探队下井，按铜铃约定逐层测量"
+check = { "main" = "体魄", "sub" = "察觉", "difficulty" = 116 }
+facts = [{ "tags" = ["探索", "观察"], "cluster" = "mother-1-p6", "position" = "主导", "scale" = "跨地区", "intensity" = "一般", "contexts" = ["母亲1：心得1"] }]
+success = { "text" = "你跟着勘探队一层层下到深井，按铜铃声记下每层岩石的偏移。矿图依旧在变，偏移的规律却清楚了。", "effects" = [{ "stats" = { "疲劳" = 20 } }] }
+failure = { "text" = "井下一段岩层忽然松动，铜铃声断了。你拖着两名队员爬回地面，测量记录丢了大半。", "effects" = [{ "stats" = { "生命" = -12, "疲劳" = 18 } }] }
 
 [[events]]
 id = "mother-9-a1-use"
