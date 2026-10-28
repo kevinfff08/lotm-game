@@ -2949,6 +2949,14 @@ risk = "学徒手边垂着铃绳；你攥紧拳头时，想看他倒下的那股
 lethal = false
 facts = [{ "tags" = ["窃取", "威慑"], "cluster" = "abyss-9-p1", "contexts" = ["深渊：9阶守则2违背"], "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
 
+[[events.choices]]
+text = "扮成送货学徒，从后门拎走钱袋"
+risk = "没有犯罪技巧可依仗，只能靠一身伪装在学徒眼皮下进出。"
+check = { "main" = "身手", "sub" = "交涉", "difficulty" = 45 }
+facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "abyss-9-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["深渊：9阶守则1实践"] }]
+success = { "text" = "你扛着空货箱从后门进出两趟，第二趟时钱袋已在箱底；账房的哀求被关在门后，得手的痒意一路跟着你。", "effects" = [{ "stats" = { "现金" = 60, "沉溺" = 1 }, "heat" = 4 }] }
+failure = { "text" = "学徒认出你不是送货的人，喊声惊动了巡警；你丢下货箱翻墙逃走，膝盖磕得流血。", "effects" = [{ "stats" = { "生命" = -8 }, "heat" = 10 }] }
+
 [[events]]
 id = "abyss-9-p2"
 title = "告密信旁的匕首"
@@ -2991,6 +2999,14 @@ cost = {  }
 risk = "他袖口的短刃已经松开，门外走廊有脚步声停住；握住匕首时你感到一阵过分轻松的快意。"
 lethal = false
 facts = [{ "tags" = ["狩猎", "威慑"], "cluster" = "abyss-9-p2", "contexts" = ["深渊：9阶守则2违背"], "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+
+[[events.choices]]
+text = "约他去人多的酒馆，认下共同的罪再压价"
+risk = "当众谈判能防他动刀，你认下的每一句也可能被旁人记住。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 48 }
+facts = [{ "tags" = ["协商", "确认自我"], "cluster" = "abyss-9-p2", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["深渊：9阶守则2实践"] }]
+success = { "text" = "人多处他不敢拔刀；你先认下那桩案子是两人共同所为，再一点点压价，他最后烧了信，只拿走一顿酒钱。", "effects" = [{ "stats" = { "现金" = -30, "人性" = 1 }, "heat" = 2 }] }
+failure = { "text" = "酒馆里有他的熟人，你认罪的话被旁人听去；他笑着收起信，价码翻了一倍。", "effects" = [{ "stats" = { "现金" = -60 }, "heat" = 10 }] }
 
 [[events]]
 id = "abyss-9-p3"
@@ -3035,6 +3051,14 @@ risk = "掮客接钱时眼神闪躲；你也察觉，亲手越界的冲动正被
 lethal = false
 facts = [{ "tags" = ["教唆", "协商"], "cluster" = "abyss-9-p3", "contexts" = ["深渊：9阶守则1违背"], "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
 
+[[events.choices]]
+text = "照着当票格式伪造来历，亲手骗卖饰物"
+risk = "伪造的票据经不起细看，掌柜的眼力向来很好。"
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 47 }
+facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "abyss-9-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["深渊：9阶守则1实践"] }]
+success = { "text" = "伪造的当票让掌柜犹豫了很久，最终仍按旧价收下；走出门时，你听见他开始向那个女人压价。", "effects" = [{ "stats" = { "现金" = 60 }, "heat" = 5 }] }
+failure = { "text" = "掌柜一眼认出当票上的错字，把你推出门外；饰物被扣下，你的脸也被他记住了。", "effects" = [{ "heat" = 10 }] }
+
 [[events]]
 id = "abyss-8-p1"
 title = "受伤的同伙"
@@ -3077,6 +3101,14 @@ cost = {  }
 risk = "追兵的灯光扫过巷口；他的哀求让你喉咙发紧，这股兴奋并不属于冷静的计算。"
 lethal = false
 facts = [{ "tags" = ["威慑", "窃取"], "cluster" = "abyss-8-p1", "contexts" = ["深渊：8阶守则1违背"], "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+
+[[events.choices]]
+text = "拖着同伙钻进下水道，逼他边走边说暗号"
+risk = "不动用非人力量，只能拖着伤者在污水里慢慢挪。"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 54 }
+facts = [{ "tags" = ["救援", "威慑"], "cluster" = "abyss-8-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["深渊：8阶守则2实践"] }]
+success = { "text" = "你拖着他在污水里走了半夜，每停一次就逼他重复暗号；出来时他发着烧，暗号却一字不差。", "effects" = [{ "stats" = { "疲劳" = 6 }, "clues" = ["获知买家暗号，同伙被你拖出了追捕。"], "heat" = 6 }] }
+failure = { "text" = "污水灌进他的伤口，他昏死在半路；你背着他爬出井口时，巡警的灯已照到街角。", "effects" = [{ "stats" = { "生命" = -12 }, "heat" = 15 }] }
 
 [[events]]
 id = "abyss-8-p2"
@@ -3121,6 +3153,14 @@ risk = "怒火冲上眼眶，门口那人的站姿却透着非凡者的从容；
 lethal = false
 facts = [{ "tags" = ["威慑", "窃取"], "cluster" = "abyss-8-p2", "contexts" = ["深渊：8阶守则2违背"], "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
 
+[[events.choices]]
+text = "压住怒意，点出门外的机械之心再谈价"
+risk = "把门外的调查者搬上桌面，也会让他们离你更近。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 52 }
+facts = [{ "tags" = ["威慑", "协商"], "cluster" = "abyss-8-p2", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["深渊：8阶守则1实践"] }]
+success = { "text" = "你提醒他门外的人也在找他的货，嘲笑声便停了；他压着嗓子报出货源的接头方式，催你快走。", "effects" = [{ "clues" = ["中间人交出了一处非凡材料货源的接头方式。"], "heat" = 5 }] }
+failure = { "text" = "他咬定你在虚张声势，按响了警铃；你在保镖合围前撞开侧门，背上挨了一记。", "effects" = [{ "stats" = { "生命" = -12 }, "heat" = 14 }] }
+
 [[events]]
 id = "abyss-8-p3"
 title = "狭窄出口"
@@ -3163,6 +3203,14 @@ cost = { "spirituality" = 10 }
 risk = "整条楼梯挤满了人；想看他们全部僵住的念头里，有一股不属于判断的甜意。"
 lethal = false
 facts = [{ "tags" = ["威慑", "窃取"], "cluster" = "abyss-8-p3", "contexts" = ["深渊：8阶守则1违背", "深渊：8阶守则2违背"], "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+
+[[events.choices]]
+text = "硬挨一枪，徒手撞翻枪手冲出窄门"
+risk = "不施法便没有超自然痕迹，代价是正面吃下子弹。"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 53 }
+facts = [{ "tags" = ["承受痛苦", "破坏秩序"], "cluster" = "abyss-8-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["深渊：8阶守则2实践"] }]
+success = { "text" = "子弹钉进肩头，你借冲势把枪手撞下台阶；现场没有法术痕迹，只有一路血。", "effects" = [{ "stats" = { "生命" = -10 }, "heat" = 6 }] }
+failure = { "text" = "枪手退了半步再开一枪，你倒在门槛上；租客的尖叫引来巡警，你拖着伤爬出后巷。", "effects" = [{ "stats" = { "生命" = -22 }, "heat" = 15 }] }
 
 [[events]]
 id = "abyss-7-p1"
@@ -3207,6 +3255,14 @@ risk = "照抄来的手法在脑中格格不入，像穿着别人的鞋；街角
 lethal = false
 facts = [{ "tags" = ["狩猎", "伪装"], "cluster" = "abyss-7-p1", "contexts" = ["深渊：7阶守则1违背"], "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
 
+[[events.choices]]
+text = "连夜蹲守，按勒索次序亲自布下下一案"
+risk = "不借仪式之力，只能用几夜蹲守换一个空当。"
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 59 }
+facts = [{ "tags" = ["狩猎", "谋划"], "cluster" = "abyss-7-p1", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["深渊：7阶守则1实践"] }]
+success = { "text" = "你在三条街轮流守了四夜，摸清他们结伴的空当；下一案仍按勒索的先后落下，模式没有断。", "effects" = [{ "stats" = { "沉溺" = 2, "疲劳" = 8 }, "heat" = 10 }] }
+failure = { "text" = "第四夜值夜者也守在同一条街，你只得放下目标离开；他在旧案卷上又添了一笔。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 15 }] }
+
 [[events]]
 id = "abyss-7-p2"
 title = "追索中的黑烟"
@@ -3249,6 +3305,14 @@ cost = {  }
 risk = "通灵者身边站着两个沉默的同伴，手都藏在大衣里；黑烟中涌起一股只想烧尽一切的躁动。"
 lethal = false
 facts = [{ "tags" = ["狩猎", "破坏秩序"], "cluster" = "abyss-7-p2", "contexts" = ["深渊：7阶守则2违背"], "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
+
+[[events.choices]]
+text = "换上便衣混进封锁线，按原计划取回物证"
+risk = "混进封锁全凭胆量，一句答错便会暴露。"
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 61 }
+facts = [{ "tags" = ["伪装", "谋划"], "cluster" = "abyss-7-p2", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["深渊：7阶守则1实践"] }]
+success = { "text" = "你借来一件湿雨衣，跟着换班的便衣走进封锁；物证落进你的口袋时，占卜者的灵摆仍指着别处。", "effects" = [{ "heat" = 8 }] }
+failure = { "text" = "便衣队长叫不出你的编号，你只得撞开人群逃走；物证没拿到，背影却被看清。", "effects" = [{ "stats" = { "生命" = -15 }, "heat" = 20 }] }
 
 [[events]]
 id = "abyss-7-p3"
@@ -3293,6 +3357,14 @@ risk = "符号另一端的威压沉得令人窒息，那绝不是投影的位格
 lethal = true
 facts = [{ "tags" = ["献祭", "窥秘"], "cluster" = "abyss-7-p3", "contexts" = ["深渊：7阶守则1违背", "深渊：7阶守则2违背"], "position" = "主导", "scale" = "个人", "intensity" = "一般" }]
 
+[[events.choices]]
+text = "推迟召唤，晾干祭坛后亲手重绘保护"
+risk = "多等一夜，追踪你的敌人也多一夜时间。"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 61 }
+facts = [{ "tags" = ["制作", "献祭"], "cluster" = "abyss-7-p3", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["深渊：7阶守则2实践"] }]
+success = { "text" = "你熄灭蜡烛，等祭坛彻底晾干，再一笔笔重画保护；第二夜的回应平稳许多，投影只取走约定的祭品。", "effects" = [{ "stats" = { "疲劳" = 8 }, "heat" = 8 }] }
+failure = { "text" = "推迟的一夜里追兵找到了祭坛附近，你只得拆掉一半布置撤离；末步仍悬在那里。", "effects" = [{ "stats" = { "疲劳" = 6 }, "heat" = 15 }] }
+
 [[events]]
 id = "abyss-6-p1"
 title = "行动中的伏击"
@@ -3335,6 +3407,14 @@ cost = { "spirituality" = 24 }
 risk = "人群挤成一团，真正的恶意源头在其中渐渐模糊；喉咙里的血腥渴望却越来越清晰。"
 lethal = false
 facts = [{ "tags" = ["播撒灾祸", "窃取"], "cluster" = "abyss-6-p1", "contexts" = ["深渊：6阶守则1违背"], "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
+
+[[events.choices]]
+text = "装作没察觉，绕进楼里亲手追上枪手"
+risk = "不借预警与恶魔之力，只能赌自己比扳机更快。"
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 64 }
+facts = [{ "tags" = ["追踪", "威慑"], "cluster" = "abyss-6-p1", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["深渊：6阶守则2实践"] }]
+success = { "text" = "你挤过交易人群，从后楼梯摸上去，在枪手扣扳机前按住枪管；他抖着交出了雇主的名字。", "effects" = [{ "clues" = ["伏击雇主的联络方式已从枪手处取得。"], "heat" = 12 }] }
+failure = { "text" = "楼梯口另有一人守着，你挨了一刀才逼退枪手；伏击者从屋顶逃走，你的面孔也被记住了。", "effects" = [{ "stats" = { "生命" = -22 }, "heat" = 20 }] }
 
 [[events]]
 id = "abyss-6-p2"
@@ -3379,6 +3459,14 @@ risk = "火光映红眼眶，你已听不清自己的威胁，只想看更多东
 lethal = false
 facts = [{ "tags" = ["播撒灾祸", "破坏秩序"], "cluster" = "abyss-6-p2", "contexts" = ["深渊：6阶守则2违背"], "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
 
+[[events.choices]]
+text = "空手走出石柱，当众宣告追捕者的下场"
+risk = "空手站在枪口前，威名全靠对方是否胆怯。"
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 68 }
+facts = [{ "tags" = ["威慑", "表演"], "cluster" = "abyss-6-p2", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["深渊：6阶守则1实践"] }]
+success = { "text" = "你空着手走进火线，逐个报出石柱后的位置；几名队员迟疑后退，代罚者也没能下令开枪。", "effects" = [{ "stats" = { "沉溺" = 2 }, "heat" = 18 }] }
+failure = { "text" = "代罚者没有被话语震住，子弹擦过你的颈侧；你翻过矮墙才逃离，追捕令又加了一行。", "effects" = [{ "stats" = { "生命" = -25 }, "heat" = 25 }] }
+
 [[events]]
 id = "abyss-6-p3"
 title = "抢先开口"
@@ -3422,6 +3510,14 @@ risk = "满场人中有一道目光始终冷静地盯着你，而想看所有人
 lethal = false
 facts = [{ "tags" = ["播撒灾祸", "窃取"], "cluster" = "abyss-6-p3", "contexts" = ["深渊：6阶守则1违背", "深渊：6阶守则2违背"], "position" = "主导", "scale" = "个人", "intensity" = "复杂" }]
 
+[[events.choices]]
+text = "散场后在后巷截住主持人，重申报复条件"
+risk = "等到散场，材料箱可能已被转走。"
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 69 }
+facts = [{ "tags" = ["谋划", "威慑"], "cluster" = "abyss-6-p3", "position" = "主导", "scale" = "个人", "intensity" = "复杂", "contexts" = ["深渊：6阶守则2实践"] }]
+success = { "text" = "你等到散场，在后巷截住主持人与那只材料箱；你没有说出恶魔语，只把条件重说一遍，他便交出了箱子。", "effects" = [{ "heat" = 12 }] }
+failure = { "text" = "保镖提前清了后巷，主持人从另一扇门走了；你挨了两拳，材料箱仍在他手里。", "effects" = [{ "stats" = { "生命" = -18 }, "heat" = 15 }] }
+
 [[events]]
 id = "abyss-5-p1"
 title = "失守的虚荣"
@@ -3445,7 +3541,7 @@ facts = [{ "tags" = ["观察", "操纵心智"], "cluster" = "abyss-5-p1", "conte
 
 [[events.choices]]
 text = "让他的炫耀激起同行竞争，把秘密拆给多名买家"
-success = { "text" = "第一人的出价变成其他人的屈辱。你沿着彼此攀比的欲望推了一把，几份线索与报价陆续到手，几位买家则因此结下了怨恨。", "effects" = [{ "stats" = { "现金" = 600, "沉溺" = 5 }, "clues" = ["竞价的买家各自吐露了高阶材料的去向。"], "heat" = 18 }] }
+success = { "text" = "第一人的出价变成其他人的屈辱。你沿着彼此攀比的欲望推了一把，几份线索陆续到手，几位买家则因此结下了怨恨。", "effects" = [{ "stats" = { "沉溺" = 5 }, "clues" = ["竞价的买家各自吐露了高阶材料的去向。"], "heat" = 18 }] }
 failure = { "text" = "竞争变成了冲突，一名买家情绪崩溃，保镖封住出口。你付出伤势和赔款脱身，交易席成为非凡调查的现场。", "effects" = [{ "stats" = { "现金" = -240, "生命" = -28 }, "heat" = 30 }] }
 check = { "main" = "察觉", "sub" = "意志", "difficulty" = 70 }
 requires = { "abilities_any" = ["掌控欲望"] }
@@ -3455,15 +3551,23 @@ lethal = false
 facts = [{ "tags" = ["教唆", "操纵心智"], "cluster" = "abyss-5-p1", "contexts" = ["深渊：5阶守则2实践"], "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
 
 [[events.choices]]
-text = "直接用精神冲击逼他交出钱箱，省去察言观色"
-success = { "text" = "恶魔角燃起火光，商人在冲击下交出钱箱和线索。你得到更多，却用蛮横的精神暴力代替了辨认他真正的欲望。", "effects" = [{ "stats" = { "现金" = 720, "失控负荷" = 350, "沉溺" = 17 }, "clues" = ["商人交出了一份高序列配方抄本的流转线索。"], "heat" = 30 }] }
-failure = { "text" = "保镖趁你的弯角燃烧时击中你。商人昏迷，钱箱被带走，你既消耗了力量，又加深了对强取的依赖。", "effects" = [{ "stats" = { "生命" = -38, "失控负荷" = 300 }, "heat" = 35 }] }
+text = "直接用精神冲击逼他交出线索，省去察言观色"
+success = { "text" = "恶魔角燃起火光，商人在冲击下交出线索与随身的抄本。你得到更多，却用蛮横的精神暴力代替了辨认他真正的欲望。", "effects" = [{ "stats" = { "失控负荷" = 350, "沉溺" = 17 }, "clues" = ["商人交出了一份高序列配方抄本的流转线索。"], "heat" = 30 }] }
+failure = { "text" = "保镖趁你的弯角燃烧时击中你。商人昏迷，抄本被带走，你既消耗了力量，又加深了对强取的依赖。", "effects" = [{ "stats" = { "生命" = -38, "失控负荷" = 300 }, "heat" = 35 }] }
 check = { "main" = "意志", "sub" = "意志", "difficulty" = 56 }
 requires = { "abilities_any" = ["精神冲击"] }
 cost = { "spirituality" = 28 }
 risk = "沉默的保镖正盯着你的额角；懒得辨认商人真正想要什么的念头，让你隐约不安。"
 lethal = false
 facts = [{ "tags" = ["威慑", "操纵心智"], "cluster" = "abyss-5-p1", "contexts" = ["深渊：5阶守则1违背"], "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+
+[[events.choices]]
+text = "不施术，只顺着他的虚荣称赞他的眼光"
+risk = "不用力量催化，只能凭言辞读准他的欲望。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 73 }
+facts = [{ "tags" = ["观察", "操纵心智"], "cluster" = "abyss-5-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["深渊：5阶守则1实践"] }]
+success = { "text" = "你当众称赞他挑货的眼光，他越听越得意，主动交出了线索；保镖始终没看出这是一场引导。", "effects" = [{ "clues" = ["商人交出了一份高序列配方抄本的流转线索。"], "heat" = 6 }] }
+failure = { "text" = "你的恭维说得太满，保镖看出破绽，提醒商人别再开口；交换就此搁置。", "effects" = [{ "heat" = 8 }] }
 
 [[events]]
 id = "abyss-5-p2"
@@ -3508,6 +3612,14 @@ risk = "门外的助手已经察觉房内的动静，而你对他崩溃模样的
 lethal = false
 facts = [{ "tags" = ["操纵心智", "窃取"], "cluster" = "abyss-5-p2", "contexts" = ["深渊：5阶守则2违背"], "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
 
+[[events.choices]]
+text = "不燃烧弯角，只观察他的停顿再诱出恐惧"
+risk = "只凭观察撬开一名训练有素的审讯者，进展会很慢。"
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 75 }
+facts = [{ "tags" = ["观察", "操纵心智"], "cluster" = "abyss-5-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["深渊：5阶守则1实践"] }]
+success = { "text" = "你看准他每次提到助手时的停顿，便反复在那里发问；冷静裂开一道缝，他放过了你的交易对象。", "effects" = [{ "heat" = 10 }] }
+failure = { "text" = "他察觉你在牵着他的话走，猛地起身示意门外；你被助手按在墙上，审讯延长到天亮。", "effects" = [{ "stats" = { "生命" = -15 }, "heat" = 18 }] }
+
 [[events]]
 id = "abyss-5-p3"
 title = "黑液中的渴求"
@@ -3550,6 +3662,14 @@ cost = { "spirituality" = 20 }
 risk = "整场人的占有欲像潮水一样诱人；你隐约感到再多吞一口，就分不清哪份渴望是自己的。"
 lethal = false
 facts = [{ "tags" = ["窃取", "操纵心智"], "cluster" = "abyss-5-p3", "contexts" = ["深渊：5阶守则1违背", "深渊：5阶守则2违背"], "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+
+[[events.choices]]
+text = "混进人群，拿竞争者的出价激他吐出线索"
+risk = "不化身黑液，就得在他认出你之前开口。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 77 }
+facts = [{ "tags" = ["教唆", "操纵心智"], "cluster" = "abyss-5-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["深渊：5阶守则2实践"] }]
+success = { "text" = "你凑到他身边说起另一位买家的出价，他越听越急，拉你到角落报出了材料线索。", "effects" = [{ "clues" = ["经纪人吐露的材料线索"], "heat" = 8 }] }
+failure = { "text" = "他认出了你的脸，大声叫来护卫；你被人群推挤着退到门外，线索没能到手。", "effects" = [{ "stats" = { "生命" = -12 }, "heat" = 15 }] }
 
 [[events]]
 id = "abyss-4-p1"
@@ -3594,6 +3714,14 @@ risk = "商人颈间挂着一枚教会护符；想省下所有兑现成本的念
 lethal = false
 facts = [{ "tags" = ["操纵心智", "窃取"], "cluster" = "abyss-4-p1", "contexts" = ["深渊：4阶守则1违背"], "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
 
+[[events.choices]]
+text = "亲自出面与债主周旋，再诱商人立约"
+risk = "不付清偿成本，只能亲自去压服债主。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 83 }
+facts = [{ "tags" = ["教唆", "立约"], "cluster" = "abyss-4-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["深渊：4阶守则1实践"] }]
+success = { "text" = "你带着商人的账本去见债主，一夜间谈下延期；回来时商人已备好纸笔，亲手写下以灵魂相付的约定。", "effects" = [{ "stats" = { "沉溺" = 3, "疲劳" = 8 }, "heat" = 10 }] }
+failure = { "text" = "债主不肯让步，商人在等待中跑去教堂求救；你只得撤走，约定没能成立。", "effects" = [{ "heat" = 18 }] }
+
 [[events]]
 id = "abyss-4-p2"
 title = "粗心的守卫"
@@ -3637,6 +3765,14 @@ risk = "仓库深处有一股压得极低的灵性，像有人在等火起；你
 lethal = false
 facts = [{ "tags" = ["播撒灾祸", "窃取"], "cluster" = "abyss-4-p2", "contexts" = ["深渊：4阶守则2违背"], "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
 
+[[events.choices]]
+text = "伪造换班命令，诱守卫离开岗位"
+risk = "伪造的命令一经核对便会露馅，圣者就在附近。"
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 86 }
+facts = [{ "tags" = ["布置陷阱", "操纵心智"], "cluster" = "abyss-4-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["深渊：4阶守则2实践"] }]
+success = { "text" = "守卫拿着命令离岗，嘴里还嘀咕上司反复无常；你取走记录，圣者的感知只扫过一片空房。", "effects" = [{ "heat" = 18 }] }
+failure = { "text" = "守卫拿着命令去核对，圣者跟了出来；你丢下记录从排水口逃走，手臂被灼伤。", "effects" = [{ "stats" = { "生命" = -25 }, "heat" = 25 }] }
+
 [[events]]
 id = "abyss-4-p3"
 title = "远处的投影"
@@ -3671,7 +3807,7 @@ facts = [{ "tags" = ["布置陷阱", "操纵心智"], "cluster" = "abyss-4-p3", 
 
 [[events.choices]]
 text = "让投影骗走全部押物后撕毁许诺，本体全力逃离"
-success = { "text" = "你骗走买家的押物并保住了本体，把求救的买家留给追索者。一次轻易的违约让身与心的交锋都退化成收钱即逃的习惯。", "effects" = [{ "stats" = { "现金" = 800, "失控负荷" = 550, "沉溺" = 25 }, "add_items" = { "aux-abyss-3-1" = 1 }, "heat" = 35, "faction_trust" = { "faction-blood-sanctify" = -12 } }] }
+success = { "text" = "你骗走买家的押物并保住了本体，把求救的买家留给追索者。一次轻易的违约让身与心的交锋都退化成得手即逃的习惯。", "effects" = [{ "stats" = { "失控负荷" = 550, "沉溺" = 25 }, "add_items" = { "aux-abyss-3-1" = 1 }, "heat" = 35, "faction_trust" = { "faction-blood-sanctify" = -12 } }] }
 failure = { "text" = "投影被识破时留下了联系，本体退路也被封死。你在高位反击中重伤，买家的指控随后传遍交易圈。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 420 }, "heat" = 50 }] }
 check = { "main" = "身手", "sub" = "意志", "difficulty" = 70 }
 requires = { "abilities_any" = ["魔鬼法术"] }
@@ -3679,6 +3815,14 @@ cost = { "spirituality" = 22 }
 risk = "买家的随从在默记投影的每一句话；撕毁许诺的念头让你感到身与心的联系变得松散。"
 lethal = false
 facts = [{ "tags" = ["欺骗", "违约"], "cluster" = "abyss-4-p3", "contexts" = ["深渊：4阶守则1违背", "深渊：4阶守则2违背"], "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+
+[[events.choices]]
+text = "撤回投影，换了装束亲自赴约诱其立约"
+risk = "本体亲自赴约，便把自己直接暴露在警戒之下。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 89 }
+facts = [{ "tags" = ["教唆", "立约"], "cluster" = "abyss-4-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["深渊：4阶守则1实践"] }]
+success = { "text" = "你撤回投影，换了装束亲自赶去；当面谈下的退路比投影的许诺更可信，买家在你面前签了约。", "effects" = [{ "stats" = { "沉溺" = 3 }, "heat" = 20 }] }
+failure = { "text" = "你赶到时买家已经起疑，警戒者也循着行踪围来；交易作废，你从屋顶逃离。", "effects" = [{ "stats" = { "生命" = -30 }, "heat" = 35 }] }
 
 [[events]]
 id = "abyss-3-p1"
@@ -3723,6 +3867,14 @@ risk = "据点里有一股远比调查者沉重的灵性在静静等待；想把
 lethal = false
 facts = [{ "tags" = ["播撒灾祸", "操纵心智"], "cluster" = "abyss-3-p1", "contexts" = ["深渊：3阶守则1违背"], "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
 
+[[events.choices]]
+text = "不用呓语，亲笔写信点明他家人的住址"
+risk = "亲笔书信会留下实在的痕迹。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 91 }
+facts = [{ "tags" = ["操纵心智", "威慑"], "cluster" = "abyss-3-p1", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["深渊：3阶守则1实践"] }]
+success = { "text" = "一封没有署名的信放上他的书桌，只写了他家人的住址与那页记录；第二天，调查暂停了。", "effects" = [{ "heat" = 25 }] }
+failure = { "text" = "圣者拆开了那封信，顺着笔迹追查；调查没有停，你的又一处据点被盯上。", "effects" = [{ "heat" = 35 }] }
+
 [[events]]
 id = "abyss-3-p2"
 title = "危险的发声者"
@@ -3757,7 +3909,7 @@ facts = [{ "tags" = ["回应愿望", "教唆"], "cluster" = "abyss-3-p2", "conte
 
 [[events.choices]]
 text = "接纳口信中的许诺，借对方污染获得眼前交易的控制权"
-success = { "text" = "对方暂退一步，你抢得据点的交易控制权。你的回声里却开始夹带他的口吻，隐秘的发声者正在把位置让给别人。", "effects" = [{ "stats" = { "现金" = 1200, "失控负荷" = 700, "沉溺" = 22 }, "clues" = ["据点的交易账目揭示了几位半神买家的身份。"], "pollution" = { "高序列口信污染" = 20 }, "heat" = 35 }] }
+success = { "text" = "对方暂退一步，你抢得据点的交易控制权。你的回声里却开始夹带他的口吻，隐秘的发声者正在把位置让给别人。", "effects" = [{ "stats" = { "失控负荷" = 700, "沉溺" = 22 }, "clues" = ["据点的交易账目揭示了几位半神买家的身份。"], "pollution" = { "高序列口信污染" = 20 }, "heat" = 35 }] }
 failure = { "text" = "口信中的力量接管了回响，敌人由此侵入你的不完整神话形态。声音还在继续，发出声音的你已经被毁灭。", "effects" = [{ "stats" = {  }, "death" = "敌方沿接受的污染联系侵入神话形态，摧毁了本体。" }] }
 check = { "main" = "意志", "sub" = "意志", "difficulty" = 83 }
 requires = { "abilities_any" = ["污染呓语"] }
@@ -3765,6 +3917,14 @@ cost = { "spirituality" = 20 }
 risk = "口信中的许诺裹着远在你之上的力量；一旦接纳，它可能直接夺走你的声音乃至性命。"
 lethal = true
 facts = [{ "tags" = ["立约", "窥秘"], "cluster" = "abyss-3-p2", "contexts" = ["深渊：3阶守则2违背"], "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+
+[[events.choices]]
+text = "沉默不答，托人把口信连同警告原样退回"
+risk = "不开口便不受污染，据点却可能因此失守。"
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 95 }
+facts = [{ "tags" = ["操纵心智", "威慑"], "cluster" = "abyss-3-p2", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["深渊：3阶守则1实践"] }]
+success = { "text" = "你一句话没说，只让传话者带回原信与一句警告；对方迟迟等不到回声，先撤走了据点里的人手。", "effects" = [{ "heat" = 25 }] }
+failure = { "text" = "传话者半路被截，退回的口信落进对方手里；他把你的沉默当作软弱，据点被夺走。", "effects" = [{ "stats" = { "生命" = -20 }, "heat" = 30 }] }
 
 [[events]]
 id = "abyss-3-p3"
@@ -3777,9 +3937,9 @@ cooldown_days = 7
 condition = { "pathways" = ["abyss"], "sequence_at_most" = 3 }
 
 [[events.choices]]
-text = "以呓语驱散追兵，再令求助者按你的安排交付报酬"
-success = { "text" = "回应在追兵耳边响起，惊惧与精神重创打散了追捕。走私者交出私藏的货单，此后每次求助都记得那句令他们发抖的声音。", "effects" = [{ "stats" = { "现金" = 600 }, "clues" = ["走私者的货单记下了几条运送非凡材料的暗线。"], "heat" = 35 }] }
-failure = { "text" = "追兵中的圣者从回应判断出你的存在，反制沿祈祷联系袭来。走私者溃散，你付出了灵性和伤势，却没有收到报酬。", "effects" = [{ "stats" = { "生命" = -43, "灵性" = -25 }, "heat" = 50 }] }
+text = "以呓语驱散追兵，再令求助者交出私藏货单"
+success = { "text" = "回应在追兵耳边响起，惊惧与精神重创打散了追捕。走私者交出私藏的货单，此后每次求助都记得那句令他们发抖的声音。", "effects" = [{ "stats" = {}, "clues" = ["走私者的货单记下了几条运送非凡材料的暗线。"], "heat" = 35 }] }
+failure = { "text" = "追兵中的圣者从回应判断出你的存在，反制沿祈祷联系袭来。走私者溃散，你付出了灵性和伤势，却没有拿到货单。", "effects" = [{ "stats" = { "生命" = -43, "灵性" = -25 }, "heat" = 50 }] }
 check = { "main" = "意志", "sub" = "意志", "difficulty" = 86 }
 requires = { "abilities_any" = ["回应祈祷"] }
 cost = { "spirituality" = 32 }
@@ -3800,7 +3960,7 @@ facts = [{ "tags" = ["回应愿望", "指挥"], "cluster" = "abyss-3-p3", "conte
 
 [[events.choices]]
 text = "接受亲人献祭的提议，让狂热供奉替你决定回应"
-success = { "text" = "他们奉上更多钱款，并以惨叫表达忠诚。积蓄与祭品一并到手，你却顺着最狂热的愿望发声，开始享受被供奉本身。", "effects" = [{ "stats" = { "现金" = 1200, "失控负荷" = 700, "沉溺" = 28, "人性" = -10 }, "anchor_people" = 20, "heat" = 65, "pollution" = { "狂热祈祷" = 10 } }] }
+success = { "text" = "他们奉上更多积蓄，并以惨叫表达忠诚。祭品与供奉一并到手，你却顺着最狂热的愿望发声，开始享受被供奉本身。", "effects" = [{ "stats" = { "现金" = 300, "失控负荷" = 700, "沉溺" = 28, "人性" = -10 }, "anchor_people" = 20, "heat" = 65, "pollution" = { "狂热祈祷" = 10 } }] }
 failure = { "text" = "献祭引来教会干预，未经选择的愿望与怨恨同时灌入。你在混乱回声中重伤，祈祷者的疯狂也留在你的心里。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 650 }, "pollution" = { "狂热祈祷" = 20 }, "heat" = 60 }] }
 check = { "main" = "意志", "sub" = "意志", "difficulty" = 76 }
 requires = { "abilities_any" = ["回应祈祷"] }
@@ -3808,6 +3968,14 @@ cost = { "spirituality" = 24 }
 risk = "他们提起亲人时眼神狂热得发烫；那股被供奉的甜意，正让你的回应偏离自己的意图。"
 lethal = false
 facts = [{ "tags" = ["献祭", "教唆"], "cluster" = "abyss-3-p3", "contexts" = ["深渊：3阶守则1违背", "深渊：3阶守则2违背"], "position" = "主导", "scale" = "小群体", "intensity" = "复杂" }]
+
+[[events.choices]]
+text = "托信使送去路线，指挥他们分批突围"
+risk = "不以声音回应，消息要靠人送，途中随时可能被截。"
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 93 }
+facts = [{ "tags" = ["回应愿望", "指挥"], "cluster" = "abyss-3-p3", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["深渊：3阶守则2实践"] }]
+success = { "text" = "信使趁夜把路线和分组送到，走私者照你的次序分三批出城；他们没有奉上积蓄，只记住了是谁指的路。", "effects" = [{ "heat" = 25 }] }
+failure = { "text" = "信使在封锁口被盘查，路线落进教会手里；走私者走进埋伏，你的名字也被供出。", "effects" = [{ "heat" = 40 }] }
 
 [[events]]
 id = "abyss-2-p1"
@@ -3843,7 +4011,7 @@ facts = [{ "tags" = ["威慑", "征服"], "cluster" = "abyss-2-p1", "contexts" =
 
 [[events.choices]]
 text = "任宿主的复仇欲带领复生，借其执念抢走战利品"
-success = { "text" = "你燃尽宿主归来，凭借他的记忆夺走他藏下的战利品。复仇欲却比你的原定目的更响，重生的每一步都在顺从另一个人的怨恨。", "effects" = [{ "stats" = { "现金" = 2400, "失控负荷" = 850, "沉溺" = 30 }, "clues" = ["宿主的记忆指出了追猎者一处战利品存放点。"], "pollution" = { "宿主欲望" = 16 }, "heat" = 55 }] }
+success = { "text" = "你燃尽宿主归来，凭借他的记忆夺走他藏下的战利品。复仇欲却比你的原定目的更响，重生的每一步都在顺从另一个人的怨恨。", "effects" = [{ "stats" = { "失控负荷" = 850, "沉溺" = 30 }, "clues" = ["宿主的记忆指出了追猎者一处战利品存放点。"], "pollution" = { "宿主欲望" = 16 }, "heat" = 55 }] }
 failure = { "text" = "宿主的复仇把你引向追猎者的净化核心，刚凝成的身躯再度被击散。你仅靠远处残血逃脱，归来时满脑子都是他的执念。", "effects" = [{ "stats" = { "生命" = -62, "失控负荷" = 750 }, "pollution" = { "宿主欲望" = 22 }, "heat" = 60 }] }
 check = { "main" = "意志", "sub" = "意志", "difficulty" = 84 }
 requires = { "abilities_any" = ["恶意化身"] }
@@ -3851,6 +4019,14 @@ cost = { "spirituality" = 30 }
 risk = "宿主的复仇欲在种子里翻滚，像一根反过来勒住你的缰绳，把你的意图往他的怨恨那边拽。"
 lethal = false
 facts = [{ "tags" = ["操纵心智", "窃取"], "cluster" = "abyss-2-p1", "contexts" = ["深渊：2阶守则1违背"], "position" = "主导", "scale" = "地区", "intensity" = "突破" }]
+
+[[events.choices]]
+text = "现身于圣者营前，命他带着种子撤离"
+risk = "亲身现形，追猎者也会看见你的所在。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 101 }
+facts = [{ "tags" = ["威慑", "指挥"], "cluster" = "abyss-2-p1", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["深渊：2阶守则2实践"] }]
+success = { "text" = "你直接站到圣者面前，只说了一句撤离；他认出你是谁，带着心中的种子退出了净化范围。", "effects" = [{ "heat" = 45 }] }
+failure = { "text" = "圣者把你的现身报给追猎者，净化转向了你；你舍下半具身体才逃开。", "effects" = [{ "stats" = { "生命" = -45 }, "heat" = 55 }] }
 
 [[events]]
 id = "abyss-2-p2"
@@ -3886,7 +4062,7 @@ facts = [{ "tags" = ["威慑", "指挥"], "cluster" = "abyss-2-p2", "contexts" =
 
 [[events.choices]]
 text = "以吞噬眼前血液的快感代替原定退路，抢先追杀溃兵"
-success = { "text" = "你重组后扑向溃兵，掠得他们的鲜血与片刻痛快。原先的领地被抛在身后，嗜血开始代替君主下令。", "effects" = [{ "stats" = { "现金" = 3000, "生命" = 10, "失控负荷" = 900, "沉溺" = 35 }, "heat" = 60 }] }
+success = { "text" = "你重组后扑向溃兵，掠得他们的鲜血与片刻痛快。原先的领地被抛在身后，嗜血开始代替君主下令。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = 900, "沉溺" = 35 }, "heat" = 60 }] }
 failure = { "text" = "你追入净化火力交汇处，新生身体再次碎裂。幸存残血带回的只有疼痛与饥渴，臣属则已经瓜分藏身处。", "effects" = [{ "stats" = { "生命" = -65, "失控负荷" = 850 }, "heat" = 65 }] }
 check = { "main" = "体魄", "sub" = "意志", "difficulty" = 85 }
 requires = { "abilities_any" = ["鲜血主宰"] }
@@ -3894,6 +4070,14 @@ cost = { "spirituality" = 35 }
 risk = "溃兵的血气扑面而来，饥渴压过了退路的盘算；远处净化火力的光线正交织成网。"
 lethal = false
 facts = [{ "tags" = ["狩猎", "窃取"], "cluster" = "abyss-2-p2", "contexts" = ["深渊：2阶守则2违背"], "position" = "主导", "scale" = "地区", "intensity" = "突破" }]
+
+[[events.choices]]
+text = "忍受焚烧，让残血顺着石缝慢慢渗走"
+risk = "不主动掌控鲜血，只能等它自己渗出火线。"
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 102 }
+facts = [{ "tags" = ["谋划", "承受痛苦"], "cluster" = "abyss-2-p2", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["深渊：2阶守则1实践"] }]
+success = { "text" = "你任火焰燎去血滴的外层，让剩下一线顺石缝渗进泥土；三天后你在地下重组，臣属早已散去。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = 200 }, "heat" = 40 }] }
+failure = { "text" = "火焰比渗流更快，你只保住极少的一点血；重组拖了七天，身体残缺了一半。", "effects" = [{ "stats" = { "生命" = -45 }, "heat" = 45 }] }
 
 [[events]]
 id = "abyss-2-p3"
@@ -3918,7 +4102,7 @@ facts = [{ "tags" = ["操纵心智", "谋划"], "cluster" = "abyss-2-p3", "conte
 
 [[events.choices]]
 text = "用本能恐惧令全体屈服，重排守卫与臣属的职责"
-success = { "text" = "众人思绪空白的瞬间，你宣布了新的指挥次序。首领交出据点储备与名册，臣属开始按你的命令封闭据点，恐惧有了具体的统治后果。", "effects" = [{ "stats" = { "现金" = 1200 }, "clues" = ["首领的名册列出了据点全部臣属与联络人。"], "heat" = 45 }] }
+success = { "text" = "众人思绪空白的瞬间，你宣布了新的指挥次序。首领交出据点储备与名册，臣属开始按你的命令封闭据点，恐惧有了具体的统治后果。", "effects" = [{ "stats" = {}, "clues" = ["首领的名册列出了据点全部臣属与联络人。"], "heat" = 45 }] }
 failure = { "text" = "被催化的首领先杀了负责联络的同伴，随后整队哗变。你保住身体却失去据点，另一位天使已经知道这里的变故。", "effects" = [{ "stats" = { "生命" = -50, "现金" = -1200 }, "heat" = 60 }] }
 check = { "main" = "交涉", "sub" = "意志", "difficulty" = 100 }
 requires = { "abilities_any" = ["恶意催化与本能恐惧"] }
@@ -3929,7 +4113,7 @@ facts = [{ "tags" = ["威慑", "指挥"], "cluster" = "abyss-2-p3", "contexts" =
 
 [[events.choices]]
 text = "准许他们尽情互相劫掠，用献来的财物换取放纵"
-success = { "text" = "臣属以残杀换取赦免，掠来的财物很快堆到你脚边。种子遍布混乱的人心，领地却开始由最强的欲望决定一切。", "effects" = [{ "stats" = { "现金" = 3600, "失控负荷" = 900, "沉溺" = 35 }, "heat" = 65 }] }
+success = { "text" = "臣属以残杀换取赦免，掠来的财物很快堆到你脚边。种子遍布混乱的人心，领地却开始由最强的欲望决定一切。", "effects" = [{ "stats" = { "失控负荷" = 900, "沉溺" = 35 }, "heat" = 65 }] }
 failure = { "text" = "争抢烧毁了据点，敌方天使乘隙攻击。你重伤撤离，互相敌视的臣属已不再听令，种子也暴露在净化之下。", "effects" = [{ "stats" = { "生命" = -62, "失控负荷" = 750 }, "heat" = 70 }] }
 check = { "main" = "意志", "sub" = "意志", "difficulty" = 86 }
 requires = { "abilities_any" = ["恶意催化与本能恐惧"] }
@@ -3937,6 +4121,14 @@ cost = { "spirituality" = 32 }
 risk = "臣属眼中的贪婪亮得刺眼，想看他们互相撕咬的念头让领地秩序显得无关紧要；另一位天使的注视也没有离开。"
 lethal = false
 facts = [{ "tags" = ["教唆", "破坏秩序"], "cluster" = "abyss-2-p3", "contexts" = ["深渊：2阶守则1违背", "深渊：2阶守则2违背"], "position" = "主导", "scale" = "地区", "intensity" = "突破" }]
+
+[[events.choices]]
+text = "孤身走进据点，当众点名每一个叛徒"
+risk = "不借恐惧之力，只凭身份压住一群叛徒。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 103 }
+facts = [{ "tags" = ["威慑", "指挥"], "cluster" = "abyss-2-p3", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["深渊：2阶守则2实践"] }]
+success = { "text" = "你站在火边逐一念出叛徒的名字与收下的价码；首领先跪了下去，名册被双手奉上。", "effects" = [{ "clues" = ["首领的名册列出了据点全部臣属与联络人。"], "heat" = 40 }] }
+failure = { "text" = "你念到第三个名字时，有人开了枪；你带着弹孔离开，据点在骚乱中易手。", "effects" = [{ "stats" = { "生命" = -40 }, "heat" = 55 }] }
 
 [[events]]
 id = "abyss-1-p1"
@@ -3972,7 +4164,7 @@ facts = [{ "tags" = ["征服", "谋划"], "cluster" = "abyss-1-p1", "contexts" =
 
 [[events.choices]]
 text = "把召来的污秽全部放出去，趁它们自行吞噬城区搜掠"
-success = { "text" = "失去命令约束的污秽四散，你趁乱搜走城区的秘藏。敌人被拖住，自己的据点也受污染，君王的位置正在让给扩散本能。", "effects" = [{ "stats" = { "现金" = 4800, "失控负荷" = 1000, "沉溺" = 35 }, "clues" = ["城区秘藏里有一份圣物库的守卫轮值。"], "heat" = 80, "region_state" = { "污染" = 25, "秩序" = -20 } }] }
+success = { "text" = "失去命令约束的污秽四散，你趁乱搜走城区的秘藏。敌人被拖住，自己的据点也受污染，君王的位置正在让给扩散本能。", "effects" = [{ "stats" = { "失控负荷" = 1000, "沉溺" = 35 }, "clues" = ["城区秘藏里有一份圣物库的守卫轮值。"], "heat" = 80, "region_state" = { "污染" = 25, "秩序" = -20 } }] }
 failure = { "text" = "净化从外围合拢，失去协调的污秽被逐一清除。你被天使围击，带着沉重反噬才逃出城区。", "effects" = [{ "stats" = { "生命" = -68, "失控负荷" = 850 }, "heat" = 85 }] }
 check = { "main" = "意志", "sub" = "意志", "difficulty" = 91 }
 requires = { "abilities_any" = ["污秽之王"] }
@@ -3980,6 +4172,14 @@ cost = { "spirituality" = 42 }
 risk = "污秽在你掌下躁动，只要松开命令便会四散；放手的轻松里有一种君王不该有的懈怠。"
 lethal = false
 facts = [{ "tags" = ["播撒灾祸", "窃取"], "cluster" = "abyss-1-p1", "contexts" = ["深渊：1阶守则1违背"], "position" = "主导", "scale" = "地区", "intensity" = "突破" }]
+
+[[events.choices]]
+text = "不召污秽，守在库外等修复者力竭"
+risk = "长久守候，本体也会长久暴露。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 111 }
+facts = [{ "tags" = ["征服", "谋划"], "cluster" = "abyss-1-p1", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["深渊：1阶守则2实践"] }]
+success = { "text" = "你在库外守了七天，每当外壁修好便腐蚀一层；第八天修复者先停下了，你走进封印取走证据。", "effects" = [{ "clues" = ["取回圣物库内的交易证据。"], "heat" = 55 }] }
+failure = { "text" = "守候的七天里对方找到了你的本体所在，攻击落下时你只得撤离；封印仍在。", "effects" = [{ "stats" = { "生命" = -45 }, "heat" = 60 }] }
 
 [[events]]
 id = "abyss-1-p2"
@@ -4015,7 +4215,7 @@ facts = [{ "tags" = ["征服", "谋划"], "cluster" = "abyss-1-p2", "contexts" =
 
 [[events.choices]]
 text = "把全部力量压成一次爆发，抢走敌方储备后立即撤回"
-success = { "text" = "爆发撕开了防线，你抢到敌方的储备。敌方稍后重新封住区域，而你开始把瞬间的得手当作持续侵蚀的替代品。", "effects" = [{ "stats" = { "现金" = 6000, "失控负荷" = 1000, "沉溺" = 32 }, "heat" = 80 }] }
+success = { "text" = "爆发撕开了防线，你抢到敌方的储备。敌方稍后重新封住区域，而你开始把瞬间的得手当作持续侵蚀的替代品。", "effects" = [{ "stats" = { "失控负荷" = 1000, "沉溺" = 32 }, "heat" = 80 }] }
 failure = { "text" = "敌人承受爆发后趁你耗竭反击，夺回储备并毁掉藏身处。你带着伤势撤走，污秽仍在失去命令的街道上扩散。", "effects" = [{ "stats" = { "生命" = -70, "失控负荷" = 800 }, "heat" = 85 }] }
 check = { "main" = "体魄", "sub" = "意志", "difficulty" = 94 }
 requires = { "abilities_any" = ["深渊之火"] }
@@ -4023,6 +4223,14 @@ cost = { "spirituality" = 48 }
 risk = "一口气压出全部力量的冲动诱人而短促；你隐约察觉，爆发之后的空隙正是敌人在等的。"
 lethal = false
 facts = [{ "tags" = ["窃取", "播撒灾祸"], "cluster" = "abyss-1-p2", "contexts" = ["深渊：1阶守则2违背"], "position" = "主导", "scale" = "地区", "intensity" = "突破" }]
+
+[[events.choices]]
+text = "收敛形态，只以命令分派汇聚的不洁"
+risk = "收起形态便少了威压，命令可能传达不及。"
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 113 }
+facts = [{ "tags" = ["指挥", "征服"], "cluster" = "abyss-1-p2", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["深渊：1阶守则1实践"] }]
+success = { "text" = "你收起会污染旁人的形态，只用声音分派各路不洁；敌方天使被围在空巷，求庇护的人没有再受侵染。", "effects" = [{ "heat" = 60 }] }
+failure = { "text" = "收敛形态让命令传得太慢，敌方从缺口突围；不洁四散，污染仍沾上了求庇护的人。", "effects" = [{ "stats" = { "生命" = -40 }, "heat" = 65, "region_state" = { "污染" = 8 } }] }
 
 [[events]]
 id = "abyss-1-p3"
@@ -4058,7 +4266,7 @@ facts = [{ "tags" = ["征服", "谋划"], "cluster" = "abyss-1-p3", "contexts" =
 
 [[events.choices]]
 text = "任深渊之火沿人群蔓延，趁天使救援时抢走储备"
-success = { "text" = "敌方分出力量救援，你夺走其储备并脱身。肆意蔓延的火焰取代了你的命令，得手的轻松带来更深沉溺。", "effects" = [{ "stats" = { "现金" = 7200, "失控负荷" = 1200, "沉溺" = 40, "人性" = -15 }, "heat" = 95, "region_state" = { "污染" = 35, "秩序" = -30 } }] }
+success = { "text" = "敌方分出力量救援，你夺走其储备并脱身。肆意蔓延的火焰取代了你的命令，得手的轻松带来更深沉溺。", "effects" = [{ "stats" = { "失控负荷" = 1200, "沉溺" = 40, "人性" = -15 }, "heat" = 95, "region_state" = { "污染" = 35, "秩序" = -30 } }] }
 failure = { "text" = "天使没有落入你预想的救援节奏，反击封住所有归来之处。你被自己的失序火势隔断退路，最终与领地一同毁灭。", "effects" = [{ "stats" = {  }, "death" = "失序的深渊之火隔断退路，敌方天使清除了全部复生依托。" }] }
 check = { "main" = "意志", "sub" = "意志", "difficulty" = 100 }
 requires = { "abilities_any" = ["深渊之火"] }
@@ -4066,6 +4274,14 @@ cost = { "spirituality" = 50 }
 risk = "天使的目光没有转向呼救的人群，始终钉在你身上；放火吞人的快意正冲散你的命令，这一步若失算，你恐怕会与领地一同毁灭。"
 lethal = true
 facts = [{ "tags" = ["播撒灾祸", "窃取"], "cluster" = "abyss-1-p3", "contexts" = ["深渊：1阶守则1违背", "深渊：1阶守则2违背"], "position" = "主导", "scale" = "地区", "intensity" = "突破" }]
+
+[[events.choices]]
+text = "熄灭火焰，率臣属沿边境逐段推进"
+risk = "不用深渊之火，推进要以天计算。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 117 }
+facts = [{ "tags" = ["征服", "谋划"], "cluster" = "abyss-1-p3", "position" = "主导", "scale" = "地区", "intensity" = "突破", "contexts" = ["深渊：1阶守则2实践"] }]
+success = { "text" = "你按住手中的火，只让臣属逐段推进；追猎队守了十天，终因补给断绝撤退，领地保住了。", "effects" = [{ "heat" = 60 }] }
+failure = { "text" = "推进太慢，对方的反击先到；你失去两处据点，才把追猎队挡在核心领地之外。", "effects" = [{ "stats" = { "生命" = -45 }, "heat" = 70 }] }
 
 [[events]]
 id = "abyss-9-use-1"
@@ -11477,6 +11693,14 @@ success = { "text" = "研究册已经到手，你仍压着对方的手腕等下�
 failure = { "text" = "你沉迷于医师的恐惧，没听见追查者推门。非凡攻击击中后背，手里的研究册散入血水。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 125 }, "heat" = 11 }] }
 cost = { "spirituality" = 0 }
 
+[[events.choices]]
+text = "先用撬棍救出助手，再逼医师交出记录"
+risk = "徒手撬开重器很慢，追查毒物的人随时会到。"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 53 }
+facts = [{ "tags" = ["救援", "威慑"], "cluster" = "abyss-8-p4", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["深渊：8阶守则2实践"] }]
+success = { "text" = "你用撬棍一点点抬起重器，把助手拖出血泊，再回头盯住医师；他没敢再讲条件，交出了解毒记录。", "effects" = [{ "stats" = { "疲劳" = 6 }, "clues" = ["医师交出的解毒记录"], "heat" = 6 }] }
+failure = { "text" = "撬棍滑脱，重器又压回助手腿上；追毒的非凡者已到门外，你只抢到半页记录。", "effects" = [{ "stats" = { "生命" = -10 }, "heat" = 14 }] }
+
 # 依据：作者能力帖折翼天使的冷血与非人化；本阶守则依名称深意推导。照相馆交换为匿名玩法情境。
 [[events]]
 id = "abyss-8-p5"
@@ -11514,6 +11738,14 @@ check = { "main" = "体魄", "sub" = "意志", "difficulty" = 41 }
 success = { "text" = "同行伏在碎玻璃里，你取走全部档案，还反复逼其称赞你的力量。身体越轻松，判断便离最初的交换越远。", "effects" = [{ "clues" = ["抢来的档案列有其他仪式抄本的持有者。"] }, { "stats" = { "失控负荷" = 215, "沉溺" = 10, "人性" = -2 }, "heat" = 14 }], "facts" = [{ "tags" = ["威慑", "窃取"], "cluster" = "abyss-8-p5", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["深渊：8阶守则1违背", "深渊：8阶守则2违背"] }] }
 failure = { "text" = "你掀翻相机时露出侧身，观察者的非凡武器击穿肩头。档案被带走，馆外留下了失控般的破坏痕迹。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 125 }, "heat" = 11 }] }
 cost = { "spirituality" = 0 }
+
+[[events.choices]]
+text = "按住镜头，以退出交换相逼重谈条款"
+risk = "以退出相逼，对方也可能就此收起抄页。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 52 }
+facts = [{ "tags" = ["威慑", "协商"], "cluster" = "abyss-8-p5", "position" = "主导", "scale" = "个人", "intensity" = "一般", "contexts" = ["深渊：8阶守则1实践"] }]
+success = { "text" = "你把手掌压在镜头上，说今天要么改条款，要么谁也拿不到东西；同行沉默片刻，划去了底片那一行。", "effects" = [{ "clues" = ["照相馆交换得来的恶魔仪式抄页"], "heat" = 5 }] }
+failure = { "text" = "观察者先拔了枪，你只得退到门口；同行收起抄页，冷笑着说下次再谈。", "effects" = [{ "stats" = { "生命" = -10 }, "heat" = 12 }] }
 
 # 依据：折翼天使的非人体魄及类恶魔法术中的迟缓见本序列 abilities；非人尺度的守则依名称深意推导。山口事件为玩法设计。
 [[events]]
@@ -11705,6 +11937,14 @@ success = { "text" = "毒焰越过席位，你从倒下的人手里搜走联络�
 failure = { "text" = "双方护卫从毒焰边缘合围，你被自己扬起的混乱遮住视线。带伤逃离时，最初的冒名者已经不见踪影。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 215 }, "heat" = 17 }] }
 cost = { "spirituality" = 18 }
 
+[[events.choices]]
+text = "坐上羊角椅，当众念出冒名者收过的每一笔"
+risk = "不显露恶魔形态，只凭事实压住满座的人。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 68 }
+facts = [{ "tags" = ["威慑", "表演"], "cluster" = "abyss-6-p4", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["深渊：6阶守则1实践"] }]
+success = { "text" = "你把冒名者收过的保护费一笔笔念出，连地址也没漏；对方的人先低了头，名单被推到你面前。", "effects" = [{ "stats" = { "沉溺" = 2 }, "heat" = 12 }] }
+failure = { "text" = "念到一半，对方首领拍桌大笑，护卫已围上来；你推翻桌子才脱身，椅背的羊角被砍断。", "effects" = [{ "stats" = { "生命" = -18 }, "heat" = 18 }] }
+
 # 依据：恶意感知须致命威胁、伤害意图与实际行动并存；污秽之语的缓慢范围按本序列 abilities。运河冲突为匿名情境。
 [[events]]
 id = "abyss-6-p5"
@@ -11742,6 +11982,14 @@ check = { "main" = "意志", "sub" = "意志", "difficulty" = 54 }
 success = { "text" = "毒烟逼退了船员，也逼得岸上行人逃散。你拿到更多通信记录，却让放火的兴奋取代了对扣押者的报复。", "effects" = [{ "clues" = ["搜来的通信箱保留了沿河秘密接头的地点。"] }, { "stats" = { "失控负荷" = 345, "沉溺" = 14, "人性" = -3 }, "heat" = 22 }], "facts" = [{ "tags" = ["播撒灾祸", "窃取"], "cluster" = "abyss-6-p5", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["深渊：6阶守则1违背", "深渊：6阶守则2违背"] }] }
 failure = { "text" = "巡航船上的非凡者从烟外反击，拖船也趁乱离开。你在河边负伤，手中只剩熏黑的空箱。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 215 }, "heat" = 17 }] }
 cost = { "spirituality" = 18 }
+
+[[events.choices]]
+text = "划小艇贴近拖船，追到枪手面前重申警告"
+risk = "小艇贴近时毫无遮掩，巡航船也正在赶来。"
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 68 }
+facts = [{ "tags" = ["追踪", "威慑"], "cluster" = "abyss-6-p5", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["深渊：6阶守则2实践"] }]
+success = { "text" = "你攀上船尾时枪手刚装好弹；你把刀压在他喉上重申了警告，信使被放下了船。", "effects" = [{ "heat" = 14 }] }
+failure = { "text" = "船尾有人放下钩索，小艇被撞翻；你游回岸边时，信使仍被绑在桅杆上。", "effects" = [{ "stats" = { "生命" = -20 }, "heat" = 16 }] }
 
 # 依据：恶魔张扬个人恶意、落实报复与嗜血风险采用作者能力帖；恶魔体魄按本序列条目。亲友冲突为匿名情境。
 [[events]]
@@ -11816,6 +12064,14 @@ check = { "main" = "意志", "sub" = "意志", "difficulty" = 62 }
 success = { "text" = "你放大被威胁者的恐惧，逼众人把琴谱堆到包厢前。省下辨认欲望的工夫让你满足，他们的渴求却没有再替你行事。", "effects" = [{ "clues" = ["夺取的谱页保留了多个秘密消息的传递暗号。"] }, { "stats" = { "失控负荷" = 410, "沉溺" = 16, "人性" = -3 }, "heat" = 26 }], "facts" = [{ "tags" = ["威慑", "操纵心智"], "cluster" = "abyss-5-p4", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["深渊：5阶守则1违背"] }] }
 failure = { "text" = "恐惧逼出非凡团员的拼死反击，黑暗包厢被击穿。你带伤撤离，脑中反复响起的是尚未听够的求饶。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 260 }, "heat" = 20 }] }
 cost = { "spirituality" = 20 }
+
+[[events.choices]]
+text = "排演后找替补谈话，顺着嫉恨引他偷谱"
+risk = "当面谈话会留下你的样貌，团员们彼此监视。"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 76 }
+facts = [{ "tags" = ["观察", "操纵心智"], "cluster" = "abyss-5-p4", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["深渊：5阶守则1实践"] }]
+success = { "text" = "你只提了几句首席的掌声，替补便攥紧了拳；散场后，他把藏着资料的琴谱塞进你的大衣。", "effects" = [{ "clues" = ["合唱团琴谱里的晋升资料"], "heat" = 8 }] }
+failure = { "text" = "替补的嫉恨冲着你来了，他当众揭发有人收买；几名非凡团员同时转头盯住你。", "effects" = [{ "stats" = { "生命" = -8 }, "heat" = 16 }] }
 
 # 依据：欲望使徒的欲望控制与欲望化身见作者能力帖；传播欲望的守则依名称深意推导。救济处及旧识均为匿名玩法对象。
 [[events]]
@@ -11897,6 +12153,14 @@ success = { "text" = "你把领队逼到只剩求生欲，再让他们冲向封�
 failure = { "text" = "被逼急的非凡领队先向你反扑，守卫随后合围。你受伤撤出驿站，仍想把每声拒绝都变成求饶。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 260 }, "heat" = 20 }] }
 cost = { "spirituality" = 20 }
 
+[[events.choices]]
+text = "坐在两名领队之间，顺着急切问出路线"
+risk = "不催化欲望，只能等他们自己急到失言。"
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 76 }
+facts = [{ "tags" = ["观察", "操纵心智"], "cluster" = "abyss-5-p6", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["深渊：5阶守则1实践"] }]
+success = { "text" = "你只在两人争得最急时插一句问话，急于夺回箱子的那人便说漏了路口；真的通行图就此分明。", "effects" = [{ "clues" = ["边境驿站的真实通行路线"], "heat" = 8 }] }
+failure = { "text" = "你插话太早，两名领队同时闭嘴看向你；封锁收紧，路线仍埋在争吵里。", "effects" = [{ "heat" = 12 }] }
+
 # 依据：魔鬼交易守则依名称深意推导；魔鬼法术可独立投影，心之魔鬼膨胀情绪见作者能力帖。沉船交涉为匿名圣者事件。
 [[events]]
 id = "abyss-4-p4"
@@ -11934,6 +12198,14 @@ check = { "main" = "意志", "sub" = "意志", "difficulty" = 71 }
 success = { "text" = "你以目光击碎抵抗，强取灵魂与资料。省去兑现退路的轻松令你满足，海上的幸存者却看清了这场掠夺。", "effects" = [{ "clues" = ["夺来的仪式资料保留了上一位持有者的批注。"] }, { "stats" = { "失控负荷" = 475, "沉溺" = 18, "人性" = -3 }, "heat" = 30 }], "facts" = [{ "tags" = ["操纵心智", "窃取"], "cluster" = "abyss-4-p4", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["深渊：4阶守则1违背"] }] }
 failure = { "text" = "圣者的精神抵抗拖住你的攻势，追击者趁机重创投影。你收回力量时胸口裂开，强取的欲望仍在催促。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 305 }, "heat" = 23 }] }
 cost = { "spirituality" = 30 }
+
+[[events.choices]]
+text = "涉水登船，当面谈下以灵魂换资料的约"
+risk = "本体登船，追来的神话形态也会看见你。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 86 }
+facts = [{ "tags" = ["教唆", "立约"], "cluster" = "abyss-4-p4", "position" = "主导", "scale" = "小群体", "intensity" = "复杂", "contexts" = ["深渊：4阶守则1实践"] }]
+success = { "text" = "你踩着没膝的海水进舱，替他托起资料箱谈条件；他看着上涨的水线，终于亲口答应了代价。", "effects" = [{ "stats" = { "沉溺" = 2 }, "heat" = 15 }] }
+failure = { "text" = "舱门被海水压紧，你托着箱子退回甲板；圣者在水里挣扎，宁死也没有开口。", "effects" = [{ "stats" = { "生命" = -25 }, "heat" = 18 }] }
 
 # 依据：魔鬼的交易与身心合一守则依名称深意推导；心智侵蚀和魔鬼法术采用作者能力帖。围城为匿名地区冲突。
 [[events]]
@@ -12043,6 +12315,14 @@ success = { "text" = "你在会场开口，污染使代表与随员接连倒下�
 failure = { "text" = "圣者防护挡住第一轮污染，随后反击直达你的身体。你带伤离开会场，失去指向的呓语仍从喉间溢出。", "effects" = [{ "stats" = { "生命" = -32, "失控负荷" = 350 }, "heat" = 26 }] }
 cost = { "spirituality" = 35 }
 
+[[events.choices]]
+text = "亲笔回应联络人的求援，指点其否决次序"
+risk = "书信要穿过圣者的防护，一旦被截便是实证。"
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 92 }
+facts = [{ "tags" = ["回应愿望", "指挥"], "cluster" = "abyss-3-p4", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["深渊：3阶守则2实践"] }]
+success = { "text" = "你把回信夹进联络人的茶点托盘，写明哪一条该先否决；谈判拖到深夜，敌方的提案一条也没通过。", "effects" = [{ "heat" = 20 }] }
+failure = { "text" = "托盘在门口被圣者截下，回信的笔迹落到防护者手中；你与联络人的关系就此暴露。", "effects" = [{ "heat" = 32 }] }
+
 # 依据：序列三回应一定范围内指向自身的祈祷，以及污染呓语，见本序列 sources；故人与城区事件为匿名设计。
 [[events]]
 id = "abyss-3-p5"
@@ -12121,6 +12401,14 @@ check = { "main" = "意志", "sub" = "意志", "difficulty" = 83 }
 success = { "text" = "你答应服从遗言中的命令，换取圣者尚存的秘密。陌生口吻随契约进入自己的回应，隐秘的发声者开始替死者说话。", "effects" = [{ "clues" = ["服从契约换来一页关于遗物持有者的秘密记录。"] }, { "stats" = { "失控负荷" = 540, "沉溺" = 20, "人性" = -4 }, "heat" = 34 }, { "pollution" = { "遗言污染" = 8 } }], "facts" = [{ "tags" = ["立约", "窥秘"], "cluster" = "abyss-3-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["深渊：3阶守则2违背"] }] }
 failure = { "text" = "契约所依附的污染涌过联系，你尚未读完秘密便被重创。每次试图开口，耳中都先响起死者的命令。", "effects" = [{ "stats" = { "生命" = -32, "失控负荷" = 350 }, "heat" = 26 }] }
 
+[[events.choices]]
+text = "分别回信三名继承人，挑起他们彼此提防"
+risk = "书信比回声慢，三人随时可能互相对照。"
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 92 }
+facts = [{ "tags" = ["回应愿望", "教唆"], "cluster" = "abyss-3-p6", "position" = "主导", "scale" = "地区", "intensity" = "复杂", "contexts" = ["深渊：3阶守则2实践"] }]
+success = { "text" = "三封回信各补一句对方隐去的遗言，继承人彼此生疑，各自派人去截转运车；遗物在边境被拦下。", "effects" = [{ "heat" = 22 }] }
+failure = { "text" = "三人凑在一起对照了回信，看出有人在挑拨；他们联手断开了与你的联系。", "effects" = [{ "heat" = 30 }] }
+
 # 依据：鲜血大公凭尚存自身血液复生、以恶意与恐惧支配目标见作者能力帖；统治和延续守则依名称深意推导。继任席为匿名天使情境。
 [[events]]
 id = "abyss-2-p4"
@@ -12156,6 +12444,14 @@ text = "准许争位者彼此劫掠，以贡品决定继任"
 check = { "main" = "交涉", "sub" = "意志", "difficulty" = 87 }
 success = { "text" = "你用赦免教唆臣属相互攻击，更多秘密作为贡品送来。各岛却开始听从最凶狠的争位者，你保存的鲜血也成了他们的战利品。", "effects" = [{ "clues" = ["贡品中包含各岛私藏非凡物资的记录。"] }, { "stats" = { "失控负荷" = 605, "沉溺" = 22, "人性" = -4 }, "heat" = 38 }], "facts" = [{ "tags" = ["教唆", "破坏秩序"], "cluster" = "abyss-2-p4", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["深渊：2阶守则1违背", "深渊：2阶守则2违背"] }] }
 failure = { "text" = "争位者的内斗暴露血库，敌对天使趁势摧毁数处依托。你受创归来时，臣属已经拒绝承认原来的命令。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 395 }, "heat" = 29 }] }
+
+[[events.choices]]
+text = "亲临议席，以君主之名重定各岛职位"
+risk = "不动用恐惧，席间的人未必服从。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 102 }
+facts = [{ "tags" = ["威慑", "指挥"], "cluster" = "abyss-2-p4", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["深渊：2阶守则2实践"] }]
+success = { "text" = "你把每瓶血的去处当众念出，按资历重新指定保管者；圣者收起了自治的要求。", "effects" = [{ "heat" = 35 }] }
+failure = { "text" = "议席上有人当场质问，你压不住争吵；两瓶血在混乱中失踪。", "effects" = [{ "stats" = { "生命" = -30 }, "heat" = 40 }] }
 
 # 依据：作者能力帖鲜血大公的抗精神控制：强烈恶意欲望可冲破控制，魅惑可转为占有欲；延续与统治守则依名称深意推导。
 [[events]]
@@ -12195,6 +12491,14 @@ success = { "text" = "你种下恶意后舍弃被击碎的血身，从侍从心�
 failure = { "text" = "你追随占有欲接近对方辖域，刚种下的恶意便遭清除。反击使血身崩裂，残血带回的念头仍只想占有那位敌人。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 395 }, "heat" = 29 }] }
 cost = { "spirituality" = 48 }
 
+[[events.choices]]
+text = "咬破舌尖保持清醒，依预定血路退回"
+risk = "只靠疼痛抵抗改写，随时可能被拖进对方辖域。"
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 102 }
+facts = [{ "tags" = ["谋划", "承受痛苦"], "cluster" = "abyss-2-p5", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["深渊：2阶守则1实践"] }]
+success = { "text" = "疼痛把亲近感逼退了一寸，你借这一寸走完预定的血路；回到领地时，舌尖的伤三天未愈。", "effects" = [{ "stats" = { "生命" = -8 }, "heat" = 30 }] }
+failure = { "text" = "疼痛压不住改写，你在半路停下脚步；醒过神时，已站在对方辖域的边界上。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 200 }, "heat" = 40 }] }
+
 # 依据：作者能力帖鲜血主宰的体液、血液重聚及存续条件；本能恐惧按序列二能力。海上分散依托为匿名玩法情境。
 [[events]]
 id = "abyss-2-p6"
@@ -12232,6 +12536,14 @@ check = { "main" = "体魄", "sub" = "意志", "difficulty" = 87 }
 success = { "text" = "你离开预定航线夺取溃船，更多血液与航图归入掌中。自己的船队却失去指挥，归来的君主只顾寻找下一处鲜血。", "effects" = [{ "clues" = ["抢来的航图标出了溃船原定的秘密停泊处。"] }, { "stats" = { "失控负荷" = 605, "沉溺" = 22, "人性" = -4 }, "heat" = 38 }], "facts" = [{ "tags" = ["狩猎", "窃取"], "cluster" = "abyss-2-p6", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["深渊：2阶守则2违背"] }] }
 failure = { "text" = "溃船进入敌方净化区，你的新生血身随之被击碎。远处一滴残血仍让你归来，臣属却已带着各自的船散去。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 395 }, "heat" = 29 }] }
 cost = { "spirituality" = 50 }
+
+[[events.choices]]
+text = "登上旗舰鸣炮，命各船按原航线分散"
+risk = "鸣炮会把敌人的目光引到旗舰上。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 102 }
+facts = [{ "tags" = ["威慑", "指挥"], "cluster" = "abyss-2-p6", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["深渊：2阶守则2实践"] }]
+success = { "text" = "旗舰的炮声压过了争吵，你立在舷边下令分航；船长们不敢靠近，血滴随船队分成了三路。", "effects" = [{ "heat" = 35 }] }
+failure = { "text" = "炮声暴露了旗舰的位置，敌方的净化先落在这里；船队仍挤成一团。", "effects" = [{ "stats" = { "生命" = -35 }, "heat" = 45 }] }
 
 # 依据：作者能力帖污秽之王统御肮脏、罪恶、不洁目标；侵蚀者需持续腐蚀。君王守则依名称深意推导，边境请命为匿名情境。
 [[events]]
@@ -12271,6 +12583,14 @@ success = { "text" = "你不再下达停下的命令，污秽替你驱散守卫�
 failure = { "text" = "失去统御的神话生物冲散己方半神，敌对天使顺势反击。你带伤重聚时，污秽已经沿自己辖下的通道扩散。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 440 }, "heat" = 32 }] }
 cost = { "spirituality" = 60 }
 
+[[events.choices]]
+text = "召来两方使者，按王座次序分批通行"
+risk = "只凭命令约束两方，违令者随时会出现。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 116 }
+facts = [{ "tags" = ["指挥", "征服"], "cluster" = "abyss-1-p4", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["深渊：1阶守则1实践"] }]
+success = { "text" = "你只定下通行的先后与违令的后果；两方不敢再争，敌对天使也找不到可乘之隙。", "effects" = [{ "heat" = 50 }] }
+failure = { "text" = "一方使者抗命先行，争斗在通道口爆发；敌对天使趁乱夺走了一片地区。", "effects" = [{ "stats" = { "生命" = -35 }, "heat" = 60 }] }
+
 # 依据：作者能力帖明确太阳等领域天使例外于目睹、接近污秽之王的污染效果；侵蚀者需时间，深渊之火具四重属性。匿名跨地区事件。
 [[events]]
 id = "abyss-1-p5"
@@ -12308,6 +12628,14 @@ check = { "main" = "意志", "sub" = "意志", "difficulty" = 97 }
 success = { "text" = "一次爆发毁掉外围工事，你抢到遗物外匣。护送者随后恢复转运，持续侵蚀被你换成片刻战利品，污染留在沿途居民身边。", "effects" = [{ "clues" = ["外匣上的装运刻记指向遗物先前的保管地点。"] }, { "stats" = { "失控负荷" = 670, "沉溺" = 24, "人性" = -4 }, "heat" = 42 }, { "region_state" = { "污染" = 15 } }], "facts" = [{ "tags" = ["窃取", "播撒灾祸"], "cluster" = "abyss-1-p5", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["深渊：1阶守则2违背"] }] }
 failure = { "text" = "护送者撑过爆发并抓住耗竭时机反击。你负伤退开，外匣也被夺回，未受控制的污染反而暴露自己的残血所在。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 440 }, "heat" = 32 }] }
 cost = { "spirituality" = 70 }
+
+[[events.choices]]
+text = "不与护送者交锋，抢先在下一处边界布防"
+risk = "不正面截击，就要赌对方的下一个落脚点。"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 116 }
+facts = [{ "tags" = ["征服", "谋划"], "cluster" = "abyss-1-p5", "position" = "主导", "scale" = "跨地区", "intensity" = "突破", "contexts" = ["深渊：1阶守则2实践"] }]
+success = { "text" = "你算准队伍下一处落脚点，让臣属提前占住所有道路；护送者绕行三日，遗物最终留在你的领地边缘。", "effects" = [{ "heat" = 55 }] }
+failure = { "text" = "护送队改了路线，你布下的防线落了空；遗物越过了第三道边界。", "effects" = [{ "stats" = { "生命" = -30 }, "heat" = 60 }] }
 
 # 依据：污秽之王、侵蚀者采用作者能力帖；统御与持续侵蚀守则依名称深意推导，家书与俘虏交换为匿名玩法情境。
 [[events]]
