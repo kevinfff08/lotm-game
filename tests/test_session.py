@@ -184,7 +184,6 @@ def test_ending_grants_legacy_unlock_flags() -> None:
     assert world.legacy_rest_flag not in run.character.flags
 
 
-
 def test_event_without_affordable_choice_offers_fallback() -> None:
     engine = _engine()
     run = LifeFactory(engine).create(_setup())
