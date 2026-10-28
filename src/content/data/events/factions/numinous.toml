@@ -1,11 +1,11 @@
 # 势力事件：人物与场景采用不具名处境；组织、地点、信仰与传承以 world/factions.toml 为准。
 # 依据：.audit/audit_report_world.md 第1节，design/08、09、11、13；本文不增加具名人物、封印物或固定总部。
-# 配方 knowledge 的“已知”表示找到渠道；现有目录按组织兑换交付。缺少目录的序列九渠道补为危险委托的实物报酬。
-# 实物报酬先结算本次危险委托贡献30，再即时扣配方贡献10或主材贡献30，避免先消费过往贡献造成不足额兑付。
-# 序列九主材差额12480便士，等于当前黑市价62400的20%；不发放旧共享辅材，也不抄写范围外配方中的用量。
+# 配方认知仅开放当前途径下一序列的摘要；未明部分继续核验，不承诺组织持有完整高阶库存。
+# 入会与任务奖励以信任、贡献和线索为主；补给按途径及当前序列分支，不奖励序列九配方或主材料。
+# 职务提供护持或安全场所；组织兑换与每七日薪俸由引擎办理，事件不重复发薪。
 # 履职凭据与 configs/default.toml 的 duty_credential_format 及 world/factions.toml 的 rank_titles 一致。
 # 入会后的身份、正式晋升、资源兑换与退出分别使用现有组织操作；departure 是退出操作之后的善后，非退出效果。
-# 背叛使用既有敌对旗标关闭本文件的合作事件；受追索者可交涉、负伤脱身或冒致命风险反击。
+# 背叛以既有敌对标记关闭合作；交代赔付或以致命反击击破围堵可停止本轮追索，单纯脱身或能力脱身不消除敌对。
 # 原著未载：各一般人物的个案、临时住处、考验形式和具体内部任命；这里描述当次行动，不设固定编制或专属物品。
 # 原著未载：各势力完整高阶库存；本文件提供行动和实际目录入口，不承诺空缺库存。
 # 时代依据：神战及战神陨落见第一部第1268—1269章；年表索引 https://lordofthemysteries.fandom.com/wiki/Timeline 记1351年秋。
@@ -16,80 +16,95 @@
 # 愚者教会与研究会在1352年相关发展完成后的1353-01-01开放；研究会确切成立月日原著未载，见第二部第48章。
 # 愚人节按已确认聚会日期1357-04-01开放，洛基创建与天尊信仰依世界审核索引；外部接触不发放研究会或派系成员身份。
 # 原著未载：塔罗会任意玩家的入会资格；移除旧纸角伏笔，不改变塔罗会的原著席位和聚会。
+# 接洽成功或明确拒绝后不再出现；接洽检定失败只付出代价，可在冷却后重来。退出善后清除已接洽记录，离开后可再次接洽；拒绝记录保留。核验失败保留引荐，可按冷却重试。
 
+# 依据：灵教团的亡者事务、死神信仰与派系间复活计划；不宣称计划成功。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-numinous-intro"
 title = "墓园守护人的提灯"
-text = "南大陆墓园的守护人发现墓土被人从里面翻开。他请你帮忙寻找遗失的骨骸，提起拜朗的往昔时，语气忽然变得庄重。"
+text = "你在墓园隔离了翻动墓土的灵体，守护人循着你的布置找到你。对方带来两段不相接的墓志，先询问你的途径与收殓手法，再提起拜朗旧史。提灯落在石上，光圈里却多出一双无主的脚印。"
 category = "关系"
 locations = ["south-continent"]
-condition = { "none_of" = [{ "faction" = "faction-numinous", "faction_rank_min" = 1 }], "flags_none" = ["势务：numinous：敌对", "势务：numinous：已引荐"] }
+condition = { "none_of" = [{ "faction" = "faction-numinous", "faction_rank_min" = 1 }], "flags_none" = ["势务：numinous：敌对", "势务：numinous：已引荐", "势务：numinous：已接洽", "势务：numinous：拒绝接洽", "势务：numinous：已核验"] }
 weight = 18
 cooldown_days = 21
 max_times = 0
 
 [[events.choices]]
-text = "查问最近的送葬者与掘墓人"
-facts = [{ "tags" = ["调查"], "cluster" = "查问最近的送葬者与掘墓人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你找到盗墓者的路迹，守护人愿意把你引向灵教团。", "effects" = [{ "faction_trust" = { "faction-numinous" = 10 }, "contribution" = { "faction-numinous" = 10 }, "set_flags" = ["势务：numinous：已引荐"] }] }
-check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 40 }
-failure = { "text" = "掘墓人误认你是同伙，用铁锹打伤了你。", "effects" = [{ "stats" = { "生命" = -4 }, "heat" = 8 }] }
-risk = "掘墓人一听问话便握紧了铁锹"
+text = "以死神传承说明灵体与遗骨的区别"
+facts = [{ "tags" = ["验证"], "cluster" = "墓园守护人的提灯", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+requires = { "pathways" = ["death"] }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 40 }
+success = { "text" = "守护人按同传承同行接待，愿引你接受棺旁核验；有关复活计划的争论仍不向你展开。", "effects" = [{ "faction_trust" = { "faction-numinous" = 10 }, "contribution" = { "faction-numinous" = 10 }, "set_flags" = ["势务：numinous：已引荐", "势务：numinous：已接洽"] }] }
+failure = { "text" = "你指认的寄居处落了空，无主的脚印踩上你的影子。守护人熄灯驱散阴冷，说等你看准了再来。", "effects" = [{ "stats" = { "失控负荷" = 8 }, "pollution" = { "亡灵侵扰" = 2 } }] }
+risk = "脚印的主人也在听你说话"
 
 [[events.choices]]
-text = "出钱雇人守住墓园，陪他巡视"
-facts = [{ "tags" = ["协商"], "cluster" = "出钱雇人守住墓园，陪他巡视", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "cash" = 120 }
-success = { "text" = "你陪他见到徘徊的影子，他决定让你接受亡者事务的考验。", "effects" = [{ "faction_trust" = { "faction-numinous" = 10 }, "contribution" = { "faction-numinous" = 10 }, "set_flags" = ["势务：numinous：已引荐"] }] }
-check = { "main" = "意志", "sub" = "交涉", "difficulty" = 45 }
-failure = { "text" = "夜风里混进陌生哭声，你回住处后仍听见棺盖挪动。", "effects" = [{ "stats" = { "失控负荷" = 6 }, "pollution" = { "亡灵侵扰" = 2 }, "heat" = 6 }] }
-risk = "墓园夜风里有不属于活人的哭声"
+text = "以相邻途径的见识比对墓志缺口"
+facts = [{ "tags" = ["研究", "协商"], "cluster" = "墓园守护人的提灯", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+requires = { "pathways" = ["darkness", "twilight-giant"] }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 55 }
+success = { "text" = "守护人承认你的见识与死亡相近，愿意换读墓志；也提醒你相邻的特性彼此吸引，教团不会替你承担那份牵引。", "effects" = [{ "faction_trust" = { "faction-numinous" = 5 }, "set_flags" = ["势务：numinous：已引荐", "势务：numinous：已接洽"], "clues" = ["灵教团对相邻途径的知识有兴趣，也防着特性相互牵引"] }] }
+failure = { "text" = "你把两段墓志拼在一起，字缝里渗出冷水，提灯随之一暗。守护人迅速拆开拓片，说你的灵性和墓地太合得来。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 10 }, "pollution" = { "亡灵侵扰" = 2 } }] }
+risk = "相邻的力量会被墓地牵向更深处"
 
 [[events.choices]]
-text = "交还提灯，回到有灯火的街上"
-facts = [{ "tags" = ["保守秘密"], "cluster" = "交还提灯，回到有灯火的街上", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你失去了接触死神传承的机会，直到白天才敢睡下。", "effects" = [{ "stats" = { "疲劳" = 4 }, "faction_trust" = { "faction-numinous" = -2 } }] }
-risk = ""
+text = "说明异途径手段，约定不触碰遗骨"
+facts = [{ "tags" = ["协商"], "cluster" = "墓园守护人的提灯", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+requires = { "none_of" = [{ "pathways" = ["death"] }, { "pathways" = ["darkness", "twilight-giant"] }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 45 }
+success = { "text" = "守护人要求你先做隔离协作，不许把亡者当作可出售的样本；通过考察后才谈派系内的任务。", "effects" = [{ "faction_trust" = { "faction-numinous" = 10 }, "set_flags" = ["势务：numinous：已引荐", "势务：numinous：已接洽"] }] }
+failure = { "text" = "守护人追问你如何约束亡者，你的回答露了空。对方把你当成另一派派来的探子，提灯一转，墓园里的脚步都朝你走来。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 6 }, "heat" = 4 }] }
+risk = "教团里不止一派在招人"
 
+[[events.choices]]
+text = "交还墓志拓片，拒绝教团接洽"
+facts = [{ "tags" = ["确认自我"], "cluster" = "墓园守护人的提灯", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "守护人将拒绝记在交接簿上，收回提灯。你保留独立调查的边界，招募到此为止。", "effects" = [{ "set_flags" = ["势务：numinous：已接洽", "势务：numinous：拒绝接洽"] }] }
+
+# 依据：灵教团的亡者事务、死神信仰与派系间复活计划；不宣称计划成功。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-numinous-verify"
 title = "棺旁的守夜"
-text = "灵教团成员让你为一具被盗又追回的遗体守夜。他讲述死神与拜朗的过去，棺中却开始传来指节叩击，复活的许诺第一次显出冰冷面貌。"
+text = "追回的遗体放在棺内，指节敲击却来自棺底的空隙。教团考察者问明你的途径，要求分别处理遗体、灵体与家属的请求。死神与拜朗旧史写在旁边的墓志上，任何复活许诺都不能替代眼前可检验的事实。"
 category = "关系"
 locations = ["south-continent"]
-condition = { "flags_all" = ["势务：numinous：已引荐"], "flags_none" = ["势务：numinous：敌对"], "none_of" = [{ "faction" = "faction-numinous", "faction_rank_min" = 1 }] }
+condition = { "flags_all" = ["势务：numinous：已引荐"], "flags_none" = ["势务：numinous：敌对", "势务：numinous：拒绝接洽"], "none_of" = [{ "faction" = "faction-numinous", "faction_rank_min" = 1 }] }
 weight = 18
 cooldown_days = 21
 max_times = 0
 
 [[events.choices]]
-text = "协助收殓，守住遗体直到仪式结束"
-facts = [{ "tags" = ["收殓", "守护"], "cluster" = "协助收殓，守住遗体直到仪式结束", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "以死神传承辨认遗体和附着灵体"
+facts = [{ "tags" = ["验证", "收殓"], "cluster" = "棺旁的守夜", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+requires = { "pathways" = ["death"] }
 cost = { "spirituality" = 3 }
-success = { "text" = "叩击在祈祷中停歇，教团接纳你参与亡者事务，收尸人资料有了来源。", "effects" = [{ "join_faction" = "faction-numinous", "faction_trust" = { "faction-numinous" = 20 }, "contribution" = { "faction-numinous" = 10 }, "set_flags" = ["势务：numinous：已核验"], "knowledge" = { "death-9" = "已知" }, "clear_flags" = ["势务：numinous：离开善后"] }] }
 check = { "main" = "意志", "sub" = "察觉", "difficulty" = 45 }
-failure = { "text" = "棺中阴冷钻入身体，你抽搐着撞在石壁上。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 5 }, "faction_trust" = { "faction-numinous" = -5 }, "clear_flags" = ["势务：numinous：已引荐"] }] }
-risk = "棺中的叩击越来越有节奏，像在回应祈祷"
+success = { "text" = "你分清敲击的寄居处，遗体不必再被翻动。教团接纳你参与亡者事务，贡献用于当前层次之后的资源申请。", "effects" = [{ "join_faction" = "faction-numinous", "faction_trust" = { "faction-numinous" = 10 }, "contribution" = { "faction-numinous" = 20 }, "set_flags" = ["势务：numinous：已核验"], "clear_flags" = ["势务：numinous：离开善后"] }] }
+failure = { "text" = "你把手按上棺沿，敲击立刻改从你掌下传来。阴冷顺臂而上，考察者合上棺盖，让你歇过这一轮再来。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 10 }, "pollution" = { "亡灵侵扰" = 2 } }] }
+risk = "寄居物会顺着收殓的手换位"
 
 [[events.choices]]
-text = "备齐搬运用具，把遗体送到教团指定处"
-facts = [{ "tags" = ["谋划", "守护"], "cluster" = "备齐搬运用具，把遗体送到教团指定处", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "cash" = 240 }
-success = { "text" = "你顶住异常完成转运，教团愿意教你辨识死亡残留。", "effects" = [{ "join_faction" = "faction-numinous", "faction_trust" = { "faction-numinous" = 20 }, "contribution" = { "faction-numinous" = 10 }, "set_flags" = ["势务：numinous：已核验"], "knowledge" = { "death-9" = "已知" }, "clear_flags" = ["势务：numinous：离开善后"] }] }
-check = { "main" = "身手", "sub" = "意志", "difficulty" = 55 }
-failure = { "text" = "抬棺时黑影压下，你在台阶上跌断了肩骨。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 3 }, "faction_trust" = { "faction-numinous" = -5 }, "clear_flags" = ["势务：numinous：已引荐"] }] }
-risk = "抬棺的绳子结满了寒霜，台阶又窄又滑"
+text = "以异途径知识核对棺外的施术痕迹"
+facts = [{ "tags" = ["调查", "协商"], "cluster" = "棺旁的守夜", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+requires = { "none_of" = [{ "pathways" = ["death"] }] }
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 55 }
+success = { "text" = "你把异常指向棺底而非亡者，保护了家属与遗体。考察者接纳你作协作者，将核验功绩列入派系账册。", "effects" = [{ "join_faction" = "faction-numinous", "faction_trust" = { "faction-numinous" = 10 }, "contribution" = { "faction-numinous" = 10 }, "set_flags" = ["势务：numinous：已核验"], "clear_flags" = ["势务：numinous：离开善后"] }] }
+failure = { "text" = "你误判了敲击方向，阴冷沿手腕爬上来；考察者隔开棺木，要求查清残留后再核验。", "effects" = [{ "stats" = { "生命" = -10, "失控负荷" = 12, "疲劳" = 5 } }] }
+risk = "棺底的空隙会把声音折到别处"
 
 [[events.choices]]
 text = "把守夜的位置交还，退出墓园"
-facts = [{ "tags" = ["克制欲望"], "cluster" = "把守夜的位置交还，退出墓园", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你绕开送葬的小路离去，死神传承的门暂时关在身后。", "effects" = [{ "clear_flags" = ["势务：numinous：已引荐"], "stats" = { "疲劳" = 6 } }] }
+facts = [{ "tags" = ["克制欲望"], "cluster" = "棺旁的守夜", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+success = { "text" = "你记下棺底敲击的间隔，交由下一位守夜者接手。守墓人取回引荐墓志，不再等待你的入团答复。", "effects" = [{ "clear_flags" = ["势务：numinous：已引荐"], "set_flags" = ["势务：numinous：拒绝接洽"] }] }
 risk = ""
 
+# 依据：灵教团的亡者事务、死神信仰与派系间复活计划；不宣称计划成功。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-numinous-commission-1"
 title = "墓牌上的明日"
-text = "新墓牌刻着尚未来到的日期，名字属于一位活着的老人。老人说已有人替他订好棺木，教团要你找出背后的人。"
+text = "新墓牌刻着尚未来到的日期，名字属于仍活着的老人。你查到棺木已经订好，老人每靠近墓园一步，呼吸就慢一拍。制造死亡预告的人借盗来的遗骨维持牵引，亲属的夺财打算正在把恐吓变成真正的死亡。"
 category = "机遇"
 locations = ["south-continent"]
 condition = { "faction" = "faction-numinous", "faction_rank_min" = 1, "flags_none" = ["势务：numinous：敌对"] }
@@ -98,35 +113,39 @@ cooldown_days = 10
 max_times = 0
 
 [[events.choices]]
-text = "查墓匠与棺木买主，护住老人"
-facts = [{ "tags" = ["调查", "守护"], "cluster" = "查墓匠与棺木买主，护住老人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "护送老人远离墓园并查订棺记录"
+facts = [{ "tags" = ["调查", "守护"], "cluster" = "墓牌上的明日", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
 cost = { "cash" = 24 }
-success = { "text" = "你找到为夺财而制造死亡预告的亲属，老人活着看见墓牌被撤走。", "effects" = [{ "contribution" = { "faction-numinous" = 10 }, "faction_trust" = { "faction-numinous" = 5 }, "stats" = { "现金" = 240 } }] }
-check = { "main" = "察觉", "sub" = "学识", "difficulty" = 35 }
-failure = { "text" = "买主伏击了追查者，你被刀背砸倒在墓坑边。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2 }, "faction_trust" = { "faction-numinous" = -5 } }] }
+check = { "main" = "身手", "sub" = "察觉", "difficulty" = 40 }
+success = { "text" = "你把老人送出牵引范围，再从订棺记录找到参与的亲属。死亡预告暂未应验，遗骨诅咒仍需另行解除。", "effects" = [{ "contribution" = { "faction-numinous" = 18 }, "faction_trust" = { "faction-numinous" = 7 }, "stats" = { "疲劳" = 8 } }] }
+failure = { "text" = "买主伏击了追查者，你被刀背砸倒在墓坑边。", "effects" = [{ "stats" = { "生命" = -7, "失控负荷" = 10 }, "heat" = 1 }] }
 risk = "棺木买主身边总有两个不说话的帮手"
 
 [[events.choices]]
-text = "夜里守在预留墓穴旁，追查阴冷痕迹"
-facts = [{ "tags" = ["探索", "窥秘"], "cluster" = "夜里守在预留墓穴旁，追查阴冷痕迹", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "spirituality" = 3 }
-success = { "text" = "你抓住借亡灵恐吓老人的施术者，教团夺回了被盗的遗骨。", "effects" = [{ "contribution" = { "faction-numinous" = 30 }, "faction_trust" = { "faction-numinous" = 10 }, "stats" = { "现金" = 720 } }] }
-check = { "main" = "意志", "sub" = "学识", "difficulty" = 50 }
-failure = { "text" = "墓穴里伸出冰冷的手，你爬出来后仍觉得心跳缓了一拍。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-numinous" = -5 }, "pollution" = { "墓穴阴气" = 3 } }] }
-risk = "预留墓穴边的泥土湿冷，像刚被人从里面推开"
+text = "辨认死亡牵引在老人身上的落点"
+facts = [{ "tags" = ["观察", "救援"], "cluster" = "墓牌上的明日", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+requires = { "abilities_any" = ["死亡之眼"] }
+cost = { "spirituality" = 6 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 50 }
+success = { "text" = "你看出牵引并非自然衰弱，循其联系找回被盗遗骨。老人脱离影响，订棺者的说辞失去最后的遮掩。", "effects" = [{ "contribution" = { "faction-numinous" = 24 }, "faction_trust" = { "faction-numinous" = 5 }, "clues" = ["被盗遗骨藏在订棺亲属的地窖"] }, { "stats" = { "失控负荷" = 12 } }] }
+failure = { "text" = "你盯得太久，老人身上的死期映进了你的眼底。此后一整天，你看谁都隔着一层墓土的颜色。", "effects" = [{ "stats" = { "生命" = -10, "失控负荷" = 14 }, "pollution" = { "死亡残留" = 3 } }] }
+risk = "看清死期的同时，死期也在看你"
 
 [[events.choices]]
-text = "向老人收取高价救命钱，放走谋害者"
-facts = [{ "tags" = ["欺骗", "贿赂"], "cluster" = "向老人收取高价救命钱，放走谋害者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "老人交出了积蓄，谋害者还送来一份酬谢，你两边得利。", "effects" = [{ "faction_trust" = { "faction-numinous" = -10 }, "stats" = { "现金" = 480, "失控负荷" = 6, "沉溺" = 4, "人性" = -2 }, "heat" = 10 }] }
-check = { "main" = "交涉", "sub" = "身手", "difficulty" = 30 }
-failure = { "text" = "老人认出你的交易，谋害者随即拔刀灭口，墓园响起了求救。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 2, "沉溺" = 5 }, "faction_trust" = { "faction-numinous" = -5 }, "heat" = 15 }] }
-risk = "谋害者早已为老人备好了棺木，不缺多埋一个"
+text = "净化墓牌与老人之间的诅咒媒介"
+facts = [{ "tags" = ["净化", "守护"], "cluster" = "墓牌上的明日", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+requires = { "abilities_any" = ["太阳能力：圣光与光明之火"] }
+cost = { "spirituality" = 7 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 50 }
+success = { "text" = "光焰烧断借骨引死的布置，老人重新正常呼吸。墓牌上的施术证据被破坏，幕后交易仍须追查。", "effects" = [{ "contribution" = { "faction-numinous" = 20 }, "faction_trust" = { "faction-numinous" = 5 } }, { "heat" = 4, "faction_trust" = { "faction-numinous" = -2 } }] }
+failure = { "text" = "光焰落在墓牌上，牵引反把热度引到老人胸口。老人昏倒，守墓人赶来压灭火光，看你的眼神冷了下去。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 10 }, "faction_trust" = { "faction-numinous" = -4 }, "heat" = 6 }] }
+risk = "在死神信徒的墓园里亮起太阳的光"
 
+# 依据：灵教团的亡者事务、死神信仰与派系间复活计划；不宣称计划成功。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-numinous-commission-2"
 title = "无人领走的骨灰"
-text = "骨灰被反复退回，每次盒里都会多出一点湿土。灵教团的一名收尸人认为，死者仍被一件未完成的事牵住。"
+text = "骨灰盒反复被退回，每次都多一点湿土。你受托辨认牵挂，发现土中夹着不属于葬地的碎砖；教团同伴提起死者姓名，盒盖便朝北挪动。家属隐瞒了死因，而凶手已派人来问，什么价钱能让盒子不再回来。"
 category = "机遇"
 locations = ["south-continent"]
 condition = { "faction" = "faction-numinous", "faction_rank_min" = 1, "flags_none" = ["势务：numinous：敌对"] }
@@ -136,34 +155,38 @@ max_times = 0
 
 [[events.choices]]
 text = "查访家属，将遗骨送回葬地"
-facts = [{ "tags" = ["收殓", "调查"], "cluster" = "查访家属，将遗骨送回葬地", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+facts = [{ "tags" = ["收殓", "调查"], "cluster" = "无人领走的骨灰", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
 cost = { "cash" = 48 }
-success = { "text" = "家属说出被隐瞒的死因，你们把骨灰安放回真正的墓里。", "effects" = [{ "contribution" = { "faction-numinous" = 30 }, "faction_trust" = { "faction-numinous" = 5 }, "stats" = { "现金" = 720 } }] }
-check = { "main" = "察觉", "sub" = "学识", "difficulty" = 45 }
-failure = { "text" = "拒绝相认的人袭击你，骨灰散进伤口，寒意久久不退。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4 }, "faction_trust" = { "faction-numinous" = -5 } }] }
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 45 }
+success = { "text" = "家属说出被隐瞒的死因，你们把骨灰安放回真正的墓里。", "effects" = [{ "contribution" = { "faction-numinous" = 24 }, "faction_trust" = { "faction-numinous" = 6 }, "stats" = { "疲劳" = 5 } }] }
+failure = { "text" = "拒绝相认的人袭击你，骨灰散进伤口，寒意久久不退。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 12 }, "heat" = 2 }] }
 risk = "家属里有人始终不肯看骨灰盒"
 
 [[events.choices]]
-text = "陪同教团成员进行通灵，追问死者所见"
-facts = [{ "tags" = ["调查", "窥秘"], "cluster" = "陪同教团成员进行通灵，追问死者所见", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "用骨灰盒通灵追问真正的死亡地点"
+facts = [{ "tags" = ["安魂", "调查"], "cluster" = "无人领走的骨灰", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+requires = { "abilities_any" = ["亡者通灵"] }
 cost = { "spirituality" = 6 }
-success = { "text" = "通灵者说出凶手藏匿的位置，你循线带回了关键证物。", "effects" = [{ "contribution" = { "faction-numinous" = 30 }, "faction_trust" = { "faction-numinous" = 10 }, "stats" = { "现金" = 1440, "灵性" = -6 } }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
-failure = { "text" = "亡者的惊惧越过通灵者扑向你，你在幻觉中重历了他的死亡。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-numinous" = -5 }, "pollution" = { "亡魂反噬" = 3 } }] }
-risk = "通灵者点燃的蜡烛火苗在往你这边倒"
+success = { "text" = "亡者指出埋藏证物的北墙，你找到与碎砖吻合的缺口。骨灰归葬，凶手无法再用退件手续遮住死亡经过。", "effects" = [{ "contribution" = { "faction-numinous" = 30 }, "faction_trust" = { "faction-numinous" = 6 }, "clues" = ["死者被砌进一堵北墙，碎砖来自那里"] }, { "stats" = { "失控负荷" = 12 } }] }
+failure = { "text" = "亡者没有回答地点，只把被砌进墙里的窒闷整个递给你。你抓着喉咙醒来，盒盖又向北挪了一寸。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 10 }, "pollution" = { "亡灵侵扰" = 3 } }] }
+risk = "死者最记得的是窒息的滋味"
 
 [[events.choices]]
-text = "藏起骨灰，向凶手索取封口费"
-facts = [{ "tags" = ["窃取", "威慑"], "cluster" = "藏起骨灰，向凶手索取封口费", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "凶手拿钱买回秘密，骨灰被你关进箱里仍不断渗土。", "effects" = [{ "faction_trust" = { "faction-numinous" = -10 }, "stats" = { "现金" = 1440, "失控负荷" = 7, "沉溺" = 5, "人性" = -2 }, "heat" = 12 }] }
-check = { "main" = "交涉", "sub" = "身手", "difficulty" = 40 }
-failure = { "text" = "凶手把你拖进暗巷，你负伤逃走时听见脚下多了一人的步声。", "effects" = [{ "stats" = { "生命" = -12, "失控负荷" = 4, "沉溺" = 5 }, "faction_trust" = { "faction-numinous" = -5 }, "heat" = 18 }] }
-risk = "凶手手上沾过血，不会在乎再沾一次"
+text = "比较湿土与碎砖重构骨灰盒的往返路线"
+facts = [{ "tags" = ["推理", "收殓"], "cluster" = "无人领走的骨灰", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+requires = { "abilities_any" = ["白塔现场重构"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
+success = { "text" = "你以实物证据还原移葬经过，找到被隐瞒的原葬处。无需拘束亡魂也能完成归葬，最后的遗言仍未获知。", "effects" = [{ "contribution" = { "faction-numinous" = 26 }, "faction_trust" = { "faction-numinous" = 5 }, "clues" = ["骨灰曾经三次移葬，最早一处在北郊砖窑"] }, { "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "重构到第三次移葬时，路线和凶手派来的人对上了。对方截住你的去路，抢走一块碎砖便消失在巷口。", "effects" = [{ "stats" = { "生命" = -14, "疲劳" = 6 }, "heat" = 4 }] }
+risk = "凶手的人也在追同一条路线"
 
+# 依据：灵教团的亡者事务、死神信仰与派系间复活计划；不宣称计划成功。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-numinous-commission-3"
 title = "送葬队伍的灯"
-text = "墓园外出现没有脚步声的灯火，排列成送葬队形。守墓人被引向空墓，教团让你赶在他跨进去前将人带回。"
+text = "墓外的灯火没有脚步声，排成送葬队形。你奉命接回被引走的守墓人，发现空墓里的倒影已经躺成守墓人的形状。鬼灯每熄一盏，活人便向墓口走一步；施术者躲在墙后，借灵体与姓名把葬礼套在仍活着的人身上。"
 category = "危险"
 locations = ["south-continent"]
 condition = { "faction" = "faction-numinous", "faction_rank_min" = 1, "flags_none" = ["势务：numinous：敌对"] }
@@ -173,34 +196,38 @@ max_times = 0
 
 [[events.choices]]
 text = "绕过灯火，拉住守墓人回到人群"
-facts = [{ "tags" = ["救援", "守护"], "cluster" = "绕过灯火，拉住守墓人回到人群", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+facts = [{ "tags" = ["救援", "守护"], "cluster" = "送葬队伍的灯", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
 cost = { "cash" = 72 }
-success = { "text" = "活人的声音唤回他的意识，灯火在你们背后渐次熄灭。", "effects" = [{ "contribution" = { "faction-numinous" = 30 }, "faction_trust" = { "faction-numinous" = 5 }, "stats" = { "现金" = 1200 } }] }
-check = { "main" = "察觉", "sub" = "学识", "difficulty" = 60 }
-failure = { "text" = "守墓人突然回头，阴冷穿过你的胸腔，你几乎与他一起倒进墓里。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-numinous" = -5 } }] }
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 60 }
+success = { "text" = "活人的声音唤回守墓人的意识，灯火在你们背后渐次熄灭。", "effects" = [{ "contribution" = { "faction-numinous" = 30 }, "faction_trust" = { "faction-numinous" = 8 }, "stats" = { "疲劳" = 11 } }] }
+failure = { "text" = "守墓人突然回头，阴冷穿过你的胸腔，你几乎与对方一起倒进墓里。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 14 }, "heat" = 3 }] }
 risk = "守墓人的脚步已经和灯火同步"
 
 [[events.choices]]
-text = "追到队伍尽头，找出驱使灵体的人"
-facts = [{ "tags" = ["追踪", "探索"], "cluster" = "追到队伍尽头，找出驱使灵体的人", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "spirituality" = 9 }
-success = { "text" = "你在墓墙后发现施术者，打断他的布置后，送葬队形散去。", "effects" = [{ "contribution" = { "faction-numinous" = 30 }, "faction_trust" = { "faction-numinous" = 10 }, "stats" = { "现金" = 2400, "灵性" = -9 } }] }
+text = "命令受束缚的灵体散开送葬队形"
+facts = [{ "tags" = ["放牧灵魂", "守护"], "cluster" = "送葬队伍的灯", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+requires = { "abilities_any" = ["亡者驱使"] }
+cost = { "spirituality" = 6 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 75 }
-failure = { "text" = "灯火围成一圈，你的生命仿佛被一点点抽走，终于打破包围时已气息奄奄。", "effects" = [{ "stats" = { "生命" = -36, "失控负荷" = 12 }, "faction_trust" = { "faction-numinous" = -5 }, "pollution" = { "亡灵侵扰" = 3 } }] }
-risk = "灯火排成的队形尽头，有人影在墓墙后打着手势"
+success = { "text" = "你逐一拆散鬼灯的队列，守墓人重新认出同伴。受役灵体指向墙后的命令来源，教团取得了施术者的位置。", "effects" = [{ "contribution" = { "faction-numinous" = 34 }, "faction_trust" = { "faction-numinous" = 6 }, "clues" = ["施术者藏在墓园西墙外的工具棚"] }, { "stats" = { "失控负荷" = 12 } }] }
+failure = { "text" = "两道命令在灵体间相撞，灯火一齐转向你。送葬队绕着你走了一圈，你的生气被一点点抽走，才挣出队形。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 14 }, "pollution" = { "亡灵侵扰" = 3 } }] }
+risk = "施术者的命令还压在这些灵体身上"
 
 [[events.choices]]
-text = "借鬼灯吓走家属，抢走随葬财物"
-facts = [{ "tags" = ["欺骗", "窃取"], "cluster" = "借鬼灯吓走家属，抢走随葬财物", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "家属丢下箱子逃走，你得到了贵重陪葬品，也沾上死者的怨意。", "effects" = [{ "faction_trust" = { "faction-numinous" = -10 }, "stats" = { "现金" = 2400, "失控负荷" = 8, "沉溺" = 6, "人性" = -2 }, "heat" = 14 }] }
-check = { "main" = "交涉", "sub" = "身手", "difficulty" = 55 }
-failure = { "text" = "鬼灯追着财物聚拢，你被阴影扑倒，赶来的守墓人认出了你的赃物。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6, "沉溺" = 5 }, "faction_trust" = { "faction-numinous" = -5 }, "heat" = 21 }] }
-risk = "鬼灯似乎认得随葬财物，正朝箱子聚拢"
+text = "用赞歌稳住守墓人对自身生死的判断"
+facts = [{ "tags" = ["安抚", "救援"], "cluster" = "送葬队伍的灯", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+requires = { "abilities_any" = ["太阳能力：勇气赞歌"] }
+cost = { "spirituality" = 7 }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 75 }
+success = { "text" = "守墓人握住你的手，停在墓口之外。你把人带回灯下，鬼灯仍待处理，施术者没能借活人完成葬礼。", "effects" = [{ "contribution" = { "faction-numinous" = 28 }, "faction_trust" = { "faction-numinous" = 5 } }, { "heat" = 4 }] }
+failure = { "text" = "赞歌一起，墙后的施术者便知道了你的位置。灯火朝歌声扑来，守墓人仍向墓口走去，你拖人时被阴冷灼伤。", "effects" = [{ "stats" = { "生命" = -22, "失控负荷" = 10 }, "heat" = 6 }] }
+risk = "歌声会把施术者的注意引向你"
 
+# 依据：灵教团的亡者事务、死神信仰与派系间复活计划；不宣称计划成功。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-numinous-commission-4"
 title = "复活计划的旧墓"
-text = "灵教团的一支队伍要打开旧墓，为复活死神的计划搜集遗留。另一个派系也赶到墓外，争夺很快从教义变成了枪口。"
+text = "教团一派准备开旧墓，查找与复活计划有关的遗留，另一派已在墓外架枪。你负责接应，石棺却把争执者的姓名逐个刻在内壁。越多人宣称遗骨属于自己，棺缝的阴冷越重；旧记录尚未取出，争夺已唤醒墓中的看守灵体。"
 category = "危险"
 locations = ["south-continent"]
 condition = { "faction" = "faction-numinous", "faction_rank_min" = 1, "flags_none" = ["势务：numinous：敌对"] }
@@ -210,82 +237,96 @@ max_times = 0
 
 [[events.choices]]
 text = "协调开墓与戒备，保住遗体和同伴"
-facts = [{ "tags" = ["指挥", "收殓"], "cluster" = "协调开墓与戒备，保住遗体和同伴", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+facts = [{ "tags" = ["指挥", "收殓"], "cluster" = "复活计划的旧墓", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
 cost = { "cash" = 96 }
 requires = { "sequence_at_most" = 6 }
-success = { "text" = "你们在冲突扩大前带回遗骨与旧记载，队伍得以完整撤离。", "effects" = [{ "contribution" = { "faction-numinous" = 100 }, "faction_trust" = { "faction-numinous" = 5 }, "stats" = { "现金" = 3600 } }] }
-check = { "main" = "察觉", "sub" = "学识", "difficulty" = 75 }
-failure = { "text" = "派系谈判破裂，墓道中死人叠着伤者，你在拖人时中枪。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8 }, "faction_trust" = { "faction-numinous" = -5 } }] }
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 80 }
+success = { "text" = "你们在冲突扩大前带回遗骨与旧记载，队伍得以完整撤离。", "effects" = [{ "contribution" = { "faction-numinous" = 90 }, "faction_trust" = { "faction-numinous" = 7 }, "stats" = { "疲劳" = 14 } }] }
+failure = { "text" = "派系谈判破裂，墓道中死人叠着伤者，你在拖人时中枪。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 16 }, "heat" = 4 }] }
 risk = "另一派的人已经把枪口对准墓道"
 
 [[events.choices]]
-text = "下到最深的墓室，抢在对手前取得记录"
-facts = [{ "tags" = ["探索", "窥秘"], "cluster" = "下到最深的墓室，抢在对手前取得记录", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
-cost = { "spirituality" = 12 }
-success = { "text" = "你带回记录，为教团厘清这处墓葬与旧日计划的关联。", "effects" = [{ "contribution" = { "faction-numinous" = 100 }, "faction_trust" = { "faction-numinous" = 10 }, "stats" = { "现金" = 7200, "灵性" = -12 } }] }
+text = "与看守残灵通灵核实墓中记录的来历"
+facts = [{ "tags" = ["调查", "安魂"], "cluster" = "复活计划的旧墓", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+requires = { "abilities_any" = ["亡者通灵"] }
+cost = { "spirituality" = 6 }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 90 }
-failure = { "text" = "棺旁的阴影淹没灯火，你拼命爬回墓道，呼吸里全是墓土味。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 16 }, "faction_trust" = { "faction-numinous" = -5 }, "pollution" = { "死亡残留" = 3 } }] }
-risk = "最深的墓室里传来呼吸般的气流"
+success = { "text" = "残灵给出旧记录的存放位置，你先取可搬运的证据，再让双方退出棺边。没有人能把这次取证说成死神复活成功。", "effects" = [{ "contribution" = { "faction-numinous" = 80 }, "faction_trust" = { "faction-numinous" = 6 }, "clues" = ["旧记录封在石棺底座的暗格，遗骨并不完整"] }, { "stats" = { "失控负荷" = 12 } }] }
+failure = { "text" = "看守残灵只认墓主，把你的呼唤当作盗墓者的叩门。棺旁的阴影淹没灯火，你爬回墓道时呼吸里全是墓土味。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 16 }, "pollution" = { "死亡残留" = 3 } }] }
+risk = "看守残灵只听墓主的话"
 
 [[events.choices]]
-text = "私藏陪葬财物，把空室留给两派争抢"
-facts = [{ "tags" = ["窃取", "欺骗"], "cluster" = "私藏陪葬财物，把空室留给两派争抢", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
-success = { "text" = "你带着财物脱身，墓外两派仍在为你留下的假线索流血。", "effects" = [{ "faction_trust" = { "faction-numinous" = -10 }, "stats" = { "现金" = 7200, "失控负荷" = 9, "沉溺" = 7, "人性" = -2 }, "heat" = 16 }] }
-check = { "main" = "交涉", "sub" = "身手", "difficulty" = 70 }
-failure = { "text" = "对手堵住出口，你被刀枪逼回墓道，藏起的财物暴露无遗。", "effects" = [{ "stats" = { "生命" = -24, "失控负荷" = 8, "沉溺" = 5 }, "faction_trust" = { "faction-numinous" = -5 }, "heat" = 24 }] }
-risk = "墓外两派都在盯着谁先出来"
+text = "解析刻名条件并中止两派争夺触发的禁制"
+facts = [{ "tags" = ["研究", "协商"], "cluster" = "复活计划的旧墓", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+requires = { "abilities_any" = ["白塔仪式解析"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 90 }
+success = { "text" = "你指出宣称归属正在启动禁制，双方改以封存清单交接。记录得以带回，遗骨留在原处等待有权限者处置。", "effects" = [{ "contribution" = { "faction-numinous" = 70 }, "faction_trust" = { "faction-numinous" = 6 }, "clues" = ["石棺按宣称归属者的姓名收取活人"] }, { "stats" = { "疲劳" = 8 } }] }
+failure = { "text" = "你念出禁制条文时提到了自己的名字。石棺内壁多出一行新刻痕，你的血顺着笔画渗了进去。", "effects" = [{ "stats" = { "生命" = -34, "失控负荷" = 14 }, "pollution" = { "死亡残留" = 3 } }] }
+risk = "解析条文时不能让自己的名字落进去"
 
+[[events.choices]]
+text = "暂停开墓，要求两派先各自写下归属主张"
+facts = [{ "tags" = ["协商", "立约"], "cluster" = "复活计划的旧墓", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 75 }
+success = { "text" = "你把争执移出石棺影响范围，留下双方签认的交接意见。开墓延期，未再有人被刻上棺壁，遗骨留在原处。", "effects" = [{ "stats" = { "疲劳" = 10 }, "contribution" = { "faction-numinous" = 30 } }] }
+failure = { "text" = "另一派以为你在拖时间，墓外先响了一枪。你扑倒在墓道口，子弹擦过肩头，双方的姓名又多刻上两行。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 8 }, "heat" = 6 }] }
+risk = "墓外架着的枪等不了太久"
+
+# 依据：灵教团的亡者事务、死神信仰与派系间复活计划；不宣称计划成功。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-numinous-duty"
 title = "死者留下的差遣"
-text = "灵教团的一派请你接手更深的亡者事务，其他派系仍在争论复活计划。墓园保管者可替你引向死神途径的兑换渠道。"
+text = "墓园保管者摆出几份亡者事务，分别涉及守墓、地区遗骨迁移与跨地派系接应。你必须按位格确认自己能约束什么，不能用复活许诺替代交接记录。棺灯之外另有一间不存遗骨的屋子，可商谈下一次服药准备。"
 category = "关系"
 locations = ["south-continent"]
-condition = { "faction" = "faction-numinous", "faction_rank_min" = 1, "flags_none" = ["势务：numinous：敌对"] }
+condition = { "faction" = "faction-numinous", "faction_rank_min" = 1, "flags_none" = ["势务：numinous：敌对"], "any_of" = [{ "faction" = "faction-numinous", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_none" = ["势务：numinous：履职2"] }, { "faction" = "faction-numinous", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_none" = ["势务：numinous：履职3"], "sequence_at_most" = 4 }, { "faction" = "faction-numinous", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_none" = ["势务：numinous：履职4"], "sequence_at_most" = 2 }, { "faction" = "faction-numinous", "faction_rank_min" = 1, "faction_trust_min" = 20 }] }
 weight = 18
 cooldown_days = 14
 max_times = 0
 
 [[events.choices]]
 text = "带领送葬者平息一处亡灵侵扰"
-facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "带领送葬者平息一处亡灵侵扰", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "死者留下的差遣", "scale" = "小群体", "position" = "主导", "intensity" = "复杂" }]
 cost = { "spirituality" = 6 }
 requires = { "faction" = "faction-numinous", "faction_rank_min" = 1, "faction_trust_min" = 40, "flags_none" = ["势务：numinous：履职2"] }
-success = { "text" = "你把遗体与活人都带回，教团认可你主持墓园行动。", "effects" = [{ "contribution" = { "faction-numinous" = 30 }, "faction_trust" = { "faction-numinous" = 10 }, "stats" = { "现金" = 1200 }, "credentials" = ["履职：numinous：关系等级二"], "set_flags" = ["势务：numinous：履职2"] }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 60 }
-failure = { "text" = "亡灵冲散队伍，你在救人时被阴冷穿透。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-numinous" = -5 } }] }
+success = { "text" = "你把遗体与活人都带回，教团认可你主持墓园行动。", "effects" = [{ "contribution" = { "faction-numinous" = 30 }, "faction_trust" = { "faction-numinous" = 10 }, "credentials" = ["履职：numinous：关系等级二"], "set_flags" = ["势务：numinous：履职2"] }] }
+failure = { "text" = "亡灵冲散了原定的转运队形，你在接回落单者时被阴冷穿透；履职记录暂不能结案。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-numinous" = -5 } }] }
 risk = "亡灵侵扰的街区一到夜里就没有狗叫"
 
 [[events.choices]]
 text = "以圣者身份主持地区遗骨与旧记载的回收"
-facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以圣者身份主持地区遗骨与旧记载的回收", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "死者留下的差遣", "scale" = "地区", "position" = "主导", "intensity" = "复杂" }]
 cost = { "spirituality" = 15 }
 requires = { "faction" = "faction-numinous", "faction_rank_min" = 2, "faction_trust_min" = 65, "flags_none" = ["势务：numinous：履职3"], "sequence_at_most" = 4 }
-success = { "text" = "你在派系争夺中保住人员和记录，教团愿让你参与更深的计划。", "effects" = [{ "contribution" = { "faction-numinous" = 100 }, "faction_trust" = { "faction-numinous" = 10 }, "stats" = { "现金" = 4800 }, "credentials" = ["履职：numinous：关系等级三"], "set_flags" = ["势务：numinous：履职3"] }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 85 }
+success = { "text" = "你在派系争夺中保住人员和记录，教团愿让你参与更深的计划。", "effects" = [{ "contribution" = { "faction-numinous" = 100 }, "faction_trust" = { "faction-numinous" = 10 }, "credentials" = ["履职：numinous：关系等级三"], "set_flags" = ["势务：numinous：履职3"] }] }
 failure = { "text" = "墓室中的侵扰反扑，你带着破碎记忆与伤口撤回。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 12 }, "faction_trust" = { "faction-numinous" = -5 } }] }
 risk = "派系之间已经为这批遗骨死过人"
 
 [[events.choices]]
 text = "以天使身份协调跨地区的亡者遗留争夺"
-facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "以天使身份协调跨地区的亡者遗留争夺", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
+facts = [{ "tags" = ["指挥", "谋划"], "cluster" = "死者留下的差遣", "scale" = "跨地区", "position" = "主导", "intensity" = "复杂" }]
 cost = { "spirituality" = 25 }
 requires = { "faction" = "faction-numinous", "faction_rank_min" = 3, "faction_trust_min" = 85, "flags_none" = ["势务：numinous：履职4"], "sequence_at_most" = 2 }
-success = { "text" = "你调度各队夺回关键遗留，成为教团高位资源谈判中的一员。", "effects" = [{ "contribution" = { "faction-numinous" = 300 }, "faction_trust" = { "faction-numinous" = 10 }, "stats" = { "现金" = 12000 }, "credentials" = ["履职：numinous：关系等级四"], "set_flags" = ["势务：numinous：履职4"] }] }
 check = { "main" = "意志", "sub" = "学识", "difficulty" = 105 }
+success = { "text" = "你调度各队夺回关键遗留，成为教团高位资源谈判中的一员。", "effects" = [{ "contribution" = { "faction-numinous" = 300 }, "faction_trust" = { "faction-numinous" = 10 }, "credentials" = ["履职：numinous：关系等级四"], "set_flags" = ["势务：numinous：履职4"] }] }
 failure = { "text" = "高位死亡力量击穿防护，你承受重创，送葬声久久留在耳内。", "effects" = [{ "stats" = { "生命" = -55, "失控负荷" = 20 }, "faction_trust" = { "faction-numinous" = -5 } }] }
 risk = "各地的遗留争夺背后有高位的死亡气息"
 
 [[events.choices]]
-text = "向墓园保管者询问收尸人配方和材料"
-facts = [{ "tags" = ["协商"], "cluster" = "向墓园保管者询问收尸人配方和材料", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "墓园守护人答应传授收尸人的知识，却先领你去听棺中的敲击；查清异动、送妥棺木，才是他眼下急需的帮助。", "effects" = [{ "knowledge" = { "death-9" = "已知" }, "clues" = ["墓园守护人答应传授收尸人的知识，却先领你去听棺中的敲击；查清异动、送妥棺木，才是他眼下急需的帮助。"], "stats" = { "疲劳" = 3 } }], "next_event" = "evt-factions-numinous-supply-death" }
-risk = ""
+text = "以贡献申请无遗骨的静室作服药场所"
+facts = [{ "tags" = ["协商", "确认自我"], "cluster" = "死者留下的差遣", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+requires = { "faction" = "faction-numinous", "faction_rank_min" = 1, "faction_trust_min" = 20 }
+cost = { "cash" = 240 }
+success = { "text" = "保管者记下扣除的贡献，移走灵体寄居物，与你核对门窗和隔离布置。墓园里的争论没有变成晋升成功的保证。", "effects" = [{ "credentials" = ["安全仪式场所"], "contribution" = { "faction-numinous" = -20 }, "stats" = { "疲劳" = 4 } }], "next_event" = "evt-factions-numinous-supply-death" }
 
+# 依据：灵教团的亡者事务、死神信仰与派系间复活计划；不宣称计划成功。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-numinous-betrayal"
 title = "另一派的出价"
-text = "灵教团另一派系出百镑购买你们保管遗骨的位置。他们同样谈复活死神，却准备先夺走你这一派的积存。"
+text = "灵教团另一派拿出一页与你们所存遗骨相配的墓志，愿用它交换存放地点。双方都以复活死神为名，来客却带了装骨的空箱。墓志能解开一处历史疑点，交出去的地址则会让同伴面对先于争论抵达的盗取者。"
 category = "关系"
 locations = ["south-continent"]
 condition = { "faction" = "faction-numinous", "faction_rank_min" = 1, "flags_none" = ["势务：numinous：敌对"], "faction_trust_min" = 20 }
@@ -294,31 +335,37 @@ cooldown_days = 90
 max_times = 0
 
 [[events.choices]]
-text = "出卖遗骨存放处"
-facts = [{ "tags" = ["揭露", "违约"], "cluster" = "出卖遗骨存放处", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "另一派如约付款，遗骨被抢后，你的同伴开始追索泄密者。", "effects" = [{ "faction_trust" = { "faction-numinous" = -40 }, "heat" = 30, "set_flags" = ["势务：numinous：敌对"], "stats" = { "现金" = 24000, "失控负荷" = 10, "沉溺" = 8, "人性" = -5 } }] }
-risk = "买家说完复活大业，转头就问你的同伴几点换班"
+text = "交出遗骨位置，换取失散墓志"
+facts = [{ "tags" = ["揭露", "违约"], "cluster" = "另一派的出价", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "墓志补全一段旧记录，遗骨存放处却随即遭到侵入。你的派系发现交接，原有墓园协作全部停止。", "effects" = [{ "set_flags" = ["势务：numinous：敌对"], "faction_trust" = { "faction-numinous" = -40 }, "heat" = 27, "clues" = ["墓志缺页记载同批遗骨曾被迁入一处旧墓"], "stats" = { "人性" = -3, "失控负荷" = 8 } }] }
+risk = "同伴会借遗骨上的役灵查出是谁开的口"
 
 [[events.choices]]
-text = "让买家在假开墓仪式中暴露人手"
-facts = [{ "tags" = ["布置陷阱", "保守秘密"], "cluster" = "让买家在假开墓仪式中暴露人手", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你带回另一派的袭击安排，同伴保住了遗骨。", "effects" = [{ "contribution" = { "faction-numinous" = 30 }, "faction_trust" = { "faction-numinous" = 10 }, "stats" = { "现金" = 1200 } }] }
-check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 65 }
-failure = { "text" = "对方以灵体袭来，你在冰冷中负伤倒下。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-numinous" = -5 }, "heat" = 15 }] }
-risk = "买家身边的灵体若隐若现"
+text = "约在空墓核对拓片，引出携箱的夺骨者"
+facts = [{ "tags" = ["布置陷阱", "保守秘密"], "cluster" = "另一派的出价", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 65 }
+success = { "text" = "来客把装骨空箱带进空墓，暴露了真实意图。你们保存拓片与证词，遗骨仍留在原来的封存处。", "effects" = [{ "contribution" = { "faction-numinous" = 30 }, "faction_trust" = { "faction-numinous" = 10 }, "clues" = ["另一派备好了装骨空箱，交换只是幌子"] }] }
+failure = { "text" = "携箱者发现空墓没有遗骨气息，放出灵体断后。你在冰冷中负伤，对方带着墓志退走，记下了设伏者的声音。", "effects" = [{ "heat" = 12, "stats" = { "生命" = -20, "失控负荷" = 8 } }] }
+risk = "对方随身带着役使的灵体"
 
 [[events.choices]]
-text = "卖一个空墓位置，拿走订金"
-facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "卖一个空墓位置，拿走订金", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "买家带人挖了一夜空墓，你得了钱，也挑起更深的派系疑心。", "effects" = [{ "stats" = { "现金" = 7200, "失控负荷" = 5 }, "heat" = 10 }] }
+text = "报一处空墓作存放处，先拿到墓志"
+facts = [{ "tags" = ["欺骗", "谋划"], "cluster" = "另一派的出价", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "另一派的役灵在空墓里扑空，你已把墓志拓下。历史疑点补上一角，那一派从此把你记作仇人。", "effects" = [{ "clues" = ["墓志缺页记载同批遗骨曾迁往北郊"], "heat" = 10, "stats" = { "失控负荷" = 5 } }] }
 check = { "main" = "交涉", "sub" = "学识", "difficulty" = 70 }
-failure = { "text" = "对方找来知情墓匠揭穿你，将交易证据送到原来的同伴手里。", "effects" = [{ "faction_trust" = { "faction-numinous" = -40 }, "heat" = 30, "set_flags" = ["势务：numinous：敌对"], "stats" = { "生命" = -20, "失控负荷" = 10 } }] }
-risk = "买家带着一个熟悉这片墓地的老墓匠"
+failure = { "text" = "役灵在空墓里找不到遗骨气息，来客当场收回墓志。同派也查到你私下接触，两边都要追究。", "effects" = [{ "set_flags" = ["势务：numinous：敌对"], "faction_trust" = { "faction-numinous" = -40 }, "heat" = 30, "stats" = { "生命" = -20, "失控负荷" = 10 } }] }
+risk = "另一派会带役灵先去空墓探路"
 
+[[events.choices]]
+text = "拒交位置，提出双方只交换脱敏拓片"
+facts = [{ "tags" = ["保守秘密", "克制欲望"], "cluster" = "另一派的出价", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+success = { "text" = "双方保留住址与遗骨，只核对不带定位的碑文。历史疑点尚未全解，至少没有同伴因这次交换暴露。", "effects" = [{ "faction_trust" = { "faction-numinous" = 3 }, "clues" = ["两派所存碑文出自同一座旧墓"] }] }
+
+# 依据：灵教团的亡者事务、死神信仰与派系间复活计划；不宣称计划成功。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-numinous-departure"
 title = "放下守墓提灯"
-text = "脱离灵教团后，旧同伴要求你交代接触的墓葬与派系秘密。提灯照见地上的影子，比来客多出一个。"
+text = "退出教团后，守墓人请你交清曾接触的墓葬与寄居物。提灯旁多出一道人影，始终站在你当年替死者点灯的位置。那是尚未办完的委托，不会因为你离开派系便自行安息；接替者需要知道它为何守在那里。"
 category = "关系"
 locations = ["south-continent"]
 condition = { "flags_all" = ["势务：numinous：已核验"], "flags_none" = ["势务：numinous：离开善后"], "none_of" = [{ "faction" = "faction-numinous", "faction_rank_min" = 1 }] }
@@ -327,26 +374,27 @@ cooldown_days = 7
 max_times = 0
 
 [[events.choices]]
-text = "请可靠中间人陪同，交回借用的记载"
-facts = [{ "tags" = ["伪装", "谋划"], "cluster" = "请可靠中间人陪同，交回借用的记载", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "交接墓葬记录，说明残灵未了的请求"
 cost = { "cash" = 1200 }
-success = { "text" = "记载回到原来的保管者手中，你付出财物与疲惫，换得这一派暂时放下追问。", "effects" = [{ "set_flags" = ["势务：numinous：离开善后"], "clear_flags" = ["势务：numinous：已引荐", "势务：numinous：已核验"], "faction_trust" = { "faction-numinous" = -5 } }] }
+facts = [{ "tags" = ["履约", "保守秘密"], "cluster" = "放下守墓提灯", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
 check = { "main" = "意志", "sub" = "察觉", "difficulty" = 65 }
-failure = { "text" = "另一派在交接时插手，你被阴冷与刀刃重创，追索随之展开。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 10 }, "set_flags" = ["势务：numinous：敌对"], "heat" = 15 }] }
-risk = "来客的影子比人多出一个"
+success = { "text" = "接替者认领了未完的委托，守墓人收回提灯。你离开派系差遣，遗骨与亡者请求都有了明确的接手人。", "effects" = [{ "set_flags" = ["势务：numinous：离开善后"], "clear_flags" = ["势务：numinous：已引荐", "势务：numinous：已核验", "势务：numinous：已接洽"], "faction_trust" = { "faction-numinous" = -5 }, "stats" = { "疲劳" = 6 } }] }
+failure = { "text" = "残灵不肯换人，扑向接替者时撞穿了你的胸口。另一派趁乱抢走记录，守墓人把这笔失物算在你头上。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 10 }, "set_flags" = ["势务：numinous：敌对"], "heat" = 15 }] }
+risk = "残灵认的是你，不是接替者"
 
 [[events.choices]]
-text = "扔下提灯，换路离开墓园附近"
-facts = [{ "tags" = ["伪装", "违约"], "cluster" = "扔下提灯，换路离开墓园附近", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你在墓墙边受伤离去，缺失的交代让教团继续寻人。", "effects" = [{ "set_flags" = ["势务：numinous：离开善后", "势务：numinous：敌对"], "clear_flags" = ["势务：numinous：已引荐", "势务：numinous：已核验"], "stats" = { "生命" = -12 }, "heat" = 15, "faction_trust" = { "faction-numinous" = -20 } }] }
+text = "藏起寄居物，拒绝说明墓边残灵的来历"
+facts = [{ "tags" = ["违约", "保守秘密"], "cluster" = "放下守墓提灯", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
 check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
-failure = { "text" = "路上出现送葬般的队形，你重伤挣脱，影子仍跟着你。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 10 }, "set_flags" = ["势务：numinous：敌对"], "heat" = 20 }] }
-risk = "离开墓园的每条路上都有提灯在晃"
+success = { "text" = "你带走寄居物，人影也离开原来的灯下。教团认定遗留被私藏，追索者开始借与你相连的亡者寻找去向。", "effects" = [{ "set_flags" = ["势务：numinous：离开善后", "势务：numinous：敌对"], "clear_flags" = ["势务：numinous：已引荐", "势务：numinous：已核验", "势务：numinous：已接洽"], "faction_trust" = { "faction-numinous" = -20 }, "heat" = 12 }] }
+failure = { "text" = "寄居物在你怀里发出敲棺声，守墓人当场拦下你。你挣脱时被役灵扯伤，影子在墓墙边留下一截。", "effects" = [{ "set_flags" = ["势务：numinous：敌对"], "stats" = { "生命" = -35, "失控负荷" = 10 }, "pollution" = { "亡灵侵扰" = 2 }, "heat" = 20 }] }
+risk = "寄居物不会安静地离开墓园"
 
+# 依据：灵教团的亡者事务、死神信仰与派系间复活计划；不宣称计划成功。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-numinous-pursuit"
 title = "影子替你停步"
-text = "你的影子忽然停在路灯下，身体还想向前。灵教团的追索者站在墓墙旁，要你交代出卖的遗骨与派系秘密。"
+text = "你的影子停在路灯下，身体还在向前。教团追索者站在墓墙旁，借你曾接触的寄居物唤来灵体，要求交代遗骨去向。多出来的脚印绕着灯柱转圈，每走一轮，脚踝便更冷；亡者正在被活人的争夺继续役使。"
 category = "危险"
 locations = ["south-continent"]
 condition = { "flags_all" = ["势务：numinous：敌对"] }
@@ -355,36 +403,47 @@ cooldown_days = 7
 max_times = 0
 
 [[events.choices]]
-text = "找能制止亡灵侵扰的中间人，交还遗留线索"
-facts = [{ "tags" = ["协商", "揭露"], "cluster" = "找能制止亡灵侵扰的中间人，交还遗留线索", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "交还寄居物并赔付迁葬费，求停役灵追索"
+facts = [{ "tags" = ["协商", "履约"], "cluster" = "影子替你停步", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
 cost = { "cash" = 2400 }
-success = { "text" = "你在保护下付出财物与线索，追索者取回所求，这轮阴冷的跟随停下。", "effects" = [{ "clear_flags" = ["势务：numinous：敌对"], "faction_trust" = { "faction-numinous" = 10 }, "heat" = -10, "stats" = { "疲劳" = 20, "生命" = -8 } }] }
-check = { "main" = "交涉", "sub" = "意志", "difficulty" = 70 }
-failure = { "text" = "交涉被视为拖延，灵体扑来，你重伤跌进墓土。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 12 }, "heat" = 15 }] }
-risk = "中间人身上的阴冷气息与追索者一模一样"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 70 }
+success = { "text" = "双方核对遗留清单，追索者收下赔付，撤去这轮牵引。遗骨纠纷仍有记录，你交出的去向会被逐一复查。", "effects" = [{ "clear_flags" = ["势务：numinous：敌对"], "faction_trust" = { "faction-numinous" = 10 }, "heat" = -6, "stats" = { "疲劳" = 12, "失控负荷" = -8 } }] }
+failure = { "text" = "交回的寄居物与清单少了一对，亡灵仍绕灯柱徘徊。追索者不肯撤去牵引，你拖着麻木的脚踝退入另一条街。", "effects" = [{ "heat" = 7, "stats" = { "生命" = -14, "失控负荷" = 12 } }] }
+risk = "清单上的每一件都会被核对"
 
 [[events.choices]]
-text = "带伤越过人群，摆脱近身灵体"
-facts = [{ "tags" = ["伪装", "探索"], "cluster" = "带伤越过人群，摆脱近身灵体", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你逃出墓墙的阴影，耗损的灵性却让每一步都发冷。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10 }, "heat" = 8 }] }
-check = { "main" = "身手", "sub" = "察觉", "difficulty" = 60 }
-failure = { "text" = "灵体追上脚踝，你被掀倒重伤，新的追索痕迹留在身上。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 15 }, "heat" = 20 }] }
-risk = "人群里有几个人的影子不跟着主人走"
+text = "拖着冻僵的脚踝冲出灯柱的圈子"
+facts = [{ "tags" = ["承受痛苦"], "cluster" = "影子替你停步", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+check = { "main" = "身手", "sub" = "体魄", "difficulty" = 60 }
+success = { "text" = "你撕开影子与脚跟的牵连逃出街口，每一步都冷到骨头。追索者收拢灵体，下一轮已在路上。", "effects" = [{ "stats" = { "生命" = -18, "灵性" = -10 }, "heat" = 8 }] }
+failure = { "text" = "绕圈的脚印先一步截住你，冰冷从脚踝攀到膝盖。你被掀倒在灯下，好不容易滚进阴沟才脱身。", "effects" = [{ "stats" = { "生命" = -40, "失控负荷" = 15 }, "heat" = 20 }] }
+risk = "影子还拴在灯柱下"
 
 [[events.choices]]
-text = "迎击追索者，拼命击散这一轮包围"
-facts = [{ "tags" = ["狩猎", "承受痛苦"], "cluster" = "迎击追索者，拼命击散这一轮包围", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "向受役灵体说明寄居物所在以换取通行"
+facts = [{ "tags" = ["安魂", "协商"], "cluster" = "影子替你停步", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+requires = { "abilities_any" = ["亡者通灵"] }
+cost = { "spirituality" = 6 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 60 }
+success = { "text" = "灵体指向牵引的真正节点，你借片刻松动离开灯下。教团很快会重整追索，遗骨去向依然必须交代。", "effects" = [{ "stats" = { "失控负荷" = 12 } }] }
+failure = { "text" = "灵体听见寄居物的下落，转身去追的却是你。它们贴着你的脚印走了一夜，你天亮时冻伤了双脚。", "effects" = [{ "stats" = { "生命" = -16, "失控负荷" = 14 }, "pollution" = { "亡灵侵扰" = 3 }, "heat" = 6 }] }
+risk = "受役灵体分不清命令与请求"
+
+[[events.choices]]
+text = "冲向墓墙击溃追索者，承担致命反击"
+facts = [{ "tags" = ["狩猎", "承受痛苦"], "cluster" = "影子替你停步", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
 cost = { "spirituality" = 15 }
-success = { "text" = "你付出重创打退近处敌人，当前追索中止，街头死亡又引来官方调查。", "effects" = [{ "clear_flags" = ["势务：numinous：敌对"], "stats" = { "生命" = -25, "灵性" = -20 }, "heat" = 30 }] }
 check = { "main" = "意志", "sub" = "身手", "difficulty" = 90 }
-failure = { "text" = "亡灵的侵袭抽空了最后生机，你倒在墓墙下，影子再也没有抬起。", "effects" = [{ "death" = "亡灵的侵袭抽空了最后生机，你倒在墓墙下，影子再也没有抬起。" }] }
-risk = "墓墙旁的追索者驱使着亡灵，你的影子已被他们按住；输了便倒在墓墙下"
+success = { "text" = "你踩着自己的影子扑到墓墙下，打倒唤灵的人，灯下的脚印散了。这一轮追索中止，街头死人却引来官方调查。", "effects" = [{ "clear_flags" = ["势务：numinous：敌对"], "stats" = { "生命" = -25, "灵性" = -20, "人性" = -3 }, "heat" = 30 }] }
+failure = { "text" = "灵体把你的最后一口热气抽走，你倒在墓墙下，影子再也没有抬起。", "effects" = [{ "death" = "反击灵教团追索者时被亡灵抽尽生机", "ending" = "ending-killed" }] }
+risk = "追索者身后站着整片墓园的亡者；输了便会留在墓墙下"
 lethal = true
 
+# 依据：灵教团的亡者事务、死神信仰与派系间复活计划；不宣称计划成功。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-numinous-protection"
 title = "墓园旁的守夜人"
-text = "教团同伴让你避进守墓人的屋子。追踪者在路上搜寻，门外的提灯旁另有教团成员守候。"
+text = "守墓人让你进入不存骨灰的屋子，教团同伴在门外看住灯火。追踪者正在搜查道路，你脚边却有一道不随灯动的影子。休整前必须分清是亡者随行还是敌人役使，不能把整个墓园都变成追索的媒介。"
 category = "危险"
 locations = ["south-continent"]
 condition = { "faction" = "faction-numinous", "faction_rank_min" = 1, "flags_none" = ["势务：numinous：敌对"], "faction_trust_min" = 40, "none_of" = [{ "heat_max" = 24 }] }
@@ -393,24 +452,24 @@ cooldown_days = 30
 max_times = 0
 
 [[events.choices]]
-text = "支付藏身和照料费用，留在屋内休养"
-facts = [{ "tags" = ["协商", "保守秘密"], "cluster" = "支付藏身和照料费用，留在屋内休养", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
+text = "交出接触过的寄居物，付照料费后休养"
+facts = [{ "tags" = ["守护", "确认自我"], "cluster" = "墓园旁的守夜人", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
 cost = { "cash" = 120 }
-success = { "text" = "伤口被包扎，寒意与惊惧稍稍退去，路上的搜寻暂时扑空。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = -5 }, "heat" = -5 }] }
-risk = ""
+success = { "text" = "守墓人按你的记录分开寄居物，影子留在屋外的封锁处。伤口被包扎，路上的搜寻暂时扑空。", "effects" = [{ "stats" = { "生命" = 10, "失控负荷" = -5 }, "heat" = -5 }] }
 
 [[events.choices]]
-text = "跟同伴查出墓墙外的追踪者"
-facts = [{ "tags" = ["守护", "布置陷阱"], "cluster" = "跟同伴查出墓墙外的追踪者", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-success = { "text" = "你们沿窥探痕迹找到对手，教团保住了这一处接应。", "effects" = [{ "contribution" = { "faction-numinous" = 30 }, "faction_trust" = { "faction-numinous" = 10 }, "stats" = { "现金" = 720, "灵性" = -8 } }] }
-check = { "main" = "察觉", "sub" = "意志", "difficulty" = 65 }
-failure = { "text" = "对手驱动的灵体扑来，你受伤退回，守墓人的屋子也暴露了。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 8 }, "faction_trust" = { "faction-numinous" = -5 }, "heat" = 10 }] }
-risk = "墓墙外的追踪者身边飘着一点幽绿的灯"
+text = "请同伴与自己分别记录影子的动作"
+facts = [{ "tags" = ["调查", "守护"], "cluster" = "墓园旁的守夜人", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 65 }
+success = { "text" = "两份记录对出影子受远处命令牵动的时刻，教团据此找出役灵的方向。你们换了守灯位置，未以墓中亡者作为诱饵。", "effects" = [{ "contribution" = { "faction-numinous" = 20 }, "faction_trust" = { "faction-numinous" = 5 }, "heat" = -8, "clues" = ["役灵的命令从河岸方向传来"] }] }
+failure = { "text" = "影子忽然改换步态扑向记录者，你挡在中间被阴冷穿透。守墓人停止试探，屋外役灵已听见你的应答。", "effects" = [{ "heat" = 10, "stats" = { "生命" = -14, "失控负荷" = 8 } }] }
+risk = "被盯住的影子会反扑"
 
+# 依据：灵教团的亡者事务、死神信仰与派系间复活计划；不宣称计划成功。能力许可及边界依 pathways 对应条目；本次匿名个案为游戏化情节。
 [[events]]
 id = "evt-factions-numinous-supply-death"
 title = "下葬前的敲击"
-text = "灵教团准备迁走一具遗体，棺中却在日落后响起敲击。墓园守护人需要你查明死者是否真的安息，再将棺木送往接应处。他愿从手头的收尸人资料与主材里拿出酬劳。"
+text = "迁葬的棺木日落后不断敲击，守墓人请你辨明是亡者牵挂还是附着的寄居灵体。墓园保管者带来掘墓人与通灵者资料的摘要，按你现有序列交付下一步认知。交接首先要保全遗体，异途径同行仍可把贡献留给适合自己的申请。"
 category = "危险"
 locations = ["south-continent"]
 condition = { "faction" = "faction-numinous", "faction_rank_min" = 1, "flags_none" = ["势务：numinous：敌对"] }
@@ -419,31 +478,29 @@ cooldown_days = 45
 max_times = 0
 
 [[events.choices]]
-text = "检查遗体与敲击来源，换取收尸人配方"
-facts = [{ "tags" = ["调查"], "cluster" = "检查遗体与敲击来源，换取收尸人配方", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "spirituality" = 6 }
-requires = {  }
-success = { "text" = "你找出棺中作祟的灵体并协助将它拘住。守护人把完整的收尸人配方讲给你听，直到你复述无误。", "effects" = [{ "contribution" = { "faction-numinous" = 30 } }, { "contribution" = { "faction-numinous" = -10 } }, { "knowledge" = { "death-9" = "已验证" } }] }
+text = "分清遗体与寄居物，查阅掘墓人配方摘要"
+facts = [{ "tags" = ["鉴定", "收殓"], "cluster" = "下葬前的敲击", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+requires = { "pathways" = ["death"], "sequence_at_most" = 9, "sequence_at_least" = 9 }
+cost = { "spirituality" = 5 }
 check = { "main" = "学识", "sub" = "察觉", "difficulty" = 60 }
-failure = { "text" = "棺盖突然顶起，阴冷的力量穿过胸口。你醒来时，墓土已灌进衣领。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 8 }, "faction_trust" = { "faction-numinous" = -5 }, "pollution" = { "亡灵侵蚀" = 3 } }] }
-risk = "棺木里的敲击和你的心跳越来越合拍"
+success = { "text" = "你以收尸经验把寄居物与遗体分开，迁葬得以继续。保管者交付掘墓人资料的部分认知，剩余疑点另行查证。", "effects" = [{ "knowledge" = { "death-8" = "残缺" }, "contribution" = { "faction-numinous" = 20 }, "faction_trust" = { "faction-numinous" = 5 } }] }
+failure = { "text" = "棺盖突然顶起，阴冷的力量穿过胸口。你醒来时墓土已灌进衣领，资料摘要仍锁在保管者箱里。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 8 }, "pollution" = { "亡灵侵扰" = 3 } }] }
+risk = "寄居物会抢在你分开它之前动手"
 
 [[events.choices]]
-text = "守住棺木抵达接应处，补款取回收尸人主材"
-facts = [{ "tags" = ["守护", "履约"], "cluster" = "守住棺木抵达接应处，补款取回收尸人主材", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = { "cash" = 12480, "spirituality" = 4 }
-requires = {  }
-success = { "text" = "棺盖被你加固，最终平稳落在墓穴旁。守护人收妥差额，交出封存的收尸人主材。", "effects" = [{ "contribution" = { "faction-numinous" = 30 } }, { "contribution" = { "faction-numinous" = -30 } }, { "add_items" = { "death-9-main" = 1 } }] }
-check = { "main" = "身手", "sub" = "意志", "difficulty" = 65 }
-failure = { "text" = "棺盖裂开，冰冷的指痕掐住你的脖子。迁葬者四散而逃，材料差额也赔给了这次惊变。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 8 }, "faction_trust" = { "faction-numinous" = -5 }, "pollution" = { "亡灵侵蚀" = 3 }, "heat" = 8 }] }
-risk = "棺盖上的钉子在日落后一根根松动"
+text = "辨明死亡痕迹后交棺，查阅通灵者摘要"
+facts = [{ "tags" = ["验证", "履约"], "cluster" = "下葬前的敲击", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+requires = { "pathways" = ["death"], "sequence_at_most" = 8, "sequence_at_least" = 8 }
+cost = { "spirituality" = 6 }
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 65 }
+success = { "text" = "你用对死亡痕迹的认识确认遗体不应再被惊动，棺木安全交接。通灵者资料的片段指向你的下一步准备。", "effects" = [{ "knowledge" = { "death-7" = "残缺" }, "contribution" = { "faction-numinous" = 30 }, "faction_trust" = { "faction-numinous" = 5 } }] }
+failure = { "text" = "棺盖裂开，冰冷的指痕掐住你的脖子。迁葬者四散而逃，棺木滚下坡道，交接只能改日。", "effects" = [{ "stats" = { "生命" = -28, "失控负荷" = 8 }, "pollution" = { "亡灵侵扰" = 3 }, "heat" = 8 }] }
+risk = "棺盖已经开始松动"
 
 [[events.choices]]
-text = "带走棺外徘徊的灵体，领取守夜费"
-facts = [{ "tags" = ["调查", "履约"], "cluster" = "带走棺外徘徊的灵体，领取守夜费", "scale" = "个人", "position" = "参与", "intensity" = "一般" }]
-cost = {  }
-requires = {  }
-success = { "text" = "你将灵体引向预先布置的封锁处，让迁葬者及时离开，换得一笔守夜酬金。", "effects" = [{ "contribution" = { "faction-numinous" = 30 }, "faction_trust" = { "faction-numinous" = 5 }, "stats" = { "现金" = 1440 } }] }
-check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 60 }
-failure = { "text" = "灵体沿你的引导反扑，墓园灯火全灭；你从坟边爬起时，接应者已带着酬金离开。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 6 }, "faction_trust" = { "faction-numinous" = -5 }, "pollution" = { "亡灵侵蚀" = 3 } }] }
-risk = "棺外的灵体总朝着活人最多的方向飘"
+text = "护送封好的棺木，把贡献留作后续申请"
+facts = [{ "tags" = ["守护", "履约"], "cluster" = "下葬前的敲击", "position" = "参与", "scale" = "个人", "intensity" = "一般" }]
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 60 }
+success = { "text" = "你按清点记录交妥遗体与寄居物，家属签认迁葬经过。教团将贡献列入账册，保管者等待你提出后续所需。", "effects" = [{ "contribution" = { "faction-numinous" = 30 }, "faction_trust" = { "faction-numinous" = 5 }, "stats" = { "疲劳" = 8 } }] }
+failure = { "text" = "棺底敲击忽然变成急促刮擦，寄居灵体顺你的手臂爬出。你压回棺盖时被抓伤，迁葬只能停下。", "effects" = [{ "stats" = { "生命" = -18, "失控负荷" = 10 }, "pollution" = { "亡灵侵扰" = 3 } }] }
+risk = "封好的棺也会从里面松开"
