@@ -320,12 +320,10 @@ function renderMain(data) {
     const options = data.options.length
       ? data.options
           .map((o) => {
-            const days = o.lengths
-              .map((d) => `<button class="btn" data-act="${o.index}" data-days="${d}" ${o.reasons.length ? "disabled" : ""}>${d === 1 ? "一日" : `${d}日`}</button>`)
-              .join("");
+            const length = o.days ? `${o.days}日` : "即时";
             return `<div class="option"><div><div class="label">${esc(o.label)}</div>
               ${o.reasons.length ? `<div class="reasons">${esc(o.reasons.join("；"))}</div>` : ""}</div>
-              <div class="days">${days}</div></div>`;
+              <div class="days"><button class="btn" data-act="${o.index}" ${o.reasons.length ? "disabled" : ""}>${length}</button></div></div>`;
           })
           .join("")
       : '<p class="muted">这里暂时没有可做的事。</p>';
@@ -337,7 +335,6 @@ ${notes || '<p class="muted">日子照常过去。</p>'}</div>
   const pathway = sidebar.pathway;
   const side = `<aside class="side panel scroll">
     ${pathway ? `<img class="emblem" src="${esc(pathway.image)}" alt=""><div class="pname" style="color:${esc(pathway.color)}">${esc(pathway.name)}</div>` : ""}
-    <h3 class="heading">现金</h3><div class="cash">${esc(sidebar.cash)}</div>
     ${sidebar.goal ? `<h3 class="heading">近期目标</h3><div>${esc(sidebar.goal)}</div>` : ""}
     ${sidebar.potions.length ? `<h3 class="heading">未服用的魔药</h3>${sidebar.potions.map((p) => `<div class="warn">${esc(p)}</div>`).join("")}` : ""}
     <h3 class="heading">最近</h3><div class="recent">${sidebar.recent.map((r) => `<p>${esc(r)}</p>`).join("")}</div>
@@ -355,6 +352,7 @@ ${notes || '<p class="muted">日子照常过去。</p>'}</div>
           <span class="gauge">疲劳 ${status.fatigue}</span>
           <span class="gauge">人性 ${status.humanity}</span>
           <span class="gauge ${stageTone(status.stageLevel)}">${esc(status.stage)}</span>
+          <span class="gauge ${status.heat >= 50 ? "danger" : status.heat >= 20 ? "warn" : ""}">暴露 ${status.heat}</span>
           ${status.digestion ? `<span class="gauge">消化 ${esc(status.digestion)}</span>` : ""}
         </div>
       </header>
@@ -373,7 +371,7 @@ ${notes || '<p class="muted">日子照常过去。</p>'}</div>
   view.querySelector("[data-quit]").onclick = async () => renderTitle(await call("save_and_quit"));
   view.querySelectorAll("[data-choice]").forEach((b) => (b.onclick = async () => renderMain(await call("choose", Number(b.dataset.choice)))));
   view.querySelectorAll("[data-act]").forEach(
-    (b) => (b.onclick = async () => renderMain(await call("act", Number(b.dataset.act), Number(b.dataset.days)))),
+    (b) => (b.onclick = async () => renderMain(await call("act", Number(b.dataset.act)))),
   );
   if (data.phase === "market") showMarket();
 }

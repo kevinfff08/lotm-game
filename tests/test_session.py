@@ -9,18 +9,18 @@ from engine.catalog import ActionId, ActionOption
 from engine.codex import FORMULAS, PATHWAYS, PLACES, Awareness
 from engine.daycycle import DayContext
 from engine.genesis import LifeFactory, LifeSetup
+from engine.projects import ABANDONED, DISCOVERED
 from engine.session import GameSession, Phase
 from foundation.snapshot import SnapshotCodec
 from foundation.typed_toml import TypedTomlReader
 from persistence.stores import GameStore
 from schemas.archive import LifeRecord
-from schemas.character_parts import FormulaStage, Potion
+from schemas.character_parts import FormulaStage, Potion, ProjectProgress
 from schemas.conditions import Condition
 from schemas.config import GameConfig
 from schemas.events import Choice, Cost, Event, EventCategory, Outcome
 from schemas.materials import Material, MaterialRole
 from schemas.stats import Attribute
-from schemas.world import Job
 from schemas.world_state import RunState
 from tests.fixtures import minimal_content
 
@@ -69,24 +69,37 @@ def test_new_life_applies_background_and_world_reserves() -> None:
     assert len(bad) >= 4
 
 
-def test_seven_day_rest_advances_time() -> None:
-    session = _session()
-    day = session.run.world.day
-    while session.run.world.day < day + 7:
-        if session.phase is Phase.EVENT:
-            session.choose(0)
-        elif session.phase is Phase.IDLE:
-            session.start(_option(session, ActionId.REST), days=7)
-    assert session.phase in (Phase.IDLE, Phase.EVENT)
-
-
-def test_work_pays_wage() -> None:
-    session = _session()
-    cash = session.run.character.cash
-    session.start(_option(session, ActionId.WORK))
+def _finish(session: GameSession) -> None:
     while session.phase is Phase.EVENT:
         session.choose(len(session.choice_views()) - 1)
-    assert session.run.character.cash == cash + 24 - 12
+
+
+def test_rest_lasts_until_recovered() -> None:
+    session = _session()
+    run = session.run
+    assert _option(session, ActionId.REST).days == 1
+    run.character.fatigue = 100
+    rest = _option(session, ActionId.REST)
+    assert rest.days == 5
+    day = run.world.day
+    session.start(rest)
+    _finish(session)
+    assert run.world.day == day + 5
+    assert run.character.fatigue == 0
+    run.character.life = 10
+    assert _option(session, ActionId.REST).days == 7
+
+
+def test_research_takes_its_fixed_duration_without_cash_cost() -> None:
+    session = _session()
+    run = session.run
+    option = _option(session, ActionId.RESEARCH)
+    assert option.days == 2
+    day, cash = run.world.day, run.character.cash
+    session.start(option)
+    _finish(session)
+    assert run.world.day == day + 2
+    assert run.character.cash == cash
 
 
 def test_investigation_event_interrupts_then_continues() -> None:
@@ -97,6 +110,7 @@ def test_investigation_event_interrupts_then_continues() -> None:
     event = session.current_event()
     assert event is not None and event.id == "probe"
     session.choose(1)
+    _finish(session)
     assert _phase(session) is Phase.IDLE
     assert session.run.world.day == day + 1
 
@@ -149,7 +163,7 @@ def test_forced_event_fires_once_within_its_date_window() -> None:
                 seen.append(session.run.world.day)
             session.choose(0)
         elif session.phase is Phase.IDLE:
-            session.start(_option(session, ActionId.REST), days=7)
+            session.start(_option(session, ActionId.REST))
     assert len(seen) == 1
     assert start + 2 <= seen[0] < start + 9
 
@@ -225,36 +239,29 @@ def test_codex_collects_and_archive_keeps_highest_awareness(tmp_path: Path) -> N
     assert store.archive().codex[FORMULAS]["f9"] == Awareness.UNDERSTOOD
 
 
-def test_long_plan_pauses_when_life_falls_below_half() -> None:
+def test_abandoning_a_case_is_instant_and_closes_it() -> None:
     session = _session()
     run = session.run
-    run.character.life = run.character.life_max // 2 + 1
-    run.character.cash = 0
-    day = run.world.day
-    session.start(_option(session, ActionId.REST), days=30)
-    while session.phase is Phase.EVENT:
-        session.choose(0)
-    assert session.phase is Phase.IDLE
-    assert run.world.day - day < 30
-    assert any("计划暂停" in entry.text for entry in run.log) or (
-        run.character.life * 2 < run.character.life_max
-    )
-
-
-def test_changing_job_takes_effect_immediately() -> None:
-    bundle = minimal_content.build()
-    porter = Job(id="porter", name="搬运工", daily_pay=20)
-    town = replace(bundle.locations[0], jobs=(*bundle.locations[0].jobs, "porter"))
-    bundle = replace(
-        bundle, jobs=(*bundle.jobs, porter), locations=(town, *bundle.locations[1:])
-    )
-    config = TypedTomlReader().load_file(CONFIG, GameConfig)
-    engine = Engine.build(ContentLibrary([bundle]), config)
-    session = GameSession(engine, LifeFactory(engine).create(_setup()))
+    run.character.projects["throne"] = ProjectProgress(status=DISCOVERED)
     option = next(
         o
         for o in session.actions()
-        if o.action is ActionId.CHANGE_JOB and o.target == "porter"
+        if o.action is ActionId.ABANDON and o.target == "throne"
     )
+    assert option.days == 0
+    day = run.world.day
     session.start(option)
-    assert session.run.character.job == "porter"
+    assert run.world.day == day
+    assert run.character.projects["throne"].status == ABANDONED
+    assert not any(o.target == "throne" for o in session.actions())
+
+
+def test_case_events_can_embed_a_practice_scene() -> None:
+    for seed in range(40):
+        session = _session(seed)
+        session.start(_option(session, ActionId.INVESTIGATE))
+        session.choose(1)
+        event = session.current_event()
+        if event is not None and event.category is EventCategory.PRACTICE:
+            return
+    raise AssertionError("追查事件之后应当有机会嵌入实践情境")

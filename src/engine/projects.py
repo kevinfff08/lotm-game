@@ -1,4 +1,4 @@
-"""项目：阶段推进、成本、检定、凭据与成败（设计第十五篇）。"""
+"""案件（项目）：阶段推进、成本、检定、凭据与成败（设计第十五篇）。"""
 
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -20,6 +20,7 @@ PAUSED = "暂停"
 PENDING = "待裁决"
 SUCCEEDED = "成功"
 FAILED = "失败"
+ABANDONED = "已放弃"
 
 
 @dataclass(slots=True)
@@ -64,12 +65,12 @@ class ProjectRunner:
         template = self._content.projects[project_id]
         progress = run.character.projects.get(project_id)
         if progress is None:
-            return ["尚未发现这个项目"]
-        if progress.status in (SUCCEEDED, FAILED) and not (
+            return ["尚未发现这个案件"]
+        if progress.status in (SUCCEEDED, FAILED, ABANDONED) and not (
             self.can_repeat(project_id)
             and (progress.status != SUCCEEDED or self.repeats_after_success(project_id))
         ):
-            return [f"项目已{progress.status}"]
+            return [f"案件已{progress.status}"]
         reasons = self._conditions.missing(template.entry, run)
         stage = template.stages[progress.stage]
         reasons += self._conditions.missing(stage.start, run)
@@ -105,7 +106,7 @@ class ProjectRunner:
         if not self._conditions.holds(stage.start, run) or self._affordability(
             run, stage.daily
         ):
-            self._pause(run, progress, stage, result, "条件中断，项目暂停")
+            self._pause(run, progress, stage, result, "条件中断，案件暂停")
             return result
         self._pay(run, stage.daily)
         progress.days += 1
@@ -126,7 +127,7 @@ class ProjectRunner:
         if self._affordability(run, stage.final):
             progress.status = PAUSED
             run.character.active_project = None
-            return ["无法支付阶段末尾的费用，项目暂停"]
+            return ["无法支付阶段末尾的费用，案件暂停"]
         self._pay(run, stage.final)
         success = True
         notes: list[str] = []
@@ -158,6 +159,20 @@ class ProjectRunner:
             return [f"阶段「{stage.name}」完成", *notes]
         return [*notes, *self._finish(run, template, progress)]
 
+    def abandon(self, run: RunState, project_id: str) -> list[str]:
+        """放弃案件：结束后续阶段，已发生的结果保留；可重复的案件回到可着手。"""
+        template = self._content.projects[project_id]
+        progress = run.character.projects[project_id]
+        if not template.abandonable:
+            raise ValueError("这个案件不能放弃")
+        if run.character.active_project == project_id:
+            run.character.active_project = None
+        if self.can_repeat(project_id):
+            self._restart(progress)
+        else:
+            progress.status = ABANDONED
+        return [f"你放下了「{template.name}」"]
+
     def can_repeat(self, project_id: str) -> bool:
         """项目在放弃或失败后能否重新开始。"""
         return self._content.projects[project_id].repeatable
@@ -170,7 +185,7 @@ class ProjectRunner:
     def _finish(
         self, run: RunState, template: ProjectTemplate, progress: ProjectProgress
     ) -> list[str]:
-        notes = [f"项目「{template.name}」完成"]
+        notes = [f"案件「{template.name}」了结"]
         for effect in template.success:
             notes += self._effects.apply(effect, run)
         progress.status = SUCCEEDED
@@ -189,7 +204,7 @@ class ProjectRunner:
             progress.status = FAILED
             for effect in stage.failure:
                 result.notes += self._effects.apply(effect, run)
-            result.notes.append("不可中断的仪式被打断，项目失败")
+            result.notes.append("不可中断的仪式被打断，案件失败")
             project_id = run.character.active_project
             if project_id is not None and self.can_repeat(project_id):
                 self._restart(progress)

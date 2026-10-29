@@ -1,4 +1,4 @@
-"""存续的测试：原著能力延长寿命，原著复活能力按次数复生，失控与寿终不复生。"""
+"""存续的测试：原著复活能力按次数复生，失控不复生，脱离现实时个人日结暂停。"""
 
 from dataclasses import replace
 from pathlib import Path
@@ -22,7 +22,6 @@ from schemas.world_state import RunState
 from tests.fixtures import minimal_content
 
 CONFIG = Path(__file__).resolve().parent.parent / "configs" / "default.toml"
-LONG_LIFE = 300
 REVIVALS = 2
 
 
@@ -30,7 +29,7 @@ def _engine(revivals: int = REVIVALS) -> Engine:
     bundle = minimal_content.build()
     seer = bundle.pathways[0]
     nine = seer.sequence(9)
-    ability = replace(nine.abilities[0], derived={"寿命": LONG_LIFE}, revivals=revivals)
+    ability = replace(nine.abilities[0], revivals=revivals)
     sequences = tuple(
         replace(s, abilities=(ability,)) if s.number == 9 else s for s in seer.sequences
     )
@@ -51,14 +50,6 @@ def _run(engine: Engine) -> RunState:
     return LifeFactory(engine).create(setup)
 
 
-def test_ability_extends_lifespan_to_stated_age() -> None:
-    engine = _engine()
-    run = _run(engine)
-    birth = run.character.birth_day
-    expected = engine.calendar.add_years(birth, LONG_LIFE)
-    assert engine.days.lifespan_day(run.character) == expected
-
-
 def test_revival_is_limited_by_count() -> None:
     engine = _engine()
     run = _run(engine)
@@ -70,15 +61,15 @@ def test_revival_is_limited_by_count() -> None:
     assert not engine.days.revive(run, DEATH_INJURY, [])
 
 
-def test_loss_of_control_and_old_age_are_not_revived() -> None:
+def test_loss_of_control_is_not_revived() -> None:
     engine = _engine()
     run = _run(engine)
-    for cause in ("彻底失控", "寿终"):
+    for cause in ("彻底失控", "晋升失控"):
         run.death_cause = cause
         assert not engine.days.revive(run, DEATH_INJURY, [])
 
 
-def test_detached_stage_pauses_personal_days_and_lifespan() -> None:
+def test_detached_stage_pauses_personal_days() -> None:
     bundle = minimal_content.build()
     seal = ProjectTemplate(
         id="seal",
@@ -91,14 +82,11 @@ def test_detached_stage_pauses_personal_days_and_lifespan() -> None:
     config = TypedTomlReader().load_file(CONFIG, GameConfig)
     engine = Engine.build(ContentLibrary([bundle]), config)
     run = _run(engine)
-    run.character.cash = 0
-    before = engine.days.lifespan_day(run.character)
+    run.character.fatigue = 30
     run.character.projects["seal"] = ProjectProgress(status=DISCOVERED)
     assert not engine.projects.begin(run, "seal")
-    life = run.character.life
     engine.days.settle(run, DayContext())
-    assert run.character.life == life
-    assert engine.days.lifespan_day(run.character) == before + 1
+    assert run.character.fatigue == 30
 
 
 def test_revivals_are_counted_per_pool() -> None:
@@ -137,18 +125,6 @@ def test_history_revivals_reset_on_advancement() -> None:
             assert f"{REVIVAL_USED}历史复活" not in run.character.cooldowns
             return
     raise AssertionError("低序列服药应当有成功的种子")
-
-
-def test_saints_do_not_die_of_old_age() -> None:
-    engine = _engine()
-    run = _run(engine)
-    run.character.sequence = 4
-    run.world.day = engine.days.lifespan_day(run.character) + 1
-    engine.days.settle(run, DayContext())
-    assert run.death_cause is None
-    run.character.sequence = 9
-    engine.days.settle(run, DayContext())
-    assert "寿命衰竭" in run.character.cooldowns
 
 
 def test_ending_effect_ends_life_without_revival() -> None:

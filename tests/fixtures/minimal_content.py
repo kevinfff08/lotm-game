@@ -17,7 +17,7 @@ from schemas.materials import Channel, ChannelKind, Formula, Material, MaterialR
 from schemas.pathways import Ability, AbilityKind, Pathway, PathwayGroup, Sequence
 from schemas.projects import ProjectCategory, ProjectTemplate, Stage
 from schemas.stats import Attribute
-from schemas.world import Job, Location, Residence
+from schemas.world import Location
 
 PATHWAY = "seer"
 RANKS = {9: Rank.LOW, 8: Rank.LOW, 7: Rank.MID, 6: Rank.MID, 5: Rank.MID}
@@ -89,7 +89,7 @@ def _extras() -> tuple[Event, ...]:
         title="打听",
         text="有人知道些什么。",
         category=EventCategory.ACTION,
-        action="定向调查",
+        action="追查异象",
         choices=(
             Choice(
                 text="花钱打听",
@@ -140,11 +140,6 @@ def build() -> ContentBundle:
         ),
         pathways=(pathway,),
         events=(*practices, *_extras()),
-        residences=(
-            Residence(
-                id="lodging", name="出租屋", move_in_cost=0, daily_cost=12, safe=True
-            ),
-        ),
         materials=(
             Material(
                 id="main-ingredient",
@@ -160,19 +155,15 @@ def build() -> ContentBundle:
                 name="廷根",
                 region="鲁恩",
                 description="小城",
-                residences=("lodging",),
-                jobs=("clerk",),
                 starting=True,
             ),
         ),
-        jobs=(Job(id="clerk", name="店员", daily_pay=24),),
         backgrounds=(
             Background(
                 id="clerk",
                 name="店员",
                 description="柜台后的生活",
                 attributes={Attribute.CHARISMA: 4, Attribute.WILL: -4},
-                job="clerk",
                 relation_name="老板",
                 relation_role="雇主",
             ),

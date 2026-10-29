@@ -249,7 +249,8 @@ def test_true_god_discovers_group_sefirah_contest() -> None:
         run.seed = seed
         character = run.character
         character.pathway, character.sequence = "seer", 1
-        character.absorbed.append(Absorbed("seer", 1))
+        full = engine.config.digestion.full
+        character.absorbed.append(Absorbed("seer", 1, progress=full))
         character.credentials.add(f"{prefix}seer")
         potion = Potion(formula="f0", pathway="seer", sequence=0, brewed_day=0)
         character.potions.append(potion)

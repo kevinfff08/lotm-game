@@ -79,13 +79,6 @@ class AbilityRegistry:
             ability.derived.get(quantity, 0) for ability in self.owned(character)
         )
 
-    def highest(self, character: CharacterState, quantity: str) -> int:
-        """某派生量在已有能力中的最高值（用于“至少达到”的量，如寿命）。"""
-        return max(
-            (ability.derived.get(quantity, 0) for ability in self.owned(character)),
-            default=0,
-        )
-
     def revival(
         self, character: CharacterState, used: dict[str, int]
     ) -> tuple[Ability, str] | None:

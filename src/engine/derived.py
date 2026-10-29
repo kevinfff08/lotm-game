@@ -46,7 +46,7 @@ class DerivedStats:
     def life_max(self, character: CharacterState) -> int:
         """生命上限：记录值加能力加值，有总上限。"""
         value = character.life_max + self._abilities.derived(character, LIFE_MAX_KEY)
-        return min(max(value, 1), self._config.living.life_max_cap)
+        return min(max(value, 1), self._config.survival.life_max_cap)
 
     def control_stage(self, character: CharacterState) -> int:
         """失控阶段序号：零为稳定，阈值数组长度为完全失控。"""

@@ -28,7 +28,6 @@ FORMULA_ORDER = (
 PROJECT_DISCOVERED = "可筹备"
 ANCHOR_START_STABILITY = 60
 MEMBER_RANK = 1
-LIVING_COVERED = "食宿供给"
 CREDENTIAL_EXPIRY = "凭据到期："
 REGION_FIELDS = {
     RegionKey.ORDER: "order",
@@ -93,7 +92,7 @@ class EffectApplier:
         elif stat is Stat.INDULGENCE:
             character.indulgence = _clamp(character.indulgence + delta, 0, PERCENT_MAX)
         else:
-            cap = self._config.living.life_max_cap
+            cap = self._config.survival.life_max_cap
             character.life_max = _clamp(character.life_max + delta, 1, cap)
             character.life = min(character.life, self._derived.life_max(character))
 
@@ -221,7 +220,7 @@ class EffectApplier:
         for project in effect.unlock_projects:
             if project not in character.projects:
                 character.projects[project] = ProjectProgress(status=PROJECT_DISCOVERED)
-                notes.append(f"发现项目：{self._content.projects[project].name}")
+                notes.append(f"发现案件：{self._content.projects[project].name}")
         return notes
 
     def _world(self, effect: Effect, run: RunState) -> list[str]:
@@ -239,11 +238,6 @@ class EffectApplier:
             run.world.scheduled.append(
                 ScheduledEvent(day=day, event=effect.schedule_event)
             )
-        if effect.living_covered_days:
-            run.character.cooldowns[LIVING_COVERED] = (
-                run.world.day + effect.living_covered_days
-            )
-            notes.append(f"接下来{effect.living_covered_days}日的食宿有了着落")
         for pathway_id in effect.revoke_boons:
             contract = run.character.boons.get(pathway_id)
             if contract is None or contract.status != BOON_ACTIVE:

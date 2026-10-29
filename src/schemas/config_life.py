@@ -1,4 +1,4 @@
-"""配置：开局、生存资源与恢复（设计第二篇）。"""
+"""配置：开局、存续、恢复与行动耗时（设计第二、十四篇）。"""
 
 from dataclasses import dataclass
 
@@ -19,37 +19,21 @@ class StartConfig:
     cash: int
     life: int
     humanity: int
-    lifespan_min_years: int
-    lifespan_max_years: int
 
 
 @dataclass(frozen=True, slots=True)
-class LivingConfig:
-    """生活、衰老与训练。"""
+class SurvivalConfig:
+    """生命上限与复生。"""
 
-    daily_living_cost: int
-    starving_life_loss: int
-    starving_fatigue: int
-    aging_start_years: int
-    aging_step_years: int
-    aging_life_max_loss: int
-    aging_life_max_floor: int
-    exhaustion_days: int
-    ageless_from_sequence: int
     revival_life_percent: int
     revival_load: int
     revival_exempt_causes: tuple[str, ...]
-    training_cap: int
-    training_days_per_point: int
-    training_block_load: int
-    training_block_life: int
-    training_cost_public: int
     life_max_cap: int
 
 
 @dataclass(frozen=True, slots=True)
 class RecoveryConfig:
-    """睡眠、休养与疲劳。"""
+    """自然恢复、休整与疲劳。"""
 
     sleep_spirit_percent: int
     rest_spirit_percent: int
@@ -66,3 +50,12 @@ class RecoveryConfig:
     spirit_per_will: int
     spirit_per_tier: int
     spirit_cap: int
+
+
+@dataclass(frozen=True, slots=True)
+class ActionConfig:
+    """行动耗时（第十四篇）：未列出的行动默认一日；休整按恢复所需日数，至多上限。"""
+
+    durations: dict[str, int]
+    rest_max_days: int
+    embedded_practice_percent: int

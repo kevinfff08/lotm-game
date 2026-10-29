@@ -1,4 +1,4 @@
-"""游戏会话：界面唯一的入口。管理"选行动→逐日推进→事件选择→日结"的状态机。"""
+"""游戏会话：界面唯一的入口。管理"选行动→按耗时逐日推进→事件选择→日结"的状态机。"""
 
 import enum
 from dataclasses import dataclass, field
@@ -17,15 +17,14 @@ from schemas.stats import Attribute, Stat
 from schemas.world_state import LogEntry, RunState
 
 PERCENT = 100
-AMBIENT_ALLOWED = frozenset(
-    {
-        ActionId.WORK,
-        ActionId.REST,
-        ActionId.SELF_LIFE,
-        ActionId.TRAIN,
-        ActionId.INVESTIGATE,
-    }
+# 第八篇：这些行动的日子里没有其他事件时可能遇到异象
+AMBIENT_ALLOWED = frozenset({ActionId.INVESTIGATE, ActionId.REST, ActionId.SELF_LIFE})
+# 第八篇：这些行动的事件之后可能嵌入一个实践情境
+PRACTICE_CARRIERS = frozenset(
+    {ActionId.INVESTIGATE, ActionId.RESEARCH, ActionId.VISIT, ActionId.PROJECT}
 )
+# 只在第一日抽取行动事件的多日行动
+FIRST_DAY_EVENT = frozenset({ActionId.RESEARCH})
 
 
 class Phase(enum.StrEnum):
@@ -39,12 +38,13 @@ class Phase(enum.StrEnum):
 
 @dataclass(slots=True)
 class Plan:
-    """进行中的行动计划。"""
+    """进行中的行动：剩余日数与已进行日数。"""
 
     action: ActionId
     target: str | None
     days_left: int
     detail: str | None = None
+    elapsed: int = 0
     context: DayContext = field(default_factory=DayContext)
 
 
@@ -104,23 +104,19 @@ class GameSession:
         event = self.current_event()
         return [] if event is None else self._engine.resolver.views(event, self._run)
 
-    def start(
-        self, option: ActionOption, days: int = 1, detail: str | None = None
-    ) -> StepReport:
-        """开始一个行动计划并推进到需要玩家决定为止。"""
+    def start(self, option: ActionOption, detail: str | None = None) -> StepReport:
+        """开始一个行动，按其耗时推进到需要玩家决定为止。"""
         if self._phase is not Phase.IDLE:
             raise ValueError("现在不能开始新的行动")
         if option.reasons:
             raise ValueError("；".join(option.reasons))
-        if days not in option.lengths:
-            raise ValueError("这个行动不能连续进行这么多天")
         detail = detail if detail is not None else option.detail
         report = StepReport()
         immediate = self._immediate(option, detail, report)
         if immediate:
             return report
         self._plan = Plan(
-            option.action, option.target, self._plan_days(option, days), detail=detail
+            option.action, option.target, self._plan_days(option), detail=detail
         )
         self._advance(report)
         return report
@@ -179,13 +175,13 @@ class GameSession:
             raise ValueError("你不在交易中")
         return self._engine.market.sell(self._run, material_id)
 
-    def _plan_days(self, option: ActionOption, days: int) -> int:
+    def _plan_days(self, option: ActionOption) -> int:
         if option.action is ActionId.TRAVEL and option.target is not None:
             for destination in self._engine.travel.destinations(self._run):
                 if destination.location == option.target:
                     self._run.character.cash -= destination.cost
                     return destination.days
-        return days
+        return max(option.days, 1)
 
     def _immediate(
         self, option: ActionOption, detail: str | None, report: StepReport
@@ -202,11 +198,10 @@ class GameSession:
             self._plan = Plan(action, option.target, max(stage.days, 1))
             self._advance(report)
             return True
-        if action is ActionId.CHANGE_JOB and option.target is not None:
-            job = engine.content.jobs[option.target]
-            run.character.job = job.id
-            report.notes.append(f"你开始以{job.name}为业")
-            self._log(f"改做{job.name}")
+        if action is ActionId.ABANDON and option.target is not None:
+            report.notes += engine.projects.abandon(run, option.target)
+            for note in report.notes:
+                self._log(note)
             return True
         if action is ActionId.FOCUS:
             run.character.focus = option.target
@@ -252,6 +247,8 @@ class GameSession:
         report.notes += notes
         if event_id is not None:
             self._queue.append(event_id)
+            if plan.action in PRACTICE_CARRIERS:
+                self._embed_practice()
         if plan.action in AMBIENT_ALLOWED and not self._queue:
             ambient = engine.director.ambient(run)
             if ambient is not None:
@@ -274,6 +271,7 @@ class GameSession:
         report.notes += summary.notes
         self._day_open = False
         plan.days_left -= 1
+        plan.elapsed += 1
         fresh = self._alarms() - alarms
         if sum(run.character.pollution.values()) > tainted:
             fresh.add("污染加深")
@@ -304,8 +302,6 @@ class GameSession:
             alarms.add("失控负荷升高")
         if character.fatigue >= events.pause_fatigue:
             alarms.add("过度疲劳")
-        if character.cash < engine.config.living.daily_living_cost:
-            alarms.add("现金不足以维持生活")
         alarms.update(f"新的污染：{source}" for source in character.pollution)
         return alarms
 
@@ -313,32 +309,22 @@ class GameSession:
         """执行行动当天的专属内容，返回说明与需要呈现的事件。"""
         engine = self._engine
         run = self._run
-        character = run.character
         action = plan.action
         notes: list[str] = []
-        if action is ActionId.WORK and character.job is not None:
-            pay = engine.content.jobs[character.job].daily_pay
-            engine.effects.change_stat(character, Stat.CASH, pay)
-            notes.append(f"工钱{pay}便士")
-            event = engine.director.for_action(run, action.value)
-            return notes, event.id if event else None
         if action is ActionId.REST:
-            residence = engine.content.residences.get(character.residence)
             plan.context.rested = True
-            if residence is not None and residence.safe:
-                plan.context.relief = Relief.REST
+            plan.context.relief = Relief.REST
             return notes, None
         if action is ActionId.SELF_LIFE:
             notes += engine.acting.self_life(run)
             plan.context.relief = Relief.SELF_LIFE
             return notes, None
-        if action is ActionId.TRAIN and plan.target is not None:
-            notes += self._train(Attribute(plan.target))
-            return notes, None
         if action in (ActionId.INVESTIGATE, ActionId.RESEARCH, ActionId.VISIT):
+            if action in FIRST_DAY_EVENT and plan.elapsed > 0:
+                return notes, None
             event = engine.director.for_action(run, action.value)
-            if event is None:
-                notes.append("今天没有新的发现")
+            if event is None and action is not ActionId.INVESTIGATE:
+                notes.append("这一趟没有新的发现")
             return notes, event.id if event else None
         if action is ActionId.PRACTICE:
             event = engine.director.practice(run)
@@ -433,25 +419,16 @@ class GameSession:
             )
         return [f"你运用了{ability.name}"], ability.use_event
 
-    def _train(self, attribute: Attribute) -> list[str]:
+    def _embed_practice(self) -> None:
+        """第八篇：追查、查阅、拜访与案件阶段事件之后，按机会嵌入一个实践情境。"""
         engine = self._engine
-        character = self._run.character
-        living = engine.config.living
-        if character.cash < living.training_cost_public:
-            return ["付不起训练场的费用"]
-        if (
-            character.load >= living.training_block_load
-            or character.life < living.training_block_life
-        ):
-            return ["你的状态无法专心训练"]
-        character.cash -= living.training_cost_public
-        key = f"训练：{attribute.value}"
-        character.training[key] = character.training.get(key, 0) + 1
-        if character.training[key] >= living.training_days_per_point:
-            character.training[key] = 0
-            character.attributes[attribute] += 1
-            return [f"{attribute.value}提升了"]
-        return []
+        run = self._run
+        chance = engine.config.actions.embedded_practice_percent
+        if engine.dice.roll(run, "嵌入扮演", PERCENT) > chance:
+            return
+        event = engine.director.practice(run)
+        if event is not None and event.id not in self._queue:
+            self._queue.append(event.id)
 
     def _rule(self, rule_id: str) -> str:
         character = self._run.character

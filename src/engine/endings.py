@@ -9,13 +9,11 @@ from schemas.endings import Ending, EndingCategory
 from schemas.world_state import RunState
 
 CAUSE_CATEGORIES = {
-    "寿终": None,
     "晋升陨落": EndingCategory.ADVANCEMENT_DEATH,
     "晋升失控": EndingCategory.LOST_CONTROL,
     "彻底失控": EndingCategory.LOST_CONTROL,
     "融合失控": EndingCategory.LOST_CONTROL,
     "伤病": EndingCategory.ACCIDENT,
-    "饥困": EndingCategory.ACCIDENT,
 }
 
 
@@ -34,8 +32,6 @@ class EndingJudge:
         if run.ending is not None:
             return self._content.endings[run.ending].category
         cause = run.death_cause
-        if cause == "寿终":
-            return EndingCategory.BEYONDER_OLD_AGE
         mapped = CAUSE_CATEGORIES.get(cause or "")
         return mapped if mapped is not None else EndingCategory.KILLED
 

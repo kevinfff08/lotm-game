@@ -7,7 +7,7 @@ from content.library import ContentError, ContentLibrary
 from schemas.behavior import BehaviorFact, RuleBranch
 from schemas.conditions import Condition
 from schemas.effects import Effect
-from schemas.events import Event, EventCategory, Outcome
+from schemas.events import EVENT_ACTIONS, Event, EventCategory, Outcome
 from schemas.factions import Npc
 from schemas.materials import Channel, ChannelKind
 from schemas.pathways import Aspect, PathwayKind
@@ -183,6 +183,8 @@ class ContentValidator:
             self._check_ref(location, self._lib.locations, f"{where} 的地点")
         if event.pathway is not None:
             self._check_ref(event.pathway, self._lib.pathways, f"{where} 的途径")
+        if event.action is not None and event.action not in EVENT_ACTIONS:
+            self._fail(f"{where} 的行动 {event.action} 没有事件池")
         self._check_condition(event.condition, where)
         for index, choice in enumerate(event.choices, start=1):
             at = f"{where} 选项{index}"
@@ -256,21 +258,10 @@ class ContentValidator:
 
     def _check_world(self) -> None:
         lib = self._lib
-        for location in lib.locations.values():
-            for job_id in location.jobs:
-                self._check_ref(job_id, lib.jobs, f"地点 {location.id} 的职业")
-            for residence_id in location.residences:
-                self._check_ref(
-                    residence_id, lib.residences, f"地点 {location.id} 的住所"
-                )
         for route in lib.routes:
             for end in (route.a, route.b):
                 self._check_ref(end, lib.locations, f"路线 {route.a}—{route.b} 的端点")
             self._check_condition(route.requires, f"路线 {route.a}—{route.b}")
-        for job in lib.jobs.values():
-            self._check_condition(job.requires, f"职业 {job.id}")
-        for residence in lib.residences.values():
-            self._check_condition(residence.requires, f"住所 {residence.id}")
 
     def _check_people(self) -> None:
         lib = self._lib
@@ -296,8 +287,6 @@ class ContentValidator:
             if npc.faction is not None:
                 self._check_ref(npc.faction, lib.factions, f"{where} 的势力")
             self._check_eras(npc, where)
-        for background in lib.backgrounds.values():
-            self._check_ref(background.job, lib.jobs, f"背景 {background.id} 的职业")
         for perk in lib.perks.values():
             for effect in perk.effects:
                 self._check_effect(effect, f"传承 {perk.id}")

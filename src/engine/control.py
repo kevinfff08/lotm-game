@@ -20,8 +20,8 @@ WEAKNESS_FLAG = "虚弱"
 class Relief(enum.StrEnum):
     """降低负荷的手段。"""
 
-    REST = "安全休养"
-    SELF_LIFE = "自我生活"
+    REST = "休整"
+    SELF_LIFE = "私事与陪伴"
     THERAPY = "安抚治疗"
     SANCTUARY = "宗教庇护"
 

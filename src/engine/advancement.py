@@ -266,7 +266,7 @@ class AdvancementSystem:
             ):
                 continue
             character.projects[project] = ProjectProgress(status=DISCOVERED)
-            notes.append(f"发现项目：{self._content.projects[project].name}")
+            notes.append(f"发现案件：{self._content.projects[project].name}")
         return notes
 
     def _fail(self, run: RunState, potion: Potion, roll: int) -> AdvanceOutcome:

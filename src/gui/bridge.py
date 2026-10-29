@@ -53,9 +53,9 @@ class Bridge:
         """切换稳定文本。"""
         return self._safe(self._p.toggle_stable)
 
-    def act(self, index: int, days: int) -> object:
+    def act(self, index: int) -> object:
         """执行行动。"""
-        return self._safe(lambda: self._p.act(int(index), int(days)))
+        return self._safe(lambda: self._p.act(int(index)))
 
     def confirm_drink(self, index: int) -> object:
         """确认服药。"""
