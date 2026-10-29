@@ -1,0 +1,297 @@
+# 特里尔的原创案件链（设计第十五篇“事件链”）：异象事件解锁案件，案件三阶段各有一个抉择事件。
+# 依据：world/locations.toml 的特里尔背景（因蒂斯首都、艺术与沙龙、地下）；factions 中特里尔已有的永恒烈阳教会、蒸汽教会。
+# 匿名个案为原创玩法，不涉及原著具名人物与剧情；不写配方或主材料奖励，收获为线索、组织贡献与信任。
+
+# ── 案件一：换脸的肖像 ───────────────────────────────────────
+
+[[events]]
+id = "evt-case-trier-portrait-lead"
+title = "画里的人变了"
+text = "一家小画廊的老板深夜来访：他店里一幅旧肖像，画中人的脸每过几天就换一张，换上去的都是这几周在街区里失踪的人。今天早上，画里的脸变成了他的学徒。"
+category = "行动"
+action = "追查异象"
+locations = ["trier"]
+weight = 30
+max_times = 1
+
+[[events.choices]]
+text = "随他去画廊看那幅画"
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 30 }
+facts = [{ "tags" = ["观察", "调查"], "cluster" = "换脸的肖像", "position" = "主导" }]
+success = { "text" = "画布背面贴着一张画家的标签，被雨水泡过，只剩半个姓氏和一条街名。画中学徒的眼睛在跟着你转。", "effects" = [{ "clues" = ["换脸肖像背后有画家标签，只剩半个姓氏与街名"], "unlock_projects" = ["case-trier-portrait"] }] }
+failure = { "text" = "你凑近画布时，画中人张了张嘴。你后退时撞翻了画架，那张脸仍旧对着你笑。", "effects" = [{ "stats" = { "失控负荷" = 60 }, "unlock_projects" = ["case-trier-portrait"] }] }
+
+[[events.choices]]
+text = "让他列出失踪者的名单"
+success = { "text" = "名单上有五个人，都在这一个街区，都曾在画廊里看过那幅画。", "effects" = [{ "clues" = ["换脸肖像对应五名失踪者，都曾在画廊看过此画"], "unlock_projects" = ["case-trier-portrait"] }] }
+
+[[projects]]
+id = "case-trier-portrait"
+name = "换脸的肖像"
+category = "事件链"
+description = "一幅旧肖像不断换上失踪者的脸。看过画的人一个个不见，画家留下的半个姓氏是唯一的线头。"
+entry = { "locations" = ["trier"] }
+
+[[projects.stages]]
+name = "画家的旧宅"
+days = 1
+text = "顺着标签上的街名，找到画家住过的地方。"
+start = { "locations" = ["trier"] }
+event = "evt-case-trier-portrait-1"
+
+[[projects.stages]]
+name = "画中之室"
+days = 2
+text = "失踪者不在城里，在画里。要找到进去的路。"
+start = { "locations" = ["trier"] }
+event = "evt-case-trier-portrait-2"
+
+[[projects.stages]]
+name = "最后一笔"
+days = 1
+text = "画家想要完成他的作品。最后一张脸，他选中了你。"
+start = { "locations" = ["trier"] }
+event = "evt-case-trier-portrait-3"
+
+[[events]]
+id = "evt-case-trier-portrait-1"
+title = "画家的旧宅"
+text = "旧宅的画室里，十几幅肖像蒙着白布，全是同一个人的脸——一个面容模糊的年轻人。墙上用炭笔写着：“我找不到自己的脸。”调色盘上的颜料还没干，画笔却插在一个空花瓶里，像是主人刚刚离开。"
+category = "链"
+
+[[events.choices]]
+text = "看穿画室里留下的灵性痕迹"
+requires = { "abilities_any" = ["灵视", "占卜", "危险直觉", "暗夜感知", "遗体灵视", "窥秘之眼", "错误：卓越观察", "猎人侦察", "细察肢体语言", "命运灵感", "倒吊人·9·灵感", "致密者：初步真实感知", "永生律·命运初感", "尘世之眼：9层"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 22 }
+facts = [{ "tags" = ["观察", "推理"], "cluster" = "换脸的肖像", "position" = "主导" }]
+success = { "text" = "画家早已不在人世，他的执念附在了那幅最后的肖像上。它借别人的脸，想拼出一张属于自己的脸。", "effects" = [{ "clues" = ["画家死后执念附在肖像上，借他人之脸拼凑自己"] }] }
+failure = { "text" = "你看着那些模糊的脸，自己的脸也开始发麻。镜子里，你的五官有一瞬间对不上。", "effects" = [{ "stats" = { "失控负荷" = 90 }, "pollution" = { "无面之画" = 4 } }] }
+
+[[events.choices]]
+text = "辨认颜料里调进去的东西"
+requires = { "abilities_any" = ["仪式魔法", "仪式与占卜基础", "白塔文献研读", "白塔仪式魔法", "神秘学与机械知识", "记忆唤醒", "倒吊人·9·祭祀知识与仪式魔法", "药师诊治"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 25 }
+facts = [{ "tags" = ["鉴定", "研究"], "cluster" = "换脸的肖像", "position" = "主导" }]
+success = { "text" = "颜料里调着画家自己的血和一种能承载灵性的矿粉。画布是门，颜料是锁，看画的眼睛就是钥匙。", "effects" = [{ "clues" = ["肖像颜料调着画家的血，看画者的目光是开门的钥匙"] }] }
+failure = { "text" = "你用指尖蘸了一点颜料，它顺着指纹爬进皮肤，留下一道洗不掉的灰线。", "effects" = [{ "stats" = { "失控负荷" = 80 }, "pollution" = { "无面之画" = 5 } }] }
+
+[[events.choices]]
+text = "向邻居打听画家的下落"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 45 }
+facts = [{ "tags" = ["调查"], "cluster" = "换脸的肖像", "position" = "主导" }]
+success = { "text" = "邻居说画家去年冬天就死在画室里，死前一直对着镜子画，说镜子里的人不是他。", "effects" = [{ "clues" = ["画家去年冬天死于画室，生前说镜中人不是自己"] }] }
+failure = { "text" = "邻居们都说不认识这个人。你离开时，二楼的窗帘后面有张脸一闪而过。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+
+[[events]]
+id = "evt-case-trier-portrait-2"
+title = "画中之室"
+text = "画廊打烊后，你独自站在肖像前。画中的背景是一间你从没见过的房间，五个人坐在长桌两侧，脸都朝着画外。学徒在最末，嘴唇动着，像在求救。画框的金漆在烛光下慢慢变软，像一扇等人推开的门。"
+category = "链"
+
+[[events.choices]]
+text = "借灵性的指引走进画里，把人带出来"
+requires = { "abilities_any" = ["灵视", "占卜", "危险直觉", "暗夜感知", "窥秘之眼", "命运灵感", "倒吊人·9·灵感", "致密者：初步真实感知", "永生律·命运初感", "尘世之眼：9层", "薄障开门", "仪式魔法", "白塔仪式魔法", "倒吊人·9·祭祀知识与仪式魔法"] }
+cost = { "spirituality" = 6 }
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 30 }
+risk = "画里的时间和外面不一样。"
+facts = [{ "tags" = ["救援", "探索"], "cluster" = "换脸的肖像", "position" = "主导" }]
+success = { "text" = "你牵着学徒退出画框，另外四人跟着你的灵性一步步走出来。他们的脸都还在，只是苍白得像刚画完。", "effects" = [{ "clues" = ["画中五名失踪者已被救出"], "stats" = { "人性" = 2, "疲劳" = 10 } }] }
+failure = { "text" = "你在画里迷了路，长桌越走越长。等你跌出画框，天已经亮了，你的倒影慢了半拍才跟上。", "effects" = [{ "stats" = { "失控负荷" = 150, "生命" = -10 }, "pollution" = { "无面之画" = 6 } }] }
+
+[[events.choices]]
+text = "用布蒙住画，切断它与观者的联系"
+check = { "main" = "意志", "sub" = "身手", "difficulty" = 47 }
+facts = [{ "tags" = ["守护", "布置陷阱"], "cluster" = "换脸的肖像", "position" = "主导" }]
+success = { "text" = "画被蒙住后，金漆重新变硬。画里的人暂时安全了，可想救他们出来，仍得找到画家留下的东西。", "effects" = [{ "clues" = ["蒙住肖像可以暂时切断它与观者的联系"] }] }
+failure = { "text" = "布刚盖上就滑落了。你和画中人对视了一眼，他们一起摇了摇头。", "effects" = [{ "stats" = { "失控负荷" = 100 } }] }
+
+[[events.choices]]
+text = "盯着画看下去，看画家想要什么"
+risk = "看画的眼睛就是钥匙。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 45 }
+facts = [{ "tags" = ["窥秘", "观察"], "cluster" = "换脸的肖像", "position" = "旁观" }]
+success = { "text" = "你看懂了：画家想要一张完整的、属于自己的脸，而你的脸恰好合适。你没有移开目光，这种被需要的感觉竟让你着迷。", "effects" = [{ "clues" = ["画家的执念想要一张完整的脸"], "stats" = { "失控负荷" = 200, "沉溺" = 6 }, "pollution" = { "无面之画" = 6 } }] }
+failure = { "text" = "你回过神时，脸贴着画布，鼻尖上沾着颜料。画中的长桌边，多出了一把空椅子。", "effects" = [{ "stats" = { "失控负荷" = 300, "人性" = -2 }, "pollution" = { "无面之画" = 10 } }] }
+
+[[events]]
+id = "evt-case-trier-portrait-3"
+title = "最后一笔"
+text = "画家的执念终于现身：一个没有五官的人站在画框里，手执画笔，笔尖对着你。“只差一张脸，”它说，“借我用一用，我会还给你的。”画廊的门窗都打不开了，烛火在它身边弯成一圈。"
+category = "链"
+
+[[events.choices]]
+text = "请永恒烈阳教会的人来净化画作"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 37 }
+facts = [{ "tags" = ["揭露", "净化"], "cluster" = "换脸的肖像", "position" = "参与" }]
+success = { "text" = "日光般的火焰烧穿了画布。无面的人在火中第一次有了轮廓，又在火中散去。画里的人都回来了。", "effects" = [{ "faction_trust" = { "faction-sun" = 6 }, "contribution" = { "faction-sun" = 20 }, "clues" = ["换脸肖像已由永恒烈阳教会净化"] }] }
+failure = { "text" = "他们赶到时，画已经被人买走了。买主的地址是假的。", "effects" = [{ "faction_trust" = { "faction-sun" = 2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "替它画出一张脸，让执念安息"
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 50 }
+risk = "画笔在你手里，也在它手里。"
+lethal = true
+facts = [{ "tags" = ["安魂", "制作"], "cluster" = "换脸的肖像", "position" = "主导" }]
+success = { "text" = "你照着旧宅里的炭笔草稿，一笔笔替它画出一张普通的脸。它看着画布良久，轻轻点头，带着那张脸退进了画框深处。", "effects" = [{ "clues" = ["画家的执念得到一张脸后安息"], "stats" = { "人性" = 3, "疲劳" = 12 }, "contribution" = { "faction-sun" = 10 } }] }
+failure = { "text" = "你画出来的，是你自己的脸。它很满意。你从画廊里走出来时，路人都多看了你一眼，好像在辨认一个陌生人。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 250, "人性" = -3 }, "pollution" = { "无面之画" = 10 } }] }
+
+[[events.choices]]
+text = "把脸借给它，换取它的画技与秘密"
+risk = "借出去的东西，不一定能拿回来。"
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 55 }
+facts = [{ "tags" = ["立约", "窥秘"], "cluster" = "换脸的肖像", "position" = "参与" }]
+success = { "text" = "它戴着你的脸画完了最后一笔，然后如约归还。你得到了它全部的技巧，也得到了它的习惯：每次照镜子，你都要确认一遍那是谁。", "effects" = [{ "clues" = ["以画为门的秘术"], "stats" = { "失控负荷" = 400, "沉溺" = 8, "人性" = -4 }, "pollution" = { "无面之画" = 12 } }] }
+failure = { "text" = "它没有还。你的脸在画里笑着，而你站在画外，摸到的是一片平滑的皮肤，直到天亮才慢慢长回来。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 500, "人性" = -6 }, "pollution" = { "无面之画" = 15 } }] }
+
+[[events.choices]]
+text = "砸开窗户逃出去，不再回头"
+success = { "text" = "你从碎玻璃里钻了出去。几天后画廊关门了，那幅肖像不知去向。", "effects" = [{ "clues" = ["换脸肖像随画廊关门不知去向"], "stats" = { "生命" = -4 } }] }
+
+# ── 案件二：地下的合唱 ───────────────────────────────────────
+
+[[events]]
+id = "evt-case-trier-choir-lead"
+title = "井底的歌声"
+text = "城南几口旧水井在夜里传出合唱，歌词听不清，调子却让附近的孩子跟着哼了一整天，第二天说不出话。打水的妇人说，歌声是从井底更深的地方传上来的，那里连着城市底下的老通道。"
+category = "行动"
+action = "追查异象"
+locations = ["trier"]
+weight = 30
+max_times = 1
+
+[[events.choices]]
+text = "夜里趴在井沿上听一听"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 30 }
+facts = [{ "tags" = ["观察", "调查"], "cluster" = "地下的合唱", "position" = "主导" }]
+success = { "text" = "你堵住一只耳朵听了半刻。合唱里有几十个声音，其中一些很年轻，像刚学会唱歌。歌声每隔一段就停下，像在等人加入。", "effects" = [{ "clues" = ["井底合唱有几十个声音，像在等人加入"], "unlock_projects" = ["case-trier-choir"] }] }
+failure = { "text" = "你没堵耳朵。等你回过神，自己正跟着哼，喉咙又干又疼。", "effects" = [{ "stats" = { "失控负荷" = 70 }, "pollution" = { "地下的歌" = 3 }, "unlock_projects" = ["case-trier-choir"] }] }
+
+[[events.choices]]
+text = "去看看那几个失声的孩子"
+success = { "text" = "孩子们比划着告诉你：歌声里有人在叫他们的名字，叫他们下去玩。", "effects" = [{ "clues" = ["井底歌声会叫孩子的名字，引他们下去"], "unlock_projects" = ["case-trier-choir"] }] }
+
+[[projects]]
+id = "case-trier-choir"
+name = "地下的合唱"
+category = "事件链"
+description = "城南的井底传来合唱，听到的孩子失了声。歌声来自城市底下的老通道，有人在那里组建一支越来越大的合唱团。"
+entry = { "locations" = ["trier"] }
+
+[[projects.stages]]
+name = "下井"
+days = 1
+text = "从一口旧井下到老通道，找到歌声的源头。"
+start = { "locations" = ["trier"] }
+event = "evt-case-trier-choir-1"
+
+[[projects.stages]]
+name = "合唱团"
+days = 2
+text = "歌声越来越近。通道深处有一间被人布置过的大厅。"
+start = { "locations" = ["trier"] }
+event = "evt-case-trier-choir-2"
+
+[[projects.stages]]
+name = "指挥"
+days = 1
+text = "合唱团有一位指挥。他要在下一次满员时唱完那首歌。"
+start = { "locations" = ["trier"] }
+event = "evt-case-trier-choir-3"
+
+[[events]]
+id = "evt-case-trier-choir-1"
+title = "下井"
+text = "井壁上的铁梯锈得发红，往下二十级，砖缝里开始渗出温热的水汽。底部连着一条比街道还宽的老通道，墙上有不同年代的刻痕。歌声从左边传来，地上有一串小小的赤脚脚印，朝着同一个方向。"
+category = "链"
+
+[[events.choices]]
+text = "循着歌声中的灵性找到正确的岔口"
+requires = { "abilities_any" = ["灵视", "占卜", "危险直觉", "暗夜感知", "遗体灵视", "窥秘之眼", "错误：卓越观察", "猎人侦察", "细察肢体语言", "命运灵感", "倒吊人·9·灵感", "致密者：初步真实感知", "永生律·命运初感", "尘世之眼：9层"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 22 }
+facts = [{ "tags" = ["追踪", "探索"], "cluster" = "地下的合唱", "position" = "主导" }]
+success = { "text" = "歌声里的灵性像一条发亮的线，绕开了两处塌方和一个积水的深坑，把你领到一扇半掩的石门前。", "effects" = [{ "clues" = ["老通道的歌声通向一扇半掩的石门"] }] }
+failure = { "text" = "歌声在通道里来回反弹，你分不清方向。等你找到出路，已经在地下转了大半夜。", "effects" = [{ "stats" = { "疲劳" = 10, "失控负荷" = 60 } }] }
+
+[[events.choices]]
+text = "凭体力硬闯塌方的近路"
+requires = { "abilities_any" = ["超凡体魄", "强健体魄", "太阳能力：强健体质", "致密者：强健体魄", "囚犯体魄", "维护秩序的本能与格斗", "囚犯脱困", "柔韧与节奏", "吞尾者：流浪求生"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "体魄", "sub" = "身手", "difficulty" = 25 }
+facts = [{ "tags" = ["探索"], "cluster" = "地下的合唱", "position" = "主导" }]
+success = { "text" = "你搬开碎石钻过塌方，比脚印的主人先一步到了石门前。门后歌声正盛。", "effects" = [{ "clues" = ["老通道的歌声通向一扇半掩的石门"] }] }
+failure = { "text" = "头顶落下一块石头，砸在你肩上。你咬着牙爬过去，衣服被血浸透了一片。", "effects" = [{ "stats" = { "生命" = -12 } }] }
+
+[[events.choices]]
+text = "跟着赤脚脚印，记下沿途的刻痕"
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 45 }
+facts = [{ "tags" = ["追踪", "记录"], "cluster" = "地下的合唱", "position" = "主导" }]
+success = { "text" = "脚印在一扇石门前消失了。门旁新刻了一行字：“每个声音都有位置。”", "effects" = [{ "clues" = ["石门旁新刻着“每个声音都有位置”"] }] }
+failure = { "text" = "积水抹掉了脚印。你凭记忆往回走，在一个岔口前犹豫太久，蜡烛烧到了底。", "effects" = [{ "stats" = { "疲劳" = 8 } }] }
+
+[[events]]
+id = "evt-case-trier-choir-2"
+title = "合唱团"
+text = "石门后是一座圆形大厅，台阶上站着几十个人，有工匠、乞丐、修女，还有三个孩子，都闭着眼，张着嘴。他们的声音被一根根看不见的线连到大厅中央的一口铜钟上。钟每响一次，合唱就多出一个声音。"
+category = "链"
+
+[[events.choices]]
+text = "弄懂铜钟和这场合唱是什么仪式"
+requires = { "abilities_any" = ["仪式魔法", "仪式与占卜基础", "白塔文献研读", "白塔仪式魔法", "神秘学与机械知识", "记忆唤醒", "倒吊人·9·祭祀知识与仪式魔法", "药师诊治"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 27 }
+facts = [{ "tags" = ["研究", "解密"], "cluster" = "地下的合唱", "position" = "主导" }]
+success = { "text" = "铜钟在收集声音，唱满一百个声部，这首歌就会唤来某种回应。现在已经唱到七十多个。", "effects" = [{ "clues" = ["地下铜钟收集声部，唱满一百即唤来回应"] }] }
+failure = { "text" = "你数着声部，数着数着自己也张开了嘴。等清醒过来，铜钟又响了一下。", "effects" = [{ "stats" = { "失控负荷" = 130 }, "pollution" = { "地下的歌" = 5 } }] }
+
+[[events.choices]]
+text = "一个个摇醒最近的孩子，把他们带出去"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 47 }
+risk = "唱歌的人被叫醒时，会很难受。"
+facts = [{ "tags" = ["救援", "守护"], "cluster" = "地下的合唱", "position" = "主导" }]
+success = { "text" = "你背着一个、牵着两个，把三个孩子带回了井口。合唱少了三个声音，铜钟沉默了很久。", "effects" = [{ "clues" = ["三个孩子已从地下合唱团中救出"], "stats" = { "人性" = 2, "疲劳" = 12 } }] }
+failure = { "text" = "孩子被叫醒后哭得撕心裂肺，整个合唱团同时睁开了眼睛。你抱着一个孩子退出石门。", "effects" = [{ "stats" = { "生命" = -10 }, "heat" = 4, "clues" = ["一个孩子已从地下合唱团中救出"] }] }
+
+[[events.choices]]
+text = "加入合唱，听听这首歌的全貌"
+risk = "每个声音都有位置，你的也有。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 45 }
+facts = [{ "tags" = ["窥秘", "表演"], "cluster" = "地下的合唱", "position" = "参与" }]
+success = { "text" = "你唱出了第一个音，世界一下子清晰了：每个人的声音都是一块砖，这首歌在盖一座看不见的教堂。你差一点就不想停下。", "effects" = [{ "clues" = ["地下合唱在建造一座看不见的教堂"], "stats" = { "失控负荷" = 220, "沉溺" = 6 }, "pollution" = { "地下的歌" = 6 } }] }
+failure = { "text" = "你唱了一整夜。醒来时你躺在井口边，嗓子哑得说不出话，耳朵里仍在唱。", "effects" = [{ "stats" = { "失控负荷" = 320, "人性" = -2 }, "pollution" = { "地下的歌" = 10 } }] }
+
+[[events]]
+id = "evt-case-trier-choir-3"
+title = "指挥"
+text = "指挥终于走上讲台：一个穿旧礼服的老人，双手很稳，眼睛是两个黑洞。“还差最后几个声部，”他说，“这座城上面太吵了，没有人听得见祈祷。我替他们造一座安静的教堂。你的嗓子很好。”"
+category = "链"
+
+[[events.choices]]
+text = "回地面请永恒烈阳教会封闭通道"
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 37 }
+facts = [{ "tags" = ["揭露", "守护"], "cluster" = "地下的合唱", "position" = "参与" }]
+success = { "text" = "教会的人带着日光般的灯下了井。铜钟被敲裂，合唱团的人一个个醒来，茫然地问自己为什么在这里。", "effects" = [{ "faction_trust" = { "faction-sun" = 6 }, "contribution" = { "faction-sun" = 20 }, "clues" = ["地下合唱案已由永恒烈阳教会处理"] }] }
+failure = { "text" = "他们下井时，大厅已经空了，只剩一口挂着蜘蛛网的铜钟。城南的井又安静了一阵子。", "effects" = [{ "faction_trust" = { "faction-sun" = 2 }, "heat" = 3 }] }
+
+[[events.choices]]
+text = "敲裂铜钟，打断这首歌"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 50 }
+risk = "整个合唱团都会转过来对着你。"
+lethal = true
+facts = [{ "tags" = ["破坏秩序", "救援"], "cluster" = "地下的合唱", "position" = "主导" }]
+success = { "text" = "铜钟裂开时，歌声断成一地碎片。指挥跪在讲台上，几十个人同时醒来，有人开始哭，有人开始祈祷。", "effects" = [{ "clues" = ["地下铜钟已被敲裂，合唱团苏醒"], "contribution" = { "faction-sun" = 10 }, "stats" = { "疲劳" = 12 } }] }
+failure = { "text" = "合唱团一起转向你，几十个声音灌进你的头颅。你爬回井口时，七窍都在流血。", "effects" = [{ "stats" = { "生命" = -35, "失控负荷" = 250 }, "pollution" = { "地下的歌" = 10 } }] }
+
+[[events.choices]]
+text = "替他找齐最后的声部，看那座教堂落成"
+risk = "唱完这首歌的人，再也听不见别的声音。"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 55 }
+facts = [{ "tags" = ["教唆", "窥秘"], "cluster" = "地下的合唱", "position" = "参与" }]
+success = { "text" = "最后一个声部落下，大厅里升起一座由声音砌成的穹顶。某种回应降临了片刻，你记住了它的名字，也再也忘不掉那些被你领下井的人。", "effects" = [{ "clues" = ["声音之教堂所唤来的回应"], "stats" = { "失控负荷" = 450, "沉溺" = 10, "人性" = -6 }, "pollution" = { "地下的歌" = 15 }, "heat" = 8 }] }
+failure = { "text" = "你领来的人在半路惊醒，逃回了地面。指挥看着你，说：“那就用你的。”", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 400, "人性" = -4 }, "pollution" = { "地下的歌" = 12 } }] }
+
+[[events.choices]]
+text = "退出石门，封上井口离开"
+success = { "text" = "你用石板压住了井口。几周后，城另一头的井里也开始传出歌声。", "effects" = [{ "clues" = ["地下合唱转移到了城里另一处井口"] }] }

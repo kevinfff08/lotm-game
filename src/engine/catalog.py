@@ -183,6 +183,8 @@ class ActionCatalog:
             )
             if progress.status not in (DISCOVERED, PAUSED, ACTIVE) and not again:
                 continue
+            if not engine.projects.reachable(run, project_id):
+                continue
             step = template.stages[0 if again else progress.stage]
             reasons = engine.projects.blockers(run, project_id)
             left = max(step.days - (0 if again else progress.days), 1)

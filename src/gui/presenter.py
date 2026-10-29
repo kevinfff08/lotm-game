@@ -792,6 +792,7 @@ class Presenter:
         run = self._live().run
         c = run.character
         groups: dict[str, list[Block]] = {"进行中": [], "可着手": [], "已结": []}
+        out_of_reach = 0
         for project_id, progress in c.projects.items():
             template = engine.content.projects[project_id]
             stage = template.stages[min(progress.stage, len(template.stages) - 1)]
@@ -801,6 +802,9 @@ class Presenter:
             ):
                 group = "进行中"
             elif progress.status in (DISCOVERED, PAUSED):
+                if not engine.projects.reachable(run, project_id):
+                    out_of_reach += 1
+                    continue
                 group = "可着手"
             else:
                 group = "已结"
@@ -826,6 +830,10 @@ class Presenter:
         for title, blocks in groups.items():
             result.append(heading(f"{title}的案件"))
             result += blocks or [line("暂无", "muted")]
+            if title == "可着手" and out_of_reach:
+                result.append(
+                    line(f"另有{out_of_reach}桩线索，眼下的位格或处境还够不着", "muted")
+                )
         result.append(heading("线索"))
         result += [line(clue) for clue in c.clues] or [line("暂无", "muted")]
         result.append(heading("配方"))
