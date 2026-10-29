@@ -1,5 +1,6 @@
 """游戏会话的端到端测试：行动、事件打断、日结、死亡结算与存读档。"""
 
+import json
 from dataclasses import replace
 from pathlib import Path
 
@@ -265,3 +266,16 @@ def test_case_events_can_embed_a_practice_scene() -> None:
         if event is not None and event.category is EventCategory.PRACTICE:
             return
     raise AssertionError("追查事件之后应当有机会嵌入实践情境")
+
+
+def test_old_save_with_retired_fields_still_loads(tmp_path: Path) -> None:
+    session = _session()
+    store = GameStore(tmp_path)
+    store.save(session.run)
+    path = tmp_path / "current_life.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["character"].update(
+        lifespan_day=1, residence="lodging", job="clerk", loan=None, training={}
+    )
+    path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    assert store.load().character.name == session.run.character.name

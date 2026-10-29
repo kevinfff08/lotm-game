@@ -1,0 +1,585 @@
+# 伦堡、费内波特、费萨克、圣密隆的原创案件链（设计第十五篇“事件链”）。
+# 依据：world/locations.toml 各地背景；factions 中各地已有的知识与智慧之神教会、大地母神教会、战神教会。
+# 匿名个案为原创玩法，不涉及原著具名人物与剧情；费萨克两地不涉及随年代变化的教会归属细节。
+# 不写配方或主材料奖励，收获为线索、组织贡献与信任。
+
+# ── 伦堡：译稿里多出的一行 ───────────────────────────────────
+
+[[events]]
+id = "evt-case-lenburg-translation-lead"
+title = "译稿里多出的一行"
+text = "教会学校的一位译员找你帮忙：他交出去的每份古文译稿，第二天都会多出一行他没写过的字，笔迹和他一模一样。读过那一行的学生开始在梦里说同一种没人听得懂的语言。"
+category = "行动"
+action = "追查异象"
+locations = ["lenburg"]
+weight = 30
+max_times = 1
+
+[[events.choices]]
+text = "看看那多出来的一行写着什么"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 30 }
+facts = [{ "tags" = ["研究", "鉴定"], "cluster" = "译稿里多出的一行", "position" = "主导" }]
+success = { "text" = "那一行不是译文，是一个名字的不同拼法，每份译稿上都在往完整再近一步。", "effects" = [{ "clues" = ["伦堡译稿多出的一行在逐步拼出一个名字"], "unlock_projects" = ["case-lenburg-translation"] }] }
+failure = { "text" = "你读了一遍，那一行就从纸上消失了，出现在你的笔记本里。", "effects" = [{ "stats" = { "失控负荷" = 70 }, "pollution" = { "多出的一行" = 3 }, "unlock_projects" = ["case-lenburg-translation"] }] }
+
+[[events.choices]]
+text = "让他先别再交稿，你来查"
+success = { "text" = "译员松了口气，把原稿交给你保管。原稿是从教会档案室借出来的一卷残本。", "effects" = [{ "clues" = ["伦堡怪事的原稿是档案室借出的一卷残本"], "unlock_projects" = ["case-lenburg-translation"] }] }
+
+[[projects]]
+id = "case-lenburg-translation"
+name = "译稿里多出的一行"
+category = "事件链"
+description = "伦堡一位译员的译稿每天多出一行他没写过的字，在一笔一笔拼出某个名字。读到的人会在梦里替它说话。"
+entry = { "locations" = ["lenburg"] }
+
+[[projects.stages]]
+name = "档案室的残本"
+days = 1
+text = "查清那卷残本的来历。"
+start = { "locations" = ["lenburg"] }
+event = "evt-case-lenburg-translation-1"
+
+[[projects.stages]]
+name = "说梦话的学生"
+days = 2
+text = "学生们在梦里说的语言越来越完整。"
+start = { "locations" = ["lenburg"] }
+event = "evt-case-lenburg-translation-2"
+
+[[projects.stages]]
+name = "最后一个字母"
+days = 1
+text = "名字只差最后一个字母。写完它的人会被它看见。"
+start = { "locations" = ["lenburg"] }
+event = "evt-case-lenburg-translation-3"
+
+[[events]]
+id = "evt-case-lenburg-translation-1"
+title = "档案室的残本"
+text = "档案室的借阅簿上，这卷残本三十年里只被借出过四次，每个借阅者后来都辞了职。残本的书脊里塞着一张旧纸条，用你认不出的文字写着一句话，旁边有人用教会通用语注了两个字：“别念。”"
+category = "链"
+
+[[events.choices]]
+text = "解读纸条上的文字"
+requires = { "abilities_any" = ["仪式魔法", "仪式与占卜基础", "白塔文献研读", "白塔仪式魔法", "神秘学与机械知识", "记忆唤醒", "倒吊人·9·祭祀知识与仪式魔法", "律师辩护"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 24 }
+facts = [{ "tags" = ["解密", "研究"], "cluster" = "译稿里多出的一行", "position" = "主导" }]
+success = { "text" = "纸条写着：“名字写全之时，它便能借书写之手回来。”这卷残本是一道封印，翻译就是在拆封。", "effects" = [{ "clues" = ["残本是一道封印，翻译它等于拆封"] }] }
+failure = { "text" = "你在心里默读了一遍，耳边立刻响起了第二个声音，跟着你一起读。", "effects" = [{ "stats" = { "失控负荷" = 110 }, "pollution" = { "多出的一行" = 4 } }] }
+
+[[events.choices]]
+text = "追查前四位借阅者的下落"
+check = { "main" = "学识", "sub" = "交涉", "difficulty" = 44 }
+facts = [{ "tags" = ["调查", "记录"], "cluster" = "译稿里多出的一行", "position" = "主导" }]
+success = { "text" = "四人都还活着，都在偏远教区当抄写员，都只抄祈祷文，再也不碰任何古文。", "effects" = [{ "clues" = ["前四位借阅者都改去只抄祈祷文"] }] }
+failure = { "text" = "档案员说前任的记录被人撕了。你在废纸篓里只找到一张写满同一个字母的纸。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "感知残本里藏着的东西"
+requires = { "abilities_any" = ["灵视", "占卜", "危险直觉", "暗夜感知", "遗体灵视", "窥秘之眼", "错误：卓越观察", "猎人侦察", "细察肢体语言", "命运灵感", "倒吊人·9·灵感", "致密者：初步真实感知", "永生律·命运初感", "尘世之眼：9层"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 22 }
+facts = [{ "tags" = ["观察", "窥秘"], "cluster" = "译稿里多出的一行", "position" = "主导" }]
+success = { "text" = "残本里蜷着一团很老的意识，像一只等着破壳的东西。它对你没有兴趣，只对写字的手有兴趣。", "effects" = [{ "clues" = ["残本中的意识只对书写之手有兴趣"] }] }
+failure = { "text" = "它察觉到了你，你的右手不受控制地抖了一下，在桌面上划出一个字母。", "effects" = [{ "stats" = { "失控负荷" = 100 }, "pollution" = { "多出的一行" = 3 } }] }
+
+[[events]]
+id = "evt-case-lenburg-translation-2"
+title = "说梦话的学生"
+text = "宿舍里，三个学生在梦里用同一种语言对话，声音整齐得像在背诵。他们的手在被子上一笔一画地写着。舍监说，白天问他们，他们只记得梦里有一位很有学问的老师，正在教他们写他的名字。"
+category = "链"
+
+[[events.choices]]
+text = "叫醒学生，教他们识破梦里的老师"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 46 }
+facts = [{ "tags" = ["安抚", "传授"], "cluster" = "译稿里多出的一行", "position" = "主导" }]
+success = { "text" = "你让他们每次入睡前默念自己的名字。第二夜，三人的梦话都断了，有个学生说老师生气了。", "effects" = [{ "clues" = ["默念自己的名字可以打断梦中老师的教学"], "stats" = { "人性" = 1 } }] }
+failure = { "text" = "学生们醒来后觉得你在胡说，第二夜梦话更响了。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "走进学生的梦，看看那位老师"
+requires = { "abilities_any" = ["灵视", "占卜", "暗夜感知", "窥秘之眼", "命运灵感", "倒吊人·9·灵感", "永生律·无梦之身", "永生律·失梦人", "细察肢体语言", "尘世之眼：9层"] }
+cost = { "spirituality" = 6 }
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 28 }
+risk = "梦里的老师也会教你。"
+facts = [{ "tags" = ["引导梦境", "观察"], "cluster" = "译稿里多出的一行", "position" = "主导" }]
+success = { "text" = "梦里的教室没有窗，黑板上写着只差一个字母的名字。老师背对着你，你在他转身之前把粉笔折断了。", "effects" = [{ "clues" = ["梦中黑板上的名字只差最后一个字母"] }] }
+failure = { "text" = "老师转过身来，脸是一页空白的纸。你醒来时，手指上全是粉笔灰。", "effects" = [{ "stats" = { "失控负荷" = 150 }, "pollution" = { "多出的一行" = 5 } }] }
+
+[[events.choices]]
+text = "跟着学生学这门语言"
+risk = "学会它的人，就是下一只写字的手。"
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 44 }
+facts = [{ "tags" = ["窥秘", "研究"], "cluster" = "译稿里多出的一行", "position" = "参与" }]
+success = { "text" = "你学会了几十个词，每一个都让你觉得世界更清楚了一点。你开始期待今晚的梦。", "effects" = [{ "clues" = ["梦中老师所教古语的片段"], "stats" = { "失控负荷" = 220, "沉溺" = 6, "人性" = -2 }, "pollution" = { "多出的一行" = 6 } }] }
+failure = { "text" = "你梦见自己坐在第一排，写得比谁都认真。醒来时，墙上被写满了字母。", "effects" = [{ "stats" = { "失控负荷" = 300, "人性" = -2 }, "pollution" = { "多出的一行" = 8 } }] }
+
+[[events]]
+id = "evt-case-lenburg-translation-3"
+title = "最后一个字母"
+text = "译员不见了。你在档案室找到他：他坐在残本前，眼睛闭着，手里的笔悬在纸面上方，名字只差最后一个字母。墨水正顺着笔尖慢慢聚成一滴。整座档案室的书页都在轻轻翻动。"
+category = "链"
+
+[[events.choices]]
+text = "把残本交给知识与智慧之神教会封存"
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 37 }
+facts = [{ "tags" = ["揭露", "守护"], "cluster" = "译稿里多出的一行", "position" = "参与" }]
+success = { "text" = "教会的学者把残本锁进最深的书库，学生们的梦话一夜之间停了。译员醒来后发誓再也不翻译古文。", "effects" = [{ "faction_trust" = { "faction-wisdom" = 6 }, "contribution" = { "faction-wisdom" = 20 }, "clues" = ["伦堡译稿案已由知识与智慧之神教会封存"] }] }
+failure = { "text" = "他们来时，那滴墨已经落下去了一半。残本被封存，可译员再也没能说出自己的名字。", "effects" = [{ "faction_trust" = { "faction-wisdom" = 2 }, "stats" = { "人性" = -1 } }] }
+
+[[events.choices]]
+text = "夺下他的笔，划掉整个名字"
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 50 }
+risk = "写字的手不会轻易松开。"
+lethal = true
+facts = [{ "tags" = ["救援", "破坏秩序"], "cluster" = "译稿里多出的一行", "position" = "主导" }]
+success = { "text" = "你一把夺过笔，在名字上画了一道又一道。书页停止翻动，译员软倒在椅子上，大口喘气。", "effects" = [{ "clues" = ["残本上的名字已被划去"], "contribution" = { "faction-wisdom" = 10 }, "stats" = { "疲劳" = 10 } }] }
+failure = { "text" = "笔在你手里自己动了起来，你咬着牙把它掰断，掌心被笔尖刺穿。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 200 }, "pollution" = { "多出的一行" = 8 } }] }
+
+[[events.choices]]
+text = "替他写完最后一个字母"
+risk = "被写出名字的东西，会记得是谁写的。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 55 }
+facts = [{ "tags" = ["窥秘", "献祭"], "cluster" = "译稿里多出的一行", "position" = "主导" }]
+success = { "text" = "名字完整的一瞬，你听见了它的声音。它向你道谢，送了你一段古老的知识，然后从纸上消失，不知去了哪里。", "effects" = [{ "clues" = ["古老存在所赠的知识"], "stats" = { "失控负荷" = 420, "沉溺" = 10, "人性" = -5 }, "pollution" = { "多出的一行" = 12 }, "heat" = 5 }] }
+failure = { "text" = "你写下字母的手再也停不下来，一直写到天亮，写满了整面墙。", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 480, "人性" = -5 }, "pollution" = { "多出的一行" = 15 } }] }
+
+[[events.choices]]
+text = "退出档案室，关上门"
+success = { "text" = "你关上门。第二天，教会学校宣布一位译员因病离职，档案室暂停开放。", "effects" = [{ "clues" = ["伦堡档案室暂停开放，残本下落不明"] }] }
+
+# ── 费内波特：空心的稻草人 ───────────────────────────────────
+
+[[events]]
+id = "evt-case-feynapotter-scarecrow-lead"
+title = "空心的稻草人"
+text = "城外的麦田里立起了一排新稻草人，没人记得是谁扎的。这之后，附近村子的牲畜接连失踪，诊所里来了几个说不出话的孩子，手心里攥着麦秆。大地母神教会的执事说这是丰收前的不祥兆头。"
+category = "行动"
+action = "追查异象"
+locations = ["feynapotter"]
+weight = 30
+max_times = 1
+
+[[events.choices]]
+text = "去诊所看看那几个孩子"
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 30 }
+facts = [{ "tags" = ["调查", "观察"], "cluster" = "空心的稻草人", "position" = "主导" }]
+success = { "text" = "孩子们手里的麦秆缠成了小人的样子，和田里的稻草人一模一样。他们都在麦田边玩过。", "effects" = [{ "clues" = ["失声孩子手里的麦秆小人和田里的稻草人一样"], "unlock_projects" = ["case-feynapotter-scarecrow"] }] }
+failure = { "text" = "医生不让外人靠近。你只看见一个孩子在窗边，望着麦田的方向。", "effects" = [{ "unlock_projects" = ["case-feynapotter-scarecrow"] }] }
+
+[[events.choices]]
+text = "问执事稻草人出现的日子"
+success = { "text" = "执事说稻草人是在一次夜雨后出现的，那一夜有人看见一辆没点灯的马车进了麦田。", "effects" = [{ "clues" = ["稻草人出现那夜有辆无灯马车进了麦田"], "unlock_projects" = ["case-feynapotter-scarecrow"] }] }
+
+[[projects]]
+id = "case-feynapotter-scarecrow"
+name = "空心的稻草人"
+category = "事件链"
+description = "费内波特城外的麦田立起一排来历不明的稻草人，牲畜失踪，孩子失声。稻草人是空心的，里面在长东西。"
+entry = { "locations" = ["feynapotter"] }
+
+[[projects.stages]]
+name = "麦田里的稻草人"
+days = 1
+text = "靠近稻草人，看看它们里面装着什么。"
+start = { "locations" = ["feynapotter"] }
+event = "evt-case-feynapotter-scarecrow-1"
+
+[[projects.stages]]
+name = "无灯的马车"
+days = 2
+text = "找到那辆夜里进田的马车和它的主人。"
+start = { "locations" = ["feynapotter"] }
+event = "evt-case-feynapotter-scarecrow-2"
+
+[[projects.stages]]
+name = "收割之夜"
+days = 1
+text = "稻草人里的东西快长成了。它们等的是收割的那一夜。"
+start = { "locations" = ["feynapotter"] }
+event = "evt-case-feynapotter-scarecrow-3"
+
+[[events]]
+id = "evt-case-feynapotter-scarecrow-1"
+title = "麦田里的稻草人"
+text = "稻草人的脸是用麻布缝的，眼睛位置缝着两枚铜纽扣。你拨开胸口的稻草，里面是空的，空腔内壁长满了湿润的根须，根须缠着一团还在搏动的东西，像一颗用麦秆编成的心。"
+category = "链"
+
+[[events.choices]]
+text = "感知那颗麦秆心里的生命"
+requires = { "abilities_any" = ["灵视", "占卜", "危险直觉", "暗夜感知", "遗体灵视", "窥秘之眼", "错误：卓越观察", "猎人侦察", "母亲：耕种者", "药师诊治", "命运灵感", "倒吊人·9·灵感", "致密者：初步真实感知", "尘世之眼：9层"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 22 }
+facts = [{ "tags" = ["观察", "生命培育"], "cluster" = "空心的稻草人", "position" = "主导" }]
+success = { "text" = "那是借牲畜与孩子的生命力催生出的东西，再过几天就会醒来，带着整片麦田的饥饿。", "effects" = [{ "clues" = ["稻草人里在借生命力催生会醒来的东西"] }] }
+failure = { "text" = "根须碰到你的手指就缠了上来。你扯断它们时，指尖冒出了几颗绿色的血珠。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 80 }, "pollution" = { "麦秆之心" = 3 } }] }
+
+[[events.choices]]
+text = "数清稻草人，画出它们的排列"
+check = { "main" = "察觉", "sub" = "学识", "difficulty" = 42 }
+facts = [{ "tags" = ["调查", "推理"], "cluster" = "空心的稻草人", "position" = "主导" }]
+success = { "text" = "十三个稻草人围成一个开口朝北的弧，开口对着城外一座废弃的谷仓。", "effects" = [{ "clues" = ["十三个稻草人围成弧形，开口对着废谷仓"] }] }
+failure = { "text" = "你数了三遍，每次都多出一个。最后一遍，多出来的那个转过了头。", "effects" = [{ "stats" = { "失控负荷" = 90 } }] }
+
+[[events.choices]]
+text = "拔出一颗麦秆心带走"
+risk = "它还活着。"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 45 }
+facts = [{ "tags" = ["窃取", "调查"], "cluster" = "空心的稻草人", "position" = "主导" }]
+success = { "text" = "你把那颗心装进罐子里，它在罐里跳了一夜才停下。剩下的稻草人朝你离开的方向转了转。", "effects" = [{ "clues" = ["一颗被取走的麦秆心"], "stats" = { "失控负荷" = 60 } }] }
+failure = { "text" = "心从你手里挣脱，钻回了稻草里。整排稻草人同时发出麦秆摩擦的沙沙声。", "effects" = [{ "stats" = { "生命" = -10, "失控负荷" = 100 }, "heat" = 2 }] }
+
+[[events]]
+id = "evt-case-feynapotter-scarecrow-2"
+title = "无灯的马车"
+text = "废谷仓里停着那辆马车，车厢里堆满麻布和铜纽扣。一个穿着体面的男人正在缝第十四个稻草人，嘴里念着丰收的祷词，却把母神的名字换成了另一个。他的手背上长出了细细的麦芒。"
+category = "链"
+
+[[events.choices]]
+text = "听出他篡改的是什么祷词"
+requires = { "abilities_any" = ["仪式魔法", "仪式与占卜基础", "白塔文献研读", "白塔仪式魔法", "神秘学与机械知识", "记忆唤醒", "倒吊人·9·祭祀知识与仪式魔法", "母亲：耕种者"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 27 }
+facts = [{ "tags" = ["研究", "推理"], "cluster" = "空心的稻草人", "position" = "旁观" }]
+success = { "text" = "他把丰收祷词改成了献祭祷词：稻草人收割的不是麦子，是附近所有活物的生命，用来供给他自己。", "effects" = [{ "clues" = ["稻草人仪式把附近活物的生命输送给缝制者"] }] }
+failure = { "text" = "你跟着默念了一句，掌心一阵刺痒，几根麦芒从皮肤里钻了出来。", "effects" = [{ "stats" = { "失控负荷" = 130 }, "pollution" = { "麦秆之心" = 5 } }] }
+
+[[events.choices]]
+text = "暗中跟着他，查出他的身份"
+check = { "main" = "察觉", "sub" = "身手", "difficulty" = 47 }
+facts = [{ "tags" = ["追踪", "调查"], "cluster" = "空心的稻草人", "position" = "主导" }]
+success = { "text" = "他是城里一位患了重病的磨坊主，三个月前还卧床不起，现在却健步如飞。", "effects" = [{ "clues" = ["缝稻草人的是一位病愈得离奇的磨坊主"] }] }
+failure = { "text" = "他的马车在夜里没有一点声音，你很快就跟丢了。", "effects" = [{ "stats" = { "疲劳" = 8 } }] }
+
+[[events.choices]]
+text = "帮他缝完第十四个，换他的秘方"
+risk = "麦芒会从你的手背上长出来。"
+check = { "main" = "交涉", "sub" = "身手", "difficulty" = 44 }
+facts = [{ "tags" = ["协商", "制作"], "cluster" = "空心的稻草人", "position" = "参与" }]
+success = { "text" = "你缝完了。他教你怎样把别人的生命一点点挪到自己身上。你的伤口第二天就好了，邻居家的狗却没再叫过。", "effects" = [{ "clues" = ["以稻草人挪移生命的秘方"], "stats" = { "生命" = 15, "失控负荷" = 260, "沉溺" = 6, "人性" = -4 }, "pollution" = { "麦秆之心" = 6 } }] }
+failure = { "text" = "针扎进你的手指，麦芒顺着血管往上爬。他看着你笑：“你也是好料子。”", "effects" = [{ "stats" = { "生命" = -15, "失控负荷" = 250 }, "pollution" = { "麦秆之心" = 8 } }] }
+
+[[events]]
+id = "evt-case-feynapotter-scarecrow-3"
+title = "收割之夜"
+text = "满月。十四个稻草人同时从木杆上落下，迈着僵硬的步子走向村子，胸口的麦秆心跳得像鼓。磨坊主站在田埂上，张开双臂，等着收成涌进自己的身体。村子里，有人家还亮着灯。"
+category = "链"
+
+[[events.choices]]
+text = "赶去请大地母神教会的执事"
+check = { "main" = "交涉", "sub" = "体魄", "difficulty" = 37 }
+facts = [{ "tags" = ["揭露", "守护"], "cluster" = "空心的稻草人", "position" = "参与" }]
+success = { "text" = "执事带着信众在村口唱起真正的丰收祷词，稻草人一个个倒在路上，散成了干草。磨坊主跪在田埂上，身体迅速枯萎。", "effects" = [{ "faction_trust" = { "faction-earth" = 6 }, "contribution" = { "faction-earth" = 20 }, "clues" = ["费内波特稻草人案已由大地母神教会处理"] }] }
+failure = { "text" = "执事赶到时，已有两户人家的灯灭了。稻草人散了，磨坊主却不见了踪影。", "effects" = [{ "faction_trust" = { "faction-earth" = 2 }, "stats" = { "人性" = -1 } }] }
+
+[[events.choices]]
+text = "放火烧田，拦在村口"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 50 }
+risk = "十四个稻草人都会转向你。"
+lethal = true
+facts = [{ "tags" = ["守护", "破坏秩序"], "cluster" = "空心的稻草人", "position" = "主导" }]
+success = { "text" = "火沿着麦田烧过去，稻草人在火里尖叫着倒下。天亮时，田埂上只剩一个干瘪的磨坊主和一地灰烬。", "effects" = [{ "clues" = ["费内波特麦田的稻草人已被烧尽"], "contribution" = { "faction-earth" = 10 }, "stats" = { "疲劳" = 12 }, "heat" = 3 }] }
+failure = { "text" = "一个稻草人扑倒了你，麦秆从你的伤口里往里钻。你在火光里滚了很久才把它们烧掉。", "effects" = [{ "stats" = { "生命" = -30, "失控负荷" = 180 }, "pollution" = { "麦秆之心" = 8 } }] }
+
+[[events.choices]]
+text = "抢在他之前，把收成引到自己身上"
+risk = "整片麦田的饥饿，你装不下。"
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 55 }
+facts = [{ "tags" = ["献祭", "窃取"], "cluster" = "空心的稻草人", "position" = "主导" }]
+success = { "text" = "生命涌进你的身体，你从没感到这么强壮。磨坊主在你面前枯萎，村子里的灯一盏接一盏熄灭，你没有回头。", "effects" = [{ "stats" = { "生命" = 30, "失控负荷" = 450, "沉溺" = 12, "人性" = -8 }, "pollution" = { "麦秆之心" = 12 }, "heat" = 8 }] }
+failure = { "text" = "你接住的不是生命，是饥饿。你跪在田里啃食麦秆，直到天亮才清醒过来。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 500, "人性" = -5 }, "pollution" = { "麦秆之心" = 15 } }] }
+
+[[events.choices]]
+text = "回城里去，不管麦田的事"
+success = { "text" = "第二天，城外的村子少了几户人家，麦田里的稻草人一个也不剩。", "effects" = [{ "clues" = ["费内波特城外村子少了几户人家"] }] }
+
+# ── 费萨克：雪原哨所的点名 ───────────────────────────────────
+
+[[events]]
+id = "evt-case-feysac-roll-lead"
+title = "雪原哨所的点名"
+text = "边境哨所传回的报告里，每晚点名的人数都比编制多一个，可白天清点时一个不多。哨所的士兵开始请假，说夜里点名时，那个多出来的人一直站在自己身后。军中的人想私下找个懂行的去看看。"
+category = "行动"
+action = "追查异象"
+locations = ["feysac"]
+weight = 30
+max_times = 1
+
+[[events.choices]]
+text = "向请假的士兵打听"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 30 }
+facts = [{ "tags" = ["调查", "安抚"], "cluster" = "雪原哨所的点名", "position" = "主导" }]
+success = { "text" = "士兵说多出来的那个人穿着旧式军装，脸冻得发紫，每次点到一个早已阵亡的名字，他就答“到”。", "effects" = [{ "clues" = ["哨所点名时多出的人会替一个阵亡者答到"], "unlock_projects" = ["case-feysac-roll"] }] }
+failure = { "text" = "士兵喝着烈酒不肯开口，只说：“你去了就知道。”", "effects" = [{ "unlock_projects" = ["case-feysac-roll"] }] }
+
+[[events.choices]]
+text = "接下这件差事"
+success = { "text" = "军需官给了你一张通行证和一件厚大衣，让你搭下一班补给雪橇去哨所。", "effects" = [{ "clues" = ["费萨克边境哨所每晚点名多出一人"], "unlock_projects" = ["case-feysac-roll"] }] }
+
+[[projects]]
+id = "case-feysac-roll"
+name = "雪原哨所的点名"
+category = "事件链"
+description = "费萨克边境哨所每晚点名都多出一个人，他替一个早已阵亡的名字答“到”。冻土下有人还在服役。"
+entry = { "locations" = ["feysac"] }
+
+[[projects.stages]]
+name = "夜间点名"
+days = 2
+text = "赶到哨所，参加一次夜间点名。"
+start = { "locations" = ["feysac"] }
+event = "evt-case-feysac-roll-1"
+
+[[projects.stages]]
+name = "冻土下的名册"
+days = 1
+text = "找到那个阵亡者的下落。"
+start = { "locations" = ["feysac"] }
+event = "evt-case-feysac-roll-2"
+
+[[projects.stages]]
+name = "最后一次点名"
+days = 1
+text = "让多出来的那个人离队，或者让他永远留下。"
+start = { "locations" = ["feysac"] }
+event = "evt-case-feysac-roll-3"
+
+[[events]]
+id = "evt-case-feysac-roll-1"
+title = "夜间点名"
+text = "风雪里，哨兵们在院子里列队，军士借着马灯念名册。念到第十二个名字时，队尾响起一声低沉的“到”，可那里本该没人。你回头，看见一个裹着结霜大衣的人影，肩章是很多年前的样式。"
+category = "链"
+
+[[events.choices]]
+text = "用灵性看清那个人影"
+requires = { "abilities_any" = ["灵视", "占卜", "危险直觉", "暗夜感知", "遗体灵视", "窥秘之眼", "错误：卓越观察", "猎人侦察", "细察肢体语言", "命运灵感", "倒吊人·9·灵感", "致密者：初步真实感知", "永生律·命运初感", "尘世之眼：9层"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 22 }
+facts = [{ "tags" = ["观察", "安魂"], "cluster" = "雪原哨所的点名", "position" = "主导" }]
+success = { "text" = "他是一个亡灵，执念很简单：他在等换岗的命令。没有人给他下过这道命令。", "effects" = [{ "clues" = ["多出来的亡灵在等一道从未下达的换岗命令"] }] }
+failure = { "text" = "你对上了他的眼睛。寒气从你的脚底一直爬到心口，你在雪地里站了很久才能动。", "effects" = [{ "stats" = { "生命" = -8, "失控负荷" = 90 } }] }
+
+[[events.choices]]
+text = "向军士借来旧名册对照"
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 42 }
+facts = [{ "tags" = ["调查", "记录"], "cluster" = "雪原哨所的点名", "position" = "主导" }]
+success = { "text" = "旧名册上，第十二个名字旁写着“失踪于巡逻，未寻获”。日期是二十多年前的一个暴风雪夜。", "effects" = [{ "clues" = ["第十二名哨兵二十多年前巡逻失踪，遗体未寻获"] }] }
+failure = { "text" = "旧名册被冻在柜子里，掰开时撕掉了半页。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+
+[[events.choices]]
+text = "以长官的口吻命令他报上番号"
+requires = { "abilities_any" = ["威严与仲裁", "维护秩序的本能与格斗", "律师辩护", "太阳能力：勇气赞歌", "超凡体魄"] }
+cost = { "spirituality" = 3 }
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 26 }
+facts = [{ "tags" = ["指挥", "执行规则"], "cluster" = "雪原哨所的点名", "position" = "主导" }]
+success = { "text" = "他立正，报出了番号和巡逻路线，然后指向北方的雪坡：“哨位在那边，长官。”", "effects" = [{ "clues" = ["亡灵指出他的哨位在北面雪坡"] }] }
+failure = { "text" = "他没有回答，只是看着你，像在看一个冒充长官的人。", "effects" = [{ "stats" = { "失控负荷" = 80 } }] }
+
+[[events]]
+id = "evt-case-feysac-roll-2"
+title = "冻土下的名册"
+text = "北面的雪坡下有一处坍塌的旧哨位，冰层里冻着一个人，手里攥着一本巡逻名册，最后一页写着：“换岗未到，继续值守。”他的步枪还靠在身边，枪口朝着边境的方向。"
+category = "链"
+
+[[events.choices]]
+text = "把遗体从冰层里挖出来"
+check = { "main" = "体魄", "sub" = "意志", "difficulty" = 47 }
+facts = [{ "tags" = ["收殓", "救援"], "cluster" = "雪原哨所的点名", "position" = "主导" }]
+success = { "text" = "你凿了半天冰，把他抬了出来。他很轻，像终于放下了什么。", "effects" = [{ "clues" = ["失踪哨兵的遗体已被寻回"], "stats" = { "疲劳" = 10 } }] }
+failure = { "text" = "冰层塌了一块，你和遗体一起滑进了雪沟，在里面困了半夜。", "effects" = [{ "stats" = { "生命" = -18, "疲劳" = 12 } }] }
+
+[[events.choices]]
+text = "读出名册上残留的执念"
+requires = { "abilities_any" = ["遗体灵视", "记忆唤醒", "灵视", "窥秘之眼", "倒吊人·9·灵感", "仪式与占卜基础", "白塔文献研读"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "意志", "difficulty" = 26 }
+facts = [{ "tags" = ["回忆历史", "观察"], "cluster" = "雪原哨所的点名", "position" = "主导" }]
+success = { "text" = "那夜风雪太大，换岗的人折返了，没有通知他。他一直等，等到再也等不动，仍在等。", "effects" = [{ "clues" = ["换岗者那夜折返未通知，哨兵一直等到冻死"] }] }
+failure = { "text" = "寒冷顺着名册钻进你的手指，你一连几天都觉得自己还站在风雪里。", "effects" = [{ "stats" = { "失控负荷" = 110 }, "pollution" = { "雪原的等待" = 4 } }] }
+
+[[events.choices]]
+text = "拿走他的旧步枪当纪念"
+risk = "他还在值守，这是他的枪。"
+check = { "main" = "身手", "sub" = "意志", "difficulty" = 40 }
+facts = [{ "tags" = ["窃取"], "cluster" = "雪原哨所的点名", "position" = "主导" }]
+success = { "text" = "老式步枪保养得出奇地好。那晚的点名，多出来的那个人站到了你的床边。", "effects" = [{ "stats" = { "现金" = 60, "失控负荷" = 160, "人性" = -2, "沉溺" = 3 } }] }
+failure = { "text" = "你刚握住枪托，冰层下传来一声清晰的拉枪栓声。你空着手跑回了哨所。", "effects" = [{ "stats" = { "失控负荷" = 150 }, "pollution" = { "雪原的等待" = 4 } }] }
+
+[[events]]
+id = "evt-case-feysac-roll-3"
+title = "最后一次点名"
+text = "这是你在哨所的最后一晚。军士翻开名册，所有人都在看你。院子里风很大，队尾那个结霜的人影已经站好，等着点到自己的名字。他从来没有被叫到过下岗。"
+category = "链"
+
+[[events.choices]]
+text = "替他下达换岗命令"
+check = { "main" = "意志", "sub" = "交涉", "difficulty" = 45 }
+facts = [{ "tags" = ["安魂", "回应愿望"], "cluster" = "雪原哨所的点名", "position" = "主导" }]
+success = { "text" = "你喊出他的名字：“换岗，回营休息。”他向你敬了一个礼，转身走进风雪里。之后的点名，人数再没有多过。", "effects" = [{ "clues" = ["雪原哨所的亡灵已得到换岗命令而离去"], "stats" = { "人性" = 3 }, "contribution" = { "faction-combat" = 15 }, "faction_trust" = { "faction-combat" = 4 } }] }
+failure = { "text" = "你的声音被风吹散了。他没有动，第二天的点名，依然多出一个人。", "effects" = [{ "stats" = { "失控负荷" = 100 } }] }
+
+[[events.choices]]
+text = "将遗体与报告交给军中教会安葬"
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 37 }
+facts = [{ "tags" = ["揭露", "收殓"], "cluster" = "雪原哨所的点名", "position" = "参与" }]
+success = { "text" = "随军的神职人员为他举行了迟到二十多年的葬礼。那晚之后，哨兵们又能安心入睡。", "effects" = [{ "faction_trust" = { "faction-combat" = 6 }, "contribution" = { "faction-combat" = 20 }, "clues" = ["雪原哨所的失踪者已由教会安葬"] }] }
+failure = { "text" = "报告被当作疯话搁置了。你离开时，哨兵们看你的眼神像在看一个逃兵。", "effects" = [{ "faction_trust" = { "faction-combat" = 1 }, "heat" = 2 }] }
+
+[[events.choices]]
+text = "让他继续值守，替你守着这片雪原"
+risk = "让死人站岗的人，也会被死人记住。"
+check = { "main" = "意志", "sub" = "学识", "difficulty" = 55 }
+facts = [{ "tags" = ["立约", "指挥"], "cluster" = "雪原哨所的点名", "position" = "主导" }]
+success = { "text" = "你命令他继续值守，并且只听你的。他答了“到”。从此你每次想到北方，都能感到一双冻僵的眼睛在替你看着边境。", "effects" = [{ "clues" = ["一名只听你号令的雪原亡灵哨兵"], "stats" = { "失控负荷" = 380, "沉溺" = 8, "人性" = -5 }, "pollution" = { "雪原的等待" = 10 } }] }
+failure = { "text" = "他不认你这个长官。之后很久，你睡觉时都觉得有人站在床尾，等你下令。", "effects" = [{ "stats" = { "失控负荷" = 420, "人性" = -3 }, "pollution" = { "雪原的等待" = 12 } }] }
+
+[[events.choices]]
+text = "搭下一班雪橇离开"
+success = { "text" = "你没有参加最后一次点名。后来听说，那个哨所又有两名士兵请了长假。", "effects" = [{ "clues" = ["雪原哨所的点名仍多出一人"] }] }
+
+# ── 圣密隆：铁面修士 ─────────────────────────────────────────
+
+[[events]]
+id = "evt-case-saint-millom-mask-lead"
+title = "铁面修士"
+text = "城郊一座小修道院收留伤残的退伍兵。最近，几个退伍兵在夜里戴着铁面具上街，用不属于自己的力气砸碎了酒馆的门。他们白天又变回了拄拐的老兵，什么都不记得，只是旧伤不再疼了。"
+category = "行动"
+action = "追查异象"
+locations = ["saint-millom"]
+weight = 30
+max_times = 1
+
+[[events.choices]]
+text = "去修道院看看那些老兵"
+check = { "main" = "察觉", "sub" = "交涉", "difficulty" = 30 }
+facts = [{ "tags" = ["调查", "观察"], "cluster" = "铁面修士", "position" = "主导" }]
+success = { "text" = "老兵们的床头都挂着一副铁面具，是修道院长亲手打的，说能镇住伤痛。面具内侧刻着细密的符文。", "effects" = [{ "clues" = ["修道院长给老兵打了刻着符文的铁面具"], "unlock_projects" = ["case-saint-millom-mask"] }] }
+failure = { "text" = "修士不让外人进病房。门缝里，你看见一排挂在墙上的铁面具。", "effects" = [{ "unlock_projects" = ["case-saint-millom-mask"] }] }
+
+[[events.choices]]
+text = "到被砸的酒馆问问那夜的事"
+success = { "text" = "酒馆老板说，戴面具的人进门时一言不发，只砸了墙上挂的一面旧军旗。", "effects" = [{ "clues" = ["戴铁面具的老兵只砸了酒馆里的旧军旗"], "unlock_projects" = ["case-saint-millom-mask"] }] }
+
+[[projects]]
+id = "case-saint-millom-mask"
+name = "铁面修士"
+category = "事件链"
+description = "圣密隆城郊修道院的伤残老兵夜里戴上铁面具，用不属于自己的力气上街砸东西。面具镇住了伤痛，也让别的东西住了进去。"
+entry = { "locations" = ["saint-millom"] }
+
+[[projects.stages]]
+name = "面具内侧的符文"
+days = 1
+text = "弄清铁面具上的符文是做什么用的。"
+start = { "locations" = ["saint-millom"] }
+event = "evt-case-saint-millom-mask-1"
+
+[[projects.stages]]
+name = "夜行的老兵"
+days = 1
+text = "跟着戴面具的老兵，看他们要去哪里。"
+start = { "locations" = ["saint-millom"] }
+event = "evt-case-saint-millom-mask-2"
+
+[[projects.stages]]
+name = "院长的锻炉"
+days = 1
+text = "修道院长在地下有一座锻炉，最后一副面具今夜打成。"
+start = { "locations" = ["saint-millom"] }
+event = "evt-case-saint-millom-mask-3"
+
+[[events]]
+id = "evt-case-saint-millom-mask-1"
+title = "面具内侧的符文"
+text = "你借着探病的名义摸到一副面具。铁很冷，内侧的符文却微微发热，摸上去像摸到一张人的脸。面具的额头处刻着一个小小的军团徽记，你没见过这种样式，修士说那是院长年轻时所在的部队。"
+category = "链"
+
+[[events.choices]]
+text = "解读面具内侧的符文"
+requires = { "abilities_any" = ["仪式魔法", "仪式与占卜基础", "白塔文献研读", "白塔仪式魔法", "神秘学与机械知识", "记忆唤醒", "倒吊人·9·祭祀知识与仪式魔法", "药师诊治"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "学识", "sub" = "察觉", "difficulty" = 24 }
+facts = [{ "tags" = ["解密", "鉴定"], "cluster" = "铁面修士", "position" = "主导" }]
+success = { "text" = "符文把战死者残留的意志封进铁里，戴上的人会借到死者的力气，也会替死者去做他们没做完的事。", "effects" = [{ "clues" = ["铁面具封着战死者的意志，戴者替死者行事"] }] }
+failure = { "text" = "你读得太认真，耳边响起了号角声和喊杀声，手不自觉地握成了拳。", "effects" = [{ "stats" = { "失控负荷" = 110 }, "pollution" = { "铁面下的战意" = 4 } }] }
+
+[[events.choices]]
+text = "感知面具里住着的东西"
+requires = { "abilities_any" = ["灵视", "占卜", "危险直觉", "暗夜感知", "遗体灵视", "窥秘之眼", "错误：卓越观察", "猎人侦察", "细察肢体语言", "命运灵感", "倒吊人·9·灵感", "致密者：初步真实感知", "永生律·命运初感", "尘世之眼：9层"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "察觉", "sub" = "意志", "difficulty" = 22 }
+facts = [{ "tags" = ["观察", "推理"], "cluster" = "铁面修士", "position" = "主导" }]
+success = { "text" = "每副面具里都有一个战死的士兵，满腔怒火，没有方向。有人在给这些怒火指路。", "effects" = [{ "clues" = ["面具里的战死者怒火被人引导"] }] }
+failure = { "text" = "面具里的人睁开了眼。一股不属于你的愤怒冲上来，你差点把面具砸在地上。", "effects" = [{ "stats" = { "失控负荷" = 100 } }] }
+
+[[events.choices]]
+text = "向老修士打听院长的过去"
+check = { "main" = "交涉", "sub" = "察觉", "difficulty" = 42 }
+facts = [{ "tags" = ["调查", "回忆历史"], "cluster" = "铁面修士", "position" = "主导" }]
+success = { "text" = "老修士说院长的部队在一场败仗里全军覆没，只有他活了下来。他说过，要让战友们“再站一次队”。", "effects" = [{ "clues" = ["院长所在部队全军覆没，他想让战友再站一次队"] }] }
+failure = { "text" = "老修士只是摇头，说院长是个虔诚的好人。", "effects" = [{ "stats" = { "疲劳" = 6 } }] }
+
+[[events]]
+id = "evt-case-saint-millom-mask-2"
+title = "夜行的老兵"
+text = "午夜，五个戴铁面具的老兵走出修道院，步伐整齐得像一支小队。他们没有拐杖，穿过城郊，停在一位退役军官的宅邸外。那位军官当年下令撤退，丢下了一整个团。"
+category = "链"
+
+[[events.choices]]
+text = "抢在他们之前，把军官带走"
+check = { "main" = "身手", "sub" = "交涉", "difficulty" = 47 }
+risk = "他们只认一个目标。"
+facts = [{ "tags" = ["救援", "守护"], "cluster" = "铁面修士", "position" = "主导" }]
+success = { "text" = "你从后门叫醒军官，带着他躲进马厩。面具小队砸开前门，搜了一圈，又整齐地走了。", "effects" = [{ "clues" = ["面具小队的目标是当年下令撤退的军官"], "stats" = { "人性" = 1 } }] }
+failure = { "text" = "军官不信你，大声呼叫仆人。面具小队听到声音，转向了你。", "effects" = [{ "stats" = { "生命" = -18 }, "heat" = 4 }] }
+
+[[events.choices]]
+text = "用力量正面拦下小队"
+requires = { "abilities_any" = ["超凡体魄", "强健体魄", "太阳能力：强健体质", "致密者：强健体魄", "囚犯体魄", "维护秩序的本能与格斗", "武器精通", "阴影刺杀"] }
+cost = { "spirituality" = 4 }
+check = { "main" = "体魄", "sub" = "身手", "difficulty" = 30 }
+facts = [{ "tags" = ["守护", "征服"], "cluster" = "铁面修士", "position" = "主导" }]
+success = { "text" = "你打落了领头那人的面具。面具一掉，他就跪在地上，是个哭泣的老人。其余四人停下了脚步。", "effects" = [{ "clues" = ["打落面具即可让戴者恢复原状"] }] }
+failure = { "text" = "他们用的是死人的力气，不会累也不会痛。你被打倒在雪地里，他们跨过你走向宅邸。", "effects" = [{ "stats" = { "生命" = -25, "失控负荷" = 80 } }] }
+
+[[events.choices]]
+text = "袖手旁观，让死者讨回他们的账"
+risk = "你看着，也就成了他们的一员。"
+check = { "main" = "意志", "sub" = "察觉", "difficulty" = 44 }
+facts = [{ "tags" = ["观察"], "cluster" = "铁面修士", "position" = "旁观" }]
+success = { "text" = "宅邸里传出一声惨叫。你没有动，心里竟觉得这很公平。那份公平感，让你有点害怕。", "effects" = [{ "clues" = ["退役军官死于面具小队之手"], "stats" = { "失控负荷" = 160, "人性" = -3 } }] }
+failure = { "text" = "你站在阴影里，愤怒从面具那边一路传到你身上。你握着拳头，指甲掐进了掌心。", "effects" = [{ "stats" = { "失控负荷" = 200, "人性" = -2 }, "pollution" = { "铁面下的战意" = 5 } }] }
+
+[[events]]
+id = "evt-case-saint-millom-mask-3"
+title = "院长的锻炉"
+text = "修道院地下，锻炉的火映红了墙壁。院长赤着上身锤打着最后一副面具，额头上满是汗。墙上挂着一整排面具，每副下面写着一个名字，整整一个团。“他们还没死完，”他说，“我得让他们排好队。”"
+category = "链"
+
+[[events.choices]]
+text = "劝院长放下锤子，让战友安息"
+check = { "main" = "交涉", "sub" = "意志", "difficulty" = 45 }
+facts = [{ "tags" = ["说服", "安魂"], "cluster" = "铁面修士", "position" = "主导" }]
+success = { "text" = "你念出墙上的名字，一个一个，像在点名。念完最后一个，院长放下锤子，哭了很久。第二天，他把面具全部熔进了一口钟里。", "effects" = [{ "clues" = ["铁面修士案以面具熔铸成钟了结"], "stats" = { "人性" = 3 }, "contribution" = { "faction-combat" = 15 } }] }
+failure = { "text" = "他听不进去。锤子又落了下去，火星溅在你的手背上。", "effects" = [{ "stats" = { "生命" = -6, "失控负荷" = 100 } }] }
+
+[[events.choices]]
+text = "向军中教会举报这座修道院"
+check = { "main" = "交涉", "sub" = "学识", "difficulty" = 37 }
+facts = [{ "tags" = ["揭露", "执行规则"], "cluster" = "铁面修士", "position" = "参与" }]
+success = { "text" = "教会的人封了锻炉，收走所有面具。院长被带走时一直回头看墙上的名字。", "effects" = [{ "faction_trust" = { "faction-combat" = 6 }, "contribution" = { "faction-combat" = 20 }, "clues" = ["铁面修士案已由军中教会处理"] }] }
+failure = { "text" = "他们来时，锻炉已经冷了，院长带着最后一副面具不知去向。", "effects" = [{ "faction_trust" = { "faction-combat" = 2 } }] }
+
+[[events.choices]]
+text = "戴上最后一副面具"
+risk = "你会借到一整个团的愤怒。"
+check = { "main" = "意志", "sub" = "体魄", "difficulty" = 55 }
+facts = [{ "tags" = ["窥秘", "承受痛苦"], "cluster" = "铁面修士", "position" = "主导" }]
+success = { "text" = "一整个团的愤怒灌进你的身体，你感到前所未有的力量。你撑住了，摘下面具时，手还在抖，心里多了一团不属于自己的火。", "effects" = [{ "clues" = ["借战死者之力的铁面秘术"], "stats" = { "失控负荷" = 420, "沉溺" = 10, "人性" = -5 }, "pollution" = { "铁面下的战意" = 12 } }] }
+failure = { "text" = "你在锻炉边醒来，手里攥着锤子，墙上的面具碎了一半，院长倒在你脚边喘气。你什么都不记得。", "effects" = [{ "stats" = { "生命" = -20, "失控负荷" = 500, "人性" = -5 }, "pollution" = { "铁面下的战意" = 15 }, "heat" = 6 }] }
+
+[[events.choices]]
+text = "退出修道院，离开城郊"
+success = { "text" = "那之后，城里又有几位退役军官的家门被砸开。报纸说是醉酒的老兵闹事。", "effects" = [{ "clues" = ["圣密隆的铁面小队仍在夜里出没"] }] }

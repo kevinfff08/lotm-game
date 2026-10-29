@@ -122,13 +122,14 @@ def test_practice_choices_without_check_can_still_match_their_rules() -> None:
     assert not blocked
 
 
-def test_every_starting_city_has_a_case_lead_wired_to_a_full_case() -> None:
+def test_every_ordinary_city_has_a_case_lead_wired_to_a_full_case() -> None:
     content = _engine().content
-    for location in (x for x in content.locations.values() if x.starting):
+    for location in (x for x in content.locations.values() if not x.special):
         leads = [
             e
             for e in content.events.values()
-            if e.action == ActionId.INVESTIGATE.value and location.id in e.locations
+            if e.action in (ActionId.INVESTIGATE.value, None)
+            and location.id in e.locations
         ]
         cases = {
             project
@@ -138,12 +139,14 @@ def test_every_starting_city_has_a_case_lead_wired_to_a_full_case() -> None:
             if outcome is not None
             for effect in outcome.effects
             for project in effect.unlock_projects
-            if content.projects[project].category.value == "事件链"
+            if content.projects[project].category.value in ("事件链", "隐秘界域")
         }
         assert cases, location.id
         for project in cases:
-            stages = content.projects[project].stages
-            assert stages and all(s.event in content.events for s in stages), project
+            template = content.projects[project]
+            assert template.stages, project
+            if template.category.value == "事件链":
+                assert all(s.event in content.events for s in template.stages)
 
 
 def test_cases_out_of_reach_are_not_offered() -> None:

@@ -1,5 +1,6 @@
 """运行数据的存放：存档与跨局卷宗，位于 LOTM_GAME_HOME（默认用户目录下）。"""
 
+import json
 import os
 from pathlib import Path
 
@@ -11,6 +12,8 @@ HOME_ENV = "LOTM_GAME_HOME"
 DEFAULT_HOME = Path.home() / ".lotm_game"
 SAVE_FILE = "current_life.json"
 ARCHIVE_FILE = "archive.json"
+# 玩法改版后删除的角色字段（谋生、住所、借款、训练与寿命）；读旧存档时丢弃
+RETIRED_CHARACTER_FIELDS = ("lifespan_day", "residence", "job", "loan", "training")
 
 
 class GameStore:
@@ -36,8 +39,11 @@ class GameStore:
 
     def load(self) -> RunState:
         """读取当前人生。"""
-        text = (self._home / SAVE_FILE).read_text(encoding="utf-8")
-        return self._codec.loads(text, RunState, SAVE_FILE)
+        data = json.loads((self._home / SAVE_FILE).read_text(encoding="utf-8"))
+        character = data.get("character", {})
+        for name in RETIRED_CHARACTER_FIELDS:
+            character.pop(name, None)
+        return self._codec.loads(json.dumps(data), RunState, SAVE_FILE)
 
     def clear_save(self) -> None:
         """人生结束后删除可继续的存档。"""
