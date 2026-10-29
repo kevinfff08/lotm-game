@@ -14,6 +14,7 @@ from engine.session import GameSession
 from foundation.typed_toml import TypedTomlReader
 from schemas.behavior import FactResult
 from schemas.config_simulation import SimulationConfig
+from schemas.effects import Effect
 from schemas.stats import Attribute
 from simulation.autoplayer import AutoPlayer, Policy
 
@@ -119,3 +120,47 @@ def test_practice_choices_without_check_can_still_match_their_rules() -> None:
                             if hit and not _matches(branch, neutral):
                                 blocked.append(f"{event_id}：{choice.text}")
     assert not blocked
+
+
+def test_every_starting_city_has_a_case_lead_wired_to_a_full_case() -> None:
+    content = _engine().content
+    for location in (x for x in content.locations.values() if x.starting):
+        leads = [
+            e
+            for e in content.events.values()
+            if e.action == ActionId.INVESTIGATE.value and location.id in e.locations
+        ]
+        cases = {
+            project
+            for event in leads
+            for choice in event.choices
+            for outcome in (choice.success, choice.failure)
+            if outcome is not None
+            for effect in outcome.effects
+            for project in effect.unlock_projects
+            if content.projects[project].category.value == "事件链"
+        }
+        assert cases, location.id
+        for project in cases:
+            stages = content.projects[project].stages
+            assert stages and all(s.event in content.events for s in stages), project
+
+
+def test_cases_out_of_reach_are_not_offered() -> None:
+    engine = _engine()
+    setup = LifeSetup(
+        name="艾琳",
+        background="bg-clerk",
+        location="trier",
+        age=24,
+        allocation={a: 6 for a in Attribute},
+        pathway="sun",
+    )
+    session = GameSession(engine, LifeFactory(engine).create(setup))
+    engine.effects.apply(
+        Effect(unlock_projects=("white-tower-1-ritual", "case-trier-choir")),
+        session.run,
+    )
+    offered = {o.target for o in session.actions() if o.action is ActionId.PROJECT}
+    assert "case-trier-choir" in offered
+    assert "white-tower-1-ritual" not in offered

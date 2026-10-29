@@ -60,6 +60,10 @@ class ProjectRunner:
         progress = run.character.projects[project_id]
         return self._content.projects[project_id].stages[progress.stage]
 
+    def reachable(self, run: RunState, project_id: str) -> bool:
+        """案件的进入条件此刻是否成立（途径、位格、地点等）；不成立的不列入可着手。"""
+        return self._conditions.holds(self._content.projects[project_id].entry, run)
+
     def blockers(self, run: RunState, project_id: str) -> list[str]:
         """开始或继续当前阶段前的缺项。"""
         template = self._content.projects[project_id]
