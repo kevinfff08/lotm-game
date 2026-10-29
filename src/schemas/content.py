@@ -10,7 +10,7 @@ from schemas.factions import Faction, Npc
 from schemas.materials import Formula, Material
 from schemas.pathways import Pathway, PathwayGroup
 from schemas.projects import ProjectTemplate
-from schemas.world import Job, Location, Residence, Route
+from schemas.world import Location, Route
 
 
 @dataclass(frozen=True, slots=True)
@@ -25,8 +25,6 @@ class ContentBundle:
     formulas: tuple[Formula, ...] = ()
     locations: tuple[Location, ...] = ()
     routes: tuple[Route, ...] = ()
-    jobs: tuple[Job, ...] = ()
-    residences: tuple[Residence, ...] = ()
     factions: tuple[Faction, ...] = ()
     npcs: tuple[Npc, ...] = ()
     projects: tuple[ProjectTemplate, ...] = ()

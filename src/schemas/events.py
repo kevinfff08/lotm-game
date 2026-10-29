@@ -8,6 +8,9 @@ from schemas.conditions import Condition
 from schemas.effects import Effect
 from schemas.stats import Attribute
 
+# 有专属事件池的基础行动（设计第十四篇）；事件的 action 只能取这些值
+EVENT_ACTIONS = ("追查异象", "查阅文献", "拜访", "旅行", "运用能力")
+
 
 class EventCategory(enum.StrEnum):
     """事件类别：六类环境事件与非随机事件。"""
@@ -73,8 +76,8 @@ class Choice:
 class Event:
     """一个事件条目。
 
-    实践情境带途径与序列归属；action 不为空的事件由对应基础行动（如调查、拜访、
-    谋生、旅行）在执行当天抽取。
+    实践情境带途径与序列归属；action 不为空的事件由对应基础行动（追查异象、
+    查阅文献、拜访、旅行、运用能力）在执行当天抽取。
     """
 
     id: str

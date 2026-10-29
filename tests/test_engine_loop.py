@@ -25,7 +25,7 @@ def test_ambient_event_respects_cooldown_and_location() -> None:
 def test_action_and_practice_events_are_drawn() -> None:
     kit = build_kit()
     run = new_run(kit)
-    assert kit.director.for_action(run, "定向调查") is not None
+    assert kit.director.for_action(run, "追查异象") is not None
     assert kit.director.practice(run) is None
     run.character.pathway, run.character.sequence = "seer", 9
     picked = kit.director.practice(run)
@@ -47,23 +47,23 @@ def test_choice_pays_cost_and_blocks_when_poor() -> None:
         kit.resolver.resolve(probe, 0, run)
 
 
-def test_day_settlement_pays_living_and_recovers() -> None:
+def test_day_settlement_recovers_without_living_cost() -> None:
     kit = build_kit()
     run = new_run(kit)
     run.character.spirituality = 0
     day = run.world.day
     kit.days.settle(run, DayContext(rested=True))
     assert run.world.day == day + 1
-    assert run.character.cash == 2400 - 12
+    assert run.character.cash == 2400
     assert run.character.spirituality == kit.derived.spirit_max(run.character) // 2
 
 
-def test_starving_and_effect_death_end_the_life() -> None:
+def test_no_living_cost_and_effect_death_ends_the_life() -> None:
     kit = build_kit()
     run = new_run(kit)
     run.character.cash = 0
     kit.days.settle(run, DayContext())
-    assert run.character.life == 100 - kit.config.living.starving_life_loss
+    assert run.character.life == 100
     kit.effects.apply(Effect(death="坠河"), run)
     summary = kit.days.settle(run, DayContext())
     assert summary.ended and run.character.status is LifeStatus.ENDED
@@ -84,16 +84,6 @@ def test_unused_potion_fuses_and_digestion_flows_naturally() -> None:
         run.character.absorbed[0].progress
         == natural * kit.config.advancement.potion_fuse_days
     )
-
-
-def test_lifespan_exhaustion_ends_in_old_age() -> None:
-    kit = build_kit()
-    run = new_run(kit)
-    run.character.lifespan_day = run.world.day
-    for _ in range(kit.config.living.exhaustion_days + 1):
-        if kit.days.settle(run, DayContext(rested=True)).ended:
-            break
-    assert run.death_cause == "寿终"
 
 
 def test_credentials_expire_and_can_be_revoked() -> None:

@@ -108,7 +108,6 @@ class Engine:
             days=DaySettler(
                 content,
                 config,
-                calendar,
                 derived,
                 effects,
                 acting,

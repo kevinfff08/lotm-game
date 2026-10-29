@@ -13,6 +13,7 @@ from engine.assembly import Engine
 from engine.catalog import ActionId, ActionOption, Entry
 from engine.codex import AWARENESS_NAMES, CATEGORIES, Awareness
 from engine.genesis import LifeFactory, LifeSetup
+from engine.projects import ACTIVE, DISCOVERED, PAUSED, PENDING
 from engine.session import GameSession, Phase, StepReport
 from foundation.random_source import RandomSource
 from gui.distortion import NarrativeDistorter
@@ -42,7 +43,7 @@ PAGES = (
     "能力",
     "配方",
     "晋升条件",
-    "项目",
+    "线索板",
     "地图",
     "特殊因果",
     "人生记录",
@@ -69,7 +70,7 @@ class Presenter:
     store: GameStore
     config: UiConfig
     session: GameSession | None = None
-    entry: Entry = Entry.LIFE
+    entry: Entry = Entry.CASES
     last: list[str] = field(default_factory=list)
     stable_text: bool = False
     _distorter: NarrativeDistorter | None = None
@@ -219,7 +220,7 @@ class Presenter:
         if problems:
             return {"ok": False, "problems": problems}
         self.session = GameSession(self.engine, factory.create(setup))
-        self.entry = Entry.LIFE
+        self.entry = Entry.CASES
         self.last = []
         self.store.save(self.session.run)
         return {"ok": True, "intro": self.config.guide.intro.strip()}
@@ -227,7 +228,7 @@ class Presenter:
     def continue_life(self) -> View:
         """读取存档继续人生。"""
         self.session = GameSession(self.engine, self.store.load())
-        self.entry = Entry.LIFE
+        self.entry = Entry.CASES
         self.last = []
         return self.state()
 
@@ -324,6 +325,7 @@ class Presenter:
             "spiritMax": engine.derived.spirit_max(c),
             "fatigue": c.fatigue,
             "humanity": c.humanity,
+            "heat": c.heat.get(engine.content.locations[c.location].region, 0),
             "stage": engine.derived.control_stage_name(c),
             "stageLevel": engine.derived.control_stage(c),
             "digestion": (
@@ -336,8 +338,6 @@ class Presenter:
         engine = self.engine
         run = self._live().run
         c = run.character
-        pounds, rest = divmod(c.cash, engine.config.economy.pence_per_pound)
-        shillings, pence = divmod(rest, PENCE_PER_SHILLING)
         goal = ""
         if c.goal:
             goal = (
@@ -347,14 +347,17 @@ class Presenter:
             )
         return {
             "pathway": self.pathway_card(c.pathway) if c.pathway else None,
-            "cash": f"£{pounds} {shillings}s {pence}d",
-            "pence": c.cash,
             "goal": goal,
             "potions": [
                 engine.content.sequence(p.pathway, p.sequence).name for p in c.potions
             ],
             "recent": [e.text for e in run.log[-self.config.log_lines :]],
         }
+
+    def _money(self, pence_total: int) -> str:
+        pounds, rest = divmod(pence_total, self.engine.config.economy.pence_per_pound)
+        shillings, pence = divmod(rest, PENCE_PER_SHILLING)
+        return f"£{pounds} {shillings}s {pence}d"
 
     def _narrative(self, lines: list[str]) -> list[str]:
         if not lines:
@@ -400,13 +403,13 @@ class Presenter:
                 "index": index,
                 "label": option.label,
                 "reasons": list(option.reasons),
-                "lengths": list(option.lengths),
+                "days": option.days,
                 "action": option.action.value,
             }
             for index, option in enumerate(self._entry_options())
         ]
 
-    def act(self, index: int, days: int) -> View:
+    def act(self, index: int) -> View:
         """执行当前入口的第 index 个行动；服药与复盘先返回确认或选择。"""
         session = self._live()
         options = self._entry_options()
@@ -420,14 +423,12 @@ class Presenter:
             return {"confirm": self._drink_report(int(option.target), index)}
         if option.action is ActionId.REVIEW:
             return {"review": self.review_rules()}
-        if days not in option.lengths:
-            days = option.lengths[0]
-        return self._after(session.start(option, days))
+        return self._after(session.start(option))
 
     def confirm_drink(self, index: int) -> View:
         """确认服药。"""
         option = self._entry_options()[index]
-        return self._after(self._live().start(option, 1))
+        return self._after(self._live().start(option))
 
     def _drink_report(self, potion_index: int, option_index: int) -> View:
         engine = self.engine
@@ -515,7 +516,7 @@ class Presenter:
         """以选定的解释复盘一条守则（耗时一日）。"""
         session = self._live()
         option = next(o for o in session.actions() if o.action is ActionId.REVIEW)
-        return self._after(session.start(option, 1, f"{rule_id}::{guess}"))
+        return self._after(session.start(option, f"{rule_id}::{guess}"))
 
     # ── 黑市 ───────────────────────────────────────────────────
 
@@ -591,7 +592,7 @@ class Presenter:
             "能力": self._abilities,
             "配方": self._formulas,
             "晋升条件": self._advancement,
-            "项目": self._projects,
+            "线索板": self._board,
             "地图": self._map,
             "特殊因果": self._causality,
             "人生记录": self._log,
@@ -625,6 +626,7 @@ class Presenter:
             )
         )
         blocks.append(line(f"人性 {c.humanity}　沉溺 {c.indulgence}　疲劳 {c.fatigue}"))
+        blocks.append(line(f"现金 {self._money(c.cash)}"))
         if c.history:
             names = []
             for entry in c.history:
@@ -784,25 +786,56 @@ class Presenter:
             blocks.append(line(f"阻碍：{blocker}", "danger"))
         return blocks
 
-    def _projects(self) -> list[Block]:
+    def _board(self) -> list[Block]:
+        """线索板：进行中、可着手与已结的案件，线索与配方（设计第十五篇）。"""
         engine = self.engine
         run = self._live().run
-        blocks: list[Block] = []
-        for project_id, progress in run.character.projects.items():
+        c = run.character
+        groups: dict[str, list[Block]] = {"进行中": [], "可着手": [], "已结": []}
+        for project_id, progress in c.projects.items():
             template = engine.content.projects[project_id]
             stage = template.stages[min(progress.stage, len(template.stages) - 1)]
-            blocks.append(heading(f"{template.name}（{template.category.value}）"))
+            if project_id == c.active_project or progress.status in (
+                ACTIVE,
+                PENDING,
+            ):
+                group = "进行中"
+            elif progress.status in (DISCOVERED, PAUSED):
+                group = "可着手"
+            else:
+                group = "已结"
+            blocks = groups[group]
+            blocks.append(
+                line(f"{template.name}（{template.category.value}）", "focus")
+            )
+            if group == "已结":
+                blocks.append(line(f"结果：{progress.status}", "muted"))
+                continue
             blocks.append(
                 line(
-                    f"状态：{progress.status}；阶段{progress.stage + 1}/"
-                    f"{len(template.stages)}：{stage.name}，"
+                    f"阶段{progress.stage + 1}/{len(template.stages)}：{stage.name}，"
                     f"已进行{progress.days}/{stage.days}日"
                 )
             )
+            if stage.text:
+                blocks.append(line(stage.text, "muted"))
             blockers = engine.projects.blockers(run, project_id)
             if blockers:
-                blocks.append(line("阻碍：" + "；".join(blockers), "muted"))
-        return blocks
+                blocks.append(line("阻碍：" + "；".join(blockers), "warn"))
+        result: list[Block] = []
+        for title, blocks in groups.items():
+            result.append(heading(f"{title}的案件"))
+            result += blocks or [line("暂无", "muted")]
+        result.append(heading("线索"))
+        result += [line(clue) for clue in c.clues] or [line("暂无", "muted")]
+        result.append(heading("配方"))
+        formulas = []
+        for formula_id, stage_known in c.formulas.items():
+            formula = engine.content.formulas[formula_id]
+            name = engine.content.sequence(formula.pathway, formula.sequence).name
+            formulas.append(line(f"{name}：{stage_known.value}"))
+        result += formulas or [line("暂无", "muted")]
+        return result
 
     def _map(self) -> list[Block]:
         engine = self.engine

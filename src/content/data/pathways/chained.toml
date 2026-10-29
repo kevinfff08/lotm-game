@@ -28,7 +28,6 @@ glyph = "〔╬〕"
 theme = "心囚于身，身囚于世界；欲望在束缚中显形。"
 playstyle = "在囚禁与节制中谋生，以狂化和异类形态求存；沿镜面与灵界附身追猎，把怨恨酿成诅咒，并以居所和凭依维系复生。"
 throne_project = "chained-throne"
-entry_jobs = ["job-warehouse-hand", "job-guard"]
 kind = "标准途径"
 
 [[pathways.sequences]]
@@ -2034,7 +2033,7 @@ text = "让他相信亡妻回来了，长期控制他的生活与意志"
 cost = { "spirituality" = 20 }
 check = { "main" = "交涉", "difficulty" = 58 }
 risk = "镜前的誓言越来越密，他已准备把名字和财产都交给倒影。"
-success = { "text" = "你顺着悲伤塑造他的愿望，轻易得到栖身之处和他全部的顺从。每次回应都让怨恨更像你的本性。", "effects" = [{ "living_covered_days" = 14, "stats" = { "现金" = 360, "失控负荷" = 950, "沉溺" = 24 }, "pollution" = { "怨魂残留" = 8 } }] }
+success = { "text" = "你顺着悲伤塑造他的愿望，轻易得到栖身之处和他全部的顺从。每次回应都让怨恨更像你的本性。", "effects" = [{ "stats" = { "现金" = 360, "失控负荷" = 950, "沉溺" = 24 }, "pollution" = { "怨魂残留" = 8 } }] }
 failure = { "text" = "真正的残留怨念与你争夺宿主。屋主发疯，尖叫惊动邻居，你在相互撕扯中失去大片记忆。", "effects" = [{ "stats" = { "生命" = -48, "失控负荷" = 1600 }, "pollution" = { "怨魂残留" = 20 }, "heat" = 35 }] }
 facts = [{ "tags" = ["操纵心智"], "cluster" = "chained-5-p3", "position" = "主导", "scale" = "小群体", "intensity" = "一般", "target_rank" = "中序列", "contexts" = ["chained-5-p3", "chained-5:放纵实践"] }]
 [[events.choices]]
@@ -2861,7 +2860,7 @@ title = "暗巷里的材料消息"
 text = "黑市中间人认出你对异类材料的兴趣，开出几条低阶材料与采血医助的线索。摊位外有人不断回头，便宜情报也可能通向设伏地点。"
 category = "行动"
 pathway = "chained"
-action = "定向调查"
+action = "追查异象"
 cooldown_days = 7
 condition = { "pathways" = ["chained"], "sequence_at_most" = 9, "flags_none" = ["chained-9-investigate-已掌握"] }
 
@@ -2886,7 +2885,7 @@ title = "亡魂与灵界的委托"
 text = "节制派联络人正在寻找能处理尸体与灵体的人，黑市也流传着怨魂材料的去向。接触这些线索会引来争夺者，但你能由此找到灵界仪式所需的帮助。"
 category = "行动"
 pathway = "chained"
-action = "定向调查"
+action = "追查异象"
 cooldown_days = 7
 condition = { "pathways" = ["chained"], "sequence_at_most" = 6, "flags_none" = ["chained-6-investigate-已掌握"] }
 
@@ -2911,7 +2910,7 @@ title = "古墓与木偶"
 text = "玫瑰学派流出的旧记录提到半神木乃伊的葬仪，另有黑市目击者见过会转头的木偶眼珠。沿这两条线索深入，就会碰到真正的圣者遗留。"
 category = "行动"
 pathway = "chained"
-action = "定向调查"
+action = "追查异象"
 cooldown_days = 7
 condition = { "pathways" = ["chained"], "sequence_at_most" = 5, "flags_none" = ["chained-5-investigate-已掌握"] }
 
@@ -2936,7 +2935,7 @@ title = "沉默者的追随者"
 text = "一批节制派成员希望有人带领他们穿过追杀，黑市同时出现了诅咒之物的踪迹。建立教团与搜寻更高序列材料都意味着暴露，放纵派正在物色新的招揽对象。"
 category = "行动"
 pathway = "chained"
-action = "定向调查"
+action = "追查异象"
 cooldown_days = 7
 condition = { "pathways" = ["chained"], "sequence_at_most" = 4, "flags_none" = ["chained-4-investigate-已掌握"] }
 
@@ -2961,7 +2960,7 @@ title = "古物上的邪意"
 text = "高阶黑市传出古代邪物居所的消息，玫瑰学派的线索提到可作天使凭依的古物。某些符号会在被理解的瞬间回望你，继续研究也许能找到复生所需的准备。"
 category = "行动"
 pathway = "chained"
-action = "定向调查"
+action = "追查异象"
 cooldown_days = 7
 condition = { "pathways" = ["chained"], "sequence_at_most" = 3, "flags_none" = ["chained-3-investigate-已掌握"] }
 
@@ -2986,7 +2985,7 @@ title = "神孽与祝福的线索"
 text = "神孽材料的流转隐在高位冲突之后。节制派可帮助你接触愿意听取请求的高位存在，黑市却警告，神孽的诅咒会沿任何已经建立的联系找来。"
 category = "行动"
 pathway = "chained"
-action = "定向调查"
+action = "追查异象"
 cooldown_days = 7
 condition = { "pathways" = ["chained"], "sequence_at_most" = 2, "flags_none" = ["chained-2-investigate-已掌握"] }
 
@@ -3011,7 +3010,7 @@ title = "成神资源的踪迹"
 text = "你体内已有一份神孽特性。成神还需另外两份与唯一性，以及曾囚禁真神的牢笼；把魔药囚入活制木乃伊并熬过百年的仪式，也正在更清晰地向你显露。"
 category = "行动"
 pathway = "chained"
-action = "定向调查"
+action = "追查异象"
 cooldown_days = 7
 condition = { "pathways" = ["chained"], "sequence_at_most" = 1, "flags_none" = ["chained-1-investigate-已掌握"] }
 

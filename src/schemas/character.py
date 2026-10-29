@@ -9,7 +9,6 @@ from schemas.character_parts import (
     AnchorGroup,
     BoonContract,
     FormulaStage,
-    Loan,
     Membership,
     Potion,
     ProjectProgress,
@@ -33,16 +32,13 @@ class CharacterState:
     name: str
     background: str
     birth_day: int
-    lifespan_day: int
     location: str
-    residence: str
     attributes: dict[Attribute, int]
     life: int
     life_max: int
     spirituality: int
     cash: int
     humanity: int
-    job: str | None = None
     fatigue: int = 0
     load: int = 0
     indulgence: int = 0
@@ -66,10 +62,8 @@ class CharacterState:
     heat: dict[str, int] = field(default_factory=dict)
     projects: dict[str, ProjectProgress] = field(default_factory=dict)
     active_project: str | None = None
-    loan: Loan | None = None
     anchors: list[AnchorGroup] = field(default_factory=list)
     cooldowns: dict[str, int] = field(default_factory=dict)
-    training: dict[str, int] = field(default_factory=dict)
     goal: str | None = None
     practice_day: int = 0
     practice_gain: int = 0

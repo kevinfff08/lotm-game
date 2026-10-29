@@ -79,14 +79,14 @@ def test_new_life_flow_actions_and_events(tmp_path: Path) -> None:
     assert started["ok"] is True and started["intro"]
     assert presenter.store.has_save()
 
-    state = presenter.select_entry(Entry.LIFE.value)
+    state = presenter.select_entry(Entry.INTERLUDE.value)
     options = state["options"]
     assert isinstance(options, list)
     rest = next(o for o in options if o["action"] == ActionId.REST.value)
     session = presenter.session
     assert session is not None
     day = session.run.world.day
-    state = presenter.act(int(rest["index"]), 7)
+    state = presenter.act(int(rest["index"]))
     for _ in range(MAX_EVENTS):
         if state.get("phase") != "event":
             break

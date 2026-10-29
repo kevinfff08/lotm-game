@@ -54,15 +54,14 @@ class AutoPlayer:
             self._shop()
             session.finish_market()
         else:
-            option, days = self._pick_action()
-            session.start(option, days)
+            session.start(self._pick_action())
 
     def _fallback(self) -> None:
         session = self._session
         if session.phase is Phase.IDLE:
             rest = self._first(ActionId.REST)
             if rest is not None:
-                session.start(rest, 1)
+                session.start(rest)
         elif session.phase is Phase.MARKET:
             session.finish_market()
 
@@ -91,7 +90,7 @@ class AutoPlayer:
 
         return max(safe, key=score).index
 
-    def _pick_action(self) -> tuple[ActionOption, int]:
+    def _pick_action(self) -> ActionOption:
         session = self._session
         engine = session.engine
         character = session.run.character
@@ -103,65 +102,61 @@ class AutoPlayer:
         cfg = self._policy.persona
         shared = self._policy.config
         if character.fatigue >= cfg.rest_fatigue and ActionId.REST in by_action:
-            return by_action[ActionId.REST][0], 1
+            return by_action[ActionId.REST][0]
         drifting = (
             character.indulgence >= cfg.self_life_indulgence
             or character.humanity < cfg.self_life_humanity
         )
         if drifting and ActionId.SELF_LIFE in by_action:
             if engine.acting.self_life_ready(session.run):
-                return by_action[ActionId.SELF_LIFE][0], 1
+                return by_action[ActionId.SELF_LIFE][0]
         if character.load >= cfg.rest_load:
             for action in (ActionId.SELF_LIFE, ActionId.REST):
                 if action in by_action:
-                    return by_action[action][0], 1
+                    return by_action[action][0]
         for option in by_action.get(ActionId.DRINK, []):
             potion = character.potions[int(option.target or 0)]
             if engine.advancement.assess(session.run, potion).total <= cfg.max_risk:
-                return option, 1
+                return option
         for option in by_action.get(ActionId.BREW, []):
-            return option, 1
+            return option
         for option in by_action.get(ActionId.GRANT, []):
             formula = engine.content.formulas[option.target or ""]
             if formula.pathway != self._policy.target:
                 continue
             if engine.boons.assess(session.run, formula).total <= cfg.max_risk:
-                return option, 1
+                return option
         if (
             by_action.get(ActionId.CLOSURE)
             and engine.config.ascension.milestones.keys() & character.credentials
         ):
-            return by_action[ActionId.CLOSURE][0], 1
+            return by_action[ActionId.CLOSURE][0]
         for option in by_action.get(ActionId.PROJECT, []):
             owner = engine.content.projects[option.target or ""].pathway
             if owner is None or owner == self._policy.target:
-                return option, 1
+                return option
         for option in by_action.get(ActionId.SERVICE, []):
             if self._wanted_service(option):
-                return option, 1
+                return option
         for option in by_action.get(ActionId.PROMOTE, []):
-            return option, 1
+            return option
         for option in by_action.get(ActionId.JOIN, []):
-            return option, 1
+            return option
         if self._needs_market():
             market = by_action.get(ActionId.MARKET)
             if market:
-                return market[0], 1
+                return market[0]
         low = character.spirituality * PERCENT < spirit_max * shared.low_spirit_percent
         if low and ActionId.REST in by_action:
-            return by_action[ActionId.REST][0], 1
-        saving = self._shortfall() > character.cash
-        if (saving or character.cash < shared.poor_cash) and ActionId.WORK in by_action:
-            return by_action[ActionId.WORK][0], shared.work_days
+            return by_action[ActionId.REST][0]
         for action in (
             ActionId.PRACTICE,
             ActionId.INVESTIGATE,
-            ActionId.WORK,
             ActionId.RESEARCH,
         ):
             if action in by_action:
-                return by_action[action][0], 1
-        return self._random.pick(options), 1
+                return by_action[action][0]
+        return self._random.pick(options)
 
     def _wanted_service(self, option: ActionOption) -> bool:
         engine = self._session.engine
@@ -179,27 +174,6 @@ class AutoPlayer:
                 and character.formulas.get(target) not in VERIFIED
             )
         return self._needs_item(target)
-
-    def _shortfall(self) -> int:
-        """买齐下一份配方所缺材料需要的现金（取兑换与黑市中的最低价）。"""
-        engine = self._session.engine
-        run = self._session.run
-        prices: dict[str, int] = {}
-        for faction_id, membership in run.character.factions.items():
-            if not membership.member:
-                continue
-            for view in engine.factions.services(run, faction_id):
-                service = engine.factions.catalogue(faction_id)[view.index]
-                if service.target and self._needs_item(service.target):
-                    prices[service.target] = min(
-                        prices.get(service.target, view.cash), view.cash
-                    )
-        for offer in engine.market.offers(run):
-            if not offer.is_formula and self._needs_item(offer.target):
-                prices[offer.target] = min(
-                    prices.get(offer.target, offer.price), offer.price
-                )
-        return sum(prices.values())
 
     def _needs_item(self, material_id: str) -> bool:
         """下一份目标配方还缺这件材料。"""

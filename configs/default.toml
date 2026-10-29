@@ -16,27 +16,11 @@ attribute_max = 100
 cash = 2400
 life = 100
 humanity = 80
-lifespan_min_years = 75
-lifespan_max_years = 90
 
-[living]
-daily_living_cost = 12
-starving_life_loss = 2
-starving_fatigue = 5
-aging_start_years = 60
-aging_step_years = 5
-aging_life_max_loss = 5
-aging_life_max_floor = 40
-exhaustion_days = 30
-ageless_from_sequence = 4
+[survival]
 revival_life_percent = 25
 revival_load = 500
-revival_exempt_causes = ["彻底失控", "寿终", "晋升失控", "晋升陨落", "融合失控"]
-training_cap = 80
-training_days_per_point = 30
-training_block_load = 7000
-training_block_life = 30
-training_cost_public = 12
+revival_exempt_causes = ["彻底失控", "晋升失控", "晋升陨落", "融合失控"]
 life_max_cap = 200
 
 [recovery]
@@ -55,6 +39,13 @@ spirit_base = 20
 spirit_per_will = 2
 spirit_per_tier = 10
 spirit_cap = 320
+
+# 第十四篇：行动耗时（日）。未列出的行动一日；休整按恢复所需日数，至多 rest_max_days。
+# 第八篇：追查、查阅、拜访与案件阶段事件之后嵌入实践情境的机会。
+[actions]
+durations = { "查阅文献" = 2 }
+rest_max_days = 7
+embedded_practice_percent = 35
 
 [digestion]
 full = 10000
@@ -175,7 +166,7 @@ ambient_chance_percent = 40
 # 事件的全部选项都不可选时追加的退路（不产生效果）
 fallback_choice = "暂且作罢"
 fallback_outcome = "眼下你拿不出这些条件，只能先把这件事放下。"
-# 第八篇：连续计划在以下情况新出现时自动暂停，交还给玩家决定
+# 第八篇：多日行动在以下情况新出现时暂停，交还给玩家决定
 pause_life_percent = 50
 pause_load = 7000
 pause_fatigue = 80
@@ -228,11 +219,11 @@ rank_exposure = { "凡人" = 0, "低序列" = 5, "中序列" = 15, "圣者" = 35
 reserves_by_sequence = [0, 0, 0, 0, 0, 800, 2400, 7000, 20000, 60000]
 legacy_budget = 3
 legacy_max_perks = 2
-# 第十篇跨局传承的解锁条件：累计工作日、结局时净现金、止步或终老、正式加入组织
+# 第十篇跨局传承的解锁条件：结局时净现金、自愿止步、正式加入组织、验证配方
 legacy_estate_cash = 1200
 legacy_estate_flag = "传承解锁：净遗产一千二百便士"
-legacy_rest_categories = ["自愿止步", "非凡终老"]
-legacy_rest_flag = "传承解锁：止步或终老"
+legacy_rest_categories = ["自愿止步"]
+legacy_rest_flag = "传承解锁：自愿止步"
 legacy_faction_flags = { "faction-evernight" = "传承解锁：黑夜教会正式任务" }
 legacy_formula_flags = { "fool-8" = "传承解锁：已验证小丑配方" }
 stop_min_sequence = 5

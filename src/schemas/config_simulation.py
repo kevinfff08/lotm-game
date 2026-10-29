@@ -20,9 +20,7 @@ class SimulationConfig:
     """批量模拟参数与各玩家风格。"""
 
     max_steps: int
-    poor_cash: int
     low_spirit_percent: int
-    work_days: int
     points_each: int
     age_spread: int
     personas: dict[str, PersonaConfig]

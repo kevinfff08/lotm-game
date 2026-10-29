@@ -82,7 +82,6 @@ class LifeFactory:
             for a in Attribute
         }
         location = content.locations[setup.location]
-        residence = location.residences[0] if location.residences else ""
         birth = calendar.add_years(start, -setup.age)
         world = WorldState(day=start, origin_day=start)
         run = RunState(
@@ -91,26 +90,18 @@ class LifeFactory:
                 name=setup.name.strip(),
                 background=background.id,
                 birth_day=birth,
-                lifespan_day=birth,
                 location=location.id,
-                residence=residence,
                 attributes=attributes,
                 life=config.start.life,
                 life_max=config.start.life,
                 spirituality=0,
                 cash=config.start.cash,
                 humanity=config.start.humanity,
-                job=background.job,
                 commitment=setup.commitment,
             ),
             world=world,
             practice_run=setup.practice,
         )
-        source = engine.dice.source(run, "寿命")
-        years = source.integer(
-            config.start.lifespan_min_years, config.start.lifespan_max_years
-        )
-        run.character.lifespan_day = calendar.add_years(birth, years)
         run.character.spirituality = engine.derived.spirit_max(run.character)
         run.character.goal = setup.pathway
         self._seed_world(run)

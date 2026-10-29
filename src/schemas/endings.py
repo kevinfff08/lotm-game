@@ -11,7 +11,6 @@ from schemas.stats import Attribute
 class EndingCategory(enum.StrEnum):
     """主结局分类（设计第十篇）。"""
 
-    BEYONDER_OLD_AGE = "非凡终老"
     ACCIDENT = "意外与疾病"
     KILLED = "被杀与牺牲"
     ADVANCEMENT_DEATH = "晋升陨落"
@@ -48,7 +47,6 @@ class Background:
     name: str
     description: str
     attributes: dict[Attribute, int]
-    job: str
     relation_name: str
     relation_role: str
 

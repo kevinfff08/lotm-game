@@ -84,7 +84,6 @@ def build_kit() -> Kit:
         days=DaySettler(
             content,
             config,
-            calendar,
             derived,
             effects,
             acting,
@@ -96,15 +95,13 @@ def build_kit() -> Kit:
 
 
 def new_run(kit: Kit, seed: int = 7) -> RunState:
-    """一名二十四岁、全部属性四十的凡人。"""
+    """一名二十四岁、全部属性四十、尚无途径的角色。"""
     start = kit.calendar.start_day
     character = CharacterState(
         name="艾琳",
         background="clerk",
         birth_day=kit.calendar.add_years(start, -24),
-        lifespan_day=kit.calendar.add_years(start, 56),
         location="tingen",
-        residence="lodging",
         attributes={a: 40 for a in Attribute},
         life=100,
         life_max=100,

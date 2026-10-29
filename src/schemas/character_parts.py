@@ -98,15 +98,6 @@ class Relation:
 
 
 @dataclass(slots=True)
-class Loan:
-    """唯一一笔借款。"""
-
-    creditor: str
-    principal: int
-    due_day: int
-
-
-@dataclass(slots=True)
 class AnchorGroup:
     """一个锚群。"""
 

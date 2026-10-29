@@ -13,7 +13,7 @@ from schemas.factions import Faction, Npc
 from schemas.materials import Formula, Material
 from schemas.pathways import Pathway, PathwayGroup, Sequence
 from schemas.projects import ProjectTemplate
-from schemas.world import Job, Location, Residence, Route
+from schemas.world import Location, Route
 
 DEFAULT_DATA_DIR = Path(__file__).resolve().parent / "data"
 
@@ -54,12 +54,6 @@ class ContentLibrary:
             (x for b in merged for x in b.locations), lambda x: x.id, "地点", problems
         )
         self.routes: tuple[Route, ...] = tuple(r for b in merged for r in b.routes)
-        self.jobs: dict[str, Job] = _index(
-            (j for b in merged for j in b.jobs), lambda j: j.id, "职业", problems
-        )
-        self.residences: dict[str, Residence] = _index(
-            (r for b in merged for r in b.residences), lambda r: r.id, "住所", problems
-        )
         self.factions: dict[str, Faction] = _index(
             (f for b in merged for f in b.factions), lambda f: f.id, "势力", problems
         )
