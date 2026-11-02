@@ -796,9 +796,11 @@ class Presenter:
         for project_id, progress in c.projects.items():
             template = engine.content.projects[project_id]
             stage = template.stages[min(progress.stage, len(template.stages) - 1)]
-            if project_id == c.active_project or progress.status in (
-                ACTIVE,
-                PENDING,
+            between_stages = progress.status == DISCOVERED and progress.stage > 0
+            if (
+                project_id == c.active_project
+                or progress.status in (ACTIVE, PENDING)
+                or between_stages
             ):
                 group = "进行中"
             elif progress.status in (DISCOVERED, PAUSED):
