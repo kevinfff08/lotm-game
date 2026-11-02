@@ -267,7 +267,7 @@ class ActionCatalog:
                 )
             )
         active = engine.boons.active(character)
-        if active:
+        if active and character.pathway is not None:
             current = character.focus
             label = "实践目标：体内魔药" + ("（当前）" if current is None else "")
             options.append(self._option(ActionId.FOCUS, label, None, []))
