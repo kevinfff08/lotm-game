@@ -7,12 +7,13 @@ from content.library import ContentLibrary
 from engine.assembly import Engine
 from engine.catalog import ActionId, Entry
 from engine.genesis import LifeFactory, LifeSetup
+from engine.projects import DISCOVERED
 from engine.session import GameSession
 from foundation.typed_toml import TypedTomlReader
 from gui.bridge import Bridge
 from gui.presenter import PAGES, PATHWAY_IMAGES, WEB_ROOT, Presenter
 from persistence.stores import GameStore
-from schemas.character_parts import FormulaStage
+from schemas.character_parts import FormulaStage, ProjectProgress
 from schemas.config import GameConfig
 from schemas.config_ui import UiConfig
 from schemas.stats import Attribute
@@ -165,3 +166,19 @@ def test_every_life_starts_at_sequence_nine(tmp_path: Path) -> None:
     character = session.run.character
     assert (character.pathway, character.sequence) == ("seer", 9)
     assert character.history == ["seer:9"]
+
+
+def test_board_keeps_a_case_between_stages_in_progress(tmp_path: Path) -> None:
+    ui = TypedTomlReader().load_file(UI_CONFIG, UiConfig)
+    presenter = Presenter(engine=Engine.load(), store=GameStore(tmp_path), config=ui)
+    started = presenter.start_life(
+        _form(background="bg-student", city="backlund", pathway="darkness")
+    )
+    assert started["ok"] is True
+    session = presenter.session
+    assert session is not None
+    session.run.character.projects["case-backlund-morgue"] = ProjectProgress(
+        status=DISCOVERED, stage=1
+    )
+    texts = [b["text"] for b in presenter.page("线索板")["blocks"]]  # type: ignore[index]
+    assert texts.index("雾中的停尸间（事件链）") < texts.index("可着手的案件")
