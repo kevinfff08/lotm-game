@@ -42,6 +42,8 @@ class TypedTomlReader:
 
 
 def _convert(raw: object, annotation: object, where: str) -> object:
+    if isinstance(annotation, typing.TypeAliasType):
+        return _convert(raw, annotation.__value__, where)
     origin = typing.get_origin(annotation)
     if annotation is typing.Any:
         return raw

@@ -1,131 +1,97 @@
-"""途径、序列与能力的数据形状（设计第三篇）。"""
+"""途径一侧的条目：途径与序列、相邻途径组、源质、外神。
 
-import enum
+正文字段可以用 [[名称]] 或 [[名称|显示文字]] 链接其他条目；
+空字符串和空列表表示原著未写，界面显示为“未知”。
+"""
+
 from dataclasses import dataclass, field
-
-from schemas.behavior import ActingRule, Rank
-
-
-class AbilityKind(enum.StrEnum):
-    """能力的五类有限语义。"""
-
-    UNLOCK_ACTION = "解锁行动"
-    CHECK_BONUS = "检定修正"
-    OPEN_OPTION = "开放选项"
-    DERIVED = "改写派生量"
-    PROTECTION = "提供保护"
-
-
-class PathwayKind(enum.StrEnum):
-    """成长路线的种类。"""
-
-    STANDARD = "标准途径"
-    BOON = "外神恩赐"
-
-
-class Aspect(enum.StrEnum):
-    """序列条目中可能"原著未载"的方面。"""
-
-    ABILITIES = "能力"
-    FORMULA = "配方"
-    RITUAL = "仪式"
-
-
-class Evidence(enum.StrEnum):
-    """原著依据层级：内容只收录原著有据的事实，原著未载的方面记在 unknown 中。"""
-
-    SUPPORTED = "资料支持"
-
-
-UNLIMITED_REVIVALS = -1
 
 
 @dataclass(frozen=True, slots=True)
 class Ability:
-    """一项具名能力。
+    """序列的一项能力。"""
 
-    permissions 是开放选项与行动变体所引用的许可标签；check_bonus 的键为
-    行为标签或属性名；derived 的键为派生量名，值为加值。revivals 为原著复活能力的
-    可用次数，UNLIMITED_REVIVALS 表示原著条件尚存时不限次数；revival_pool
-    相同的能力共用一份次数（默认各自独立），revival_reset 为真时，晋升获得
-    该能力会把这份次数重置。
-    """
-
-    id: str
     name: str
-    description: str
-    kinds: tuple[AbilityKind, ...]
-    permissions: tuple[str, ...] = ()
-    check_bonus: dict[str, int] = field(default_factory=dict)
-    derived: dict[str, int] = field(default_factory=dict)
-    protection: int = 0
-    use_event: str | None = None
-    spirituality_cost: int = 0
-    cooldown_days: int = 0
-    limits: str = ""
-    revivals: int = 0
-    revival_pool: str = ""
-    revival_reset: bool = False
+    text: str
+
+
+@dataclass(frozen=True, slots=True)
+class Potion:
+    """魔药配方：主材料、辅助材料与补充说明。"""
+
+    main: tuple[str, ...] = ()
+    auxiliary: tuple[str, ...] = ()
+    text: str = ""
 
 
 @dataclass(frozen=True, slots=True)
 class Sequence:
-    """一个序列条目。"""
+    """途径中的一个序列；number 为 9 到 0。"""
 
     number: int
     name: str
-    rank: Rank
-    abilities: tuple[Ability, ...]
-    rules: tuple[ActingRule, ...]
-    practices: tuple[str, ...]
-    formula: str
-    loss_of_control: str
-    aliases: tuple[str, ...] = ()
-    evidence: Evidence = Evidence.SUPPORTED
-    body_change: str = "无"
-    ritual: str | None = None
-    early_acting: tuple[str, ...] = ()
-    digestion_note: str = ""
-    unknown: tuple[Aspect, ...] = ()
+    other_names: tuple[str, ...] = ()
+    summary: str = ""
+    abilities: tuple[Ability, ...] = ()
+    potion: Potion = field(default_factory=Potion)
+    ritual: str = ""
+    acting: str = ""
+    text: str = ""
+
+
+@dataclass(frozen=True, slots=True)
+class Pathway:
+    """一条神之途径。emblem 是 web/assets/pathways 下的徽记文件名（不含扩展名）。"""
+
+    name: str
+    emblem: str
+    group: str
+    summary: str
+    sequences: tuple[Sequence, ...]
+    other_names: tuple[str, ...] = ()
+    text: str = ""
     sources: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
 class PathwayGroup:
-    """相邻途径组与对应源质。"""
+    """相邻途径组；order 决定在途径总览中的排列顺序。"""
 
-    id: str
     name: str
-    source: str
-    members: tuple[str, ...]
-    description: str = ""
-    transfer_from_sequence: int | None = None
-    special_links: tuple[str, ...] = ()
+    order: int
+    summary: str
+    sefirah: str = ""
+    other_names: tuple[str, ...] = ()
+    text: str = ""
+    sources: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
-class Pathway:
-    """一条成长路线（标准途径或外神恩赐）。sequences 按九到零排列。
+class Sefirah:
+    """源质。"""
 
-    恩赐的"序列"即对应层级。
-    """
-
-    id: str
     name: str
-    group: str
-    color: str
-    glyph: str
-    theme: str
-    playstyle: str
-    sequences: tuple[Sequence, ...]
-    throne_project: str | None = None
-    kind: PathwayKind = PathwayKind.STANDARD
-    provider: str = ""
-    components: tuple[str, ...] = ()
+    summary: str
+    other_names: tuple[str, ...] = ()
+    text: str = ""
+    sources: tuple[str, ...] = ()
 
-    def sequence(self, number: int) -> Sequence:
-        """按序列数取序列条目。"""
-        for item in self.sequences:
-            if item.number == number:
-                return item
-        raise KeyError(f"{self.name} 没有序列 {number}")
+
+@dataclass(frozen=True, slots=True)
+class Boon:
+    """外神给予信徒的一种恩赐或力量。"""
+
+    name: str
+    text: str
+
+
+@dataclass(frozen=True, slots=True)
+class OuterDeity:
+    """外神，以及原著写到的恩赐。"""
+
+    name: str
+    summary: str
+    other_names: tuple[str, ...] = ()
+    boons: tuple[Boon, ...] = ()
+    text: str = ""
+    sources: tuple[str, ...] = ()

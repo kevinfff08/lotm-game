@@ -1,418 +1,204 @@
-"""内容校验：检查全部交叉引用、行为标签与规模约束，一次报告全部问题。"""
+"""内容校验：一次列出全部问题——重名、指向不存在条目的引用、有歧义的链接、
+日期写法、序列编号、缺失或多余的图片。"""
 
-import datetime
-from collections.abc import Iterator, Mapping
+import re
+from collections import Counter
+from collections.abc import Iterable
+from pathlib import Path
 
-from content.library import ContentError, ContentLibrary
-from schemas.behavior import BehaviorFact, RuleBranch
-from schemas.conditions import Condition
-from schemas.effects import Effect
-from schemas.events import EVENT_ACTIONS, Event, EventCategory, Outcome
-from schemas.factions import Npc
-from schemas.materials import Channel, ChannelKind
-from schemas.pathways import Aspect, PathwayKind
-from schemas.projects import ProjectTemplate
-from schemas.stats import Attribute
+from content.catalog import Catalog
+from schemas.library import Kind
+from schemas.people import Person
 
-SEQUENCE_NUMBERS = tuple(range(9, -1, -1))
-PRACTICES_PER_SEQUENCE = 6
-RULES_MIN, RULES_MAX = 2, 4
-TAGS_PER_GROUP_MAX = 4
-TAGS_PER_FACT_MAX = 4
-ATTRIBUTE_NAMES = frozenset(a.value for a in Attribute)
+DATE = re.compile(r"^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$")
+SEQUENCE_NUMBERS = list(range(9, -1, -1))
+EMBLEM_DIR = "assets/pathways"
+MAP_DIR = "assets/maps"
 
 
-class ContentValidator:
-    """校验一个内容库；strict 为真时要求全部途径内容完整（成品验收）。"""
+class ContentChecker:
+    """对目录做全部检查；web_root 是界面页面所在目录，用于核对图片。"""
 
-    def __init__(self, strict: bool) -> None:
-        self._strict = strict
-        self._out: list[str] = []
-        self._produced_flags: set[str] = set()
-        self._produced_credentials: set[str] = set()
-        self._permissions: set[str] = set()
+    def __init__(self, catalog: Catalog, web_root: Path) -> None:
+        self._catalog = catalog
+        self._web = web_root
 
-    def check(self, library: ContentLibrary) -> None:
-        """有问题时抛出 ContentError。"""
-        problems = self.problems(library)
-        if problems:
-            raise ContentError(problems)
+    def problems(self) -> list[str]:
+        """全部问题的说明，没有问题时为空列表。"""
+        found: list[str] = []
+        found += self._duplicates()
+        found += self._pathways()
+        found += self._people()
+        found += self._world()
+        found += self._history()
+        found += self._links()
+        found += self._images()
+        return found
 
-    def problems(self, library: ContentLibrary) -> list[str]:
-        """返回全部问题描述；空列表表示通过。"""
-        self._lib = library
-        self._out = []
-        self._produced_flags = set()
-        self._produced_credentials = set()
-        self._permissions = set()
-        self._collect_products()
-        self._check_groups()
-        self._check_pathways()
-        for event in library.events.values():
-            self._check_event(event)
-        for project in library.projects.values():
-            self._check_project(project)
-        self._check_economy()
-        self._check_world()
-        self._check_people()
-        self._check_beyond()
-        return self._out
+    def summary(self) -> str:
+        """各类条目的数量。"""
+        counts = Counter(entry.ref.kind for entry in self._catalog.entries())
+        return "，".join(f"{kind.value} {counts[kind]}" for kind in Kind)
 
-    def _collect_products(self) -> None:
-        for pathway in self._lib.pathways.values():
-            for seq in pathway.sequences:
-                for ability in seq.abilities:
-                    self._permissions.update(ability.permissions)
-        for effect in self._all_effects():
-            self._produced_flags.update(effect.set_flags)
-            self._produced_credentials.update(effect.credentials)
-        for project in self._lib.projects.values():
-            for stage in project.stages:
-                if stage.credential:
-                    self._produced_credentials.add(stage.credential)
+    def _duplicates(self) -> list[str]:
+        # 重名条目在目录中会互相覆盖，所以直接数内容库里的名称
+        library = self._catalog.library
+        groups: list[Iterable[str]] = [
+            (item.name for item in library.pathways),
+            (item.name for item in library.groups),
+            (item.name for item in library.sefirot),
+            (item.name for item in library.deities),
+            (item.name for item in library.people),
+            (item.name for item in library.factions),
+            (item.name for item in library.locations),
+            (item.name for item in library.eras),
+            (item.name for item in library.events),
+            (item.name for item in library.artifacts),
+            (item.name for item in library.creatures),
+            (item.name for item in library.terms),
+        ]
+        titles = Counter(name for names in groups for name in names)
+        return [f"名称重复：{name}" for name, count in titles.items() if count > 1]
 
-    def _check_groups(self) -> None:
-        for group in self._lib.groups.values():
-            for member in group.members:
-                if member not in self._lib.pathways:
-                    self._fail(f"相邻组 {group.id} 引用了不存在的途径 {member}")
-                elif self._lib.pathways[member].group != group.id:
-                    self._fail(f"途径 {member} 不属于其所在相邻组 {group.id}")
+    def _ref(self, where: str, name: str, *kinds: Kind) -> list[str]:
+        if not name:
+            return []
+        if any(self._catalog.resolve_kind(name, kind) for kind in kinds):
+            return []
+        wanted = "或".join(kind.value for kind in kinds)
+        return [f"{where}：找不到{wanted}“{name}”"]
 
-    def _check_pathways(self) -> None:
-        lib = self._lib
-        for pathway in lib.pathways.values():
-            where = f"途径 {pathway.id}"
-            if pathway.group not in lib.groups:
-                self._fail(f"{where} 的相邻组 {pathway.group} 不存在")
-            throne = pathway.throne_project
-            if pathway.kind is PathwayKind.STANDARD and throne is None:
-                self._fail(f"{where} 是标准途径，必须有神位争夺项目")
-            if throne is not None and throne not in lib.projects:
-                self._fail(f"{where} 的神位争夺项目 {throne} 不存在")
-            numbers = tuple(s.number for s in pathway.sequences)
+    def _date(self, where: str, date: str) -> list[str]:
+        if date and not DATE.match(date):
+            return [f"{where}：日期“{date}”应写作 YYYY、YYYY-MM 或 YYYY-MM-DD"]
+        return []
+
+    def _pathways(self) -> list[str]:
+        found: list[str] = []
+        library = self._catalog.library
+        for pathway in library.pathways:
+            where = f"途径“{pathway.name}”"
+            numbers = [sequence.number for sequence in pathway.sequences]
             if numbers != SEQUENCE_NUMBERS:
-                self._fail(f"{where} 的序列必须按九到零排列，实际为 {numbers}")
-            for seq in pathway.sequences:
-                self._check_sequence(pathway.id, seq.number)
+                found.append(f"{where}：序列应依次为 9 到 0，实际为 {numbers}")
+            emblem = self._web / EMBLEM_DIR / f"{pathway.emblem}.png"
+            if not emblem.exists():
+                found.append(f"{where}：缺少徽记图片 {emblem.name}")
+            found += self._ref(where, pathway.group, Kind.GROUP)
+        for group in library.groups:
+            found += self._ref(f"途径组“{group.name}”", group.sefirah, Kind.SEFIRAH)
+        return found
 
-    def _check_sequence(self, pathway_id: str, number: int) -> None:
-        lib = self._lib
-        seq = lib.sequence(pathway_id, number)
-        where = f"序列 {pathway_id}-{number}（{seq.name}）"
-        if seq.formula not in lib.formulas:
-            self._fail(f"{where} 的配方 {seq.formula} 不存在")
-        else:
-            formula = lib.formulas[seq.formula]
-            if (formula.pathway, formula.sequence) != (pathway_id, number):
-                self._fail(f"{where} 的配方 {seq.formula} 指向了别的序列")
-        if Aspect.ABILITIES in seq.unknown and seq.abilities:
-            self._fail(f"{where} 声明能力原著未载，却写了能力条目")
-        if Aspect.RITUAL in seq.unknown and seq.ritual is not None:
-            self._fail(f"{where} 声明仪式原著未载，却写了仪式项目")
-        formula_entry = lib.formulas.get(seq.formula)
-        if Aspect.FORMULA in seq.unknown and formula_entry is not None:
-            if formula_entry.recorded or formula_entry.auxiliary:
-                self._fail(
-                    f"{where} 声明配方原著未载，配方须标 recorded = false 且不写辅材"
-                )
-        if seq.ritual is not None and seq.ritual not in lib.projects:
-            self._fail(f"{where} 的仪式项目 {seq.ritual} 不存在")
-        for ability in seq.abilities:
-            if ability.use_event is not None and ability.use_event not in lib.events:
-                self._fail(
-                    f"{where} 能力 {ability.id} 的事件 {ability.use_event} 不存在"
-                )
-            self._check_bonus_keys(ability.check_bonus, f"{where} 能力 {ability.id}")
-        for rule in seq.rules:
-            for branch in (*rule.valid, *rule.violation):
-                self._check_branch(branch, f"{where} 守则 {rule.id}")
-        owner = pathway_id
-        for practice in seq.practices:
-            event = lib.events.get(practice)
-            if event is None:
-                self._fail(f"{where} 的实践情境 {practice} 不存在")
-            elif (event.category, event.pathway, event.sequence) != (
-                EventCategory.PRACTICE,
-                owner,
-                number,
-            ):
-                self._fail(f"{where} 的实践情境 {practice} 类别或归属不符")
-        if self._strict:
-            self._check_sequence_scale(where, number, seq.practices, seq.rules)
+    def _people(self) -> list[str]:
+        found: list[str] = []
+        for person in self._catalog.library.people:
+            found += self._person(person)
+        return found
 
-    def _check_sequence_scale(
-        self,
-        where: str,
-        number: int,
-        practices: tuple[str, ...],
-        rules: tuple[object, ...],
-    ) -> None:
-        if number == 0:
-            return
-        if len(practices) != PRACTICES_PER_SEQUENCE:
-            self._fail(f"{where} 需要 {PRACTICES_PER_SEQUENCE} 个实践情境")
-        if not RULES_MIN <= len(rules) <= RULES_MAX:
-            self._fail(f"{where} 需要 {RULES_MIN} 至 {RULES_MAX} 条守则")
+    def _person(self, person: Person) -> list[str]:
+        where = f"人物“{person.name}”"
+        found: list[str] = []
+        if not person.books:
+            found.append(f"{where}：没有写出场作品")
+        if person.core and not person.biography:
+            found.append(f"{where}：核心人物缺少传记")
+        for step in person.advancements:
+            found += self._ref(where, step.pathway, Kind.PATHWAY)
+            if step.sequence not in SEQUENCE_NUMBERS:
+                found.append(f"{where}：序列 {step.sequence} 超出 0 到 9")
+            found += self._date(where, step.date)
+            found += self._ref(where, step.place, Kind.LOCATION)
+            found += self._ref(where, step.event, Kind.EVENT)
+        for item in person.affiliations:
+            found += self._ref(where, item.faction, Kind.FACTION)
+        for relation in person.relations:
+            found += self._ref(where, relation.person, Kind.PERSON)
+        return found
 
-    def _check_branch(self, branch: RuleBranch, where: str) -> None:
-        for group in (branch.all_tags, branch.any_tags, branch.no_tags):
-            if len(group) > TAGS_PER_GROUP_MAX:
-                self._fail(f"{where} 的标签组超过 {TAGS_PER_GROUP_MAX} 个")
-            self._check_tags(group, where)
-        if not (branch.all_tags or branch.any_tags):
-            self._fail(f"{where} 有一个分支没有任何正向标签")
+    def _world(self) -> list[str]:
+        found: list[str] = []
+        library = self._catalog.library
+        for faction in library.factions:
+            where = f"势力“{faction.name}”"
+            found += self._ref(where, faction.deity, Kind.PERSON, Kind.DEITY)
+            found += self._refs(where, faction.pathways, Kind.PATHWAY)
+            found += self._refs(where, faction.locations, Kind.LOCATION)
+            found += self._refs(
+                where, (item.faction for item in faction.relations), Kind.FACTION
+            )
+        maps = {item.name for item in library.maps}
+        parents = {item.name: item.parent for item in library.locations}
+        for location in library.locations:
+            where = f"地点“{location.name}”"
+            found += self._ref(where, location.parent, Kind.LOCATION)
+            if _cycles(location.name, parents):
+                found.append(f"{where}：上级地点形成循环")
+            for pin in location.pins:
+                if pin.map not in maps:
+                    found.append(f"{where}：找不到地图“{pin.map}”")
+                if not (0 <= pin.x <= 1 and 0 <= pin.y <= 1):
+                    found.append(f"{where}：地图坐标应在 0 到 1 之间")
+        for creature in library.creatures:
+            found += self._refs(
+                f"生物“{creature.name}”", creature.locations, Kind.LOCATION
+            )
+        return found
 
-    def _check_tags(self, tags: tuple[str, ...], where: str) -> None:
-        for tag in tags:
-            if tag not in self._lib.tags:
-                self._fail(f"{where} 使用了词表外的行为标签「{tag}」")
+    def _history(self) -> list[str]:
+        found: list[str] = []
+        for event in self._catalog.library.events:
+            where = f"事件“{event.name}”"
+            found += self._ref(where, event.era, Kind.ERA)
+            found += self._date(where, event.date)
+            found += self._refs(where, event.locations, Kind.LOCATION)
+            found += self._refs(
+                where, (item.person for item in event.people), Kind.PERSON
+            )
+            found += self._refs(where, event.factions, Kind.FACTION)
+            found += self._refs(where, event.artifacts, Kind.ARTIFACT)
+        return found
 
-    def _check_fact(self, fact: BehaviorFact, where: str) -> None:
-        if not 1 <= len(fact.tags) <= TAGS_PER_FACT_MAX:
-            self._fail(f"{where} 的行为事实需要 1 至 {TAGS_PER_FACT_MAX} 个标签")
-        self._check_tags(fact.tags, where)
+    def _refs(self, where: str, names: Iterable[str], kind: Kind) -> list[str]:
+        return [problem for name in names for problem in self._ref(where, name, kind)]
 
-    def _check_event(self, event: Event) -> None:
-        where = f"事件 {event.id}"
-        if not event.choices:
-            self._fail(f"{where} 没有选项")
-        if event.category is EventCategory.FORCED and not event.max_times:
-            self._fail(f"{where} 是强制事件，需要以 max_times 限定次数")
-        for location in event.locations:
-            self._check_ref(location, self._lib.locations, f"{where} 的地点")
-        if event.pathway is not None:
-            self._check_ref(event.pathway, self._lib.pathways, f"{where} 的途径")
-        if event.action is not None and event.action not in EVENT_ACTIONS:
-            self._fail(f"{where} 的行动 {event.action} 没有事件池")
-        self._check_condition(event.condition, where)
-        for index, choice in enumerate(event.choices, start=1):
-            at = f"{where} 选项{index}"
-            self._check_condition(choice.requires, at)
-            for item in choice.cost.items:
-                self._check_ref(item, self._lib.materials, f"{at} 的花费物品")
-            for fact in choice.facts:
-                self._check_fact(fact, at)
-            if choice.check is not None:
-                # 检定的能力加成以能力许可为键：持有该许可时生效
-                for permission in choice.check.ability_bonus:
-                    if permission not in self._permissions:
-                        self._fail(f"{at} 的能力加成「{permission}」不是任何能力的许可")
-            for outcome in (choice.success, choice.failure):
-                if outcome is not None:
-                    self._check_outcome(outcome, at)
-            if choice.check is None and choice.failure is not None:
-                self._fail(f"{at} 没有检定却写了失败结果")
+    def _links(self) -> list[str]:
+        found: list[str] = []
+        for entry in self._catalog.entries():
+            for text in self._catalog.prose(entry.ref):
+                for target, _label in self._catalog.links(text):
+                    options = self._catalog.candidates(target)
+                    where = f"{entry.ref.kind.value}“{entry.title}”"
+                    if not options:
+                        found.append(f"{where}：链接[[{target}]]找不到条目")
+                    elif len(options) > 1:
+                        found.append(f"{where}：链接[[{target}]]有歧义")
+        return found
 
-    def _check_outcome(self, outcome: Outcome, where: str) -> None:
-        for fact in outcome.facts:
-            self._check_fact(fact, where)
-        for effect in outcome.effects:
-            self._check_effect(effect, where)
-        if outcome.next_event is not None:
-            self._check_ref(outcome.next_event, self._lib.events, f"{where} 的后续事件")
+    def _images(self) -> list[str]:
+        found: list[str] = []
+        library = self._catalog.library
+        emblems = {pathway.emblem for pathway in library.pathways}
+        for path in sorted((self._web / EMBLEM_DIR).glob("*.png")):
+            if path.stem not in emblems:
+                found.append(f"徽记 {path.name} 没有途径使用")
+        images = {item.image for item in library.maps}
+        for name in sorted(images):
+            if not (self._web / MAP_DIR / name).exists():
+                found.append(f"缺少地图图片 {name}")
+        map_dir = self._web / MAP_DIR
+        if map_dir.exists():
+            for path in sorted(map_dir.iterdir()):
+                if path.name not in images:
+                    found.append(f"地图图片 {path.name} 没有地图使用")
+        return found
 
-    def _check_project(self, project: ProjectTemplate) -> None:
-        where = f"项目 {project.id}"
-        if not project.stages:
-            self._fail(f"{where} 没有阶段")
-        self._check_condition(project.entry, where)
-        for effect in (*project.success, *project.failure):
-            self._check_effect(effect, where)
-        for stage in project.stages:
-            at = f"{where} 阶段「{stage.name}」"
-            if stage.days < 0:
-                self._fail(f"{at} 天数为负")
-            self._check_condition(stage.start, at)
-            if stage.event is not None:
-                self._check_ref(stage.event, self._lib.events, f"{at} 的事件")
-            for effect in (*stage.completion, *stage.failure):
-                self._check_effect(effect, at)
 
-    def _check_economy(self) -> None:
-        lib = self._lib
-        for material in lib.materials.values():
-            where = f"材料 {material.id}"
-            if material.pathway is not None:
-                self._check_ref(material.pathway, lib.pathways, f"{where} 的途径")
-            for channel in material.channels:
-                self._check_channel(channel, where)
-        for formula in lib.formulas.values():
-            where = f"配方 {formula.id}"
-            self._check_ref(formula.pathway, lib.pathways, f"{where} 的途径")
-            for material_id in (*formula.main, *formula.auxiliary):
-                self._check_ref(material_id, lib.materials, f"{where} 的材料")
-            for channel in formula.channels:
-                self._check_channel(channel, where)
-            if formula.ritual is not None:
-                self._check_ref(formula.ritual, lib.projects, f"{where} 的仪式")
-
-    def _check_channel(self, channel: Channel, where: str) -> None:
-        lib = self._lib
-        if channel.kind is ChannelKind.FACTION:
-            self._check_ref(channel.target, lib.factions, f"{where} 的渠道势力")
-        elif channel.kind is ChannelKind.BLACK_MARKET:
-            self._check_ref(channel.target, lib.locations, f"{where} 的黑市地点")
-        else:
-            self._check_ref(channel.target, lib.projects, f"{where} 的渠道项目")
-
-    def _check_world(self) -> None:
-        lib = self._lib
-        for route in lib.routes:
-            for end in (route.a, route.b):
-                self._check_ref(end, lib.locations, f"路线 {route.a}—{route.b} 的端点")
-            self._check_condition(route.requires, f"路线 {route.a}—{route.b}")
-
-    def _check_people(self) -> None:
-        lib = self._lib
-        for faction in lib.factions.values():
-            where = f"势力 {faction.id}"
-            for pathway in faction.pathways:
-                self._check_ref(pathway, lib.pathways, f"{where} 的途径")
-            for location in faction.locations:
-                self._check_ref(location, lib.locations, f"{where} 的地点")
-            for service in faction.services:
-                if service.target is not None and not (
-                    service.target in lib.formulas or service.target in lib.materials
-                ):
-                    self._fail(f"{where} 的服务对象 {service.target} 不存在")
-            self._check_condition(faction.join, where)
-            if faction.join_event is not None:
-                self._check_ref(faction.join_event, lib.events, f"{where} 的入会事件")
-        for npc in lib.npcs.values():
-            where = f"人物 {npc.id}"
-            self._check_ref(npc.location, lib.locations, f"{where} 的地点")
-            if npc.pathway is not None:
-                self._check_ref(npc.pathway, lib.pathways, f"{where} 的途径")
-            if npc.faction is not None:
-                self._check_ref(npc.faction, lib.factions, f"{where} 的势力")
-            self._check_eras(npc, where)
-        for perk in lib.perks.values():
-            for effect in perk.effects:
-                self._check_effect(effect, f"传承 {perk.id}")
-
-    def _check_beyond(self) -> None:
-        lib = self._lib
-        for sefirah in lib.sefirot.values():
-            where = f"源质 {sefirah.id}"
-            self._check_ref(sefirah.location, lib.locations, f"{where} 的所在地")
-            if sefirah.group is not None:
-                self._check_ref(sefirah.group, lib.groups, f"{where} 的相邻组")
-            if sefirah.provider is not None:
-                self._check_ref(sefirah.provider, lib.pathways, f"{where} 的恩赐体系")
-            for project in (sefirah.contest_project, sefirah.ascension_project):
-                if project is not None:
-                    self._check_ref(project, lib.projects, f"{where} 的项目")
-        for pair in lib.compatibilities:
-            for side in (pair.a, pair.b):
-                self._check_ref(side, lib.pathways, "兼容关系的成长路线")
-        for template in lib.projects.values():
-            for stage in template.stages:
-                target = stage.risk_target
-                if (
-                    target is not None
-                    and target not in lib.sefirot
-                    and target not in lib.pathways
-                ):
-                    where = f"项目 {template.id} 阶段「{stage.name}」"
-                    self._fail(f"{where}的风险对象 {target} 不存在")
-
-    def _check_condition(self, condition: Condition, where: str) -> None:
-        lib = self._lib
-        for boon in condition.boons:
-            self._check_ref(boon, lib.pathways, f"{where} 条件的恩赐")
-        for pathway in condition.pathways:
-            self._check_ref(pathway, lib.pathways, f"{where} 条件的途径")
-        for location in condition.locations:
-            self._check_ref(location, lib.locations, f"{where} 条件的地点")
-        for item in condition.items_all:
-            self._check_ref(item, lib.materials, f"{where} 条件的物品")
-        if condition.faction is not None:
-            self._check_ref(condition.faction, lib.factions, f"{where} 条件的势力")
-        if condition.npc is not None:
-            self._check_ref(condition.npc, lib.npcs, f"{where} 条件的人物")
-        for flag in condition.flags_all:
-            if flag not in self._produced_flags:
-                self._fail(f"{where} 要求的标记「{flag}」没有任何内容能设置")
-        for permission in (*condition.abilities_any, *condition.abilities_all):
-            if permission not in self._permissions:
-                self._fail(f"{where} 要求的能力许可「{permission}」没有任何能力提供")
-        for credential in condition.credentials_all:
-            if credential not in self._produced_credentials:
-                self._fail(f"{where} 要求的凭据「{credential}」没有任何内容能获得")
-        for nested in (*condition.any_of, *condition.none_of):
-            self._check_condition(nested, where)
-
-    def _check_effect(self, effect: Effect, where: str) -> None:
-        lib = self._lib
-        for item in (*effect.add_items, *effect.remove_items):
-            self._check_ref(item, lib.materials, f"{where} 效果的物品")
-        for faction in (*effect.faction_trust, *effect.contribution):
-            self._check_ref(faction, lib.factions, f"{where} 效果的势力")
-        for formula in effect.knowledge:
-            self._check_ref(formula, lib.formulas, f"{where} 效果的配方")
-        for project in effect.unlock_projects:
-            self._check_ref(project, lib.projects, f"{where} 效果的项目")
-        for pathway in effect.revoke_boons:
-            self._check_ref(pathway, lib.pathways, f"{where} 效果收回的恩赐")
-        refs = (
-            (effect.npc, lib.npcs, "人物"),
-            (effect.schedule_event, lib.events, "预约事件"),
-            (effect.travel_to, lib.locations, "目的地"),
-            (effect.join_faction, lib.factions, "加入势力"),
-            (effect.ending, lib.endings, "结局"),
-        )
-        for ref, table, label in refs:
-            if ref is not None:
-                self._check_ref(ref, table, f"{where} 效果的{label}")
-        if effect.loop is not None and effect.loop.cycles <= 0:
-            self._fail(f"{where} 的环需要至少循环一次")
-        if effect.add_seal is not None and not effect.add_seal.id:
-            self._fail(f"{where} 的封印缺少编号")
-
-    def _check_bonus_keys(self, bonus: dict[str, int], where: str) -> None:
-        for key in bonus:
-            if key not in self._lib.tags and key not in ATTRIBUTE_NAMES:
-                self._fail(f"{where} 的检定修正键「{key}」不是行为标签或属性")
-
-    def _check_ref(self, ref: str, table: Mapping[str, object], label: str) -> None:
-        if ref not in table:
-            self._fail(f"{label} {ref} 不存在")
-
-    def _all_effects(self) -> Iterator[Effect]:
-        lib = self._lib
-        for event in lib.events.values():
-            for choice in event.choices:
-                for outcome in (choice.success, choice.failure):
-                    if outcome is not None:
-                        yield from outcome.effects
-        for project in lib.projects.values():
-            yield from (*project.success, *project.failure)
-            for stage in project.stages:
-                yield from (*stage.completion, *stage.failure)
-        for perk in lib.perks.values():
-            yield from perk.effects
-        for npc in lib.npcs.values():
-            yield from npc.on_death
-
-    def _check_eras(self, npc: Npc, where: str) -> None:
-        lib = self._lib
-        previous = ""
-        for era in npc.eras:
-            try:
-                datetime.date.fromisoformat(era.date_from)
-            except ValueError:
-                self._fail(f"{where} 的时期日期 {era.date_from} 不是有效日期")
-                continue
-            if era.date_from <= previous:
-                self._fail(f"{where} 的时期须按日期升序排列")
-            previous = era.date_from
-            if era.location is not None:
-                self._check_ref(era.location, lib.locations, f"{where} 的时期地点")
-            if era.pathway is not None:
-                self._check_ref(era.pathway, lib.pathways, f"{where} 的时期途径")
-            if era.faction is not None:
-                self._check_ref(era.faction, lib.factions, f"{where} 的时期势力")
-
-    def _fail(self, message: str) -> None:
-        self._out.append(message)
+def _cycles(start: str, parents: dict[str, str]) -> bool:
+    seen = {start}
+    current = parents.get(start, "")
+    while current:
+        if current in seen:
+            return True
+        seen.add(current)
+        current = parents.get(current, "")
+    return False
