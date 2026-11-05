@@ -2,6 +2,7 @@
 
 import enum
 from dataclasses import dataclass, field
+from typing import Literal
 
 import pytest
 
@@ -76,3 +77,18 @@ def test_bad_documents_are_rejected(text: str, fragment: str) -> None:
 def test_error_reports_location() -> None:
     with pytest.raises(TypedTomlError, match=r"inners\[0\]\.weight"):
         _load(GOOD.replace("weight = 2", 'weight = "heavy"'))
+
+
+type Size = Literal["大", "小"]
+
+
+@dataclass(frozen=True, slots=True)
+class Aliased:
+    size: Size
+
+
+def test_type_alias_is_unwrapped() -> None:
+    reader = TypedTomlReader()
+    assert reader.load_text('size = "大"', Aliased, "t").size == "大"
+    with pytest.raises(TypedTomlError):
+        reader.load_text('size = "中"', Aliased, "t")

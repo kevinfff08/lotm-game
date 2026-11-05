@@ -1,18 +1,17 @@
-"""校验游戏内容：python scripts/validate_content.py [--strict]"""
+"""校验百科内容：python scripts/validate_content.py"""
 
-import argparse
 import sys
 
-from content.checker import ContentChecker
+from content.catalog import Catalog
+from content.loader import ContentLoader
+from content.validation import ContentChecker
+from gui.presenter import WEB_ROOT
 
 
 def main() -> None:
-    """解析参数并输出校验结果；有问题时返回非零退出码。"""
-    parser = argparse.ArgumentParser(description="校验 src/content/data 下的全部内容")
-    parser.add_argument("--strict", action="store_true", help="按成品规模检查")
-    args = parser.parse_args()
+    """输出全部问题；有问题时返回非零退出码。"""
     sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[union-attr]
-    checker = ContentChecker(strict=args.strict)
+    checker = ContentChecker(Catalog(ContentLoader().load()), WEB_ROOT)
     problems = checker.problems()
     for problem in problems:
         print(f"- {problem}")
