@@ -1,11 +1,13 @@
-// 诡秘人生窗口页面：所有规则与数据都在 Python 一侧，这里只负责显示与转发操作。
+// 诡秘百科窗口页面：所有数据都由 Python 一侧整理好，这里只负责显示、跳转与前进后退。
 "use strict";
 
 const view = document.getElementById("view");
-const overlay = document.getElementById("overlay");
-const dialog = document.getElementById("dialog");
+const topbar = document.getElementById("topbar");
 let api = null;
-let current = null; // 主界面最近一次的数据
+let home = null;
+const past = [];
+const future = [];
+let here = null;
 
 // ── 工具 ─────────────────────────────────────────────────────
 
@@ -13,15 +15,21 @@ function esc(text) {
   return String(text ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
 
-function h(html) {
-  const box = document.createElement("template");
-  box.innerHTML = html.trim();
-  return box.content;
+function refAttr(ref) {
+  return esc(JSON.stringify(ref));
+}
+
+function segs(parts) {
+  return (parts || []).map((p) => (p.r ? `<a class="link" data-ref="${refAttr(p.r)}">${esc(p.t)}</a>` : esc(p.t))).join("");
+}
+
+function plain(parts) {
+  return (parts || []).map((p) => p.t).join("");
 }
 
 async function call(name, ...args) {
   const result = await api[name](...args);
-  if (result && typeof result === "object" && !Array.isArray(result) && "error" in result) {
+  if (result && typeof result === "object" && "error" in result) {
     toast(result.error);
     return null;
   }
@@ -29,472 +37,426 @@ async function call(name, ...args) {
 }
 
 function toast(message) {
-  const old = document.querySelector(".toast-box");
-  if (old) old.remove();
+  document.querySelector(".toast-box")?.remove();
   const box = document.createElement("div");
   box.className = "toast-box panel";
   box.textContent = message;
   document.body.appendChild(box);
-  setTimeout(() => box.remove(), 4000);
+  setTimeout(() => box.remove(), 3500);
 }
 
-function applyPalette(palette) {
-  for (const [name, value] of Object.entries(palette)) {
-    document.documentElement.style.setProperty(`--${name}`, value);
+function heading(title) {
+  return title ? `<h3 class="heading">${esc(title)}</h3>` : "";
+}
+
+function card(item, extraClass = "") {
+  return `<div class="card panel ${extraClass}" data-ref="${refAttr(item.ref)}">
+    ${item.note ? `<span class="note">${esc(item.note)}</span>` : ""}
+    <div class="name">${esc(item.title)}</div>
+    <div class="summary">${esc(plain(item.summary))}</div></div>`;
+}
+
+// ── 导航 ─────────────────────────────────────────────────────
+
+async function go(state, record = true) {
+  if (record && here) {
+    past.push({ ...here, scroll: view.scrollTop });
+    future.length = 0;
   }
+  here = state;
+  let rendered = false;
+  if (state.type === "home") rendered = renderHome();
+  else if (state.type === "section") rendered = await renderSection(state.key);
+  else if (state.type === "entry") rendered = await renderEntry(state.ref);
+  else if (state.type === "search") rendered = await renderSearch(state.query);
+  if (!rendered && record && past.length) here = past.pop();
+  renderTopbar();
+  view.scrollTop = state.scroll || 0;
 }
 
-function openDialog(html, onClose) {
-  dialog.innerHTML = "";
-  dialog.appendChild(h(`<div class="dialog panel">${html}</div>`));
-  overlay.hidden = false;
-  overlay.onclose = onClose || null;
-  return dialog.firstElementChild;
+function back() {
+  if (!past.length) return;
+  future.push({ ...here, scroll: view.scrollTop });
+  go(past.pop(), false);
 }
 
-function closeDialog() {
-  overlay.hidden = true;
-  dialog.innerHTML = "";
-  const after = overlay.onclose;
-  overlay.onclose = null;
-  if (after) after();
+function forward() {
+  if (!future.length) return;
+  past.push({ ...here, scroll: view.scrollTop });
+  go(future.pop(), false);
 }
 
-function blocksHtml(blocks) {
-  return blocks
-    .map((b) => {
-      if (b.kind === "heading") return `<h3 class="heading">${esc(b.text)}</h3>`;
-      if (b.kind === "line") return `<p class="${esc(b.tone)}">${esc(b.text)}</p>`;
-      if (b.kind === "card") {
-        return `<div class="card-inline"><img src="${esc(b.card.image)}" alt="">
-          <div><div class="name" style="color:${esc(b.card.color)}">${esc(b.card.name)}</div>
-          <div class="muted">${esc(b.caption || b.card.first)}</div></div></div>`;
-      }
-      if (b.kind === "pathway") {
-        return `<div class="pathway-row"><img src="${esc(b.card.image)}" alt="">
-          <span style="color:${esc(b.card.color)}" class="serif">${esc(b.card.name)}</span>
-          <span class="muted">${esc(b.text)}</span></div>`;
-      }
-      return "";
-    })
-    .join("");
-}
-
-function showPage(page) {
-  if (!page) return;
-  const box = openDialog(`<h2>${esc(page.title)}</h2><div class="rule">✦</div>
-    <div class="content scroll">${blocksHtml(page.blocks)}</div>
-    <div class="actions"><button class="btn" data-close>合上</button></div>`);
-  box.querySelector("[data-close]").onclick = () => closeDialog();
-}
-
-// ── 标题 ─────────────────────────────────────────────────────
-
-async function renderTitle(data) {
-  data = data || (await call("title"));
-  applyPalette(data.palette);
-  current = null;
-  const strip = data.emblems.map((src) => `<img src="${esc(src)}" alt="">`).join("");
-  view.innerHTML = "";
-  view.appendChild(
-    h(`<section class="title-screen">
-      <div class="emblem-crown">${strip}</div>
-      <h1>${esc(data.title)}</h1>
-      <div class="subtitle">${esc(data.subtitle)}</div>
-      <div class="title-menu">
-        <button class="btn primary" data-act="new">新的人生</button>
-        ${data.hasSave ? '<button class="btn" data-act="continue">继续人生</button>' : ""}
-        <button class="btn" data-act="archive">卷宗馆</button>
-        <button class="btn" data-act="guide">说明</button>
-      </div>
-      <div class="title-foot">${esc(data.tagline)}<br>${esc(data.disclaimer)}</div>
-    </section>`),
-  );
-  view.querySelector('[data-act="new"]').onclick = () => renderNewLife();
-  const cont = view.querySelector('[data-act="continue"]');
-  if (cont) cont.onclick = async () => renderMain(await call("continue_life"));
-  view.querySelector('[data-act="archive"]').onclick = async () => showPage(await call("archive"));
-  view.querySelector('[data-act="guide"]').onclick = async () => showPage(await call("guide"));
-}
-
-// ── 开局 ─────────────────────────────────────────────────────
-
-async function renderNewLife() {
-  const form = await call("new_life_form");
-  const points = Object.fromEntries(form.attributes.map((a) => [a, 0]));
-  let intent = null;
-  const options = (items) => items.map((x) => `<option value="${esc(x.value)}">${esc(x.label)}</option>`).join("");
-  const groups = [];
-  for (const p of form.pathways) {
-    if (!groups.length || groups[groups.length - 1].kind !== p.kind) groups.push({ kind: p.kind, items: [] });
-    groups[groups.length - 1].items.push(p);
+function renderTopbar() {
+  if (!home || here.type === "home") {
+    topbar.hidden = true;
+    return;
   }
-  const grid = groups
-    .map(
-      (g) =>
-        `<div class="group">${esc(g.kind)}</div>` +
-        g.items
-          .map((p) => `<button data-pathway="${esc(p.id)}" title="${esc(p.name)}"><img src="${esc(p.image)}" alt="">${esc(p.name)}</button>`)
-          .join(""),
-    )
-    .join("");
-  const perks = form.perks.length
-    ? `<div class="field"><label>传承优势</label><div>
-        <div class="note">预算${form.legacyBudget}点，最多${form.legacyMax}项</div>
-        ${form.perks
-          .map((p) => `<div><label class="text"><input type="checkbox" value="${esc(p.id)}" style="width:auto"> ${esc(p.name)}（${p.cost}点）</label>
-            <div class="note">${esc(p.description)}</div></div>`)
-          .join("")}</div></div>`
-    : "";
-  view.innerHTML = "";
-  view.appendChild(
-    h(`<section class="newlife">
-      <div class="form panel scroll">
-        <h2>新的人生</h2><div class="rule">✦</div>
-        <div class="field"><label>姓名</label><input id="name" maxlength="16" placeholder="这一生的名字"></div>
-        <div class="field"><label>开始于</label><select id="start">${options(form.starts)}</select></div>
-        <div class="field"><label>年龄</label><input id="age" type="number" min="${form.ageMin}" max="${form.ageMax}" value="${form.defaultAge}"></div>
-        <div class="field"><label>出身</label><div><select id="background"><option value="">请选择</option>${options(form.backgrounds)}</select><div class="note" id="background-note"></div></div></div>
-        <div class="field"><label>城市</label><div><select id="city"><option value="">请选择</option>${options(form.cities)}</select><div class="note" id="city-note"></div></div></div>
-        <div class="field"><label>生活承诺</label><input id="commitment" placeholder="例如：照顾家人"></div>
-        ${perks}
-        <div class="field"><label>属性</label><div>
-          <div class="note">${esc(form.attributeNote)}</div>
-          <div class="attrs" id="attrs"></div>
-          <div style="margin-top:8px"><button class="btn" id="spread">平均分配</button> <span class="muted" id="left"></span></div>
-        </div></div>
-        <div class="field"><label>途径</label><div>
-          <div class="note">选择你服下的第一份魔药。你将以这条途径的序列九开始这一生。</div>
-          <div class="pathway-grid">${grid}</div></div></div>
-        <div class="problems" id="problems"></div>
-        <div style="display:flex;gap:10px;justify-content:flex-end">
-          <button class="btn" id="back">返回</button>
-          <button class="btn primary" id="begin">核对出身与开始</button>
-        </div>
-      </div>
-      <aside class="card panel" id="card"></aside>
-    </section>`),
-  );
-  view.querySelector("#start").value = form.defaultStart;
-  const describe = (id, items) => {
-    const select = view.querySelector(`#${id}`);
-    select.onchange = () => {
-      const item = items.find((x) => x.value === select.value);
-      view.querySelector(`#${id}-note`).textContent = item ? item.description : "";
-    };
-  };
-  describe("background", form.backgrounds);
-  describe("city", form.cities);
-
-  const drawAttrs = () => {
-    const spent = Object.values(points).reduce((a, b) => a + b, 0);
-    view.querySelector("#attrs").innerHTML = form.attributes
-      .map(
-        (a) => `<div class="attr"><span class="name">${esc(a)}</span><span class="stepper">
-          <button data-minus="${esc(a)}">−</button><span>${form.attributeBase + points[a]}</span><button data-plus="${esc(a)}">＋</button></span></div>`,
-      )
-      .join("");
-    view.querySelector("#left").textContent = `剩余 ${form.attributePoints - spent} 点`;
-    view.querySelectorAll("[data-plus]").forEach((b) => {
-      b.onclick = () => {
-        const a = b.dataset.plus;
-        if (spent < form.attributePoints && points[a] < form.attributeBonusMax) points[a] += 1;
-        drawAttrs();
-      };
-    });
-    view.querySelectorAll("[data-minus]").forEach((b) => {
-      b.onclick = () => {
-        const a = b.dataset.minus;
-        if (points[a] > 0) points[a] -= 1;
-        drawAttrs();
-      };
-    });
-  };
-  drawAttrs();
-  view.querySelector("#spread").onclick = () => {
-    const share = Math.floor(form.attributePoints / form.attributes.length);
-    const extra = form.attributePoints % form.attributes.length;
-    form.attributes.forEach((a, i) => (points[a] = share + (i < extra ? 1 : 0)));
-    drawAttrs();
-  };
-
-  const drawCard = () => {
-    const card = view.querySelector("#card");
-    const p = form.pathways.find((x) => x.id === intent);
-    if (!p) {
-      card.innerHTML = `<h3 class="heading">途径</h3><p class="muted">尚未选定。</p>
-        <p class="muted">左侧的徽记是二十二条标准途径与十个外神恩赐体系。点选一项，查看它的序列九与主题。</p>`;
-      return;
-    }
-    card.innerHTML = `<img class="emblem" src="${esc(p.image)}" alt="">
-      <div class="name" style="color:${esc(p.color)}">${esc(p.name)}</div>
-      <div class="first">${esc(p.kind)} · 序列九 ${esc(p.first)}</div>
-      <div class="rule">✦</div>
-      <div class="theme">${esc(p.theme)}</div>
-      <div class="playstyle">${esc(p.playstyle)}</div>`;
-  };
-  drawCard();
-  view.querySelectorAll("[data-pathway]").forEach((b) => {
-    b.onclick = () => {
-      intent = intent === b.dataset.pathway ? null : b.dataset.pathway;
-      view.querySelectorAll("[data-pathway]").forEach((x) => x.classList.toggle("selected", x.dataset.pathway === intent));
-      drawCard();
-    };
+  topbar.hidden = false;
+  const current = here.type === "section" ? here.key : "";
+  topbar.innerHTML = `
+    <span class="brand" data-home>${esc(home.title)}</span>
+    <span class="history"><button class="btn" data-back ${past.length ? "" : "disabled"}>‹</button>
+    <button class="btn" data-forward ${future.length ? "" : "disabled"}>›</button></span>
+    <nav class="nav">${home.entrances.map((e) => `<button data-section="${e.key}" class="${e.key === current ? "active" : ""}">${esc(e.title)}</button>`).join("")}</nav>
+    <input id="search" placeholder="搜索名称或别名" value="${here.type === "search" ? esc(here.query) : ""}">`;
+  topbar.querySelector("#search").addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && event.target.value.trim()) go({ type: "search", query: event.target.value.trim() });
   });
-
-  view.querySelector("#back").onclick = () => renderTitle();
-  view.querySelector("#begin").onclick = async () => {
-    const value = (id) => view.querySelector(`#${id}`).value;
-    const result = await call("start_life", {
-      name: value("name"),
-      start: value("start"),
-      age: value("age"),
-      background: value("background"),
-      city: value("city"),
-      commitment: value("commitment"),
-      pathway: intent,
-      allocation: points,
-      perks: [...view.querySelectorAll(".form input[type=checkbox]:checked")].map((x) => x.value),
-    });
-    if (!result) return;
-    if (!result.ok) {
-      view.querySelector("#problems").textContent = result.problems.join("；");
-      return;
-    }
-    renderMain(await call("state"));
-    const paragraphs = result.intro.split(/\n\s*\n/).map((p) => `<p>${esc(p.replace(/\n/g, ""))}</p>`).join("");
-    const box = openDialog(`<h2>序章</h2><div class="rule">✦</div><div class="content scroll intro">${paragraphs}</div>
-      <div class="actions"><button class="btn primary" data-close>翻开第一页</button></div>`);
-    box.querySelector("[data-close]").onclick = () => closeDialog();
-  };
 }
 
-// ── 主界面 ───────────────────────────────────────────────────
-
-function gauge(label, value, max, color) {
-  const width = max ? Math.max(0, Math.min(100, (value / max) * 100)) : 0;
-  return `<span class="gauge">${esc(label)} ${value}/${max}<span class="bar"><i style="width:${width}%;background:${color}"></i></span></span>`;
-}
-
-function stageTone(level) {
-  return ["safe", "warn", "warn", "danger", "danger"][Math.min(level, 4)];
-}
-
-function renderMain(data) {
-  if (!data) return;
-  if (data.ending) return renderEnding(data.ending);
-  if (data.confirm) return showDrink(data.confirm);
-  if (data.review) return showReview(data.review);
-  current = data;
-  const { header, status, sidebar } = data;
-  const boons = status.boons
-    .map((b) => `<span style="color:${esc(b.color)}">${b.focus ? "◆" : "◇"} ${esc(b.name)}</span> <span class="muted">${esc(b.adapted)}</span>`)
-    .join("　");
-  const nav =
-    `<div class="group">行动</div>` +
-    data.entries.map((e) => `<button data-entry="${esc(e)}" class="${e === data.entry ? "active" : ""}">${esc(e)}</button>`).join("") +
-    `<div class="group">卷宗</div>` +
-    data.pages.map((p) => `<button data-page="${esc(p)}">${esc(p)}</button>`).join("") +
-    `<div class="group">设置</div>
-     <button data-stable>${data.stable ? "◆" : "◇"} 稳定文本</button>
-     <button data-quit>保存并返回</button>`;
-
-  let center;
-  if (data.event) {
-    const choices = data.event.choices
-      .map((c, i) => {
-        const meta = [];
-        if (c.cost) meta.push(esc(c.cost));
-        if (c.percent !== null) meta.push(`成功约${c.percent}%`);
-        if (c.risk) meta.push(esc(c.risk));
-        if (c.lethal) meta.push('<span class="lethal">可能致命</span>');
-        if (!c.available) meta.push(esc(c.reasons.join("；")));
-        return `<button class="choice" data-choice="${c.index}" ${c.available ? "" : "disabled"}>${i + 1}　${esc(c.text)}
-          ${meta.length ? `<span class="meta">${meta.join("，")}</span>` : ""}</button>`;
-      })
-      .join("");
-    center = `<div class="event panel scroll"><h3>${esc(data.event.title)}</h3>
-      <div class="text">${esc(data.event.text)}</div><div class="choices">${choices}</div></div>`;
-  } else {
-    const notes = data.notes.map((n) => `<p>${esc(n)}</p>`).join("");
-    const options = data.options.length
-      ? data.options
-          .map((o) => {
-            const length = o.days ? `${o.days}日` : "即时";
-            return `<div class="option"><div><div class="label">${esc(o.label)}</div>
-              ${o.reasons.length ? `<div class="reasons">${esc(o.reasons.join("；"))}</div>` : ""}</div>
-              <div class="days"><button class="btn" data-act="${o.index}" ${o.reasons.length ? "disabled" : ""}>${length}</button></div></div>`;
-          })
-          .join("")
-      : '<p class="muted">这里暂时没有可做的事。</p>';
-    center = `<div class="narrative panel scroll"><h3>${esc(data.entry)}</h3>
-${notes || '<p class="muted">日子照常过去。</p>'}</div>
-      <div class="options panel scroll">${options}</div>`;
-  }
-
-  const pathway = sidebar.pathway;
-  const side = `<aside class="side panel scroll">
-    ${pathway ? `<img class="emblem" src="${esc(pathway.image)}" alt=""><div class="pname" style="color:${esc(pathway.color)}">${esc(pathway.name)}</div>` : ""}
-    ${sidebar.goal ? `<h3 class="heading">近期目标</h3><div>${esc(sidebar.goal)}</div>` : ""}
-    ${sidebar.potions.length ? `<h3 class="heading">未服用的魔药</h3>${sidebar.potions.map((p) => `<div class="warn">${esc(p)}</div>`).join("")}` : ""}
-    <h3 class="heading">最近</h3><div class="recent">${sidebar.recent.map((r) => `<p>${esc(r)}</p>`).join("")}</div>
-  </aside>`;
-
-  view.innerHTML = "";
-  view.appendChild(
-    h(`<section class="main">
-      <header class="topbar">
-        <div class="where">${esc(header.date)}　${esc(header.place)}　${header.age}岁
-          <span class="identity" style="color:${esc(header.color || "var(--text)")}">${esc(header.identity)}</span></div>
-        <div class="gauges">
-          ${gauge("生命", status.life, status.lifeMax, "var(--danger)")}
-          ${gauge("灵性", status.spirit, status.spiritMax, "var(--unknown)")}
-          <span class="gauge">疲劳 ${status.fatigue}</span>
-          <span class="gauge">人性 ${status.humanity}</span>
-          <span class="gauge ${stageTone(status.stageLevel)}">${esc(status.stage)}</span>
-          <span class="gauge ${status.heat >= 50 ? "danger" : status.heat >= 20 ? "warn" : ""}">暴露 ${status.heat}</span>
-          ${status.digestion ? `<span class="gauge">消化 ${esc(status.digestion)}</span>` : ""}
-        </div>
-      </header>
-      ${boons ? `<div class="boons">恩赐　${boons}</div>` : ""}
-      <div class="body">
-        <nav class="nav panel scroll">${nav}</nav>
-        <div class="center">${center}</div>
-        ${side}
-      </div>
-    </section>`),
-  );
-
-  view.querySelectorAll("[data-entry]").forEach((b) => (b.onclick = async () => renderMain(await call("select_entry", b.dataset.entry))));
-  view.querySelectorAll("[data-page]").forEach((b) => (b.onclick = async () => showPage(await call("page", b.dataset.page))));
-  view.querySelector("[data-stable]").onclick = async () => renderMain(await call("toggle_stable"));
-  view.querySelector("[data-quit]").onclick = async () => renderTitle(await call("save_and_quit"));
-  view.querySelectorAll("[data-choice]").forEach((b) => (b.onclick = async () => renderMain(await call("choose", Number(b.dataset.choice)))));
-  view.querySelectorAll("[data-act]").forEach(
-    (b) => (b.onclick = async () => renderMain(await call("act", Number(b.dataset.act)))),
-  );
-  if (data.phase === "market") showMarket();
-}
-
-// ── 对话：服药、复盘、黑市 ───────────────────────────────────
-
-function showDrink(report) {
-  const factors = report.factors
-    .map((f) => `<p class="${f.lowers ? "safe" : "warn"}">${f.lowers ? "▼ 降低风险" : "▲ 增加风险"}　${esc(f.label)}</p>`)
-    .join("");
-  const blockers = report.blockers.map((b) => `<p class="danger">阻碍：${esc(b)}</p>`).join("");
-  const box = openDialog(`<h2>${esc(report.title)}</h2><div class="rule">✦</div>
-    <div class="content scroll"><div class="card-inline"><img src="${esc(report.image)}" alt="">
-    <div class="muted">魔药在杯中翻涌。服下之前，你清点了自己知道的一切。</div></div>
-    ${factors}${blockers}<p class="focus">${esc(report.estimate)}</p></div>
-    <div class="actions"><button class="btn" data-close>再等等</button>
-    <button class="btn danger" data-drink ${report.blockers.length ? "disabled" : ""}>服下</button></div>`);
-  box.querySelector("[data-close]").onclick = () => closeDialog();
-  box.querySelector("[data-drink]").onclick = async () => {
-    closeDialog();
-    renderMain(await call("confirm_drink", report.option));
-  };
-}
-
-function showReview(rules) {
-  const list = rules
-    .map((r) => `<button class="choice" data-rule="${esc(r.id)}" ${r.id ? "" : "disabled"}>${esc(r.label)}</button>`)
-    .join("");
-  const box = openDialog(`<h2>笔记复盘</h2><div class="rule">✦</div>
-    <div class="content scroll"><p class="muted">选一条尚未确证的守则，写下你对它的解释。复盘耗时一日。</p>
-    <div class="choices">${list || '<p class="muted">尚无可以复盘的守则。</p>'}</div></div>
-    <div class="actions"><button class="btn" data-close>合上</button></div>`);
-  box.querySelector("[data-close]").onclick = () => closeDialog();
-  box.querySelectorAll("[data-rule]").forEach(
-    (b) =>
-      (b.onclick = async () => {
-        const rule = b.dataset.rule;
-        const options = await call("review_explanations", rule);
-        if (!options) return;
-        const inner = openDialog(`<h2>写下解释</h2><div class="rule">✦</div>
-          <div class="content scroll"><div class="choices">${options
-            .map((o, i) => `<button class="choice" data-guess="${i}">${esc(o)}</button>`)
-            .join("")}</div></div>
-          <div class="actions"><button class="btn" data-close>放弃</button></div>`);
-        inner.querySelector("[data-close]").onclick = () => closeDialog();
-        inner.querySelectorAll("[data-guess]").forEach(
-          (g) =>
-            (g.onclick = async () => {
-              closeDialog();
-              renderMain(await call("review", rule, options[Number(g.dataset.guess)]));
-            }),
-        );
-      }),
-  );
-}
-
-async function showMarket(data) {
-  data = data || (await call("market"));
-  if (!data) return;
-  const pence = (n) => `${n}便士`;
-  const offers = data.offers
-    .map((o) => `<div class="market-row"><span>${esc(o.name)}${o.formula ? '<span class="muted">（配方）</span>' : ""}</span>
-      <span>${pence(o.price)}　<button class="btn" data-buy="${o.index}" ${o.price > data.cash ? "disabled" : ""}>买下</button></span></div>`)
-    .join("");
-  const sellable = data.sellable
-    .map((s) => `<div class="market-row"><span>${esc(s.name)} ×${s.count}</span><button class="btn" data-sell="${esc(s.id)}">卖出一件</button></div>`)
-    .join("");
-  const box = openDialog(`<h2>黑市</h2><div class="rule">✦</div>
-    <div class="content scroll">
-      <p>手头：${pence(data.cash)}</p>
-      ${data.notes.map((n) => `<p class="muted">${esc(n)}</p>`).join("")}
-      <h3 class="heading">报价</h3>${offers || '<p class="muted">今天没有人出货。</p>'}
-      <h3 class="heading">可出售</h3>${sellable || '<p class="muted">身上没有能出手的东西。</p>'}
-    </div>
-    <div class="actions"><button class="btn primary" data-finish>离开黑市</button></div>`);
-  box.querySelectorAll("[data-buy]").forEach((b) => (b.onclick = async () => showMarket(await call("buy", Number(b.dataset.buy)))));
-  box.querySelectorAll("[data-sell]").forEach((b) => (b.onclick = async () => showMarket(await call("sell", b.dataset.sell))));
-  box.querySelector("[data-finish]").onclick = async () => {
-    closeDialog();
-    renderMain(await call("finish_market"));
-  };
-}
-
-// ── 终章 ─────────────────────────────────────────────────────
-
-function renderEnding(ending) {
-  current = null;
-  const p = ending.pathway;
-  view.innerHTML = "";
-  view.appendChild(
-    h(`<section class="title-screen"><div class="dialog panel ending scroll" style="width:min(760px,86vw);max-height:90vh">
-      ${p ? `<img src="${esc(p.image)}" alt="">` : ""}
-      <h2>${esc(ending.name)}</h2><div class="rule">✦</div>
-      <div class="text">${esc(ending.text)}</div>
-      ${ending.notes.map((n) => `<p class="muted">${esc(n)}</p>`).join("")}
-      <p class="focus serif">${esc(ending.epitaph)}</p>
-      ${ending.unlocked.length ? `<p class="safe">卷宗馆解锁：${esc(ending.unlocked.join("、"))}</p>` : ""}
-      <div class="actions" style="justify-content:center"><button class="btn primary" data-back>合上卷宗</button></div>
-    </div></section>`),
-  );
-  view.querySelector("[data-back]").onclick = () => renderTitle();
-}
-
-// ── 键盘 ─────────────────────────────────────────────────────
-
-document.addEventListener("keydown", (event) => {
-  if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) return;
-  if (event.key === "Escape" && !overlay.hidden && !dialog.querySelector("[data-finish]")) {
-    closeDialog();
-    return;
-  }
-  if (event.key === "?" && overlay.hidden) {
-    call("guide").then(showPage);
-    return;
-  }
-  if (!overlay.hidden || !current) return;
-  if (current.event && /^[1-9]$/.test(event.key)) {
-    const button = view.querySelectorAll("[data-choice]")[Number(event.key) - 1];
-    if (button && !button.disabled) button.click();
-  }
+document.addEventListener("click", (event) => {
+  const target = event.target.closest("[data-ref],[data-section],[data-home],[data-back],[data-forward]");
+  if (!target || target.disabled) return;
+  if (target.dataset.ref) go({ type: "entry", ref: JSON.parse(target.dataset.ref) });
+  else if (target.dataset.section) go({ type: "section", key: target.dataset.section });
+  else if ("home" in target.dataset) go({ type: "home" });
+  else if ("back" in target.dataset) back();
+  else if ("forward" in target.dataset) forward();
 });
 
-window.addEventListener("pywebviewready", () => {
+document.addEventListener("keydown", (event) => {
+  if (event.altKey && event.key === "ArrowLeft") back();
+  if (event.altKey && event.key === "ArrowRight") forward();
+});
+
+document.addEventListener("mouseup", (event) => {
+  if (event.button === 3) back();
+  if (event.button === 4) forward();
+});
+
+// ── 首页 ─────────────────────────────────────────────────────
+
+function renderHome() {
+  const main = home.entrances.filter((e) => !e.minor);
+  const minor = home.entrances.filter((e) => e.minor);
+  view.innerHTML = `<div class="home">
+    <div class="emblem-crown">${(home.emblems || []).map((e) => `<img src="assets/pathways/${esc(e)}.png" alt="">`).join("")}</div>
+    <h1>${esc(home.title)}</h1>
+    <div class="subtitle">${esc(home.subtitle)}</div>
+    <input class="search" id="home-search" placeholder="搜索人物、途径、序列、地点、事件……">
+    <div class="tiles">${main.map((e) => `<div class="tile panel" data-section="${e.key}">
+      <span class="count">${e.count}</span><div class="name">${esc(e.title)}</div>
+      <div class="summary">${esc(e.summary)}</div></div>`).join("")}</div>
+    <div class="minor-links">${minor.map((e) => `<a class="link" data-section="${e.key}">${esc(e.title)}</a>（${e.count}）`).join("　")}</div>
+    <div class="foot">${esc(home.disclaimer)}</div></div>`;
+  view.querySelector("#home-search").addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && event.target.value.trim()) go({ type: "search", query: event.target.value.trim() });
+  });
+  return true;
+}
+
+// ── 入口页 ───────────────────────────────────────────────────
+
+const sections = {
+  pathways(data) {
+    const groups = data.groups.map((g) => `<div class="group panel">
+      <div class="group-head"><a class="link heading" data-ref="${refAttr(g.ref)}">${esc(g.title)}</a>
+        ${g.sefirah.length ? `<span class="muted">源质：${segs(g.sefirah)}</span>` : ""}
+        <span class="summary">${esc(plain(g.summary))}</span></div>
+      <div class="pathway-row">${g.pathways.map((p) => `<div class="pathway-tile" data-ref="${refAttr(p.ref)}">
+        <img src="assets/pathways/${esc(p.emblem)}.png" alt=""><div class="name">${esc(p.title)}</div></div>`).join("")}</div></div>`).join("");
+    return `${groups}
+      ${data.sefirot.length ? `${heading("源质")}<div class="cards">${data.sefirot.map((s) => card(s)).join("")}</div>` : ""}
+      ${data.deities.length ? `${heading("外神")}<div class="cards">${data.deities.map((d) => card(d)).join("")}</div>` : ""}`;
+  },
+
+  people(data) {
+    const options = (list) => list.map((x) => `<option>${esc(x)}</option>`).join("");
+    setTimeout(() => {
+      const apply = () => {
+        const book = view.querySelector("#f-book").value;
+        const pathway = view.querySelector("#f-pathway").value;
+        const faction = view.querySelector("#f-faction").value;
+        const core = view.querySelector("#f-core").checked;
+        const text = view.querySelector("#f-text").value.trim();
+        const shown = data.items.filter((p) =>
+          (!book || p.books.includes(book)) && (!pathway || p.pathways.includes(pathway)) &&
+          (!faction || p.factions.includes(faction)) && (!core || p.core) &&
+          (!text || p.title.includes(text) || plain(p.summary).includes(text)));
+        view.querySelector("#people").innerHTML = shown.map((p) => card(p, p.core ? "core" : "")).join("") || `<span class="muted">没有符合条件的人物</span>`;
+      };
+      view.querySelectorAll(".filters select, .filters input").forEach((el) => el.addEventListener("input", apply));
+      apply();
+    });
+    return `<div class="filters">
+      <select id="f-book"><option value="">全部作品</option>${options(data.books)}</select>
+      <select id="f-pathway"><option value="">全部途径</option>${options(data.pathways)}</select>
+      <select id="f-faction"><option value="">全部势力</option>${options(data.factions)}</select>
+      <label><input type="checkbox" id="f-core"> 只看核心人物 ✦</label>
+      <input id="f-text" placeholder="筛选名称"></div>
+      <div class="cards" id="people"></div>`;
+  },
+
+  factions(data) {
+    return data.kinds.map((k) => `${heading(k.kind)}<div class="cards">${k.items.map((f) => card(f)).join("")}</div>`).join("");
+  },
+
+  history(data) {
+    return data.eras.map((era) => `<div class="era panel">
+      <a class="link heading" data-ref="${refAttr(era.ref)}">${esc(era.title)}</a>
+      <div class="muted">${esc(plain(era.summary))}</div>
+      <ul class="timeline">${era.events.map((e) => `<li><span class="when">${esc(e.note)}</span>
+        <span><a class="link" data-ref="${refAttr(e.ref)}">${esc(e.title)}</a>
+        <span class="summary">　${esc(plain(e.summary))}</span></span></li>`).join("")}</ul></div>`).join("");
+  },
+
+  things(data) {
+    const tabs = { artifacts: "封印物与神奇物品", creatures: "非凡生物", formulas: "魔药配方一览" };
+    setTimeout(() => {
+      const show = (key) => {
+        view.querySelectorAll(".tabs .btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === key));
+        view.querySelectorAll("[data-pane]").forEach((p) => (p.hidden = p.dataset.pane !== key));
+      };
+      view.querySelectorAll(".tabs .btn").forEach((b) => b.addEventListener("click", () => show(b.dataset.tab)));
+      show("artifacts");
+    });
+    const list = (items) => items.map((x) => segs(x)).join("；") || `<span class="unknown">未知</span>`;
+    return `<div class="tabs">${Object.entries(tabs).map(([k, v]) => `<button class="btn" data-tab="${k}">${v}</button>`).join("")}</div>
+      <div data-pane="artifacts">${data.artifacts.map((k) => `${heading(k.kind)}<div class="cards">${k.items.map((a) => card(a)).join("")}</div>`).join("")}</div>
+      <div data-pane="creatures"><div class="cards">${data.creatures.map((c) => card(c)).join("")}</div></div>
+      <div data-pane="formulas">${data.formulas.map((f) => `${heading(f.title)}
+        <table class="grid"><tr><th>序列</th><th>主材料</th><th>辅助材料</th></tr>
+        ${f.rows.map((r) => `<tr><td><a class="link" data-ref="${refAttr(r.ref)}">${r.number}　${esc(r.title)}</a></td>
+        <td>${list(r.main)}</td><td>${list(r.auxiliary)}</td></tr>`).join("")}</table>`).join("")}</div>`;
+  },
+
+  terms(data) {
+    setTimeout(() => {
+      const input = view.querySelector("#f-term");
+      const apply = () => {
+        const text = input.value.trim();
+        view.querySelector("#terms").innerHTML = data.items.filter((t) => !text || t.title.includes(text) || plain(t.summary).includes(text)).map((t) => card(t)).join("");
+      };
+      input.addEventListener("input", apply);
+      apply();
+    });
+    return `<div class="filters"><input id="f-term" placeholder="筛选术语"></div><div class="cards" id="terms"></div>`;
+  },
+};
+
+async function renderSection(key) {
+  const data = await call("section", key);
+  if (!data) return false;
+  if (key === "map") {
+    renderMap(data);
+    return true;
+  }
+  view.innerHTML = `<div class="page"><h2 class="section-title">${esc(data.title)}</h2>${sections[key](data)}</div>`;
+  return true;
+}
+
+// ── 地图 ─────────────────────────────────────────────────────
+
+function renderMap(data) {
+  const map = data.maps[0];
+  if (!map) {
+    view.innerHTML = `<div class="page"><h2 class="section-title">${esc(data.title)}</h2><div class="tree">${tree(data.tree)}</div></div>`;
+    return;
+  }
+  const pins = data.pins.filter((p) => p.map === map.name);
+  const years = pins.flatMap((p) => p.events.map((e) => e.year)).filter((y) => y);
+  const minYear = Math.min(...years, 1349);
+  const maxYear = Math.max(...years, 1368);
+  view.innerHTML = `<div class="map-page">
+    <div class="map-stage" id="stage">
+      <div class="map-tools">
+        <label><input type="checkbox" id="l-events" checked> 事件</label>
+        <label><input type="checkbox" id="l-factions"> 只看有势力据点的地点</label>
+        <label>年份 <input type="range" id="l-year" min="${minYear}" max="${maxYear}" value="${maxYear}"> <span id="l-year-v">至 ${maxYear}</span></label>
+        <label><input type="checkbox" id="l-all-years" checked> 全部年份</label>
+        <button class="btn" id="zoom-in">＋</button><button class="btn" id="zoom-out">－</button>
+      </div>
+      <div class="map-canvas" id="canvas"><img src="assets/maps/${esc(map.image)}" width="${map.width}" height="${map.height}" alt="">
+        ${pins.map((p, i) => `<div class="pin" data-pin="${i}" style="left:${p.x * map.width}px;top:${p.y * map.height}px">
+          <span class="dot"></span><span class="label">${esc(p.title)}<span class="badge" hidden></span></span></div>`).join("")}</div>
+      <div class="map-credit">${esc(map.credit)}</div>
+    </div>
+    <div class="map-side" id="map-side"></div></div>`;
+
+  const stage = view.querySelector("#stage");
+  const canvas = view.querySelector("#canvas");
+  const side = view.querySelector("#map-side");
+  const fit = Math.max(stage.clientWidth / map.width, stage.clientHeight / map.height);
+  let scale = fit;
+  let x = (stage.clientWidth - map.width * scale) / 2;
+  let y = (stage.clientHeight - map.height * scale) / 2;
+  const place = () => {
+    canvas.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+    canvas.querySelectorAll(".pin").forEach((pin) => (pin.style.transform = `translate(-50%, -50%) scale(${1 / scale})`));
+  };
+  const zoom = (factor, cx, cy) => {
+    const next = Math.min(Math.max(scale * factor, fit * 0.8), 1.5);
+    x = cx - ((cx - x) * next) / scale;
+    y = cy - ((cy - y) * next) / scale;
+    scale = next;
+    place();
+  };
+  stage.addEventListener("wheel", (event) => {
+    event.preventDefault();
+    const box = stage.getBoundingClientRect();
+    zoom(event.deltaY < 0 ? 1.2 : 1 / 1.2, event.clientX - box.left, event.clientY - box.top);
+  }, { passive: false });
+  view.querySelector("#zoom-in").onclick = () => zoom(1.3, stage.clientWidth / 2, stage.clientHeight / 2);
+  view.querySelector("#zoom-out").onclick = () => zoom(1 / 1.3, stage.clientWidth / 2, stage.clientHeight / 2);
+  let drag = null;
+  stage.addEventListener("mousedown", (event) => {
+    if (event.target.closest(".pin,.map-tools")) return;
+    drag = { sx: event.clientX, sy: event.clientY, x, y };
+    stage.classList.add("dragging");
+  });
+  window.onmousemove = (event) => {
+    if (!drag) return;
+    x = drag.x + event.clientX - drag.sx;
+    y = drag.y + event.clientY - drag.sy;
+    place();
+  };
+  window.onmouseup = () => {
+    drag = null;
+    stage.classList.remove("dragging");
+  };
+
+  const filters = () => ({
+    events: view.querySelector("#l-events").checked,
+    factions: view.querySelector("#l-factions").checked,
+    year: view.querySelector("#l-all-years").checked ? null : Number(view.querySelector("#l-year").value),
+  });
+  const visibleEvents = (pin, f) => pin.events.filter((e) => f.year === null || (e.year !== null && e.year <= f.year));
+  const showSide = (index) => {
+    canvas.querySelectorAll(".pin").forEach((el) => el.classList.toggle("selected", Number(el.dataset.pin) === index));
+    if (index === null) {
+      side.innerHTML = `<h3 class="heading">地点</h3><div class="muted">点击地图上的地点查看详情。</div><div class="tree">${tree(data.tree)}</div>`;
+      return;
+    }
+    const pin = pins[index];
+    const f = filters();
+    const events = visibleEvents(pin, f);
+    side.innerHTML = `<h3 class="heading"><a class="link" data-ref="${refAttr(pin.ref)}">${esc(pin.title)}</a></h3>
+      <div class="muted">${esc(pin.note)}</div><p>${segs(pin.summary)}</p>
+      ${pin.factions.length ? `${heading("势力")}<div class="link-list">${pin.factions.map((x) => `<a class="link" data-ref="${refAttr(x.ref)}">${esc(x.title)}</a>`).join("")}</div>` : ""}
+      ${events.length ? `${heading("事件")}<ul class="timeline">${events.map((e) => `<li><span class="when">${esc(e.year ?? "")}</span><a class="link" data-ref="${refAttr(e.ref)}">${esc(e.title)}</a></li>`).join("")}</ul>` : ""}
+      <p><a class="link" data-back-to-tree>返回地点列表</a></p>`;
+    side.querySelector("[data-back-to-tree]").onclick = () => showSide(null);
+  };
+  const refresh = () => {
+    const f = filters();
+    view.querySelector("#l-year-v").textContent = f.year === null ? "全部" : `至 ${f.year}`;
+    canvas.querySelectorAll(".pin").forEach((el) => {
+      const pin = pins[Number(el.dataset.pin)];
+      const count = visibleEvents(pin, f).length;
+      const badge = el.querySelector(".badge");
+      badge.hidden = !f.events || !count;
+      badge.textContent = count;
+      el.hidden = f.factions && !pin.factions.length;
+    });
+  };
+  canvas.querySelectorAll(".pin").forEach((el) => el.addEventListener("click", () => showSide(Number(el.dataset.pin))));
+  view.querySelectorAll(".map-tools input").forEach((el) => el.addEventListener("input", refresh));
+  view.querySelector("#l-year").addEventListener("input", () => (view.querySelector("#l-all-years").checked = false));
+  place();
+  refresh();
+  showSide(null);
+}
+
+function tree(nodes) {
+  if (!nodes.length) return "";
+  return `<ul>${nodes.map((n) => `<li><a class="link" data-ref="${refAttr(n.ref)}">${esc(n.title)}</a>${tree(n.children)}</li>`).join("")}</ul>`;
+}
+
+// ── 条目页 ───────────────────────────────────────────────────
+
+function block(b) {
+  switch (b.type) {
+    case "text":
+      return `${b.title ? `<div class="subgroup"><h4>${esc(b.title)}</h4></div>` : ""}<div class="prose">${b.paras.map((p) => `<p>${segs(p)}</p>`).join("")}</div>`;
+    case "group":
+      return `${heading(b.title)}${b.blocks.map(block).join("")}`;
+    case "facts":
+      return `<div class="facts panel">${b.rows.map((r) => `<span class="label">${esc(r.label)}</span><span>${segs(r.value)}</span>`).join("")}</div>`;
+    case "table":
+      return `${heading(b.title)}<table class="grid"><tr>${b.columns.map((c) => `<th>${esc(c)}</th>`).join("")}</tr>
+        ${b.rows.map((row) => `<tr>${row.map((cell) => `<td>${segs(cell)}</td>`).join("")}</tr>`).join("")}</table>`;
+    case "links":
+      return `${heading(b.title)}<div class="link-list">${b.items.map((i) => `<span>${segs(i)}</span>`).join("")}</div>`;
+    case "sources":
+      return `${heading(b.title)}<ul class="sources">${b.items.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`;
+    case "ladder":
+      return `${heading(b.title)}<div class="steps">${b.steps.map((s) => `<div class="step">
+        <span class="seqno">序列${s.seq}</span>${segs(s.label)}
+        <div class="meta">${esc(s.when)}${s.place.length ? `　${segs(s.place)}` : ""}${s.event.length ? `　${segs(s.event)}` : ""}</div>
+        ${s.text.length ? `<div>${segs(s.text)}</div>` : ""}</div>`).join("")}</div>`;
+    case "minimap":
+      return `${heading(`在${b.map.name}上的位置`)}<div class="minimap panel" data-minimap data-x="${b.x}" data-y="${b.y}">
+        <img src="assets/maps/${esc(b.map.image)}" alt=""><span class="marker"></span><span class="credit">${esc(b.map.credit)}</span></div>`;
+    case "sequences":
+      return `<div class="ladder-nav">${b.items.map((s) => `<button data-jump="${s.number}">序列${s.number} ${esc(s.title)}</button>`).join("")}</div>
+        ${b.items.map((s) => `<div class="sequence panel" id="seq-${s.number}">
+          <div class="seq-head"><span class="number">序列${s.number}</span><span class="seq-name">${esc(s.title)}</span>
+          ${s.other_names.length ? `<span class="muted">又名 ${esc(s.other_names.join("、"))}</span>` : ""}</div>
+          ${s.summary.length ? `<div class="prose"><p>${segs(s.summary)}</p></div>` : ""}
+          ${s.blocks.map(block).join("")}</div>`).join("")}`;
+    default:
+      return "";
+  }
+}
+
+function placeMinimaps() {
+  view.querySelectorAll("[data-minimap]").forEach((box) => {
+    const img = box.querySelector("img");
+    const marker = box.querySelector(".marker");
+    const layout = () => {
+      const scale = 1.4 * box.clientWidth / img.naturalWidth;
+      const w = img.naturalWidth * scale;
+      const h = img.naturalHeight * scale;
+      const left = Math.min(0, Math.max(box.clientWidth - w, box.clientWidth / 2 - Number(box.dataset.x) * w));
+      const top = Math.min(0, Math.max(box.clientHeight - h, box.clientHeight / 2 - Number(box.dataset.y) * h));
+      Object.assign(img.style, { width: `${w}px`, height: `${h}px`, left: `${left}px`, top: `${top}px` });
+      Object.assign(marker.style, { left: `${left + Number(box.dataset.x) * w}px`, top: `${top + Number(box.dataset.y) * h}px` });
+    };
+    if (img.complete) layout();
+    else img.onload = layout;
+  });
+}
+
+async function renderEntry(ref) {
+  const page = await call("entry", ref);
+  if (!page) return false;
+  view.innerHTML = `<div class="page">
+    <div class="entry-head">
+      ${page.emblem ? `<img class="emblem" src="assets/pathways/${esc(page.emblem)}.png" alt="">` : ""}
+      <div><div class="kind">${esc(page.kind)}</div><h1>${esc(page.title)}</h1>
+      ${page.other_names.length ? `<div class="aliases">又名 ${esc(page.other_names.join("、"))}</div>` : ""}
+      ${page.summary.length ? `<div class="lead">${segs(page.summary)}</div>` : ""}</div></div>
+    ${page.blocks.map(block).join("")}</div>`;
+  view.querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => jump(Number(b.dataset.jump))));
+  placeMinimaps();
+  if (page.anchor >= 0) setTimeout(() => jump(page.anchor));
+  return true;
+}
+
+function jump(number) {
+  const target = view.querySelector(`#seq-${number}`);
+  if (!target) return;
+  view.scrollTop = target.offsetTop - 60;
+  target.classList.add("flash");
+  setTimeout(() => target.classList.remove("flash"), 1200);
+}
+
+// ── 搜索 ─────────────────────────────────────────────────────
+
+async function renderSearch(query) {
+  const data = await call("search", query);
+  if (!data) return false;
+  view.innerHTML = `<div class="page"><h2 class="section-title">搜索：${esc(query)}</h2>
+    ${data.items.length ? `<div class="cards">${data.items.map((i) => card({ ...i, note: i.kind })).join("")}</div>` : `<div class="muted">没有找到相关条目。</div>`}</div>`;
+  return true;
+}
+
+// ── 启动 ─────────────────────────────────────────────────────
+
+window.addEventListener("pywebviewready", async () => {
   api = window.pywebview.api;
-  renderTitle();
+  home = await call("home");
+  if (!home) return;
+  for (const [name, value] of Object.entries(home.palette)) document.documentElement.style.setProperty(`--${name}`, value);
+  go({ type: "home" }, false);
 });

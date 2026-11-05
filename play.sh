@@ -1,5 +1,5 @@
 #!/bin/sh
-# 诡秘人生：运行 ./play.sh 启动（macOS 也可双击 play.command）。首次运行会在本目录创建独立环境并安装依赖。
+# 诡秘百科：运行 ./play.sh 启动（macOS 也可双击 play.command）。首次运行会在本目录创建独立环境并安装依赖。
 set -e
 cd "$(dirname "$0")"
 
@@ -15,8 +15,8 @@ fi
 
 # 缺少窗口组件时（首次启动或从旧版本升级）安装依赖
 if ! .venv/bin/python -c "import webview" 2>/dev/null; then
-    echo "正在安装游戏窗口所需的组件……"
+    echo "正在安装百科窗口所需的组件……"
     .venv/bin/python -m pip install --quiet --disable-pip-version-check -e .
 fi
 
-exec .venv/bin/lotm-game
+exec .venv/bin/lotm-wiki
