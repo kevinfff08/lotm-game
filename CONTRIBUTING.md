@@ -8,7 +8,7 @@
 
 - 本仓库的 GitHub 分支保护不可用：`main` 禁止直接推送靠纪律执行，没有例外。
 - commit 信息的 `type(scope):` 后面，摘要用中文。
-- CI 四闸（只在 PR 时触发）：`ruff format --check .`、`ruff check .`、`mypy --strict src`、`pytest -m "not slow"`。
+- CI 四闸（只在 PR 时触发）：`ruff format --check .`、`ruff check .`、`mypy --strict src`、`pytest`。
 
 ## 代码规矩
 
@@ -21,9 +21,7 @@
 
 ## 测试
 
-不追覆盖率；强制测试任何"静默出错会制造假数据"的面。测试分 fast（无外部运行时依赖，进 CI）与 slow（需外部运行时，本地跑）。夹具的事实由构造已知，夹具源码入库，夹具构建产物不入库。
-
-- slow 测试用 `@pytest.mark.slow` 标记，在本地用 `pytest -m slow` 运行。
+不追覆盖率；测试程序本身是否正确（数据读取、链接解析、页面生成），不用测试去卡内容是否写完。夹具的事实由构造已知，夹具源码入库，夹具构建产物不入库。
 
 ## 设计文档
 
