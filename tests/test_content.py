@@ -73,7 +73,7 @@ def test_checker_reports_broken_data(library: Library) -> None:
     person = library.people[0]
     broken_person = dataclasses.replace(
         person,
-        summary="见[[不存在的条目]]。",
+        summary="见[[不存在的条目]]。Klein",
         advancements=(Advancement(pathway="不存在途径", sequence=11, date="1349-13"),),
         core=True,
         biography=(),
@@ -88,6 +88,7 @@ def test_checker_reports_broken_data(library: Library) -> None:
         "日期“1349-13”",
         "核心人物缺少传记",
         "链接[[不存在的条目]]找不到条目",
+        "含有英文“Klein”",
     ]:
         assert expected in problems
 
@@ -95,10 +96,11 @@ def test_checker_reports_broken_data(library: Library) -> None:
 def test_checker_reports_sequence_order_and_images(library: Library) -> None:
     pathway = library.pathways[0]
     shuffled = dataclasses.replace(
-        pathway, sequences=pathway.sequences[::-1], emblem="missing"
+        pathway, sequences=pathway.sequences[::-1], emblem="missing", group=""
     )
     broken = dataclasses.replace(library, pathways=(shuffled, library.pathways[1]))
     problems = "\n".join(ContentChecker(Catalog(broken), WEB).problems())
     assert "序列应依次为 9 到 0" in problems
     assert "缺少徽记图片 missing.png" in problems
     assert "徽记 door.png 没有途径使用" in problems
+    assert "没有写途径组" in problems
