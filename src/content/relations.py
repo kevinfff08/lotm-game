@@ -93,6 +93,8 @@ class Relations:
             self._add(self.advanced_at, step.place, Kind.LOCATION, (person, step))
         for item in person.affiliations:
             self._add(self.members, item.faction, Kind.FACTION, (person, item))
+            if self._find(item.faction, Kind.FACTION) is None:
+                self._add(self.members, item.faction, Kind.LOCATION, (person, item))
         for relation in person.relations:
             self._add(
                 self.related_people,

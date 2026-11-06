@@ -335,7 +335,7 @@ class PageBuilder:
                 ["势力", "身份", "时期"],
                 [
                     [
-                        self._rich.name(item.faction, Kind.FACTION),
+                        self._faction_name(item.faction),
                         self._plain(item.role),
                         self._plain(item.period),
                     ]
@@ -347,6 +347,11 @@ class PageBuilder:
             *(self._text(section.title, section.text) for section in person.biography),
             self._table("参与的事件", ["事件", "时间", "作用"], casts),
         ]
+
+    def _faction_name(self, name: str) -> Segments:
+        if self._rel.find(name, Kind.FACTION) is None:
+            return self._rich.name(name, Kind.LOCATION)
+        return self._rich.name(name, Kind.FACTION)
 
     def _sequence_link(self, pathway: str, number: int) -> Segments:
         ref = self._rel.find(pathway, Kind.PATHWAY)
@@ -463,6 +468,18 @@ class PageBuilder:
             self._ref_list(
                 "在此的势力",
                 [EntryRef(Kind.FACTION, f.name) for f in self._rel.factions_of[ref]],
+            ),
+            self._table(
+                "所属人物",
+                ["人物", "身份", "时期"],
+                [
+                    [
+                        self._rich.name(person.name, Kind.PERSON),
+                        self._plain(item.role),
+                        self._plain(item.period),
+                    ]
+                    for person, item in self._rel.members[ref]
+                ],
             ),
             self._event_table(ref),
             self._table("在此晋升", ["人物", "序列", "时间"], visits),

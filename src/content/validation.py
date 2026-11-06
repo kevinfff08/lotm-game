@@ -114,7 +114,8 @@ class ContentChecker:
             found += self._ref(where, step.place, Kind.LOCATION)
             found += self._ref(where, step.event, Kind.EVENT)
         for item in person.affiliations:
-            found += self._ref(where, item.faction, Kind.FACTION)
+            # 所属势力也可以是城邦或国家（地点条目）
+            found += self._ref(where, item.faction, Kind.FACTION, Kind.LOCATION)
         for relation in person.relations:
             found += self._ref(where, relation.person, Kind.PERSON)
         return found
