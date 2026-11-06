@@ -162,13 +162,18 @@ table.grid td { border-bottom: 1px dotted rgba(79, 69, 56, 0.7); padding: 5px 8p
 .map-canvas img { display: block; user-select: none; -webkit-user-drag: none; }
 .pin { position: absolute; transform: translate(-50%, -50%); cursor: pointer; white-space: nowrap; }
 .pin .dot { display: block; width: 10px; height: 10px; margin: 0 auto; border: 1px solid #1a140e; background: var(--focus); transform: rotate(45deg); box-shadow: 0 0 6px rgba(0, 0, 0, 0.8); }
-.pin .label { display: block; font-family: var(--serif); font-size: 12px; color: #f3e6c8; text-shadow: 0 0 3px #000, 0 0 3px #000; text-align: center; }
-.pin .badge { font-size: 10px; color: var(--background); background: var(--link); padding: 0 4px; margin-left: 2px; }
-.pin.selected .dot { background: #fff2cc; }
-.map-stage.zoomed-out .pin:not(.major) .label { display: none; }
-.map-stage.zoomed-out .pin.major .label { font-size: 15px; color: #fff2cc; }
-.map-tools { position: absolute; left: 12px; top: 12px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; background: rgba(13, 11, 9, 0.8); padding: 6px 8px; z-index: 3; }
-.map-tools label { font-size: 13px; color: var(--muted); }
+/* 底图本身印有地名，标注的名字只在悬停或选中时显示，避免两层文字重叠 */
+.pin .label { display: none; position: absolute; left: 50%; top: 14px; transform: translateX(-50%); font-family: var(--serif); font-size: 13px; color: #fff2cc; background: rgba(13, 11, 9, 0.85); border: 1px solid var(--border); padding: 0 6px; }
+.pin:hover .label, .pin.selected .label { display: block; }
+.pin:hover, .pin.selected { z-index: 2; }
+.pin .badge { position: absolute; left: 10px; top: -8px; font-size: 10px; line-height: 14px; color: var(--background); background: var(--link); padding: 0 4px; }
+.pin.selected .dot { background: #fff2cc; width: 13px; height: 13px; }
+.map-tools { position: absolute; left: 10px; top: 10px; display: flex; gap: 6px; align-items: flex-start; z-index: 3; }
+.map-tools .tools-body { display: flex; flex-direction: column; gap: 4px; background: rgba(13, 11, 9, 0.88); border: 1px solid var(--border); padding: 6px 10px; }
+.map-tools .tools-body[hidden] { display: none; }
+.map-tools label { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.map-tools .btn, .map-zoom .btn { background: rgba(13, 11, 9, 0.88); padding: 0.15em 0.7em; }
+.map-zoom { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 4px; z-index: 3; }
 .map-credit { position: absolute; left: 12px; bottom: 8px; font-size: 11px; color: var(--muted); background: rgba(13, 11, 9, 0.75); padding: 2px 8px; z-index: 3; }
 .map-side { border-left: 1px solid var(--border); padding: 14px 16px; overflow-y: auto; }
 .tree ul { list-style: none; margin: 0; padding-left: 14px; }
