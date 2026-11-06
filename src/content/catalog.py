@@ -61,9 +61,15 @@ class Catalog:
         return ref in self._entries
 
     def candidates(self, name: str) -> tuple[EntryRef, ...]:
-        """名称可能指向的全部条目：正式名称优先，没有时再看别名。"""
-        found = self._primary.get(name) or self._alias.get(name) or []
-        return tuple(dict.fromkeys(found))
+        """名称可能指向的全部条目：正式名称优先，没有时再看别名；
+        别名同时指向序列与其他条目时（如“愚者”既是序列名又是人物的称号），取其他条目。"""
+        found = list(
+            dict.fromkeys(self._primary.get(name) or self._alias.get(name) or [])
+        )
+        others = [ref for ref in found if ref.kind is not Kind.SEQUENCE]
+        if len(found) > 1 and others:
+            found = others
+        return tuple(found)
 
     def resolve(self, name: str) -> EntryRef | None:
         """名称唯一对应的条目；找不到或有歧义时返回 None。"""

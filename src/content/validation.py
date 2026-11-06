@@ -1,5 +1,5 @@
 """内容校验：一次列出全部问题——重名、指向不存在条目的引用、有歧义的链接、
-日期写法、序列编号、缺失或多余的图片。"""
+日期写法、序列编号、途径组、缺失或多余的图片、正文中的英文。"""
 
 import re
 from collections import Counter
@@ -10,6 +10,7 @@ from content.catalog import Catalog
 from schemas.library import Kind
 from schemas.people import Person
 
+LATIN = re.compile(r"[A-Za-z]{2,}")
 DATE = re.compile(r"^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$")
 SEQUENCE_NUMBERS = list(range(9, -1, -1))
 EMBLEM_DIR = "assets/pathways"
@@ -33,6 +34,7 @@ class ContentChecker:
         found += self._history()
         found += self._links()
         found += self._images()
+        found += self._latin()
         return found
 
     def summary(self) -> str:
@@ -84,6 +86,8 @@ class ContentChecker:
             emblem = self._web / EMBLEM_DIR / f"{pathway.emblem}.png"
             if not emblem.exists():
                 found.append(f"{where}：缺少徽记图片 {emblem.name}")
+            if not pathway.group:
+                found.append(f"{where}：没有写途径组")
             found += self._ref(where, pathway.group, Kind.GROUP)
         for group in library.groups:
             found += self._ref(f"途径组“{group.name}”", group.sefirah, Kind.SEFIRAH)
@@ -110,7 +114,8 @@ class ContentChecker:
             found += self._ref(where, step.place, Kind.LOCATION)
             found += self._ref(where, step.event, Kind.EVENT)
         for item in person.affiliations:
-            found += self._ref(where, item.faction, Kind.FACTION)
+            # 所属势力也可以是城邦或国家（地点条目）
+            found += self._ref(where, item.faction, Kind.FACTION, Kind.LOCATION)
         for relation in person.relations:
             found += self._ref(where, relation.person, Kind.PERSON)
         return found
@@ -172,6 +177,19 @@ class ContentChecker:
                         found.append(f"{where}：链接[[{target}]]找不到条目")
                     elif len(options) > 1:
                         found.append(f"{where}：链接[[{target}]]有歧义")
+        return found
+
+    def _latin(self) -> list[str]:
+        found: list[str] = []
+        for entry in self._catalog.entries():
+            texts = [entry.title, *entry.other_names, *self._catalog.prose(entry.ref)]
+            sources = getattr(entry.payload, "sources", ())
+            for text in [*texts, *sources]:
+                match = LATIN.search(text)
+                if match:
+                    where = f"{entry.ref.kind.value}“{entry.title}”"
+                    found.append(f"{where}：含有英文“{match.group(0)}”")
+                    break
         return found
 
     def _images(self) -> list[str]:

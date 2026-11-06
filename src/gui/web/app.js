@@ -247,6 +247,10 @@ async function renderSection(key) {
 
 // ── 地图 ─────────────────────────────────────────────────────
 
+// 缩小时只显示这些类别的地名，放大到 LABEL_ZOOM 倍后显示全部
+const MAJOR_KINDS = ["大陆", "国家", "海洋"];
+const LABEL_ZOOM = 2.5;
+
 function renderMap(data) {
   const map = data.maps[0];
   if (!map) {
@@ -267,7 +271,7 @@ function renderMap(data) {
         <button class="btn" id="zoom-in">＋</button><button class="btn" id="zoom-out">－</button>
       </div>
       <div class="map-canvas" id="canvas"><img src="assets/maps/${esc(map.image)}" width="${map.width}" height="${map.height}" alt="">
-        ${pins.map((p, i) => `<div class="pin" data-pin="${i}" style="left:${p.x * map.width}px;top:${p.y * map.height}px">
+        ${pins.map((p, i) => `<div class="pin${MAJOR_KINDS.includes(p.note) ? " major" : ""}" data-pin="${i}" style="left:${p.x * map.width}px;top:${p.y * map.height}px">
           <span class="dot"></span><span class="label">${esc(p.title)}<span class="badge" hidden></span></span></div>`).join("")}</div>
       <div class="map-credit">${esc(map.credit)}</div>
     </div>
@@ -283,6 +287,7 @@ function renderMap(data) {
   const place = () => {
     canvas.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
     canvas.querySelectorAll(".pin").forEach((pin) => (pin.style.transform = `translate(-50%, -50%) scale(${1 / scale})`));
+    stage.classList.toggle("zoomed-out", scale < fit * LABEL_ZOOM);
   };
   const zoom = (factor, cx, cy) => {
     const next = Math.min(Math.max(scale * factor, fit * 0.8), 1.5);
