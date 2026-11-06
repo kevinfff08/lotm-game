@@ -247,9 +247,10 @@ async function renderSection(key) {
 
 // ── 地图 ─────────────────────────────────────────────────────
 
-// 缩小时只显示这些类别的地名，放大到 LABEL_ZOOM 倍后显示全部
-const MAJOR_KINDS = ["大陆", "国家", "海洋"];
-const LABEL_ZOOM = 2.5;
+// 滚轮每滚一格（deltaY 约 100）放大 WHEEL_STEP 倍；按钮与双击放大 BUTTON_STEP 倍；最大放大到原图尺寸
+const WHEEL_STEP = 1.5;
+const BUTTON_STEP = 1.8;
+const MAX_SCALE = 1;
 
 function renderMap(data) {
   const map = data.maps[0];
@@ -264,15 +265,22 @@ function renderMap(data) {
   view.innerHTML = `<div class="map-page">
     <div class="map-stage" id="stage">
       <div class="map-tools">
-        <label><input type="checkbox" id="l-events" checked> 事件</label>
-        <label><input type="checkbox" id="l-factions"> 只看有势力据点的地点</label>
-        <label>年份 <input type="range" id="l-year" min="${minYear}" max="${maxYear}" value="${maxYear}"> <span id="l-year-v">至 ${maxYear}</span></label>
-        <label><input type="checkbox" id="l-all-years" checked> 全部年份</label>
-        <button class="btn" id="zoom-in">＋</button><button class="btn" id="zoom-out">－</button>
+        <button class="btn" id="tools-toggle">筛选</button>
+        <div class="tools-body" id="tools-body" hidden>
+          <label><input type="checkbox" id="l-events" checked> 显示事件数</label>
+          <label><input type="checkbox" id="l-factions"> 只看势力据点</label>
+          <label><input type="checkbox" id="l-all-years" checked> 全部年份</label>
+          <label><input type="range" id="l-year" min="${minYear}" max="${maxYear}" value="${maxYear}"> <span id="l-year-v">全部</span></label>
+        </div>
+      </div>
+      <div class="map-zoom">
+        <button class="btn" id="zoom-in" title="放大">＋</button>
+        <button class="btn" id="zoom-out" title="缩小">－</button>
+        <button class="btn" id="zoom-reset" title="复位">⌂</button>
       </div>
       <div class="map-canvas" id="canvas"><img src="assets/maps/${esc(map.image)}" width="${map.width}" height="${map.height}" alt="">
-        ${pins.map((p, i) => `<div class="pin${MAJOR_KINDS.includes(p.note) ? " major" : ""}" data-pin="${i}" style="left:${p.x * map.width}px;top:${p.y * map.height}px">
-          <span class="dot"></span><span class="label">${esc(p.title)}<span class="badge" hidden></span></span></div>`).join("")}</div>
+        ${pins.map((p, i) => `<div class="pin" data-pin="${i}" style="left:${p.x * map.width}px;top:${p.y * map.height}px">
+          <span class="dot"></span><span class="badge" hidden></span><span class="label">${esc(p.title)}</span></div>`).join("")}</div>
       <div class="map-credit">${esc(map.credit)}</div>
     </div>
     <div class="map-side" id="map-side"></div></div>`;
@@ -282,15 +290,20 @@ function renderMap(data) {
   const side = view.querySelector("#map-side");
   const fit = Math.max(stage.clientWidth / map.width, stage.clientHeight / map.height);
   let scale = fit;
-  let x = (stage.clientWidth - map.width * scale) / 2;
-  let y = (stage.clientHeight - map.height * scale) / 2;
+  let x = 0;
+  let y = 0;
+  const reset = () => {
+    scale = fit;
+    x = (stage.clientWidth - map.width * scale) / 2;
+    y = (stage.clientHeight - map.height * scale) / 2;
+  };
+  reset();
   const place = () => {
     canvas.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
     canvas.querySelectorAll(".pin").forEach((pin) => (pin.style.transform = `translate(-50%, -50%) scale(${1 / scale})`));
-    stage.classList.toggle("zoomed-out", scale < fit * LABEL_ZOOM);
   };
   const zoom = (factor, cx, cy) => {
-    const next = Math.min(Math.max(scale * factor, fit * 0.8), 1.5);
+    const next = Math.min(Math.max(scale * factor, fit * 0.8), MAX_SCALE);
     x = cx - ((cx - x) * next) / scale;
     y = cy - ((cy - y) * next) / scale;
     scale = next;
@@ -299,13 +312,27 @@ function renderMap(data) {
   stage.addEventListener("wheel", (event) => {
     event.preventDefault();
     const box = stage.getBoundingClientRect();
-    zoom(event.deltaY < 0 ? 1.2 : 1 / 1.2, event.clientX - box.left, event.clientY - box.top);
+    // 按滚动量计算倍数：鼠标滚轮一格约放大 WHEEL_STEP 倍，触控板的细小滚动对应细小缩放
+    zoom(Math.pow(WHEEL_STEP, -event.deltaY / 100), event.clientX - box.left, event.clientY - box.top);
   }, { passive: false });
-  view.querySelector("#zoom-in").onclick = () => zoom(1.3, stage.clientWidth / 2, stage.clientHeight / 2);
-  view.querySelector("#zoom-out").onclick = () => zoom(1 / 1.3, stage.clientWidth / 2, stage.clientHeight / 2);
+  stage.addEventListener("dblclick", (event) => {
+    if (event.target.closest(".pin,.map-tools,.map-zoom")) return;
+    const box = stage.getBoundingClientRect();
+    zoom(BUTTON_STEP, event.clientX - box.left, event.clientY - box.top);
+  });
+  view.querySelector("#zoom-in").onclick = () => zoom(BUTTON_STEP, stage.clientWidth / 2, stage.clientHeight / 2);
+  view.querySelector("#zoom-out").onclick = () => zoom(1 / BUTTON_STEP, stage.clientWidth / 2, stage.clientHeight / 2);
+  view.querySelector("#zoom-reset").onclick = () => {
+    reset();
+    place();
+  };
+  view.querySelector("#tools-toggle").onclick = () => {
+    const body = view.querySelector("#tools-body");
+    body.hidden = !body.hidden;
+  };
   let drag = null;
   stage.addEventListener("mousedown", (event) => {
-    if (event.target.closest(".pin,.map-tools")) return;
+    if (event.target.closest(".pin,.map-tools,.map-zoom")) return;
     drag = { sx: event.clientX, sy: event.clientY, x, y };
     stage.classList.add("dragging");
   });
