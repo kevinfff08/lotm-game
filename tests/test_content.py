@@ -38,6 +38,9 @@ def test_resolve_prefers_canonical_names(catalog: Catalog) -> None:
     assert catalog.resolve("愚者途径/序列0") == EntryRef(Kind.SEQUENCE, "愚者途径", 0)
     assert catalog.resolve("门途径/门") == EntryRef(Kind.SEQUENCE, "门途径", 0)
     assert catalog.resolve("不存在") is None
+    # 别名与序列名相同时，取非序列的条目
+    assert catalog.resolve("小丑") == person
+    assert catalog.resolve("愚者途径/小丑") == EntryRef(Kind.SEQUENCE, "愚者途径", 8)
 
 
 def test_segments_split_links(catalog: Catalog) -> None:
