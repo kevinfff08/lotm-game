@@ -74,6 +74,14 @@ class Segment:
 
 
 @dataclass(frozen=True, slots=True)
+class SearchHit:
+    """一条搜索结果；只在正文里命中时，excerpt 是提到搜索词的那段文字，否则为空。"""
+
+    ref: EntryRef
+    excerpt: str = ""
+
+
+@dataclass(frozen=True, slots=True)
 class Library:
     """全部条目。"""
 
