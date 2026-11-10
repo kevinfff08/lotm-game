@@ -505,19 +505,21 @@ function tree(nodes) {
 
 // ── 条目页 ───────────────────────────────────────────────────
 
-function block(b) {
+// 一个区块的页面内容。带标题的区块是一个小节；nested 表示它在分组里，标题降一级显示
+function block(b, nested = false) {
+  const title = (text) => (nested ? (text ? `<div class="subgroup"><h4>${esc(text)}</h4></div>` : "") : heading(text));
   switch (b.type) {
     case "text":
-      return `${b.title ? `<div class="subgroup"><h4>${esc(b.title)}</h4></div>` : ""}<div class="prose">${b.paras.map((p) => `<p>${segs(p)}</p>`).join("")}</div>`;
+      return `${title(b.title)}<div class="prose">${b.paras.map((p) => `<p>${segs(p)}</p>`).join("")}</div>`;
     case "group":
-      return `${heading(b.title)}${b.blocks.map(block).join("")}`;
+      return `${heading(b.title)}${b.blocks.map((child) => block(child, true)).join("")}`;
     case "facts":
       return `<div class="facts panel">${b.rows.map((r) => `<span class="label">${esc(r.label)}</span><span>${segs(r.value)}</span>`).join("")}</div>`;
     case "table":
-      return `${heading(b.title)}<table class="grid"><tr>${b.columns.map((c) => `<th>${esc(c)}</th>`).join("")}</tr>
+      return `${title(b.title)}<table class="grid"><tr>${b.columns.map((c) => `<th>${esc(c)}</th>`).join("")}</tr>
         ${b.rows.map((row) => `<tr>${row.map((cell) => `<td>${segs(cell)}</td>`).join("")}</tr>`).join("")}</table>`;
     case "links":
-      return `${heading(b.title)}<div class="link-list">${b.items.map((i) => `<span>${segs(i)}</span>`).join("")}</div>`;
+      return `${title(b.title)}<div class="link-list">${b.items.map((i) => `<span>${segs(i)}</span>`).join("")}</div>`;
     case "sources":
       return `${heading(b.title)}<ul class="sources">${b.items.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`;
     case "ladder":
@@ -534,7 +536,7 @@ function block(b) {
           <div class="seq-head"><span class="number">序列${s.number}</span><span class="seq-name">${esc(s.title)}</span>
           ${s.other_names.length ? `<span class="muted">又名 ${esc(s.other_names.join("、"))}</span>` : ""}</div>
           ${s.summary.length ? `<div class="prose"><p>${segs(s.summary)}</p></div>` : ""}
-          ${s.blocks.map(block).join("")}</div>`).join("")}`;
+          ${s.blocks.map((child) => block(child)).join("")}</div>`).join("")}`;
     default:
       return "";
   }
@@ -565,7 +567,7 @@ function renderEntry(page) {
       <div><div class="kind">${esc(page.kind)}</div><h1>${esc(page.title)}</h1>
       ${page.other_names.length ? `<div class="aliases">又名 ${esc(page.other_names.join("、"))}</div>` : ""}
       ${page.summary.length ? `<div class="lead">${segs(page.summary)}</div>` : ""}</div></div>
-    ${page.blocks.map(block).join("")}</div>`;
+    ${page.blocks.map((child) => block(child)).join("")}</div>`;
   view.querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => jump(Number(b.dataset.jump))));
   placeMinimaps();
 }
