@@ -119,7 +119,16 @@ def test_group_without_sefirah_shows_no_sefirah_row(presenter: Presenter) -> Non
 def test_search_ranks_exact_names_first(presenter: Presenter) -> None:
     items = presenter.search("占卜家")["items"]
     assert items[0]["title"] == "愚者途径·序列9 占卜家"  # type: ignore[index]
-    assert presenter.search("  ")["items"] == []
+    assert presenter.search("  ") == {"query": "  ", "total": 0, "items": []}
+
+
+def test_search_reports_total_beyond_the_limit(presenter: Presenter) -> None:
+    config = dataclasses.replace(
+        TypedTomlReader().load_file(UI, UiConfig), search_limit=1
+    )
+    result = Presenter(presenter._catalog, config).search("途径")
+    assert len(result["items"]) == 1  # type: ignore[arg-type]
+    assert result["total"] > 1  # type: ignore[operator]
 
 
 def test_bridge_wraps_errors(presenter: Presenter) -> None:

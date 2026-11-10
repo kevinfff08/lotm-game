@@ -49,11 +49,12 @@ function heading(title) {
   return title ? `<h3 class="heading">${esc(title)}</h3>` : "";
 }
 
-function card(item, extraClass = "") {
+// 一张条目卡片；detail 给出时代替简介显示（已是可以直接写入页面的内容）
+function card(item, extraClass = "", detail = "") {
   return `<div class="card panel ${extraClass}" data-ref="${refAttr(item.ref)}">
     ${item.note ? `<span class="note">${esc(item.note)}</span>` : ""}
     <div class="name">${esc(item.title)}</div>
-    <div class="summary">${esc(plain(item.summary))}</div></div>`;
+    <div class="summary">${detail || esc(plain(item.summary))}</div></div>`;
 }
 
 // ── 导航 ─────────────────────────────────────────────────────
@@ -144,7 +145,7 @@ function renderTopbar() {
     <span class="history"><button class="btn" data-back ${past.length ? "" : "disabled"}>‹</button>
     <button class="btn" data-forward ${future.length ? "" : "disabled"}>›</button></span>
     <nav class="nav">${home.entrances.map((e) => `<button data-section="${e.key}" class="${e.key === current ? "active" : ""}">${esc(e.title)}</button>`).join("")}</nav>
-    <input id="search" placeholder="搜索名称或别名" value="${here.type === "search" ? esc(here.query) : ""}">`;
+    <input id="search" placeholder="搜索名称、别名或正文" value="${here.type === "search" ? esc(here.query) : ""}">`;
   topbar.querySelector("#search").addEventListener("keydown", (event) => {
     if (event.key === "Enter" && event.target.value.trim()) go({ type: "search", query: event.target.value.trim() });
   });
@@ -588,8 +589,13 @@ function jump(number) {
 // ── 搜索 ─────────────────────────────────────────────────────
 
 function renderSearch(query, data) {
+  const words = query.trim();
+  // 只在正文里命中的条目显示提到搜索词的那段文字，并标出搜索词
+  const excerpt = (text) => text.split(words).map(esc).join(`<mark>${esc(words)}</mark>`);
+  const count = data.total > data.items.length ? `共 ${data.total} 条，显示前 ${data.items.length} 条；换一个更具体的词可以缩小范围。` : `共 ${data.total} 条。`;
   view.innerHTML = `<div class="page"><h2 class="section-title">搜索：${esc(query)}</h2>
-    ${data.items.length ? `<div class="cards">${data.items.map((i) => card({ ...i, note: i.kind })).join("")}</div>` : `<div class="muted">没有找到相关条目。</div>`}</div>`;
+    ${data.items.length ? `<div class="muted search-count">${count}</div>
+      <div class="cards">${data.items.map((i) => card({ ...i, note: i.kind }, "", i.excerpt ? excerpt(i.excerpt) : "")).join("")}</div>` : `<div class="muted">没有找到相关条目。</div>`}</div>`;
 }
 
 // ── 启动 ─────────────────────────────────────────────────────

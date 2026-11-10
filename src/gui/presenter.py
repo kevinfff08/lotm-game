@@ -5,11 +5,11 @@ from pathlib import Path
 from content.catalog import Catalog
 from content.loader import ContentLoader
 from content.relations import Relations
+from content.search import SearchIndex
 from gui.pages import PageBuilder
 from gui.rich import Json, RichText
 from gui.sections import SectionBuilder
 from schemas.config import UiConfig
-from schemas.library import Entry
 
 WEB_ROOT = Path(__file__).resolve().parent / "web"
 
@@ -24,6 +24,7 @@ class Presenter:
         self._rich = RichText(catalog)
         self._pages = PageBuilder(catalog, relations, self._rich)
         self._sections = SectionBuilder(catalog, relations, self._rich)
+        self._search = SearchIndex(catalog, config.search_excerpt)
 
     @classmethod
     def load(cls, config: UiConfig, loader: ContentLoader | None = None) -> Presenter:
@@ -63,39 +64,19 @@ class Presenter:
         return self._pages.build(self._rich.parse(raw))
 
     def search(self, query: str) -> Json:
-        """按名称、别名与简介搜索，名称完全相同的排在最前。"""
-        words = query.strip()
-        if not words:
-            return {"query": query, "items": []}
-        scored = [
-            (score, index, entry)
-            for index, entry in enumerate(self._catalog.entries())
-            if (score := _score(entry, words)) is not None
-        ]
-        scored.sort(key=lambda item: (item[0], item[1]))
+        """搜索结果：total 是命中的总数，items 最多列出 search_limit 条。"""
+        hits = self._search.find(query)
         return {
             "query": query,
+            "total": len(hits),
             "items": [
                 {
-                    "ref": self._rich.ref(entry.ref),
-                    "title": self._rich.title(entry.ref),
-                    "kind": entry.ref.kind.value,
-                    "summary": self._rich.segments(entry.summary),
+                    "ref": self._rich.ref(hit.ref),
+                    "title": self._rich.title(hit.ref),
+                    "kind": hit.ref.kind.value,
+                    "summary": self._rich.segments(self._catalog.get(hit.ref).summary),
+                    "excerpt": hit.excerpt,
                 }
-                for _score_value, _index, entry in scored[: self._config.search_limit]
+                for hit in hits[: self._config.search_limit]
             ],
         }
-
-
-def _score(entry: Entry, words: str) -> int | None:
-    if entry.title == words or words in entry.other_names:
-        return 0
-    if entry.title.startswith(words):
-        return 1
-    if words in entry.title:
-        return 2
-    if any(words in name for name in entry.other_names):
-        return 3
-    if words in entry.summary:
-        return 4
-    return None
