@@ -59,8 +59,9 @@ function card(item, extraClass = "") {
 // ── 导航 ─────────────────────────────────────────────────────
 
 // 一条历史记录是 { type, key | ref | query, scroll, ui }：scroll 是离开时的滚动位置，
-// ui 是离开时的页面内状态（筛选条件、页签），后退、前进时按它们恢复。
-// 当前页面把“取出页面内状态”的函数登记在 hooks.capture 上。
+// ui 是离开时的页面内状态（筛选条件、页签、地图视角），后退、前进时按它们恢复。
+// 当前页面把“取出页面内状态”的函数登记在 hooks.capture 上；挂了窗口级监听的页面
+// 把清理函数登记在 hooks.teardown 上，离开时执行。
 let hooks = {};
 let navigating = false;
 
@@ -94,6 +95,7 @@ async function show(state, commit) {
     const page = await load(state);
     if (!page) return;
     commit(here ? snapshot() : null);
+    if (hooks.teardown) hooks.teardown();
     hooks = {};
     here = state;
     page.render(state.ui || {});
@@ -295,7 +297,7 @@ const sections = {
 
 function renderSection(key, data, ui) {
   if (key === "map") {
-    renderMap(data);
+    renderMap(data, ui);
     return;
   }
   const section = sections[key](data, ui);
@@ -310,7 +312,7 @@ const WHEEL_STEP = 1.5;
 const BUTTON_STEP = 1.8;
 const MAX_SCALE = 1;
 
-function renderMap(data) {
+function renderMap(data, ui) {
   const map = data.maps[0];
   if (!map) {
     view.innerHTML = `<div class="page"><h2 class="section-title">${esc(data.title)}</h2><div class="tree">${tree(data.tree)}</div></div>`;
@@ -346,25 +348,41 @@ function renderMap(data) {
   const stage = view.querySelector("#stage");
   const canvas = view.querySelector("#canvas");
   const side = view.querySelector("#map-side");
-  const fit = Math.max(stage.clientWidth / map.width, stage.clientHeight / map.height);
-  let scale = fit;
+  const tools = view.querySelector("#tools-body");
+  const showEvents = view.querySelector("#l-events");
+  const onlyFactions = view.querySelector("#l-factions");
+  const allYears = view.querySelector("#l-all-years");
+  const yearSlider = view.querySelector("#l-year");
+  // ── 视角：scale 是缩放比例，x、y 是地图左上角在舞台里的位置；home 表示还停在全图视角 ──
+  // 铺满舞台的比例是默认视角，能看到整张地图的比例是缩小的下限；两者都随窗口大小变化
+  const cover = () => Math.max(stage.clientWidth / map.width, stage.clientHeight / map.height);
+  const contain = () => Math.min(stage.clientWidth / map.width, stage.clientHeight / map.height);
+  let scale = 1;
   let x = 0;
   let y = 0;
-  const reset = () => {
-    scale = fit;
-    x = (stage.clientWidth - map.width * scale) / 2;
-    y = (stage.clientHeight - map.height * scale) / 2;
-  };
-  reset();
+  let home = true;
+  // 把视角限制在地图范围内：地图比舞台大的方向不露出空白，比舞台小的方向居中
+  const within = (position, size, room) => (size <= room ? (room - size) / 2 : Math.min(0, Math.max(room - size, position)));
   const place = () => {
+    scale = Math.min(Math.max(scale, contain()), MAX_SCALE);
+    x = within(x, map.width * scale, stage.clientWidth);
+    y = within(y, map.height * scale, stage.clientHeight);
     canvas.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
     canvas.querySelectorAll(".pin").forEach((pin) => (pin.style.transform = `translate(-50%, -50%) scale(${1 / scale})`));
   };
+  const reset = () => {
+    scale = cover();
+    x = (stage.clientWidth - map.width * scale) / 2;
+    y = (stage.clientHeight - map.height * scale) / 2;
+    home = true;
+    place();
+  };
   const zoom = (factor, cx, cy) => {
-    const next = Math.min(Math.max(scale * factor, fit * 0.8), MAX_SCALE);
+    const next = Math.min(Math.max(scale * factor, contain()), MAX_SCALE);
     x = cx - ((cx - x) * next) / scale;
     y = cy - ((cy - y) * next) / scale;
     scale = next;
+    home = false;
     place();
   };
   stage.addEventListener("wheel", (event) => {
@@ -380,46 +398,54 @@ function renderMap(data) {
   });
   view.querySelector("#zoom-in").onclick = () => zoom(BUTTON_STEP, stage.clientWidth / 2, stage.clientHeight / 2);
   view.querySelector("#zoom-out").onclick = () => zoom(1 / BUTTON_STEP, stage.clientWidth / 2, stage.clientHeight / 2);
-  view.querySelector("#zoom-reset").onclick = () => {
-    reset();
-    place();
-  };
-  view.querySelector("#tools-toggle").onclick = () => {
-    const body = view.querySelector("#tools-body");
-    body.hidden = !body.hidden;
-  };
+  view.querySelector("#zoom-reset").onclick = reset;
+  view.querySelector("#tools-toggle").onclick = () => (tools.hidden = !tools.hidden);
+
   let drag = null;
   stage.addEventListener("mousedown", (event) => {
     if (event.target.closest(".pin,.map-tools,.map-zoom")) return;
     drag = { sx: event.clientX, sy: event.clientY, x, y };
     stage.classList.add("dragging");
   });
-  window.onmousemove = (event) => {
+  const onMove = (event) => {
     if (!drag) return;
     x = drag.x + event.clientX - drag.sx;
     y = drag.y + event.clientY - drag.sy;
+    home = false;
     place();
   };
-  window.onmouseup = () => {
+  const onUp = () => {
     drag = null;
     stage.classList.remove("dragging");
   };
+  window.addEventListener("mousemove", onMove);
+  window.addEventListener("mouseup", onUp);
+  // 窗口大小变化：还停在全图视角时重新铺满，否则只把视角收回地图范围内
+  const observer = new ResizeObserver(() => (home ? reset() : place()));
+  observer.observe(stage);
+  hooks.teardown = () => {
+    observer.disconnect();
+    window.removeEventListener("mousemove", onMove);
+    window.removeEventListener("mouseup", onUp);
+  };
 
+  // ── 筛选与侧栏：selected 是选中的标记序号，没有选中时为 null ──
+  let selected = null;
   const filters = () => ({
-    events: view.querySelector("#l-events").checked,
-    factions: view.querySelector("#l-factions").checked,
-    year: view.querySelector("#l-all-years").checked ? null : Number(view.querySelector("#l-year").value),
+    events: showEvents.checked,
+    factions: onlyFactions.checked,
+    year: allYears.checked ? null : Number(yearSlider.value),
   });
   const visibleEvents = (pin, f) => pin.events.filter((e) => f.year === null || (e.year !== null && e.year <= f.year));
   const showSide = (index) => {
+    selected = index;
     canvas.querySelectorAll(".pin").forEach((el) => el.classList.toggle("selected", Number(el.dataset.pin) === index));
     if (index === null) {
       side.innerHTML = `<h3 class="heading">地点</h3><div class="muted">点击地图上的地点查看详情。</div><div class="tree">${tree(data.tree)}</div>`;
       return;
     }
     const pin = pins[index];
-    const f = filters();
-    const events = visibleEvents(pin, f);
+    const events = visibleEvents(pin, filters());
     side.innerHTML = `<h3 class="heading"><a class="link" data-ref="${refAttr(pin.ref)}">${esc(pin.title)}</a></h3>
       <div class="muted">${esc(pin.note)}</div><p>${segs(pin.summary)}</p>
       ${pin.factions.length ? `${heading("势力")}<div class="link-list">${pin.factions.map((x) => `<a class="link" data-ref="${refAttr(x.ref)}">${esc(x.title)}</a>`).join("")}</div>` : ""}
@@ -427,6 +453,7 @@ function renderMap(data) {
       <p><a class="link" data-back-to-tree>返回地点列表</a></p>`;
     side.querySelector("[data-back-to-tree]").onclick = () => showSide(null);
   };
+  // 按当前筛选刷新标记、事件数和侧栏里选中地点的事件；选中的地点被筛掉时回到地点列表
   const refresh = () => {
     const f = filters();
     view.querySelector("#l-year-v").textContent = f.year === null ? "全部" : `至 ${f.year}`;
@@ -438,13 +465,37 @@ function renderMap(data) {
       badge.textContent = count;
       el.hidden = f.factions && !pin.factions.length;
     });
+    if (selected !== null) showSide(f.factions && !pins[selected].factions.length ? null : selected);
   };
   canvas.querySelectorAll(".pin").forEach((el) => el.addEventListener("click", () => showSide(Number(el.dataset.pin))));
-  view.querySelectorAll(".map-tools input").forEach((el) => el.addEventListener("input", refresh));
-  view.querySelector("#l-year").addEventListener("input", () => (view.querySelector("#l-all-years").checked = false));
-  place();
+  view.querySelectorAll(".map-tools input").forEach((el) => el.addEventListener("input", () => {
+    // 拖动年份就表示要按年份看，先取消“全部年份”再刷新
+    if (el === yearSlider) allYears.checked = false;
+    refresh();
+  }));
+
+  // ── 按 ui 恢复离开时的筛选、选中地点与视角；没有 ui 时是默认状态 ──
+  if (ui.filters) {
+    showEvents.checked = ui.filters.events;
+    onlyFactions.checked = ui.filters.factions;
+    allYears.checked = ui.filters.allYears;
+    yearSlider.value = ui.filters.year;
+    tools.hidden = !ui.filters.open;
+  }
+  if (ui.view && !ui.view.home) {
+    ({ scale, x, y } = ui.view);
+    home = false;
+    place();
+  } else {
+    reset();
+  }
+  showSide(ui.selected ?? null);
   refresh();
-  showSide(null);
+  hooks.capture = () => ({
+    view: { scale, x, y, home },
+    selected,
+    filters: { events: showEvents.checked, factions: onlyFactions.checked, allYears: allYears.checked, year: yearSlider.value, open: !tools.hidden },
+  });
 }
 
 function tree(nodes) {
