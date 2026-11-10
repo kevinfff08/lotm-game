@@ -346,6 +346,11 @@ function renderMap(data) {
   const stage = view.querySelector("#stage");
   const canvas = view.querySelector("#canvas");
   const side = view.querySelector("#map-side");
+  const tools = view.querySelector("#tools-body");
+  const showEvents = view.querySelector("#l-events");
+  const onlyFactions = view.querySelector("#l-factions");
+  const allYears = view.querySelector("#l-all-years");
+  const yearSlider = view.querySelector("#l-year");
   const fit = Math.max(stage.clientWidth / map.width, stage.clientHeight / map.height);
   let scale = fit;
   let x = 0;
@@ -384,10 +389,7 @@ function renderMap(data) {
     reset();
     place();
   };
-  view.querySelector("#tools-toggle").onclick = () => {
-    const body = view.querySelector("#tools-body");
-    body.hidden = !body.hidden;
-  };
+  view.querySelector("#tools-toggle").onclick = () => (tools.hidden = !tools.hidden);
   let drag = null;
   stage.addEventListener("mousedown", (event) => {
     if (event.target.closest(".pin,.map-tools,.map-zoom")) return;
@@ -405,21 +407,23 @@ function renderMap(data) {
     stage.classList.remove("dragging");
   };
 
+  // ── 筛选与侧栏：selected 是选中的标记序号，没有选中时为 null ──
+  let selected = null;
   const filters = () => ({
-    events: view.querySelector("#l-events").checked,
-    factions: view.querySelector("#l-factions").checked,
-    year: view.querySelector("#l-all-years").checked ? null : Number(view.querySelector("#l-year").value),
+    events: showEvents.checked,
+    factions: onlyFactions.checked,
+    year: allYears.checked ? null : Number(yearSlider.value),
   });
   const visibleEvents = (pin, f) => pin.events.filter((e) => f.year === null || (e.year !== null && e.year <= f.year));
   const showSide = (index) => {
+    selected = index;
     canvas.querySelectorAll(".pin").forEach((el) => el.classList.toggle("selected", Number(el.dataset.pin) === index));
     if (index === null) {
       side.innerHTML = `<h3 class="heading">地点</h3><div class="muted">点击地图上的地点查看详情。</div><div class="tree">${tree(data.tree)}</div>`;
       return;
     }
     const pin = pins[index];
-    const f = filters();
-    const events = visibleEvents(pin, f);
+    const events = visibleEvents(pin, filters());
     side.innerHTML = `<h3 class="heading"><a class="link" data-ref="${refAttr(pin.ref)}">${esc(pin.title)}</a></h3>
       <div class="muted">${esc(pin.note)}</div><p>${segs(pin.summary)}</p>
       ${pin.factions.length ? `${heading("势力")}<div class="link-list">${pin.factions.map((x) => `<a class="link" data-ref="${refAttr(x.ref)}">${esc(x.title)}</a>`).join("")}</div>` : ""}
@@ -427,6 +431,7 @@ function renderMap(data) {
       <p><a class="link" data-back-to-tree>返回地点列表</a></p>`;
     side.querySelector("[data-back-to-tree]").onclick = () => showSide(null);
   };
+  // 按当前筛选刷新标记、事件数和侧栏里选中地点的事件；选中的地点被筛掉时回到地点列表
   const refresh = () => {
     const f = filters();
     view.querySelector("#l-year-v").textContent = f.year === null ? "全部" : `至 ${f.year}`;
@@ -438,13 +443,18 @@ function renderMap(data) {
       badge.textContent = count;
       el.hidden = f.factions && !pin.factions.length;
     });
+    if (selected !== null) showSide(f.factions && !pins[selected].factions.length ? null : selected);
   };
   canvas.querySelectorAll(".pin").forEach((el) => el.addEventListener("click", () => showSide(Number(el.dataset.pin))));
-  view.querySelectorAll(".map-tools input").forEach((el) => el.addEventListener("input", refresh));
-  view.querySelector("#l-year").addEventListener("input", () => (view.querySelector("#l-all-years").checked = false));
+  view.querySelectorAll(".map-tools input").forEach((el) => el.addEventListener("input", () => {
+    // 拖动年份就表示要按年份看，先取消“全部年份”再刷新
+    if (el === yearSlider) allYears.checked = false;
+    refresh();
+  }));
+
   place();
-  refresh();
   showSide(null);
+  refresh();
 }
 
 function tree(nodes) {
