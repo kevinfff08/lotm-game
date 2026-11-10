@@ -1,10 +1,12 @@
 """展示层测试：每个入口页与条目页都能生成，并且能被窗口接口序列化。"""
 
+import dataclasses
 import json
 from pathlib import Path
 
 import pytest
 
+from content.catalog import Catalog
 from content.loader import ContentLoader
 from foundation.typed_toml import TypedTomlReader
 from gui.bridge import Bridge
@@ -62,6 +64,27 @@ def test_person_page_shows_reverse_relations(presenter: Presenter) -> None:
     page = presenter.entry({"kind": "人物", "name": "邓恩·史密斯", "seq": -1})
     text = json.dumps(page, ensure_ascii=False)
     assert "克莱恩·莫雷蒂记为" in text
+
+
+def test_group_without_sefirah_shows_no_sefirah_row(presenter: Presenter) -> None:
+    library = presenter._catalog.library
+    bare = dataclasses.replace(library.groups[0], name="无源质组", sefirah="")
+    widened = dataclasses.replace(library, groups=(*library.groups, bare))
+    config = TypedTomlReader().load_file(UI, UiConfig)
+    page = Presenter(Catalog(widened), config).entry(
+        {"kind": "途径组", "name": "无源质组", "seq": -1}
+    )
+    labels = [
+        row["label"]
+        for block in page["blocks"]  # type: ignore[union-attr]
+        if block["type"] == "facts"
+        for row in block["rows"]
+    ]
+    assert "源质" not in labels
+    section = Presenter(Catalog(widened), config).section("pathways")
+    groups = {item["title"]: item for item in section["groups"]}  # type: ignore[union-attr]
+    assert groups["无源质组"]["sefirah"] == []
+    assert groups["源堡组"]["sefirah"]
 
 
 def test_search_ranks_exact_names_first(presenter: Presenter) -> None:

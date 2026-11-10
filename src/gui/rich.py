@@ -60,8 +60,10 @@ class RichText:
         return [{"t": label or self.title(ref), "r": self.ref(ref)}]
 
     def name(self, name: str, kind: Kind) -> Segments:
-        """结构化字段里的名称：能找到条目时是链接，否则是普通文字。"""
-        ref = self._catalog.resolve_kind(name, kind) if name else None
+        """结构化字段里的名称：能找到条目时是链接，否则是普通文字；没写名称时没有任何片段。"""
+        if not name:
+            return []
+        ref = self._catalog.resolve_kind(name, kind)
         return self.link(ref, name) if ref is not None else [{"t": name}]
 
     def title(self, ref: EntryRef) -> str:
