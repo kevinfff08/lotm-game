@@ -77,7 +77,7 @@ async function load(state) {
   }
   if (state.type === "entry") {
     const page = await call("entry", state.ref);
-    return page && { render: () => renderEntry(page) };
+    return page && { render: () => renderEntry(page), anchor: page.anchor };
   }
   if (state.type === "search") {
     const data = await call("search", state.query);
@@ -98,7 +98,10 @@ async function show(state, commit) {
     here = state;
     page.render(state.ui || {});
     renderTopbar();
-    view.scrollTop = state.scroll || 0;
+    // 后退、前进回到离开时的位置；新打开的序列条目定位到那一阶序列
+    if (state.scroll !== undefined) view.scrollTop = state.scroll;
+    else if (page.anchor >= 0) jump(page.anchor);
+    else view.scrollTop = 0;
   } finally {
     navigating = false;
   }
@@ -514,13 +517,17 @@ function renderEntry(page) {
     ${page.blocks.map(block).join("")}</div>`;
   view.querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => jump(Number(b.dataset.jump))));
   placeMinimaps();
-  if (page.anchor >= 0) setTimeout(() => jump(page.anchor));
 }
+
+// 定位到某一阶序列：让它的标题露在吸顶的序列导航下面，中间留出 JUMP_GAP 的空隙
+const JUMP_GAP = 8;
 
 function jump(number) {
   const target = view.querySelector(`#seq-${number}`);
   if (!target) return;
-  view.scrollTop = target.offsetTop - 60;
+  const nav = view.querySelector(".ladder-nav");
+  const covered = nav ? nav.offsetHeight : 0;
+  view.scrollTop += target.getBoundingClientRect().top - view.getBoundingClientRect().top - covered - JUMP_GAP;
   target.classList.add("flash");
   setTimeout(() => target.classList.remove("flash"), 1200);
 }
