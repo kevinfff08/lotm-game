@@ -66,6 +66,35 @@ def test_person_page_shows_reverse_relations(presenter: Presenter) -> None:
     assert "克莱恩·莫雷蒂记为" in text
 
 
+def test_sequence_sections_are_grouped(presenter: Presenter) -> None:
+    page = presenter.entry({"kind": "途径", "name": "愚者途径", "seq": -1})
+    ladder = next(b for b in page["blocks"] if b["type"] == "sequences")  # type: ignore[union-attr]
+    blocks = {item["number"]: item["blocks"] for item in ladder["items"]}
+    assert [b["title"] for b in blocks[9]] == [
+        "能力",
+        "魔药配方",
+        "扮演法则",
+        "历任持有者",
+    ]
+    potion = blocks[9][1]
+    assert potion["type"] == "group"
+    assert [b["title"] for b in potion["blocks"]] == ["主材料", "辅助材料"]
+    # 什么都没写的序列：能力、配方、扮演法则各有一个显示“未知”的小节
+    assert [(b["type"], b["title"]) for b in blocks[8]] == [
+        ("text", "能力"),
+        ("text", "魔药配方"),
+        ("text", "扮演法则"),
+        ("table", "历任持有者"),
+    ]
+
+
+def test_biography_sits_under_one_heading(presenter: Presenter) -> None:
+    page = presenter.entry({"kind": "人物", "name": "克莱恩·莫雷蒂", "seq": -1})
+    story = next(b for b in page["blocks"] if b.get("title") == "经历")  # type: ignore[union-attr]
+    assert story["type"] == "group"
+    assert [b["title"] for b in story["blocks"]] == ["廷根"]
+
+
 def test_group_without_sefirah_shows_no_sefirah_row(presenter: Presenter) -> None:
     library = presenter._catalog.library
     bare = dataclasses.replace(library.groups[0], name="无源质组", sefirah="")

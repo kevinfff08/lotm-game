@@ -1,7 +1,9 @@
 """条目页：按条目类别把数据与反向关系整理成页面的区块列表。
 
 区块类型：text 正文、facts 要点、table 表格、sequences 序列阶梯、ladder 晋升阶梯、
-minimap 小地图、links 链接列表。空字段在页面上显示为“未知”。
+minimap 小地图、links 链接列表、group 分组。带标题的区块在页面上是一个小节；
+group 把几个区块收在同一个小节标题下，组内区块的标题降一级显示。
+空字段在页面上显示为“未知”。
 """
 
 from collections import defaultdict
@@ -120,6 +122,10 @@ class PageBuilder:
             return {}
         return {"type": "table", "title": title, "columns": columns, "rows": rows}
 
+    def _grouped(self, title: str, blocks: list[Json]) -> Json:
+        filled = [block for block in blocks if block]
+        return {"type": "group", "title": title, "blocks": filled} if filled else {}
+
     def _ref_list(self, title: str, refs: list[EntryRef]) -> Json:
         if not refs:
             return {}
@@ -200,7 +206,7 @@ class PageBuilder:
 
     def _sequence(self, pathway: Pathway, sequence: Sequence) -> Json:
         ref = EntryRef(Kind.SEQUENCE, pathway.name, sequence.number)
-        abilities = [
+        abilities: list[Json] = [
             {
                 "type": "text",
                 "title": ability.name,
@@ -227,14 +233,17 @@ class PageBuilder:
             "blocks": [
                 block
                 for block in [
-                    {"type": "group", "title": "能力", "blocks": abilities}
-                    if abilities
-                    else self._text("能力", "", unknown=True),
-                    self._potion_block(potion.main, "主材料"),
-                    self._potion_block(potion.auxiliary, "辅助材料"),
-                    self._text("配方说明", potion.text)
-                    if potion.main or potion.auxiliary or potion.text
-                    else self._text("魔药配方", "", unknown=True),
+                    self._grouped("能力", abilities)
+                    or self._text("能力", "", unknown=True),
+                    self._grouped(
+                        "魔药配方",
+                        [
+                            self._potion_block(potion.main, "主材料"),
+                            self._potion_block(potion.auxiliary, "辅助材料"),
+                            self._text("配方说明", potion.text),
+                        ],
+                    )
+                    or self._text("魔药配方", "", unknown=True),
                     self._text(
                         "晋升仪式", sequence.ritual, unknown=sequence.number <= 4
                     ),
@@ -265,7 +274,7 @@ class PageBuilder:
         ]
 
     def _boons(self, deity: OuterDeity) -> Json:
-        blocks = [
+        blocks: list[Json] = [
             {
                 "type": "text",
                 "title": boon.name,
@@ -273,7 +282,7 @@ class PageBuilder:
             }
             for boon in deity.boons
         ]
-        return {"type": "group", "title": "恩赐", "blocks": blocks} if blocks else {}
+        return self._grouped("恩赐", blocks)
 
     # ── 人物 ─────────────────────────────────────────────────
 
@@ -344,7 +353,13 @@ class PageBuilder:
             ),
             self._table("人物关系", ["人物", "关系"], relations),
             self._text("", person.text),
-            *(self._text(section.title, section.text) for section in person.biography),
+            self._grouped(
+                "经历",
+                [
+                    self._text(section.title, section.text)
+                    for section in person.biography
+                ],
+            ),
             self._table("参与的事件", ["事件", "时间", "作用"], casts),
         ]
 
