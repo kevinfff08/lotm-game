@@ -60,7 +60,8 @@ function card(item, extraClass = "") {
 
 // 一条历史记录是 { type, key | ref | query, scroll, ui }：scroll 是离开时的滚动位置，
 // ui 是离开时的页面内状态（筛选条件、页签），后退、前进时按它们恢复。
-// 当前页面把“取出页面内状态”的函数登记在 hooks.capture 上。
+// 当前页面把“取出页面内状态”的函数登记在 hooks.capture 上；挂了窗口级监听的页面
+// 把清理函数登记在 hooks.teardown 上，离开时执行。
 let hooks = {};
 let navigating = false;
 
@@ -94,6 +95,7 @@ async function show(state, commit) {
     const page = await load(state);
     if (!page) return;
     commit(here ? snapshot() : null);
+    if (hooks.teardown) hooks.teardown();
     hooks = {};
     here = state;
     page.render(state.ui || {});
@@ -351,25 +353,36 @@ function renderMap(data) {
   const onlyFactions = view.querySelector("#l-factions");
   const allYears = view.querySelector("#l-all-years");
   const yearSlider = view.querySelector("#l-year");
-  const fit = Math.max(stage.clientWidth / map.width, stage.clientHeight / map.height);
-  let scale = fit;
+  // ── 视角：scale 是缩放比例，x、y 是地图左上角在舞台里的位置；home 表示还停在全图视角 ──
+  // 铺满舞台的比例是默认视角，能看到整张地图的比例是缩小的下限；两者都随窗口大小变化
+  const cover = () => Math.max(stage.clientWidth / map.width, stage.clientHeight / map.height);
+  const contain = () => Math.min(stage.clientWidth / map.width, stage.clientHeight / map.height);
+  let scale = 1;
   let x = 0;
   let y = 0;
-  const reset = () => {
-    scale = fit;
-    x = (stage.clientWidth - map.width * scale) / 2;
-    y = (stage.clientHeight - map.height * scale) / 2;
-  };
-  reset();
+  let home = true;
+  // 把视角限制在地图范围内：地图比舞台大的方向不露出空白，比舞台小的方向居中
+  const within = (position, size, room) => (size <= room ? (room - size) / 2 : Math.min(0, Math.max(room - size, position)));
   const place = () => {
+    scale = Math.min(Math.max(scale, contain()), MAX_SCALE);
+    x = within(x, map.width * scale, stage.clientWidth);
+    y = within(y, map.height * scale, stage.clientHeight);
     canvas.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
     canvas.querySelectorAll(".pin").forEach((pin) => (pin.style.transform = `translate(-50%, -50%) scale(${1 / scale})`));
   };
+  const reset = () => {
+    scale = cover();
+    x = (stage.clientWidth - map.width * scale) / 2;
+    y = (stage.clientHeight - map.height * scale) / 2;
+    home = true;
+    place();
+  };
   const zoom = (factor, cx, cy) => {
-    const next = Math.min(Math.max(scale * factor, fit * 0.8), MAX_SCALE);
+    const next = Math.min(Math.max(scale * factor, contain()), MAX_SCALE);
     x = cx - ((cx - x) * next) / scale;
     y = cy - ((cy - y) * next) / scale;
     scale = next;
+    home = false;
     place();
   };
   stage.addEventListener("wheel", (event) => {
@@ -385,26 +398,35 @@ function renderMap(data) {
   });
   view.querySelector("#zoom-in").onclick = () => zoom(BUTTON_STEP, stage.clientWidth / 2, stage.clientHeight / 2);
   view.querySelector("#zoom-out").onclick = () => zoom(1 / BUTTON_STEP, stage.clientWidth / 2, stage.clientHeight / 2);
-  view.querySelector("#zoom-reset").onclick = () => {
-    reset();
-    place();
-  };
+  view.querySelector("#zoom-reset").onclick = reset;
   view.querySelector("#tools-toggle").onclick = () => (tools.hidden = !tools.hidden);
+
   let drag = null;
   stage.addEventListener("mousedown", (event) => {
     if (event.target.closest(".pin,.map-tools,.map-zoom")) return;
     drag = { sx: event.clientX, sy: event.clientY, x, y };
     stage.classList.add("dragging");
   });
-  window.onmousemove = (event) => {
+  const onMove = (event) => {
     if (!drag) return;
     x = drag.x + event.clientX - drag.sx;
     y = drag.y + event.clientY - drag.sy;
+    home = false;
     place();
   };
-  window.onmouseup = () => {
+  const onUp = () => {
     drag = null;
     stage.classList.remove("dragging");
+  };
+  window.addEventListener("mousemove", onMove);
+  window.addEventListener("mouseup", onUp);
+  // 窗口大小变化：还停在全图视角时重新铺满，否则只把视角收回地图范围内
+  const observer = new ResizeObserver(() => (home ? reset() : place()));
+  observer.observe(stage);
+  hooks.teardown = () => {
+    observer.disconnect();
+    window.removeEventListener("mousemove", onMove);
+    window.removeEventListener("mouseup", onUp);
   };
 
   // ── 筛选与侧栏：selected 是选中的标记序号，没有选中时为 null ──
@@ -452,7 +474,7 @@ function renderMap(data) {
     refresh();
   }));
 
-  place();
+  reset();
   showSide(null);
   refresh();
 }
