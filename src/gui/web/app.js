@@ -59,7 +59,7 @@ function card(item, extraClass = "") {
 // ── 导航 ─────────────────────────────────────────────────────
 
 // 一条历史记录是 { type, key | ref | query, scroll, ui }：scroll 是离开时的滚动位置，
-// ui 是离开时的页面内状态（筛选条件、页签），后退、前进时按它们恢复。
+// ui 是离开时的页面内状态（筛选条件、页签、地图视角），后退、前进时按它们恢复。
 // 当前页面把“取出页面内状态”的函数登记在 hooks.capture 上；挂了窗口级监听的页面
 // 把清理函数登记在 hooks.teardown 上，离开时执行。
 let hooks = {};
@@ -297,7 +297,7 @@ const sections = {
 
 function renderSection(key, data, ui) {
   if (key === "map") {
-    renderMap(data);
+    renderMap(data, ui);
     return;
   }
   const section = sections[key](data, ui);
@@ -312,7 +312,7 @@ const WHEEL_STEP = 1.5;
 const BUTTON_STEP = 1.8;
 const MAX_SCALE = 1;
 
-function renderMap(data) {
+function renderMap(data, ui) {
   const map = data.maps[0];
   if (!map) {
     view.innerHTML = `<div class="page"><h2 class="section-title">${esc(data.title)}</h2><div class="tree">${tree(data.tree)}</div></div>`;
@@ -474,9 +474,28 @@ function renderMap(data) {
     refresh();
   }));
 
-  reset();
-  showSide(null);
+  // ── 按 ui 恢复离开时的筛选、选中地点与视角；没有 ui 时是默认状态 ──
+  if (ui.filters) {
+    showEvents.checked = ui.filters.events;
+    onlyFactions.checked = ui.filters.factions;
+    allYears.checked = ui.filters.allYears;
+    yearSlider.value = ui.filters.year;
+    tools.hidden = !ui.filters.open;
+  }
+  if (ui.view && !ui.view.home) {
+    ({ scale, x, y } = ui.view);
+    home = false;
+    place();
+  } else {
+    reset();
+  }
+  showSide(ui.selected ?? null);
   refresh();
+  hooks.capture = () => ({
+    view: { scale, x, y, home },
+    selected,
+    filters: { events: showEvents.checked, factions: onlyFactions.checked, allYears: allYears.checked, year: yearSlider.value, open: !tools.hidden },
+  });
 }
 
 function tree(nodes) {
