@@ -13,6 +13,8 @@
 }
 
 * { box-sizing: border-box; }
+/* 带 hidden 属性的元素一律不显示，不被各自的 display 设置盖掉 */
+[hidden] { display: none !important; }
 html, body { height: 100%; margin: 0; }
 body {
   background:
@@ -170,7 +172,6 @@ table.grid td { border-bottom: 1px dotted rgba(79, 69, 56, 0.7); padding: 5px 8p
 .pin.selected .dot { background: #fff2cc; width: 13px; height: 13px; }
 .map-tools { position: absolute; left: 10px; top: 10px; display: flex; gap: 6px; align-items: flex-start; z-index: 3; }
 .map-tools .tools-body { display: flex; flex-direction: column; gap: 4px; background: rgba(13, 11, 9, 0.88); border: 1px solid var(--border); padding: 6px 10px; }
-.map-tools .tools-body[hidden] { display: none; }
 .map-tools label { font-size: 13px; color: var(--muted); white-space: nowrap; }
 .map-tools .btn, .map-zoom .btn { background: rgba(13, 11, 9, 0.88); padding: 0.15em 0.7em; }
 .map-zoom { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 4px; z-index: 3; }

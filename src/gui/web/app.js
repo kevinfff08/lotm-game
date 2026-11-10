@@ -58,32 +58,76 @@ function card(item, extraClass = "") {
 
 // ── 导航 ─────────────────────────────────────────────────────
 
-async function go(state, record = true) {
-  if (record && here) {
-    past.push({ ...here, scroll: view.scrollTop });
-    future.length = 0;
+// 一条历史记录是 { type, key | ref | query, scroll, ui }：scroll 是离开时的滚动位置，
+// ui 是离开时的页面内状态（筛选条件、页签），后退、前进时按它们恢复。
+// 当前页面把“取出页面内状态”的函数登记在 hooks.capture 上。
+let hooks = {};
+let navigating = false;
+
+function snapshot() {
+  return { ...here, scroll: view.scrollTop, ui: hooks.capture ? hooks.capture() : undefined };
+}
+
+// 取页面数据；取不到时返回 null，此时已经提示过原因
+async function load(state) {
+  if (state.type === "home") return { render: renderHome };
+  if (state.type === "section") {
+    const data = await call("section", state.key);
+    return data && { render: (ui) => renderSection(state.key, data, ui) };
   }
-  here = state;
-  let rendered = false;
-  if (state.type === "home") rendered = renderHome();
-  else if (state.type === "section") rendered = await renderSection(state.key);
-  else if (state.type === "entry") rendered = await renderEntry(state.ref);
-  else if (state.type === "search") rendered = await renderSearch(state.query);
-  if (!rendered && record && past.length) here = past.pop();
-  renderTopbar();
-  view.scrollTop = state.scroll || 0;
+  if (state.type === "entry") {
+    const page = await call("entry", state.ref);
+    return page && { render: () => renderEntry(page), anchor: page.anchor };
+  }
+  if (state.type === "search") {
+    const data = await call("search", state.query);
+    return data && { render: () => renderSearch(state.query, data) };
+  }
+  return null;
+}
+
+// 打开 state；打不开时留在原页面，原页面原样不动。commit 在换页前把离开的页面记入历史
+async function show(state, commit) {
+  if (navigating) return;
+  navigating = true;
+  try {
+    const page = await load(state);
+    if (!page) return;
+    commit(here ? snapshot() : null);
+    hooks = {};
+    here = state;
+    page.render(state.ui || {});
+    renderTopbar();
+    // 后退、前进回到离开时的位置；新打开的序列条目定位到那一阶序列
+    if (state.scroll !== undefined) view.scrollTop = state.scroll;
+    else if (page.anchor >= 0) jump(page.anchor);
+    else view.scrollTop = 0;
+  } finally {
+    navigating = false;
+  }
+}
+
+function go(state) {
+  return show(state, (leaving) => {
+    if (leaving) past.push(leaving);
+    future.length = 0;
+  });
 }
 
 function back() {
   if (!past.length) return;
-  future.push({ ...here, scroll: view.scrollTop });
-  go(past.pop(), false);
+  show(past[past.length - 1], (leaving) => {
+    past.pop();
+    future.push(leaving);
+  });
 }
 
 function forward() {
   if (!future.length) return;
-  past.push({ ...here, scroll: view.scrollTop });
-  go(future.pop(), false);
+  show(future[future.length - 1], (leaving) => {
+    future.pop();
+    past.push(leaving);
+  });
 }
 
 function renderTopbar() {
@@ -142,11 +186,11 @@ function renderHome() {
   view.querySelector("#home-search").addEventListener("keydown", (event) => {
     if (event.key === "Enter" && event.target.value.trim()) go({ type: "search", query: event.target.value.trim() });
   });
-  return true;
 }
 
 // ── 入口页 ───────────────────────────────────────────────────
 
+// 每个分区返回 { html, mount }：html 写入页面后立即执行 mount，绑定控件并按 ui 恢复页面内状态
 const sections = {
   pathways(data) {
     const groups = data.groups.map((g) => `<div class="group panel">
@@ -155,94 +199,108 @@ const sections = {
         <span class="summary">${esc(plain(g.summary))}</span></div>
       <div class="pathway-row">${g.pathways.map((p) => `<div class="pathway-tile" data-ref="${refAttr(p.ref)}">
         <img src="assets/pathways/${esc(p.emblem)}.png" alt=""><div class="name">${esc(p.title)}</div></div>`).join("")}</div></div>`).join("");
-    return `${groups}
+    return { html: `${groups}
       ${data.sefirot.length ? `${heading("源质")}<div class="cards">${data.sefirot.map((s) => card(s)).join("")}</div>` : ""}
-      ${data.deities.length ? `${heading("外神")}<div class="cards">${data.deities.map((d) => card(d)).join("")}</div>` : ""}`;
+      ${data.deities.length ? `${heading("外神")}<div class="cards">${data.deities.map((d) => card(d)).join("")}</div>` : ""}` };
   },
 
-  people(data) {
+  people(data, ui) {
     const options = (list) => list.map((x) => `<option>${esc(x)}</option>`).join("");
-    setTimeout(() => {
+    const mount = () => {
+      const book = view.querySelector("#f-book");
+      const pathway = view.querySelector("#f-pathway");
+      const faction = view.querySelector("#f-faction");
+      const core = view.querySelector("#f-core");
+      const text = view.querySelector("#f-text");
+      book.value = ui.book || "";
+      pathway.value = ui.pathway || "";
+      faction.value = ui.faction || "";
+      core.checked = Boolean(ui.core);
+      text.value = ui.text || "";
+      const read = () => ({ book: book.value, pathway: pathway.value, faction: faction.value, core: core.checked, text: text.value });
       const apply = () => {
-        const book = view.querySelector("#f-book").value;
-        const pathway = view.querySelector("#f-pathway").value;
-        const faction = view.querySelector("#f-faction").value;
-        const core = view.querySelector("#f-core").checked;
-        const text = view.querySelector("#f-text").value.trim();
+        const f = read();
+        const words = f.text.trim();
         const shown = data.items.filter((p) =>
-          (!book || p.books.includes(book)) && (!pathway || p.pathways.includes(pathway)) &&
-          (!faction || p.factions.includes(faction)) && (!core || p.core) &&
-          (!text || p.title.includes(text) || plain(p.summary).includes(text)));
+          (!f.book || p.books.includes(f.book)) && (!f.pathway || p.pathways.includes(f.pathway)) &&
+          (!f.faction || p.factions.includes(f.faction)) && (!f.core || p.core) &&
+          (!words || p.title.includes(words) || plain(p.summary).includes(words)));
         view.querySelector("#people").innerHTML = shown.map((p) => card(p, p.core ? "core" : "")).join("") || `<span class="muted">没有符合条件的人物</span>`;
       };
       view.querySelectorAll(".filters select, .filters input").forEach((el) => el.addEventListener("input", apply));
       apply();
-    });
-    return `<div class="filters">
+      hooks.capture = read;
+    };
+    return { mount, html: `<div class="filters">
       <select id="f-book"><option value="">全部作品</option>${options(data.books)}</select>
       <select id="f-pathway"><option value="">全部途径</option>${options(data.pathways)}</select>
       <select id="f-faction"><option value="">全部势力</option>${options(data.factions)}</select>
       <label><input type="checkbox" id="f-core"> 只看核心人物 ✦</label>
       <input id="f-text" placeholder="筛选名称"></div>
-      <div class="cards" id="people"></div>`;
+      <div class="cards" id="people"></div>` };
   },
 
   factions(data) {
-    return data.kinds.map((k) => `${heading(k.kind)}<div class="cards">${k.items.map((f) => card(f)).join("")}</div>`).join("");
+    return { html: data.kinds.map((k) => `${heading(k.kind)}<div class="cards">${k.items.map((f) => card(f)).join("")}</div>`).join("") };
   },
 
   history(data) {
-    return data.eras.map((era) => `<div class="era panel">
+    return { html: data.eras.map((era) => `<div class="era panel">
       <a class="link heading" data-ref="${refAttr(era.ref)}">${esc(era.title)}</a>
       <div class="muted">${esc(plain(era.summary))}</div>
       <ul class="timeline">${era.events.map((e) => `<li><span class="when">${esc(e.note)}</span>
         <span><a class="link" data-ref="${refAttr(e.ref)}">${esc(e.title)}</a>
-        <span class="summary">　${esc(plain(e.summary))}</span></span></li>`).join("")}</ul></div>`).join("");
+        <span class="summary">　${esc(plain(e.summary))}</span></span></li>`).join("")}</ul></div>`).join("") };
   },
 
-  things(data) {
+  things(data, ui) {
     const tabs = { artifacts: "封印物与神奇物品", creatures: "非凡生物", formulas: "魔药配方一览" };
-    setTimeout(() => {
-      const show = (key) => {
+    const mount = () => {
+      let current = "";
+      const open = (key) => {
+        current = key;
         view.querySelectorAll(".tabs .btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === key));
         view.querySelectorAll("[data-pane]").forEach((p) => (p.hidden = p.dataset.pane !== key));
       };
-      view.querySelectorAll(".tabs .btn").forEach((b) => b.addEventListener("click", () => show(b.dataset.tab)));
-      show("artifacts");
-    });
+      view.querySelectorAll(".tabs .btn").forEach((b) => b.addEventListener("click", () => open(b.dataset.tab)));
+      open(ui.tab in tabs ? ui.tab : "artifacts");
+      hooks.capture = () => ({ tab: current });
+    };
     const list = (items) => items.map((x) => segs(x)).join("；") || `<span class="unknown">未知</span>`;
-    return `<div class="tabs">${Object.entries(tabs).map(([k, v]) => `<button class="btn" data-tab="${k}">${v}</button>`).join("")}</div>
+    return { mount, html: `<div class="tabs">${Object.entries(tabs).map(([k, v]) => `<button class="btn" data-tab="${k}">${v}</button>`).join("")}</div>
       <div data-pane="artifacts">${data.artifacts.map((k) => `${heading(k.kind)}<div class="cards">${k.items.map((a) => card(a)).join("")}</div>`).join("")}</div>
       <div data-pane="creatures"><div class="cards">${data.creatures.map((c) => card(c)).join("")}</div></div>
       <div data-pane="formulas">${data.formulas.map((f) => `${heading(f.title)}
         <table class="grid"><tr><th>序列</th><th>主材料</th><th>辅助材料</th></tr>
         ${f.rows.map((r) => `<tr><td><a class="link" data-ref="${refAttr(r.ref)}">${r.number}　${esc(r.title)}</a></td>
-        <td>${list(r.main)}</td><td>${list(r.auxiliary)}</td></tr>`).join("")}</table>`).join("")}</div>`;
+        <td>${list(r.main)}</td><td>${list(r.auxiliary)}</td></tr>`).join("")}</table>`).join("")}</div>` };
   },
 
-  terms(data) {
-    setTimeout(() => {
+  terms(data, ui) {
+    const mount = () => {
       const input = view.querySelector("#f-term");
+      input.value = ui.text || "";
       const apply = () => {
-        const text = input.value.trim();
-        view.querySelector("#terms").innerHTML = data.items.filter((t) => !text || t.title.includes(text) || plain(t.summary).includes(text)).map((t) => card(t)).join("");
+        const words = input.value.trim();
+        view.querySelector("#terms").innerHTML = data.items.filter((t) => !words || t.title.includes(words) || plain(t.summary).includes(words)).map((t) => card(t)).join("")
+          || `<span class="muted">没有符合条件的术语</span>`;
       };
       input.addEventListener("input", apply);
       apply();
-    });
-    return `<div class="filters"><input id="f-term" placeholder="筛选术语"></div><div class="cards" id="terms"></div>`;
+      hooks.capture = () => ({ text: input.value });
+    };
+    return { mount, html: `<div class="filters"><input id="f-term" placeholder="筛选术语"></div><div class="cards" id="terms"></div>` };
   },
 };
 
-async function renderSection(key) {
-  const data = await call("section", key);
-  if (!data) return false;
+function renderSection(key, data, ui) {
   if (key === "map") {
     renderMap(data);
-    return true;
+    return;
   }
-  view.innerHTML = `<div class="page"><h2 class="section-title">${esc(data.title)}</h2>${sections[key](data)}</div>`;
-  return true;
+  const section = sections[key](data, ui);
+  view.innerHTML = `<div class="page"><h2 class="section-title">${esc(data.title)}</h2>${section.html}</div>`;
+  if (section.mount) section.mount();
 }
 
 // ── 地图 ─────────────────────────────────────────────────────
@@ -449,9 +507,7 @@ function placeMinimaps() {
   });
 }
 
-async function renderEntry(ref) {
-  const page = await call("entry", ref);
-  if (!page) return false;
+function renderEntry(page) {
   view.innerHTML = `<div class="page">
     <div class="entry-head">
       ${page.emblem ? `<img class="emblem" src="assets/pathways/${esc(page.emblem)}.png" alt="">` : ""}
@@ -461,26 +517,26 @@ async function renderEntry(ref) {
     ${page.blocks.map(block).join("")}</div>`;
   view.querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => jump(Number(b.dataset.jump))));
   placeMinimaps();
-  if (page.anchor >= 0) setTimeout(() => jump(page.anchor));
-  return true;
 }
+
+// 定位到某一阶序列：让它的标题露在吸顶的序列导航下面，中间留出 JUMP_GAP 的空隙
+const JUMP_GAP = 8;
 
 function jump(number) {
   const target = view.querySelector(`#seq-${number}`);
   if (!target) return;
-  view.scrollTop = target.offsetTop - 60;
+  const nav = view.querySelector(".ladder-nav");
+  const covered = nav ? nav.offsetHeight : 0;
+  view.scrollTop += target.getBoundingClientRect().top - view.getBoundingClientRect().top - covered - JUMP_GAP;
   target.classList.add("flash");
   setTimeout(() => target.classList.remove("flash"), 1200);
 }
 
 // ── 搜索 ─────────────────────────────────────────────────────
 
-async function renderSearch(query) {
-  const data = await call("search", query);
-  if (!data) return false;
+function renderSearch(query, data) {
   view.innerHTML = `<div class="page"><h2 class="section-title">搜索：${esc(query)}</h2>
     ${data.items.length ? `<div class="cards">${data.items.map((i) => card({ ...i, note: i.kind })).join("")}</div>` : `<div class="muted">没有找到相关条目。</div>`}</div>`;
-  return true;
 }
 
 // ── 启动 ─────────────────────────────────────────────────────
@@ -490,5 +546,5 @@ window.addEventListener("pywebviewready", async () => {
   home = await call("home");
   if (!home) return;
   for (const [name, value] of Object.entries(home.palette)) document.documentElement.style.setProperty(`--${name}`, value);
-  go({ type: "home" }, false);
+  go({ type: "home" });
 });
