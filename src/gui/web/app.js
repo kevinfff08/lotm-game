@@ -442,7 +442,8 @@ function renderMap(data, ui) {
     selected = index;
     canvas.querySelectorAll(".pin").forEach((el) => el.classList.toggle("selected", Number(el.dataset.pin) === index));
     if (index === null) {
-      side.innerHTML = `<h3 class="heading">地点</h3><div class="muted">点击地图上的地点查看详情。</div><div class="tree">${tree(data.tree)}</div>`;
+      side.innerHTML = `<h3 class="heading">${esc(map.name)}</h3><div class="muted">${esc(map.summary)}</div>
+        <h3 class="heading">地点</h3><div class="muted">点击地图上的地点查看详情。</div><div class="tree">${tree(data.tree)}</div>`;
       return;
     }
     const pin = pins[index];
