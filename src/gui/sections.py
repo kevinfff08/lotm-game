@@ -29,10 +29,6 @@ class SectionBuilder:
             "terms": self._terms,
         }
 
-    def keys(self) -> tuple[str, ...]:
-        """全部分区。"""
-        return tuple(self._builders)
-
     def count(self, key: str) -> int:
         """分区内的条目数，显示在首页。"""
         library = self._catalog.library
@@ -188,13 +184,10 @@ class SectionBuilder:
                 {
                     **self._card(EntryRef(Kind.ERA, era.name)),
                     "events": [
-                        {
-                            **self._card(
-                                EntryRef(Kind.EVENT, event.name),
-                                self._rich.when(event.date, event.when),
-                            ),
-                            "year": _year(event),
-                        }
+                        self._card(
+                            EntryRef(Kind.EVENT, event.name),
+                            self._rich.when(event.date, event.when),
+                        )
                         for event in sorted(
                             self._rel.events_of[EntryRef(Kind.ERA, era.name)],
                             key=lambda e: e.date or UNDATED,
