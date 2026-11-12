@@ -120,7 +120,14 @@ class PageBuilder:
     ) -> Json:
         if not rows:
             return {}
-        return {"type": "table", "title": title, "columns": columns, "rows": rows}
+        # 整列都没写的列不显示；其余没写的格子显示“未知”
+        keep = [i for i in range(len(columns)) if any(row[i] for row in rows)]
+        return {
+            "type": "table",
+            "title": title,
+            "columns": [columns[i] for i in keep],
+            "rows": [[row[i] or [{"t": UNKNOWN}] for i in keep] for row in rows],
+        }
 
     def _grouped(self, title: str, blocks: list[Json]) -> Json:
         filled = [block for block in blocks if block]

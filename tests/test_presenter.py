@@ -12,6 +12,7 @@ from foundation.typed_toml import TypedTomlReader
 from gui.bridge import Bridge
 from gui.presenter import Presenter
 from schemas.config import UiConfig
+from schemas.people import Affiliation
 from tests.fixtures import DATA
 
 UI = Path(__file__).resolve().parents[1] / "configs" / "ui.toml"
@@ -86,6 +87,25 @@ def test_sequence_sections_are_grouped(presenter: Presenter) -> None:
         ("text", "扮演法则"),
         ("table", "历任持有者"),
     ]
+
+
+def test_tables_drop_empty_columns_and_mark_unknown_cells(
+    presenter: Presenter,
+) -> None:
+    library = presenter._catalog.library
+    klein, dunn = library.people[0], library.people[1]
+    people = (
+        dataclasses.replace(klein, affiliations=(Affiliation("值夜者", role="队员"),)),
+        dataclasses.replace(dunn, affiliations=(Affiliation("值夜者"),)),
+    )
+    config = TypedTomlReader().load_file(UI, UiConfig)
+    changed = Presenter(Catalog(dataclasses.replace(library, people=people)), config)
+    page = changed.entry({"kind": "势力", "name": "值夜者", "seq": -1})
+    members = next(b for b in page["blocks"] if b.get("title") == "成员")  # type: ignore[union-attr]
+    # “时期”整列没写，不显示；邓恩没写身份，显示“未知”
+    assert members["columns"] == ["人物", "身份"]
+    roles = [row[1][0]["t"] for row in members["rows"]]
+    assert sorted(roles) == ["未知", "队员"]
 
 
 def test_biography_sits_under_one_heading(presenter: Presenter) -> None:
