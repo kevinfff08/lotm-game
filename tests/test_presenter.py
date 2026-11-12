@@ -155,3 +155,13 @@ def test_bridge_wraps_errors(presenter: Presenter) -> None:
     bridge = Bridge(presenter)
     assert "error" in bridge.entry({"kind": "人物", "name": "无此人", "seq": -1})  # type: ignore[operator]
     assert "error" in bridge.section("nowhere")  # type: ignore[operator]
+
+
+def test_deity_without_boons_shows_unknown(presenter: Presenter) -> None:
+    library = presenter._catalog.library
+    bare = dataclasses.replace(library.deities[0], boons=())
+    config = TypedTomlReader().load_file(UI, UiConfig)
+    changed = Presenter(Catalog(dataclasses.replace(library, deities=(bare,))), config)
+    page = changed.entry({"kind": "外神", "name": bare.name, "seq": -1})
+    boons = next(b for b in page["blocks"] if b.get("title") == "恩赐")  # type: ignore[union-attr]
+    assert boons["paras"] == [[{"t": "未知"}]]
