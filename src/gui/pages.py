@@ -289,7 +289,8 @@ class PageBuilder:
             }
             for boon in deity.boons
         ]
-        return self._grouped("恩赐", blocks)
+        # 原著没有写到恩赐的外神，按规则显示“未知”
+        return self._grouped("恩赐", blocks) or self._text("恩赐", "", unknown=True)
 
     # ── 人物 ─────────────────────────────────────────────────
 
